@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { EventBars, LANE_HEIGHT } from './event-calendar-bars'
 import { type EventTools, readArrowMove } from './event-calendar-handle'
@@ -59,7 +59,7 @@ export function EventMonth({
   onDateChange,
   onDayPress,
 }: EventMonthProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [dateFromKeys, setDateFromKeys] = useState<Date | null>(null)
   const firstWeek = weeks[0] ?? []
   let rowHeight = WIDE_ROW_HEIGHT
@@ -86,11 +86,11 @@ export function EventMonth({
   }
 
   return (
-    <View style={looks.frame}>
-      <View aria-hidden style={looks.weekdays}>
+    <View style={styles.frame}>
+      <View aria-hidden style={styles.weekdays}>
         {firstWeek.map(function drawWeekday(day) {
           return (
-            <Text key={day.getTime()} style={looks.weekday}>
+            <Text key={day.getTime()} style={styles.weekday}>
               {isNarrow && tools.writer.narrowWeekday(day)}
               {isNarrow == false && tools.writer.weekday(day)}
             </Text>
@@ -103,7 +103,7 @@ export function EventMonth({
           return (
             <View
               key={days[0]?.getTime()}
-              style={[looks.week, { height: rowHeight }]}
+              style={[styles.week, { height: rowHeight }]}
             >
               {days.map(function drawDay(day) {
                 return (
@@ -158,7 +158,7 @@ function DayCell({
   onPress,
   onArrow,
 }: DayCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const cellRef = useRef<ComponentRef<typeof View>>(null)
   const isChosen = countDaysBetween(day, date) == 0
   const isOutside = day.getMonth() != date.getMonth()
@@ -199,10 +199,10 @@ function DayCell({
       onPress={pressCell}
       ref={cellRef}
       style={[
-        looks.cell,
-        isNarrow && looks.narrowCell,
-        isNarrow && isChosen && looks.chosenCell,
-        isOutside && looks.outsideCell,
+        styles.cell,
+        isNarrow && styles.narrowCell,
+        isNarrow && isChosen && styles.chosenCell,
+        isOutside && styles.outsideCell,
       ]}
       {...(Platform.OS == 'web' && { tabIndex })}
     >
@@ -218,7 +218,7 @@ interface WeekMarksProps {
 
 // A phone has no room for titles, so every event is a small line.
 function WeekMarks({ days, events }: WeekMarksProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { bars, hiddenCounts } = limitBars(
     placeBars(events, days),
     days.length,
@@ -226,7 +226,7 @@ function WeekMarks({ days, events }: WeekMarksProps) {
   )
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.marks}>
+    <View aria-hidden pointerEvents="none" style={styles.marks}>
       {bars.map(function drawMark(bar) {
         const columnCount = bar.lastColumn - bar.firstColumn + 1
         const place = {
@@ -236,11 +236,11 @@ function WeekMarks({ days, events }: WeekMarksProps) {
         }
 
         return (
-          <View key={bar.event.id} style={[looks.markPlace, place]}>
+          <View key={bar.event.id} style={[styles.markPlace, place]}>
             <View
               style={[
-                looks.mark,
-                isDayLong(bar.event) == false && looks.shortMark,
+                styles.mark,
+                isDayLong(bar.event) == false && styles.shortMark,
                 bar.event.calendar != null && {
                   backgroundColor: bar.event.calendar.color,
                 },
@@ -265,7 +265,7 @@ function WeekMarks({ days, events }: WeekMarksProps) {
           <Text
             allowFontScaling={false}
             key={days[column]?.getTime()}
-            style={[looks.moreMarks, place]}
+            style={[styles.moreMarks, place]}
           >
             +{count}
           </Text>
@@ -282,16 +282,16 @@ interface DayListProps {
 }
 
 function DayList({ date, events, tools }: DayListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { writer, words, isPressable } = tools
   const eventsOfDay = listEventsOfDay(events, date)
 
   return (
-    <View style={looks.list}>
-      <Text style={looks.listTitle}>{writer.longDay(date)}</Text>
+    <View style={styles.list}>
+      <Text style={styles.listTitle}>{writer.longDay(date)}</Text>
 
       {eventsOfDay.length == 0 && (
-        <Text style={looks.nothing}>{words.nothing}</Text>
+        <Text style={styles.nothing}>{words.nothing}</Text>
       )}
 
       {eventsOfDay.map(function drawEvent(event) {
@@ -306,27 +306,27 @@ function DayList({ date, events, tools }: DayListProps) {
             disabled={isPressable == false}
             key={event.id}
             onPress={pressEvent}
-            style={looks.listRow}
+            style={styles.listRow}
           >
             <View
               style={[
-                looks.listLine,
+                styles.listLine,
                 event.calendar != null && {
                   backgroundColor: event.calendar.color,
                 },
               ]}
             />
-            <View aria-hidden style={looks.listWords}>
-              <Text numberOfLines={1} style={looks.listName}>
+            <View aria-hidden style={styles.listWords}>
+              <Text numberOfLines={1} style={styles.listName}>
                 {event.title}
               </Text>
               {event.calendar != null && (
-                <Text numberOfLines={1} style={looks.listTime}>
+                <Text numberOfLines={1} style={styles.listTime}>
                   {event.calendar.name}
                 </Text>
               )}
             </View>
-            <Text aria-hidden style={looks.listTime}>
+            <Text aria-hidden style={styles.listTime}>
               {event.allDay && words.allDay}
               {event.allDay != true && writer.time(event.from)}
             </Text>
@@ -341,8 +341,8 @@ function toPercent(share: number): DimensionValue {
   return `${share * 100}%`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       flexGrow: 1,
     },
@@ -454,7 +454,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

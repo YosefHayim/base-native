@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
-import { Button } from 'touchmade/button'
+import { CountButton } from 'touchmade/count-button'
 import { DirectionProvider } from 'touchmade/direction'
 import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
@@ -22,16 +22,16 @@ const tabs: readonly TabBarTab[] = [
 function NarrowScreen({ direction }: NarrowScreenProps) {
   return (
     <DirectionProvider direction={direction} entrance="none">
-      <View style={looks.screen}>
-        <View style={looks.header}>
-          <Button
+      <View style={styles.screen}>
+        <View style={styles.header}>
+          <CountButton
             count={128}
             entrance="none"
             label="+"
             size="icon"
             variant="ghost"
           />
-          <Button
+          <CountButton
             count={128}
             entrance="none"
             label="+"
@@ -83,7 +83,7 @@ export const LongCountsStayOnScreenRightToLeft: Story = {
   play: keepEveryCountOnScreen,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     // Every story has room around it, and this one needs the real edges.
     marginHorizontal: -24,

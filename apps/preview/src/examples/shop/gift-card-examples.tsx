@@ -59,7 +59,7 @@ export function GiftCardExamples() {
           />
         </ExampleCase>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl">
               <GiftCard
                 {...gift}
@@ -109,7 +109,7 @@ export function GiftCardExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

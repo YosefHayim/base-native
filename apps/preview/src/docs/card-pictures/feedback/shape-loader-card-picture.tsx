@@ -9,7 +9,7 @@ const STARTS: readonly (readonly LoaderShape[])[] = [
 
 export function ShapeLoaderCardPicture() {
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       {STARTS.map(function showLoader(shapes) {
         return <ShapeLoader key={shapes.join('-')} shapes={shapes} />
       })}
@@ -17,7 +17,7 @@ export function ShapeLoaderCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignSelf: 'center',

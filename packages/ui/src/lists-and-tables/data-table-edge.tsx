@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 
 interface PinnedShadeProps {
   pinnedWidth: number
@@ -10,18 +10,18 @@ interface PinnedShadeProps {
 // A soft shade where the columns are cut off. It says that more follow, also
 // when a column happens to end exactly at the edge.
 export function EdgeShade() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden pointerEvents="none" style={[looks.room, looks.atEnd]}>
-      <View style={[looks.edge, looks.edgeAtEnd]} />
+    <View aria-hidden pointerEvents="none" style={[styles.room, styles.atEnd]}>
+      <View style={[styles.edge, styles.edgeAtEnd]} />
     </View>
   )
 }
 
 // The pinned columns lie above the ones that have slid behind them.
 export function PinnedShade({ pinnedWidth }: PinnedShadeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (pinnedWidth == 0) {
     return null
@@ -31,17 +31,17 @@ export function PinnedShade({ pinnedWidth }: PinnedShadeProps) {
     <View
       aria-hidden
       pointerEvents="none"
-      style={[looks.room, { start: pinnedWidth }]}
+      style={[styles.room, { start: pinnedWidth }]}
     >
-      <View style={[looks.edge, looks.edgeAtStart]} />
+      <View style={[styles.edge, styles.edgeAtStart]} />
     </View>
   )
 }
 
 const SHADE_WIDTH = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Keeps the shade on the side of the columns that move.
     room: {
       position: 'absolute',
@@ -72,7 +72,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

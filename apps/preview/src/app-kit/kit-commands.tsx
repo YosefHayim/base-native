@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import copy from '@/copy/app-kit.json'
 import {
@@ -14,15 +14,15 @@ import {
 } from '@/docs/component-page/install-command'
 
 export function KitCommands({ code }: { code: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
 
   return (
-    <View style={looks.commands}>
+    <View style={styles.commands}>
       <PackageManagers chosen={chosenManager} onChoose={setChosenManager} />
 
-      <View style={looks.way}>
-        <Text style={looks.line}>{copy.newApp}</Text>
+      <View style={styles.way}>
+        <Text style={styles.line}>{copy.newApp}</Text>
         <CommandLine
           command={writeInstallCommand(
             `npx touchmade create my-app --kit ${code}`,
@@ -31,8 +31,8 @@ export function KitCommands({ code }: { code: string }) {
         />
       </View>
 
-      <View style={looks.way}>
-        <Text style={looks.line}>{copy.existingApp}</Text>
+      <View style={styles.way}>
+        <Text style={styles.line}>{copy.existingApp}</Text>
         <CommandLine
           command={writeInstallCommand(
             `npx touchmade add --kit ${code}`,
@@ -41,16 +41,16 @@ export function KitCommands({ code }: { code: string }) {
         />
       </View>
 
-      <Text selectable style={looks.line}>
+      <Text selectable style={styles.line}>
         {copy.code.replace('{code}', code)}
       </Text>
-      <Text style={looks.line}>{copy.serverLine}</Text>
+      <Text style={styles.line}>{copy.serverLine}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     commands: {
       gap: 14,
     },
@@ -64,7 +64,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

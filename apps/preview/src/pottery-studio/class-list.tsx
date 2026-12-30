@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import { Badge, type BadgeVariant } from 'touchmade/badge'
 import { Card, CardDescription, CardHeader, CardTitle } from 'touchmade/card'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Separator } from 'touchmade/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
 import { Text } from 'touchmade/text'
@@ -12,7 +12,7 @@ import copy from '@/copy/pottery-studio.json'
 type StudioClass = (typeof copy.classDays)[number]['classes'][number]
 
 export function ClassList() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Card entrance="none">
@@ -30,7 +30,7 @@ export function ClassList() {
         {copy.classDays.map(function showDay(classDay) {
           return (
             <TabsContent key={classDay.id} value={classDay.id}>
-              <View style={looks.rows}>
+              <View style={styles.rows}>
                 {classDay.classes.map(function showClass(studioClass) {
                   return (
                     <ClassRow
@@ -49,16 +49,16 @@ export function ClassList() {
 }
 
 function ClassRow({ studioClass }: { studioClass: StudioClass }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
       <Separator entrance="none" />
-      <View style={looks.row}>
-        <Text style={looks.hour}>{studioClass.hour}</Text>
-        <View style={looks.words}>
-          <Text style={looks.name}>{studioClass.name}</Text>
-          <Text style={looks.teacher}>{studioClass.teacher}</Text>
+      <View style={styles.row}>
+        <Text style={styles.hour}>{studioClass.hour}</Text>
+        <View style={styles.words}>
+          <Text style={styles.name}>{studioClass.name}</Text>
+          <Text style={styles.teacher}>{studioClass.teacher}</Text>
         </View>
         <Badge entrance="none" variant={pickSeatsVariant(studioClass.status)}>
           {studioClass.seats}
@@ -81,8 +81,8 @@ function pickSeatsVariant(status: string): BadgeVariant {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // The card already has room below the last class.
     rows: {
       paddingTop: design.captionGap,
@@ -114,7 +114,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

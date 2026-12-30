@@ -1,8 +1,13 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { Button } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -59,7 +64,7 @@ export function SignedInDevices({
   style,
   entrance,
 }: SignedInDevicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale()
   const now = useDevicesNow(passedNow)
@@ -189,7 +194,7 @@ export function SignedInDevices({
 
   function showList() {
     if (devices.length == 0) {
-      return <Text style={looks.note}>{words.empty}</Text>
+      return <Text style={styles.note}>{words.empty}</Text>
     }
 
     return (
@@ -218,19 +223,19 @@ export function SignedInDevices({
             <View
               key={device.id}
               role="listitem"
-              style={isRuled && looks.ruled}
+              style={isRuled && styles.ruled}
             >
               <CrossFade name={sheetName}>{showOtherDevice(device)}</CrossFade>
 
               {failedIds.includes(device.id) && (
-                <Text style={looks.failed}>{words.notSignedOut}</Text>
+                <Text style={styles.failed}>{words.notSignedOut}</Text>
               )}
             </View>
           )
         })}
 
         {otherDevices.length == 0 && (
-          <Text style={[looks.note, looks.ruled]}>{words.noOthers}</Text>
+          <Text style={[styles.note, styles.ruled]}>{words.noOthers}</Text>
         )}
       </View>
     )
@@ -241,7 +246,7 @@ export function SignedInDevices({
 
     if (isAskingAboutAll) {
       return (
-        <View style={looks.card}>
+        <View style={styles.card}>
           <SignOutQuestion
             question={question}
             words={words}
@@ -259,7 +264,7 @@ export function SignedInDevices({
     }
 
     return (
-      <Button
+      <StatusButton
         disabled={isSomeoneLeaving && isLeavingAll == false}
         entrance="none"
         label={words.signOutOthers}
@@ -273,8 +278,8 @@ export function SignedInDevices({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
-      <Text accessibilityRole="header" style={looks.title}>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
+      <Text accessibilityRole="header" style={styles.title}>
         {label ?? words.title}
       </Text>
 
@@ -282,8 +287,8 @@ export function SignedInDevices({
         {status == 'loading' && <LoadingDevices label={words.loading} />}
 
         {status == 'failed' && (
-          <View style={[looks.card, looks.problem]}>
-            <Text style={looks.problemWords}>{words.failed}</Text>
+          <View style={[styles.card, styles.problem]}>
+            <Text style={styles.problemWords}>{words.failed}</Text>
             {onRetry != null && (
               <Button
                 entrance="none"
@@ -297,12 +302,12 @@ export function SignedInDevices({
         )}
 
         {status == 'ready' && (
-          <View {...pressParts} style={looks.parts}>
+          <View {...pressParts} style={styles.parts}>
             {isEasyToMistake && (
-              <Text style={looks.quietLine}>{words.thisDeviceUnknown}</Text>
+              <Text style={styles.quietLine}>{words.thisDeviceUnknown}</Text>
             )}
 
-            <View style={looks.card}>{showList()}</View>
+            <View style={styles.card}>{showList()}</View>
 
             {canSignOutOthers() && (
               <CrossFade name={`others-${isAskingAboutAll}`}>
@@ -311,11 +316,11 @@ export function SignedInDevices({
             )}
 
             {hasFailedForAll && (
-              <Text style={looks.failedAll}>{words.othersNotSignedOut}</Text>
+              <Text style={styles.failedAll}>{words.othersNotSignedOut}</Text>
             )}
 
             {hasKnownPlace(devices) && (
-              <Text style={looks.quietLine}>{words.placeNote}</Text>
+              <Text style={styles.quietLine}>{words.placeNote}</Text>
             )}
           </View>
         )}
@@ -331,25 +336,25 @@ interface LoadingDevicesProps {
 }
 
 function LoadingDevices({ label }: LoadingDevicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={label} role="status" style={looks.card}>
+    <View accessibilityLabel={label} role="status" style={styles.card}>
       {LOADING_NAME_WIDTHS.map(function showRow(nameWidth, place) {
         return (
           <View
             key={nameWidth}
-            style={[looks.loadingRow, place > 0 && looks.ruled]}
+            style={[styles.loadingRow, place > 0 && styles.ruled]}
           >
-            <Skeleton entrance="none" style={looks.loadingPicture} />
-            <View style={looks.loadingWords}>
+            <Skeleton entrance="none" style={styles.loadingPicture} />
+            <View style={styles.loadingWords}>
               <Skeleton
                 entrance="none"
-                style={[looks.loadingLine, { width: nameWidth }]}
+                style={[styles.loadingLine, { width: nameWidth }]}
               />
               <Skeleton
                 entrance="none"
-                style={[looks.loadingLine, looks.loadingPlace]}
+                style={[styles.loadingLine, styles.loadingPlace]}
               />
             </View>
           </View>
@@ -365,8 +370,8 @@ function readId({ id }: SignedInDevice): string {
 
 const LOADING_NAME_WIDTHS = [132, 96, 148] as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -449,7 +454,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

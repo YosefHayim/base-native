@@ -47,24 +47,24 @@ export function PopoverShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.line}>{copy.showcase.bill}</Text>
-        <Text style={looks.share}>{shareWords}</Text>
+      <View style={styles.words}>
+        <Text style={styles.line}>{copy.showcase.bill}</Text>
+        <Text style={styles.share}>{shareWords}</Text>
       </View>
 
       <Popover entrance="none">
-        <PopoverTrigger style={looks.trigger}>
-          <Text style={looks.triggerWords}>{copy.showcase.trigger}</Text>
+        <PopoverTrigger style={styles.trigger}>
+          <Text style={styles.triggerWords}>{copy.showcase.trigger}</Text>
         </PopoverTrigger>
 
         <PopoverContent align="start">
-          <View style={looks.card}>
+          <View style={styles.card}>
             <PopoverHeader>
               <PopoverTitle>{copy.showcase.heading}</PopoverTitle>
               <PopoverDescription>{copy.showcase.hint}</PopoverDescription>
             </PopoverHeader>
 
-            <View style={looks.sizes}>{PARTY_SIZES.map(showPartySize)}</View>
+            <View style={styles.sizes}>{PARTY_SIZES.map(showPartySize)}</View>
           </View>
         </PopoverContent>
       </Popover>
@@ -72,7 +72,7 @@ export function PopoverShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

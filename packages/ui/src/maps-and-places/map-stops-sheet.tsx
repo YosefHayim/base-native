@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -56,7 +56,7 @@ export function MapStopsSheet({
   showLabel,
   hideLabel,
 }: MapStopsSheetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [listHeight, setListHeight] = useState(Number.POSITIVE_INFINITY)
   const [isListShown, setIsListShown] = useState(open)
@@ -201,7 +201,7 @@ export function MapStopsSheet({
   return (
     <Animated.View
       style={[
-        looks.sheet,
+        styles.sheet,
         { height: highestSheet, transform: [{ translateY: shift }] },
       ]}
     >
@@ -212,7 +212,7 @@ export function MapStopsSheet({
         onResponderTerminate={letGo}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={takeTouch}
-        style={looks.header}
+        style={styles.header}
       >
         <View
           accessibilityActions={[{ name: 'activate', label: handleLabel }]}
@@ -222,20 +222,20 @@ export function MapStopsSheet({
           aria-expanded={open}
           onAccessibilityAction={toggle}
           onKeyDown={handleKeyDown}
-          style={looks.handle}
+          style={styles.handle}
           tabIndex={0}
           {...(Platform.OS == 'web' && webClicks)}
         >
-          <View style={looks.handleBar} />
+          <View style={styles.handleBar} />
         </View>
 
-        <View accessibilityLiveRegion="polite" style={looks.words}>
+        <View accessibilityLiveRegion="polite" style={styles.words}>
           {header}
         </View>
       </View>
 
       {isListShown && (open || isMotionReduced == false) && (
-        <View onLayout={rememberListHeight} style={looks.list}>
+        <View onLayout={rememberListHeight} style={styles.list}>
           {renderList(mostListHeight)}
         </View>
       )}
@@ -253,8 +253,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     sheet: {
       position: 'absolute',
       bottom: 0,
@@ -296,7 +296,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -2,7 +2,11 @@ import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Choice, ChoiceCardGroup } from '../choices/choice-card'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -91,7 +95,7 @@ export function ProductOptions({
   style,
   entrance,
 }: ProductOptionsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'productOptions',
     englishProductOptionsWords,
@@ -191,7 +195,7 @@ export function ProductOptions({
   const pictured = findPicturedValue(options, choice)
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       {pictured != null && (
         <CrossFade milliseconds={240} name={pictured.id}>
           {pictured.picture}
@@ -258,7 +262,7 @@ function OptionGroup({
   writeDifference,
   onChoose,
 }: OptionGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { label, values, guide } = option
   const layout = pickLayout(option)
 
@@ -268,11 +272,11 @@ function OptionGroup({
 
   return (
     <View>
-      <View style={looks.heading}>
-        <Text numberOfLines={1} style={looks.label}>
+      <View style={styles.heading}>
+        <Text numberOfLines={1} style={styles.label}>
           {label}
           {chosenValue != null && (
-            <Text style={looks.chosenName}>{`  ${chosenValue.label}`}</Text>
+            <Text style={styles.chosenName}>{`  ${chosenValue.label}`}</Text>
           )}
         </Text>
 
@@ -416,8 +420,8 @@ function findPicturedValue(
   return firstPictured
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: 16,
@@ -441,7 +445,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

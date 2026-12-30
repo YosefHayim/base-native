@@ -11,16 +11,16 @@ export interface LegalLink {
 
 export function LegalLinks({ links }: { links: readonly LegalLink[] }) {
   return (
-    <View style={looks.links}>
+    <View style={styles.links}>
       {links.map(function showLink({ label, href }) {
         return (
           <HoverLink
             key={label}
-            hoveredStyle={looks.hovered}
+            hoveredStyle={styles.hovered}
             href={href}
-            style={looks.link}
+            style={styles.link}
           >
-            <Text style={looks.label}>{label}</Text>
+            <Text style={styles.label}>{label}</Text>
           </HoverLink>
         )
       })}
@@ -28,7 +28,7 @@ export function LegalLinks({ links }: { links: readonly LegalLink[] }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   links: {
     flexDirection: 'row',
     flexWrap: 'wrap',

@@ -21,7 +21,7 @@ const meta = {
   decorators: [
     function inAPhone(ShowStory) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <ShowStory />
         </View>
       )
@@ -82,7 +82,7 @@ export const TheWholePhotoFitsInALowWindow: Story = {
   decorators: [
     function inALowWindow(ShowStory) {
       return (
-        <View style={looks.lowWindow} testID="low-window">
+        <View style={styles.lowWindow} testID="low-window">
           <ShowStory />
         </View>
       )
@@ -170,7 +170,7 @@ export const TheCallGoesOnOverTheirPage: Story = {
   play: openFromTheCall,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,

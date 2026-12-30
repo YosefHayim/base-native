@@ -12,16 +12,17 @@ import {
 import { PickerButton, ROOM_AROUND_PLATE } from '../choices/picker-button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { EyeIcon } from '../icons/single/eye-glyph'
+import { PictureIcon } from '../icons/single/picture-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -121,7 +122,7 @@ export function ImagePicker({
   style,
   entrance,
 }: ImagePickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('imagePicker', englishWords, passedWords)
   const vibrate = useVibration()
@@ -144,7 +145,7 @@ export function ImagePicker({
 
   if (source == null || hasFailed) {
     return (
-      <Entrance preset={entrance} style={[looks.picker, style]}>
+      <Entrance preset={entrance} style={[styles.picker, style]}>
         <EmptyFrame
           disabled={disabled}
           label={words.choose}
@@ -152,7 +153,7 @@ export function ImagePicker({
           ratio={ratio}
         />
         {hasFailed && (
-          <Text accessibilityLiveRegion="polite" style={looks.line}>
+          <Text accessibilityLiveRegion="polite" style={styles.line}>
             {words.failed}
           </Text>
         )}
@@ -228,11 +229,11 @@ export function ImagePicker({
   const isStripShown = isStripOpen && isOriginalShown == false
 
   return (
-    <Entrance preset={entrance} style={[looks.picker, style]}>
-      <View dir="ltr" style={[looks.bench, isPhone && FROM_THE_LEFT]}>
+    <Entrance preset={entrance} style={[styles.picker, style]}>
+      <View dir="ltr" style={[styles.bench, isPhone && FROM_THE_LEFT]}>
         <View
           onLayout={rememberWidth}
-          style={[looks.photo, { aspectRatio: ratio }]}
+          style={[styles.photo, { aspectRatio: ratio }]}
         >
           {tool != null && toolLabel != null && (
             <PhotoStrip
@@ -256,7 +257,7 @@ export function ImagePicker({
               label={label}
               onError={rememberFailure}
               source={source}
-              style={looks.wholePhoto}
+              style={styles.wholePhoto}
               value={amounts}
             />
           </SpreadingBand>
@@ -264,7 +265,7 @@ export function ImagePicker({
           {isOriginalShown && (
             <AdjustedPhoto
               source={source}
-              style={looks.wholePhoto}
+              style={styles.wholePhoto}
               value={{}}
             />
           )}
@@ -297,8 +298,8 @@ export function ImagePicker({
         toolLabels={words}
       />
 
-      <View style={looks.footer}>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <View style={styles.footer}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {readLine()}
         </Text>
 
@@ -308,7 +309,7 @@ export function ImagePicker({
           on={isOriginalShown}
           onPress={toggleOriginal}
         >
-          <Icon color={design.foreground} height={20} name="eye" width={20} />
+          <EyeIcon color={design.foreground} height={20} width={20} />
         </PickerButton>
 
         {onChoosePhoto != null && (
@@ -317,12 +318,7 @@ export function ImagePicker({
             label={words.chooseAnother}
             onPress={onChoosePhoto}
           >
-            <Icon
-              color={design.foreground}
-              height={20}
-              name="picture"
-              width={20}
-            />
+            <PictureIcon color={design.foreground} height={20} width={20} />
           </PickerButton>
         )}
       </View>
@@ -332,7 +328,7 @@ export function ImagePicker({
 
 // An empty test strip: the five strengths are there, the photo is still missing.
 function EmptyFrame({ label, ratio, disabled, onPress }: EmptyFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -342,29 +338,32 @@ function EmptyFrame({ label, ratio, disabled, onPress }: EmptyFrameProps) {
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      style={[looks.photo, { aspectRatio: ratio }, disabled && looks.disabled]}
+      style={[
+        styles.photo,
+        { aspectRatio: ratio },
+        disabled && styles.disabled,
+      ]}
     >
-      <View aria-hidden={true} style={looks.emptyBands}>
+      <View aria-hidden={true} style={styles.emptyBands}>
         {EMPTY_BAND_STRENGTHS.map(function showEmptyBand(strength) {
           return (
             <View
               key={strength}
-              style={[looks.emptyBand, { opacity: strength }]}
+              style={[styles.emptyBand, { opacity: strength }]}
             />
           )
         })}
       </View>
 
-      <View style={looks.emptyWords}>
-        <View style={looks.emptySign}>
-          <Icon
+      <View style={styles.emptyWords}>
+        <View style={styles.emptySign}>
+          <PictureIcon
             color={design.primaryForeground}
             height={22}
-            name="picture"
             width={22}
           />
         </View>
-        <Text style={looks.emptyLabel}>{label}</Text>
+        <Text style={styles.emptyLabel}>{label}</Text>
       </View>
     </Pressable>
   )
@@ -377,8 +376,8 @@ const isPhone = Platform.OS != 'web'
 
 const EMPTY_BAND_STRENGTHS = [0.14, 0.1, 0.07, 0.04, 0.02]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picker: {
       width: '100%',
       maxWidth: design.dialogMaxWidth,
@@ -449,7 +448,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

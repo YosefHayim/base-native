@@ -10,14 +10,16 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { Entrance } from '../motion/entrance'
 import { Avatar, AvatarImage } from '../people/avatar'
 import { Text } from '../words-and-labels/text'
@@ -64,7 +66,7 @@ export function NotificationRow({
   onAnswer,
   onRemove,
 }: NotificationRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isReached, setIsReached] = useState(false)
   const wasPulled = useRef(false)
@@ -140,7 +142,7 @@ export function NotificationRow({
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, pressed && looks.pressed]
+    return [styles.row, pressed && styles.pressed]
   }
 
   return (
@@ -185,22 +187,22 @@ export function NotificationRow({
             onPress(id)
           }}
         >
-          <View style={looks.dotRoom}>
-            {isRead == false && <View style={looks.dot} />}
+          <View style={styles.dotRoom}>
+            {isRead == false && <View style={styles.dot} />}
           </View>
 
           <NotificationSign notification={notification} />
 
-          <View style={looks.words}>
-            <Text style={[looks.title, isRead == false && looks.titleUnread]}>
+          <View style={styles.words}>
+            <Text style={[styles.title, isRead == false && styles.titleUnread]}>
               {title}
             </Text>
             {line != null && (
-              <Text numberOfLines={2} style={looks.line}>
+              <Text numberOfLines={2} style={styles.line}>
                 {line}
               </Text>
             )}
-            <Text style={looks.time}>{shownTime}</Text>
+            <Text style={styles.time}>{shownTime}</Text>
           </View>
         </Pressable>
 
@@ -211,14 +213,14 @@ export function NotificationRow({
           onAnswer={onAnswer}
         />
 
-        <View style={looks.edge} />
+        <View style={styles.edge} />
 
         {hasMoreButton && (
           <Pressable
             accessibilityLabel={words.more.replace('{title}', title)}
             accessibilityRole="button"
             aria-expanded={open}
-            style={[looks.more, showsMore && looks.moreShown]}
+            style={[styles.more, showsMore && styles.moreShown]}
             onBlur={function leaveMore() {
               setIsReached(false)
             }}
@@ -229,12 +231,7 @@ export function NotificationRow({
               onOpenChange(id, open == false)
             }}
           >
-            <Icon
-              color={design.foreground}
-              height={20}
-              name="ellipsis"
-              width={20}
-            />
+            <EllipsisIcon color={design.foreground} height={20} width={20} />
           </Pressable>
         )}
       </View>
@@ -247,13 +244,13 @@ interface NotificationSignProps {
 }
 
 function NotificationSign({ notification }: NotificationSignProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { person, icon = 'bell' } = notification
 
   if (person == null) {
     return (
-      <View style={looks.iconPlate}>
+      <View style={styles.iconPlate}>
         <Icon
           color={design.secondaryForeground}
           height={20}
@@ -265,13 +262,13 @@ function NotificationSign({ notification }: NotificationSignProps) {
   }
 
   return (
-    <View aria-hidden={true} style={looks.face}>
+    <View aria-hidden={true} style={styles.face}>
       <Avatar
         blinks={false}
         entrance="none"
         name={person.name}
         size="lg"
-        style={looks.avatar}
+        style={styles.avatar}
       >
         {person.photo != null && <AvatarImage src={person.photo} />}
       </Avatar>
@@ -293,7 +290,7 @@ function NotificationAnswer({
   words,
   onAnswer,
 }: NotificationAnswerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const vibrate = useVibration()
   const { send, isSending, problem } = useScreenSend(words.answerFailed)
@@ -303,15 +300,14 @@ function NotificationAnswer({
 
   if (answer != null) {
     return (
-      <Entrance preset="fade" style={looks.answered}>
-        <Icon
+      <Entrance preset="fade" style={styles.answered}>
+        <CheckIcon
           color={design.foreground}
           height={16}
-          name="check"
           strokeWidth={2.2}
           width={16}
         />
-        <Text accessibilityLiveRegion="polite" style={looks.answeredWords}>
+        <Text accessibilityLiveRegion="polite" style={styles.answeredWords}>
           {answer.answered}
         </Text>
       </Entrance>
@@ -336,8 +332,8 @@ function NotificationAnswer({
   }
 
   return (
-    <View style={looks.answer}>
-      <View style={looks.answerButtons}>
+    <View style={styles.answer}>
+      <View style={styles.answerButtons}>
         {actions.map(function showAction(action) {
           return (
             <AnswerButton
@@ -353,7 +349,7 @@ function NotificationAnswer({
       </View>
 
       {problem != null && (
-        <Text role="alert" style={looks.problem}>
+        <Text role="alert" style={styles.problem}>
           {problem.message}
         </Text>
       )}
@@ -376,7 +372,7 @@ function AnswerButton({
   disabled,
   onChoose,
 }: AnswerButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let ink = design.secondaryForeground
 
@@ -386,9 +382,9 @@ function AnswerButton({
 
   function pickTouchLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.answerTouch,
-      pressed && looks.answerPressed,
-      disabled && isWaiting == false && looks.answerClosed,
+      styles.answerTouch,
+      pressed && styles.answerPressed,
+      disabled && isWaiting == false && styles.answerClosed,
     ]
   }
 
@@ -404,18 +400,18 @@ function AnswerButton({
         onChoose(action.id)
       }}
     >
-      <View style={[looks.answerPlate, isMain && looks.answerPlateMain]}>
+      <View style={[styles.answerPlate, isMain && styles.answerPlateMain]}>
         <Text
           style={[
-            looks.answerLabel,
+            styles.answerLabel,
             { color: ink },
-            isWaiting && looks.answerLabelHidden,
+            isWaiting && styles.answerLabelHidden,
           ]}
         >
           {action.label}
         </Text>
         {isWaiting && (
-          <View style={looks.answerWaiting}>
+          <View style={styles.answerWaiting}>
             <ActivityIndicator color={ink} size="small" />
           </View>
         )}
@@ -433,8 +429,8 @@ const GAP_AFTER_SIGN = 14
 const WORDS_START =
   NOTIFICATION_SIDE_GAP + NOTIFICATION_SIGN_SIDE + GAP_AFTER_SIGN
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       paddingTop: 14,
@@ -600,7 +596,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

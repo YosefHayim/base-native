@@ -9,7 +9,7 @@ export function LinkPreviewCardPicture() {
     <LinkPreview
       onPress={stayHere}
       picture={<MadeiraPicture place="peaks" />}
-      style={looks.card}
+      style={styles.card}
       title={copy.peaksTitle}
       url={copy.peaksUrl}
     />
@@ -18,7 +18,7 @@ export function LinkPreviewCardPicture() {
 
 function stayHere() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 200,
     alignSelf: 'center',

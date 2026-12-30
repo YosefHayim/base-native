@@ -69,7 +69,7 @@ async function skipTheOneThatIsGone({ canvas, userEvent }: PlayStep) {
 
 function showWithWren() {
   return (
-    <View style={looks.room}>
+    <View style={styles.room}>
       <ModelSelector
         defaultValue={{ modelId: 'wren', thinking: null }}
         models={birdModels}
@@ -94,7 +94,7 @@ async function takeTheMostSimilar({ canvas, userEvent }: PlayStep) {
 
 function showWithAlbatrossGone() {
   return (
-    <View style={looks.room}>
+    <View style={styles.room}>
       <ModelSelector
         defaultValue={{ modelId: 'albatross', thinking: 'deep' }}
         models={[wren, heron, { ...albatross, unavailable: copy.magpieGone }]}
@@ -133,7 +133,7 @@ export const WentAway: Story = {
   play: takeTheMostSimilar,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     height: 520,
     justifyContent: 'flex-end',

@@ -9,7 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -51,7 +55,7 @@ export function FlyingProgressTarget({
   showsLabel = false,
   style,
 }: FlyingProgressTargetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const { jobsAtTarget, batch, words, landingCount, views, retry } =
@@ -246,10 +250,10 @@ export function FlyingProgressTarget({
       accessibilityLabel={facts.join(', ')}
       accessibilityRole="button"
       onPress={handlePress}
-      style={[looks.target, showsLabel && looks.tab, style]}
+      style={[styles.target, showsLabel && styles.tab, style]}
     >
-      <View collapsable={false} ref={seat} style={looks.seat}>
-        <Animated.View style={[looks.seat, movement]}>
+      <View collapsable={false} ref={seat} style={styles.seat}>
+        <Animated.View style={[styles.seat, movement]}>
           {isRunning && <ProgressRing percent={percent} />}
 
           {seen.isSealShown && isRunning == false && (
@@ -271,7 +275,7 @@ export function FlyingProgressTarget({
       </View>
 
       {showsLabel && (
-        <Text numberOfLines={1} style={looks.label}>
+        <Text numberOfLines={1} style={styles.label}>
           {label}
         </Text>
       )}
@@ -279,8 +283,8 @@ export function FlyingProgressTarget({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     target: {
       alignItems: 'center',
       justifyContent: 'center',
@@ -307,7 +311,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

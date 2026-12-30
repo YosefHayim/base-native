@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import type { CopyForApp } from '../device/copy-text'
@@ -126,7 +126,7 @@ function CheckoutOfOrder({
     englishCheckoutScreenWords,
     passedWords,
   )
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const isOffline = status == 'offline'
   const { payment, pay, check } = useCheckoutPayment({
@@ -224,7 +224,7 @@ function CheckoutOfOrder({
     }
 
     return (
-      <View ref={newsRef} style={[looks.paid, style]}>
+      <View ref={newsRef} style={[styles.paid, style]}>
         {onTrack == null && (
           <SuccessScreen {...goodNews} words={successWords} onDone={onDone} />
         )}
@@ -318,7 +318,7 @@ function CheckoutOfOrder({
       title={words.title}
       onBack={backAction}
     >
-      <View style={looks.rows}>
+      <View style={styles.rows}>
         <ChoiceRow
           choice={address}
           emptyTitle={words.addAddress}
@@ -499,7 +499,7 @@ function ChoiceRow({
   onPress,
 }: ChoiceRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const usualSign = (
     <Icon color={design.foreground} height={22} name={sign} width={22} />
   )
@@ -510,12 +510,12 @@ function ChoiceRow({
         disabled={isLocked}
         line={choice?.line}
         sign={choice?.sign ?? usualSign}
-        style={looks.row}
+        style={styles.row}
         title={choice?.title ?? emptyTitle}
         onPress={onPress}
       />
       {isMissing && (
-        <View style={looks.problem}>
+        <View style={styles.problem}>
           <CheckoutProblem message={missingWords} />
         </View>
       )}
@@ -530,22 +530,22 @@ interface LoadingCheckoutProps {
 }
 
 function LoadingCheckout({ label }: LoadingCheckoutProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       accessibilityLabel={label}
       accessible
       role="status"
-      style={looks.waiting}
+      style={styles.waiting}
     >
       {WAITING_ROWS.map(function showWaitingRow(row) {
         return (
-          <View key={row} style={looks.waitingRow}>
-            <Skeleton entrance="none" style={looks.waitingSign} />
-            <View style={looks.waitingWords}>
-              <Skeleton entrance="none" style={looks.waitingTitle} />
-              <Skeleton entrance="none" style={looks.waitingLine} />
+          <View key={row} style={styles.waitingRow}>
+            <Skeleton entrance="none" style={styles.waitingSign} />
+            <View style={styles.waitingWords}>
+              <Skeleton entrance="none" style={styles.waitingTitle} />
+              <Skeleton entrance="none" style={styles.waitingLine} />
             </View>
           </View>
         )
@@ -554,8 +554,8 @@ function LoadingCheckout({ label }: LoadingCheckoutProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     paid: {
       flex: 1,
     },
@@ -599,7 +599,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 
@@ -18,7 +18,7 @@ export function ArrivalLine({
   progress,
   hasFailed,
 }: ArrivalLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const arrived = useAnimatedValue(progress)
 
@@ -52,10 +52,10 @@ export function ArrivalLine({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(progress)}
-      style={looks.line}
+      style={styles.line}
     >
       <Animated.View
-        style={[looks.ink, hasFailed && looks.stoppedInk, { width }]}
+        style={[styles.ink, hasFailed && styles.stoppedInk, { width }]}
       />
     </View>
   )
@@ -64,8 +64,8 @@ export function ArrivalLine({
 const DRAWING_MILLISECONDS = 200
 const LINE_WIDTH = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       position: 'absolute',
       start: 0,
@@ -83,7 +83,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -11,9 +11,9 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -21,7 +21,8 @@ import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark, WarningMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import type { PanelAlign, PanelSide } from '../overlays/floating-panel-rules'
@@ -85,7 +86,7 @@ export function ModelSelector({
   entrance,
 }: ModelSelectorProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords(
     'modelSelector',
@@ -160,7 +161,7 @@ export function ModelSelector({
   const spokenParts = [words.chosenModel.replace('{model}', model.name), state]
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <Pressable
         accessibilityLabel={spokenParts.filter(Boolean).join(', ')}
         accessibilityRole="button"
@@ -172,28 +173,28 @@ export function ModelSelector({
         ref={buttonRef}
         style={function pickButtonLook({ pressed }) {
           return [
-            looks.button,
-            (pressed || isOpen) && looks.pressedButton,
-            disabled && looks.disabled,
+            styles.button,
+            (pressed || isOpen) && styles.pressedButton,
+            disabled && styles.disabled,
           ]
         }}
         onPress={function toggleList() {
           changeOpen(isOpen == false)
         }}
       >
-        {isGone && <WarningMark size={15} />}
-        <Text numberOfLines={1} style={looks.modelName}>
+        {isGone && <WarningIcon width={15} />}
+        <Text numberOfLines={1} style={styles.modelName}>
           {model.name}
         </Text>
         {thinking != null && isGone == false && compact && (
           <ThinkingBars level={thinking.level} />
         )}
         {thinking != null && isGone == false && compact == false && (
-          <Text numberOfLines={1} style={looks.thinkingName}>
+          <Text numberOfLines={1} style={styles.thinkingName}>
             {thinkingName}
           </Text>
         )}
-        <ChevronDownMark color={design.mutedForeground} size={14} />
+        <ChevronDownIcon color={design.mutedForeground} width={14} />
       </Pressable>
 
       <FloatingPanel
@@ -205,7 +206,7 @@ export function ModelSelector({
         label={words.model}
         scrolls={true}
         side={side}
-        style={looks.panel}
+        style={styles.panel}
         onClose={function closeList() {
           changeOpen(false)
         }}
@@ -237,7 +238,7 @@ export function ModelSelector({
         </View>
 
         {canSomeModelThink(models) && isGone == false && (
-          <View style={looks.thinking}>
+          <View style={styles.thinking}>
             <ThinkingChoice
               chosenThinking={thinking}
               model={model}
@@ -260,16 +261,16 @@ interface GoneModelProps {
 
 // The chosen model went away. Says why, and offers the one most like it.
 function GoneModel({ goneModel, models, words, onChoose }: GoneModelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const substitute = findSubstitute(models, goneModel)
 
   return (
-    <View style={looks.gone}>
-      <View style={looks.goneWords}>
-        <Text style={looks.goneTitle}>
+    <View style={styles.gone}>
+      <View style={styles.goneWords}>
+        <Text style={styles.goneTitle}>
           {words.notAvailable.replace('{model}', goneModel.name)}
         </Text>
-        <Text style={looks.goneReason}>{goneModel.unavailable}</Text>
+        <Text style={styles.goneReason}>{goneModel.unavailable}</Text>
       </View>
 
       {substitute != null && (
@@ -313,8 +314,8 @@ function pickDialogPopup() {
 // The button is 32 high, and a finger needs 44.
 const TOUCH_MARGIN = 6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'flex-start',
       maxWidth: '100%',
@@ -382,7 +383,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -104,9 +104,9 @@ export function AssistantWindow({
         colorMode={themeMode}
         design={isPhone ? thumbDesign : pointerDesign}
       >
-        <View style={looks.head}>
+        <View style={styles.head}>
           <Icon height={20} name="chat" width={20} />
-          <Text role="heading" style={looks.title}>
+          <Text role="heading" style={styles.title}>
             {words.title}
           </Text>
           <Button
@@ -125,7 +125,7 @@ export function AssistantWindow({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   head: {
     flexDirection: 'row',
     alignItems: 'center',

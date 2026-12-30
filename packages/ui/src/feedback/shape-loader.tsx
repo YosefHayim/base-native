@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -66,7 +66,7 @@ export function ShapeLoader({
   entrance,
 }: ShapeLoaderProps) {
   const words = useWords('shapeLoader', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const isMotionReduced = useReducedMotion()
@@ -97,13 +97,13 @@ export function ShapeLoader({
         accessible
         ref={frame}
         role="status"
-        style={looks.beside}
+        style={styles.beside}
       >
         <View style={{ width: side, height: side }}>
           <Svg
             aria-hidden
             height={side}
-            style={[looks.layer, { transform: [{ rotate: `${degrees}deg` }] }]}
+            style={[styles.layer, { transform: [{ rotate: `${degrees}deg` }] }]}
             width={side}
           >
             <Path
@@ -116,7 +116,7 @@ export function ShapeLoader({
             <Svg
               aria-hidden
               height={side}
-              style={looks.layer}
+              style={styles.layer}
               viewBox="0 0 24 24"
               width={side}
             >
@@ -134,7 +134,7 @@ export function ShapeLoader({
           )}
         </View>
 
-        {label != null && <Text style={looks.label}>{pickSpokenLabel()}</Text>}
+        {label != null && <Text style={styles.label}>{pickSpokenLabel()}</Text>}
       </View>
     </Entrance>
   )
@@ -221,8 +221,8 @@ const CHECK_LENGTH = 13
 const CHECK_STARTS_AT = 0.45
 const CHECK_SHARE = 0.55
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     beside: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -240,7 +240,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

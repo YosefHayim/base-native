@@ -7,7 +7,7 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { HourTask } from './task-to-hour-rules'
 
@@ -54,7 +54,7 @@ export function TaskSlip({
   onWebClick,
   onCancel,
 }: TaskSlipProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const slipRef = useRef<ComponentRef<typeof View>>(null)
 
   useLayoutEffect(
@@ -106,11 +106,11 @@ export function TaskSlip({
       accessible
       ref={slipRef}
       style={[
-        looks.slip,
-        isWide && looks.wideSlip,
-        touches != null && looks.touchable,
+        styles.slip,
+        isWide && styles.wideSlip,
+        touches != null && styles.touchable,
         touches != null && GRAB_CURSOR,
-        isChosen && looks.chosenSlip,
+        isChosen && styles.chosenSlip,
       ]}
       {...(touches != null && buttonParts)}
     >
@@ -120,27 +120,27 @@ export function TaskSlip({
 }
 
 export function SlipFace({ task, words, isHour = false }: SlipFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isPrimary = task.variant == 'primary'
 
   return (
-    <View aria-hidden style={[looks.face, isPrimary && looks.primaryFace]}>
+    <View aria-hidden style={[styles.face, isPrimary && styles.primaryFace]}>
       <Text
         maxFontSizeMultiplier={1.1}
         numberOfLines={2}
-        style={[looks.title, isPrimary && looks.primaryWords]}
+        style={[styles.title, isPrimary && styles.primaryWords]}
       >
         {task.title}
       </Text>
 
-      <View style={looks.lengthLine}>
+      <View style={styles.lengthLine}>
         <Text
           maxFontSizeMultiplier={1.1}
           numberOfLines={1}
           style={[
-            looks.length,
-            isHour && looks.hour,
-            isPrimary && looks.primaryWords,
+            styles.length,
+            isHour && styles.hour,
+            isPrimary && styles.primaryWords,
           ]}
         >
           {words}
@@ -159,7 +159,7 @@ interface RulerProps {
 
 // One small line for every quarter of an hour, and a longer one for each hour.
 function Ruler({ minutes, isPrimary }: RulerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const marks: number[] = []
 
   for (
@@ -171,15 +171,15 @@ function Ruler({ minutes, isPrimary }: RulerProps) {
   }
 
   return (
-    <View style={looks.ruler}>
+    <View style={styles.ruler}>
       {marks.map(function drawMark(minute) {
         return (
           <View
             key={minute}
             style={[
-              looks.mark,
-              minute % 60 == 0 && looks.hourMark,
-              isPrimary && looks.primaryMark,
+              styles.mark,
+              minute % 60 == 0 && styles.hourMark,
+              isPrimary && styles.primaryMark,
             ]}
           />
         )
@@ -188,10 +188,10 @@ function Ruler({ minutes, isPrimary }: RulerProps) {
   )
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const radius = Math.min(design.radiusMedium, 8)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     slip: {
       width: slipSize.width,
       height: slipSize.height,
@@ -270,7 +270,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

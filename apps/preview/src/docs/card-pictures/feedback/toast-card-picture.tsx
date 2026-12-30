@@ -6,12 +6,12 @@ import copy from '@/copy/toast.json'
 
 export function ToastCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Toast>
-        <View style={looks.withIcon}>
+        <View style={styles.withIcon}>
           <ToastIcon />
 
-          <View style={looks.lines}>
+          <View style={styles.lines}>
             <ToastTitle>{copy.defaultTitle}</ToastTitle>
             <ToastDescription>{copy.defaultDescription}</ToastDescription>
           </View>
@@ -21,7 +21,7 @@ export function ToastCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

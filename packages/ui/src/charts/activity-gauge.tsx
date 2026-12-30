@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { listZeros, mixAmounts, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -51,7 +51,7 @@ export function ActivityGauge({
   numberEffect,
   entrance,
 }: ActivityGaugeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { fontScale } = useWindowDimensions()
   const { usualSide, stroke, usualPitch, nameSize } = GAUGE_SIZES[size]
@@ -74,31 +74,31 @@ export function ActivityGauge({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.place, style]}>
+    <Entrance preset={entrance} style={[styles.place, style]}>
       <View
         accessible={true}
         aria-label={writeSpokenGauge({ title, description, rings })}
         role="img"
-        style={[looks.gauge, { minHeight: spaceAboveRings + side }]}
+        style={[styles.gauge, { minHeight: spaceAboveRings + side }]}
       >
         <View
-          style={[looks.widthLine, { width: usualSide }]}
+          style={[styles.widthLine, { width: usualSide }]}
           onLayout={fitIntoPlace}
         />
 
         <View
           style={[
-            looks.drawing,
+            styles.drawing,
             { top: spaceAboveRings, width: side, height: side },
           ]}
         >
           <Rings pitch={pitch} rings={rings} side={side} stroke={stroke} />
 
-          <View style={[looks.words, { width: wordsWidth }]}>
+          <View style={[styles.words, { width: wordsWidth }]}>
             <MovingNumber
               effect={numberEffect}
               style={[
-                looks.title,
+                styles.title,
                 {
                   fontSize: fitValueSize({
                     words: title,
@@ -110,19 +110,19 @@ export function ActivityGauge({
             >
               {title}
             </MovingNumber>
-            <Text style={looks.description}>{description}</Text>
+            <Text style={styles.description}>{description}</Text>
           </View>
         </View>
 
         <View style={{ marginEnd: side / 2 + stroke / 2 + NAME_GAP }}>
           {rings.map(function showName(ring) {
             return (
-              <View key={ring.label} style={[looks.name, { height: pitch }]}>
+              <View key={ring.label} style={[styles.name, { height: pitch }]}>
                 <Text
                   maxFontSizeMultiplier={nameScale}
                   numberOfLines={1}
                   style={[
-                    looks.label,
+                    styles.label,
                     { fontSize: nameSize, lineHeight: usualPitch },
                   ]}
                 >
@@ -131,7 +131,7 @@ export function ActivityGauge({
                 <Text
                   maxFontSizeMultiplier={nameScale}
                   style={[
-                    looks.amount,
+                    styles.amount,
                     { fontSize: nameSize, lineHeight: usualPitch },
                   ]}
                 >
@@ -154,7 +154,7 @@ interface RingsProps {
 }
 
 function Rings({ rings, side, stroke, pitch }: RingsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const portions = rings.map(readPortion)
@@ -167,7 +167,7 @@ function Rings({ rings, side, stroke, pitch }: RingsProps) {
   return (
     <View
       aria-hidden={true}
-      style={[looks.rings, isRightToLeft && looks.mirrored]}
+      style={[styles.rings, isRightToLeft && styles.mirrored]}
     >
       <Svg height="100%" viewBox={`0 0 ${side} ${side}`} width="100%">
         {rings.map(function drawRing({ label }, place) {
@@ -254,8 +254,8 @@ function readTitleSize(size: ActivityGaugeSize, design: Design): number {
   return design.pageTitleSize
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       maxWidth: '100%',
     },
@@ -314,7 +314,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

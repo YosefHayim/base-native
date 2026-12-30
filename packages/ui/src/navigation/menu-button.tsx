@@ -17,7 +17,7 @@ import {
 } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -158,7 +158,7 @@ export function MenuButton({
         aria-expanded={isOpen}
         onPress={openMenu}
         ref={buttonRef}
-        style={[looks.button, { width: touchSize, height: touchSize }]}
+        style={[styles.button, { width: touchSize, height: touchSize }]}
       >
         {isThreadAway == false && <ClosedThread iconSize={iconSize} />}
       </Pressable>
@@ -198,7 +198,7 @@ export function MenuButtonItem({
   onPress,
   style,
 }: MenuButtonItemProps) {
-  const rowLooks = useLooks(describeRowLooks)
+  const rowLooks = useStyles(describeRowLooks)
   const chooseRow = useContext(SharedChooseRow)
   let role: 'button' | 'link' = 'button'
 
@@ -272,7 +272,7 @@ function ClosedThread({ iconSize }: ClosedThreadProps) {
 
 const LEAST_ROW_HEIGHT = 54
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   button: {
     borderRadius: 12,
   },
@@ -308,4 +308,4 @@ function describeRowLooks(design: Design) {
   return rowLooks
 }
 
-prepareLooks(describeRowLooks)
+prepareStyles(describeRowLooks)

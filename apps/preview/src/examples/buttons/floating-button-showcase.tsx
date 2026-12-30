@@ -26,11 +26,11 @@ export function FloatingButtonShowcase() {
   }
 
   return (
-    <View style={looks.screen}>
-      <View style={looks.words}>
+    <View style={styles.screen}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseWhen}</Text>
-        <Text style={looks.line}>{copy.showcaseBring}</Text>
+        <Text style={styles.line}>{copy.showcaseWhen}</Text>
+        <Text style={styles.line}>{copy.showcaseBring}</Text>
       </View>
 
       <AnswerBar
@@ -66,7 +66,7 @@ function AnswerBar({ answer, onAccept, onChange, onDecline }: AnswerBarProps) {
   return (
     <>
       <Entrance key={answer} preset="fade">
-        <Text style={looks.reply}>{readReply(answer)}</Text>
+        <Text style={styles.reply}>{readReply(answer)}</Text>
       </Entrance>
       <FloatingButton
         entrance="none"
@@ -85,7 +85,7 @@ function readReply(answer: Answer): string {
   return copy.showcaseAway
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     maxWidth: 340,

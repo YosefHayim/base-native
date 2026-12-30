@@ -1,8 +1,12 @@
 import { useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -104,7 +108,7 @@ export function ReturnItems({
   style,
   entrance,
 }: ReturnItemsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale(passedLocale)
   const words = useWords('returnItems', englishReturnItemsWords, passedWords)
@@ -314,17 +318,21 @@ export function ReturnItems({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
-      <View style={looks.parts}>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
+      <View style={styles.parts}>
         {returnableItems.length == 0 && (
-          <Text style={looks.quiet}>{words.empty}</Text>
+          <Text style={styles.quiet}>{words.empty}</Text>
         )}
 
         {returnableItems.length > 0 && (
-          <View style={looks.part}>
-            <Text style={looks.title}>{words.pickItems}</Text>
+          <View style={styles.part}>
+            <Text style={styles.title}>{words.pickItems}</Text>
 
-            <View aria-label={words.pickItems} role="group" style={looks.cards}>
+            <View
+              aria-label={words.pickItems}
+              role="group"
+              style={styles.cards}
+            >
               {returnableItems.map(function showItem(item) {
                 const line = findLine(request.lines, item.id)
                 const answer = readItemAnswer(item, shop.today)
@@ -365,13 +373,17 @@ export function ReturnItems({
         )}
 
         {stayingItems.length > 0 && (
-          <View style={looks.part}>
-            <Text style={looks.smallTitle}>{words.staysTitle}</Text>
+          <View style={styles.part}>
+            <Text style={styles.smallTitle}>{words.staysTitle}</Text>
 
-            <View aria-label={words.staysTitle} role="list" style={looks.cards}>
+            <View
+              aria-label={words.staysTitle}
+              role="list"
+              style={styles.cards}
+            >
               {stayingItems.map(function showStayingItem(item) {
                 return (
-                  <View key={item.id} role="listitem" style={looks.staying}>
+                  <View key={item.id} role="listitem" style={styles.staying}>
                     <ItemWords
                       hasPicturePlace={hasPicturePlace}
                       item={item}
@@ -399,13 +411,13 @@ export function ReturnItems({
         )}
 
         {returnableItems.length > 0 && (
-          <View style={looks.send}>
+          <View style={styles.send}>
             {showsMissing && <Problem line={missingLine} />}
             {/* The answers stay where they are, so nothing jumps away. */}
             <CrossFade name={String(isSent)}>
               {isSent && <SentLine line={words.sent} />}
               {isSent == false && (
-                <Button
+                <StatusButton
                   disabled={request.lines.length == 0}
                   disabledReason={words.pickFirst}
                   entrance="none"
@@ -458,8 +470,8 @@ function pickButtonStatus(
   return 'idle'
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -503,7 +515,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

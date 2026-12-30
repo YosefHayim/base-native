@@ -27,10 +27,10 @@ export function StickerPeelExamples() {
       <ExampleGroup note={copy.contentNote} title={copy.contentTitle}>
         <ExampleCase api={copy.lidApi} name={copy.lidName} span="half">
           <StickerPeel defaultPlaced={bottleStickers} stickers={cutStickers}>
-            <View style={looks.bottle}>
-              <View style={looks.cap} />
-              <View style={looks.body}>
-                <Text style={looks.refill}>{copy.lidWords}</Text>
+            <View style={styles.bottle}>
+              <View style={styles.cap} />
+              <View style={styles.body}>
+                <Text style={styles.refill}>{copy.lidWords}</Text>
               </View>
             </View>
           </StickerPeel>
@@ -38,9 +38,9 @@ export function StickerPeelExamples() {
 
         <ExampleCase api={copy.maxApi} name={copy.maxName} span="half">
           <StickerPeel max={2} stickers={cutStickers}>
-            <View style={[looks.page, looks.tallPage]}>
-              <Text style={looks.title}>{copy.maxTitle}</Text>
-              <Text style={looks.note}>{copy.maxNote}</Text>
+            <View style={[styles.page, styles.tallPage]}>
+              <Text style={styles.title}>{copy.maxTitle}</Text>
+              <Text style={styles.note}>{copy.maxNote}</Text>
             </View>
           </StickerPeel>
         </ExampleCase>
@@ -49,8 +49,8 @@ export function StickerPeelExamples() {
       <ExampleGroup note={copy.sizeNote} title={copy.sizeTitle}>
         <ExampleCase api={copy.smallApi} name={copy.smallName} span="half">
           <StickerPeel size="sm" stickers={seaStickers}>
-            <View style={looks.page}>
-              <Text style={looks.note}>{copy.smallWords}</Text>
+            <View style={styles.page}>
+              <Text style={styles.note}>{copy.smallWords}</Text>
             </View>
           </StickerPeel>
         </ExampleCase>
@@ -61,8 +61,8 @@ export function StickerPeelExamples() {
             size="lg"
             stickers={plainStickers}
           >
-            <View style={looks.page}>
-              <Text style={looks.note}>{copy.largeWords}</Text>
+            <View style={styles.page}>
+              <Text style={styles.note}>{copy.largeWords}</Text>
             </View>
           </StickerPeel>
         </ExampleCase>
@@ -71,7 +71,7 @@ export function StickerPeelExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     height: 160,
     gap: 4,

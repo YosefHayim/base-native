@@ -16,7 +16,7 @@ export function CallScreenShowcase() {
   }
 
   return (
-    <View style={looks.showcase}>
+    <View style={styles.showcase}>
       <ToggleGroup
         entrance="none"
         size="sm"
@@ -39,7 +39,7 @@ export function CallScreenShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   showcase: {
     width: '100%',
     flex: 1,

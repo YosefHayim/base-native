@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -132,7 +132,7 @@ export function ArticleScreen({
     huge: words.letterSizeHuge,
     ...passedLetterSizes,
   }
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [letterSize, setLetterSize] = useState(defaultLetterSize)
   const [areSizesOpen, setAreSizesOpen] = useState(false)
   // Someone who scrolls back up doesn't finish the same article twice.
@@ -212,34 +212,34 @@ export function ArticleScreen({
       place={place}
       style={style}
       whereAmI={
-        <MovingNumber usualEffect="roll" style={looks.timeLeft}>
+        <MovingNumber usualEffect="roll" style={styles.timeLeft}>
           {timeLeft}
         </MovingNumber>
       }
       onBack={onBack}
     >
-      <Text accessibilityRole="header" style={looks.title}>
+      <Text accessibilityRole="header" style={styles.title}>
         {title}
       </Text>
-      {line != null && <Text style={looks.line}>{line}</Text>}
+      {line != null && <Text style={styles.line}>{line}</Text>}
 
       {(author != null || publishedOn != null) && (
-        <View style={looks.author}>
+        <View style={styles.author}>
           {author?.picture}
           <View>
             {author != null && (
-              <Text style={looks.authorName}>{author.name}</Text>
+              <Text style={styles.authorName}>{author.name}</Text>
             )}
             {publishedOn != null && (
-              <Text style={looks.published}>{publishedOn}</Text>
+              <Text style={styles.published}>{publishedOn}</Text>
             )}
           </View>
         </View>
       )}
 
-      {picture != null && <View style={looks.picture}>{picture}</View>}
+      {picture != null && <View style={styles.picture}>{picture}</View>}
 
-      <View style={looks.parts}>
+      <View style={styles.parts}>
         {parts.map(function showPart(part, partNumber) {
           const partId = `${partNumber}`
 
@@ -275,13 +275,13 @@ interface PartProps {
 }
 
 function Part({ part, letterSize }: PartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const sizeLooks = {
-    small: looks.lettersSmall,
-    normal: looks.lettersNormal,
-    large: looks.lettersLarge,
-    huge: looks.lettersHuge,
+    small: styles.lettersSmall,
+    normal: styles.lettersNormal,
+    large: styles.lettersLarge,
+    huge: styles.lettersHuge,
   }
 
   switch (part.kind) {
@@ -289,7 +289,7 @@ function Part({ part, letterSize }: PartProps) {
       return (
         <Text
           selectable={true}
-          style={[looks.paragraph, sizeLooks[letterSize]]}
+          style={[styles.paragraph, sizeLooks[letterSize]]}
         >
           {part.text}
         </Text>
@@ -297,20 +297,20 @@ function Part({ part, letterSize }: PartProps) {
 
     case 'heading':
       return (
-        <Text accessibilityRole="header" style={looks.heading}>
+        <Text accessibilityRole="header" style={styles.heading}>
           {part.text}
         </Text>
       )
 
     case 'quote':
-      return <Text style={looks.quote}>{part.text}</Text>
+      return <Text style={styles.quote}>{part.text}</Text>
 
     case 'picture':
       return (
-        <View style={looks.pictureInside}>
+        <View style={styles.pictureInside}>
           {part.picture}
           {part.line != null && (
-            <Text style={looks.pictureLine}>{part.line}</Text>
+            <Text style={styles.pictureLine}>{part.line}</Text>
           )}
         </View>
       )
@@ -324,20 +324,20 @@ interface LetterSizeButtonProps {
 }
 
 function LetterSizeButton({ label, isOpen, onPress }: LetterSizeButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
       aria-expanded={isOpen}
-      style={looks.sizeButton}
+      style={styles.sizeButton}
       onPress={onPress}
     >
-      <Text allowFontScaling={false} style={looks.sizeButtonSmall}>
+      <Text allowFontScaling={false} style={styles.sizeButtonSmall}>
         A
       </Text>
-      <Text allowFontScaling={false} style={looks.sizeButtonLarge}>
+      <Text allowFontScaling={false} style={styles.sizeButtonLarge}>
         A
       </Text>
     </Pressable>
@@ -352,18 +352,18 @@ interface LetterSizesProps {
 
 // Each letter stands there in the size it gives, so nobody has to try them all.
 function LetterSizes({ chosen, words, onChoose }: LetterSizesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const sizeLooks = {
-    small: looks.lettersSmall,
-    normal: looks.lettersNormal,
-    large: looks.lettersLarge,
-    huge: looks.lettersHuge,
+    small: styles.lettersSmall,
+    normal: styles.lettersNormal,
+    large: styles.lettersLarge,
+    huge: styles.lettersHuge,
   }
 
   return (
-    <Entrance preset="fade" style={looks.sizes}>
-      <View accessibilityRole="radiogroup" style={looks.sizesInside}>
+    <Entrance preset="fade" style={styles.sizes}>
+      <View accessibilityRole="radiogroup" style={styles.sizesInside}>
         {letterSizeOrder.map(function showSize(letterSize) {
           const isChosen = letterSize == chosen
 
@@ -373,22 +373,22 @@ function LetterSizes({ chosen, words, onChoose }: LetterSizesProps) {
               accessibilityRole="radio"
               aria-checked={isChosen}
               key={letterSize}
-              style={looks.size}
+              style={styles.size}
               onPress={function choose() {
                 onChoose(letterSize)
               }}
             >
               <Text
                 style={[
-                  looks.sizeLetter,
+                  styles.sizeLetter,
                   sizeLooks[letterSize],
-                  isChosen && looks.sizeLetterChosen,
+                  isChosen && styles.sizeLetterChosen,
                 ]}
               >
                 A
               </Text>
               <View
-                style={[looks.sizeLine, isChosen && looks.sizeLineChosen]}
+                style={[styles.sizeLine, isChosen && styles.sizeLineChosen]}
               />
             </Pressable>
           )
@@ -405,7 +405,7 @@ interface NextProps {
 
 function Next({ label, next }: NextProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const isRightToLeft = useRightToLeft()
   let nextArrow: IconName = 'chevron-right'
@@ -415,7 +415,7 @@ function Next({ label, next }: NextProps) {
   }
 
   function pickNextLook({ pressed }: PressableStateCallbackType) {
-    return [looks.next, pressed && looks.pressed]
+    return [styles.next, pressed && styles.pressed]
   }
 
   return (
@@ -424,18 +424,18 @@ function Next({ label, next }: NextProps) {
       style={pickNextLook}
       onPress={next.onOpen}
     >
-      <Text style={looks.nextLabel}>{label}</Text>
+      <Text style={styles.nextLabel}>{label}</Text>
 
-      <View style={looks.nextRow}>
-        <View style={looks.nextWords}>
-          <Text style={looks.nextTitle}>{next.title}</Text>
+      <View style={styles.nextRow}>
+        <View style={styles.nextWords}>
+          <Text style={styles.nextTitle}>{next.title}</Text>
           {next.line != null && (
-            <Text style={looks.published}>{next.line}</Text>
+            <Text style={styles.published}>{next.line}</Text>
           )}
         </View>
 
         {next.picture != null && (
-          <View style={looks.nextPicture}>{next.picture}</View>
+          <View style={styles.nextPicture}>{next.picture}</View>
         )}
 
         <Icon
@@ -458,8 +458,8 @@ const READING_LETTERS = Platform.select({
   default: 'ui-serif, Georgia, serif',
 })
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     timeLeft: {
       color: design.mutedForeground,
       fontSize: 15,
@@ -650,7 +650,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

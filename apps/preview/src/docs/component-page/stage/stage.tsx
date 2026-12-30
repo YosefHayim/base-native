@@ -339,36 +339,36 @@ export function Stage({
   return (
     <ThemeScope id="stage-theme" themeMode={ownTheme}>
       <DesignProvider {...readOwnColors(ownTheme)}>
-        <View id="preview" style={looks.stage}>
+        <View id="preview" style={styles.stage}>
           {/* First, because a slow page is drawn while it still loads. */}
           <EarlyChoices addressNames={listAddressNames(playground)} />
           <StageLight />
 
           <WindowBox
             id="stage-inner"
-            style={looks.inner}
+            style={styles.inner}
             windowLooks={innerLooks}
           >
             <WindowBox
               id={device == 'phone' ? 'stage-heading-beside' : 'stage-heading'}
               ref={wordsRef}
-              style={looks.heading}
+              style={styles.heading}
               windowLooks={headingLooks}
               onLayout={measureWords}
             >
-              <View id="stage-words" style={looks.words}>
+              <View id="stage-words" style={styles.words}>
                 <WindowText
                   aria-level={1}
                   id="stage-title"
                   role="heading"
-                  style={looks.title}
+                  style={styles.title}
                   windowLooks={titleLooks}
                 >
                   {title}
                 </WindowText>
                 <Text
                   id="stage-description"
-                  style={looks.description}
+                  style={styles.description}
                   testID="description"
                 >
                   {description}
@@ -383,12 +383,12 @@ export function Stage({
 
               <WindowBox
                 id="stage-actions"
-                style={looks.actions}
+                style={styles.actions}
                 windowLooks={actionsLooks}
               >
                 <WindowBox
                   id="stage-command"
-                  style={looks.command}
+                  style={styles.command}
                   windowLooks={commandLooks}
                 >
                   <CommandLine command={installCommand} />
@@ -400,15 +400,18 @@ export function Stage({
             <View
               ref={roomRef}
               id="stage-middle"
-              style={looks.middle}
+              style={styles.middle}
               onLayout={measureRoom}
             >
               <View
                 inert={view == 'code'}
-                style={[looks.objectSide, view == 'code' && looks.hiddenObject]}
+                style={[
+                  styles.objectSide,
+                  view == 'code' && styles.hiddenObject,
+                ]}
               >
                 {/* The headings of the app in the phone stand below this one. */}
-                <Text aria-level={2} role="heading" style={looks.onlyHeard}>
+                <Text aria-level={2} role="heading" style={styles.onlyHeard}>
                   {en.sectionPreview}
                 </Text>
                 <StageObject
@@ -427,9 +430,9 @@ export function Stage({
                 <WindowBox
                   id="stage-code-side"
                   style={[
-                    looks.objectSide,
+                    styles.objectSide,
                     { marginTop: wordsBesideHeight },
-                    hasSettingsShown && looks.codeBesideSettings,
+                    hasSettingsShown && styles.codeBesideSettings,
                   ]}
                   windowLooks={codeSideLooks}
                 >
@@ -473,7 +476,7 @@ export function Stage({
             />
 
             {/* What just left the stage, while it fades. */}
-            <View aria-hidden id="stage-pictures" style={looks.pictures} />
+            <View aria-hidden id="stage-pictures" style={styles.pictures} />
           </WindowBox>
 
           <EarlyFit hasHint={playground?.isScreen == true} />
@@ -550,7 +553,7 @@ function useWordsBesideRoom() {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     flex: 1,
     minWidth: 0,

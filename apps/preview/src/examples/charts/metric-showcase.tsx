@@ -34,11 +34,11 @@ export function MetricShowcase() {
   })
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Tabs
         entrance="none"
         onValueChange={setSpan}
-        style={looks.centered}
+        style={styles.centered}
         value={span}
       >
         <TabsList>
@@ -66,7 +66,7 @@ export function MetricShowcase() {
       <Tabs
         entrance="none"
         onValueChange={setKindName}
-        style={looks.centered}
+        style={styles.centered}
         value={kindName}
       >
         <TabsList>
@@ -83,7 +83,7 @@ export function MetricShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     maxWidth: 320,

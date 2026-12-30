@@ -40,12 +40,12 @@ export function GlowBorderShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.asking}>
+      <View style={styles.asking}>
         <GlowBorder active={step == 'looking'} radius={radiusMedium}>
           <InputGroup entrance="none">
             <InputGroupInput
@@ -65,19 +65,19 @@ export function GlowBorderShowcase() {
         />
       </View>
 
-      <View accessibilityLiveRegion="polite" style={looks.answer}>
+      <View accessibilityLiveRegion="polite" style={styles.answer}>
         {step == 'asking' && (
-          <Text style={looks.line}>{copy.showcaseWaiting}</Text>
+          <Text style={styles.line}>{copy.showcaseWaiting}</Text>
         )}
 
         {step == 'looking' && (
-          <Text style={looks.line}>{copy.showcaseLooking}</Text>
+          <Text style={styles.line}>{copy.showcaseLooking}</Text>
         )}
 
         {step == 'answered' && (
           <>
-            <Text style={looks.answerText}>{copy.showcaseAnswer}</Text>
-            <Text style={looks.line}>{copy.showcaseSource}</Text>
+            <Text style={styles.answerText}>{copy.showcaseAnswer}</Text>
+            <Text style={styles.line}>{copy.showcaseSource}</Text>
           </>
         )}
       </View>
@@ -87,7 +87,7 @@ export function GlowBorderShowcase() {
 
 const LOOKING_MILLISECONDS = 4400
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

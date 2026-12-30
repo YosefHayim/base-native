@@ -54,13 +54,13 @@ export function NavigationMenuShowcase() {
   }
 
   return (
-    <View style={looks.above}>
+    <View style={styles.above}>
       <ShowcaseSheet>
-        <Text style={looks.museum}>{copy.showcaseMuseum}</Text>
+        <Text style={styles.museum}>{copy.showcaseMuseum}</Text>
 
-        <View style={looks.menu}>
+        <View style={styles.menu}>
           <NavigationMenu entrance="none" viewport={false}>
-            <NavigationMenuList style={looks.list}>
+            <NavigationMenuList style={styles.list}>
               <NavigationMenuItem value="visit">
                 <NavigationMenuTrigger>
                   {copy.showcaseVisit}
@@ -82,16 +82,16 @@ export function NavigationMenuShowcase() {
           </NavigationMenu>
         </View>
 
-        <View style={looks.page}>
+        <View style={styles.page}>
           <ShowcaseTitle>{openPage.name}</ShowcaseTitle>
-          <Text style={looks.line}>{openPage.line}</Text>
+          <Text style={styles.line}>{openPage.line}</Text>
         </View>
       </ShowcaseSheet>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   museum: {
     color: design.foreground,
     fontSize: 14,

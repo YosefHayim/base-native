@@ -44,7 +44,7 @@ function NoticeRow({ notice }: { notice: Notice }) {
         onPress={toggleDetail}
       />
       <CrossFade name={String(isOpen)}>
-        {isOpen && <Text style={looks.detail}>{notice.detail}</Text>}
+        {isOpen && <Text style={styles.detail}>{notice.detail}</Text>}
       </CrossFade>
     </View>
   )
@@ -58,7 +58,7 @@ function pickBadgeWord(isRead: boolean) {
   return copy.showcaseNew
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   detail: {
     paddingTop: 8,
     color: design.mutedForeground,

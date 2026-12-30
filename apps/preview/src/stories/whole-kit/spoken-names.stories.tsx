@@ -60,7 +60,7 @@ const RUST = {
   alpha: 1,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   column: {
     gap: 12,
     width: 320,
@@ -73,12 +73,12 @@ const looks = StyleSheet.create({
 
 // Like an icon, it has no words of its own.
 function Picture() {
-  return <View style={looks.picture} />
+  return <View style={styles.picture} />
 }
 
 function ControlsWithoutWords() {
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <Toggle label="Bold">
         <Picture />
       </Toggle>
@@ -149,7 +149,7 @@ function ControlsWithoutWords() {
 
 function CityChoice() {
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <Combobox>
         <ComboboxTrigger label="City">
           <ComboboxValue>{WORDS.pickCity}</ComboboxValue>
@@ -170,7 +170,7 @@ function LabelledSettings() {
   const [hasNews, setHasNews] = useState(false)
 
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <Label htmlFor="news">{WORDS.news}</Label>
       <Switch checked={hasNews} id="news" onCheckedChange={setHasNews} />
 

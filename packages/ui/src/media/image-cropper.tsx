@@ -21,13 +21,13 @@ import {
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import {
   type CropView,
   createWidestView,
@@ -149,7 +149,7 @@ export function ImageCropper({
   words: passedWords,
   style,
 }: ImageCropperProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('imageCropper', englishWords, passedWords)
 
@@ -454,7 +454,7 @@ export function ImageCropper({
   }
 
   return (
-    <View style={[looks.outside, disabled && looks.disabled, style]}>
+    <View style={[styles.outside, disabled && styles.disabled, style]}>
       <View
         accessibilityActions={[
           { name: 'moveLeft', label: words.moveLeft },
@@ -480,15 +480,15 @@ export function ImageCropper({
         ref={stageRef}
         role={pickStageRole()}
         style={[
-          looks.stage,
+          styles.stage,
           { aspectRatio: stageRatio },
-          isLocked && looks.lockedStage,
+          isLocked && styles.lockedStage,
         ]}
         tabIndex={pickTabIndex(disabled)}
       >
         <View
           pointerEvents="none"
-          style={[looks.whole, knownRatio == null && looks.waiting]}
+          style={[styles.whole, knownRatio == null && styles.waiting]}
         >
           <CropPhoto
             frameShare={frameWidthShare}
@@ -511,8 +511,8 @@ export function ImageCropper({
       </View>
 
       {tools && (
-        <View style={looks.tools}>
-          <View style={looks.toolRow}>
+        <View style={styles.tools}>
+          <View style={styles.toolRow}>
             <CropButton
               disabled={isLocked}
               label={words.quarterTurn}
@@ -532,13 +532,13 @@ export function ImageCropper({
               label={words.reset}
               onPress={startOver}
             >
-              <Icon color="foreground" height={18} name="undo" width={18} />
+              <UndoIcon color="foreground" height={18} width={18} />
             </CropButton>
           </View>
 
           <View
             dir="ltr"
-            style={[looks.toolRow, Platform.OS != 'web' && LEFT_TO_RIGHT]}
+            style={[styles.toolRow, Platform.OS != 'web' && LEFT_TO_RIGHT]}
           >
             <ZoomSign name="minus" />
             <ZoomBar
@@ -567,7 +567,7 @@ export function CroppedImage({
   label,
   style,
 }: CroppedImageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { knownRatio, readLoadedRatio } = usePhotoRatio(source, photoRatio)
   const usedRatio = knownRatio ?? 1
   const frameRatio = readCropRatio(value, usedRatio)
@@ -583,10 +583,10 @@ export function CroppedImage({
       accessibilityRole="image"
       accessible={label != null}
       style={[
-        looks.cropped,
+        styles.cropped,
         { aspectRatio: frameRatio },
-        shape == 'circle' && looks.round,
-        knownRatio == null && looks.waiting,
+        shape == 'circle' && styles.round,
+        knownRatio == null && styles.waiting,
         style,
       ]}
     >
@@ -754,8 +754,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: design.dialogGap,
@@ -805,7 +805,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

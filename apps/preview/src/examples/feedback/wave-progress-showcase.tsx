@@ -71,12 +71,12 @@ export function WaveProgressShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseFile}</Text>
+        <Text style={styles.line}>{copy.showcaseFile}</Text>
       </View>
 
-      <View style={looks.sending}>
+      <View style={styles.sending}>
         <WaveProgress
           entrance="none"
           label={copy.showcaseFile}
@@ -84,7 +84,7 @@ export function WaveProgressShowcase() {
           size="lg"
           value={sentShare}
         />
-        <Text style={looks.line}>{describeSending()}</Text>
+        <Text style={styles.line}>{describeSending()}</Text>
       </View>
 
       <Button
@@ -97,7 +97,7 @@ export function WaveProgressShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

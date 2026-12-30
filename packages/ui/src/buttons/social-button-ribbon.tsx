@@ -90,7 +90,7 @@ export function LightRibbon({
     }
 
     return (
-      <Animated.View key={id} style={[looks.spot, spotLook]}>
+      <Animated.View key={id} style={[styles.spot, spotLook]}>
         <SoftSpot color={color} radius={reach} />
       </Animated.View>
     )
@@ -134,7 +134,7 @@ function planRibbon(lights: BrandLights): RibbonSpot[] {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   spot: {
     position: 'absolute',
   },

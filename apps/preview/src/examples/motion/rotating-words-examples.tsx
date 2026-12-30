@@ -35,7 +35,7 @@ export function RotatingWordsExamples() {
           name={copy.rightToLeftName}
           span="half"
         >
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl" entrance="none">
               <RotatingWords
                 sentence={copy.rightToLeftSentence}
@@ -73,7 +73,7 @@ function DinnerNews() {
   }
 
   return (
-    <View style={looks.dinner}>
+    <View style={styles.dinner}>
       <RotatingWords
         key={timesShown}
         loop={false}
@@ -91,7 +91,7 @@ function DinnerNews() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     width: '100%',
   },

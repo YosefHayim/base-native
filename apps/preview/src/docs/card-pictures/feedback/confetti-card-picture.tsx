@@ -14,7 +14,7 @@ interface PaperPiece {
 
 export function ConfettiCardPicture() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Button entrance="none" label={copy.sampleLabel} />
       {PAPER.map(showPiece)}
     </View>
@@ -31,7 +31,7 @@ function showPiece(piece: PaperPiece) {
     transform: [{ rotate: piece.tilt }],
   }
 
-  return <View key={piece.tilt} style={[looks.piece, pieceLook]} />
+  return <View key={piece.tilt} style={[styles.piece, pieceLook]} />
 }
 
 const RED = '#FF5D5D'
@@ -65,7 +65,7 @@ const PAPER: readonly PaperPiece[] = [
   },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     alignSelf: 'stretch',
     height: 150,

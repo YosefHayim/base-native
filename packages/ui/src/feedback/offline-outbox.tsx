@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -88,7 +88,7 @@ export function OfflineOutbox({
   style,
   words: passedWords,
 }: OfflineOutboxProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('offlineOutbox', englishWords, passedWords)
   const overview = readOverview(items, online)
   const headline = pickHeadline(overview, words)
@@ -125,18 +125,18 @@ export function OfflineOutbox({
   }
 
   const headlineText = (
-    <View style={looks.heading}>
-      <Text accessibilityLiveRegion="polite" style={looks.headline}>
+    <View style={styles.heading}>
+      <Text accessibilityLiveRegion="polite" style={styles.headline}>
         {headline}
       </Text>
-      {detail != '' && <Text style={looks.detail}>{detail}</Text>}
+      {detail != '' && <Text style={styles.detail}>{detail}</Text>}
     </View>
   )
 
   if (layout == 'bar') {
     return (
-      <View style={[looks.frame, looks.bar, style]}>
-        <View style={looks.barLine}>
+      <View style={[styles.frame, styles.bar, style]}>
+        <View style={styles.barLine}>
           <OutboxLine items={items} online={online} />
         </View>
         {headlineText}
@@ -153,12 +153,12 @@ export function OfflineOutbox({
   }
 
   return (
-    <View style={[looks.frame, looks.list, style]}>
+    <View style={[styles.frame, styles.list, style]}>
       {headlineText}
       <OutboxLine items={items} online={online} />
 
       <Fold folded={overview.status == 'sent' || overview.status == 'empty'}>
-        <View role="list" style={looks.rows}>
+        <View role="list" style={styles.rows}>
           {items.map(function drawRow(item) {
             const state = readShownState(item, online)
             const stateWords = {
@@ -170,21 +170,21 @@ export function OfflineOutbox({
             const canRemove = state == 'waiting' || state == 'failed'
 
             return (
-              <View key={item.id} role="listitem" style={looks.row}>
+              <View key={item.id} role="listitem" style={styles.row}>
                 <View
                   accessible
                   accessibilityLabel={stateWords[state]}
                   role="img"
-                  style={looks.rowBead}
+                  style={styles.rowBead}
                 >
                   <BeadFace state={state} />
                 </View>
 
-                <View style={looks.rowWords}>
-                  <Text style={looks.title}>{item.title}</Text>
-                  <View style={looks.secondLine}>
+                <View style={styles.rowWords}>
+                  <Text style={styles.title}>{item.title}</Text>
+                  <View style={styles.secondLine}>
                     {state == 'failed' && (
-                      <Text style={[looks.state, looks.failed]}>
+                      <Text style={[styles.state, styles.failed]}>
                         {stateWords[state]}
                       </Text>
                     )}
@@ -200,17 +200,19 @@ export function OfflineOutbox({
                     )}
 
                     {item.description != null && state != 'failed' && (
-                      <Text style={looks.description}>{item.description}</Text>
+                      <Text style={styles.description}>{item.description}</Text>
                     )}
 
                     {item.description == null && state != 'failed' && (
-                      <Text style={looks.description}>{stateWords[state]}</Text>
+                      <Text style={styles.description}>
+                        {stateWords[state]}
+                      </Text>
                     )}
                   </View>
                 </View>
 
                 {onRemove != null && (
-                  <View style={looks.removeSlot}>
+                  <View style={styles.removeSlot}>
                     {canRemove && (
                       <RemoveCross
                         spokenLabel={`${words.remove}, ${item.title}`}
@@ -238,17 +240,17 @@ interface ActionProps {
 
 // The press area is 44 high, the pill inside it stays as low as a text line.
 function Action({ label, spokenLabel = label, onPress }: ActionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityLabel={spokenLabel}
       accessibilityRole="button"
       onPress={onPress}
-      style={looks.actionArea}
+      style={styles.actionArea}
     >
-      <View style={looks.action}>
-        <Text style={looks.actionWords}>{label}</Text>
+      <View style={styles.action}>
+        <Text style={styles.actionWords}>{label}</Text>
       </View>
     </Pressable>
   )
@@ -260,7 +262,7 @@ interface RemoveCrossProps {
 }
 
 function RemoveCross({ spokenLabel, onPress }: RemoveCrossProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -268,7 +270,7 @@ function RemoveCross({ spokenLabel, onPress }: RemoveCrossProps) {
       accessibilityLabel={spokenLabel}
       accessibilityRole="button"
       onPress={onPress}
-      style={looks.removeSlot}
+      style={styles.removeSlot}
     >
       <Svg height={12} viewBox="0 0 12 12" width={12}>
         <Path
@@ -293,7 +295,7 @@ const LANDING_MILLISECONDS = 800
 // Waits for the last bead to land, then closes. Once closed, nothing is left
 // for the keyboard or a screen reader.
 function Fold({ folded, children }: FoldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(folded)
   const [height, setHeight] = useState(0)
@@ -348,7 +350,7 @@ function Fold({ folded, children }: FoldProps) {
   return (
     <Animated.View
       style={[
-        looks.fold,
+        styles.fold,
         { opacity: openness },
         height > 0 && { height: foldingHeight },
       ]}
@@ -409,8 +411,8 @@ function pickDetail(overview: OutboxOverview, words: OutboxWords) {
   return ''
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       borderWidth: 1,
@@ -526,7 +528,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

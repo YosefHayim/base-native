@@ -74,7 +74,7 @@ function HeldComparison() {
   }
 
   return (
-    <View style={looks.held}>
+    <View style={styles.held}>
       <ImageComparison
         after={<RoomDrawing wall="painted" />}
         before={<RoomDrawing wall="bare" />}
@@ -84,7 +84,7 @@ function HeldComparison() {
         value={percentBefore}
       />
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           label={copy.heldBefore}
@@ -104,7 +104,7 @@ function HeldComparison() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   held: {
     width: '100%',
     gap: design.dialogGap,

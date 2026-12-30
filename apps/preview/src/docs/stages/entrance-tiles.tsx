@@ -8,7 +8,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
 import { type EntrancePreset, entrancePresets } from 'touchmade/entrance'
 
 import { docsColors } from '@/docs/theme/docs-colors'
@@ -39,7 +39,7 @@ export function EntranceTiles({
   size,
   onPress,
 }: EntranceTilesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const tiles = useRef(new Map<EntrancePreset, ViewInstance>())
   const presetReachedByTab = chosenPreset ?? entrancePresets[0]
 
@@ -62,7 +62,7 @@ export function EntranceTiles({
     <View
       accessibilityLabel={label}
       accessibilityRole="radiogroup"
-      style={looks.tiles}
+      style={styles.tiles}
       onKeyDown={handleKeyDown}
     >
       {entrancePresets.map(function showTile(preset) {
@@ -96,7 +96,7 @@ function EntranceTile({
   onPress,
   ref,
 }: EntranceTileProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isHovered, setIsHovered] = useState(false)
 
@@ -121,9 +121,9 @@ function EntranceTile({
       aria-checked={isChosen}
       ref={ref}
       style={[
-        looks.tile,
-        size == 'lg' && looks.largeTile,
-        isChosen && looks.chosenTile,
+        styles.tile,
+        size == 'lg' && styles.largeTile,
+        isChosen && styles.chosenTile,
       ]}
       tabIndex={pickTabIndex(isReachedByTab)}
       onHoverIn={handleHoverIn}
@@ -133,9 +133,9 @@ function EntranceTile({
       <EntranceSign color={color} preset={preset} size={SIGN_SIZES[size]} />
       <Text
         style={[
-          looks.name,
-          size == 'lg' && looks.largeName,
-          isChosen && looks.chosenName,
+          styles.name,
+          size == 'lg' && styles.largeName,
+          isChosen && styles.chosenName,
           { color },
         ]}
       >
@@ -181,8 +181,8 @@ function pickTabIndex(isReachedByTab: boolean) {
   return -1
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // The ground shows through the gaps as hairlines.
     tiles: {
       alignSelf: 'stretch',
@@ -227,7 +227,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { MovingMarker } from '../motion/moving-marker'
 import { Text } from '../words-and-labels/text'
@@ -45,7 +45,7 @@ export function FrameSteps({
   onChoose,
   onStep,
 }: FrameStepsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const marker = useMarkerChoices({
     value: chosenHandle,
     onChoose: function chooseByName(name) {
@@ -79,14 +79,17 @@ export function FrameSteps({
         onPress={onPress}
         onPressIn={onPressIn}
         onPressOut={onPressOut}
-        style={looks.choice}
+        style={styles.choice}
       >
-        <Text numberOfLines={1} style={looks.name}>
+        <Text numberOfLines={1} style={styles.name}>
           {words[handle]}
         </Text>
         <Text
           numberOfLines={1}
-          style={[looks.time, handle == marker.shownValue && looks.chosenTime]}
+          style={[
+            styles.time,
+            handle == marker.shownValue && styles.chosenTime,
+          ]}
         >
           {time}
         </Text>
@@ -95,7 +98,7 @@ export function FrameSteps({
   }
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <StepButton
         direction="earlier"
         disabled={disabled}
@@ -106,7 +109,7 @@ export function FrameSteps({
       <View
         accessibilityLabel={words.chooseHandle}
         accessibilityRole="radiogroup"
-        style={looks.choices}
+        style={styles.choices}
       >
         {marker.goal != null && (
           <MovingMarker
@@ -132,7 +135,7 @@ export function FrameSteps({
 
 function StepButton({ direction, label, disabled, onPress }: StepButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let outline = 'M12.5 5l-5 5 5 5M15.5 5v10'
 
   if (direction == 'later') {
@@ -140,7 +143,7 @@ function StepButton({ direction, label, disabled, onPress }: StepButtonProps) {
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.step, pressed && looks.pressed]
+    return [styles.step, pressed && styles.pressed]
   }
 
   return (
@@ -167,8 +170,8 @@ function StepButton({ direction, label, disabled, onPress }: StepButtonProps) {
 const TOUCH_SIDE = 44
 const PLATE_RADIUS = 9
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Wide enough for both times. With less room it goes below the play button.
     row: {
       flexGrow: 1,
@@ -220,7 +223,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

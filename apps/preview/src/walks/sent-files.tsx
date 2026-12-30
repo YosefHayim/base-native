@@ -35,11 +35,11 @@ export function FilePicture({ file }: FilePictureProps) {
   }
 
   if (file.picture == null) {
-    return <View style={looks.noPicture} />
+    return <View style={styles.noPicture} />
   }
 
   return (
-    <Image alt="" source={{ uri: file.picture }} style={looks.wholePicture} />
+    <Image alt="" source={{ uri: file.picture }} style={styles.wholePicture} />
   )
 }
 
@@ -67,8 +67,8 @@ const VIDEO_SIGN_SIDE = 22
 
 export function PlaySign() {
   return (
-    <View pointerEvents="none" style={looks.middle}>
-      <View style={looks.playPlate}>
+    <View pointerEvents="none" style={styles.middle}>
+      <View style={styles.playPlate}>
         <Icon
           color="#ffffff"
           height={VIDEO_SIGN_SIDE}
@@ -93,14 +93,14 @@ export function FileCard({ file, onPress }: FileCardProps) {
     <Pressable
       accessibilityLabel={`${file.name}, ${description}`}
       accessibilityRole="button"
-      style={looks.filePress}
+      style={styles.filePress}
       onPress={onPress}
     >
-      <Attachment entrance="none" style={[looks.fileCard, looks.clearPlate]}>
-        <AttachmentMedia style={looks.fileSign}>
+      <Attachment entrance="none" style={[styles.fileCard, styles.clearPlate]}>
+        <AttachmentMedia style={styles.fileSign}>
           <FileIcon entrance="none" kind={pickIconKind(file)} size="md" />
         </AttachmentMedia>
-        <AttachmentContent style={looks.fileWords}>
+        <AttachmentContent style={styles.fileWords}>
           <AttachmentTitle>{file.name}</AttachmentTitle>
           <AttachmentDescription>{description}</AttachmentDescription>
         </AttachmentContent>
@@ -213,7 +213,7 @@ export function SentFiles({ files }: SentFilesProps) {
   const smallPictures = pictures.slice(pictures.length % 2)
 
   return (
-    <View style={looks.files}>
+    <View style={styles.files}>
       {largePictures.map(function showLarge(file) {
         return <OnePicture key={file.id} file={file} onOpen={onOpen} />
       })}
@@ -271,12 +271,12 @@ function OnePicture({ file, onOpen }: OnePictureProps) {
     <Pressable
       accessibilityLabel={`${label}, ${file.name}`}
       accessibilityRole="button"
-      style={[looks.picture, { height: readPictureHeight(file) }]}
+      style={[styles.picture, { height: readPictureHeight(file) }]}
       onPress={function openLarge() {
         onOpen(file)
       }}
     >
-      <View style={looks.underTheRing}>
+      <View style={styles.underTheRing}>
         <FilePicture file={file} />
       </View>
       {file.kind == 'video' && <PlaySign />}
@@ -293,7 +293,7 @@ function ManyPictures({ files, onOpen }: ManyPicturesProps) {
   const rowCount = Math.ceil(files.length / 2)
 
   return (
-    <View style={looks.pictures}>
+    <View style={styles.pictures}>
       <PhotoGrid
         columns={2}
         entrance="none"
@@ -316,14 +316,14 @@ export function describeForGrid(file: SentFile) {
 
 export function showGridPicture({ file }: ReturnType<typeof describeForGrid>) {
   return (
-    <View style={looks.wholePicture}>
+    <View style={styles.wholePicture}>
       <FilePicture file={file} />
       {file.kind == 'video' && <PlaySign />}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   files: {
     gap: 4,
   },

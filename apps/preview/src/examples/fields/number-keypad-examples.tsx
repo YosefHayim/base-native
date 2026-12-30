@@ -25,9 +25,9 @@ export function NumberKeypadExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.lockedApi} name={copy.lockedName} span="half">
-          <View style={looks.sample}>
+          <View style={styles.sample}>
             <CodeDots digitCount={0} />
-            <Text style={looks.line}>{copy.lockedLine}</Text>
+            <Text style={styles.line}>{copy.lockedLine}</Text>
             <NumberKeypad disabled={true} entrance="none" kind="code" />
           </View>
         </ExampleCase>
@@ -83,9 +83,9 @@ function UnlockExample() {
   }
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <CodeDots digitCount={code.length} />
-      <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <Text accessibilityLiveRegion="polite" style={styles.line}>
         {message}
       </Text>
 
@@ -120,13 +120,13 @@ function CodeDots({ digitCount }: CodeDotsProps) {
       accessibilityLabel={typedWords}
       accessible={true}
       role="img"
-      style={looks.dots}
+      style={styles.dots}
     >
       {[1, 2, 3, 4].map(function showDot(place) {
         return (
           <View
             key={place}
-            style={[looks.dot, place <= digitCount && looks.filledDot]}
+            style={[styles.dot, place <= digitCount && styles.filledDot]}
           />
         )
       })}
@@ -152,9 +152,9 @@ function DecimalCommaExample() {
   const shownAmount = amount.replace('.', ',')
 
   return (
-    <View style={looks.sample}>
-      <Text style={looks.number}>{`${shownAmount} €`}</Text>
-      <Text style={looks.line}>{copy.commaLine}</Text>
+    <View style={styles.sample}>
+      <Text style={styles.number}>{`${shownAmount} €`}</Text>
+      <Text style={styles.line}>{copy.commaLine}</Text>
       <NumberKeypad
         decimalSign=","
         entrance="none"
@@ -174,9 +174,9 @@ function PointsExample() {
   }
 
   return (
-    <View style={looks.sample}>
-      <Text style={looks.number}>{points}</Text>
-      <Text style={looks.line}>{copy.wholeLine}</Text>
+    <View style={styles.sample}>
+      <Text style={styles.number}>{points}</Text>
+      <Text style={styles.line}>{copy.wholeLine}</Text>
       <NumberKeypad
         entrance="none"
         extraKey={{ label: copy.wholeKey, onPress: spendAll }}
@@ -190,7 +190,7 @@ function PointsExample() {
 
 const UNLOCK_CODE = '2580'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: '100%',
     alignItems: 'center',

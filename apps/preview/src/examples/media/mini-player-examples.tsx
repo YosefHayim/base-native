@@ -43,7 +43,7 @@ export function MiniPlayerExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.exampleNote} title={copy.exampleTitle}>
         <ExampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
-          <View style={looks.screen}>
+          <View style={styles.screen}>
             <MiniPlayer
               {...describeSound(song)}
               cover={<Cover art="windows" />}
@@ -56,7 +56,7 @@ export function MiniPlayerExamples() {
                   onSeek={song.setPosition}
                   playing={song.isPlaying && song.isLoading == false}
                   position={song.position}
-                  style={looks.lyrics}
+                  style={styles.lyrics}
                 />
               }
               tint="#8a63c9"
@@ -74,7 +74,7 @@ export function MiniPlayerExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.partsApi} name={copy.partsName} span="half">
-          <View style={looks.screen}>
+          <View style={styles.screen}>
             <MiniPlayer
               {...describeSound(parts)}
               cover={<Cover art="umbrella" />}
@@ -97,8 +97,8 @@ export function MiniPlayerExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="full">
-          <View style={looks.screen}>
-            <DirectionProvider direction="rtl" style={looks.hebrew}>
+          <View style={styles.screen}>
+            <DirectionProvider direction="rtl" style={styles.hebrew}>
               <MiniPlayer
                 {...describeSound(hebrew)}
                 cover={<Cover art="ferry" />}
@@ -115,7 +115,7 @@ export function MiniPlayerExamples() {
                     onSeek={hebrew.setPosition}
                     playing={hebrew.isPlaying && hebrew.isLoading == false}
                     position={hebrew.position}
-                    style={looks.lyrics}
+                    style={styles.lyrics}
                   />
                 }
                 tint="#2f9a94"
@@ -139,7 +139,7 @@ export function MiniPlayerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     maxWidth: 320,

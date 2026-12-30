@@ -68,7 +68,7 @@ const CAROUSEL_CASES: readonly CarouselCase[] = [
 const sampleWidth = 280
 const slideFrameHeight = 176
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: sampleWidth,
     gap: design.captionGap,
@@ -136,9 +136,9 @@ const looks = StyleSheet.create({
 function showSlide(slide: (typeof copy.slides)[number]) {
   return (
     <CarouselItem key={slide.name}>
-      <View style={looks.plate}>
-        <Text style={looks.slideName}>{slide.name}</Text>
-        <Text style={looks.slideLine}>{slide.line}</Text>
+      <View style={styles.plate}>
+        <Text style={styles.slideName}>{slide.name}</Text>
+        <Text style={styles.slideLine}>{slide.line}</Text>
       </View>
     </CarouselItem>
   )
@@ -147,17 +147,17 @@ function showSlide(slide: (typeof copy.slides)[number]) {
 function pickDirectionLooks(orientation: CarouselExampleOrientation) {
   if (orientation == 'vertical') {
     return {
-      carousel: looks.sideBySide,
-      frame: [looks.frame, looks.besideFrame],
-      controls: looks.stackedControls,
-      button: looks.turnedButton,
+      carousel: styles.sideBySide,
+      frame: [styles.frame, styles.besideFrame],
+      controls: styles.stackedControls,
+      button: styles.turnedButton,
     }
   }
 
   return {
     carousel: undefined,
-    frame: looks.frame,
-    controls: looks.controls,
+    frame: styles.frame,
+    controls: styles.controls,
     button: undefined,
   }
 }
@@ -167,17 +167,17 @@ function showExampleCaption(caption: string, showsCaption: boolean) {
     return null
   }
 
-  return <Text style={looks.caption}>{caption}</Text>
+  return <Text style={styles.caption}>{caption}</Text>
 }
 
 function pickExampleLook(fillsTile: boolean) {
   const fillsTheTile = fillsTile == true
 
   if (fillsTheTile) {
-    return [looks.sample, looks.filledSample]
+    return [styles.sample, styles.filledSample]
   }
 
-  return looks.sample
+  return styles.sample
 }
 
 function showDotRow(isShown: boolean) {
@@ -212,7 +212,7 @@ export function CarouselExample({
         visibleCount={visibleCount}
       >
         <View style={directionLooks.frame}>
-          <CarouselContent style={looks.viewport}>
+          <CarouselContent style={styles.viewport}>
             {copy.slides.map(showSlide)}
           </CarouselContent>
         </View>

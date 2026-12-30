@@ -57,14 +57,14 @@ export function RowsScene({
             aria-level={1}
             id="rows-title"
             role="heading"
-            style={looks.title}
+            style={styles.title}
           >
             <Text>{`${words.headline}\n`}</Text>
-            <Text style={looks.titleEnd}>{words.headlineEnd}</Text>
+            <Text style={styles.titleEnd}>{words.headlineEnd}</Text>
           </Text>
 
           <div id="rows-introduction">
-            <Text style={looks.introduction}>
+            <Text style={styles.introduction}>
               {writeWithKitCounts(words.introduction)}
             </Text>
             <div id="rows-actions">
@@ -110,7 +110,7 @@ export function RowsScene({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontWeight: '600',

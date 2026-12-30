@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale } from '../hooks/use-reduced-motion'
@@ -55,7 +55,7 @@ export function keepAppBarCommands<Command>(
 }
 
 function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fadeScale = useFadeScale()
   const wash = useAnimatedValue(washResting)
 
@@ -85,7 +85,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
     press()
   }
 
-  const plateLook = pickCommandPlateLook(command.disabled, looks)
+  const plateLook = pickCommandPlateLook(command.disabled, styles)
   const washLook = {
     opacity: wash,
   }
@@ -101,7 +101,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
       onPressOut={handlePressOut}
       style={plateLook}
     >
-      <Animated.View pointerEvents="none" style={[looks.wash, washLook]} />
+      <Animated.View pointerEvents="none" style={[styles.wash, washLook]} />
       <Icon
         color="foreground"
         height={commandIconSide}
@@ -123,25 +123,25 @@ export function AppBar({
   style,
   title,
 }: AppBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownCommands = keepAppBarCommands(commands)
-  const barLook = pickBarLook(side, looks)
+  const barLook = pickBarLook(side, styles)
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View accessibilityRole="toolbar" style={barLook}>
-        <Text accessibilityRole="header" numberOfLines={1} style={looks.title}>
+        <Text accessibilityRole="header" numberOfLines={1} style={styles.title}>
           {title}
         </Text>
 
-        <View style={looks.commandRow}>{shownCommands.map(showCommand)}</View>
+        <View style={styles.commandRow}>{shownCommands.map(showCommand)}</View>
       </View>
     </Entrance>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       width: '100%',
@@ -200,27 +200,27 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickBarLook(place: AppBarSide, looks: Looks) {
+function pickBarLook(place: AppBarSide, styles: Styles) {
   switch (place) {
     case 'top':
-      return [looks.bar, looks.topEdge]
+      return [styles.bar, styles.topEdge]
 
     case 'bottom':
-      return [looks.bar, looks.bottomEdge]
+      return [styles.bar, styles.bottomEdge]
   }
 }
 
-function pickCommandPlateLook(isDisabled: boolean, looks: Looks) {
+function pickCommandPlateLook(isDisabled: boolean, styles: Styles) {
   if (isDisabled) {
-    return [looks.command, looks.commandQuiet]
+    return [styles.command, styles.commandQuiet]
   }
 
-  return [looks.command, looks.commandReady]
+  return [styles.command, styles.commandReady]
 }
 
 function fadeAppBarWash(
@@ -237,4 +237,4 @@ function fadeAppBarWash(
   fade.start()
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

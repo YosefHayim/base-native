@@ -35,7 +35,7 @@ export function LyricsExamples() {
             playing={large.isPlaying && large.isLoading == false}
             position={large.position}
             size="lg"
-            style={looks.large}
+            style={styles.large}
           />
         </ExampleCase>
 
@@ -51,7 +51,7 @@ export function LyricsExamples() {
               onSeek={singHebrew}
               playing={hebrew.isPlaying && hebrew.isLoading == false}
               position={hebrew.position}
-              style={looks.half}
+              style={styles.half}
             />
           </DirectionProvider>
         </ExampleCase>
@@ -61,7 +61,7 @@ export function LyricsExamples() {
             lines={copy.showcaseLines}
             position={18.6}
             size="sm"
-            style={looks.half}
+            style={styles.half}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -69,7 +69,7 @@ export function LyricsExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   large: {
     maxWidth: 420,
     height: 280,

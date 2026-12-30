@@ -83,8 +83,8 @@ interface AccordionExampleProps {
 function AccordionExample({ kind }: AccordionExampleProps) {
   if (kind == 'multiple') {
     return (
-      <View style={looks.multiple}>
-        <Text style={looks.caption}>{copy.severalOpen}</Text>
+      <View style={styles.multiple}>
+        <Text style={styles.caption}>{copy.severalOpen}</Text>
 
         <Accordion
           defaultValue={[copy.firstSectionKey, copy.secondSectionKey]}
@@ -132,7 +132,7 @@ export function AccordionExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   multiple: {
     width: '100%',
     gap: design.captionGap,

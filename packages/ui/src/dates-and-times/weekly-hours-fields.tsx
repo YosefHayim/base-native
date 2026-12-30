@@ -2,9 +2,9 @@ import { useRef, useState } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Text } from '../words-and-labels/text'
 import { TimeField } from './time-picker-field'
 import { readClockTime, writeClockTime } from './time-picker-rules'
@@ -44,7 +44,7 @@ export function WeeklyHoursFields({
   format,
   minuteStep,
 }: WeeklyHoursFieldsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hasProblem = problem != null
 
   function handleOpeningChange(opens: string) {
@@ -57,7 +57,7 @@ export function WeeklyHoursFields({
 
   return (
     <View>
-      <View style={looks.line}>
+      <View style={styles.line}>
         <HourField
           format={format}
           isInvalid={hasProblem}
@@ -67,7 +67,7 @@ export function WeeklyHoursFields({
           onValueChange={handleOpeningChange}
         />
 
-        <Text aria-hidden={true} style={looks.dash}>
+        <Text aria-hidden={true} style={styles.dash}>
           –
         </Text>
 
@@ -82,7 +82,7 @@ export function WeeklyHoursFields({
 
         <Button
           entrance="none"
-          icon={<Icon height={16} name="close" width={16} />}
+          icon={<CloseIcon height={16} width={16} />}
           label={names.remove}
           size="icon"
           variant="ghost"
@@ -91,7 +91,7 @@ export function WeeklyHoursFields({
       </View>
 
       {note != '' && (
-        <Text style={[looks.note, hasProblem && looks.problem]}>{note}</Text>
+        <Text style={[styles.note, hasProblem && styles.problem]}>{note}</Text>
       )}
     </View>
   )
@@ -105,7 +105,7 @@ function HourField({
   minuteStep,
   isInvalid,
 }: HourFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('timePicker', englishTimePickerWords, { title: label })
   const field = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -130,7 +130,7 @@ function HourField({
   }
 
   return (
-    <View ref={field} collapsable={false} style={looks.field}>
+    <View ref={field} collapsable={false} style={styles.field}>
       <TimeField
         disabled={false}
         format={format}
@@ -159,8 +159,8 @@ function HourField({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -186,7 +186,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

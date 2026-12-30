@@ -121,7 +121,7 @@ export function ChartShape({
   const part = { moment, colors, size, isSmall }
 
   return (
-    <View aria-hidden={true} style={isMirrored && looks.mirrored}>
+    <View aria-hidden={true} style={isMirrored && styles.mirrored}>
       <Svg height={size.height} width={size.width}>
         <ShapeFills {...part} />
         <ShapeBars {...part} axis={axis} />
@@ -379,7 +379,7 @@ function ShapeBar({ bar, passedColor }: ShapeBarProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   mirrored: {
     transform: [{ scaleX: -1 }],
   },

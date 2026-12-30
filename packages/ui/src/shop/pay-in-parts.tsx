@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { Button } from '../buttons/button'
+import type { ButtonStatus } from '../buttons/status-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -72,7 +73,7 @@ export function PayInParts({
   style,
   entrance,
 }: PayInPartsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const words = useWords('payInParts', englishPayInPartsWords, passedWords)
   const shownDay = useToday(today)
@@ -247,20 +248,20 @@ export function PayInParts({
 
   if (payments.length == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.whole, style]}>
-        <View style={variant == 'outline' && looks.outlined}>
-          <Text style={looks.quiet}>{words.empty}</Text>
+      <Entrance preset={entrance} style={[styles.whole, style]}>
+        <View style={variant == 'outline' && styles.outlined}>
+          <Text style={styles.quiet}>{words.empty}</Text>
         </View>
       </Entrance>
     )
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
-      <View style={[looks.card, variant == 'outline' && looks.outlined]}>
-        <View style={looks.sums}>
-          <Text style={looks.quiet}>{title}</Text>
-          <MovingNumber style={[looks.left, isLongAmount && looks.longLeft]}>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
+      <View style={[styles.card, variant == 'outline' && styles.outlined]}>
+        <View style={styles.sums}>
+          <Text style={styles.quiet}>{title}</Text>
+          <MovingNumber style={[styles.left, isLongAmount && styles.longLeft]}>
             {leftAmount}
           </MovingNumber>
           {sums.total > 0 && (
@@ -268,7 +269,7 @@ export function PayInParts({
           )}
           {sumLines.map(function showSumLine(line) {
             return (
-              <Text key={line} style={looks.quiet}>
+              <Text key={line} style={styles.quiet}>
                 {line}
               </Text>
             )
@@ -325,8 +326,8 @@ function writePaymentKey(payment: PlanPayment): string {
 // Longer ones get smaller, so they stay on one line on a small phone.
 const LONGEST_LARGE_AMOUNT = 13
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -364,10 +365,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)
 
 function readTime(): number {
   return Date.now()

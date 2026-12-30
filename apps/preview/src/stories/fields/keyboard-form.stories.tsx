@@ -76,7 +76,7 @@ export const Finished: Story = {
 
 function renderRightToLeft() {
   return (
-    <DirectionProvider direction="rtl" entrance="none" style={looks.form}>
+    <DirectionProvider direction="rtl" entrance="none" style={styles.form}>
       <KeyboardForm bar="while-typing" entrance="none">
         <NumberField defaultValue={2} error="שני אורחים לפחות" label="אורחים" />
         <MoneyField
@@ -147,7 +147,7 @@ function readLeft(element: HTMLElement): number {
   return element.getBoundingClientRect().left
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   form: {
     height: 480,
   },

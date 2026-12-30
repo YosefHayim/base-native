@@ -11,12 +11,12 @@ const QUOTED = { name: copy.quotedName, text: copy.startText }
 // The message is drawn pulled halfway: standing still, nobody sees what it does.
 export function SwipeReplyCardPicture() {
   return (
-    <View style={looks.chat}>
-      <View style={looks.pulled}>
-        <View style={looks.mark}>
+    <View style={styles.chat}>
+      <View style={styles.pulled}>
+        <View style={styles.mark}>
           <Icon color="primaryForeground" name="undo" width={16} />
         </View>
-        <Bubble entrance="none" style={looks.bubble} variant="muted">
+        <Bubble entrance="none" style={styles.bubble} variant="muted">
           <BubbleContent>{copy.startText}</BubbleContent>
         </Bubble>
       </View>
@@ -26,7 +26,7 @@ export function SwipeReplyCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   chat: {
     width: 200,
     alignSelf: 'center',

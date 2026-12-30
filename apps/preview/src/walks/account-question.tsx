@@ -76,7 +76,7 @@ export function PhoneQuestion({ question }: PhoneQuestionProps) {
   return (
     <Animated.View
       inert={isOpen == false}
-      style={[looks.shade, { opacity: presence }]}
+      style={[styles.shade, { opacity: presence }]}
     >
       <Animated.View
         aria-label={title}
@@ -84,7 +84,7 @@ export function PhoneQuestion({ question }: PhoneQuestionProps) {
         ref={questionWindow}
         role="alertdialog"
         style={[
-          looks.window,
+          styles.window,
           {
             transform: [
               {
@@ -97,19 +97,19 @@ export function PhoneQuestion({ question }: PhoneQuestionProps) {
           },
         ]}
       >
-        <View style={looks.words}>
-          <Text style={looks.title}>{title}</Text>
-          <Text style={looks.line}>{line}</Text>
+        <View style={styles.words}>
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.line}>{line}</Text>
         </View>
 
-        <View style={looks.answers}>
+        <View style={styles.answers}>
           <AnswerButton
             label={no}
             onPress={function sayNo() {
               onAnswer(false)
             }}
           />
-          <View style={looks.between} />
+          <View style={styles.between} />
           <AnswerButton
             isMain={true}
             label={yes}
@@ -131,19 +131,19 @@ interface AnswerButtonProps {
 
 function AnswerButton({ label, isMain = false, onPress }: AnswerButtonProps) {
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.answer, pressed && looks.pressedAnswer]
+    return [styles.answer, pressed && styles.pressedAnswer]
   }
 
   return (
     <Pressable accessibilityRole="button" style={pickLook} onPress={onPress}>
-      <Text style={[looks.answerWords, isMain && looks.mainWords]}>
+      <Text style={[styles.answerWords, isMain && styles.mainWords]}>
         {label}
       </Text>
     </Pressable>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shade: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',

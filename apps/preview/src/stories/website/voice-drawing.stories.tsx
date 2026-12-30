@@ -46,7 +46,7 @@ const drawings = [
 
 function AllDrawingsTwice() {
   return (
-    <View style={looks.board}>
+    <View style={styles.board}>
       {drawings.map(function showTwice({ name, Drawing }) {
         return (
           <View key={name}>
@@ -67,7 +67,7 @@ function LineUnderALongPage() {
   return (
     <View>
       <OneLine defaultState="thinking" />
-      <View style={looks.longPage} />
+      <View style={styles.longPage} />
       <Text>End of the page</Text>
     </View>
   )
@@ -90,7 +90,7 @@ function LineWithBrokenMicrophone() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     flexDirection: 'row',
     flexWrap: 'wrap',

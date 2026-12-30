@@ -67,28 +67,30 @@ export function TableShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.note}>{copy.showcaseSupplier}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.note}>{copy.showcaseSupplier}</Text>
       </View>
 
       <Table entrance="none" size="sm">
         <TableHeader>
           <TableRow>
-            <TableHead style={looks.nameColumn}>{copy.showcaseItem}</TableHead>
-            <TableHead style={looks.countColumn}>
+            <TableHead style={styles.nameColumn}>{copy.showcaseItem}</TableHead>
+            <TableHead style={styles.countColumn}>
               {copy.showcaseCount}
             </TableHead>
-            <TableHead style={looks.costColumn}>{copy.showcaseCost}</TableHead>
+            <TableHead style={styles.costColumn}>{copy.showcaseCost}</TableHead>
           </TableRow>
         </TableHeader>
 
         <TableBody>{SACKS.map(showSack)}</TableBody>
 
         <TableFooter>
-          <TableRow style={looks.row}>
-            <TableCell style={looks.nameColumn}>{copy.showcaseTotal}</TableCell>
-            <TableCell style={looks.costColumn}>{totalCost}</TableCell>
+          <TableRow style={styles.row}>
+            <TableCell style={styles.nameColumn}>
+              {copy.showcaseTotal}
+            </TableCell>
+            <TableCell style={styles.costColumn}>{totalCost}</TableCell>
           </TableRow>
         </TableFooter>
       </Table>
@@ -110,21 +112,21 @@ function SackRow({ sack, count, onCountChange }: SackRowProps) {
   }
 
   return (
-    <TableRow style={looks.row}>
-      <TableCell style={looks.nameColumn}>{sack.name}</TableCell>
+    <TableRow style={styles.row}>
+      <TableCell style={styles.nameColumn}>{sack.name}</TableCell>
 
-      <TableCell style={looks.countColumn}>
-        <View style={looks.stepper}>
+      <TableCell style={styles.countColumn}>
+        <View style={styles.stepper}>
           <Pressable
             accessibilityLabel={`${copy.showcaseRemove}, ${sack.name}`}
             accessibilityRole="button"
             onPress={handleRemove}
             style={pickStepLook}
           >
-            <Text style={looks.stepSign}>{copy.showcaseFewer}</Text>
+            <Text style={styles.stepSign}>{copy.showcaseFewer}</Text>
           </Pressable>
 
-          <Text style={looks.count}>{count}</Text>
+          <Text style={styles.count}>{count}</Text>
 
           <Pressable
             accessibilityLabel={`${copy.showcaseAdd}, ${sack.name}`}
@@ -132,19 +134,19 @@ function SackRow({ sack, count, onCountChange }: SackRowProps) {
             onPress={handleAdd}
             style={pickStepLook}
           >
-            <Text style={looks.stepSign}>{copy.showcaseMore}</Text>
+            <Text style={styles.stepSign}>{copy.showcaseMore}</Text>
           </Pressable>
         </View>
       </TableCell>
 
-      <TableCell style={looks.costColumn}>{cost}</TableCell>
+      <TableCell style={styles.costColumn}>{cost}</TableCell>
     </TableRow>
   )
 }
 
 const stepSide = 28
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
     paddingHorizontal: design.captionGap,
@@ -213,8 +215,8 @@ function readCount(counts: Record<string, number>, sackName: string): number {
 
 function pickStepLook({ pressed }: { pressed: boolean }) {
   if (pressed) {
-    return [looks.step, looks.stepPressed]
+    return [styles.step, styles.stepPressed]
   }
 
-  return looks.step
+  return styles.step
 }

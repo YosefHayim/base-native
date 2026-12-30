@@ -15,7 +15,7 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
@@ -85,7 +85,7 @@ export function KanbanCardFrame({
   heights,
   onSizeChange,
 }: KanbanCardFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [isOnTop, setIsOnTop] = useState(lifted)
@@ -193,7 +193,7 @@ export function KanbanCardFrame({
     <Animated.View
       onLayout={measureCard}
       style={[
-        looks.placed,
+        styles.placed,
         {
           width,
           transform: [
@@ -203,13 +203,13 @@ export function KanbanCardFrame({
             { scale },
           ],
         },
-        isOnTop && looks.onTop,
-        measured == false && looks.unseen,
+        isOnTop && styles.onTop,
+        measured == false && styles.unseen,
       ]}
     >
-      <Animated.View style={[looks.shadow, { opacity: move.lift }]} />
+      <Animated.View style={[styles.shadow, { opacity: move.lift }]} />
 
-      <View style={[looks.card, grip != null && looks.grip]} {...grip}>
+      <View style={[styles.card, grip != null && styles.grip]} {...grip}>
         {children}
       </View>
 
@@ -225,7 +225,7 @@ export function KanbanGap({
   width,
   height,
 }: KanbanGapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const { start, top } = place
   const [move] = useState(function createGapMove() {
@@ -251,8 +251,8 @@ export function KanbanGap({
   return (
     <Animated.View
       style={[
-        looks.placed,
-        looks.gap,
+        styles.placed,
+        styles.gap,
         {
           width,
           height,
@@ -272,13 +272,13 @@ export function PlainCardStack<Card extends KanbanCard>({
   cards,
   drawInside,
 }: PlainCardStackProps<Card>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden style={looks.stack}>
+    <View aria-hidden style={styles.stack}>
       {cards.map(function drawPlainCard(card) {
         return (
-          <View key={card.id} style={looks.card}>
+          <View key={card.id} style={styles.card}>
             {drawInside(card)}
           </View>
         )
@@ -288,13 +288,13 @@ export function PlainCardStack<Card extends KanbanCard>({
 }
 
 export function CardWords({ card }: CardWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.words}>
-      <Text style={looks.label}>{card.label}</Text>
+    <View style={styles.words}>
+      <Text style={styles.label}>{card.label}</Text>
       {card.description != null && (
-        <Text style={looks.description}>{card.description}</Text>
+        <Text style={styles.description}>{card.description}</Text>
       )}
     </View>
   )
@@ -332,8 +332,8 @@ function createCardGlide({ across, down, place, isMotionReduced }: PlaceMove) {
   ])
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     placed: {
       position: 'absolute',
       top: 0,
@@ -397,7 +397,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

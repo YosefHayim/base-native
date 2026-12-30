@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { placeCells, TableColumns, useTableColumn } from './table-columns'
@@ -57,7 +57,7 @@ export function Table({
   variant = 'default',
   entrance,
 }: TableProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const parts = Children.toArray(children)
   const captions = parts.filter(isCaption)
   const rows = parts.filter(function isPartOfRows(part) {
@@ -66,7 +66,7 @@ export function Table({
 
   return (
     <SharedSettings value={{ size, variant }}>
-      <Entrance preset={entrance} style={[looks.table, style]}>
+      <Entrance preset={entrance} style={[styles.table, style]}>
         <TableScroller>{rows}</TableScroller>
         {captions}
       </Entrance>
@@ -76,7 +76,7 @@ export function Table({
 
 // Columns that need more room scroll sideways.
 function TableScroller({ children }: { children: ReactNode }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [tableWidth, setTableWidth] = useState(0)
 
   function rememberWidth(event: LayoutChangeEvent) {
@@ -85,14 +85,14 @@ function TableScroller({ children }: { children: ReactNode }) {
 
   return (
     <ScrollView
-      contentContainerStyle={looks.scrolled}
+      contentContainerStyle={styles.scrolled}
       horizontal={true}
       showsHorizontalScrollIndicator={false}
-      style={looks.scroller}
+      style={styles.scroller}
       onLayout={rememberWidth}
     >
       <TableColumns tableWidth={tableWidth}>
-        <View role="table" style={looks.rows}>
+        <View role="table" style={styles.rows}>
           {children}
         </View>
       </TableColumns>
@@ -106,11 +106,11 @@ interface TablePartProps {
 }
 
 export function TableHeader({ children, style }: TablePartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <SharedPart value="header">
-      <View role="rowgroup" style={[looks.header, style]}>
+      <View role="rowgroup" style={[styles.header, style]}>
         {children}
       </View>
     </SharedPart>
@@ -141,13 +141,13 @@ export function TableBody({ children, style }: TablePartProps) {
 }
 
 export function TableFooter({ children, style }: TablePartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <SharedPart value="footer">
-      <View role="rowgroup" style={[looks.footer, style]}>
+      <View role="rowgroup" style={[styles.footer, style]}>
         {children}
-        <View style={looks.closingLine} />
+        <View style={styles.closingLine} />
       </View>
     </SharedPart>
   )
@@ -168,7 +168,7 @@ export function TableRow({
   index,
   last,
 }: TableRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { variant } = useContext(SharedSettings)
   const part = useContext(SharedPart)
   const place = useContext(SharedRowPlace)
@@ -180,17 +180,17 @@ export function TableRow({
       place: index ?? place?.index,
       isLast: last ?? place?.isLast ?? false,
     },
-    looks,
+    styles,
   )
 
   return (
     <View
       aria-selected={selected}
       role="row"
-      style={[looks.row, rowLooks, style]}
+      style={[styles.row, rowLooks, style]}
     >
       {placeCells(children)}
-      {selected && <View style={looks.selectedMark} />}
+      {selected && <View style={styles.selectedMark} />}
     </View>
   )
 }
@@ -206,21 +206,21 @@ interface RowState {
 
 export function pickRowLooks(
   { look, isFooter, isSelected, place, isLast }: RowState,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle[] {
   const rowLooks: ViewStyle[] = []
   const isBodyRow = isFooter == false && place != null
 
   if (isBodyRow && look == 'divided' && isLast == false) {
-    rowLooks.push(looks.dividedRow)
+    rowLooks.push(styles.dividedRow)
   }
 
   if (isBodyRow && look == 'striped' && place % 2 == 1) {
-    rowLooks.push(looks.stripe)
+    rowLooks.push(styles.stripe)
   }
 
   if (isSelected) {
-    rowLooks.push(looks.selectedRow)
+    rowLooks.push(styles.selectedRow)
   }
 
   return rowLooks
@@ -232,24 +232,24 @@ interface TableCellProps {
 }
 
 export function TableHead({ children, style }: TableCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <CellFrame role="columnheader" style={style}>
-      {showCellWords(children, looks.headWords)}
+      {showCellWords(children, styles.headWords)}
     </CellFrame>
   )
 }
 
 export function TableCell({ children, style }: TableCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const part = useContext(SharedPart)
 
   return (
     <CellFrame role="cell" style={style}>
       {showCellWords(children, [
-        looks.words,
-        part == 'footer' && looks.totalWords,
+        styles.words,
+        part == 'footer' && styles.totalWords,
       ])}
     </CellFrame>
   )
@@ -260,7 +260,7 @@ interface CellFrameProps extends TableCellProps {
 }
 
 function CellFrame({ role, children, style }: CellFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { size } = useContext(SharedSettings)
   const { columnLook, measureCell } = useTableColumn(style)
   const { width } = StyleSheet.flatten(style) ?? {}
@@ -269,9 +269,9 @@ function CellFrame({ role, children, style }: CellFrameProps) {
     <View
       role={role}
       style={[
-        looks.cell,
-        size == 'sm' && looks.smallCell,
-        width != null && looks.cellWithOwnWidth,
+        styles.cell,
+        size == 'sm' && styles.smallCell,
+        width != null && styles.cellWithOwnWidth,
         style,
         columnLook,
       ]}
@@ -288,12 +288,16 @@ interface TableCaptionProps {
 }
 
 export function TableCaption({ children, style }: TableCaptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { size } = useContext(SharedSettings)
 
   return (
     <Text
-      style={[looks.caption, size == 'sm' && looks.captionOfSmallTable, style]}
+      style={[
+        styles.caption,
+        size == 'sm' && styles.captionOfSmallTable,
+        style,
+      ]}
     >
       {children}
     </Text>
@@ -328,8 +332,8 @@ function showCellWords(children: ReactNode, wordsLook: StyleProp<TextStyle>) {
 
 const OPENING_LINE = 1.5
 
-export function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+export function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     table: {
       alignSelf: 'stretch',
       gap: design.dialogGap,
@@ -432,9 +436,9 @@ export function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

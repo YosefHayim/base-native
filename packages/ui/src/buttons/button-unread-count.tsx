@@ -7,7 +7,7 @@ import {
 } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { ButtonCountDrop, type CountDropWay } from './button-count-drop'
@@ -35,7 +35,7 @@ export function ButtonUnreadCount({
   hasBarePlate,
   dropColor,
 }: ButtonUnreadCountProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const [followedCount, setFollowedCount] = useState(countNow)
@@ -110,13 +110,13 @@ export function ButtonUnreadCount({
 
   return (
     <>
-      <View ref={button} style={looks.buttonSize} />
+      <View ref={button} style={styles.buttonSize} />
 
       {drop != null && dropColor != null && hasRoom && (
         <View
           aria-hidden={true}
           pointerEvents="none"
-          style={[looks.dropPlace, hasBarePlate && looks.bareDropPlace]}
+          style={[styles.dropPlace, hasBarePlate && styles.bareDropPlace]}
         >
           <ButtonCountDrop
             color={dropColor}
@@ -129,12 +129,12 @@ export function ButtonUnreadCount({
 
       <UnreadCount
         count={count}
-        dotStyle={[looks.dotPlace, hasBarePlate && looks.bareDotPlace]}
+        dotStyle={[styles.dotPlace, hasBarePlate && styles.bareDotPlace]}
         hasDot={hasDot}
         style={[
-          looks.countPlace,
-          hasBarePlate && looks.bareCountPlace,
-          hasRoom == false && looks.insidePlace,
+          styles.countPlace,
+          hasBarePlate && styles.bareCountPlace,
+          hasRoom == false && styles.insidePlace,
         ]}
       />
     </>
@@ -178,8 +178,8 @@ function readArrivalMilliseconds(way: CountDropWay): number {
 
 const DROP_MILLISECONDS = 420
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     buttonSize: {
       ...StyleSheet.absoluteFill,
       pointerEvents: 'none',
@@ -226,7 +226,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

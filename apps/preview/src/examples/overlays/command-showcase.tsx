@@ -46,7 +46,7 @@ export function CommandShowcase() {
         value={recipe.name}
         onPress={chooseRecipe}
       >
-        <Text style={looks.recipe}>{recipe.name}</Text>
+        <Text style={styles.recipe}>{recipe.name}</Text>
         <CommandShortcut>{recipe.cookingTime}</CommandShortcut>
       </CommandItem>
     )
@@ -62,8 +62,8 @@ export function CommandShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.day}>{copy.showcaseDay}</Text>
+      <View style={styles.words}>
+        <Text style={styles.day}>{copy.showcaseDay}</Text>
         <ShowcaseTitle>{readHeadline()}</ShowcaseTitle>
       </View>
 
@@ -74,14 +74,14 @@ export function CommandShowcase() {
           <CommandEmpty>{copy.showcaseEmpty}</CommandEmpty>
 
           <CommandGroup>
-            <Text style={looks.heading}>{copy.showcaseQuick}</Text>
+            <Text style={styles.heading}>{copy.showcaseQuick}</Text>
             {quickRecipes.map(showRecipe)}
           </CommandGroup>
 
           <CommandSeparator />
 
           <CommandGroup>
-            <Text style={looks.heading}>{copy.showcaseSlow}</Text>
+            <Text style={styles.heading}>{copy.showcaseSlow}</Text>
             {slowRecipes.map(showRecipe)}
           </CommandGroup>
         </CommandList>
@@ -90,7 +90,7 @@ export function CommandShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

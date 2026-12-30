@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -7,18 +7,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-
-type BubbleVariant =
-  | 'primary'
-  | 'secondary'
-  | 'muted'
-  | 'tinted'
-  | 'outline'
-  | 'ghost'
-  | 'destructive'
+import { type BubbleVariant, SharedBubbleVariant } from './bubble-variant'
 
 type BubbleAlign = 'start' | 'end'
 
@@ -26,29 +18,30 @@ type BubbleSide = 'top' | 'bottom'
 
 interface BubbleLook {
   plate:
-    | Looks['defaultPlate']
-    | Looks['secondaryPlate']
-    | Looks['mutedPlate']
-    | Looks['tintedPlate']
-    | Looks['outlinePlate']
-    | Looks['ghostPlate']
-    | Looks['destructivePlate']
+    | Styles['defaultPlate']
+    | Styles['secondaryPlate']
+    | Styles['mutedPlate']
+    | Styles['tintedPlate']
+    | Styles['outlinePlate']
+    | Styles['ghostPlate']
+    | Styles['destructivePlate']
   label:
-    | Looks['defaultLabel']
-    | Looks['secondaryLabel']
-    | Looks['mutedLabel']
-    | Looks['tintedLabel']
-    | Looks['outlineLabel']
-    | Looks['ghostLabel']
-    | Looks['destructiveLabel']
-  width: Looks['cappedWidth'] | Looks['fullWidth']
+    | Styles['defaultLabel']
+    | Styles['secondaryLabel']
+    | Styles['mutedLabel']
+    | Styles['tintedLabel']
+    | Styles['outlineLabel']
+    | Styles['ghostLabel']
+    | Styles['destructiveLabel']
+  width: Styles['cappedWidth'] | Styles['fullWidth']
 }
 
-type BubbleAlignLook = Looks['alignStart'] | Looks['alignEnd']
+type BubbleAlignLook = Styles['alignStart'] | Styles['alignEnd']
 
-type BubbleSideLook = Looks['reactionsTop'] | Looks['reactionsBottom']
+type BubbleSideLook = Styles['reactionsTop'] | Styles['reactionsBottom']
 
-type BubbleReactionsAlignLook = Looks['reactionsStart'] | Looks['reactionsEnd']
+type BubbleReactionsAlignLook =
+  Styles['reactionsStart'] | Styles['reactionsEnd']
 
 interface BubbleTextProps {
   children: ReactNode
@@ -89,9 +82,9 @@ function BubbleText({ children, labelLook }: BubbleTextProps) {
 }
 
 export function BubbleGroup({ children, style }: BubbleGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 export function Bubble({
@@ -101,10 +94,10 @@ export function Bubble({
   style,
   entrance,
 }: BubbleProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickBubbleLook(variant, looks)
-  const chosenAlign = pickBubbleAlign(align, looks)
-  const bubbleLook = [looks.bubble, chosenAlign, chosenLook.width, style]
+  const styles = useStyles(createStyles)
+  const chosenLook = pickBubbleLook(variant, styles)
+  const chosenAlign = pickBubbleAlign(align, styles)
+  const bubbleLook = [styles.bubble, chosenAlign, chosenLook.width, style]
 
   return (
     <Entrance preset={entrance}>
@@ -116,11 +109,11 @@ export function Bubble({
 }
 
 export function BubbleContent({ children, style }: BubbleContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const variant = useContext(SharedBubbleVariant)
-  const chosenLook = pickBubbleLook(variant, looks)
-  const contentLook = [looks.content, chosenLook.plate, style]
-  const messageLook = [looks.message, chosenLook.label]
+  const chosenLook = pickBubbleLook(variant, styles)
+  const contentLook = [styles.content, chosenLook.plate, style]
+  const messageLook = [styles.message, chosenLook.label]
 
   return (
     <View style={contentLook}>
@@ -135,14 +128,14 @@ export function BubbleReactions({
   align = 'end',
   style,
 }: BubbleReactionsProps) {
-  const looks = useLooks(describeLooks)
-  const sideLook = pickReactionsSide(side, looks)
-  const alignLook = pickReactionsAlign(align, looks)
-  const reactionsLook = [looks.reactions, sideLook, alignLook, style]
+  const styles = useStyles(createStyles)
+  const sideLook = pickReactionsSide(side, styles)
+  const alignLook = pickReactionsAlign(align, styles)
+  const reactionsLook = [styles.reactions, sideLook, alignLook, style]
 
   return (
     <View style={reactionsLook}>
-      <BubbleText labelLook={looks.reactionLabel}>{children}</BubbleText>
+      <BubbleText labelLook={styles.reactionLabel}>{children}</BubbleText>
     </View>
   )
 }
@@ -154,8 +147,8 @@ const reactionAboveMessage = 1
 const reactionHangOut = '75%'
 const reactionHangUp = '-75%'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       flexDirection: 'column',
       alignSelf: 'stretch',
@@ -269,98 +262,95 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickBubbleLook(variant: BubbleVariant, looks: Looks): BubbleLook {
+function pickBubbleLook(variant: BubbleVariant, styles: Styles): BubbleLook {
   switch (variant) {
     case 'primary':
       return {
-        plate: looks.defaultPlate,
-        label: looks.defaultLabel,
-        width: looks.cappedWidth,
+        plate: styles.defaultPlate,
+        label: styles.defaultLabel,
+        width: styles.cappedWidth,
       }
 
     case 'secondary':
       return {
-        plate: looks.secondaryPlate,
-        label: looks.secondaryLabel,
-        width: looks.cappedWidth,
+        plate: styles.secondaryPlate,
+        label: styles.secondaryLabel,
+        width: styles.cappedWidth,
       }
 
     case 'muted':
       return {
-        plate: looks.mutedPlate,
-        label: looks.mutedLabel,
-        width: looks.cappedWidth,
+        plate: styles.mutedPlate,
+        label: styles.mutedLabel,
+        width: styles.cappedWidth,
       }
 
     case 'tinted':
       return {
-        plate: looks.tintedPlate,
-        label: looks.tintedLabel,
-        width: looks.cappedWidth,
+        plate: styles.tintedPlate,
+        label: styles.tintedLabel,
+        width: styles.cappedWidth,
       }
 
     case 'outline':
       return {
-        plate: looks.outlinePlate,
-        label: looks.outlineLabel,
-        width: looks.cappedWidth,
+        plate: styles.outlinePlate,
+        label: styles.outlineLabel,
+        width: styles.cappedWidth,
       }
 
     case 'ghost':
       return {
-        plate: looks.ghostPlate,
-        label: looks.ghostLabel,
-        width: looks.fullWidth,
+        plate: styles.ghostPlate,
+        label: styles.ghostLabel,
+        width: styles.fullWidth,
       }
 
     case 'destructive':
       return {
-        plate: looks.destructivePlate,
-        label: looks.destructiveLabel,
-        width: looks.cappedWidth,
+        plate: styles.destructivePlate,
+        label: styles.destructiveLabel,
+        width: styles.cappedWidth,
       }
   }
 }
 
-function pickBubbleAlign(align: BubbleAlign, looks: Looks): BubbleAlignLook {
+function pickBubbleAlign(align: BubbleAlign, styles: Styles): BubbleAlignLook {
   switch (align) {
     case 'start':
-      return looks.alignStart
+      return styles.alignStart
 
     case 'end':
-      return looks.alignEnd
+      return styles.alignEnd
   }
 }
 
-function pickReactionsSide(side: BubbleSide, looks: Looks): BubbleSideLook {
+function pickReactionsSide(side: BubbleSide, styles: Styles): BubbleSideLook {
   switch (side) {
     case 'top':
-      return looks.reactionsTop
+      return styles.reactionsTop
 
     case 'bottom':
-      return looks.reactionsBottom
+      return styles.reactionsBottom
   }
 }
 
 function pickReactionsAlign(
   align: BubbleAlign,
-  looks: Looks,
+  styles: Styles,
 ): BubbleReactionsAlignLook {
   switch (align) {
     case 'start':
-      return looks.reactionsStart
+      return styles.reactionsStart
 
     case 'end':
-      return looks.reactionsEnd
+      return styles.reactionsEnd
   }
 }
 
-// A View does not pass color down to its text.
-const SharedBubbleVariant = createContext<BubbleVariant>('primary')
-
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

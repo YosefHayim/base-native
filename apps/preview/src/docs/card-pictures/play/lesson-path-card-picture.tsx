@@ -11,12 +11,12 @@ export function LessonPathCardPicture() {
       label={copy.sampleLabel}
       words={{ start: '' }}
       steps={sampleSteps}
-      style={looks.path}
+      style={styles.path}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   path: {
     width: 210,
     alignSelf: 'center',

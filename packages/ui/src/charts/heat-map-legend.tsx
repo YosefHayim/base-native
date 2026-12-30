@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { FormatValue } from './chart-reading'
 import { HeatMark } from './heat-map-marks'
@@ -30,7 +30,7 @@ export function HeatMapLegend({
   formatValue,
   isRightToLeft,
 }: HeatMapLegendProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const legendValues = listLegendValues(scale)
   const width = legendValues.length * MARK_SIDE
 
@@ -43,11 +43,11 @@ export function HeatMapLegend({
   }
 
   return (
-    <View aria-hidden={true} style={looks.legend}>
-      <Text style={looks.end}>{formatValue(scale.lowest)}</Text>
+    <View aria-hidden={true} style={styles.legend}>
+      <Text style={styles.end}>{formatValue(scale.lowest)}</Text>
 
       <View>
-        <View style={isRightToLeft && looks.mirrored}>
+        <View style={isRightToLeft && styles.mirrored}>
           <Svg height={MARK_SIDE} width={width}>
             {legendValues.map(function showMark(legendValue, place) {
               return (
@@ -67,18 +67,18 @@ export function HeatMapLegend({
           </Svg>
         </View>
 
-        {value != null && <View style={[looks.pointer, pointer]} />}
+        {value != null && <View style={[styles.pointer, pointer]} />}
       </View>
 
       {legendValues.length > 1 && (
-        <Text style={looks.end}>{formatValue(scale.highest)}</Text>
+        <Text style={styles.end}>{formatValue(scale.highest)}</Text>
       )}
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     legend: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -103,7 +103,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

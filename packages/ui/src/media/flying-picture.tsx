@@ -80,7 +80,7 @@ export function FlyingPictureRoom({
   )
 
   return (
-    <View ref={room} style={[looks.room, style]}>
+    <View ref={room} style={[styles.room, style]}>
       <FlightsOfRoom value={flights}>{children}</FlightsOfRoom>
 
       {flight != null && (
@@ -118,7 +118,7 @@ export function FlyingPictureScreen({
   )
 
   return (
-    <View ref={view} style={[looks.room, style]}>
+    <View ref={view} style={[styles.room, style]}>
       <ScreenOfPictures value={screen}>{children}</ScreenOfPictures>
     </View>
   )
@@ -211,10 +211,10 @@ function PictureInRoom({
       collapsable={false}
       ref={view}
       style={[
-        looks.picture,
+        styles.picture,
         { width: side, height: side },
         style,
-        isHidden && looks.hidden,
+        isHidden && styles.hidden,
       ]}
     >
       {children}
@@ -265,11 +265,11 @@ function PictureOnItsWay({
   }
 
   return (
-    <View aria-hidden={true} style={[looks.sky, looks.measuredFromLeft]}>
+    <View aria-hidden={true} style={[styles.sky, styles.measuredFromLeft]}>
       <Animated.View
         style={[
-          looks.picture,
-          looks.flying,
+          styles.picture,
+          styles.flying,
           {
             width: drawnSide,
             height: drawnSide,
@@ -289,7 +289,7 @@ function PictureOnItsWay({
 
 const FLIGHT_CURVE = Easing.bezier(0.32, 0.72, 0, 1)
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     width: '100%',
     flex: 1,

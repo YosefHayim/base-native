@@ -46,7 +46,10 @@ export function findComponentsPlace({ folder, typedPath }) {
     }
   }
 
-  return checkPlace(folder, places[0] ?? join(folder, USUAL_PLACE))
+  return checkPlace(
+    folder,
+    places[0] ?? pickPlaceForNewApp(findAppRoot(folder)),
+  )
 }
 
 export function findSettingsFile(folder) {
@@ -161,11 +164,18 @@ function findFileProblem(folder, destination) {
 
 // A new Expo app keeps its code in src, an older one beside its package.json.
 export function pickPlaceForNewApp(appRoot) {
-  if (existsSync(join(appRoot, 'src'))) {
-    return join(appRoot, 'src', USUAL_PLACE)
+  const placeInSource = join(appRoot, 'src', USUAL_PLACE)
+  const placeInRoot = join(appRoot, USUAL_PLACE)
+
+  if (existsSync(join(appRoot, 'src')) == false) {
+    return placeInRoot
   }
 
-  return join(appRoot, USUAL_PLACE)
+  if (existsSync(placeInRoot) && existsSync(placeInSource) == false) {
+    return placeInRoot
+  }
+
+  return placeInSource
 }
 
 export function writeSettingsFile({ appRoot, place }) {

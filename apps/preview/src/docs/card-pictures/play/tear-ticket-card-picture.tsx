@@ -7,16 +7,16 @@ import copy from '@/copy/tear-ticket.json'
 export function TearTicketCardPicture() {
   return (
     <TearTicket
-      stub={<Text style={looks.seat}>{copy.sample.seat}</Text>}
-      style={looks.ticket}
+      stub={<Text style={styles.seat}>{copy.sample.seat}</Text>}
+      style={styles.ticket}
     >
-      <Text style={looks.title}>{copy.sample.title}</Text>
-      <Text style={looks.detail}>{copy.sample.detail}</Text>
+      <Text style={styles.title}>{copy.sample.title}</Text>
+      <Text style={styles.detail}>{copy.sample.detail}</Text>
     </TearTicket>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ticket: {
     width: 208,
     alignSelf: 'center',

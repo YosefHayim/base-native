@@ -62,14 +62,14 @@ export function AlertDialogExamples({
       <ExampleGroup note={copy.dialogNote} title={copy.dialogCasesTitle}>
         <ExampleCase api={copy.dialogApi} name={copy.dialogName} span="third">
           <AlertDialog defaultOpen={defaultOpen} entrance="none">
-            <AlertDialogTrigger style={looks.trigger}>
-              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+            <AlertDialogTrigger style={styles.trigger}>
+              <Text style={styles.triggerLabel}>{copy.trigger}</Text>
             </AlertDialogTrigger>
 
             <AlertDialogContent layout={layout} size={size}>
               <AlertDialogHeader>
                 <AlertDialogMedia>
-                  <Text style={looks.mediaMark}>{copy.mediaMark}</Text>
+                  <Text style={styles.mediaMark}>{copy.mediaMark}</Text>
                 </AlertDialogMedia>
 
                 <AlertDialogTitle>{dialogTitle}</AlertDialogTitle>
@@ -96,7 +96,7 @@ export function AlertDialogExamples({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     backgroundColor: design.background,
     borderColor: design.border,

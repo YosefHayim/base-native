@@ -15,7 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -72,7 +72,7 @@ export function WelcomeScreen({
   onSignIn,
 }: WelcomeScreenProps) {
   const words = useWords('welcomeScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const windowSize = useWindowDimensions()
   // A page that is built ahead of time doesn't know the window yet.
   const [pageWidth, setPageWidth] = useState(Math.max(windowSize.width, 1))
@@ -186,7 +186,7 @@ export function WelcomeScreen({
 
   return (
     <View
-      style={[looks.screen, { paddingTop: insets.top }, style]}
+      style={[styles.screen, { paddingTop: insets.top }, style]}
       onKeyDown={turnWithArrows}
     >
       <Animated.ScrollView
@@ -196,7 +196,7 @@ export function WelcomeScreen({
         scrollEnabled={pages.length > 1}
         scrollEventThrottle={16}
         showsHorizontalScrollIndicator={false}
-        style={looks.pages}
+        style={styles.pages}
         onLayout={rememberWidth}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { x: scrolled } } }],
@@ -219,7 +219,7 @@ export function WelcomeScreen({
         })}
       </Animated.ScrollView>
 
-      <View style={[looks.footer, { paddingBottom: insets.bottom + 16 }]}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
         {pages.length > 1 && (
           <TurnLine
             label={words.progress}
@@ -266,7 +266,7 @@ function Page({
   wordsTravel,
   onTurnTo,
 }: PageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const pressedAt = useRef(0)
 
@@ -313,17 +313,17 @@ function Page({
     <Pressable
       accessible={false}
       focusable={false}
-      style={[looks.page, { width }]}
+      style={[styles.page, { width }]}
       onPress={turnWithMouse}
       onStartShouldSetResponderCapture={rememberPress}
     >
       <PictureRoom>{page.picture}</PictureRoom>
 
-      <Animated.View style={[looks.words, wordsLook]}>
-        <Text accessibilityRole="header" style={looks.title}>
+      <Animated.View style={[styles.words, wordsLook]}>
+        <Text accessibilityRole="header" style={styles.title}>
           {page.title}
         </Text>
-        {page.line != null && <Text style={looks.line}>{page.line}</Text>}
+        {page.line != null && <Text style={styles.line}>{page.line}</Text>}
       </Animated.View>
     </Pressable>
   )
@@ -335,7 +335,7 @@ interface PictureRoomProps {
 
 // The words come first on a small phone, so a tall picture gets smaller there.
 function PictureRoom({ children }: PictureRoomProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [roomHeight, setRoomHeight] = useState(0)
   const [pictureHeight, setPictureHeight] = useState(0)
   let scale = 1
@@ -348,13 +348,13 @@ function PictureRoom({ children }: PictureRoomProps) {
     <View
       aria-hidden
       pointerEvents="none"
-      style={looks.picture}
+      style={styles.picture}
       onLayout={function rememberRoom({ nativeEvent }) {
         setRoomHeight(nativeEvent.layout.height)
       }}
     >
       <View
-        style={[looks.wholePicture, { transform: [{ scale }] }]}
+        style={[styles.wholePicture, { transform: [{ scale }] }]}
         onLayout={function rememberPicture({ nativeEvent }) {
           setPictureHeight(nativeEvent.layout.height)
         }}
@@ -381,7 +381,7 @@ function TurnLine({
   turned,
   onTurnTo,
 }: TurnLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const spokenLabel = label
     .split('{now}')
@@ -421,13 +421,13 @@ function TurnLine({
       aria-valuemax={pageCount}
       aria-valuenow={place + 1}
       accessible
-      style={looks.turnLine}
+      style={styles.turnLine}
       onAccessibilityAction={turnWithReader}
     >
       <Animated.View
         style={[
-          looks.filledLine,
-          isRightToLeft && looks.filledFromRight,
+          styles.filledLine,
+          isRightToLeft && styles.filledFromRight,
           filledLook,
         ]}
       />
@@ -442,8 +442,8 @@ const WIDEST_CONTENT = 440
 // How far behind the picture the words come in.
 const WORDS_TRAVEL = 96
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.background,
@@ -511,7 +511,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

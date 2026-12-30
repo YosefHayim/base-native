@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -85,7 +85,7 @@ export function CheckEmailScreen({
   style,
 }: CheckEmailScreenProps) {
   const words = useWords('checkEmailScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const resendWait = useResendWait(resendSeconds)
   const { isSending, problem, send } = useScreenSend(words.failed)
@@ -133,10 +133,10 @@ export function CheckEmailScreen({
       onBack={onBack}
     >
       {mail != null && (
-        <View style={looks.inbox}>
-          <Text style={looks.lookFor}>{words.lookFor}</Text>
+        <View style={styles.inbox}>
+          <Text style={styles.lookFor}>{words.lookFor}</Text>
 
-          <View style={looks.mails}>
+          <View style={styles.mails}>
             {sentTimes.map(function showMail(sentTime) {
               return (
                 <InboxRow
@@ -164,12 +164,12 @@ export function CheckEmailScreen({
         />
 
         {problem != null && (
-          <Text style={[looks.news, looks.problem]}>{problem.message}</Text>
+          <Text style={[styles.news, styles.problem]}>{problem.message}</Text>
         )}
 
         {/* With a mail, the new row in the inbox already shows it. */}
         {problem == null && mail == null && news != '' && (
-          <Text style={looks.news}>{news}</Text>
+          <Text style={styles.news}>{news}</Text>
         )}
 
         <Announcement words={news} />
@@ -193,7 +193,7 @@ function InboxRow({
   isNewest,
   useNewer,
 }: InboxRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isInBuiltPage = useIsInBuiltPage()
 
   let secondLine = subject
@@ -204,23 +204,25 @@ function InboxRow({
 
   return (
     <Entrance preset="drop">
-      <View accessible style={looks.mail}>
-        <View style={[looks.unread, isNewest == false && looks.read]} />
+      <View accessible style={styles.mail}>
+        <View style={[styles.unread, isNewest == false && styles.read]} />
 
-        <View style={looks.mailWords}>
-          <View style={looks.mailTop}>
+        <View style={styles.mailWords}>
+          <View style={styles.mailTop}>
             <Text
               numberOfLines={1}
-              style={[looks.sender, isNewest == false && looks.olderWords]}
+              style={[styles.sender, isNewest == false && styles.olderWords]}
             >
               {sender}
             </Text>
-            {isInBuiltPage == false && <Text style={looks.time}>{sentAt}</Text>}
+            {isInBuiltPage == false && (
+              <Text style={styles.time}>{sentAt}</Text>
+            )}
           </View>
 
           <Text
             numberOfLines={2}
-            style={[looks.subject, isNewest == false && looks.olderWords]}
+            style={[styles.subject, isNewest == false && styles.olderWords]}
           >
             {secondLine}
           </Text>
@@ -245,8 +247,8 @@ function writeTime(time: number, locale: string | undefined) {
 
 const UNREAD_SIDE = 9
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     inbox: {
       gap: 10,
     },
@@ -317,7 +319,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

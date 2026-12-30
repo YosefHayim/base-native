@@ -23,12 +23,12 @@ export function WindowPhone({ children }: WindowPhoneProps) {
 
   return (
     <View style={{ width, height: PHONE_HEIGHT * scale }}>
-      <View style={[looks.phone, { transform: [{ scale }] }]}>{children}</View>
+      <View style={[styles.phone, { transform: [{ scale }] }]}>{children}</View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: PHONE_WIDTH,
     height: PHONE_HEIGHT,

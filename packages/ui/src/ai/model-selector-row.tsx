@@ -1,11 +1,12 @@
 import type { ComponentProps } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { CheckMark } from '../icons/check-mark'
 import { Icon, type IconName } from '../icons/icon'
+import { ClockIcon } from '../icons/single/clock-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   type AiModel,
@@ -27,7 +28,7 @@ export function ModelRow({
   ...radioParts
 }: ModelRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isPointedAt, pointerParts } = usePointedAt()
   const isGone = model.unavailable != null
 
@@ -40,40 +41,35 @@ export function ModelRow({
       aria-disabled={isGone}
       disabled={isGone}
       style={[
-        looks.row,
-        isPointedAt && looks.pointedRow,
-        isChosen && looks.chosenRow,
+        styles.row,
+        isPointedAt && styles.pointedRow,
+        isChosen && styles.chosenRow,
       ]}
     >
-      <View style={looks.words}>
-        <View style={looks.nameLine}>
-          <Text style={[looks.name, isGone && looks.quietName]}>
+      <View style={styles.words}>
+        <View style={styles.nameLine}>
+          <Text style={[styles.name, isGone && styles.quietName]}>
             {model.name}
           </Text>
           {model.badge != null && (
-            <Text style={looks.badge}>{model.badge}</Text>
+            <Text style={styles.badge}>{model.badge}</Text>
           )}
         </View>
-        <Text style={looks.description}>{model.description}</Text>
+        <Text style={styles.description}>{model.description}</Text>
         {isGone && (
-          <View style={looks.reason}>
-            <Icon
-              color={design.foreground}
-              height={13}
-              name="clock"
-              width={13}
-            />
-            <Text style={looks.reasonWords}>{model.unavailable}</Text>
+          <View style={styles.reason}>
+            <ClockIcon color={design.foreground} height={13} width={13} />
+            <Text style={styles.reasonWords}>{model.unavailable}</Text>
           </View>
         )}
       </View>
 
-      <View style={[looks.meters, isGone && looks.quietMeters]}>
+      <View style={[styles.meters, isGone && styles.quietMeters]}>
         <Meter icon="bolt" score={model.speed} />
         <Meter icon="coins" score={model.cost} />
       </View>
 
-      <View style={looks.check}>
+      <View style={styles.check}>
         {isChosen && <CheckMark color={design.primaryInk} />}
       </View>
     </Pressable>
@@ -102,17 +98,17 @@ const SCORES: readonly ModelScore[] = [1, 2, 3, MOST_SCORE]
 
 function Meter({ icon, score }: MeterProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.meter}>
+    <View style={styles.meter}>
       <Icon color={design.mutedForeground} height={13} name={icon} width={13} />
-      <View style={looks.steps}>
+      <View style={styles.steps}>
         {SCORES.map(function drawStep(step) {
           return (
             <View
               key={step}
-              style={[looks.step, step <= score && looks.filledStep]}
+              style={[styles.step, step <= score && styles.filledStep]}
             />
           )
         })}
@@ -121,8 +117,8 @@ function Meter({ icon, score }: MeterProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -222,7 +218,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

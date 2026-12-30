@@ -1,14 +1,18 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, relative } from 'node:path'
+import { Buffer } from 'node:buffer'
+import { readdirSync, readFileSync } from 'node:fs'
+import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { planOneFileEach } from '../../../packages/ui/src/component-copies.mjs'
 import {
-  listComponentFiles,
+  needsSvg,
   pickComponentFile,
 } from '../../../packages/ui/src/component-files.mjs'
 
 export const ADD_COMMAND = 'npx touchmade add '
 const BYTES_IN_A_KILOBYTE = 1024
+// A folder that doesn't exist, as in an app without components.
+const EMPTY_APP = 'app-without-components'
 
 const kitFolder = fileURLToPath(
   new URL('../../../packages/ui/src', import.meta.url),
@@ -71,37 +75,39 @@ function findSourceFile(command) {
   return relative(kitFolder, pickComponentFile(name, kitFolder))
 }
 
-// The files that "touchmade add" writes. Some pages install two components.
+// The files that "touchmade add" writes: one for each name. Some pages install
+// two components.
 export function listCopiedFiles(command) {
-  const copiedFiles = listAddedNames(command).flatMap(function listFiles(name) {
-    const files = listComponentFiles(kitFolder, name)
+  return listAddedNames(command).map(function findFile(name) {
+    const file = pickComponentFile(name, kitFolder)
 
-    if (files == null) {
+    if (file == null) {
       throw new Error(`The kit has no component called ${name}.`)
     }
 
-    return files
+    return file
   })
-
-  return [...new Set(copiedFiles)]
 }
 
 function describeCommand(command) {
-  const files = listCopiedFiles(command)
+  const copies = planOneFileEach({
+    names: listAddedNames(command),
+    sourceDirectory: kitFolder,
+    destinationDirectory: EMPTY_APP,
+  })
   let bytes = 0
 
-  for (const file of files) {
-    bytes += statSync(file).size
+  for (const copy of copies) {
+    bytes += Buffer.byteLength(copy.content)
   }
 
-  const needsSvg = files.some(function drawsWithSvg(file) {
-    return readFileSync(file, 'utf8').includes("from 'react-native-svg'")
-  })
-
   return {
-    files: files.length,
-    kilobytes: Math.round(bytes / BYTES_IN_A_KILOBYTE),
-    needsSvg,
+    files: copies.length,
+    kilobytes: Math.ceil(bytes / BYTES_IN_A_KILOBYTE),
+    // Also when only a part of it draws with it.
+    needsSvg: listAddedNames(command).some(function drawsWithSvg(name) {
+      return needsSvg(kitFolder, name)
+    }),
     sourceFile: findSourceFile(command),
   }
 }
@@ -111,15 +117,9 @@ export function writeComponentFacts() {
     return [command, describeCommand(command)]
   })
 
-  const switchFiles = listCopiedFiles(`${ADD_COMMAND}switch`)
-
   const facts = {
     kitVersion: kit.version,
     byInstallCommand: Object.fromEntries(commands),
-    // The front page shows them by name.
-    switchFiles: switchFiles.map(function readFileName(file) {
-      return basename(file)
-    }),
   }
 
   return `${JSON.stringify(facts, null, 2)}\n`

@@ -12,9 +12,9 @@ const SECOND_ROUND = { seconds: 82, startedAt: null }
 export function IntervalTimerShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <IntervalTimer defaultValue={SECOND_ROUND} entrance="none" />
@@ -22,7 +22,7 @@ export function IntervalTimerShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

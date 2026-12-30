@@ -1,83 +1,45 @@
-import {
-  Children,
-  createContext,
-  isValidElement,
-  type ReactNode,
-  type RefObject,
-  useContext,
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { Children, isValidElement, type ReactNode } from 'react'
 import {
   type AccessibilityRole,
   type KeyDownEvent,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
   Platform,
   Pressable,
   ScrollView,
-  type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
   type TextStyle,
   View,
-  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
-import {
-  type PanelAlign,
-  readScrollToRow,
-} from '../overlays/floating-panel-rules'
+import type { PanelAlign } from '../overlays/floating-panel-rules'
 import { opensPanel } from '../overlays/panel-keys'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
 import { readPlainWords } from '../words-and-labels/plain-words'
 import { Text } from '../words-and-labels/text'
+import {
+  SharedScrolling,
+  useClaimedEdge,
+  useSelectScrolling,
+} from './select-scrolling'
+import {
+  SharedSelect,
+  useSelect,
+  useSelectName,
+  useSelectRow,
+  useSelectState,
+} from './select-state'
 
 export type SelectPosition = 'item-aligned' | 'popper'
 export type SelectTriggerSize = 'sm' | 'md'
-
-type ScrollEdge = 'up' | 'down'
-
-// The chosen row, and how far down the visible list it stands.
-interface ChosenRow {
-  topInList: number
-  height: number
-}
-
-interface SelectShared {
-  changeOpen: (nextOpen: boolean) => void
-  chooseOption: (choice: string, label: string | null) => void
-  isOpen: boolean
-  isSelectDisabled: boolean
-  label: string | undefined
-  listNode: RefObject<ScrollViewInstance | null>
-  nameSelect: (label: string | undefined) => void
-  rememberChosenRow: (row: ViewInstance | null) => void
-  // Answers where the chosen row then stands, or null without one.
-  scrollToChosenRow: () => ChosenRow | null
-  rememberLabel: (choice: string, label: string) => void
-  selectedChoice: string | null
-  selectedLabel: string | null
-  triggerRef: RefObject<ViewInstance | null>
-}
-
-interface SelectScrolling {
-  claimEdge: (edge: ScrollEdge) => () => void
-}
 
 interface SelectProps {
   value?: string
@@ -92,14 +54,36 @@ interface SelectProps {
   entrance?: EntrancePreset
 }
 
-interface SelectGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
+export function Select({
+  value,
+  defaultValue,
+  onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  disabled = false,
+  children,
+  style,
+  entrance,
+}: SelectProps) {
+  const select = useSelectState({
+    value,
+    defaultValue,
+    onValueChange,
+    open,
+    defaultOpen,
+    onOpenChange,
+    disabled,
+    findLabel(choice) {
+      return findItemLabel(children, choice)
+    },
+  })
 
-interface SelectValueProps {
-  placeholder?: string
-  style?: StyleProp<TextStyle>
+  return (
+    <Entrance preset={entrance} style={style}>
+      <SharedSelect value={select}>{children}</SharedSelect>
+    </Entrance>
+  )
 }
 
 interface SelectTriggerProps {
@@ -111,193 +95,6 @@ interface SelectTriggerProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SelectContentProps {
-  children: ReactNode
-  position?: SelectPosition
-  align?: PanelAlign
-  style?: StyleProp<ViewStyle>
-}
-
-interface ScrollEdgeButtonProps {
-  edge: ScrollEdge
-  onPress: () => void
-}
-
-interface SelectLabelProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-interface SelectItemProps {
-  value: string
-  children: ReactNode
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-interface LabelSearchProps {
-  value?: string
-  children?: ReactNode
-}
-
-interface SelectSeparatorProps {
-  style?: StyleProp<ViewStyle>
-}
-
-interface SelectScrollUpButtonProps {
-  children?: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SelectScrollDownButtonProps {
-  children?: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function Select({
-  value: passedChoice,
-  defaultValue,
-  onValueChange,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  disabled = false,
-  children,
-  style,
-  entrance,
-}: SelectProps) {
-  const [selectedChoice, changeSelectedChoice] = useOwnValue(
-    passedChoice,
-    defaultValue ?? null,
-    onValueChange,
-  )
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
-  const [choiceLabels, setChoiceLabels] = useState<
-    Readonly<Record<string, string>>
-  >({})
-  const [label, setLabel] = useState<string>()
-  const triggerRef = useRef<ViewInstance | null>(null)
-  const listNode = useRef<ScrollViewInstance | null>(null)
-  const chosenRowNode = useRef<ViewInstance | null>(null)
-  let selectedLabel: string | null = null
-
-  if (selectedChoice != null) {
-    // The words of an item can change while it stays chosen, so the ones it has
-    // now win over the ones it had when it was pressed.
-    selectedLabel = findItemLabel(children, selectedChoice)
-
-    if (selectedLabel == null) {
-      selectedLabel = choiceLabels[selectedChoice] ?? null
-    }
-  }
-
-  function rememberLabel(choice: string, choiceLabel: string) {
-    setChoiceLabels(function keepKnownLabel(knownLabels) {
-      if (knownLabels[choice] == choiceLabel) {
-        return knownLabels
-      }
-
-      return { ...knownLabels, [choice]: choiceLabel }
-    })
-  }
-
-  function chooseOption(choice: string, choiceLabel: string | null) {
-    if (disabled) {
-      return
-    }
-
-    if (choiceLabel != null) {
-      rememberLabel(choice, choiceLabel)
-    }
-
-    changeSelectedChoice(choice)
-    changeOpen(false)
-  }
-
-  function rememberChosenRow(row: ViewInstance | null) {
-    chosenRowNode.current = row
-  }
-
-  function scrollToChosenRow() {
-    const list = listNode.current?.getBoundingClientRect()
-    const row = chosenRowNode.current?.getBoundingClientRect()
-    const content = measureContent(listNode.current)
-
-    // A phone draws the list a moment later than it opens.
-    if (list == null || row == null || content == null || list.height == 0) {
-      return null
-    }
-
-    const rowTop = row.top - content.top
-    const scrollTop = readScrollToRow({
-      rowTop,
-      rowHeight: row.height,
-      listHeight: list.height,
-      contentHeight: content.height,
-    })
-
-    listNode.current?.scrollTo({ y: scrollTop, animated: false })
-
-    return { topInList: rowTop - scrollTop, height: row.height }
-  }
-
-  const shared: SelectShared = {
-    changeOpen,
-    chooseOption,
-    isOpen,
-    isSelectDisabled: disabled,
-    label,
-    listNode,
-    nameSelect: setLabel,
-    rememberChosenRow,
-    rememberLabel,
-    scrollToChosenRow,
-    selectedChoice,
-    selectedLabel,
-    triggerRef,
-  }
-
-  return (
-    <Entrance preset={entrance} style={style}>
-      <SharedSelect value={shared}>{children}</SharedSelect>
-    </Entrance>
-  )
-}
-
-export function SelectGroup({ children, style }: SelectGroupProps) {
-  return (
-    <View role="group" style={style}>
-      {children}
-    </View>
-  )
-}
-
-export function SelectValue({ placeholder, style }: SelectValueProps) {
-  const looks = useLooks(describeLooks)
-  const { selectedLabel } = useSelect()
-
-  if (selectedLabel == null) {
-    return (
-      <Text
-        numberOfLines={1}
-        style={[looks.selectedWords, looks.placeholderWords, style]}
-      >
-        {placeholder}
-      </Text>
-    )
-  }
-
-  return (
-    <Text numberOfLines={1} style={[looks.selectedWords, style]}>
-      {selectedLabel}
-    </Text>
-  )
-}
-
 export function SelectTrigger({
   children,
   label,
@@ -305,19 +102,13 @@ export function SelectTrigger({
   disabled = false,
   style,
 }: SelectTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
-  const { isOpen, isSelectDisabled, changeOpen, triggerRef, ...select } =
+  const { isOpen, isSelectDisabled, changeOpen, triggerRef, selectedLabel } =
     useSelect()
   const isBlocked = isSelectDisabled || disabled
-  const nameSelect = useEffectEvent(select.nameSelect)
 
-  useEffect(
-    function nameTheList() {
-      nameSelect(label)
-    },
-    [label],
-  )
+  useSelectName(label)
 
   function openWithKeys(event: KeyDownEvent) {
     const { key } = event.nativeEvent
@@ -329,9 +120,9 @@ export function SelectTrigger({
   }
 
   return (
-    <View collapsable={false} ref={triggerRef} style={looks.anchor}>
+    <View collapsable={false} ref={triggerRef} style={styles.anchor}>
       <Pressable
-        accessibilityLabel={nameWithChoice(label, select.selectedLabel)}
+        accessibilityLabel={nameWithChoice(label, selectedLabel)}
         accessibilityRole={pickTriggerRole(label)}
         aria-disabled={isBlocked}
         aria-expanded={isOpen}
@@ -342,14 +133,14 @@ export function SelectTrigger({
           changeOpen(isOpen == false)
         }}
         style={[
-          looks.trigger,
-          size == 'sm' && looks.triggerSmall,
-          isBlocked && looks.disabled,
+          styles.trigger,
+          size == 'sm' && styles.triggerSmall,
+          isBlocked && styles.disabled,
           style,
         ]}
       >
         {children}
-        <ChevronDownMark color={design.mutedForeground} />
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
       </Pressable>
     </View>
   )
@@ -372,64 +163,54 @@ function pickListPopup() {
   return undefined
 }
 
+interface SelectValueProps {
+  placeholder?: string
+  style?: StyleProp<TextStyle>
+}
+
+export function SelectValue({ placeholder, style }: SelectValueProps) {
+  const styles = useStyles(createStyles)
+  const { selectedLabel } = useSelect()
+
+  if (selectedLabel == null) {
+    return (
+      <Text
+        numberOfLines={1}
+        style={[styles.selectedWords, styles.placeholderWords, style]}
+      >
+        {placeholder}
+      </Text>
+    )
+  }
+
+  return (
+    <Text numberOfLines={1} style={[styles.selectedWords, style]}>
+      {selectedLabel}
+    </Text>
+  )
+}
+
+interface SelectContentProps {
+  children: ReactNode
+  position?: SelectPosition
+  align?: PanelAlign
+  style?: StyleProp<ViewStyle>
+}
+
 export function SelectContent({
   children,
   position = 'popper',
   align = 'start',
   style,
 }: SelectContentProps) {
-  const looks = useLooks(describeLooks)
-  const { rows } = useLooks(describePanelLooks)
-  const isMotionReduced = useReducedMotion()
-  const { isOpen, changeOpen, label, listNode, scrollToChosenRow, triggerRef } =
-    useSelect()
-  const listTop = useRef(0)
-  const [contentHeight, setContentHeight] = useState(0)
-  const [viewportHeight, setViewportHeight] = useState(0)
-  const [claimedEdges, setClaimedEdges] = useState<readonly ScrollEdge[]>([])
-  const listOverflows = contentHeight > viewportHeight
-
-  function scrollListBy(distance: number) {
-    listTop.current = Math.max(listTop.current + distance, 0)
-    listNode.current?.scrollTo({
-      y: listTop.current,
-      animated: isMotionReduced == false,
-    })
-  }
-
-  function claimEdge(edge: ScrollEdge) {
-    setClaimedEdges(function addEdge(edges) {
-      return [...edges, edge]
-    })
-
-    return function releaseEdge() {
-      setClaimedEdges(function dropEdge(edges) {
-        return edges.filter(function isOther(claimedEdge) {
-          return claimedEdge != edge
-        })
-      })
-    }
-  }
-
-  // The chosen row lies over the trigger, middle on middle.
-  function readCoveredTop(panelTop: number) {
-    const list = listNode.current?.getBoundingClientRect()
-    const trigger = triggerRef.current?.getBoundingClientRect()
-    const chosenRow = scrollToChosenRow()
-
-    if (list == null || trigger == null || chosenRow == null) {
-      return null
-    }
-
-    const { topInList, height } = chosenRow
-
-    return list.top - panelTop + topInList - (trigger.height - height) / 2
-  }
-
-  let coverTrigger: typeof readCoveredTop | undefined
+  const styles = useStyles(createStyles)
+  const { rows } = useStyles(describePanelLooks)
+  const { isOpen, changeOpen, label, listNode, triggerRef } = useSelect()
+  const scrolling = useSelectScrolling()
+  let readCoveredTop: typeof scrolling.readCoveredTop | undefined
 
   if (position == 'item-aligned') {
-    coverTrigger = readCoveredTop
+    readCoveredTop = scrolling.readCoveredTop
   }
 
   return (
@@ -444,131 +225,56 @@ export function SelectContent({
       onClose={function closeList() {
         changeOpen(false)
       }}
-      readCoveredTop={coverTrigger}
+      readCoveredTop={readCoveredTop}
       role="listbox"
       style={[rows, style]}
     >
-      {listOverflows && claimedEdges.includes('up') && (
-        <ScrollEdgeButton
-          edge="up"
-          onPress={function scrollUp() {
-            scrollListBy(-LIST_SCROLL_STEP)
-          }}
-        />
+      {scrolling.showsUpButton && (
+        <ScrollEdgeButton edge="up" onPress={scrolling.scrollUp} />
       )}
 
       <ScrollView
-        onContentSizeChange={function rememberContent(_width, height) {
-          setContentHeight(height)
-          scrollToChosenRow()
-        }}
-        onLayout={function rememberViewport({ nativeEvent }) {
-          setViewportHeight(nativeEvent.layout.height)
-          scrollToChosenRow()
-        }}
-        onScroll={function rememberTop({
-          nativeEvent,
-        }: NativeSyntheticEvent<NativeScrollEvent>) {
-          listTop.current = nativeEvent.contentOffset.y
-        }}
+        onContentSizeChange={scrolling.rememberContent}
+        onLayout={scrolling.rememberViewport}
+        onScroll={scrolling.rememberTop}
         ref={listNode}
         scrollEventThrottle={16}
-        style={looks.scroller}
+        style={styles.scroller}
       >
-        <SharedScrolling value={{ claimEdge }}>{children}</SharedScrolling>
+        <SharedScrolling value={scrolling}>{children}</SharedScrolling>
       </ScrollView>
 
-      {listOverflows && claimedEdges.includes('down') && (
-        <ScrollEdgeButton
-          edge="down"
-          onPress={function scrollDown() {
-            scrollListBy(LIST_SCROLL_STEP)
-          }}
-        />
+      {scrolling.showsDownButton && (
+        <ScrollEdgeButton edge="down" onPress={scrolling.scrollDown} />
       )}
     </FloatingPanel>
   )
 }
 
-// The keys scroll the list on their own, so these are only for the mouse.
-function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-
-  return (
-    <Pressable
-      accessible={false}
-      aria-hidden
-      focusable={false}
-      onPress={onPress}
-      style={looks.scrollButton}
-    >
-      {edge == 'up' && <ChevronUpMark color={design.mutedForeground} />}
-      {edge == 'down' && <ChevronDownMark color={design.mutedForeground} />}
-    </Pressable>
-  )
-}
-
-export function SelectLabel({ children, style }: SelectLabelProps) {
-  const { label } = useLooks(describePanelLooks)
-  const looks = useLooks(describeLooks)
-
-  return <Text style={[label, looks.groupLabel, style]}>{children}</Text>
+interface SelectItemProps {
+  value: string
+  children: ReactNode
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 export function SelectItem({
-  value: choice,
+  value,
   children,
   disabled = false,
   style,
 }: SelectItemProps) {
-  const { markSlot, wordsChosen } = useLooks(describePanelLooks)
-  const select = useSelect()
-  const rowRef = useRef<ViewInstance | null>(null)
-  const isChosen = select.selectedChoice == choice
-  const { rememberLabel, rememberChosenRow, scrollToChosenRow } = select
-  const label = readPlainWords(children)
-
-  useEffect(function recordChoiceLabel() {
-    if (label != null) {
-      rememberLabel(choice, label)
-    }
-  })
-
-  const showThisRow = useEffectEvent(function showThisRow() {
-    rememberChosenRow(rowRef.current)
-    scrollToChosenRow()
-  })
-
-  const forgetRow = useEffectEvent(function forgetRow() {
-    rememberChosenRow(null)
-  })
-
-  // Before the panel is placed, so the chosen row is in sight from the start.
-  useLayoutEffect(
-    function startAtChosenRow() {
-      if (isChosen == false) {
-        return
-      }
-
-      showThisRow()
-
-      return function forgetChosenRow() {
-        forgetRow()
-      }
-    },
-    [isChosen],
+  const { markSlot, wordsChosen } = useStyles(describePanelLooks)
+  const { chooseRow, isChosen, isSelectDisabled, rowRef } = useSelectRow(
+    value,
+    readPlainWords(children),
   )
-
-  function chooseThis() {
-    select.chooseOption(choice, label)
-  }
 
   return (
     <PanelRow
-      disabled={select.isSelectDisabled || disabled}
+      disabled={isSelectDisabled || disabled}
       isChosen={isChosen}
-      onPress={chooseThis}
+      onPress={chooseRow}
       role="option"
       rowRef={rowRef}
       style={style}
@@ -579,66 +285,121 @@ export function SelectItem({
   )
 }
 
-function measureContent(list: ScrollViewInstance | null) {
-  const content: unknown = list?.getInnerViewRef()
-
-  if (isMeasured(content)) {
-    return content.getBoundingClientRect()
-  }
-
-  return null
+interface SelectGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
-function isMeasured(content: unknown): content is ViewInstance {
+export function SelectGroup({ children, style }: SelectGroupProps) {
   return (
-    typeof content == 'object' &&
-    content != null &&
-    'getBoundingClientRect' in content
+    <View role="group" style={style}>
+      {children}
+    </View>
   )
 }
 
+interface SelectLabelProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function SelectLabel({ children, style }: SelectLabelProps) {
+  const { label } = useStyles(describePanelLooks)
+  const styles = useStyles(createStyles)
+
+  return <Text style={[label, styles.groupLabel, style]}>{children}</Text>
+}
+
+interface SelectSeparatorProps {
+  style?: StyleProp<ViewStyle>
+}
+
 export function SelectSeparator({ style }: SelectSeparatorProps) {
-  const { separator } = useLooks(describePanelLooks)
+  const { separator } = useStyles(describePanelLooks)
 
   return <View style={[separator, style]} />
 }
 
-export function SelectScrollUpButton({
-  children: _children,
-  style: _style,
-}: SelectScrollUpButtonProps) {
+interface SelectScrollButtonProps {
+  children?: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function SelectScrollUpButton(_props: SelectScrollButtonProps) {
   useClaimedEdge('up')
 
   return null
 }
 
-export function SelectScrollDownButton({
-  children: _children,
-  style: _style,
-}: SelectScrollDownButtonProps) {
+export function SelectScrollDownButton(_props: SelectScrollButtonProps) {
   useClaimedEdge('down')
 
   return null
 }
 
-function useClaimedEdge(edge: ScrollEdge) {
-  const scrolling = useContext(SharedScrolling)
-  const claim = useEffectEvent(function claim() {
-    return scrolling?.claimEdge(edge)
-  })
-
-  useLayoutEffect(function claimEdge() {
-    return claim()
-  }, [])
+interface ScrollEdgeButtonProps {
+  edge: 'up' | 'down'
+  onPress: () => void
 }
 
-const LIST_SCROLL_STEP = 40
+// The keys scroll the list on their own, so these are only for the mouse.
+function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
+  const styles = useStyles(createStyles)
+  const design = useDesign()
+
+  return (
+    <Pressable
+      accessible={false}
+      aria-hidden
+      focusable={false}
+      onPress={onPress}
+      style={styles.scrollButton}
+    >
+      {edge == 'up' && (
+        <ChevronUpIcon color={design.mutedForeground} width={16} />
+      )}
+      {edge == 'down' && (
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
+      )}
+    </Pressable>
+  )
+}
+
+interface LabelSearchProps {
+  value?: string
+  children?: ReactNode
+}
+
+// The rows are not mounted until the list opens, so a value that was set
+// from the start finds its words in the elements themselves.
+export function findItemLabel(
+  children: ReactNode,
+  choice: string,
+): string | null {
+  for (const child of Children.toArray(children)) {
+    if (isValidElement<LabelSearchProps>(child) == false) {
+      continue
+    }
+
+    if (child.type == SelectItem && child.props.value == choice) {
+      return readPlainWords(child.props.children)
+    }
+
+    const nestedLabel = findItemLabel(child.props.children, choice)
+
+    if (nestedLabel != null) {
+      return nestedLabel
+    }
+  }
+
+  return null
+}
 
 // A ScrollView only scrolls when its height is bounded.
 const SHOWN_ROWS = 7.5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     anchor: {
       alignSelf: 'flex-start',
     },
@@ -684,46 +445,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-// The rows are not mounted until the list opens, so a value that was set
-// from the start finds its words in the elements themselves.
-export function findItemLabel(
-  children: ReactNode,
-  choice: string | null,
-): string | null {
-  for (const child of Children.toArray(children)) {
-    if (isValidElement<LabelSearchProps>(child) == false) {
-      continue
-    }
-
-    if (child.type == SelectItem && child.props.value == choice) {
-      return readPlainWords(child.props.children)
-    }
-
-    const nestedLabel = findItemLabel(child.props.children, choice)
-
-    if (nestedLabel != null) {
-      return nestedLabel
-    }
-  }
-
-  return null
-}
-
-function useSelect(): SelectShared {
-  const select = useContext(SharedSelect)
-
-  if (select == null) {
-    throw new Error('Select parts must sit inside Select')
-  }
-
-  return select
-}
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedSelect = createContext<SelectShared | null>(null)
-const SharedScrolling = createContext<SelectScrolling | null>(null)
-
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

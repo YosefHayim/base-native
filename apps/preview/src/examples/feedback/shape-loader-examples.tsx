@@ -50,7 +50,7 @@ function FinishingLoader() {
   }
 
   return (
-    <View style={looks.finishing}>
+    <View style={styles.finishing}>
       <ShapeLoader done={isDone} />
       <Button
         entrance="none"
@@ -63,7 +63,7 @@ function FinishingLoader() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   finishing: {
     alignItems: 'center',
     gap: 18,

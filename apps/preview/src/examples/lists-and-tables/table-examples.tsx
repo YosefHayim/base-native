@@ -86,7 +86,7 @@ function SelectedCount({ selectedCount }: SelectedCountProps) {
     return null
   }
 
-  return <Text style={looks.note}>{countLabel}</Text>
+  return <Text style={styles.note}>{countLabel}</Text>
 }
 
 interface SelectablePersonProps {
@@ -106,7 +106,7 @@ function SelectablePerson({
 
   return (
     <TableRow selected={isChecked}>
-      <TableCell style={looks.pickColumn}>
+      <TableCell style={styles.pickColumn}>
         <Checkbox
           checked={isChecked}
           entrance="none"
@@ -162,13 +162,15 @@ export function TableSelectionExample() {
   const lines = deskPeople.map(showSelectablePerson)
 
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <SelectedCount selectedCount={selectedNames.length} />
 
       <Table entrance="none">
         <TableHeader>
           <TableRow>
-            <TableHead style={looks.pickColumn}>{copy.selectHeading}</TableHead>
+            <TableHead style={styles.pickColumn}>
+              {copy.selectHeading}
+            </TableHead>
             <TableHead>{copy.nameHeading}</TableHead>
             <TableHead>{copy.roleHeading}</TableHead>
             <TableHead>{copy.deskHeading}</TableHead>
@@ -183,7 +185,7 @@ export function TableSelectionExample() {
 
 export function TableEmptyExample() {
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <Table entrance="none">
         <TableHeader>
           <TableRow>
@@ -196,7 +198,7 @@ export function TableEmptyExample() {
         <TableBody>{null}</TableBody>
       </Table>
 
-      <Text style={looks.quietNote}>{copy.emptyMessage}</Text>
+      <Text style={styles.quietNote}>{copy.emptyMessage}</Text>
     </View>
   )
 }
@@ -225,7 +227,7 @@ export function TableExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pickColumn: {
     width: 52,
   },

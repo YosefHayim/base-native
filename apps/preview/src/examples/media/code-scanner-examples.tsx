@@ -26,7 +26,7 @@ export function CodeScannerExamples() {
           name={copy.searchingName}
           span="half"
         >
-          <CodeScanner label={copy.searchingLabel} style={looks.scanner}>
+          <CodeScanner label={copy.searchingLabel} style={styles.scanner}>
             <CodeScannerScene ticket={null} />
           </CodeScanner>
         </ExampleCase>
@@ -40,7 +40,7 @@ export function CodeScannerExamples() {
             code={sceneCode}
             label={copy.foundLabel}
             status="found"
-            style={looks.scanner}
+            style={styles.scanner}
           >
             <CodeScannerScene ticket={copy.showcaseGuest} />
           </CodeScanner>
@@ -52,7 +52,7 @@ export function CodeScannerExamples() {
             words={{ invalid: copy.invalidWords }}
             label={copy.invalidLabel}
             status="invalid"
-            style={looks.scanner}
+            style={styles.scanner}
           >
             <CodeScannerScene ticket={copy.showcaseUsedGuest} />
           </CodeScanner>
@@ -87,7 +87,7 @@ function CodeInSight() {
   }, [])
 
   return (
-    <CodeScanner code={code} label={copy.seenLabel} style={looks.scanner}>
+    <CodeScanner code={code} label={copy.seenLabel} style={styles.scanner}>
       <CodeScannerScene lit ticket={copy.showcaseGuest} />
     </CodeScanner>
   )
@@ -100,7 +100,7 @@ function ScannerWithLight() {
     <CodeScanner
       label={copy.torchLabel}
       onTorchChange={setTorch}
-      style={looks.scanner}
+      style={styles.scanner}
       torch={torch}
     >
       <CodeScannerScene lit={torch} ticket={null} />
@@ -120,14 +120,14 @@ function ScannerWithTyping() {
       label={copy.typeLabel}
       onTypePress={openForm}
       words={{ searching: words }}
-      style={looks.scanner}
+      style={styles.scanner}
     >
       <CodeScannerScene ticket={null} />
     </CodeScanner>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scanner: {
     width: SCANNER_WIDTH,
   },

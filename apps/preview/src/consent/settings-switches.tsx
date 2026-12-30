@@ -44,11 +44,11 @@ export function SettingsSwitches({ consent }: SettingsSwitchesProps) {
         <div className="consent-more">
           <p>{words.change}</p>
           <HoverLink
-            hoveredStyle={looks.hoveredLink}
+            hoveredStyle={styles.hoveredLink}
             href="/privacy"
-            style={looks.link}
+            style={styles.link}
           >
-            <Text style={looks.linkLabel}>{words.privacy}</Text>
+            <Text style={styles.linkLabel}>{words.privacy}</Text>
           </HoverLink>
         </div>
 
@@ -57,7 +57,7 @@ export function SettingsSwitches({ consent }: SettingsSwitchesProps) {
             disabled={consent.hasSwitched == false}
             entrance="none"
             label={words.save}
-            style={looks.save}
+            style={styles.save}
             variant="outline"
             onPress={consent.saveChoice}
           />
@@ -67,7 +67,7 @@ export function SettingsSwitches({ consent }: SettingsSwitchesProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // As high as the two answers beside it.
   save: {
     minHeight: 44,

@@ -27,7 +27,7 @@ export function TournamentBracketShowcase() {
     <ShowcaseSheet>
       <View>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <TournamentBracket
@@ -48,7 +48,7 @@ export function TournamentBracketShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 14,

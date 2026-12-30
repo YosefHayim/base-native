@@ -26,14 +26,14 @@ export function TiltCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{line}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
 
       <TiltCard label={label} onPress={turnToCode}>
-        <View style={looks.card}>
-          <TiltLayer depth={-90} style={looks.rings}>
+        <View style={styles.card}>
+          <TiltLayer depth={-90} style={styles.rings}>
             <Rings />
           </TiltLayer>
 
@@ -47,15 +47,15 @@ export function TiltCardShowcase() {
 
 function FrontSide() {
   return (
-    <View style={looks.front}>
+    <View style={styles.front}>
       <TiltLayer depth={30}>
-        <Text style={looks.museum}>{copy.showcaseMuseum}</Text>
-        <Text style={looks.quiet}>{copy.showcaseKind}</Text>
+        <Text style={styles.museum}>{copy.showcaseMuseum}</Text>
+        <Text style={styles.quiet}>{copy.showcaseKind}</Text>
       </TiltLayer>
 
       <TiltLayer depth={60}>
-        <Text style={looks.person}>{copy.showcasePerson}</Text>
-        <Text style={looks.quiet}>{copy.showcaseUntil}</Text>
+        <Text style={styles.person}>{copy.showcasePerson}</Text>
+        <Text style={styles.quiet}>{copy.showcaseUntil}</Text>
       </TiltLayer>
     </View>
   )
@@ -63,11 +63,11 @@ function FrontSide() {
 
 function CodeSide() {
   return (
-    <View style={looks.code}>
+    <View style={styles.code}>
       <TiltLayer depth={45}>
         <QrCode entrance="none" size="md" text={copy.showcaseCode} />
       </TiltLayer>
-      <Text style={looks.quiet}>{copy.showcaseCode}</Text>
+      <Text style={styles.quiet}>{copy.showcaseCode}</Text>
     </View>
   )
 }
@@ -100,7 +100,7 @@ function Rings() {
 const RING_SIZES = [16, 26, 37, 49, 62, 76, 91, 107, 124, 142, 161, 181, 202]
 const CARD_HEIGHT = 196
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

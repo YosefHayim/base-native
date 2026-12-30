@@ -15,13 +15,23 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vitest'
 
 import packageDetails from '../package.json'
-import {
-  copyComponentFiles,
-  listComponentFiles,
-  pickComponentFile,
-} from './component-files.mjs'
+import { copyComponents, listPublishedNames } from './component-copies.mjs'
+import { listComponentFiles, pickComponentFile } from './component-files.mjs'
 
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
+
+// The names people add. The parts of the package are not among them.
+const publishedNames = listPublishedNames()
+
+// An app from version 4 has the design among its files, and goes on that way.
+function makeAppOfVersion4() {
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
+
+  mkdirSync(join(destinationDirectory, 'design'))
+  writeFileSync(join(destinationDirectory, 'design', 'design.ts'), '// mine\n')
+
+  return destinationDirectory
+}
 
 function listFileNames(controlName) {
   return listComponentFiles(sourceDirectory, controlName).map(
@@ -68,17 +78,16 @@ function copiesTheButtonIntoTheDestination() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
 
   try {
-    const written = copyComponentFiles({
+    const { written } = copyComponents({
       sourceDirectory,
-      name: 'button',
+      names: ['button'],
       destinationDirectory,
     })
-    const isMissing = written == null
 
-    expect(isMissing).toBe(false)
+    expect(written).toEqual([join(destinationDirectory, 'button.tsx')])
 
     const buttonCopy = readFileSync(
-      join(destinationDirectory, 'buttons', 'button.tsx'),
+      join(destinationDirectory, 'button.tsx'),
       'utf8',
     )
 
@@ -88,19 +97,42 @@ function copiesTheButtonIntoTheDestination() {
   }
 }
 
+function findsAFileInAFolderInsideAnother() {
+  const picked = pickComponentFile('liquid', sourceDirectory)
+
+  expect(picked).toBe(
+    join(sourceDirectory, 'buttons', 'press-movements', 'liquid.tsx'),
+  )
+}
+
+function bringsOnlyWhatAPlainButtonNeeds() {
+  const fileNames = listFileNames('button')
+
+  expect(fileNames).toContain('liquid.tsx')
+
+  // A button that works, asks or counts brings these when an app needs it.
+  expect(fileNames).not.toContain('status-button.tsx')
+  expect(fileNames).not.toContain('confirm-button.tsx')
+  expect(fileNames).not.toContain('button-unread-count.tsx')
+  expect(fileNames.length).toBeLessThanOrEqual(35)
+}
+
 describe('pickComponentFile', function describePickComponentFile() {
   test('rejects a path', rejectsAPath)
+  test(
+    'finds a file in a folder inside another',
+    findsAFileInAFolderInsideAnother,
+  )
+  test('brings only what a plain button needs', bringsOnlyWhatAPlainButtonNeeds)
   test('rejects an unknown name', rejectsAnUnknownName)
   test('finds the button file', findsTheButtonFile)
 })
 
-const scenesWithTheirOwnFile = Object.keys(packageDetails.exports)
-  .map(function readControlName(publishedPath) {
-    return basename(publishedPath)
-  })
-  .filter(function isScene(controlName) {
+const scenesWithTheirOwnFile = publishedNames.filter(
+  function isScene(controlName) {
     return controlName.startsWith('illustration-')
-  })
+  },
+)
 
 function listCopiedScenes(controlName) {
   const fileNames = listFileNames(controlName)
@@ -131,13 +163,9 @@ function listFilesThatPlayScenes(controlName) {
 }
 
 function bringsOnlyTheThemeSceneYouPick() {
-  const themeScenes = Object.keys(packageDetails.exports)
-    .map(function readControlName(publishedPath) {
-      return basename(publishedPath)
-    })
-    .filter(function isThemeScene(controlName) {
-      return controlName.endsWith('-scene')
-    })
+  const themeScenes = publishedNames.filter(function isThemeScene(controlName) {
+    return controlName.endsWith('-scene')
+  })
 
   function listCopiedThemeScenes(controlName) {
     const fileNames = listFileNames(controlName)
@@ -160,10 +188,7 @@ function bringsOnlyTheThemeSceneYouPick() {
 }
 
 function bringsThePainterOnlyForPaintedPages() {
-  const scenesWithPainter = Object.keys(packageDetails.exports)
-    .map(function readControlName(publishedPath) {
-      return basename(publishedPath)
-    })
+  const scenesWithPainter = publishedNames
     .filter(function isThemeScene(controlName) {
       return controlName.endsWith('-scene')
     })
@@ -218,19 +243,19 @@ function copiesTheButtonAgainWhenTheCopyMatches() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
 
   try {
-    copyComponentFiles({
+    copyComponents({
       sourceDirectory,
-      name: 'button',
+      names: ['button'],
       destinationDirectory,
     })
 
-    const writtenAgain = copyComponentFiles({
+    const writtenAgain = copyComponents({
       sourceDirectory,
-      name: 'button',
+      names: ['button'],
       destinationDirectory,
     })
 
-    expect(writtenAgain).toEqual({ written: [], kept: [] })
+    expect(writtenAgain).toEqual({ written: [], kept: [], connected: [] })
   } finally {
     rmSync(destinationDirectory, { recursive: true })
   }
@@ -245,9 +270,9 @@ function keepsAChangedCopyAndAddsTheRest() {
     mkdirSync(dirname(designCopy))
     writeFileSync(designCopy, '// my own brand\n')
 
-    const added = copyComponentFiles({
+    const added = copyComponents({
       sourceDirectory,
-      name: 'switch',
+      names: ['switch'],
       destinationDirectory,
     })
 
@@ -267,9 +292,9 @@ function replacesAChangedCopyWhenAsked() {
     mkdirSync(dirname(designCopy))
     writeFileSync(designCopy, '// my own brand\n')
 
-    const added = copyComponentFiles({
+    const added = copyComponents({
       sourceDirectory,
-      name: 'switch',
+      names: ['switch'],
       destinationDirectory,
       isReplacing: true,
     })
@@ -300,13 +325,13 @@ const FILES_WITH_WORK_OF_OTHERS = [
 ]
 
 function keepsTheLicenseNoteInACopy() {
-  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
+  const destinationDirectory = makeAppOfVersion4()
 
   try {
     for (const { control, file, authors } of FILES_WITH_WORK_OF_OTHERS) {
-      copyComponentFiles({
+      copyComponents({
         sourceDirectory,
-        name: control,
+        names: [control],
         destinationDirectory,
       })
 
@@ -335,8 +360,7 @@ function bringsOnlyTheNotesItNeeds() {
     },
   )
 
-  for (const path of Object.keys(packageDetails.exports)) {
-    const control = path.replace('./', '')
+  for (const control of publishedNames) {
     const copiedFiles = listComponentFiles(sourceDirectory, control)
 
     const filesThatNeedANote = copiedFiles.filter(function needsNote(filePath) {
@@ -373,7 +397,7 @@ describe('license notes', function describeLicenseNotes() {
   )
 })
 
-describe('copyComponentFiles', function describeCopyComponentFiles() {
+describe('copyComponents', function describeCopyComponents() {
   test(
     'copies the button into the destination',
     copiesTheButtonIntoTheDestination,
@@ -403,7 +427,7 @@ function runsTheCliThroughASymlink() {
     execFileSync(process.execPath, [linkPath, 'add', 'button'], { cwd: root })
 
     const buttonCopy = readFileSync(
-      join(root, 'components', 'ui', 'buttons', 'button.tsx'),
+      join(root, 'components', 'ui', 'button.tsx'),
       'utf8',
     )
 
@@ -485,11 +509,7 @@ function copiesEveryNameInOneCommand() {
   runCliInANewApp(cliWords, function hasAllThree(outcome, copiedFolder) {
     expect(outcome.status).toBe(0)
 
-    const paths = [
-      'buttons/button.tsx',
-      'layout/card.tsx',
-      'dates-and-times/day-ring.tsx',
-    ]
+    const paths = ['button.tsx', 'card.tsx', 'day-ring.tsx']
 
     for (const path of paths) {
       const copy = join(copiedFolder, path)

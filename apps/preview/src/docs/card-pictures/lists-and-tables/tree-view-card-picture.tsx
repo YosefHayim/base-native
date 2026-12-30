@@ -5,7 +5,7 @@ import copy from '@/copy/tree-view.json'
 
 export function TreeViewCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <TreeView
         branches={workshopBranches}
         size="sm"
@@ -20,7 +20,7 @@ export function TreeViewCardPicture() {
 
 const plateWidth = 180
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: plateWidth,
   },

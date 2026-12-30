@@ -21,7 +21,11 @@ import {
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { keepFinger } from '../device/keep-finger'
@@ -138,7 +142,7 @@ export function SortableGrid<Item extends SortableGridItem>({
   style,
   entrance,
 }: SortableGridProps<Item>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('sortableGrid', englishSortableGridWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
@@ -834,7 +838,7 @@ export function SortableGrid<Item extends SortableGridItem>({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         aria-label={label}
         onLayout={measureGrid}
@@ -847,7 +851,7 @@ export function SortableGrid<Item extends SortableGridItem>({
         ref={frameRef}
         role="list"
         style={[
-          disabled && looks.disabled,
+          disabled && styles.disabled,
           gridWidth > 0 && { height: totalHeight },
         ]}
       >
@@ -925,8 +929,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -935,7 +939,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

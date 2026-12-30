@@ -1,18 +1,36 @@
 #!/usr/bin/env node
-import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, realpathSync } from 'node:fs'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from 'node:fs'
+import { dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { styleText } from 'node:util'
 
 import { findAppRoot } from './app-files.mjs'
 import {
-  copyEveryComponent,
+  copyComponents,
+  hasEveryPart,
   listDestinations,
-  pickComponentFile,
+  listNeededPackages,
+  listPublishedNames,
   planComponentCopies,
-} from './component-files.mjs'
+  planOneFileEach,
+} from './component-copies.mjs'
+import { pickComponentFile } from './component-files.mjs'
 import { addKitToApp, createAppWithKit } from './kit-command/add-kit.mjs'
+import {
+  hasInstalledPackages,
+  hasOlderPackage,
+  installPackages,
+  readPackageManager,
+  readPackagesOfApp,
+  runInAppFolder,
+  writeInstallCommand,
+} from './kit-command/app-packages.mjs'
 import { printReport, reportOnApp } from './kit-command/app-report.mjs'
 import {
   OPTIONS_OF_COMMANDS,
@@ -50,14 +68,14 @@ const MOST_SEARCH_RESULTS = 100
 
 const USAGE = `usage: touchmade <command>
 
-  init                    save where your components go, in touchmade.json
-      [--path <folder>] [--force]
-  add <name> <name> …     copy components into your app
+  init                    save where your components go, and start your design
+      [--path <folder>] [--force] [--no-install]
+  add <name> <name> …     copy components into your app, one file for each
       [--overwrite]       take the new files, also where you changed yours
       [--diff [file]]     show what is different, write nothing
       [--dry-run]         show which files would come, write nothing
       [--view [file]]     show the code, write nothing
-      [--path <folder>] [--all] [--beside]
+      [--path <folder>] [--all] [--beside] [--no-install]
   add --kit <code>        copy a kit from https://touchmade.dev/design
       [--overwrite] [--path <folder>] [--beside]
   create <folder> --kit <code> [--no-install]
@@ -82,14 +100,6 @@ function readPackageDetails() {
   const packageFile = join(readSourceDirectory(), '..', 'package.json')
 
   return JSON.parse(readFileSync(packageFile, 'utf8'))
-}
-
-function listPublishedNames() {
-  const publishedPaths = Object.keys(readPackageDetails().exports)
-
-  return publishedPaths.map(function readName(path) {
-    return path.replace('./', '')
-  })
 }
 
 // "card" becomes "c", "a", "r", "d", "ca", "ar" and "rd". The single letters
@@ -488,14 +498,84 @@ function addComponents({ names: words, options }) {
     return
   }
 
-  const { written, kept } = copyEveryComponent({ ...copyRequest, isReplacing })
+  const { written, kept, connected } = copyComponents({
+    ...copyRequest,
+    isReplacing,
+  })
+  const bringsOneFileEach = hasEveryPart(destinationDirectory) == false
 
   written.forEach(printFile)
-  printFilesOfTheApp(filesOfTheApp)
+
+  // Only these names come along when every component is one file.
+  if (bringsOneFileEach == false) {
+    printFilesOfTheApp(filesOfTheApp)
+  }
+
+  printConnected(connected)
   printKept(sameCommand, kept)
 
   if (kept.length > 0) {
     console.log(`To see what is different: ${sameCommand} --diff`)
+  }
+
+  addPackages({
+    neededPackages: listNeededPackages(copyRequest),
+    skipsInstall: options['no-install'],
+  })
+}
+
+function printConnected(files) {
+  if (files.length == 0) {
+    return
+  }
+
+  console.log('\nThese now use your own copy, not the one of the package:')
+  files.forEach(printFile)
+}
+
+// An app without them can't start, so they come along, as with shadcn.
+function addPackages({ neededPackages, skipsInstall }) {
+  const appRoot = findAppRoot(process.cwd())
+  const packages = readPackagesOfApp(appRoot)
+  const { name: kitName, version } = readPackageDetails()
+  const missingPackages = neededPackages.filter(function isMissing(name) {
+    return packages?.[name] == null
+  })
+
+  const isKitThere =
+    neededPackages.includes(kitName) &&
+    missingPackages.includes(kitName) == false
+
+  if (
+    isKitThere &&
+    hasOlderPackage({ appFolder: appRoot, name: kitName, version })
+  ) {
+    missingPackages.push(`${kitName}@${version}`)
+  }
+
+  if (missingPackages.length == 0) {
+    return
+  }
+
+  const command = writeInstallCommand(packages, missingPackages)
+
+  if (skipsInstall || hasInstalledPackages(appRoot) == false) {
+    console.log(`\nYour app still needs: ${command.join(' ')}`)
+    return
+  }
+
+  console.log(`\nInstalling ${missingPackages.join(' and ')}.`)
+
+  const isInstalled = installPackages({
+    packages,
+    packageNames: missingPackages,
+    appRoot,
+  })
+
+  if (isInstalled == false) {
+    console.error('\nThat did not work. Your files are there. Try again with:')
+    console.error(command.join(' '))
+    process.exitCode = 1
   }
 }
 
@@ -506,14 +586,13 @@ function printComponentCode(names) {
 
   stopAtUnknownNames(names)
 
-  const sourceDirectory = readSourceDirectory()
-  const files = names.map(function findFile(name) {
-    const original = pickComponentFile(name, sourceDirectory)
-
-    return { path: relative(sourceDirectory, original), original }
+  const copies = planOneFileEach({
+    names,
+    sourceDirectory: readSourceDirectory(),
+    destinationDirectory: chooseDestinationDirectory(),
   })
 
-  printCode(files)
+  printCode(copies)
 }
 
 function readWholeNumber(typedNumber, usualNumber) {
@@ -645,15 +724,55 @@ function initApp({ names, options }) {
   stopAtOldCopies('npx touchmade init', oldCopies)
   stopAtWriteProblem(copyRequest)
 
-  const settingsFile = writeSettingsFile({ appRoot, place })
-  const { written } = copyEveryComponent({ ...copyRequest, isReplacing: false })
+  printFile(writeSettingsFile({ appRoot, place }))
 
-  printFile(settingsFile)
-  written.forEach(printFile)
+  if (hasEveryPart(place)) {
+    const { written } = copyComponents({ ...copyRequest, isReplacing: false })
+
+    written.forEach(printFile)
+  } else {
+    startDesign(place)
+    addPackages({
+      neededPackages: ['touchmade'],
+      skipsInstall: options['no-install'],
+    })
+  }
+
   console.log(`\nYour components go to ${place}`)
-  console.log('Most of them draw icons: npx expo install react-native-svg')
   console.log('Add your first one: npx touchmade add button')
 }
+
+// The one file in which an app chooses its colors, corners and font.
+function startDesign(place) {
+  const designFile = join(place, 'app-design.tsx')
+
+  if (existsSync(designFile)) {
+    return
+  }
+
+  mkdirSync(place, { recursive: true })
+  writeFileSync(designFile, FIRST_DESIGN)
+  printFile(designFile)
+  console.log('\nPut <AppDesign> around your app, to give it your design.')
+}
+
+const FIRST_DESIGN = `import type { ReactNode } from 'react'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+
+// Your design. Every component inside AppDesign follows it.
+// To see it change while you choose: https://touchmade.dev/design
+const design = createDesign({
+  // brand: '#2f6b4f',
+  corners: 'soft',
+  density: 'regular',
+  shadows: 'soft',
+})
+
+export function AppDesign({ children }: { children: ReactNode }) {
+  return <DesignProvider design={design}>{children}</DesignProvider>
+}
+`
 
 function choosePlaceToSave({ appRoot, typedPath }) {
   if (typedPath != null) {
@@ -768,15 +887,7 @@ function createApp({ names, options }) {
 
   console.log(`\nInstalling its packages with ${packageManager}.`)
 
-  const installation = spawnSync(packageManager, ['install'], {
-    cwd: appFolder,
-    env: readEnvironmentWithoutNpx(),
-    stdio: 'inherit',
-    // Windows starts npm and the others through a file of its shell.
-    shell: process.platform == 'win32',
-  })
-
-  if (installation.status == 0) {
+  if (runInAppFolder([packageManager, 'install'], appFolder)) {
     printWayToStart(folderName, null)
     return
   }
@@ -785,18 +896,6 @@ function createApp({ names, options }) {
   console.error('Your files are there. Check your internet, and try again.')
   printWayToStart(folderName, `${packageManager} install`)
   process.exit(1)
-}
-
-// npx hands its own settings on, and npm refuses some of them in an app. The
-// installation reads the settings of this computer by itself.
-function readEnvironmentWithoutNpx() {
-  const otherVariables = Object.entries(process.env).filter(
-    function isNoSetting([name]) {
-      return name.toLowerCase().startsWith('npm_config_') == false
-    },
-  )
-
-  return Object.fromEntries(otherVariables)
 }
 
 function printWayToStart(folderName, installCommand) {
@@ -814,16 +913,6 @@ function printPicksWithoutExample(names) {
   if (names.length > 0) {
     console.log(`\nIn components/ui, without an example: ${names.join(', ')}`)
   }
-}
-
-// npm, pnpm, yarn and bun tell a command which of them started it.
-function readPackageManager() {
-  const startedBy = process.env.npm_config_user_agent ?? ''
-  const packageManager = ['pnpm', 'yarn', 'bun'].find(function isUsed(name) {
-    return startedBy.startsWith(name)
-  })
-
-  return packageManager ?? 'npm'
 }
 
 function goToFolder(folder) {

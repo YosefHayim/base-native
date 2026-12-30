@@ -20,12 +20,12 @@ export function ScrollProgressExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.looksNote} title={copy.looksTitle}>
         <ExampleCase api={copy.barApi} name={copy.barName} span="full">
-          <ScrollProgressGroup style={looks.page}>
+          <ScrollProgressGroup style={styles.page}>
             <ScrollProgress entrance="none" variant="bar" />
             <ScrollProgressView
-              contentStyle={looks.text}
+              contentStyle={styles.text}
               label={copy.showcaseLabel}
-              style={looks.window}
+              style={styles.window}
             >
               <Recipe />
             </ScrollProgressView>
@@ -33,16 +33,16 @@ export function ScrollProgressExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.lineApi} name={copy.lineName} span="half">
-          <ScrollProgressGroup style={looks.page}>
+          <ScrollProgressGroup style={styles.page}>
             <ScrollProgress entrance="none" />
             <PlainText />
           </ScrollProgressGroup>
         </ExampleCase>
 
         <ExampleCase api={copy.ringApi} name={copy.ringName} span="half">
-          <ScrollProgressGroup style={looks.page}>
+          <ScrollProgressGroup style={styles.page}>
             <PlainText />
-            <View style={looks.corner}>
+            <View style={styles.corner}>
               <ScrollProgress entrance="none" variant="ring" />
             </View>
           </ScrollProgressGroup>
@@ -55,14 +55,14 @@ export function ScrollProgressExamples() {
 function PlainText() {
   return (
     <ScrollProgressView
-      contentStyle={looks.plain}
+      contentStyle={styles.plain}
       label={copy.plainLabel}
-      style={looks.window}
+      style={styles.window}
     >
-      <Text style={looks.title}>{copy.plainTitle}</Text>
+      <Text style={styles.title}>{copy.plainTitle}</Text>
       {copy.plainParagraphs.map(function showParagraph(paragraph) {
         return (
-          <Text key={paragraph} style={looks.paragraph}>
+          <Text key={paragraph} style={styles.paragraph}>
             {paragraph}
           </Text>
         )
@@ -71,7 +71,7 @@ function PlainText() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: '100%',
     maxWidth: 440,

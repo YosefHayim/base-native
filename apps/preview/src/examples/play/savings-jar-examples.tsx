@@ -118,10 +118,10 @@ function RainyDays() {
   }
 
   return (
-    <View style={looks.jarAndButtons}>
+    <View style={styles.jarAndButtons}>
       <SavingsJar label={copy.bothWaysLabel} max={500} value={saved} />
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           disabled={saved == 0}
           entrance="none"
@@ -146,7 +146,7 @@ function writeKilos(amount: number): string {
   return `${amount} kg`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   jarAndButtons: {
     gap: 16,
   },

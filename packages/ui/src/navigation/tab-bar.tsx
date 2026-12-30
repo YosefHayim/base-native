@@ -16,7 +16,7 @@ import {
   type UnreadCountWords,
 } from '../buttons/unread-count-words'
 import type { ColorToken, Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -34,6 +34,7 @@ import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane, MovingMarker } from '../motion/moving-marker'
 import { Text } from '../words-and-labels/text'
+import { type TabDrop, useIsDropShown } from './tab-drop'
 
 const INDICATOR_WIDTH = 56
 
@@ -53,6 +54,8 @@ interface TabBarProps {
   words?: SomeWords<UnreadCountWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+  // A clear drop in front of the tabs, such as GlassDrop from glass-drop.
+  drop?: TabDrop
 }
 
 interface TabBarFrame {
@@ -77,6 +80,12 @@ interface TabBarTabButtonProps {
   tab: TabBarTab
 }
 
+interface TabBarTabFaceProps {
+  isLast: boolean
+  isShownActive: boolean
+  tab: TabBarTab
+}
+
 interface TabBarIndicatorSlotProps {
   frame: TabBarFrame | null
 }
@@ -97,8 +106,9 @@ export function TabBar({
   words: passedWords,
   style,
   entrance,
+  drop: Drop,
 }: TabBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
@@ -121,16 +131,32 @@ export function TabBar({
 
   const activeName = readActiveTabName(tabs, requestedName)
   const activeFrame = findTabBarFrame(frames, activeName)
-  const isLiquid = selectionMotion == 'liquid'
+  const isDropShown = useIsDropShown(Drop)
+  const [row, setRow] = useState({ width: 0, height: 0 })
+  // A marker that a finger can carry, the liquid one or the drop.
+  const isDraggable = selectionMotion == 'liquid' || isDropShown
+  let markerWidth: number | undefined = INDICATOR_WIDTH
+
+  // The drop is as wide as its whole tab.
+  if (isDropShown) {
+    markerWidth = undefined
+  }
+
   const marker = useMarkerChoices({
     value: activeName,
     onChoose: chooseTab,
-    markerWidth: INDICATOR_WIDTH,
+    ...(markerWidth != null && { markerWidth }),
   })
+
+  function rememberRow(event: LayoutChangeEvent) {
+    const { width, height } = event.nativeEvent.layout
+
+    setRow({ width, height })
+  }
 
   let shownName = activeName
 
-  if (isLiquid) {
+  if (isDraggable) {
     shownName = marker.shownValue
   }
 
@@ -142,7 +168,7 @@ export function TabBar({
         isLast={tab == tabs.at(-1)}
         isShownActive={tab.name == shownName}
         key={tab.name}
-        marker={pickSharedMarker(marker, isLiquid)}
+        marker={pickSharedMarker(marker, isDraggable)}
         onChoose={chooseTab}
         onMeasure={rememberTabFrame}
         tab={tab}
@@ -153,22 +179,23 @@ export function TabBar({
   // The other direction puts every tab in a new place, and a browser only
   // reports a new size. Drawn anew, they are all measured again.
   return (
-    <Entrance preset={entrance} style={[looks.entrance, style]}>
+    <Entrance preset={entrance} style={[styles.entrance, style]}>
       <View
         accessibilityRole="tablist"
         key={String(isRightToLeft)}
-        style={[looks.bar, isLiquid && looks.draggable]}
-        {...(isLiquid && marker.touches)}
+        style={[styles.bar, isDraggable && styles.draggable]}
+        onLayout={rememberRow}
+        {...(isDraggable && marker.touches)}
       >
-        <MarkerLane style={looks.markerLane}>
-          {isLiquid == false && <TabBarIndicatorSlot frame={activeFrame} />}
+        <MarkerLane style={styles.markerLane}>
+          {isDraggable == false && <TabBarIndicatorSlot frame={activeFrame} />}
 
-          {isLiquid && marker.goal != null && (
+          {isDraggable && isDropShown == false && marker.goal != null && (
             <MovingMarker
               goal={marker.goal}
               radius={design.controlHeightSmall}
               raised={false}
-              style={looks.marker}
+              style={styles.marker}
               thickness={design.controlHeightSmall}
               onMove={marker.followMarker}
             />
@@ -176,6 +203,31 @@ export function TabBar({
         </MarkerLane>
 
         {tabs.map(showTab)}
+
+        {isDropShown &&
+          Drop != null &&
+          marker.goal != null &&
+          row.width > 0 && (
+            <Drop
+              goal={marker.goal}
+              row={row}
+              rowStyle={styles.bar}
+              surface={design.background}
+              onMove={marker.followMarker}
+            >
+              {tabs.map(function showTabAgain(tab) {
+                return (
+                  <View key={tab.name} style={styles.tab}>
+                    <TabBarTabFace
+                      isLast={tab == tabs.at(-1)}
+                      isShownActive={tab.name == shownName}
+                      tab={tab}
+                    />
+                  </View>
+                )
+              })}
+            </Drop>
+          )}
       </View>
     </Entrance>
   )
@@ -183,9 +235,9 @@ export function TabBar({
 
 function pickSharedMarker(
   marker: MarkerChoices,
-  isLiquid: boolean,
+  isDraggable: boolean,
 ): MarkerChoices | null {
-  if (isLiquid) {
+  if (isDraggable) {
     return marker
   }
 
@@ -202,8 +254,7 @@ function TabBarTabButton({
   onMeasure,
   tab,
 }: TabBarTabButtonProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
+  const styles = useStyles(createStyles)
   const markerEvents = marker?.readChoiceEvents(tab.name)
 
   function handlePress() {
@@ -233,14 +284,12 @@ function TabBarTabButton({
 
   function pickTabLook({ pressed }: TabBarPress) {
     if (pressed) {
-      return [looks.tab, looks.tabPressed]
+      return [styles.tab, styles.tabPressed]
     }
 
-    return looks.tab
+    return styles.tab
   }
 
-  const iconColor = pickIconColor(isShownActive)
-  const labelLook = pickLabelLook(isShownActive, looks)
   const { count, hasDot, label } = tab
   const unreadLabel = readUnreadLabel({ label, count, hasDot, describeUnread })
 
@@ -258,8 +307,23 @@ function TabBarTabButton({
       }
       style={pickTabLook}
     >
-      <View style={looks.iconSeat}>
-        <View style={looks.iconGlyph}>
+      <TabBarTabFace isLast={isLast} isShownActive={isShownActive} tab={tab} />
+    </Pressable>
+  )
+}
+
+// What a tab shows. The drop draws it once more, without the press.
+function TabBarTabFace({ isLast, isShownActive, tab }: TabBarTabFaceProps) {
+  const styles = useStyles(createStyles)
+  const design = useDesign()
+  const iconColor = pickIconColor(isShownActive)
+  const labelLook = pickLabelLook(isShownActive, styles)
+  const { count, hasDot, label } = tab
+
+  return (
+    <>
+      <View style={styles.iconSeat}>
+        <View style={styles.iconGlyph}>
           <Icon
             color={iconColor}
             height={design.controlHeightExtraSmall}
@@ -268,16 +332,16 @@ function TabBarTabButton({
           />
           <UnreadCount
             count={count}
-            dotStyle={looks.dotPlace}
+            dotStyle={styles.dotPlace}
             hasDot={hasDot}
-            style={[looks.countPlace, isLast && looks.lastCountPlace]}
+            style={[styles.countPlace, isLast && styles.lastCountPlace]}
           />
         </View>
       </View>
       <Text numberOfLines={1} style={labelLook}>
         {label}
       </Text>
-    </Pressable>
+    </>
   )
 }
 
@@ -290,7 +354,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 }
 
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const shift = useAnimatedValue(readIndicatorShift(frame))
   const hasPlaced = useRef(false)
@@ -312,7 +376,10 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   const motionLook = readIndicatorMotion(shift)
 
   return (
-    <Animated.View pointerEvents="none" style={[looks.indicator, motionLook]} />
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.indicator, motionLook]}
+    />
   )
 }
 
@@ -407,12 +474,12 @@ function pickIconColor(isActive: boolean): ColorToken {
   return 'mutedForeground'
 }
 
-function pickLabelLook(isActive: boolean, looks: Looks) {
+function pickLabelLook(isActive: boolean, styles: Styles) {
   if (isActive) {
-    return looks.labelActive
+    return styles.labelActive
   }
 
-  return looks.labelQuiet
+  return styles.labelQuiet
 }
 
 function readIndicatorShift(frame: TabBarFrame): number {
@@ -442,8 +509,8 @@ function playIndicatorSlide(
   slide.start()
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     entrance: {
       alignSelf: 'stretch',
       width: '100%',
@@ -540,11 +607,11 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 const SLIDE_MILLISECONDS = 200
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

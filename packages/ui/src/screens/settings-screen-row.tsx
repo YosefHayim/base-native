@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useScreenSend } from '../hooks/use-screen-send'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
@@ -129,7 +129,7 @@ interface ChoiceRowProps {
 }
 
 function ChoiceRow({ row, isSearched, failedMessage }: ChoiceRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isSending, problem, send } = useScreenSend(failedMessage)
   const [askedChoiceId, setAskedChoiceId] = useState(row.chosenId)
   // Null until the person opens or closes it.
@@ -173,7 +173,7 @@ function ChoiceRow({ row, isSearched, failedMessage }: ChoiceRowProps) {
           <View
             accessibilityLabel={row.title}
             accessibilityRole="radiogroup"
-            style={row.icon != null && looks.besideTheIcon}
+            style={row.icon != null && styles.besideTheIcon}
           >
             {row.choices.map(function drawChoice(choice) {
               return (
@@ -217,20 +217,20 @@ interface RowProblemProps {
 }
 
 function RowProblem({ message, hasIcon }: RowProblemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       accessibilityLiveRegion="polite"
-      style={hasIcon && looks.besideTheIcon}
+      style={hasIcon && styles.besideTheIcon}
     >
-      {message != null && <Text style={looks.problem}>{message}</Text>}
+      {message != null && <Text style={styles.problem}>{message}</Text>}
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     besideTheIcon: {
       marginStart: 38,
     },
@@ -242,7 +242,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

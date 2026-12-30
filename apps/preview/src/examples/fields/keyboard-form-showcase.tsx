@@ -41,12 +41,12 @@ export function KeyboardFormShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.screen} onBlur={stopTyping} onFocus={startTyping}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <View style={styles.screen} onBlur={stopTyping} onFocus={startTyping}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
         <KeyboardForm
           bar="while-typing"
-          contentStyle={looks.fields}
+          contentStyle={styles.fields}
           entrance="none"
         >
           <TextField
@@ -70,7 +70,7 @@ export function KeyboardFormShowcase() {
             value={street}
             onChangeText={setStreet}
           />
-          <View style={looks.fieldWithError}>
+          <View style={styles.fieldWithError}>
             <TextField
               entrance="none"
               invalid={isPostcodeShort}
@@ -126,7 +126,7 @@ function DrawnKeyboard({ isShown }: { isShown: boolean }) {
   }
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.keyboard}>
+    <View aria-hidden pointerEvents="none" style={styles.keyboard}>
       {copy.keyRows.map(function showKeyRow(keys) {
         return <KeyRow key={keys} keys={keys} />
       })}
@@ -136,11 +136,11 @@ function DrawnKeyboard({ isShown }: { isShown: boolean }) {
 
 function KeyRow({ keys }: { keys: string }) {
   return (
-    <View dir="ltr" style={looks.keyRow}>
+    <View dir="ltr" style={styles.keyRow}>
       {Array.from(keys).map(function showKey(letter) {
         return (
-          <View key={letter} style={looks.key}>
-            <Text style={looks.letter}>{letter}</Text>
+          <View key={letter} style={styles.key}>
+            <Text style={styles.letter}>{letter}</Text>
           </View>
         )
       })}
@@ -148,7 +148,7 @@ function KeyRow({ keys }: { keys: string }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     height: 460,
     margin: -24,

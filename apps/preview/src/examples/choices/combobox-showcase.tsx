@@ -32,7 +32,7 @@ export function ComboboxShowcase() {
     <ShowcaseSheet>
       <View>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseChange}</Text>
+        <Text style={styles.line}>{copy.showcaseChange}</Text>
       </View>
 
       <Combobox
@@ -74,7 +74,7 @@ function readAskLabel(isAsked: boolean, reviewer: string | null) {
   return copy.showcaseAsk
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

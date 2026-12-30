@@ -9,7 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -87,7 +91,7 @@ export function SortDeck({
   disabled = false,
   style,
 }: SortDeckProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords('sortDeck', englishWords, {
     ...passedWords,
@@ -227,7 +231,7 @@ export function SortDeck({
   }
 
   return (
-    <View onKeyDown={handleKeyDown} style={[looks.outside, style]}>
+    <View onKeyDown={handleKeyDown} style={[styles.outside, style]}>
       <View
         accessibilityActions={listActions(sides, words.undo)}
         accessibilityLabel={stageLabel}
@@ -251,10 +255,10 @@ export function SortDeck({
         }}
         onLayout={rememberWidth}
         role="group"
-        style={[looks.stage, stageSize]}
+        style={[styles.stage, stageSize]}
         tabIndex={0}
       >
-        {topItem == null && <View style={looks.empty}>{empty}</View>}
+        {topItem == null && <View style={styles.empty}>{empty}</View>}
 
         {width > 0 &&
           shownItems.map(function drawCard(card) {
@@ -294,8 +298,8 @@ export function SortDeck({
           })}
       </View>
 
-      <View style={looks.status}>
-        <MovingNumber effect={numberEffect} style={looks.count}>
+      <View style={styles.status}>
+        <MovingNumber effect={numberEffect} style={styles.count}>
           {count}
         </MovingNumber>
 
@@ -304,16 +308,16 @@ export function SortDeck({
           aria-disabled={canUndo == false}
           disabled={canUndo == false}
           onPress={undo}
-          style={[looks.undo, canUndo == false && looks.faded]}
+          style={[styles.undo, canUndo == false && styles.faded]}
         >
-          <Text style={looks.undoText}>{`↺ ${words.undo}`}</Text>
+          <Text style={styles.undoText}>{`↺ ${words.undo}`}</Text>
         </Pressable>
       </View>
 
       {/* A throw to the right stays on the right in every language. */}
       <View
         dir={BUTTONS_DIRECTION}
-        style={[looks.buttons, isFlippedByPhone() && looks.unflipped]}
+        style={[styles.buttons, isFlippedByPhone() && styles.unflipped]}
       >
         {shownSides.map(function drawButton(side) {
           const word = sides[side]
@@ -336,16 +340,16 @@ export function SortDeck({
               }}
               style={function pickStyle({ pressed }) {
                 return [
-                  looks.button,
-                  isMain && looks.mainButton,
-                  pressed && looks.pressed,
-                  canDecide == false && looks.faded,
+                  styles.button,
+                  isMain && styles.mainButton,
+                  pressed && styles.pressed,
+                  canDecide == false && styles.faded,
                 ]
               }}
             >
               <Text
                 numberOfLines={1}
-                style={[looks.buttonText, isMain && looks.mainText]}
+                style={[styles.buttonText, isMain && styles.mainText]}
               >
                 {writeButtonText(side, word)}
               </Text>
@@ -411,8 +415,8 @@ const DRAWN_CARDS = 3
 // Room under the top card for the edges of the two below it.
 const EDGES_HEIGHT = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: 10,
@@ -489,7 +493,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

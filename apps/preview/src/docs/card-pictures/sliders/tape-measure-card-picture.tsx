@@ -6,13 +6,13 @@ export function TapeMeasureCardPicture() {
     <TapeMeasure
       defaultValue={172}
       label="Height"
-      style={looks.tape}
+      style={styles.tape}
       unitLabel="cm"
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tape: {
     width: 220,
   },

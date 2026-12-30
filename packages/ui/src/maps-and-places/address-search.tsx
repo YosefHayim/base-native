@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -121,7 +121,7 @@ export function AddressSearch({
   style,
   entrance,
 }: AddressSearchProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('addressSearch', englishWords, {
     ...passedWords,
     address: passedLabel ?? passedWords?.address,
@@ -177,7 +177,7 @@ export function AddressSearch({
 
   if (address == null) {
     return (
-      <Entrance preset={entrance} style={[looks.whole, style]}>
+      <Entrance preset={entrance} style={[styles.whole, style]}>
         <CrossFade name="search">
           <AddressSearchBox
             attribution={attribution}
@@ -198,15 +198,15 @@ export function AddressSearch({
 
   // The same CrossFade as above, so the fields open where the search was.
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
       <CrossFade name="fields">
-        <View style={looks.heading}>
-          <Text style={looks.title}>{label}</Text>
+        <View style={styles.heading}>
+          <Text style={styles.title}>{label}</Text>
           <Button
             entrance="none"
             label={words.searchAgain}
             size="sm"
-            style={looks.searchAgain}
+            style={styles.searchAgain}
             variant="ghost"
             onPress={searchAgain}
           />
@@ -233,8 +233,8 @@ export const AMERICAN_ADDRESS_FIELDS: readonly AddressField[] = [
   { part: 'postalCode', label: englishWords.zipCode, width: 'half' },
 ]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -258,7 +258,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

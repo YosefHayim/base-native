@@ -17,13 +17,13 @@ export function StoryPlace({ children }: StoryPlaceProps) {
   }
 
   return (
-    <View id={mark} onLayout={markAsMeasured} style={looks.pad}>
+    <View id={mark} onLayout={markAsMeasured} style={styles.pad}>
       {children}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pad: {
     flex: 1,
     padding: 24,

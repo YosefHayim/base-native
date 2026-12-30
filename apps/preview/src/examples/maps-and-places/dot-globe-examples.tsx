@@ -19,7 +19,7 @@ export function DotGlobeExamples() {
             arcs={copy.journey}
             defaultCenter={PACIFIC}
             places={copy.cities}
-            style={looks.globe}
+            style={styles.globe}
             turnsAlone={false}
           />
         </ExampleCase>
@@ -28,7 +28,7 @@ export function DotGlobeExamples() {
           <DotGlobe
             defaultValue="mumbai"
             places={copy.cities}
-            style={looks.globe}
+            style={styles.globe}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -39,27 +39,27 @@ export function DotGlobeExamples() {
           name={copy.customersName}
           span="half"
         >
-          <DotGlobe places={copy.cities} style={looks.globe} />
+          <DotGlobe places={copy.cities} style={styles.globe} />
         </ExampleCase>
 
         <ExampleCase api={copy.stillApi} name={copy.stillName} span="half">
           <DotGlobe
             arcs={copy.parcels}
             places={copy.cities}
-            style={looks.globe}
+            style={styles.globe}
             turnsAlone={false}
           />
         </ExampleCase>
 
         <ExampleCase api={copy.emptyApi} name={copy.emptyName} span="half">
-          <DotGlobe places={[]} style={looks.globe} />
+          <DotGlobe places={[]} style={styles.globe} />
         </ExampleCase>
       </ExampleGroup>
     </ExampleBoard>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   globe: {
     height: 400,
   },

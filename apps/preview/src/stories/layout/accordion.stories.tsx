@@ -60,7 +60,7 @@ function AccordionStory() {
     <Accordion
       collapsible
       defaultValue={copy.firstSectionKey}
-      style={looks.accordion}
+      style={styles.accordion}
       type="single"
     >
       {ACCORDION_SECTIONS.map(showAccordionSection)}
@@ -68,7 +68,7 @@ function AccordionStory() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   accordion: {
     maxWidth: design.dialogMaxWidth,
   },

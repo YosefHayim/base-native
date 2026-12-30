@@ -17,12 +17,12 @@ export const LETTER_GROUND = 'var(--letter-ground)'
 // through: the light and everything else is painted over it.
 export function Photo({ photo }: { photo: ServicePhoto }) {
   if (photo.kind == 'own') {
-    return <Image source={{ uri: photo.address }} style={looks.photo} />
+    return <Image source={{ uri: photo.address }} style={styles.photo} />
   }
 
   return (
-    <View style={looks.painted}>
-      <Image source={photoFiles[photo.name]} style={looks.photo} />
+    <View style={styles.painted}>
+      <Image source={photoFiles[photo.name]} style={styles.photo} />
     </View>
   )
 }
@@ -54,8 +54,8 @@ export function ServicePicture({
   // A service without a picture carries its first letter, in the same color.
   if (picture == null) {
     return (
-      <View style={[looks.frame, looks.letterFrame, frame]}>
-        <Text style={[looks.letter, { fontSize: Math.min(height * 0.5, 72) }]}>
+      <View style={[styles.frame, styles.letterFrame, frame]}>
+        <Text style={[styles.letter, { fontSize: Math.min(height * 0.5, 72) }]}>
           {name.slice(0, 1)}
         </Text>
       </View>
@@ -67,7 +67,7 @@ export function ServicePicture({
   const fill = { width: photoWidth, height: photoWidth / PHOTO_RATIO }
 
   return (
-    <View style={[looks.frame, frame]}>
+    <View style={[styles.frame, frame]}>
       <View style={fill}>
         {crop == null && <Photo photo={photo} />}
         {crop != null && (
@@ -92,13 +92,13 @@ export function ChosenService({
   service: Service
 }) {
   return (
-    <View style={looks.chosen}>
+    <View style={styles.chosen}>
       <ServicePicture height={64} service={service} width={80} />
-      <View style={looks.chosenWords}>
-        <Text numberOfLines={1} style={looks.chosenName}>
+      <View style={styles.chosenWords}>
+        <Text numberOfLines={1} style={styles.chosenName}>
           {service.name}
         </Text>
-        <Text style={looks.chosenLine}>
+        <Text style={styles.chosenLine}>
           {writeStory(words.client.lengthAndPrice, story)}
         </Text>
       </View>
@@ -106,7 +106,7 @@ export function ChosenService({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   photo: {
     width: '100%',
     height: '100%',

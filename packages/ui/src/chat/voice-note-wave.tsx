@@ -11,7 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
@@ -85,7 +85,7 @@ export function VoiceNoteWave({
   to = 1,
   scatter,
 }: VoiceNoteWaveProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [width, setWidth] = useState(0)
 
@@ -121,7 +121,7 @@ export function VoiceNoteWave({
   }
 
   return (
-    <View aria-hidden={true} onLayout={rememberWidth} style={looks.wave}>
+    <View aria-hidden={true} onLayout={rememberWidth} style={styles.wave}>
       {Array.from(bars.entries(), function drawBar([barNumber, level]) {
         const start = barNumber * barStep
         const share = (start + barWidth / 2) / width
@@ -157,7 +157,7 @@ function VoiceNoteBar({
   isTrimmedAway,
   fall,
 }: VoiceNoteBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const size = {
     start,
     top: WAVE_HEIGHT / 2 - halfHeight,
@@ -168,10 +168,10 @@ function VoiceNoteBar({
 
   return (
     <Animated.View
-      style={[looks.bar, isTrimmedAway && looks.trimmedBar, size, fall]}
+      style={[styles.bar, isTrimmedAway && styles.trimmedBar, size, fall]}
     >
       {isTrimmedAway == false && (
-        <View style={[looks.playedBar, { width: playedWidth }]} />
+        <View style={[styles.playedBar, { width: playedWidth }]} />
       )}
     </Animated.View>
   )
@@ -221,7 +221,7 @@ export function VoiceNoteWaveTrack({
   onTrim,
   describeSeconds,
 }: WaveTrackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const grab = useRef<{ what: Grabbed; pageX: number; seconds: number }>({
@@ -315,11 +315,11 @@ export function VoiceNoteWaveTrack({
   })
 
   return (
-    <View {...frameTouches} style={looks.trackFrame}>
+    <View {...frameTouches} style={styles.trackFrame}>
       <View
         {...pictureTouches}
         onLayout={rememberWidth}
-        style={[looks.track, onTrim != null && looks.trimTrack]}
+        style={[styles.track, onTrim != null && styles.trimTrack]}
       >
         {/* The drawing takes no touches, so the place is measured on the track. */}
         <View pointerEvents="none">
@@ -334,7 +334,7 @@ export function VoiceNoteWaveTrack({
           {position > start && (
             <View
               style={[
-                looks.playhead,
+                styles.playhead,
                 { start: `${(position / length) * 100}%` },
               ]}
             />
@@ -343,10 +343,10 @@ export function VoiceNoteWaveTrack({
           {onTrim != null && (
             <>
               <View
-                style={[looks.handle, { start: `${(start / length) * 100}%` }]}
+                style={[styles.handle, { start: `${(start / length) * 100}%` }]}
               />
               <View
-                style={[looks.handle, { start: `${(end / length) * 100}%` }]}
+                style={[styles.handle, { start: `${(end / length) * 100}%` }]}
               />
             </>
           )}
@@ -404,13 +404,13 @@ function VoiceNoteSlider({
   onChange,
   handleAt,
 }: VoiceNoteSliderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [isFocused, setIsFocused] = useState(false)
   let handlePlace: StyleProp<ViewStyle> = null
 
   if (handleAt != null) {
-    handlePlace = [looks.handleSlider, { start: `${handleAt * 100}%` }]
+    handlePlace = [styles.handleSlider, { start: `${handleAt * 100}%` }]
   }
 
   function handleKeyDown(event: KeyDownEvent) {
@@ -464,7 +464,7 @@ function VoiceNoteSlider({
       }}
       onKeyDown={handleKeyDown}
       pointerEvents="none"
-      style={[looks.slider, handlePlace, isFocused && looks.focused]}
+      style={[styles.slider, handlePlace, isFocused && styles.focused]}
       aria-valuemax={Math.round(most)}
       aria-valuemin={0}
       aria-valuenow={Math.round(now)}
@@ -480,8 +480,8 @@ const QUIET_HALF = 1.5
 const LOUDEST_HALF = 17
 const HANDLE_REACH = 22
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     wave: {
       height: WAVE_HEIGHT,
     },
@@ -553,7 +553,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

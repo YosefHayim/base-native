@@ -20,7 +20,7 @@ export function WebsiteWindow({ pages, height }: WebsiteWindowProps) {
   })
 
   return (
-    <View style={[looks.window, { height }]}>
+    <View style={[styles.window, { height }]}>
       <ExpoRoot
         context={siteFiles}
         location={`/components/${firstPage}`}
@@ -55,7 +55,7 @@ function createSiteFiles(pages: Record<string, ComponentType>) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     width: '100%',
   },

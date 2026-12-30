@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import type { AppKit } from '@/app-kit/kit-address'
 import { KitView } from '@/app-kit/kit-view'
@@ -29,7 +29,7 @@ interface DesignEditorProps {
 const narrowestWindowWithSidePanel = 1180
 
 export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [shownView, setShownView] = useState<EditorView>('app')
   const [wasBoardOpened, setBoardOpened] = useState(false)
 
@@ -51,7 +51,7 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
   const hasSidePanel = viewport.width >= narrowestWindowWithSidePanel
 
   return (
-    <View style={[looks.editor, hasSidePanel && looks.editorWithSidePanel]}>
+    <View style={[styles.editor, hasSidePanel && styles.editorWithSidePanel]}>
       {hasSidePanel && (
         <StickyBox place="side">
           <SettingsPanel
@@ -72,24 +72,24 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
 
       <View
         id="design-result"
-        style={[looks.result, hasSidePanel && looks.resultBesidePanel]}
+        style={[styles.result, hasSidePanel && styles.resultBesidePanel]}
       >
-        <View style={looks.resultTop}>
+        <View style={styles.resultTop}>
           <TextTabs
             chosenName={shownView}
             tabs={editorViews}
             onChoose={handleChooseView}
           />
-          <Text style={looks.line}>{writeAdjustedLine(settings)}</Text>
+          <Text style={styles.line}>{writeAdjustedLine(settings)}</Text>
         </View>
 
         {/* These two only hide, so what was typed or locked is still there. */}
-        <View style={shownView != 'app' && looks.hidden}>
+        <View style={shownView != 'app' && styles.hidden}>
           <KitView kit={kit} onKitChange={onKitChange} />
         </View>
 
         {wasBoardOpened && (
-          <View style={shownView != 'controls' && looks.hidden}>
+          <View style={shownView != 'controls' && styles.hidden}>
             <SettingsBoard settings={settings} />
           </View>
         )}
@@ -97,12 +97,12 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
         {shownView == 'wall' && <SettingsWall settings={settings} />}
 
         {shownView == 'code' && (
-          <View style={looks.code}>
-            <Text style={looks.line}>{copy.codeLine}</Text>
+          <View style={styles.code}>
+            <Text style={styles.line}>{copy.codeLine}</Text>
             <CodeBox sample={writeDesignCode(settings)} />
             {listCodeNotes(settings).map(function showNote(note) {
               return (
-                <Text key={note} style={looks.line}>
+                <Text key={note} style={styles.line}>
                   {note}
                 </Text>
               )
@@ -158,8 +158,8 @@ function writeAdjustedLine(settings: DesignSettings) {
   return copy.adjustedInDark.replace('{color}', adjustedBrand.color)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     editor: {
       width: '100%',
       gap: 20,
@@ -196,7 +196,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

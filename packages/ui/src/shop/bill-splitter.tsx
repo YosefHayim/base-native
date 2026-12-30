@@ -21,7 +21,7 @@ import {
 import Svg, { Line } from 'react-native-svg'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -150,7 +150,7 @@ export function BillSplitter({
     total: label ?? passedWords?.total,
   })
 
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const direction = useDirection()
   const timeScale = useTimeScale()
 
@@ -403,9 +403,9 @@ export function BillSplitter({
         onKeyDown={handleKeyDown}
         onResponderGrant={handleTouch}
         style={[
-          looks.border,
+          styles.border,
           describeReach(reach),
-          disabled && looks.borderDisabled,
+          disabled && styles.borderDisabled,
         ]}
         tabIndex={pickTabIndex(disabled)}
       >
@@ -426,11 +426,11 @@ export function BillSplitter({
   }
 
   return (
-    <View style={[looks.frame, style]}>
-      <View style={looks.heading}>
-        <View style={looks.total}>
-          <Text style={looks.label}>{billWords.total}</Text>
-          <MovingNumber effect={numberEffect} style={looks.totalAmount}>
+    <View style={[styles.frame, style]}>
+      <View style={styles.heading}>
+        <View style={styles.total}>
+          <Text style={styles.label}>{billWords.total}</Text>
+          <MovingNumber effect={numberEffect} style={styles.totalAmount}>
             {formatAmount(total)}
           </MovingNumber>
         </View>
@@ -450,7 +450,7 @@ export function BillSplitter({
       <View
         {...frameTouches}
         onLayout={rememberBarWidth}
-        style={[looks.bar, disabled && looks.disabled]}
+        style={[styles.bar, disabled && styles.disabled]}
       >
         {people.map(function showPerson(person, personIndex) {
           return (
@@ -485,10 +485,10 @@ function Segment({
   numberEffect,
   opacity,
 }: SegmentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isFirst = personIndex == 0
   const tintLook = { opacity: pickTint(personIndex, peopleCount) }
-  const inkLook = isFirst && looks.firstInk
+  const inkLook = isFirst && styles.firstInk
 
   return (
     <Animated.View
@@ -496,16 +496,16 @@ function Segment({
       accessibilityRole="image"
       accessible
       style={[
-        looks.segment,
-        isFirst && looks.firstSegment,
-        personIndex == peopleCount - 1 && looks.lastSegment,
+        styles.segment,
+        isFirst && styles.firstSegment,
+        personIndex == peopleCount - 1 && styles.lastSegment,
         { flexGrow: weight, opacity },
       ]}
     >
-      <View style={[looks.tint, tintLook]} />
+      <View style={[styles.tint, tintLook]} />
 
       {words.name != null && (
-        <Text numberOfLines={1} style={[looks.name, inkLook]}>
+        <Text numberOfLines={1} style={[styles.name, inkLook]}>
           {words.name}
         </Text>
       )}
@@ -513,9 +513,9 @@ function Segment({
       {words.amount != null && (
         <MovingNumber
           effect={numberEffect}
-          frameStyle={looks.amountPlace}
+          frameStyle={styles.amountPlace}
           numberOfLines={1}
-          style={[looks.amount, inkLook]}
+          style={[styles.amount, inkLook]}
         >
           {words.amount}
         </MovingNumber>
@@ -525,7 +525,7 @@ function Segment({
 }
 
 function Grip({ hold, isHeld }: GripProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const heldLook = {
     height: hold.interpolate({
@@ -539,12 +539,12 @@ function Grip({ hold, isHeld }: GripProps) {
   }
 
   // Always the same element: a finger's drag ends when what it touched is gone.
-  return <Animated.View style={[looks.grip, isHeld && heldLook]} />
+  return <Animated.View style={[styles.grip, isHeld && heldLook]} />
 }
 
 function Flags({ flags, barWidth }: FlagsProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const direction = useDirection()
 
   function readX(fromStart: number) {
@@ -556,8 +556,8 @@ function Flags({ flags, barWidth }: FlagsProps) {
   }
 
   return (
-    <View aria-hidden={true} style={looks.flags}>
-      <Svg height={FLAG_LINE_HEIGHT} style={looks.flagLines} width={barWidth}>
+    <View aria-hidden={true} style={styles.flags}>
+      <Svg height={FLAG_LINE_HEIGHT} style={styles.flagLines} width={barWidth}>
         {flags.map(function drawLine(flag) {
           return (
             <Line
@@ -578,7 +578,7 @@ function Flags({ flags, barWidth }: FlagsProps) {
           <Text
             key={flag.personId}
             numberOfLines={1}
-            style={[looks.flag, { start: flag.start, width: flag.width }]}
+            style={[styles.flag, { start: flag.start, width: flag.width }]}
           >
             {flag.words}
           </Text>
@@ -674,10 +674,10 @@ const FAINTEST_TINT = 0.08
 const NO_WORDS: ShownWords = { name: null, amount: null, flag: null }
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const innerRadius = Math.min(design.radiusMedium, 6)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -800,7 +800,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // The first person has the full brand color, everybody else a fainter tint.
@@ -847,4 +847,4 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
   return 0
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

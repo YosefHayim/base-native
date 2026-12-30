@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { Icon, type IconName } from '../icons/icon'
 import { Text, TextInput } from '../words-and-labels/text'
@@ -22,7 +22,7 @@ interface FormButtonProps {
 
 // Asks where the chosen words should lead.
 export function EditorLinkForm() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isFocused, enterField, leaveField } = useFieldFocus()
   const design = useDesign()
   const { writing, words, onAddLink, onRemoveLink, onCloseLink } =
@@ -55,18 +55,18 @@ export function EditorLinkForm() {
   }
 
   return (
-    <View style={looks.form}>
+    <View style={styles.form}>
       {chosenWords != '' && (
-        <Text numberOfLines={1} style={looks.chosenWords}>
+        <Text numberOfLines={1} style={styles.chosenWords}>
           {chosenWords}
         </Text>
       )}
 
       <View
         style={[
-          looks.row,
-          isFocused && looks.rowFocused,
-          isWrong && looks.rowWrong,
+          styles.row,
+          isFocused && styles.rowFocused,
+          isWrong && styles.rowWrong,
         ]}
       >
         <TextInput
@@ -80,7 +80,7 @@ export function EditorLinkForm() {
           placeholderTextColor={design.mutedForeground}
           returnKeyType="done"
           selectTextOnFocus={true}
-          style={looks.input}
+          style={styles.input}
           submitBehavior="submit"
           value={typedAddress}
           onBlur={leaveField}
@@ -106,17 +106,17 @@ export function EditorLinkForm() {
       </View>
 
       <View accessibilityLiveRegion="polite">
-        {isWrong && <Text style={looks.problem}>{words.wrongAddress}</Text>}
+        {isWrong && <Text style={styles.problem}>{words.wrongAddress}</Text>}
       </View>
     </View>
   )
 }
 
 function FormButton({ icon, label, onPress }: FormButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.button, pressed && looks.buttonPressed]
+    return [styles.button, pressed && styles.buttonPressed]
   }
 
   return (
@@ -133,8 +133,8 @@ function FormButton({ icon, label, onPress }: FormButtonProps) {
 
 const TOUCH_SIZE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     form: {
       gap: 6,
     },
@@ -186,7 +186,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

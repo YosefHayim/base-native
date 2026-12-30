@@ -87,7 +87,7 @@ export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
         </ExampleCase>
 
         <ExampleCase api={copy.sizesApi} name={copy.sizesName} span="full">
-          <View style={looks.sizes}>
+          <View style={styles.sizes}>
             <Drawing
               defaultState="listening"
               level={STEADY_VOICE}
@@ -122,7 +122,7 @@ function LoudnessCase({ Drawing, label }: LoudnessCaseProps) {
   const [loudness = 0] = thumbs
 
   return (
-    <View style={looks.loudness}>
+    <View style={styles.loudness}>
       <Drawing defaultState="listening" level={loudness} size="lg" />
       <Slider
         label={label}
@@ -136,7 +136,7 @@ function LoudnessCase({ Drawing, label }: LoudnessCaseProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   loudness: {
     width: '100%',
     maxWidth: 260,

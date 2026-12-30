@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
@@ -83,7 +83,7 @@ export function SavedCards({
   style,
   entrance,
 }: SavedCardsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('savedCards', englishWords, passedWords)
   const title = label ?? words.payWith
   const shownDay = useToday(today)
@@ -324,33 +324,33 @@ export function SavedCards({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{title}</Text>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{title}</Text>
 
         {canEdit && (
           <Button
             entrance="none"
             label={pickEditLabel(isEditingNow, words)}
             size="sm"
-            style={looks.edit}
+            style={styles.edit}
             variant="ghost"
             onPress={toggleEditing}
           />
         )}
       </View>
 
-      <View {...pressParts} style={looks.list}>
+      <View {...pressParts} style={styles.list}>
         <View accessibilityLabel={title} role="radiogroup">
           {shownCards.map(function showCard(card, cardIndex) {
             const rowName = removals[card.id] ?? 'card'
 
             return (
-              <View key={card.id} style={cardIndex > 0 && looks.ruled}>
+              <View key={card.id} style={cardIndex > 0 && styles.ruled}>
                 <CrossFade name={rowName}>{showRow(card)}</CrossFade>
 
                 {card.id == failedCardId && (
-                  <Text style={looks.failed}>{words.notRemoved}</Text>
+                  <Text style={styles.failed}>{words.notRemoved}</Text>
                 )}
               </View>
             )
@@ -358,7 +358,7 @@ export function SavedCards({
         </View>
 
         {shownCards.length == 0 && (
-          <Text style={looks.empty}>{words.empty}</Text>
+          <Text style={styles.empty}>{words.empty}</Text>
         )}
 
         {onAddPress != null && (
@@ -422,8 +422,8 @@ function nameCard({ brand, lastDigits }: SavedCard): string {
   return `${brand} ${keepLastDigits(lastDigits)}`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -471,7 +471,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

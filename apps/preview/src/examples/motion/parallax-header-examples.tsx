@@ -27,7 +27,7 @@ export function ParallaxHeaderExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.contentNote} title={copy.contentTitle}>
         <ExampleCase api={copy.wholeApi} name={copy.wholeName} span="half">
-          <View style={looks.screen}>
+          <View style={styles.screen}>
             <ParallaxHeader
               description={copy.sampleLine}
               height={230}
@@ -47,7 +47,7 @@ export function ParallaxHeaderExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.lowApi} name={copy.lowName} span="half">
-          <View style={looks.screen}>
+          <View style={styles.screen}>
             <ParallaxHeader
               height={180}
               picture={<MadeiraPicture place="headland" />}
@@ -75,7 +75,7 @@ function LongWalkList() {
   const walkNumbers = Array.from({ length: WALK_COUNT }, countFromOne)
 
   return (
-    <View style={looks.screen}>
+    <View style={styles.screen}>
       <ParallaxHeader
         description={copy.listLine}
         height={210}
@@ -102,9 +102,9 @@ function countFromOne(_: unknown, position: number): number {
 
 function showWalkRow({ item: walkNumber }: ListRenderItemInfo<number>) {
   return (
-    <View style={looks.row}>
-      <Text style={looks.words}>{`${copy.listWalk} ${walkNumber}`}</Text>
-      <Text style={looks.length}>{`${walkNumber + 2} km`}</Text>
+    <View style={styles.row}>
+      <Text style={styles.words}>{`${copy.listWalk} ${walkNumber}`}</Text>
+      <Text style={styles.length}>{`${walkNumber + 2} km`}</Text>
     </View>
   )
 }
@@ -117,10 +117,10 @@ interface ParagraphsProps {
 
 function Paragraphs({ words }: ParagraphsProps) {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       {words.map(function showParagraph(paragraph) {
         return (
-          <Text key={paragraph} style={looks.words}>
+          <Text key={paragraph} style={styles.words}>
             {paragraph}
           </Text>
         )
@@ -129,7 +129,7 @@ function Paragraphs({ words }: ParagraphsProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     height: 340,

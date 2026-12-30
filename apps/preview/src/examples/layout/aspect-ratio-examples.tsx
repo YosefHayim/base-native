@@ -18,7 +18,7 @@ export function AspectRatioExamples() {
           <AspectRatio
             entrance="none"
             ratio={wideFrameRatio}
-            style={looks.frame}
+            style={styles.frame}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -28,7 +28,7 @@ export function AspectRatioExamples() {
 
 const frameWidth = 240
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: frameWidth,
     backgroundColor: design.secondary,

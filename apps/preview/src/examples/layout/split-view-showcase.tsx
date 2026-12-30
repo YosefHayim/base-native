@@ -22,7 +22,7 @@ export function SplitViewShowcase() {
   })
 
   return (
-    <View style={looks.room}>
+    <View style={styles.room}>
       {/* On a phone the page already shows how it looks on a phone. */}
       <WindowBox id="split-view-sizes" windowLooks={HIDDEN_ON_A_PHONE}>
         <Tabs entrance="none" value={sizeId} onValueChange={setSizeId}>
@@ -38,14 +38,14 @@ export function SplitViewShowcase() {
         </Tabs>
       </WindowBox>
 
-      <View style={[looks.screen, { maxWidth: size?.width }]}>
+      <View style={[styles.screen, { maxWidth: size?.width }]}>
         <Plants defaultPlantId="fig" />
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     width: '100%',
     alignItems: 'center',

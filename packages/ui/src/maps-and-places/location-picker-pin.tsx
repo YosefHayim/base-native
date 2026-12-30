@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -14,7 +14,7 @@ interface LocationPickerPinProps {
 // Its tip stands exactly in the middle of the map. While the map moves it hangs
 // above that spot, so the spot itself can be seen.
 export function LocationPickerPin({ lifted }: LocationPickerPinProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const lift = useAnimatedValue(Number(lifted))
@@ -59,10 +59,10 @@ export function LocationPickerPin({ lifted }: LocationPickerPinProps) {
   })
 
   return (
-    <View style={looks.tip}>
+    <View style={styles.tip}>
       <Animated.View
         style={[
-          looks.shadow,
+          styles.shadow,
           { opacity: shadowOpacity, transform: [{ scale: shadowScale }] },
         ]}
       >
@@ -76,9 +76,11 @@ export function LocationPickerPin({ lifted }: LocationPickerPinProps) {
           />
         </Svg>
       </Animated.View>
-      <Animated.View style={[looks.spot, { opacity: spotOpacity }]} />
+      <Animated.View style={[styles.spot, { opacity: spotOpacity }]} />
 
-      <Animated.View style={[looks.pin, { transform: [{ translateY: rise }] }]}>
+      <Animated.View
+        style={[styles.pin, { transform: [{ translateY: rise }] }]}
+      >
         <Svg
           height={PIN_HEIGHT}
           viewBox={`0 0 ${PIN_WIDTH} ${PIN_HEIGHT}`}
@@ -118,8 +120,8 @@ function pickDamping(lifted: boolean): number {
   return 19
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Without a size, so everything hangs on the one spot.
     tip: {
       width: 0,
@@ -150,9 +152,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const SHADOW_COLOR = '#000000'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

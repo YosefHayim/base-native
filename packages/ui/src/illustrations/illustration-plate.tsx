@@ -62,13 +62,13 @@ export function IllustrationPlate({
           <Surface color={design.card} light={[0.04, -0.05]} path={PLATE} />
         </Drawing>
 
-        <View style={looks.middle}>{children}</View>
+        <View style={styles.middle}>{children}</View>
       </Moving>
     </>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     position: 'absolute',
     top: '20.5%',

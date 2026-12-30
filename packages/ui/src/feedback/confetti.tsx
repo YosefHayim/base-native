@@ -193,7 +193,7 @@ export function Confetti({
       importantForAccessibility="no-hide-descendants"
       onLayout={handleStageLayout}
       pointerEvents="none"
-      style={[looks.stage, pickMeasuringLook(), style]}
+      style={[styles.stage, pickMeasuringLook(), style]}
     >
       {showers.map(showShower)}
     </View>
@@ -286,22 +286,22 @@ function PaperPiece({ color, flight, progress }: PaperPieceProps) {
 
   const shapeLook = pickShapeLook(flight.shape)
 
-  return <Animated.View style={[looks.piece, shapeLook, paperLook]} />
+  return <Animated.View style={[styles.piece, shapeLook, paperLook]} />
 }
 
 function pickShapeLook(shape: ConfettiShape): ViewStyle {
   switch (shape) {
     case 'strip':
-      return looks.strip
+      return styles.strip
 
     case 'square':
-      return looks.square
+      return styles.square
 
     case 'dot':
-      return looks.dot
+      return styles.dot
 
     case 'ribbon':
-      return looks.ribbon
+      return styles.ribbon
   }
 }
 
@@ -324,8 +324,8 @@ function EmojiPiece({ emoji, flight, progress }: EmojiPieceProps) {
   }
 
   return (
-    <Animated.View style={[looks.piece, looks.emoji, emojiLook]}>
-      <Text allowFontScaling={false} style={looks.emojiMark}>
+    <Animated.View style={[styles.piece, styles.emoji, emojiLook]}>
+      <Text allowFontScaling={false} style={styles.emojiMark}>
         {emoji}
       </Text>
     </Animated.View>
@@ -369,7 +369,7 @@ function pickInTurn(choices: readonly string[], place: number): string | null {
   return choice
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     ...StyleSheet.absoluteFill,
     overflow: 'hidden',

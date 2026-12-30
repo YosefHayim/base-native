@@ -1,7 +1,7 @@
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { type CopyForApp, canCopyText } from '../device/copy-text'
 import { Skeleton } from '../feedback/skeleton'
 import { QrCode } from '../media/qr-code'
@@ -28,11 +28,11 @@ interface KeySquareProps {
 }
 
 export function KeySquare({ address, words }: KeySquareProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.square}>
-      {address == null && <Skeleton entrance="none" style={looks.noSquare} />}
+    <View style={styles.square}>
+      {address == null && <Skeleton entrance="none" style={styles.noSquare} />}
 
       {address != null && (
         <View
@@ -44,7 +44,7 @@ export function KeySquare({ address, words }: KeySquareProps) {
         </View>
       )}
 
-      <Text style={looks.scan}>{words.scan}</Text>
+      <Text style={styles.scan}>{words.scan}</Text>
     </View>
   )
 }
@@ -58,32 +58,32 @@ interface KeyPlateProps {
 
 // The key in groups of four, because somebody may have to type it.
 export function KeyPlate({ label, keyText, words, onCopy }: KeyPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.key}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.key}>
+      <Text style={styles.label}>{label}</Text>
 
       {keyText == null && (
         <View aria-label={words.loadingKey} role="status">
-          <Skeleton entrance="none" style={looks.noKey} />
+          <Skeleton entrance="none" style={styles.noKey} />
         </View>
       )}
 
       {keyText != null && (
-        <View style={looks.plate}>
+        <View style={styles.plate}>
           <View
             accessibilityLabel={spell(keyText)}
             accessible={true}
             dir="ltr"
-            style={[looks.pieces, PHONE_DIRECTION]}
+            style={[styles.pieces, PHONE_DIRECTION]}
           >
             {[...splitKey(keyText).entries()].map(function showPiece([
               place,
               piece,
             ]) {
               return (
-                <Text key={place} selectable={true} style={looks.piece}>
+                <Text key={place} selectable={true} style={styles.piece}>
                   {piece}
                 </Text>
               )
@@ -112,19 +112,19 @@ interface RecoveryCodesProps {
 }
 
 export function RecoveryCodes({ codes, label }: RecoveryCodesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       aria-label={label}
       dir="ltr"
       role="list"
-      style={[looks.codes, PHONE_DIRECTION]}
+      style={[styles.codes, PHONE_DIRECTION]}
     >
       {codes.map(function showCode(code) {
         return (
-          <View key={code} role="listitem" style={looks.code}>
-            <Text selectable={true} style={looks.codeText}>
+          <View key={code} role="listitem" style={styles.code}>
+            <Text selectable={true} style={styles.codeText}>
               {code}
             </Text>
           </View>
@@ -142,8 +142,8 @@ function spell(keyText: string) {
 const CODE_FONT_FAMILY = 'monospace'
 const SQUARE_SIDE = 192
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     square: {
       alignItems: 'center',
       gap: 14,
@@ -223,7 +223,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

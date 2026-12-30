@@ -13,11 +13,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -85,7 +86,7 @@ export function KeyboardForm({
   style,
   entrance,
 }: KeyboardFormProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('keyboardForm', englishWords, passedWords)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
@@ -182,31 +183,31 @@ export function KeyboardForm({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.fill, style]}>
+    <Entrance preset={entrance} style={[styles.fill, style]}>
       <View
         ref={frameRef}
         collapsable={false}
-        style={[looks.fill, { paddingBottom: coveredHeight }]}
+        style={[styles.fill, { paddingBottom: coveredHeight }]}
         onLayout={measureNewSize}
       >
         <View
           ref={visibleRef}
           collapsable={false}
-          style={looks.fill}
+          style={styles.fill}
           onLayout={showFocusedField}
         >
           <ScrollView
             ref={scrollRef}
             keyboardShouldPersistTaps="handled"
             scrollEventThrottle={16}
-            style={looks.fill}
+            style={styles.fill}
             onContentSizeChange={showFocusedField}
             onScroll={rememberScroll}
           >
             <View
               ref={contentRef}
               collapsable={false}
-              style={[looks.content, contentStyle]}
+              style={[styles.content, contentStyle]}
               onBlur={rememberBlur}
               onFocus={rememberFocus}
             >
@@ -236,7 +237,7 @@ function FormBar({
   doneLabel,
   onMove,
 }: FormBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function moveBack() {
@@ -259,7 +260,7 @@ function FormBar({
   return (
     <View
       accessibilityRole="toolbar"
-      style={looks.bar}
+      style={styles.bar}
       onPointerDown={keepCaret}
     >
       <MoveButton
@@ -267,17 +268,17 @@ function FormBar({
         label={previousLabel}
         onPress={moveBack}
       >
-        <ChevronUpMark color={design.foreground} size={20} />
+        <ChevronUpIcon color={design.foreground} width={20} />
       </MoveButton>
       <MoveButton
         isBlocked={place.index == place.count - 1}
         label={nextLabel}
         onPress={moveOn}
       >
-        <ChevronDownMark color={design.foreground} size={20} />
+        <ChevronDownIcon color={design.foreground} width={20} />
       </MoveButton>
 
-      <Text aria-hidden style={looks.place}>
+      <Text aria-hidden style={styles.place}>
         {`${place.index + 1} / ${place.count}`}
       </Text>
 
@@ -286,24 +287,24 @@ function FormBar({
         style={pickDoneLook}
         onPress={finish}
       >
-        <Text style={looks.doneLabel}>{doneLabel}</Text>
+        <Text style={styles.doneLabel}>{doneLabel}</Text>
       </Pressable>
     </View>
   )
 
   function pickDoneLook({ pressed }: { pressed: boolean }) {
-    return [looks.done, pressed && looks.pressed]
+    return [styles.done, pressed && styles.pressed]
   }
 }
 
 function MoveButton({ label, isBlocked, onPress, children }: MoveButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: { pressed: boolean }) {
     return [
-      looks.move,
-      pressed && looks.pressed,
-      isBlocked && looks.moveBlocked,
+      styles.move,
+      pressed && styles.pressed,
+      isBlocked && styles.moveBlocked,
     ]
   }
 
@@ -323,8 +324,8 @@ function MoveButton({ label, isBlocked, onPress, children }: MoveButtonProps) {
 
 const BAR_HEIGHT = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       flex: 1,
       minHeight: 0,
@@ -375,7 +376,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickBarShown(bar: KeyboardFormBar, isKeyboardUp: boolean): boolean {
@@ -432,4 +433,4 @@ function readFocusedPlace(form: FormElement | null): FocusedPlace | null {
   return { index: fields.indexOf(focusedField), count: fields.length }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -52,7 +52,7 @@ interface AnswerProps {
 function Answer({ chosenTime, onMorning, onAfternoon, onChange }: AnswerProps) {
   if (chosenTime == '') {
     return (
-      <View style={looks.choices}>
+      <View style={styles.choices}>
         <Button
           label={copy.showcaseMorning}
           variant="outline"
@@ -77,7 +77,7 @@ function Answer({ chosenTime, onMorning, onAfternoon, onChange }: AnswerProps) {
         <BubbleContent>{copy.showcaseConfirmed}</BubbleContent>
       </Bubble>
 
-      <View style={looks.choices}>
+      <View style={styles.choices}>
         <Button
           label={copy.showcaseChange}
           size="sm"
@@ -89,7 +89,7 @@ function Answer({ chosenTime, onMorning, onAfternoon, onChange }: AnswerProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   choices: {
     flexDirection: 'row',
     flexWrap: 'wrap',

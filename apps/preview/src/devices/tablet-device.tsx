@@ -75,19 +75,19 @@ export function TabletDevice({ turn, scale, children }: TabletDeviceProps) {
       />
 
       <DeviceBody drawing={drawing} scale={scale}>
-        <View style={looks.screen}>
-          <View aria-hidden style={looks.status}>
-            <Text style={looks.time}>{copy.deviceTime}</Text>
+        <View style={styles.screen}>
+          <View aria-hidden style={styles.status}>
+            <Text style={styles.time}>{copy.deviceTime}</Text>
             <TabletSigns color={design.foreground} />
           </View>
-          <View style={looks.app}>{children}</View>
-          <View aria-hidden style={looks.homeLine} />
+          <View style={styles.app}>{children}</View>
+          <View aria-hidden style={styles.homeLine} />
         </View>
       </DeviceBody>
 
       <View
         style={[
-          looks.lens,
+          styles.lens,
           turn == 'landscape' && {
             top: LENS_START * scale,
             left: ((width - LENS_SIDE) / 2) * scale,
@@ -107,7 +107,7 @@ export function TabletDevice({ turn, scale, children }: TabletDeviceProps) {
 // In the middle of the black part of the border.
 const LENS_START = 11
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: design.background,

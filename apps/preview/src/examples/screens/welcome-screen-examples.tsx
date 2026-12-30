@@ -52,7 +52,7 @@ export function WelcomeScreenExamples() {
         <DirectionProvider
           direction="rtl"
           entrance="none"
-          style={looks.wholePhone}
+          style={styles.wholePhone}
         >
           <WelcomeScreen
             pages={hebrewWelcomePages}
@@ -66,7 +66,7 @@ export function WelcomeScreenExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The screen of the drawn phone, because the provider has no size itself.
   wholePhone: {
     width: 390,

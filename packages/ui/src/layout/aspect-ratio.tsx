@@ -23,14 +23,14 @@ export function AspectRatio({
   })
 
   return (
-    <Entrance preset={entrance} style={looks.frame}>
-      <View style={[looks.frame, ratioLook.plate, style]}>{children}</View>
+    <Entrance preset={entrance} style={styles.frame}>
+      <View style={[styles.frame, ratioLook.plate, style]}>{children}</View>
     </Entrance>
   )
 }
 
 // Width gives the ratio a side to measure. Overflow keeps children inside.
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: '100%',
     overflow: 'hidden',

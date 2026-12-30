@@ -34,8 +34,8 @@ function SwitchLine({ label, size, isDisabled }: SwitchLineProps) {
   }
 
   return (
-    <View style={looks.line}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.line}>
+      <Text style={styles.label}>{label}</Text>
       <Switch
         entrance="none"
         label={label}
@@ -75,7 +75,7 @@ export function SwitchExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     width: '100%',
     flexDirection: 'row',

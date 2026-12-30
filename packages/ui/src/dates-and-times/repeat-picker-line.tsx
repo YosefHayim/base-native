@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { SIDE_WIDTH } from './repeat-picker-weeks'
 
@@ -13,18 +13,18 @@ interface RepeatLineProps {
 // One line of the sentence: a word, and the choices that finish it. In a narrow
 // place the second choice goes below the first one, and the word stays put.
 export function RepeatLine({ label, children }: RepeatLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={label} role="group" style={looks.line}>
-      <Text style={looks.label}>{label}</Text>
-      <View style={looks.choices}>{children}</View>
+    <View accessibilityLabel={label} role="group" style={styles.line}>
+      <Text style={styles.label}>{label}</Text>
+      <View style={styles.choices}>{children}</View>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -44,7 +44,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

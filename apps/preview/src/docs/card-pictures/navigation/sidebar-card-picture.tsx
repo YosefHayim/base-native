@@ -23,7 +23,7 @@ export function SidebarCardPicture() {
       <SidebarProvider>
         <Sidebar entrance="none">
           <SidebarHeader>
-            <Text style={looks.header}>{copy.header}</Text>
+            <Text style={styles.header}>{copy.header}</Text>
           </SidebarHeader>
 
           <SidebarContent>
@@ -45,7 +45,7 @@ const sidebarContentPadding = design.actionGap * 2
 const sidebarCardPictureHeight =
   sidebarHeaderHeight + sidebarMenuHeight + sidebarContentPadding
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   header: {
     color: design.foreground,
     fontSize: design.labelSize,

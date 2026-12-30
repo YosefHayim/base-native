@@ -13,18 +13,18 @@ export function StickerPeelCardPicture() {
       defaultPlaced={samplePlaced}
       size="sm"
       stickers={sampleStickers}
-      style={looks.sample}
+      style={styles.sample}
     >
-      <View style={looks.page}>
-        <View style={looks.title} />
-        <View style={looks.line} />
-        <View style={looks.line} />
+      <View style={styles.page}>
+        <View style={styles.title} />
+        <View style={styles.line} />
+        <View style={styles.line} />
       </View>
     </StickerPeel>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 212,
     alignSelf: 'center',

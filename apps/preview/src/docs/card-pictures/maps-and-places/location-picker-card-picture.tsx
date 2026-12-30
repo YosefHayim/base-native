@@ -10,23 +10,23 @@ import { TownMap } from '@/examples/maps-and-places/location-picker-town'
 // A still picture: the pin above the street it is about to land on.
 export function LocationPickerCardPicture() {
   return (
-    <View style={looks.card}>
-      <View style={looks.map}>
+    <View style={styles.card}>
+      <View style={styles.map}>
         <TownMap
           onMoveEnd={stayStill}
           onMoveStart={stayStill}
           point={START_POINT}
         />
-        <View style={looks.pin}>
+        <View style={styles.pin}>
           <LocationPickerPin lifted />
         </View>
       </View>
 
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.street}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.street}>
           {copy.sampleStreet}
         </Text>
-        <Text numberOfLines={1} style={looks.city}>
+        <Text numberOfLines={1} style={styles.city}>
           {copy.sampleCity}
         </Text>
       </View>
@@ -36,7 +36,7 @@ export function LocationPickerCardPicture() {
 
 function stayStill() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 210,
     height: 210,

@@ -40,7 +40,7 @@ function LatePanel() {
         <Text>{TOGGLE}</Text>
       </Pressable>
 
-      <ResizablePanelGroup entrance="none" style={looks.frame}>
+      <ResizablePanelGroup entrance="none" style={styles.frame}>
         <ResizablePanel defaultSize={50}>
           <View testID={LEADING_ID}>
             <Text>{copy.leadingPanel}</Text>
@@ -94,14 +94,14 @@ async function showAndHideAPanel({ canvas, userEvent }: PlayStep) {
 function RightToLeftSplit() {
   return (
     <DirectionProvider direction="rtl" entrance="none">
-      <ResizablePanelGroup entrance="none" style={looks.frame}>
+      <ResizablePanelGroup entrance="none" style={styles.frame}>
         <ResizablePanel>
           <View testID={LEADING_ID}>
             <Text>{copy.leadingPanel}</Text>
           </View>
         </ResizablePanel>
 
-        <ResizableHandle style={looks.handle} />
+        <ResizableHandle style={styles.handle} />
 
         <ResizablePanel>
           <Text>{copy.trailingPanel}</Text>
@@ -143,7 +143,7 @@ const SPLIT_NAME = 'Width of the notes'
 
 function NamedSplit() {
   return (
-    <ResizablePanelGroup entrance="none" style={looks.frame}>
+    <ResizablePanelGroup entrance="none" style={styles.frame}>
       <ResizablePanel defaultSize={50} minSize={25}>
         <View testID={LEADING_ID}>
           <Text>{copy.leadingPanel}</Text>
@@ -281,7 +281,7 @@ export const RightToLeft: Story = {
   play: dragTheSplitLeft,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: { width: 400, height: 120 },
   handle: { width: 8 },
 })

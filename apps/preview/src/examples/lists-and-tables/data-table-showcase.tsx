@@ -61,10 +61,10 @@ export function DataTableShowcase() {
   ]
 
   return (
-    <View style={looks.panel}>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text numberOfLines={1} style={looks.opened}>
+    <View style={styles.panel}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text numberOfLines={1} style={styles.opened}>
           {describeOpened(openInvoice)}
         </Text>
       </View>
@@ -93,7 +93,7 @@ function describeOpened(invoice: Invoice | null): string {
   return `${invoice.invoice}, ${invoice.customer}, ${writeEuros(invoice.amount)}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   panel: {
     width: '100%',
     maxWidth: 880,

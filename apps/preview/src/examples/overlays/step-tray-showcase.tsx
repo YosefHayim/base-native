@@ -80,10 +80,12 @@ export function StepTrayShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{words.order}</Text>
-        {isReturned && <Text style={looks.line}>{words.returned}</Text>}
-        {isReturned == false && <Text style={looks.line}>{words.arrived}</Text>}
+      <View style={styles.words}>
+        <Text style={styles.title}>{words.order}</Text>
+        {isReturned && <Text style={styles.line}>{words.returned}</Text>}
+        {isReturned == false && (
+          <Text style={styles.line}>{words.arrived}</Text>
+        )}
       </View>
 
       {isReturned && (
@@ -110,7 +112,7 @@ export function StepTrayShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

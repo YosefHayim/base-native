@@ -12,11 +12,11 @@ import {
 } from 'react-native'
 import { ChatInput } from '../chat/chat-input'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { SendIcon } from '../icons/single/send-glyph'
 import { Entrance } from '../motion/entrance'
 import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
@@ -93,7 +93,7 @@ function OneIncomingCall({
   insets = NO_INSETS,
   style,
 }: Omit<IncomingCallScreenProps, 'callId'>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'incomingCallScreen',
     englishIncomingCallScreenWords,
@@ -173,14 +173,14 @@ function OneIncomingCall({
       // The keyboard covers the home line, so its room isn't kept twice.
       keyboardVerticalOffset={-insets.bottom}
       style={[
-        looks.screen,
-        hasPicture && looks.darkRoom,
+        styles.screen,
+        hasPicture && styles.darkRoom,
         { paddingTop: insets.top },
         style,
       ]}
     >
       {hasPicture && (
-        <View style={looks.picture}>
+        <View style={styles.picture}>
           {picture}
           <CallShade edge="top" />
           <CallShade edge="bottom" />
@@ -190,25 +190,25 @@ function OneIncomingCall({
       <Announcement words={`${title}, ${person.name}. ${line ?? ''}`} />
 
       <ScrollView
-        contentContainerStyle={looks.caller}
+        contentContainerStyle={styles.caller}
         keyboardShouldPersistTaps="handled"
-        style={looks.callerPlace}
+        style={styles.callerPlace}
         onLayout={function measureCaller({ nativeEvent }: LayoutChangeEvent) {
           setCallerHeight(nativeEvent.layout.height)
         }}
       >
         {hasRoomForName && (
           <>
-            <Text style={[looks.kind, hasPicture && looks.onPicture]}>
+            <Text style={[styles.kind, hasPicture && styles.onPicture]}>
               {title}
             </Text>
             <Text
               accessibilityRole="header"
-              style={[looks.name, hasPicture && looks.onPicture]}
+              style={[styles.name, hasPicture && styles.onPicture]}
             >
               {person.name}
             </Text>
-            <Text style={[looks.note, hasPicture && looks.onPicture]}>
+            <Text style={[styles.note, hasPicture && styles.onPicture]}>
               {line}
             </Text>
           </>
@@ -227,11 +227,11 @@ function OneIncomingCall({
         )}
       </ScrollView>
 
-      <View style={[looks.footer, { paddingBottom: insets.bottom + 20 }]}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 20 }]}>
         {problem != null && (
           <Text
             role="alert"
-            style={[looks.problem, hasPicture && looks.problemOnPicture]}
+            style={[styles.problem, hasPicture && styles.problemOnPicture]}
           >
             {problem.message}
           </Text>
@@ -253,7 +253,7 @@ function OneIncomingCall({
 
         {isRinging && isWriting == false && (
           <>
-            <View style={looks.smallActions}>
+            <View style={styles.smallActions}>
               {onSilence != null && isSilenced == false && (
                 <CallButton
                   disabled={isSending}
@@ -288,7 +288,7 @@ function OneIncomingCall({
               )}
             </View>
 
-            <View style={looks.mainActions}>
+            <View style={styles.mainActions}>
               <CallButton
                 disabled={isSending}
                 icon="phone"
@@ -314,7 +314,7 @@ function OneIncomingCall({
         )}
 
         {isRinging == false && (
-          <View style={looks.afterwards}>
+          <View style={styles.afterwards}>
             {onCallBack != null && (
               <ScreenButton label={words.callBack} onPress={onCallBack} />
             )}
@@ -338,19 +338,19 @@ interface CallerFaceProps {
 }
 
 function CallerFace({ person, isRinging }: CallerFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View aria-hidden={true} style={looks.facePlace}>
+    <View aria-hidden={true} style={styles.facePlace}>
       {isRinging && <CallRings color={design.foreground} side={FACE_SIDE} />}
 
       {person.portrait != null && (
-        <View style={looks.portrait}>{person.portrait}</View>
+        <View style={styles.portrait}>{person.portrait}</View>
       )}
 
       {person.portrait == null && (
-        <View style={looks.face}>
+        <View style={styles.face}>
           <Avatar
             entrance="none"
             name={person.name}
@@ -384,7 +384,7 @@ function ReplyChoices({
   onReply,
   onBack,
 }: ReplyChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   // The field empties itself. The words stay until they really went out.
@@ -394,12 +394,12 @@ function ReplyChoices({
   }
 
   function pickReplyLook({ pressed }: PressableStateCallbackType) {
-    return [looks.reply, pressed && looks.replyPressed]
+    return [styles.reply, pressed && styles.replyPressed]
   }
 
   return (
-    <Entrance preset="rise" style={looks.replies}>
-      <Text accessibilityRole="header" style={looks.repliesTitle}>
+    <Entrance preset="rise" style={styles.replies}>
+      <Text accessibilityRole="header" style={styles.repliesTitle}>
         {title}
       </Text>
 
@@ -415,13 +415,8 @@ function ReplyChoices({
               onReply(text)
             }}
           >
-            <Text style={looks.replyText}>{text}</Text>
-            <Icon
-              color={design.mutedForeground}
-              height={18}
-              name="send"
-              width={18}
-            />
+            <Text style={styles.replyText}>{text}</Text>
+            <SendIcon color={design.mutedForeground} height={18} width={18} />
           </Pressable>
         )
       })}
@@ -462,8 +457,8 @@ const HEIGHT_WITH_NAME = 111
 const WIDEST_CONTENT = 440
 const DARK_ROOM = '#111113'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       minHeight: 0,
@@ -597,7 +592,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

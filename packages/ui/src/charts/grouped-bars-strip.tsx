@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { CHANGE_MILLISECONDS, glideEase } from '../hooks/use-glide'
@@ -79,7 +79,7 @@ export function GroupedBarsStrip({
   isRightToLeft,
   words,
 }: GroupedBarsStripProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const slotCount = labels.length
@@ -225,14 +225,14 @@ export function GroupedBarsStrip({
         onKeyDown={handleKeyDown}
         role="slider"
         style={[
-          looks.grip,
-          part == 'first' && looks.startGrip,
-          part == 'last' && looks.endGrip,
-          part == 'both' && looks.middleGrip,
+          styles.grip,
+          part == 'first' && styles.startGrip,
+          part == 'last' && styles.endGrip,
+          part == 'both' && styles.middleGrip,
         ]}
         tabIndex={0}
       >
-        {part != 'both' && <View style={looks.gripMark} />}
+        {part != 'both' && <View style={styles.gripMark} />}
       </View>
     )
   }
@@ -244,8 +244,8 @@ export function GroupedBarsStrip({
 
   return (
     <View {...frameTouches}>
-      <View {...pictureTouches} style={[looks.strip, { width }]}>
-        <View aria-hidden={true} style={[looks.bars, looks.quietBars]}>
+      <View {...pictureTouches} style={[styles.strip, { width }]}>
+        <View aria-hidden={true} style={[styles.bars, styles.quietBars]}>
           <StripBars
             color={design.mutedForeground}
             isRightToLeft={isRightToLeft}
@@ -256,12 +256,12 @@ export function GroupedBarsStrip({
 
         <Animated.View
           pointerEvents={FRAME_TOUCHES}
-          style={[looks.frame, { start: startPlace, width: frameWidth }]}
+          style={[styles.frame, { start: startPlace, width: frameWidth }]}
         >
-          <View aria-hidden={true} style={looks.lens}>
+          <View aria-hidden={true} style={styles.lens}>
             <Animated.View
               style={[
-                looks.shownBars,
+                styles.shownBars,
                 { width, start: Animated.multiply(startPlace, -1) },
               ]}
             >
@@ -356,8 +356,8 @@ function writeStripPath({ amounts, slotCount, width }: StripRequest): string {
   return boxes.join(' ')
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     strip: {
       height: STRIP_HEIGHT,
       justifyContent: 'center',
@@ -425,7 +425,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

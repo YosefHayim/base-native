@@ -12,8 +12,8 @@ interface TabPanelCopy {
 
 export function TabsCardPicture() {
   return (
-    <View style={looks.plate}>
-      <Tabs defaultValue={copy.accountTab} entrance="none" style={looks.tabs}>
+    <View style={styles.plate}>
+      <Tabs defaultValue={copy.accountTab} entrance="none" style={styles.tabs}>
         <TabsList>{tabPanels.map(showTabTrigger)}</TabsList>
         {tabPanels.map(showTabPanel)}
       </Tabs>
@@ -21,7 +21,7 @@ export function TabsCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },
@@ -45,7 +45,7 @@ function showTabTrigger(panelCopy: TabPanelCopy) {
 function showTabPanel(panelCopy: TabPanelCopy) {
   return (
     <TabsContent key={panelCopy.tab} value={panelCopy.tab}>
-      <Text style={looks.panelWords}>{panelCopy.panel}</Text>
+      <Text style={styles.panelWords}>{panelCopy.panel}</Text>
     </TabsContent>
   )
 }

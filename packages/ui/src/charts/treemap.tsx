@@ -11,7 +11,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -19,7 +19,8 @@ import { useGlide } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -126,7 +127,7 @@ export function Treemap({
   style,
   entrance,
 }: TreemapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownWords = useWords('treemap', englishWords, words)
   const heading = useRef<ComponentRef<typeof View>>(null)
   const [width, setWidth] = useState(0)
@@ -223,13 +224,13 @@ export function Treemap({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <View style={looks.header}>
-        <View ref={heading} style={looks.heading} tabIndex={-1}>
-          <Text numberOfLines={1} style={looks.headingName}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <View style={styles.header}>
+        <View ref={heading} style={styles.heading} tabIndex={-1}>
+          <Text numberOfLines={1} style={styles.headingName}>
             {headingName}
           </Text>
-          <Text numberOfLines={1} style={looks.headingAmount}>
+          <Text numberOfLines={1} style={styles.headingAmount}>
             {headingAmount}
           </Text>
         </View>
@@ -249,10 +250,10 @@ export function Treemap({
         accessibilityLabel={openName}
         onLayout={measureWidth}
         role="group"
-        style={looks.map}
+        style={styles.map}
       >
         {placedParts.length == 0 && (
-          <Text style={looks.quiet}>{shownWords.empty}</Text>
+          <Text style={styles.quiet}>{shownWords.empty}</Text>
         )}
 
         {placedParts.length > 0 && (
@@ -269,10 +270,10 @@ export function Treemap({
 
       <CrossFade name={openName}>
         {smallParts.length > 0 && (
-          <View style={looks.small}>
-            <Text style={looks.quiet}>{shownWords.tooSmall}</Text>
+          <View style={styles.small}>
+            <Text style={styles.quiet}>{shownWords.tooSmall}</Text>
 
-            <View style={looks.smallNames}>
+            <View style={styles.smallNames}>
               {smallParts.map(function showSmallPart(placedPart) {
                 return (
                   <SmallPart
@@ -299,10 +300,10 @@ interface BackButtonProps {
 
 function BackButton({ label, toName, onPress }: BackButtonProps) {
   const isRightToLeft = useRightToLeft()
-  let arrow = <Icon height={18} name="chevron-left" width={18} />
+  let arrow = <ChevronLeftIcon height={18} width={18} />
 
   if (isRightToLeft) {
-    arrow = <Icon height={18} name="chevron-right" width={18} />
+    arrow = <ChevronRightIcon height={18} width={18} />
   }
 
   return (
@@ -358,7 +359,7 @@ function TreemapMap({
   chosenName,
   ...partButtons
 }: MapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const tiles = listDrawnTiles({
@@ -370,7 +371,7 @@ function TreemapMap({
 
   return (
     <>
-      <View aria-hidden={true} style={isRightToLeft && looks.mirrored}>
+      <View aria-hidden={true} style={isRightToLeft && styles.mirrored}>
         <Svg
           height={room.height}
           preserveAspectRatio="none"
@@ -457,7 +458,7 @@ function PartButton({
   onChoose,
   onPartPress,
 }: PartButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { part, amount, box } = placedPart
   const fit = readNameFit(placedPart, formatValue)
@@ -487,24 +488,24 @@ function PartButton({
       onPress={handlePress}
       role="button"
       style={[
-        looks.part,
+        styles.part,
         {
           start: `${(box.left / roomWidth) * 100}%`,
           top: box.top,
           width: `${(box.width / roomWidth) * 100}%`,
           height: box.height,
         },
-        isMoving && looks.unseen,
+        isMoving && styles.unseen,
       ]}
     >
       {fit != 'none' && (
-        <View style={looks.nameCover}>
+        <View style={styles.nameCover}>
           <View style={[StyleSheet.absoluteFill, wash]} />
-          <Text numberOfLines={1} style={looks.partName}>
+          <Text numberOfLines={1} style={styles.partName}>
             {part.name}
           </Text>
           {fit == 'nameAndAmount' && (
-            <Text numberOfLines={1} style={looks.partAmount}>
+            <Text numberOfLines={1} style={styles.partAmount}>
               {formatValue(amount)}
             </Text>
           )}
@@ -530,7 +531,7 @@ function writeSpokenPart(
 
 // The same as its area, but large enough to be read and pressed.
 function SmallPart({ placedPart, formatValue, onPartPress }: SmallPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { part, amount, share } = placedPart
 
   function handlePress() {
@@ -538,17 +539,17 @@ function SmallPart({ placedPart, formatValue, onPartPress }: SmallPartProps) {
   }
 
   return (
-    <Pressable onPress={handlePress} role="button" style={looks.smallPart}>
-      <Text style={looks.partName}>{part.name}</Text>
-      <Text style={looks.partAmount}>
+    <Pressable onPress={handlePress} role="button" style={styles.smallPart}>
+      <Text style={styles.partName}>{part.name}</Text>
+      <Text style={styles.partAmount}>
         {`${formatValue(amount)}, ${writeShare(share)}`}
       </Text>
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: design.actionGap,
@@ -635,7 +636,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -1,6 +1,5 @@
 import {
   type ComponentRef,
-  createContext,
   type ReactNode,
   useContext,
   useEffect,
@@ -20,7 +19,7 @@ import {
 } from 'react-native'
 import { readButtonTouch } from '../buttons/button-touch'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
@@ -28,16 +27,17 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { SharedToggleFillContext } from './toggle-fill'
 import { type SpreadPlace, ToggleSpread } from './toggle-spread'
 
 type ToggleVariant = 'default' | 'outline'
 
 type ToggleSize = 'md' | 'sm' | 'lg'
 
-type TogglePlate = Looks['defaultOff'] | Looks['outlineOff']
+type TogglePlate = Styles['defaultOff'] | Styles['outlineOff']
 
 type ToggleSizeLook =
-  Looks['sizeDefault'] | Looks['sizeSmall'] | Looks['sizeLarge']
+  Styles['sizeDefault'] | Styles['sizeSmall'] | Styles['sizeLarge']
 
 interface ToggleFaceProps {
   pressed: boolean
@@ -64,22 +64,11 @@ interface ToggleSettings {
 
 type ToggleProps = ToggleSettings & ToggleFace
 
-interface SharedToggleFill {
-  isTravelling: boolean
-  onPressIn: () => void
-  onPressOut: () => void
-}
-
-// A group lends its toggles one fill. While it travels, theirs are hidden.
-export const SharedToggleFillContext = createContext<SharedToggleFill | null>(
-  null,
-)
-
 function ToggleLabel({ children }: ToggleLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.label}>{children}</Text>
+    return <Text style={styles.label}>{children}</Text>
   }
 
   return children
@@ -97,7 +86,7 @@ export function Toggle({
   style,
   entrance,
 }: ToggleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const sharedFill = useContext(SharedToggleFillContext)
   const isFillShown = sharedFill == null || sharedFill.isTravelling == false
   const selectionMotion = useSelectionMotion()
@@ -116,8 +105,8 @@ export function Toggle({
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
   const fadeScale = useFadeScale()
   const fill = useAnimatedValue(readPressedFill(shownPressed))
-  const sizeLook = pickToggleSize(size, looks)
-  const plate = pickTogglePlate(variant, looks)
+  const sizeLook = pickToggleSize(size, styles)
+  const plate = pickTogglePlate(variant, styles)
 
   useEffect(
     function fadePressedPlate() {
@@ -185,14 +174,14 @@ export function Toggle({
 
   function pickChosenStyle({ pressed: isHeld }: ToggleFaceProps) {
     if (disabled) {
-      return [looks.plate, sizeLook, plate, looks.disabled, style]
+      return [styles.plate, sizeLook, plate, styles.disabled, style]
     }
 
     if (isHeld) {
-      return [looks.plate, sizeLook, plate, looks.held, style]
+      return [styles.plate, sizeLook, plate, styles.held, style]
     }
 
-    return [looks.plate, sizeLook, plate, style]
+    return [styles.plate, sizeLook, plate, style]
   }
 
   const entranceSize = {
@@ -216,7 +205,7 @@ export function Toggle({
       >
         {isLiquid && (
           <ToggleSpread
-            color={looks.fill.backgroundColor}
+            color={styles.fill.backgroundColor}
             isOn={shownPressed}
             place={touchedPlace}
           />
@@ -225,7 +214,7 @@ export function Toggle({
         {isLiquid == false && isFillShown && (
           <Animated.View
             pointerEvents="none"
-            style={[looks.fill, { opacity: fill }]}
+            style={[styles.fill, { opacity: fill }]}
           />
         )}
         <ToggleLabel>{children}</ToggleLabel>
@@ -252,8 +241,8 @@ function describeState(disabled: boolean, isPressed: boolean) {
   return { 'aria-disabled': disabled, 'aria-selected': isPressed }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       alignSelf: 'flex-start',
       flexDirection: 'row',
@@ -307,10 +296,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 export function pickTogglePressed(
   pressed: boolean | null,
@@ -323,13 +312,13 @@ export function pickTogglePressed(
   return pressed
 }
 
-function pickTogglePlate(variant: ToggleVariant, looks: Looks): TogglePlate {
+function pickTogglePlate(variant: ToggleVariant, styles: Styles): TogglePlate {
   switch (variant) {
     case 'default':
-      return looks.defaultOff
+      return styles.defaultOff
 
     case 'outline':
-      return looks.outlineOff
+      return styles.outlineOff
   }
 }
 
@@ -341,17 +330,17 @@ function readPressedFill(isPressed: boolean): number {
   return 0
 }
 
-function pickToggleSize(size: ToggleSize, looks: Looks): ToggleSizeLook {
+function pickToggleSize(size: ToggleSize, styles: Styles): ToggleSizeLook {
   switch (size) {
     case 'md':
-      return looks.sizeDefault
+      return styles.sizeDefault
 
     case 'sm':
-      return looks.sizeSmall
+      return styles.sizeSmall
 
     case 'lg':
-      return looks.sizeLarge
+      return styles.sizeLarge
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

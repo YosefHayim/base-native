@@ -18,13 +18,13 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { isKeyboardFocus } from '../device/undo-focus'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Text } from '../words-and-labels/text'
 import type { GridBox, GridCell, GridPoint } from './sortable-grid-rules'
 
@@ -92,7 +92,7 @@ export function GridTile({
   onRemove,
   onGone,
 }: GridTileProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
@@ -248,7 +248,7 @@ export function GridTile({
   function describePlace() {
     if (box == null) {
       return [
-        looks.waiting,
+        styles.waiting,
         {
           start: writePercent(cell.column / shares.x),
           top: writePercent(cell.row / shares.y),
@@ -284,27 +284,27 @@ export function GridTile({
       aria-hidden={leaving}
       role="listitem"
       style={[
-        looks.tile,
-        isOnTop && looks.onTop,
-        leaving && looks.leaving,
+        styles.tile,
+        isOnTop && styles.onTop,
+        leaving && styles.leaving,
         describePlace(),
       ]}
     >
-      <Animated.View style={[looks.shadow, { opacity: motion.lift }]} />
+      <Animated.View style={[styles.shadow, { opacity: motion.lift }]} />
 
       <View
         ref={gripRef}
-        style={[looks.grip, grip != null && looks.movable]}
+        style={[styles.grip, grip != null && styles.movable]}
         {...grip}
       >
-        <View style={[looks.content, grip != null && looks.touchless]}>
+        <View style={[styles.content, grip != null && styles.touchless]}>
           {children}
         </View>
       </View>
 
       {coverLabel != null && (
-        <View style={looks.cover}>
-          <Text style={looks.coverWords}>{coverLabel}</Text>
+        <View style={styles.cover}>
+          <Text style={styles.coverWords}>{coverLabel}</Text>
         </View>
       )}
 
@@ -314,7 +314,7 @@ export function GridTile({
           accessibilityRole="button"
           onPress={remove}
           ref={removeRef}
-          style={looks.remove}
+          style={styles.remove}
           tabIndex={-1}
         >
           <RemoveSign />
@@ -326,14 +326,13 @@ export function GridTile({
 
 function RemoveSign() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.removeSign}>
-      <Icon
+    <View style={styles.removeSign}>
+      <CloseIcon
         color={design.viewerInk}
         height={12}
-        name="close"
         strokeWidth={2.4}
         width={12}
       />
@@ -343,12 +342,12 @@ function RemoveSign() {
 
 // The room the others leave: it shows where the photo will land.
 export function GridSlot({ box }: SlotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       style={[
-        looks.slot,
+        styles.slot,
         {
           start: box.middleX - box.width / 2,
           top: box.middleY - box.height / 2,
@@ -403,8 +402,8 @@ function springTo({ place, target, isMotionReduced }: TileSpring) {
   })
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     tile: {
       position: 'absolute',
     },
@@ -490,10 +489,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Reads on every photo, light or dark, in light and in dark.
 const ON_PHOTO = 'rgba(12, 12, 14, 0.62)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

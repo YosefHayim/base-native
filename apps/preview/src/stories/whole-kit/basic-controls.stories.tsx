@@ -51,7 +51,7 @@ const DOT_PAGES = [
   { caption: WORDS.two, label: WORDS.two },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     gap: 16,
     width: 320,
@@ -125,7 +125,7 @@ function EmailWithError() {
   }
 
   return (
-    <View style={looks.room}>
+    <View style={styles.room}>
       <Field invalid={missingEmail != null}>
         <TextField
           label={WORDS.mail}
@@ -154,7 +154,7 @@ function SeatsWithError() {
   const [seats, setSeats] = useState<number | null>(null)
 
   return (
-    <View style={looks.room}>
+    <View style={styles.room}>
       <Field invalid={seats == null}>
         <NumberField
           description={WORDS.largestTable}
@@ -170,7 +170,7 @@ function SeatsWithError() {
 
 function ChosenPlaces() {
   return (
-    <View style={looks.room}>
+    <View style={styles.room}>
       <PaginationLink>{WORDS.one}</PaginationLink>
       <PaginationLink active>{WORDS.two}</PaginationLink>
       <PaginationDots

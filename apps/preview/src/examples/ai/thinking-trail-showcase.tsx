@@ -103,11 +103,11 @@ export function ThinkingTrailShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.question}>
-        <Text style={looks.questionWords}>{copy.showcaseQuestion}</Text>
+      <View style={styles.question}>
+        <Text style={styles.questionWords}>{copy.showcaseQuestion}</Text>
       </View>
 
-      <View style={looks.reply}>
+      <View style={styles.reply}>
         <ThinkingTrail
           doneLabel={copy.showcaseDone}
           onOpenChange={showAnswerAfterFold}
@@ -134,13 +134,13 @@ export function ThinkingTrailShowcase() {
 
 function TrainAnswer() {
   return (
-    <View style={looks.answer}>
-      <View style={looks.answerHeading}>
-        <Text style={looks.answerTitle}>{copy.showcaseAnswerTitle}</Text>
-        <Text style={looks.answerWords}>{copy.showcaseAnswer}</Text>
+    <View style={styles.answer}>
+      <View style={styles.answerHeading}>
+        <Text style={styles.answerTitle}>{copy.showcaseAnswerTitle}</Text>
+        <Text style={styles.answerWords}>{copy.showcaseAnswer}</Text>
       </View>
 
-      <View style={looks.train}>
+      <View style={styles.train}>
         <TrainStop
           note={copy.showcaseLeaveNote}
           place={copy.showcaseLeavePlace}
@@ -158,10 +158,10 @@ function TrainAnswer() {
 
 function TrainStop({ time, place, note }: TrainStopProps) {
   return (
-    <View style={looks.stop}>
-      <Text style={looks.stopTime}>{time}</Text>
-      <Text style={looks.stopPlace}>{place}</Text>
-      <Text style={looks.stopNote}>{note}</Text>
+    <View style={styles.stop}>
+      <Text style={styles.stopTime}>{time}</Text>
+      <Text style={styles.stopPlace}>{place}</Text>
+      <Text style={styles.stopNote}>{note}</Text>
     </View>
   )
 }
@@ -190,7 +190,7 @@ function listStepsSoFar(runningPosition: number): ThinkingStep[] {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   question: {
     maxWidth: '86%',
     alignSelf: 'flex-end',

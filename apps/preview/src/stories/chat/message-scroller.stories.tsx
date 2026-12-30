@@ -16,7 +16,7 @@ const storyHeight = 176
 const storyWidth = 280
 const frameBorderWidth = 1
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     height: storyHeight,
     width: storyWidth,
@@ -37,7 +37,7 @@ const looks = StyleSheet.create({
 function showScrollerLine(line: string) {
   return (
     <MessageScrollerItem key={line}>
-      <Text style={looks.line}>{line}</Text>
+      <Text style={styles.line}>{line}</Text>
     </MessageScrollerItem>
   )
 }
@@ -45,9 +45,9 @@ function showScrollerLine(line: string) {
 function MessageScrollerStory() {
   return (
     <MessageScrollerProvider>
-      <MessageScroller style={looks.frame}>
+      <MessageScroller style={styles.frame}>
         <MessageScrollerViewport>
-          <MessageScrollerContent style={looks.lines}>
+          <MessageScrollerContent style={styles.lines}>
             {copy.lines.map(showScrollerLine)}
           </MessageScrollerContent>
         </MessageScrollerViewport>

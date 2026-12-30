@@ -41,27 +41,27 @@ const DIRECTION_CHOICES: readonly DirectionChoice[] = [
 function pickLineAlign(direction: Direction): StyleProp<TextStyle> {
   switch (direction) {
     case 'rtl':
-      return [looks.line, looks.alignEnd]
+      return [styles.line, styles.alignEnd]
 
     case 'ltr':
-      return [looks.line, looks.alignStart]
+      return [styles.line, styles.alignStart]
   }
 }
 
 function pickChoiceLook(isPicked: boolean) {
   if (isPicked) {
-    return [looks.choice, looks.choicePicked]
+    return [styles.choice, styles.choicePicked]
   }
 
-  return looks.choice
+  return styles.choice
 }
 
 function pickChoiceLabelLook(isPicked: boolean) {
   if (isPicked) {
-    return looks.choiceLabelPicked
+    return styles.choiceLabelPicked
   }
 
-  return looks.choiceLabel
+  return styles.choiceLabel
 }
 
 function DirectionLine() {
@@ -118,15 +118,15 @@ export function DirectionExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.readingNote} title={copy.readingTitle}>
         <ExampleCase api={copy.readingApi} name={copy.readingName} span="half">
-          <View style={looks.stack}>
-            <View style={looks.choices}>
+          <View style={styles.stack}>
+            <View style={styles.choices}>
               {DIRECTION_CHOICES.map(showDirectionChoice)}
             </View>
 
             <DirectionProvider
               direction={pickedDirection}
               entrance="none"
-              style={looks.frame}
+              style={styles.frame}
             >
               <DirectionLine />
             </DirectionProvider>
@@ -137,7 +137,7 @@ export function DirectionExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     width: '100%',
     gap: design.dialogGap,

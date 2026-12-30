@@ -19,6 +19,10 @@ let openWindows: readonly ToastWindowHost[] = []
 
 const listeners = new Set<() => void>()
 
+// When each window opened, counted in openings.
+const openedAs = new WeakMap<ToastWindowHost, number>()
+let openingCount = 0
+
 function changeOpenWindows(nextWindows: readonly ToastWindowHost[]) {
   openWindows = nextWindows
 
@@ -40,7 +44,19 @@ export const openToastWindows = {
     return openWindows.at(-1) ?? null
   },
 
+  countOpenings(): number {
+    return openingCount
+  },
+
+  isOpenedAfter(openWindow: ToastWindowHost, earlierCount: number): boolean {
+    const openingNumber = openedAs.get(openWindow) ?? 0
+
+    return openingNumber > earlierCount
+  },
+
   addWindow(openedWindow: ToastWindowHost) {
+    openingCount += 1
+    openedAs.set(openedWindow, openingCount)
     changeOpenWindows([...openWindows, openedWindow])
 
     return function removeWindow() {

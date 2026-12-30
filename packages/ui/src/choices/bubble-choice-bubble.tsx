@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Text } from '../words-and-labels/text'
@@ -34,7 +34,7 @@ export function Bubble({
   swayNumber,
   onPress,
 }: BubbleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const [isPressed, setIsPressed] = useState(false)
@@ -59,7 +59,7 @@ export function Bubble({
       onPressIn={sinkIn}
       onPressOut={comeBack}
       style={[
-        looks.touchArea,
+        styles.touchArea,
         {
           start: place.x - place.radius,
           top: place.y - place.radius,
@@ -67,27 +67,26 @@ export function Bubble({
           height: side,
           borderRadius: place.radius,
         },
-        isDisabled && looks.disabled,
+        isDisabled && styles.disabled,
       ]}
     >
       <EndlessMove
         stops={pickSway(swayNumber, isMotionReduced)}
-        style={looks.sway}
+        style={styles.sway}
       >
         <View
           style={[
-            looks.skin,
+            styles.skin,
             { borderRadius: place.radius },
-            isMuted && looks.skinMuted,
-            isPressed && looks.skinPressed,
-            isPicked && looks.skinPicked,
+            isMuted && styles.skinMuted,
+            isPressed && styles.skinPressed,
+            isPicked && styles.skinPicked,
           ]}
         >
           {isPicked && (
-            <Icon
+            <CheckIcon
               color={design.primaryForeground}
               height={CHECK_SIZE}
-              name="check"
               strokeWidth={2}
               width={CHECK_SIZE}
             />
@@ -96,10 +95,10 @@ export function Bubble({
           <Text
             numberOfLines={lineCount}
             style={[
-              looks.words,
+              styles.words,
               { fontSize, lineHeight: Math.round(fontSize * 1.25) },
-              isMuted && looks.wordsMuted,
-              isPicked && looks.wordsPicked,
+              isMuted && styles.wordsMuted,
+              isPicked && styles.wordsPicked,
             ]}
           >
             {label}
@@ -151,8 +150,8 @@ function pickSway(
   return sways[swayNumber % sways.length] ?? stillSway
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     touchArea: {
       position: 'absolute',
     },
@@ -201,7 +200,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

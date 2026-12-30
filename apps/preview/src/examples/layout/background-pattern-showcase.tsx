@@ -57,7 +57,7 @@ export function BackgroundPatternShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View onLayout={rememberPageWidth} style={looks.page}>
+      <View onLayout={rememberPageWidth} style={styles.page}>
         <BackgroundPattern
           entrance="none"
           height={PAGE_HEIGHT}
@@ -66,7 +66,7 @@ export function BackgroundPatternShowcase() {
         />
       </View>
 
-      <View style={looks.papers}>{PAPERS.map(showPaperButton)}</View>
+      <View style={styles.papers}>{PAPERS.map(showPaperButton)}</View>
     </ShowcaseSheet>
   )
 }
@@ -79,7 +79,7 @@ function pickVariant(isChosen: boolean): ButtonVariant {
   return 'outline'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     height: PAGE_HEIGHT + PAGE_BORDER * 2,
     overflow: 'hidden',

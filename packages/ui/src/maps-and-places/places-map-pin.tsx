@@ -2,7 +2,11 @@ import { useEffect } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
+import {
+  prepareStyles,
+  useLanguage,
+  useStyles,
+} from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
@@ -34,7 +38,7 @@ export function PlacesMapPin({
   label,
   onPress,
 }: PlacesMapPinProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { locale } = useLanguage()
   const arrival = useArrival()
 
@@ -49,8 +53,8 @@ export function PlacesMapPin({
     <Animated.View
       aria-hidden={isInView == false}
       style={[
-        looks.spot,
-        chosen && looks.chosenSpot,
+        styles.spot,
+        chosen && styles.chosenSpot,
         { left, top, transform: [{ scale: stretch }] },
       ]}
     >
@@ -60,22 +64,22 @@ export function PlacesMapPin({
           accessibilityRole="button"
           aria-selected={chosen}
           onPress={handlePress}
-          style={[looks.touch, isAlone && looks.touchOnPin]}
+          style={[styles.touch, isAlone && styles.touchOnPin]}
           // The list of places is the way for the keys, not a hundred stops.
           tabIndex={-1}
         >
           {isAlone && (
-            <View style={[looks.drop, chosen && looks.chosenDrop]}>
-              <View style={[looks.eye, chosen && looks.chosenEye]} />
+            <View style={[styles.drop, chosen && styles.chosenDrop]}>
+              <View style={[styles.eye, chosen && styles.chosenEye]} />
             </View>
           )}
 
           {isAlone == false && (
             <View>
-              <View style={[looks.plate, looks.lowestPlate]} />
-              <View style={[looks.plate, looks.middlePlate]} />
-              <View style={looks.topPlate}>
-                <Text numberOfLines={1} style={looks.count}>
+              <View style={[styles.plate, styles.lowestPlate]} />
+              <View style={[styles.plate, styles.middlePlate]} />
+              <View style={styles.topPlate}>
+                <Text numberOfLines={1} style={styles.count}>
                   {shownCount}
                 </Text>
               </View>
@@ -124,8 +128,8 @@ const PLATE_STEP = 3
 // A square stands on its corner, so its tip is half a diagonal below its middle.
 const DROP_HEIGHT = DROP_SIDE * Math.SQRT1_2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Without a size, so everything hangs on the one spot and grows around it.
     spot: {
       position: 'absolute',
@@ -215,9 +219,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const CHOSEN_SCALE = 1.5
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

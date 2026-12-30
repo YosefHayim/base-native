@@ -9,9 +9,9 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { Feeling } from '../design/vibration'
@@ -19,7 +19,8 @@ import { Announcement } from '../device/announcement'
 import { NumberKeypad } from '../fields/number-keypad'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { FingerprintIcon } from '../icons/single/fingerprint-glyph'
+import { KeyIcon } from '../icons/single/key-glyph'
 import { Avatar } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
 import { Text } from '../words-and-labels/text'
@@ -72,7 +73,7 @@ export function UnlockScreen({
   style,
 }: UnlockScreenProps) {
   const words = useWords('unlockScreen', englishUnlockScreenWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
 
   const [pin, setPin] = useState('')
@@ -221,12 +222,12 @@ export function UnlockScreen({
       placement="middle"
       style={style}
     >
-      <View style={looks.heading}>
-        <Text accessibilityRole="header" style={looks.title}>
+      <View style={styles.heading}>
+        <Text accessibilityRole="header" style={styles.title}>
           {words.title(person.name)}
         </Text>
 
-        <Text style={[looks.line, moment == 'wrong' && looks.problem]}>
+        <Text style={[styles.line, moment == 'wrong' && styles.problem]}>
           {line}
         </Text>
         <Announcement words={spokenWords} />
@@ -235,15 +236,15 @@ export function UnlockScreen({
           <Pressable
             accessibilityLabel={words.notMe(person.name)}
             accessibilityRole="button"
-            style={looks.link}
+            style={styles.link}
             onPress={onNotMe}
           >
-            <Text style={looks.linkWords}>{words.notMe(person.name)}</Text>
+            <Text style={styles.linkWords}>{words.notMe(person.name)}</Text>
           </Pressable>
         )}
 
         {/* Keeps the room of the link, so the face doesn't move on opening. */}
-        {onNotMe != null && isOpen && <View style={looks.link} />}
+        {onNotMe != null && isOpen && <View style={styles.link} />}
       </View>
     </ScreenFrame>
   )
@@ -324,11 +325,11 @@ function KindSign({ kind }: KindSignProps) {
   const color = design.primaryForeground
 
   if (kind == 'fingerprint') {
-    return <Icon color={color} height={20} name="fingerprint" width={20} />
+    return <FingerprintIcon color={color} height={20} width={20} />
   }
 
   if (kind == 'passkey') {
-    return <Icon color={color} height={20} name="key" width={20} />
+    return <KeyIcon color={color} height={20} width={20} />
   }
 
   return (
@@ -350,8 +351,8 @@ function KindSign({ kind }: KindSignProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     heading: {
       alignItems: 'center',
       gap: 8,
@@ -385,7 +386,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -14,7 +14,7 @@ interface ScreenSwitchSignProps {
 // Only the picture of a switch, in the size of a thumb. The row around it is
 // what a person presses and what a screen reader names.
 export function ScreenSwitchSign({ isOn }: ScreenSwitchSignProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const onProgress = useAnimatedValue(Number(isOn))
@@ -44,10 +44,10 @@ export function ScreenSwitchSign({ isOn }: ScreenSwitchSignProps) {
   })
 
   return (
-    <Animated.View style={looks.track}>
-      <Animated.View style={[looks.trackOn, { opacity: onProgress }]} />
+    <Animated.View style={styles.track}>
+      <Animated.View style={[styles.trackOn, { opacity: onProgress }]} />
       <Animated.View
-        style={[looks.thumb, { transform: [{ translateX: thumbSlide }] }]}
+        style={[styles.thumb, { transform: [{ translateX: thumbSlide }] }]}
       />
     </Animated.View>
   )
@@ -59,8 +59,8 @@ const TRACK_HEIGHT = 28
 const TRACK_INSET = 3
 const THUMB_SIDE = TRACK_HEIGHT - TRACK_INSET * 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     track: {
       width: TRACK_WIDTH,
       height: TRACK_HEIGHT,
@@ -83,7 +83,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

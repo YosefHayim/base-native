@@ -16,8 +16,8 @@ export function ProgressExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.fillNote} title={copy.fillTitle}>
         <ExampleCase api={copy.fillApi} name={copy.fillName} span="half">
-          <View style={looks.sample}>
-            <Text style={looks.caption}>{copy.caption}</Text>
+          <View style={styles.sample}>
+            <Text style={styles.caption}>{copy.caption}</Text>
             <Progress entrance="none" value={filledAmount} />
           </View>
         </ExampleCase>
@@ -26,7 +26,7 @@ export function ProgressExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: barWidth,
     gap: design.captionGap,

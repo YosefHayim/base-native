@@ -73,9 +73,9 @@ function ListWithActions() {
         defaultFolderId="cafe"
         entries={studioFiles}
         onOpenFile={sayOpened}
-        style={looks.wideBrowser}
+        style={styles.wideBrowser}
       />
-      <Text aria-live="polite" style={looks.line}>
+      <Text aria-live="polite" style={styles.line}>
         {line}
       </Text>
     </>
@@ -154,7 +154,7 @@ function FolderThatFailed() {
 
 function doNothing() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wideBrowser: {
     maxWidth: 520,
   },

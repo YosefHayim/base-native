@@ -10,19 +10,19 @@ import { SeparatorShowcase } from '@/examples/layout/separator-showcase'
 
 function Bill() {
   return (
-    <View style={looks.bill}>
-      <Text style={looks.words}>{copy.aboveLine}</Text>
+    <View style={styles.bill}>
+      <Text style={styles.words}>{copy.aboveLine}</Text>
       <Separator entrance="none" />
-      <View style={looks.beside}>
-        <Text style={looks.words}>{copy.leftWords}</Text>
+      <View style={styles.beside}>
+        <Text style={styles.words}>{copy.leftWords}</Text>
         <Separator entrance="none" orientation="vertical" />
-        <Text style={looks.words}>{copy.rightWords}</Text>
+        <Text style={styles.words}>{copy.rightWords}</Text>
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bill: {
     width: 240,
     gap: 14,
@@ -96,7 +96,7 @@ function ArabicLine() {
           { id: 'june', label: 'يونيو', detail: '312' },
           { id: 'may', label: 'مايو', detail: '538' },
         ]}
-        style={looks.arabicLine}
+        style={styles.arabicLine}
         value="june"
       />
     </DirectionProvider>

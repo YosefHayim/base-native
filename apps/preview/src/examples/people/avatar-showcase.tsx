@@ -55,7 +55,7 @@ export function AvatarShowcase() {
         onPress={function choosePerson() {
           setChosenName(person.name)
         }}
-        style={[looks.person, isChosen && looks.chosenPerson]}
+        style={[styles.person, isChosen && styles.chosenPerson]}
       >
         <Avatar
           drawing={drawing}
@@ -69,24 +69,24 @@ export function AvatarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.profile}>
+      <View style={styles.profile}>
         <Avatar drawing={drawing} entrance="none" name={chosenName} size="xl" />
 
-        <View style={looks.words}>
-          <Text style={looks.name}>{chosenName}</Text>
-          <Text style={looks.role}>{chosenPerson?.role}</Text>
+        <View style={styles.words}>
+          <Text style={styles.name}>{chosenName}</Text>
+          <Text style={styles.role}>{chosenPerson?.role}</Text>
         </View>
       </View>
 
-      <View style={looks.people}>{copy.showcasePeople.map(showPerson)}</View>
+      <View style={styles.people}>{copy.showcasePeople.map(showPerson)}</View>
 
-      <View style={looks.choices}>
+      <View style={styles.choices}>
         <ToggleGroup
           entrance="none"
           onValueChange={chooseDrawing}
           size="sm"
           spacing={0}
-          style={looks.families}
+          style={styles.families}
           type="single"
           value={drawing}
         >
@@ -94,7 +94,7 @@ export function AvatarShowcase() {
             return (
               <ToggleGroupItem
                 key={choice.family}
-                style={looks.choice}
+                style={styles.choice}
                 value={choice.family}
               >
                 {choice.word}
@@ -107,7 +107,7 @@ export function AvatarShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   profile: {
     alignItems: 'center',
     gap: 14,

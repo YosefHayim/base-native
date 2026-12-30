@@ -52,12 +52,12 @@ export function WeekStripShowcase() {
     }
 
     return (
-      <View key={studioClass.id} style={looks.row}>
-        <Text style={looks.time}>{studioClass.time}</Text>
+      <View key={studioClass.id} style={styles.row}>
+        <Text style={styles.time}>{studioClass.time}</Text>
 
-        <View style={looks.about}>
-          <Text style={looks.name}>{studioClass.name}</Text>
-          <Text style={looks.teacher}>{studioClass.teacher}</Text>
+        <View style={styles.about}>
+          <Text style={styles.name}>{studioClass.name}</Text>
+          <Text style={styles.teacher}>{studioClass.teacher}</Text>
         </View>
 
         <Button
@@ -75,7 +75,7 @@ export function WeekStripShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
       <WeekStrip
         words={{ marked: formatClasses }}
@@ -85,11 +85,11 @@ export function WeekStripShowcase() {
         value={day}
       />
 
-      <View style={looks.list}>
+      <View style={styles.list}>
         {dayClasses.map(showClass)}
 
         {dayClasses.length == 0 && (
-          <Text style={looks.rest}>{copy.showcaseRest}</Text>
+          <Text style={styles.rest}>{copy.showcaseRest}</Text>
         )}
       </View>
     </ShowcaseSheet>
@@ -108,7 +108,7 @@ function formatClasses(count: number) {
   return `${count} ${copy.showcaseMarks}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.mutedForeground,
     fontSize: 13,

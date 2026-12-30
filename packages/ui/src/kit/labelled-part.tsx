@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Text } from 'touchmade/text'
 
 interface LabelledPartProps {
@@ -11,18 +11,18 @@ interface LabelledPartProps {
 
 // A heading with something as wide as the page below it.
 export function LabelledPart({ label, children }: LabelledPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.part}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.part}>
+      <Text style={styles.label}>{label}</Text>
       {children}
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     part: {
       gap: design.dialogGap,
     },
@@ -33,7 +33,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

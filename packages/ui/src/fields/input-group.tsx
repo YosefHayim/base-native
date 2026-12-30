@@ -19,7 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
 
@@ -128,10 +128,10 @@ interface InputGroupTextareaProps {
 }
 
 function AddonWords({ children }: AddonWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.mutedLabel}>{children}</Text>
+    return <Text style={styles.mutedLabel}>{children}</Text>
   }
 
   return children
@@ -152,7 +152,7 @@ export function InputGroup({
   style,
   entrance,
 }: InputGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isFocused, setIsFocused] = useState(false)
   const [isFieldEditable, setIsFieldEditable] = useState(true)
   const fieldHost = useRef<TextInputInstance | null>(null)
@@ -196,13 +196,13 @@ export function InputGroup({
     noteFieldEditable,
   }
 
-  const borderLook = pickGroupBorder(invalid, isFocused, looks)
-  const disabledLook = disabled && looks.disabled
+  const borderLook = pickGroupBorder(invalid, isFocused, styles)
+  const disabledLook = disabled && styles.disabled
   const buckets = placeChildren(children)
-  const groupStyle = [looks.group, borderLook, disabledLook, style]
+  const groupStyle = [styles.group, borderLook, disabledLook, style]
 
   return (
-    <Entrance preset={entrance} style={looks.fill}>
+    <Entrance preset={entrance} style={styles.fill}>
       <InputGroupSlot value={shared}>
         <InputGroupFieldHost value={keepField}>
           <View aria-disabled={disabled} role="group" style={groupStyle}>
@@ -223,9 +223,9 @@ export function InputGroupAddon({
   align = 'inline-start',
   style,
 }: InputGroupAddonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useInputGroupShare()
-  const alignLook = pickAddonAlign(align, looks)
+  const alignLook = pickAddonAlign(align, styles)
 
   function handleAddonPress() {
     if (shared.isDisabled) {
@@ -239,7 +239,7 @@ export function InputGroupAddon({
     <Pressable
       onPress={handleAddonPress}
       role="group"
-      style={[looks.addon, alignLook, style]}
+      style={[styles.addon, alignLook, style]}
     >
       <AddonWords>{children}</AddonWords>
     </Pressable>
@@ -255,16 +255,16 @@ export function InputGroupButton({
   disabled = false,
   style,
 }: InputGroupButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useInputGroupShare()
-  const face = pickButtonFace(variant, looks)
-  const sizeLook = pickButtonSize(size, looks)
-  const labelSizeLook = pickButtonLabelSize(size, looks)
+  const face = pickButtonFace(variant, styles)
+  const sizeLook = pickButtonSize(size, styles)
+  const labelSizeLook = pickButtonLabelSize(size, styles)
   const isBlocked = readIsControlBlocked(shared.isDisabled, disabled)
   // A disabled group is faded as a whole, so its button doesn't fade twice.
   const isFadedByItself = disabled && shared.isDisabled == false
-  const disabledLook = isFadedByItself && looks.disabled
-  const labelLook = [looks.buttonLabel, labelSizeLook, face.label]
+  const disabledLook = isFadedByItself && styles.disabled
+  const labelLook = [styles.buttonLabel, labelSizeLook, face.label]
 
   function handlePress() {
     if (isBlocked) {
@@ -285,7 +285,7 @@ export function InputGroupButton({
       accessibilityRole="button"
       aria-disabled={isBlocked}
       onPress={handlePress}
-      style={[looks.button, sizeLook, face.plate, disabledLook, style]}
+      style={[styles.button, sizeLook, face.plate, disabledLook, style]}
     >
       <ButtonWords labelLook={labelLook}>{children}</ButtonWords>
     </Pressable>
@@ -293,9 +293,9 @@ export function InputGroupButton({
 }
 
 export function InputGroupText({ children, style }: InputGroupTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.mutedLabel, style]}>{children}</Text>
+  return <Text style={[styles.mutedLabel, style]}>{children}</Text>
 }
 
 export function InputGroupInput({
@@ -306,7 +306,7 @@ export function InputGroupInput({
   disabled = false,
   style,
 }: InputGroupInputProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
@@ -337,7 +337,7 @@ export function InputGroupInput({
       editable={isEditable}
       placeholderTextColor={design.mutedForeground}
       ref={keepField}
-      style={[looks.field, style]}
+      style={[styles.field, style]}
       underlineColorAndroid={design.transparent}
       onBlur={handleBlur}
       onFocus={handleFocus}
@@ -354,7 +354,7 @@ export function InputGroupTextarea({
   disabled = false,
   style,
 }: InputGroupTextareaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
@@ -386,7 +386,7 @@ export function InputGroupTextarea({
       multiline={true}
       placeholderTextColor={design.mutedForeground}
       ref={keepField}
-      style={[looks.field, looks.textarea, style]}
+      style={[styles.field, styles.textarea, style]}
       underlineColorAndroid={design.transparent}
       onBlur={handleBlur}
       onFocus={handleFocus}
@@ -399,8 +399,8 @@ const ADDON_LINE = '100%'
 const BORDER_WIDTH = 1
 const textareaMinHeight = 64
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       width: ADDON_LINE,
     },
@@ -542,10 +542,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function useInputGroupShare(): InputGroupShare {
   const shared = useContext(InputGroupSlot)
@@ -654,87 +654,87 @@ function placeChildren(children: ReactNode): InputGroupBuckets {
 function pickGroupBorder(
   isInvalid: boolean,
   isFocused: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
-  return [isFocused && looks.focused, isInvalid && looks.invalid]
+  return [isFocused && styles.focused, isInvalid && styles.invalid]
 }
 
 function pickAddonAlign(
   align: InputGroupAddonAlign,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle | null {
   switch (align) {
     case 'inline-start':
-      return looks.addonStart
+      return styles.addonStart
 
     case 'inline-end':
-      return looks.addonEnd
+      return styles.addonEnd
 
     case 'block-start':
-      return looks.addonBlock
+      return styles.addonBlock
 
     case 'block-end':
-      return looks.addonBlock
+      return styles.addonBlock
   }
 }
 
-function pickButtonSize(size: InputGroupButtonSize, looks: Looks): ViewStyle {
+function pickButtonSize(size: InputGroupButtonSize, styles: Styles): ViewStyle {
   switch (size) {
     case 'xs':
-      return looks.sizeXs
+      return styles.sizeXs
 
     case 'sm':
-      return looks.sizeSm
+      return styles.sizeSm
 
     case 'icon-xs':
-      return looks.sizeIconXs
+      return styles.sizeIconXs
 
     case 'icon-sm':
-      return looks.sizeIconSm
+      return styles.sizeIconSm
   }
 }
 
 function pickButtonLabelSize(
   size: InputGroupButtonSize,
-  looks: Looks,
+  styles: Styles,
 ): TextStyle {
   switch (size) {
     case 'xs':
-      return looks.labelExtraSmall
+      return styles.labelExtraSmall
 
     case 'icon-xs':
-      return looks.labelExtraSmall
+      return styles.labelExtraSmall
 
     case 'sm':
-      return looks.labelSmall
+      return styles.labelSmall
 
     case 'icon-sm':
-      return looks.labelSmall
+      return styles.labelSmall
   }
 }
 
 function pickButtonFace(
   variant: InputGroupButtonVariant,
-  looks: Looks,
+  styles: Styles,
 ): InputGroupButtonFace {
   switch (variant) {
     case 'primary':
-      return { plate: looks.defaultPlate, label: looks.defaultLabel }
+      return { plate: styles.defaultPlate, label: styles.defaultLabel }
 
     case 'destructive':
-      return { plate: looks.destructivePlate, label: looks.destructiveLabel }
+      return { plate: styles.destructivePlate, label: styles.destructiveLabel }
 
     case 'outline':
-      return { plate: looks.outlinePlate, label: looks.foregroundLabel }
+      return { plate: styles.outlinePlate, label: styles.foregroundLabel }
 
     case 'secondary':
-      return { plate: looks.secondaryPlate, label: looks.secondaryLabel }
+      return { plate: styles.secondaryPlate, label: styles.secondaryLabel }
 
     case 'ghost':
-      return { plate: looks.clearPlate, label: looks.foregroundLabel }
+      return { plate: styles.clearPlate, label: styles.foregroundLabel }
 
     case 'link':
-      return { plate: looks.clearPlate, label: looks.foregroundLabel }
+      return { plate: styles.clearPlate, label: styles.foregroundLabel }
   }
 }
 
@@ -810,4 +810,4 @@ const InputGroupFieldHost = createContext<
   ((field: TextInputInstance | null) => void) | null
 >(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

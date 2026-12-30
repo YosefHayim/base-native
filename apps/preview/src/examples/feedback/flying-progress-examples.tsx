@@ -74,7 +74,7 @@ export function FlyingProgressExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="full">
-          <View style={looks.screenWidth}>
+          <View style={styles.screenWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <ExportScreen
                 exportWords={copy.hebrewExport}
@@ -178,9 +178,9 @@ function ExportScreen({
       jobs={jobs}
       words={words ?? {}}
       onRetry={retry}
-      style={looks.screen}
+      style={styles.screen}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <FlyingProgressStart id="export">
           <Button
             entrance="none"
@@ -198,19 +198,19 @@ function ExportScreen({
         </FlyingProgressStart>
       </View>
 
-      <View style={looks.tabs}>
-        <View style={[looks.tab, looks.openTab]}>
-          <View style={looks.tabIcon}>
+      <View style={styles.tabs}>
+        <View style={[styles.tab, styles.openTab]}>
+          <View style={styles.tabIcon}>
             <Icon height={22} name="edit" width={22} />
           </View>
-          <Text style={looks.tabLabel}>{tabs.edit}</Text>
+          <Text style={styles.tabLabel}>{tabs.edit}</Text>
         </View>
         <FlyingProgressTarget
           icon="folder"
           label={tabs.exports}
           onPress={forgetFinished}
           showsLabel={true}
-          style={looks.tab}
+          style={styles.tab}
         />
       </View>
     </FlyingProgress>
@@ -236,7 +236,7 @@ const hebrewWords = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screenWidth: {
     width: '100%',
     maxWidth: 360,

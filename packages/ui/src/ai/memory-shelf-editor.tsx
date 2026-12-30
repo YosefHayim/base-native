@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -50,7 +50,7 @@ export function MemoryEditor({
   onPauseToggle,
   onRemove,
 }: MemoryEditorProps) {
-  const looks = useLooks(describeEditorLooks)
+  const styles = useStyles(describeEditorLooks)
   const timeScale = useTimeScale()
   const sheetRef = useRef<ComponentRef<typeof View>>(null)
   const lift = useAnimatedValue(0)
@@ -116,41 +116,41 @@ export function MemoryEditor({
       <View
         onKeyDown={closeOnEscape}
         ref={sheetRef}
-        style={looks.sheet}
+        style={styles.sheet}
         tabIndex={-1}
       >
         <PaperLight />
 
         <TextInput
           accessibilityLabel={words.rememberedField}
-          focusedLook={looks.fieldFocused}
+          focusedLook={styles.fieldFocused}
           multiline
           onChangeText={onDraftChange}
           onSubmitEditing={saveDraft}
           submitBehavior="blurAndSubmit"
-          style={looks.field}
+          style={styles.field}
           value={draft}
         />
 
         {changedText != null && (
-          <Text style={looks.changed}>
+          <Text style={styles.changed}>
             {`${words.changedTo}: ${changedText}`}
           </Text>
         )}
 
-        <View style={looks.sourceRow}>
-          <Text style={looks.source}>{sourceLine}</Text>
+        <View style={styles.sourceRow}>
+          <Text style={styles.source}>{sourceLine}</Text>
           <Pressable
             accessibilityLabel={words.close}
             accessibilityRole="button"
             onPress={onClose}
-            style={looks.close}
+            style={styles.close}
           >
-            <Text style={looks.cross}>×</Text>
+            <Text style={styles.cross}>×</Text>
           </Pressable>
         </View>
 
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           <ShelfButton
             disabled={draft.trim() == ''}
             label={words.save}
@@ -172,7 +172,7 @@ export function ShelfButton({
   disabled = false,
   shouldFocus = false,
 }: ShelfButtonProps) {
-  const looks = useLooks(describeEditorLooks)
+  const styles = useStyles(describeEditorLooks)
   const isSolid = variant == 'solid'
   const buttonRef = useRef<ComponentRef<typeof View>>(null)
 
@@ -193,13 +193,13 @@ export function ShelfButton({
       onPress={onPress}
       ref={buttonRef}
       style={[
-        looks.button,
+        styles.button,
 
-        isSolid && looks.solid,
-        disabled && looks.disabled,
+        isSolid && styles.solid,
+        disabled && styles.disabled,
       ]}
     >
-      <Text style={[looks.buttonWord, isSolid && looks.solidWord]}>
+      <Text style={[styles.buttonWord, isSolid && styles.solidWord]}>
         {label}
       </Text>
     </Pressable>
@@ -207,7 +207,7 @@ export function ShelfButton({
 }
 
 function describeEditorLooks(design: Design) {
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     // The shelf's own gap is 2 wider than the sheet's distance to its row.
     sheet: {
       marginTop: -2,
@@ -295,7 +295,7 @@ function describeEditorLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeEditorLooks)
+prepareStyles(describeEditorLooks)

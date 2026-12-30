@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useOwnValue } from '../hooks/use-own-value'
 import { CheckMark } from '../icons/check-mark'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -92,68 +92,68 @@ interface CurrentReadoutProps {
 }
 
 type MarkerLook =
-  Looks['markerCurrent'] | Looks['markerComplete'] | Looks['markerUpcoming']
+  Styles['markerCurrent'] | Styles['markerComplete'] | Styles['markerUpcoming']
 
-type MarkerTextLook = Looks['markerTextFilled'] | Looks['markerTextUpcoming']
+type MarkerTextLook = Styles['markerTextFilled'] | Styles['markerTextUpcoming']
 
 type TitleLook =
-  Looks['titleCurrent'] | Looks['titleComplete'] | Looks['titleUpcoming']
+  Styles['titleCurrent'] | Styles['titleComplete'] | Styles['titleUpcoming']
 
-type ConnectorLook = Looks['connectorComplete'] | Looks['connectorWaiting']
+type ConnectorLook = Styles['connectorComplete'] | Styles['connectorWaiting']
 
 type StepFrameLook =
-  Looks['horizontalStep'] | Looks['verticalStep'] | Looks['minimalStep']
+  Styles['horizontalStep'] | Styles['verticalStep'] | Styles['minimalStep']
 
-type TrackLook = Looks['horizontalTrack'] | Looks['verticalTrack']
+type TrackLook = Styles['horizontalTrack'] | Styles['verticalTrack']
 
 function StepMarker({ label, status }: StepMarkerProps) {
-  const looks = useLooks(describeLooks)
-  const markerLook = pickMarkerLook(status, looks)
+  const styles = useStyles(createStyles)
+  const markerLook = pickMarkerLook(status, styles)
   const isCheck = label == null
 
   if (isCheck) {
     return (
-      <View style={[looks.marker, markerLook, looks.markerCheck]}>
+      <View style={[styles.marker, markerLook, styles.markerCheck]}>
         <CheckMark />
       </View>
     )
   }
 
-  const textLook = pickMarkerTextLook(status, looks)
+  const textLook = pickMarkerTextLook(status, styles)
 
   return (
-    <View style={[looks.marker, markerLook]}>
-      <Text style={[looks.markerText, textLook]}>{label}</Text>
+    <View style={[styles.marker, markerLook]}>
+      <Text style={[styles.markerText, textLook]}>{label}</Text>
     </View>
   )
 }
 
 function HorizontalConnector({ isHidden, status }: ConnectorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isHidden) {
-    return <View style={looks.connectorSpacer} />
+    return <View style={styles.connectorSpacer} />
   }
 
-  const connectorLook = pickConnectorLook(status, looks)
+  const connectorLook = pickConnectorLook(status, styles)
 
-  return <View style={[looks.horizontalConnector, connectorLook]} />
+  return <View style={[styles.horizontalConnector, connectorLook]} />
 }
 
 function VerticalConnector({ isHidden, status }: ConnectorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isHidden) {
     return null
   }
 
-  const connectorLook = pickConnectorLook(status, looks)
+  const connectorLook = pickConnectorLook(status, styles)
 
-  return <View style={[looks.verticalConnector, connectorLook]} />
+  return <View style={[styles.verticalConnector, connectorLook]} />
 }
 
 function HorizontalFace({ place, status, step }: StepFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lastIndex = place.stepCount - 1
   const earlierStatus = readEarlierStatus(place.stepIndex, place.currentIndex)
 
@@ -163,11 +163,11 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
     step,
     stepIndex: place.stepIndex,
   })
-  const titleLook = pickTitleLook(status, looks)
+  const titleLook = pickTitleLook(status, styles)
 
   return (
     <>
-      <View style={looks.markerRow}>
+      <View style={styles.markerRow}>
         <HorizontalConnector
           isHidden={place.stepIndex == 0}
           status={earlierStatus}
@@ -179,7 +179,7 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
         />
       </View>
 
-      <Text style={[looks.title, looks.titleCentered, titleLook]}>
+      <Text style={[styles.title, styles.titleCentered, titleLook]}>
         {step.name}
       </Text>
     </>
@@ -187,7 +187,7 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
 }
 
 function VerticalFace({ place, status, step }: StepFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lastIndex = place.stepCount - 1
 
   const markerLabel = readMarkerLabel({
@@ -196,11 +196,11 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
     step,
     stepIndex: place.stepIndex,
   })
-  const titleLook = pickTitleLook(status, looks)
+  const titleLook = pickTitleLook(status, styles)
 
   return (
     <>
-      <View style={looks.rail}>
+      <View style={styles.rail}>
         <StepMarker label={markerLabel} status={status} />
         <VerticalConnector
           isHidden={place.stepIndex == lastIndex}
@@ -208,21 +208,21 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
         />
       </View>
 
-      <View style={looks.words}>
-        <Text style={[looks.title, looks.titleBesideMarker, titleLook]}>
+      <View style={styles.words}>
+        <Text style={[styles.title, styles.titleBesideMarker, titleLook]}>
           {step.name}
         </Text>
-        <Text style={looks.supporting}>{step.description}</Text>
+        <Text style={styles.supporting}>{step.description}</Text>
       </View>
     </>
   )
 }
 
 function MinimalFace({ status, step }: MinimalFaceProps) {
-  const looks = useLooks(describeLooks)
-  const titleLook = pickTitleLook(status, looks)
+  const styles = useStyles(createStyles)
+  const titleLook = pickTitleLook(status, styles)
 
-  return <Text style={[looks.title, titleLook]}>{step.name}</Text>
+  return <Text style={[styles.title, titleLook]}>{step.name}</Text>
 }
 
 function StepFace(face: StepFaceProps) {
@@ -250,9 +250,9 @@ function ProgressStepControl({
   place,
   step,
 }: ProgressStepControlProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const status = readStepStatus(place.stepIndex, place.currentIndex)
-  const frameLook = pickStepFrame(place.layout, looks)
+  const frameLook = pickStepFrame(place.layout, styles)
 
   function handleStepPress() {
     onChoose(step.id)
@@ -263,11 +263,11 @@ function ProgressStepControl({
     const stepLooks: StyleProp<ViewStyle>[] = [frameLook]
 
     if (isReached) {
-      stepLooks.push(looks.minimalStepReached)
+      stepLooks.push(styles.minimalStepReached)
     }
 
     if (pressed) {
-      stepLooks.push(looks.stepPressed)
+      stepLooks.push(styles.stepPressed)
     }
 
     return stepLooks
@@ -292,9 +292,9 @@ function ProgressTrack({
   onChoose,
   steps,
 }: ProgressTrackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const stepCount = steps.length
-  const trackLook = pickTrackLook(layout, looks)
+  const trackLook = pickTrackLook(layout, styles)
 
   function showStep(step: ProgressStep, stepIndex: number) {
     const place: StepPlace = {
@@ -318,7 +318,7 @@ function ProgressTrack({
 }
 
 function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (currentStep == null) {
     return null
@@ -326,7 +326,7 @@ function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
 
   const readout = `${currentLead} ${currentStep.name}`
 
-  return <Text style={looks.readout}>{readout}</Text>
+  return <Text style={styles.readout}>{readout}</Text>
 }
 
 export function ProgressSteps({
@@ -339,7 +339,7 @@ export function ProgressSteps({
   style,
   entrance,
 }: ProgressStepsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [currentId, chooseStep] = useOwnValue(
     value,
     defaultValue ?? steps[0]?.id,
@@ -351,7 +351,7 @@ export function ProgressSteps({
 
   return (
     // One box carries the look and the given style, so margins apply once.
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <CurrentReadout currentLead={currentLead} currentStep={currentStep} />
 
       <ProgressTrack
@@ -368,8 +368,8 @@ const PROGRESS_TITLE_SIZE = 15
 const connectorThickness = 2
 const markerBorderWidth = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: design.dialogMaxWidth,
       maxWidth: '100%',
@@ -507,10 +507,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function readStepStatus(
   stepIndex: number,
@@ -591,85 +591,88 @@ function readMarkerLabel(marker: MarkerLabelFields): string | null {
   return String(stepNumber)
 }
 
-function pickMarkerLook(status: ProgressStepStatus, looks: Looks): MarkerLook {
+function pickMarkerLook(
+  status: ProgressStepStatus,
+  styles: Styles,
+): MarkerLook {
   switch (status) {
     case 'current':
-      return looks.markerCurrent
+      return styles.markerCurrent
 
     case 'complete':
-      return looks.markerComplete
+      return styles.markerComplete
 
     case 'upcoming':
-      return looks.markerUpcoming
+      return styles.markerUpcoming
   }
 }
 
 function pickMarkerTextLook(
   status: ProgressStepStatus,
-  looks: Looks,
+  styles: Styles,
 ): MarkerTextLook {
   switch (status) {
     case 'current':
-      return looks.markerTextFilled
+      return styles.markerTextFilled
 
     case 'complete':
-      return looks.markerTextFilled
+      return styles.markerTextFilled
 
     case 'upcoming':
-      return looks.markerTextUpcoming
+      return styles.markerTextUpcoming
   }
 }
 
-function pickTitleLook(status: ProgressStepStatus, looks: Looks): TitleLook {
+function pickTitleLook(status: ProgressStepStatus, styles: Styles): TitleLook {
   switch (status) {
     case 'current':
-      return looks.titleCurrent
+      return styles.titleCurrent
 
     case 'complete':
-      return looks.titleComplete
+      return styles.titleComplete
 
     case 'upcoming':
-      return looks.titleUpcoming
+      return styles.titleUpcoming
   }
 }
 
 function pickConnectorLook(
   status: ProgressStepStatus,
-  looks: Looks,
+  styles: Styles,
 ): ConnectorLook {
   switch (status) {
     case 'complete':
-      return looks.connectorComplete
+      return styles.connectorComplete
 
     case 'current':
-      return looks.connectorWaiting
+      return styles.connectorWaiting
 
     case 'upcoming':
-      return looks.connectorWaiting
+      return styles.connectorWaiting
   }
 }
 
 function pickStepFrame(
   layout: ProgressStepsLayout,
-  looks: Looks,
+  styles: Styles,
 ): StepFrameLook {
   if (isHorizontalLayout(layout)) {
-    return looks.horizontalStep
+    return styles.horizontalStep
   }
 
   if (layout == 'vertical') {
-    return looks.verticalStep
+    return styles.verticalStep
   }
 
-  return looks.minimalStep
+  return styles.minimalStep
 }
 
-function pickTrackLook(layout: ProgressStepsLayout, looks: Looks): TrackLook {
+function pickTrackLook(layout: ProgressStepsLayout, styles: Styles): TrackLook {
   if (isHorizontalLayout(layout)) {
-    return looks.horizontalTrack
+    return styles.horizontalTrack
   }
 
-  return looks.verticalTrack
+  return styles.verticalTrack
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

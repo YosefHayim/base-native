@@ -6,7 +6,7 @@ const PLACEHOLDER_WIDTH = 240
 const shortBarHeight = 16
 const tallBlockHeight = 80
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shortBar: {
     height: shortBarHeight,
     width: PLACEHOLDER_WIDTH,
@@ -21,7 +21,7 @@ const meta = {
   title: 'Skeleton',
   component: Skeleton,
   args: {
-    style: looks.shortBar,
+    style: styles.shortBar,
   },
 } satisfies Meta<typeof Skeleton>
 
@@ -33,6 +33,6 @@ export const ShortBar: Story = {}
 
 export const TallBlock: Story = {
   args: {
-    style: looks.tallBlock,
+    style: styles.tallBlock,
   },
 }

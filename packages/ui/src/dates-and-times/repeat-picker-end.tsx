@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Stepper } from '../navigation/stepper'
 import { Text } from '../words-and-labels/text'
 import { Calendar } from './calendar'
@@ -43,7 +43,7 @@ export function RepeatEnds({
   disabled,
   onEndsChange,
 }: RepeatEndsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { ends } = rule
 
   const endlessRule: RepeatRule = { ...rule, ends: { kind: 'never' } }
@@ -91,7 +91,7 @@ export function RepeatEnds({
       )}
 
       {ends.kind == 'count' && (
-        <View style={looks.count}>
+        <View style={styles.count}>
           <Stepper
             disabled={disabled}
             entrance="none"
@@ -102,7 +102,7 @@ export function RepeatEnds({
             onValueChange={handleCountChange}
           />
 
-          <Text style={looks.times}>{words.times(ends.count)}</Text>
+          <Text style={styles.times}>{words.times(ends.count)}</Text>
         </View>
       )}
     </RepeatLine>
@@ -110,7 +110,7 @@ export function RepeatEnds({
 }
 
 function EndDay({ day, firstDay, label, disabled, onDayChange }: EndDayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const field = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
 
@@ -131,7 +131,7 @@ function EndDay({ day, firstDay, label, disabled, onDayChange }: EndDayProps) {
     <View
       ref={field}
       collapsable={false}
-      style={[looks.day, disabled && looks.disabled]}
+      style={[styles.day, disabled && styles.disabled]}
     >
       <DayField
         day={day}
@@ -162,8 +162,8 @@ const MOST_COUNT = 999
 // "September 29, 2027" and its leaf.
 const NARROWEST_DAY = 200
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // A phone would squeeze a flexBasis into the rest of the line. With a minWidth
     // the field goes to the next line, as it does in a browser.
     day: {
@@ -185,7 +185,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

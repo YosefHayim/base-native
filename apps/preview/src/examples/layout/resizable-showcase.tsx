@@ -35,7 +35,7 @@ export function ResizableShowcase() {
         onPress={chooseNote}
         style={pickRowLook(note.title == chosenTitle)}
       >
-        <Text numberOfLines={1} style={looks.rowLabel}>
+        <Text numberOfLines={1} style={styles.rowLabel}>
           {note.title}
         </Text>
       </Pressable>
@@ -43,18 +43,18 @@ export function ResizableShowcase() {
   }
 
   return (
-    <View style={looks.window}>
-      <ResizablePanelGroup entrance="none" style={looks.group}>
+    <View style={styles.window}>
+      <ResizablePanelGroup entrance="none" style={styles.group}>
         <ResizablePanel defaultSize={38} minSize={25}>
-          <View style={looks.list}>{copy.showcaseNotes.map(showTitle)}</View>
+          <View style={styles.list}>{copy.showcaseNotes.map(showTitle)}</View>
         </ResizablePanel>
 
         <ResizableHandle withHandle />
 
         <ResizablePanel defaultSize={62} minSize={40}>
-          <View style={looks.note}>
-            <Text style={looks.title}>{chosenNote?.title}</Text>
-            <Text style={looks.body}>{chosenNote?.body}</Text>
+          <View style={styles.note}>
+            <Text style={styles.title}>{chosenNote?.title}</Text>
+            <Text style={styles.body}>{chosenNote?.body}</Text>
           </View>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -64,13 +64,13 @@ export function ResizableShowcase() {
 
 function pickRowLook(isChosen: boolean) {
   if (isChosen) {
-    return [looks.row, looks.chosenRow]
+    return [styles.row, styles.chosenRow]
   }
 
-  return looks.row
+  return styles.row
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     width: '100%',
     overflow: 'hidden',

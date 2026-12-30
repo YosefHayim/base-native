@@ -5,7 +5,7 @@ import copy from '@/copy/money-field.json'
 
 export function MoneyFieldCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <MoneyField
         currency="USD"
         defaultValue={124000}
@@ -17,7 +17,7 @@ export function MoneyFieldCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

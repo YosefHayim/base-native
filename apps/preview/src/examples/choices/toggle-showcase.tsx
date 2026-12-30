@@ -16,12 +16,12 @@ export function ToggleShowcase() {
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <Text
-        style={[looks.note, isBold && looks.bold, isItalic && looks.italic]}
+        style={[styles.note, isBold && styles.bold, isItalic && styles.italic]}
       >
         {copy.showcaseNote}
       </Text>
 
-      <View style={looks.toolbar}>
+      <View style={styles.toolbar}>
         <Toggle
           entrance="none"
           pressed={isBold}
@@ -43,7 +43,7 @@ export function ToggleShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   note: {
     color: design.foreground,
     fontSize: 17,

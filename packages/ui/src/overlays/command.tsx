@@ -19,7 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import {
   readCardPlaces,
@@ -29,7 +29,7 @@ import {
 import { SearchLine } from '../fields/search-line'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useSharedWords } from '../hooks/use-words'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { useModalRoom } from './modal-room'
@@ -142,7 +142,7 @@ export function Command({
   style,
   entrance,
 }: CommandProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [query, setQuery] = useState(defaultQuery)
   const [notedCommands, setNotedCommands] = useState<readonly NotedCommand[]>(
     [],
@@ -164,7 +164,7 @@ export function Command({
     writeQuery: writers.writeQuery,
   }
 
-  const commandStyle = [looks.command, style]
+  const commandStyle = [styles.command, style]
 
   return (
     // One box carries the look and the given style, so margins apply once.
@@ -179,7 +179,7 @@ function CommandDialogClose({
   onPress,
   words: passedWords,
 }: CommandDialogCloseProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useSharedWords(passedWords)
 
@@ -191,10 +191,10 @@ function CommandDialogClose({
     <Pressable
       accessibilityLabel={words.close}
       accessibilityRole="button"
-      style={looks.closeButton}
+      style={styles.closeButton}
       onPress={onPress}
     >
-      <CloseMark color={design.mutedForeground} />
+      <CloseIcon color={design.mutedForeground} width={16} />
     </Pressable>
   )
 }
@@ -209,7 +209,7 @@ export function CommandDialog({
   style,
   title,
 }: CommandDialogProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const room = useModalRoom()
   const [cardPlaces, setCardPlaces] = useState(UNKNOWN_CARD)
@@ -236,29 +236,29 @@ export function CommandDialog({
     >
       <View
         style={[
-          looks.dialogFill,
+          styles.dialogFill,
           {
             paddingTop: design.dialogGap + room.top,
             paddingBottom: design.dialogGap + room.bottom + room.keyboard,
           },
         ]}
       >
-        <WindowBackdrop style={looks.scrim} onPress={handleClosePress} />
+        <WindowBackdrop style={styles.scrim} onPress={handleClosePress} />
 
         <ToastWindow card={cardPlaces} isOpen={open}>
           <View
             accessibilityViewIsModal
             ref={focusWindow}
-            style={[looks.dialogCard, style]}
+            style={[styles.dialogCard, style]}
             tabIndex={-1}
             onLayout={measureCard}
           >
-            <View style={looks.dialogHeading}>
-              <View style={looks.dialogCopy}>
-                <Text accessibilityRole="header" style={looks.dialogTitle}>
+            <View style={styles.dialogHeading}>
+              <View style={styles.dialogCopy}>
+                <Text accessibilityRole="header" style={styles.dialogTitle}>
                   {title}
                 </Text>
-                <Text style={looks.dialogDescription}>{description}</Text>
+                <Text style={styles.dialogDescription}>{description}</Text>
               </View>
 
               <CommandDialogClose
@@ -306,13 +306,13 @@ export function CommandInput({
 }
 
 export function CommandList({ children, style }: CommandListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <ScrollView
-      contentContainerStyle={looks.rows}
+      contentContainerStyle={styles.rows}
       keyboardShouldPersistTaps="handled"
-      style={[looks.list, style]}
+      style={[styles.list, style]}
     >
       {children}
     </ScrollView>
@@ -320,27 +320,27 @@ export function CommandList({ children, style }: CommandListProps) {
 }
 
 export function CommandEmpty({ children, style }: CommandEmptyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useCommandShared()
 
   if (shouldShowCommandEmpty(shared.notedCommands, shared.query) == false) {
     return null
   }
 
-  return <Text style={[looks.empty, style]}>{children}</Text>
+  return <Text style={[styles.empty, style]}>{children}</Text>
 }
 
 export function CommandGroup({ children, style }: CommandGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 function CommandChoiceWords({ children }: CommandChoiceWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.choiceWords}>{children}</Text>
+    return <Text style={styles.choiceWords}>{children}</Text>
   }
 
   return children
@@ -354,7 +354,7 @@ export function CommandItem({
   style,
   value: commandLabel,
 }: CommandItemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const commandId = useId()
   const shared = useCommandShared()
 
@@ -394,18 +394,23 @@ export function CommandItem({
 
   function pickChoiceLook({ pressed }: CommandChoiceFace) {
     if (disabled) {
-      return [looks.choice, looks.disabledPlate, style]
+      return [styles.choice, styles.disabledPlate, style]
     }
 
     if (isHighlighted) {
-      return [looks.choice, looks.choiceHighlighted, looks.choiceMarked, style]
+      return [
+        styles.choice,
+        styles.choiceHighlighted,
+        styles.choiceMarked,
+        style,
+      ]
     }
 
     if (pressed) {
-      return [looks.choice, looks.choiceHighlighted, style]
+      return [styles.choice, styles.choiceHighlighted, style]
     }
 
-    return [looks.choice, style]
+    return [styles.choice, style]
   }
 
   if (commandLabelContainsQuery(commandLabel, query) == false) {
@@ -427,21 +432,21 @@ export function CommandItem({
 }
 
 export function CommandShortcut({ children, style }: CommandShortcutProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.shortcut, style]}>{children}</Text>
+  return <Text style={[styles.shortcut, style]}>{children}</Text>
 }
 
 export function CommandSeparator({ style }: CommandSeparatorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.separator, style]} />
+  return <View style={[styles.separator, style]} />
 }
 
 const listMaxHeight = 300
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     command: {
       flexDirection: 'column',
       width: '100%',
@@ -549,7 +554,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function commandLabelContainsQuery(
@@ -773,4 +778,4 @@ const SharedCommand = createContext<CommandShared | null>(null)
 // cover the list, so there the field waits for a touch.
 const SharedStartsInField = createContext(false)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -63,8 +63,8 @@ export function Plants({
       }
       entrance="none"
       list={
-        <ScrollView contentContainerStyle={looks.list}>
-          <Text accessibilityRole="header" style={looks.listTitle}>
+        <ScrollView contentContainerStyle={styles.list}>
+          <Text accessibilityRole="header" style={styles.listTitle}>
             {copy.listTitle}
           </Text>
           {copy.plants.map(function showPlant(plant) {
@@ -108,7 +108,11 @@ function PlantRow({ plant, isChosen, isWatered, onChoose }: PlantRowProps) {
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, pressed && looks.pressedRow, isMarked && looks.markedRow]
+    return [
+      styles.row,
+      pressed && styles.pressedRow,
+      isMarked && styles.markedRow,
+    ]
   }
 
   return (
@@ -120,21 +124,21 @@ function PlantRow({ plant, isChosen, isWatered, onChoose }: PlantRowProps) {
         onChoose(plant.id)
       }}
     >
-      <View style={looks.rowWords}>
+      <View style={styles.rowWords}>
         <Text
           numberOfLines={1}
-          style={[looks.name, isMarked && looks.markedWords]}
+          style={[styles.name, isMarked && styles.markedWords]}
         >
           {plant.name}
         </Text>
         <Text
           numberOfLines={1}
-          style={[looks.place, isMarked && looks.markedPlace]}
+          style={[styles.place, isMarked && styles.markedPlace]}
         >
           {plant.place}
         </Text>
       </View>
-      <Text style={[looks.place, isMarked && looks.markedPlace]}>{next}</Text>
+      <Text style={[styles.place, isMarked && styles.markedPlace]}>{next}</Text>
     </Pressable>
   )
 }
@@ -155,22 +159,22 @@ function PlantDetail({ plant, isWatered, onWater }: PlantDetailProps) {
   }
 
   return (
-    <ScrollView contentContainerStyle={looks.detail}>
+    <ScrollView contentContainerStyle={styles.detail}>
       <View>
-        <Text accessibilityRole="header" style={looks.title}>
+        <Text accessibilityRole="header" style={styles.title}>
           {plant.name}
         </Text>
-        <Text style={looks.titlePlace}>{plant.place}</Text>
+        <Text style={styles.titlePlace}>{plant.place}</Text>
       </View>
 
-      <Text style={looks.note}>{plant.note}</Text>
+      <Text style={styles.note}>{plant.note}</Text>
 
       <View>
         {plant.facts.map(function showFact({ name, text }) {
           return (
-            <View key={name} style={looks.fact}>
-              <Text style={looks.factName}>{name}</Text>
-              <Text style={looks.factText}>{text}</Text>
+            <View key={name} style={styles.fact}>
+              <Text style={styles.factName}>{name}</Text>
+              <Text style={styles.factText}>{text}</Text>
             </View>
           )
         })}
@@ -179,7 +183,7 @@ function PlantDetail({ plant, isWatered, onWater }: PlantDetailProps) {
       <Button
         entrance="none"
         label={action}
-        style={looks.action}
+        style={styles.action}
         variant={variant}
         onPress={function water() {
           onWater(plant.id)
@@ -189,7 +193,7 @@ function PlantDetail({ plant, isWatered, onWater }: PlantDetailProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     padding: 10,
     paddingTop: 18,

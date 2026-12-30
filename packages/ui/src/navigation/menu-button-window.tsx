@@ -298,7 +298,7 @@ export function MenuWindow({
           aria-expanded={isOpen}
           onPress={turnAround}
           ref={crossRef}
-          style={[looks.button, buttonPlace]}
+          style={[styles.button, buttonPlace]}
         />
 
         <MenuRows
@@ -334,14 +334,14 @@ export function MenuWindow({
         dir="ltr"
         onAccessibilityEscape={close}
         onLayout={measureStage}
-        style={[looks.stage, describePhoneDirection('ltr')]}
+        style={[styles.stage, describePhoneDirection('ltr')]}
       >
         <Pressable
           accessible={false}
           aria-hidden
           focusable={false}
           onPress={close}
-          style={looks.beside}
+          style={styles.beside}
           tabIndex={-1}
         />
 
@@ -377,7 +377,7 @@ function MenuVeil({ place, lowered }: MenuVeilProps) {
     <View
       pointerEvents="none"
       style={[
-        looks.veil,
+        styles.veil,
         edges,
         { backgroundColor: background, opacity: lowered * strength },
       ]}
@@ -427,7 +427,7 @@ const ALL_ORIENTATIONS: ('portrait' | 'landscape')[] = ['portrait', 'landscape']
 const ROOM_ABOVE_MENU = 4
 const VEIL_BESIDE_MENU = 0.72
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     flex: 1,
   },

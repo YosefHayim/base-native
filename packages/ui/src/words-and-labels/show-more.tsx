@@ -14,13 +14,13 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { areOnlyWords } from './plain-words'
 import { Text } from './text'
@@ -98,7 +98,7 @@ export function ShowMore({
   entrance,
 }: ShowMoreProps) {
   const words = useWords('showMore', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const phoneText = useWindowDimensions()
   const { isOpen, changeOpen } = useControlledOpen(
@@ -149,7 +149,7 @@ export function ShowMore({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <Animated.View style={[looks.window, pickWindowHeight()]}>
+      <Animated.View style={[styles.window, pickWindowHeight()]}>
         <View onLayout={handleContentLayout}>
           <ShowMoreContent>{children}</ShowMoreContent>
         </View>
@@ -158,7 +158,7 @@ export function ShowMore({
           <Animated.View
             pointerEvents="none"
             style={[
-              looks.fade,
+              styles.fade,
               { height: readFadeHeight(shortHeight), opacity: fadeOpacity },
             ]}
           >
@@ -206,10 +206,10 @@ function useOpenProgress(isOpen: boolean): Animated.Value {
 }
 
 function ShowMoreContent({ children }: ShowMoreContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (areOnlyWords(children)) {
-    return <Text style={looks.words}>{children}</Text>
+    return <Text style={styles.words}>{children}</Text>
   }
 
   return children
@@ -238,7 +238,7 @@ function ShowMoreButton({
   openProgress,
   onPress,
 }: ShowMoreButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const chevronTurn = openProgress.interpolate({
     inputRange: [0, 1],
@@ -247,10 +247,10 @@ function ShowMoreButton({
 
   function pickPressedLook({ pressed }: PressableStateCallbackType) {
     if (pressed) {
-      return [looks.button, looks.buttonPressed]
+      return [styles.button, styles.buttonPressed]
     }
 
-    return looks.button
+    return styles.button
   }
 
   return (
@@ -261,10 +261,10 @@ function ShowMoreButton({
       onPress={onPress}
       style={pickPressedLook}
     >
-      <Text style={looks.buttonLabel}>{label}</Text>
+      <Text style={styles.buttonLabel}>{label}</Text>
 
       <Animated.View style={{ transform: [{ rotate: chevronTurn }] }}>
-        <ChevronDownMark color={design.primaryInk} />
+        <ChevronDownIcon color={design.primaryInk} width={16} />
       </Animated.View>
     </Pressable>
   )
@@ -335,8 +335,8 @@ const LINE_SPACING = 1.5
 const TALLEST_FADE = 48
 const TOUCH_MARGIN = 6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     window: {
       overflow: pickOverflow(),
     },
@@ -369,7 +369,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

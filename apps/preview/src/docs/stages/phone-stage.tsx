@@ -78,8 +78,8 @@ export function PhoneStage({
       isStraight={true}
       scale={scale}
     >
-      <View style={looks.room}>
-        <View style={[looks.screen, screenLook]} testID="app-screen">
+      <View style={styles.room}>
+        <View style={[styles.screen, screenLook]} testID="app-screen">
           {children}
         </View>
       </View>
@@ -93,7 +93,7 @@ export function PhoneStage({
   return phone
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     flex: 1,
   },

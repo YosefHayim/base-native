@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { TextInput } from '../words-and-labels/text'
 import {
@@ -39,7 +39,7 @@ export function TextAnswer({
   onSend,
 }: TextAnswerProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isFocused, setIsFocused] = useState(false)
 
   return (
@@ -54,9 +54,9 @@ export function TextAnswer({
       ref={ref}
       returnKeyType="next"
       style={[
-        looks.typed,
-        isFocused && looks.focusedTyped,
-        isWrong && looks.wrongTyped,
+        styles.typed,
+        isFocused && styles.focusedTyped,
+        isWrong && styles.wrongTyped,
       ]}
       submitBehavior="submit"
       value={typed}
@@ -94,7 +94,7 @@ export function NumberAnswer({
   onChange,
   onSend,
 }: NumberAnswerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { smallest = 0, largest = 9999 } = question
   const shownNumber = number ?? smallest
   let typed = ''
@@ -108,7 +108,7 @@ export function NumberAnswer({
   }
 
   return (
-    <View style={looks.number}>
+    <View style={styles.number}>
       <RoundButton
         disabled={disabled || shownNumber <= smallest}
         label={lessLabel}
@@ -126,8 +126,8 @@ export function NumberAnswer({
         ref={ref}
         returnKeyType="done"
         selectTextOnFocus
-        focusedLook={looks.focusedNumber}
-        style={looks.numberTyped}
+        focusedLook={styles.focusedNumber}
+        style={styles.numberTyped}
         value={typed}
         onChangeText={function typeNumber(nextTyped) {
           onChange(readTypedNumber(nextTyped))
@@ -156,7 +156,7 @@ interface RoundButtonProps {
 
 function RoundButton({ label, sign, disabled, onPress }: RoundButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -166,9 +166,9 @@ function RoundButton({ label, sign, disabled, onPress }: RoundButtonProps) {
       disabled={disabled}
       style={function pickRoundLook({ pressed }) {
         return [
-          looks.round,
-          pressed && looks.roundPressed,
-          disabled && looks.roundClosed,
+          styles.round,
+          pressed && styles.roundPressed,
+          disabled && styles.roundClosed,
         ]
       }}
       onPress={onPress}
@@ -180,8 +180,8 @@ function RoundButton({ label, sign, disabled, onPress }: RoundButtonProps) {
 
 const ROUND_SIDE = 60
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     typed: {
       minHeight: 56,
       paddingVertical: 10,
@@ -244,7 +244,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

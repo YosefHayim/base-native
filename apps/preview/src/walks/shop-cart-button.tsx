@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { useDesign, useLooks } from 'touchmade/design-provider'
+import { useDesign, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
 import { MovingNumber } from 'touchmade/moving-number'
 import { canUseNativeDriver } from 'touchmade/native-driver'
@@ -25,7 +25,7 @@ interface CartButtonProps {
 // something is added.
 export function CartButton({ count, onPress }: CartButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const size = useAnswerToMore(count)
   let label = shopWords.openCart.replace('{count}', String(count))
 
@@ -38,7 +38,7 @@ export function CartButton({ count, onPress }: CartButtonProps) {
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.button, pressed && looks.pressed]
+    return [styles.button, pressed && styles.pressed]
   }
 
   return (
@@ -51,9 +51,9 @@ export function CartButton({ count, onPress }: CartButtonProps) {
       <Icon color={design.foreground} height={24} name="cart" width={24} />
 
       {count > 0 && (
-        <Animated.View style={[looks.plate, { transform: [{ scale: size }] }]}>
+        <Animated.View style={[styles.plate, { transform: [{ scale: size }] }]}>
           <View>
-            <MovingNumber style={looks.count}>{String(count)}</MovingNumber>
+            <MovingNumber style={styles.count}>{String(count)}</MovingNumber>
           </View>
         </Animated.View>
       )}
@@ -98,8 +98,8 @@ function useAnswerToMore(count: number) {
   return size
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       width: 44,
       height: 44,
@@ -131,5 +131,5 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }

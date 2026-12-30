@@ -34,9 +34,9 @@ export function NoticeBarShowcase() {
         />
       )}
 
-      <View style={looks.visit}>
-        <Text style={looks.label}>{copy.showcaseVisit}</Text>
-        <Text style={looks.line}>{copy.showcaseVisitTime}</Text>
+      <View style={styles.visit}>
+        <Text style={styles.label}>{copy.showcaseVisit}</Text>
+        <Text style={styles.line}>{copy.showcaseVisitTime}</Text>
       </View>
 
       {isDismissed && (
@@ -51,7 +51,7 @@ export function NoticeBarShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   visit: {
     gap: 2,
   },

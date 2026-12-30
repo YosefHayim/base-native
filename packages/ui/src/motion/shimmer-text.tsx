@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
@@ -41,7 +41,7 @@ export function ShimmerText({
   size = 'md',
   style,
 }: ShimmerTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [textWidth, setTextWidth] = useState(0)
   const isLightPassing = isActive && textWidth > 0 && isMotionReduced == false
@@ -51,11 +51,11 @@ export function ShimmerText({
   }
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       <View onLayout={measureText}>
         <Text
           accessibilityLiveRegion="polite"
-          style={[pickLetters(size, looks), looks.restingInk]}
+          style={[pickLetters(size, styles), styles.restingInk]}
         >
           {children}
         </Text>
@@ -71,7 +71,7 @@ export function ShimmerText({
 // The light is the same words in a brighter ink, seen through a window that
 // moves. The words inside move back by the same amount, so they stand still.
 function PassingLight({ text, textWidth, size }: PassingLightProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
   const { windowStops, wordsStops } = useMemo(
     function planPass() {
@@ -94,19 +94,19 @@ function PassingLight({ text, textWidth, size }: PassingLightProps) {
     return (
       <View
         key={inset}
-        style={[looks.window, { transform: [{ translateX: inset }] }]}
+        style={[styles.window, { transform: [{ translateX: inset }] }]}
       >
         <View
           style={[
-            looks.window,
+            styles.window,
             { transform: [{ translateX: farEdge - inset }] },
           ]}
         >
           <View
-            style={[looks.layer, { transform: [{ translateX: -farEdge }] }]}
+            style={[styles.layer, { transform: [{ translateX: -farEdge }] }]}
           >
-            <EndlessMove stops={wordsStops} style={looks.layer}>
-              <Text style={[pickLetters(size, looks), looks.lightInk]}>
+            <EndlessMove stops={wordsStops} style={styles.layer}>
+              <Text style={[pickLetters(size, styles), styles.lightInk]}>
                 {text}
               </Text>
             </EndlessMove>
@@ -117,8 +117,8 @@ function PassingLight({ text, textWidth, size }: PassingLightProps) {
   }
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.window}>
-      <EndlessMove stops={windowStops} style={looks.window}>
+    <View aria-hidden pointerEvents="none" style={styles.window}>
+      <EndlessMove stops={windowStops} style={styles.window}>
         {LIGHT_LAYER_INSETS.map(showLightLayer)}
       </EndlessMove>
     </View>
@@ -142,8 +142,8 @@ const LIGHT_LAYER_INSETS = [0, 5, 10, 15, 20, 25, 30]
 const PASS_MILLISECONDS = 1650
 const PAUSE_MILLISECONDS = 550
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'flex-start',
     },
@@ -188,21 +188,21 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickLetters(size: ShimmerTextSize, looks: Looks) {
+function pickLetters(size: ShimmerTextSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.lettersSmall
+      return styles.lettersSmall
 
     case 'md':
-      return looks.lettersMedium
+      return styles.lettersMedium
 
     case 'lg':
-      return looks.lettersLarge
+      return styles.lettersLarge
   }
 }
 
@@ -215,4 +215,4 @@ export function planLightPath({ textWidth, isRightToLeft }: LightPath) {
   return { lightStart: -LIGHT_WIDTH, lightEnd: textWidth }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

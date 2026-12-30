@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -21,15 +21,15 @@ export function SightColumn({
   isSeen,
   settlesNewLines,
 }: SightColumnProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (lines.length == 0) {
     return null
   }
 
   return (
-    <View accessibilityLabel={heading} role="list" style={looks.column}>
-      <Text style={looks.columnHeading}>{heading}</Text>
+    <View accessibilityLabel={heading} role="list" style={styles.column}>
+      <Text style={styles.columnHeading}>{heading}</Text>
       {lines.map(function drawLine(line) {
         return (
           <SightLine
@@ -52,7 +52,7 @@ interface SightLineProps {
 
 // The line moves and never fades, so its words can be read all the way.
 function SightLine({ line, isSeen, settles }: SightLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isReducedMotion = useReducedMotion()
   let startLift = 0
 
@@ -85,17 +85,17 @@ function SightLine({ line, isSeen, settles }: SightLineProps) {
   )
 
   const settling = { transform: [{ translateY: lift }] }
-  let markLook = looks.neverMark
-  let lineLook = looks.neverLine
+  let markLook = styles.neverMark
+  let lineLook = styles.neverLine
 
   if (isSeen) {
-    markLook = looks.seenMark
-    lineLook = looks.seenLine
+    markLook = styles.seenMark
+    lineLook = styles.seenLine
   }
 
   return (
-    <Animated.View role="listitem" style={[looks.sight, settling]}>
-      <View aria-hidden style={looks.markPlace}>
+    <Animated.View role="listitem" style={[styles.sight, settling]}>
+      <View aria-hidden style={styles.markPlace}>
         <View style={markLook} />
       </View>
       <Text style={lineLook}>{line}</Text>
@@ -103,8 +103,8 @@ function SightLine({ line, isSeen, settles }: SightLineProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       flexGrow: 1,
       flexBasis: 112,
@@ -154,7 +154,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -63,11 +63,11 @@ export function SectionFooterShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text accessibilityRole="header" style={looks.title}>
+      <View style={styles.heading}>
+        <Text accessibilityRole="header" style={styles.title}>
           {copy.bakeTitle}
         </Text>
-        <Text style={looks.quiet}>{copy.bakeNote}</Text>
+        <Text style={styles.quiet}>{copy.bakeNote}</Text>
       </View>
 
       <View>
@@ -99,7 +99,7 @@ export function SectionFooterShowcase() {
         </FormRow>
       </View>
 
-      <View style={looks.footerPlace}>
+      <View style={styles.footerPlace}>
         <SectionFooter
           changes={listPlanChanges(savedPlan, plan)}
           entrance="none"
@@ -114,8 +114,8 @@ export function SectionFooterShowcase() {
 
 function FormRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <View style={looks.row}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.row}>
+      <Text style={styles.label}>{label}</Text>
       {children}
     </View>
   )
@@ -170,7 +170,7 @@ function namePreorders(hasPreorders: boolean) {
 
 const serverMilliseconds = 900
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

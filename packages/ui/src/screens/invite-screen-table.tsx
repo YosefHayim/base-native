@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance } from '../motion/entrance'
 import { Avatar, pickAvatarSize } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
@@ -31,7 +31,7 @@ export function InviteTable({
   onFreeSeat,
 }: InviteTableProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const seatedFriends = joinedFriends.slice(0, MOST_SEATS)
   const standingCount = joinedFriends.length - seatedFriends.length
 
@@ -39,8 +39,8 @@ export function InviteTable({
   const seatSize = { width: side, height: side, borderRadius: side / 2 }
 
   return (
-    <View aria-hidden={true} style={looks.table}>
-      <View style={looks.seat}>
+    <View aria-hidden={true} style={styles.table}>
+      <View style={styles.seat}>
         {person.picture ?? (
           <Avatar
             entrance="none"
@@ -53,7 +53,7 @@ export function InviteTable({
 
       {seatedFriends.map(function showFriend(friend) {
         return (
-          <Entrance key={friend.id} preset="pop" style={looks.seat}>
+          <Entrance key={friend.id} preset="pop" style={styles.seat}>
             {friend.picture ?? (
               <Avatar
                 entrance="none"
@@ -68,19 +68,14 @@ export function InviteTable({
 
       <Pressable
         focusable={false}
-        style={[looks.freeSeat, seatSize]}
+        style={[styles.freeSeat, seatSize]}
         onPress={onFreeSeat}
       >
         {standingCount > 0 && (
-          <Text style={looks.standing}>+{standingCount}</Text>
+          <Text style={styles.standing}>+{standingCount}</Text>
         )}
         {standingCount == 0 && (
-          <Icon
-            color={design.mutedForeground}
-            height={24}
-            name="plus"
-            width={24}
-          />
+          <PlusIcon color={design.mutedForeground} height={24} width={24} />
         )}
       </Pressable>
     </View>
@@ -89,8 +84,8 @@ export function InviteTable({
 
 const MOST_SEATS = 3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     table: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -117,7 +112,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

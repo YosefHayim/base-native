@@ -9,9 +9,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { writeLabelId } from '../design/spoken-name'
@@ -71,14 +71,14 @@ export function Switch({
   style,
   entrance,
 }: SwitchProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const isLiquid = useSelectionMotion() == 'liquid'
   const [isPressed, setIsPressed] = useState(false)
 
-  const { track, trackWidth, thumbSide } = pickSwitchSize(size, looks, design)
+  const { track, trackWidth, thumbSide } = pickSwitchSize(size, styles, design)
   const places = readSwitchPlaces({
     trackWidth,
     thumbSide,
@@ -160,10 +160,10 @@ export function Switch({
           onPressIn={liftThumb}
           onPressOut={lowerThumb}
           style={[
-            looks.track,
+            styles.track,
             track,
-            isLiquid && looks.draggable,
-            isDisabled && looks.disabled,
+            isLiquid && styles.draggable,
+            isDisabled && styles.disabled,
           ]}
         >
           {isLiquid && (
@@ -184,21 +184,21 @@ export function Switch({
 }
 
 function LiquidThumb({ goal, places, thumbSide }: LiquidThumbProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const pose = useMarkerPose(goal)
   const center = (pose.left.at + pose.right.at) / 2
 
   return (
     <>
       <View
-        style={[looks.trackOn, { opacity: readSwitchShare(places, center) }]}
+        style={[styles.trackOn, { opacity: readSwitchShare(places, center) }]}
       />
 
       <MarkerPlate
         pose={pose}
         radius={thumbSide}
         raised={false}
-        style={looks.thumb}
+        style={styles.thumb}
         thickness={thumbSide}
       />
     </>
@@ -206,7 +206,7 @@ function LiquidThumb({ goal, places, thumbSide }: LiquidThumbProps) {
 }
 
 function ClassicThumb({ isOn, places, thumbSide }: ClassicThumbProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { onShare, left } = useThumbSlide(isOn, places)
   const thumbShape = {
     width: thumbSide,
@@ -216,12 +216,12 @@ function ClassicThumb({ isOn, places, thumbSide }: ClassicThumbProps) {
 
   return (
     <>
-      <Animated.View style={[looks.trackOn, { opacity: onShare }]} />
+      <Animated.View style={[styles.trackOn, { opacity: onShare }]} />
 
       <MarkerLane>
         <Animated.View
           style={[
-            looks.thumb,
+            styles.thumb,
             thumbShape,
             { transform: [{ translateX: left }] },
           ]}
@@ -237,8 +237,8 @@ const TRACK_WIDTH = 36
 const TRACK_HEIGHT = 20
 const THUMB_SIDE = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     track: {
       overflow: 'hidden',
       backgroundColor: design.emptyControl,
@@ -270,27 +270,27 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickSwitchSize(size: SwitchSize, looks: Looks, design: Design) {
+function pickSwitchSize(size: SwitchSize, styles: Styles, design: Design) {
   switch (size) {
     case 'sm':
       return {
-        track: looks.trackSmall,
+        track: styles.trackSmall,
         trackWidth: design.switchWidthSmall,
         thumbSide: design.switchThumbSmall,
       }
 
     case 'md':
       return {
-        track: looks.trackMedium,
+        track: styles.trackMedium,
         trackWidth: TRACK_WIDTH,
         thumbSide: THUMB_SIDE,
       }
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

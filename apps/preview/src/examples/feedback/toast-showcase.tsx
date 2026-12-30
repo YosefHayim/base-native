@@ -45,44 +45,44 @@ export function ToastShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {isSaved && copy.showcaseSaved}
           {isSaved == false && copy.showcaseNotSaved}
         </Text>
       </View>
 
-      <View style={looks.days}>
+      <View style={styles.days}>
         {copy.showcaseDays.map(function showDay({ day, people }) {
           return (
-            <View key={day} style={looks.day}>
-              <Text style={looks.label}>{day}</Text>
-              <Text style={looks.line}>{people}</Text>
+            <View key={day} style={styles.day}>
+              <Text style={styles.label}>{day}</Text>
+              <Text style={styles.line}>{people}</Text>
             </View>
           )
         })}
       </View>
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           entrance="none"
           label={copy.showcaseSave}
           onPress={saveRota}
-          style={looks.button}
+          style={styles.button}
         />
         <Button
           entrance="none"
           label={copy.showcaseExport}
           onPress={exportRota}
-          style={looks.button}
+          style={styles.button}
           variant="secondary"
         />
         <Button
           entrance="none"
           label={copy.showcaseSend}
           onPress={sendRota}
-          style={looks.button}
+          style={styles.button}
           variant="secondary"
         />
       </View>
@@ -96,7 +96,7 @@ export function ToastShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

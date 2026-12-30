@@ -17,17 +17,17 @@ export function WaitingShutterShowcase() {
   }
 
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <WaitingShutter
         name={copy.showcase.name}
         onStatusChange={setStatus}
         status={status}
-        style={looks.shutter}
+        style={styles.shutter}
       >
         <LoopsFeed />
       </WaitingShutter>
 
-      <View style={looks.footer}>
+      <View style={styles.footer}>
         {status == 'open' && (
           <Button
             entrance="none"
@@ -42,7 +42,7 @@ export function WaitingShutterShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: '100%',
     maxWidth: 340,

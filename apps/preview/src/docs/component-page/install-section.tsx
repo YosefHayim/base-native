@@ -29,40 +29,40 @@ export function InstallSection({
   const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
 
   return (
-    <View style={looks.section}>
-      <View style={looks.way}>
-        <View style={looks.words}>
-          <Text aria-level={3} role="heading" style={looks.title}>
+    <View style={styles.section}>
+      <View style={styles.way}>
+        <View style={styles.words}>
+          <Text aria-level={3} role="heading" style={styles.title}>
             {en.installCopyTitle}
           </Text>
-          <Text style={looks.line}>{en.installCopyLine}</Text>
+          <Text style={styles.line}>{en.installCopyLine}</Text>
         </View>
         <PackageManagers chosen={chosenManager} onChoose={setChosenManager} />
         <CommandLine command={writeInstallCommand(npmCommand, chosenManager)} />
       </View>
 
-      <View style={[looks.way, looks.nextWay]}>
-        <View style={looks.words}>
-          <Text aria-level={3} role="heading" style={looks.title}>
+      <View style={[styles.way, styles.nextWay]}>
+        <View style={styles.words}>
+          <Text aria-level={3} role="heading" style={styles.title}>
             {en.installImportTitle}
           </Text>
-          <Text style={looks.line}>{en.installImportLine}</Text>
+          <Text style={styles.line}>{en.installImportLine}</Text>
         </View>
         <CommandLine command={manualImport} />
       </View>
 
       {installStep != null && (
-        <View style={[looks.way, looks.nextWay]}>
-          <View style={looks.words}>
+        <View style={[styles.way, styles.nextWay]}>
+          <View style={styles.words}>
             <Text
               aria-level={3}
               role="heading"
-              style={looks.title}
+              style={styles.title}
               testID="install-title"
             >
               {installStep.title}
             </Text>
-            <Text style={looks.line} testID="install-note">
+            <Text style={styles.line} testID="install-note">
               {installStep.note}
             </Text>
           </View>
@@ -76,7 +76,7 @@ export function InstallSection({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   section: {
     gap: 24,
   },

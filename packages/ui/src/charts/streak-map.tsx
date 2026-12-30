@@ -17,7 +17,7 @@ import {
   readDayKey,
 } from '../dates-and-times/week-strip-days'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
@@ -135,7 +135,7 @@ export function StreakMap({
   label,
   style,
 }: StreakMapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('streakMap', englishWords, {
     ...passedWords,
     activity: label ?? passedWords?.activity,
@@ -344,8 +344,8 @@ export function StreakMap({
     }
 
     return (
-      <View key={row} style={[looks.weekday, { height: cellSide }]}>
-        <Text numberOfLines={1} style={looks.axisName}>
+      <View key={row} style={[styles.weekday, { height: cellSide }]}>
+        <Text numberOfLines={1} style={styles.axisName}>
           {name}
         </Text>
       </View>
@@ -379,7 +379,7 @@ export function StreakMap({
           chooseDay(day)
         }}
         onStartShouldSetResponderCapture={rememberPress}
-        style={[looks.cell, cellPlace]}
+        style={[styles.cell, cellPlace]}
         tabIndex={-1}
         testID={`streak-day-${dayKey}`}
       >
@@ -398,14 +398,14 @@ export function StreakMap({
 
     return (
       <View key={week.key} style={{ width: cellSide }}>
-        <View style={looks.monthSlot}>
+        <View style={styles.monthSlot}>
           {monthStart != null && (
             <Text
               numberOfLines={1}
               style={[
-                looks.axisName,
-                looks.monthName,
-                column > shownWeeks.length - 3 && looks.lastMonthName,
+                styles.axisName,
+                styles.monthName,
+                column > shownWeeks.length - 3 && styles.lastMonthName,
               ]}
             >
               {monthName.format(monthStart)}
@@ -419,7 +419,7 @@ export function StreakMap({
   }
 
   return (
-    <View onLayout={rememberWidth} style={[looks.frame, style]}>
+    <View onLayout={rememberWidth} style={[styles.frame, style]}>
       <View
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         accessibilityLabel={`${words.activity}, ${summary}`}
@@ -436,17 +436,17 @@ export function StreakMap({
         onResponderMove={readDayBelowFinger}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponderCapture={forgetLastPress}
-        style={[looks.map, looks.focusable, webTouches]}
+        style={[styles.map, styles.focusable, webTouches]}
         tabIndex={0}
       >
         <View
           accessibilityElementsHidden={true}
           aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
-          style={looks.map}
+          style={styles.map}
         >
-          <View style={looks.weekdays}>
-            <View style={looks.monthSlot} />
+          <View style={styles.weekdays}>
+            <View style={styles.monthSlot} />
             {[0, 1, 2, 3, 4, 5, 6].map(drawWeekday)}
           </View>
 
@@ -454,11 +454,11 @@ export function StreakMap({
         </View>
       </View>
 
-      <View style={looks.footer}>
-        <Text style={looks.line}>{line}</Text>
+      <View style={styles.footer}>
+        <Text style={styles.line}>{line}</Text>
 
-        <View style={looks.legend}>
-          <Text style={looks.axisName}>{words.lessActivity}</Text>
+        <View style={styles.legend}>
+          <Text style={styles.axisName}>{words.lessActivity}</Text>
           {LEGEND_AMOUNTS.map(function drawStep(amount) {
             return (
               <Square
@@ -469,7 +469,7 @@ export function StreakMap({
               />
             )
           })}
-          <Text style={looks.axisName}>{words.moreActivity}</Text>
+          <Text style={styles.axisName}>{words.moreActivity}</Text>
         </View>
       </View>
     </View>
@@ -478,20 +478,20 @@ export function StreakMap({
 
 // A missing amount is an outline; zero is a filled, quiet square.
 function Square({ side, amount, levels, isChosen = false }: SquareProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const corner = { width: side, height: side, borderRadius: side * 0.28 }
-  let ground: ViewStyle = looks.missing
+  let ground: ViewStyle = styles.missing
   let ink = null
 
   if (amount != null) {
-    ground = looks.nothing
+    ground = styles.nothing
 
     const stepNumber = pickStep(amount, levels)
 
     if (stepNumber > 0) {
       const strength = STEP_STRENGTHS[stepNumber - 1]
 
-      ink = <View style={[looks.ink, { opacity: strength }]} />
+      ink = <View style={[styles.ink, { opacity: strength }]} />
     }
   }
 
@@ -499,8 +499,8 @@ function Square({ side, amount, levels, isChosen = false }: SquareProps) {
   // leave with it, so the cell around the square takes every touch.
   return (
     <View pointerEvents="none" style={corner}>
-      <View style={[looks.ground, ground]}>{ink}</View>
-      {isChosen && <View style={looks.ring} />}
+      <View style={[styles.ground, ground]}>{ink}</View>
+      {isChosen && <View style={styles.ring} />}
     </View>
   )
 }
@@ -525,8 +525,8 @@ function readDayFromKeys(dayKeys: readonly string[], place: number) {
   return readDayFromKey(dayKey)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: design.actionGap,
@@ -614,7 +614,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

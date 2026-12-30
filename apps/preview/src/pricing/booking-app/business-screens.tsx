@@ -51,7 +51,7 @@ export function ClientCard({ onNext, onBack }: AppScreenProps) {
   return (
     <AppPage
       action={
-        <View style={looks.clientPicture}>
+        <View style={styles.clientPicture}>
           <Avatar entrance="none" name={clientName} size="lg" />
         </View>
       }
@@ -62,7 +62,7 @@ export function ClientCard({ onNext, onBack }: AppScreenProps) {
       title={clientName}
       onBack={onBack}
     >
-      <View style={looks.numbers}>
+      <View style={styles.numbers}>
         <BigNumber
           amount={String(pastVisits.length)}
           label={copy.clientVisits}
@@ -75,12 +75,12 @@ export function ClientCard({ onNext, onBack }: AppScreenProps) {
       </View>
 
       <Sheet>
-        <Text style={looks.line}>{copy.clientNotes}</Text>
-        <Text style={looks.note}>{copy.clientNote}</Text>
+        <Text style={styles.line}>{copy.clientNotes}</Text>
+        <Text style={styles.note}>{copy.clientNote}</Text>
       </Sheet>
 
-      <View style={looks.history}>
-        <Text style={looks.heading}>{copy.clientHistory}</Text>
+      <View style={styles.history}>
+        <Text style={styles.heading}>{copy.clientHistory}</Text>
         {pastVisits.slice(0, 3).map(function showPastVisit(visit) {
           return (
             <FactLine
@@ -97,9 +97,9 @@ export function ClientCard({ onNext, onBack }: AppScreenProps) {
 
 function BigNumber({ amount, label }: { amount: string; label: string }) {
   return (
-    <View style={looks.number}>
-      <Text style={looks.amount}>{amount}</Text>
-      <Text style={looks.line}>{label}</Text>
+    <View style={styles.number}>
+      <Text style={styles.amount}>{amount}</Text>
+      <Text style={styles.line}>{label}</Text>
     </View>
   )
 }
@@ -159,9 +159,9 @@ export function Takings({ story, onNext }: AppScreenProps) {
       title={copy.takingsTitle}
       onNext={onNext}
     >
-      <Text style={looks.takings}>{writePrice(weekAmount)}</Text>
+      <Text style={styles.takings}>{writePrice(weekAmount)}</Text>
 
-      <View style={looks.bars}>
+      <View style={styles.bars}>
         {days.map(function showDay(day) {
           function chooseDay() {
             setChosenDate(day.date)
@@ -170,21 +170,21 @@ export function Takings({ story, onNext }: AppScreenProps) {
           const isChosen = day.date == chosenDate
 
           return (
-            <View key={day.date} style={looks.barPlace}>
-              <Text style={[looks.barAmount, isChosen && looks.chosenAmount]}>
+            <View key={day.date} style={styles.barPlace}>
+              <Text style={[styles.barAmount, isChosen && styles.chosenAmount]}>
                 {writePrice(day.amount)}
               </Text>
               <View
                 accessibilityLabel={`${day.weekday} ${writePrice(day.amount)}`}
                 role="button"
                 style={[
-                  looks.bar,
+                  styles.bar,
                   { height: (day.amount / highestAmount) * BAR_HEIGHT },
-                  isChosen && looks.chosenBar,
+                  isChosen && styles.chosenBar,
                 ]}
                 onPointerUp={chooseDay}
               />
-              <Text style={looks.line}>{day.weekday}</Text>
+              <Text style={styles.line}>{day.weekday}</Text>
             </View>
           )
         })}
@@ -245,7 +245,7 @@ interface PriceRowProps {
 
 function PriceRow({ service, onPriceChange, onPicturePress }: PriceRowProps) {
   return (
-    <View style={looks.priceRow}>
+    <View style={styles.priceRow}>
       <Pressable
         accessibilityLabel={copy.servicesPicture.replace(
           '{service}',
@@ -255,17 +255,17 @@ function PriceRow({ service, onPriceChange, onPicturePress }: PriceRowProps) {
         onPress={onPicturePress}
       >
         <ServicePicture height={88} radius={16} service={service} width={88} />
-        <View style={looks.changeSign}>
+        <View style={styles.changeSign}>
           <Icon color={design.foreground} height={15} name="edit" width={15} />
         </View>
       </Pressable>
 
-      <View style={looks.priceWords}>
-        <View style={looks.priceHead}>
-          <Text numberOfLines={1} style={looks.priceName}>
+      <View style={styles.priceWords}>
+        <View style={styles.priceHead}>
+          <Text numberOfLines={1} style={styles.priceName}>
             {service.name}
           </Text>
-          <Text style={looks.price}>{writePrice(service.price)}</Text>
+          <Text style={styles.price}>{writePrice(service.price)}</Text>
         </View>
         <Stepper
           entrance="none"
@@ -320,10 +320,10 @@ export function OpeningHours({ onBack }: AppScreenProps) {
           }
 
           return (
-            <View key={day} style={looks.dayRow}>
+            <View key={day} style={styles.dayRow}>
               <View>
-                <Text style={looks.dayName}>{day}</Text>
-                <Text style={looks.line}>{hoursText}</Text>
+                <Text style={styles.dayName}>{day}</Text>
+                <Text style={styles.line}>{hoursText}</Text>
               </View>
               <Switch
                 checked={isOpen}
@@ -416,7 +416,7 @@ export function Team({ onNext, onBack }: AppScreenProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   clientPicture: {
     marginEnd: 10,
   },

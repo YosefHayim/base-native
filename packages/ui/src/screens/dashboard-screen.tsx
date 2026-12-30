@@ -10,12 +10,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CloudIcon } from '../icons/single/cloud-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
@@ -173,7 +173,7 @@ export function DashboardScreen({
 }: DashboardScreenProps) {
   const words = useWords('dashboardScreen', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { doneTasks, taskProblem, finishTask } = useDoneTasks(
     listAllTasks(parts),
     onTaskDone,
@@ -244,26 +244,26 @@ export function DashboardScreen({
 
   return (
     <View
-      style={[looks.screen, { paddingTop: insets.top }, style]}
+      style={[styles.screen, { paddingTop: insets.top }, style]}
       onLayout={measureScreen}
     >
       <ScrollView
         contentContainerStyle={[
-          looks.content,
-          isWide && looks.contentWide,
+          styles.content,
+          isWide && styles.contentWide,
           { paddingBottom: insets.bottom + roomAtTheEnd },
         ]}
         refreshControl={refreshControl}
-        style={looks.scroll}
+        style={styles.scroll}
       >
-        <View style={looks.top}>
-          <View style={looks.topWords}>
-            <Text accessibilityRole="header" style={looks.greeting}>
+        <View style={styles.top}>
+          <View style={styles.topWords}>
+            <Text accessibilityRole="header" style={styles.greeting}>
               {greeting}
             </Text>
             {shownLine != null && (
               <CrossFade name={shownLine}>
-                <Text accessibilityLiveRegion="polite" style={looks.line}>
+                <Text accessibilityLiveRegion="polite" style={styles.line}>
                   {shownLine}
                 </Text>
               </CrossFade>
@@ -283,7 +283,7 @@ export function DashboardScreen({
         )}
 
         {taskProblem != null && (
-          <Text accessibilityLiveRegion="polite" style={looks.taskProblem}>
+          <Text accessibilityLiveRegion="polite" style={styles.taskProblem}>
             {taskProblem}
           </Text>
         )}
@@ -301,8 +301,8 @@ export function DashboardScreen({
         )}
 
         {leadingPart != null && (
-          <View style={[looks.parts, isWide && looks.partsWide]}>
-            <View style={isWide && looks.column}>
+          <View style={[styles.parts, isWide && styles.partsWide]}>
+            <View style={isWide && styles.column}>
               <LeadingPart
                 doneTasks={doneTasks}
                 key={leadingPart.id}
@@ -312,7 +312,7 @@ export function DashboardScreen({
               />
             </View>
 
-            <View style={isWide && looks.column}>
+            <View style={isWide && styles.column}>
               {quietParts.map(function showQuietPart(part, place) {
                 const partBefore = quietParts[place - 1] ?? leadingPart
                 const goesOn = isOnlyLines(part) && isOnlyLines(partBefore)
@@ -320,7 +320,7 @@ export function DashboardScreen({
                 const standsApart = goesOn == false && startsColumn == false
 
                 return (
-                  <View key={part.id} style={standsApart && looks.apart}>
+                  <View key={part.id} style={standsApart && styles.apart}>
                     <QuietPart
                       doneTasks={doneTasks}
                       part={part}
@@ -335,7 +335,7 @@ export function DashboardScreen({
         )}
 
         {updatedAt != null && staleReason == null && (
-          <Text style={looks.updated}>{words.updated(updatedAt)}</Text>
+          <Text style={styles.updated}>{words.updated(updatedAt)}</Text>
         )}
       </ScrollView>
     </View>
@@ -453,14 +453,14 @@ interface PartProps {
 }
 
 function LeadingPart({ part, doneTasks, words, onFinish }: PartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (part.state == 'loading') {
     return (
-      <View aria-hidden={true} style={looks.waiting}>
-        <Skeleton entrance="fade" style={looks.waitingLabel} />
-        <Skeleton entrance="fade" style={looks.waitingFigure} />
-        <Skeleton entrance="fade" style={looks.waitingLine} />
+      <View aria-hidden={true} style={styles.waiting}>
+        <Skeleton entrance="fade" style={styles.waitingLabel} />
+        <Skeleton entrance="fade" style={styles.waitingFigure} />
+        <Skeleton entrance="fade" style={styles.waitingLine} />
       </View>
     )
   }
@@ -504,19 +504,19 @@ function LeadingPart({ part, doneTasks, words, onFinish }: PartProps) {
       )
 
     case 'own':
-      return <View style={looks.own}>{part.children}</View>
+      return <View style={styles.own}>{part.children}</View>
   }
 }
 
 function QuietPart({ part, doneTasks, words, onFinish }: PartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (part.state == 'loading') {
     return (
-      <View aria-hidden={true} style={looks.waiting}>
-        <Skeleton entrance="fade" style={looks.waitingLine} />
-        <Skeleton entrance="fade" style={looks.waitingRow} />
-        <Skeleton entrance="fade" style={looks.waitingRow} />
+      <View aria-hidden={true} style={styles.waiting}>
+        <Skeleton entrance="fade" style={styles.waitingLine} />
+        <Skeleton entrance="fade" style={styles.waitingRow} />
+        <Skeleton entrance="fade" style={styles.waitingRow} />
       </View>
     )
   }
@@ -551,8 +551,8 @@ function QuietPart({ part, doneTasks, words, onFinish }: PartProps) {
   return (
     <View>
       <PartHeading>{part.title}</PartHeading>
-      <View style={looks.headed}>
-        <View style={looks.withoutFirstLine}>{inside}</View>
+      <View style={styles.headed}>
+        <View style={styles.withoutFirstLine}>{inside}</View>
       </View>
     </View>
   )
@@ -566,20 +566,20 @@ interface LeadingFigureProps {
 }
 
 function LeadingFigure({ label, amount, change, onPress }: LeadingFigureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fontSize = pickFigureSize(amount)
 
   const inside = (
     <>
-      <View style={looks.leadingTop}>
-        <Text accessibilityRole="header" style={looks.leadingLabel}>
+      <View style={styles.leadingTop}>
+        <Text accessibilityRole="header" style={styles.leadingLabel}>
           {label}
         </Text>
         {onPress != null && <ScreenRowArrow />}
       </View>
       <MovingNumber
         numberOfLines={1}
-        style={[looks.figure, { fontSize, lineHeight: fontSize * 1.15 }]}
+        style={[styles.figure, { fontSize, lineHeight: fontSize * 1.15 }]}
       >
         {amount}
       </MovingNumber>
@@ -588,14 +588,14 @@ function LeadingFigure({ label, amount, change, onPress }: LeadingFigureProps) {
   )
 
   if (onPress == null) {
-    return <View style={looks.leading}>{inside}</View>
+    return <View style={styles.leading}>{inside}</View>
   }
 
   return (
     <Pressable
       accessibilityLabel={writeSpokenNumber({ label, amount, change })}
       accessibilityRole="button"
-      style={looks.leading}
+      style={styles.leading}
       onPress={onPress}
     >
       {inside}
@@ -609,7 +609,7 @@ interface LeadingChartProps {
 }
 
 function LeadingChart({ part, periodsLabel }: LeadingChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { period, choosePeriod } = usePeriod(part.periods)
 
   if (period == null) {
@@ -617,7 +617,7 @@ function LeadingChart({ part, periodsLabel }: LeadingChartProps) {
   }
 
   return (
-    <View style={looks.leadingChart}>
+    <View style={styles.leadingChart}>
       <LeadingFigure
         amount={period.amount}
         change={period.change}
@@ -639,11 +639,11 @@ interface FailedLineProps {
 }
 
 function FailedLine({ part, words }: FailedLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.failed}>
-      <Text style={looks.failedWords}>{words.partFailed(part.title)}</Text>
+    <View accessibilityLiveRegion="polite" style={styles.failed}>
+      <Text style={styles.failedWords}>{words.partFailed(part.title)}</Text>
       {part.onRetry != null && (
         <RetryButton label={words.tryAgain} onPress={part.onRetry} />
       )}
@@ -661,7 +661,7 @@ interface StaleLineProps {
 // Old numbers are better than none, as long as they say how old they are.
 function StaleLine({ reason, updatedAt, words, onRetry }: StaleLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let sentence = reason
 
   if (updatedAt != null) {
@@ -669,14 +669,9 @@ function StaleLine({ reason, updatedAt, words, onRetry }: StaleLineProps) {
   }
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.stale}>
-      <Icon
-        color={design.mutedForeground}
-        height={18}
-        name="cloud"
-        width={18}
-      />
-      <Text style={looks.staleWords}>{sentence}</Text>
+    <View accessibilityLiveRegion="polite" style={styles.stale}>
+      <CloudIcon color={design.mutedForeground} height={18} width={18} />
+      <Text style={styles.staleWords}>{sentence}</Text>
       {onRetry != null && (
         <RetryButton label={words.tryAgain} onPress={onRetry} />
       )}
@@ -690,16 +685,16 @@ interface RetryButtonProps {
 }
 
 function RetryButton({ label, onPress }: RetryButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.retry}
+      style={styles.retry}
       onPress={onPress}
     >
-      <Text style={looks.retryWords}>{label}</Text>
+      <Text style={styles.retryWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -707,8 +702,8 @@ function RetryButton({ label, onPress }: RetryButtonProps) {
 const TOUCH_SIDE = 44
 const SIDE_GAP = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.background,
@@ -871,7 +866,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -10,7 +10,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { MapPlace } from './places-map-groups'
 
@@ -49,7 +49,7 @@ export function PlacesMapList({
   onClose,
   showAll,
 }: PlacesMapListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [rowCount, setRowCount] = useState(ROWS_AT_ONCE)
 
   const closeButton = useRef<ComponentRef<typeof View>>(null)
@@ -79,16 +79,16 @@ export function PlacesMapList({
       accessibilityLabel={title}
       onKeyDown={handleKeyDown}
       role="group"
-      style={looks.panel}
+      style={styles.panel}
     >
-      <View style={looks.heading}>
-        <Text numberOfLines={1} style={looks.title}>
+      <View style={styles.heading}>
+        <Text numberOfLines={1} style={styles.title}>
           {title}
         </Text>
         <CloseButton label={closeLabel} onPress={onClose} ref={closeButton} />
       </View>
 
-      <ScrollView style={looks.rows}>
+      <ScrollView style={styles.rows}>
         {shownPlaces.map(function showPlace(place) {
           return (
             <PlaceRow
@@ -119,7 +119,7 @@ interface PlaceRowProps {
 }
 
 function PlaceRow({ place, chosen, onChoose }: PlaceRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handlePress() {
     onChoose(place)
@@ -131,12 +131,12 @@ function PlaceRow({ place, chosen, onChoose }: PlaceRowProps) {
       aria-selected={chosen}
       onPress={handlePress}
       style={function pickStyle({ pressed }) {
-        return [looks.row, (pressed || chosen) && looks.markedRow]
+        return [styles.row, (pressed || chosen) && styles.markedRow]
       }}
     >
-      <Text style={looks.rowTitle}>{place.title}</Text>
+      <Text style={styles.rowTitle}>{place.title}</Text>
       {place.description != null && (
-        <Text style={looks.rowLine}>{place.description}</Text>
+        <Text style={styles.rowLine}>{place.description}</Text>
       )}
     </Pressable>
   )
@@ -148,17 +148,17 @@ interface MoreRowProps {
 }
 
 function MoreRow({ label, onPress }: MoreRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       style={function pickStyle({ pressed }) {
-        return [looks.row, pressed && looks.markedRow]
+        return [styles.row, pressed && styles.markedRow]
       }}
     >
-      <Text style={looks.moreWords}>{label}</Text>
+      <Text style={styles.moreWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -170,7 +170,7 @@ interface CloseButtonProps {
 }
 
 export function CloseButton({ label, onPress, ref }: CloseButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -180,7 +180,7 @@ export function CloseButton({ label, onPress, ref }: CloseButtonProps) {
       onPress={onPress}
       ref={ref}
       style={function pickStyle({ pressed }) {
-        return [looks.close, pressed && looks.pressed]
+        return [styles.close, pressed && styles.pressed]
       }}
     >
       <Svg
@@ -201,8 +201,8 @@ export function CloseButton({ label, onPress, ref }: CloseButtonProps) {
 const TOUCH_SIDE = 44
 const ROW_PADDING = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     panel: {
       width: '100%',
       maxWidth: PANEL_WIDTH,
@@ -270,7 +270,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

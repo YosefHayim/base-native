@@ -79,8 +79,8 @@ function ComponentPicture({ componentName, entry }: ComponentPictureProps) {
     >
       <View
         style={[
-          looks.sample,
-          isPhone && looks.phone,
+          styles.sample,
+          isPhone && styles.phone,
           { transform: [{ scale }] },
         ]}
         onLayout={measureSample}
@@ -97,12 +97,12 @@ function SitePicture() {
       pictureName="site"
       title={`${copy.headline}\n${copy.headlineEnd}`}
     >
-      <View style={looks.controls}>
-        <View style={looks.column}>
+      <View style={styles.controls}>
+        <View style={styles.column}>
           <CreditCardShowcase />
           <SettingsPiece />
         </View>
-        <View style={[looks.column, looks.lowerColumn]}>
+        <View style={[styles.column, styles.lowerColumn]}>
           <CalendarShowcase />
           <DayRingShowcase />
         </View>
@@ -118,22 +118,22 @@ function PictureFrame({
   children,
 }: PictureFrameProps) {
   return (
-    <View id={`picture-${pictureName}`} style={looks.picture}>
-      <View style={looks.words}>
-        <View style={looks.brand}>
-          <View style={looks.mark}>
+    <View id={`picture-${pictureName}`} style={styles.picture}>
+      <View style={styles.words}>
+        <View style={styles.brand}>
+          <View style={styles.mark}>
             <BrandMark />
           </View>
-          <Text style={looks.brandName}>{en.productName}</Text>
+          <Text style={styles.brandName}>{en.productName}</Text>
         </View>
 
-        <View style={looks.names}>
-          <Text style={looks.title}>{title}</Text>
-          {line != null && <Text style={looks.line}>{line}</Text>}
+        <View style={styles.names}>
+          <Text style={styles.title}>{title}</Text>
+          {line != null && <Text style={styles.line}>{line}</Text>}
         </View>
       </View>
 
-      <View style={looks.stage}>{children}</View>
+      <View style={styles.stage}>{children}</View>
     </View>
   )
 }
@@ -157,7 +157,7 @@ function readNoComponent() {
 const LARGEST_SCALE = 2.2
 const TALLEST_SAMPLE = 540
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The size that WhatsApp, Slack and X ask for.
   picture: {
     width: 1200,

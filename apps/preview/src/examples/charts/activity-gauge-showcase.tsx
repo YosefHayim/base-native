@@ -29,7 +29,7 @@ export function ActivityGaugeShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.centered}>
+      <View style={styles.centered}>
         <ActivityGauge
           entrance="none"
           rings={rings}
@@ -39,7 +39,7 @@ export function ActivityGaugeShowcase() {
         />
       </View>
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           disabled={pages >= PAGE_GOAL}
@@ -58,7 +58,7 @@ export function ActivityGaugeShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   centered: {
     alignItems: 'center',
   },

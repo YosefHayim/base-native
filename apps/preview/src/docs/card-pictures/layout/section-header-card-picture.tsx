@@ -11,7 +11,7 @@ export function SectionHeaderCardPicture() {
       cardPictureHeight={headerCardPictureHeight}
       cardPictureWidth={headerCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <SectionHeader
           action={{ label: copy.add, icon: 'plus' }}
           count={copy.breads.length}
@@ -30,7 +30,7 @@ function ignoreSearch() {}
 const headerCardPictureWidth = 280
 const headerCardPictureHeight = 168
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

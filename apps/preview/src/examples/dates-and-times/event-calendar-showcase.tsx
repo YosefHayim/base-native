@@ -35,21 +35,21 @@ export function EventCalendarShowcase() {
   }
 
   return (
-    <View style={looks.sheet}>
+    <View style={styles.sheet}>
       <EventCalendar
         entrance="none"
         events={events}
         now={studioNow}
         onAdd={addEvent}
         onEventChange={saveEvent}
-        style={looks.calendar}
+        style={styles.calendar}
         weekStartsOn="monday"
       />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     padding: 16,

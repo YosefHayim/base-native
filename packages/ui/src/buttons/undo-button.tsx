@@ -13,7 +13,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { readTickDelay, readTimeLeft } from '../dates-and-times/countdown'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -107,7 +107,7 @@ export function UndoButton({
   disabled = false,
   style,
 }: UndoButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const numberEffect = useNumberEffect(passedNumberEffect)
   const design = useDesign()
   const words = useWords('undoButton', englishWords, passedWords)
@@ -194,10 +194,10 @@ export function UndoButton({
 
   function pickPlateLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.plate,
+      styles.plate,
       { height, paddingHorizontal },
-      pressed && looks.pressed,
-      isBlocked && looks.disabled,
+      pressed && styles.pressed,
+      isBlocked && styles.disabled,
     ]
   }
 
@@ -236,25 +236,25 @@ export function UndoButton({
       <>
         <Animated.View
           style={[
-            looks.layer,
+            styles.layer,
             { backgroundColor: pickFillColor(pressed) },
             describeFill(openness),
           ]}
         />
 
         <Animated.View
-          style={[looks.layer, looks.hole, describeHole(openness, height)]}
+          style={[styles.layer, styles.hole, describeHole(openness, height)]}
         />
 
         <Animated.View
           style={[
-            looks.layer,
-            looks.borderLine,
+            styles.layer,
+            styles.borderLine,
             variant != 'outline' && { opacity: openness },
           ]}
         />
 
-        <Animated.View style={[looks.layer, { opacity: openness }]}>
+        <Animated.View style={[styles.layer, { opacity: openness }]}>
           <UndoButtonLine
             color={colors.line}
             cornerRadius={design.radiusMedium}
@@ -266,7 +266,7 @@ export function UndoButton({
         </Animated.View>
 
         <ButtonFace height={height} isShown={phase == 'ready'}>
-          <Text numberOfLines={1} style={[looks.label, { color: colors.ink }]}>
+          <Text numberOfLines={1} style={[styles.label, { color: colors.ink }]}>
             {label}
           </Text>
         </ButtonFace>
@@ -275,20 +275,22 @@ export function UndoButton({
           <ButtonFace height={height} isShown={phase == 'counting'}>
             <UndoMark color={design.foreground} />
 
-            <Text numberOfLines={1} style={looks.label}>
+            <Text numberOfLines={1} style={styles.label}>
               {words.undo}
             </Text>
 
             {numberEffect == 'none' && (
               <Entrance key={secondsLeft} preset="rise">
-                <Text style={[looks.label, looks.seconds]}>{secondsLeft}</Text>
+                <Text style={[styles.label, styles.seconds]}>
+                  {secondsLeft}
+                </Text>
               </Entrance>
             )}
 
             {numberEffect != 'none' && (
               <MovingNumber
                 effect={numberEffect}
-                style={[looks.label, looks.seconds]}
+                style={[styles.label, styles.seconds]}
               >
                 {String(secondsLeft)}
               </MovingNumber>
@@ -302,7 +304,7 @@ export function UndoButton({
 
             <Text
               numberOfLines={1}
-              style={[looks.label, { color: colors.ink }]}
+              style={[styles.label, { color: colors.ink }]}
             >
               {words.jobDone}
             </Text>
@@ -332,7 +334,7 @@ export function UndoButton({
 }
 
 function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const presence = useAnimatedValue(Number(isShown))
 
@@ -364,7 +366,7 @@ function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
     <Animated.View
       aria-hidden={true}
       style={[
-        looks.face,
+        styles.face,
         { height, opacity: presence, transform: [{ translateY: lift }] },
       ]}
     >
@@ -374,12 +376,12 @@ function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
 }
 
 function UndoMark({ color }: UndoMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const direction = useDirection()
   const isRightToLeft = direction == 'rtl' || I18nManager.isRTL
 
   return (
-    <View style={isRightToLeft && looks.mirrored}>
+    <View style={isRightToLeft && styles.mirrored}>
       <Svg fill="none" height={MARK_SIDE} viewBox="0 0 16 16" width={MARK_SIDE}>
         <Path
           d="M5.8 2.8 3 5.6l2.8 2.8M3.4 5.6h5.8a3.7 3.7 0 0 1 0 7.4H6.4"
@@ -585,8 +587,8 @@ function readTouchMargin(height: number): number {
   return Math.max(missingHeight / 2, 0)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       borderRadius: design.radiusMedium,
       userSelect: 'none',
@@ -633,7 +635,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

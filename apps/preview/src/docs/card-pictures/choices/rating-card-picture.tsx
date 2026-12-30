@@ -11,7 +11,7 @@ export function RatingCardPicture() {
       cardPictureHeight={ratingCardPictureHeight}
       cardPictureWidth={ratingCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <RatingBadge
           entrance="none"
           description={copy.badgeSubtitle}
@@ -27,7 +27,7 @@ const nearlyFullScore = 4.8
 const ratingCardPictureWidth = 240
 const ratingCardPictureHeight = 100
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     alignItems: 'center',

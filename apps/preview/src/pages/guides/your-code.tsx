@@ -3,7 +3,6 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/your-code.json'
-import componentFacts from '@/docs/catalogue/component-facts.json'
 import { CommandLine } from '@/docs/component-page/command-line'
 import { GuidePage } from '@/docs/guide/guide-page'
 import {
@@ -26,12 +25,6 @@ const sections = [
   { id: 'package', title: copy.package.title },
 ]
 
-const buttonFacts = componentFacts.byInstallCommand['npx touchmade add button']
-
-const landsLines = copy.lands.lines.map(function fillCount(line) {
-  return line.replace('{files}', String(buttonFacts.files))
-})
-
 export function YourCodeGuide() {
   return (
     <GuidePage
@@ -41,7 +34,7 @@ export function YourCodeGuide() {
       title={copy.title}
     >
       <GuideSection id="files" title={copy.lands.title}>
-        <GuideText lines={landsLines} />
+        <GuideText lines={copy.lands.lines} />
         <CopiedFolder />
       </GuideSection>
 
@@ -74,33 +67,24 @@ export function YourCodeGuide() {
 }
 
 function CopiedFolder() {
-  const { mainFiles, helperFiles } = copy.lands
-  const namedFileCount = mainFiles.length + helperFiles.length
-  const otherFileCount = buttonFacts.files - namedFileCount
-  const otherFiles = copy.lands.moreFiles.replace(
-    '{count}',
-    String(otherFileCount),
-  )
+  const { mainFiles, packageImports } = copy.lands
 
   return (
-    <View style={looks.folder}>
-      <View style={looks.folderName}>
+    <View style={styles.folder}>
+      <View style={styles.folderName}>
         <Icon height={18} name="folder" width={18} />
-        <Text style={looks.fileName} testID="guide-file">
+        <Text style={styles.fileName} testID="guide-file">
           {copy.lands.folder}
         </Text>
       </View>
-      <View style={looks.columns}>
-        <View style={looks.column}>
-          <Text style={looks.columnTitle}>{copy.lands.yourFiles}</Text>
+      <View style={styles.columns}>
+        <View style={styles.column}>
+          <Text style={styles.columnTitle}>{copy.lands.yourFiles}</Text>
           {mainFiles.map(showFile)}
         </View>
-        <View style={looks.column}>
-          <Text style={looks.columnTitle}>{copy.lands.smallFiles}</Text>
-          {helperFiles.map(showFile)}
-          <Text style={looks.otherFiles} testID="guide-item">
-            {otherFiles}
-          </Text>
+        <View style={styles.column}>
+          <Text style={styles.columnTitle}>{copy.lands.packageFiles}</Text>
+          {packageImports.map(showFile)}
         </View>
       </View>
     </View>
@@ -109,16 +93,16 @@ function CopiedFolder() {
 
 function showFile(fileName: string) {
   return (
-    <View key={fileName} style={looks.file}>
+    <View key={fileName} style={styles.file}>
       <Icon color="mutedForeground" height={15} name="file-text" width={15} />
-      <Text style={looks.fileName} testID="guide-item">
+      <Text style={styles.fileName} testID="guide-item">
         {fileName}
       </Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   folder: {
     overflow: 'hidden',
     borderWidth: 1,
@@ -163,12 +147,6 @@ const looks = StyleSheet.create({
   fileName: {
     color: design.foreground,
     fontFamily: pickCodeFont(),
-    fontSize: 13.5,
-    lineHeight: 22,
-  },
-  otherFiles: {
-    paddingStart: 24,
-    color: design.mutedForeground,
     fontSize: 13.5,
     lineHeight: 22,
   },

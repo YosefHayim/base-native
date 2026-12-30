@@ -8,14 +8,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { DownloadIcon } from '../icons/single/download-glyph'
 import { Text } from '../words-and-labels/text'
 import { DeleteHoldButton, type DeleteHoldWords } from './delete-account-hold'
 import { ScreenButton } from './screen-button'
@@ -114,7 +114,7 @@ export function DeleteAccountScreen({
   const words = useWords('deleteAccountScreen', englishWords, passedWords)
   const locale = useLocale(passedLocale)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [reasonId, setReasonId] = useState<string | null>(null)
   const [isDeleted, setIsDeleted] = useState(false)
   const { isSending, problem, send } = useScreenSend(words.failed)
@@ -179,7 +179,7 @@ export function DeleteAccountScreen({
         <>
           <View accessibilityLiveRegion="polite">
             {problem != null && (
-              <Text style={looks.problem}>{problem.message}</Text>
+              <Text style={styles.problem}>{problem.message}</Text>
             )}
           </View>
 
@@ -198,7 +198,7 @@ export function DeleteAccountScreen({
       title={words.title}
       onBack={onBack}
     >
-      <View style={looks.losses}>
+      <View style={styles.losses}>
         {losses.map(function showLoss(loss) {
           return (
             <LossCount
@@ -217,12 +217,7 @@ export function DeleteAccountScreen({
           <ScreenRow
             line={words.exportLine}
             sign={
-              <Icon
-                color={design.foreground}
-                height={22}
-                name="download"
-                width={22}
-              />
+              <DownloadIcon color={design.foreground} height={22} width={22} />
             }
             title={words.export}
             onPress={onExport}
@@ -249,10 +244,10 @@ export function DeleteAccountScreen({
                   {isChosen && reason.instead != null && (
                     <Pressable
                       accessibilityRole="button"
-                      style={looks.instead}
+                      style={styles.instead}
                       onPress={reason.instead.onPress}
                     >
-                      <Text style={looks.insteadWords}>
+                      <Text style={styles.insteadWords}>
                         {reason.instead.label}
                       </Text>
                     </Pressable>
@@ -276,7 +271,7 @@ interface LossCountProps {
 
 // The number runs down while the button is held, and comes back when it is let go.
 function LossCount({ count, label, locale, progress }: LossCountProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [shownCount, setShownCount] = useState(count)
 
   useEffect(
@@ -296,24 +291,24 @@ function LossCount({ count, label, locale, progress }: LossCountProps) {
     <View
       accessibilityLabel={`${count.toLocaleString(locale)} ${label}`}
       accessible
-      style={looks.loss}
+      style={styles.loss}
     >
       <Text
         style={[
-          looks.count,
-          shownCount != count && looks.countMoving,
-          shownCount == 0 && looks.countGone,
+          styles.count,
+          shownCount != count && styles.countMoving,
+          shownCount == 0 && styles.countGone,
         ]}
       >
         {shownCount.toLocaleString(locale)}
       </Text>
-      <Text style={looks.lossLabel}>{label}</Text>
+      <Text style={styles.lossLabel}>{label}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     losses: {
       gap: 6,
     },
@@ -360,7 +355,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

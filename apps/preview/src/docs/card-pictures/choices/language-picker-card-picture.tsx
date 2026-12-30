@@ -5,13 +5,13 @@ const languages = ['ja', 'he', 'fr']
 
 export function LanguagePickerCardPicture() {
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       <LanguagePicker languages={languages} phoneLanguage="en" value="ja" />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 230,
     alignSelf: 'center',

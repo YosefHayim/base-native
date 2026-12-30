@@ -87,7 +87,7 @@ export function ScrollFadeEdges({
   )
 
   return (
-    <View ref={maskedRef} style={looks.masked}>
+    <View ref={maskedRef} style={styles.masked}>
       {children}
     </View>
   )
@@ -97,7 +97,7 @@ function isMaskedElement(element: unknown): element is MaskedElement {
   return typeof element == 'object' && element != null && 'style' in element
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   masked: {
     flexShrink: 1,
     flexGrow: 1,

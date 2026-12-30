@@ -159,7 +159,7 @@ export function DataTableScroller({
         )}
         scrollEventThrottle={16}
         showsHorizontalScrollIndicator={rowsWidth > tableWidth}
-        style={looks.scroller}
+        style={styles.scroller}
       >
         <View style={{ width: wholeWidth }}>
           {header}
@@ -173,7 +173,7 @@ export function DataTableScroller({
             ref={rowsRef}
             scrollEnabled={mostHeight != null}
             scrollEventThrottle={16}
-            style={[looks.scroller, rowsRoom]}
+            style={[styles.scroller, rowsRoom]}
           >
             <View style={{ height: rowsHeight }}>{rows}</View>
 
@@ -206,14 +206,14 @@ export function DataTableSlot({
   const widthLook = { width, flexGrow: Number(grows) * width }
 
   if (isPinned == false) {
-    return <View style={[looks.slot, widthLook]}>{children}</View>
+    return <View style={[styles.slot, widthLook]}>{children}</View>
   }
 
   return (
     <Animated.View
       style={[
-        looks.slot,
-        looks.pinnedSlot,
+        styles.slot,
+        styles.pinnedSlot,
         widthLook,
         { transform: [{ translateX: pinnedShift }] },
       ]}
@@ -223,7 +223,7 @@ export function DataTableSlot({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // As high as its rows. By itself it takes all the room there is.
   scroller: {
     flexGrow: 0,

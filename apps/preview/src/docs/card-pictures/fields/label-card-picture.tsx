@@ -6,12 +6,12 @@ import copy from '@/copy/label.json'
 
 export function LabelCardPicture() {
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <Label entrance="none" htmlFor={copy.controlId}>
         {copy.words}
       </Label>
-      <View style={looks.field}>
-        <Text style={looks.placeholder}>{placeholder}</Text>
+      <View style={styles.field}>
+        <Text style={styles.placeholder}>{placeholder}</Text>
       </View>
     </View>
   )
@@ -19,7 +19,7 @@ export function LabelCardPicture() {
 
 const placeholder = 'name@example.com'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     alignSelf: 'stretch',
     gap: design.actionGap,

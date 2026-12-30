@@ -16,7 +16,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -128,7 +128,7 @@ export function CascadePicker({
   const retryLabel = words.tryAgain
   const design = useDesign()
   const rowHeight = useRowHeight()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const [chosenIds, changeChosenIds] = useOwnValue(
     value,
@@ -299,16 +299,16 @@ export function CascadePicker({
 
     if (choices == null && path[step - 1]?.id == failedId) {
       return (
-        <View style={looks.notice}>
-          <Text role="alert" style={looks.quiet}>
+        <View style={styles.notice}>
+          <Text role="alert" style={styles.quiet}>
             {failedLabel}
           </Text>
           <Pressable
             accessibilityRole="button"
             onPress={retry}
-            style={looks.retryButton}
+            style={styles.retryButton}
           >
-            <Text style={looks.retry}>{retryLabel}</Text>
+            <Text style={styles.retry}>{retryLabel}</Text>
           </Pressable>
         </View>
       )
@@ -316,17 +316,17 @@ export function CascadePicker({
 
     if (choices == null) {
       return (
-        <View style={looks.notice}>
+        <View style={styles.notice}>
           <ActivityIndicator color={design.mutedForeground} />
-          <Text style={looks.quiet}>{loadingLabel}</Text>
+          <Text style={styles.quiet}>{loadingLabel}</Text>
         </View>
       )
     }
 
     if (choices.length == 0) {
       return (
-        <View style={looks.notice}>
-          <Text style={looks.quiet}>{emptyLabel}</Text>
+        <View style={styles.notice}>
+          <Text style={styles.quiet}>{emptyLabel}</Text>
         </View>
       )
     }
@@ -336,7 +336,7 @@ export function CascadePicker({
     }
 
     return (
-      <ScrollView keyboardShouldPersistTaps="handled" style={looks.scroll}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={styles.scroll}>
         <View accessibilityLabel={label} role="radiogroup">
           {choices.map(function renderOption(option, place) {
             const isChosen = path[step]?.id == option.id
@@ -376,14 +376,14 @@ export function CascadePicker({
   function renderResults() {
     if (results.length == 0) {
       return (
-        <View style={looks.notice}>
-          <Text style={looks.quiet}>{emptyLabel}</Text>
+        <View style={styles.notice}>
+          <Text style={styles.quiet}>{emptyLabel}</Text>
         </View>
       )
     }
 
     return (
-      <ScrollView keyboardShouldPersistTaps="handled" style={looks.scroll}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={styles.scroll}>
         {results.map(function renderResult(found, place) {
           const option = found.at(-1)
 
@@ -423,14 +423,14 @@ export function CascadePicker({
     const fiveRows = { height: rowHeight * SHOWN_ROWS + design.captionGap * 2 }
 
     if (isSearching) {
-      return <View style={[looks.body, fiveRows]}>{renderResults()}</View>
+      return <View style={[styles.body, fiveRows]}>{renderResults()}</View>
     }
 
     if (isSideBySide) {
       const steps = Array.from(Array(openStep + 1).keys())
 
       return (
-        <View style={[looks.body, fiveRows, looks.columns]}>
+        <View style={[styles.body, fiveRows, styles.columns]}>
           {steps.map(function renderStep(step) {
             // A column that appears after a choice slides in as well.
             let fromStep = step
@@ -444,7 +444,7 @@ export function CascadePicker({
                 fromStep={fromStep}
                 key={path[step - 1]?.id || ''}
                 step={step}
-                style={[looks.column, step > 0 && looks.columnLine]}
+                style={[styles.column, step > 0 && styles.columnLine]}
               >
                 {renderColumn(step)}
               </SlidingColumn>
@@ -455,8 +455,8 @@ export function CascadePicker({
     }
 
     return (
-      <View style={[looks.body, fiveRows]}>
-        <SlidingColumn step={shownStep} style={looks.column}>
+      <View style={[styles.body, fiveRows]}>
+        <SlidingColumn step={shownStep} style={styles.column}>
           {renderColumn(shownStep)}
         </SlidingColumn>
       </View>
@@ -467,12 +467,14 @@ export function CascadePicker({
   const shownCrumb = Math.min(shownStep, path.length - 1)
 
   const trail = (
-    <View style={looks.trail}>
-      {path.length == 0 && <Text style={looks.placeholder}>{placeholder}</Text>}
+    <View style={styles.trail}>
+      {path.length == 0 && (
+        <Text style={styles.placeholder}>{placeholder}</Text>
+      )}
 
       {path.map(function renderCrumb(option, step) {
         return (
-          <View key={option.id} style={looks.crumb}>
+          <View key={option.id} style={styles.crumb}>
             {step > 0 && <Chevron ink={design.mutedForeground} />}
 
             <Pressable
@@ -486,8 +488,8 @@ export function CascadePicker({
             >
               <Text
                 style={[
-                  looks.crumbWords,
-                  (isSideBySide || step == shownCrumb) && looks.crumbShown,
+                  styles.crumbWords,
+                  (isSideBySide || step == shownCrumb) && styles.crumbShown,
                 ]}
               >
                 {option.label}
@@ -509,8 +511,8 @@ export function CascadePicker({
           onKeyPress={enterTheList}
           placeholder={searchLabel}
           placeholderTextColor={design.mutedForeground}
-          focusedLook={looks.searchFocused}
-          style={looks.search}
+          focusedLook={styles.searchFocused}
+          style={styles.search}
           value={query}
         />
       )}
@@ -521,8 +523,8 @@ export function CascadePicker({
 
   if (layout == 'sheet') {
     return (
-      <View style={[looks.frame, disabled && looks.disabled, style]}>
-        <View style={[looks.head, looks.headAlone]}>
+      <View style={[styles.frame, disabled && styles.disabled, style]}>
+        <View style={[styles.head, styles.headAlone]}>
           {trail}
 
           <Pressable
@@ -531,9 +533,9 @@ export function CascadePicker({
             onPress={function openSheet() {
               setIsOpen(true)
             }}
-            style={looks.openButton}
+            style={styles.openButton}
           >
-            <Text style={looks.openWords}>{label}</Text>
+            <Text style={styles.openWords}>{label}</Text>
           </Pressable>
         </View>
 
@@ -551,8 +553,8 @@ export function CascadePicker({
   }
 
   return (
-    <View style={[looks.frame, disabled && looks.disabled, style]}>
-      <View style={looks.head}>{trail}</View>
+    <View style={[styles.frame, disabled && styles.disabled, style]}>
+      <View style={styles.head}>{trail}</View>
       {picker}
     </View>
   )
@@ -636,8 +638,8 @@ function OptionRow({
   onStepBack,
 }: OptionRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
-  const panelLooks = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const panelLooks = useStyles(describePanelLooks)
   const rowHeight = useRowHeight()
   const [isPointed, setIsPointed] = useState(false)
   const isRightToLeft = useDirection() == 'rtl'
@@ -710,7 +712,7 @@ function OptionRow({
         numberOfLines={1}
         style={[
           panelLooks.words,
-          looks.name,
+          styles.name,
           isChosen && panelLooks.wordsChosen,
         ]}
       >
@@ -718,12 +720,12 @@ function OptionRow({
       </Text>
 
       {detail != null && (
-        <Text numberOfLines={1} style={looks.detail}>
+        <Text numberOfLines={1} style={styles.detail}>
           {detail}
         </Text>
       )}
 
-      <View style={looks.mark}>
+      <View style={styles.mark}>
         {leadsOn && <Chevron ink={design.mutedForeground} />}
 
         {!leadsOn && isChosen && (
@@ -743,11 +745,11 @@ function OptionRow({
 }
 
 function Chevron({ ink }: ChevronProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useDirection() == 'rtl'
 
   return (
-    <View style={isRightToLeft && looks.mirrored}>
+    <View style={isRightToLeft && styles.mirrored}>
       <Svg fill="none" height={14} viewBox="0 0 24 24" width={14}>
         <Path
           d="M9 6l6 6-6 6"
@@ -763,8 +765,8 @@ function Chevron({ ink }: ChevronProps) {
 
 const SHOWN_ROWS = 5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       overflow: 'hidden',
@@ -872,7 +874,7 @@ function describeLooks(design: Design) {
     mirrored: { transform: [{ scaleX: -1 }] },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

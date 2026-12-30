@@ -8,7 +8,7 @@ const oneSpeed = [1]
 
 export function AudioPlayerCardPicture() {
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <AudioPlayer
         levels={tracks.umbrella.levels}
         position={19}
@@ -20,7 +20,7 @@ export function AudioPlayerCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 208,
     alignSelf: 'center',

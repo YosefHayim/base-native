@@ -15,7 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { ColumnHeading } from './data-table-heading'
 import {
@@ -60,7 +60,7 @@ interface TableKeys {
 const FIRST_HEADING: ActiveCell = { row: -1, column: 0 }
 
 export function DataTableGrid({ style }: DataTableGridProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
   const { words, rowHeight, mostHeight, shownColumns, isSelectable } = table
   const { lines } = table.shownPage
@@ -194,7 +194,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
 
   const header = (
     <View
-      style={looks.header}
+      style={styles.header}
       {...describeOnWeb({ 'aria-rowindex': 1, role: 'row' })}
     >
       {isSelectable && (
@@ -205,7 +205,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
           width={CHECK_COLUMN_WIDTH}
         >
           <View
-            style={looks.headerCheck}
+            style={styles.headerCheck}
             {...describeOnWeb({ 'aria-colindex': 1, role: 'columnheader' })}
           >
             <RowCheck
@@ -286,7 +286,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
       <View
         onKeyDown={handleKeyDown}
         onLayout={measureTable}
-        style={[looks.frame, style]}
+        style={[styles.frame, style]}
         {...describeOnWeb({
           'aria-busy': table.status == 'loading',
           'aria-colcount': columnCount,
@@ -309,8 +309,8 @@ export function DataTableGrid({ style }: DataTableGridProps) {
           rows={
             <View
               style={[
-                looks.rows,
-                table.status == 'loading' && isWaiting == false && looks.busy,
+                styles.rows,
+                table.status == 'loading' && isWaiting == false && styles.busy,
               ]}
             >
               {shownRows}
@@ -543,8 +543,8 @@ const HEADER_HEIGHT = 44
 const WAITING_ROWS = 8
 const DISTANCE_BEFORE_THE_END = 300
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       overflow: 'hidden',
       borderWidth: StyleSheet.hairlineWidth,
@@ -573,7 +573,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -9,10 +9,10 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
   useLanguage,
-  useLooks,
+  useStyles,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -71,7 +71,7 @@ export function DotGlobe({
   style,
   entrance,
 }: DotGlobeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { locale } = useLanguage()
   const words = useWords('dotGlobe', englishDotGlobeWords, passedWords)
   const isMotionReduced = useReducedMotion()
@@ -133,7 +133,7 @@ export function DotGlobe({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <DotGlobeStage
         arcs={arcs}
         choiceCount={choiceCount}
@@ -147,7 +147,7 @@ export function DotGlobe({
         turnsAlone={turnsAlone}
       />
 
-      <View pointerEvents="box-none" style={looks.top}>
+      <View pointerEvents="box-none" style={styles.top}>
         {places.length > 0 && (
           <Pressable
             accessibilityRole="button"
@@ -155,10 +155,14 @@ export function DotGlobe({
             onPress={handleListPress}
             ref={listButton}
             style={function pickStyle({ pressed }) {
-              return [looks.plate, looks.listButton, pressed && looks.pressed]
+              return [
+                styles.plate,
+                styles.listButton,
+                pressed && styles.pressed,
+              ]
             }}
           >
-            <Text style={looks.listWords}>{listTitle}</Text>
+            <Text style={styles.listWords}>{listTitle}</Text>
           </Pressable>
         )}
 
@@ -171,7 +175,7 @@ export function DotGlobe({
         )}
       </View>
 
-      <View pointerEvents="box-none" style={looks.bottom}>
+      <View pointerEvents="box-none" style={styles.bottom}>
         {isListOpen && (
           <PlacesMapList
             chosenId={chosenId}
@@ -208,7 +212,7 @@ interface PauseButtonProps {
 
 // Whatever moves on its own can be stopped.
 function PauseButton({ isPaused, words, onPress }: PauseButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   let label = words.pause
@@ -225,7 +229,7 @@ function PauseButton({ isPaused, words, onPress }: PauseButtonProps) {
       accessibilityRole="button"
       onPress={onPress}
       style={function pickStyle({ pressed }) {
-        return [looks.plate, looks.pause, pressed && looks.pressed]
+        return [styles.plate, styles.pause, pressed && styles.pressed]
       }}
     >
       <Svg
@@ -248,8 +252,8 @@ const DEFAULT_HEIGHT = 440
 const EDGE = 10
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       height: DEFAULT_HEIGHT,
@@ -300,7 +304,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

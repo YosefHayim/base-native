@@ -83,7 +83,7 @@ function CardPin() {
       words={{ reveal: copy.pinRevealLabel }}
       variant="primary"
     >
-      <View style={looks.pin}>
+      <View style={styles.pin}>
         <UnderCover big={copy.pinBig} small={copy.pinSmall} />
         <Button
           entrance="none"
@@ -99,9 +99,9 @@ function CardPin() {
 
 function UnderCover({ big, small }: UnderCoverProps) {
   return (
-    <View style={looks.words}>
-      <Text style={looks.big}>{big}</Text>
-      <Text style={looks.small}>{small}</Text>
+    <View style={styles.words}>
+      <Text style={styles.big}>{big}</Text>
+      <Text style={styles.small}>{small}</Text>
     </View>
   )
 }
@@ -113,7 +113,7 @@ const FIRST_STROKE = [
   { x: 0.4, y: 0.18 },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     alignItems: 'center',
     gap: 4,

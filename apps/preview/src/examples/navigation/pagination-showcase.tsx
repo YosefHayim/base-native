@@ -24,18 +24,18 @@ export function PaginationShowcase() {
   )
 
   const viewport = useWindowDimensions()
-  let pagerLook = looks.pager
+  let pagerLook = styles.pager
 
   // Narrow screens show arrows only, which sit less far in than the words.
   if (viewport.width < 480) {
-    pagerLook = looks.pagerNarrow
+    pagerLook = styles.pagerNarrow
   }
 
   return (
-    <View style={looks.sheet}>
+    <View style={styles.sheet}>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View style={looks.orders}>{shownOrders.map(showOrder)}</View>
+      <View style={styles.orders}>{shownOrders.map(showOrder)}</View>
 
       <View style={pagerLook}>
         <PaginationNumbered
@@ -54,20 +54,20 @@ export function PaginationShowcase() {
 
 function showOrder(order: Order) {
   return (
-    <View key={order.name} style={looks.order}>
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.name}>
+    <View key={order.name} style={styles.order}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.name}>
           {order.name}
         </Text>
-        <Text style={looks.date}>{order.date}</Text>
+        <Text style={styles.date}>{order.date}</Text>
       </View>
 
-      <Text style={looks.name}>{order.amount}</Text>
+      <Text style={styles.name}>{order.amount}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: 460,

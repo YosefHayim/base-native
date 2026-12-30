@@ -35,20 +35,20 @@ interface ExampleBoardProps {
 }
 
 export function ExampleBoard({ children }: ExampleBoardProps) {
-  return <View style={looks.board}>{children}</View>
+  return <View style={styles.board}>{children}</View>
 }
 
 export function ExampleGroup({ title, note, children }: ExampleGroupProps) {
   return (
-    <View style={looks.group}>
-      <View style={looks.groupHeading}>
-        <Text aria-level={3} role="heading" style={looks.groupTitle}>
+    <View style={styles.group}>
+      <View style={styles.groupHeading}>
+        <Text aria-level={3} role="heading" style={styles.groupTitle}>
           {title}
         </Text>
-        <Text style={looks.note}>{note}</Text>
+        <Text style={styles.note}>{note}</Text>
       </View>
 
-      <View style={looks.grid}>{children}</View>
+      <View style={styles.grid}>{children}</View>
     </View>
   )
 }
@@ -64,17 +64,17 @@ export function ExampleCase({
   const cellWidth = useExampleCellWidth(span)
 
   return (
-    <View style={[looks.cell, cellWidth]} testID={`example-cell-${span}`}>
-      <View style={looks.tile}>
-        <View style={looks.well} testID="example-well">
+    <View style={[styles.cell, cellWidth]} testID={`example-cell-${span}`}>
+      <View style={styles.tile}>
+        <View style={styles.well} testID="example-well">
           {children}
         </View>
 
-        <View style={looks.caption}>
-          <View style={looks.words}>
-            <Text style={looks.name}>{name}</Text>
-            {api != null && <Text style={looks.api}>{api}</Text>}
-            {line != null && <Text style={looks.line}>{line}</Text>}
+        <View style={styles.caption}>
+          <View style={styles.words}>
+            <Text style={styles.name}>{name}</Text>
+            {api != null && <Text style={styles.api}>{api}</Text>}
+            {line != null && <Text style={styles.line}>{line}</Text>}
           </View>
 
           {codeToCopy != null && (
@@ -90,7 +90,7 @@ export function ExampleCase({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     width: '100%',
     gap: 40,

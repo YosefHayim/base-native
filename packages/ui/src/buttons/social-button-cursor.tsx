@@ -58,7 +58,7 @@ export function CursorEffect({ width, height, paint }: LoadingSceneProps) {
     }
 
     return (
-      <Animated.View key={cornerNumber} style={[looks.handle, handleLook]} />
+      <Animated.View key={cornerNumber} style={[styles.handle, handleLook]} />
     )
   }
 
@@ -71,10 +71,10 @@ export function CursorEffect({ width, height, paint }: LoadingSceneProps) {
 
   return (
     <>
-      <View style={[looks.frame, { borderColor: frameColor }]} />
+      <View style={[styles.frame, { borderColor: frameColor }]} />
       {corners.map(showHandle)}
 
-      <Animated.View style={[looks.cursor, cursorLook]}>
+      <Animated.View style={[styles.cursor, cursorLook]}>
         <Svg height={CURSOR_SIDE} viewBox="0 0 16 16" width={CURSOR_SIDE}>
           <Path
             d="M1.5 1.5 14 6.4 8.2 8.2 6.4 14Z"
@@ -120,7 +120,7 @@ function measureVisit(share: number): number {
   return easeShare(Math.max(0, 1 - distance / 0.09))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     ...StyleSheet.absoluteFill,
     borderWidth: 1.5,

@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { KEEP_FINGER } from '../device/keep-finger'
@@ -147,7 +147,7 @@ export function MiniPlayer({
 }: MiniPlayerProps) {
   const words = useWords('miniPlayer', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const { isOpen, changeOpen } = useControlledOpen(
@@ -597,18 +597,18 @@ export function MiniPlayer({
     <View
       onLayout={measureStage}
       pointerEvents="box-none"
-      style={[looks.stage, stage.width == 0 && looks.unmeasured, style]}
+      style={[styles.stage, stage.width == 0 && styles.unmeasured, style]}
     >
       <Animated.View
         pointerEvents={pickTouches(isOpen)}
-        style={[looks.scrim, { opacity: growth }]}
+        style={[styles.scrim, { opacity: growth }]}
       >
         <Pressable
           accessible={false}
           aria-hidden
           focusable={false}
           onPress={closePlayer}
-          style={looks.fill}
+          style={styles.fill}
           tabIndex={-1}
         />
       </Animated.View>
@@ -622,7 +622,7 @@ export function MiniPlayer({
         onKeyDown={closeWithEscape}
         role={grownRole}
         style={[
-          looks.shape,
+          styles.shape,
           corners,
           {
             start: grow(shape.bar.side, shape.open.side),
@@ -632,7 +632,7 @@ export function MiniPlayer({
           },
         ]}
       >
-        <Animated.View style={[looks.window, corners]}>
+        <Animated.View style={[styles.window, corners]}>
           {isOpen && <FocusEdge onReach={closeButton} />}
 
           <Pressable
@@ -647,14 +647,14 @@ export function MiniPlayer({
             disabled={isOpen}
             onPress={openPlayer}
             ref={openButton}
-            style={looks.openButton}
+            style={styles.openButton}
           />
 
           {isGrown && (
             <Animated.View
               pointerEvents="box-none"
               style={[
-                looks.grownLayer,
+                styles.grownLayer,
                 {
                   width: openWidth,
                   height: shape.open.height,
@@ -667,16 +667,16 @@ export function MiniPlayer({
 
               <View
                 pointerEvents="box-none"
-                style={[looks.handlePlace, { top: topInset }]}
+                style={[styles.handlePlace, { top: topInset }]}
               >
                 <Pressable
                   accessibilityLabel={words.closePlayer}
                   accessibilityRole="button"
                   onPress={closeByHandle}
                   ref={closeButton}
-                  style={looks.handleButton}
+                  style={styles.handleButton}
                 >
-                  <View style={looks.handle} />
+                  <View style={styles.handle} />
                 </Pressable>
               </View>
 
@@ -684,7 +684,7 @@ export function MiniPlayer({
                 <Animated.View
                   onStartShouldSetResponderCapture={leaveTouchToPanel}
                   style={[
-                    looks.panel,
+                    styles.panel,
                     {
                       top: shape.panelTop,
                       bottom: shape.panelBottom,
@@ -698,7 +698,7 @@ export function MiniPlayer({
 
               <View
                 pointerEvents="box-none"
-                style={[looks.grownBottom, { bottom: shape.controlsBottom }]}
+                style={[styles.grownBottom, { bottom: shape.controlsBottom }]}
               >
                 <View onLayout={measureControls}>{children}</View>
 
@@ -716,17 +716,17 @@ export function MiniPlayer({
           <Animated.View
             aria-hidden={true}
             pointerEvents="none"
-            style={[looks.cover, coverMove]}
+            style={[styles.cover, coverMove]}
           >
             <Animated.View
               style={[
-                looks.coverShadow,
+                styles.coverShadow,
                 { borderRadius: coverMove.borderRadius, opacity: growth },
               ]}
             />
             <Animated.View
               style={[
-                looks.coverWindow,
+                styles.coverWindow,
                 { borderRadius: coverMove.borderRadius },
               ]}
             >
@@ -738,8 +738,8 @@ export function MiniPlayer({
             aria-hidden={isOpen == false}
             pointerEvents="none"
             style={[
-              looks.words,
-              isRightToLeft && looks.rightToLeftWords,
+              styles.words,
+              isRightToLeft && styles.rightToLeftWords,
               wordsMove,
               { opacity: wordsLight },
             ]}
@@ -747,7 +747,7 @@ export function MiniPlayer({
             <Text
               maxFontSizeMultiplier={MOST_WORDS_GROWTH}
               numberOfLines={1}
-              style={looks.title}
+              style={styles.title}
             >
               {title}
             </Text>
@@ -755,7 +755,7 @@ export function MiniPlayer({
               <Text
                 maxFontSizeMultiplier={MOST_WORDS_GROWTH}
                 numberOfLines={1}
-                style={looks.description}
+                style={styles.description}
               >
                 {description}
               </Text>
@@ -765,9 +765,9 @@ export function MiniPlayer({
           <Animated.View
             aria-hidden={isOpen}
             pointerEvents={pickTouches(isOpen == false)}
-            style={[looks.barButtonsPlace, { opacity: barLight }]}
+            style={[styles.barButtonsPlace, { opacity: barLight }]}
           >
-            <PlayingDirection style={looks.barButtons}>
+            <PlayingDirection style={styles.barButtons}>
               <Pressable
                 accessibilityLabel={playWords}
                 accessibilityRole="button"
@@ -803,7 +803,9 @@ export function MiniPlayer({
           </Animated.View>
 
           {position != null && seconds > 0 && (
-            <Animated.View style={[looks.progressPlace, { opacity: barLight }]}>
+            <Animated.View
+              style={[styles.progressPlace, { opacity: barLight }]}
+            >
               <BarProgress
                 playing={playing && busy == false}
                 position={position}
@@ -812,7 +814,7 @@ export function MiniPlayer({
             </Animated.View>
           )}
 
-          <Animated.View style={[looks.edge, corners]} />
+          <Animated.View style={[styles.edge, corners]} />
 
           {isOpen && <FocusEdge onReach={closeButton} />}
         </Animated.View>
@@ -821,7 +823,7 @@ export function MiniPlayer({
   )
 
   function pickButtonLook({ pressed }: { pressed: boolean }) {
-    return [looks.barButton, pressed && looks.pressed]
+    return [styles.barButton, pressed && styles.pressed]
   }
 }
 
@@ -870,8 +872,8 @@ const PAUSED_SHRINK = 0.1
 // The bar is as high as two lines of words, so they grow only a little.
 const MOST_WORDS_GROWTH = 1.2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       ...StyleSheet.absoluteFill,
       overflow: 'hidden',
@@ -1013,7 +1015,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

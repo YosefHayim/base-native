@@ -20,7 +20,7 @@ export function DocumentViewerShowcase() {
   )
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <DocumentViewer
         defaultSmallPages={true}
         description={copy.leaseDescription}
@@ -29,14 +29,14 @@ export function DocumentViewerShowcase() {
         pages={leasePages}
         renderPage={drawLease}
         search={search}
-        style={looks.viewer}
+        style={styles.viewer}
         title={copy.leaseTitle}
       />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     maxWidth: 660,

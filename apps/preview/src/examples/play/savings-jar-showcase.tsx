@@ -25,7 +25,7 @@ export function SavingsJarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.table}>
+      <View style={styles.table}>
         <SavingsJar
           format={writeEuros}
           label={copy.showcaseLabel}
@@ -36,8 +36,8 @@ export function SavingsJarShowcase() {
       </View>
 
       {isGoalReached && (
-        <View style={looks.next}>
-          <Text accessibilityLiveRegion="polite" style={looks.line}>
+        <View style={styles.next}>
+          <Text accessibilityLiveRegion="polite" style={styles.line}>
             {copy.showcaseDone}
           </Text>
           <Button
@@ -51,8 +51,8 @@ export function SavingsJarShowcase() {
       )}
 
       {isGoalReached == false && (
-        <View style={looks.next}>
-          <Text style={looks.line}>
+        <View style={styles.next}>
+          <Text style={styles.line}>
             {`${writeEuros(GOAL - saved)} ${copy.showcaseLeft}`}
           </Text>
           <AddButtons onAdd={add} />
@@ -80,8 +80,8 @@ function AddButtons({ onAdd }: AddButtonsProps) {
   }
 
   return (
-    <View style={looks.buttons}>
-      <View style={looks.button}>
+    <View style={styles.buttons}>
+      <View style={styles.button}>
         <Button
           entrance="none"
           label={copy.showcaseAddSmall}
@@ -90,7 +90,7 @@ function AddButtons({ onAdd }: AddButtonsProps) {
           variant="outline"
         />
       </View>
-      <View style={looks.button}>
+      <View style={styles.button}>
         <Button
           entrance="none"
           label={copy.showcaseAddMiddle}
@@ -99,7 +99,7 @@ function AddButtons({ onAdd }: AddButtonsProps) {
           variant="outline"
         />
       </View>
-      <View style={looks.button}>
+      <View style={styles.button}>
         <Button
           entrance="none"
           label={copy.showcaseAddLarge}
@@ -115,7 +115,7 @@ function writeEuros(amount: number): string {
   return `€${writeWithCommas(amount)}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   table: {
     marginHorizontal: -12,
     marginTop: -12,

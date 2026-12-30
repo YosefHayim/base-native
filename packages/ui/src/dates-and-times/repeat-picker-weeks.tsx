@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { WeekStart } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
@@ -42,7 +42,7 @@ export function RepeatWeeks({
   disabled,
   onDayPress,
 }: RepeatWeeksProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const weekdays = listDaysFrom(weekStartsOn)
   const weeks = listRepeatWeeks({ rule, startDate }, weekStartsOn, SHOWN_WEEKS)
@@ -50,8 +50,8 @@ export function RepeatWeeks({
   function showWeekday(weekday: WeekDay) {
     if (rule.unit != 'week') {
       return (
-        <View key={weekday} aria-hidden={true} style={looks.column}>
-          <Text maxFontSizeMultiplier={MOST_GROWTH} style={looks.letter}>
+        <View key={weekday} aria-hidden={true} style={styles.column}>
+          <Text maxFontSizeMultiplier={MOST_GROWTH} style={styles.letter}>
             {writeWeekDay(weekday, locale, 'narrow')}
           </Text>
         </View>
@@ -74,15 +74,15 @@ export function RepeatWeeks({
   }
 
   return (
-    <View style={disabled && looks.disabled}>
+    <View style={disabled && styles.disabled}>
       <View
         accessibilityLabel={label}
         role="group"
-        style={[looks.row, looks.weekdays]}
+        style={[styles.row, styles.weekdays]}
       >
-        <View style={looks.side}>
+        <View style={styles.side}>
           {rule.unit == 'week' && (
-            <Text numberOfLines={1} style={looks.label}>
+            <Text numberOfLines={1} style={styles.label}>
               {label}
             </Text>
           )}
@@ -94,23 +94,23 @@ export function RepeatWeeks({
       <View aria-hidden={true} importantForAccessibility="no-hide-descendants">
         {[...weeks.entries()].map(function showWeek([place, week]) {
           return (
-            <View key={place} style={looks.row}>
+            <View key={place} style={styles.row}>
               <Text
                 maxFontSizeMultiplier={MOST_GROWTH}
                 numberOfLines={1}
-                style={[looks.side, looks.weekStart]}
+                style={[styles.side, styles.weekStart]}
               >
                 {writeWeekStart(week.firstDay, locale)}
               </Text>
 
               {[...week.days.entries()].map(function showDay([column, day]) {
                 return (
-                  <View key={column} style={[looks.column, looks.day]}>
-                    {day.state != 'outside' && <View style={looks.freeDot} />}
+                  <View key={column} style={[styles.column, styles.day]}>
+                    {day.state != 'outside' && <View style={styles.freeDot} />}
 
                     <RepeatMark
                       isOn={day.state == 'repeats'}
-                      style={looks.dot}
+                      style={styles.dot}
                       wait={place * WAIT_PER_WEEK}
                     />
                   </View>
@@ -125,7 +125,7 @@ export function RepeatWeeks({
 }
 
 function DayButton({ weekday, isChosen, disabled, onPress }: DayButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
 
   return (
@@ -135,17 +135,17 @@ function DayButton({ weekday, isChosen, disabled, onPress }: DayButtonProps) {
       {...describeState(disabled, isChosen)}
       aria-pressed={isChosen}
       disabled={disabled}
-      style={looks.column}
+      style={styles.column}
       onPress={onPress}
     >
       {function drawPlate({ pressed }) {
         return (
-          <View style={[looks.plate, pressed && looks.pressedPlate]}>
-            <RepeatMark isOn={isChosen} style={looks.fill} />
+          <View style={[styles.plate, pressed && styles.pressedPlate]}>
+            <RepeatMark isOn={isChosen} style={styles.fill} />
 
             <Text
               maxFontSizeMultiplier={MOST_GROWTH}
-              style={[looks.dayName, isChosen && looks.chosenDayName]}
+              style={[styles.dayName, isChosen && styles.chosenDayName]}
             >
               {writeWeekDay(weekday, locale, 'narrow')}
             </Text>
@@ -186,8 +186,8 @@ const FREE_DOT_SIDE = 4
 // The columns are narrow, so larger text on a phone stops growing here.
 const MOST_GROWTH = 1.3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -267,7 +267,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

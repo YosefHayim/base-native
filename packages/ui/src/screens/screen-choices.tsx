@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -29,7 +29,7 @@ export function ScreenChoices({
   chosenId,
   onChoose,
 }: ScreenChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const marker = useMarkerChoices({ value: chosenId, onChoose })
 
@@ -48,7 +48,7 @@ export function ScreenChoices({
         accessibilityRole="radio"
         aria-checked={id == chosenId}
         key={id}
-        style={looks.choice}
+        style={styles.choice}
         onLayout={onLayout}
         onPress={onPress}
         onPressIn={onPressIn}
@@ -57,10 +57,10 @@ export function ScreenChoices({
         {/* The marker comes once it is measured. Until then the words of the
             chosen one would stand on nothing. */}
         {id == marker.shownValue && marker.goal == null && (
-          <View style={[looks.markerRoom, looks.marker, looks.firstPlate]} />
+          <View style={[styles.markerRoom, styles.marker, styles.firstPlate]} />
         )}
         <Text
-          style={[looks.words, id == marker.shownValue && looks.wordsChosen]}
+          style={[styles.words, id == marker.shownValue && styles.wordsChosen]}
         >
           {words}
         </Text>
@@ -72,24 +72,24 @@ export function ScreenChoices({
   // reports a new size. Drawn anew, they are all measured again.
   return (
     <ScrollView
-      contentContainerStyle={looks.content}
+      contentContainerStyle={styles.content}
       horizontal={true}
       key={String(isRightToLeft)}
       showsHorizontalScrollIndicator={false}
-      style={looks.strip}
+      style={styles.strip}
     >
       <View
         accessibilityLabel={label}
         accessibilityRole="radiogroup"
-        style={looks.choices}
+        style={styles.choices}
       >
         {marker.goal != null && (
-          <View style={looks.markerRoom}>
+          <View style={styles.markerRoom}>
             <MovingMarker
               goal={marker.goal}
               radius={PLATE_HEIGHT / 2}
               raised={false}
-              style={looks.marker}
+              style={styles.marker}
               thickness={PLATE_HEIGHT}
               onMove={marker.followMarker}
             />
@@ -106,8 +106,8 @@ const TOUCH_SIDE = 44
 const PLATE_HEIGHT = 34
 const SIDE_GAP = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Reaches both edges of the phone, so a long row slides out of sight there.
     strip: {
       flexGrow: 0,
@@ -155,7 +155,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

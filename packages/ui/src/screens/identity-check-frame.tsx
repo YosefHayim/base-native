@@ -53,7 +53,7 @@ export function CameraFrame({
   }
 
   return (
-    <Unmirrored aria-hidden={true} pointerEvents="none" style={looks.whole}>
+    <Unmirrored aria-hidden={true} pointerEvents="none" style={styles.whole}>
       <Svg height={height} width={width}>
         <Path
           d={`M0 0H${width}V${height}H0Z${opening}`}
@@ -215,10 +215,10 @@ function TurningCard({ frame }: TurningCardProps) {
   })
 
   return (
-    <Animated.View style={[looks.turning, place, { opacity }]}>
+    <Animated.View style={[styles.turning, place, { opacity }]}>
       <Animated.View
         style={[
-          looks.side,
+          styles.side,
           { transform: [{ perspective: 900 }, { rotateY: frontTurn }] },
         ]}
       >
@@ -226,7 +226,7 @@ function TurningCard({ frame }: TurningCardProps) {
       </Animated.View>
       <Animated.View
         style={[
-          looks.side,
+          styles.side,
           { transform: [{ perspective: 900 }, { rotateY: backTurn }] },
         ]}
       >
@@ -239,7 +239,7 @@ function TurningCard({ frame }: TurningCardProps) {
 const MOVE_MILLISECONDS = 520
 const TURN_MILLISECONDS = 1500
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     ...StyleSheet.absoluteFill,
   },

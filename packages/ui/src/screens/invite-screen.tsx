@@ -1,11 +1,11 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ShareIcon } from '../icons/single/share-glyph'
 import { Avatar } from '../people/avatar'
 import { Text } from '../words-and-labels/text'
 import { type InviteGuest, InviteTable } from './invite-screen-table'
@@ -58,7 +58,7 @@ export function InviteScreen({
 }: InviteScreenProps) {
   const words = useWords('inviteScreen', englishInviteScreenWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isSending, problem, send } = useScreenSend(words.failed)
 
   const joinedFriends = friends.filter(function hasCome(friend) {
@@ -85,7 +85,7 @@ export function InviteScreen({
         <>
           <View accessibilityLiveRegion="polite">
             {problem != null && (
-              <Text style={looks.problem}>{problem.message}</Text>
+              <Text style={styles.problem}>{problem.message}</Text>
             )}
           </View>
 
@@ -93,10 +93,9 @@ export function InviteScreen({
             isWaiting={isSending}
             label={words.share}
             sign={
-              <Icon
+              <ShareIcon
                 color={design.primaryForeground}
                 height={20}
-                name="share"
                 width={20}
               />
             }
@@ -190,20 +189,20 @@ function CopyLine({
   copiedLabel,
   onCopy,
 }: CopyLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function giveToApp(copiedText: string) {
     return onCopy?.(copiedText)
   }
 
   return (
-    <View style={looks.copyLine}>
-      <View style={looks.copyWords}>
-        <Text style={looks.copyLabel}>{label}</Text>
+    <View style={styles.copyLine}>
+      <View style={styles.copyWords}>
+        <Text style={styles.copyLabel}>{label}</Text>
         <Text
           numberOfLines={1}
           selectable
-          style={[looks.link, isLarge && looks.code]}
+          style={[styles.link, isLarge && styles.code]}
         >
           {text}
         </Text>
@@ -222,8 +221,8 @@ function CopyLine({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     copyLine: {
       minHeight: 72,
       flexDirection: 'row',
@@ -262,7 +261,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

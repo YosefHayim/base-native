@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { type AudioChapter, formatPlayTime } from './audio-player-rules'
 
@@ -21,14 +21,14 @@ export function AudioPlayerChapters({
   disabled,
   onSeek,
 }: AudioPlayerChaptersProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickRowLook({ pressed }: PressState) {
-    return [looks.row, pressed && looks.pressedRow]
+    return [styles.row, pressed && styles.pressedRow]
   }
 
   return (
-    <View role="list" style={looks.list}>
+    <View role="list" style={styles.list}>
       {chapters.map(function showChapter(chapter) {
         const isCurrent = chapter.id == currentId
 
@@ -47,14 +47,14 @@ export function AudioPlayerChapters({
               onPress={startChapter}
               style={pickRowLook}
             >
-              <View style={[looks.sign, isCurrent && looks.currentSign]} />
+              <View style={[styles.sign, isCurrent && styles.currentSign]} />
               <Text
                 numberOfLines={2}
-                style={[looks.title, isCurrent && looks.currentTitle]}
+                style={[styles.title, isCurrent && styles.currentTitle]}
               >
                 {chapter.title}
               </Text>
-              <Text style={looks.start}>{formatPlayTime(chapter.start)}</Text>
+              <Text style={styles.start}>{formatPlayTime(chapter.start)}</Text>
             </Pressable>
           </View>
         )
@@ -63,8 +63,8 @@ export function AudioPlayerChapters({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     list: {
       marginTop: 16,
       paddingTop: 8,
@@ -109,7 +109,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

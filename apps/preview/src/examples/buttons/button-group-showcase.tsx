@@ -41,14 +41,14 @@ export function ButtonGroupShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View style={looks.plan}>
-        <View style={[looks.room, planSize]}>
+      <View style={styles.plan}>
+        <View style={[styles.room, planSize]}>
           <KitchenDrawing />
-          <Text style={looks.roomName}>{copy.showcaseRoom}</Text>
+          <Text style={styles.roomName}>{copy.showcaseRoom}</Text>
         </View>
       </View>
 
-      <View style={looks.toolbar}>
+      <View style={styles.toolbar}>
         <ButtonGroup entrance="none">
           <Button
             entrance="none"
@@ -128,7 +128,7 @@ function KitchenDrawing() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plan: {
     height: 184,
     alignItems: 'center',

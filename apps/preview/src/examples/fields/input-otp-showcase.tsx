@@ -26,10 +26,10 @@ export function InputOTPShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
-      <Text style={looks.line}>{copy.showcaseNote}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.line}>{copy.showcaseNote}</Text>
 
-      <View style={looks.code}>
+      <View style={styles.code}>
         <InputOTP
           entrance="none"
           invalid={isWrong}
@@ -52,12 +52,12 @@ export function InputOTPShowcase() {
         </InputOTP>
       </View>
 
-      {isCorrect && <Text style={looks.sent}>{copy.showcaseSent}</Text>}
+      {isCorrect && <Text style={styles.sent}>{copy.showcaseSent}</Text>}
 
-      {isWrong && <Text style={looks.error}>{copy.showcaseWrong}</Text>}
+      {isWrong && <Text style={styles.error}>{copy.showcaseWrong}</Text>}
 
       {isComplete == false && (
-        <Text style={looks.line}>{copy.showcaseWaiting}</Text>
+        <Text style={styles.line}>{copy.showcaseWaiting}</Text>
       )}
 
       <Button
@@ -71,7 +71,7 @@ export function InputOTPShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 20,

@@ -53,7 +53,7 @@ function showHeaderTier(example: HeaderTierExample) {
       name={example.name}
       span="full"
     >
-      <View style={looks.fill}>
+      <View style={styles.fill}>
         <HeaderNavigation
           closeMenuLabel={copy.closeMenu}
           currentCaption={copy.currentCaption}
@@ -80,7 +80,7 @@ export function HeaderNavigationExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fill: {
     alignSelf: 'stretch',
     width: '100%',

@@ -1,12 +1,13 @@
 import { existsSync } from 'node:fs'
-import { join, relative } from 'node:path'
 
-import { findAppRoot, readJson } from '../app-files.mjs'
-import { pickComponentFile, planComponentCopies } from '../component-files.mjs'
+import { findAppRoot } from '../app-files.mjs'
+import { listDestinations, planComponentCopies } from '../component-copies.mjs'
+import { readPackagesOfApp } from './app-packages.mjs'
 import { readComponentList } from './component-list.mjs'
 import { findSettingsFile } from './components-place.mjs'
 
 const PACKAGES_THAT_MATTER = [
+  'touchmade',
   'expo',
   'react',
   'react-native',
@@ -19,21 +20,20 @@ const FACT_NAME_WIDTH = 18
 // name that package.
 export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
   const appRoot = findAppRoot(folder)
-  const appDetails = readJson(join(appRoot, 'package.json'))
-  const packages = {
-    ...appDetails?.devDependencies,
-    ...appDetails?.dependencies,
-  }
+  const packages = readPackagesOfApp(appRoot)
 
   const componentNames = readComponentList()
     .map(function readName({ name }) {
       return name
     })
     .filter(function isInApp(name) {
-      const original = pickComponentFile(name, sourceDirectory)
-      const path = relative(sourceDirectory, original)
+      const [destination] = listDestinations({
+        names: [name],
+        sourceDirectory,
+        destinationDirectory: place,
+      })
 
-      return existsSync(join(place, path))
+      return existsSync(destination)
     })
 
   const copies = planComponentCopies({
@@ -50,7 +50,7 @@ export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
     })
 
   const versions = PACKAGES_THAT_MATTER.map(function readVersion(name) {
-    return [name, packages[name] ?? null]
+    return [name, packages?.[name] ?? null]
   })
 
   return {
@@ -66,7 +66,7 @@ export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
 
 export function printReport(report) {
   const facts = [
-    ['Touchmade', report.touchmade],
+    ['This command', report.touchmade],
     ['App', report.app],
     ['Components', report.componentsFolder],
     ['Settings', report.settingsFile ?? 'no touchmade.json'],

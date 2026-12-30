@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { useLooks } from 'touchmade/design-provider'
+import { useStyles } from 'touchmade/design-provider'
 import { readOrderTotal } from 'touchmade/order-summary-sums'
 import {
   type OrderArrival,
@@ -259,7 +259,7 @@ export function SendBackScreen({
   onSent,
   onBack,
 }: SendBackScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [itemIds, setItemIds] = useState<readonly string[]>([])
   const [reasonId, setReasonId] = useState<string | null>(null)
   const [words, setWords] = useState('')
@@ -288,10 +288,10 @@ export function SendBackScreen({
   return (
     <ScreenFrame
       footer={
-        <View style={looks.footer}>
-          <View style={looks.moneyBack}>
-            <Text style={looks.moneyLabel}>{shopWords.moneyBack}</Text>
-            <Text style={looks.money}>{writeAmount(cents)}</Text>
+        <View style={styles.footer}>
+          <View style={styles.moneyBack}>
+            <Text style={styles.moneyLabel}>{shopWords.moneyBack}</Text>
+            <Text style={styles.money}>{writeAmount(cents)}</Text>
           </View>
           <ScreenButton
             disabled={canSend == false}
@@ -383,8 +383,8 @@ export function SentBackScreen({ order, insets, onDone }: SentBackScreenProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     footer: {
       gap: 12,
     },
@@ -410,5 +410,5 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }

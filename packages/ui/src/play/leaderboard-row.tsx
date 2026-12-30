@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useGlidingPlace } from '../hooks/use-gliding-place'
 import { MovingNumber } from '../motion/moving-number'
@@ -28,7 +28,7 @@ interface MovedMarkProps {
 }
 
 export function LeaderboardRow({ top, ...line }: LeaderboardRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const place = useGlidingPlace(top)
   const [lastTop, setLastTop] = useState(top)
   const [isClimbing, setIsClimbing] = useState(false)
@@ -43,8 +43,8 @@ export function LeaderboardRow({ top, ...line }: LeaderboardRowProps) {
     <Animated.View
       role="listitem"
       style={[
-        looks.row,
-        isClimbing && looks.climbing,
+        styles.row,
+        isClimbing && styles.climbing,
         { transform: [{ translateY: place }] },
       ]}
     >
@@ -61,7 +61,7 @@ export function PlayerLine({
   spokenText,
   onPress,
 }: PlayerLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const moved = player.moved ?? 0
   let nameLines = 2
 
@@ -72,22 +72,22 @@ export function PlayerLine({
 
   const words = (
     <>
-      <View style={looks.rankPlace}>
-        <Text style={[looks.rank, own && looks.ownRank]}>{player.rank}</Text>
+      <View style={styles.rankPlace}>
+        <Text style={[styles.rank, own && styles.ownRank]}>{player.rank}</Text>
       </View>
 
       <Avatar entrance="none" name={player.name} person={player.person} />
 
-      <View style={looks.nameLine}>
-        <Text numberOfLines={nameLines} style={looks.name}>
+      <View style={styles.nameLine}>
+        <Text numberOfLines={nameLines} style={styles.name}>
           {player.name}
         </Text>
-        {own && <Text style={looks.ownTag}>{ownLabel}</Text>}
+        {own && <Text style={styles.ownTag}>{ownLabel}</Text>}
       </View>
 
       <MovedMark moved={moved} />
 
-      <MovingNumber usualEffect="roll" style={looks.points}>
+      <MovingNumber usualEffect="roll" style={styles.points}>
         {pointsText}
       </MovingNumber>
     </>
@@ -99,7 +99,7 @@ export function PlayerLine({
         accessibilityLabel={spokenText}
         accessible
         role="img"
-        style={[looks.line, own && looks.ownLine]}
+        style={[styles.line, own && styles.ownLine]}
       >
         {words}
       </View>
@@ -112,7 +112,11 @@ export function PlayerLine({
       accessibilityRole="button"
       onPress={onPress}
       style={function pickLineLook({ pressed }) {
-        return [looks.line, own && looks.ownLine, pressed && looks.pressedLine]
+        return [
+          styles.line,
+          own && styles.ownLine,
+          pressed && styles.pressedLine,
+        ]
       }}
     >
       {words}
@@ -123,7 +127,7 @@ export function PlayerLine({
 // Up and down are told by the way the arrow points, not by a color alone.
 function MovedMark({ moved }: MovedMarkProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (moved == 0) {
     return null
@@ -138,17 +142,17 @@ function MovedMark({ moved }: MovedMarkProps) {
   }
 
   return (
-    <View style={looks.moved}>
+    <View style={styles.moved}>
       <Svg height={10} viewBox="0 0 10 10" width={10}>
         <Path d={arrow} fill={ink} />
       </Svg>
-      <Text style={[looks.movedCount, { color: ink }]}>{Math.abs(moved)}</Text>
+      <Text style={[styles.movedCount, { color: ink }]}>{Math.abs(moved)}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       position: 'absolute',
       top: 0,
@@ -227,7 +231,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

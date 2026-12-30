@@ -71,17 +71,17 @@ export function ProgressStepsExamples() {
 // A column as wide as its words sits in the middle of the box.
 function pickColumnWidth(layout: ProgressStepsLayout) {
   if (layout == 'vertical') {
-    return looks.columnWithNotes
+    return styles.columnWithNotes
   }
 
   if (layout == 'verticalMinimal') {
-    return looks.columnOfTitles
+    return styles.columnOfTitles
   }
 
   return null
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   columnWithNotes: {
     width: 300,
   },

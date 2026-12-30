@@ -12,7 +12,11 @@ import {
 } from 'react-native'
 import { useWeekSwipe } from '../dates-and-times/week-strip-swipe'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -23,7 +27,8 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { CardInDepth, DeepCarouselCard } from './deep-carousel-card'
@@ -69,7 +74,7 @@ export function DeepCarousel({
   style,
   entrance,
 }: DeepCarouselProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('deepCarousel', englishDeepCarouselWords, passedWords)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
@@ -232,21 +237,21 @@ export function DeepCarousel({
   const position = words.position(frontNumber + 1, cardCount)
 
   return (
-    <Entrance preset={entrance} style={[looks.carousel, style]}>
+    <Entrance preset={entrance} style={[styles.carousel, style]}>
       <View
         aria-label={label}
         aria-roledescription="carousel"
         role="group"
-        style={looks.carousel}
+        style={styles.carousel}
       >
         <View
           {...(cardCount > 1 && swipeHandlers)}
           onLayout={measureFrame}
           style={[
-            looks.frame,
+            styles.frame,
             scrollsUpAndDown,
             { height: cardHeight },
-            frameWidth == null && looks.unseen,
+            frameWidth == null && styles.unseen,
           ]}
         >
           {cards.map(function placeInDepth(card, cardNumber) {
@@ -271,14 +276,14 @@ export function DeepCarousel({
         </View>
 
         {cardCount > 1 && (
-          <View onKeyDown={handleKeyDown} style={looks.controls}>
+          <View onKeyDown={handleKeyDown} style={styles.controls}>
             <TurnButton
               isAtEnd={frontNumber == 0}
               label={words.previous}
               pointsLeft={isRightToLeft == false}
               onPress={goBack}
             />
-            <Text style={looks.position}>{position}</Text>
+            <Text style={styles.position}>{position}</Text>
             <TurnButton
               isAtEnd={frontNumber == cardCount - 1}
               label={words.next}
@@ -303,7 +308,7 @@ interface TurnButtonProps {
 
 // At the end the button keeps the focus, so the arrow keys still go back.
 function TurnButton({ label, pointsLeft, isAtEnd, onPress }: TurnButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -311,10 +316,10 @@ function TurnButton({ label, pointsLeft, isAtEnd, onPress }: TurnButtonProps) {
       accessibilityRole="button"
       aria-disabled={isAtEnd}
       onPress={onPress}
-      style={[looks.button, isAtEnd && looks.buttonAtEnd]}
+      style={[styles.button, isAtEnd && styles.buttonAtEnd]}
     >
-      {pointsLeft && <ChevronLeftMark size={18} />}
-      {pointsLeft == false && <ChevronRightMark size={18} />}
+      {pointsLeft && <ChevronLeftIcon width={18} />}
+      {pointsLeft == false && <ChevronRightIcon width={18} />}
     </Pressable>
   )
 }
@@ -324,8 +329,8 @@ const TURN_MILLISECONDS = 420
 // The finger goes less than a card's width for one card.
 const CARD_SHARE_PER_TURN = 0.7
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     carousel: {
       width: '100%',
       gap: design.dialogGap,
@@ -364,7 +369,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

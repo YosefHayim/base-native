@@ -46,7 +46,7 @@ const DELIVERIES = [
 const LAST_PAGE = 20
 const stillDesign = createDesign({ motion: { speed: 'off' } })
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrow: {
     width: 260,
   },
@@ -97,7 +97,7 @@ function Delivery({ orientation = 'vertical' }: DeliveryProps) {
 
         return (
           <RadioGroupItem key={name} value={name}>
-            <View style={looks.narrow}>
+            <View style={styles.narrow}>
               <Text>{name}</Text>
               <Text>{detail}</Text>
             </View>
@@ -232,10 +232,10 @@ function DeepSidebar() {
 
   return (
     <View>
-      <SidebarProvider style={looks.side}>
+      <SidebarProvider style={styles.side}>
         <Sidebar collapsible="icon" entrance="none">
           <SidebarContent>
-            <ScrollView style={looks.list} testID="sidebar-list">
+            <ScrollView style={styles.list} testID="sidebar-list">
               <SidebarGroup>
                 <SidebarMenu>
                   {showPage('Inbox')}
@@ -283,7 +283,7 @@ function DeepSidebar() {
 
 function NarrowHeader() {
   return (
-    <View style={looks.narrowHeader}>
+    <View style={styles.narrowHeader}>
       <HeaderNavigation
         closeMenuLabel="Close"
         currentCaption="Current page"
@@ -331,8 +331,8 @@ function FoldedSidebar() {
   const [page, setPage] = useState('Inbox')
 
   return (
-    <View style={looks.folded}>
-      <SidebarProvider defaultOpen={false} style={looks.side}>
+    <View style={styles.folded}>
+      <SidebarProvider defaultOpen={false} style={styles.side}>
         <Sidebar collapsible="icon" entrance="none">
           <SidebarContent>
             <SidebarGroup>
@@ -358,7 +358,7 @@ function FoldedSidebar() {
         </Sidebar>
       </SidebarProvider>
 
-      <SidebarProvider style={looks.side}>
+      <SidebarProvider style={styles.side}>
         <Sidebar
           entrance="none"
           layout="slim"
@@ -373,7 +373,7 @@ function FoldedSidebar() {
 
 function EveryOtherChoice() {
   return (
-    <View style={looks.together}>
+    <View style={styles.together}>
       <OneDay />
       <LongPagination />
       <JoinedPages />

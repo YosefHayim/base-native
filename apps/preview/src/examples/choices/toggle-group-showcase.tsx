@@ -21,9 +21,9 @@ export function ToggleGroupShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{readSchedule(wateringDays.length)}</Text>
+        <Text style={styles.line}>{readSchedule(wateringDays.length)}</Text>
       </View>
 
       <View onLayout={handleWeekLayout}>
@@ -40,7 +40,7 @@ export function ToggleGroupShowcase() {
             return (
               <ToggleGroupItem
                 key={day.id}
-                style={[looks.day, dayWidth]}
+                style={[styles.day, dayWidth]}
                 value={day.id}
               >
                 {day.short}
@@ -67,7 +67,7 @@ function readSchedule(dayCount: number): string {
   return `${dayCount} ${copy.showcaseTimes}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -62,7 +62,7 @@ export function DownloadList({
   style,
   entrance,
 }: DownloadListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const kitWords = useWords(
     'downloadList',
     englishDownloadListWords,
@@ -188,17 +188,17 @@ export function DownloadList({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <Announcement words={spoken.words} />
 
-      <View style={looks.heading}>
-        <View style={looks.headlines}>
-          <Text style={looks.headline}>{headline}</Text>
+      <View style={styles.heading}>
+        <View style={styles.headlines}>
+          <Text style={styles.headline}>{headline}</Text>
           {secondHeadline != '' && (
-            <Text style={looks.secondHeadline}>{secondHeadline}</Text>
+            <Text style={styles.secondHeadline}>{secondHeadline}</Text>
           )}
           {overview.status == 'empty' && (
-            <Text style={looks.note}>{words.emptyNote}</Text>
+            <Text style={styles.note}>{words.emptyNote}</Text>
           )}
         </View>
 
@@ -266,8 +266,8 @@ export function DownloadList({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: 14,
@@ -302,7 +302,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

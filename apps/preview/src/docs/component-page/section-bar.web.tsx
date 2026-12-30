@@ -61,32 +61,32 @@ export function SectionBar({ title, sections, children }: SectionBarProps) {
       accessibilityLabel={en.onThisPage}
       id="section-bar"
       role="navigation"
-      style={looks.bar}
+      style={styles.bar}
       windowLooks={pageSideLooks}
     >
       <WindowBox
         aria-hidden
         id="section-title"
-        style={[looks.titlePlace, isBelowStage && looks.shownTitlePlace]}
+        style={[styles.titlePlace, isBelowStage && styles.shownTitlePlace]}
         windowLooks={titleLooks}
       >
-        <Text numberOfLines={1} style={looks.title}>
+        <Text numberOfLines={1} style={styles.title}>
           {title}
         </Text>
       </WindowBox>
 
       <ScrollView
-        contentContainerStyle={looks.links}
+        contentContainerStyle={styles.links}
         horizontal
         id={LINKS_ID}
         showsHorizontalScrollIndicator={false}
-        style={looks.linksPlace}
+        style={styles.linksPlace}
       >
         {currentPlace != null && (
           <View
             id="section-marker"
             style={[
-              looks.marker,
+              styles.marker,
               {
                 width: currentPlace.width,
                 transform: [{ translateX: currentPlace.x }],
@@ -133,7 +133,7 @@ function SectionLink({
 
   return (
     <View
-      style={looks.link}
+      style={styles.link}
       onLayout={function readPlace(layoutEvent: LayoutChangeEvent) {
         onPlace(section.id, layoutEvent.nativeEvent.layout)
       }}
@@ -142,7 +142,7 @@ function SectionLink({
         aria-current={isCurrent ? 'true' : undefined}
         aria-keyshortcuts={keyName}
         href={`${pathname}#${section.id}`}
-        style={[looks.label, isCurrent && looks.currentLabel]}
+        style={[styles.label, isCurrent && styles.currentLabel]}
         onPress={function openSection(event) {
           event.preventDefault()
           onOpen(section.id)
@@ -252,7 +252,7 @@ function findCurrentSection(sections: readonly PageSection[]) {
 
 export const sectionBarHeight = 52
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bar: {
     height: sectionBarHeight,
     flexDirection: 'row',

@@ -12,7 +12,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { writeDuration } from '../dates-and-times/duration-text'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords, WordsOfControls } from '../design/language'
 import { useWords } from '../hooks/use-words'
 import { AspectRatio } from '../layout/aspect-ratio'
@@ -165,7 +165,7 @@ function FullscreenMark() {
 }
 
 function PosterImage({ thumbnailUrl }: { thumbnailUrl: string | null }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (thumbnailUrl == null) {
     return null
@@ -175,19 +175,19 @@ function PosterImage({ thumbnailUrl }: { thumbnailUrl: string | null }) {
     <Image
       resizeMode="cover"
       source={{ uri: thumbnailUrl }}
-      style={looks.posterImage}
+      style={styles.posterImage}
     />
   )
 }
 
 function PosterVeil({ isVisible }: { isVisible: boolean }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isVisible == false) {
     return null
   }
 
-  return <View style={looks.veil} />
+  return <View style={styles.veil} />
 }
 
 function Poster({
@@ -205,14 +205,14 @@ function Poster({
   size: VideoPlayerSize
   thumbnailUrl: string | null
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
   }
 
-  const posterLook = pickPosterLook(size, looks)
+  const posterLook = pickPosterLook(size, styles)
 
   return (
     <Pressable
@@ -235,13 +235,13 @@ function ClockWords({
   isVisible: boolean
   seconds: number
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isVisible == false) {
     return null
   }
 
-  return <Text style={looks.time}>{readClockLabel(seconds)}</Text>
+  return <Text style={styles.time}>{readClockLabel(seconds)}</Text>
 }
 
 function ProgressTrack({
@@ -261,7 +261,7 @@ function ProgressTrack({
   onSeek: (seconds: number) => void
   onTrackWidth: (width: number) => void
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
@@ -296,12 +296,12 @@ function ProgressTrack({
     <Pressable
       accessibilityLabel={words.seek}
       accessibilityRole="button"
-      style={looks.trackHit}
+      style={styles.trackHit}
       onLayout={handleTrackLayout}
       onPress={handleTrackPress}
     >
-      <View pointerEvents="none" style={looks.track}>
-        <View style={[looks.fill, { width: fillSide }]} />
+      <View pointerEvents="none" style={styles.track}>
+        <View style={[styles.fill, { width: fillSide }]} />
       </View>
     </Pressable>
   )
@@ -318,7 +318,7 @@ function VolumeButton({
   onPress: () => void
   volume: number
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
@@ -329,7 +329,7 @@ function VolumeButton({
     <Pressable
       accessibilityLabel={words.volume}
       accessibilityRole="button"
-      style={looks.barButton}
+      style={styles.barButton}
       onPress={onPress}
     >
       <VolumeMark volume={volume} />
@@ -346,7 +346,7 @@ function SpeedButton({
   onPress: () => void
   rate: PlaybackRate
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isVisible == false) {
     return null
@@ -355,10 +355,10 @@ function SpeedButton({
   return (
     <Pressable
       accessibilityRole="button"
-      style={looks.barButton}
+      style={styles.barButton}
       onPress={onPress}
     >
-      <Text style={looks.speed}>{readSpeedLabel(rate)}</Text>
+      <Text style={styles.speed}>{readSpeedLabel(rate)}</Text>
     </Pressable>
   )
 }
@@ -400,7 +400,7 @@ function ControlBar({
   size: VideoPlayerSize
   trackWidth: number
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('videoPlayer', englishWords, passedWords)
   const showsTime = readShowsTime(size)
   let muteLabel = words.mute
@@ -445,7 +445,7 @@ function ControlBar({
       <Pressable
         accessibilityLabel={muteLabel}
         accessibilityRole="button"
-        style={looks.barButton}
+        style={styles.barButton}
         onPress={onMute}
       >
         <SpeakerMark isMuted={isMuted} />
@@ -463,7 +463,7 @@ function ControlBar({
       />
       <Pressable
         accessibilityRole="button"
-        style={looks.barButton}
+        style={styles.barButton}
         onPress={onFullscreen}
       >
         <FullscreenMark />
@@ -474,12 +474,12 @@ function ControlBar({
   // The large player has too many buttons to share a row with the seek line.
   if (size == 'lg') {
     return (
-      <View style={[looks.bar, looks.tallBar]}>
-        <View pointerEvents="none" style={looks.barVeil} />
-        <View style={looks.barRow}>{seekLine}</View>
-        <View style={looks.barRow}>
+      <View style={[styles.bar, styles.tallBar]}>
+        <View pointerEvents="none" style={styles.barVeil} />
+        <View style={styles.barRow}>{seekLine}</View>
+        <View style={styles.barRow}>
           {playButton}
-          <View style={looks.barSpace} />
+          <View style={styles.barSpace} />
           {endButtons}
         </View>
       </View>
@@ -487,8 +487,8 @@ function ControlBar({
   }
 
   return (
-    <View style={looks.bar}>
-      <View pointerEvents="none" style={looks.barVeil} />
+    <View style={styles.bar}>
+      <View pointerEvents="none" style={styles.barVeil} />
       {playButton}
       {seekLine}
       {endButtons}
@@ -509,7 +509,7 @@ export function VideoPlayer({
   entrance,
 }: VideoPlayerProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [hasStarted, setHasStarted] = useState(false)
@@ -635,12 +635,12 @@ export function VideoPlayer({
   return (
     <Entrance preset={entrance} style={style}>
       <AspectRatio ratio={16 / 9}>
-        <View style={looks.stage}>
+        <View style={styles.stage}>
           {renderVideo?.(surface)}
           {renderVideo == null && <VideoSurface {...surface} />}
 
           {isPlaying && isLoading && (
-            <View aria-hidden pointerEvents="none" style={looks.loading}>
+            <View aria-hidden pointerEvents="none" style={styles.loading}>
               <LoadingMark color={design.destructiveForeground} side={44} />
             </View>
           )}
@@ -683,8 +683,8 @@ const posterVeilOpacity = 0.7
 
 // The scrim and destructiveForeground stay dark and white in both themes,
 // which is what controls over a video need.
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       flex: 1,
       backgroundColor: design.scrim,
@@ -803,17 +803,17 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickPosterLook(size: VideoPlayerSize, looks: Looks) {
+function pickPosterLook(size: VideoPlayerSize, styles: Styles) {
   if (size == 'lg') {
-    return [looks.poster, looks.posterAboveTallBar]
+    return [styles.poster, styles.posterAboveTallBar]
   }
 
-  return looks.poster
+  return styles.poster
 }
 
 export function readClockLabel(seconds: number): string {
@@ -1017,4 +1017,4 @@ function readSteppedSeconds(step: {
 
 const barIconSide = 16
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

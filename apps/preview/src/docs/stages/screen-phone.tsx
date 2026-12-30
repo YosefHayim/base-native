@@ -112,7 +112,7 @@ function WindowOnStage({ ground, walkNote, children }: WindowOnStageProps) {
     [hint, onStartAgain, onNoteChange],
   )
 
-  return <View style={looks.window}>{children}</View>
+  return <View style={styles.window}>{children}</View>
 }
 
 interface PhoneOnStageProps {
@@ -172,7 +172,7 @@ function PhoneOnStage({
       {walkNote != null && (
         <View
           style={[
-            looks.belowPhone,
+            styles.belowPhone,
             { left: -besidePhone, right: -besidePhone },
           ]}
         >
@@ -184,7 +184,7 @@ function PhoneOnStage({
       )}
 
       {walkNote == null && onStartAgain != null && (
-        <View style={looks.belowPhone}>
+        <View style={styles.belowPhone}>
           <StartAgain onPress={onStartAgain} />
         </View>
       )}
@@ -220,7 +220,7 @@ function PhoneWithSwitch({
   }
 
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <ToggleGroup
         entrance="none"
         size="sm"
@@ -248,13 +248,13 @@ function PhoneWithSwitch({
         <StartAgain onPress={onStartAgain} />
       )}
       {walkNote == null && hint != null && onStartAgain == null && (
-        <Text style={looks.hint}>{hint}</Text>
+        <Text style={styles.hint}>{hint}</Text>
       )}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     width: '100%',
     flex: 1,

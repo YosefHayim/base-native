@@ -187,7 +187,7 @@ export const TheLinkAndItsSmallerLinksAreOneSheet: Story = {
 
 function HeaderInTheMiddle() {
   return (
-    <View style={looks.middle} testID="place">
+    <View style={styles.middle} testID="place">
       <HeaderNavigation {...harborHeader} entrance="none" layout="simple" />
     </View>
   )
@@ -270,7 +270,7 @@ export const DualTier: Story = {
   render: DualTierHeader,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     width: 700,
     alignItems: 'center',

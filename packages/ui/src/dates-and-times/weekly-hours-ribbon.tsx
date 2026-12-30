@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import {
   findDayBefore,
   MINUTES_IN_DAY,
@@ -29,7 +29,7 @@ export function WeeklyHoursRibbon({
   weekHours,
   minuteNow = null,
 }: WeeklyHoursRibbonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const partsOfNight = listPartsFromDayBefore(weekHours, day)
   const partsOfDay = listPartsOfDay(weekHours, day)
 
@@ -37,14 +37,14 @@ export function WeeklyHoursRibbon({
     <View
       aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
-      style={looks.ribbon}
+      style={styles.ribbon}
     >
-      <View style={looks.track}>
+      <View style={styles.track}>
         {partsOfNight.map(function showPart(part) {
           return (
             <View
               key={part.closesAt}
-              style={[looks.open, looks.fromDayBefore, placePart(part)]}
+              style={[styles.open, styles.fromDayBefore, placePart(part)]}
             />
           )
         })}
@@ -53,14 +53,14 @@ export function WeeklyHoursRibbon({
           return (
             <View
               key={`${part.opensAt}-${part.closesAt}`}
-              style={[looks.open, placePart(part)]}
+              style={[styles.open, placePart(part)]}
             />
           )
         })}
       </View>
 
       {minuteNow != null && (
-        <View style={[looks.now, { start: writeShare(minuteNow) }]} />
+        <View style={[styles.now, { start: writeShare(minuteNow) }]} />
       )}
     </View>
   )
@@ -109,8 +109,8 @@ function writeShare(minutes: number): `${number}%` {
   return `${share}%`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     ribbon: {
       height: NOW_HEIGHT,
       justifyContent: 'center',
@@ -142,7 +142,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

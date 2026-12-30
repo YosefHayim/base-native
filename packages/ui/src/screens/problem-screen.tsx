@@ -14,13 +14,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { copyText } from '../device/copy-text'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import {
   Illustration,
   type IllustrationSubject,
@@ -148,7 +149,7 @@ export function ProblemScreen({
 }: ProblemScreenProps) {
   const appWords = useWords('problemScreen', englishProblemScreenWords)
   const words = { ...pickProblemWords(kind, appWords), ...passedWords }
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // The good news belongs to one problem. The next kind starts again.
   const [fixedKind, setFixedKind] = useState<ProblemKind | null>(null)
   const isFixed = fixedKind == kind
@@ -221,15 +222,15 @@ export function ProblemScreen({
   return (
     <ScreenFrame
       footer={
-        <View style={looks.ways}>
+        <View style={styles.ways}>
           <View accessibilityLiveRegion="polite">
             {problem != null && (
-              <Text style={looks.failed}>{problem.message}</Text>
+              <Text style={styles.failed}>{problem.message}</Text>
             )}
           </View>
 
           {triesByItself && (
-            <Text style={[looks.trying, isSending && looks.hidden]}>
+            <Text style={[styles.trying, isSending && styles.hidden]}>
               {words.tryingIn(secondsLeft)}
             </Text>
           )}
@@ -352,7 +353,7 @@ interface BackAtProps {
 }
 
 function BackAt({ backAt, words, latestTry }: BackAtProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const isInBuiltPage = useIsInBuiltPage()
   const backAtMoment = backAt.getTime()
@@ -390,9 +391,9 @@ function BackAt({ backAt, words, latestTry }: BackAtProps) {
   // The two lines keep their room, so nothing jumps when the time comes in.
   if (isInBuiltPage) {
     return (
-      <View style={looks.backAt}>
-        <Text style={looks.backAtTime}>{EMPTY_LINE}</Text>
-        <Text style={looks.minutesLeft}>{EMPTY_LINE}</Text>
+      <View style={styles.backAt}>
+        <Text style={styles.backAtTime}>{EMPTY_LINE}</Text>
+        <Text style={styles.minutesLeft}>{EMPTY_LINE}</Text>
       </View>
     )
   }
@@ -400,10 +401,10 @@ function BackAt({ backAt, words, latestTry }: BackAtProps) {
   const backAtTime = writeTime(backAt, locale)
 
   return (
-    <View style={looks.backAt}>
-      <Text style={looks.backAtTime}>{words.backAt(backAtTime)}</Text>
+    <View style={styles.backAt}>
+      <Text style={styles.backAtTime}>{words.backAt(backAtTime)}</Text>
       {minutesLeft > 0 && (
-        <Text style={looks.minutesLeft}>{words.minutesLeft(minutesLeft)}</Text>
+        <Text style={styles.minutesLeft}>{words.minutesLeft(minutesLeft)}</Text>
       )}
     </View>
   )
@@ -433,7 +434,7 @@ interface ReferenceProps {
 
 function Reference({ reference, words, onCopy }: ReferenceProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isCopied, setIsCopied] = useState(false)
 
   let iconName: 'copy' | 'check' = 'copy'
@@ -459,10 +460,10 @@ function Reference({ reference, words, onCopy }: ReferenceProps) {
       accessibilityHint={words.copyReference}
       accessibilityLabel={shownReference}
       accessibilityRole="button"
-      style={looks.reference}
+      style={styles.reference}
       onPress={copyReference}
     >
-      <Text style={looks.referenceWords}>{shownReference}</Text>
+      <Text style={styles.referenceWords}>{shownReference}</Text>
       <Icon
         color={design.mutedForeground}
         height={18}
@@ -475,14 +476,13 @@ function Reference({ reference, words, onCopy }: ReferenceProps) {
 
 function FixedSign() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.fixedSign}>
-      <Icon
+    <View style={styles.fixedSign}>
+      <CheckIcon
         color={design.primaryForeground}
         height={28}
-        name="check"
         strokeWidth={2}
         width={28}
       />
@@ -494,8 +494,8 @@ const EMPTY_LINE = '\u00a0'
 const SIGN_SIDE = 56
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     ways: {
       gap: 8,
     },
@@ -559,7 +559,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

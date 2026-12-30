@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -41,7 +41,7 @@ export function Glass({
   variant = 'regular',
   style,
 }: GlassProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isTransparencyReduced = useReducedTransparency()
   const isWeb = Platform.OS == 'web'
@@ -67,27 +67,27 @@ export function Glass({
   )
 
   const isSolid = tintOpacity == 1
-  const shape = pickShape(layout, looks)
+  const shape = pickShape(layout, styles)
   const ownCorners = pickCorners(style)
 
   return (
-    <View style={[looks.frame, shape.frame, style]}>
+    <View style={[styles.frame, shape.frame, style]}>
       <View
         pointerEvents="none"
         style={[
-          looks.layer,
+          styles.layer,
           shape.corners,
           ownCorners,
-          isWeb && isSolid == false && looks.browserBlur,
+          isWeb && isSolid == false && styles.browserBlur,
         ]}
       >
         {isWeb == false && isSolid == false && blur}
-        <Animated.View style={[looks.layer, looks.tint, { opacity: tint }]} />
+        <Animated.View style={[styles.layer, styles.tint, { opacity: tint }]} />
       </View>
 
       <View
         pointerEvents="none"
-        style={[looks.layer, shape.corners, ownCorners, shape.rim]}
+        style={[styles.layer, shape.corners, ownCorners, shape.rim]}
       />
 
       {children}
@@ -104,8 +104,8 @@ const LIGHT_FROM_BELOW = 'inset 0 -10px 18px -14px rgba(255, 255, 255, 0.24)'
 const SOFT_SHADOW =
   '0 14px 34px -12px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.1)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -151,7 +151,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const CORNER_NAMES = [
@@ -185,30 +185,30 @@ function pickCorners(style: StyleProp<ViewStyle>): ViewStyle {
   return corners
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickShape(layout: GlassLayout, looks: Looks) {
+function pickShape(layout: GlassLayout, styles: Styles) {
   switch (layout) {
     case 'card':
       return {
-        frame: looks.cardFrame,
-        corners: looks.cardCorners,
-        rim: looks.rim,
+        frame: styles.cardFrame,
+        corners: styles.cardCorners,
+        rim: styles.rim,
       }
 
     case 'pill':
       return {
-        frame: looks.pillFrame,
-        corners: looks.pillCorners,
-        rim: looks.rim,
+        frame: styles.pillFrame,
+        corners: styles.pillCorners,
+        rim: styles.rim,
       }
 
     case 'top-bar':
-      return { frame: null, corners: null, rim: looks.topBarRim }
+      return { frame: null, corners: null, rim: styles.topBarRim }
 
     case 'bottom-bar':
-      return { frame: null, corners: null, rim: looks.bottomBarRim }
+      return { frame: null, corners: null, rim: styles.bottomBarRim }
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

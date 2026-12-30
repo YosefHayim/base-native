@@ -30,7 +30,7 @@ export function ShowcaseSheet({
     return (
       <WindowBox
         id={id}
-        style={[looks.sheet, looks.content]}
+        style={[styles.sheet, styles.content]}
         windowLooks={sheetLooks}
       >
         {children}
@@ -39,9 +39,9 @@ export function ShowcaseSheet({
   }
 
   return (
-    <WindowBox id={id} style={looks.sheet} windowLooks={sheetLooks}>
+    <WindowBox id={id} style={styles.sheet} windowLooks={sheetLooks}>
       <CrossFade name={view}>
-        <View style={looks.content}>{children}</View>
+        <View style={styles.content}>{children}</View>
       </CrossFade>
     </WindowBox>
   )
@@ -51,7 +51,7 @@ const sheetLooks: WindowLook[] = [
   { below: narrowestTablet, look: { paddingInline: 18 } },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   content: {
     gap: 24,
   },

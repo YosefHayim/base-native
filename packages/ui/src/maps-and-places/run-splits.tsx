@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -21,7 +21,7 @@ import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlayIcon } from '../icons/single/play-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -80,7 +80,7 @@ export function RunSplits({
   style,
   entrance,
 }: RunSplitsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [wantedNumber, changeWantedNumber] = useOwnValue(
     value,
     defaultValue,
@@ -116,7 +116,7 @@ export function RunSplits({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <Reading
         chosenSplit={chosenSplit}
         formatPace={formatPace}
@@ -138,7 +138,7 @@ export function RunSplits({
           onPress={replay.start}
           style={pickReplayLook}
         >
-          <Icon color="mutedForeground" name="play" width={18} />
+          <PlayIcon color="mutedForeground" width={18} />
         </Pressable>
       </View>
 
@@ -154,7 +154,7 @@ export function RunSplits({
   )
 
   function pickReplayLook({ pressed }: PressState) {
-    return [looks.replay, pressed && looks.replayPressed]
+    return [styles.replay, pressed && styles.replayPressed]
   }
 }
 
@@ -177,7 +177,7 @@ function Reading({
   words,
   formatPace,
 }: ReadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const distance = `${(run.meters / metersPerSplit).toFixed(2)} ${words.unit}`
 
   let title = distance
@@ -191,17 +191,17 @@ function Reading({
   }
 
   return (
-    <View style={looks.reading}>
-      <View style={looks.readingWords}>
-        <Text numberOfLines={1} style={looks.title}>
+    <View style={styles.reading}>
+      <View style={styles.readingWords}>
+        <Text numberOfLines={1} style={styles.title}>
           {title}
         </Text>
-        <Text style={looks.detail}>{detail}</Text>
+        <Text style={styles.detail}>{detail}</Text>
       </View>
 
-      <Text style={looks.pace}>
+      <Text style={styles.pace}>
         {formatPace(pace)}
-        <Text style={looks.paceUnit}>{` /${words.unit}`}</Text>
+        <Text style={styles.paceUnit}>{` /${words.unit}`}</Text>
       </Text>
     </View>
   )
@@ -215,7 +215,7 @@ interface RouteProps {
 
 function Route({ run, chosenNumber, secondsShown }: RouteProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRunning = secondsShown < run.seconds
   const firstPlace = run.places.at(0)
   const lastPlace = run.places.at(-1)
@@ -266,7 +266,7 @@ function Route({ run, chosenNumber, secondsShown }: RouteProps) {
   }
 
   return (
-    <View aria-hidden={true} style={looks.route}>
+    <View aria-hidden={true} style={styles.route}>
       <Svg
         fill="none"
         height="100%"
@@ -417,7 +417,7 @@ function SplitBars({
   formatPace,
   onChoose,
 }: SplitBarsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const press = useRef<BarPress | null>(null)
@@ -537,11 +537,11 @@ function SplitBars({
     const height = LOWEST_BAR + split.speed * (HIGHEST_BAR - LOWEST_BAR)
 
     return (
-      <View key={split.number} pointerEvents="none" style={looks.column}>
+      <View key={split.number} pointerEvents="none" style={styles.column}>
         {hasRoomForPaces && (
           <Text
             numberOfLines={1}
-            style={[looks.barPace, isChosen && looks.chosenWords]}
+            style={[styles.barPace, isChosen && styles.chosenWords]}
           >
             {formatPace(split.pace)}
           </Text>
@@ -549,17 +549,17 @@ function SplitBars({
 
         <View
           style={[
-            looks.bar,
+            styles.bar,
             { height },
-            isRun && looks.runBar,
+            isRun && styles.runBar,
             isRun && { opacity: pickBarOpacity(split, isFaded) },
-            isChosen && looks.chosenBar,
+            isChosen && styles.chosenBar,
           ]}
         />
 
         <Text
           numberOfLines={1}
-          style={[looks.barNumber, isChosen && looks.chosenWords]}
+          style={[styles.barNumber, isChosen && styles.chosenWords]}
         >
           {pickBarWords(split.number, splitCount)}
         </Text>
@@ -594,7 +594,7 @@ function SplitBars({
         onKeyDown={handleKeyDown}
         onLayout={rememberWidth}
         role="slider"
-        style={looks.bars}
+        style={styles.bars}
         tabIndex={0}
         {...pictureTouches}
       >
@@ -785,8 +785,8 @@ function useReplay(runSeconds: number) {
   return { secondsShown, start, finish }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: 16,
@@ -890,7 +890,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

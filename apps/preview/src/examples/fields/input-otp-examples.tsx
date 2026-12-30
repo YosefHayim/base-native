@@ -147,7 +147,7 @@ function CodeSample({
   }
 
   return (
-    <View style={looks.field}>
+    <View style={styles.field}>
       <Label entrance="none">{copy.fieldLabel}</Label>
 
       <InputOTP
@@ -194,7 +194,7 @@ export function InputOTPExamples({ disabled = false }: InputOTPExamplesProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     alignItems: 'flex-start',
     gap: design.captionGap,

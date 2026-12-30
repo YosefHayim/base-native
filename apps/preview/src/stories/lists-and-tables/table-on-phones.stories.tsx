@@ -15,7 +15,7 @@ import {
 
 const TABLE_WIDTH = 340
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     width: TABLE_WIDTH,
   },
@@ -60,7 +60,7 @@ interface WordTableProps {
 
 function WordTable({ heads, rows }: WordTableProps) {
   return (
-    <View style={looks.place} testID="table">
+    <View style={styles.place} testID="table">
       <Table entrance="none">
         <TableHeader>
           <TableRow>
@@ -221,19 +221,19 @@ const BILL_WORDS = {
 
 function BillWithTotal() {
   return (
-    <View style={looks.place} testID="table">
+    <View style={styles.place} testID="table">
       <Table entrance="none">
         <TableHeader>
           <TableRow>
-            <TableHead style={looks.name}>{BILL_WORDS.item}</TableHead>
+            <TableHead style={styles.name}>{BILL_WORDS.item}</TableHead>
             <TableHead>{BILL_WORDS.sacks}</TableHead>
-            <TableHead style={looks.cost}>{BILL_WORDS.cost}</TableHead>
+            <TableHead style={styles.cost}>{BILL_WORDS.cost}</TableHead>
           </TableRow>
         </TableHeader>
         <TableFooter>
           <TableRow>
-            <TableCell style={looks.name}>{BILL_WORDS.total}</TableCell>
-            <TableCell style={looks.cost}>{BILL_WORDS.sum}</TableCell>
+            <TableCell style={styles.name}>{BILL_WORDS.total}</TableCell>
+            <TableCell style={styles.cost}>{BILL_WORDS.sum}</TableCell>
           </TableRow>
         </TableFooter>
       </Table>

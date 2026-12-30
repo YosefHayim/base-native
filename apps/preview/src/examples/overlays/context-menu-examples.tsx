@@ -39,8 +39,8 @@ export function ContextMenuExamples() {
           span="half"
         >
           <ContextMenu entrance="none">
-            <ContextMenuTrigger style={looks.trigger}>
-              <Text style={looks.triggerLabel}>{copy.rowLabel}</Text>
+            <ContextMenuTrigger style={styles.trigger}>
+              <Text style={styles.triggerLabel}>{copy.rowLabel}</Text>
             </ContextMenuTrigger>
 
             <ContextMenuContent>
@@ -64,7 +64,7 @@ export function ContextMenuExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     width: '100%',
     justifyContent: 'center',

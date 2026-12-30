@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -101,7 +101,7 @@ export function ClipPage({
   onLike,
   onSeek,
 }: ClipPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
   const [isScrubbing, setIsScrubbing] = useState(false)
@@ -210,12 +210,12 @@ export function ClipPage({
       aria-hidden={isShown == false}
       importantForAccessibility={pickImportance(isShown == false)}
       inert={isShown == false}
-      style={[looks.page, { height }]}
+      style={[styles.page, { height }]}
     >
       <Animated.View
-        style={[looks.film, { transform: [{ translateY: sink }] }]}
+        style={[styles.film, { transform: [{ translateY: sink }] }]}
       >
-        <View style={looks.film}>{clip.picture}</View>
+        <View style={styles.film}>{clip.picture}</View>
         {video}
       </Animated.View>
 
@@ -227,7 +227,7 @@ export function ClipPage({
         accessible={true}
         onAccessibilityTap={onTogglePlaying}
         onKeyDown={handleKeyDown}
-        style={looks.touch}
+        style={styles.touch}
         tabIndex={0}
         {...touches}
         {...(Platform.OS == 'web' && webClick)}
@@ -235,14 +235,14 @@ export function ClipPage({
 
       <PlayMark isSeen={isShown && isPlaying == false && !isScrubbing} />
 
-      <Animated.View style={[looks.overFilm, { opacity: wordsShare }]}>
-        <Animated.View style={[looks.words, { opacity: calm }]}>
-          <Text numberOfLines={2} style={looks.title}>
+      <Animated.View style={[styles.overFilm, { opacity: wordsShare }]}>
+        <Animated.View style={[styles.words, { opacity: calm }]}>
+          <Text numberOfLines={2} style={styles.title}>
             {clip.title}
           </Text>
 
           {clip.description != null && (
-            <Text numberOfLines={2} style={looks.description}>
+            <Text numberOfLines={2} style={styles.description}>
               {clip.description}
             </Text>
           )}
@@ -250,7 +250,7 @@ export function ClipPage({
 
         <Animated.View
           onLayout={rememberColumn}
-          style={[looks.actions, { opacity: calm }]}
+          style={[styles.actions, { opacity: calm }]}
         >
           {actions.map(function showAction(action) {
             return (
@@ -277,7 +277,7 @@ export function ClipPage({
         />
       </Animated.View>
 
-      <View aria-hidden={true} style={looks.hearts}>
+      <View aria-hidden={true} style={styles.hearts}>
         {hearts.map(function showHeart(heart) {
           return (
             <FlyingHeart
@@ -292,7 +292,7 @@ export function ClipPage({
         })}
       </View>
 
-      <Animated.View style={[looks.darkness, { opacity: darkness }]} />
+      <Animated.View style={[styles.darkness, { opacity: darkness }]} />
     </View>
   )
 }
@@ -304,7 +304,7 @@ function ActionButton({
   onLayout,
 }: ActionButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isPressed = action.pressed == true
   const isRedHeart = isPressed && action.icon == 'heart'
   let ink = design.viewerInk
@@ -322,7 +322,7 @@ function ActionButton({
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.action, pressed && looks.touchedAction]
+    return [styles.action, pressed && styles.touchedAction]
   }
 
   return (
@@ -337,8 +337,8 @@ function ActionButton({
     >
       <View
         style={[
-          looks.actionPlate,
-          isPressed && isRedHeart == false && looks.pressedPlate,
+          styles.actionPlate,
+          isPressed && isRedHeart == false && styles.pressedPlate,
         ]}
       >
         {isRedHeart && <HeartPicture color={HEART_RED} side={30} />}
@@ -348,7 +348,7 @@ function ActionButton({
       </View>
 
       {action.count != null && (
-        <Text style={looks.actionCount}>
+        <Text style={styles.actionCount}>
           {writeShortCount(action.count, locale)}
         </Text>
       )}
@@ -358,10 +358,10 @@ function ActionButton({
 
 // Words stay readable on every film.
 function Shade() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden={true} style={looks.shade}>
+    <View aria-hidden={true} style={styles.shade}>
       <Svg height="100%" preserveAspectRatio="none" width="100%">
         <Defs>
           <LinearGradient id="video-feed-shade" x1="0" x2="0" y1="0" y2="1">
@@ -378,7 +378,7 @@ function Shade() {
 
 function PlayMark({ isSeen }: { isSeen: boolean }) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const presence = useAnimatedValue(Number(isSeen))
 
@@ -407,7 +407,7 @@ function PlayMark({ isSeen }: { isSeen: boolean }) {
   return (
     <Animated.View
       aria-hidden={true}
-      style={[looks.playMark, { opacity: presence, transform: [{ scale }] }]}
+      style={[styles.playMark, { opacity: presence, transform: [{ scale }] }]}
     >
       <Svg height={34} viewBox="0 0 24 24" width={34}>
         <Path
@@ -441,8 +441,8 @@ function doNothing() {}
 const NO_ACTIONS: readonly FeedAction[] = []
 const ACTION_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       width: '100%',
       overflow: 'hidden',
@@ -553,11 +553,11 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Dark enough for white signs on the lightest film.
 const MARK_SHADE = 'rgba(0, 0, 0, 0.46)'
 const PLATE_SHADE = 'rgba(0, 0, 0, 0.3)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

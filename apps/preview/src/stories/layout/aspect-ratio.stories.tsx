@@ -5,7 +5,7 @@ import { design } from 'touchmade/design'
 
 const frameWidth = 240
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: frameWidth,
     backgroundColor: design.secondary,
@@ -20,7 +20,7 @@ const meta = {
   component: AspectRatio,
   args: {
     ratio: wideFrameRatio,
-    style: looks.frame,
+    style: styles.frame,
   },
 } satisfies Meta<typeof AspectRatio>
 

@@ -15,7 +15,7 @@ export function TextareaExamples() {
           <Textarea
             entrance="none"
             placeholder={copy.placeholder}
-            style={looks.field}
+            style={styles.field}
           />
         </ExampleCase>
 
@@ -24,7 +24,7 @@ export function TextareaExamples() {
             defaultValue={copy.invalidWords}
             entrance="none"
             invalid
-            style={looks.field}
+            style={styles.field}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -32,7 +32,7 @@ export function TextareaExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: '100%',
   },

@@ -25,9 +25,9 @@ export function FrozenCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcase.heading}</Text>
-        <Text style={looks.line}>{line}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcase.heading}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
 
       <View onLayout={measureCard}>
@@ -50,7 +50,7 @@ export function FrozenCardShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

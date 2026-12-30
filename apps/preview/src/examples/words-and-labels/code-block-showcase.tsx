@@ -47,8 +47,8 @@ export function CodeBlockShowcase() {
   }
 
   return (
-    <View style={looks.stage}>
-      <View style={looks.choices}>
+    <View style={styles.stage}>
+      <View style={styles.choices}>
         {copy.showcaseSamples.map(showLanguage)}
       </View>
 
@@ -84,7 +84,7 @@ function pickChoiceVariant(isChosen: boolean) {
   return 'ghost'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     maxWidth: 520,

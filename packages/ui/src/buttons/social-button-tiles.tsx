@@ -48,7 +48,7 @@ export function TilesEffect({
     }
 
     return (
-      <Animated.View key={tile.corner} style={[looks.tile, tileLook]}>
+      <Animated.View key={tile.corner} style={[styles.tile, tileLook]}>
         <TileFace
           color={color}
           height={tileHeight}
@@ -123,7 +123,7 @@ const WINDOW_TILES: readonly WindowTile[] = [
   { corner: 'bottom-left', isRight: false, isBottom: true },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tile: {
     position: 'absolute',
   },

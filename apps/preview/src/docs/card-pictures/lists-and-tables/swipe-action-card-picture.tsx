@@ -6,7 +6,7 @@ import copy from '@/copy/swipe-action.json'
 
 export function SwipeActionCardPicture() {
   return (
-    <View style={looks.list}>
+    <View style={styles.list}>
       <SwipeAction
         description="Friday, 08:40"
         entrance="none"
@@ -26,7 +26,7 @@ export function SwipeActionCardPicture() {
 
 const listWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: listWidth,
     gap: design.actionGap,

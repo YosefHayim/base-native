@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -97,7 +97,7 @@ export function PasswordField({
     password: label ?? passedWords?.password,
   })
   const strengthWords = [words.weak, words.fair, words.good, words.strong]
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const labelId = useId()
   const [typedPassword, handleType] = useOwnValue(
@@ -177,12 +177,12 @@ export function PasswordField({
   }
 
   return (
-    <View style={[disabled && looks.disabled, style]}>
-      <Text nativeID={labelId} style={looks.caption}>
+    <View style={[disabled && styles.disabled, style]}>
+      <Text nativeID={labelId} style={styles.caption}>
         {words.password}
       </Text>
 
-      <View style={[looks.shell, isFocused && looks.shellFocused]}>
+      <View style={[styles.shell, isFocused && styles.shellFocused]}>
         <TextInput
           accessibilityLabel={words.password}
           accessibilityLabelledBy={labelId}
@@ -195,7 +195,7 @@ export function PasswordField({
           placeholderTextColor={design.mutedForeground}
           secureTextEntry={!isShown}
           spellCheck={false}
-          style={looks.field}
+          style={styles.field}
           value={typedPassword}
           onBlur={handleBlur}
           onChangeText={handleType}
@@ -207,7 +207,7 @@ export function PasswordField({
             accessibilityLabel={toggleLabel}
             accessibilityRole="button"
             disabled={disabled}
-            style={looks.toggle}
+            style={styles.toggle}
             onBlur={handleEyeBlur}
             onFocus={handleEyeFocus}
             onPress={toggleShown}
@@ -218,7 +218,7 @@ export function PasswordField({
       </View>
 
       <View aria-live="polite">
-        {isCapsLockOn && <Text style={looks.note}>{words.capsLockOn}</Text>}
+        {isCapsLockOn && <Text style={styles.note}>{words.capsLockOn}</Text>}
       </View>
 
       {purpose == 'new' && (
@@ -230,21 +230,21 @@ export function PasswordField({
           aria-valuemin={0}
           aria-valuenow={filledParts}
           aria-valuetext={strengthWord}
-          style={looks.strength}
+          style={styles.strength}
         >
           {PART_NUMBERS.map(function drawPart(partNumber) {
             return (
               <Part key={partNumber} isFilled={partNumber <= filledParts} />
             )
           })}
-          <View style={looks.strengthPlace}>
-            <Text style={looks.strengthWord}>{strengthWord}</Text>
+          <View style={styles.strengthPlace}>
+            <Text style={styles.strengthWord}>{strengthWord}</Text>
           </View>
         </View>
       )}
 
       {rules.length > 0 && (
-        <View style={looks.rules}>
+        <View style={styles.rules}>
           {rules.map(function drawRule(rule) {
             const isMet = rule.check(typedPassword)
             let spokenState = words.ruleNotMet
@@ -297,7 +297,7 @@ function useProgress(isOn: boolean) {
 function Eye({ isShown }: { isShown: boolean }) {
   const design = useDesign()
   const progress = useProgress(isShown)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const slashWidth = progress.interpolate({
     inputRange: [0, 1],
     outputRange: [0, 20],
@@ -320,7 +320,7 @@ function Eye({ isShown }: { isShown: boolean }) {
           strokeWidth={1.5}
         />
       </Svg>
-      <Animated.View style={[looks.slash, { width: slashWidth }]}>
+      <Animated.View style={[styles.slash, { width: slashWidth }]}>
         <Svg fill="none" height={20} viewBox="0 0 24 24" width={20}>
           <Path
             d="M4 4l16 16"
@@ -335,7 +335,7 @@ function Eye({ isShown }: { isShown: boolean }) {
 }
 
 function Part({ isFilled }: { isFilled: boolean }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const progress = useProgress(isFilled)
   const width = progress.interpolate({
     inputRange: [0, 1],
@@ -343,8 +343,8 @@ function Part({ isFilled }: { isFilled: boolean }) {
   })
 
   return (
-    <View style={looks.part}>
-      <Animated.View style={[looks.partFill, { width }]} />
+    <View style={styles.part}>
+      <Animated.View style={[styles.partFill, { width }]} />
     </View>
   )
 }
@@ -357,7 +357,7 @@ interface RuleProps {
 }
 
 function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const progress = useProgress(isMet)
   const drawnWidth = progress.interpolate({
@@ -376,11 +376,11 @@ function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
       accessibilityLabel={spokenLabel}
       accessibilityRole="text"
       accessible
-      style={looks.rule}
+      style={styles.rule}
     >
-      <View style={[looks.mark, { borderColor: ringColor }]}>
-        <Animated.View style={[looks.markFill, { opacity: progress }]} />
-        <Animated.View style={[looks.pen, { width: drawnWidth }]}>
+      <View style={[styles.mark, { borderColor: ringColor }]}>
+        <Animated.View style={[styles.markFill, { opacity: progress }]} />
+        <Animated.View style={[styles.pen, { width: drawnWidth }]}>
           <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
             <Path
               d="M4.5 8.3l2.4 2.4 4.6-5"
@@ -394,9 +394,9 @@ function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
       </View>
       <Text
         style={[
-          looks.ruleWords,
-          isMet && looks.ruleWordsMet,
-          isMissed && looks.ruleWordsMissed,
+          styles.ruleWords,
+          isMet && styles.ruleWordsMet,
+          isMissed && styles.ruleWordsMissed,
         ]}
       >
         {label}
@@ -405,8 +405,8 @@ function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     caption: {
       marginBottom: design.captionGap,
       color: design.foreground,
@@ -532,7 +532,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

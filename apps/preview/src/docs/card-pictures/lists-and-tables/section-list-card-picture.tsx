@@ -16,7 +16,7 @@ export function SectionListCardPicture() {
         { id: 'a', title: 'A', rows: listNames(0, 2) },
         { id: 'b', title: 'B', rows: listNames(3, 4) },
       ]}
-      style={looks.list}
+      style={styles.list}
     />
   )
 }
@@ -27,7 +27,7 @@ function listNames(first: number, end: number) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: 200,
     height: 170,

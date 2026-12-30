@@ -30,9 +30,9 @@ function BadgeLinkExample() {
   }
 
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <BadgeLink badge={copy.badge} entrance="none" label={copy.label} />
-      <Text style={looks.note}>{copy.pressed}</Text>
+      <Text style={styles.note}>{copy.pressed}</Text>
     </View>
   )
 }
@@ -49,7 +49,7 @@ export function BadgeLinkExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     gap: design.captionGap,
   },

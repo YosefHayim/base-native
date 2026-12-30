@@ -44,9 +44,9 @@ export function FloorPlanShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {writeLightCount(litRooms.length)}
         </Text>
       </View>
@@ -63,10 +63,10 @@ export function FloorPlanShowcase() {
       />
 
       {chosenRoom != null && (
-        <View style={looks.dimmer}>
-          <View style={looks.heading}>
-            <Text style={looks.roomName}>{chosenRoom.label}</Text>
-            <Text style={looks.percent}>
+        <View style={styles.dimmer}>
+          <View style={styles.heading}>
+            <Text style={styles.roomName}>{chosenRoom.label}</Text>
+            <Text style={styles.percent}>
               {`${readPercent(lights, chosenRoom.id)}%`}
             </Text>
           </View>
@@ -211,7 +211,7 @@ function writeLightCount(count: number): string {
   return `${count} ${copy.showcaseManyOn}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

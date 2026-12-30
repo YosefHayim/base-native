@@ -179,15 +179,15 @@ export function StampMark({
   return (
     <Animated.View
       style={[
-        looks.seat,
+        styles.seat,
         place,
-        isLanding && looks.landing,
+        isLanding && styles.landing,
         { opacity: attention },
       ]}
     >
       <Animated.View
         style={[
-          looks.ink,
+          styles.ink,
           { opacity: inkOnPaper, transform: [{ rotate: `${turn}deg` }] },
         ]}
       >
@@ -197,7 +197,7 @@ export function StampMark({
           aria-expanded={isChosen}
           disabled={disabled}
           onPress={choose}
-          style={looks.pressArea}
+          style={styles.pressArea}
         >
           <StampInk stamp={stamp} />
         </Pressable>
@@ -223,7 +223,7 @@ function pickAttention(isFaded: boolean): number {
   return 1
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   seat: {
     position: 'absolute',
     width: '43%',

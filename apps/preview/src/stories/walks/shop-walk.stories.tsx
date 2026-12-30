@@ -20,7 +20,7 @@ const meta = {
   decorators: [
     function inAPhone(ShowStory) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <ShowStory />
         </View>
       )
@@ -294,7 +294,7 @@ export const BackNeverLeadsToAPaidCheckout: Story = {
 
 function showFromRightToLeft(args: PlayStep['args']) {
   return (
-    <DirectionProvider direction="rtl" entrance="none" style={looks.fill}>
+    <DirectionProvider direction="rtl" entrance="none" style={styles.fill}>
       <ShopWalk {...args} />
     </DirectionProvider>
   )
@@ -302,7 +302,7 @@ function showFromRightToLeft(args: PlayStep['args']) {
 
 export const FromRightToLeft: Story = { render: showFromRightToLeft }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,

@@ -12,12 +12,12 @@ export function MasonryCardPicture() {
       gap={5}
       items={copy.works.slice(0, 6)}
       renderItem={renderBunch}
-      style={looks.board}
+      style={styles.board}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     width: 200,
   },

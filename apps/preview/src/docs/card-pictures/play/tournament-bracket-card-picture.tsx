@@ -6,7 +6,7 @@ import { finishedCup } from '@/examples/play/tournament-bracket-example'
 
 export function TournamentBracketCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <TournamentBracket
         defaultRound={1}
         entrance="none"
@@ -18,7 +18,7 @@ export function TournamentBracketCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: 300,
   },

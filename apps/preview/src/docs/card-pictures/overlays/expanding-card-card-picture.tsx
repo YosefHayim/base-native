@@ -12,15 +12,15 @@ export function ExpandingCardCardPicture() {
     <ExpandingCard
       picture={<MadeiraPicture place="peaks" />}
       ratio={1.9}
-      style={looks.card}
+      style={styles.card}
       title={peaks.title}
     >
-      <Text style={looks.words}>{peaks.lead}</Text>
+      <Text style={styles.words}>{peaks.lead}</Text>
     </ExpandingCard>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 200,
     alignSelf: 'center',

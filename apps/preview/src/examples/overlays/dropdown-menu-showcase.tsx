@@ -26,15 +26,15 @@ export function DropdownMenuShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.issue}>
-        <Text style={looks.title}>{copy.showcase.issue}</Text>
-        <Text style={looks.line}>{copy.showcase.owner}</Text>
+      <View style={styles.issue}>
+        <Text style={styles.title}>{copy.showcase.issue}</Text>
+        <Text style={styles.line}>{copy.showcase.owner}</Text>
       </View>
 
       <View>
         <DropdownMenu entrance="none">
-          <DropdownMenuTrigger style={looks.trigger}>
-            <Text style={looks.triggerWords}>{status}</Text>
+          <DropdownMenuTrigger style={styles.trigger}>
+            <Text style={styles.triggerWords}>{status}</Text>
           </DropdownMenuTrigger>
 
           <DropdownMenuContent>
@@ -50,7 +50,7 @@ export function DropdownMenuShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   issue: {
     gap: 4,
   },

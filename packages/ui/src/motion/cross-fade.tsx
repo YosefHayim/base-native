@@ -216,10 +216,10 @@ function FadingSheet({
       onLayout={rememberHeight}
       style={[
         { opacity: strength },
-        isLeaving && looks.leaving,
-        isLeaving && isCut && looks.cut,
-        isMotionReduced && isLeaving && looks.gone,
-        isMotionReduced && isLeaving == false && looks.there,
+        isLeaving && styles.leaving,
+        isLeaving && isCut && styles.cut,
+        isMotionReduced && isLeaving && styles.gone,
+        isMotionReduced && isLeaving == false && styles.there,
       ]}
     >
       {children}
@@ -227,7 +227,7 @@ function FadingSheet({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   leaving: {
     position: 'absolute',
     top: 0,

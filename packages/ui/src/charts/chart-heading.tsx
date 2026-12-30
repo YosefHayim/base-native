@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { ChartAmount, countMostLetters } from './chart-details'
 
@@ -29,7 +29,7 @@ export function ChartHeading({
   figures,
   isInPairs = false,
 }: ChartHeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [width, setWidth] = useState(0)
   let roomForFigure = width
@@ -49,28 +49,28 @@ export function ChartHeading({
   }
 
   return (
-    <View onLayout={measureWidth} style={looks.heading}>
-      <Text numberOfLines={1} style={looks.place}>
+    <View onLayout={measureWidth} style={styles.heading}>
+      <Text numberOfLines={1} style={styles.place}>
         {place}
       </Text>
-      <ChartAmount room={width} style={looks.mainFigure}>
+      <ChartAmount room={width} style={styles.mainFigure}>
         {mainFigure}
       </ChartAmount>
 
-      <View style={looks.figures}>
+      <View style={styles.figures}>
         {figures.map(function showFigure({ name, written, mark }) {
           return (
-            <View key={name} style={[looks.figure, isInPairs && looks.half]}>
-              <View style={looks.nameRow}>
+            <View key={name} style={[styles.figure, isInPairs && styles.half]}>
+              <View style={styles.nameRow}>
                 {mark}
-                <Text numberOfLines={1} style={looks.name}>
+                <Text numberOfLines={1} style={styles.name}>
                   {name}
                 </Text>
               </View>
               <ChartAmount
                 mostLetters={mostLetters}
                 room={roomForFigure}
-                style={looks.written}
+                style={styles.written}
               >
                 {written}
               </ChartAmount>
@@ -82,8 +82,8 @@ export function ChartHeading({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     heading: {
       gap: 2,
       alignItems: 'flex-start',
@@ -138,7 +138,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

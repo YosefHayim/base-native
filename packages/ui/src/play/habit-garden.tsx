@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -123,7 +123,7 @@ export function HabitGarden({
   numberEffect,
   style,
 }: HabitGardenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('habitGarden', englishWords, passedWords)
   const scale = pickScale(size)
   const soilPlace = { top: PLANT_HEIGHT * scale }
@@ -161,7 +161,7 @@ export function HabitGarden({
           accessibilityRole="image"
           accessible
           key={habit.id}
-          style={looks.plot}
+          style={styles.plot}
         >
           {plot}
         </View>
@@ -180,7 +180,7 @@ export function HabitGarden({
         accessibilityRole="button"
         key={habit.id}
         onPress={handlePress}
-        style={looks.plot}
+        style={styles.plot}
       >
         {plot}
       </Pressable>
@@ -188,8 +188,8 @@ export function HabitGarden({
   }
 
   return (
-    <View style={[looks.garden, style]}>
-      <View style={[looks.soil, soilPlace]}>
+    <View style={[styles.garden, style]}>
+      <View style={[styles.soil, soilPlace]}>
         {PEBBLES.map(function layPebble({ start, top, width, height }) {
           const pebblePlace = {
             start,
@@ -198,7 +198,7 @@ export function HabitGarden({
             height: height * scale,
           }
 
-          return <View key={start} style={[looks.pebble, pebblePlace]} />
+          return <View key={start} style={[styles.pebble, pebblePlace]} />
         })}
       </View>
       {habits.map(showPlot)}
@@ -216,7 +216,7 @@ function Plot({
   size,
 }: PlotProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownGrowth = useSmoothNumber(growth)
   const shownMissedDays = useSmoothNumber(habit.missedDays ?? 0)
   const isMotionReduced = useReducedMotion()
@@ -233,8 +233,8 @@ function Plot({
   const plantPlace = { marginBottom: (SOIL_DEPTH - LEAF_ROOM) * scale }
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.plotContent}>
-      <View style={[looks.plotSoil, soilPlace]}>
+    <View aria-hidden pointerEvents="none" style={styles.plotContent}>
+      <View style={[styles.plotSoil, soilPlace]}>
         <Svg
           height={soilSvgHeight * scale}
           viewBox={`${startOfDrawing} ${-MOUND_HEIGHT} ${PLANT_WIDTH} ${soilSvgHeight}`}
@@ -250,7 +250,7 @@ function Plot({
 
       <EndlessMove
         stops={pickBreeze(plotIndex, isMotionReduced)}
-        style={[looks.plant, plantPlace]}
+        style={[styles.plant, plantPlace]}
       >
         <Svg
           height={plantSvgHeight * scale}
@@ -266,14 +266,14 @@ function Plot({
         </Svg>
       </EndlessMove>
 
-      <View style={looks.caption}>
-        <Text numberOfLines={1} style={looks.name}>
+      <View style={styles.caption}>
+        <Text numberOfLines={1} style={styles.name}>
           {habit.label}
         </Text>
         <MovingNumber
           effect={numberEffect}
           numberOfLines={1}
-          style={looks.days}
+          style={styles.days}
         >
           {daysLabel}
         </MovingNumber>
@@ -381,8 +381,8 @@ const PEBBLES: readonly Pebble[] = [
   { start: '94%', top: 23, width: 6, height: 4 },
 ]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     garden: {
       alignSelf: 'stretch',
       flexDirection: 'row',
@@ -437,7 +437,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickScale(size: HabitGardenSize): number {
@@ -453,4 +453,4 @@ function pickScale(size: HabitGardenSize): number {
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

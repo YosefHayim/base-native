@@ -41,8 +41,8 @@ export function SheetShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.muted}>{copy.showcase.day}</Text>
+      <View style={styles.words}>
+        <Text style={styles.muted}>{copy.showcase.day}</Text>
         <ShowcaseTitle>{copy.showcase.plan}</ShowcaseTitle>
         <LunchPlan bookedCafe={bookedCafe} />
       </View>
@@ -93,13 +93,13 @@ export function SheetShowcase() {
 
 function LunchPlan({ bookedCafe }: { bookedCafe: string }) {
   if (bookedCafe == '') {
-    return <Text style={looks.line}>{copy.showcase.noPlace}</Text>
+    return <Text style={styles.line}>{copy.showcase.noPlace}</Text>
   }
 
   return (
     <>
-      <Text style={looks.booked}>{bookedCafe}</Text>
-      <Text style={looks.muted}>{copy.showcase.booked}</Text>
+      <Text style={styles.booked}>{bookedCafe}</Text>
+      <Text style={styles.muted}>{copy.showcase.booked}</Text>
     </>
   )
 }
@@ -109,12 +109,12 @@ function CafeRow({ name, detail, isChosen, onPress }: CafeRowProps) {
     <Pressable
       accessibilityRole="radio"
       aria-checked={isChosen}
-      style={looks.cafe}
+      style={styles.cafe}
       onPress={onPress}
     >
-      <View style={looks.cafeWords}>
-        <Text style={looks.cafeName}>{name}</Text>
-        <Text style={looks.muted}>{detail}</Text>
+      <View style={styles.cafeWords}>
+        <Text style={styles.cafeName}>{name}</Text>
+        <Text style={styles.muted}>{detail}</Text>
       </View>
       <ChosenMark isChosen={isChosen} />
     </Pressable>
@@ -137,7 +137,7 @@ function pickTriggerLabel(bookedCafe: string): string {
   return copy.showcase.changeTrigger
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
     minHeight: 104,

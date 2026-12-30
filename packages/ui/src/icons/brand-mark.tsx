@@ -70,7 +70,7 @@ export function BrandWord({ label, style }: BrandWordProps) {
     >
       <Svg
         height={WORD_HEIGHT}
-        style={looks.word}
+        style={styles.word}
         viewBox="-924 -700 6085 712"
         width={(WORD_HEIGHT * 6085) / 712}
       >
@@ -125,7 +125,7 @@ function PressedKey({ press }: PressedKeyProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The lifted fingertip rises above the letters.
   word: {
     overflow: 'visible',

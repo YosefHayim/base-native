@@ -76,7 +76,7 @@ export function Listener({ style, ...props }: VoiceDrawingProps) {
         onTouchEnd={forgetPlace}
         onTouchMove={followTouch}
         onTouchStart={followTouch}
-        style={[looks.room, style]}
+        style={[styles.room, style]}
       >
         <VoiceDrawingFrame {...props} Drawing={ListenerDrawing} />
       </View>
@@ -202,7 +202,7 @@ function createDrawing({ area, pointedPlace, side }: DrawingSetting) {
   return { createScene: createMind, moveScene, drawScene: drawListener }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     alignItems: 'center',
     justifyContent: 'center',

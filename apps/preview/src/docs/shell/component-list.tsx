@@ -120,13 +120,13 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
       id="docs-list"
       role="navigation"
       style={[
-        looks.list,
-        isDrawer && looks.drawer,
-        isDrawer && isDrawerOpen == false && looks.closedDrawer,
+        styles.list,
+        isDrawer && styles.drawer,
+        isDrawer && isDrawerOpen == false && styles.closedDrawer,
       ]}
       windowLooks={isDrawerOpen ? openDrawerLooks : closedDrawerLooks}
     >
-      <View style={looks.filter}>
+      <View style={styles.filter}>
         <Icon color="mutedForeground" height={16} name="search" width={16} />
         <TextInput
           accessibilityLabel={en.listFilter}
@@ -135,22 +135,22 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
           id={FILTER_ID}
           placeholder={en.listFilter}
           placeholderTextColor={design.mutedForeground}
-          style={looks.filterInput}
+          style={styles.filterInput}
           submitBehavior="submit"
           value={typedText}
           onChangeText={typeFilter}
           onSubmitEditing={filterAtOnce}
         />
         {typedText == '' && (
-          <View aria-hidden style={looks.key}>
-            <Text style={looks.keyLabel}>{en.listFilterKey}</Text>
+          <View aria-hidden style={styles.key}>
+            <Text style={styles.keyLabel}>{en.listFilterKey}</Text>
           </View>
         )}
         {typedText != '' && (
           <Pressable
             accessibilityLabel={en.listClearFilter}
             role="button"
-            style={looks.clear}
+            style={styles.clear}
             onPress={clearFilter}
           >
             <Icon height={14} name="close" width={14} />
@@ -159,17 +159,17 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.groups}
+        contentContainerStyle={styles.groups}
         id={GROUPS_ID}
         keyboardShouldPersistTaps="handled"
         scrollEventThrottle={100}
-        style={looks.groupsPlace}
+        style={styles.groupsPlace}
         onScroll={rememberPlace}
       >
         <ListLiquid />
 
         {shownGroups.length == 0 && (
-          <Text style={looks.empty}>{en.listNothingFound}</Text>
+          <Text style={styles.empty}>{en.listNothingFound}</Text>
         )}
 
         {shownGroups.map(function showGroup(group) {
@@ -185,7 +185,7 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
 
       <WindowBox
         id="docs-drawer-links"
-        style={looks.drawerEnd}
+        style={styles.drawerEnd}
         windowLooks={drawerEndLooks}
       >
         <WebsiteSigns />
@@ -239,7 +239,7 @@ function ListGroup({ group, isOpen }: ListGroupProps) {
       <Pressable
         aria-expanded={isOpen}
         role="button"
-        style={looks.groupTitle}
+        style={styles.groupTitle}
         onPress={toggle}
       >
         <View testID="group-arrow">
@@ -248,12 +248,12 @@ function ListGroup({ group, isOpen }: ListGroupProps) {
         <View testID="group-sign">
           <GroupSign groupId={group.id} />
         </View>
-        <Text style={looks.groupLabel}>{group.title}</Text>
-        <Text style={looks.groupCount}>{group.links.length}</Text>
+        <Text style={styles.groupLabel}>{group.title}</Text>
+        <Text style={styles.groupCount}>{group.links.length}</Text>
       </Pressable>
 
       <View accessibilityLabel={group.title} role="group">
-        <View style={looks.links}>
+        <View style={styles.links}>
           {hasLinks &&
             group.links.map(function showLink(link) {
               return (
@@ -395,7 +395,7 @@ function followVisitor() {
   return listVisitor.follow(groups)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     position: 'absolute',
     top: listMargin,

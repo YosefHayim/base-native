@@ -14,10 +14,10 @@ export function MiniPlayerCardPicture() {
     <View
       accessibilityLabel={copy.sampleLabel}
       role="group"
-      style={looks.screen}
+      style={styles.screen}
     >
-      <View style={looks.row} />
-      <View style={looks.row} />
+      <View style={styles.row} />
+      <View style={styles.row} />
 
       <MiniPlayer
         cover={<Cover art="ferry" />}
@@ -34,7 +34,7 @@ export function MiniPlayerCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: 216,
     height: 150,

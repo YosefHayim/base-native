@@ -23,7 +23,7 @@ function FinishedShowers() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Text>{`Finished: ${finishedCount}`}</Text>
       <Button entrance="none" label={copy.fire} onPress={handlePress} />
       <Confetti onFinish={countFinished} ref={confetti} />
@@ -31,7 +31,7 @@ function FinishedShowers() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     height: 300,
     alignItems: 'center',

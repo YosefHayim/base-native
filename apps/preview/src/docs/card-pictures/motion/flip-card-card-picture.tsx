@@ -7,15 +7,15 @@ import copy from '@/copy/flip-card.json'
 export function FlipCardCardPicture() {
   return (
     <FlipCard
-      back={<Text style={looks.word}>{copy.sampleBack}</Text>}
-      front={<Text style={looks.word}>{copy.sampleFront}</Text>}
+      back={<Text style={styles.word}>{copy.sampleBack}</Text>}
+      front={<Text style={styles.word}>{copy.sampleFront}</Text>}
       words={{ showBack: copy.showMeaning, showFront: copy.showWord }}
-      style={looks.card}
+      style={styles.card}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 200,
     alignSelf: 'center',

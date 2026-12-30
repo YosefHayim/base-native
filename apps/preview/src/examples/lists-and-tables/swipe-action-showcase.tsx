@@ -62,12 +62,12 @@ export function SwipeActionShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        <Text style={styles.hint}>{copy.showcaseHint}</Text>
 
         {isChanged && (
-          <View style={looks.undo}>
+          <View style={styles.undo}>
             <Button
               label={copy.showcaseRestore}
               onPress={restoreMemos}
@@ -78,7 +78,7 @@ export function SwipeActionShowcase() {
         )}
       </View>
 
-      <View style={looks.list}>{memos.map(showMemo)}</View>
+      <View style={styles.list}>{memos.map(showMemo)}</View>
     </ShowcaseSheet>
   )
 }
@@ -92,7 +92,7 @@ function pickStartingRest(position: number): SwipeRest {
   return 'shut'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

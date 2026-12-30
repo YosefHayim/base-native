@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -48,7 +48,7 @@ export function useGiftCardOpenness(isOpen: boolean): Animated.Value {
 // First the bow comes loose, then the two bands are pulled off the card.
 export function GiftCardRibbon({ openness }: GiftCardRibbonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   let pulledTo = PULLED_DISTANCE
 
@@ -101,10 +101,10 @@ export function GiftCardRibbon({ openness }: GiftCardRibbonProps) {
   }
 
   return (
-    <View aria-hidden style={looks.whole}>
-      <Animated.View style={[looks.standing, standingLook]} />
-      <Animated.View style={[looks.lying, lyingLook]} />
-      <Animated.View style={[looks.bow, bowLook]}>
+    <View aria-hidden style={styles.whole}>
+      <Animated.View style={[styles.standing, standingLook]} />
+      <Animated.View style={[styles.lying, lyingLook]} />
+      <Animated.View style={[styles.bow, bowLook]}>
         <Svg height={BOW_HEIGHT} viewBox="0 0 96 72" width={BOW_WIDTH}>
           {BOW_SHAPES.map(function drawShape(shape) {
             return (
@@ -159,8 +159,8 @@ const KNOT_FROM_START = 76
 const KNOT_FROM_TOP = 64
 const KNOT_IN_BOW = 32
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       ...StyleSheet.absoluteFill,
       overflow: 'hidden',
@@ -191,7 +191,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

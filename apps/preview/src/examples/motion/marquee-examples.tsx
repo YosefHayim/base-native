@@ -40,7 +40,7 @@ export function MarqueeExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.plateApi} name={copy.plateName} span="third">
-          <View style={looks.plate}>
+          <View style={styles.plate}>
             <Marquee
               edgeColor={design.primary}
               gap={32}
@@ -57,7 +57,7 @@ export function MarqueeExamples() {
           name={copy.rightToLeftName}
           span="third"
         >
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl" entrance="none">
               <Marquee gap={28} label={copy.citiesLabel}>
                 {copy.hebrewCities.map(showPartner)}
@@ -72,7 +72,7 @@ export function MarqueeExamples() {
 
 function showPartner(partner: string) {
   return (
-    <Text key={partner} style={looks.partner}>
+    <Text key={partner} style={styles.partner}>
       {partner}
     </Text>
   )
@@ -80,13 +80,13 @@ function showPartner(partner: string) {
 
 function showNotice(notice: string) {
   return (
-    <Text key={notice} style={looks.notice}>
+    <Text key={notice} style={styles.notice}>
       {notice}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   partner: {
     color: design.mutedForeground,
     fontSize: 18,

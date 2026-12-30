@@ -38,7 +38,7 @@ export function SwipeReplyExamples() {
           name={copy.fieldQuoteName}
           span="half"
         >
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <ReplyQuote
               words={{ stopReplying: copy.closeQuote }}
               message={quoted}
@@ -53,9 +53,9 @@ export function SwipeReplyExamples() {
           span="half"
         >
           <Bubble align="end" entrance="none">
-            <BubbleContent style={looks.answer}>
+            <BubbleContent style={styles.answer}>
               <ReplyQuote message={QUOTED} variant="primary" />
-              <Text style={looks.answerText}>{copy.sentText}</Text>
+              <Text style={styles.answerText}>{copy.sentText}</Text>
             </BubbleContent>
           </Bubble>
         </ExampleCase>
@@ -82,7 +82,7 @@ function AnsweredMessage({ align, text }: AnsweredMessageProps) {
   }
 
   return (
-    <View style={looks.wide}>
+    <View style={styles.wide}>
       <SwipeReply
         align={align}
         label={`${copy.replyTo} ${text}`}
@@ -92,12 +92,12 @@ function AnsweredMessage({ align, text }: AnsweredMessageProps) {
           <BubbleContent>{text}</BubbleContent>
         </Bubble>
       </SwipeReply>
-      <Text style={looks.status}>{status}</Text>
+      <Text style={styles.status}>{status}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     width: '100%',
     gap: 12,

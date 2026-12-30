@@ -43,8 +43,8 @@ export function RibbonDay({
   const lineBeforeEnd = (dayStart + end - value) * minuteWidth
 
   return (
-    <View style={[looks.day, dayPlace]}>
-      <View style={direction == 'rtl' && looks.mirrored}>
+    <View style={[styles.day, dayPlace]}>
+      <View style={direction == 'rtl' && styles.mirrored}>
         <Svg height={RIBBON_HEIGHT} width={dayWidth + DAY_OVERLAP}>
           <Defs>
             <LinearGradient id={skyId} x1="0" x2="1" y1="0" y2="0">
@@ -70,13 +70,13 @@ export function RibbonDay({
       </View>
 
       {isUnderLine(lineAfterStart) == false && (
-        <Text style={[looks.hour, startPlace, { color: pickInk(start) }]}>
+        <Text style={[styles.hour, startPlace, { color: pickInk(start) }]}>
           {writeHourMark(start, hourCycle)}
         </Text>
       )}
 
       {isUnderLine(lineBeforeEnd) == false && (
-        <Text style={[looks.hour, endPlace, { color: pickInk(end) }]}>
+        <Text style={[styles.hour, endPlace, { color: pickInk(end) }]}>
           {writeHourMark(end, hourCycle)}
         </Text>
       )}
@@ -124,7 +124,7 @@ const INK_ON_DAY = '#4a4552'
 const INK_ON_NIGHT = '#eceaf2'
 
 // Nothing here follows the design, so these styles are made once.
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   day: {
     position: 'absolute',
     top: 0,

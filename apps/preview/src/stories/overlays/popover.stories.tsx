@@ -23,7 +23,7 @@ const triggerBorderWidth = 1
 const LONG_PAGE = 'Long page'
 const LONG_TEXT_HEIGHT = 1500
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     height: 400,
   },
@@ -50,8 +50,8 @@ function PopoverStory({ defaultOpen }: PopoverStoryProps) {
   return (
     <Popover defaultOpen={defaultOpen}>
       <PopoverAnchor>
-        <PopoverTrigger style={looks.trigger}>
-          <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+        <PopoverTrigger style={styles.trigger}>
+          <Text style={styles.triggerLabel}>{copy.trigger}</Text>
         </PopoverTrigger>
       </PopoverAnchor>
 
@@ -93,10 +93,10 @@ export const Closed: Story = {
 
 function ScrolledPage() {
   return (
-    <ScrollView accessibilityLabel={LONG_PAGE} style={looks.page}>
-      <View style={looks.longText} />
+    <ScrollView accessibilityLabel={LONG_PAGE} style={styles.page}>
+      <View style={styles.longText} />
       <PopoverStory defaultOpen={false} />
-      <View style={looks.longText} />
+      <View style={styles.longText} />
     </ScrollView>
   )
 }

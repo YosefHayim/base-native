@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import { DirectionProvider } from 'touchmade/direction'
 import { SwipeAction, type SwipeRest } from 'touchmade/swipe-action'
 
@@ -25,6 +26,7 @@ type Canvas = PlayStep['canvas']
 const ROW_WIDTH = 320
 const PULL_DISTANCE = 90
 const TAKING_DISTANCE = 20
+const FULL_PULL_DISTANCE = 260
 const tellRest = fn()
 
 interface RightToLeftRowProps {
@@ -34,7 +36,7 @@ interface RightToLeftRowProps {
 function RightToLeftRow({ defaultRest }: RightToLeftRowProps) {
   return (
     <DirectionProvider direction="rtl" entrance="none">
-      <View style={looks.row} testID="row">
+      <View style={styles.row} testID="row">
         <SwipeAction
           defaultRest={defaultRest}
           description={copy.shutDetail}
@@ -183,7 +185,90 @@ async function swipeOpen({ canvas, userEvent }: PlayStep) {
   })
 }
 
+function TwoRows() {
+  const [pressedName, setPressedName] = useState('nothing')
+
+  return (
+    <View style={styles.rows}>
+      <SwipeAction
+        entrance="none"
+        onButtonPress={setPressedName}
+        trailingButtons={[
+          {
+            name: 'delete',
+            label: 'Delete',
+            variant: 'destructive',
+            runsOnFullPull: true,
+          },
+        ]}
+      >
+        <View style={styles.richRow}>
+          <Text style={styles.words}>Ceramic mug</Text>
+          <Text style={styles.words}>$18</Text>
+        </View>
+      </SwipeAction>
+      <SwipeAction
+        description="2:14"
+        entrance="none"
+        title="Garden ideas"
+        trailingButtons={[{ name: 'pin', label: 'Pin' }]}
+      />
+      <Text style={styles.words}>Pressed {pressedName}</Text>
+    </View>
+  )
+}
+
+function showTwoRows() {
+  return <TwoRows />
+}
+
+function findRichRow(canvas: Canvas) {
+  return canvas.getByRole('button', { name: 'Ceramic mug $18' })
+}
+
+async function opensOneRowAtATime({ canvas, userEvent }: PlayStep) {
+  const richRow = findRichRow(canvas)
+
+  await userEvent.click(richRow)
+  await expect(richRow).toHaveAttribute('aria-expanded', 'true')
+
+  await userEvent.click(findRow(canvas))
+  await expect(richRow).toHaveAttribute('aria-expanded', 'false')
+  await expect(findRow(canvas)).toHaveAttribute('aria-expanded', 'true')
+}
+
+async function deletesWithAFullPull({ canvas }: PlayStep) {
+  const words = canvas.getByText('Ceramic mug')
+
+  await waitForTheMeasure(words)
+
+  const box = findRichRow(canvas).getBoundingClientRect()
+  const start = { clientX: box.right - 4, clientY: box.y + 4 }
+  const taken = { ...start, clientX: start.clientX - TAKING_DISTANCE }
+  const end = { ...taken, clientX: taken.clientX - FULL_PULL_DISTANCE }
+
+  await fireEvent.mouseDown(words, { button: 0, buttons: 1, ...start })
+  await waitForTwoFrames()
+  await fireEvent.mouseMove(words, { buttons: 1, ...taken })
+  await waitForTwoFrames()
+  await fireEvent.mouseMove(words, { buttons: 1, ...end })
+  await waitForTwoFrames()
+  await fireEvent.mouseUp(words, end)
+
+  await expect(canvas.getByText('Pressed delete')).toBeVisible()
+}
+
 export const Default: Story = {}
+
+export const OneRowOpen: Story = {
+  render: showTwoRows,
+  play: opensOneRowAtATime,
+}
+
+export const PulledAllTheWay: Story = {
+  render: showTwoRows,
+  play: deletesWithAFullPull,
+}
 
 export const RightToLeftPulled: Story = {
   render: function showShutRow() {
@@ -214,6 +299,13 @@ export const OpenedWithASwipe: Story = {
   play: swipeOpen,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: { width: ROW_WIDTH },
+  words: { color: design.foreground },
+  rows: { width: ROW_WIDTH, maxWidth: '100%', gap: 8 },
+  richRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 16,
+  },
 })

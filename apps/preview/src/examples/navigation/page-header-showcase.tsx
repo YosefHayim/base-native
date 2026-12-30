@@ -22,7 +22,7 @@ export function PageHeaderShowcase() {
     <ShowcaseSheet>
       <WindowBox
         id="page-header-phone"
-        style={looks.phone}
+        style={styles.phone}
         windowLooks={phoneLooks}
       >
         <PageHeader
@@ -34,7 +34,7 @@ export function PageHeaderShowcase() {
             <View
               accessibilityLabel={copy.pictureLabel}
               accessibilityRole="image"
-              style={looks.picture}
+              style={styles.picture}
             >
               <MadeiraPicture place="waterfall" />
             </View>
@@ -68,33 +68,33 @@ function pickAction(hasJoined: boolean) {
 
 function WalkDay() {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <View>
-        <Text style={looks.partTitle}>{copy.planTitle}</Text>
+        <Text style={styles.partTitle}>{copy.planTitle}</Text>
         {copy.plan.map(function showStop({ time, words }) {
           return (
-            <View key={time} style={looks.stop}>
-              <Text style={looks.time}>{time}</Text>
-              <Text style={looks.words}>{words}</Text>
+            <View key={time} style={styles.stop}>
+              <Text style={styles.time}>{time}</Text>
+              <Text style={styles.words}>{words}</Text>
             </View>
           )
         })}
       </View>
 
       <View>
-        <Text style={looks.partTitle}>{copy.bringTitle}</Text>
+        <Text style={styles.partTitle}>{copy.bringTitle}</Text>
         {copy.bring.map(function showThing(thing) {
           return (
-            <View key={thing} style={looks.stop}>
-              <Text style={looks.words}>{thing}</Text>
+            <View key={thing} style={styles.stop}>
+              <Text style={styles.words}>{thing}</Text>
             </View>
           )
         })}
       </View>
 
-      <View style={looks.guide}>
-        <Text style={looks.partTitle}>{copy.guideTitle}</Text>
-        <Text style={looks.words}>{copy.guideWords}</Text>
+      <View style={styles.guide}>
+        <Text style={styles.partTitle}>{copy.guideTitle}</Text>
+        <Text style={styles.words}>{copy.guideWords}</Text>
       </View>
     </View>
   )
@@ -105,7 +105,7 @@ const phoneLooks: WindowLook[] = [
   { below: narrowestTablet, look: { marginInline: -18 } },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     height: 560,
     overflow: 'hidden',

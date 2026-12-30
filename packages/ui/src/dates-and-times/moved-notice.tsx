@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -20,7 +20,7 @@ interface MovedNoticeProps {
 
 // Things are moved by accident easily, so the way back lies right below them.
 export function MovedNotice({ title, words, actions }: MovedNoticeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const arrival = useAnimatedValue(0)
 
@@ -42,18 +42,18 @@ export function MovedNotice({ title, words, actions }: MovedNoticeProps) {
   })
 
   return (
-    <View pointerEvents="box-none" style={looks.place}>
+    <View pointerEvents="box-none" style={styles.place}>
       <Animated.View
         style={[
-          looks.line,
+          styles.line,
           { opacity: arrival, transform: [{ translateY: rise }] },
         ]}
       >
-        <View style={looks.words}>
-          <Text numberOfLines={1} style={looks.title}>
+        <View style={styles.words}>
+          <Text numberOfLines={1} style={styles.title}>
             {title}
           </Text>
-          <Text numberOfLines={2} style={looks.detail}>
+          <Text numberOfLines={2} style={styles.detail}>
             {words}
           </Text>
         </View>
@@ -64,9 +64,9 @@ export function MovedNotice({ title, words, actions }: MovedNoticeProps) {
               accessibilityRole="button"
               key={label}
               onPress={onPress}
-              style={looks.button}
+              style={styles.button}
             >
-              <Text style={looks.label}>{label}</Text>
+              <Text style={styles.label}>{label}</Text>
             </Pressable>
           )
         })}
@@ -75,8 +75,8 @@ export function MovedNotice({ title, words, actions }: MovedNoticeProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       bottom: 12,
@@ -131,7 +131,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

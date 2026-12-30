@@ -1,10 +1,4 @@
-import {
-  Children,
-  createContext,
-  type ReactNode,
-  useContext,
-  useState,
-} from 'react'
+import { Children, type ReactNode, useContext, useState } from 'react'
 import {
   Image,
   type ImageStyle,
@@ -15,10 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
+import { type AvatarSize, SharedAvatarSize } from './avatar-size'
 import type { DrawnPerson } from './people-description'
 import type { PeopleLook } from './people-look'
 import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
@@ -27,8 +22,6 @@ export type { AvatarDrawingFamily } from './avatar-drawing'
 export type { DrawnPerson } from './people-description'
 export type { PeopleLook } from './people-look'
 export type { Presence } from './presence-mark'
-
-type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
 
 interface AvatarProps {
   name?: string
@@ -95,8 +88,6 @@ interface LettersProps {
   look: StyleProp<TextStyle>
 }
 
-const SharedAvatarSize = createContext<AvatarSize>('md')
-
 function Letters({ children, look }: LettersProps) {
   if (typeof children == 'string') {
     return <Text style={look}>{children}</Text>
@@ -153,11 +144,11 @@ export function Avatar({
   presenceLabel,
   entrance,
 }: AvatarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const presenceWords = usePresenceWords()
-  const chosenSize = pickAvatarPlate(size, looks)
-  const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
+  const chosenSize = pickAvatarPlate(size, styles)
+  const avatarLook = joinViewLook([styles.avatar, chosenSize], style)
 
   const chosenEntrance = entrance ?? design.motion.entrance
 
@@ -186,11 +177,11 @@ export function Avatar({
     <SharedAvatarSize value={size}>
       <Entrance
         preset={chosenEntrance ?? 'none'}
-        style={[looks.avatar, chosenSize]}
+        style={[styles.avatar, chosenSize]}
       >
         <View aria-label={spokenName} role={avatarRole} style={avatarLook}>
           {name != null && (
-            <View style={looks.drawing}>
+            <View style={styles.drawing}>
               <AvatarDrawing
                 blinks={blinks && isLargeEnoughToBlink}
                 family={drawing}
@@ -202,14 +193,14 @@ export function Avatar({
             </View>
           )}
           {children}
-          <View style={looks.ring} />
+          <View style={styles.ring} />
           {presence != null && (
             <PresenceMark
               label={spokenPresence}
               presence={presence}
               ringWidth={design.switchInset}
               side={readPresenceSide(size)}
-              style={[looks.presence, readPresencePlace(size, design)]}
+              style={[styles.presence, readPresencePlace(size, design)]}
             />
           )}
         </View>
@@ -224,7 +215,7 @@ export function AvatarImage(props: AvatarImageProps) {
 }
 
 function AvatarPhoto({ src, alt, style }: AvatarImageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [hasFailed, setHasFailed] = useState(false)
   const [hasLoaded, setHasLoaded] = useState(false)
 
@@ -241,7 +232,7 @@ function AvatarPhoto({ src, alt, style }: AvatarImageProps) {
   }
 
   const isStillLoading = hasLoaded == false
-  const pictureStyle = readPictureStyle(isStillLoading, style, looks)
+  const pictureStyle = readPictureStyle(isStillLoading, style, styles)
 
   if (alt == null) {
     return (
@@ -266,10 +257,10 @@ function AvatarPhoto({ src, alt, style }: AvatarImageProps) {
 }
 
 export function AvatarFallback({ children, style }: AvatarFallbackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const size = useContext(SharedAvatarSize)
-  const fallbackLook = joinViewLook(looks.fallback, style)
-  const lettersLook = pickLettersLook(size, looks)
+  const fallbackLook = joinViewLook(styles.fallback, style)
+  const lettersLook = pickLettersLook(size, styles)
 
   return (
     <View style={fallbackLook}>
@@ -278,40 +269,43 @@ export function AvatarFallback({ children, style }: AvatarFallbackProps) {
   )
 }
 
-function pickLettersLook(size: AvatarSize, looks: Looks): StyleProp<TextStyle> {
+function pickLettersLook(
+  size: AvatarSize,
+  styles: Styles,
+): StyleProp<TextStyle> {
   if (size == 'sm') {
-    return [looks.letters, looks.smallLetters]
+    return [styles.letters, styles.smallLetters]
   }
 
   if (size == 'xl') {
-    return [looks.letters, looks.extraLargeLetters]
+    return [styles.letters, styles.extraLargeLetters]
   }
 
-  return looks.letters
+  return styles.letters
 }
 
 export function AvatarBadge({ children, style }: AvatarBadgeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isExtraLarge = useContext(SharedAvatarSize) == 'xl'
-  const badgePlace = [looks.badge, isExtraLarge && looks.extraLargeBadge]
+  const badgePlace = [styles.badge, isExtraLarge && styles.extraLargeBadge]
   const badgeLook = joinViewLook(badgePlace, style)
 
   if (children == null) {
-    const dotLook = joinViewLook([badgePlace, looks.emptyBadge], style)
+    const dotLook = joinViewLook([badgePlace, styles.emptyBadge], style)
 
     return <View style={dotLook} />
   }
 
   return (
     <View style={badgeLook}>
-      <Letters look={looks.badgeMark}>{children}</Letters>
+      <Letters look={styles.badgeMark}>{children}</Letters>
     </View>
   )
 }
 
 export function AvatarGroup({ children, style }: AvatarGroupProps) {
-  const looks = useLooks(describeLooks)
-  const groupLook = joinViewLook(looks.group, style)
+  const styles = useStyles(createStyles)
+  const groupLook = joinViewLook(styles.group, style)
   const groupedChildren = Children.map(
     children,
     function shiftLaterAvatar(child, index) {
@@ -319,7 +313,7 @@ export function AvatarGroup({ children, style }: AvatarGroupProps) {
         return child
       }
 
-      return <View style={looks.overlap}>{child}</View>
+      return <View style={styles.overlap}>{child}</View>
     },
   )
 
@@ -327,12 +321,12 @@ export function AvatarGroup({ children, style }: AvatarGroupProps) {
 }
 
 export function AvatarGroupCount({ children, style }: AvatarGroupCountProps) {
-  const looks = useLooks(describeLooks)
-  const countLook = joinViewLook([looks.count, looks.sizeDefault], style)
+  const styles = useStyles(createStyles)
+  const countLook = joinViewLook([styles.count, styles.sizeDefault], style)
 
   return (
     <View style={countLook}>
-      <Letters look={looks.letters}>{children}</Letters>
+      <Letters look={styles.letters}>{children}</Letters>
     </View>
   )
 }
@@ -343,14 +337,14 @@ const imageLayer = 1
 const ringLayer = 2
 const badgeLayer = 3
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const defaultAvatarPixels = pickAvatarSize('md', design)
   const smallAvatarPixels = pickAvatarSize('sm', design)
   const largeAvatarPixels = pickAvatarSize('lg', design)
   const extraLargeAvatarPixels = pickAvatarSize('xl', design)
   const avatarRadius = extraLargeAvatarPixels / CIRCLE_DIVISOR
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     avatar: {
       flexShrink: 0,
       position: 'relative',
@@ -473,10 +467,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 export function pickAvatarSize(size: AvatarSize, design: Design): number {
   switch (size) {
@@ -543,34 +537,34 @@ function joinImageLook(
   return [look, extra]
 }
 
-function pickAvatarPlate(size: AvatarSize, looks: Looks): ViewStyle {
+function pickAvatarPlate(size: AvatarSize, styles: Styles): ViewStyle {
   switch (size) {
     case 'md':
-      return looks.sizeDefault
+      return styles.sizeDefault
 
     case 'sm':
-      return looks.sizeSmall
+      return styles.sizeSmall
 
     case 'lg':
-      return looks.sizeLarge
+      return styles.sizeLarge
 
     case 'xl':
-      return looks.sizeExtraLarge
+      return styles.sizeExtraLarge
   }
 }
 
 function readPictureStyle(
   isStillLoading: boolean,
   extra: StyleProp<ImageStyle> | undefined,
-  looks: Looks,
+  styles: Styles,
 ) {
-  const shown = joinImageLook(looks.image, extra)
+  const shown = joinImageLook(styles.image, extra)
 
   if (isStillLoading) {
-    return joinImageLook(shown, looks.imageHidden)
+    return joinImageLook(shown, styles.imageHidden)
   }
 
   return shown
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

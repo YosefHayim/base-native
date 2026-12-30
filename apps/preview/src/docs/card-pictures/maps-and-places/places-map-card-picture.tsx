@@ -11,12 +11,12 @@ export function PlacesMapCardPicture() {
       defaultView={EUROPE}
       entrance="none"
       places={copy.lighthouses}
-      style={looks.map}
+      style={styles.map}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   map: {
     width: 230,
     height: 230,

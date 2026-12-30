@@ -12,7 +12,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords, SomeWords } from '../design/language'
 import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
@@ -74,7 +74,7 @@ export function SourcePeek({
   words: passedWords,
   style,
 }: SourcePeekProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const screen = useModalSize()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -235,7 +235,7 @@ export function SourcePeek({
       style={style}
     >
       {STAYS_WITH_LAST_WORD}
-      <View style={looks.place}>
+      <View style={styles.place}>
         <Pressable
           accessibilityLabel={spokenName}
           accessibilityRole="button"
@@ -245,12 +245,12 @@ export function SourcePeek({
           onHoverOut={stopHover}
           onPress={handlePress}
           ref={chip}
-          style={[looks.chip, isOpen && looks.litChip]}
+          style={[styles.chip, isOpen && styles.litChip]}
         >
           <Text
             maxFontSizeMultiplier={1.2}
             numberOfLines={1}
-            style={[looks.number, isOpen && looks.litNumber]}
+            style={[styles.number, isOpen && styles.litNumber]}
           >
             {label}
           </Text>
@@ -280,7 +280,7 @@ export function SourcePeek({
       </View>
 
       {Platform.OS == 'ios' && (
-        <Text style={looks.spokenName}>{spokenName}</Text>
+        <Text style={styles.spokenName}>{spokenName}</Text>
       )}
     </Text>
   )
@@ -296,10 +296,10 @@ const TOUCH_MARGIN = 14
 const LETTER_HEIGHT = 11
 const CHIP_HEIGHT = 16
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const overhang = (LETTER_HEIGHT - CHIP_HEIGHT) / 2
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     // As high as a capital letter, so the line keeps its height. The chip hangs
     // over it evenly.
     place: {
@@ -341,7 +341,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickMiddle(screen: ScreenSize): PeekPlace {
@@ -362,4 +362,4 @@ function openInBrowser(source: PeekSource) {
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

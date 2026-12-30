@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import { RatingStar } from '../choices/rating-stars-star'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Progress } from '../feedback/progress'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -79,7 +79,7 @@ function StarBar({
   isEmpty,
   onPress,
 }: StarBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const { isPointedAt, pointerParts } = usePointedAt()
 
@@ -93,16 +93,16 @@ function StarBar({
       aria-pressed={isChosen}
       disabled={isEmpty}
       style={[
-        looks.row,
-        isPointedAt && looks.pointedRow,
-        isChosen && looks.chosenRow,
+        styles.row,
+        isPointedAt && styles.pointedRow,
+        isChosen && styles.chosenRow,
       ]}
       onPress={function filterByStars() {
         onPress(stars)
       }}
     >
-      <Text style={[looks.stars, isQuiet && looks.quietWords]}>{stars}</Text>
-      <View style={isQuiet && looks.quiet}>
+      <Text style={[styles.stars, isQuiet && styles.quietWords]}>{stars}</Text>
+      <View style={isQuiet && styles.quiet}>
         <RatingStar
           color={color}
           fill={1}
@@ -113,15 +113,15 @@ function StarBar({
       <View
         aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
-        style={[looks.bar, isQuiet && looks.quiet]}
+        style={[styles.bar, isQuiet && styles.quiet]}
       >
         <Progress entrance="none" value={percent} />
       </View>
       <Text
         style={[
-          looks.count,
-          isQuiet && looks.quietWords,
-          isChosen && looks.chosenCount,
+          styles.count,
+          isQuiet && styles.quietWords,
+          isChosen && styles.chosenCount,
         ]}
       >
         {count}
@@ -130,8 +130,8 @@ function StarBar({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -179,7 +179,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

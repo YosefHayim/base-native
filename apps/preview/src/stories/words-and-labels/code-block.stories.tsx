@@ -17,7 +17,7 @@ interface SampleLine {
   variant: 'default' | 'added' | 'removed' | 'highlighted'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   block: {
     maxWidth: design.dialogMaxWidth,
   },
@@ -40,7 +40,7 @@ function showLineLooks() {
   ]
 
   return (
-    <CodeBlock style={looks.block}>
+    <CodeBlock style={styles.block}>
       <CodeBlockContent lineNumbers>
         {sampleLines.map(showSampleLine)}
       </CodeBlockContent>
@@ -52,7 +52,7 @@ const indentedLine = "  to: 'noa@example.com',"
 
 function showIndentedLine() {
   return (
-    <CodeBlock style={looks.block}>
+    <CodeBlock style={styles.block}>
       <CodeBlockContent>
         <CodeBlockLine>{indentedLine}</CodeBlockLine>
       </CodeBlockContent>

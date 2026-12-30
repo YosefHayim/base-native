@@ -23,7 +23,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -145,7 +145,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   style,
   entrance,
 }: PhotoGridProps<Photo>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('photoGrid', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -691,7 +691,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   return (
     <Entrance
       preset={entrance}
-      style={[looks.outside, height == null && looks.filling, style]}
+      style={[styles.outside, height == null && styles.filling, style]}
     >
       {tools && (
         <PhotoGridToolbar
@@ -729,8 +729,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
         ref={frameRef}
         role="group"
         style={[
-          looks.window,
-          height == null && looks.filling,
+          styles.window,
+          height == null && styles.filling,
           height != null && { height },
         ]}
       >
@@ -741,7 +741,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
           ref={scrollRef}
           scrollEnabled={isHeld == false}
           scrollEventThrottle={16}
-          style={[looks.scroller, isWidthKnown == false && looks.unmeasured]}
+          style={[styles.scroller, isWidthKnown == false && styles.unmeasured]}
         >
           <Animated.View
             style={[
@@ -757,7 +757,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
         </ScrollView>
 
         {photos.length == 0 && (
-          <Text style={looks.empty}>{words.noPhotos}</Text>
+          <Text style={styles.empty}>{words.noPhotos}</Text>
         )}
       </View>
     </Entrance>
@@ -828,8 +828,8 @@ const GRID_KEYS = [
   'Escape',
 ]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -860,7 +860,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

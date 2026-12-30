@@ -38,7 +38,7 @@ export function TreeViewExamples() {
             entrance="none"
             showConnectors={false}
             showMarks={false}
-            style={looks.tree}
+            style={styles.tree}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -46,7 +46,7 @@ export function TreeViewExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tree: {
     alignSelf: 'stretch',
     maxWidth: design.dialogMaxWidth,

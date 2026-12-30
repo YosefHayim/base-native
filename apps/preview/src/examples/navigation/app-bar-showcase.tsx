@@ -38,8 +38,8 @@ export function AppBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.barClip}>
-        <View style={looks.bar}>
+      <View style={styles.barClip}>
+        <View style={styles.bar}>
           <AppBar
             commands={commands}
             entrance="none"
@@ -55,13 +55,13 @@ export function AppBarShowcase() {
 
 function showItem(item: string, position: number) {
   return (
-    <Text key={item} style={[looks.item, position > 0 && looks.lineAbove]}>
+    <Text key={item} style={[styles.item, position > 0 && styles.lineAbove]}>
       {item}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Reaches the sheet's edges and keeps the bar inside its rounded corners.
   barClip: {
     marginTop: -24,

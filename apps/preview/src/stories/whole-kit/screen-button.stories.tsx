@@ -15,7 +15,7 @@ const meta = {
   decorators: [
     function SmallPhone(Story) {
       return (
-        <View style={looks.smallPhone}>
+        <View style={styles.smallPhone}>
           <Story />
         </View>
       )
@@ -42,7 +42,7 @@ export const LongGermanWords: Story = {
   play: keepTheWordsInside,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   smallPhone: {
     width: 280,
   },

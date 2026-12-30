@@ -10,10 +10,10 @@ const steps: readonly ThinkingStep[] = [
 ]
 
 export function ThinkingTrailCardPicture() {
-  return <ThinkingTrail steps={steps} style={looks.trail} />
+  return <ThinkingTrail steps={steps} style={styles.trail} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trail: {
     width: 160,
     alignSelf: 'center',

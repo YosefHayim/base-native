@@ -21,14 +21,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { SharedDirection } from '../design/shared-direction'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { MenuMark } from '../icons/marks'
+import { MenuIcon } from '../icons/single/menu-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
 import { pickBarsLook, useModalRoom } from '../overlays/modal-room'
@@ -95,7 +95,7 @@ export function SidebarProvider({
     onOpenChange,
   )
   const window = useWindowDimensions()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const isMobile = window.width < PHONE_WIDTH
   let state: SidebarShared['state'] = 'collapsed'
@@ -125,7 +125,7 @@ export function SidebarProvider({
         toggleSidebar,
       }}
     >
-      <View style={[looks.provider, style]}>{children}</View>
+      <View style={[styles.provider, style]}>{children}</View>
     </SharedSidebar>
   )
 }
@@ -170,14 +170,14 @@ export function Sidebar({
   style,
   entrance,
 }: SidebarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isMobile } = useSidebar()
   const isSlim = layout == 'slim'
 
   return (
     <Entrance
       preset={entrance}
-      style={[looks.sidebar, isSlim && looks.slimSidebar, isSlim && style]}
+      style={[styles.sidebar, isSlim && styles.slimSidebar, isSlim && style]}
     >
       {layout != 'simple' && (
         <SignRail
@@ -229,7 +229,7 @@ function PageColumn({
   variant,
   style,
 }: PageColumnProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { open } = useSidebar()
   const isFolded = open == false && collapsible == 'icon'
   const isAway = open == false && collapsible == 'offcanvas'
@@ -237,14 +237,14 @@ function PageColumn({
   return (
     <View
       style={[
-        looks.column,
-        side == 'left' && looks.columnAtStart,
-        side == 'right' && looks.columnAtEnd,
-        variant != 'sidebar' && looks.framedColumn,
-        isFolded && looks.foldedColumn,
-        isAway && looks.hiddenColumn,
+        styles.column,
+        side == 'left' && styles.columnAtStart,
+        side == 'right' && styles.columnAtEnd,
+        variant != 'sidebar' && styles.framedColumn,
+        isFolded && styles.foldedColumn,
+        isAway && styles.hiddenColumn,
         style,
-        isAway && looks.hiddenColumn,
+        isAway && styles.hiddenColumn,
       ]}
     >
       <SharedIsFolded value={isFolded}>
@@ -256,7 +256,7 @@ function PageColumn({
 
 // Over the page of a phone, with the rest of the page dark behind it.
 function PhoneColumn({ children, side, variant, style }: PhoneColumnProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('sidebar', englishWords)
   const room = useModalRoom()
   const { openMobile, setOpenMobile } = useSidebar()
@@ -282,16 +282,16 @@ function PhoneColumn({ children, side, variant, style }: PhoneColumnProps) {
         <View
           dir={pageDirection}
           style={[
-            looks.window,
-            side == 'right' && looks.windowFromTheEnd,
+            styles.window,
+            side == 'right' && styles.windowFromTheEnd,
             { paddingBottom: room.keyboard },
           ]}
         >
           <View
             style={[
-              looks.column,
-              looks.phoneColumn,
-              variant != 'sidebar' && looks.framedColumn,
+              styles.column,
+              styles.phoneColumn,
+              variant != 'sidebar' && styles.framedColumn,
               style,
               pickBarsLook(side, room),
             ]}
@@ -302,7 +302,7 @@ function PhoneColumn({ children, side, variant, style }: PhoneColumnProps) {
           <Pressable
             accessibilityLabel={words.close}
             accessibilityRole="button"
-            style={looks.scrim}
+            style={styles.scrim}
             onPress={closeColumn}
           />
         </View>
@@ -312,13 +312,13 @@ function PhoneColumn({ children, side, variant, style }: PhoneColumnProps) {
 }
 
 function MarkedColumn({ children }: { children: ReactNode }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <TravellingMarkRoom
       markStyle={useTravellingRowLook()}
       radius={0}
-      style={looks.markedColumn}
+      style={styles.markedColumn}
     >
       {children}
     </TravellingMarkRoom>
@@ -327,14 +327,14 @@ function MarkedColumn({ children }: { children: ReactNode }) {
 
 // The mark travels in a lane that never turns around, so its ink needs a side.
 function useTravellingRowLook() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   if (isRightToLeft) {
-    return looks.travellingRowRightToLeft
+    return styles.travellingRowRightToLeft
   }
 
-  return looks.travellingRow
+  return styles.travellingRow
 }
 
 interface SignRailProps {
@@ -344,13 +344,13 @@ interface SignRailProps {
 }
 
 function SignRail({ marks, selectedName, onRailPress }: SignRailProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <TravellingMarkRoom
       markStyle={useTravellingRowLook()}
       radius={0}
-      style={looks.rail}
+      style={styles.rail}
     >
       {marks.map(function showSign({ mark, name }) {
         return (
@@ -358,7 +358,7 @@ function SignRail({ marks, selectedName, onRailPress }: SignRailProps) {
             key={name}
             isCurrent={name == selectedName}
             label={name}
-            look={looks.sign}
+            look={styles.sign}
             style={null}
             onPress={function pressSign() {
               onRailPress?.(name)
@@ -390,7 +390,7 @@ function SidebarRow({
   onPress,
   style,
 }: SidebarRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { stopRef, hasOwnMark } = useMarkStop(isCurrent)
 
   return (
@@ -402,16 +402,16 @@ function SidebarRow({
       aria-current={isCurrent && 'page'}
       style={function pickRowLook({ pressed }) {
         return [
-          looks.row,
+          styles.row,
           look,
-          hasOwnMark && looks.currentRow,
-          pressed && looks.pressed,
+          hasOwnMark && styles.currentRow,
+          pressed && styles.pressed,
           style,
         ]
       }}
       onPress={onPress}
     >
-      {hasOwnMark && <View style={looks.rowMark} />}
+      {hasOwnMark && <View style={styles.rowMark} />}
       {children}
     </Pressable>
   )
@@ -424,7 +424,7 @@ interface RowWordsProps {
 }
 
 function RowWords({ children, isCurrent, look }: RowWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children != 'string' && typeof children != 'number') {
     return children
@@ -433,7 +433,7 @@ function RowWords({ children, isCurrent, look }: RowWordsProps) {
   return (
     <Text
       numberOfLines={1}
-      style={[looks.words, look, isCurrent && looks.currentWords]}
+      style={[styles.words, look, isCurrent && styles.currentWords]}
     >
       {children}
     </Text>
@@ -446,7 +446,7 @@ interface SidebarTriggerProps {
 }
 
 export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('sidebar', englishWords)
   const { isMobile, open, openMobile, toggleSidebar } = useSidebar()
   let isShown = open
@@ -462,15 +462,15 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
       aria-expanded={isShown}
       style={function pickTriggerLook({ pressed }) {
         return [
-          looks.trigger,
-          children == null && looks.signTrigger,
-          pressed && looks.pressed,
+          styles.trigger,
+          children == null && styles.signTrigger,
+          pressed && styles.pressed,
           style,
         ]
       }}
       onPress={toggleSidebar}
     >
-      <MenuMark />
+      <MenuIcon width={16} />
       <RowWords isCurrent>{children}</RowWords>
     </Pressable>
   )
@@ -482,7 +482,7 @@ interface SidebarStyleProps {
 
 // The edge of the column itself folds it. An app may have no other button for it.
 export function SidebarRail({ style }: SidebarStyleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('sidebar', englishWords)
   const { toggleSidebar } = useSidebar()
 
@@ -490,7 +490,7 @@ export function SidebarRail({ style }: SidebarStyleProps) {
     <Pressable
       accessibilityLabel={words.toggleSidebar}
       accessibilityRole="button"
-      style={[looks.edge, style]}
+      style={[styles.edge, style]}
       onPress={toggleSidebar}
     />
   )
@@ -502,9 +502,9 @@ interface SidebarPartProps {
 }
 
 export function SidebarInset({ children, style }: SidebarPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.inset, style]}>{children}</View>
+  return <View style={[styles.inset, style]}>{children}</View>
 }
 
 interface SidebarInputProps
@@ -521,46 +521,46 @@ interface SidebarInputProps
 
 export function SidebarInput({ style, ...writing }: SidebarInputProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <TextInput
       {...writing}
-      focusedLook={looks.focusedInput}
+      focusedLook={styles.focusedInput}
       placeholderTextColor={design.mutedForeground}
-      style={[looks.input, style]}
+      style={[styles.input, style]}
     />
   )
 }
 
 export function SidebarHeader({ children, style }: SidebarPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.header, style]}>{children}</View>
+  return <View style={[styles.header, style]}>{children}</View>
 }
 
 export function SidebarFooter({ children, style }: SidebarPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.header, style]}>{children}</View>
+  return <View style={[styles.header, style]}>{children}</View>
 }
 
 export function SidebarSeparator({ style }: SidebarStyleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View accessibilityRole="none" style={[looks.separator, style]} />
+  return <View accessibilityRole="none" style={[styles.separator, style]} />
 }
 
 export function SidebarContent({ children, style }: SidebarPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.content, style]}>{children}</View>
+  return <View style={[styles.content, style]}>{children}</View>
 }
 
 export function SidebarGroup({ children, style }: SidebarPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 interface SidebarGroupLabelProps {
@@ -569,9 +569,9 @@ interface SidebarGroupLabelProps {
 }
 
 export function SidebarGroupLabel({ children, style }: SidebarGroupLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.groupLabel, style]}>{children}</Text>
+  return <Text style={[styles.groupLabel, style]}>{children}</Text>
 }
 
 interface SidebarActionProps {
@@ -585,7 +585,7 @@ export function SidebarGroupAction({
   onPress,
   style,
 }: SidebarActionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -593,9 +593,9 @@ export function SidebarGroupAction({
       hitSlop={SMALL_BUTTON_ROOM}
       style={function pickActionLook({ pressed }) {
         return [
-          looks.action,
-          looks.groupAction,
-          pressed && looks.pressed,
+          styles.action,
+          styles.groupAction,
+          pressed && styles.pressed,
           style,
         ]
       }}
@@ -622,7 +622,7 @@ const SharedDepth = createContext(0)
 const SharedCoveredEnd = createContext(0)
 
 export function SidebarMenuItem({ children, style }: SidebarPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isFolded = useContext(SharedIsFolded)
   const [rowEndsWidth, setRowEndsWidth] = useState(0)
 
@@ -640,7 +640,7 @@ export function SidebarMenuItem({ children, style }: SidebarPartProps) {
 
   return (
     <SharedCoveredEnd value={coveredEnd}>
-      <View style={[looks.item, style]}>
+      <View style={[styles.item, style]}>
         {rows}
 
         {/* A folded column has room for the sign of the row alone. */}
@@ -676,7 +676,7 @@ interface RowEndsProps {
 
 // The badge and the buttons of a row stand side by side and never cover another.
 function RowEnds({ children, isOverRow, onMeasure }: RowEndsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const endsRef = useRef<ViewInstance | null>(null)
 
   // Before the first picture, or a long name would jump back from its badge.
@@ -696,9 +696,9 @@ function RowEnds({ children, isOverRow, onMeasure }: RowEndsProps) {
       ref={endsRef}
       pointerEvents="box-none"
       style={[
-        looks.rowEnds,
-        isOverRow == false && looks.rowEndsBesideRow,
-        isOverRow && looks.rowEndsOverRow,
+        styles.rowEnds,
+        isOverRow == false && styles.rowEndsBesideRow,
+        isOverRow && styles.rowEndsOverRow,
       ]}
       onLayout={function rememberWidth(event) {
         onMeasure(event.nativeEvent.layout.width)
@@ -728,7 +728,7 @@ export function SidebarMenuButton({
   onPress,
   style,
 }: SidebarMenuButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const depth = useContext(SharedDepth)
   const coveredEnd = useContext(SharedCoveredEnd)
   const isFolded = useContext(SharedIsFolded)
@@ -738,18 +738,18 @@ export function SidebarMenuButton({
       isCurrent={active}
       label={tooltip}
       look={[
-        looks.menuRow,
-        size == 'sm' && looks.smallRow,
-        size == 'lg' && looks.largeRow,
+        styles.menuRow,
+        size == 'sm' && styles.smallRow,
+        size == 'lg' && styles.largeRow,
         depth > 0 && { paddingStart: ROW_START + depth * DEPTH_STEP },
         coveredEnd > 0 && { paddingEnd: coveredEnd + ROW_END_GAP },
-        isFolded && looks.foldedRow,
-        variant == 'outline' && looks.outlineRow,
+        isFolded && styles.foldedRow,
+        variant == 'outline' && styles.outlineRow,
       ]}
       style={style}
       onPress={onPress}
     >
-      <RowWords isCurrent={active} look={size == 'sm' && looks.smallWords}>
+      <RowWords isCurrent={active} look={size == 'sm' && styles.smallWords}>
         {children}
       </RowWords>
     </SidebarRow>
@@ -767,14 +767,14 @@ export function SidebarMenuAction({
   onPress,
   style,
 }: SidebarMenuActionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityRole="button"
       hitSlop={SMALL_BUTTON_ROOM}
       style={function pickActionLook({ pressed }) {
-        return [looks.action, looks.rowEnd, pressed && looks.pressed, style]
+        return [styles.action, styles.rowEnd, pressed && styles.pressed, style]
       }}
       onPress={onPress}
     >
@@ -784,11 +784,11 @@ export function SidebarMenuAction({
 }
 
 export function SidebarMenuBadge({ children, style }: SidebarPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View pointerEvents="none" style={[looks.badge, looks.rowEnd, style]}>
-      <RowWords isCurrent={false} look={looks.badgeWords}>
+    <View pointerEvents="none" style={[styles.badge, styles.rowEnd, style]}>
+      <RowWords isCurrent={false} look={styles.badgeWords}>
         {children}
       </RowWords>
     </View>
@@ -804,12 +804,12 @@ export function SidebarMenuSkeleton({
   showIcon = false,
   style,
 }: SidebarMenuSkeletonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.row, looks.menuRow, style]}>
-      {showIcon && <View style={looks.missingSign} />}
-      <View style={looks.missingWords} />
+    <View style={[styles.row, styles.menuRow, style]}>
+      {showIcon && <View style={styles.missingSign} />}
+      <View style={styles.missingWords} />
     </View>
   )
 }
@@ -853,8 +853,8 @@ const ROW_END_GAP = 8
 const SMALL_BUTTON = 24
 const SMALL_BUTTON_ROOM = { top: 8, bottom: 8, left: 8, right: 8 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     provider: {
       flexDirection: 'row',
       alignItems: 'stretch',
@@ -1105,7 +1105,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

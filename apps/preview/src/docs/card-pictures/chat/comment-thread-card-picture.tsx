@@ -24,12 +24,12 @@ export function CommentThreadCardPicture() {
       ]}
       number={1}
       quote={copy.sampleQuote}
-      style={looks.thread}
+      style={styles.thread}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   thread: {
     width: 220,
   },

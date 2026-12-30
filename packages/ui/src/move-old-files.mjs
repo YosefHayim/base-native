@@ -33,6 +33,7 @@ import {
   listQuotedParts,
   listWaysToWrite,
 } from './app-imports.mjs'
+import { isCopyOfComponent } from './component-copies.mjs'
 import { listComponentFiles, listComponentFolders } from './component-files.mjs'
 import { FILES_OF_VERSION_3 } from './files-of-version-3.mjs'
 import { listLinesWithOldPlaces } from './lines-with-old-places.mjs'
@@ -102,13 +103,20 @@ function findOldFiles({
     const oldPlace = join(destinationDirectory, basename(path))
     const newPlace = join(destinationDirectory, path)
 
+    const isThere = isFileWithThisName(oldPlace)
+
+    // It lies there on purpose since version 5.
+    if (isThere && isCopyOfComponent(oldPlace)) {
+      continue
+    }
+
     const wasInVersion3 = FILES_OF_VERSION_3.includes(basename(path))
 
     if (wasInVersion3 == false) {
-      if (isFileWithThisName(oldPlace)) {
+      if (isThere) {
         filesWithNewNames.push(oldPlace)
       }
-    } else if (isFileWithThisName(oldPlace)) {
+    } else if (isThere) {
       newPlaces.set(oldPlace, newPlace)
       knownPlaces.set(oldPlace, newPlace)
     } else if (existsSync(oldPlace) == false && existsSync(newPlace)) {

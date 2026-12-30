@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Line, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -98,7 +98,7 @@ export function TrendLine({
   style,
   entrance,
 }: TrendLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('trendLine', englishWords, passedWords)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
@@ -124,17 +124,17 @@ export function TrendLine({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View
         accessibilityLabel={`${label}, ${writeDirection()}`}
         accessible={true}
         role="img"
-        style={looks.row}
+        style={styles.row}
       >
         <View
           style={[
             { width: plot.width, height: plot.height },
-            isRightToLeft && looks.mirrored,
+            isRightToLeft && styles.mirrored,
           ]}
         >
           {firstShare != null && <StartLevel height={firstShare} size={plot} />}
@@ -151,7 +151,7 @@ export function TrendLine({
         </View>
 
         {showChange && (
-          <View style={looks.change}>
+          <View style={styles.change}>
             <DirectionMark
               color={pickToneColor(tone, design)}
               direction={trend.direction}
@@ -160,8 +160,8 @@ export function TrendLine({
             <Text
               numberOfLines={1}
               style={[
-                looks.changeWords,
-                size == 'sm' && looks.smallWords,
+                styles.changeWords,
+                size == 'sm' && styles.smallWords,
                 { color: pickToneColor(tone, design) },
               ]}
             >
@@ -176,13 +176,13 @@ export function TrendLine({
 
 // Where the line began, so up and down can be seen in the drawing itself.
 function StartLevel({ height, size }: LastPointProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const level = useGlide({ start: height, target: height, mix: mixNumbers })
   const y = readAmountY(level, size)
 
   return (
-    <View aria-hidden={true} style={looks.startLevel}>
+    <View aria-hidden={true} style={styles.startLevel}>
       <Svg height={size.height} width={size.width}>
         <Line
           stroke={design.mutedForeground}
@@ -201,7 +201,7 @@ function StartLevel({ height, size }: LastPointProps) {
 }
 
 function LastPoint({ height, size }: LastPointProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [knownHeight, setKnownHeight] = useState(height)
@@ -256,11 +256,11 @@ function LastPoint({ height, size }: LastPointProps) {
   }
 
   return (
-    <View aria-hidden={true} style={[looks.point, place]}>
+    <View aria-hidden={true} style={[styles.point, place]}>
       <Animated.View
-        style={[looks.dot, looks.ring, { opacity, transform: [{ scale }] }]}
+        style={[styles.dot, styles.ring, { opacity, transform: [{ scale }] }]}
       />
-      <View style={looks.dot} />
+      <View style={styles.dot} />
     </View>
   )
 }
@@ -318,8 +318,8 @@ function pickToneColor(tone: TrendTone, design: Design): string {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'flex-start',
     },
@@ -365,7 +365,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

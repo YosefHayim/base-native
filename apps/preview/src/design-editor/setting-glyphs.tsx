@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { ColorMode, Corners, Density, Design } from 'touchmade/design'
-import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
 
 const GLYPH_SIDE = 18
 const GLYPH_STROKE = 1.5
@@ -14,23 +14,23 @@ const glyphLineGap: Record<Density, number> = {
 }
 
 export function CornersGlyph({ corners }: { corners: Corners }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const borderTopStartRadius = glyphRadius[corners]
 
-  return <View style={[looks.corner, { borderTopStartRadius }]} />
+  return <View style={[styles.corner, { borderTopStartRadius }]} />
 }
 
 export function DensityGlyph({ density }: { density: Density }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const gap = glyphLineGap[density]
 
   return (
-    <View style={[looks.lines, { gap }]}>
-      <View style={looks.line} />
-      <View style={looks.line} />
-      <View style={looks.line} />
+    <View style={[styles.lines, { gap }]}>
+      <View style={styles.line} />
+      <View style={styles.line} />
+      <View style={styles.line} />
     </View>
   )
 }
@@ -90,8 +90,8 @@ export function ColorModeGlyph({ colorMode }: { colorMode: ColorMode }) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     corner: {
       width: GLYPH_SIDE,
       height: GLYPH_SIDE,
@@ -110,7 +110,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

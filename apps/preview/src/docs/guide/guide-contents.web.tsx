@@ -23,10 +23,10 @@ export function GuideContents({ sections }: GuideContentsProps) {
       accessibilityLabel={en.onThisPage}
       id={GUIDE_CONTENTS_ID}
       role="navigation"
-      style={looks.contents}
+      style={styles.contents}
       windowLooks={contentsLooks}
     >
-      <Text style={looks.title}>{en.onThisPage}</Text>
+      <Text style={styles.title}>{en.onThisPage}</Text>
       {sections.map(function showLink({ id, title }) {
         const isCurrent = id == currentId
 
@@ -34,7 +34,7 @@ export function GuideContents({ sections }: GuideContentsProps) {
           <Link
             key={id}
             href={`${pathname}#${id}`}
-            style={[looks.link, isCurrent && looks.currentLink]}
+            style={[styles.link, isCurrent && styles.currentLink]}
             onPress={function openSection(event) {
               event.preventDefault()
               goTo(id)
@@ -49,7 +49,7 @@ export function GuideContents({ sections }: GuideContentsProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   contents: {
     width: 208,
     flexShrink: 0,

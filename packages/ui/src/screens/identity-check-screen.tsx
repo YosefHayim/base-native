@@ -372,7 +372,7 @@ export function IdentityCheckScreen({
 
     if (step == 'camera' && document != null) {
       return (
-        <Entrance key="camera" preset={movement} style={looks.whole}>
+        <Entrance key="camera" preset={movement} style={styles.whole}>
           <IdentityCapture
             camera={camera}
             cameraBlocked={cameraBlocked}
@@ -439,7 +439,7 @@ export function IdentityCheckScreen({
   }
 
   return (
-    <View style={[looks.whole, style]} onLayout={rememberHeight}>
+    <View style={[styles.whole, style]} onLayout={rememberHeight}>
       {pickPage()}
       <PictureCover />
     </View>
@@ -468,7 +468,7 @@ function findDocument(
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     flex: 1,
   },

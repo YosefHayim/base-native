@@ -9,12 +9,12 @@ export function PasswordFieldCardPicture() {
       defaultValue={copy.sampleTyped}
       label={copy.passwordLabel}
       purpose="new"
-      style={looks.field}
+      style={styles.field}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: 200,
   },

@@ -24,7 +24,11 @@ import {
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepFinger } from '../device/keep-finger'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -133,7 +137,7 @@ export function KanbanBoard<Card extends KanbanCard>({
   words: passedWords,
   style,
 }: KanbanBoardProps<Card>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('kanbanBoard', englishKanbanBoardWords, passedWords)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
@@ -930,7 +934,7 @@ export function KanbanBoard<Card extends KanbanCard>({
   }
 
   return (
-    <View style={[looks.outside, style]}>
+    <View style={[styles.outside, style]}>
       <View
         aria-label={label}
         onLayout={measureFrame}
@@ -942,7 +946,7 @@ export function KanbanBoard<Card extends KanbanCard>({
         onResponderTerminationRequest={keepTouch}
         ref={frameRef}
         role="group"
-        style={disabled && looks.disabled}
+        style={disabled && styles.disabled}
       >
         <ScrollView
           decelerationRate="fast"
@@ -955,7 +959,7 @@ export function KanbanBoard<Card extends KanbanCard>({
           showsHorizontalScrollIndicator={false}
           snapToInterval={columnStep}
         >
-          <View style={[looks.board, hasPlaces && { height: boardHeight }]}>
+          <View style={[styles.board, hasPlaces && { height: boardHeight }]}>
             {columns.map(drawColumn)}
 
             {lift != null && (
@@ -985,7 +989,7 @@ export function KanbanBoard<Card extends KanbanCard>({
         />
       )}
 
-      <Text accessibilityLiveRegion="polite" style={looks.spoken}>
+      <Text accessibilityLiveRegion="polite" style={styles.spoken}>
         {spokenWords}
       </Text>
     </View>
@@ -1054,8 +1058,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -1075,7 +1079,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

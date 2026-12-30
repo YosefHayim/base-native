@@ -25,7 +25,7 @@ const workshopBranches = [
   },
 ] satisfies readonly TreeBranch[]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tree: {
     maxWidth: design.dialogMaxWidth,
     width: '100%',
@@ -52,7 +52,7 @@ function TreeViewStory({
       showConnectors={showsConnectors}
       showMarks={showsMarks}
       defaultOpen={startsOpen}
-      style={looks.tree}
+      style={styles.tree}
     />
   )
 }

@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -72,7 +72,7 @@ export function EventBlock({
   onWebClick,
   onCancel,
 }: EventBlockProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { event } = piece
   const { writer, now, isChangeable } = tools
   const { isPointedAt, pointerParts } = usePointedAt()
@@ -99,7 +99,7 @@ export function EventBlock({
   })
 
   const isPast = now != null && event.to <= now
-  const variantLooks = pickVariantLooks(event.variant, looks)
+  const variantLooks = pickVariantLooks(event.variant, styles)
   const innerHeight = height - 2
   // Before the width is measured it is 0, and the first picture leaves out
   // what may not fit.
@@ -147,51 +147,51 @@ export function EventBlock({
       {...pointerParts}
       pointerEvents={pickPointerEvents(look)}
       style={[
-        looks.place,
+        styles.place,
         placeStyle,
-        isHeld && looks.heldPlace,
-        look == 'trace' && looks.trace,
+        isHeld && styles.heldPlace,
+        look == 'trace' && styles.trace,
       ]}
     >
       <View
         ref={handleRef}
         style={[
-          looks.block,
-          isTinted && looks.tintedBlock,
+          styles.block,
+          isTinted && styles.tintedBlock,
           variantLooks.block,
-          (isChangeable || tools.isPressable) && looks.touchable,
-          piece.isStart == false && looks.openTop,
-          piece.isEnd == false && looks.openBottom,
-          isHeld && looks.heldBlock,
+          (isChangeable || tools.isPressable) && styles.touchable,
+          piece.isStart == false && styles.openTop,
+          piece.isEnd == false && styles.openBottom,
+          isHeld && styles.heldBlock,
         ]}
         {...handleParts}
       >
-        {isTinted && <View style={[looks.tint, lineColor]} />}
+        {isTinted && <View style={[styles.tint, lineColor]} />}
         <View
           style={[
-            looks.line,
+            styles.line,
             variantLooks.line,
             event.variant != 'primary' && lineColor,
-            isPast && looks.pastLine,
+            isPast && styles.pastLine,
           ]}
         />
 
         <View
           aria-hidden
           style={[
-            looks.words,
-            hasRoomAbove && looks.wordsWithRoom,
-            hasLineBeside && looks.wordsInOneLine,
-            isNarrow && looks.narrowWords,
-            isPast && looks.pastWords,
+            styles.words,
+            hasRoomAbove && styles.wordsWithRoom,
+            hasLineBeside && styles.wordsInOneLine,
+            isNarrow && styles.narrowWords,
+            isPast && styles.pastWords,
           ]}
         >
           <Text
             maxFontSizeMultiplier={1.1}
             numberOfLines={titleLines}
             style={[
-              looks.title,
-              hasSmallTitle && looks.narrowTitle,
+              styles.title,
+              hasSmallTitle && styles.narrowTitle,
               titleLines > 1 && WHOLE_WORDS,
               variantLooks.title,
             ]}
@@ -203,7 +203,7 @@ export function EventBlock({
             <Text
               maxFontSizeMultiplier={1.1}
               numberOfLines={1}
-              style={[looks.detail, variantLooks.detail]}
+              style={[styles.detail, variantLooks.detail]}
             >
               {timeWords}
             </Text>
@@ -213,7 +213,7 @@ export function EventBlock({
             <Text
               maxFontSizeMultiplier={1.1}
               numberOfLines={2}
-              style={[looks.detail, variantLooks.detail]}
+              style={[styles.detail, variantLooks.detail]}
             >
               {details}
             </Text>
@@ -225,7 +225,7 @@ export function EventBlock({
         <View
           aria-hidden
           style={[
-            looks.grip,
+            styles.grip,
             { height: Math.min(LONGEST_GRIP, innerHeight / 3) },
             RESIZE_CURSOR,
           ]}
@@ -234,7 +234,7 @@ export function EventBlock({
           {hasRoomAbove && (isPointedAt || isHeld) && (
             <View
               pointerEvents="none"
-              style={[looks.gripSign, variantLooks.gripSign]}
+              style={[styles.gripSign, variantLooks.gripSign]}
             />
           )}
         </View>
@@ -334,22 +334,22 @@ function useBlockPlace(place: BlockPlace, isHeld: boolean) {
   }
 }
 
-type BlockLooks = ReturnType<typeof describeLooks>
+type BlockLooks = ReturnType<typeof createStyles>
 
-function pickVariantLooks(variant: string | undefined, looks: BlockLooks) {
+function pickVariantLooks(variant: string | undefined, styles: BlockLooks) {
   if (variant == 'primary') {
     return {
-      block: looks.primaryBlock,
-      line: looks.noLine,
-      title: looks.primaryTitle,
-      detail: looks.primaryDetail,
-      gripSign: looks.primaryGripSign,
+      block: styles.primaryBlock,
+      line: styles.noLine,
+      title: styles.primaryTitle,
+      detail: styles.primaryDetail,
+      gripSign: styles.primaryGripSign,
     }
   }
 
   if (variant == 'outline') {
     return {
-      block: looks.outlineBlock,
+      block: styles.outlineBlock,
       line: null,
       title: null,
       detail: null,
@@ -360,10 +360,10 @@ function pickVariantLooks(variant: string | undefined, looks: BlockLooks) {
   return { block: null, line: null, title: null, detail: null, gripSign: null }
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const radius = Math.min(design.radiusMedium, 8)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       paddingBottom: 2,
@@ -500,7 +500,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

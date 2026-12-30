@@ -67,7 +67,7 @@ export function PlanGround({ plan, rooms }: PlanProps) {
   })
 
   return (
-    <Svg style={looks.layer} viewBox={writeViewBox(plan)}>
+    <Svg style={styles.layer} viewBox={writeViewBox(plan)}>
       <Path d={rooms.map(writeOutline).join('')} fill={design.secondary} />
       <Path
         d={busyRooms.map(writeOutline).join('')}
@@ -157,7 +157,7 @@ export function RoomLight({
       pointerEvents="none"
       style={[StyleSheet.absoluteFill, { opacity: glow }]}
     >
-      <Svg style={looks.layer} viewBox={writeViewBox(plan)}>
+      <Svg style={styles.layer} viewBox={writeViewBox(plan)}>
         <Defs>
           <RadialGradient
             cx={lamp[0]}
@@ -258,7 +258,7 @@ export function PlanWalls({
   })
 
   return (
-    <Svg style={looks.layer} viewBox={writeViewBox(plan)}>
+    <Svg style={styles.layer} viewBox={writeViewBox(plan)}>
       <Defs>
         <Mask
           height={plan.height}
@@ -421,7 +421,7 @@ const OUTSIDE_REACH_SHARE = 0.053
 const LAMP_SHARE = 0.013
 const HATCH_LINES = 34
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     width: '100%',
     height: '100%',

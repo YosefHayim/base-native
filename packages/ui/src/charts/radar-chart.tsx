@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Line, Polygon } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import {
   CHANGE_MILLISECONDS,
   listZeros,
@@ -73,7 +73,7 @@ interface RadarDrawingProps {
 }
 
 export function RadarChart({ scores, style, entrance }: RadarChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [side, setSide] = useState(0)
 
   function measureSide(event: LayoutChangeEvent) {
@@ -85,8 +85,8 @@ export function RadarChart({ scores, style, entrance }: RadarChartProps) {
 
   if (scores.length == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
-        <View style={looks.drawing} />
+      <Entrance preset={entrance} style={[styles.chart, boxSpan, style]}>
+        <View style={styles.drawing} />
       </Entrance>
     )
   }
@@ -100,13 +100,13 @@ export function RadarChart({ scores, style, entrance }: RadarChartProps) {
   const room = { maxWidth: widestSide, aspectRatio: widestSide / height }
 
   return (
-    <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
+    <Entrance preset={entrance} style={[styles.chart, boxSpan, style]}>
       <View
         accessibilityLabel={readChartLabel(scores)}
         accessible={true}
-        style={looks.drawing}
+        style={styles.drawing}
       >
-        <View onLayout={measureSide} style={[looks.room, room]}>
+        <View onLayout={measureSide} style={[styles.room, room]}>
           {side > 0 && (
             <CrossFade
               milliseconds={CHANGE_MILLISECONDS}
@@ -122,7 +122,7 @@ export function RadarChart({ scores, style, entrance }: RadarChartProps) {
 }
 
 function RadarDrawing({ scores, side }: RadarDrawingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shape = readRadarShape(side)
   const scoreCount = scores.length
@@ -212,7 +212,7 @@ function RadarDrawing({ scores, side }: RadarDrawingProps) {
     }
 
     return (
-      <Text key={placed.label} numberOfLines={1} style={[looks.label, place]}>
+      <Text key={placed.label} numberOfLines={1} style={[styles.label, place]}>
         {placed.label}
       </Text>
     )
@@ -275,8 +275,8 @@ const fullReach = 1
 
 const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     chart: {
       width: '100%',
     },
@@ -297,7 +297,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function readRadarShape(side: number): RadarShape {
@@ -388,4 +388,4 @@ export function readRadarPoint(place: RadarPointPlace): RadarPoint {
   return { x, y }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -26,7 +26,7 @@ export function StepTrayExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.stepsNote} title={copy.stepsTitle}>
         <ExampleCase api={copy.flowApi} name={copy.flowName} span="half">
-          <StepTray layout="page" steps={copy.flowSteps} style={looks.tray} />
+          <StepTray layout="page" steps={copy.flowSteps} style={styles.tray} />
         </ExampleCase>
 
         <ExampleCase api={copy.windowApi} name={copy.windowName} span="half">
@@ -38,12 +38,12 @@ export function StepTrayExamples() {
             defaultStep="close"
             layout="page"
             steps={dangerSteps}
-            style={looks.tray}
+            style={styles.tray}
           />
         </ExampleCase>
 
         <ExampleCase api={copy.longApi} name={copy.longName} span="half">
-          <StepTray layout="page" steps={copy.longSteps} style={looks.tray} />
+          <StepTray layout="page" steps={copy.longSteps} style={styles.tray} />
         </ExampleCase>
       </ExampleGroup>
 
@@ -56,7 +56,7 @@ export function StepTrayExamples() {
           <StepTray
             layout="page"
             steps={copy.notReadySteps}
-            style={looks.tray}
+            style={styles.tray}
           />
         </ExampleCase>
 
@@ -65,12 +65,12 @@ export function StepTrayExamples() {
             defaultStep="pay"
             layout="page"
             steps={copy.waitingSteps}
-            style={looks.tray}
+            style={styles.tray}
           />
         </ExampleCase>
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
-          <View style={looks.tray}>
+          <View style={styles.tray}>
             <DirectionProvider direction="rtl" entrance="none">
               <StepTray
                 backLabel={copy.rtlBack}
@@ -114,7 +114,7 @@ function TrayOverTheApp() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tray: {
     width: '100%',
     maxWidth: 340,

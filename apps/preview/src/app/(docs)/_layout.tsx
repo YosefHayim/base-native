@@ -22,7 +22,7 @@ export default function DocsLayout() {
   useEffect(installCursors, [])
 
   return (
-    <SafeAreaView style={looks.safe}>
+    <SafeAreaView style={styles.safe}>
       {/* The keyboard and a screen reader reach the question first. */}
       <WebsiteConsent />
       <DocsShell>
@@ -35,7 +35,7 @@ export default function DocsLayout() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   safe: {
     flex: 1,
     overflow: 'hidden',

@@ -7,19 +7,19 @@ import { PageTitle } from '@/docs/shell/page-title'
 
 export default function NotFoundRoute() {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <PageTitle title={copy.title} />
-      <Text accessibilityRole="header" style={looks.title}>
+      <Text accessibilityRole="header" style={styles.title}>
         {copy.title}
       </Text>
-      <Text style={looks.description}>{copy.description}</Text>
+      <Text style={styles.description}>{copy.description}</Text>
       <ActionLink href="/components" label={copy.components} size="lg" />
       <ActionLink href="/" label={copy.home} size="sm" />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     alignItems: 'center',

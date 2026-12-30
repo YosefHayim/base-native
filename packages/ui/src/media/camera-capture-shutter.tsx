@@ -12,7 +12,7 @@ import {
 import Svg, { Circle } from 'react-native-svg'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -56,7 +56,7 @@ export function CameraShutter({
   onZoomPlaceChange,
 }: CameraShutterProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isPressed, setIsPressed] = useState(false)
   const [isFilmingByHold, setIsFilmingByHold] = useState(false)
   const press = useRef<ShutterPress | null>(null)
@@ -229,13 +229,13 @@ export function CameraShutter({
       onResponderTerminate={losePress}
       onResponderTerminationRequest={mayLoseTouch}
       onStartShouldSetResponder={canTakeTouch}
-      style={[looks.shutter, disabled && looks.disabled]}
+      style={[styles.shutter, disabled && styles.disabled]}
       tabIndex={0}
       {...(Platform.OS == 'web' && webClicks)}
     >
       <Svg
         height={SHUTTER_SIDE}
-        style={looks.ring}
+        style={styles.ring}
         viewBox={`0 0 ${SHUTTER_SIDE} ${SHUTTER_SIDE}`}
         width={SHUTTER_SIDE}
       >
@@ -265,7 +265,7 @@ export function CameraShutter({
 
       <Animated.View
         style={[
-          looks.disc,
+          styles.disc,
           {
             width: discSide,
             height: discSide,
@@ -274,7 +274,7 @@ export function CameraShutter({
           },
         ]}
       >
-        <Animated.View style={[looks.redDisc, { opacity: redness }]} />
+        <Animated.View style={[styles.redDisc, { opacity: redness }]} />
       </Animated.View>
     </View>
   )
@@ -319,8 +319,8 @@ function useMovingShare(isOn: boolean): Animated.Value {
   return share
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     shutter: {
       outlineColor: design.viewerInk,
       width: SHUTTER_SIDE,
@@ -354,7 +354,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -49,21 +49,21 @@ export function ScrollFadeExamples() {
 
 function VoicesOverPhoto() {
   return (
-    <View style={looks.photo}>
+    <View style={styles.photo}>
       <EveningPicture />
       <ScrollFade
-        contentStyle={looks.voices}
+        contentStyle={styles.voices}
         entrance="none"
         fadeColor={eveningColors}
         fadeSize={72}
         label={copy.photoLabel}
-        style={looks.voicesWindow}
+        style={styles.voicesWindow}
       >
         {copy.voices.map(function showVoice({ name, words }) {
           return (
-            <View key={words} style={looks.voice}>
-              <Text style={looks.voiceName}>{name}</Text>
-              <Text style={looks.voiceWords}>{words}</Text>
+            <View key={words} style={styles.voice}>
+              <Text style={styles.voiceName}>{name}</Text>
+              <Text style={styles.voiceWords}>{words}</Text>
             </View>
           )
         })}
@@ -75,25 +75,25 @@ function VoicesOverPhoto() {
 function Stops() {
   return (
     <ScrollFade
-      contentStyle={looks.stops}
+      contentStyle={styles.stops}
       entrance="none"
       label={copy.sidewaysLabel}
       orientation="horizontal"
     >
       {copy.stops.map(function showStop(stop, place) {
         return (
-          <View key={stop} style={looks.stop}>
-            <View style={looks.stopLine}>
-              <View style={[looks.track, place == 0 && looks.noTrack]} />
-              <View style={looks.stopDot} />
+          <View key={stop} style={styles.stop}>
+            <View style={styles.stopLine}>
+              <View style={[styles.track, place == 0 && styles.noTrack]} />
+              <View style={styles.stopDot} />
               <View
                 style={[
-                  looks.track,
-                  place == copy.stops.length - 1 && looks.noTrack,
+                  styles.track,
+                  place == copy.stops.length - 1 && styles.noTrack,
                 ]}
               />
             </View>
-            <Text style={looks.stopName}>{stop}</Text>
+            <Text style={styles.stopName}>{stop}</Text>
           </View>
         )
       })}
@@ -104,16 +104,16 @@ function Stops() {
 function Rules() {
   return (
     <ScrollFade
-      contentStyle={looks.rules}
+      contentStyle={styles.rules}
       edges="end"
       entrance="none"
       fadeSize={64}
       label={copy.downLabel}
-      style={looks.rulesWindow}
+      style={styles.rulesWindow}
     >
       {copy.rules.map(function showRule(rule) {
         return (
-          <Text key={rule} style={looks.rule}>
+          <Text key={rule} style={styles.rule}>
             {rule}
           </Text>
         )
@@ -133,7 +133,7 @@ function Parcels() {
   const track = useScrollFade()
 
   return (
-    <ScrollFade entrance="none" style={looks.parcels} track={track}>
+    <ScrollFade entrance="none" style={styles.parcels} track={track}>
       <FlatList
         {...track.listProps}
         data={parcelNumbers}
@@ -148,14 +148,14 @@ function Parcels() {
 
 function showParcel({ item: parcelNumber }: { item: number }) {
   return (
-    <View style={looks.parcel}>
-      <Text style={looks.parcelWords}>{copy.ownRow}</Text>
-      <Text style={looks.parcelNumber}>{parcelNumber}</Text>
+    <View style={styles.parcel}>
+      <Text style={styles.parcelWords}>{copy.ownRow}</Text>
+      <Text style={styles.parcelNumber}>{parcelNumber}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   photo: {
     width: '100%',
     maxWidth: 420,

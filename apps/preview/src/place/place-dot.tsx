@@ -8,8 +8,8 @@ interface PlaceDotProps {
 // Where somebody is, on a map. As large as the pin of a stop with its edge.
 export function PlaceDot({ chosen = false }: PlaceDotProps) {
   return (
-    <View style={looks.room}>
-      <View style={[looks.dot, chosen && looks.chosen]} />
+    <View style={styles.room}>
+      <View style={[styles.dot, chosen && styles.chosen]} />
     </View>
   )
 }
@@ -21,7 +21,7 @@ const PLACE_EDGE = '#ffffff'
 const ROOM_SIDE = 28
 const DOT_SIDE = 20
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     width: ROOM_SIDE,
     height: ROOM_SIDE,

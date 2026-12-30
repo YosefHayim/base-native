@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -18,10 +18,10 @@ interface EmptyProps {
 }
 
 export function Empty({ children, style, entrance }: EmptyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Entrance preset={entrance} style={[looks.empty, style]}>
+    <Entrance preset={entrance} style={[styles.empty, style]}>
       {children}
     </Entrance>
   )
@@ -33,9 +33,9 @@ interface EmptyPartProps {
 }
 
 export function EmptyHeader({ children, style }: EmptyPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.header, style]}>{children}</View>
+  return <View style={[styles.header, style]}>{children}</View>
 }
 
 type EmptyMediaVariant = 'default' | 'icon'
@@ -49,21 +49,21 @@ export function EmptyMedia({
   style,
   variant = 'default',
 }: EmptyMediaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (variant == 'default') {
-    return <View style={[looks.picture, style]}>{children}</View>
+    return <View style={[styles.picture, style]}>{children}</View>
   }
 
   // The place of the first row, still open: a dashed line stands for what isn't
   // there yet.
   return (
-    <View style={looks.firstRow}>
-      <View style={[looks.plate, style]}>{children}</View>
+    <View style={styles.firstRow}>
+      <View style={[styles.plate, style]}>{children}</View>
 
-      <View style={looks.unwrittenLines}>
-        <View style={[looks.unwrittenLine, looks.unwrittenTitle]} />
-        <View style={[looks.unwrittenLine, looks.unwrittenDetail]} />
+      <View style={styles.unwrittenLines}>
+        <View style={[styles.unwrittenLine, styles.unwrittenTitle]} />
+        <View style={[styles.unwrittenLine, styles.unwrittenDetail]} />
       </View>
     </View>
   )
@@ -75,25 +75,25 @@ interface EmptyWordsProps {
 }
 
 export function EmptyTitle({ children, style }: EmptyWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Text aria-level={3} role="heading" style={[looks.title, style]}>
+    <Text aria-level={3} role="heading" style={[styles.title, style]}>
       {children}
     </Text>
   )
 }
 
 export function EmptyDescription({ children, style }: EmptyWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 export function EmptyContent({ children, style }: EmptyPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.content, style]}>{children}</View>
+  return <View style={[styles.content, style]}>{children}</View>
 }
 
 const ROW_WIDTH = 208
@@ -102,8 +102,8 @@ const LINE_HEIGHT = 8
 // About fifty letters, so a long line stays easy to read.
 const WORDS_WIDTH = 360
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     empty: {
       alignItems: 'center',
       justifyContent: 'center',
@@ -182,7 +182,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -24,9 +24,9 @@ export function SourcePeekShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.question}>{copy.showcaseQuestion}</Text>
+      <Text style={styles.question}>{copy.showcaseQuestion}</Text>
 
-      <Text style={looks.answer}>
+      <Text style={styles.answer}>
         {copy.showcaseLoss}
         <SourcePeek
           label="1"
@@ -47,8 +47,8 @@ export function SourcePeekShowcase() {
         />
       </Text>
 
-      <View style={looks.foot}>
-        <Text accessibilityLiveRegion="polite" style={looks.note}>
+      <View style={styles.foot}>
+        <Text accessibilityLiveRegion="polite" style={styles.note}>
           {note}
         </Text>
       </View>
@@ -56,7 +56,7 @@ export function SourcePeekShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   question: {
     color: design.foreground,
     fontSize: 20,

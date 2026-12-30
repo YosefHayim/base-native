@@ -31,9 +31,9 @@ export function PriceTugShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{words.item}</ShowcaseTitle>
-        <Text style={looks.line}>{words.seller}</Text>
+        <Text style={styles.line}>{words.seller}</Text>
       </View>
 
       <PriceTug
@@ -62,14 +62,14 @@ export function PriceTugShowcase() {
 function Answer({ price, isSent, onSend, onChange }: AnswerProps) {
   if (isSent) {
     return (
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <Button
           entrance="none"
           label={words.change}
           onPress={onChange}
           variant="outline"
         />
-        <Text accessibilityLiveRegion="polite" style={looks.note}>
+        <Text accessibilityLiveRegion="polite" style={styles.note}>
           {`${words.sent}. ${words.sentNote}`}
         </Text>
       </View>
@@ -77,18 +77,18 @@ function Answer({ price, isSent, onSend, onChange }: AnswerProps) {
   }
 
   return (
-    <View style={looks.answer}>
+    <View style={styles.answer}>
       <Button
         entrance="none"
         label={`${words.send} €${price}`}
         onPress={onSend}
       />
-      <Text style={looks.note}>{words.sentNote}</Text>
+      <Text style={styles.note}>{words.sentNote}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

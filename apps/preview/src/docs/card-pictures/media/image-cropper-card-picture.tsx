@@ -14,13 +14,13 @@ export function ImageCropperCardPicture() {
       photoRatio={RIDGE_PHOTO_RATIO}
       picture={<RidgePhoto />}
       shape="circle"
-      style={looks.cropper}
+      style={styles.cropper}
       tools={false}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   cropper: {
     width: 184,
     alignSelf: 'center',

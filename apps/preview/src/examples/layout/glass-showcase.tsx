@@ -20,33 +20,33 @@ export function GlassShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.phone}>
+      <View style={styles.phone}>
         <ScrollView
           accessibilityLabel={copy.showcaseLabel}
-          contentContainerStyle={looks.walks}
+          contentContainerStyle={styles.walks}
           showsVerticalScrollIndicator={false}
         >
           {copy.showcaseWalks.map(function showWalk(walk, position) {
             return (
-              <View key={walk.name} style={looks.walk}>
-                <View style={looks.picture}>
+              <View key={walk.name} style={styles.walk}>
+                <View style={styles.picture}>
                   <MadeiraPicture place={PLACES[position] ?? 'peaks'} />
                 </View>
-                <View style={looks.walkWords}>
-                  <Text style={looks.walkName}>{walk.name}</Text>
-                  <Text style={looks.quiet}>{walk.length}</Text>
+                <View style={styles.walkWords}>
+                  <Text style={styles.walkName}>{walk.name}</Text>
+                  <Text style={styles.quiet}>{walk.length}</Text>
                 </View>
               </View>
             )
           })}
         </ScrollView>
 
-        <Glass layout="top-bar" style={looks.topBar}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
-          <Text style={looks.count}>{copy.showcaseCount}</Text>
+        <Glass layout="top-bar" style={styles.topBar}>
+          <Text style={styles.title}>{copy.showcaseTitle}</Text>
+          <Text style={styles.count}>{copy.showcaseCount}</Text>
         </Glass>
 
-        <Glass layout="pill" style={looks.tabs}>
+        <Glass layout="pill" style={styles.tabs}>
           {copy.showcaseTabs.map(function showTab(tab, position) {
             const isChosen = position == chosenTab
 
@@ -59,7 +59,7 @@ export function GlassShowcase() {
                 onPress={function chooseTab() {
                   setChosenTab(position)
                 }}
-                style={[looks.tab, isChosen && looks.chosenTab]}
+                style={[styles.tab, isChosen && styles.chosenTab]}
               >
                 <TabIcon
                   isChosen={isChosen}
@@ -87,7 +87,7 @@ function TabIcon({ isChosen, name }: TabIconProps) {
   return <Icon color={design.foreground} height={20} name={name} width={20} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     height: 420,
     overflow: 'hidden',

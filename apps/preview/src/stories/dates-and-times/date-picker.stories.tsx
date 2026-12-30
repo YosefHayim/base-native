@@ -312,7 +312,7 @@ const roomyDesign = createDesign({ density: 'roomy' })
 
 function NarrowCards() {
   return (
-    <View testID="narrow page" style={looks.narrowPage}>
+    <View testID="narrow page" style={styles.narrowPage}>
       <DatePicker layout="calendarCard" value={new Date(2027, 2, 9)} />
 
       <DesignProvider design={roomyDesign}>
@@ -361,7 +361,7 @@ export const NarrowCard: Story = {
   render: NarrowCards,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Little more than the seven days of a month.
   narrowPage: {
     gap: 24,

@@ -169,7 +169,7 @@ export function DataTableExamples() {
           name={copy.rightToLeftName}
           span="full"
         >
-          <View style={looks.wholeWidth}>
+          <View style={styles.wholeWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <DataTable
                 columns={PAYMENT_COLUMNS}
@@ -395,7 +395,7 @@ function useLaterAnswer() {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wholeWidth: {
     width: '100%',
   },

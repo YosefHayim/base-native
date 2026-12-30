@@ -74,8 +74,8 @@ export function IconShowcase() {
   }
 
   return (
-    <View style={[looks.sheet, isPhone && looks.phoneSheet]}>
-      <View style={looks.tools}>
+    <View style={[styles.sheet, isPhone && styles.phoneSheet]}>
+      <View style={styles.tools}>
         <SearchBar
           entrance="none"
           label={copy.searchLabel}
@@ -85,7 +85,7 @@ export function IconShowcase() {
           onChangeText={setTypedText}
         />
 
-        <View style={looks.choices}>
+        <View style={styles.choices}>
           <LookChoice
             choices={sizeChoices}
             chosen={size}
@@ -100,7 +100,7 @@ export function IconShowcase() {
           />
         </View>
 
-        <Text aria-live="polite" style={looks.hint}>
+        <Text aria-live="polite" style={styles.hint}>
           {describeCopy(copyAttempt)}
         </Text>
       </View>
@@ -119,11 +119,11 @@ export function IconShowcase() {
       })}
 
       {foundGroups.length == 0 && (
-        <View aria-live="polite" style={looks.empty}>
-          <Text style={looks.emptyTitle}>
+        <View aria-live="polite" style={styles.empty}>
+          <Text style={styles.emptyTitle}>
             {`${copy.emptyTitle} “${typedText.trim()}”`}
           </Text>
-          <Text style={looks.hint}>{copy.emptyLine}</Text>
+          <Text style={styles.hint}>{copy.emptyLine}</Text>
         </View>
       )}
     </View>
@@ -146,8 +146,8 @@ function LookChoice({ choices, chosen, label, onChoose }: LookChoiceProps) {
   }
 
   return (
-    <View accessibilityLabel={label} role="group" style={looks.choice}>
-      <Text style={looks.hint}>{label}</Text>
+    <View accessibilityLabel={label} role="group" style={styles.choice}>
+      <Text style={styles.hint}>{label}</Text>
 
       <ToggleGroup
         entrance="none"
@@ -185,17 +185,17 @@ function IconGroupSection({
   onIconPress,
 }: IconGroupSectionProps) {
   return (
-    <View style={looks.group}>
-      <Text aria-level={2} role="heading" style={looks.groupTitle}>
+    <View style={styles.group}>
+      <Text aria-level={2} role="heading" style={styles.groupTitle}>
         {copy.groupTitles[group.name]}
       </Text>
 
-      <View style={looks.grid}>
+      <View style={styles.grid}>
         {group.iconNames.map(function showIcon(iconName) {
           return (
             <View
               key={iconName}
-              style={[looks.cell, isPhone && looks.phoneCell]}
+              style={[styles.cell, isPhone && styles.phoneCell]}
             >
               <IconButton
                 copyAttempt={copyAttempt}
@@ -244,15 +244,15 @@ function IconButton({
       accessibilityLabel={`${copy.copyLabel} ${iconName}`}
       accessibilityRole="button"
       style={[
-        looks.icon,
-        isHovered && looks.hoveredIcon,
-        wasPressed && looks.pressedIcon,
+        styles.icon,
+        isHovered && styles.hoveredIcon,
+        wasPressed && styles.pressedIcon,
       ]}
       onHoverIn={handleHoverIn}
       onHoverOut={handleHoverOut}
       onPress={handlePress}
     >
-      <View style={looks.drawing}>
+      <View style={styles.drawing}>
         <Icon
           name={iconName}
           strokeWidth={iconLook.strokeWidth}
@@ -261,13 +261,13 @@ function IconButton({
       </View>
 
       {wasPressed && (
-        <Text numberOfLines={1} style={[looks.name, looks.pressedName]}>
+        <Text numberOfLines={1} style={[styles.name, styles.pressedName]}>
           {pickPressedWord(copyAttempt.hasCopied)}
         </Text>
       )}
 
       {wasPressed == false && (
-        <Text numberOfLines={1} style={looks.name}>
+        <Text numberOfLines={1} style={styles.name}>
           {iconName}
         </Text>
       )}
@@ -311,7 +311,7 @@ function pickPressedWord(hasCopied: boolean): string {
   return copy.notCopied
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     gap: 32,

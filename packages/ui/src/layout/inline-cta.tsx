@@ -16,11 +16,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button, readButtonHeight } from '../buttons/button'
+import { StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
@@ -136,7 +137,7 @@ export function InlineCta({
   entrance,
 }: InlineCtaProps) {
   const words = useWords('inlineCta', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const folds = useRef<ComponentRef<typeof View>>(null)
   const [isDone, setIsDone] = useOwnValue(done, defaultDone)
@@ -249,9 +250,9 @@ export function InlineCta({
       key="question"
       onLayout={rememberQuestionHeight}
       style={[
-        isMoving && looks.movingFold,
+        isMoving && styles.movingFold,
         isMoving && describeQuestionFade(progress),
-        isDone && looks.untouchable,
+        isDone && styles.untouchable,
       ]}
     >
       <Question
@@ -279,9 +280,9 @@ export function InlineCta({
       key="receipt"
       onLayout={rememberReceiptHeight}
       style={[
-        isMoving && looks.movingFold,
+        isMoving && styles.movingFold,
         isMoving && describeReceiptFade(progress),
-        isDone == false && looks.untouchable,
+        isDone == false && styles.untouchable,
       ]}
     >
       <Receipt
@@ -301,15 +302,15 @@ export function InlineCta({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.place, style]}>
+    <Entrance preset={entrance} style={[styles.place, style]}>
       <Animated.View
-        style={isLeaving && [looks.leaving, describeLeaving(promptHeight)]}
+        style={isLeaving && [styles.leaving, describeLeaving(promptHeight)]}
       >
-        <View onLayout={promptHeight.remember} style={looks.card}>
+        <View onLayout={promptHeight.remember} style={styles.card}>
           <Animated.View
             onLayout={rememberWidth}
             ref={folds}
-            style={[looks.window, isMoving && { height: windowHeight }]}
+            style={[styles.window, isMoving && { height: windowHeight }]}
           >
             {shownFolds}
           </Animated.View>
@@ -346,7 +347,7 @@ function Question({
   onClose,
   onAnswerLayout,
 }: QuestionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function rememberAnswer(event: LayoutChangeEvent) {
@@ -356,35 +357,35 @@ function Question({
   }
 
   return (
-    <View style={looks.question}>
-      <View style={looks.copy}>
+    <View style={styles.question}>
+      <View style={styles.copy}>
         {icon != null && (
-          <View aria-hidden={true} style={looks.icon}>
+          <View aria-hidden={true} style={styles.icon}>
             <Icon color={design.foreground} name={icon} />
           </View>
         )}
 
-        <View style={looks.words}>
-          <Text style={looks.title}>{title}</Text>
+        <View style={styles.words}>
+          <Text style={styles.title}>{title}</Text>
 
           {failedLabel != null && (
-            <Text style={looks.failed}>{failedLabel}</Text>
+            <Text style={styles.failed}>{failedLabel}</Text>
           )}
 
           {failedLabel == null && description != null && (
-            <Text style={looks.description}>{description}</Text>
+            <Text style={styles.description}>{description}</Text>
           )}
 
-          {children != null && <View style={looks.needed}>{children}</View>}
+          {children != null && <View style={styles.needed}>{children}</View>}
         </View>
       </View>
 
       <View
         onLayout={rememberAnswer}
-        style={[looks.answers, children != null && looks.answersBesideField]}
+        style={[styles.answers, children != null && styles.answersBesideField]}
       >
-        <View style={hasSealInstead && looks.hidden}>
-          <Button
+        <View style={hasSealInstead && styles.hidden}>
+          <StatusButton
             disabled={isDisabled}
             entrance="none"
             label={actionLabel}
@@ -415,19 +416,19 @@ function Receipt({
   hasSealInstead,
   onUndo,
 }: ReceiptProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View style={looks.receipt}>
+    <View style={styles.receipt}>
       <View
         aria-hidden={true}
-        style={[looks.sign, hasSealInstead && looks.hidden]}
+        style={[styles.sign, hasSealInstead && styles.hidden]}
       >
         <CheckMark color={design.primaryForeground} />
       </View>
 
-      <Text style={looks.doneLabel}>{doneLabel}</Text>
+      <Text style={styles.doneLabel}>{doneLabel}</Text>
 
       {undoLabel != null && (
         <Button
@@ -444,7 +445,7 @@ function Receipt({
 
 // The button on its way to the sign of the receipt, or back.
 function Seal({ label, progress, answer, promptWidth, heights }: SealProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const { questionHeight, receiptHeight } = readFoldedHeights(heights)
@@ -481,15 +482,15 @@ function Seal({ label, progress, answer, promptWidth, heights }: SealProps) {
   })
 
   return (
-    <Animated.View aria-hidden={true} style={[looks.seal, sealLook]}>
+    <Animated.View aria-hidden={true} style={[styles.seal, sealLook]}>
       <AnimatedText
         numberOfLines={1}
-        style={[looks.sealLabel, { opacity: labelOpacity }]}
+        style={[styles.sealLabel, { opacity: labelOpacity }]}
       >
         {label}
       </AnimatedText>
 
-      <Animated.View style={[looks.sealCheck, { opacity: checkOpacity }]}>
+      <Animated.View style={[styles.sealCheck, { opacity: checkOpacity }]}>
         <CheckMark color={design.primaryForeground} />
       </Animated.View>
     </Animated.View>
@@ -649,8 +650,8 @@ const COMFORTABLE_COPY_WIDTH = 260
 // The copy takes the room that is left, and an own line belongs to the button.
 const TAKES_MOST_ROOM = 1000
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       width: '100%',
       maxWidth: WIDEST_PROMPT,
@@ -776,7 +777,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

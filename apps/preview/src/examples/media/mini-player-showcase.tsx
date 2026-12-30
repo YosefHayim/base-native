@@ -64,15 +64,15 @@ export function MiniPlayerShowcase() {
       <View
         accessibilityLabel={copy.sampleLabel}
         role="group"
-        style={looks.screen}
+        style={styles.screen}
       >
-        <View style={looks.album}>
-          <View style={looks.albumCover}>
+        <View style={styles.album}>
+          <View style={styles.albumCover}>
             <Cover art="windows" />
           </View>
-          <Text style={looks.heading}>{copy.showcaseHeading}</Text>
-          <Text style={looks.band}>{copy.showcaseBand}</Text>
-          <Text style={looks.year}>{copy.showcaseYear}</Text>
+          <Text style={styles.heading}>{copy.showcaseHeading}</Text>
+          <Text style={styles.band}>{copy.showcaseBand}</Text>
+          <Text style={styles.year}>{copy.showcaseYear}</Text>
         </View>
 
         <View>
@@ -91,23 +91,23 @@ export function MiniPlayerShowcase() {
                   aria-current={isCurrent}
                   key={listed.id}
                   onPress={playThisSong}
-                  style={looks.song}
+                  style={styles.song}
                 >
-                  <Text style={looks.songNumber}>{rowNumber + 1}</Text>
+                  <Text style={styles.songNumber}>{rowNumber + 1}</Text>
                   <Text
                     numberOfLines={1}
-                    style={[looks.songTitle, isCurrent && looks.currentSong]}
+                    style={[styles.songTitle, isCurrent && styles.currentSong]}
                   >
                     {listed.title}
                   </Text>
-                  <Text style={looks.songLength}>{listed.length}</Text>
+                  <Text style={styles.songLength}>{listed.length}</Text>
                 </Pressable>
               )
             },
           )}
         </View>
 
-        <View onLayout={measureTabBar} style={looks.tabs}>
+        <View onLayout={measureTabBar} style={styles.tabs}>
           <TabBar defaultValue="albums" entrance="none" tabs={tabs} />
         </View>
 
@@ -124,7 +124,7 @@ export function MiniPlayerShowcase() {
               onSeek={sound.setPosition}
               playing={sound.isPlaying && sound.isLoading == false}
               position={sound.position}
-              style={looks.lyrics}
+              style={styles.lyrics}
             />
           }
           playing={sound.isPlaying}
@@ -155,7 +155,7 @@ export function MiniPlayerShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The app fills the sheet from edge to edge, like a phone's screen.
   screen: {
     height: 640,

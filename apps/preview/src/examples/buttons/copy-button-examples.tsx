@@ -27,8 +27,8 @@ export function CopyButtonExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.iconApi} name={copy.iconName} span="half">
-          <View style={looks.discount}>
-            <Text style={looks.code}>{copy.iconText}</Text>
+          <View style={styles.discount}>
+            <Text style={styles.code}>{copy.iconText}</Text>
             <CopyButton
               entrance="none"
               label={copy.iconLabel}
@@ -40,7 +40,7 @@ export function CopyButtonExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.sizesApi} name={copy.sizesName} span="half">
-          <View style={looks.sizes}>{SIZES.map(showSize)}</View>
+          <View style={styles.sizes}>{SIZES.map(showSize)}</View>
         </ExampleCase>
 
         <ExampleCase api={copy.offApi} name={copy.offName} span="half">
@@ -68,7 +68,7 @@ function showSize(size: CopyButtonSize) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   discount: {
     flexDirection: 'row',
     alignItems: 'center',

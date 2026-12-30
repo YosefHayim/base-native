@@ -1,11 +1,11 @@
 # The settings of the whole app
 
-Every component follows them. `components/ui/design/design.ts` holds the full list of choices, colors and sizes.
+Every component follows them. Set them in `components/ui/app-design.tsx`. The file `design/design.ts` of the package holds the full list of choices, colors and sizes.
 
 ## The look
 
 ```tsx
-import { createDesign } from '@/components/ui/design/design'
+import { createDesign } from 'touchmade/design'
 
 const design = createDesign({
   brand: '#0f766e',
@@ -31,7 +31,7 @@ const design = createDesign({
 
 A part of the app with another look gets its own `DesignProvider` inside the first one. It takes over what it doesn't say.
 
-When pages are built ahead of time (Expo Router with static output, Next.js), call `prepareDesign(design)` from `components/ui/design/design-provider` once, right after `createDesign`.
+When pages are built ahead of time (Expo Router with static output, Next.js), call `prepareDesign(design)` from `touchmade/design-provider` once, right after `createDesign`.
 
 ## Light and dark
 
@@ -42,7 +42,7 @@ When pages are built ahead of time (Expo Router with static output, Next.js), ca
 Your own sentences are translated the way the app already does it. The few words that a component says by itself go here:
 
 ```tsx
-import { createLanguage } from '@/components/ui/design/language'
+import { createLanguage } from 'touchmade/language'
 
 const german = createLanguage({
   locale: 'de-DE',
@@ -62,7 +62,7 @@ Without this nothing vibrates. Install `expo-haptics`, then hand the function ov
 
 ```tsx
 import * as Haptics from 'expo-haptics'
-import type { Feeling } from '@/components/ui/design/vibration'
+import type { Feeling } from 'touchmade/vibration'
 
 function vibrate(feeling: Feeling) {
   switch (feeling) {

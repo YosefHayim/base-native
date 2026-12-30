@@ -11,7 +11,7 @@ import {
 
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
 import { mixAmounts, useGlide } from '../hooks/use-glide'
@@ -119,7 +119,7 @@ export function RankedList({
   style,
   entrance,
 }: RankedListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('rankedList', englishWords, passedWords)
   const locale = useLocale()
   const [currentName, changeCurrentName] = useOwnValue(
@@ -170,7 +170,7 @@ export function RankedList({
 
   if (shownRow == null) {
     return (
-      <Entrance preset={entrance} style={[looks.frame, style]}>
+      <Entrance preset={entrance} style={[styles.frame, style]}>
         <View accessibilityLabel={label} role="group">
           <ChartEmpty>{words.empty}</ChartEmpty>
         </View>
@@ -215,12 +215,12 @@ export function RankedList({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View
         accessibilityLabel={label}
         onLayout={measureWidth}
         role="group"
-        style={[looks.rows, { height: visibleRows.length * ROW_HEIGHT }]}
+        style={[styles.rows, { height: visibleRows.length * ROW_HEIGHT }]}
       >
         {visibleRows.map(function showRow(row, index) {
           function chooseRow() {
@@ -269,12 +269,12 @@ function RankedRow({
   spokenRow,
   onPress,
 }: RankedRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const place = useGlidingPlace(top)
 
   return (
     <Animated.View
-      style={[looks.movingRow, { transform: [{ translateY: place }] }]}
+      style={[styles.movingRow, { transform: [{ translateY: place }] }]}
     >
       <Pressable
         accessibilityLabel={spokenRow}
@@ -282,19 +282,19 @@ function RankedRow({
         aria-selected={isShown}
         aria-pressed={isShown}
         onPress={onPress}
-        style={[looks.row, isShown && looks.shownRow]}
+        style={[styles.row, isShown && styles.shownRow]}
       >
-        <Text style={looks.place}>{row.place}</Text>
+        <Text style={styles.place}>{row.place}</Text>
 
-        <View style={looks.nameAndBar}>
-          <View style={looks.nameLine}>
-            <Text numberOfLines={1} style={looks.name}>
+        <View style={styles.nameAndBar}>
+          <View style={styles.nameLine}>
+            <Text numberOfLines={1} style={styles.name}>
               {row.name}
             </Text>
             <ChartAmount
               mostLetters={mostLetters}
               room={roomForAmount}
-              style={looks.amount}
+              style={styles.amount}
             >
               {amount}
             </ChartAmount>
@@ -308,7 +308,7 @@ function RankedRow({
 }
 
 function RowBar({ row, scale }: RowBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { start, length } = placeBar(row.amount, scale)
   const target = [start, length]
@@ -332,12 +332,12 @@ function RowBar({ row, scale }: RowBarProps) {
   }
 
   return (
-    <View aria-hidden={true} style={looks.barRoom}>
+    <View aria-hidden={true} style={styles.barRoom}>
       {row.place != null && row.amount != 0 && (
-        <View style={[looks.bar, barLook]} testID={`bar-${row.name}`} />
+        <View style={[styles.bar, barLook]} testID={`bar-${row.name}`} />
       )}
 
-      <View style={[looks.zero, { start: writePercent(zeroPlace) }]} />
+      <View style={[styles.zero, { start: writePercent(zeroPlace) }]} />
     </View>
   )
 }
@@ -354,8 +354,8 @@ const NAME_LINE = 20
 const BAR_GAP = 6
 const BAR_HEIGHT = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 16,
@@ -435,7 +435,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

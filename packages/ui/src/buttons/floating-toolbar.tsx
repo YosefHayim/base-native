@@ -12,7 +12,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { nameWithChoice } from '../design/spoken-name'
@@ -24,7 +28,8 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useMarkerStrength } from '../hooks/use-selection-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
+import type { IconName } from '../icons/icon'
+import { ToolIcon } from '../icons/single/tool-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingMarker } from '../motion/moving-marker'
 import { pickPhoneDirection } from '../motion/moving-number'
@@ -131,7 +136,7 @@ export function FloatingToolbar({
   entrance,
   style,
 }: FloatingToolbarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('floatingToolbar', englishWords, {
     ...passedWords,
     tools: label ?? passedWords?.tools,
@@ -365,7 +370,9 @@ export function FloatingToolbar({
     return (
       <Fragment key={group.id}>
         {place > 0 && (
-          <View style={[looks.divider, { opacity: picture.otherToolsShare }]} />
+          <View
+            style={[styles.divider, { opacity: picture.otherToolsShare }]}
+          />
         )}
         {group.tools.map(showRowTool)}
       </Fragment>
@@ -409,13 +416,13 @@ export function FloatingToolbar({
   return (
     <View
       pointerEvents="box-none"
-      style={[looks.frame, looks.atBottom, isAtTop && looks.atTop, style]}
+      style={[styles.frame, styles.atBottom, isAtTop && styles.atTop, style]}
     >
       <View
         dir="ltr"
         onLayout={measureRoom}
         pointerEvents="box-none"
-        style={[looks.room, pickPhoneDirection('ltr')]}
+        style={[styles.room, pickPhoneDirection('ltr')]}
       >
         <Entrance preset={entrance}>
           <View
@@ -423,18 +430,18 @@ export function FloatingToolbar({
             onKeyDown={followKeys}
             role="toolbar"
             style={[
-              looks.pill,
+              styles.pill,
               { width: picture.width, height: picture.height },
             ]}
           >
-            <View style={looks.window}>
+            <View style={styles.window}>
               <View
                 aria-hidden={isFolded}
                 dir={pageDirection}
                 inert={isFolded}
                 style={[
-                  looks.row,
-                  isAtTop && looks.rowAtTop,
+                  styles.row,
+                  isAtTop && styles.rowAtTop,
                   pickPhoneDirection(pageDirection),
                   { left: picture.rowLeft, width: rowWidth },
                 ]}
@@ -446,7 +453,7 @@ export function FloatingToolbar({
                     onMove={marker.followMarker}
                     radius={PILL_HEIGHT}
                     raised={false}
-                    style={looks.marker}
+                    style={styles.marker}
                     thickness={marker.thickness}
                   />
                 )}
@@ -474,8 +481,8 @@ export function FloatingToolbar({
                   dir={pageDirection}
                   inert={isOpen == false}
                   style={[
-                    looks.more,
-                    isAtTop && looks.moreAtTop,
+                    styles.more,
+                    isAtTop && styles.moreAtTop,
                     pickPhoneDirection(pageDirection),
                     {
                       left: (picture.width - moreSize.width) / 2,
@@ -498,22 +505,17 @@ export function FloatingToolbar({
                   accessibilityRole="button"
                   aria-expanded={false}
                   onPress={unfold}
-                  style={looks.unfold}
+                  style={styles.unfold}
                 >
                   {chosenTool == null && (
                     <View style={{ opacity: 1 - picture.otherToolsShare }}>
-                      <Icon
-                        color="foreground"
-                        height={20}
-                        name="tool"
-                        width={20}
-                      />
+                      <ToolIcon color="foreground" height={20} width={20} />
                     </View>
                   )}
                 </Pressable>
               )}
 
-              <View style={looks.rim} />
+              <View style={styles.rim} />
             </View>
           </View>
         </Entrance>
@@ -584,10 +586,10 @@ const NO_TOOLS: readonly FloatingTool[] = []
 const MORE_SLOT = 'more-tools'
 const EDGE_DISTANCE = 16
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const radius = readToolbarRadius(design)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     frame: {
       position: 'absolute',
       start: 0,
@@ -672,7 +674,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

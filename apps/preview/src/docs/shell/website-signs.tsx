@@ -19,7 +19,7 @@ const npmSide = 17
 // The brands keep their own colors: GitHub is black or white, npm is red.
 export function WebsiteSigns() {
   return (
-    <View style={looks.signs} testID="website-signs">
+    <View style={styles.signs} testID="website-signs">
       <SignLink href={githubUrl} label={en.topGithubLink}>
         <WebsiteMark name="github" width={signSide} />
       </SignLink>
@@ -44,8 +44,8 @@ function SignLink({ href, label, children }: SignLinkProps) {
     <HoverLink
       accessibilityLabel={label}
       href={href}
-      hoveredStyle={looks.hoveredSign}
-      style={looks.sign}
+      hoveredStyle={styles.hoveredSign}
+      style={styles.sign}
     >
       {children}
     </HoverLink>
@@ -144,7 +144,7 @@ function LineSign({ color = design.foreground, children }: LineSignProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   signs: {
     flexDirection: 'row',
     alignItems: 'center',

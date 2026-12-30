@@ -59,8 +59,8 @@ interface BankScreenProps {
 // One app, drawn once. The page shows it on three devices at the same time.
 export function BankApp({ bank, onBankChange }: BankScreenProps) {
   return (
-    <View style={looks.app}>
-      <View style={looks.screen}>
+    <View style={styles.app}>
+      <View style={styles.screen}>
         {bank.tab == 'home' && (
           <HomeScreen bank={bank} onBankChange={onBankChange} />
         )}
@@ -103,7 +103,7 @@ function HomeScreen({ bank, onBankChange }: BankScreenProps) {
         }}
       />
 
-      <View style={looks.payments}>
+      <View style={styles.payments}>
         {copy.bankPayments.map(function showPayment(payment) {
           return (
             <View key={payment.name} style={rowLooks.row}>
@@ -125,7 +125,7 @@ function CardScreen({ bank, onBankChange }: BankScreenProps) {
     <>
       <Text style={rowLooks.title}>{copy.bankCard}</Text>
 
-      <View style={[looks.middle, bank.isCardFrozen && looks.frozenCard]}>
+      <View style={[styles.middle, bank.isCardFrozen && styles.frozenCard]}>
         <CreditCard
           company={copy.bank}
           entrance="none"
@@ -157,7 +157,7 @@ function CardScreen({ bank, onBankChange }: BankScreenProps) {
 function GoalScreen({ bank, onBankChange }: BankScreenProps) {
   return (
     <>
-      <View style={looks.middle}>
+      <View style={styles.middle}>
         <SavingsJar
           format={writeEuros}
           label={copy.bankGoal}
@@ -189,7 +189,7 @@ function writeEuros(amount: number): string {
   return `€${writeWithCommas(amount)}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     flex: 1,
     minHeight: 0,

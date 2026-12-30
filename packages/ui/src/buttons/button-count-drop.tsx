@@ -95,16 +95,16 @@ export function ButtonCountDrop({
   }
 
   return (
-    <View style={looks.center}>
+    <View style={styles.center}>
       <Animated.View
-        style={[looks.part, round, { transform: followWay(back) }]}
+        style={[styles.part, round, { transform: followWay(back) }]}
       />
       <Animated.View
-        style={[looks.part, round, { transform: followWay(front) }]}
+        style={[styles.part, round, { transform: followWay(front) }]}
       />
       <Animated.View
         style={[
-          looks.part,
+          styles.part,
           {
             width: wayLength,
             height: radius * STRETCHED_SHARE * 2,
@@ -150,7 +150,7 @@ const WAY_DOWN = 18
 const SMALL_DROP_SHARE = 0.5
 const STRETCHED_SHARE = 0.72
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Everything in it is centered on the one point where the count rests.
   center: {
     width: 0,

@@ -61,12 +61,12 @@ function Draft({ isAttached, onAttach, onRemove }: DraftProps) {
   }
 
   return (
-    <Attachment entrance="fade" style={looks.file}>
+    <Attachment entrance="fade" style={styles.file}>
       <AttachmentMedia>
         <FileIcon entrance="none" height={32} kind="pdf" width={32} />
       </AttachmentMedia>
 
-      <AttachmentContent style={looks.words}>
+      <AttachmentContent style={styles.words}>
         <AttachmentTitle>{copy.showcaseFile}</AttachmentTitle>
         <AttachmentDescription>{copy.showcaseSize}</AttachmentDescription>
       </AttachmentContent>
@@ -80,7 +80,7 @@ function Draft({ isAttached, onAttach, onRemove }: DraftProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   file: {
     alignSelf: 'stretch',
   },

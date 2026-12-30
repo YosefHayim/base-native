@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
 
@@ -12,31 +12,31 @@ interface DayLeafProps {
 // A leaf of a paper calendar. It says the day of the week, which the written
 // date leaves out.
 export function DayLeaf({ day }: DayLeafProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
 
   return (
-    <View style={looks.leaf}>
-      <View style={[looks.binding, day != null && looks.chosenBinding]} />
+    <View style={styles.leaf}>
+      <View style={[styles.binding, day != null && styles.chosenBinding]} />
 
       {day == null && (
-        <View style={looks.unchosenDays}>
-          <View style={looks.dayDots}>
-            <View style={looks.dayDot} />
-            <View style={looks.dayDot} />
-            <View style={looks.dayDot} />
+        <View style={styles.unchosenDays}>
+          <View style={styles.dayDots}>
+            <View style={styles.dayDot} />
+            <View style={styles.dayDot} />
+            <View style={styles.dayDot} />
           </View>
 
-          <View style={looks.dayDots}>
-            <View style={looks.dayDot} />
-            <View style={looks.dayDot} />
-            <View style={looks.dayDot} />
+          <View style={styles.dayDots}>
+            <View style={styles.dayDot} />
+            <View style={styles.dayDot} />
+            <View style={styles.dayDot} />
           </View>
         </View>
       )}
 
       {day != null && (
-        <Text numberOfLines={1} style={looks.weekday}>
+        <Text numberOfLines={1} style={styles.weekday}>
           {day.toLocaleDateString(locale, { weekday: 'short' })}
         </Text>
       )}
@@ -51,8 +51,8 @@ const FIELD_EDGE = 5
 const DOT_SIDE = 3
 const DOT_GAP = 4
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     leaf: {
       flexShrink: 0,
       alignItems: 'center',
@@ -95,7 +95,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

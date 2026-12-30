@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -7,15 +7,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
-
-interface CollapsibleOpen {
-  isOpen: boolean
-  isDisabled: boolean
-  changeOpen: (nextOpen: boolean) => void
-}
+import { type CollapsibleOpen, SharedCollapsibleOpen } from './collapsible-open'
 
 interface CollapsibleProps {
   open?: boolean
@@ -47,7 +42,7 @@ export function Collapsible({
   style,
   entrance,
 }: CollapsibleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpen, setIsOpen] = useOwnValue(open, defaultOpen, onOpenChange)
 
   function changeOpen(nextOpen: boolean) {
@@ -67,7 +62,7 @@ export function Collapsible({
   return (
     <Entrance preset={entrance}>
       <SharedCollapsibleOpen value={openFlags}>
-        <View style={[looks.root, style]}>{children}</View>
+        <View style={[styles.root, style]}>{children}</View>
       </SharedCollapsibleOpen>
     </Entrance>
   )
@@ -78,13 +73,13 @@ export function CollapsibleTrigger({
   label,
   style,
 }: CollapsibleTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const openFlags = useCollapsibleOpen()
-  const restingLook = pickTriggerLook(openFlags.isDisabled, style, looks)
+  const restingLook = pickTriggerLook(openFlags.isDisabled, style, styles)
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [restingLook, looks.pressed]
+      return [restingLook, styles.pressed]
     }
 
     return restingLook
@@ -130,8 +125,8 @@ export function CollapsibleContent({
 
 const PRESSED_OPACITY = 0.6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       alignItems: 'stretch',
       gap: design.captionGap,
@@ -149,10 +144,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function useCollapsibleOpen(): CollapsibleOpen {
   const openFlags = useContext(SharedCollapsibleOpen)
@@ -167,16 +162,13 @@ function useCollapsibleOpen(): CollapsibleOpen {
 function pickTriggerLook(
   isDisabled: boolean,
   style: StyleProp<ViewStyle> | undefined,
-  looks: Looks,
+  styles: Styles,
 ) {
   if (isDisabled) {
-    return [looks.trigger, looks.disabled, style]
+    return [styles.trigger, styles.disabled, style]
   }
 
-  return [looks.trigger, style]
+  return [styles.trigger, style]
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedCollapsibleOpen = createContext<CollapsibleOpen | null>(null)
-
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

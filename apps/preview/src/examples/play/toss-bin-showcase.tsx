@@ -29,19 +29,19 @@ export function TossBinShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.heading}</Text>
-        <Text style={looks.quiet}>{copy.showcase.line}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcase.heading}</Text>
+        <Text style={styles.quiet}>{copy.showcase.line}</Text>
       </View>
 
       <TossBin
         onTossedIdsChange={setTossedIds}
-        style={looks.bin}
+        style={styles.bin}
         things={notes}
         tossedIds={tossedIds}
       />
 
-      <View style={looks.footer}>
+      <View style={styles.footer}>
         {tossedIds.length > 0 && (
           <Button
             entrance="none"
@@ -66,7 +66,7 @@ export function TossBinShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

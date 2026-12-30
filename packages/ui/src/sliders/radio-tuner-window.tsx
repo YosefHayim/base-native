@@ -10,7 +10,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import {
   listNearLines,
@@ -45,13 +45,13 @@ interface NoisyNameProps {
 
 // The light behind the glass. It wakes up as a station comes in.
 export function TunerLamp({ signal }: TunerLampProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lampId = useId()
   const shadeId = useId()
   const glassId = useId()
 
   return (
-    <View aria-hidden={true} style={looks.fill}>
+    <View aria-hidden={true} style={styles.fill}>
       <Svg
         height="100%"
         preserveAspectRatio="none"
@@ -97,7 +97,7 @@ export function TunerStrip({
   formatMark,
 }: TunerStripProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const middle = width / 2
 
   const lines = listNearLines({
@@ -121,7 +121,7 @@ export function TunerStrip({
   }
 
   return (
-    <View style={looks.strip}>
+    <View style={styles.strip}>
       <Svg height={STRIP_HEIGHT} width={width}>
         {lines.map(function drawLine(line) {
           const shift = readShift(readLineValue(line, scale.step))
@@ -182,7 +182,7 @@ export function TunerStrip({
         />
       </Svg>
 
-      <View style={looks.numbers}>
+      <View style={styles.numbers}>
         {longLines.map(function writeNumber(line) {
           const lineValue = readLineValue(line, scale.step)
           const shift = readShift(lineValue)
@@ -193,7 +193,7 @@ export function TunerStrip({
           }
 
           return (
-            <Text key={line} numberOfLines={1} style={[looks.number, place]}>
+            <Text key={line} numberOfLines={1} style={[styles.number, place]}>
               {formatMark(lineValue)}
             </Text>
           )
@@ -211,19 +211,19 @@ export function NoisyName({
   noisePlace,
   isMotionReduced,
 }: NoisyNameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const clearness = { opacity: 0.2 + signal * 0.8 }
 
   if (isMotionReduced || signal > 0.985) {
     return (
-      <Text numberOfLines={1} style={[looks.name, clearness]}>
+      <Text numberOfLines={1} style={[styles.name, clearness]}>
         {name}
       </Text>
     )
   }
 
   return (
-    <View style={[looks.bands, clearness]}>
+    <View style={[styles.bands, clearness]}>
       {BANDS.map(function showBand(band) {
         const wideWave = Math.sin(band * 0.55 + noisePlace * 0.7)
         const fineWave = Math.sin(band * 2.3 - noisePlace * 1.9) * 0.12
@@ -236,8 +236,8 @@ export function NoisyName({
         }
 
         return (
-          <View key={band} style={[looks.band, bandPlace]}>
-            <Text numberOfLines={1} style={[looks.name, nameShift]}>
+          <View key={band} style={[styles.band, bandPlace]}>
+            <Text numberOfLines={1} style={[styles.name, nameShift]}>
               {name}
             </Text>
           </View>
@@ -294,8 +294,8 @@ function readLight(shift: number, middle: number): number {
   return 1 - away * away
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       position: 'absolute',
       top: 0,
@@ -346,7 +346,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

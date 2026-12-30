@@ -21,9 +21,9 @@ function FullWidthExample() {
   }
 
   return (
-    <View style={looks.page}>
-      <Text style={looks.heading}>{copy.pageHeading}</Text>
-      <Text style={looks.line}>{pageLine}</Text>
+    <View style={styles.page}>
+      <Text style={styles.heading}>{copy.pageHeading}</Text>
+      <Text style={styles.line}>{pageLine}</Text>
       <FloatingButton
         entrance="none"
         label={copy.continueLabel}
@@ -45,9 +45,9 @@ function BesideExample() {
   }
 
   return (
-    <View style={looks.page}>
-      <Text style={looks.heading}>{copy.pageHeading}</Text>
-      <Text style={looks.line}>{pageLine}</Text>
+    <View style={styles.page}>
+      <Text style={styles.heading}>{copy.pageHeading}</Text>
+      <Text style={styles.line}>{pageLine}</Text>
       <FloatingButton
         entrance="none"
         label={copy.saveLabel}
@@ -78,7 +78,7 @@ export function FloatingButtonExamples() {
 
 const pageHeight = 168
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     alignSelf: 'stretch',
     width: '100%',

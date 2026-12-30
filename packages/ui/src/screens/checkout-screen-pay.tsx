@@ -1,8 +1,8 @@
 import type { RefObject } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { LockIcon } from '../icons/single/lock-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
 import type { CheckoutPayment } from './checkout-payment'
@@ -43,16 +43,16 @@ export function CheckoutPay({
   onOtherPayment,
 }: CheckoutPayProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { status } = payment
   const isUnsure = status == 'unsure' || status == 'checking'
 
   if (isUnsure) {
     return (
-      <View style={looks.whole}>
-        <View ref={newsRef} style={looks.sentence}>
-          <Text style={looks.strong}>{words.unsure}</Text>
-          <Text style={looks.quiet}>{words.unsureLine}</Text>
+      <View style={styles.whole}>
+        <View ref={newsRef} style={styles.sentence}>
+          <Text style={styles.strong}>{words.unsure}</Text>
+          <Text style={styles.quiet}>{words.unsureLine}</Text>
         </View>
         <ScreenButton
           isWaiting={status == 'checking'}
@@ -85,15 +85,15 @@ export function CheckoutPay({
   }
 
   return (
-    <View style={looks.whole}>
+    <View style={styles.whole}>
       <View ref={newsRef}>
         <CrossFade name={pickNews()}>
           {isPaying && (
-            <View style={looks.sentence}>
-              <Text style={looks.strong}>
+            <View style={styles.sentence}>
+              <Text style={styles.strong}>
                 {words.paying.replace('{amount}', amount)}
               </Text>
-              <Text style={looks.quiet}>{words.payingLine}</Text>
+              <Text style={styles.quiet}>{words.payingLine}</Text>
             </View>
           )}
 
@@ -106,11 +106,11 @@ export function CheckoutPay({
           )}
 
           {status == 'not-charged' && problem == null && (
-            <Text style={looks.quiet}>{words.notCharged}</Text>
+            <Text style={styles.quiet}>{words.notCharged}</Text>
           )}
 
           {status == 'ready' && problem == null && amountBefore != null && (
-            <Text style={looks.quiet}>
+            <Text style={styles.quiet}>
               {words.totalBefore.replace('{amount}', amountBefore)}
             </Text>
           )}
@@ -121,10 +121,9 @@ export function CheckoutPay({
         isWaiting={isPaying}
         label={payLabel}
         sign={
-          <Icon
+          <LockIcon
             color={design.primaryForeground}
             height={18}
-            name="lock"
             strokeWidth={1.75}
             width={18}
           />
@@ -140,13 +139,13 @@ export function CheckoutPay({
         />
       )}
 
-      {note != null && <Text style={looks.note}>{note}</Text>}
+      {note != null && <Text style={styles.note}>{note}</Text>}
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       gap: 12,
     },
@@ -175,7 +174,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

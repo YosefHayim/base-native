@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
@@ -115,7 +115,7 @@ export function LegalScreen({
   onBack,
 }: LegalScreenProps) {
   const words = useWords('legalScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [version, setVersion] = useState<LegalVersion>(defaultVersion)
   const [isContentsOpen, setIsContentsOpen] = useState(false)
   const { isSending, problem, send } = useScreenSend(words.failed)
@@ -180,7 +180,7 @@ export function LegalScreen({
       <>
         <Text
           accessibilityLiveRegion="polite"
-          style={[looks.problem, problem == null && looks.noProblem]}
+          style={[styles.problem, problem == null && styles.noProblem]}
         >
           {problem?.message}
         </Text>
@@ -229,10 +229,10 @@ export function LegalScreen({
       }
       onBack={onBack}
     >
-      <Text accessibilityRole="header" style={looks.title}>
+      <Text accessibilityRole="header" style={styles.title}>
         {title}
       </Text>
-      <Text style={looks.updated}>{words.updated(updatedOn)}</Text>
+      <Text style={styles.updated}>{words.updated(updatedOn)}</Text>
 
       <VersionTabs
         sections={sections}
@@ -241,7 +241,7 @@ export function LegalScreen({
         onChange={changeVersion}
       />
 
-      <Text style={looks.whatCounts}>{whatCounts}</Text>
+      <Text style={styles.whatCounts}>{whatCounts}</Text>
 
       {sections.map(function showSection(section, position) {
         return (
@@ -260,7 +260,7 @@ export function LegalScreen({
       })}
 
       {onAsk != null && (
-        <View style={looks.ask}>
+        <View style={styles.ask}>
           <ScreenButton label={words.ask} variant="outline" onPress={onAsk} />
         </View>
       )}
@@ -277,7 +277,7 @@ interface VersionTabsProps {
 
 // Both versions say how long they take, so nobody has to guess.
 function VersionTabs({ sections, version, words, onChange }: VersionTabsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const shortTexts = sections.map(function pickShort(section) {
     return section.short
@@ -298,7 +298,7 @@ function VersionTabs({ sections, version, words, onChange }: VersionTabsProps) {
   })
 
   return (
-    <View accessibilityRole="tablist" style={looks.tabs}>
+    <View accessibilityRole="tablist" style={styles.tabs}>
       <VersionTab
         isChosen={version == 'full'}
         label={words.fullText}
@@ -327,19 +327,19 @@ interface VersionTabProps {
 }
 
 function VersionTab({ isChosen, label, minutes, onPress }: VersionTabProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityRole="tab"
       aria-selected={isChosen}
-      style={[looks.tab, isChosen && looks.tabChosen]}
+      style={[styles.tab, isChosen && styles.tabChosen]}
       onPress={onPress}
     >
-      <Text style={[looks.tabLabel, isChosen && looks.tabLabelChosen]}>
+      <Text style={[styles.tabLabel, isChosen && styles.tabLabelChosen]}>
         {label}
       </Text>
-      <Text style={looks.tabMinutes}>{minutes}</Text>
+      <Text style={styles.tabMinutes}>{minutes}</Text>
     </Pressable>
   )
 }
@@ -361,23 +361,23 @@ function Section({
   partRef,
   onReadInFull,
 }: SectionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const heading = (
     <>
-      <View style={looks.sectionHeading}>
-        <Text style={looks.sectionNumber}>{number}</Text>
-        <Text accessibilityRole="header" style={looks.sectionTitle}>
+      <View style={styles.sectionHeading}>
+        <Text style={styles.sectionNumber}>{number}</Text>
+        <Text accessibilityRole="header" style={styles.sectionTitle}>
           {section.title}
         </Text>
-        {section.changed && <Text style={looks.changed}>{changedLabel}</Text>}
+        {section.changed && <Text style={styles.changed}>{changedLabel}</Text>}
       </View>
-      <Text style={looks.short}>{section.short}</Text>
+      <Text style={styles.short}>{section.short}</Text>
     </>
   )
 
   function pickSectionLook({ pressed }: PressableStateCallbackType) {
-    return [looks.sectionShort, pressed && looks.pressed]
+    return [styles.sectionShort, pressed && styles.pressed]
   }
 
   if (isFull == false) {
@@ -397,13 +397,13 @@ function Section({
   }
 
   return (
-    <View ref={partRef} style={looks.sectionFull}>
+    <View ref={partRef} style={styles.sectionFull}>
       {heading}
 
-      <View style={looks.paragraphs}>
+      <View style={styles.paragraphs}>
         {section.paragraphs.map(function showParagraph(paragraph) {
           return (
-            <Text key={paragraph} selectable={true} style={looks.paragraph}>
+            <Text key={paragraph} selectable={true} style={styles.paragraph}>
               {paragraph}
             </Text>
           )
@@ -430,7 +430,7 @@ function ContentsButton({
   onPress,
 }: ContentsButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   let label = openLabel
   let shownWords = whereAmI
@@ -447,10 +447,10 @@ function ContentsButton({
       accessibilityLabel={label}
       accessibilityRole="button"
       aria-expanded={isOpen}
-      style={looks.contentsButton}
+      style={styles.contentsButton}
       onPress={onPress}
     >
-      <Text numberOfLines={1} style={looks.contentsButtonWords}>
+      <Text numberOfLines={1} style={styles.contentsButtonWords}>
         {shownWords}
       </Text>
       <Icon
@@ -476,15 +476,15 @@ function Contents({
   changedLabel,
   onOpen,
 }: ContentsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.contentsRow, pressed && looks.pressed]
+    return [styles.contentsRow, pressed && styles.pressed]
   }
 
   return (
-    <Entrance preset="fade" style={looks.contents}>
-      <ScrollView contentContainerStyle={looks.contentsList}>
+    <Entrance preset="fade" style={styles.contents}>
+      <ScrollView contentContainerStyle={styles.contentsList}>
         {sections.map(function showRow(section, position) {
           const isCurrent = section.id == currentSectionId
           let spokenTitle = section.title
@@ -504,17 +504,17 @@ function Contents({
                 onOpen(section.id)
               }}
             >
-              <Text style={looks.contentsNumber}>{position + 1}</Text>
+              <Text style={styles.contentsNumber}>{position + 1}</Text>
               <Text
                 style={[
-                  looks.contentsTitle,
-                  isCurrent && looks.contentsTitleCurrent,
+                  styles.contentsTitle,
+                  isCurrent && styles.contentsTitleCurrent,
                 ]}
               >
                 {section.title}
               </Text>
               {section.changed && (
-                <Text style={looks.changed}>{changedLabel}</Text>
+                <Text style={styles.changed}>{changedLabel}</Text>
               )}
             </Pressable>
           )
@@ -526,8 +526,8 @@ function Contents({
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     title: {
       color: design.foreground,
       fontSize: 30,
@@ -695,7 +695,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

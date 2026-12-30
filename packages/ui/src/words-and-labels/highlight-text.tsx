@@ -1,6 +1,6 @@
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { splitSearchedText } from './highlight-text-rules'
 import { Text } from './text'
 
@@ -25,12 +25,12 @@ export function HighlightText({
   markStyle,
   style,
 }: HighlightTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const parts = splitSearchedText(text, search)
-  const markLooks = { marker: looks.marker, quiet: looks.quiet }
+  const markLooks = { marker: styles.marker, quiet: styles.quiet }
 
   return (
-    <Text numberOfLines={numberOfLines} style={[looks.text, style]}>
+    <Text numberOfLines={numberOfLines} style={[styles.text, style]}>
       {parts.map(function showPart(part) {
         if (part.isMarked == false) {
           return part.words
@@ -50,8 +50,8 @@ export function HighlightText({
 const MARKER_YELLOW = '#ffe07a'
 const MARKER_INK = '#1c1917'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     text: {
       color: design.foreground,
       fontSize: design.labelSize,
@@ -67,7 +67,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

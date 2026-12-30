@@ -36,7 +36,7 @@ function ThirtySeconds() {
   }
 
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <VideoTrimmer
         duration={30}
         entrance="none"
@@ -207,7 +207,7 @@ export const PlaysOnlyThePart: Story = {
   play: playOnlyThePart,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   column: {
     width: FILM_WIDTH,
     gap: 12,

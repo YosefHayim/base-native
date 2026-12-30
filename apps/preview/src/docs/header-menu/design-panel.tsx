@@ -92,7 +92,7 @@ function LookSign({ settings }: LookProps) {
     backgroundColor: primary,
   }
 
-  return <View style={[looks.swatch, swatch]} />
+  return <View style={[styles.swatch, swatch]} />
 }
 
 function DressedControls({ settings }: LookProps) {
@@ -105,9 +105,9 @@ function DressedControls({ settings }: LookProps) {
         colorMode={pageTheme}
         design={createDesignFromSettings(settings)}
       >
-        <View style={looks.controls}>
-          <View style={looks.reminder}>
-            <Text style={looks.reminderLabel}>{words.reminder}</Text>
+        <View style={styles.controls}>
+          <View style={styles.reminder}>
+            <Text style={styles.reminderLabel}>{words.reminder}</Text>
             <Switch
               checked={isReminderOn}
               entrance="none"
@@ -123,7 +123,7 @@ function DressedControls({ settings }: LookProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   swatch: {
     width: 22,
     height: 22,

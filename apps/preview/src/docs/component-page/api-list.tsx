@@ -64,11 +64,11 @@ export function ApiList({
     })
 
   return (
-    <View style={looks.list}>
-      <WindowBox id="api-tools" style={looks.tools} windowLooks={toolsLooks}>
+    <View style={styles.list}>
+      <WindowBox id="api-tools" style={styles.tools} windowLooks={toolsLooks}>
         <WindowBox
           id="api-search"
-          style={looks.search}
+          style={styles.search}
           windowLooks={searchLooks}
         >
           <Icon color="mutedForeground" height={16} name="search" width={16} />
@@ -78,7 +78,7 @@ export function ApiList({
             autoCorrect={false}
             placeholder={en.apiSearch}
             placeholderTextColor={design.mutedForeground}
-            style={looks.searchInput}
+            style={styles.searchInput}
             value={typedText}
             onChangeText={setTypedText}
           />
@@ -93,7 +93,7 @@ export function ApiList({
       </WindowBox>
 
       {shownParts.length == 0 && (
-        <Text style={looks.nothing}>{en.apiNothing}</Text>
+        <Text style={styles.nothing}>{en.apiNothing}</Text>
       )}
 
       {shownParts.map(function showPart(part) {
@@ -147,17 +147,17 @@ function ApiPart({
         <Text
           aria-level={3}
           role="heading"
-          style={looks.partName}
+          style={styles.partName}
           testID="part"
         >
           {part.partName}
         </Text>
       )}
 
-      <View aria-hidden style={looks.names} testID="setting-names">
-        <Text style={looks.columnName}>{en.apiName}</Text>
-        <Text style={looks.columnName}>{en.apiMeaning}</Text>
-        <Text style={looks.columnName}>{en.apiDefault}</Text>
+      <View aria-hidden style={styles.names} testID="setting-names">
+        <Text style={styles.columnName}>{en.apiName}</Text>
+        <Text style={styles.columnName}>{en.apiMeaning}</Text>
+        <Text style={styles.columnName}>{en.apiDefault}</Text>
       </View>
 
       <View role="list">
@@ -180,10 +180,10 @@ function ApiPart({
         <Pressable
           aria-expanded={isUnfolded}
           role="button"
-          style={looks.fold}
+          style={styles.fold}
           onPress={toggleFold}
         >
-          <Text style={looks.foldLabel}>{foldLabel}</Text>
+          <Text style={styles.foldLabel}>{foldLabel}</Text>
         </Pressable>
       )}
     </View>
@@ -204,27 +204,27 @@ function SettingRow({ setting, canTry, isHidden, onTry }: SettingRowProps) {
   return (
     <View
       role="listitem"
-      style={[looks.setting, isHidden && looks.hidden]}
+      style={[styles.setting, isHidden && styles.hidden]}
       testID="setting"
     >
-      <View style={looks.nameCell}>
-        <Text style={looks.name} testID="setting-name">
+      <View style={styles.nameCell}>
+        <Text style={styles.name} testID="setting-name">
           {name}
         </Text>
         {isRequired && (
-          <Text style={looks.required} testID="setting-required">
+          <Text style={styles.required} testID="setting-required">
             {en.apiRequired}
           </Text>
         )}
       </View>
 
-      <View style={looks.meaningCell}>
-        <View style={looks.kinds} testID="setting-kinds">
+      <View style={styles.meaningCell}>
+        <View style={styles.kinds} testID="setting-kinds">
           {kinds.map(function showKind(kind) {
             return (
               <Text
                 key={kind}
-                style={[looks.kind, kinds.length > 1 && looks.choice]}
+                style={[styles.kind, kinds.length > 1 && styles.choice]}
               >
                 <KindName kind={kind} />
               </Text>
@@ -232,15 +232,15 @@ function SettingRow({ setting, canTry, isHidden, onTry }: SettingRowProps) {
           })}
         </View>
         {meaning != '' && (
-          <Text style={looks.meaning} testID="setting-meaning">
+          <Text style={styles.meaning} testID="setting-meaning">
             {meaning}
           </Text>
         )}
       </View>
 
-      <View style={looks.defaultCell}>
+      <View style={styles.defaultCell}>
         {defaultValue != null && (
-          <Text style={looks.default} testID="setting-default">
+          <Text style={styles.default} testID="setting-default">
             {defaultValue}
           </Text>
         )}
@@ -249,10 +249,10 @@ function SettingRow({ setting, canTry, isHidden, onTry }: SettingRowProps) {
             accessibilityLabel={en.apiTryLabel.replace('{name}', name)}
             hitSlop={8}
             role="button"
-            style={looks.try}
+            style={styles.try}
             onPress={onTry}
           >
-            <Text style={looks.tryLabel}>{en.apiTry}</Text>
+            <Text style={styles.tryLabel}>{en.apiTry}</Text>
           </Pressable>
         )}
       </View>
@@ -264,7 +264,7 @@ function SettingRow({ setting, canTry, isHidden, onTry }: SettingRowProps) {
 function KindName({ kind }: { kind: string }) {
   if (kind == 'EntrancePreset') {
     return (
-      <Link href="/components/entrance" style={looks.linkedKind}>
+      <Link href="/components/entrance" style={styles.linkedKind}>
         {kind}
       </Link>
     )
@@ -273,7 +273,7 @@ function KindName({ kind }: { kind: string }) {
   return kind
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     gap: 28,
   },

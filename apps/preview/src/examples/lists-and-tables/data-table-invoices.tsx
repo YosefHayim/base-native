@@ -133,16 +133,16 @@ interface StatusCellProps {
 
 function StatusCell({ status }: StatusCellProps) {
   return (
-    <View style={looks.status}>
-      <View style={[looks.dot, STATUS_LOOKS[status]]} />
-      <Text numberOfLines={1} style={looks.statusLabel}>
+    <View style={styles.status}>
+      <View style={[styles.dot, STATUS_LOOKS[status]]} />
+      <Text numberOfLines={1} style={styles.statusLabel}>
         {status}
       </Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   status: {
     alignItems: 'center',
     flexDirection: 'row',
@@ -175,8 +175,8 @@ const looks = StyleSheet.create({
 })
 
 const STATUS_LOOKS = {
-  Paid: looks.paid,
-  Open: looks.open,
-  Overdue: looks.overdue,
-  Draft: looks.draft,
+  Paid: styles.paid,
+  Open: styles.open,
+  Overdue: styles.overdue,
+  Draft: styles.draft,
 }

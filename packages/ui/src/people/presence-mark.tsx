@@ -53,7 +53,10 @@ export function PresenceMark({
 
   if (label == null) {
     return (
-      <View aria-hidden={true} style={[looks.mark, plateLook, ringLook, style]}>
+      <View
+        aria-hidden={true}
+        style={[styles.mark, plateLook, ringLook, style]}
+      >
         {drawing}
       </View>
     )
@@ -64,7 +67,7 @@ export function PresenceMark({
       accessible={true}
       aria-label={label}
       role="img"
-      style={[looks.mark, plateLook, ringLook, style]}
+      style={[styles.mark, plateLook, ringLook, style]}
     >
       {drawing}
     </View>
@@ -131,7 +134,7 @@ export function usePresenceWords() {
 const ONLINE_COLOR = '#16a34a'
 const AWAY_COLOR = '#e08a00'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   mark: {
     flexShrink: 0,
     pointerEvents: 'none',

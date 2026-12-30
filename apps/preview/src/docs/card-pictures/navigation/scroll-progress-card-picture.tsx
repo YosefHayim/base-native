@@ -13,31 +13,31 @@ const TEXT_LINES = [168, 200, 188, 120]
 // Someone in the middle of the second section.
 export function ScrollProgressCardPicture() {
   return (
-    <View aria-hidden style={looks.frame}>
-      <View style={looks.line}>
+    <View aria-hidden style={styles.frame}>
+      <View style={styles.line}>
         {PIECES.map(function drawPiece({ width, read }) {
           const isCurrent = read > 0 && read < width
 
           return (
             <View
               key={width}
-              style={[looks.piece, isCurrent && looks.current, { width }]}
+              style={[styles.piece, isCurrent && styles.current, { width }]}
             >
-              <View style={[looks.read, { width: read }]} />
+              <View style={[styles.read, { width: read }]} />
             </View>
           )
         })}
       </View>
 
-      <View style={looks.heading} />
+      <View style={styles.heading} />
       {TEXT_LINES.map(function drawText(width) {
-        return <View key={width} style={[looks.text, { width }]} />
+        return <View key={width} style={[styles.text, { width }]} />
       })}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 200,
     gap: 9,

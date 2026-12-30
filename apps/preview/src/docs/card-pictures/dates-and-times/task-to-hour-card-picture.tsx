@@ -9,13 +9,13 @@ export function TaskToHourCardPicture() {
       defaultTasks={copy.showcaseTasks}
       fromHour={9}
       size="sm"
-      style={looks.plan}
+      style={styles.plan}
       toHour={11}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plan: {
     width: 232,
     alignSelf: 'center',

@@ -3,13 +3,13 @@ import { PermissionPreview } from 'touchmade/permission-preview'
 
 export function PermissionPreviewCardPicture() {
   return (
-    <View style={looks.thumbnail}>
+    <View style={styles.thumbnail}>
       <PermissionPreview kind="location" />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   thumbnail: {
     width: 220,
     transform: [{ scale: 0.75 }],

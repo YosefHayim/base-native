@@ -159,8 +159,8 @@ export function Phones({
   }
 
   return (
-    <View style={[looks.phones, room]}>
-      <View id="stage-phone-switch" style={looks.switch}>
+    <View style={[styles.phones, room]}>
+      <View id="stage-phone-switch" style={styles.switch}>
         <Segments
           chosen={choice}
           hasLabels={true}
@@ -174,13 +174,13 @@ export function Phones({
       <View
         id="stage-phones"
         style={[
-          looks.row,
+          styles.row,
           {
             width: room.width,
             height: phonesHeight + phoneRoom.seenShadowHeight,
             marginBottom: -phoneRoom.seenShadowHeight,
           },
-          rowWidth > room.width && looks.slidingRow,
+          rowWidth > room.width && styles.slidingRow,
         ]}
         {...(isWaiting && { testID: 'waiting-phones' })}
       >
@@ -190,7 +190,7 @@ export function Phones({
       </View>
 
       {hint != null && isWaiting == false && (
-        <Text id="stage-phone-hint" numberOfLines={2} style={looks.hint}>
+        <Text id="stage-phone-hint" numberOfLines={2} style={styles.hint}>
           {hint}
         </Text>
       )}
@@ -219,7 +219,7 @@ function readDistance(iphoneMiddle: number, androidMiddle: number) {
   return androidMiddle - iphoneMiddle - phoneRoom.betweenSlots
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phones: {
     alignItems: 'center',
   },

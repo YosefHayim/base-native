@@ -28,9 +28,9 @@ export function CascadePickerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.shopTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.shopLine}</Text>
+        <Text style={styles.line}>{copy.shopLine}</Text>
       </View>
 
       <CascadePicker
@@ -43,14 +43,14 @@ export function CascadePickerShowcase() {
         value={areaPath}
       />
 
-      <Text role="status" style={looks.line}>
+      <Text role="status" style={styles.line}>
         {summary}
       </Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: { gap: 4 },
   line: { color: design.mutedForeground, fontSize: 13 },
 })

@@ -15,21 +15,21 @@ import copy from '@/copy/card.json'
 
 function CardStory() {
   return (
-    <Card style={looks.card}>
+    <Card style={styles.card}>
       <CardHeader>
         <CardTitle>{copy.cardTitle}</CardTitle>
         <CardDescription>{copy.cardDescription}</CardDescription>
         <CardAction>
-          <Text style={looks.action}>{copy.cardAction}</Text>
+          <Text style={styles.action}>{copy.cardAction}</Text>
         </CardAction>
       </CardHeader>
 
       <CardContent>
-        <Text style={looks.message}>{copy.cardMessage}</Text>
+        <Text style={styles.message}>{copy.cardMessage}</Text>
       </CardContent>
 
       <CardFooter>
-        <Text style={looks.footer}>{copy.cardFooter}</Text>
+        <Text style={styles.footer}>{copy.cardFooter}</Text>
       </CardFooter>
     </Card>
   )
@@ -46,7 +46,7 @@ type Story = StoryObj<typeof meta>
 
 export const Composed: Story = {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     maxWidth: design.dialogMaxWidth,
   },

@@ -3,8 +3,8 @@ import { StyleSheet, View, type ViewInstance } from 'react-native'
 import { Button } from '../buttons/button'
 import { ChipGroup } from '../choices/chip-group'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useStyles } from '../design/design-provider'
+import { CopyIcon } from '../icons/single/copy-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { WEEK_DAYS, type WeekDay } from './weekly-hours-rules'
 import { type WeeklyHoursWords, writeShortDayName } from './weekly-hours-words'
@@ -27,7 +27,7 @@ export function WeeklyHoursCopy({
 }: WeeklyHoursCopyProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [chosenDays, setChosenDays] = useState<readonly string[]>([])
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const opener = useRef<ViewInstance>(null)
 
   function handleOpen() {
@@ -58,7 +58,7 @@ export function WeeklyHoursCopy({
       <View ref={opener} collapsable={false}>
         <Button
           entrance="none"
-          icon={<Icon height={16} name="copy" width={16} />}
+          icon={<CopyIcon height={16} width={16} />}
           label={words.copyHours}
           size="sm"
           variant="ghost"
@@ -74,7 +74,7 @@ export function WeeklyHoursCopy({
         mostWidth={PANEL_WIDTH}
         onClose={handleClose}
       >
-        <View style={looks.panel}>
+        <View style={styles.panel}>
           <ChipGroup
             chips={dayChips}
             entrance="none"
@@ -87,14 +87,7 @@ export function WeeklyHoursCopy({
           <Button
             disabled={chosenDays.length == 0}
             entrance="none"
-            icon={
-              <Icon
-                color="primaryForeground"
-                height={16}
-                name="copy"
-                width={16}
-              />
-            }
+            icon={<CopyIcon color="primaryForeground" height={16} width={16} />}
             label={words.copy}
             onPress={handleCopy}
           />
@@ -106,8 +99,8 @@ export function WeeklyHoursCopy({
 
 const PANEL_WIDTH = 280
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     panel: {
       width: PANEL_WIDTH,
       gap: design.dialogGap,
@@ -115,7 +108,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -18,7 +18,7 @@ export function ModelSelectorCardPicture() {
       }
       defaultValue={copy.showcaseDraft}
       entrance="none"
-      style={looks.field}
+      style={styles.field}
       onSend={ignorePress}
     />
   )
@@ -26,7 +26,7 @@ export function ModelSelectorCardPicture() {
 
 function ignorePress() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: 232,
     alignSelf: 'center',

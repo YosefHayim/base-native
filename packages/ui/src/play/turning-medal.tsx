@@ -12,9 +12,9 @@ import { isScreenReaderClick } from '../buttons/confirm-slider'
 import { readContrast } from '../design/brand-colors'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
@@ -103,7 +103,7 @@ export function TurningMedal({
 }: TurningMedalProps) {
   const words = useWords('turningMedal', englishWords, { turn: turnLabel })
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
 
   const [halfTurns, setHalfTurns] = useState(
@@ -282,7 +282,7 @@ export function TurningMedal({
 
   return (
     <View
-      style={[looks.outside, disabled && looks.off, style]}
+      style={[styles.outside, disabled && styles.off, style]}
       {...frameTouches}
     >
       <View
@@ -293,18 +293,18 @@ export function TurningMedal({
         accessible
         onAccessibilityTap={turnOver}
         onKeyDown={handleKeyDown}
-        style={[looks.medal, { width: size, height: size }]}
+        style={[styles.medal, { width: size, height: size }]}
         tabIndex={0}
         {...pictureTouches}
         {...(Platform.OS == 'web' && { onClick: handleWebClick })}
       >
-        <View style={looks.untouchable}>
+        <View style={styles.untouchable}>
           <Metal degrees={turn.at} metal={metalColor} size={size} />
         </View>
 
         <View
           style={[
-            looks.face,
+            styles.face,
             { transform: [{ translateX: shift }, { scaleX: widthShare }] },
           ]}
         >
@@ -327,7 +327,7 @@ export function TurningMedal({
 }
 
 function Engraving({ icon, record, date, side, size, ink }: EngravingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const roomWidth = size * 0.58
 
   if (side == 'front') {
@@ -335,7 +335,7 @@ function Engraving({ icon, record, date, side, size, ink }: EngravingProps) {
 
     return (
       <View style={{ width: iconSize, height: iconSize }}>
-        <View style={looks.lowerEdge}>
+        <View style={styles.lowerEdge}>
           <Icon
             color={EDGE_LIGHT}
             height={iconSize}
@@ -362,21 +362,23 @@ function Engraving({ icon, record, date, side, size, ink }: EngravingProps) {
   })
 
   return (
-    <View style={looks.engraving}>
+    <View style={styles.engraving}>
       <Text
         numberOfLines={1}
         style={[
-          looks.record,
+          styles.record,
           { color: ink, fontSize: recordSize, lineHeight: recordSize * 1.25 },
         ]}
       >
         {record}
       </Text>
-      <View style={[looks.line, { width: size * 0.2, backgroundColor: ink }]} />
+      <View
+        style={[styles.line, { width: size * 0.2, backgroundColor: ink }]}
+      />
       <Text
         numberOfLines={1}
         style={[
-          looks.date,
+          styles.date,
           { color: ink, fontSize: dateSize, lineHeight: dateSize * 1.5 },
         ]}
       >
@@ -412,8 +414,8 @@ const DARK_INK = '#1c1917'
 const LIGHT_INK = '#fafaf9'
 const EDGE_LIGHT = 'rgba(255, 255, 255, 0.6)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignItems: 'center',
       alignSelf: 'center',
@@ -466,7 +468,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

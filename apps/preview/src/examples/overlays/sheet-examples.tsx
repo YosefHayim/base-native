@@ -77,8 +77,8 @@ export function SheetExamples() {
 
 function Trigger({ label }: TriggerProps) {
   return (
-    <SheetTrigger style={looks.trigger}>
-      <Text style={looks.triggerLabel}>{label}</Text>
+    <SheetTrigger style={styles.trigger}>
+      <Text style={styles.triggerLabel}>{label}</Text>
     </SheetTrigger>
   )
 }
@@ -111,7 +111,7 @@ function AmountExample() {
           <SheetDescription>{copy.price}</SheetDescription>
         </SheetHeader>
 
-        <View style={looks.counter}>
+        <View style={styles.counter}>
           <Button
             disabled={cups == 1}
             entrance="none"
@@ -119,7 +119,7 @@ function AmountExample() {
             variant="outline"
             onPress={takeOneLess}
           />
-          <Text style={looks.cups}>{cups}</Text>
+          <Text style={styles.cups}>{cups}</Text>
           <Button
             entrance="none"
             label={copy.more}
@@ -182,10 +182,10 @@ function FilterRow({ filter }: FilterRowProps) {
     <Pressable
       accessibilityRole="checkbox"
       aria-checked={isChosen}
-      style={looks.row}
+      style={styles.row}
       onPress={switchFilter}
     >
-      <Text style={looks.rowWords}>{filter}</Text>
+      <Text style={styles.rowWords}>{filter}</Text>
       {isChosen && <CheckMark color={design.foreground} />}
     </Pressable>
   )
@@ -204,8 +204,8 @@ function MenuExample() {
         <View>
           {copy.shelves.map(function showShelf(shelf) {
             return (
-              <SheetClose key={shelf} style={looks.row}>
-                <Text style={looks.rowWords}>{shelf}</Text>
+              <SheetClose key={shelf} style={styles.row}>
+                <Text style={styles.rowWords}>{shelf}</Text>
               </SheetClose>
             )
           })}
@@ -225,7 +225,7 @@ function OrderExample() {
           <SheetTitle>{copy.topTitle}</SheetTitle>
         </SheetHeader>
 
-        <Text style={looks.line}>{copy.topLine}</Text>
+        <Text style={styles.line}>{copy.topLine}</Text>
       </SheetContent>
     </Sheet>
   )
@@ -259,9 +259,9 @@ function readTrainKey(train: Train): string {
 
 function showTrain({ item: train }: { item: Train }) {
   return (
-    <View style={looks.train}>
-      <Text style={looks.leaves}>{train.leaves}</Text>
-      <Text style={looks.platform}>{train.platform}</Text>
+    <View style={styles.train}>
+      <Text style={styles.leaves}>{train.leaves}</Text>
+      <Text style={styles.platform}>{train.platform}</Text>
     </View>
   )
 }
@@ -295,7 +295,7 @@ function WalkExample() {
         <SheetBody>
           {copy.appSteps.map(function showStep(step) {
             return (
-              <Text key={step} style={looks.step}>
+              <Text key={step} style={styles.step}>
                 {step}
               </Text>
             )
@@ -323,7 +323,7 @@ function pickSwitchLabel(stop: number): string {
   return copy.appRaise
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     minHeight: 44,
     paddingHorizontal: design.buttonPaddingHorizontal,

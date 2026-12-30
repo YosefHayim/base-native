@@ -59,7 +59,7 @@ async function addOne({ canvas, userEvent }: PlayStep) {
 
 function OnNarrowPhone() {
   return (
-    <View style={looks.narrowPhone}>
+    <View style={styles.narrowPhone}>
       <SectionHeaderShowcase />
     </View>
   )
@@ -153,7 +153,7 @@ export const AddingOnNarrowPhone: Story = {
   play: addOne,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrowPhone: {
     width: 288,
   },

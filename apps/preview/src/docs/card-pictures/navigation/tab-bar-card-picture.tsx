@@ -6,7 +6,7 @@ import copy from '@/copy/tab-bar.json'
 
 export function TabBarCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <TabBar entrance="none" tabs={appTabs} />
     </View>
   )
@@ -14,7 +14,7 @@ export function TabBarCardPicture() {
 
 const tabBarCardPictureWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: tabBarCardPictureWidth,
     overflow: 'hidden',

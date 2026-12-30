@@ -29,25 +29,25 @@ export function FrontSection({
   return (
     <WindowBox
       id={`front-${name}`}
-      style={looks.section}
+      style={styles.section}
       windowLooks={sectionLooks}
     >
-      <View style={looks.words}>
+      <View style={styles.words}>
         <WindowText
           aria-level={2}
           id={`front-${name}-title`}
           role="heading"
-          style={looks.title}
+          style={styles.title}
           windowLooks={titleLooks}
         >
           <Text>{`${title}\n`}</Text>
-          <Text style={looks.titleEnd}>{titleEnd}</Text>
+          <Text style={styles.titleEnd}>{titleEnd}</Text>
         </WindowText>
 
         {line != null && (
           <WindowText
             id={`front-${name}-line`}
-            style={looks.line}
+            style={styles.line}
             windowLooks={lineLooks}
           >
             {line}
@@ -60,7 +60,7 @@ export function FrontSection({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   section: {
     width: '100%',
     maxWidth: 1240,

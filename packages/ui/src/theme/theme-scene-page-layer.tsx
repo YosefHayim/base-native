@@ -29,12 +29,12 @@ export function PageLayer({ children, size, placed, color }: PageLayerProps) {
     <View
       collapsable={false}
       pointerEvents="box-none"
-      style={[looks.layer, { zIndex: placed?.place ?? 0 }]}
+      style={[styles.layer, { zIndex: placed?.place ?? 0 }]}
     >
       <View
         collapsable={false}
         pointerEvents="box-none"
-        style={[looks.layer, board]}
+        style={[styles.layer, board]}
       >
         {cut != null && cut.phoneCut.kind != 'box' && (
           <PageEdge color={color} cut={cut} size={size} />
@@ -44,12 +44,12 @@ export function PageLayer({ children, size, placed, color }: PageLayerProps) {
           key="frame"
           collapsable={false}
           pointerEvents="box-none"
-          style={[looks.layer, frame]}
+          style={[styles.layer, frame]}
         >
           <View
             collapsable={false}
             pointerEvents="box-none"
-            style={[looks.page, content]}
+            style={[styles.page, content]}
           >
             {children}
           </View>
@@ -57,7 +57,7 @@ export function PageLayer({ children, size, placed, color }: PageLayerProps) {
           {piece?.shade != null && (
             <View
               pointerEvents="none"
-              style={[looks.layer, looks.shade, { opacity: piece.shade }]}
+              style={[styles.layer, styles.shade, { opacity: piece.shade }]}
             />
           )}
         </View>
@@ -68,7 +68,7 @@ export function PageLayer({ children, size, placed, color }: PageLayerProps) {
 
 const SHADE_COLOR = '#000000'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     top: 0,

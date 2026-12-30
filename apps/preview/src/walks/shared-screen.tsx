@@ -57,7 +57,7 @@ export function SharedScreen({
           <TabsTrigger value="links">{messagesWords.sharedLinks}</TabsTrigger>
         </TabsList>
 
-        <TabsContent style={looks.panel} value="photos">
+        <TabsContent style={styles.panel} value="photos">
           {pictures.length == 0 && <NothingYet line={messagesWords.noPhotos} />}
           {pictures.length > 0 && (
             <PhotoGrid
@@ -75,7 +75,7 @@ export function SharedScreen({
           )}
         </TabsContent>
 
-        <TabsContent style={looks.panel} value="files">
+        <TabsContent style={styles.panel} value="files">
           {otherFiles.length == 0 && (
             <NothingYet line={messagesWords.noFiles} />
           )}
@@ -96,7 +96,7 @@ export function SharedScreen({
           })}
         </TabsContent>
 
-        <TabsContent style={looks.panel} value="links">
+        <TabsContent style={styles.panel} value="links">
           {links.length == 0 && <NothingYet line={messagesWords.noLinks} />}
           {links.length > 0 && (
             <ScreenRowGroup>
@@ -129,15 +129,15 @@ function NothingYet({ line }: NothingYetProps) {
   const design = useDesign()
 
   return (
-    <View style={looks.nothing}>
-      <Text style={[looks.nothingWords, { color: design.mutedForeground }]}>
+    <View style={styles.nothing}>
+      <Text style={[styles.nothingWords, { color: design.mutedForeground }]}>
         {line}
       </Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   panel: {
     gap: 8,
     paddingTop: 16,

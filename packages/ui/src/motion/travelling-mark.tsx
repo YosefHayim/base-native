@@ -142,7 +142,7 @@ export function TravellingMarkRoom({
 
   const lane = (
     <MarkerLane key="lane">
-      <View ref={laneNode} style={looks.lane}>
+      <View ref={laneNode} style={styles.lane}>
         {trip != null && (
           <TravellingMark
             hopHeight={hopHeight}
@@ -210,7 +210,7 @@ function TravellingMark({
     <View
       style={[
         markStyle,
-        looks.mark,
+        styles.mark,
         {
           width: box.width,
           height: box.height,
@@ -234,14 +234,17 @@ function WordsOnMark({ room, places, box }: WordsOnMarkProps) {
   }
 
   return (
-    <View style={[looks.words, wordsFromTheLane]}>
+    <View style={[styles.words, wordsFromTheLane]}>
       {places.map(function showTouchedStop({ stop, frame }) {
         if (isTouchedByMark(frame, box) == false) {
           return null
         }
 
         return (
-          <View key={`${frame.left} ${frame.top}`} style={[looks.words, frame]}>
+          <View
+            key={`${frame.left} ${frame.top}`}
+            style={[styles.words, frame]}
+          >
             {room.readWords(stop)}
           </View>
         )
@@ -530,7 +533,7 @@ function readFrameInLane(
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   lane: {
     ...StyleSheet.absoluteFill,
   },

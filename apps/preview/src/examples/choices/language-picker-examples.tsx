@@ -21,7 +21,7 @@ export function LanguagePickerExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.statesNote} title={copy.statesTitle}>
         <ExampleCase api={copy.listApi} name={copy.listName} span="half">
-          <View style={looks.list}>
+          <View style={styles.list}>
             <LanguagePicker
               defaultValue="de"
               languages={copy.fewLanguages}
@@ -35,7 +35,7 @@ export function LanguagePickerExamples() {
           name={copy.translatedName}
           span="half"
         >
-          <View style={looks.list}>
+          <View style={styles.list}>
             <DesignProvider language={spanish}>
               <LanguagePicker
                 defaultValue="es"
@@ -48,7 +48,7 @@ export function LanguagePickerExamples() {
       </ExampleGroup>
 
       <ExampleGroup note={copy.phoneNote} title={copy.phoneTitle}>
-        <View style={looks.code}>
+        <View style={styles.code}>
           <CodeBox sample={copy.phoneSample} />
         </View>
       </ExampleGroup>
@@ -56,7 +56,7 @@ export function LanguagePickerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: '100%',
     maxWidth: 320,

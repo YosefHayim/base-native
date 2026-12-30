@@ -3,7 +3,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { RatingSize } from '../choices/rating-stars'
 import { keepRatingInRange } from '../choices/rating-stars-rules'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
@@ -74,7 +74,7 @@ export function RatingBadge({
   style,
   entrance,
 }: RatingBadgeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const locale = useLocale()
   const words = useWords('ratingBadge', englishWords, passedWords)
@@ -92,18 +92,18 @@ export function RatingBadge({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View style={looks.badge}>
+      <View style={styles.badge}>
         <Branch
           color={colors.branch}
           height={branchHeight}
           rating={litRating}
         />
 
-        <View style={looks.middle}>
+        <View style={styles.middle}>
           <View aria-label={words.ratingOfFive(writtenRating)} role="img">
             <MovingNumber
               style={[
-                looks.number,
+                styles.number,
                 {
                   color: colors.words,
                   fontSize: numberSize,
@@ -115,13 +115,13 @@ export function RatingBadge({
             </MovingNumber>
           </View>
 
-          <Text style={[looks.title, { color: colors.words }]}>{title}</Text>
-          <Text style={[looks.description, { color: colors.quietWords }]}>
+          <Text style={[styles.title, { color: colors.words }]}>{title}</Text>
+          <Text style={[styles.description, { color: colors.quietWords }]}>
             {description}
           </Text>
         </View>
 
-        <View style={looks.mirrored}>
+        <View style={styles.mirrored}>
           <Branch
             color={colors.branch}
             height={branchHeight}
@@ -210,8 +210,8 @@ const LEAVES = listLeaves()
 const UNLIT = 0.16
 const ONE_DECIMAL = { minimumFractionDigits: 1, maximumFractionDigits: 1 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     badge: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -244,7 +244,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

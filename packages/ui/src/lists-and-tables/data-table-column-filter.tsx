@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { Calendar } from '../dates-and-times/calendar'
 import type { CalendarSpan } from '../dates-and-times/calendar-days'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { TextField } from '../fields/text-field'
 import { CheckMark } from '../icons/check-mark'
 import { Text } from '../words-and-labels/text'
@@ -50,7 +50,7 @@ export function ColumnFilter({ column }: ColumnFilterProps) {
 }
 
 function TextFilter({ column }: ColumnFilterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { filters, words, putFilter } = useDataTable()
   const filter = findFilter(filters, column.id)
   let typedText = ''
@@ -64,7 +64,7 @@ function TextFilter({ column }: ColumnFilterProps) {
   }
 
   return (
-    <View style={looks.fields}>
+    <View style={styles.fields}>
       <TextField
         entrance="none"
         label={`${column.heading} ${words.contains}`}
@@ -77,7 +77,7 @@ function TextFilter({ column }: ColumnFilterProps) {
 }
 
 function RangeFilter({ column }: ColumnFilterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { filters, words, putFilter } = useDataTable()
   const filter = findFilter(filters, column.id)
   let startingLeast = ''
@@ -112,14 +112,14 @@ function RangeFilter({ column }: ColumnFilterProps) {
   }
 
   return (
-    <View style={[looks.fields, looks.range]}>
+    <View style={[styles.fields, styles.range]}>
       <TextField
         entrance="none"
         kind="number"
         label={words.from}
         onChangeText={handleLeast}
         placeholder="0"
-        style={looks.rangeField}
+        style={styles.rangeField}
         value={typedLeast}
       />
       <TextField
@@ -128,7 +128,7 @@ function RangeFilter({ column }: ColumnFilterProps) {
         label={words.to}
         onChangeText={handleMost}
         placeholder=""
-        style={looks.rangeField}
+        style={styles.rangeField}
         value={typedMost}
       />
     </View>
@@ -137,7 +137,7 @@ function RangeFilter({ column }: ColumnFilterProps) {
 
 // One day means from that day on, a second day closes the span.
 function DateFilter({ column }: ColumnFilterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { allLines, filters, words, putFilter } = useDataTable()
   const filter = findFilter(filters, column.id)
   let earliest: string | null = null
@@ -187,7 +187,7 @@ function DateFilter({ column }: ColumnFilterProps) {
   const openingDay = firstChosenDay ?? readFirstDay(allLines, column.id)
 
   return (
-    <View style={looks.calendar}>
+    <View style={styles.calendar}>
       <Calendar
         entrance="none"
         mode="range"
@@ -225,7 +225,7 @@ function readFirstDay(
 }
 
 function ChoiceFilter({ column }: ColumnFilterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
   const filter = findFilter(table.filters, column.id)
   let chosen: readonly string[] = []
@@ -262,7 +262,7 @@ function ChoiceFilter({ column }: ColumnFilterProps) {
   const isCounted = column.choices == null && table.isSortedElsewhere == false
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" style={looks.choices}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.choices}>
       {choices.map(function showChoice(choice) {
         const isChosen = chosen.includes(choice)
         let count = null
@@ -305,7 +305,7 @@ export function ChoiceLine({
   isChosen,
   onPress,
 }: ChoiceLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const pickLineLook = useLineLook(false)
 
@@ -317,15 +317,15 @@ export function ChoiceLine({
       onPress={onPress}
       style={pickLineLook}
     >
-      <View style={looks.mark}>
+      <View style={styles.mark}>
         {isChosen && <CheckMark color={design.foreground} />}
       </View>
 
-      <Text numberOfLines={1} style={looks.choiceLabel}>
+      <Text numberOfLines={1} style={styles.choiceLabel}>
         {label}
       </Text>
 
-      {count != null && <Text style={looks.count}>{count}</Text>}
+      {count != null && <Text style={styles.count}>{count}</Text>}
     </Pressable>
   )
 }
@@ -349,8 +349,8 @@ function readNumber(text: string): number | null {
   return amount
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fields: {
       padding: 10,
     },
@@ -384,7 +384,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

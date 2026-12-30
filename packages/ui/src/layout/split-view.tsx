@@ -22,7 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { FirstFrameRules } from '../device/first-frame-rules'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -114,7 +114,7 @@ export function SplitView({
   style,
   entrance,
 }: SplitViewProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('splitView', englishSplitViewWords, passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -162,36 +162,36 @@ export function SplitView({
     }
 
     if (isStacked) {
-      return [looks.stacked, { transform: [{ translateX: slide.listShift }] }]
+      return [styles.stacked, { transform: [{ translateX: slide.listShift }] }]
     }
 
     if (Platform.OS == 'web') {
       return [
-        looks.unmeasured,
-        looks.givesWay,
+        styles.unmeasured,
+        styles.givesWay,
         { flexBasis: wantedListWidth, minWidth: leastListWidth },
       ]
     }
 
-    return [looks.unmeasured, { flexBasis: shownListWidth, flexGrow: 1 }]
+    return [styles.unmeasured, { flexBasis: shownListWidth, flexGrow: 1 }]
   }
 
   function pickDetailPlace() {
     if (isSplit) {
       // The view may turn narrow before it is measured again. The words keep
       // their lines until then.
-      return [looks.besideList, { minWidth: leastDetailWidth }]
+      return [styles.besideList, { minWidth: leastDetailWidth }]
     }
 
     if (isStacked) {
       return [
-        looks.stacked,
-        looks.stackedDetail,
+        styles.stacked,
+        styles.stackedDetail,
         { transform: [{ translateX: slide.detailShift }] },
       ]
     }
 
-    return [looks.unmeasured, looks.wrapped, { minWidth: leastDetailWidth }]
+    return [styles.unmeasured, styles.wrapped, { minWidth: leastDetailWidth }]
   }
 
   const isListHidden = isStacked && isOpen
@@ -203,7 +203,7 @@ export function SplitView({
 
   return (
     <SharedSplitView value={{ isSplit: seemsSplit, goBack }}>
-      <Entrance preset={entrance} style={[looks.frame, style]}>
+      <Entrance preset={entrance} style={[styles.frame, style]}>
         {needsRules && (
           <FirstFrameRules
             rules={writeStackedRules({
@@ -217,8 +217,8 @@ export function SplitView({
         <View
           id={viewId}
           style={[
-            looks.panes,
-            isMeasured == false && Platform.OS != 'web' && looks.wrap,
+            styles.panes,
+            isMeasured == false && Platform.OS != 'web' && styles.wrap,
           ]}
           onLayout={measureView}
         >
@@ -227,13 +227,13 @@ export function SplitView({
             id={`${viewId}-list`}
             inert={isListHidden}
             ref={listRef}
-            style={[looks.pane, pickListPlace()]}
+            style={[styles.pane, pickListPlace()]}
           >
             {list}
             {isStacked && (
               <Animated.View
                 pointerEvents="none"
-                style={[looks.shade, { opacity: slide.shade }]}
+                style={[styles.shade, { opacity: slide.shade }]}
               />
             )}
           </Animated.View>
@@ -243,17 +243,17 @@ export function SplitView({
             id={`${viewId}-detail`}
             inert={isDetailHidden}
             ref={detailRef}
-            style={[looks.pane, pickDetailPlace()]}
+            style={[styles.pane, pickDetailPlace()]}
           >
             {needsRules && (
-              <View id={`${viewId}-line`} style={looks.firstLine} />
+              <View id={`${viewId}-line`} style={styles.firstLine} />
             )}
             {(isStacked || needsRules) && backButton && (
               <View id={`${viewId}-back`}>
                 <BackBar listTitle={listTitle} words={words} onPress={goBack} />
               </View>
             )}
-            <View style={looks.detail}>
+            <View style={styles.detail}>
               {(isOpen || isStacked) && shownDetail}
               {isOpen == false && isStacked == false && (
                 <Empty words={words}>{empty}</Empty>
@@ -445,7 +445,7 @@ interface EdgeSwipeProps {
 
 // A swipe from the side of the glass brings the list back, as phones do it.
 function EdgeSwipe({ way, follow, onClose, onStay }: EdgeSwipeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const start = useRef(0)
   const latest = useRef({ share: 0, time: 0, speed: 0 })
@@ -490,7 +490,7 @@ function EdgeSwipe({ way, follow, onClose, onStay }: EdgeSwipeProps) {
   return (
     <View
       aria-hidden
-      style={looks.edge}
+      style={styles.edge}
       onMoveShouldSetResponder={claimTouch}
       onResponderGrant={startSwipe}
       onResponderMove={followFinger}
@@ -513,7 +513,7 @@ interface BackBarProps {
 
 function BackBar({ listTitle, words, onPress }: BackBarProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   let arrow: IconName = 'chevron-left'
   let label = words.back
@@ -527,11 +527,11 @@ function BackBar({ listTitle, words, onPress }: BackBarProps) {
   }
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.back, pressed && looks.pressed]
+    return [styles.back, pressed && styles.pressed]
   }
 
   return (
-    <View style={looks.bar}>
+    <View style={styles.bar}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
@@ -539,7 +539,7 @@ function BackBar({ listTitle, words, onPress }: BackBarProps) {
         onPress={onPress}
       >
         <Icon color={design.foreground} height={22} name={arrow} width={22} />
-        <Text numberOfLines={1} style={looks.backWords}>
+        <Text numberOfLines={1} style={styles.backWords}>
           {listTitle ?? words.back}
         </Text>
       </Pressable>
@@ -553,15 +553,15 @@ interface EmptyProps {
 }
 
 function Empty({ words, children }: EmptyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (children != null) {
     return children
   }
 
   return (
-    <View style={looks.empty}>
-      <Text style={looks.emptyWords}>{words.nothingChosen}</Text>
+    <View style={styles.empty}>
+      <Text style={styles.emptyWords}>{words.nothingChosen}</Text>
     </View>
   )
 }
@@ -574,8 +574,8 @@ const MOST_SHADE = 0.2
 const EDGE_WIDTH = 20
 const BAR_HEIGHT = 52
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Fills a screen, and still takes a height from outside.
     frame: {
       flexGrow: 1,
@@ -692,7 +692,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

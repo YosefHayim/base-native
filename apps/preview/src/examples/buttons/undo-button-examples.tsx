@@ -68,7 +68,7 @@ function MessageComposer() {
   }
 
   return (
-    <View style={looks.composer}>
+    <View style={styles.composer}>
       <TextField
         entrance="none"
         label={copy.messageLabel}
@@ -84,7 +84,7 @@ function MessageComposer() {
         label={copy.messageSend}
         onCommit={clearMessage}
         onCountingChange={setIsSending}
-        style={looks.sendPlace}
+        style={styles.sendPlace}
       />
     </View>
   )
@@ -92,7 +92,7 @@ function MessageComposer() {
 
 function doNothing() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   composer: {
     width: '100%',
     maxWidth: 340,

@@ -3,8 +3,6 @@
 // - Your editor marks the groups of controls you do not use. Delete them.
 // - A word you leave out stays English.
 // - Words under "Only heard" are read aloud by a screen reader, never shown.
-// - Did you copy the controls? Then import from your own folder, such as
-//   './components/ui/design/language'.
 import { createLanguage } from 'touchmade/language'
 
 export const language = createLanguage({
@@ -243,15 +241,6 @@ export const language = createLanguage({
         return `${limit} at most`
       },
     },
-    button: {
-      // Seen for a moment on a button that has the room for it, and heard.
-      finished: 'Done',
-      // Only heard, with a screen reader.
-      failed: 'Failed',
-      // The two answers to `confirm`.
-      yes: 'Yes',
-      no: 'No',
-    },
     buyBar: {
       buy: 'Add to cart',
       added: 'Added',
@@ -405,6 +394,7 @@ export const language = createLanguage({
       failedLine: 'Nothing in it is lost.',
       // Only heard, with a screen reader.
       cartLoading: 'Your cart is loading',
+      cartLoaded: 'Your cart is here',
       less: 'One less: {title}',
       more: 'One more: {title}',
       removeCoupon: 'Remove {code}',
@@ -578,6 +568,10 @@ export const language = createLanguage({
       aGuess: 'A guess',
       check: 'Check',
       dimWhatIsSure: 'Dim what is sure',
+    },
+    confirmButton: {
+      yes: 'Yes',
+      no: 'No',
     },
     confirmSlider: {
       pressAgain: 'Press again to confirm',
@@ -3569,6 +3563,12 @@ export const language = createLanguage({
         return `${amount} free without it`
       },
       freeLabel: 'Free',
+    },
+    statusButton: {
+      // Seen for a moment on a button that has the room for it, and heard.
+      finished: 'Done',
+      // Only heard, with a screen reader.
+      failed: 'Failed',
     },
     stepTray: {
       // Only heard, with a screen reader.

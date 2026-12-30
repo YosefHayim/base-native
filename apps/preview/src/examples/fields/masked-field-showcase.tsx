@@ -31,7 +31,7 @@ export function MaskedFieldShowcase() {
     return (
       <ShowcaseSheet view="done">
         <ShowcaseTitle>{copy.showcaseDone}</ShowcaseTitle>
-        <Text style={looks.line}>{shownPhone}</Text>
+        <Text style={styles.line}>{shownPhone}</Text>
         <Button
           entrance="none"
           label={copy.showcaseUndo}
@@ -74,7 +74,7 @@ export function MaskedFieldShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

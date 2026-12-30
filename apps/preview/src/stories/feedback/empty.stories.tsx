@@ -24,10 +24,10 @@ import {
 
 function EmptyStory() {
   return (
-    <Empty style={looks.empty}>
+    <Empty style={styles.empty}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Text style={looks.mediaMark}>{copy.mediaMark}</Text>
+          <Text style={styles.mediaMark}>{copy.mediaMark}</Text>
         </EmptyMedia>
         <EmptyTitle>{copy.emptyTitle}</EmptyTitle>
         <EmptyDescription>{copy.emptyDescription}</EmptyDescription>
@@ -77,14 +77,14 @@ const LONG_FILE_NAME = 'QuarterlyReportWithEveryNumberOfTheYear2027'
 
 function LongWords() {
   return (
-    <Empty style={looks.narrow}>
+    <Empty style={styles.narrow}>
       <EmptyHeader>
         <EmptyTitle>{LONG_FILE_NAME}</EmptyTitle>
         <EmptyDescription>{LONG_FILE_NAME.repeat(2)}</EmptyDescription>
       </EmptyHeader>
 
       <EmptyContent>
-        <Text style={looks.wideAnswer}>{copy.emptyAction}</Text>
+        <Text style={styles.wideAnswer}>{copy.emptyAction}</Text>
       </EmptyContent>
     </Empty>
   )
@@ -134,7 +134,7 @@ export const AvatarGrid: Story = {
 const EMPTY_EDGE = 20
 const WORDS_ROOM = 200
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrow: {
     width: WORDS_ROOM + EMPTY_EDGE * 2,
     padding: EMPTY_EDGE,

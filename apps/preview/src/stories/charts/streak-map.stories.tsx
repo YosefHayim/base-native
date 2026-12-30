@@ -61,7 +61,7 @@ const LONG_AGO = new Date(2027, 0, 2)
 
 function showDayOutOfSight() {
   return (
-    <View style={looks.narrow}>
+    <View style={styles.narrow}>
       <StreakMap
         days={{ '2027-01-02': 1, '2027-06-30': 3 }}
         defaultValue={LONG_AGO}
@@ -79,7 +79,7 @@ async function stepBackIntoSight({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('3 on 30 June')).toBeVisible()
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrow: {
     width: 260,
   },

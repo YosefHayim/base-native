@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { Icon, type IconName } from 'touchmade/icon'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/my-place.json'
@@ -79,8 +79,8 @@ function PlaceControl({
   onPress,
 }: PlaceControlProps) {
   return (
-    <View style={looks.control} testID="use-my-location">
-      <Button
+    <View style={styles.control} testID="use-my-location">
+      <StatusButton
         entrance="none"
         icon={<Icon height={18} name={iconName} width={18} />}
         label={label}
@@ -89,7 +89,7 @@ function PlaceControl({
         status={status}
         variant="outline"
       />
-      <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <Text accessibilityLiveRegion="polite" style={styles.line}>
         {line}
       </Text>
     </View>
@@ -124,7 +124,7 @@ function explainNoPlace(search: PlaceSearch): string {
 
 const LINE_HEIGHT = 18
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   control: {
     gap: 8,
   },

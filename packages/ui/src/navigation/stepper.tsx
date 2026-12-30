@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -97,7 +97,7 @@ export function Stepper({
   style,
   entrance,
 }: StepperProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const numberEffect = useNumberEffect(passedNumberEffect)
   const words = useWords('stepper', englishWords, passedWords)
 
@@ -262,23 +262,23 @@ export function Stepper({
 
   function pickFrameLook() {
     if (isDisabled) {
-      return [looks.frame, looks.disabled]
+      return [styles.frame, styles.disabled]
     }
 
     if (isAmountFocused) {
-      return [looks.frame, looks.frameFocused]
+      return [styles.frame, styles.frameFocused]
     }
 
-    return looks.frame
+    return styles.frame
   }
 
   function pickAmountLook() {
     if (isAmountFocused) {
-      return [amountFieldLook, looks.amountFocused]
+      return [amountFieldLook, styles.amountFocused]
     }
 
     if (isNumberMoving) {
-      return [amountFieldLook, looks.hiddenAmount]
+      return [amountFieldLook, styles.hiddenAmount]
     }
 
     return amountFieldLook
@@ -286,42 +286,42 @@ export function Stepper({
 
   function pickMinusPlate({ pressed }: StepperFace) {
     if (isMinusQuiet) {
-      return [looks.markPlate, looks.markPlateAtLimit]
+      return [styles.markPlate, styles.markPlateAtLimit]
     }
 
     if (pressed) {
-      return [looks.markPlate, looks.markPlatePressed]
+      return [styles.markPlate, styles.markPlatePressed]
     }
 
-    return looks.markPlate
+    return styles.markPlate
   }
 
   function pickPlusPlate({ pressed }: StepperFace) {
     if (isPlusQuiet) {
-      return [looks.markPlate, looks.markPlateAtLimit]
+      return [styles.markPlate, styles.markPlateAtLimit]
     }
 
     if (pressed) {
-      return [looks.markPlate, looks.markPlatePressed]
+      return [styles.markPlate, styles.markPlatePressed]
     }
 
-    return looks.markPlate
+    return styles.markPlate
   }
 
   function pickMinusMark() {
     if (isMinusQuiet) {
-      return [looks.mark, looks.quietMark]
+      return [styles.mark, styles.quietMark]
     }
 
-    return looks.mark
+    return styles.mark
   }
 
   function pickPlusMark() {
     if (isPlusQuiet) {
-      return [looks.mark, looks.quietMark]
+      return [styles.mark, styles.quietMark]
     }
 
-    return looks.mark
+    return styles.mark
   }
 
   function readAmountLabel(): string {
@@ -338,7 +338,7 @@ export function Stepper({
   const minusMarkLook = pickMinusMark()
   const plusMarkLook = pickPlusMark()
   const amountLabel = readAmountLabel()
-  const amountFieldLook = readAmountFieldLook(amountLabel, looks)
+  const amountFieldLook = readAmountFieldLook(amountLabel, styles)
   const amountKeyboard = readAmountKeyboard(min, step)
   const amountMotion = { opacity: amountOpacity }
 
@@ -372,8 +372,8 @@ export function Stepper({
           />
 
           {isNumberMoving && (
-            <View aria-hidden pointerEvents="none" style={looks.movingAmount}>
-              <MovingNumber effect={numberEffect} style={looks.movingNumber}>
+            <View aria-hidden pointerEvents="none" style={styles.movingAmount}>
+              <MovingNumber effect={numberEffect} style={styles.movingNumber}>
                 {amountLabel}
               </MovingNumber>
             </View>
@@ -395,8 +395,8 @@ export function Stepper({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -477,10 +477,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 // From a number between two steps, such as a highest number, this is the nearest
 // step in that direction.
@@ -603,10 +603,10 @@ function readAmountKeyboard(
   return 'decimal-pad'
 }
 
-function readAmountFieldLook(amountLabel: string, looks: Looks) {
+function readAmountFieldLook(amountLabel: string, styles: Styles) {
   const amountFieldWidth = readAmountFieldWidth(amountLabel)
 
-  return [looks.amountField, { width: amountFieldWidth }]
+  return [styles.amountField, { width: amountFieldWidth }]
 }
 
 function readAmountFieldWidth(amountLabel: string): number {
@@ -619,4 +619,4 @@ function readAmountFieldWidth(amountLabel: string): number {
   return AMOUNT_FIELD_MIN_WIDTH + extraDigits * AMOUNT_DIGIT_WIDTH
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

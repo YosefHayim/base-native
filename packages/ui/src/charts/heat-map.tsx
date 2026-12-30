@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -110,7 +110,7 @@ export function HeatMap({
   style,
   entrance,
 }: HeatMapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('heatMap', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
@@ -126,9 +126,9 @@ export function HeatMap({
 
   if (isEmpty) {
     return (
-      <Entrance preset={entrance} style={[looks.outside, style]}>
-        <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.axisName}>{words.noData}</Text>
+      <Entrance preset={entrance} style={[styles.outside, style]}>
+        <View accessibilityLabel={label} role="group" style={styles.empty}>
+          <Text style={styles.axisName}>{words.noData}</Text>
         </View>
       </Entrance>
     )
@@ -211,7 +211,7 @@ export function HeatMap({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         accessibilityActions={READING_ACTIONS}
         accessibilityLabel={label}
@@ -227,18 +227,24 @@ export function HeatMap({
         onKeyDown={handleKeyDown}
         onLayout={measureWidth}
         role="slider"
-        style={looks.map}
+        style={styles.map}
         tabIndex={0}
       >
-        <View style={looks.gridRow}>
-          <View style={looks.rowNames}>
+        <View style={styles.gridRow}>
+          <View style={styles.rowNames}>
             {rows.map(function showRowName(name, row) {
               return (
-                // biome-ignore lint/suspicious/noArrayIndexKey: two rows may have the same name, their place is what tells them apart
-                <View key={row} style={[looks.rowName, { height: cellHeight }]}>
+                <View
+                  // biome-ignore lint/suspicious/noArrayIndexKey: two rows may have the same name, their place is what tells them apart
+                  key={row}
+                  style={[styles.rowName, { height: cellHeight }]}
+                >
                   <Text
                     numberOfLines={1}
-                    style={[looks.axisName, cell?.row == row && looks.readName]}
+                    style={[
+                      styles.axisName,
+                      cell?.row == row && styles.readName,
+                    ]}
                   >
                     {name}
                   </Text>
@@ -247,7 +253,7 @@ export function HeatMap({
             })}
           </View>
 
-          <View style={[looks.plot, { height: rows.length * cellHeight }]}>
+          <View style={[styles.plot, { height: rows.length * cellHeight }]}>
             {isMeasured && (
               <CrossFade
                 milliseconds={CHANGE_MILLISECONDS}
@@ -255,7 +261,7 @@ export function HeatMap({
               >
                 <View
                   aria-hidden={true}
-                  style={isRightToLeft && looks.mirrored}
+                  style={isRightToLeft && styles.mirrored}
                 >
                   <Grid
                     cellHeight={cellHeight}
@@ -324,7 +330,7 @@ export function HeatMap({
           </View>
         </View>
 
-        <View style={looks.columnNames}>
+        <View style={styles.columnNames}>
           {isMeasured && (
             <ChartWindowLabels
               labels={columns}
@@ -435,7 +441,7 @@ function CellReading({
   plotWidth,
   gridHeight,
 }: CellReadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [labelWidth, setLabelWidth] = useState(0)
   const center = (cell.column + 0.5) * cellWidth
   const top = cell.row * cellHeight
@@ -457,18 +463,18 @@ function CellReading({
   }
 
   return (
-    <View aria-hidden={true} style={[StyleSheet.absoluteFill, looks.reading]}>
-      <View style={[looks.ring, ring]} />
+    <View aria-hidden={true} style={[StyleSheet.absoluteFill, styles.reading]}>
+      <View style={[styles.ring, ring]} />
 
       <View
         onLayout={measureLabel}
-        style={[looks.label, labelPlace, labelWidth == 0 && looks.unmeasured]}
+        style={[styles.label, labelPlace, labelWidth == 0 && styles.unmeasured]}
       >
-        <Text numberOfLines={1} style={looks.axisName}>
+        <Text numberOfLines={1} style={styles.axisName}>
           {title}
         </Text>
 
-        <View style={looks.valueRow}>
+        <View style={styles.valueRow}>
           {value != null && (
             <Svg height={SWATCH_SIDE} width={SWATCH_SIDE}>
               <HeatMark
@@ -480,7 +486,7 @@ function CellReading({
               />
             </Svg>
           )}
-          <Text numberOfLines={1} style={looks.value}>
+          <Text numberOfLines={1} style={styles.value}>
             {words}
           </Text>
         </View>
@@ -491,8 +497,8 @@ function CellReading({
 
 const SWATCH_SIDE = 14
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -573,7 +579,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -17,13 +17,13 @@ const sampleMemories = firstTwoMemories.map(
 
 export function MemoryShelfCardPicture() {
   return (
-    <View inert pointerEvents="none" style={looks.sample}>
+    <View inert pointerEvents="none" style={styles.sample}>
       <MemoryShelf defaultValue={sampleMemories} words={{ pauseAll: '' }} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 260,
     alignSelf: 'center',

@@ -102,7 +102,7 @@ function ClassesToday() {
       <ScreenRow
         key={id}
         line={line}
-        style={looks.studioClass}
+        style={styles.studioClass}
         title={title}
         value={value}
         onPress={exampleApp.opensAnotherScreen}
@@ -143,7 +143,7 @@ function ProfileButton() {
     <Pressable
       accessibilityLabel={copy.profile}
       accessibilityRole="button"
-      style={looks.profile}
+      style={styles.profile}
     >
       <ScreenPicture
         name={copy.person}
@@ -154,7 +154,7 @@ function ProfileButton() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   profile: {
     width: 44,
     height: 44,

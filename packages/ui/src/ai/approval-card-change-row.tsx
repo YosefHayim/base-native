@@ -1,7 +1,7 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import {
   type ApprovalChange,
@@ -47,17 +47,17 @@ export function ChangeRow({
   color,
   markColor,
 }: ChangeRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isLast = place == changeCount - 1
   const isNewInForce = isNewValueInForce(value)
 
   return (
-    <View style={looks.row}>
-      <View style={looks.rail}>
-        <View style={looks.circle}>
+    <View style={styles.row}>
+      <View style={styles.rail}>
+        <View style={styles.circle}>
           <Animated.View
             style={[
-              looks.tick,
+              styles.tick,
               { backgroundColor: color },
               describeTick({ place, changeCount, progress }),
             ]}
@@ -85,9 +85,9 @@ export function ChangeRow({
         )}
       </View>
 
-      <View style={[looks.change, isLast && looks.lastChange]}>
+      <View style={[styles.change, isLast && styles.lastChange]}>
         <View aria-hidden={true}>
-          <Text style={looks.label}>{change.label}</Text>
+          <Text style={styles.label}>{change.label}</Text>
           {change.before != null && (
             <ChangeWords
               isInForce={isNewInForce == false}
@@ -101,17 +101,19 @@ export function ChangeRow({
 
         {/* Crossed-out words sound like any others, so a screen reader gets a
             sentence of its own, in the same place. */}
-        <Text style={looks.heardSentence}>{describeChange(change, words)}</Text>
+        <Text style={styles.heardSentence}>
+          {describeChange(change, words)}
+        </Text>
       </View>
     </View>
   )
 }
 
 function ChangeWords({ words, isInForce }: ChangeWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Text style={[looks.words, isInForce == false && looks.crossedOut]}>
+    <Text style={[styles.words, isInForce == false && styles.crossedOut]}>
       {words}
     </Text>
   )
@@ -124,7 +126,7 @@ export function HoldLine({
   progress,
   color,
 }: HoldLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { start, end } = readLinePart(place, changeCount)
 
   const scaleY = progress.interpolate({
@@ -134,10 +136,10 @@ export function HoldLine({
   })
 
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       <Animated.View
         style={[
-          looks.lineInk,
+          styles.lineInk,
           { backgroundColor: color, transform: [{ scaleY }] },
         ]}
       />
@@ -167,8 +169,8 @@ function describeTick({ place, changeCount, progress }: HoldPlace) {
   return { opacity, transform: [{ scale }] }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       gap: RAIL_GAP,
@@ -243,7 +245,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

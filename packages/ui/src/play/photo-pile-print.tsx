@@ -15,7 +15,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -76,7 +76,7 @@ export function PhotoPrint({
   onHoverIn,
   onHoverOut,
 }: PhotoPrintProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const opening = usePrintGlide(open)
   const veil = usePrintGlide(dimmed)
@@ -158,7 +158,7 @@ export function PhotoPrint({
   }
 
   return (
-    <Animated.View pointerEvents="box-none" style={[looks.place, place]}>
+    <Animated.View pointerEvents="box-none" style={[styles.place, place]}>
       <Pressable
         accessibilityHint={hint}
         accessibilityLabel={spokenLabel}
@@ -171,15 +171,15 @@ export function PhotoPrint({
         onHoverOut={onHoverOut}
         onPress={onPress}
         ref={pressRef}
-        style={looks.paper}
+        style={styles.paper}
         tabIndex={pickTabIndex(tabStop)}
       >
-        <View aria-hidden={true} style={looks.window}>
+        <View aria-hidden={true} style={styles.window}>
           {item.source != null && (
             <Image
               resizeMode="cover"
               source={item.source}
-              style={looks.photo}
+              style={styles.photo}
             />
           )}
           {item.picture}
@@ -187,7 +187,7 @@ export function PhotoPrint({
 
         <Animated.View
           pointerEvents="none"
-          style={[looks.veil, { opacity: veilOpacity }]}
+          style={[styles.veil, { opacity: veilOpacity }]}
         />
       </Pressable>
     </Animated.View>
@@ -229,10 +229,10 @@ const VEIL_STRENGTH = 0.68
 // Photo paper is white in light and in dark.
 const PAPER_COLOR = '#fbfaf7'
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const paperRadius = Math.min(design.radiusMedium, 8)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
     },
@@ -265,7 +265,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

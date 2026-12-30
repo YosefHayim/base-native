@@ -12,7 +12,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -95,7 +99,7 @@ export function MoodSlider({
   disabled = false,
   style,
 }: MoodSliderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const usual = useWords('moodSlider', englishWords)
@@ -245,8 +249,8 @@ export function MoodSlider({
   }
 
   return (
-    <View style={[looks.root, disabled && looks.disabled, style]}>
-      <View aria-hidden={true} style={looks.words}>
+    <View style={[styles.root, disabled && styles.disabled, style]}>
+      <View aria-hidden={true} style={styles.words}>
         {words.map(function showWord(word, wordIndex) {
           return (
             <MoodWord
@@ -260,7 +264,7 @@ export function MoodSlider({
         })}
       </View>
 
-      <View {...frameTouches} style={looks.sliderFrame}>
+      <View {...frameTouches} style={styles.sliderFrame}>
         <View
           {...pictureTouches}
           accessibilityActions={ADJUST_ACTIONS}
@@ -276,29 +280,29 @@ export function MoodSlider({
           onKeyDown={handleKeyDown}
           onLayout={rememberWidth}
           style={[
-            looks.slider,
+            styles.slider,
             { height: ballSide, borderRadius: ballSide / 2 },
-            disabled && looks.sliderDisabled,
+            disabled && styles.sliderDisabled,
           ]}
           tabIndex={pickTabIndex(disabled)}
         >
-          <View style={[looks.tray, trayPlace, trayCorners]}>
+          <View style={[styles.tray, trayPlace, trayCorners]}>
             <TrayLight mood={motion.shownMood} variant={variant} />
-            <View style={[looks.light, looks.trayDepth, trayCorners]} />
+            <View style={[styles.light, styles.trayDepth, trayCorners]} />
           </View>
 
-          <View style={[looks.runway, runwayLook]}>
+          <View style={[styles.runway, runwayLook]}>
             {listRests(step).map(function showRest(restingMood) {
               return (
                 <View
                   key={restingMood}
-                  style={[looks.rest, { start: `${restingMood}%` }]}
+                  style={[styles.rest, { start: `${restingMood}%` }]}
                 />
               )
             })}
 
             <View
-              style={[looks.ball, ballLook, { start: `${motion.shownMood}%` }]}
+              style={[styles.ball, ballLook, { start: `${motion.shownMood}%` }]}
             >
               <MoodSliderFace
                 mood={motion.shownMood / 100}
@@ -315,7 +319,7 @@ export function MoodSlider({
 
 // The words lie side by side like a ribbon, and the shown one is in the middle.
 function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const movingPlace = useAnimatedValue(place)
 
@@ -347,8 +351,8 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
     <AnimatedText
       numberOfLines={1}
       style={[
-        looks.word,
-        pickWordLook(size, looks),
+        styles.word,
+        pickWordLook(size, styles),
         { opacity, transform: [{ translateX }] },
       ]}
     >
@@ -358,12 +362,12 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
 }
 
 function TrayLight({ mood, variant }: TrayLightProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   switch (variant) {
     case 'primary':
       return (
-        <View style={[looks.light, looks.primary, { opacity: mood / 350 }]} />
+        <View style={[styles.light, styles.primary, { opacity: mood / 350 }]} />
       )
 
     case 'mood':
@@ -371,15 +375,15 @@ function TrayLight({ mood, variant }: TrayLightProps) {
         <>
           <View
             style={[
-              looks.light,
-              looks.rain,
+              styles.light,
+              styles.rain,
               { opacity: Math.max(50 - mood, 0) / 110 },
             ]}
           />
           <View
             style={[
-              looks.light,
-              looks.sun,
+              styles.light,
+              styles.sun,
               { opacity: Math.max(mood - 50, 0) / 100 },
             ]}
           />
@@ -489,8 +493,8 @@ const MOST_RESTS = 11
 const RAIN = '#5f86b3'
 const SUN = '#ff9666'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
       gap: design.actionGap + 4,
@@ -588,21 +592,21 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickWordLook(size: MoodSliderSize, looks: Looks) {
+function pickWordLook(size: MoodSliderSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.wordSmall
+      return styles.wordSmall
 
     case 'md':
-      return looks.wordMedium
+      return styles.wordMedium
 
     case 'lg':
-      return looks.wordLarge
+      return styles.wordLarge
   }
 }
 
@@ -740,4 +744,4 @@ export function readKeyedMood({
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

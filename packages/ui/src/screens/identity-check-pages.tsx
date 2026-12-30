@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { IdentityPiece, PieceStack } from './identity-check-piece'
@@ -64,7 +64,7 @@ export function WhyPage({
   onStart,
   onBack,
 }: WhyPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <ScreenFrame
@@ -74,11 +74,11 @@ export function WhyPage({
       pageId="why"
       onBack={onBack}
     >
-      <Entrance key="why" preset={movement} style={looks.page}>
+      <Entrance key="why" preset={movement} style={styles.page}>
         {isShort == false && <DocumentStack document={documents[0]} />}
         <Heading line={reason} title={words.title} />
 
-        <View style={looks.uses}>
+        <View style={styles.uses}>
           <PictureUseRow answer={pictureUse.purpose} question={words.purpose} />
           <PictureUseRow answer={pictureUse.seenBy} question={words.seenBy} />
           <PictureUseRow
@@ -100,12 +100,12 @@ interface PictureUseRowProps {
 }
 
 function PictureUseRow({ question, answer }: PictureUseRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.use}>
-      <Text style={looks.question}>{question}</Text>
-      <Text style={looks.answer}>{answer}</Text>
+    <View style={styles.use}>
+      <Text style={styles.question}>{question}</Text>
+      <Text style={styles.answer}>{answer}</Text>
     </View>
   )
 }
@@ -123,7 +123,7 @@ export function DocumentPage({
   onChoose,
   onBack,
 }: DocumentPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <ScreenFrame
@@ -132,7 +132,7 @@ export function DocumentPage({
       pageId="document"
       onBack={onBack}
     >
-      <Entrance key="document" preset={movement} style={looks.page}>
+      <Entrance key="document" preset={movement} style={styles.page}>
         <Announcement words={`${words.document}\n${words.documentLine}`} />
         <Heading line={words.documentLine} title={words.document} />
 
@@ -185,7 +185,7 @@ export function ReadyPage({
   onSend,
   onBack,
 }: ReadyPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let title = words.ready
   let line = words.readyLine
 
@@ -206,7 +206,7 @@ export function ReadyPage({
       footer={
         <View>
           {problem != null && (
-            <Text role="alert" style={looks.problem}>
+            <Text role="alert" style={styles.problem}>
               {problem}
             </Text>
           )}
@@ -222,7 +222,7 @@ export function ReadyPage({
       pageId="ready"
       onBack={onBack}
     >
-      <Entrance key="ready" preset={movement} style={looks.page}>
+      <Entrance key="ready" preset={movement} style={styles.page}>
         <Announcement words={news} />
         <Heading line={line} title={title} />
 
@@ -241,7 +241,7 @@ export function ReadyPage({
                 disabled={isSending}
                 line={line}
                 sign={
-                  <View style={looks.rowPicture}>
+                  <View style={styles.rowPicture}>
                     <IdentityPiece
                       framed={pictures[shot]}
                       shape={shape}
@@ -249,7 +249,7 @@ export function ReadyPage({
                     />
                   </View>
                 }
-                style={looks.pictureRow}
+                style={styles.pictureRow}
                 title={nameShape(words, shape)}
                 onPress={function lookAtThis() {
                   onChoose(shot)
@@ -314,7 +314,7 @@ interface RejectedPageProps extends AnswerPageProps {
 // Every reason stands over a sketch of the picture it is about. The picture
 // itself is gone: it was given back once it arrived.
 function RejectedPage({ review, ...props }: RejectedPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { words, document, onStartAgain, onHelp } = props
   const { problems } = review
 
@@ -342,7 +342,7 @@ function RejectedPage({ review, ...props }: RejectedPageProps) {
     <AnswerFrame
       {...props}
       button={
-        <View style={looks.ways}>
+        <View style={styles.ways}>
           {problems.length > 0 && (
             <ScreenButton label={buttonLabel} onPress={onStartAgain} />
           )}
@@ -370,10 +370,10 @@ function RejectedPage({ review, ...props }: RejectedPageProps) {
         }
 
         return (
-          <View key={step} style={looks.wrong}>
-            <View style={looks.wrongWords}>
-              <Text style={looks.question}>{name}</Text>
-              <Text style={looks.wrongReason}>{reason}</Text>
+          <View key={step} style={styles.wrong}>
+            <View style={styles.wrongWords}>
+              <Text style={styles.question}>{name}</Text>
+              <Text style={styles.wrongReason}>{reason}</Text>
             </View>
             <IdentityPiece shape={shape} width={WRONG_PICTURE_WIDTHS[shape]} />
           </View>
@@ -404,7 +404,7 @@ function AnswerFrame({
   children,
   onBack,
 }: AnswerFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // Reasons are a list to read. Every other answer is one moment.
   const hasReasons = review.status == 'rejected' && review.problems.length > 0
   let news = title
@@ -425,7 +425,7 @@ function AnswerFrame({
       <Entrance
         key={review.status}
         preset={movement}
-        style={[looks.page, hasReasons == false && looks.wholeRoom]}
+        style={[styles.page, hasReasons == false && styles.wholeRoom]}
       >
         <Announcement words={news} />
 
@@ -442,14 +442,13 @@ function AnswerFrame({
 
 function AcceptedMark() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Entrance preset="pop" style={looks.mark}>
-      <Icon
+    <Entrance preset="pop" style={styles.mark}>
+      <CheckIcon
         color={design.primaryForeground}
         height={24}
-        name="check"
         strokeWidth={2.5}
         width={24}
       />
@@ -483,14 +482,14 @@ interface HeadingProps {
 }
 
 function Heading({ title, line }: HeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.heading}>
-      <Text accessibilityRole="header" style={looks.title}>
+    <View style={styles.heading}>
+      <Text accessibilityRole="header" style={styles.title}>
         {title}
       </Text>
-      {line != null && <Text style={looks.line}>{line}</Text>}
+      {line != null && <Text style={styles.line}>{line}</Text>}
     </View>
   )
 }
@@ -501,8 +500,8 @@ const ANY_CARD: IdentityDocument = { id: 'card', name: '', kind: 'card' }
 const ROW_PICTURE_WIDTHS = { front: 84, back: 84, page: 76, face: 41 }
 const WRONG_PICTURE_WIDTHS = { front: 240, back: 240, page: 220, face: 128 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       gap: 28,
     },
@@ -580,7 +579,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

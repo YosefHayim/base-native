@@ -63,10 +63,10 @@ function showPreview() {
 }
 
 function showInRoom() {
-  return <Listener size="lg" style={looks.room} />
+  return <Listener size="lg" style={styles.room} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     minHeight: 480,
   },

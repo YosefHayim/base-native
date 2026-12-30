@@ -28,8 +28,8 @@ export function SearchBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcase.title}</Text>
         <SearchBar
           entrance="none"
           placeholder={copy.showcase.placeholder}
@@ -47,23 +47,26 @@ export function SearchBarShowcase() {
 function RecipeList({ recipes, typedWords }: RecipeListProps) {
   if (recipes.length == 0) {
     return (
-      <View accessibilityLiveRegion="polite" style={[looks.list, looks.empty]}>
-        <Text style={looks.recipeName}>{copy.showcase.emptyTitle}</Text>
-        <Text style={looks.hint}>
+      <View
+        accessibilityLiveRegion="polite"
+        style={[styles.list, styles.empty]}
+      >
+        <Text style={styles.recipeName}>{copy.showcase.emptyTitle}</Text>
+        <Text style={styles.hint}>
           {copy.showcase.emptyStart} “{typedWords.trim()}”.
         </Text>
-        <Text style={looks.hint}>{copy.showcase.emptyHint}</Text>
+        <Text style={styles.hint}>{copy.showcase.emptyHint}</Text>
       </View>
     )
   }
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" style={looks.list}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.list}>
       {recipes.map(function showRecipe(recipe) {
         return (
-          <View key={recipe.name} style={looks.recipe}>
-            <Text style={looks.recipeName}>{recipe.name}</Text>
-            <Text style={looks.detail}>{recipe.detail}</Text>
+          <View key={recipe.name} style={styles.recipe}>
+            <Text style={styles.recipeName}>{recipe.name}</Text>
+            <Text style={styles.detail}>{recipe.detail}</Text>
           </View>
         )
       })}
@@ -71,7 +74,7 @@ function RecipeList({ recipes, typedWords }: RecipeListProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 14,
   },

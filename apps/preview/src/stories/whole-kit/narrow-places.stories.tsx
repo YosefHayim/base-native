@@ -27,7 +27,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 // As narrow as a card on the smallest phones.
 function NarrowPlace() {
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <ActivityGauge
         description="minutes"
         entrance="none"
@@ -62,7 +62,7 @@ async function staysInside({ canvas }: PlayStep) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     width: PLACE_WIDTH,
     gap: 16,
@@ -76,7 +76,7 @@ const looks = StyleSheet.create({
 
 function PagesOnAPhone() {
   return (
-    <View style={looks.phoneStage} testID="stage">
+    <View style={styles.phoneStage} testID="stage">
       <PaginationNumbered
         currentLabel="1"
         framed={false}

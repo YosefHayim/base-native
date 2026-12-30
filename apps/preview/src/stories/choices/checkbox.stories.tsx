@@ -34,7 +34,7 @@ function CheckboxStory({ label, checked, disabled }: CheckboxStoryProps) {
   const markCharacter = pickMarkCharacter()
 
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       <Checkbox
         checked={currentChecked}
         disabled={disabled}
@@ -42,12 +42,12 @@ function CheckboxStory({ label, checked, disabled }: CheckboxStoryProps) {
       >
         {markCharacter}
       </Checkbox>
-      <Text style={looks.label}>{label}</Text>
+      <Text style={styles.label}>{label}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -106,7 +106,7 @@ function answerLikeAPhone() {
 
 function TwoRows() {
   return (
-    <View style={looks.rows}>
+    <View style={styles.rows}>
       <CheckboxStory checked={false} disabled={false} label="Bread" />
       <CheckboxStory checked={false} disabled={false} label="Milk" />
     </View>

@@ -97,7 +97,7 @@ function CalendarSheet({ children }: PropsWithChildren) {
   return (
     <View
       style={[
-        looks.sheet,
+        styles.sheet,
         { backgroundColor: background, borderColor: border },
       ]}
     >
@@ -106,7 +106,7 @@ function CalendarSheet({ children }: PropsWithChildren) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     alignSelf: 'center',
     // Six weeks fit, so the choice under it stays in its place.

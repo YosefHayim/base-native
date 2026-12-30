@@ -28,8 +28,8 @@ function ChangingNumber({
   }
 
   return (
-    <View style={[looks.sample, isWide && looks.wide]}>
-      <MovingNumber effect={effect} style={looks.number}>
+    <View style={[styles.sample, isWide && styles.wide]}>
+      <MovingNumber effect={effect} style={styles.number}>
         {texts[position] ?? ''}
       </MovingNumber>
       <Button entrance="none" label="Next" onPress={showNext} />
@@ -37,7 +37,7 @@ function ChangingNumber({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     alignItems: 'center',
     gap: 16,

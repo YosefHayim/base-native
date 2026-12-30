@@ -24,7 +24,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function ShowcaseBelowTheScreen() {
   return (
-    <View style={looks.farDown}>
+    <View style={styles.farDown}>
       <ThemeToggleShowcase />
     </View>
   )
@@ -189,7 +189,7 @@ export const RightToLeftStartsAtTheToggle: Story = {
   play: startAtTheRight,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   farDown: {
     paddingTop: 3000,
   },

@@ -44,9 +44,9 @@ export function QuestionnaireShowcase() {
   if (isSent) {
     return (
       <ShowcaseSheet>
-        <View style={looks.thanks}>
+        <View style={styles.thanks}>
           <ShowcaseTitle>{copy.showcaseSentTitle}</ShowcaseTitle>
-          <Text style={looks.thanksLine}>{copy.showcaseSentLine}</Text>
+          <Text style={styles.thanksLine}>{copy.showcaseSentLine}</Text>
         </View>
 
         <Button
@@ -113,7 +113,7 @@ function showDogChoice(choice: DogChoice) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   thanks: {
     gap: 4,
   },

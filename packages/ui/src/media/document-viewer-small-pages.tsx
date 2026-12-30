@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import { PageSheet, type RenderPage } from './document-viewer-page'
@@ -41,7 +41,7 @@ export function SmallPages({
   orientation,
   words,
 }: SmallPagesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const scrollRef = useRef<ScrollViewInstance | null>(null)
   const lastOffset = useRef(0)
@@ -102,13 +102,13 @@ export function SmallPages({
     <View
       onLayout={measureRoom}
       style={[
-        looks.frame,
-        isVertical && looks.column,
-        isVertical == false && looks.strip,
+        styles.frame,
+        isVertical && styles.column,
+        isVertical == false && styles.strip,
       ]}
     >
       <ScrollView
-        contentContainerStyle={looks.list}
+        contentContainerStyle={styles.list}
         dir="ltr"
         horizontal={isVertical == false}
         onScroll={followScroll}
@@ -128,7 +128,7 @@ export function SmallPages({
           }
 
           return (
-            <View key={page.id} style={[looks.slot, slotSize]}>
+            <View key={page.id} style={[styles.slot, slotSize]}>
               {isDrawn && (
                 <SmallPage
                   hitCount={hitCounts.get(position + 1) ?? 0}
@@ -172,7 +172,7 @@ function SmallPage({
   shown,
   onPress,
 }: SmallPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { width, height } = fitSmallPage(page)
 
   function goToPage() {
@@ -186,21 +186,21 @@ function SmallPage({
       aria-selected={shown}
       aria-current={shown && 'page'}
       onPress={goToPage}
-      style={looks.press}
+      style={styles.press}
     >
-      <View style={[looks.ring, shown && looks.shownRing]}>
+      <View style={[styles.ring, shown && styles.shownRing]}>
         <PageSheet
           drawnPage={{ page, pageNumber, width, height, small: true }}
           hits={hits}
           renderPage={renderPage}
         />
         {hitCount > 0 && (
-          <View style={looks.hitCount}>
-            <Text style={looks.hitNumber}>{hitCount}</Text>
+          <View style={styles.hitCount}>
+            <Text style={styles.hitNumber}>{hitCount}</Text>
           </View>
         )}
       </View>
-      <Text style={[looks.number, shown && looks.shownNumber]}>
+      <Text style={[styles.number, shown && styles.shownNumber]}>
         {pageNumber}
       </Text>
     </Pressable>
@@ -238,8 +238,8 @@ function readSlotLength(pages: readonly DocumentPage[], isVertical: boolean) {
   return Math.max(...heights, 0) + RING_ROOM + NUMBER_ROOM + SLOT_GAP
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       backgroundColor: design.background,
       borderColor: design.border,
@@ -300,10 +300,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const HIT_YELLOW = '#ffd66b'
 const HIT_INK = '#1c1917'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

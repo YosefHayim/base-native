@@ -14,7 +14,7 @@ const measuredWithin = 100
 
 const chooseTab = fn()
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 320,
   },
@@ -40,7 +40,7 @@ function BothTabs() {
   }
 
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <Pressable accessibilityRole="button" onPress={turnAround}>
         <Text>{TURN}</Text>
       </Pressable>

@@ -20,8 +20,8 @@ export function NamedFacts({ facts }: NamedFactsProps) {
 
 function showFact({ id, name, line }: NamedFact) {
   return (
-    <View key={id} style={looks.fact}>
-      <Text style={looks.name} testID="guide-fact">
+    <View key={id} style={styles.fact}>
+      <Text style={styles.name} testID="guide-fact">
         {name}
       </Text>
       <GuideText lines={[line]} />
@@ -29,7 +29,7 @@ function showFact({ id, name, line }: NamedFact) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fact: {
     gap: 6,
     paddingVertical: 20,

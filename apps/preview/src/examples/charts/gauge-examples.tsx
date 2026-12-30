@@ -52,10 +52,10 @@ export function GaugeExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.smallApi} name={copy.smallName} span="half">
-          <View style={looks.list}>
+          <View style={styles.list}>
             {copy.batteries.map(function showBattery({ name, value, note }) {
               return (
-                <View key={name} style={looks.row}>
+                <View key={name} style={styles.row}>
                   <Gauge
                     areas={copy.batteryAreas}
                     entrance="none"
@@ -63,12 +63,12 @@ export function GaugeExamples() {
                     label={name}
                     layout="dial"
                     size="sm"
-                    style={looks.small}
+                    style={styles.small}
                     value={value}
                   />
-                  <View style={looks.words}>
-                    <Text style={looks.name}>{name}</Text>
-                    <Text style={looks.note}>{note}</Text>
+                  <View style={styles.words}>
+                    <Text style={styles.name}>{name}</Text>
+                    <Text style={styles.note}>{note}</Text>
                   </View>
                 </View>
               )
@@ -92,7 +92,7 @@ function writePercent(amount: number) {
   return copy.smallUnit.replace('{amount}', String(amount))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: '100%',
     maxWidth: 280,

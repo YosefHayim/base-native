@@ -21,9 +21,9 @@ export function CandlestickChartShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
       <CandlestickChart
@@ -35,10 +35,10 @@ export function CandlestickChartShowcase() {
       />
 
       <Tabs entrance="none" onValueChange={setSpan} value={span}>
-        <TabsList style={looks.spans}>
+        <TabsList style={styles.spans}>
           {SPANS.map(function showSpan({ span: spanName, name }) {
             return (
-              <TabsTrigger key={spanName} style={looks.span} value={spanName}>
+              <TabsTrigger key={spanName} style={styles.span} value={spanName}>
                 {name}
               </TabsTrigger>
             )
@@ -53,7 +53,7 @@ export function writeEuros(amount: number) {
   return copy.money.replace('{amount}', amount.toFixed(2))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

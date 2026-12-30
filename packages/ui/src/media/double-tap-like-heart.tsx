@@ -82,7 +82,7 @@ export function FlyingHeart({
   if (isMotionReduced) {
     return (
       <Animated.View
-        style={[looks.heart, place, { opacity: fadeAtTheEnd(flight) }]}
+        style={[styles.heart, place, { opacity: fadeAtTheEnd(flight) }]}
       >
         <HeartPicture color={color} side={side} />
       </Animated.View>
@@ -92,7 +92,7 @@ export function FlyingHeart({
   return (
     <Animated.View
       style={[
-        looks.heart,
+        styles.heart,
         place,
         { opacity: pickOpacity(flight, goal) },
         { transform: listFlightMoves(flight, from, goal) },
@@ -192,7 +192,7 @@ const RISE_DISTANCE = 96
 const RISEN_SCALE = 0.8
 const LANDED_SCALE = 0.24
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heart: {
     position: 'absolute',
     pointerEvents: 'none',

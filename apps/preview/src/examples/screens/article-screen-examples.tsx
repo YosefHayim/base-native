@@ -73,7 +73,7 @@ export function ExampleArticle({
         <Image
           accessibilityLabel={article.pictureLabel}
           source={{ uri: article.picture }}
-          style={looks.picture}
+          style={styles.picture}
         />
       }
       publishedOn={article.publishedOn}
@@ -95,7 +95,7 @@ export function readArticleParts(article: ArticleCopy): ArticlePart[] {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     width: '100%',
     aspectRatio: 1.5,

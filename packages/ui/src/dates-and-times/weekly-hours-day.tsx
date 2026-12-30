@@ -2,9 +2,10 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import { Switch } from '../choices/switch'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Text } from '../words-and-labels/text'
 import type { TimeFormat } from './time-picker-words'
 import { WeeklyHoursCopy } from './weekly-hours-copy'
@@ -65,7 +66,7 @@ export function WeeklyHoursDay({
   disabled,
   words,
 }: WeeklyHoursDayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   const dayHours = readDayHours(weekHours, day)
@@ -96,9 +97,9 @@ export function WeeklyHoursDay({
   }
 
   return (
-    <View style={looks.day}>
-      <View style={looks.top}>
-        <View style={looks.switch}>
+    <View style={styles.day}>
+      <View style={styles.top}>
+        <View style={styles.switch}>
           <Switch
             checked={isOpen}
             disabled={disabled}
@@ -115,19 +116,19 @@ export function WeeklyHoursDay({
           aria-expanded={showsFields}
           aria-hidden={isOpen == false}
           disabled={disabled || isOpen == false}
-          style={looks.title}
+          style={styles.title}
           onPress={handleTitlePress}
         >
           <Text
             numberOfLines={1}
-            style={[looks.dayName, disabled && looks.disabled]}
+            style={[styles.dayName, disabled && styles.disabled]}
           >
             {dayName}
           </Text>
 
-          <View style={[looks.hours, disabled && looks.disabled]}>
+          <View style={[styles.hours, disabled && styles.disabled]}>
             {isOpen == false && (
-              <Text style={looks.closed}>{words.closed}</Text>
+              <Text style={styles.closed}>{words.closed}</Text>
             )}
 
             {[...hoursWords.entries()].map(function showHours([
@@ -136,34 +137,36 @@ export function WeeklyHoursDay({
             ]) {
               return (
                 // Two openings may say the same until the owner changes one.
-                <Text key={`${place}-${oneOpening}`} style={looks.hoursWords}>
+                <Text key={`${place}-${oneOpening}`} style={styles.hoursWords}>
                   {oneOpening}
                 </Text>
               )
             })}
           </View>
 
-          <View style={looks.chevron}>
+          <View style={styles.chevron}>
             {isOpen && isExpanded == false && (
-              <ChevronDownMark color={design.mutedForeground} />
+              <ChevronDownIcon color={design.mutedForeground} width={16} />
             )}
-            {showsFields && <ChevronUpMark color={design.mutedForeground} />}
+            {showsFields && (
+              <ChevronUpIcon color={design.mutedForeground} width={16} />
+            )}
           </View>
         </Pressable>
       </View>
 
-      <View style={disabled && looks.disabled}>
+      <View style={disabled && styles.disabled}>
         <WeeklyHoursRibbon day={day} weekHours={weekHours} />
       </View>
 
       {hasHiddenProblem && (
-        <Text style={looks.problem}>
+        <Text style={styles.problem}>
           {writeProblem(firstProblem, nextDayName, words)}
         </Text>
       )}
 
       {showsFields && (
-        <View style={looks.fields}>
+        <View style={styles.fields}>
           {[...dayHours.entries()].map(function showFields([place, hours]) {
             const problem = problems[place] ?? null
             const names = {
@@ -198,11 +201,11 @@ export function WeeklyHoursDay({
             )
           })}
 
-          <View style={looks.actions}>
+          <View style={styles.actions}>
             <Button
               disabled={moreHours == null}
               entrance="none"
-              icon={<Icon height={16} name="plus" width={16} />}
+              icon={<PlusIcon height={16} width={16} />}
               label={words.addHours}
               size="sm"
               variant="ghost"
@@ -260,10 +263,10 @@ function writeProblem(
 const ROW_HEIGHT = 44
 const CHEVRON_WIDTH = 16
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const hoursLineHeight = design.labelSize * 1.5
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     day: {
       paddingVertical: design.captionGap,
     },
@@ -334,7 +337,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

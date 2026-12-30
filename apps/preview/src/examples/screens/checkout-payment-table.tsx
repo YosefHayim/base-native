@@ -21,13 +21,13 @@ export function CheckoutPaymentTable() {
   return (
     <ExampleBoard>
       <ExampleGroup note={words.note} title={words.title}>
-        <Table size="sm" style={looks.table} variant="divided">
+        <Table size="sm" style={styles.table} variant="divided">
           <TableHeader>
             <TableRow>
               <TableHead>{words.from}</TableHead>
-              <TableHead style={looks.event}>{words.event}</TableHead>
+              <TableHead style={styles.event}>{words.event}</TableHead>
               <TableHead>{words.to}</TableHead>
-              <TableHead style={looks.paymentId}>{words.paymentId}</TableHead>
+              <TableHead style={styles.paymentId}>{words.paymentId}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -35,11 +35,11 @@ export function CheckoutPaymentTable() {
               return (
                 <TableRow key={`${step.from} ${step.event}`}>
                   <TableCell>{step.from}</TableCell>
-                  <TableCell style={looks.event}>
+                  <TableCell style={styles.event}>
                     {eventWords[step.event]}
                   </TableCell>
                   <TableCell>{step.to}</TableCell>
-                  <TableCell style={looks.paymentId}>
+                  <TableCell style={styles.paymentId}>
                     {paymentIdWords[step.paymentId]}
                   </TableCell>
                 </TableRow>
@@ -52,7 +52,7 @@ export function CheckoutPaymentTable() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   table: {
     width: '100%',
   },

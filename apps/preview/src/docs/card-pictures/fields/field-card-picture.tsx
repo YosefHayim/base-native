@@ -6,7 +6,7 @@ import copy from '@/copy/field.json'
 
 export function FieldCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Field entrance="none">
         <FieldLabel>{copy.fieldLabel}</FieldLabel>
 
@@ -20,7 +20,7 @@ export function FieldCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

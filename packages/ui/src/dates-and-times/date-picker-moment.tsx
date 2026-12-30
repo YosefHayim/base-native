@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
 import { Calendar } from './calendar'
 import { DayField } from './date-picker-day-field'
@@ -48,7 +48,7 @@ export function MomentFields({
   minuteStep,
   clock,
 }: MomentFieldsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const format = useTimeFormat(clock)
   const fields = useRef<ViewInstance>(null)
   const [waitingDay, setWaitingDay] = useState<Date | null>(null)
@@ -108,10 +108,10 @@ export function MomentFields({
   }
 
   return (
-    <View style={looks.column}>
-      <View ref={fields} collapsable={false} style={looks.fields}>
+    <View style={styles.column}>
+      <View ref={fields} collapsable={false} style={styles.fields}>
         {mode == 'date-time' && (
-          <View style={looks.dayField}>
+          <View style={styles.dayField}>
             <DayField
               day={day}
               isOpen={openPart == 'calendar'}
@@ -121,7 +121,7 @@ export function MomentFields({
           </View>
         )}
 
-        <View style={looks.timeField}>
+        <View style={styles.timeField}>
           <TimeField
             disabled={false}
             format={format}
@@ -182,8 +182,8 @@ function pickNextPart(openPart: OpenPart, pressedPart: OpenPart): OpenPart {
   return pressedPart
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       alignSelf: 'stretch',
       gap: design.dialogGap,
@@ -211,7 +211,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -59,14 +59,14 @@ export function RippleCodeExamples() {
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
           <DirectionProvider direction="rtl" entrance="none">
-            <View style={looks.withWords}>
+            <View style={styles.withWords}>
               <RippleCode
                 entrance="none"
                 label={copy.rtlLabel}
                 size="lg"
                 text={copy.rtlText}
               />
-              <Text style={looks.words}>{copy.rtlLine}</Text>
+              <Text style={styles.words}>{copy.rtlLine}</Text>
             </View>
           </DirectionProvider>
         </ExampleCase>
@@ -83,7 +83,7 @@ function BoardingCode() {
   }
 
   return (
-    <View style={looks.withWords}>
+    <View style={styles.withWords}>
       <RippleCode
         entrance="none"
         label={copy.pressLabel}
@@ -91,15 +91,15 @@ function BoardingCode() {
         size="lg"
         text={copy.pressText}
       />
-      {isTicketOpen && <Text style={looks.words}>{copy.pressOpen}</Text>}
+      {isTicketOpen && <Text style={styles.words}>{copy.pressOpen}</Text>}
       {isTicketOpen == false && (
-        <Text style={looks.words}>{copy.pressClosed}</Text>
+        <Text style={styles.words}>{copy.pressClosed}</Text>
       )}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   withWords: {
     alignItems: 'center',
     gap: 12,

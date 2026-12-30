@@ -9,6 +9,7 @@ import copy from '@/copy/design-editor.json'
 import studio from '@/copy/pottery-studio.json'
 import { DesignEditor } from '@/design-editor/editor'
 import { storeThemeMode } from '@/docs/theme/theme-document'
+import { findPlate } from '@/stories/steps/find-plate'
 
 interface SharedEditorProps {
   address: KitAddress
@@ -84,7 +85,7 @@ async function repaintsEveryControl(step: PlayStep) {
     canvas.getByRole('button', { name: copy.colorModes.dark }),
   )
 
-  await expect(book).toHaveStyle({
+  await expect(findPlate(book)).toHaveStyle({
     backgroundColor: BLUE,
     borderTopLeftRadius: '0px',
     height: '44px',
@@ -96,7 +97,7 @@ async function repaintsEveryControl(step: PlayStep) {
 }
 
 async function showsTheSharedDesign({ canvas }: PlayStep) {
-  await expect(await findBookButton(canvas)).toHaveStyle({
+  await expect(findPlate(await findBookButton(canvas))).toHaveStyle({
     backgroundColor: WINE,
     borderTopLeftRadius: '14px',
     height: '32px',
@@ -104,7 +105,7 @@ async function showsTheSharedDesign({ canvas }: PlayStep) {
 }
 
 async function showsTheDefaultDesign({ canvas }: PlayStep) {
-  await expect(await findBookButton(canvas)).toHaveStyle({
+  await expect(findPlate(await findBookButton(canvas))).toHaveStyle({
     backgroundColor: BLACK,
     borderTopLeftRadius: '8px',
     height: '36px',
@@ -126,10 +127,12 @@ async function followsTheSite({ canvas }: PlayStep) {
 }
 
 async function leavesTheDocsAlone({ canvas, userEvent }: PlayStep) {
-  await expect(await findBookButton(canvas)).toHaveStyle({
+  await expect(findPlate(await findBookButton(canvas))).toHaveStyle({
     backgroundColor: WINE,
   })
-  await expect(canvas.getByRole('button', { name: docsButton })).toHaveStyle({
+  await expect(
+    findPlate(canvas.getByRole('button', { name: docsButton })),
+  ).toHaveStyle({
     backgroundColor: BLACK,
     height: '36px',
   })
@@ -137,7 +140,9 @@ async function leavesTheDocsAlone({ canvas, userEvent }: PlayStep) {
   await userEvent.click(await findBookButton(canvas))
 
   await expect(
-    await screen.findByRole('button', { name: studio.bookDialogConfirm }),
+    findPlate(
+      await screen.findByRole('button', { name: studio.bookDialogConfirm }),
+    ),
   ).toHaveStyle({ backgroundColor: WINE })
 }
 
@@ -155,12 +160,12 @@ async function waitsForAFullColor(step: PlayStep) {
 
   await userEvent.type(ownColor, 'red')
   await expect(canvas.getByText(copy.ownColorProblem)).toBeVisible()
-  await expect(book).toHaveStyle({ backgroundColor: BLACK })
+  await expect(findPlate(book)).toHaveStyle({ backgroundColor: BLACK })
 
   await userEvent.clear(ownColor)
   await userEvent.type(ownColor, '2563EB')
   await expect(canvas.queryByText(copy.ownColorProblem)).toBeNull()
-  await expect(book).toHaveStyle({ backgroundColor: BLUE })
+  await expect(findPlate(book)).toHaveStyle({ backgroundColor: BLUE })
 }
 
 async function goesBackToTheDefault(step: PlayStep) {

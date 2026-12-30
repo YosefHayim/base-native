@@ -37,17 +37,17 @@ export function ShimmerTextShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View style={looks.question}>
-        <Text style={looks.questionText}>{copy.showcaseQuestion}</Text>
+      <View style={styles.question}>
+        <Text style={styles.questionText}>{copy.showcaseQuestion}</Text>
       </View>
 
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <ShimmerText active={isWorking}>
           {copy.showcaseSteps[stepIndex] ?? ''}
         </ShimmerText>
 
         {isWorking == false && (
-          <Text style={looks.answerText}>{copy.showcaseAnswer}</Text>
+          <Text style={styles.answerText}>{copy.showcaseAnswer}</Text>
         )}
       </View>
 
@@ -65,7 +65,7 @@ export function ShimmerTextShowcase() {
 const LAST_STEP = copy.showcaseSteps.length - 1
 const STEP_MILLISECONDS = 3600
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   question: {
     maxWidth: '86%',
     alignSelf: 'flex-end',

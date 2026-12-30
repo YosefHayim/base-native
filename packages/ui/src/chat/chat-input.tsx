@@ -20,13 +20,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Spinner } from '../feedback/spinner'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { FileIcon } from '../icons/file-icon'
-import { ArrowUpMark, CloseMark, PlusMark } from '../icons/marks'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
 import {
@@ -132,7 +134,7 @@ export function ChatInput({
   const [text, changeText] = useOwnValue(value, defaultValue, onChangeText)
   const [isFocused, setIsFocused] = useState(false)
   const fieldRef = useRef<TextInputInstance | null>(null)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const canSend = canSendMessage({ text, files, busy, disabled })
 
   useImperativeHandle(
@@ -190,17 +192,17 @@ export function ChatInput({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         style={[
-          looks.panel,
-          isFocused && looks.focused,
-          disabled && looks.disabled,
+          styles.panel,
+          isFocused && styles.focused,
+          disabled && styles.disabled,
         ]}
       >
         {files.length > 0 && (
-          <AttachmentGroup style={looks.files}>
-            <View style={looks.fileRow}>
+          <AttachmentGroup style={styles.files}>
+            <View style={styles.fileRow}>
               {files.map(function showFile(file) {
                 return (
                   <AttachedFile
@@ -216,7 +218,7 @@ export function ChatInput({
           </AttachmentGroup>
         )}
 
-        <View style={looks.row}>
+        <View style={styles.row}>
           {onAttach != null && (
             <AttachButton
               disabled={disabled}
@@ -226,8 +228,8 @@ export function ChatInput({
           )}
 
           {actions != null && (
-            <View style={looks.ownActionsPlace}>
-              <View style={looks.ownActions}>{actions}</View>
+            <View style={styles.ownActionsPlace}>
+              <View style={styles.ownActions}>{actions}</View>
             </View>
           )}
 
@@ -271,7 +273,7 @@ function AttachedFile({
   removeLabel,
   onRemove,
 }: AttachedFileProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function handleRemovePress() {
@@ -283,15 +285,15 @@ function AttachedFile({
       entrance="fade"
       size="sm"
       status={readAttachmentStatus(file.status)}
-      style={looks.file}
+      style={styles.file}
     >
-      <AttachmentMedia style={looks.fileMark}>
+      <AttachmentMedia style={styles.fileMark}>
         {file.status == 'uploading' && <Spinner entrance="none" size="sm" />}
         {file.status != 'uploading' && file.picture != null && (
           <Image
             aria-hidden={true}
             source={{ uri: file.picture }}
-            style={looks.filePicture}
+            style={styles.filePicture}
           />
         )}
         {file.status != 'uploading' && file.picture == null && (
@@ -299,7 +301,7 @@ function AttachedFile({
         )}
       </AttachmentMedia>
 
-      <AttachmentContent style={looks.fileWords}>
+      <AttachmentContent style={styles.fileWords}>
         <AttachmentTitle>{file.name}</AttachmentTitle>
         <AttachmentDescription>{file.description}</AttachmentDescription>
       </AttachmentContent>
@@ -308,9 +310,9 @@ function AttachedFile({
         <AttachmentAction
           label={removeLabel}
           onPress={handleRemovePress}
-          style={looks.touchArea}
+          style={styles.touchArea}
         >
-          <CloseMark color={design.mutedForeground} />
+          <CloseIcon color={design.mutedForeground} width={16} />
         </AttachmentAction>
       )}
     </Attachment>
@@ -324,7 +326,7 @@ interface AttachButtonProps {
 }
 
 function AttachButton({ disabled, label, onPress }: AttachButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -334,12 +336,12 @@ function AttachButton({ disabled, label, onPress }: AttachButtonProps) {
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      style={[looks.touchArea, looks.attachButton]}
+      style={[styles.touchArea, styles.attachButton]}
     >
       {function showCircle({ pressed }: PressableStateCallbackType) {
         return (
-          <View style={[looks.circle, pressed && looks.quietPressed]}>
-            <PlusMark color={design.mutedForeground} size={20} />
+          <View style={[styles.circle, pressed && styles.quietPressed]}>
+            <PlusIcon color={design.mutedForeground} width={20} />
           </View>
         )
       }}
@@ -364,22 +366,22 @@ function SendOrStopButton({
   sendLabel,
   stopLabel,
 }: SendOrStopButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (canStop) {
     return (
       <RoundButton disabled={false} label={stopLabel} onPress={onStop}>
-        <View style={looks.stopMark} />
+        <View style={styles.stopMark} />
       </RoundButton>
     )
   }
 
   return (
     <RoundButton disabled={canSend == false} label={sendLabel} onPress={onSend}>
-      {canSend && <ArrowUpMark color={design.primaryForeground} size={18} />}
+      {canSend && <ArrowUpIcon color={design.primaryForeground} width={18} />}
       {canSend == false && (
-        <ArrowUpMark color={design.mutedForeground} size={18} />
+        <ArrowUpIcon color={design.mutedForeground} width={18} />
       )}
     </RoundButton>
   )
@@ -393,7 +395,7 @@ interface RoundButtonProps {
 }
 
 function RoundButton({ children, disabled, label, onPress }: RoundButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -402,16 +404,16 @@ function RoundButton({ children, disabled, label, onPress }: RoundButtonProps) {
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      style={looks.touchArea}
+      style={styles.touchArea}
     >
       {function showCircle({ pressed }: PressableStateCallbackType) {
         return (
           <View
             style={[
-              looks.circle,
-              looks.filled,
-              pressed && looks.filledPressed,
-              disabled && looks.empty,
+              styles.circle,
+              styles.filled,
+              pressed && styles.filledPressed,
+              disabled && styles.empty,
             ]}
           >
             {children}
@@ -449,7 +451,7 @@ function GrowingField({
   placeholder,
   text,
 }: GrowingFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { fontScale } = useWindowDimensions()
   const isWeb = Platform.OS == 'web'
@@ -457,9 +459,9 @@ function GrowingField({
   const maxHeight = maxLines * lineHeight + readLinePadding(design) * 2
 
   return (
-    <View style={[looks.field, { maxHeight }]}>
+    <View style={[styles.field, { maxHeight }]}>
       {isWeb && (
-        <Text aria-hidden={true} style={[looks.words, looks.unseenWords]}>
+        <Text aria-hidden={true} style={[styles.words, styles.unseenWords]}>
           {readWordsBehindField(text, placeholder)}
         </Text>
       )}
@@ -477,9 +479,9 @@ function GrowingField({
         placeholderTextColor={design.mutedForeground}
         ref={fieldRef}
         style={[
-          looks.words,
-          looks.typedWords,
-          isWeb && looks.overUnseenWords,
+          styles.words,
+          styles.typedWords,
+          isWeb && styles.overUnseenWords,
           { maxHeight },
         ]}
         submitBehavior="newline"
@@ -507,8 +509,8 @@ function readLinePadding(design: Design): number {
   return (readTouchArea(design) - readLineHeight(design)) / 2
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -651,7 +653,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 interface MessageDraft {
@@ -744,4 +746,4 @@ function readAttachmentStatus(status: ChatFileStatus) {
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

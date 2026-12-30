@@ -7,7 +7,7 @@ import { studioStories } from '@/examples/media/story-viewer-stories'
 export function StoryViewerCardPicture() {
   return (
     <FittedCardPicture cardPictureHeight={440} cardPictureWidth={248}>
-      <View style={looks.viewer}>
+      <View style={styles.viewer}>
         <StoryViewer open stage="frame" stories={stillStories} />
       </View>
     </FittedCardPicture>
@@ -30,7 +30,7 @@ const stillStories = studioStories.map(function keepStill(story) {
   }
 })
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   viewer: {
     width: 248,
   },

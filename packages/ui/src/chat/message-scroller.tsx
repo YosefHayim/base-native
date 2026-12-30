@@ -24,12 +24,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useConversationPlace } from '../hooks/use-conversation-place'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ArrowDownMark } from '../icons/marks'
+import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import type { PlacedMessage } from '../screens/conversation-lines'
 import { pickReadingOrderScroll } from '../screens/reading-order-scroll'
@@ -174,21 +174,21 @@ interface MessageScrollerCustomFaceProps {
   direction: MessageScrollerDirection
 }
 
-type ButtonPlace = Looks['buttonStart'] | Looks['buttonEnd']
+type ButtonPlace = Styles['buttonStart'] | Styles['buttonEnd']
 
-type TurnLook = Looks['turned'] | null
+type TurnLook = Styles['turned'] | null
 
 function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
-  const looks = useLooks(describeLooks)
-  const turnLook = pickTurnLook(direction, looks)
+  const styles = useStyles(createStyles)
+  const turnLook = pickTurnLook(direction, styles)
 
   if (turnLook == null) {
-    return <ArrowDownMark />
+    return <ArrowDownIcon width={16} />
   }
 
   return (
     <View style={turnLook}>
-      <ArrowDownMark />
+      <ArrowDownIcon width={16} />
     </View>
   )
 }
@@ -197,8 +197,8 @@ function MessageScrollerCustomFace({
   children,
   direction,
 }: MessageScrollerCustomFaceProps) {
-  const looks = useLooks(describeLooks)
-  const turnLook = pickTurnLook(direction, looks)
+  const styles = useStyles(createStyles)
+  const turnLook = pickTurnLook(direction, styles)
 
   if (turnLook == null) {
     return <View>{children}</View>
@@ -322,11 +322,11 @@ export function MessageScroller({
   style,
   entrance,
 }: MessageScrollerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Entrance preset={entrance}>
-      <View style={[looks.scroller, style]}>{children}</View>
+      <View style={[styles.scroller, style]}>{children}</View>
     </Entrance>
   )
 }
@@ -335,7 +335,7 @@ export function MessageScrollerViewport({
   children,
   style,
 }: MessageScrollerViewportProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useScrollerShare()
   const scrollerRef = useScrollerHost()
   const scrollFrameMilliseconds = 16
@@ -365,7 +365,7 @@ export function MessageScrollerViewport({
       scrollEventThrottle={scrollFrameMilliseconds}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
-      style={[looks.viewport, style]}
+      style={[styles.viewport, style]}
       onContentSizeChange={publishInnerSize}
       onLayout={rememberViewport}
       onMomentumScrollEnd={rememberScroll}
@@ -381,9 +381,9 @@ export function MessageScrollerContent({
   children,
   style,
 }: MessageScrollerContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.column, style]}>{children}</View>
+  return <View style={[styles.column, style]}>{children}</View>
 }
 
 export function MessageScrollerItem({
@@ -485,7 +485,7 @@ function OneChatList<Message extends PlacedMessage>({
   itemStyle,
   style,
 }: MessageScrollerListProps<Message>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { listControlsRef, rememberMeasure } = useScrollerShare()
   const listMeasureRef = useRef(EMPTY_LIST_MEASURE)
   const [rowPlaces] = useState(createRowPlaces)
@@ -574,7 +574,7 @@ function OneChatList<Message extends PlacedMessage>({
         ref={function remember(row) {
           rememberRow(line.key, row)
         }}
-        style={looks.listRow}
+        style={styles.listRow}
         onLayout={function rememberRowHeight({ nativeEvent }) {
           rowPlaces.rememberRowHeight(line.key, nativeEvent.layout.height)
         }}
@@ -602,12 +602,12 @@ function OneChatList<Message extends PlacedMessage>({
   const hasFooter = footer != null && footer != false
 
   return (
-    <View style={[looks.viewport, IS_WEB && looks.ringRoom, style]}>
+    <View style={[styles.viewport, IS_WEB && styles.ringRoom, style]}>
       {/* The room is as high as the list, whatever space the style leaves. */}
-      <View ref={room} style={looks.listRoom}>
+      <View ref={room} style={styles.listRoom}>
         <FlatList
           {...keyWatcher}
-          contentContainerStyle={looks.listColumn}
+          contentContainerStyle={styles.listColumn}
           data={newestFirst}
           getItemLayout={readRowPlace}
           initialNumToRender={MESSAGES_AT_FIRST}
@@ -618,7 +618,7 @@ function OneChatList<Message extends PlacedMessage>({
           ListFooterComponent={<View>{header}</View>}
           ListHeaderComponent={
             <View
-              style={hasFooter && looks.listFooter}
+              style={hasFooter && styles.listFooter}
               onLayout={rememberFooterHeight}
             >
               {footer}
@@ -666,7 +666,7 @@ export function MessageScrollerButton({
   words: passedWords,
   style,
 }: MessageScrollerButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const controls = useMessageScroller()
   const visibility = useMessageScrollerVisibility()
   const words = useWords('messageScroller', englishWords, passedWords)
@@ -684,17 +684,17 @@ export function MessageScrollerButton({
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [looks.button, looks.pressed, style]
+      return [styles.button, styles.pressed, style]
     }
 
-    return [looks.button, style]
+    return [styles.button, style]
   }
 
   if (readIsButtonHidden(direction, visibility)) {
     return null
   }
 
-  const place = pickButtonPlace(direction, looks)
+  const place = pickButtonPlace(direction, styles)
 
   return (
     <View pointerEvents="box-none" style={place}>
@@ -754,8 +754,8 @@ const LIST_ROOM = { flex: 1, overflowAnchor: 'none', outlineOffset: 0 }
 
 const START_MARK_TURN = '180deg'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     scroller: {
       flexDirection: 'column',
       overflow: 'hidden',
@@ -823,10 +823,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function readMeasure(scroll: NativeScrollEvent): ScrollerMeasure {
   return {
@@ -891,24 +891,24 @@ function useScrollerShare(): ScrollerShare {
 
 function pickButtonPlace(
   direction: MessageScrollerDirection,
-  looks: Looks,
+  styles: Styles,
 ): ButtonPlace {
   switch (direction) {
     case 'start':
-      return looks.buttonStart
+      return styles.buttonStart
 
     case 'end':
-      return looks.buttonEnd
+      return styles.buttonEnd
   }
 }
 
 function pickTurnLook(
   direction: MessageScrollerDirection,
-  looks: Looks,
+  styles: Styles,
 ): TurnLook {
   switch (direction) {
     case 'start':
-      return looks.turned
+      return styles.turned
 
     case 'end':
       return null
@@ -982,4 +982,4 @@ const SharedScroller = createContext<ScrollerShare | null>(null)
 const SharedScrollerHost =
   createContext<RefObject<ScrollViewInstance | null> | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

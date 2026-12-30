@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -68,7 +68,7 @@ export function GuestPicker({
   const [broughtRooms, setBroughtRooms] = useState<BroughtRooms | null>(null)
   const [news, setNews] = useState('')
 
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('guestPicker', englishGuestPickerWords, passedWords)
 
   const { adults, childAges, rooms } = guests
@@ -168,7 +168,7 @@ export function GuestPicker({
   })
 
   return (
-    <Entrance preset={entrance} style={[looks.picker, style]}>
+    <Entrance preset={entrance} style={[styles.picker, style]}>
       <GuestRow
         addWords={words.addAdult}
         count={adults}
@@ -182,7 +182,7 @@ export function GuestPicker({
       />
 
       {canHaveChildren && (
-        <View style={looks.children}>
+        <View style={styles.children}>
           <GuestRow
             addWords={words.addChild}
             count={childAges.length}
@@ -218,8 +218,8 @@ export function GuestPicker({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picker: {
       width: '100%',
       gap: design.dialogGap,
@@ -229,7 +229,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

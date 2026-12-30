@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -61,7 +61,7 @@ export function JourneyLine({
   formatTime = formatClockTime,
   style,
 }: JourneyLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const route = readRoute(stops, now)
   const shownWords = useWords('journeyLine', englishJourneyLineWords, {
     ...passedWords,
@@ -74,7 +74,7 @@ export function JourneyLine({
   const passedText = shownWords.passed(route.passedCount, route.servedCount)
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       <Status
         label={shownWords.journey}
         passedText={passedText}
@@ -105,7 +105,7 @@ function Status({
   words,
   spokenStatus,
 }: StatusProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { upcoming } = route
 
   if (upcoming == null) {
@@ -139,21 +139,23 @@ function Status({
       aria-valuenow={route.passedCount}
       aria-valuetext={sentence}
       role="progressbar"
-      style={looks.status}
+      style={styles.status}
     >
-      <View style={looks.statusPlace}>
-        <Text style={looks.eyebrow}>{`${passedText} · ${heading}`}</Text>
-        <Text numberOfLines={1} style={looks.destination}>
+      <View style={styles.statusPlace}>
+        <Text style={styles.eyebrow}>{`${passedText} · ${heading}`}</Text>
+        <Text numberOfLines={1} style={styles.destination}>
           {upcoming.title}
         </Text>
       </View>
 
-      <View style={looks.statusTime}>
-        <Text style={looks.clock}>{time}</Text>
-        <View style={looks.delayLine}>
-          {route.delayMinutes > 0 && <View style={looks.lateMark} />}
+      <View style={styles.statusTime}>
+        <Text style={styles.clock}>{time}</Text>
+        <View style={styles.delayLine}>
+          {route.delayMinutes > 0 && <View style={styles.lateMark} />}
 
-          <Text style={[looks.delay, route.delayMinutes > 0 && looks.lateText]}>
+          <Text
+            style={[styles.delay, route.delayMinutes > 0 && styles.lateText]}
+          >
             {delay}
           </Text>
         </View>
@@ -202,7 +204,7 @@ interface VerticalLineProps {
 }
 
 function VerticalLine({ route, words }: VerticalLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const length = useJourneyGlide(route.length, route.stopsKey)
   const travelled = useJourneyGlide(route.travelled, route.stopsKey)
   const trackSize = { height: length }
@@ -218,7 +220,7 @@ function VerticalLine({ route, words }: VerticalLineProps) {
 
   return (
     <View style={timeRoom}>
-      <Animated.View style={[looks.track, trackSize]} />
+      <Animated.View style={[styles.track, trackSize]} />
 
       {route.rows.map(function showRow(row) {
         return (
@@ -233,7 +235,7 @@ function VerticalLine({ route, words }: VerticalLineProps) {
         )
       })}
 
-      <Animated.View style={[looks.done, doneSize]} />
+      <Animated.View style={[styles.done, doneSize]} />
 
       {route.rows.map(function showDot(row) {
         return (
@@ -246,9 +248,9 @@ function VerticalLine({ route, words }: VerticalLineProps) {
         )
       })}
 
-      <Animated.View style={[looks.traveller, travellerPlace]}>
-        <View style={looks.travellerSign}>
-          <View style={looks.travellerCore} />
+      <Animated.View style={[styles.traveller, travellerPlace]}>
+        <View style={styles.travellerSign}>
+          <View style={styles.travellerCore} />
         </View>
       </Animated.View>
     </View>
@@ -262,18 +264,18 @@ interface DotProps {
 }
 
 function Dot({ row, isUpcoming, stopsKey }: DotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const top = useJourneyGlide(row.top, stopsKey)
   const dotPlace = { transform: [{ translateY: top }] }
 
   return (
-    <Animated.View style={[looks.dotPlace, dotPlace]}>
+    <Animated.View style={[styles.dotPlace, dotPlace]}>
       <View
         style={[
-          looks.dot,
-          isUpcoming && looks.dotUpcoming,
-          row.isPassed && looks.dotDone,
-          row.stop.skipped && looks.dotSkipped,
+          styles.dot,
+          isUpcoming && styles.dotUpcoming,
+          row.isPassed && styles.dotDone,
+          row.stop.skipped && styles.dotSkipped,
         ]}
       />
     </Animated.View>
@@ -295,7 +297,7 @@ function StopRow({
   stopsKey,
   words,
 }: StopRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const height = useJourneyGlide(row.height, stopsKey)
   const { stop, leg, isPassed } = row
   const rowSize = { height }
@@ -308,16 +310,16 @@ function StopRow({
 
   if (stop.skipped) {
     return (
-      <Animated.View style={[looks.row, rowSize]}>
-        <View style={[looks.times, timesSize]}>
-          <Text style={[looks.oldTime, looks.struck]}>
+      <Animated.View style={[styles.row, rowSize]}>
+        <View style={[styles.times, timesSize]}>
+          <Text style={[styles.oldTime, styles.struck]}>
             {words.formatTime(stop.planned)}
           </Text>
         </View>
 
-        <View style={looks.stopWords}>
-          <Text numberOfLines={1} style={looks.skippedTitle}>
-            <Text style={looks.struck}>{stop.title}</Text>
+        <View style={styles.stopWords}>
+          <Text numberOfLines={1} style={styles.skippedTitle}>
+            <Text style={styles.struck}>{stop.title}</Text>
             {`  ${words.skipped}`}
           </Text>
         </View>
@@ -326,33 +328,33 @@ function StopRow({
   }
 
   return (
-    <Animated.View style={[looks.row, rowSize]}>
-      <View style={[looks.times, timesSize]}>
-        <Text style={[looks.time, isPassed && looks.quiet]}>
+    <Animated.View style={[styles.row, rowSize]}>
+      <View style={[styles.times, timesSize]}>
+        <Text style={[styles.time, isPassed && styles.quiet]}>
           {words.formatTime(readArrival(stop))}
         </Text>
 
         {isTimeChanged && (
-          <Text style={[looks.oldTime, looks.struck]}>
+          <Text style={[styles.oldTime, styles.struck]}>
             {words.formatTime(stop.planned)}
           </Text>
         )}
       </View>
 
-      <View style={looks.stopWords}>
+      <View style={styles.stopWords}>
         <Text
           numberOfLines={1}
           style={[
-            looks.title,
-            isPassed && looks.quiet,
-            isUpcoming && looks.upcomingTitle,
+            styles.title,
+            isPassed && styles.quiet,
+            isUpcoming && styles.upcomingTitle,
           ]}
         >
           {stop.title}
         </Text>
 
         {stop.description != null && (
-          <Text numberOfLines={1} style={looks.description}>
+          <Text numberOfLines={1} style={styles.description}>
             {stop.description}
           </Text>
         )}
@@ -360,8 +362,8 @@ function StopRow({
 
       {leg.lateLength > 0 && (
         <>
-          <Animated.View style={[looks.latePiece, lateSize]} />
-          <Text style={looks.lateNote}>{words.delay(leg.addedMinutes)}</Text>
+          <Animated.View style={[styles.latePiece, lateSize]} />
+          <Text style={styles.lateNote}>{words.delay(leg.addedMinutes)}</Text>
         </>
       )}
     </Animated.View>
@@ -374,7 +376,7 @@ interface HorizontalLineProps {
 }
 
 function HorizontalLine({ route, words }: HorizontalLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const travelled = useJourneyGlide(route.travelled, route.stopsKey)
   const length = Math.max(1, route.length)
   const share = travelled.interpolate({
@@ -392,8 +394,8 @@ function HorizontalLine({ route, words }: HorizontalLineProps) {
 
   return (
     <View>
-      <View style={looks.strip}>
-        <View style={looks.stripTrack} />
+      <View style={styles.strip}>
+        <View style={styles.stripTrack} />
 
         {route.rows.map(function showLateLeg(row) {
           if (row.leg.lateLength == 0) {
@@ -408,14 +410,14 @@ function HorizontalLine({ route, words }: HorizontalLineProps) {
           }
 
           return (
-            <View key={row.stop.id} style={looks.stripLateLine}>
+            <View key={row.stop.id} style={styles.stripLateLine}>
               <View style={before} />
-              <View style={[looks.stripLate, lateSize]} />
+              <View style={[styles.stripLate, lateSize]} />
             </View>
           )
         })}
 
-        <Animated.View style={[looks.stripDone, doneSize]} />
+        <Animated.View style={[styles.stripDone, doneSize]} />
 
         {route.rows.map(function showStripDot(row) {
           if (row.stop.skipped) {
@@ -425,26 +427,26 @@ function HorizontalLine({ route, words }: HorizontalLineProps) {
           const before: ViewStyle = { width: `${(row.top / length) * 100}%` }
 
           return (
-            <View key={row.stop.id} style={looks.stripDotLine}>
+            <View key={row.stop.id} style={styles.stripDotLine}>
               <View style={before} />
-              <View style={looks.stripDot}>
-                <View style={[looks.dot, row.isPassed && looks.dotDone]} />
+              <View style={styles.stripDot}>
+                <View style={[styles.dot, row.isPassed && styles.dotDone]} />
               </View>
             </View>
           )
         })}
 
-        <View style={looks.stripTravellerLine}>
+        <View style={styles.stripTravellerLine}>
           <Animated.View style={travellerPlace} />
-          <View style={looks.stripTraveller}>
-            <View style={looks.travellerSign}>
-              <View style={looks.travellerCore} />
+          <View style={styles.stripTraveller}>
+            <View style={styles.travellerSign}>
+              <View style={styles.travellerCore} />
             </View>
           </View>
         </View>
       </View>
 
-      <View style={looks.ends}>
+      <View style={styles.ends}>
         {first != null && <End stop={first.stop} words={words} />}
 
         {last != null && <End isLast stop={last.stop} words={words} />}
@@ -460,25 +462,25 @@ interface EndProps {
 }
 
 function End({ stop, words, isLast = false }: EndProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.end, isLast && looks.lastEnd]}>
-      <Text numberOfLines={1} style={looks.endTitle}>
+    <View style={[styles.end, isLast && styles.lastEnd]}>
+      <Text numberOfLines={1} style={styles.endTitle}>
         {stop.title}
       </Text>
-      <Text style={looks.endTime}>{words.formatTime(readArrival(stop))}</Text>
+      <Text style={styles.endTime}>{words.formatTime(readArrival(stop))}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const trackStart = TIME_WIDTH + TRACK_WIDTH / 2
   const timeText = {
     fontVariant: ['tabular-nums' as const],
   }
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: 20,
@@ -744,7 +746,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

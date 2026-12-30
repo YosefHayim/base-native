@@ -1,7 +1,11 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -90,7 +94,7 @@ export function CouponWallet({
   style,
   entrance,
 }: CouponWalletProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale(passedLocale)
   const words = useWords('couponWallet', englishWords, passedWords)
@@ -275,21 +279,21 @@ export function CouponWallet({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
-      <Text style={looks.title}>{title}</Text>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
+      <Text style={styles.title}>{title}</Text>
 
-      {coupons.length == 0 && <Text style={looks.empty}>{words.empty}</Text>}
+      {coupons.length == 0 && <Text style={styles.empty}>{words.empty}</Text>}
 
       {usableCoupons.length > 0 && (
-        <View aria-label={title} role="list" style={looks.list}>
+        <View aria-label={title} role="list" style={styles.list}>
           {usableCoupons.map(showTicket)}
         </View>
       )}
 
       {otherCoupons.length > 0 && (
-        <View style={looks.others}>
-          <Text style={looks.smallTitle}>{words.notNow}</Text>
-          <View aria-label={words.notNow} role="list" style={looks.list}>
+        <View style={styles.others}>
+          <Text style={styles.smallTitle}>{words.notNow}</Text>
+          <View aria-label={words.notNow} role="list" style={styles.list}>
             {otherCoupons.map(showTicket)}
           </View>
         </View>
@@ -343,8 +347,8 @@ function readId(coupon: WalletCoupon): string {
   return coupon.id
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -376,7 +380,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

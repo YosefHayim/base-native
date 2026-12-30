@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 
 interface ScreenMomentProps {
@@ -55,7 +55,7 @@ export function ScreenMoment({
   screenSize,
   notice,
 }: ScreenMomentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { fontScale } = useWindowDimensions()
   const [firstRoomAbove, setFirstRoomAbove] = useState<number | null>(null)
   const [knownScreenSize, setKnownScreenSize] = useState(screenSize)
@@ -82,25 +82,25 @@ export function ScreenMoment({
   }
 
   return (
-    <View style={looks.room}>
+    <View style={styles.room}>
       <View
         style={[
-          looks.roomAbove,
-          isPlaceKept && [looks.keptRoomAbove, { maxHeight: firstRoomAbove }],
+          styles.roomAbove,
+          isPlaceKept && [styles.keptRoomAbove, { maxHeight: firstRoomAbove }],
         ]}
         onLayout={rememberRoomAbove}
       />
 
-      <View style={[looks.moment, isSmall && looks.smallMoment]}>
-        {picture != null && <View style={looks.picture}>{picture}</View>}
+      <View style={[styles.moment, isSmall && styles.smallMoment]}>
+        {picture != null && <View style={styles.picture}>{picture}</View>}
 
         {title != null && (
-          <View style={[looks.words, wordsWidth]}>
+          <View style={[styles.words, wordsWidth]}>
             <Text
               accessibilityRole="header"
               style={[
-                looks.title,
-                isSmall && looks.smallTitle,
+                styles.title,
+                isSmall && styles.smallTitle,
                 isWeb && balancedInBrowser,
               ]}
               textBreakStrategy="balanced"
@@ -109,7 +109,7 @@ export function ScreenMoment({
             </Text>
             {line != null && (
               <Text
-                style={[looks.line, isWeb && balancedInBrowser]}
+                style={[styles.line, isWeb && balancedInBrowser]}
                 textBreakStrategy="balanced"
               >
                 {line}
@@ -123,15 +123,15 @@ export function ScreenMoment({
 
       <View
         style={[
-          looks.roomBelow,
-          isPlaceKept && looks.wholeRoomBelow,
+          styles.roomBelow,
+          isPlaceKept && styles.wholeRoomBelow,
           notice != null && { minHeight: HIGHEST_NOTICE * fontScale },
         ]}
       >
         {notice}
       </View>
 
-      {hasFooter && <View style={looks.footer}>{footer}</View>}
+      {hasFooter && <View style={styles.footer}>{footer}</View>}
     </View>
   )
 }
@@ -146,8 +146,8 @@ const HIGHEST_NOTICE = 64
 const SHARE_ABOVE = 0.435
 const SHARE_BELOW = 0.565
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     room: {
       flexGrow: 1,
       width: '100%',
@@ -209,7 +209,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

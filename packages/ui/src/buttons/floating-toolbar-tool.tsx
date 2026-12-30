@@ -6,7 +6,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { MarkerChoices } from '../hooks/use-marker-choices'
 import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
@@ -61,7 +61,7 @@ export function RowTool({
   onNode,
   onFocusTool,
 }: RowToolProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { rememberDisabled } = marker
   const isDisabled = tool.disabled == true
@@ -78,11 +78,11 @@ export function RowTool({
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.tool,
+      styles.tool,
       // The marker comes once it is measured. Until then the icon would stand
       // on nothing.
-      isUnderMarker && marker.goal == null && looks.ownMarker,
-      pressed && isUnderMarker == false && looks.pressed,
+      isUnderMarker && marker.goal == null && styles.ownMarker,
+      pressed && isUnderMarker == false && styles.pressed,
       { opacity: pickOpacity(opacity, isDisabled, design.disabledOpacity) },
     ]
   }
@@ -117,16 +117,16 @@ export function MoreTool({
   onNode,
   onFocusTool,
 }: MoreToolProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isDisabled = tool.disabled == true
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.moreTool,
+      styles.moreTool,
       { width },
-      isChosen && looks.chosen,
-      pressed && looks.pressed,
-      isDisabled && looks.disabled,
+      isChosen && styles.chosen,
+      pressed && styles.pressed,
+      isDisabled && styles.disabled,
     ]
   }
 
@@ -151,7 +151,7 @@ export function MoreTool({
         name={tool.icon}
         width={ICON_SIDE}
       />
-      <Text numberOfLines={1} style={looks.moreLabel}>
+      <Text numberOfLines={1} style={styles.moreLabel}>
         {tool.label}
       </Text>
     </Pressable>
@@ -185,10 +185,10 @@ function pickPressedState(
 
 const ICON_SIDE = 20
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const toolRadius = readToolbarRadius(design) - PILL_PADDING
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     tool: {
       width: TOOL_SIDE,
       height: TOOL_SIDE,
@@ -227,7 +227,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Half of the pill's height, or less where the app has square corners.
@@ -237,4 +237,4 @@ export function readToolbarRadius(design: Design): number {
   return Math.min(design.radiusExtraLarge + 12, halfHeight)
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

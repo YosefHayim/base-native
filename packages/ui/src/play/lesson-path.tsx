@@ -138,12 +138,12 @@ export function LessonPath({
       aria-label={label}
       onLayout={measureWidth}
       role="list"
-      style={[looks.frame, { height: steps.length * STEP_HEIGHT }, style]}
+      style={[styles.frame, { height: steps.length * STEP_HEIGHT }, style]}
     >
       <View
         aria-hidden
         pointerEvents="none"
-        style={[looks.drawing, isRightToLeft && looks.mirrored]}
+        style={[styles.drawing, isRightToLeft && styles.mirrored]}
       >
         <Svg height={steps.length * STEP_HEIGHT} width={width}>
           <Hills steps={steps} width={width} />
@@ -313,7 +313,7 @@ function describeStep(
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: '100%',
     overflow: 'hidden',

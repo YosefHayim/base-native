@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Skeleton } from '../feedback/skeleton'
 import { useWords } from '../hooks/use-words'
@@ -73,7 +73,7 @@ export function Picture({
   style,
   entrance,
 }: PictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('picture', englishPictureWords, passedWords)
   const [box, setBox] = useState<PictureSize | null>(null)
   const asked = useAskedPicture({ source, box, zoom })
@@ -141,26 +141,26 @@ export function Picture({
   return (
     <Entrance
       preset={entrance}
-      style={[looks.frame, { aspectRatio: pickRatio() }, style]}
+      style={[styles.frame, { aspectRatio: pickRatio() }, style]}
     >
-      <View {...pickRoleProps()} onLayout={measureBox} style={looks.whole}>
+      <View {...pickRoleProps()} onLayout={measureBox} style={styles.whole}>
         <View
           dir="ltr"
-          style={[looks.whole, Platform.OS != 'web' && LEFT_TO_RIGHT]}
+          style={[styles.whole, Platform.OS != 'web' && LEFT_TO_RIGHT]}
         >
           {isWaiting && previewColor != null && (
-            <View style={[looks.whole, { backgroundColor: previewColor }]} />
+            <View style={[styles.whole, { backgroundColor: previewColor }]} />
           )}
 
           {/* A gray plate, also before the height of the pulse is known. */}
           {showsPulse && box == null && (
-            <View style={[looks.whole, looks.firstPlate]} />
+            <View style={[styles.whole, styles.firstPlate]} />
           )}
 
           {showsPulse && box != null && (
             <Skeleton
               entrance="none"
-              style={[looks.pulse, { height: box.height }]}
+              style={[styles.pulse, { height: box.height }]}
             />
           )}
 
@@ -203,8 +203,8 @@ const USUAL_RATIO = 3 / 2
 // The point in focus belongs to the picture, which no language mirrors.
 const LEFT_TO_RIGHT: ViewStyle = { direction: 'ltr' }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       overflow: 'hidden',
@@ -226,7 +226,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

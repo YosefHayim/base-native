@@ -340,7 +340,7 @@ export function ShopWalk({
   }
 
   return (
-    <View style={looks.app}>
+    <View style={styles.app}>
       <ScreenStack
         insets={insets}
         movesLike={movesLike}
@@ -547,7 +547,7 @@ function Checkout({ shop, moves, insets, onBack }: CheckoutProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     flex: 1,
     minHeight: 0,

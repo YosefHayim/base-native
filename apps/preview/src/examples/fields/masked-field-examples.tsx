@@ -63,7 +63,7 @@ function MaskedControl({
   }
 
   return (
-    <View style={looks.field}>
+    <View style={styles.field}>
       <MaskedField
         value={typedDigits}
         entrance="none"
@@ -106,7 +106,7 @@ export function MaskedFieldExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: '100%',
   },

@@ -16,11 +16,11 @@ interface CommandLineProps {
 
 export function CommandLine({ command, isPlain = false }: CommandLineProps) {
   return (
-    <View style={[looks.line, isPlain == false && looks.edge]}>
+    <View style={[styles.line, isPlain == false && styles.edge]}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={looks.command}
+        style={styles.command}
       >
         <CodeText sample={command} />
       </ScrollView>
@@ -69,7 +69,7 @@ const signSides: Record<PackageManager, number> = {
   bun: 16,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     minWidth: 0,
     minHeight: 44,

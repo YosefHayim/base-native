@@ -1,9 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Skeleton } from '../feedback/skeleton'
 import { Icon, type IconName } from '../icons/icon'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Text } from '../words-and-labels/text'
 import { DataTableSlot } from './data-table-scroller'
 import {
@@ -31,31 +32,31 @@ interface WaitingCellProps {
 }
 
 export function TableMessage({ view }: TableMessageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { empty, words, onRetry, clearFilters } = useDataTable()
   const { icon, title, description } = pickMessage(view, words)
 
   if (view == 'empty' && empty != null) {
-    return <View style={looks.message}>{empty}</View>
+    return <View style={styles.message}>{empty}</View>
   }
 
   return (
-    <View style={looks.message}>
-      <View style={looks.iconPlate}>
+    <View style={styles.message}>
+      <View style={styles.iconPlate}>
         <Icon color="mutedForeground" height={18} name={icon} width={18} />
       </View>
 
-      <Text accessibilityRole="header" style={looks.title}>
+      <Text accessibilityRole="header" style={styles.title}>
         {title}
       </Text>
-      <Text style={looks.description}>{description}</Text>
+      <Text style={styles.description}>{description}</Text>
 
       {view == 'error' && onRetry != null && (
         <Button
           entrance="none"
           label={words.tryAgain}
           onPress={onRetry}
-          style={looks.action}
+          style={styles.action}
           variant="outline"
         />
       )}
@@ -65,7 +66,7 @@ export function TableMessage({ view }: TableMessageProps) {
           entrance="none"
           label={words.clearFilters}
           onPress={clearFilters}
-          style={looks.action}
+          style={styles.action}
           variant="outline"
         />
       )}
@@ -75,13 +76,13 @@ export function TableMessage({ view }: TableMessageProps) {
 
 // The rows from before stay, so this says that they are not the new ones.
 export function OldRowsNotice() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { words, onRetry } = useDataTable()
 
   return (
-    <View accessibilityRole="alert" style={looks.notice}>
-      <Icon color="destructive" height={16} name="warning" width={16} />
-      <Text style={looks.noticeWords}>{words.oldRows}</Text>
+    <View accessibilityRole="alert" style={styles.notice}>
+      <WarningIcon color="destructive" height={16} width={16} />
+      <Text style={styles.noticeWords}>{words.oldRows}</Text>
 
       {onRetry != null && (
         <Button
@@ -125,7 +126,7 @@ const WAITING_ROWS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
 
 // The bars stand in the real columns, so nothing moves when the rows arrive.
 export function WaitingRows() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isSelectable, pageSize, rowHeight, shownColumns } = useDataTable()
   const rowNames = WAITING_ROWS.slice(0, pageSize)
 
@@ -135,8 +136,8 @@ export function WaitingRows() {
         aria-hidden
         key={rowName}
         style={[
-          looks.waitingRow,
-          rowIndex > 0 && looks.waitingRowBelowAnother,
+          styles.waitingRow,
+          rowIndex > 0 && styles.waitingRowBelowAnother,
           { height: rowHeight },
         ]}
       >
@@ -147,8 +148,8 @@ export function WaitingRows() {
             start={0}
             width={CHECK_COLUMN_WIDTH}
           >
-            <View style={looks.waitingCheck}>
-              <Skeleton entrance="none" style={looks.checkBar} />
+            <View style={styles.waitingCheck}>
+              <Skeleton entrance="none" style={styles.checkBar} />
             </View>
           </DataTableSlot>
         )}
@@ -164,7 +165,7 @@ export function WaitingRows() {
 }
 
 function WaitingCell({ column, rowIndex }: WaitingCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = BAR_SHARES[(rowIndex + column.start) % BAR_SHARES.length]
 
   return (
@@ -176,14 +177,14 @@ function WaitingCell({ column, rowIndex }: WaitingCellProps) {
     >
       <View
         style={[
-          looks.waitingCell,
-          column.kind == 'number' && looks.waitingNumber,
+          styles.waitingCell,
+          column.kind == 'number' && styles.waitingNumber,
         ]}
       >
         <Skeleton
           entrance="none"
           style={[
-            looks.bar,
+            styles.bar,
             { width: (column.width - CELL_PADDING * 2) * (share ?? 1) },
           ]}
         />
@@ -195,8 +196,8 @@ function WaitingCell({ column, rowIndex }: WaitingCellProps) {
 const BAR_SHARES = [0.72, 0.5, 0.86, 0.6, 0.78]
 const CELL_PADDING = 12
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     message: {
       minHeight: 264,
       alignItems: 'center',
@@ -277,7 +278,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

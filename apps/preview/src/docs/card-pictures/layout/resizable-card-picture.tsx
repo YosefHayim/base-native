@@ -33,7 +33,7 @@ export function ResizableCardPicture() {
       cardPictureHeight={resizableCardPictureHeight}
       cardPictureWidth={resizableCardPictureWidth}
     >
-      <ResizablePanelGroup entrance="none" style={looks.frame}>
+      <ResizablePanelGroup entrance="none" style={styles.frame}>
         {resizableParts.map(showResizablePart)}
       </ResizablePanelGroup>
     </FittedCardPicture>
@@ -44,7 +44,7 @@ export function ResizableCardPicture() {
 const resizableCardPictureWidth = 320
 const resizableCardPictureHeight = 176
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: resizableCardPictureWidth,
     height: resizableCardPictureHeight,
@@ -72,10 +72,10 @@ const looks = StyleSheet.create({
 function pickPanelLook(tone: PanelTone): ViewStyle {
   switch (tone) {
     case 'plain':
-      return looks.panelPlain
+      return styles.panelPlain
 
     case 'muted':
-      return looks.panelMuted
+      return styles.panelMuted
   }
 }
 
@@ -90,7 +90,7 @@ function showResizablePart(part: ResizablePart): ReactElement {
           defaultSize={halfPercent}
           style={pickPanelLook(part.tone)}
         >
-          <Text style={looks.label}>{part.label}</Text>
+          <Text style={styles.label}>{part.label}</Text>
         </ResizablePanel>
       )
     }

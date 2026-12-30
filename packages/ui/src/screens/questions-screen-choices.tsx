@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import type { QuestionChoice, ScaleQuestion } from './questions-screen-rules'
@@ -22,7 +22,7 @@ export function OneChoice({
   disabled,
   onChoose,
 }: OneChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View accessibilityLabel={title} accessibilityRole="radiogroup">
@@ -44,23 +44,23 @@ export function OneChoice({
             disabled={disabled}
             style={function pickRowLook({ pressed }) {
               return [
-                looks.row,
-                place > 0 && looks.laterRow,
-                pressed && looks.pressed,
+                styles.row,
+                place > 0 && styles.laterRow,
+                pressed && styles.pressed,
               ]
             }}
             onPress={function choose() {
               onChoose(id)
             }}
           >
-            {sign != null && <View style={looks.sign}>{sign}</View>}
+            {sign != null && <View style={styles.sign}>{sign}</View>}
 
-            <View style={looks.rowWords}>
-              <Text style={looks.rowLabel}>{label}</Text>
-              {line != null && <Text style={looks.rowLine}>{line}</Text>}
+            <View style={styles.rowWords}>
+              <Text style={styles.rowLabel}>{label}</Text>
+              {line != null && <Text style={styles.rowLine}>{line}</Text>}
             </View>
 
-            <View style={[looks.mark, isChosen && looks.chosenMark]}>
+            <View style={[styles.mark, isChosen && styles.chosenMark]}>
               {isChosen && <ChosenSign />}
             </View>
           </Pressable>
@@ -85,10 +85,10 @@ export function ManyChoices({
   disabled,
   onToggle,
 }: ManyChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={title} role="group" style={looks.chips}>
+    <View accessibilityLabel={title} role="group" style={styles.chips}>
       {choices.map(function showChoice({ id, label, sign }) {
         const isChosen = chosenIds.includes(id)
 
@@ -102,9 +102,9 @@ export function ManyChoices({
             disabled={disabled}
             style={function pickChipLook({ pressed }) {
               return [
-                looks.chip,
-                isChosen && looks.chosenChip,
-                pressed && looks.pressed,
+                styles.chip,
+                isChosen && styles.chosenChip,
+                pressed && styles.pressed,
               ]
             }}
             onPress={function toggle() {
@@ -113,12 +113,12 @@ export function ManyChoices({
           >
             {/* The check takes the place of the sign, so the chip keeps its width. */}
             {sign != null && (
-              <View style={looks.chipSign}>
+              <View style={styles.chipSign}>
                 {isChosen && <ChosenSign />}
                 {isChosen == false && sign}
               </View>
             )}
-            <Text style={[looks.chipLabel, isChosen && looks.chosenLabel]}>
+            <Text style={[styles.chipLabel, isChosen && styles.chosenLabel]}>
               {label}
             </Text>
           </Pressable>
@@ -141,7 +141,7 @@ export function ScaleChoice({
   disabled,
   onChoose,
 }: ScaleChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { title, steps: stepCount = 5, lowLabel, highLabel } = question
 
   const steps = Array.from({ length: stepCount }, function countUp(_, place) {
@@ -152,9 +152,9 @@ export function ScaleChoice({
     <View
       accessibilityLabel={title}
       accessibilityRole="radiogroup"
-      style={looks.scale}
+      style={styles.scale}
     >
-      <View style={looks.steps}>
+      <View style={styles.steps}>
         {steps.map(function showStep(step) {
           const isChosen = step == chosenStep
           let spokenLabel = String(step)
@@ -177,16 +177,16 @@ export function ScaleChoice({
               disabled={disabled}
               style={function pickStepLook({ pressed }) {
                 return [
-                  looks.step,
-                  isChosen && looks.chosenChip,
-                  pressed && looks.pressed,
+                  styles.step,
+                  isChosen && styles.chosenChip,
+                  pressed && styles.pressed,
                 ]
               }}
               onPress={function choose() {
                 onChoose(step)
               }}
             >
-              <Text style={[looks.stepNumber, isChosen && looks.chosenLabel]}>
+              <Text style={[styles.stepNumber, isChosen && styles.chosenLabel]}>
                 {step}
               </Text>
             </Pressable>
@@ -194,9 +194,9 @@ export function ScaleChoice({
         })}
       </View>
 
-      <View aria-hidden style={looks.ends}>
-        <Text style={looks.end}>{lowLabel}</Text>
-        <Text style={[looks.end, looks.highEnd]}>{highLabel}</Text>
+      <View aria-hidden style={styles.ends}>
+        <Text style={styles.end}>{lowLabel}</Text>
+        <Text style={[styles.end, styles.highEnd]}>{highLabel}</Text>
       </View>
     </View>
   )
@@ -207,10 +207,9 @@ function ChosenSign() {
 
   return (
     <Entrance preset="pop">
-      <Icon
+      <CheckIcon
         color={design.primaryForeground}
         height={16}
-        name="check"
         strokeWidth={2.5}
         width={16}
       />
@@ -221,8 +220,8 @@ function ChosenSign() {
 const TOUCH_SIDE = 44
 const MARK_SIDE = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       minHeight: 60,
       flexDirection: 'row',
@@ -346,7 +345,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

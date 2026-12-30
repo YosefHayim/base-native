@@ -7,7 +7,7 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 
 interface FlagDrawing {
@@ -44,7 +44,7 @@ export function Flag({
   style,
   entrance,
 }: FlagProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const artwork = readFlagArtwork(code, shape)
 
   if (artwork == null) {
@@ -55,7 +55,7 @@ export function Flag({
   const drawnWidth = width ?? box.width
   const drawnHeight = height ?? box.height
 
-  const edge = pickEdge(shape, looks)
+  const edge = pickEdge(shape, styles)
 
   const clothSize = {
     width: drawnWidth,
@@ -65,16 +65,16 @@ export function Flag({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View style={[looks.cloth, clothSize]}>
+      <View style={[styles.cloth, clothSize]}>
         <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
-        <View pointerEvents="none" style={[looks.edge, edge, clothSize]} />
+        <View pointerEvents="none" style={[styles.edge, edge, clothSize]} />
       </View>
     </Entrance>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     cloth: {
       overflow: 'hidden',
     },
@@ -95,17 +95,17 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickEdge(shape: FlagShape, looks: Looks) {
+function pickEdge(shape: FlagShape, styles: Styles) {
   if (shape == 'circle') {
-    return looks.roundEdge
+    return styles.roundEdge
   }
 
-  return looks.straightEdge
+  return styles.straightEdge
 }
 
 function readFlagRadius(shape: FlagShape, longSide: number): number {
@@ -1476,4 +1476,4 @@ const flagDrawings: Readonly<Record<string, FlagDrawing>> = {
   },
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

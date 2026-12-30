@@ -15,14 +15,14 @@ export function PasswordFieldExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.exampleNote} title={copy.exampleTitle}>
         <ExampleCase api={copy.currentApi} name={copy.currentName} span="third">
-          <PasswordField label={copy.currentLabel} style={looks.field} />
+          <PasswordField label={copy.currentLabel} style={styles.field} />
         </ExampleCase>
         <ExampleCase api={copy.newApi} name={copy.newName} span="third">
           <PasswordField
             defaultValue={copy.typed}
             label={copy.passwordLabel}
             purpose="new"
-            style={looks.field}
+            style={styles.field}
           />
         </ExampleCase>
         <ExampleCase api={copy.rulesApi} name={copy.rulesName} span="third">
@@ -31,7 +31,7 @@ export function PasswordFieldExamples() {
             label={copy.passwordLabel}
             purpose="new"
             rules={accountRules}
-            style={looks.field}
+            style={styles.field}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -39,7 +39,7 @@ export function PasswordFieldExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: '100%',
     maxWidth: 260,

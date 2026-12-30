@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { CrossFade } from '../motion/cross-fade'
 import { MovingNumber } from '../motion/moving-number'
@@ -40,7 +40,7 @@ export function ChoiceStatus({
   onTakeWayOut,
   onTellMe,
 }: ChoiceStatusProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isGone = state.kind == 'sold-out' || state.kind == 'not-made'
   const line = writeStateLine({ words, state, choiceName, missingOption })
   const note = readNote(state)
@@ -68,20 +68,20 @@ export function ChoiceStatus({
 
       <CrossFade name={sheetName}>
         {isGone == false && (
-          <View style={looks.toBuy}>
-            <MovingNumber style={looks.price}>{price ?? ''}</MovingNumber>
+          <View style={styles.toBuy}>
+            <MovingNumber style={styles.price}>{price ?? ''}</MovingNumber>
             <StockLine line={line} state={state} />
           </View>
         )}
 
         {isGone && (
-          <View style={looks.gone}>
-            <View style={looks.reason}>
-              <Text style={looks.reasonTitle}>{line}</Text>
-              {note != null && <Text style={looks.note}>{note}</Text>}
+          <View style={styles.gone}>
+            <View style={styles.reason}>
+              <Text style={styles.reasonTitle}>{line}</Text>
+              {note != null && <Text style={styles.note}>{note}</Text>}
             </View>
 
-            <View style={looks.ways}>
+            <View style={styles.ways}>
               {wayOutLabel != null && (
                 <Button
                   entrance="none"
@@ -104,7 +104,9 @@ export function ChoiceStatus({
                 )}
             </View>
 
-            {isWaitingForIt && <Text style={looks.note}>{words.willTell}</Text>}
+            {isWaitingForIt && (
+              <Text style={styles.note}>{words.willTell}</Text>
+            )}
           </View>
         )}
       </CrossFade>
@@ -118,17 +120,17 @@ interface StockLineProps {
 }
 
 function StockLine({ line, state }: StockLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isReady = state.kind == 'available' || state.kind == 'few-left'
 
   return (
-    <View style={looks.stock}>
+    <View style={styles.stock}>
       {isReady && (
         <View
-          style={[looks.stockDot, state.kind == 'few-left' && looks.fewDot]}
+          style={[styles.stockDot, state.kind == 'few-left' && styles.fewDot]}
         />
       )}
-      <Text style={looks.note}>{line}</Text>
+      <Text style={styles.note}>{line}</Text>
     </View>
   )
 }
@@ -176,8 +178,8 @@ function readNote(state: ChoiceState): string | undefined {
 const IN_STOCK_GREEN = '#2f9e63'
 const FEW_LEFT_AMBER = '#d08a1d'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     toBuy: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -238,7 +240,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

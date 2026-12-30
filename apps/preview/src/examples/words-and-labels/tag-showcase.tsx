@@ -34,16 +34,16 @@ export function TagShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {invitedGuests.length} {copy.showcaseCountLine}
         </Text>
       </View>
 
-      <View style={looks.guests}>{invitedGuests.map(showGuest)}</View>
+      <View style={styles.guests}>{invitedGuests.map(showGuest)}</View>
 
-      <View style={looks.restore}>
+      <View style={styles.restore}>
         {removedGuests.length > 0 && (
           <Button
             entrance="none"
@@ -58,7 +58,7 @@ export function TagShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

@@ -5,7 +5,7 @@ import copy from '@/copy/metric.json'
 
 export function MetricCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Metric
         change={ordersChange}
         entrance="none"
@@ -19,7 +19,7 @@ export function MetricCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

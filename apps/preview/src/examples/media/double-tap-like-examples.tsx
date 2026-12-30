@@ -57,10 +57,10 @@ export function DoubleTapLikeExamples() {
 }
 
 function Square({ children }: SquareProps) {
-  return <View style={looks.square}>{children}</View>
+  return <View style={styles.square}>{children}</View>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   square: {
     aspectRatio: 1,
   },

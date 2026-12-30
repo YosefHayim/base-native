@@ -17,9 +17,9 @@ export function BuyBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.name}>{copy.productName}</Text>
-        <Text style={looks.note}>{copy.productNote}</Text>
+      <View style={styles.words}>
+        <Text style={styles.name}>{copy.productName}</Text>
+        <Text style={styles.note}>{copy.productNote}</Text>
       </View>
 
       <BuyBar
@@ -31,14 +31,14 @@ export function BuyBarShowcase() {
         locale={copy.locale}
         price={3800}
         priceBefore={4800}
-        style={looks.bar}
+        style={styles.bar}
         onBuy={addToCart}
       />
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

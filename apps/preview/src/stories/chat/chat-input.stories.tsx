@@ -41,7 +41,7 @@ function SmallChat({ firstFiles }: SmallChatProps) {
   }
 
   return (
-    <View style={looks.chat}>
+    <View style={styles.chat}>
       <Text>{sentLine}</Text>
       <ChatInput
         busy={isAnswering}
@@ -55,7 +55,7 @@ function SmallChat({ firstFiles }: SmallChatProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   chat: {
     width: 360,
     gap: 16,

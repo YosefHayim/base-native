@@ -6,10 +6,10 @@ import copy from '@/copy/marker.json'
 
 export function MarkerCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Marker entrance="none">
         <MarkerIcon>
-          <View style={looks.iconDot} />
+          <View style={styles.iconDot} />
         </MarkerIcon>
         <MarkerContent>{copy.defaultLabel}</MarkerContent>
       </Marker>
@@ -17,7 +17,7 @@ export function MarkerCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

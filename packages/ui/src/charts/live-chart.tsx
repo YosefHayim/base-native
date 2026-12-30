@@ -9,13 +9,14 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PauseIcon } from '../icons/single/pause-glyph'
+import { PlayIcon } from '../icons/single/play-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -186,7 +187,7 @@ export function LiveChart({
   style,
   entrance,
 }: LiveChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shownWords = useWords('liveChart', englishWords, words)
   const isRightToLeft = useRightToLeft()
@@ -318,7 +319,7 @@ export function LiveChart({
   const lineColor = color ?? design.primaryInk
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <Header
         formatValue={formatValue}
         isPaused={isPaused}
@@ -334,20 +335,20 @@ export function LiveChart({
         words={pickAnnouncement(connected, shownWords.connectionLost)}
       />
 
-      <View {...readerProps} onLayout={measureWidth} style={looks.frame}>
-        <View style={looks.plotRow}>
-          <View style={looks.ticks}>
+      <View {...readerProps} onLayout={measureWidth} style={styles.frame}>
+        <View style={styles.plotRow}>
+          <View style={styles.ticks}>
             {isEmpty == false && (
               <TickColumn scale={scale} size={size} writeAmount={writeTick} />
             )}
           </View>
 
-          <View style={looks.plot}>
+          <View style={styles.plot}>
             {isEmpty == false && <LevelLines scale={scale} size={size} />}
 
             {isEmpty && (
-              <View style={[StyleSheet.absoluteFill, looks.empty]}>
-                <Text style={looks.quiet}>{shownWords.empty}</Text>
+              <View style={[StyleSheet.absoluteFill, styles.empty]}>
+                <Text style={styles.quiet}>{shownWords.empty}</Text>
               </View>
             )}
 
@@ -401,12 +402,12 @@ export function LiveChart({
           </View>
         </View>
 
-        <View aria-hidden={true} style={looks.times}>
-          <Text style={looks.quiet}>{shownWords.timeAgo(seconds)}</Text>
-          <Text style={looks.quiet}>
+        <View aria-hidden={true} style={styles.times}>
+          <Text style={styles.quiet}>{shownWords.timeAgo(seconds)}</Text>
+          <Text style={styles.quiet}>
             {shownWords.timeAgo(Math.round(seconds / 2))}
           </Text>
-          <Text style={looks.quiet}>{shownWords.now}</Text>
+          <Text style={styles.quiet}>{shownWords.now}</Text>
         </View>
       </View>
     </Entrance>
@@ -463,7 +464,7 @@ function Header({
   formatValue,
   onPausePress,
 }: HeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let valueWords = '–'
 
   if (shownPoint != null) {
@@ -471,19 +472,19 @@ function Header({
   }
 
   return (
-    <View style={looks.header}>
-      <View style={looks.headerWords}>
-        <Text numberOfLines={1} style={looks.value}>
+    <View style={styles.header}>
+      <View style={styles.headerWords}>
+        <Text numberOfLines={1} style={styles.value}>
           {valueWords}
         </Text>
 
-        <View style={looks.statusRow}>
+        <View style={styles.statusRow}>
           {readWords == null && <StatusMark status={status} />}
-          <Text numberOfLines={1} style={looks.status}>
+          <Text numberOfLines={1} style={styles.status}>
             {readWords ?? writeStatus(status, words)}
           </Text>
           {isPaused && waitingCount > 0 && (
-            <Text numberOfLines={1} style={looks.quiet}>
+            <Text numberOfLines={1} style={styles.quiet}>
               {words.newValues(waitingCount)}
             </Text>
           )}
@@ -506,7 +507,7 @@ function PauseButton({ isPaused, words, onPress }: PauseButtonProps) {
     return (
       <Button
         entrance="none"
-        icon={<Icon height={18} name="play" width={18} />}
+        icon={<PlayIcon height={18} width={18} />}
         label={words.goOn}
         onPress={onPress}
         size="icon"
@@ -519,7 +520,7 @@ function PauseButton({ isPaused, words, onPress }: PauseButtonProps) {
   return (
     <Button
       entrance="none"
-      icon={<Icon height={18} name="pause" width={18} />}
+      icon={<PauseIcon height={18} width={18} />}
       label={words.pause}
       onPress={onPress}
       size="icon"
@@ -546,18 +547,18 @@ function writeStatus(status: LiveStatus, words: LiveChartWords): string {
 
 // A full dot, two bars or an empty ring, so the state needs no color.
 function StatusMark({ status }: { status: LiveStatus }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (status == 'paused') {
     return (
-      <View style={looks.pausedMark}>
-        <View style={looks.pausedBar} />
-        <View style={looks.pausedBar} />
+      <View style={styles.pausedMark}>
+        <View style={styles.pausedBar} />
+        <View style={styles.pausedBar} />
       </View>
     )
   }
 
-  return <View style={[looks.liveMark, status == 'lost' && looks.lostMark]} />
+  return <View style={[styles.liveMark, status == 'lost' && styles.lostMark]} />
 }
 
 function LivePlot({
@@ -570,7 +571,7 @@ function LivePlot({
   connected,
   isRightToLeft,
 }: LivePlotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [slide, setSlide] = useState({ endTime, step: 0 })
 
   if (slide.endTime != endTime) {
@@ -590,16 +591,16 @@ function LivePlot({
       style={[
         StyleSheet.absoluteFill,
         Platform.OS != 'web' && FROM_THE_LEFT,
-        isRightToLeft && looks.mirrored,
+        isRightToLeft && styles.mirrored,
       ]}
     >
-      <View style={[looks.window, { width: ruler.plotWidth }]}>
+      <View style={[styles.window, { width: ruler.plotWidth }]}>
         <LiveChartSlide
           across={ruler.plotWidth - readStripPlace(endTime, originTile, ruler)}
           down={0}
           key={originTile}
           milliseconds={milliseconds}
-          style={looks.strip}
+          style={styles.strip}
         >
           <LiveStrip
             color={color}
@@ -621,13 +622,13 @@ function LivePlot({
           across={ruler.plotWidth - DOT_SIZE / 2}
           down={readAmountY(lastValue, size) - DOT_SIZE / 2}
           milliseconds={milliseconds}
-          style={looks.dotPlace}
+          style={styles.dotPlace}
         >
           <View
             style={[
-              looks.dot,
+              styles.dot,
               { backgroundColor: color },
-              connected == false && looks.lostDot,
+              connected == false && styles.lostDot,
               connected == false && { borderColor: color },
             ]}
           />
@@ -640,16 +641,16 @@ function LivePlot({
 const FROM_THE_LEFT: ViewStyle = { direction: 'ltr' }
 
 function ReadingLine({ across, point, size, color }: ReadingLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden={true} style={[StyleSheet.absoluteFill, looks.reading]}>
-      <View style={[looks.readingLine, { start: across }]} />
+    <View aria-hidden={true} style={[StyleSheet.absoluteFill, styles.reading]}>
+      <View style={[styles.readingLine, { start: across }]} />
 
       {point != null && (
         <View
           style={[
-            looks.readingDot,
+            styles.readingDot,
             {
               start: across - READING_DOT_SIZE / 2,
               top: readAmountY(point.value, size) - READING_DOT_SIZE / 2,
@@ -664,8 +665,8 @@ function ReadingLine({ across, point, size, color }: ReadingLineProps) {
 
 const READING_DOT_SIZE = 13
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: design.actionGap,
@@ -805,7 +806,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -28,12 +28,12 @@ export function TagsInputShowcase() {
   if (isPublished) {
     return (
       <ShowcaseSheet>
-        <View style={looks.words}>
+        <View style={styles.words}>
           <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcaseDone}</Text>
+          <Text style={styles.line}>{copy.showcaseDone}</Text>
         </View>
 
-        <View style={looks.tags}>{searchWords.map(showTag)}</View>
+        <View style={styles.tags}>{searchWords.map(showTag)}</View>
 
         <Button
           entrance="none"
@@ -47,12 +47,12 @@ export function TagsInputShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.field}>
+      <View style={styles.field}>
         <TagsInput
           entrance="none"
           label={copy.showcaseLabel}
@@ -62,7 +62,7 @@ export function TagsInputShowcase() {
           value={searchWords}
           onValueChange={setSearchWords}
         />
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {`${searchWords.length} ${copy.showcaseCountEnd}`}
         </Text>
       </View>
@@ -81,7 +81,7 @@ function showTag(searchWord: string) {
   return <Tag entrance="none" key={searchWord} label={searchWord} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

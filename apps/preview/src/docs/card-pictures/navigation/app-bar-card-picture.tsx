@@ -6,7 +6,7 @@ import copy from '@/copy/app-bar.json'
 
 export function AppBarCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <AppBar
         commands={inboxCommands}
         entrance="none"
@@ -18,7 +18,7 @@ export function AppBarCardPicture() {
 
 const appBarCardPictureWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: appBarCardPictureWidth,
     overflow: 'hidden',

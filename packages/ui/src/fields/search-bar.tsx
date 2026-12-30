@@ -16,13 +16,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
-import { SearchMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
 import { splitFieldLook } from './android-field-look'
@@ -120,7 +120,7 @@ export function SearchBar({
   })
   const spokenLabel = label ?? words.search
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
 
   const fieldRef = useRef<TextInputInstance | null>(null)
@@ -228,9 +228,9 @@ export function SearchBar({
   }
 
   const wholeLook = [
-    looks.field,
-    pickSizeLook(size, looks),
-    focusedPart == 'field' && looks.fieldFocused,
+    styles.field,
+    pickSizeLook(size, styles),
+    focusedPart == 'field' && styles.fieldFocused,
   ]
   let field = showField(wholeLook)
 
@@ -251,9 +251,9 @@ export function SearchBar({
   return (
     <Entrance
       preset={entrance}
-      style={[looks.bar, disabled && looks.disabled, style]}
+      style={[styles.bar, disabled && styles.disabled, style]}
     >
-      <View style={looks.fieldSlot}>
+      <View style={styles.fieldSlot}>
         {field}
 
         <SearchBarMark busy={busy} busyLabel={words.searching} />
@@ -267,7 +267,7 @@ export function SearchBar({
         />
       </View>
 
-      <Animated.View style={[looks.cancelSlot, cancelSlotLook]}>
+      <Animated.View style={[styles.cancelSlot, cancelSlotLook]}>
         <CancelButton
           buttonRef={cancelRef}
           isMounted={isCancelMounted}
@@ -317,24 +317,24 @@ function CancelButton({
   onLayout,
   onPress,
 }: CancelButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isMounted == false) {
     return null
   }
 
   return (
-    <View style={looks.cancelLane}>
-      <View style={looks.cancelRoom} onLayout={onLayout}>
+    <View style={styles.cancelLane}>
+      <View style={styles.cancelRoom} onLayout={onLayout}>
         <Pressable
           accessibilityRole="button"
           ref={buttonRef}
-          style={looks.cancel}
+          style={styles.cancel}
           onBlur={onBlur}
           onFocus={onFocus}
           onPress={onPress}
         >
-          <Text numberOfLines={1} style={looks.cancelLabel}>
+          <Text numberOfLines={1} style={styles.cancelLabel}>
             {label}
           </Text>
         </Pressable>
@@ -345,12 +345,12 @@ function CancelButton({
 
 function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
 
   if (busy) {
     return (
-      <View pointerEvents="none" style={looks.mark}>
+      <View pointerEvents="none" style={styles.mark}>
         <ActivityIndicator
           accessibilityLabel={busyLabel}
           animating={isMotionReduced == false}
@@ -363,8 +363,8 @@ function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
   }
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.mark}>
-      <SearchMark color={design.mutedForeground} size={MARK_SIZE} />
+    <View aria-hidden pointerEvents="none" style={styles.mark}>
+      <SearchIcon color={design.mutedForeground} width={MARK_SIZE} />
     </View>
   )
 }
@@ -377,7 +377,7 @@ function ClearButton({
   onPress,
 }: ClearButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isShown == false) {
     return null
@@ -388,15 +388,14 @@ function ClearButton({
       accessibilityLabel={label}
       accessibilityRole="button"
       hitSlop={design.actionGap}
-      style={looks.clear}
+      style={styles.clear}
       onBlur={onBlur}
       onFocus={onFocus}
       onPress={onPress}
     >
-      <View style={looks.clearPlate}>
-        <Icon
+      <View style={styles.clearPlate}>
+        <CloseIcon
           color="background"
-          name="close"
           strokeWidth={CLEAR_MARK_STROKE_WIDTH}
           width={CLEAR_MARK_SIZE}
         />
@@ -412,11 +411,11 @@ const CLEAR_PLATE_SIZE = 18
 const CANCEL_LANE_WIDTH = 240
 const FOCUS_OUTLINE_ROOM = 4
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const markRoom = design.fieldPaddingHorizontal + MARK_SIZE + design.actionGap
   const clearRoom = design.fieldPaddingHorizontal * 2 + CLEAR_PLATE_SIZE
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     bar: {
       width: '100%',
       flexDirection: 'row',
@@ -513,22 +512,22 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickSizeLook(size: SearchBarSize, looks: Looks) {
+function pickSizeLook(size: SearchBarSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.fieldSmall
+      return styles.fieldSmall
 
     case 'md':
-      return looks.fieldMedium
+      return styles.fieldMedium
 
     case 'lg':
-      return looks.fieldLarge
+      return styles.fieldLarge
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

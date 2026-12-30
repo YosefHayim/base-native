@@ -39,9 +39,9 @@ export function CameraCaptureShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {describeMoment({ isFilming, pictureCount, filmCount })}
         </Text>
       </View>
@@ -61,7 +61,7 @@ export function CameraCaptureShowcase() {
         onFlip={turnAround}
         onRecordingChange={changeFilming}
         onZoomChange={setZoom}
-        style={looks.camera}
+        style={styles.camera}
         zoom={zoom}
         zoomSteps={copy.zoomSteps}
       >
@@ -118,7 +118,7 @@ function pickSide(isTurned: boolean) {
   return 'sea'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

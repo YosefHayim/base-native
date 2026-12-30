@@ -22,18 +22,18 @@ export function CollapsibleShowcase() {
       <Collapsible entrance="none" onOpenChange={setIsOpen} open={isOpen}>
         <Charge amount={copy.showcaseFoodAmount} name={copy.showcaseFood} />
 
-        <CollapsibleContent style={looks.charges}>
+        <CollapsibleContent style={styles.charges}>
           {copy.showcaseCharges.map(showCharge)}
         </CollapsibleContent>
 
         <CollapsibleTrigger>
-          <Text style={looks.trigger}>{triggerLabel}</Text>
+          <Text style={styles.trigger}>{triggerLabel}</Text>
         </CollapsibleTrigger>
       </Collapsible>
 
-      <View style={looks.total}>
-        <Text style={looks.totalWords}>{copy.showcaseTotal}</Text>
-        <Text style={looks.totalWords}>{copy.showcaseTotalAmount}</Text>
+      <View style={styles.total}>
+        <Text style={styles.totalWords}>{copy.showcaseTotal}</Text>
+        <Text style={styles.totalWords}>{copy.showcaseTotalAmount}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -41,9 +41,9 @@ export function CollapsibleShowcase() {
 
 function Charge({ name, amount }: { name: string; amount: string }) {
   return (
-    <View style={looks.charge}>
-      <Text style={looks.name}>{name}</Text>
-      <Text style={looks.amount}>{amount}</Text>
+    <View style={styles.charge}>
+      <Text style={styles.name}>{name}</Text>
+      <Text style={styles.amount}>{amount}</Text>
     </View>
   )
 }
@@ -60,7 +60,7 @@ function pickTriggerLabel(isOpen: boolean) {
   return copy.showcaseShow
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   charges: {
     gap: 4,
   },

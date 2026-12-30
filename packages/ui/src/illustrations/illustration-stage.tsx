@@ -87,14 +87,14 @@ export function Drawing({ children, clip }: DrawingProps) {
 
   if (clip == null) {
     return (
-      <Svg style={looks.sheet} viewBox={viewBox}>
+      <Svg style={styles.sheet} viewBox={viewBox}>
         {children}
       </Svg>
     )
   }
 
   return (
-    <Svg style={looks.sheet} viewBox={viewBox}>
+    <Svg style={styles.sheet} viewBox={viewBox}>
       <Defs>
         <ClipPath id={clipId}>
           <Path d={clip} />
@@ -148,7 +148,7 @@ export function Moving({
   )
 
   return (
-    <Animated.View style={[looks.sheet, motionLook]}>{children}</Animated.View>
+    <Animated.View style={[styles.sheet, motionLook]}>{children}</Animated.View>
   )
 }
 
@@ -226,7 +226,7 @@ function followTurn({ motion, clock, seconds }: MotionPlan) {
   return clock.interpolate({ inputRange: shares, outputRange: turns })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     position: 'absolute',
     top: 0,

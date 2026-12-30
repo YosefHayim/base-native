@@ -36,11 +36,11 @@ export function ListFooterShowcase() {
   }
 
   return (
-    <View style={looks.sheet}>
-      <View style={looks.heading}>
-        <View style={looks.words}>
+    <View style={styles.sheet}>
+      <View style={styles.heading}>
+        <View style={styles.words}>
           <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcaseHint}</Text>
+          <Text style={styles.line}>{copy.showcaseHint}</Text>
         </View>
 
         <Button
@@ -115,12 +115,12 @@ function OrderList() {
           }}
           entrance="none"
           status={status}
-          style={looks.footer}
+          style={styles.footer}
           onLoadMore={loadMore}
         />
       }
       renderItem={showOrder}
-      style={looks.orders}
+      style={styles.orders}
     />
   )
 }
@@ -139,20 +139,20 @@ function readOrderKey(order: Order): string {
 
 function showOrder({ item: order }: OrderRow) {
   return (
-    <View style={looks.order}>
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.name}>
+    <View style={styles.order}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.name}>
           {order.name}
         </Text>
-        <Text style={looks.line}>{order.date}</Text>
+        <Text style={styles.line}>{order.date}</Text>
       </View>
 
-      <Text style={looks.name}>{order.amount}</Text>
+      <Text style={styles.name}>{order.amount}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: 420,

@@ -21,7 +21,7 @@ export function ShowMoreExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.cutNote} title={copy.cutTitle}>
         <ExampleCase api={copy.linesApi} name={copy.linesName} span="half">
-          <ShowMore entrance="none" lines={2} style={looks.fullWidth}>
+          <ShowMore entrance="none" lines={2} style={styles.fullWidth}>
             {copy.linesWords}
           </ShowMore>
         </ExampleCase>
@@ -31,7 +31,7 @@ export function ShowMoreExamples() {
             entrance="none"
             height={INGREDIENTS_HEIGHT}
             words={{ showLess: copy.heightLess, showMore: copy.heightMore }}
-            style={looks.fullWidth}
+            style={styles.fullWidth}
           >
             <View>{copy.ingredients.map(showIngredient)}</View>
           </ShowMore>
@@ -40,13 +40,13 @@ export function ShowMoreExamples() {
 
       <ExampleGroup note={copy.startNote} title={copy.startTitle}>
         <ExampleCase api={copy.openApi} name={copy.openName} span="half">
-          <ShowMore defaultOpen={true} entrance="none" style={looks.fullWidth}>
+          <ShowMore defaultOpen={true} entrance="none" style={styles.fullWidth}>
             {copy.openWords}
           </ShowMore>
         </ExampleCase>
 
         <ExampleCase api={copy.shortApi} name={copy.shortName} span="half">
-          <ShowMore entrance="none" style={looks.fullWidth}>
+          <ShowMore entrance="none" style={styles.fullWidth}>
             {copy.shortWords}
           </ShowMore>
         </ExampleCase>
@@ -54,7 +54,7 @@ export function ShowMoreExamples() {
 
       <ExampleGroup note={copy.colorNote} title={copy.colorTitle}>
         <ExampleCase api={copy.colorApi} name={copy.colorName} span="half">
-          <View style={looks.card}>
+          <View style={styles.card}>
             <ShowMore entrance="none" fadeColor={design.secondary}>
               {copy.colorWords}
             </ShowMore>
@@ -67,14 +67,14 @@ export function ShowMoreExamples() {
 
 function showIngredient(ingredient: Ingredient) {
   return (
-    <View key={ingredient.name} style={looks.ingredient}>
-      <Text style={looks.ingredientWords}>{ingredient.name}</Text>
-      <Text style={looks.amount}>{ingredient.amount}</Text>
+    <View key={ingredient.name} style={styles.ingredient}>
+      <Text style={styles.ingredientWords}>{ingredient.name}</Text>
+      <Text style={styles.amount}>{ingredient.amount}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fullWidth: {
     width: '100%',
   },

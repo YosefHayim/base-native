@@ -7,13 +7,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRowHeight } from '../hooks/use-row-height'
 import { useWords } from '../hooks/use-words'
-import { CloseMark, PlusMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
   DropdownMenu,
@@ -90,7 +91,7 @@ export function FilterBar({
   style,
   entrance,
 }: FilterBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const rowHeight = useRowHeight()
   const words = useWords('filterBar', englishWords, passedWords)
   const [choices, changeChoices] = useOwnValue(
@@ -119,18 +120,18 @@ export function FilterBar({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.bar, style]}>
-      <View style={looks.sentenceRow}>
+    <Entrance preset={entrance} style={[styles.bar, style]}>
+      <View style={styles.sentenceRow}>
         <View
           style={[
-            looks.sentence,
+            styles.sentence,
             {
               minHeight: rowHeight,
               paddingVertical: readLineOverlap(rowHeight),
             },
           ]}
         >
-          <View style={looks.subject}>
+          <View style={styles.subject}>
             <SentenceWords>{subject}</SentenceWords>
           </View>
 
@@ -165,9 +166,9 @@ export function FilterBar({
       </View>
 
       {(summary != null || canClear) && (
-        <View style={looks.foot}>
+        <View style={styles.foot}>
           {summary != null && (
-            <Text aria-live="polite" style={looks.summary}>
+            <Text aria-live="polite" style={styles.summary}>
               {summary}
             </Text>
           )}
@@ -186,9 +187,9 @@ interface SentenceWordsProps {
 }
 
 function SentenceWords({ children }: SentenceWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.words, looks.quietWords]}>{children}</Text>
+  return <Text style={[styles.words, styles.quietWords]}>{children}</Text>
 }
 
 interface PhraseProps {
@@ -211,7 +212,7 @@ function Phrase({
   onChoose,
   onRemove,
 }: PhraseProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const rowHeight = useRowHeight()
   const [isOpen, setIsOpen] = useState(false)
   const { filter, chosenLabels } = phrase
@@ -227,7 +228,7 @@ function Phrase({
 
   return (
     <View
-      style={[looks.phrase, { marginVertical: -readLineOverlap(rowHeight) }]}
+      style={[styles.phrase, { marginVertical: -readLineOverlap(rowHeight) }]}
     >
       <SentenceWords>{filter.lead}</SentenceWords>
 
@@ -235,18 +236,18 @@ function Phrase({
         entrance="none"
         onOpenChange={setIsOpen}
         open={isOpen}
-        style={looks.choice}
+        style={styles.choice}
       >
         <DropdownMenuTrigger
           label={`${filter.label}: ${chosenWords}`}
-          style={[looks.choicePlace, { minHeight: rowHeight }]}
+          style={[styles.choicePlace, { minHeight: rowHeight }]}
         >
           <Entrance key={chosenWords} preset={pickArrival(wasChanged)}>
             <Text
               style={[
-                looks.words,
-                looks.chosenWords,
-                isOpen && looks.chosenWordsOpen,
+                styles.words,
+                styles.chosenWords,
+                isOpen && styles.chosenWordsOpen,
               ]}
             >
               {chosenWords}
@@ -293,7 +294,7 @@ interface AddFilterProps {
 
 // One press adds a whole phrase: the filter is the heading, not a step.
 function AddFilter({ filters, label, isLabelShown, onChoose }: AddFilterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const rowHeight = useRowHeight()
 
@@ -305,16 +306,16 @@ function AddFilter({ filters, label, isLabelShown, onChoose }: AddFilterProps) {
       <DropdownMenuTrigger
         label={label}
         style={[
-          looks.add,
+          styles.add,
           { minHeight: rowHeight, minWidth: rowHeight },
           isLabelShown == false && { marginEnd: roomBesideMark },
         ]}
       >
-        <View style={looks.addMark}>
-          <PlusMark color={design.foreground} size={14} />
+        <View style={styles.addMark}>
+          <PlusIcon color={design.foreground} width={14} />
         </View>
 
-        {isLabelShown && <Text style={looks.actionWords}>{label}</Text>}
+        {isLabelShown && <Text style={styles.actionWords}>{label}</Text>}
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>
@@ -353,16 +354,16 @@ interface ClearButtonProps {
 }
 
 function ClearButton({ label, onPress }: ClearButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const rowHeight = useRowHeight()
 
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={[looks.clear, { minHeight: rowHeight }]}
+      style={[styles.clear, { minHeight: rowHeight }]}
     >
-      <Text style={looks.actionWords}>{label}</Text>
+      <Text style={styles.actionWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -385,15 +386,15 @@ export function FilterClause({
   onRemove,
   style,
 }: FilterClauseProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const rowHeight = useRowHeight()
 
   return (
-    <View style={[looks.clause, { minHeight: rowHeight }, style]}>
-      <Text numberOfLines={1} style={looks.clauseWords}>
+    <View style={[styles.clause, { minHeight: rowHeight }, style]}>
+      <Text numberOfLines={1} style={styles.clauseWords}>
         <Text
-          style={looks.clauseField}
+          style={styles.clauseField}
         >{`${fieldLabel} ${operatorLabel} `}</Text>
         {pickedLabel}
       </Text>
@@ -404,13 +405,13 @@ export function FilterClause({
         onPress={onRemove}
         style={function pickRemoveLook({ pressed }) {
           return [
-            looks.remove,
+            styles.remove,
             { minWidth: rowHeight, minHeight: rowHeight },
-            pressed && looks.pressed,
+            pressed && styles.pressed,
           ]
         }}
       >
-        <CloseMark color={design.mutedForeground} size={14} />
+        <CloseIcon color={design.mutedForeground} width={14} />
       </Pressable>
     </View>
   )
@@ -435,11 +436,11 @@ function pickArrival(wasChanged: boolean): EntrancePreset {
   return 'none'
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   // As wide as the space between two words of this size.
   const space = Math.round(design.titleSize / 4)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     bar: {
       width: '100%',
     },
@@ -553,7 +554,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

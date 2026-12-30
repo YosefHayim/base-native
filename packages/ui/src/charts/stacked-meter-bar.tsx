@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useGlide } from '../hooks/use-glide'
 import {
   type DrawnPart,
@@ -48,7 +48,7 @@ export function MeterBar({
   size,
   onChoose,
 }: MeterBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const target = describeMeter({ parts, barTotal: room.barTotal, chosenId })
   const emptyParts = target.parts.map(function emptyPart(part) {
     return { ...part, amount: 0 }
@@ -71,8 +71,8 @@ export function MeterBar({
   const totalPlace = readShareOfTotal(total, moment.barTotal) * 100
 
   return (
-    <View accessibilityLabel={label} role="img" style={looks.bar}>
-      <View style={looks.pieces}>
+    <View accessibilityLabel={label} role="img" style={styles.bar}>
+      <View style={styles.pieces}>
         {moment.parts.map(function showPiece(part, place) {
           return (
             <BarPiece
@@ -100,10 +100,10 @@ export function MeterBar({
       </View>
 
       {room.over > 0 && (
-        <View style={looks.totalRoom}>
+        <View style={styles.totalRoom}>
           <View
             style={[
-              looks.totalMark,
+              styles.totalMark,
               { height: height + MARK_REACH, start: `${totalPlace}%` },
             ]}
           />
@@ -114,7 +114,7 @@ export function MeterBar({
 }
 
 function BarPiece({ part, height, corners, share, onChoose }: BarPieceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { presence, shade } = part
 
@@ -132,7 +132,7 @@ function BarPiece({ part, height, corners, share, onChoose }: BarPieceProps) {
     <Pressable
       aria-hidden={true}
       focusable={false}
-      style={[looks.piece, describeWidth(share)]}
+      style={[styles.piece, describeWidth(share)]}
       tabIndex={-1}
       onPress={function choosePiece() {
         onChoose(part.id)
@@ -140,9 +140,9 @@ function BarPiece({ part, height, corners, share, onChoose }: BarPieceProps) {
     >
       <View
         style={[
-          looks.fill,
-          corners.isFirst && looks.firstFill,
-          corners.isLast && looks.lastFill,
+          styles.fill,
+          corners.isFirst && styles.firstFill,
+          corners.isLast && styles.lastFill,
           fillLook,
         ]}
       />
@@ -157,13 +157,13 @@ interface FreePieceProps extends Pick<BarPieceProps, 'height' | 'share'> {
 
 // A press where nothing is lets go of the chosen part.
 function FreePiece({ height, share, isAlone, onChoose }: FreePieceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       aria-hidden={true}
       focusable={false}
-      style={[looks.piece, describeWidth(share)]}
+      style={[styles.piece, describeWidth(share)]}
       tabIndex={-1}
       onPress={function letGo() {
         onChoose(null)
@@ -171,10 +171,10 @@ function FreePiece({ height, share, isAlone, onChoose }: FreePieceProps) {
     >
       <View
         style={[
-          looks.fill,
-          looks.free,
-          looks.lastFill,
-          isAlone && looks.firstFill,
+          styles.fill,
+          styles.free,
+          styles.lastFill,
+          isAlone && styles.firstFill,
           { height },
         ]}
       />
@@ -200,10 +200,10 @@ const SMALLEST_SHARE = 0.0001
 const MARK_REACH = 10
 const INNER_CORNER = 3
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const innerCorner = Math.min(INNER_CORNER, design.radiusMedium)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     bar: {
       width: '100%',
       height: TOUCH_HEIGHT,
@@ -253,7 +253,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

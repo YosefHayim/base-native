@@ -1,7 +1,7 @@
 import type { Ref } from 'react'
 import { StyleSheet, type TextInputInstance, View } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text, TextInput } from '../words-and-labels/text'
 
 interface ScreenTextAreaProps {
@@ -29,16 +29,16 @@ export function ScreenTextArea({
   onChangeText,
 }: ScreenTextAreaProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const lettersLeft = maxLength - [...text].length
   const isTooLong = lettersLeft < 0
 
   return (
-    <View style={looks.whole}>
-      <View style={looks.top}>
-        <Text style={looks.label}>{label}</Text>
-        <Text style={[looks.count, isTooLong && looks.countTooLong]}>
+    <View style={styles.whole}>
+      <View style={styles.top}>
+        <Text style={styles.label}>{label}</Text>
+        <Text style={[styles.count, isTooLong && styles.countTooLong]}>
           {writeCount(lettersLeft)}
         </Text>
       </View>
@@ -51,21 +51,24 @@ export function ScreenTextArea({
         placeholder={placeholder}
         placeholderTextColor={design.mutedForeground}
         ref={ref}
-        focusedLook={[looks.inputFocused, problem != null && looks.inputWrong]}
-        style={[looks.input, problem != null && looks.inputWrong]}
+        focusedLook={[
+          styles.inputFocused,
+          problem != null && styles.inputWrong,
+        ]}
+        style={[styles.input, problem != null && styles.inputWrong]}
         value={text}
         onChangeText={onChangeText}
       />
 
       <View accessibilityLiveRegion="polite">
-        {problem != null && <Text style={looks.problem}>{problem}</Text>}
+        {problem != null && <Text style={styles.problem}>{problem}</Text>}
       </View>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       gap: 8,
     },
@@ -119,7 +122,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

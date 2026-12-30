@@ -24,12 +24,12 @@ export function DictationButtonShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        <Text style={styles.hint}>{copy.showcaseHint}</Text>
       </View>
 
-      <View style={looks.notes}>
+      <View style={styles.notes}>
         <Note text={copy.showcaseFirstNote} time={copy.showcaseFirstTime} />
 
         {savedNote != null && (
@@ -70,14 +70,14 @@ interface NoteProps {
 
 function Note({ text, time }: NoteProps) {
   return (
-    <View style={looks.note}>
-      <Text style={looks.time}>{time}</Text>
-      <Text style={looks.noteText}>{text}</Text>
+    <View style={styles.note}>
+      <Text style={styles.time}>{time}</Text>
+      <Text style={styles.noteText}>{text}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

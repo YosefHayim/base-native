@@ -18,9 +18,9 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -111,7 +111,7 @@ export function ScratchCard({
     ...passedWords,
     scratchHere: label ?? passedWords?.scratchHere,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const [isRevealed, setIsRevealed] = useOwnValue(revealed, defaultRevealed)
   const contentPlace = useRef<ComponentRef<typeof View>>(null)
@@ -142,13 +142,13 @@ export function ScratchCard({
   }
 
   return (
-    <View style={[looks.frame, style]}>
-      <View accessibilityLiveRegion="polite" style={looks.card}>
+    <View style={[styles.frame, style]}>
+      <View accessibilityLiveRegion="polite" style={styles.card}>
         <View
           aria-hidden={isRevealed == false}
           inert={isRevealed == false}
           ref={contentPlace}
-          style={looks.content}
+          style={styles.content}
           tabIndex={-1}
         >
           {children}
@@ -180,7 +180,7 @@ function ScratchCover({
   revealLabel,
 }: ScratchCoverProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const { flakes, dropFlake } = useFlakes()
 
@@ -298,9 +298,9 @@ function ScratchCover({
     <View
       aria-hidden={isRevealed}
       inert={isRevealed}
-      style={[looks.cover, isRevealed && looks.coverGone]}
+      style={[styles.cover, isRevealed && styles.coverGone]}
     >
-      <Animated.View style={[looks.cover, { opacity: cover }]}>
+      <Animated.View style={[styles.cover, { opacity: cover }]}>
         <View
           accessibilityLabel={label}
           accessibilityRole="image"
@@ -310,9 +310,11 @@ function ScratchCover({
           onResponderMove={growScratch}
           onResponderTerminationRequest={keepScratching}
           onStartShouldSetResponder={canScratch}
-          style={looks.pad}
+          style={styles.pad}
         >
-          <Animated.View style={[looks.foil, { transform: [{ scale: lift }] }]}>
+          <Animated.View
+            style={[styles.foil, { transform: [{ scale: lift }] }]}
+          >
             <ScratchFoil
               coinWidth={coinWidth / readFoilScale(cardSize)}
               label={label}
@@ -329,7 +331,7 @@ function ScratchCover({
           label={revealLabel}
           onPress={onRevealPress}
           size="xs"
-          style={looks.button}
+          style={styles.button}
           variant="outline"
         />
       </Animated.View>
@@ -374,8 +376,8 @@ function writeDefaultScratch(
   return `M${places.join('L')}`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       minHeight: 160,
@@ -425,7 +427,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

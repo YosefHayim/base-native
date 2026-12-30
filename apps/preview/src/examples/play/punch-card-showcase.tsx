@@ -21,9 +21,9 @@ export function PunchCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <PunchCard
@@ -45,7 +45,7 @@ export function PunchCardShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

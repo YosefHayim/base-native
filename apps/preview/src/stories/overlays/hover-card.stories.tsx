@@ -20,13 +20,13 @@ function HoverCardStory({ align, defaultOpen, side }: HoverCardStoryProps) {
   return (
     <HoverCard defaultOpen={defaultOpen}>
       <HoverCardTrigger>
-        <Text style={looks.name}>{copy.name}</Text>
+        <Text style={styles.name}>{copy.name}</Text>
       </HoverCardTrigger>
 
       <HoverCardContent align={align} side={side}>
-        <View style={looks.lines}>
-          <Text style={looks.firstLine}>{copy.firstLine}</Text>
-          <Text style={looks.secondLine}>{copy.secondLine}</Text>
+        <View style={styles.lines}>
+          <Text style={styles.firstLine}>{copy.firstLine}</Text>
+          <Text style={styles.secondLine}>{copy.secondLine}</Text>
         </View>
       </HoverCardContent>
     </HoverCard>
@@ -80,7 +80,7 @@ export const Top: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   name: {
     color: design.foreground,
     fontSize: design.bodySize,

@@ -12,12 +12,12 @@ export function FileBrowserCardPicture() {
     <FileBrowser
       defaultLayout="grid"
       entries={shownFiles}
-      style={looks.browser}
+      style={styles.browser}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   browser: {
     width: 220,
   },

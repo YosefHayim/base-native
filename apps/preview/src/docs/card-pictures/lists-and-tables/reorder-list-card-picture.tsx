@@ -13,11 +13,11 @@ export function ReorderListCardPicture() {
   const [firstLabel, carriedLabel, lastLabel] = copy.sampleLabels
 
   return (
-    <View style={looks.list}>
+    <View style={styles.list}>
       <CardPictureRow label={firstLabel} />
 
-      <View style={looks.gap}>
-        <View style={looks.carried}>
+      <View style={styles.gap}>
+        <View style={styles.carried}>
           <CardPictureRow label={carriedLabel} lifted />
         </View>
       </View>
@@ -28,15 +28,15 @@ export function ReorderListCardPicture() {
 }
 
 function CardPictureRow({ label, lifted = false }: CardPictureRowProps) {
-  const dotLooks = [looks.dot, lifted && looks.liftedDot]
+  const dotLooks = [styles.dot, lifted && styles.liftedDot]
 
   return (
-    <View style={[looks.row, lifted && looks.liftedRow]}>
-      <Text numberOfLines={1} style={looks.label}>
+    <View style={[styles.row, lifted && styles.liftedRow]}>
+      <Text numberOfLines={1} style={styles.label}>
         {label}
       </Text>
 
-      <View style={looks.dots}>
+      <View style={styles.dots}>
         <View style={dotLooks} />
         <View style={dotLooks} />
         <View style={dotLooks} />
@@ -48,7 +48,7 @@ function CardPictureRow({ label, lifted = false }: CardPictureRowProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: 200,
     alignSelf: 'center',

@@ -8,13 +8,14 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { GiftIcon } from '../icons/single/gift-glyph'
 import { Text } from '../words-and-labels/text'
 import { TicketSeam } from './coupon-field-ticket'
 
@@ -45,7 +46,7 @@ export function CouponWalletTicket({
   isUsable,
   onPress,
 }: CouponWalletTicketProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const tear = useAnimatedValue(Number(isInUse))
@@ -99,46 +100,41 @@ export function CouponWalletTicket({
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.button,
-      isInUse && looks.buttonInUse,
-      pressed && looks.buttonPressed,
+      styles.button,
+      isInUse && styles.buttonInUse,
+      pressed && styles.buttonPressed,
     ]
   }
 
   return (
-    <View style={looks.ticket}>
-      <Animated.View style={[looks.stub, tornLook]}>
+    <View style={styles.ticket}>
+      <Animated.View style={[styles.stub, tornLook]}>
         {savings != null && (
           <Text
             style={[
-              looks.savings,
+              styles.savings,
               { fontSize: pickSavingsSize(savings) },
-              isUsable == false && looks.quiet,
+              isUsable == false && styles.quiet,
             ]}
           >
             {savings}
           </Text>
         )}
         {savings == null && (
-          <Icon
-            color="secondaryForeground"
-            height={22}
-            name="gift"
-            width={22}
-          />
+          <GiftIcon color="secondaryForeground" height={22} width={22} />
         )}
       </Animated.View>
 
       <TicketSeam />
 
-      <View style={looks.body}>
-        <View style={looks.words}>
-          <Text style={[looks.title, isUsable == false && looks.quiet]}>
+      <View style={styles.body}>
+        <View style={styles.words}>
+          <Text style={[styles.title, isUsable == false && styles.quiet]}>
             {title}
           </Text>
-          <Text style={looks.line}>{line}</Text>
+          <Text style={styles.line}>{line}</Text>
           {replacesLine != null && (
-            <Text style={looks.line}>{replacesLine}</Text>
+            <Text style={styles.line}>{replacesLine}</Text>
           )}
         </View>
 
@@ -150,10 +146,8 @@ export function CouponWalletTicket({
             style={pickButtonLook}
             onPress={onPress}
           >
-            {isInUse && (
-              <Icon color="foreground" height={14} name="check" width={14} />
-            )}
-            <Text style={[looks.label, isInUse && looks.labelInUse]}>
+            {isInUse && <CheckIcon color="foreground" height={14} width={14} />}
+            <Text style={[styles.label, isInUse && styles.labelInUse]}>
               {shownLabel}
             </Text>
           </Pressable>
@@ -182,8 +176,8 @@ function pickSavingsSize(savings: string): number {
   return 14
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     ticket: {
       minHeight: 72,
       flexDirection: 'row',
@@ -278,7 +272,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

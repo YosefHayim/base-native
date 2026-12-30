@@ -17,7 +17,7 @@ export function TeleprompterExamples() {
           <Teleprompter
             defaultWordsPerMinute={90}
             size="sm"
-            style={looks.prompter}
+            style={styles.prompter}
             text={copy.speech}
           />
         </ExampleCase>
@@ -25,7 +25,7 @@ export function TeleprompterExamples() {
         <ExampleCase api={copy.largeApi} name={copy.largeName} span="half">
           <Teleprompter
             size="lg"
-            style={looks.prompter}
+            style={styles.prompter}
             text={copy.shortSpeech}
           />
         </ExampleCase>
@@ -34,8 +34,8 @@ export function TeleprompterExamples() {
       <ExampleGroup note={copy.limitsNote} title={copy.limitsTitle}>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
           <DirectionProvider direction="rtl">
-            <View style={looks.fullWidth}>
-              <Teleprompter style={looks.prompter} text={copy.hebrew} />
+            <View style={styles.fullWidth}>
+              <Teleprompter style={styles.prompter} text={copy.hebrew} />
             </View>
           </DirectionProvider>
         </ExampleCase>
@@ -47,24 +47,24 @@ export function TeleprompterExamples() {
         >
           <Teleprompter
             mirrored
-            style={looks.prompter}
+            style={styles.prompter}
             text={copy.shortSpeech}
           />
         </ExampleCase>
 
         <ExampleCase api={copy.wordApi} name={copy.wordName} span="half">
-          <Teleprompter style={looks.prompter} text={copy.longWord} />
+          <Teleprompter style={styles.prompter} text={copy.longWord} />
         </ExampleCase>
 
         <ExampleCase api={copy.emptyApi} name={copy.emptyName} span="half">
-          <Teleprompter style={looks.prompter} text="" />
+          <Teleprompter style={styles.prompter} text="" />
         </ExampleCase>
       </ExampleGroup>
     </ExampleBoard>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   prompter: {
     height: 300,
     maxWidth: 420,

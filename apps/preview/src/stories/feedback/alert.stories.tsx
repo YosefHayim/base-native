@@ -32,7 +32,7 @@ function AlertStory({ title, message, variant }: AlertStoryProps) {
 
   if (isDefaultLook) {
     return (
-      <View style={looks.frame}>
+      <View style={styles.frame}>
         <Alert>
           <AlertCopy message={message} title={title} />
         </Alert>
@@ -41,7 +41,7 @@ function AlertStory({ title, message, variant }: AlertStoryProps) {
   }
 
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       <Alert variant={variant}>
         <AlertCopy message={message} title={title} />
       </Alert>
@@ -69,7 +69,7 @@ function ActionAlert({ layout, message, title }: ActionAlertProps) {
   }
 
   const isBanner = layout == 'banner'
-  const frame = isBanner ? looks.bannerFrame : looks.frame
+  const frame = isBanner ? styles.bannerFrame : styles.frame
 
   return (
     <View style={frame}>
@@ -105,7 +105,7 @@ function BannerAlert() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

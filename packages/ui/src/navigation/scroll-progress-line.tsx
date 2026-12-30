@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -27,7 +27,7 @@ const WHOLE_PAGE: readonly ReadSection[] = [
 ]
 
 export function ScrollProgressLine({ track }: ScrollProgressLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const { sections, sectionId, wayBackShare } = useReadingNow(track)
   const [length, setLength] = useState(0)
@@ -45,8 +45,8 @@ export function ScrollProgressLine({ track }: ScrollProgressLineProps) {
   }
 
   return (
-    <View style={looks.line} onLayout={measureLine}>
-      {length == 0 && <View style={[looks.piece, looks.wholePiece]} />}
+    <View style={styles.line} onLayout={measureLine}>
+      {length == 0 && <View style={[styles.piece, styles.wholePiece]} />}
 
       {length > 0 &&
         shownSections.map(function showPiece({ id, from, to }, place) {
@@ -69,7 +69,7 @@ export function ScrollProgressLine({ track }: ScrollProgressLineProps) {
       {wayBackShare != null && length > 0 && (
         <View
           style={[
-            looks.wayBack,
+            styles.wayBack,
             { start: wayBackShare * (length - WAY_BACK_SIDE) },
           ]}
         />
@@ -97,7 +97,7 @@ function LinePiece({
   isCurrent,
   isRightToLeft,
 }: LinePieceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const thickness = usePieceThickness(isCurrent)
   // One more, so no hair of the color shows in a piece nobody read yet.
   let emptyShift = -length - 1
@@ -115,11 +115,11 @@ function LinePiece({
   return (
     <Animated.View
       style={[
-        looks.piece,
+        styles.piece,
         { start, width: length, transform: [{ scaleY: thickness }] },
       ]}
     >
-      <Animated.View style={[looks.read, { transform: [{ translateX }] }]} />
+      <Animated.View style={[styles.read, { transform: [{ translateX }] }]} />
     </Animated.View>
   )
 }
@@ -161,8 +161,8 @@ const WAY_BACK_SIDE = 9
 const PIECE_HEIGHT = 3
 const CURRENT_THICKNESS = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       width: '100%',
       height: LINE_HEIGHT,
@@ -196,7 +196,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -21,10 +21,10 @@ export function ItemExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.partsNote} title={copy.partsTitle}>
         <ExampleCase api={copy.outlineApi} name={copy.outlineName} span="half">
-          <View style={looks.place}>
+          <View style={styles.place}>
             <Item entrance="none" variant="outline">
               <ItemMedia variant="icon">
-                <Text style={looks.label}>{copy.mediaMark}</Text>
+                <Text style={styles.label}>{copy.mediaMark}</Text>
               </ItemMedia>
 
               <ItemContent>
@@ -33,7 +33,7 @@ export function ItemExamples() {
               </ItemContent>
 
               <ItemActions>
-                <Text style={looks.label}>{copy.actionLabel}</Text>
+                <Text style={styles.label}>{copy.actionLabel}</Text>
               </ItemActions>
             </Item>
           </View>
@@ -43,7 +43,7 @@ export function ItemExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

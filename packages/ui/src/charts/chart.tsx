@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -7,9 +7,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { SharedChart } from './chart-config'
 import { ChartFrame, WIDEST_CHART } from './chart-frame'
 import type { FormatValue } from './chart-reading'
 import {
@@ -32,7 +33,7 @@ export type ChartConfig = Record<string, ChartSeriesLabel>
 
 type ChartIndicator = 'line' | 'dot' | 'dashed'
 
-type IndicatorLook = Looks['mark'] | Looks['line']
+type IndicatorLook = Styles['mark'] | Styles['line']
 
 interface TooltipWordsProps {
   copy: string | undefined
@@ -116,16 +117,16 @@ function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
 }
 
 function ChartLegendName({ name, seriesIndex }: ChartLegendNameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const config = useContext(SharedChart)
 
   return (
-    <View style={looks.nameGroup}>
+    <View style={styles.nameGroup}>
       <ChartSwatch
         color={readConfigColor(config, name)}
         seriesIndex={seriesIndex}
       />
-      <Text style={looks.name}>{name}</Text>
+      <Text style={styles.name}>{name}</Text>
     </View>
   )
 }
@@ -153,14 +154,14 @@ export function ChartContainer({
   style,
   entrance,
 }: ChartContainerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const seriesLabels = joinSeriesLabels(config)
-  const columnStyle = [looks.column, style]
+  const columnStyle = [styles.column, style]
 
   return (
     <Entrance preset={entrance} style={columnStyle}>
       <SharedChart value={config}>
-        <View accessibilityLabel={seriesLabels} style={looks.column}>
+        <View accessibilityLabel={seriesLabels} style={styles.column}>
           {children}
         </View>
       </SharedChart>
@@ -174,31 +175,31 @@ export function ChartTooltipContent({
   indicator = 'dot',
   style,
 }: ChartTooltipContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isBothMissing(label, value)) {
     return null
   }
 
-  const indicatorLook = pickIndicatorLook(indicator, looks)
+  const indicatorLook = pickIndicatorLook(indicator, styles)
 
   return (
-    <View style={[looks.tooltip, style]}>
+    <View style={[styles.tooltip, style]}>
       <View style={indicatorLook} />
-      <TooltipWords copy={label} wordLook={looks.label} />
-      <TooltipWords copy={value} wordLook={looks.amount} />
+      <TooltipWords copy={label} wordLook={styles.label} />
+      <TooltipWords copy={value} wordLook={styles.amount} />
     </View>
   )
 }
 
 export function ChartLegendContent({ names, style }: ChartLegendContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (names.length == 0) {
     return null
   }
 
-  return <View style={[looks.legend, style]}>{names.map(showLegendName)}</View>
+  return <View style={[styles.legend, style]}>{names.map(showLegendName)}</View>
 }
 
 export function Chart({
@@ -269,7 +270,7 @@ function ChartBox({
   style,
   entrance,
 }: ChartBoxProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const config = useContext(SharedChart)
   const callerLook = StyleSheet.flatten(style)
 
@@ -283,8 +284,8 @@ function ChartBox({
   const hasNoReading = listLabels(series).length == 0
 
   return (
-    <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
-      {hasNoReading && <View style={looks.emptyChart} />}
+    <Entrance preset={entrance} style={[styles.chart, boxSpan, style]}>
+      {hasNoReading && <View style={styles.emptyChart} />}
 
       {hasNoReading == false && (
         <ChartFrame
@@ -319,8 +320,8 @@ const MARK_SIZE = 8
 const chartHeight = 200
 const indicatorLineWidth = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       flexDirection: 'column',
       width: '100%',
@@ -379,10 +380,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function readSeriesLabel(series: ChartSeriesLabel) {
   return series.label
@@ -396,17 +397,17 @@ function joinSeriesLabels(series: ChartConfig) {
 
 function pickIndicatorLook(
   indicator: ChartIndicator,
-  looks: Looks,
+  styles: Styles,
 ): IndicatorLook {
   switch (indicator) {
     case 'dot':
-      return looks.mark
+      return styles.mark
 
     case 'line':
-      return looks.line
+      return styles.line
 
     case 'dashed':
-      return looks.line
+      return styles.line
   }
 }
 
@@ -438,6 +439,4 @@ export function ChartStyle(): null {
   return null
 }
 
-const SharedChart = createContext<ChartConfig | null>(null)
-
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -7,12 +7,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { ChevronRightMark } from '../icons/marks'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
-type BranchLook = Looks['simpleBranch'] | Looks['mediumBranch']
+type BranchLook = Styles['simpleBranch'] | Styles['mediumBranch']
 
 export interface TreeBranch {
   children: readonly TreeBranch[]
@@ -66,41 +66,41 @@ interface TreeBranchNestProps {
 }
 
 function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (hasNoChildren) {
-    return <View style={looks.chevronSlot} />
+    return <View style={styles.chevronSlot} />
   }
 
   return (
-    <View style={looks.chevronSlot}>
+    <View style={styles.chevronSlot}>
       <View
         accessibilityElementsHidden={true}
         accessible={false}
         importantForAccessibility="no-hide-descendants"
-        style={isOpen && looks.chevronOpen}
+        style={isOpen && styles.chevronOpen}
       >
-        <ChevronRightMark color={design.mutedForeground} />
+        <ChevronRightIcon color={design.mutedForeground} width={16} />
       </View>
     </View>
   )
 }
 
 function TreeMark({ mark }: TreeMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (mark == null) {
     return null
   }
 
   return (
-    <View style={looks.mark}>
+    <View style={styles.mark}>
       <Text
         accessibilityElementsHidden={true}
         accessible={false}
         importantForAccessibility="no-hide-descendants"
-        style={looks.markLetter}
+        style={styles.markLetter}
       >
         {mark}
       </Text>
@@ -116,14 +116,14 @@ function TreeBranchPlate({
   mark,
   onPress,
 }: TreeBranchPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (hasNoChildren) {
     return (
       <View style={branchLook}>
         <TreeChevron hasNoChildren={hasNoChildren} isOpen={isOpen} />
         <TreeMark mark={mark} />
-        <Text numberOfLines={1} style={looks.label}>
+        <Text numberOfLines={1} style={styles.label}>
           {label}
         </Text>
       </View>
@@ -132,7 +132,7 @@ function TreeBranchPlate({
 
   function pickPressLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [branchLook, looks.pressedBranch]
+      return [branchLook, styles.pressedBranch]
     }
 
     return branchLook
@@ -148,7 +148,7 @@ function TreeBranchPlate({
     >
       <TreeChevron hasNoChildren={hasNoChildren} isOpen={isOpen} />
       <TreeMark mark={mark} />
-      <Text numberOfLines={1} style={looks.label}>
+      <Text numberOfLines={1} style={styles.label}>
         {label}
       </Text>
     </Pressable>
@@ -161,7 +161,7 @@ function TreeBranchNest({
   isOpen,
   showsConnectors,
 }: TreeBranchNestProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isOpen == false) {
     return null
@@ -173,14 +173,14 @@ function TreeBranchNest({
 
   if (showsConnectors) {
     return (
-      <View style={looks.connectedNest}>
-        <View style={looks.connector} />
-        <View style={looks.nestBranches}>{children}</View>
+      <View style={styles.connectedNest}>
+        <View style={styles.connector} />
+        <View style={styles.nestBranches}>{children}</View>
       </View>
     )
   }
 
-  return <View style={looks.plainNest}>{children}</View>
+  return <View style={styles.plainNest}>{children}</View>
 }
 
 function TreeBranchFace({
@@ -190,10 +190,10 @@ function TreeBranchFace({
   showsMarks,
   startsOpen,
 }: TreeBranchFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpen, setIsOpen] = useState(startsOpen)
   const hasNoChildren = branch.children.length == 0
-  const branchLook = pickBranchLook(density, looks)
+  const branchLook = pickBranchLook(density, styles)
   const shownMark = readShownMark(showsMarks, branch.mark)
 
   function handleBranchPress() {
@@ -252,7 +252,7 @@ export function TreeView({
   style,
   entrance,
 }: TreeViewProps): ReactElement {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function showBranch(branch: TreeBranch) {
     return (
@@ -270,7 +270,7 @@ export function TreeView({
   const faces = branches.map(showBranch)
 
   return (
-    <Entrance preset={entrance} style={[looks.tree, style]}>
+    <Entrance preset={entrance} style={[styles.tree, style]}>
       {faces}
     </Entrance>
   )
@@ -279,8 +279,8 @@ export function TreeView({
 const chevronSlotWidth = 16
 const platePadding = chevronSlotWidth / 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     tree: {
       alignSelf: 'stretch',
       width: '100%',
@@ -348,18 +348,18 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickBranchLook(density: TreeSize, looks: Looks): BranchLook {
+function pickBranchLook(density: TreeSize, styles: Styles): BranchLook {
   switch (density) {
     case 'sm':
-      return looks.simpleBranch
+      return styles.simpleBranch
 
     case 'md':
-      return looks.mediumBranch
+      return styles.mediumBranch
   }
 }
 
@@ -374,4 +374,4 @@ function readShownMark(
   return mark
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

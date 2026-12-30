@@ -170,7 +170,7 @@ function PlotLayer({
   return (
     <View
       aria-hidden={true}
-      style={[looks.layer, { height }, isMirrored && looks.mirrored]}
+      style={[styles.layer, { height }, isMirrored && styles.mirrored]}
     >
       <Svg
         height={height}
@@ -283,7 +283,7 @@ export function GroupSwatch({ groupIndex, color }: GroupSwatchProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     top: -OVERHANG,

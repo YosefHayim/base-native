@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
 import {
@@ -33,12 +33,12 @@ export function MeterLegend({
   formatAmount,
   onChoose,
 }: MeterLegendProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isList = layout == 'list'
 
   return (
-    <View style={[looks.list, isList == false && looks.names]}>
+    <View style={[styles.list, isList == false && styles.names]}>
       {parts.map(function showPart(part, place) {
         const amount = formatAmount(part.amount)
         const percent = Math.round(readShareOfTotal(part.amount, total) * 100)
@@ -55,23 +55,23 @@ export function MeterLegend({
             aria-pressed={chosenId == part.id}
             key={part.id}
             style={[
-              looks.row,
-              isList == false && looks.name,
-              chosenId == part.id && looks.rowChosen,
+              styles.row,
+              isList == false && styles.name,
+              chosenId == part.id && styles.rowChosen,
             ]}
             onPress={function choosePart() {
               onChoose(part.id)
             }}
           >
-            <View style={[looks.swatch, swatchLook]} />
+            <View style={[styles.swatch, swatchLook]} />
             <Text
               numberOfLines={1}
-              style={[looks.label, isList && looks.labelInList]}
+              style={[styles.label, isList && styles.labelInList]}
             >
               {part.label}
             </Text>
             {isList && (
-              <MovingNumber style={looks.amount} usualEffect="roll">
+              <MovingNumber style={styles.amount} usualEffect="roll">
                 {amount}
               </MovingNumber>
             )}
@@ -80,15 +80,15 @@ export function MeterLegend({
       })}
 
       {isList && free > 0 && (
-        <View style={looks.row}>
-          <View style={[looks.swatch, looks.freeSwatch]} />
+        <View style={styles.row}>
+          <View style={[styles.swatch, styles.freeSwatch]} />
           <Text
             numberOfLines={1}
-            style={[looks.label, looks.labelInList, looks.freeLabel]}
+            style={[styles.label, styles.labelInList, styles.freeLabel]}
           >
             {freeLabel}
           </Text>
-          <MovingNumber style={looks.amount} usualEffect="roll">
+          <MovingNumber style={styles.amount} usualEffect="roll">
             {formatAmount(free)}
           </MovingNumber>
         </View>
@@ -99,8 +99,8 @@ export function MeterLegend({
 
 const ROW_INSET = 10
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     list: {
       marginHorizontal: -ROW_INSET,
     },
@@ -148,7 +148,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

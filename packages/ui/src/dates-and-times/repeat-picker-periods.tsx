@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
 import { MONTHS_IN_YEAR } from './calendar-periods'
@@ -26,7 +26,7 @@ export function RepeatPeriods({
   startDate,
   disabled,
 }: RepeatPeriodsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const periods = listShownPeriods(rule, startDate)
 
@@ -45,23 +45,23 @@ export function RepeatPeriods({
     return (
       <View
         key={id}
-        style={[looks.period, state == 'skipped' && looks.skippedPeriod]}
+        style={[styles.period, state == 'skipped' && styles.skippedPeriod]}
       >
         <RepeatMark
           isOn={state == 'repeats'}
-          style={looks.fill}
+          style={styles.fill}
           wait={place * WAIT_PER_PERIOD}
         />
 
         <Text
           maxFontSizeMultiplier={MOST_GROWTH}
           numberOfLines={1}
-          style={[looks.name, state == 'outside' && looks.outside]}
+          style={[styles.name, state == 'outside' && styles.outside]}
         >
           {writeName(period)}
         </Text>
 
-        <Text maxFontSizeMultiplier={MOST_GROWTH} style={looks.date}>
+        <Text maxFontSizeMultiplier={MOST_GROWTH} style={styles.date}>
           {state == 'skipped' && '–'}
           {day != null && writeDate(day.getDate(), locale)}
         </Text>
@@ -73,14 +73,14 @@ export function RepeatPeriods({
     <View
       aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
-      style={[looks.rows, disabled && looks.disabled]}
+      style={[styles.rows, disabled && styles.disabled]}
     >
-      <View style={looks.row}>
+      <View style={styles.row}>
         {periods.slice(0, PERIODS_IN_ROW).map(showPeriod)}
       </View>
 
       {periods.length > PERIODS_IN_ROW && (
-        <View style={looks.row}>
+        <View style={styles.row}>
           {periods.slice(PERIODS_IN_ROW).map(showPeriod)}
         </View>
       )}
@@ -104,8 +104,8 @@ const GAP = 4
 // Six stand in a row, so larger text on a phone stops growing here.
 const MOST_GROWTH = 1.2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rows: {
       gap: GAP,
     },
@@ -156,7 +156,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

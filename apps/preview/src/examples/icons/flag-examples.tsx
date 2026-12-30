@@ -72,7 +72,7 @@ export function FlagExamples() {
 
       <ExampleGroup note={copy.codesNote} title={copy.codesTitle}>
         <ExampleCase api={copy.codesApi} name={copy.codesName} span="full">
-          <View style={looks.codes}>{flagCodes.map(showCodeFlag)}</View>
+          <View style={styles.codes}>{flagCodes.map(showCodeFlag)}</View>
         </ExampleCase>
       </ExampleGroup>
     </ExampleBoard>
@@ -81,7 +81,7 @@ export function FlagExamples() {
 
 const codeGap = 8
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   codes: {
     alignItems: 'flex-start',
     flexDirection: 'row',

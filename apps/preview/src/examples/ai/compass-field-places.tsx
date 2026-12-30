@@ -55,7 +55,7 @@ export function CompassFieldPlaces() {
   const distance = writeDistance(measureMeters(start, shownCity))
 
   return (
-    <View style={looks.places}>
+    <View style={styles.places}>
       <UseMyLocation reason={copy.placeReason} />
 
       <ChipGroup
@@ -76,9 +76,9 @@ export function CompassFieldPlaces() {
         size="lg"
       />
 
-      <View accessibilityLiveRegion="polite" style={looks.words}>
-        <Text style={looks.distance}>{distance}</Text>
-        <Text style={looks.line}>
+      <View accessibilityLiveRegion="polite" style={styles.words}>
+        <Text style={styles.distance}>{distance}</Text>
+        <Text style={styles.line}>
           {`${shownCity.label} is ${nameDirection(degrees)} of `}
           {place == null && copy.placeInvented}
           {place != null && copy.placeYou}
@@ -88,7 +88,7 @@ export function CompassFieldPlaces() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   places: {
     width: '100%',
     maxWidth: 320,

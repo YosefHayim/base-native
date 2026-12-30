@@ -9,11 +9,11 @@ import {
 } from 'react'
 import { StyleSheet } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { useDirection } from 'touchmade/direction'
 import { hasEmailShape } from 'touchmade/email-address'
 import { suggestEmail } from 'touchmade/email-typo'
 import { Icon } from 'touchmade/icon'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
 
 import { isPageBusy } from './busy-page'
@@ -283,11 +283,11 @@ function EmailStub({ offer, stage, words }: EmailStubProps) {
           kind="email"
           label={words.emailLabel}
           placeholder={words.emailExample}
-          style={looks.email}
+          style={styles.email}
           value={email}
           onChangeText={offer.changeEmail}
         />
-        <Button
+        <StatusButton
           entrance="none"
           label={step == 'failed' ? words.tryAgain : words.save}
           words={{ loading: words.sending }}
@@ -346,7 +346,7 @@ function StubMessage({ offer, stage, words }: EmailStubProps) {
   return <p className="offer-message">{words.emailUse}</p>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   email: {
     flexGrow: 1,
     flexShrink: 1,

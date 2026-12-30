@@ -13,7 +13,7 @@ const DISCS = [
 // The fan in the middle of a slide, standing still.
 export function ThumbMenuCardPicture() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Svg height={140} viewBox="0 0 200 140" width={200}>
         <Rect
           fill={design.secondary}
@@ -62,12 +62,12 @@ export function ThumbMenuCardPicture() {
         </G>
       </Svg>
 
-      <Text style={looks.name}>{copy.sampleName}</Text>
+      <Text style={styles.name}>{copy.sampleName}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: 200,
     alignSelf: 'center',

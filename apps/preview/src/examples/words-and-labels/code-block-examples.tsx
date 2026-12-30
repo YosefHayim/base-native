@@ -48,7 +48,7 @@ function CodeBlockExample({ size, variant }: CodeBlockExampleProps) {
     <CodeBlock
       entrance="none"
       size={size}
-      style={looks.block}
+      style={styles.block}
       variant={variant}
     >
       <CodeBlockHeader>
@@ -68,7 +68,7 @@ function CodeBlockExample({ size, variant }: CodeBlockExampleProps) {
       </CodeBlockContent>
 
       <CodeBlockFooter>
-        <Text style={looks.footer}>{copy.footer}</Text>
+        <Text style={styles.footer}>{copy.footer}</Text>
       </CodeBlockFooter>
     </CodeBlock>
   )
@@ -98,7 +98,7 @@ export function CodeBlockExamples({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   block: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

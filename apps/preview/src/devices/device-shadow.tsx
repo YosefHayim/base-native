@@ -27,12 +27,12 @@ export function DeviceShadow({ width, height, radius }: DeviceShadowProps) {
   }
 
   return (
-    <View aria-hidden style={[looks.shadow, { width, height }]}>
-      <View style={[looks.far, farLook]} />
+    <View aria-hidden style={[styles.shadow, { width, height }]}>
+      <View style={[styles.far, farLook]} />
 
       <Svg
         height={GROUND_HEIGHT}
-        style={looks.ground}
+        style={styles.ground}
         viewBox={`0 0 ${width} ${GROUND_HEIGHT}`}
         width={width}
       >
@@ -83,7 +83,7 @@ export function DeviceShadow({ width, height, radius }: DeviceShadowProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shadow: {
     position: 'absolute',
     top: 0,

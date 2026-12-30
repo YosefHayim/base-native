@@ -31,7 +31,7 @@ export function DialogShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcase.menu}</ShowcaseTitle>
         <MenuState isPublished={isPublished} />
       </View>
@@ -76,10 +76,10 @@ interface MenuStateProps {
 
 function MenuState({ isPublished }: MenuStateProps) {
   if (isPublished) {
-    return <Text style={looks.line}>{copy.showcase.published}</Text>
+    return <Text style={styles.line}>{copy.showcase.published}</Text>
   }
 
-  return <Text style={looks.line}>{copy.showcase.draft}</Text>
+  return <Text style={styles.line}>{copy.showcase.draft}</Text>
 }
 
 interface MenuButtonProps {
@@ -110,7 +110,7 @@ function MenuButton({ isPublished, onPublish, onUnpublish }: MenuButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

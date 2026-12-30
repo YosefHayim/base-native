@@ -22,7 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
@@ -228,7 +228,7 @@ function StoryStage({
   onGone,
   words,
 }: StoryStageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
@@ -673,24 +673,24 @@ function StoryStage({
       onKeyDown={handleKeyDown}
       onLayout={rememberStage}
       style={[
-        stage == 'screen' && looks.screen,
-        stage == 'frame' && looks.frame,
+        stage == 'screen' && styles.screen,
+        stage == 'frame' && styles.frame,
         style,
       ]}
     >
       {stage == 'screen' && (
-        <Animated.View style={[looks.backdrop, { opacity: presence }]}>
+        <Animated.View style={[styles.backdrop, { opacity: presence }]}>
           <Animated.View
-            style={[looks.backdropInk, { opacity: backdropOpacity }]}
+            style={[styles.backdropInk, { opacity: backdropOpacity }]}
           />
         </Animated.View>
       )}
 
       <Animated.View
         style={[
-          looks.card,
+          styles.card,
           isFreeCard && freeCard,
-          isCardLoose && looks.looseCard,
+          isCardLoose && styles.looseCard,
           {
             opacity: presence,
             transform: [
@@ -706,7 +706,7 @@ function StoryStage({
         <View
           onLayout={rememberCard}
           ref={cardRef}
-          style={[looks.touch, stage == 'screen' && looks.wholeTouch]}
+          style={[styles.touch, stage == 'screen' && styles.wholeTouch]}
           {...pictureTouches}
         >
           {shownPlaces.map(function showFace(story) {
@@ -740,14 +740,14 @@ function StoryStage({
         </View>
 
         {/* Outside the faces: a face that turns away would take the focus. */}
-        <Animated.View style={[looks.buttons, { opacity: wordsOpacity }]}>
+        <Animated.View style={[styles.buttons, { opacity: wordsOpacity }]}>
           {isMotionReduced == false && (
             <FaceButton {...pickPauseWords()} onPress={togglePaused} />
           )}
           <FaceButton icon="close" label={words.close} onPress={onClose} />
         </Animated.View>
 
-        <Text accessibilityLiveRegion="polite" style={looks.spoken}>
+        <Text accessibilityLiveRegion="polite" style={styles.spoken}>
           {`${shownStory.name}. ${spokenPlace}. ${shownSlide.label}`}
         </Text>
 
@@ -771,11 +771,11 @@ function StoryStage({
 }
 
 function FaceButton({ icon, label, onPress }: FaceButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.faceButton, pressed && looks.pressed]
+    return [styles.faceButton, pressed && styles.pressed]
   }
 
   return (
@@ -799,24 +799,24 @@ function StepButton({
   isRightToLeft,
   onPress,
 }: StepButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isEarlier = step == 'earlier'
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     if (isBeside) {
       return [
-        looks.stepBeside,
-        isEarlier && looks.earlierBeside,
-        isEarlier == false && looks.laterBeside,
-        pressed && looks.pressed,
+        styles.stepBeside,
+        isEarlier && styles.earlierBeside,
+        isEarlier == false && styles.laterBeside,
+        pressed && styles.pressed,
       ]
     }
 
     return [
-      looks.stepOnCard,
-      isEarlier && looks.earlierOnCard,
-      isEarlier == false && looks.laterOnCard,
+      styles.stepOnCard,
+      isEarlier && styles.earlierOnCard,
+      isEarlier == false && styles.laterOnCard,
     ]
   }
 
@@ -867,8 +867,8 @@ const COME_MILLISECONDS = 240
 const TURN_MILLISECONDS = 420
 const END_RESISTANCE = 0.22
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       alignItems: 'center',
@@ -964,7 +964,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

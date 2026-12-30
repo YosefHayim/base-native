@@ -15,7 +15,7 @@ export function PageHeaderCardPicture() {
         crumbs={copy.crumbs}
         entrance="none"
         picture={
-          <View style={looks.picture}>
+          <View style={styles.picture}>
             <MadeiraPicture place="waterfall" />
           </View>
         }
@@ -29,7 +29,7 @@ export function PageHeaderCardPicture() {
 const pageHeaderCardPictureWidth = 340
 const pageHeaderCardPictureHeight = 410
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     flex: 1,
   },

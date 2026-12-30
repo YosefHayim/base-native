@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
+import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import buttonCopy from '@/copy/button.json'
 import copy from '@/copy/showcases.json'
@@ -46,9 +47,9 @@ export function ButtonShowcase() {
   if (isDeleted) {
     return (
       <ShowcaseSheet view="deleted">
-        <View style={looks.words}>
+        <View style={styles.words}>
           <ShowcaseTitle>{copy.albumDeleted}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.albumDeletedLine}</Text>
+          <Text style={styles.line}>{copy.albumDeletedLine}</Text>
         </View>
 
         <Button
@@ -63,13 +64,13 @@ export function ButtonShowcase() {
 
   return (
     <ShowcaseSheet view="album">
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.albumTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.albumLine}</Text>
+        <Text style={styles.line}>{copy.albumLine}</Text>
       </View>
 
-      <View style={looks.buttons}>
-        <Button
+      <View style={styles.buttons}>
+        <StatusButton
           entrance="none"
           words={{
             finished: buttonCopy.showcaseDeleted,
@@ -95,7 +96,7 @@ export function ButtonShowcase() {
 
 const STEP_MILLISECONDS = 1400
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

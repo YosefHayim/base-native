@@ -19,13 +19,13 @@ export function CarouselCardPicture() {
       cardPictureWidth={carouselCardPictureWidth}
     >
       <Carousel entrance="none">
-        <View style={looks.frame}>
-          <CarouselContent style={looks.viewport}>
+        <View style={styles.frame}>
+          <CarouselContent style={styles.viewport}>
             {slideLabels.map(showSlide)}
           </CarouselContent>
         </View>
 
-        <View style={looks.controls}>
+        <View style={styles.controls}>
           <CarouselPrevious label={copy.previous} />
           <CarouselNext label={copy.next} />
         </View>
@@ -45,7 +45,7 @@ const carouselCardPictureHeight =
   design.actionGap +
   design.controlHeight
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     borderWidth: frameBorderWidth,
     borderColor: design.border,
@@ -82,8 +82,8 @@ const looks = StyleSheet.create({
 function showSlide(label: string) {
   return (
     <CarouselItem key={label}>
-      <View style={looks.plate}>
-        <Text style={looks.slideLabel}>{label}</Text>
+      <View style={styles.plate}>
+        <Text style={styles.slideLabel}>{label}</Text>
       </View>
     </CarouselItem>
   )

@@ -11,9 +11,9 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -74,7 +74,7 @@ export function ThemeToggle({
   words: passedWords,
   style,
 }: ThemeToggleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const stateLabelId = useId()
   const words = useWords('themeToggle', englishWords, passedWords)
@@ -105,13 +105,13 @@ export function ThemeToggle({
         aria-describedby={stateLabelId}
         onPress={handlePress}
         ref={buttonRef}
-        style={[looks.hit, scene != null && looks.sceneHit, style]}
+        style={[styles.hit, scene != null && styles.sceneHit, style]}
         {...describeStateOnPhone(stateLabels[colorMode])}
         {...pullHandlers}
       >
         {scene == null && <SunAndMoon colorMode={colorMode} />}
         {isButtonDrawnByScene == false && scene?.showRestingButton(colorMode)}
-        <Text id={stateLabelId} style={looks.stateLabel}>
+        <Text id={stateLabelId} style={styles.stateLabel}>
           {stateLabels[colorMode]}
         </Text>
       </Pressable>
@@ -218,8 +218,8 @@ const SETTLE_MILLISECONDS = 100
 const SCENE_BUTTON_SIZE = 44
 const NO_COLOR = 'transparent'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     hit: {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
@@ -243,7 +243,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

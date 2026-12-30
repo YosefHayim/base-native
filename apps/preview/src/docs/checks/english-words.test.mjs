@@ -11,8 +11,6 @@ const INTRODUCTION = [
   '// - Your editor marks the groups of controls you do not use. Delete them.',
   '// - A word you leave out stays English.',
   '// - Words under "Only heard" are read aloud by a screen reader, never shown.',
-  '// - Did you copy the controls? Then import from your own folder, such as',
-  "//   './components/ui/design/language'.",
 ]
 
 // The name in front of the colon, such as "    multiSelect: MultiSelectWords".

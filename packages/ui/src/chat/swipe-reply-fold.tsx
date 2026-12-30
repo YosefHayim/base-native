@@ -85,9 +85,9 @@ export function Fold({ open: isOpen, children }: FoldProps) {
     <Animated.View
       aria-hidden={isOpen == false}
       inert={isOpen == false}
-      style={[looks.fold, foldLook]}
+      style={[styles.fold, foldLook]}
     >
-      <View onLayout={rememberSize} style={isMoving && looks.measuredInside}>
+      <View onLayout={rememberSize} style={isMoving && styles.measuredInside}>
         {children}
       </View>
     </Animated.View>
@@ -114,7 +114,7 @@ function pickFirstHeight(isOpen: boolean) {
   return 0
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fold: {
     overflow: 'hidden',
   },

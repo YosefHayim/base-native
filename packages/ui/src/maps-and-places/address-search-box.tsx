@@ -8,10 +8,11 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { ScreenField } from '../screens/screen-field'
 import { Text } from '../words-and-labels/text'
 import { type AddressRowElement, AddressSearchRow } from './address-search-row'
@@ -60,7 +61,7 @@ export function AddressSearchBox({
   onFound,
   onByHand,
 }: AddressSearchBoxProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [typedWords, setTypedWords] = useState(startWords)
   const [status, setStatus] = useState<SearchStatus>('idle')
   const [suggestions, setSuggestions] = useState<readonly AddressSuggestion[]>(
@@ -286,12 +287,12 @@ export function AddressSearchBox({
         onSubmitEditing={pickFirstSuggestion}
       />
 
-      <View style={[looks.results, isPanelOpen && looks.panel]}>
-        {hasNoMatch && <Text style={looks.note}>{words.noMatch}</Text>}
+      <View style={[styles.results, isPanelOpen && styles.panel]}>
+        {hasNoMatch && <Text style={styles.note}>{words.noMatch}</Text>}
 
         {status == 'failed' && (
-          <View style={looks.failed}>
-            <Text style={looks.failedWords}>{words.failed}</Text>
+          <View style={styles.failed}>
+            <Text style={styles.failedWords}>{words.failed}</Text>
             <Button
               entrance="none"
               label={words.tryAgain}
@@ -359,11 +360,11 @@ function SearchEnd({
   clearLabel,
   onClear,
 }: SearchEndProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isSearching) {
     return (
-      <View aria-hidden style={looks.end}>
+      <View aria-hidden style={styles.end}>
         <Spinner entrance="none" size="sm" />
       </View>
     )
@@ -371,8 +372,8 @@ function SearchEnd({
 
   if (isEmpty) {
     return (
-      <View aria-hidden style={looks.end}>
-        <Icon color="mutedForeground" height={18} name="search" width={18} />
+      <View aria-hidden style={styles.end}>
+        <SearchIcon color="mutedForeground" height={18} width={18} />
       </View>
     )
   }
@@ -381,16 +382,16 @@ function SearchEnd({
     <Pressable
       accessibilityLabel={clearLabel}
       accessibilityRole="button"
-      style={looks.end}
+      style={styles.end}
       onPress={onClear}
     >
-      <Icon color="mutedForeground" height={16} name="close" width={16} />
+      <CloseIcon color="mutedForeground" height={16} width={16} />
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     end: {
       width: 50,
       height: 50,
@@ -434,7 +435,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -7,7 +7,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import type { ReactionCount } from './reaction-picker-rules'
@@ -34,20 +34,20 @@ export function ReactionCounts({
   landedEmoji,
   onPress,
 }: ReactionCountsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (counts.length == 0) {
     return null
   }
 
   return (
-    <View style={[looks.counts, align == 'end' && looks.countsAtEnd]}>
+    <View style={[styles.counts, align == 'end' && styles.countsAtEnd]}>
       {counts.map(function showCount(reaction) {
         const { emoji } = reaction
 
         if (emoji == flyingEmoji) {
           return (
-            <View key={emoji} ref={landingPlace} style={looks.onItsWay}>
+            <View key={emoji} ref={landingPlace} style={styles.onItsWay}>
               <CountPill
                 disabled={true}
                 mineLabel={mineLabel}
@@ -84,7 +84,7 @@ interface CountPillProps {
 }
 
 function CountPill({ reaction, mineLabel, disabled, onPress }: CountPillProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMine = reaction.mine == true
   let label = `${reaction.emoji} ${reaction.count}`
 
@@ -97,7 +97,11 @@ function CountPill({ reaction, mineLabel, disabled, onPress }: CountPillProps) {
   }
 
   function pickPillLook({ pressed }: PressableStateCallbackType) {
-    return [looks.pill, isMine && looks.minePill, pressed && looks.pressedPill]
+    return [
+      styles.pill,
+      isMine && styles.minePill,
+      pressed && styles.pressedPill,
+    ]
   }
 
   return (
@@ -111,9 +115,9 @@ function CountPill({ reaction, mineLabel, disabled, onPress }: CountPillProps) {
       onPress={handlePress}
       style={pickPillLook}
     >
-      <Text style={looks.emoji}>{reaction.emoji}</Text>
+      <Text style={styles.emoji}>{reaction.emoji}</Text>
       {reaction.count > 1 && (
-        <Text style={looks.count}>{String(reaction.count)}</Text>
+        <Text style={styles.count}>{String(reaction.count)}</Text>
       )}
     </Pressable>
   )
@@ -132,8 +136,8 @@ const PILL_HEIGHT = 28
 // How far the counts lie over the lower edge of the message.
 const OVERLAP = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     counts: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -181,7 +185,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

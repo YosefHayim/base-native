@@ -65,7 +65,7 @@ const meta: Meta<typeof IdentityCheckScreen> = {
   decorators: [
     function standOnAPhone(Story) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <Story />
         </View>
       )
@@ -73,7 +73,7 @@ const meta: Meta<typeof IdentityCheckScreen> = {
   ],
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,

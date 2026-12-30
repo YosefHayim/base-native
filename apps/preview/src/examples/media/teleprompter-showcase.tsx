@@ -8,9 +8,9 @@ import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 export function TeleprompterShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
-        <Text style={looks.line}>{copy.showcase.line}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcase.title}</Text>
+        <Text style={styles.line}>{copy.showcase.line}</Text>
       </View>
 
       <Teleprompter text={copy.speech} />
@@ -18,7 +18,7 @@ export function TeleprompterShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

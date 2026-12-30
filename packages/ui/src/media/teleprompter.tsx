@@ -19,7 +19,7 @@ import {
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import { writeDuration } from '../dates-and-times/duration-text'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { readFrameSeconds } from '../hooks/use-moving-pose'
@@ -131,7 +131,7 @@ export function Teleprompter({
   style,
 }: TeleprompterProps) {
   const words = useWords('teleprompter', englishWords, { empty: emptyLabel })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [currentPace, changePace] = useOwnValue(
     heldPace,
@@ -330,8 +330,8 @@ export function Teleprompter({
   const textPlace = { transform: [{ translateY: readingDown - shownOffset }] }
 
   return (
-    <View style={[looks.prompter, style]}>
-      <View style={looks.stage}>
+    <View style={[styles.prompter, style]}>
+      <View style={styles.stage}>
         <View
           onResponderGrant={holdText}
           onResponderMove={pullText}
@@ -339,12 +339,12 @@ export function Teleprompter({
           onResponderTerminate={loseText}
           onResponderTerminationRequest={keepTouch}
           onStartShouldSetResponder={takeTouch}
-          style={[looks.window, mirrored && looks.mirrored]}
+          style={[styles.window, mirrored && styles.mirrored]}
         >
           <View style={textPlace}>
             {speech}
             {isEmpty && (
-              <Text style={[looks.empty, { fontSize, lineHeight }]}>
+              <Text style={[styles.empty, { fontSize, lineHeight }]}>
                 {words.empty}
               </Text>
             )}
@@ -353,7 +353,7 @@ export function Teleprompter({
           <ReadingMark down={readingDown + lineHeight / 2} />
         </View>
 
-        <View style={looks.rail}>
+        <View style={styles.rail}>
           <ThumbWheel
             label={words.pace}
             onChange={changePace}
@@ -361,18 +361,18 @@ export function Teleprompter({
             spokenValue={words.spokenPace(wordsPerMinute)}
             value={wordsPerMinute}
           />
-          <View style={looks.pace}>
+          <View style={styles.pace}>
             <Text
               maxFontSizeMultiplier={1.2}
               numberOfLines={1}
-              style={looks.paceNumber}
+              style={styles.paceNumber}
             >
               {wordsPerMinute}
             </Text>
             <Text
               maxFontSizeMultiplier={1.2}
               numberOfLines={1}
-              style={looks.quiet}
+              style={styles.quiet}
             >
               {words.paceUnit}
             </Text>
@@ -380,13 +380,13 @@ export function Teleprompter({
         </View>
       </View>
 
-      <View style={looks.bar}>
+      <View style={styles.bar}>
         <Pressable
           accessibilityLabel={pickPlayWords({ words, isReading, isAtEnd })}
           accessibilityRole="button"
           disabled={isEmpty}
           onPress={togglePlaying}
-          style={[looks.play, isEmpty && looks.playWithoutText]}
+          style={[styles.play, isEmpty && styles.playWithoutText]}
         >
           <PlayMark isAtEnd={isAtEnd} isReading={isReading} />
         </Pressable>
@@ -400,7 +400,7 @@ export function Teleprompter({
           wordCount={wordCount}
         />
 
-        <Text numberOfLines={1} style={looks.time}>
+        <Text numberOfLines={1} style={styles.time}>
           {timeLeft}
         </Text>
       </View>
@@ -409,7 +409,7 @@ export function Teleprompter({
 }
 
 function Speech({ paragraphs, size, onMeasure }: SpeechProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { fontSize, lineHeight } = LETTERS[size]
 
   return paragraphs.map(function showParagraph({ id, text }, position) {
@@ -426,7 +426,7 @@ function Speech({ paragraphs, size, onMeasure }: SpeechProps) {
         // Air below the last line would push it past the reading line.
         style={isLast == false && { paddingBottom: lineHeight / 2 }}
       >
-        <Text style={[looks.speech, { fontSize, lineHeight }]}>{text}</Text>
+        <Text style={[styles.speech, { fontSize, lineHeight }]}>{text}</Text>
       </View>
     )
   })
@@ -435,7 +435,7 @@ function Speech({ paragraphs, size, onMeasure }: SpeechProps) {
 // The words come out of the dark and go back into it.
 function Fades({ height }: { height: number }) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   // A paint address breaks on the colons that useId puts in.
   const drawingId = useId().replaceAll(':', '')
@@ -444,7 +444,7 @@ function Fades({ height }: { height: number }) {
 
   return (
     <>
-      <View style={[looks.fade, looks.fadeAbove, { height }]}>
+      <View style={[styles.fade, styles.fadeAbove, { height }]}>
         <Svg height="100%" width="100%">
           <Defs>
             <LinearGradient id={aboveId} x1="0" x2="0" y1="0" y2="1">
@@ -464,7 +464,7 @@ function Fades({ height }: { height: number }) {
           <Rect fill={`url(#${aboveId})`} height="100%" width="100%" />
         </Svg>
       </View>
-      <View style={[looks.fade, looks.fadeBelow]}>
+      <View style={[styles.fade, styles.fadeBelow]}>
         <Svg height="100%" width="100%">
           <Defs>
             <LinearGradient id={belowId} x1="0" x2="0" y1="0" y2="1">
@@ -485,15 +485,15 @@ function Fades({ height }: { height: number }) {
 
 function ReadingMark({ down }: { down: number }) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   return (
     <View
       style={[
-        looks.mark,
+        styles.mark,
         { top: down - MARK_HEIGHT / 2 },
-        isRightToLeft && looks.mirrored,
+        isRightToLeft && styles.mirrored,
       ]}
     >
       <Svg height={MARK_HEIGHT} viewBox="0 0 9 14" width={9}>
@@ -570,8 +570,8 @@ const LETTERS = {
   lg: { fontSize: 36, lineHeight: 48 },
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // A teleprompter is white on black in every theme, so the eyes find the words.
     prompter: {
       width: '100%',
@@ -682,7 +682,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

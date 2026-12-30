@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
 import { Icon, type IconName } from '../icons/icon'
 import { FloatingPanel } from '../overlays/floating-panel'
@@ -42,7 +42,7 @@ export function SplitButtonMenu({
   label,
   onClose,
 }: SplitButtonMenuProps) {
-  const { rows } = useLooks(describePanelLooks)
+  const { rows } = useStyles(describePanelLooks)
 
   return (
     <FloatingPanel
@@ -78,8 +78,8 @@ export function SplitButtonMenu({
 }
 
 function MenuRow({ action, onChoose }: MenuRowProps) {
-  const panel = useLooks(describePanelLooks)
-  const looks = useLooks(describeLooks)
+  const panel = useStyles(describePanelLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   let ink = design.foreground
@@ -99,14 +99,14 @@ function MenuRow({ action, onChoose }: MenuRowProps) {
         <Icon color={ink} height={18} name={action.icon} width={18} />
       )}
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         <Text
-          style={[panel.words, panel.wordsChosen, looks.label, { color: ink }]}
+          style={[panel.words, panel.wordsChosen, styles.label, { color: ink }]}
         >
           {action.label}
         </Text>
         {action.description != null && (
-          <Text style={looks.description}>{action.description}</Text>
+          <Text style={styles.description}>{action.description}</Text>
         )}
       </View>
 
@@ -127,8 +127,8 @@ function pickRowRole(isSelected: boolean | undefined): PanelRowRole {
 const LEAST_WIDTH = 220
 const MOST_WIDTH = 320
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     words: {
       flex: 1,
       alignItems: 'flex-start',
@@ -143,7 +143,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

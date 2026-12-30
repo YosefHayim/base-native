@@ -39,24 +39,24 @@ export function ConfirmSliderShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.place}>{copy.showcase.place}</Text>
-        <Text style={looks.quiet}>{copy.showcase.table}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.place}>{copy.showcase.place}</Text>
+        <Text style={styles.quiet}>{copy.showcase.table}</Text>
       </View>
 
-      <View style={looks.bill}>
+      <View style={styles.bill}>
         {copy.showcase.dishes.map(function showDish(dish) {
           return (
-            <View key={dish.name} style={looks.row}>
-              <Text style={looks.dish}>{dish.name}</Text>
-              <Text style={looks.price}>{dish.price}</Text>
+            <View key={dish.name} style={styles.row}>
+              <Text style={styles.dish}>{dish.name}</Text>
+              <Text style={styles.price}>{dish.price}</Text>
             </View>
           )
         })}
 
-        <View style={[looks.row, looks.totalRow]}>
-          <Text style={looks.total}>{copy.showcase.total}</Text>
-          <Text style={looks.total}>{copy.showcase.totalPrice}</Text>
+        <View style={[styles.row, styles.totalRow]}>
+          <Text style={styles.total}>{copy.showcase.total}</Text>
+          <Text style={styles.total}>{copy.showcase.totalPrice}</Text>
         </View>
       </View>
 
@@ -70,7 +70,7 @@ export function ConfirmSliderShowcase() {
         onConfirm={pay}
       />
 
-      <View style={looks.footer}>
+      <View style={styles.footer}>
         {billStatus == 'paid' && (
           <Button
             entrance="none"
@@ -82,7 +82,7 @@ export function ConfirmSliderShowcase() {
         )}
 
         {billStatus != 'paid' && (
-          <Text style={looks.quiet}>{copy.showcase.secure}</Text>
+          <Text style={styles.quiet}>{copy.showcase.secure}</Text>
         )}
       </View>
     </ShowcaseSheet>
@@ -91,7 +91,7 @@ export function ConfirmSliderShowcase() {
 
 const BANK_MILLISECONDS = 1600
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

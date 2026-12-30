@@ -8,7 +8,7 @@ const [thisMonth] = copy.months
 
 export function SeparatorCardPicture() {
   return (
-    <View style={looks.list}>
+    <View style={styles.list}>
       <JumpSeparator
         onValueChange={stay}
         places={copy.months}
@@ -17,9 +17,9 @@ export function SeparatorCardPicture() {
 
       {thisMonth?.rows.slice(0, 2).map(function showExpense(expense) {
         return (
-          <View key={expense.label} style={looks.row}>
-            <Text style={looks.words}>{expense.label}</Text>
-            <Text style={looks.words}>{expense.detail}</Text>
+          <View key={expense.label} style={styles.row}>
+            <Text style={styles.words}>{expense.label}</Text>
+            <Text style={styles.words}>{expense.detail}</Text>
           </View>
         )
       })}
@@ -29,7 +29,7 @@ export function SeparatorCardPicture() {
 
 function stay() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     alignSelf: 'stretch',
     paddingHorizontal: 8,

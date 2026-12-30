@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Skeleton } from '../feedback/skeleton'
 import {
@@ -120,7 +120,7 @@ export function NotificationsScreen({
   insets = NO_INSETS,
   style,
 }: NotificationsScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'notificationsScreen',
     englishNotificationsScreenWords,
@@ -242,8 +242,8 @@ export function NotificationsScreen({
 
   function showSectionTitle({ section }: { section: NotificationSection }) {
     return (
-      <View style={looks.section}>
-        <Text accessibilityRole="header" style={looks.sectionTitle}>
+      <View style={styles.section}>
+        <Text accessibilityRole="header" style={styles.sectionTitle}>
           {nameSection(section)}
         </Text>
       </View>
@@ -284,8 +284,8 @@ export function NotificationsScreen({
   }
 
   const header = (
-    <View style={looks.header}>
-      <Text accessibilityRole="header" style={looks.title}>
+    <View style={styles.header}>
+      <Text accessibilityRole="header" style={styles.title}>
         {words.title}
       </Text>
 
@@ -303,13 +303,13 @@ export function NotificationsScreen({
   )
 
   return (
-    <View style={[looks.screen, { paddingTop: insets.top }, style]}>
-      <View style={looks.bar}>
+    <View style={[styles.screen, { paddingTop: insets.top }, style]}>
+      <View style={styles.bar}>
         {onBack != null && (
           <BarButton icon="back" label={words.back} onPress={onBack} />
         )}
 
-        <View style={looks.barEnd}>
+        <View style={styles.barEnd}>
           {onReadChange != null &&
             unreadIds.length > 0 &&
             status != 'loading' && (
@@ -326,7 +326,7 @@ export function NotificationsScreen({
       </View>
 
       {status == 'loading' && (
-        <View style={looks.list}>
+        <View style={styles.list}>
           {header}
           <LoadingRows label={words.loadingNotifications} />
         </View>
@@ -354,7 +354,7 @@ export function NotificationsScreen({
           renderSectionHeader={showSectionTitle}
           sections={sections}
           stickySectionHeadersEnabled={false}
-          style={looks.list}
+          style={styles.list}
         />
       )}
 
@@ -363,13 +363,13 @@ export function NotificationsScreen({
           <Toast
             duration={UNDO_MILLISECONDS}
             key={`${lastChange.change} ${lastChange.ids.join(' ')}`}
-            style={looks.undoToast}
+            style={styles.undoToast}
             onClose={function forgetChange() {
               setLastChange(null)
             }}
           >
-            <View style={looks.undo}>
-              <ToastTitle style={looks.undoWords}>
+            <View style={styles.undo}>
+              <ToastTitle style={styles.undoWords}>
                 {writeChange(lastChange, words)}
               </ToastTitle>
               <ToastAction onPress={undo}>{words.undo}</ToastAction>
@@ -426,10 +426,10 @@ interface MarkAllButtonProps {
 }
 
 function MarkAllButton({ label, onPress }: MarkAllButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.markAll, pressed && looks.pressed]
+    return [styles.markAll, pressed && styles.pressed]
   }
 
   return (
@@ -439,7 +439,7 @@ function MarkAllButton({ label, onPress }: MarkAllButtonProps) {
       style={pickLook}
       onPress={onPress}
     >
-      <Text style={looks.markAllWords}>{label}</Text>
+      <Text style={styles.markAllWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -451,7 +451,7 @@ interface BarButtonProps {
 }
 
 function BarButton({ icon, label, onPress }: BarButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   let iconName: IconName = 'settings'
@@ -465,7 +465,7 @@ function BarButton({ icon, label, onPress }: BarButtonProps) {
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.barButton, pressed && looks.pressed]
+    return [styles.barButton, pressed && styles.pressed]
   }
 
   return (
@@ -495,7 +495,7 @@ function EmptyNote({
   words,
   onShowAll,
 }: EmptyNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const chosenKind = kinds.find(function isChosen({ id }) {
     return id == filter
   })
@@ -513,13 +513,13 @@ function EmptyNote({
   }
 
   return (
-    <View style={looks.empty}>
+    <View style={styles.empty}>
       <OrderPicture scene={bellScene} />
-      <View style={looks.emptyWords}>
-        <Text accessibilityRole="header" style={looks.emptyTitle}>
+      <View style={styles.emptyWords}>
+        <Text accessibilityRole="header" style={styles.emptyTitle}>
           {title}
         </Text>
-        <Text style={looks.emptyLine}>{line}</Text>
+        <Text style={styles.emptyLine}>{line}</Text>
       </View>
       {hasNotifications && (
         <ScreenButton
@@ -537,20 +537,20 @@ interface LoadingRowsProps {
 }
 
 function LoadingRows({ label }: LoadingRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View accessible={true} aria-busy={true} aria-label={label} role="status">
       {LOADING_WIDTHS.map(function showLoadingRow(width) {
         return (
-          <View key={width} style={looks.loadingRow}>
-            <Skeleton entrance="none" style={looks.loadingSign} />
-            <View style={looks.loadingWords}>
+          <View key={width} style={styles.loadingRow}>
+            <Skeleton entrance="none" style={styles.loadingSign} />
+            <View style={styles.loadingWords}>
               <Skeleton
                 entrance="none"
-                style={[looks.loadingTitle, { width }]}
+                style={[styles.loadingTitle, { width }]}
               />
-              <Skeleton entrance="none" style={looks.loadingTime} />
+              <Skeleton entrance="none" style={styles.loadingTime} />
             </View>
           </View>
         )
@@ -563,8 +563,8 @@ const ROWS_ON_ONE_SCREEN = 12
 const TOUCH_SIDE = 44
 const LOADING_WIDTHS = [218, 174, 236, 196, 152, 226, 182] as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       minHeight: 0,
@@ -686,7 +686,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

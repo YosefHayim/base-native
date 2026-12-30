@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -55,7 +55,7 @@ export function LocationPicture({
   caption,
   style,
 }: LocationPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isReducedMotion = useReducedMotion()
 
@@ -109,7 +109,7 @@ export function LocationPicture({
 
   return (
     <View style={style}>
-      <View accessibilityLabel={caption} role="img" style={looks.picture}>
+      <View accessibilityLabel={caption} role="img" style={styles.picture}>
         <Svg
           height="100%"
           preserveAspectRatio="xMidYMid slice"
@@ -133,15 +133,15 @@ export function LocationPicture({
           />
         </Svg>
 
-        <Animated.View style={[looks.area, areaMovement]}>
-          <View style={looks.areaFill} />
-          <View style={looks.areaEdge} />
+        <Animated.View style={[styles.area, areaMovement]}>
+          <View style={styles.areaFill} />
+          <View style={styles.areaEdge} />
         </Animated.View>
 
-        <View style={looks.personDot} />
+        <View style={styles.personDot} />
       </View>
 
-      <Text style={looks.caption}>{caption}</Text>
+      <Text style={styles.caption}>{caption}</Text>
     </View>
   )
 }
@@ -166,7 +166,7 @@ export function CameraPicture({
   outsideLabel,
   style,
 }: CameraPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -174,7 +174,7 @@ export function CameraPicture({
       <View
         accessibilityLabel={`${frameLabel}. ${outsideLabel}`}
         role="img"
-        style={looks.picture}
+        style={styles.picture}
       >
         <Svg
           height="100%"
@@ -255,9 +255,9 @@ export function CameraPicture({
         </Svg>
       </View>
 
-      <View style={looks.legend}>
-        <Text style={looks.caption}>{frameLabel}</Text>
-        <Text style={looks.quietCaption}>{outsideLabel}</Text>
+      <View style={styles.legend}>
+        <Text style={styles.caption}>{frameLabel}</Text>
+        <Text style={styles.quietCaption}>{outsideLabel}</Text>
       </View>
     </View>
   )
@@ -274,22 +274,22 @@ export function ContactsPicture({
   writeHiddenContacts,
   style,
 }: ContactsPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hiddenContacts = contacts.filter(function isHidden(contact) {
     return contact.use == null
   })
 
   return (
-    <View style={[looks.list, style]}>
+    <View style={[styles.list, style]}>
       {contacts.map(function drawContact(contact, position) {
         if (contact.use == null) {
           // The name is never drawn, so nobody and no screen reader reads it.
           const barWidth = { width: 56 + ((position * 37) % 64) }
 
           return (
-            <View aria-hidden key={contact.id} style={looks.row}>
-              <View style={looks.hiddenFace} />
-              <View style={[looks.hiddenName, barWidth]} />
+            <View aria-hidden key={contact.id} style={styles.row}>
+              <View style={styles.hiddenFace} />
+              <View style={[styles.hiddenName, barWidth]} />
             </View>
           )
         }
@@ -298,17 +298,17 @@ export function ContactsPicture({
         const [initial] = Array.from(contact.name)
 
         return (
-          <View key={contact.id} style={looks.row}>
-            <View style={looks.face}>
-              <Text style={looks.initial}>{initial}</Text>
+          <View key={contact.id} style={styles.row}>
+            <View style={styles.face}>
+              <Text style={styles.initial}>{initial}</Text>
             </View>
-            <Text style={looks.name}>{contact.name}</Text>
-            <Text style={looks.use}>{contact.use}</Text>
+            <Text style={styles.name}>{contact.name}</Text>
+            <Text style={styles.use}>{contact.use}</Text>
           </View>
         )
       })}
 
-      <Text style={looks.quietCaption}>
+      <Text style={styles.quietCaption}>
         {writeHiddenContacts(hiddenContacts.length)}
       </Text>
     </View>
@@ -326,22 +326,22 @@ export function NotificationsPicture({
   countLabel,
   style,
 }: NotificationsPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.list, style]}>
-      <View style={looks.countLine}>
-        <Text style={looks.count}>{messages.length}</Text>
-        <Text style={looks.quietCaption}>{countLabel}</Text>
+    <View style={[styles.list, style]}>
+      <View style={styles.countLine}>
+        <Text style={styles.count}>{messages.length}</Text>
+        <Text style={styles.quietCaption}>{countLabel}</Text>
       </View>
 
       {messages.map(function drawMessage(message) {
         return (
-          <View key={message.id} style={looks.messageRow}>
-            <Text style={looks.time}>{message.time}</Text>
-            <View style={looks.message}>
-              <Text style={looks.name}>{message.title}</Text>
-              <Text style={looks.messageText}>{message.text}</Text>
+          <View key={message.id} style={styles.messageRow}>
+            <Text style={styles.time}>{message.time}</Text>
+            <View style={styles.message}>
+              <Text style={styles.name}>{message.title}</Text>
+              <Text style={styles.messageText}>{message.text}</Text>
             </View>
           </View>
         )
@@ -353,8 +353,8 @@ export function NotificationsPicture({
 const AREA_SIZE = AREA_RADIUS * 2
 const DOT_SIZE = PERSON_DOT_RADIUS * 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picture: {
       height: 176,
       overflow: 'hidden',
@@ -497,7 +497,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

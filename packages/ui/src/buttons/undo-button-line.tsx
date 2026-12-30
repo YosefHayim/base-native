@@ -108,14 +108,14 @@ export function UndoButtonLine({
   }
 
   return (
-    <View onLayout={rememberWidth} style={looks.line}>
+    <View onLayout={rememberWidth} style={styles.line}>
       {width > 0 && (
         // The measured width is rounded, so the picture stretches the last bit.
         <Svg
           fill="none"
           height="100%"
           preserveAspectRatio="none"
-          style={looks.picture}
+          style={styles.picture}
           viewBox={`0 0 ${width} ${height}`}
           width="100%"
         >
@@ -129,7 +129,7 @@ export function UndoButtonLine({
 const BOTH_SIDES: readonly OutlineSide[] = ['left', 'right']
 const LINE_WIDTH = 2
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     position: 'absolute',
     top: 0,

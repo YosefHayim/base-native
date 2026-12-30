@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import { PhotoCell } from './photo-grid-cell'
 import { isWholeDayChosen } from './photo-grid-choice'
@@ -69,7 +69,7 @@ export function PhotoLayer<Photo extends PhotoGridPhoto>({
   onPhotoFocus,
   onDayPress,
 }: PhotoLayerProps<Photo>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const move = pickMove(zoom, layout.columns)
   const drawnWindow = readDrawnWindow({ windowTop, windowHeight, move })
   const photos = listPhotosInWindow(layout, drawnWindow)
@@ -89,9 +89,9 @@ export function PhotoLayer<Photo extends PhotoGridPhoto>({
   return (
     <Animated.View
       style={[
-        looks.layer,
+        styles.layer,
         { height: layout.height },
-        zoom != null && looks.moving,
+        zoom != null && styles.moving,
         move != null && describeMove({ move, share, width, isRightToLeft }),
         zoom != null && { opacity: pickOpacity(zoom, layout.columns, share) },
       ]}
@@ -141,15 +141,19 @@ function DayHeading({
   onPress,
 }: DayHeadingProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function press() {
     onPress(day)
   }
 
   return (
-    <View style={[looks.day, { top: day.top }]}>
-      <Text accessibilityRole="header" numberOfLines={1} style={looks.dayWords}>
+    <View style={[styles.day, { top: day.top }]}>
+      <Text
+        accessibilityRole="header"
+        numberOfLines={1}
+        style={styles.dayWords}
+      >
         {day.words}
       </Text>
 
@@ -160,13 +164,12 @@ function DayHeading({
           aria-checked={isWholeDay}
           hitSlop={8}
           onPress={press}
-          style={[looks.dayRing, isWholeDay && looks.wholeDayRing]}
+          style={[styles.dayRing, isWholeDay && styles.wholeDayRing]}
         >
           {isWholeDay && (
-            <Icon
+            <CheckIcon
               color={design.primaryForeground}
               height={15}
-              name="check"
               strokeWidth={2.4}
               width={15}
             />
@@ -263,8 +266,8 @@ function pickOpacity(zoom: GridZoom, columns: number, share: Animated.Value) {
   return share.interpolate({ inputRange: [0, 1], outputRange: [1, 0] })
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     layer: {
       position: 'absolute',
       top: 0,
@@ -309,7 +312,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

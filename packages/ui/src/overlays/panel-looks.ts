@@ -1,7 +1,7 @@
 import { Platform, StyleSheet } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks } from '../design/design-provider'
+import { prepareStyles } from '../design/design-provider'
 
 const INSET_PADDING_START = 32
 
@@ -9,7 +9,7 @@ export const LEAST_MENU_WIDTH = 160
 
 // The one look of everything that opens: its surface, its rows and its words.
 export function describePanelLooks(design: Design) {
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     surface: {
       backgroundColor: design.background,
       borderColor: design.border,
@@ -98,7 +98,7 @@ export function describePanelLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // The browser shows this line only to a person who uses the keys, together with
@@ -115,4 +115,4 @@ export function drawRowRing(design: Design) {
   }
 }
 
-prepareLooks(describePanelLooks)
+prepareStyles(describePanelLooks)

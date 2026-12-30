@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
@@ -58,7 +58,7 @@ export function SortDeckCard({
   onThrow,
   onGone,
 }: SortDeckCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isTop = depth == 0 && leavingSide == null
   const restingGrab = { x: 0, y: -height / 3 }
@@ -234,8 +234,8 @@ export function SortDeckCard({
     outputRange: [1, 1 - 3 * SHRINK_STEP],
   })
 
-  const leftLooks = { wordStyle: looks.left, edgeStyle: looks.leftEdge }
-  const rightLooks = { wordStyle: looks.right, edgeStyle: looks.rightEdge }
+  const leftLooks = { wordStyle: styles.left, edgeStyle: styles.leftEdge }
+  const rightLooks = { wordStyle: styles.right, edgeStyle: styles.rightEdge }
   let leftStyles: SideStyles = leftLooks
   let rightStyles: SideStyles = rightLooks
 
@@ -268,8 +268,8 @@ export function SortDeckCard({
     {
       side: 'up',
       word: sides.up,
-      wordStyle: looks.up,
-      edgeStyle: looks.upEdge,
+      wordStyle: styles.up,
+      edgeStyle: styles.upEdge,
       clearness: position.y.interpolate({
         inputRange: [-height * CLEAR_SHARE, -QUIET_DISTANCE],
         outputRange: [1, 0],
@@ -304,12 +304,12 @@ export function SortDeckCard({
       aria-hidden={isTop == false}
       importantForAccessibility={pickImportance(isTop == false)}
       pointerEvents={pickPointerEvents(isTop)}
-      style={[looks.slot, layerStyle, depthStyle]}
+      style={[styles.slot, layerStyle, depthStyle]}
       {...frameTouches}
     >
       <Animated.View
         style={[
-          looks.card,
+          styles.card,
           isTop && DRAG_LOOK,
           isTop && sides.up == null && SCROLL_LOOK,
           flightStyle,
@@ -318,24 +318,24 @@ export function SortDeckCard({
       >
         <View
           pointerEvents="none"
-          style={[looks.tone, { opacity: pickTone(depth) }]}
+          style={[styles.tone, { opacity: pickTone(depth) }]}
         />
 
-        <View pointerEvents="none" style={looks.face}>
+        <View pointerEvents="none" style={styles.face}>
           {/* The word stands at the end that stays in sight, in any language. */}
-          <View dir={WORDS_DIRECTION} style={looks.strip}>
+          <View dir={WORDS_DIRECTION} style={styles.strip}>
             {marks.map(function drawWord(mark) {
               return (
                 <Animated.View
                   aria-hidden={true}
                   key={mark.side}
                   style={[
-                    looks.wordPlace,
+                    styles.wordPlace,
                     mark.wordStyle,
                     { opacity: showWholly(mark.clearness) },
                   ]}
                 >
-                  <Text style={looks.word}>{mark.word}</Text>
+                  <Text style={styles.word}>{mark.word}</Text>
                 </Animated.View>
               )
             })}
@@ -353,7 +353,7 @@ export function SortDeckCard({
             <Animated.View
               key={mark.side}
               pointerEvents="none"
-              style={[looks.edge, mark.edgeStyle, { opacity: mark.clearness }]}
+              style={[styles.edge, mark.edgeStyle, { opacity: mark.clearness }]}
             />
           )
         })}
@@ -450,8 +450,8 @@ interface WebDragLook extends ViewStyle {
 const DRAG_LOOK: WebDragLook = { touchAction: 'none', cursor: 'pointer' }
 const SCROLL_LOOK: WebDragLook = { touchAction: 'pan-y', cursor: 'pointer' }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     slot: {
       position: 'absolute',
       top: 0,
@@ -540,7 +540,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

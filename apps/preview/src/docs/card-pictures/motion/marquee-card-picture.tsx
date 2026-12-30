@@ -9,7 +9,7 @@ export function MarqueeCardPicture() {
     <Marquee gap={32} label={copy.partnersLabel}>
       {copy.partners.map(function showPartner(partner) {
         return (
-          <Text key={partner} style={looks.partner}>
+          <Text key={partner} style={styles.partner}>
             {partner}
           </Text>
         )
@@ -18,7 +18,7 @@ export function MarqueeCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   partner: {
     color: design.mutedForeground,
     fontSize: 18,

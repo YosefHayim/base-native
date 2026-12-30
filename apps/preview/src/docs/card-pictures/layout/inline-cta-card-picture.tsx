@@ -12,7 +12,7 @@ export function InlineCtaCardPicture() {
       cardPictureHeight={inlineCtaCardPictureHeight}
       cardPictureWidth={inlineCtaCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <InlineCta
           actionLabel={copy.moveAction}
           description={copy.moveDescription}
@@ -36,7 +36,7 @@ export function InlineCtaCardPicture() {
 const inlineCtaCardPictureWidth = 296
 const inlineCtaCardPictureHeight = 206
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

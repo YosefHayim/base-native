@@ -19,7 +19,7 @@ export function ReorderListExamples() {
           <ReorderList
             defaultItems={copy.handleItems}
             label={copy.handleLabel}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
 
@@ -28,7 +28,7 @@ export function ReorderListExamples() {
             defaultItems={copy.rowItems}
             label={copy.rowLabel}
             layout="row"
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -40,7 +40,7 @@ export function ReorderListExamples() {
             label={copy.scrollLabel}
             maxHeight={264}
             renderItem={drawSong}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
 
@@ -48,7 +48,7 @@ export function ReorderListExamples() {
           <ReorderList
             defaultItems={copy.heightsItems}
             label={copy.heightsLabel}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -58,17 +58,17 @@ export function ReorderListExamples() {
 
 function drawSong(song: Song, { position }: ReorderPlace<Song>) {
   return (
-    <View style={looks.song}>
-      <Text style={looks.position}>{position}</Text>
-      <Text numberOfLines={1} style={looks.songName}>
+    <View style={styles.song}>
+      <Text style={styles.position}>{position}</Text>
+      <Text numberOfLines={1} style={styles.songName}>
         {song.label}
       </Text>
-      <Text style={looks.length}>{song.length}</Text>
+      <Text style={styles.length}>{song.length}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     maxWidth: 320,
   },

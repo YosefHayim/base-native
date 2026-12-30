@@ -172,7 +172,7 @@ function showPreview() {
 
 function showOnANarrowPhone() {
   return (
-    <View style={looks.narrowPhone}>
+    <View style={styles.narrowPhone}>
       <CouponFieldShowcase />
     </View>
   )
@@ -196,7 +196,7 @@ export const OpenedByHand: Story = {
   play: openTheQuietLine,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrowPhone: {
     width: 320,
     paddingHorizontal: 16,

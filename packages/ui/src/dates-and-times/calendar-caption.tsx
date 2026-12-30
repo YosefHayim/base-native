@@ -1,14 +1,12 @@
 import { type ComponentRef, type Ref, useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import {
-  ChevronDownMark,
-  ChevronLeftMark,
-  ChevronRightMark,
-  ChevronUpMark,
-} from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   type CalendarLimits,
@@ -65,13 +63,13 @@ export function CalendarCaption({
   onTitlePress,
   onTurn,
 }: CalendarCaptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const pageWords = readPageWords(page.view, words)
   const canGoBack = canTurnPage({ page, step: -1, limits })
   const canGoOn = canTurnPage({ page, step: 1, limits })
 
   return (
-    <View style={looks.caption}>
+    <View style={styles.caption}>
       <TurnButton
         isDisabled={canGoBack == false}
         label={pageWords.previousLabel}
@@ -106,7 +104,7 @@ function CalendarTitle({
   titleRef,
   onPress,
 }: CalendarTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isHovered, setIsHovered] = useState(false)
   const locale = useLocale()
@@ -123,10 +121,10 @@ function CalendarTitle({
 
   function pickTitleLook({ pressed }: { pressed: boolean }) {
     return [
-      looks.title,
-      isDropdown && looks.framedTitle,
-      isHovered && looks.hoveredTitle,
-      pressed && looks.pressedTitle,
+      styles.title,
+      isDropdown && styles.framedTitle,
+      isHovered && styles.hoveredTitle,
+      pressed && styles.pressedTitle,
     ]
   }
 
@@ -140,14 +138,14 @@ function CalendarTitle({
       ref={titleRef}
       style={pickTitleLook}
     >
-      <Text numberOfLines={1} style={looks.titleLabel}>
+      <Text numberOfLines={1} style={styles.titleLabel}>
         {title}
       </Text>
       {isDropdown && page.view == 'years' && (
-        <ChevronUpMark color={design.mutedForeground} />
+        <ChevronUpIcon color={design.mutedForeground} width={16} />
       )}
       {isDropdown && page.view != 'years' && (
-        <ChevronDownMark color={design.mutedForeground} />
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
       )}
     </Pressable>
   )
@@ -160,7 +158,7 @@ function TurnButton({
   variant,
   onTurn,
 }: TurnButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let arrowColor = design.foreground
 
@@ -180,19 +178,19 @@ function TurnButton({
       disabled={isDisabled}
       onPress={turn}
       style={[
-        looks.turnButton,
-        variant == 'default' && looks.filledTurnButton,
-        isDisabled && looks.disabledTurnButton,
+        styles.turnButton,
+        variant == 'default' && styles.filledTurnButton,
+        isDisabled && styles.disabledTurnButton,
       ]}
     >
-      {step == -1 && <ChevronLeftMark color={arrowColor} />}
-      {step == 1 && <ChevronRightMark color={arrowColor} />}
+      {step == -1 && <ChevronLeftIcon color={arrowColor} width={16} />}
+      {step == 1 && <ChevronRightIcon color={arrowColor} width={16} />}
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     caption: {
       alignItems: 'center',
       flexDirection: 'row',
@@ -239,7 +237,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

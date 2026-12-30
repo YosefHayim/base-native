@@ -3,11 +3,11 @@ import { MovingBackground } from 'touchmade/moving-background'
 
 export function MovingBackgroundCardPicture() {
   return (
-    <MovingBackground color="#5b5bd6" style={looks.screen} variant="lines" />
+    <MovingBackground color="#5b5bd6" style={styles.screen} variant="lines" />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: 200,
     height: 140,

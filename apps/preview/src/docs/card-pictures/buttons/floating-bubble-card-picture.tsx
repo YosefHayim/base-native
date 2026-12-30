@@ -7,11 +7,11 @@ import copy from '@/copy/floating-bubble.json'
 
 export function FloatingBubbleCardPicture() {
   return (
-    <View style={looks.screen}>
-      <View style={looks.line} />
-      <View style={looks.line} />
-      <View style={looks.line} />
-      <View style={looks.line} />
+    <View style={styles.screen}>
+      <View style={styles.line} />
+      <View style={styles.line} />
+      <View style={styles.line} />
+      <View style={styles.line} />
 
       <FloatingBubble
         count={3}
@@ -25,7 +25,7 @@ export function FloatingBubbleCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: 200,
     height: 150,

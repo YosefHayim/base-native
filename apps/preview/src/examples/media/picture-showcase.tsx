@@ -63,7 +63,7 @@ function PhotosOfWalk() {
   }
 
   return (
-    <View style={looks.walk}>
+    <View style={styles.walk}>
       <Picture
         entrance="none"
         focus={copy.walkFocus}
@@ -74,19 +74,19 @@ function PhotosOfWalk() {
         source={WALK_PHOTO}
       />
 
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.row}>
+      <View style={styles.row}>
         <Picture
           entrance="none"
           label={copy.lakeLabel}
           ratio={1}
           renderImage={drawQuickPhoto}
           source={LAKE_PHOTO}
-          style={looks.small}
+          style={styles.small}
         />
         <Picture
           entrance="none"
@@ -96,7 +96,7 @@ function PhotosOfWalk() {
           ratio={1}
           renderImage={drawLostPhoto}
           source={STARS_PHOTO}
-          style={looks.small}
+          style={styles.small}
         />
         <Picture
           entrance="none"
@@ -104,18 +104,18 @@ function PhotosOfWalk() {
           ratio={1}
           renderImage={drawQuickPhoto}
           source={HUT_PHOTO}
-          style={looks.small}
+          style={styles.small}
         />
       </View>
 
-      <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <Text accessibilityLiveRegion="polite" style={styles.line}>
         {hint}
       </Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   walk: {
     gap: 14,
   },

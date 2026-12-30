@@ -29,7 +29,7 @@ function EmailInput() {
       nativeID={fieldShare.id}
       placeholder={copy.placeholder}
       placeholderTextColor={design.mutedForeground}
-      style={looks.input}
+      style={styles.input}
     />
   )
 }
@@ -39,7 +39,7 @@ export function FormExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.fieldNote} title={copy.fieldTitle}>
         <ExampleCase api={copy.errorApi} name={copy.errorName} span="half">
-          <Form entrance="none" style={looks.form}>
+          <Form entrance="none" style={styles.form}>
             <FormField error={copy.fieldError} name={copy.fieldName}>
               <FormItem>
                 <FormLabel>{copy.fieldLabel}</FormLabel>
@@ -58,7 +58,7 @@ export function FormExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   form: {
     maxWidth: design.dialogMaxWidth,
     width: FULL_WIDTH,

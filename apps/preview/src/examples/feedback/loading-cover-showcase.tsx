@@ -52,13 +52,13 @@ export function LoadingCoverShowcase() {
   return (
     <ShowcaseSheet>
       <LoadingCover busy={isChanging} label={copy.showcaseBusy}>
-        <View style={looks.flight}>
-          <View style={looks.words}>
+        <View style={styles.flight}>
+          <View style={styles.words}>
             <ShowcaseTitle>{copy.showcaseRoute}</ShowcaseTitle>
-            <Text style={looks.line}>{copy.showcaseDay}</Text>
+            <Text style={styles.line}>{copy.showcaseDay}</Text>
           </View>
 
-          <View style={looks.facts}>
+          <View style={styles.facts}>
             <FlightFact label={copy.showcaseLeaves} value={leaves} />
             <FlightFact label={copy.showcaseLands} value={lands} />
             <FlightFact
@@ -82,16 +82,16 @@ export function LoadingCoverShowcase() {
 
 function FlightFact({ label, value }: FlightFactProps) {
   return (
-    <View style={looks.words}>
-      <Text style={looks.line}>{label}</Text>
-      <Text style={looks.value}>{value}</Text>
+    <View style={styles.words}>
+      <Text style={styles.line}>{label}</Text>
+      <Text style={styles.value}>{value}</Text>
     </View>
   )
 }
 
 const ANSWER_MILLISECONDS = 2200
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   flight: {
     gap: 22,
   },

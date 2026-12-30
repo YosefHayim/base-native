@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 
 export interface VideoClock {
   currentSeconds: number
@@ -39,20 +39,20 @@ export interface VideoSurfaceProps {
 }
 
 export function VideoSurface(props: VideoSurfaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View accessibilityLabel={props.videoUrl} style={looks.plate} />
+  return <View accessibilityLabel={props.videoUrl} style={styles.plate} />
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       flex: 1,
       backgroundColor: design.foreground,
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

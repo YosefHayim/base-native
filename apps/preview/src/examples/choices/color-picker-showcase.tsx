@@ -19,7 +19,7 @@ const formatLabels = {
 
 export function ColorPickerShowcase() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <ColorPicker
         entrance="none"
         defaultValue={copy.showcaseStartingName}
@@ -36,7 +36,7 @@ export function ColorPickerShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     maxWidth: 320,

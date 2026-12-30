@@ -12,7 +12,11 @@ import {
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { keepBetween } from '../device/keep-between'
@@ -135,7 +139,7 @@ export function TossBin({
   disabled = false,
   style,
 }: TossBinProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
   const words = useWords('tossBin', englishWords, passedWords)
@@ -611,8 +615,8 @@ export function TossBin({
   }
 
   return (
-    <View onLayout={measureControl} style={[looks.control, style]}>
-      <View style={looks.desk}>
+    <View onLayout={measureControl} style={[styles.control, style]}>
+      <View style={styles.desk}>
         {things.map(function showSlot(thing) {
           const isTossed = tossedThings.includes(thing)
           let label = words.toss(thing.name)
@@ -666,8 +670,8 @@ export function TossBin({
         })}
       </View>
 
-      <View pointerEvents="none" style={looks.binPlace}>
-        <Animated.View style={[looks.bin, keepsLeftOnLeft(), binSwing]}>
+      <View pointerEvents="none" style={styles.binPlace}>
+        <Animated.View style={[styles.bin, keepsLeftOnLeft(), binSwing]}>
           <BinBack />
           {tossedThings.map(function showBall(thing, position) {
             const { x, y } = findBallPlace(position)
@@ -680,7 +684,7 @@ export function TossBin({
               <View
                 key={thing.id}
                 style={[
-                  looks.ball,
+                  styles.ball,
                   { left: x - BALL_SIDE / 2, top: y - BALL_SIDE / 2 },
                 ]}
               >
@@ -693,7 +697,7 @@ export function TossBin({
 
       {showAirThing(true)}
 
-      <View pointerEvents="box-none" style={looks.binPlace}>
+      <View pointerEvents="box-none" style={styles.binPlace}>
         <View
           accessibilityActions={[{ name: 'activate', label: binLabel }]}
           accessibilityLabel={binLabel}
@@ -710,7 +714,7 @@ export function TossBin({
           onResponderTerminate={loseBall}
           onResponderTerminationRequest={keepTouch}
           onStartShouldSetResponder={takesBinTouch}
-          style={[looks.bin, looks.binTouch, disabled && looks.disabled]}
+          style={[styles.bin, styles.binTouch, disabled && styles.disabled]}
           tabIndex={0}
           {...(Platform.OS == 'web' && { onClick: handleBinClick })}
         >
@@ -720,7 +724,7 @@ export function TossBin({
         </View>
       </View>
 
-      <Text numberOfLines={1} style={looks.binLine}>
+      <Text numberOfLines={1} style={styles.binLine}>
         {binLine}
       </Text>
 
@@ -741,15 +745,15 @@ interface PaperNoteProps {
 }
 
 function PaperNote({ name, detail }: PaperNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.note}>
-      <Text numberOfLines={2} style={looks.noteName}>
+    <View style={styles.note}>
+      <Text numberOfLines={2} style={styles.noteName}>
         {name}
       </Text>
       {detail != null && (
-        <Text numberOfLines={1} style={looks.noteDetail}>
+        <Text numberOfLines={1} style={styles.noteDetail}>
           {detail}
         </Text>
       )}
@@ -792,8 +796,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // A thing in the hand passes over what comes after the bin.
     control: {
       alignSelf: 'stretch',
@@ -865,7 +869,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

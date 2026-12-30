@@ -35,9 +35,9 @@ export function PullToRefreshShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseHint}</Text>
+        <Text style={styles.line}>{copy.showcaseHint}</Text>
       </View>
 
       <PullToRefresh cues={CUES} entrance="none" onRefresh={refreshDeliveries}>
@@ -62,8 +62,8 @@ function readDeliveries(isRefreshed: boolean): readonly Delivery[] {
 function showDelivery(delivery: Delivery, position: number) {
   return (
     <View key={delivery.name} style={readDeliveryLook(position)}>
-      <Text style={looks.label}>{delivery.name}</Text>
-      <Text style={looks.line}>{delivery.status}</Text>
+      <Text style={styles.label}>{delivery.name}</Text>
+      <Text style={styles.line}>{delivery.status}</Text>
     </View>
   )
 }
@@ -71,13 +71,13 @@ function showDelivery(delivery: Delivery, position: number) {
 function readDeliveryLook(position: number) {
   // The frame already draws the line above the first delivery.
   if (position == 0) {
-    return looks.delivery
+    return styles.delivery
   }
 
-  return [looks.delivery, looks.divided]
+  return [styles.delivery, styles.divided]
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

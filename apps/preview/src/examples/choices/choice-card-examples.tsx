@@ -54,7 +54,7 @@ export function ChoiceCardExamples() {
             defaultValue="courier"
             label={copy.gridLabel}
             layout="grid"
-            style={looks.group}
+            style={styles.group}
           />
         </ExampleCase>
         <ExampleCase api={copy.manyApi} name={copy.manyName} span="third">
@@ -62,7 +62,7 @@ export function ChoiceCardExamples() {
             choices={reminderChoices}
             defaultValue={['email', 'text']}
             label={copy.manyLabel}
-            style={looks.group}
+            style={styles.group}
             type="multiple"
           />
         </ExampleCase>
@@ -71,7 +71,7 @@ export function ChoiceCardExamples() {
             choices={roomChoices}
             defaultValue="garden"
             label={copy.blockedLabel}
-            style={looks.group}
+            style={styles.group}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -79,7 +79,7 @@ export function ChoiceCardExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   group: {
     width: '100%',
     maxWidth: 280,

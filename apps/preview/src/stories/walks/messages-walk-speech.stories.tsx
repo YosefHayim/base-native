@@ -25,7 +25,7 @@ const meta = {
   decorators: [
     function inAPhone(ShowStory) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <ShowStory />
         </View>
       )
@@ -494,7 +494,7 @@ export const AMessageIsReadAloud: Story = {
   play: readAMessage,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,

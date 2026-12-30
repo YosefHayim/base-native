@@ -89,9 +89,11 @@ async function followGuideUntilTheAppStarts() {
     env: readerSettings,
   })
 
+  // npm only has the kit of the last release, so this one is in the app already
+  // when the command looks for it.
   const lastFolder = typeCommands([
     guide.newCommand,
-    guide.needsCommand,
+    `npm install "${kitPackage}"`,
     guide.addCommand,
   ])
 

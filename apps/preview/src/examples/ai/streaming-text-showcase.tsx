@@ -30,12 +30,12 @@ export function StreamingTextShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.talk}>
+      <View style={styles.talk}>
         <Bubble align="end" entrance="none" variant="secondary">
           <BubbleContent>{copy.showcaseQuestion}</BubbleContent>
         </Bubble>
 
-        <View style={looks.answer}>
+        <View style={styles.answer}>
           <StreamingText
             instant={isInstant}
             onFinish={rememberEnd}
@@ -47,8 +47,8 @@ export function StreamingTextShowcase() {
       </View>
 
       {isArriving && (
-        <View style={looks.buttons}>
-          <View style={looks.button}>
+        <View style={styles.buttons}>
+          <View style={styles.button}>
             <Button
               entrance="none"
               label={copy.showcaseShowAll}
@@ -56,7 +56,7 @@ export function StreamingTextShowcase() {
               variant="outline"
             />
           </View>
-          <View style={looks.button}>
+          <View style={styles.button}>
             <Button
               entrance="none"
               label={copy.showcaseStop}
@@ -78,7 +78,7 @@ export function StreamingTextShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   talk: {
     gap: 18,
   },

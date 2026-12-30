@@ -72,22 +72,22 @@ export function ModelSelectorShowcase() {
   }
 
   return (
-    <View style={looks.screen}>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.quiet}>{copy.showcaseNote}</Text>
+    <View style={styles.screen}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.quiet}>{copy.showcaseNote}</Text>
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.lines}
+        contentContainerStyle={styles.lines}
         ref={threadRef}
-        style={looks.thread}
+        style={styles.thread}
         onContentSizeChange={scrollToLatest}
         onLayout={scrollToLatest}
       >
         {lines.map(showLine)}
         {isAnswering && (
-          <Text style={looks.quiet}>
+          <Text style={styles.quiet}>
             {copy.showcaseWriting.replace('{model}', modelName)}
           </Text>
         )}
@@ -108,7 +108,7 @@ export function ModelSelectorShowcase() {
         defaultValue={copy.showcaseDraft}
         entrance="none"
         placeholder={copy.showcasePlaceholder}
-        style={looks.input}
+        style={styles.input}
         onSend={askQuestion}
         onStop={function stopAnswering() {
           setIsAnswering(false)
@@ -135,14 +135,14 @@ function showLine({ id, text, modelName }: ChatLine) {
   }
 
   return (
-    <View key={id} style={looks.answer}>
-      <Text style={looks.words}>{text}</Text>
-      <Text style={looks.quiet}>{modelName}</Text>
+    <View key={id} style={styles.answer}>
+      <Text style={styles.words}>{text}</Text>
+      <Text style={styles.quiet}>{modelName}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // A fixed height, so the field grows upward and the page stays still.
   screen: {
     width: '100%',

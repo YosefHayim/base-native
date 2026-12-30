@@ -36,12 +36,12 @@ export function TreemapExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.openApi} name={copy.openName} span="half">
-          <View style={looks.outside}>
+          <View style={styles.outside}>
             <Tabs entrance="none" onValueChange={openLevel} value={openName}>
-              <TabsList style={looks.levels}>
+              <TabsList style={styles.levels}>
                 {LEVELS.map(function showLevel(name) {
                   return (
-                    <TabsTrigger key={name} style={looks.level} value={name}>
+                    <TabsTrigger key={name} style={styles.level} value={name}>
                       {name}
                     </TabsTrigger>
                   )
@@ -68,7 +68,7 @@ function writeMegabytes(amount: number) {
   return copy.megabytes.replace('{amount}', amount.toFixed(1))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   outside: {
     width: '100%',
     gap: 12,

@@ -20,7 +20,7 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { keepFinger } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -101,7 +101,7 @@ export function ParallaxHeader({
   onScroll,
   style,
 }: ParallaxHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [leadingWidth, setLeadingWidth] = useState(0)
   const ownParallax = useParallax()
@@ -149,7 +149,7 @@ export function ParallaxHeader({
     if (parallax != null) {
       return (
         <DrawnPicture value={pictureOnPage}>
-          <View style={looks.scroll}>{children}</View>
+          <View style={styles.scroll}>{children}</View>
         </DrawnPicture>
       )
     }
@@ -160,29 +160,29 @@ export function ParallaxHeader({
         overScrollMode="never"
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
-        style={looks.scroll}
+        style={styles.scroll}
       >
         <Animated.View
           {...(Platform.OS == 'android' && pullHandlers)}
-          style={[looks.page, { transform: [{ translateY: pull }] }]}
+          style={[styles.page, { transform: [{ translateY: pull }] }]}
         >
           <View {...(Platform.OS == 'web' && pullHandlers)}>
             {pictureOnPage}
           </View>
 
-          <View style={looks.content}>{children}</View>
+          <View style={styles.content}>{children}</View>
         </Animated.View>
       </Animated.ScrollView>
     )
   }
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       {showPage()}
 
       <Animated.View
         pointerEvents="none"
-        style={[looks.bar, { height: barHeight }, barLook]}
+        style={[styles.bar, { height: barHeight }, barLook]}
       />
 
       <TravellingTitle
@@ -194,7 +194,10 @@ export function ParallaxHeader({
         travel={travel}
       />
 
-      <View pointerEvents="box-none" style={[looks.barEnds, { top: topInset }]}>
+      <View
+        pointerEvents="box-none"
+        style={[styles.barEnds, { top: topInset }]}
+      >
         <View onLayout={rememberLeadingWidth}>{leading}</View>
         <View>{trailing}</View>
       </View>
@@ -211,7 +214,7 @@ function PictureOnPage({
   travel,
   meltDistance,
 }: PictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const melt = describeMelt(meltDistance)
   const pictureMove = describePictureMove({ height, isMotionReduced })
@@ -252,17 +255,17 @@ function PictureOnPage({
 
   return (
     <View style={{ height }}>
-      <Animated.View style={[looks.layer, looks.cut, stretch]}>
-        <Animated.View style={[looks.layer, trail]}>
-          <View style={looks.picture}>{picture}</View>
+      <Animated.View style={[styles.layer, styles.cut, stretch]}>
+        <Animated.View style={[styles.layer, trail]}>
+          <View style={styles.picture}>{picture}</View>
           <PictureShade />
-          <Animated.View style={[looks.layer, looks.veil, veilLook]} />
+          <Animated.View style={[styles.layer, styles.veil, veilLook]} />
         </Animated.View>
       </Animated.View>
 
       {description != null && (
-        <Animated.View style={[looks.descriptionPlace, descriptionLook]}>
-          <Text numberOfLines={1} style={looks.description}>
+        <Animated.View style={[styles.descriptionPlace, descriptionLook]}>
+          <Text numberOfLines={1} style={styles.description}>
             {description}
           </Text>
         </Animated.View>
@@ -281,7 +284,7 @@ function TravellingTitle({
   barStart,
   meltDistance,
 }: TravellingTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const melt = describeMelt(meltDistance)
@@ -324,22 +327,25 @@ function TravellingTitle({
   }
 
   return (
-    <Animated.View pointerEvents="none" style={[looks.title, flight]}>
+    <Animated.View pointerEvents="none" style={[styles.title, flight]}>
       <Animated.View
         aria-hidden
-        style={[looks.titlePlace, { opacity: fadeOut(travel, melt.ink) }]}
+        style={[styles.titlePlace, { opacity: fadeOut(travel, melt.ink) }]}
       >
-        <Text numberOfLines={1} style={[looks.titleWords, looks.inkOnPicture]}>
+        <Text
+          numberOfLines={1}
+          style={[styles.titleWords, styles.inkOnPicture]}
+        >
           {title}
         </Text>
       </Animated.View>
       <Animated.View
-        style={[looks.titlePlace, { opacity: fadeIn(travel, melt.ink) }]}
+        style={[styles.titlePlace, { opacity: fadeIn(travel, melt.ink) }]}
       >
         <Text
           accessibilityRole="header"
           numberOfLines={1}
-          style={[looks.titleWords, looks.inkOnBar]}
+          style={[styles.titleWords, styles.inkOnBar]}
         >
           {title}
         </Text>
@@ -350,12 +356,12 @@ function TravellingTitle({
 
 // White words need something dark behind them on a bright picture.
 function PictureShade() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shadeId = `parallax-shade-${useId().replaceAll(':', '')}`
 
   return (
-    <View pointerEvents="none" style={looks.shade}>
+    <View pointerEvents="none" style={styles.shade}>
       <Svg aria-hidden height="100%" width="100%">
         <Defs>
           <LinearGradient id={shadeId} x1="0" x2="0" y1="0" y2="1">
@@ -502,8 +508,8 @@ const TITLE_LINE = 38
 const DESCRIPTION_LINE = 20
 const PULL_STARTS_AT = 4
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       flex: 1,
       overflow: 'hidden',
@@ -598,7 +604,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

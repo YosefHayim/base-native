@@ -23,10 +23,10 @@ export function EntranceCardPicture() {
     )
   }
 
-  return <View style={looks.signs}>{shownPresets.map(showSign)}</View>
+  return <View style={styles.signs}>{shownPresets.map(showSign)}</View>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   signs: {
     width: 192,
     flexDirection: 'row',

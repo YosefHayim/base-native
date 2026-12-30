@@ -13,14 +13,14 @@ const places = [
 // The comments on their way, standing still.
 export function FlyingCommentsCardPicture() {
   return (
-    <View style={looks.picture}>
+    <View style={styles.picture}>
       <Sunset height={150} />
 
       {places.map(function drawComment(place, commentNumber) {
         const text = copy.comments[commentNumber]?.text
 
         return (
-          <Text key={text} style={[looks.comment, place]}>
+          <Text key={text} style={[styles.comment, place]}>
             {text}
           </Text>
         )
@@ -29,7 +29,7 @@ export function FlyingCommentsCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     width: 230,
     overflow: 'hidden',

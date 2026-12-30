@@ -17,13 +17,13 @@ export function CollapsibleExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.partsNote} title={copy.partsTitle}>
         <ExampleCase api={copy.closedApi} name={copy.closedName} span="half">
-          <Collapsible entrance="none" style={looks.panel}>
-            <CollapsibleTrigger style={looks.trigger}>
-              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+          <Collapsible entrance="none" style={styles.panel}>
+            <CollapsibleTrigger style={styles.trigger}>
+              <Text style={styles.triggerLabel}>{copy.trigger}</Text>
             </CollapsibleTrigger>
 
             <CollapsibleContent>
-              <Text style={looks.line}>{copy.line}</Text>
+              <Text style={styles.line}>{copy.line}</Text>
             </CollapsibleContent>
           </Collapsible>
         </ExampleCase>
@@ -32,7 +32,7 @@ export function CollapsibleExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   panel: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

@@ -31,7 +31,7 @@ function TurnedDevice() {
           setIsNarrow(isNarrow == false)
         }}
       />
-      <View style={[looks.tablet, isNarrow && looks.phone]}>
+      <View style={[styles.tablet, isNarrow && styles.phone]}>
         <Plants />
       </View>
     </View>
@@ -76,7 +76,7 @@ async function keepsTheChoice({ canvas, userEvent }: PlayStep) {
 
 function showPhone() {
   return (
-    <View style={[looks.tablet, looks.phone]}>
+    <View style={[styles.tablet, styles.phone]}>
       <Plants />
     </View>
   )
@@ -113,7 +113,7 @@ async function goesThereAndBack({ canvas, userEvent }: PlayStep) {
 
 function showTablet() {
   return (
-    <View style={looks.tablet}>
+    <View style={styles.tablet}>
       <Plants defaultPlantId="fig" />
     </View>
   )
@@ -173,7 +173,7 @@ async function settlesInTheMiddle({ canvas, userEvent }: PlayStep) {
 function showRightToLeft() {
   return (
     <DirectionProvider direction="rtl">
-      <View style={looks.tablet}>
+      <View style={styles.tablet}>
         <Plants defaultPlantId="fig" />
       </View>
     </DirectionProvider>
@@ -190,7 +190,7 @@ async function mirrorsTheDivider({ canvas, userEvent }: PlayStep) {
   await expect(readListWidth(divider)).toBe(720 - 296)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tablet: { width: 720, height: 480 },
   phone: { width: 360 },
   lowWindow: { height: 260 },
@@ -221,7 +221,7 @@ export const KeepsItsHeight: Story = {
           detail={null}
           entrance="none"
           list={null}
-          style={looks.lowWindow}
+          style={styles.lowWindow}
         />
       </View>
     )

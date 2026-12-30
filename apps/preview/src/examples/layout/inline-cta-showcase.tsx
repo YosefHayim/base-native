@@ -8,9 +8,9 @@ import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 export function InlineCtaShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.evening}>{copy.showcaseEvening}</Text>
-        <Text style={looks.place}>{copy.showcasePlace}</Text>
+      <View style={styles.words}>
+        <Text style={styles.evening}>{copy.showcaseEvening}</Text>
+        <Text style={styles.place}>{copy.showcasePlace}</Text>
       </View>
 
       <InlineCta
@@ -23,7 +23,7 @@ export function InlineCtaShowcase() {
         title={copy.remindTitle}
       />
 
-      <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <Text style={styles.line}>{copy.showcaseLine}</Text>
     </ShowcaseSheet>
   )
 }
@@ -31,7 +31,7 @@ export function InlineCtaShowcase() {
 // The prompt keeps the answer itself here. An app removes its reminder.
 function forgetReminder() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

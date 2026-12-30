@@ -51,7 +51,7 @@ export function DevelopingLayers({ development }: DevelopingLayersProps) {
 
     return (
       <Animated.View
-        style={[looks.layer, looks.evenVeil, { opacity: plainVeilOpacity }]}
+        style={[styles.layer, styles.evenVeil, { opacity: plainVeilOpacity }]}
       />
     )
   }
@@ -67,19 +67,19 @@ export function DevelopingLayers({ development }: DevelopingLayersProps) {
   return (
     <>
       <Animated.View
-        style={[looks.layer, looks.grey, { opacity: greyOpacity }]}
+        style={[styles.layer, styles.grey, { opacity: greyOpacity }]}
       />
       <Animated.View
-        style={[looks.layer, looks.warm, { opacity: warmOpacity }]}
+        style={[styles.layer, styles.warm, { opacity: warmOpacity }]}
       />
       <Animated.View
-        style={[looks.layer, looks.lightVeil, { opacity: lightVeilOpacity }]}
+        style={[styles.layer, styles.lightVeil, { opacity: lightVeilOpacity }]}
       />
       <Animated.View
-        style={[looks.layer, looks.evenVeil, { opacity: evenVeilOpacity }]}
+        style={[styles.layer, styles.evenVeil, { opacity: evenVeilOpacity }]}
       />
 
-      <Animated.View style={[looks.layer, { opacity: edgeVeilOpacity }]}>
+      <Animated.View style={[styles.layer, { opacity: edgeVeilOpacity }]}>
         <Svg height="100%" width="100%">
           <Defs>
             <RadialGradient cx="56%" cy="44%" id={edgeId} r="72%">
@@ -100,8 +100,8 @@ export function WaitingSurface() {
   const lightId = useId()
 
   return (
-    <View pointerEvents="none" style={[looks.layer, looks.evenVeil]}>
-      <EndlessMove stops={pickWander(isMotionReduced)} style={looks.layer}>
+    <View pointerEvents="none" style={[styles.layer, styles.evenVeil]}>
+      <EndlessMove stops={pickWander(isMotionReduced)} style={styles.layer}>
         <Svg height="100%" width="100%">
           <Defs>
             <RadialGradient cx="50%" cy="46%" id={lightId} r="46%">
@@ -130,8 +130,8 @@ export function Gloss({ sway }: GlossProps) {
   const translateX = Animated.multiply(sway, GLOSS_PACE)
 
   return (
-    <View pointerEvents="none" style={looks.layer}>
-      <Animated.View style={[looks.gloss, { transform: [{ translateX }] }]}>
+    <View pointerEvents="none" style={styles.layer}>
+      <Animated.View style={[styles.gloss, { transform: [{ translateX }] }]}>
         <Svg height="100%" width="100%">
           <Defs>
             <LinearGradient id={lightId} x1="0" x2="1" y1="0" y2="0.7">
@@ -143,7 +143,7 @@ export function Gloss({ sway }: GlossProps) {
           <Rect fill={`url(#${lightId})`} height="100%" width="100%" />
         </Svg>
       </Animated.View>
-      <View style={[looks.layer, looks.innerEdge]} />
+      <View style={[styles.layer, styles.innerEdge]} />
     </View>
   )
 }
@@ -178,7 +178,7 @@ const ANDROID_10 = 29
 const canMixColors =
   Platform.OS != 'android' || Number(Platform.Version) >= ANDROID_10
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     top: 0,

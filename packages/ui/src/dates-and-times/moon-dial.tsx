@@ -9,7 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
@@ -113,7 +117,7 @@ export function MoonDial({
   style,
 }: MoonDialProps) {
   const words = useWords('moonDial', englishWords, { moon: label })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale(passedLocale)
   const isInBuiltPage = useIsInBuiltPage()
@@ -266,7 +270,7 @@ export function MoonDial({
   }
 
   return (
-    <View style={[looks.root, isWaitingForClock && looks.waiting, style]}>
+    <View style={[styles.root, isWaitingForClock && styles.waiting, style]}>
       <View
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={words.moon}
@@ -286,13 +290,13 @@ export function MoonDial({
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={canTakeTouch}
         style={[
-          looks.dial,
+          styles.dial,
           { width: side, height: side, borderRadius: side / 2 },
-          disabled && looks.disabled,
+          disabled && styles.disabled,
         ]}
         tabIndex={pickTabIndex(disabled)}
       >
-        <View style={looks.drawing}>
+        <View style={styles.drawing}>
           <MoonDialDrawing
             hemisphere={hemisphere}
             moonAngle={moonAngle}
@@ -301,24 +305,24 @@ export function MoonDial({
         </View>
       </View>
 
-      <View style={[looks.words, disabled && looks.disabled]}>
-        <SeenOnly style={looks.words}>
-          <Text numberOfLines={2} style={looks.phase}>
+      <View style={[styles.words, disabled && styles.disabled]}>
+        <SeenOnly style={styles.words}>
+          <Text numberOfLines={2} style={styles.phase}>
             {words[phase]}
           </Text>
-          <Text numberOfLines={2} style={looks.date}>
+          <Text numberOfLines={2} style={styles.date}>
             {dateWords}
           </Text>
         </SeenOnly>
-        <View style={looks.lastLine}>
+        <View style={styles.lastLine}>
           <SeenOnly>
-            <Text style={looks.line}>{litWords}</Text>
+            <Text style={styles.line}>{litWords}</Text>
           </SeenOnly>
           {/* On its own, or a phone puts it at the wrong end from right to left. */}
           <SeenOnly>
-            <Text style={looks.line}>·</Text>
+            <Text style={styles.line}>·</Text>
           </SeenOnly>
-          <Text numberOfLines={2} style={looks.line}>
+          <Text numberOfLines={2} style={styles.line}>
             {fullMoonWords}
           </Text>
         </View>
@@ -411,8 +415,8 @@ const DAY_BEFORE_THE_CLOCK = new Date(2026, 0, 3, 12)
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       alignItems: 'center',
       gap: 20,
@@ -467,7 +471,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

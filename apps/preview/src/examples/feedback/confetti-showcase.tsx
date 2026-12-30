@@ -26,17 +26,17 @@ export function ConfettiShowcase() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <ShowcaseSheet>
-        <View style={looks.heading}>
+        <View style={styles.heading}>
           <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcaseLine}</Text>
+          <Text style={styles.line}>{copy.showcaseLine}</Text>
         </View>
 
-        <View style={looks.savings}>
-          <View style={looks.amounts}>
-            <Text style={looks.amount}>{savings.amount}</Text>
-            <Text style={looks.line}>{savings.caption}</Text>
+        <View style={styles.savings}>
+          <View style={styles.amounts}>
+            <Text style={styles.amount}>{savings.amount}</Text>
+            <Text style={styles.line}>{savings.caption}</Text>
           </View>
           <Progress entrance="none" value={savings.percent} />
         </View>
@@ -74,7 +74,7 @@ function readSavings(isGoalReached: boolean) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Covers the padding of the page's stage, so the paper flies over all of it.
   stage: {
     alignSelf: 'stretch',

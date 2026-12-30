@@ -8,10 +8,15 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { DeleteIcon } from '../icons/single/delete-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   PICTURE_HEIGHT,
@@ -68,7 +73,7 @@ export function SavedCardsRow({
   onRemove,
   onRenewPress,
 }: SavedCardsRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const lastDigits = keepLastDigits(card.lastDigits)
@@ -117,15 +122,15 @@ export function SavedCardsRow({
 
   function pickChoiceLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.row,
-      looks.choice,
-      hasAction && looks.choiceBeforeAction,
-      pressed && looks.pressed,
+      styles.row,
+      styles.choice,
+      hasAction && styles.choiceBeforeAction,
+      pressed && styles.pressed,
     ]
   }
 
   function pickRemoveLook({ pressed }: PressableStateCallbackType) {
-    return [looks.remove, pressed && looks.pressed]
+    return [styles.remove, pressed && styles.pressed]
   }
 
   let tabIndex: 0 | -1 = -1
@@ -135,7 +140,7 @@ export function SavedCardsRow({
   }
 
   return (
-    <View style={[looks.rowAndAction, canRenew && looks.wrapped]}>
+    <View style={[styles.rowAndAction, canRenew && styles.wrapped]}>
       <Pressable
         accessibilityLabel={`${cardName}, ${expiryWords}`}
         accessibilityRole="radio"
@@ -154,22 +159,22 @@ export function SavedCardsRow({
           isFaded={isExpired}
         />
 
-        <View style={looks.words}>
-          <View style={looks.nameLine}>
-            <Text numberOfLines={2} style={looks.brand}>
+        <View style={styles.words}>
+          <View style={styles.nameLine}>
+            <Text numberOfLines={2} style={styles.brand}>
               {card.brand}
             </Text>
-            <Text style={looks.digits}>{`•••• ${lastDigits}`}</Text>
+            <Text style={styles.digits}>{`•••• ${lastDigits}`}</Text>
           </View>
 
-          <Text style={[looks.expiry, isExpired && looks.expired]}>
+          <Text style={[styles.expiry, isExpired && styles.expired]}>
             {expiryWords}
           </Text>
         </View>
 
         {isEditing == false && isExpired == false && (
-          <View style={[looks.ring, isChosen && looks.ringChosen]}>
-            {isChosen && <View style={looks.dot} />}
+          <View style={[styles.ring, isChosen && styles.ringChosen]}>
+            {isChosen && <View style={styles.dot} />}
           </View>
         )}
       </Pressable>
@@ -181,7 +186,7 @@ export function SavedCardsRow({
           style={pickRemoveLook}
           onPress={onRemove}
         >
-          <Icon color="destructive" height={18} name="delete" width={18} />
+          <DeleteIcon color="destructive" height={18} width={18} />
         </Pressable>
       )}
 
@@ -190,7 +195,7 @@ export function SavedCardsRow({
           entrance="none"
           label={words.renew}
           size="sm"
-          style={looks.action}
+          style={styles.action}
           variant="outline"
           onPress={renew}
         />
@@ -200,10 +205,10 @@ export function SavedCardsRow({
 }
 
 export function SavedCardsAddRow({ label, onPress }: SavedCardsAddRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickAddLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, looks.add, pressed && looks.pressed]
+    return [styles.row, styles.add, pressed && styles.pressed]
   }
 
   return (
@@ -213,10 +218,10 @@ export function SavedCardsAddRow({ label, onPress }: SavedCardsAddRowProps) {
       style={pickAddLook}
       onPress={onPress}
     >
-      <View style={looks.newCard}>
-        <Icon color="mutedForeground" height={16} name="plus" width={16} />
+      <View style={styles.newCard}>
+        <PlusIcon color="mutedForeground" height={16} width={16} />
       </View>
-      <Text style={looks.addWords}>{label}</Text>
+      <Text style={styles.addWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -244,8 +249,8 @@ const RING_SIDE = 20
 const DOT_SIDE = 10
 const ROW_HEIGHT = 68
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rowAndAction: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -362,7 +367,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

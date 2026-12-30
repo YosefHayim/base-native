@@ -7,13 +7,13 @@ export function TossBinCardPicture() {
   return (
     <TossBin
       defaultTossedIds={['gym']}
-      style={looks.bin}
+      style={styles.bin}
       things={copy.sample}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bin: {
     width: 220,
     alignSelf: 'center',

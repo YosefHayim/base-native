@@ -35,13 +35,13 @@ export function BreadcrumbExamples() {
 
       <ExampleGroup note={copy.trailsNote} title={copy.trailsTitle}>
         <ExampleCase line={copy.twoLine} name={copy.twoName} span="half">
-          <View style={looks.narrow}>
+          <View style={styles.narrow}>
             <Breadcrumb crumbs={invoiceTrail} entrance="none" />
           </View>
         </ExampleCase>
 
         <ExampleCase line={copy.longLine} name={copy.longName} span="half">
-          <View style={looks.narrow}>
+          <View style={styles.narrow}>
             <Breadcrumb crumbs={contractTrail} entrance="none" />
           </View>
         </ExampleCase>
@@ -62,8 +62,8 @@ function TrailWithLessRoom() {
   }
 
   return (
-    <View style={looks.demo}>
-      <View style={[looks.room, { width: roomWidth }]}>
+    <View style={styles.demo}>
+      <View style={[styles.room, { width: roomWidth }]}>
         <Breadcrumb crumbs={folderTrail} entrance="none" />
       </View>
 
@@ -79,7 +79,7 @@ function TrailWithLessRoom() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   demo: {
     width: '100%',
     maxWidth: MOST_WIDTH,

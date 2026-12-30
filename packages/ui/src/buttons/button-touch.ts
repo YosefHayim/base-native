@@ -1,6 +1,11 @@
 import { type GestureResponderEvent, Platform } from 'react-native'
-import { keepShare } from '../motion/liquid-body'
-import type { ButtonTouch } from './button-liquid-body'
+
+// Where a finger touches a button, from the side where reading starts, and how
+// far down as a share of its height.
+export interface ButtonTouch {
+  across: number
+  down: number
+}
 
 interface ButtonFrame {
   left: number
@@ -29,7 +34,8 @@ export function readButtonTouch({
 
   const left = pageX - readPageOffset('scrollX')
   const top = pageY - readPageOffset('scrollY')
-  const down = keepShare((top - frame.top) / Math.max(frame.height, 1))
+  const fromTop = (top - frame.top) / Math.max(frame.height, 1)
+  const down = Math.min(Math.max(fromTop, 0), 1)
 
   if (isRightToLeft) {
     return { across: frame.right - left, down }
@@ -52,4 +58,15 @@ function readPageOffset(name: 'scrollX' | 'scrollY'): number {
   }
 
   return 0
+}
+
+const COMFORTABLE_TOUCH_HEIGHT = 44
+
+// How far around a low button a finger still counts.
+export function readTouchMargin(buttonHeight: number) {
+  if (buttonHeight >= COMFORTABLE_TOUCH_HEIGHT) {
+    return 0
+  }
+
+  return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }

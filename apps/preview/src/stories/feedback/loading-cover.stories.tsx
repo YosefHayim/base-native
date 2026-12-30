@@ -71,7 +71,7 @@ async function answerFast({ canvas, userEvent }: PlayStep) {
 
 const PLACE_HEIGHT = 400
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   highPlace: {
     height: PLACE_HEIGHT,
   },
@@ -83,7 +83,7 @@ function CoversWithAndWithoutHeight() {
       <LoadingCover busy={false} label="Loading">
         <Text>As high as these words</Text>
       </LoadingCover>
-      <LoadingCover busy={false} label="Loading" style={looks.highPlace}>
+      <LoadingCover busy={false} label="Loading" style={styles.highPlace}>
         <Text>In a high place</Text>
       </LoadingCover>
     </View>

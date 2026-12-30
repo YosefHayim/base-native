@@ -16,8 +16,8 @@ export function CameraCaptureScene({ side, zoom }: CameraCaptureSceneProps) {
 
   if (side == 'land') {
     return (
-      <View style={looks.scene}>
-        <View style={[looks.land, closeness]}>
+      <View style={styles.scene}>
+        <View style={[styles.land, closeness]}>
           <RidgePhoto />
         </View>
       </View>
@@ -25,15 +25,15 @@ export function CameraCaptureScene({ side, zoom }: CameraCaptureSceneProps) {
   }
 
   return (
-    <View style={looks.scene}>
-      <View style={[looks.sea, closeness]}>
+    <View style={styles.scene}>
+      <View style={[styles.sea, closeness]}>
         <LighthousePicture />
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scene: {
     flex: 1,
     overflow: 'hidden',

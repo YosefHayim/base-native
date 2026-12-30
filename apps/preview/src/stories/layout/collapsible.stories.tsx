@@ -17,7 +17,7 @@ interface CollapsibleStoryProps {
 
 const triggerBorderWidth = 1
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   panel: {
     maxWidth: design.dialogMaxWidth,
   },
@@ -44,14 +44,14 @@ function CollapsibleStory({ defaultOpen, disabled }: CollapsibleStoryProps) {
     <Collapsible
       defaultOpen={defaultOpen}
       disabled={disabled}
-      style={looks.panel}
+      style={styles.panel}
     >
-      <CollapsibleTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+      <CollapsibleTrigger style={styles.trigger}>
+        <Text style={styles.triggerLabel}>{copy.trigger}</Text>
       </CollapsibleTrigger>
 
       <CollapsibleContent>
-        <Text style={looks.line}>{copy.line}</Text>
+        <Text style={styles.line}>{copy.line}</Text>
       </CollapsibleContent>
     </Collapsible>
   )

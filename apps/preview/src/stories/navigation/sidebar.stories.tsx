@@ -64,10 +64,10 @@ function showNestedPage(nestedPage: NestedPagePress) {
 
 function SidebarStory() {
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar>
         <SidebarHeader>
-          <Text style={looks.header}>{copy.header}</Text>
+          <Text style={styles.header}>{copy.header}</Text>
         </SidebarHeader>
 
         <SidebarContent>
@@ -83,9 +83,9 @@ function SidebarStory() {
         </SidebarContent>
       </Sidebar>
 
-      <SidebarInset style={looks.inset}>
+      <SidebarInset style={styles.inset}>
         <SidebarTrigger />
-        <Text style={looks.page}>{copy.pageTitle}</Text>
+        <Text style={styles.page}>{copy.pageTitle}</Text>
       </SidebarInset>
     </SidebarProvider>
   )
@@ -93,14 +93,14 @@ function SidebarStory() {
 
 function DualTierStory() {
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar
         selectedRailName={copy.firstPage}
         layout="dualTier"
         railMarks={railMarks}
       >
         <SidebarHeader>
-          <Text style={looks.header}>{copy.header}</Text>
+          <Text style={styles.header}>{copy.header}</Text>
         </SidebarHeader>
 
         <SidebarContent>
@@ -108,9 +108,9 @@ function DualTierStory() {
         </SidebarContent>
       </Sidebar>
 
-      <SidebarInset style={looks.inset}>
+      <SidebarInset style={styles.inset}>
         <SidebarTrigger />
-        <Text style={looks.page}>{copy.pageTitle}</Text>
+        <Text style={styles.page}>{copy.pageTitle}</Text>
       </SidebarInset>
     </SidebarProvider>
   )
@@ -124,7 +124,7 @@ function SlimStory() {
   }
 
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar
         selectedRailName={chosenPage}
         layout="slim"
@@ -132,11 +132,11 @@ function SlimStory() {
         railMarks={railMarks}
       />
 
-      <SidebarInset style={looks.inset}>
+      <SidebarInset style={styles.inset}>
         <Text
           accessibilityLabel={copy.currentPage}
           accessibilityLiveRegion="polite"
-          style={looks.page}
+          style={styles.page}
         >
           {chosenPage}
         </Text>
@@ -147,10 +147,10 @@ function SlimStory() {
 
 function TwoGroupsWithALineBetweenStory() {
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar>
         <SidebarHeader>
-          <Text style={looks.header}>{copy.header}</Text>
+          <Text style={styles.header}>{copy.header}</Text>
         </SidebarHeader>
 
         <SidebarContent>
@@ -166,9 +166,9 @@ function TwoGroupsWithALineBetweenStory() {
         </SidebarContent>
       </Sidebar>
 
-      <SidebarInset style={looks.inset}>
+      <SidebarInset style={styles.inset}>
         <SidebarTrigger />
-        <Text style={looks.page}>{copy.pageTitle}</Text>
+        <Text style={styles.page}>{copy.pageTitle}</Text>
       </SidebarInset>
     </SidebarProvider>
   )
@@ -191,10 +191,10 @@ function NestedPagesUnderALabelStory() {
   ]
 
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar>
         <SidebarHeader>
-          <Text style={looks.header}>{copy.header}</Text>
+          <Text style={styles.header}>{copy.header}</Text>
         </SidebarHeader>
 
         <SidebarContent>
@@ -205,13 +205,13 @@ function NestedPagesUnderALabelStory() {
         </SidebarContent>
       </Sidebar>
 
-      <SidebarInset style={looks.inset}>
+      <SidebarInset style={styles.inset}>
         <SidebarTrigger />
 
         <Text
           accessibilityLabel={copy.currentPage}
           accessibilityLiveRegion="polite"
-          style={looks.page}
+          style={styles.page}
         >
           {chosenPage}
         </Text>
@@ -231,7 +231,7 @@ function SearchedSidebar() {
   )
 
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar>
         <SidebarHeader>
           <SidebarInput
@@ -304,7 +304,7 @@ function PagesAtTwoDepths() {
   const [openPage, setOpenPage] = useState(copy.firstPage)
 
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar entrance="none">
         <SidebarContent>
           <SidebarMenu>
@@ -373,7 +373,7 @@ const pinName = 'Pin'
 
 function PageWithABadgeAndAButton() {
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar entrance="none">
         <SidebarMenu>
           <SidebarMenuItem>
@@ -401,7 +401,7 @@ async function keepsNameBadgeAndButtonApart({ canvas }: PlayStep) {
 
 function SidebarFoldedToSigns() {
   return (
-    <SidebarProvider defaultOpen={false} style={looks.frame}>
+    <SidebarProvider defaultOpen={false} style={styles.frame}>
       <Sidebar collapsible="icon" entrance="none">
         <SidebarMenu>
           <SidebarMenuItem>
@@ -432,7 +432,7 @@ async function showsTheSignAlone({ canvas, userEvent }: PlayStep) {
 
 function SidebarThatNeverFolds() {
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar collapsible="none" entrance="none">
         <SidebarMenu>{dailyPages.map(showSidebarPage)}</SidebarMenu>
       </Sidebar>
@@ -509,7 +509,7 @@ export const NestedPagesUnderALabel: Story = {
   render: NestedPagesUnderALabelStory,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
     minHeight: previewMinHeight,

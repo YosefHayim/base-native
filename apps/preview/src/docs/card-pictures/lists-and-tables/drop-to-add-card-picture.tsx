@@ -10,7 +10,7 @@ export function DropToAddCardPicture() {
       defaultItems={copy.sample.items}
       hint=""
       label={copy.sample.label}
-      style={looks.list}
+      style={styles.list}
     />
   )
 }
@@ -19,7 +19,7 @@ function createRow({ items }: NewItemPlace<object>) {
   return { id: `new-${items.length}`, label: copy.newRow }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: 208,
     alignSelf: 'center',

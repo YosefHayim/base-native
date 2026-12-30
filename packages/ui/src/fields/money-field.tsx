@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Text, TextInput } from '../words-and-labels/text'
@@ -58,7 +58,7 @@ export function MoneyField({
   style,
   entrance,
 }: MoneyFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const design = useDesign()
   const noteId = useId()
@@ -154,9 +154,9 @@ export function MoneyField({
       />
       <View
         style={[
-          looks.inputSlot,
-          currencyLook.place == 'before' && looks.inputAfterSymbol,
-          currencyLook.place == 'after' && looks.inputBeforeSymbol,
+          styles.inputSlot,
+          currencyLook.place == 'before' && styles.inputAfterSymbol,
+          currencyLook.place == 'after' && styles.inputBeforeSymbol,
         ]}
       >
         <TextInput
@@ -169,7 +169,7 @@ export function MoneyField({
           placeholderTextColor={design.mutedForeground}
           returnKeyType="done"
           selection={caretPlace}
-          style={looks.input}
+          style={styles.input}
           textAlign={numberAlign}
           underlineColorAndroid={design.transparent}
           value={shownText}
@@ -196,7 +196,7 @@ function CurrencySymbol({
   isEmpty,
   onPress,
 }: CurrencySymbolProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (look.place != place) {
     return null
@@ -205,14 +205,14 @@ function CurrencySymbol({
   return (
     <View
       style={[
-        looks.symbolSlot,
-        place == 'before' && looks.spaceBefore,
-        place == 'after' && looks.spaceAfter,
+        styles.symbolSlot,
+        place == 'before' && styles.spaceBefore,
+        place == 'after' && styles.spaceAfter,
       ]}
     >
       <Text
         aria-hidden
-        style={[looks.symbol, isEmpty && looks.symbolQuiet]}
+        style={[styles.symbol, isEmpty && styles.symbolQuiet]}
         onPress={onPress}
       >
         {look.symbol}
@@ -221,8 +221,8 @@ function CurrencySymbol({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     input: {
       flex: 1,
       minWidth: 0,
@@ -265,7 +265,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickKeyboard(allowNegative: boolean, decimals: number) {
@@ -285,4 +285,4 @@ function pickKeyboard(allowNegative: boolean, decimals: number) {
   return 'decimal-pad'
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

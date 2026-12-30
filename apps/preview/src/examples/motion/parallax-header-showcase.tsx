@@ -19,7 +19,7 @@ export function ParallaxHeaderShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View accessibilityLabel={copy.showcaseLabel} style={looks.phone}>
+      <View accessibilityLabel={copy.showcaseLabel} style={styles.phone}>
         <ParallaxHeader
           description={copy.showcaseLine}
           height={280}
@@ -30,25 +30,25 @@ export function ParallaxHeaderShowcase() {
           title={copy.showcaseTitle}
           trailing={<SaveButton isSaved={isSaved} onPress={changeSaved} />}
         >
-          <View style={looks.page}>
-            <View style={looks.facts}>
+          <View style={styles.page}>
+            <View style={styles.facts}>
               {copy.showcaseFacts.map(function showFact(fact) {
                 return (
-                  <View key={fact.label} style={looks.fact}>
-                    <Text style={looks.amount}>{fact.amount}</Text>
-                    <Text style={looks.quiet}>{fact.label}</Text>
+                  <View key={fact.label} style={styles.fact}>
+                    <Text style={styles.amount}>{fact.amount}</Text>
+                    <Text style={styles.quiet}>{fact.label}</Text>
                   </View>
                 )
               })}
             </View>
 
-            <Text style={looks.quiet}>{copy.showcaseHint}</Text>
+            <Text style={styles.quiet}>{copy.showcaseHint}</Text>
 
             {copy.showcaseParts.map(function showPart(part) {
               return (
-                <View key={part.title} style={looks.part}>
-                  <Text style={looks.partTitle}>{part.title}</Text>
-                  <Text style={looks.words}>{part.words}</Text>
+                <View key={part.title} style={styles.part}>
+                  <Text style={styles.partTitle}>{part.title}</Text>
+                  <Text style={styles.words}>{part.words}</Text>
                 </View>
               )
             })}
@@ -88,7 +88,7 @@ export function BarButton({ icon, label, onPress }: BarButtonProps) {
         accessibilityLabel={label}
         accessibilityRole="button"
         onPress={onPress}
-        style={looks.barButton}
+        style={styles.barButton}
       >
         <Icon color={design.foreground} height={18} name={icon} width={18} />
       </Pressable>
@@ -96,7 +96,7 @@ export function BarButton({ icon, label, onPress }: BarButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     height: 460,
     overflow: 'hidden',

@@ -26,7 +26,7 @@ function MarkerExample({ label, variant }: MarkerExampleProps) {
     return (
       <Marker entrance="none">
         <MarkerIcon>
-          <View style={looks.iconDot} />
+          <View style={styles.iconDot} />
         </MarkerIcon>
 
         <MarkerContent>{label}</MarkerContent>
@@ -49,7 +49,7 @@ function showMarkerExample(example: MarkerExampleProps) {
       name={example.name}
       span="third"
     >
-      <View style={looks.line}>
+      <View style={styles.line}>
         <MarkerExample
           api={example.api}
           label={example.label}
@@ -71,7 +71,7 @@ export function MarkerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     width: '100%',
   },

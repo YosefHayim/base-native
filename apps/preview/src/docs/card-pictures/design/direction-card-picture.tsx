@@ -6,15 +6,15 @@ import copy from '@/copy/direction.json'
 
 export function DirectionCardPicture() {
   return (
-    <View style={looks.plate}>
-      <DirectionProvider entrance="none" style={looks.frame}>
-        <Text style={looks.line}>{copy.sampleLine}</Text>
+    <View style={styles.plate}>
+      <DirectionProvider entrance="none" style={styles.frame}>
+        <Text style={styles.line}>{copy.sampleLine}</Text>
       </DirectionProvider>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

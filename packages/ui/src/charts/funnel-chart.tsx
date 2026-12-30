@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { G, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -102,7 +102,7 @@ export function FunnelChart({
   style,
   entrance,
 }: FunnelChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [wantedName, changeWantedName] = useOwnValue(
     value,
     defaultValue,
@@ -129,11 +129,11 @@ export function FunnelChart({
   const shownIndex = measuredSteps.indexOf(shownStep)
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View accessibilityLabel={label} role="group">
         <ChosenPlate index={shownIndex} />
 
-        <View style={looks.body}>
+        <View style={styles.body}>
           <FunnelBody steps={measuredSteps} />
         </View>
 
@@ -155,13 +155,13 @@ export function FunnelChart({
           return (
             <View key={step.name}>
               {step.shareOfBefore != null && (
-                <View style={looks.gap}>
-                  <View style={looks.gapMiddle}>
+                <View style={styles.gap}>
+                  <View style={styles.gapMiddle}>
                     <Text
                       aria-hidden={true}
                       style={[
-                        looks.share,
-                        step == biggestDrop && looks.biggestShare,
+                        styles.share,
+                        step == biggestDrop && styles.biggestShare,
                       ]}
                     >
                       {writeShare(step.shareOfBefore)}
@@ -177,13 +177,13 @@ export function FunnelChart({
                 aria-pressed={isShown}
                 hitSlop={STEP_TOUCH_MARGIN}
                 onPress={chooseStep}
-                style={looks.step}
+                style={styles.step}
               >
-                <View style={looks.words}>
-                  <Text numberOfLines={1} style={looks.name}>
+                <View style={styles.words}>
+                  <Text numberOfLines={1} style={styles.name}>
                     {step.name}
                   </Text>
-                  <Text numberOfLines={1} style={looks.amount}>
+                  <Text numberOfLines={1} style={styles.amount}>
                     {amount}
                   </Text>
                 </View>
@@ -193,7 +193,7 @@ export function FunnelChart({
         })}
       </View>
 
-      <View accessibilityLiveRegion="polite" style={looks.detailsFrame}>
+      <View accessibilityLiveRegion="polite" style={styles.detailsFrame}>
         <CrossFade name={`${shownStep.name} ${shownStep.amount}`}>
           <StepDetails
             formatValue={formatValue}
@@ -217,7 +217,7 @@ interface ChosenPlateProps {
 }
 
 function ChosenPlate({ index }: ChosenPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const top = index * (STEP_HEIGHT + GAP_HEIGHT)
   const shift = useAnimatedValue(top)
@@ -239,13 +239,13 @@ function ChosenPlate({ index }: ChosenPlateProps) {
   return (
     <Animated.View
       aria-hidden={true}
-      style={[looks.plate, { transform: [{ translateY: shift }] }]}
+      style={[styles.plate, { transform: [{ translateY: shift }] }]}
     />
   )
 }
 
 function FunnelBody({ steps }: FunnelBodyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [width, setWidth] = useState(0)
   const targetShares = steps.map(function readShareOfFirst(step) {
@@ -276,7 +276,7 @@ function FunnelBody({ steps }: FunnelBodyProps) {
   const height = steps.length * (STEP_HEIGHT + GAP_HEIGHT) - GAP_HEIGHT
 
   return (
-    <View aria-hidden={true} onLayout={measureWidth} style={looks.drawing}>
+    <View aria-hidden={true} onLayout={measureWidth} style={styles.drawing}>
       {width > 0 && (
         <Svg height={height} width={width}>
           {bands.map(function showBand(band, index) {
@@ -321,12 +321,12 @@ function StepDetails({
   words,
   isBiggestDrop,
 }: StepDetailsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.details}>
-      <View style={looks.detailsHeading}>
-        <Text numberOfLines={1} style={looks.detailsName}>
+    <View style={styles.details}>
+      <View style={styles.detailsHeading}>
+        <Text numberOfLines={1} style={styles.detailsName}>
           {step.name}
         </Text>
 
@@ -337,7 +337,7 @@ function StepDetails({
         )}
       </View>
 
-      <View style={looks.figures}>
+      <View style={styles.figures}>
         <Figure figure={writeShare(step.shareOfFirst)} label={words.ofFirst} />
 
         {step.shareOfBefore != null && (
@@ -356,14 +356,14 @@ function StepDetails({
 }
 
 function Figure({ figure, label }: FigureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.figureColumn}>
-      <Text numberOfLines={1} style={looks.figure}>
+    <View style={styles.figureColumn}>
+      <Text numberOfLines={1} style={styles.figure}>
         {figure}
       </Text>
-      <Text style={looks.figureLabel}>{label}</Text>
+      <Text style={styles.figureLabel}>{label}</Text>
     </View>
   )
 }
@@ -380,8 +380,8 @@ const PLATE_MILLISECONDS = 260
 const STEP_TOUCH_MARGIN = { top: 6, bottom: 6 }
 const WORDS_WIDTH = '36%'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 16,
@@ -508,7 +508,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

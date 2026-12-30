@@ -6,7 +6,7 @@ import copy from '@/copy/masked-field.json'
 
 export function MaskedFieldCardPicture() {
   return (
-    <View style={looks.form}>
+    <View style={styles.form}>
       <MaskedField
         value="4155550134"
         entrance="none"
@@ -29,7 +29,7 @@ export function MaskedFieldCardPicture() {
 
 const formWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   form: {
     width: formWidth,
     gap: design.buttonPaddingSmall,

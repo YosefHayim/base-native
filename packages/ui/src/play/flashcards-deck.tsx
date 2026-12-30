@@ -11,7 +11,7 @@ import {
 import { Button } from '../buttons/button'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
@@ -68,7 +68,7 @@ export function FlashcardsDeck({
   onTurn,
   onUndo,
 }: FlashcardsDeckProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   // Only a movement needs the real width, so the cards don't wait for it.
   const [width, setWidth] = useState(USUAL_WIDTH)
@@ -323,7 +323,7 @@ export function FlashcardsDeck({
   }
 
   return (
-    <View onKeyDown={answerWithKey} style={looks.outside}>
+    <View onKeyDown={answerWithKey} style={styles.outside}>
       <View
         accessibilityActions={[
           { name: 'activate', label: turnWord },
@@ -337,17 +337,17 @@ export function FlashcardsDeck({
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={turnWithKey}
         onLayout={rememberWidth}
-        style={[looks.stage, { height: cardHeight + EDGES_HEIGHT }]}
+        style={[styles.stage, { height: cardHeight + EDGES_HEIGHT }]}
         tabIndex={0}
         {...(Platform.OS == 'web' && webClicks)}
       >
-        <View aria-hidden={true} style={looks.table}>
+        <View aria-hidden={true} style={styles.table}>
           {[...leavingCards, ...shownCards].map(drawCard)}
         </View>
       </View>
 
       {/* The main button stays the same one, so the keyboard keeps its place. */}
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         {isTurned && (
           <Button
             disabled={disabled}
@@ -358,7 +358,7 @@ export function FlashcardsDeck({
               answer(false)
             }}
             size="lg"
-            style={looks.button}
+            style={styles.button}
             variant="outline"
           />
         )}
@@ -370,7 +370,7 @@ export function FlashcardsDeck({
           label={mainWord}
           onPress={pressMain}
           size="lg"
-          style={looks.button}
+          style={styles.button}
         />
       </View>
 
@@ -413,8 +413,8 @@ function pickLeaving(isLeaving: boolean, flight: Flight | undefined) {
   return undefined
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       gap: 12,
     },
@@ -434,7 +434,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

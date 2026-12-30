@@ -59,14 +59,14 @@ export function RelayEffect({
       ],
     }
 
-    return <Animated.View key={cornerNumber} style={[looks.dot, dotLook]} />
+    return <Animated.View key={cornerNumber} style={[styles.dot, dotLook]} />
   }
 
   return (
     <>
       <View
         style={[
-          looks.rim,
+          styles.rim,
           { borderRadius: radius, backgroundColor: paint.border },
         ]}
       >
@@ -116,7 +116,7 @@ export function placeRunner({ share, width, height }: RelayPlace) {
   return { across: 0, down: height * (1 - passed), ...upright }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   rim: {
     ...StyleSheet.absoluteFill,
     overflow: 'hidden',

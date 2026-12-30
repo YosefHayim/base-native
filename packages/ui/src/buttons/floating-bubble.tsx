@@ -20,7 +20,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepFinger } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
@@ -128,7 +132,7 @@ interface Finger {
 const FIRST_PLACE: BubblePlace = { side: 'end', height: 0.8 }
 
 export function FloatingBubble(bubble: FloatingBubbleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const layerNode = useRef<ViewInstance>(null)
   const [layer, setLayer] = useState<MeasuredLayer | null>(null)
 
@@ -146,7 +150,7 @@ export function FloatingBubble(bubble: FloatingBubbleProps) {
       onLayout={measureLayer}
       pointerEvents="box-none"
       ref={layerNode}
-      style={[looks.layer, pickPhoneDirection('ltr'), bubble.style]}
+      style={[styles.layer, pickPhoneDirection('ltr'), bubble.style]}
     >
       {layer != null && <PlacedBubble {...bubble} layer={layer} />}
     </View>
@@ -170,7 +174,7 @@ function PlacedBubble({
   entrance,
   layer,
 }: PlacedBubbleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('floatingBubble', englishWords, passedWords)
   const unreadWords = useWords(
     'unreadCount',
@@ -477,7 +481,7 @@ function PlacedBubble({
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponderCapture={rememberTouch}
         style={[
-          looks.bubble,
+          styles.bubble,
           {
             transform: [
               { translateX: pose.x.at },
@@ -491,7 +495,7 @@ function PlacedBubble({
           <View
             style={[
               circle,
-              looks.body,
+              styles.body,
               {
                 transform: [
                   { rotate: turn },
@@ -510,7 +514,7 @@ function PlacedBubble({
               onKeyDown={followKeys}
               onPointerDown={keepFastMouse}
               onPress={press}
-              style={[circle, looks.face, pickFaceLook(variant, looks)]}
+              style={[circle, styles.face, pickFaceLook(variant, styles)]}
             >
               {children}
             </Pressable>
@@ -518,9 +522,9 @@ function PlacedBubble({
 
           <UnreadCount
             count={count}
-            dotStyle={looks.dot}
+            dotStyle={styles.dot}
             hasDot={hasDot}
-            style={looks.count}
+            style={styles.count}
           />
         </Entrance>
       </View>
@@ -576,8 +580,8 @@ const ON_TARGET_SCALE = 0.86
 const GONE_SCALE = 0.04
 const ARRIVED_DISTANCE = 26
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     layer: {
       ...StyleSheet.absoluteFill,
     },
@@ -619,17 +623,17 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickFaceLook(variant: BubbleVariant, looks: Looks) {
+function pickFaceLook(variant: BubbleVariant, styles: Styles) {
   if (variant == 'outline') {
-    return looks.outlineFace
+    return styles.outlineFace
   }
 
-  return looks.primaryFace
+  return styles.primaryFace
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

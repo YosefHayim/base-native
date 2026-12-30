@@ -18,16 +18,16 @@ interface Figure {
 
 function showFigure(figure: Figure) {
   return (
-    <View key={figure.term} style={looks.row}>
+    <View key={figure.term} style={styles.row}>
       <Tooltip entrance="none">
         <TooltipTrigger>
-          <Text style={looks.term}>{figure.term}</Text>
+          <Text style={styles.term}>{figure.term}</Text>
         </TooltipTrigger>
 
         <TooltipContent side="right">{figure.meaning}</TooltipContent>
       </Tooltip>
 
-      <Text style={looks.amount}>{figure.amount}</Text>
+      <Text style={styles.amount}>{figure.amount}</Text>
     </View>
   )
 }
@@ -35,14 +35,14 @@ function showFigure(figure: Figure) {
 export function TooltipShowcase() {
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcase.month}</Text>
+      <Text style={styles.title}>{copy.showcase.month}</Text>
 
       <TooltipProvider>{copy.showcase.figures.map(showFigure)}</TooltipProvider>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 17,

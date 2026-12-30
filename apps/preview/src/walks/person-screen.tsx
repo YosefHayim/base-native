@@ -150,7 +150,7 @@ export function PersonScreen({
     id: 'shared',
     title: messagesWords.shared,
     children: (
-      <View style={looks.shared}>
+      <View style={styles.shared}>
         {newestPictures.length > 0 && (
           <PhotoGrid
             columns={NEWEST_PICTURES}
@@ -254,7 +254,7 @@ export function PersonScreen({
   }
 
   return (
-    <View style={looks.whole}>
+    <View style={styles.whole}>
       <ProfileScreen
         drawing={drawing}
         flyingPictureId={id}
@@ -274,10 +274,10 @@ export function PersonScreen({
       <ActionSheet
         entrance="none"
         open={isAsking}
-        style={looks.question}
+        style={styles.question}
         onOpenChange={setIsAsking}
       >
-        <ActionSheetPanel docked={true} style={looks.questionRoom}>
+        <ActionSheetPanel docked={true} style={styles.questionRoom}>
           <View style={{ paddingBottom: insets.bottom }}>
             {question == 'block' && (
               <ActionSheetGroup
@@ -325,7 +325,7 @@ function RowSign({ name }: RowSignProps) {
   return <Icon height={22} name={name} width={22} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     flex: 1,
     minHeight: 0,

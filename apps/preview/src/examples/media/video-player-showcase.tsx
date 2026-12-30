@@ -9,19 +9,19 @@ import { films } from '@/sound/films'
 export function VideoPlayerShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.picture}>
+      <View style={styles.picture}>
         <FilmPlayer film={films.marble} />
       </View>
 
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseLesson}</Text>
-        <Text style={looks.line}>{copy.showcaseLessonLine}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseLesson}</Text>
+        <Text style={styles.line}>{copy.showcaseLessonLine}</Text>
       </View>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     overflow: 'hidden',
     borderRadius: design.radiusMedium,

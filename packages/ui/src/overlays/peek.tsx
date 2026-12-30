@@ -19,7 +19,7 @@ import {
 } from 'react-native'
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { KEEP_FINGER } from '../device/keep-finger'
@@ -104,7 +104,7 @@ export function Peek({
 }: PeekProps) {
   const words = useWords('peek', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -366,7 +366,7 @@ export function Peek({
   }
 
   return (
-    <View style={[lens.isDrawn && looks.inFront, style]}>
+    <View style={[lens.isDrawn && styles.inFront, style]}>
       <View
         accessibilityActions={[{ name: 'activate' }]}
         accessibilityLabel={writeButtonWords()}
@@ -379,10 +379,10 @@ export function Peek({
         onKeyUp={handleKeyUp}
         onLayout={rememberBlockSize}
         style={[
-          looks.block,
+          styles.block,
           // The words can be read on every ground, so the ring takes their color.
           { outlineColor: color },
-          hasManyLines && looks.keepsEveryDrag,
+          hasManyLines && styles.keepsEveryDrag,
           pickPhoneDirection(direction),
         ]}
         tabIndex={0}
@@ -394,7 +394,7 @@ export function Peek({
             return (
               <View
                 key={line.id}
-                style={[looks.line, { minHeight: lineHeight }]}
+                style={[styles.line, { minHeight: lineHeight }]}
               >
                 {line.words.map(function renderWord(word) {
                   return (
@@ -465,7 +465,7 @@ function SecretWord({
 }
 
 function SoftWord({ word, color }: SoftWordProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // A paint address breaks on the colons that useId puts in.
   const paintId = `peek-soft-${useId().replaceAll(':', '')}`
   const shapes = describeSoftShapes(word.text.length)
@@ -479,7 +479,7 @@ function SoftWord({ word, color }: SoftWordProps) {
   }
 
   return (
-    <View style={[looks.softWord, drawingPlace]}>
+    <View style={[styles.softWord, drawingPlace]}>
       <Svg
         height="100%"
         preserveAspectRatio="none"
@@ -573,8 +573,8 @@ function pickPhoneDirection(direction: 'ltr' | 'rtl'): ViewStyle | null {
   return { direction }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     inFront: {
       zIndex: 1,
     },
@@ -599,7 +599,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

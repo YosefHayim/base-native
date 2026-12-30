@@ -709,7 +709,7 @@ export function SettingsWalk({
   return (
     <FlyingPictureRoom
       milliseconds={pickPace(movesLike, 'push', false).milliseconds}
-      style={looks.app}
+      style={styles.app}
     >
       <ScreenStack
         insets={insets}
@@ -737,7 +737,7 @@ export function SettingsWalk({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     flex: 1,
     minHeight: 0,

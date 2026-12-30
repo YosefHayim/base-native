@@ -15,7 +15,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { useLooks } from '../design/design-provider'
+import { useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from './floating-panel'
@@ -141,7 +141,7 @@ export function ContextMenuContent({
   children,
   style,
 }: ContextMenuContentProps) {
-  const { rows } = useLooks(describePanelLooks)
+  const { rows } = useStyles(describePanelLooks)
   const { isOpen, changeOpen, triggerRef, pressPoint } = useMenuOpen()
 
   function closeMenu() {

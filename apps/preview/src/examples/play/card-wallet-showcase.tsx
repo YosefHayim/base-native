@@ -62,9 +62,9 @@ function WalletNews({ openCardId }: WalletNewsProps) {
   const news = pickNews(openCardId)
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.news}>
+    <View accessibilityLiveRegion="polite" style={styles.news}>
       <ShowcaseTitle>{news.title}</ShowcaseTitle>
-      <Text style={looks.newsDetail}>{news.detail}</Text>
+      <Text style={styles.newsDetail}>{news.detail}</Text>
     </View>
   )
 }
@@ -83,16 +83,16 @@ function PrintedCard({ colors, words, children }: PrintedCardProps) {
   const ink = { color: colors.ink }
 
   return (
-    <View style={[looks.card, { backgroundColor: colors.paper }]}>
+    <View style={[styles.card, { backgroundColor: colors.paper }]}>
       {children}
 
       <CardTop colors={colors} kind={words.kind} name={words.name} />
 
-      <View style={looks.cardFoot}>
-        <Text numberOfLines={1} style={[looks.main, ink]}>
+      <View style={styles.cardFoot}>
+        <Text numberOfLines={1} style={[styles.main, ink]}>
           {words.main}
         </Text>
-        <Text numberOfLines={1} style={[looks.small, ink]}>
+        <Text numberOfLines={1} style={[styles.small, ink]}>
           {words.detail}
         </Text>
       </View>
@@ -102,7 +102,7 @@ function PrintedCard({ colors, words, children }: PrintedCardProps) {
 
 export function PlainCard({ colors, name, kind }: PlainCardProps) {
   return (
-    <View style={[looks.card, { backgroundColor: colors.paper }]}>
+    <View style={[styles.card, { backgroundColor: colors.paper }]}>
       <CardTop colors={colors} kind={kind} name={name} />
     </View>
   )
@@ -112,11 +112,11 @@ function CardTop({ colors, name, kind }: PlainCardProps) {
   const ink = { color: colors.ink }
 
   return (
-    <View style={looks.cardTop}>
-      <Text numberOfLines={1} style={[looks.name, ink]}>
+    <View style={styles.cardTop}>
+      <Text numberOfLines={1} style={[styles.name, ink]}>
         {name}
       </Text>
-      <Text numberOfLines={1} style={[looks.small, ink]}>
+      <Text numberOfLines={1} style={[styles.small, ink]}>
         {kind}
       </Text>
     </View>
@@ -127,7 +127,7 @@ const RAIL_LINE = 'M66 120V88Q66 40 114 40H160'
 
 function RailArt({ colors }: ArtProps) {
   return (
-    <Svg height={110} style={looks.art} viewBox="0 0 150 110" width={150}>
+    <Svg height={110} style={styles.art} viewBox="0 0 150 110" width={150}>
       <Path
         d={RAIL_LINE}
         fill="none"
@@ -151,7 +151,7 @@ function RailArt({ colors }: ArtProps) {
 
 function GymArt({ colors }: ArtProps) {
   return (
-    <Svg height={130} style={looks.art} viewBox="0 0 130 130" width={130}>
+    <Svg height={130} style={styles.art} viewBox="0 0 130 130" width={130}>
       <Circle cx={92} cy={86} fill={colors.ink} fillOpacity={0.1} r={62} />
       <Circle cx={92} cy={86} fill={colors.ink} fillOpacity={0.12} r={44} />
       <Circle cx={92} cy={86} fill={colors.ink} r={24} />
@@ -171,7 +171,7 @@ const BOOK_SPINES = [
 
 function LibraryArt({ colors }: ArtProps) {
   return (
-    <Svg height={84} style={looks.art} viewBox="0 0 122 84" width={122}>
+    <Svg height={84} style={styles.art} viewBox="0 0 122 84" width={122}>
       {BOOK_SPINES.map(function drawSpine(spine) {
         return (
           <Rect
@@ -192,7 +192,7 @@ function LibraryArt({ colors }: ArtProps) {
 
 function BankArt({ colors }: ArtProps) {
   return (
-    <Svg height={130} style={looks.art} viewBox="0 0 160 130" width={160}>
+    <Svg height={130} style={styles.art} viewBox="0 0 160 130" width={160}>
       <Circle cx={74} cy={122} fill={colors.ink} fillOpacity={0.09} r={70} />
       <Circle cx={128} cy={122} fill={colors.ink} fillOpacity={0.12} r={70} />
       <Path
@@ -254,7 +254,7 @@ export const everydayCards: readonly CardWalletCard[] = [
   },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   news: {
     gap: 4,
   },

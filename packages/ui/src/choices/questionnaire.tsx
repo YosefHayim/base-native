@@ -20,7 +20,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
@@ -161,7 +161,7 @@ type QuestionnaireWriting = Pick<
   'onChangeText' | 'placeholder' | 'value'
 >
 
-type ActionWordsLook = Looks['outlineWords'] | Looks['primaryWords']
+type ActionWordsLook = Styles['outlineWords'] | Styles['primaryWords']
 
 function wrapStep(nextIndex: number, node: ReactNode): StampPass {
   const stepIndex = nextIndex
@@ -178,28 +178,28 @@ function wrapStep(nextIndex: number, node: ReactNode): StampPass {
 }
 
 function ChoiceMark({ isChosen }: ChoiceMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isChosen == false) {
     return (
-      <View style={looks.markSlot}>
-        <View style={looks.emptyMark} />
+      <View style={styles.markSlot}>
+        <View style={styles.emptyMark} />
       </View>
     )
   }
 
   return (
-    <View style={looks.markSlot}>
+    <View style={styles.markSlot}>
       <CheckMark />
     </View>
   )
 }
 
 function ActionWords({ children, tone }: ActionWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    const wordsLook = pickActionWordsLook(tone, looks)
+    const wordsLook = pickActionWordsLook(tone, styles)
 
     return <Text style={wordsLook}>{children}</Text>
   }
@@ -214,7 +214,7 @@ function ActionButton({
   style,
   tone,
 }: ActionButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickPressStyle(
     pressed: PressableStateCallbackType,
@@ -227,11 +227,11 @@ function ActionButton({
             isPressed: pressed.pressed,
             style,
           },
-          looks,
+          styles,
         )
 
       case 'primary':
-        return pickPrimaryPressLook(pressed.pressed, style, looks)
+        return pickPrimaryPressLook(pressed.pressed, style, styles)
     }
   }
 
@@ -249,7 +249,7 @@ function ActionButton({
 }
 
 export function Questionnaire({ children, style }: QuestionnaireProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [stepIndex, setStepIndex] = useState(0)
   const [answersByStep, setAnswersByStep] = useState<StepAnswers>({})
   const stamped = stampSteps(children)
@@ -308,7 +308,7 @@ export function Questionnaire({ children, style }: QuestionnaireProps) {
 
   return (
     <QuestionnaireShareSlot value={share}>
-      <View style={[looks.root, style]}>{stampedNodes}</View>
+      <View style={[styles.root, style]}>{stampedNodes}</View>
     </QuestionnaireShareSlot>
   )
 }
@@ -317,7 +317,7 @@ export function QuestionnaireProgress({
   children,
   style,
 }: QuestionnaireProgressProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useQuestionnaireShare()
   const progressText = readProgressText(
     children,
@@ -325,11 +325,11 @@ export function QuestionnaireProgress({
     shared.stepCount,
   )
 
-  return <Text style={[looks.progress, style]}>{progressText}</Text>
+  return <Text style={[styles.progress, style]}>{progressText}</Text>
 }
 
 export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
   const timeScale = useTimeScale()
@@ -358,7 +358,7 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
   const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   return (
-    <Animated.View style={[looks.step, style, entranceLook]}>
+    <Animated.View style={[styles.step, style, entranceLook]}>
       {children}
     </Animated.View>
   )
@@ -368,18 +368,18 @@ export function QuestionnaireTitle({
   children,
   style,
 }: QuestionnaireTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.title, style]}>{children}</Text>
+  return <Text style={[styles.title, style]}>{children}</Text>
 }
 
 export function QuestionnaireDescription({
   children,
   style,
 }: QuestionnaireDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 export function QuestionnaireChoices({
@@ -389,11 +389,11 @@ export function QuestionnaireChoices({
   onValueChange,
   style,
 }: QuestionnaireChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <ChoicesAnswerSlot value={{ value, defaultValue, onValueChange }}>
-      <View accessibilityRole="radiogroup" style={[looks.choices, style]}>
+      <View accessibilityRole="radiogroup" style={[styles.choices, style]}>
         {children}
       </View>
     </ChoicesAnswerSlot>
@@ -405,7 +405,7 @@ export function QuestionnaireChoice({
   style,
   value: choice,
 }: QuestionnaireChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
   const choices = useContext(ChoicesAnswerSlot)
@@ -427,7 +427,7 @@ export function QuestionnaireChoice({
   }
 
   function pickPressedChoiceLook({ pressed }: PressableStateCallbackType) {
-    return pickChoiceLook({ isChosen, isPressed: pressed, style }, looks)
+    return pickChoiceLook({ isChosen, isPressed: pressed, style }, styles)
   }
 
   return (
@@ -439,14 +439,14 @@ export function QuestionnaireChoice({
     >
       <Animated.View
         pointerEvents="none"
-        style={[looks.choiceFill, { opacity: fill }]}
+        style={[styles.choiceFill, { opacity: fill }]}
       />
 
       <ChoiceMark isChosen={isChosen} />
-      <View style={looks.choiceWords}>
+      <View style={styles.choiceWords}>
         {Children.map(children, function showChoiceChild(child) {
           if (typeof child == 'string') {
-            return <Text style={looks.choiceLabel}>{child}</Text>
+            return <Text style={styles.choiceLabel}>{child}</Text>
           }
 
           return child
@@ -460,9 +460,9 @@ export function QuestionnaireChoiceDescription({
   children,
   style,
 }: QuestionnaireChoiceDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.choiceDetail, style]}>{children}</Text>
+  return <Text style={[styles.choiceDetail, style]}>{children}</Text>
 }
 
 export function QuestionnaireInput({
@@ -471,7 +471,7 @@ export function QuestionnaireInput({
   style,
   value: typed,
 }: QuestionnaireInputProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const withTyped = includeTyped({}, typed)
   const withChange = includeChange(withTyped, onChangeText)
@@ -479,9 +479,9 @@ export function QuestionnaireInput({
 
   return (
     <TextInput
-      focusedLook={looks.fieldFocused}
+      focusedLook={styles.fieldFocused}
       placeholderTextColor={design.mutedForeground}
-      style={[looks.field, style]}
+      style={[styles.field, style]}
       {...writing}
     />
   )
@@ -491,22 +491,22 @@ export function QuestionnaireError({
   children,
   style,
 }: QuestionnaireErrorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (children == null) {
     return null
   }
 
-  return <Text style={[looks.error, style]}>{children}</Text>
+  return <Text style={[styles.error, style]}>{children}</Text>
 }
 
 export function QuestionnaireActions({
   children,
   style,
 }: QuestionnaireActionsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.actions, style]}>{children}</View>
+  return <View style={[styles.actions, style]}>{children}</View>
 }
 
 export function QuestionnairePrevious({
@@ -603,8 +603,8 @@ export function QuestionnaireSubmit({
 const LABEL_WEIGHT = '500' as const
 const TITLE_WEIGHT = '600' as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       flexDirection: 'column',
       gap: design.dialogGap,
@@ -749,10 +749,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 // Count steps from the element tree so progress knows the total before paint.
 function isStampableElement(
@@ -961,53 +961,56 @@ function fadeChosenFill(
 
 function pickChoiceLook(
   { isChosen, isPressed, style }: ChoicePress,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isPressed) {
-    return [looks.choice, looks.choicePressed, style]
+    return [styles.choice, styles.choicePressed, style]
   }
 
   if (isChosen) {
-    return [looks.choice, looks.choiceChosen, style]
+    return [styles.choice, styles.choiceChosen, style]
   }
 
-  return [looks.choice, style]
+  return [styles.choice, style]
 }
 
 function pickOutlinePressLook(
   plate: OutlinePress,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (plate.isDisabled) {
-    return [looks.action, looks.outlinePlate, looks.disabled, plate.style]
+    return [styles.action, styles.outlinePlate, styles.disabled, plate.style]
   }
 
   if (plate.isPressed) {
-    return [looks.action, looks.outlinePressed, plate.style]
+    return [styles.action, styles.outlinePressed, plate.style]
   }
 
-  return [looks.action, looks.outlinePlate, plate.style]
+  return [styles.action, styles.outlinePlate, plate.style]
 }
 
 function pickPrimaryPressLook(
   isPressed: boolean,
   style: StyleProp<ViewStyle> | undefined,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isPressed) {
-    return [looks.action, looks.primaryPressed, style]
+    return [styles.action, styles.primaryPressed, style]
   }
 
-  return [looks.action, looks.primaryPlate, style]
+  return [styles.action, styles.primaryPlate, style]
 }
 
-function pickActionWordsLook(tone: ActionTone, looks: Looks): ActionWordsLook {
+function pickActionWordsLook(
+  tone: ActionTone,
+  styles: Styles,
+): ActionWordsLook {
   switch (tone) {
     case 'outline':
-      return looks.outlineWords
+      return styles.outlineWords
 
     case 'primary':
-      return looks.primaryWords
+      return styles.primaryWords
   }
 }
 
@@ -1082,4 +1085,4 @@ const QuestionnaireShareSlot = createContext<QuestionnaireShare | null>(null)
 const QuestionnaireStepSlot = createContext<number | null>(null)
 const ChoicesAnswerSlot = createContext<ChoicesAnswer>({})
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

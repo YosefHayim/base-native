@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import {
   hasHoursProblem,
   type WeekHours,
@@ -29,7 +29,7 @@ export function WeeklyHoursShowcase() {
     <ShowcaseSheet>
       <View>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <WeeklyHours
@@ -38,7 +38,7 @@ export function WeeklyHoursShowcase() {
         onValueChange={handleHoursChange}
       />
 
-      <Button
+      <StatusButton
         disabled={hasHoursProblem(weekHours)}
         disabledReason={copy.fixFirst}
         words={{ finished: copy.saved }}
@@ -52,7 +52,7 @@ export function WeeklyHoursShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

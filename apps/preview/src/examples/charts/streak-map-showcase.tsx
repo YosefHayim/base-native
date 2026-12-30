@@ -13,9 +13,9 @@ const longestStreak = countLongestStreak(Object.values(pagesByDay))
 export function StreakMapShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.streak}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.streak}>
           {`${copy.showcaseStreak} ${longestStreak} ${copy.showcaseDays}`}
         </Text>
       </View>
@@ -92,7 +92,7 @@ function describeReading(day: Date, pages: number | undefined) {
   return `${pages} ${copy.showcasePages} ${date}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

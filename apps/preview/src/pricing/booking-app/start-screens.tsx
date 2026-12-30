@@ -24,32 +24,32 @@ export function Welcome({ business, onNext }: AppScreenProps) {
   })
 
   return (
-    <View style={looks.welcome}>
+    <View style={styles.welcome}>
       <IconPattern />
 
-      <View style={looks.welcomeWords}>
+      <View style={styles.welcomeWords}>
         <Text
           numberOfLines={3}
-          style={[looks.welcomeName, hasLongWord && looks.longWelcomeName]}
+          style={[styles.welcomeName, hasLongWord && styles.longWelcomeName]}
         >
           {business.name}
         </Text>
-        <Text style={looks.welcomeLine}>{copy.welcomeLine}</Text>
+        <Text style={styles.welcomeLine}>{copy.welcomeLine}</Text>
       </View>
 
       <Pressable
         accessibilityRole="button"
-        style={looks.welcomeButton}
+        style={styles.welcomeButton}
         onPress={onNext}
       >
-        <Text style={looks.welcomeButtonWords}>{copy.welcomeStart}</Text>
+        <Text style={styles.welcomeButtonWords}>{copy.welcomeStart}</Text>
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        style={looks.welcomeLink}
+        style={styles.welcomeLink}
         onPress={onNext}
       >
-        <Text style={looks.welcomeLinkWords}>{copy.welcomeSignIn}</Text>
+        <Text style={styles.welcomeLinkWords}>{copy.welcomeSignIn}</Text>
       </Pressable>
     </View>
   )
@@ -59,7 +59,7 @@ export function Tour({ business, story, onNext }: AppScreenProps) {
   const pictures = [
     <FreeTimesPicture key="times" />,
     <MovePicture key="move" newTime={writeStory(copy.tourNewTime, story)} />,
-    <View key="reminder" style={looks.picture}>
+    <View key="reminder" style={styles.picture}>
       <Notice
         business={business}
         line={writeStory(copy.notifyExampleLine, story)}
@@ -88,17 +88,17 @@ const chosenTime = '14:30'
 
 function FreeTimesPicture() {
   return (
-    <View style={looks.times}>
+    <View style={styles.times}>
       {shownTimes.map(function showTime(time) {
         const isChosen = time == chosenTime
 
         return (
-          <View key={time} style={[looks.time, isChosen && looks.chosenTime]}>
+          <View key={time} style={[styles.time, isChosen && styles.chosenTime]}>
             <Text
               style={[
-                looks.timeWords,
-                takenTimes.includes(time) && looks.takenWords,
-                isChosen && looks.chosenWords,
+                styles.timeWords,
+                takenTimes.includes(time) && styles.takenWords,
+                isChosen && styles.chosenWords,
               ]}
             >
               {time}
@@ -112,7 +112,7 @@ function FreeTimesPicture() {
 
 function MovePicture({ newTime }: { newTime: string }) {
   return (
-    <View style={looks.picture}>
+    <View style={styles.picture}>
       <Sheet>
         <FactLine label={copy.moveFrom} text={copy.tourOldTime} />
         <FactLine isStrong={true} label={copy.moveTo} text={newTime} />
@@ -129,16 +129,16 @@ interface NoticeProps extends Pick<AppScreenProps, 'business'> {
 // A message as the phone shows it, with the icon of the app.
 export function Notice({ business, title, line }: NoticeProps) {
   return (
-    <View style={looks.notice}>
+    <View style={styles.notice}>
       <AppIcon color={business.color} name={business.name} side={40} />
-      <View style={looks.noticeWords}>
-        <View style={looks.noticeHead}>
-          <Text numberOfLines={1} style={looks.noticeTitle}>
+      <View style={styles.noticeWords}>
+        <View style={styles.noticeHead}>
+          <Text numberOfLines={1} style={styles.noticeTitle}>
             {title}
           </Text>
-          <Text style={looks.noticeLine}>{copy.now}</Text>
+          <Text style={styles.noticeLine}>{copy.now}</Text>
         </View>
-        <Text numberOfLines={2} style={looks.noticeLine}>
+        <Text numberOfLines={2} style={styles.noticeLine}>
           {line}
         </Text>
       </View>
@@ -221,7 +221,7 @@ export function SignIn({ business, onNext, onBack }: AppScreenProps) {
       defaultEmail={copy.email}
       insets={phoneInsets}
       picture={
-        <View style={looks.signInIcon}>
+        <View style={styles.signInIcon}>
           <AppIcon color={business.color} name={business.name} side={56} />
         </View>
       }
@@ -249,7 +249,7 @@ export function ForgotPassword({ onBack }: AppScreenProps) {
 const WHITE = '#ffffff'
 const OWN_COLOR = 'var(--yours)'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   welcome: {
     flex: 1,
     justifyContent: 'flex-end',

@@ -35,9 +35,9 @@ export function PrivacyScreen() {
 
       <LegalSection line={counting.line} title={counting.title}>
         <CookieSettingsLink
-          hoveredStyle={looks.hovered}
-          labelStyle={looks.settingsLabel}
-          style={looks.settings}
+          hoveredStyle={styles.hovered}
+          labelStyle={styles.settingsLabel}
+          style={styles.settings}
         />
         <LegalPoints points={counting.points} />
         <LegalLinks links={countingLinks} />
@@ -89,7 +89,7 @@ function listNotesInBrowser(): readonly NamedText[] {
   return [...copy.keeping.points, copy.keeping.supportPoint]
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   settings: {
     height: 44,
     alignSelf: 'flex-start',

@@ -17,16 +17,16 @@ export function CopyButtonShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.invitation}>
-        <Text style={looks.label}>{copy.linkLabel}</Text>
+      <View style={styles.invitation}>
+        <Text style={styles.label}>{copy.linkLabel}</Text>
 
-        <View style={looks.linkPlate}>
-          <Text numberOfLines={1} selectable={true} style={looks.link}>
+        <View style={styles.linkPlate}>
+          <Text numberOfLines={1} selectable={true} style={styles.link}>
             {copy.link}
           </Text>
           <CopyButton
@@ -41,10 +41,10 @@ export function CopyButtonShowcase() {
         </View>
       </View>
 
-      <View style={looks.wifi}>
-        <View style={looks.wifiWords}>
-          <Text style={looks.label}>{copy.wifiLabel}</Text>
-          <Text selectable={true} style={looks.password}>
+      <View style={styles.wifi}>
+        <View style={styles.wifiWords}>
+          <Text style={styles.label}>{copy.wifiLabel}</Text>
+          <Text selectable={true} style={styles.password}>
             {copy.wifiPassword}
           </Text>
         </View>
@@ -57,12 +57,12 @@ export function CopyButtonShowcase() {
         />
       </View>
 
-      {hasFailed && <Text style={looks.line}>{copy.failed}</Text>}
+      {hasFailed && <Text style={styles.line}>{copy.failed}</Text>}
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

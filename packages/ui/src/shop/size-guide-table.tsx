@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useRadioKeys } from '../hooks/use-radio-keys'
@@ -60,7 +60,7 @@ export function SizeTable({
   locale,
   onChooseSize,
 }: SizeTableProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [width, setWidth] = useState(0)
   const { fontScale } = useWindowDimensions()
   const { nameWidth, measureWidth } = readColumnWidths(fontScale)
@@ -92,16 +92,16 @@ export function SizeTable({
       horizontal={true}
       scrollEnabled={narrowestTable > width}
       showsHorizontalScrollIndicator={false}
-      style={looks.scroller}
+      style={styles.scroller}
       onLayout={rememberWidth}
     >
       <View
         accessibilityLabel={label}
         accessibilityRole="radiogroup"
-        style={looks.table}
+        style={styles.table}
       >
-        <View aria-hidden={true} style={[looks.row, looks.headRow]}>
-          <Text style={[looks.name, looks.columnName, { width: nameWidth }]}>
+        <View aria-hidden={true} style={[styles.row, styles.headRow]}>
+          <Text style={[styles.name, styles.columnName, { width: nameWidth }]}>
             {words.size}
           </Text>
           {measures.map(function nameColumn(measure) {
@@ -109,7 +109,7 @@ export function SizeTable({
               <Text
                 key={measure.id}
                 numberOfLines={2}
-                style={[looks.cell, looks.columnName]}
+                style={[styles.cell, styles.columnName]}
               >
                 {measure.label}
               </Text>
@@ -166,7 +166,7 @@ function SizeRow({
   disabled,
   ...radioParts
 }: SizeRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isPointedAt, pointerParts } = usePointedAt()
   const { fontScale } = useWindowDimensions()
   const { nameWidth } = readColumnWidths(fontScale)
@@ -179,22 +179,22 @@ function SizeRow({
       aria-disabled={disabled}
       disabled={disabled}
       style={[
-        looks.row,
-        looks.sizeRow,
-        isPointedAt && looks.pointedRow,
-        isChosen && looks.chosenRow,
-        disabled && looks.disabledRow,
+        styles.row,
+        styles.sizeRow,
+        isPointedAt && styles.pointedRow,
+        isChosen && styles.chosenRow,
+        disabled && styles.disabledRow,
       ]}
     >
-      <View style={[looks.name, { width: nameWidth }]}>
+      <View style={[styles.name, { width: nameWidth }]}>
         <Text
           numberOfLines={1}
-          style={[looks.sizeLabel, isChosen && looks.strongWords]}
+          style={[styles.sizeLabel, isChosen && styles.strongWords]}
         >
           {size.label}
         </Text>
         {size.otherName != null && (
-          <Text numberOfLines={1} style={looks.otherName}>
+          <Text numberOfLines={1} style={styles.otherName}>
             {size.otherName}
           </Text>
         )}
@@ -263,14 +263,14 @@ function RangeCell({
   locale,
   isChosen,
 }: RangeCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isInside = isInsideRange({ range, centimeters, unit })
   let place = 0
 
   if (range == null) {
     return (
-      <View style={looks.cell}>
-        <Text style={looks.range}>–</Text>
+      <View style={styles.cell}>
+        <Text style={styles.range}>–</Text>
       </View>
     )
   }
@@ -280,14 +280,14 @@ function RangeCell({
   }
 
   return (
-    <View style={looks.cell}>
+    <View style={styles.cell}>
       <View>
         <Text
           numberOfLines={1}
           style={[
-            looks.range,
-            isChosen && looks.chosenWords,
-            isInside && looks.strongWords,
+            styles.range,
+            isChosen && styles.chosenWords,
+            isInside && styles.strongWords,
           ]}
         >
           {writeRange({ range, unit, locale })}
@@ -296,14 +296,14 @@ function RangeCell({
         {/* Always there, so a row is as high with a mark as without one. */}
         <View
           style={[
-            looks.track,
-            isInside && looks.shownTrack,
+            styles.track,
+            isInside && styles.shownTrack,
             Platform.OS != 'web' && LEFT_TO_RIGHT,
           ]}
         >
           {isInside && (
-            <View style={[looks.markRoom, { left: `${place * 100}%` }]}>
-              <View style={looks.mark} />
+            <View style={[styles.markRoom, { left: `${place * 100}%` }]}>
+              <View style={styles.mark} />
             </View>
           )}
         </View>
@@ -328,8 +328,8 @@ function readColumnWidths(fontScale: number) {
   return { nameWidth: NAME_WIDTH * scale, measureWidth: MEASURE_WIDTH * scale }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     scroller: {
       flexGrow: 0,
     },
@@ -423,7 +423,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

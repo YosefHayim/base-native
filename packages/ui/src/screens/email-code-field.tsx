@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -49,7 +49,7 @@ export function EmailCodeField({
 }: EmailCodeFieldProps) {
   const design = useDesign()
   const placeInUse = Math.min(code.length, codeLength - 1)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [isFocused, setIsFocused] = useState(false)
@@ -90,11 +90,11 @@ export function EmailCodeField({
   const places = Array.from({ length: codeLength }).keys()
 
   return (
-    <View dir="ltr" style={[looks.field, PHONE_DIRECTION]}>
+    <View dir="ltr" style={[styles.field, PHONE_DIRECTION]}>
       <Animated.View
         aria-hidden
         importantForAccessibility="no-hide-descendants"
-        style={[looks.digits, { transform: [{ translateX: shakeMove }] }]}
+        style={[styles.digits, { transform: [{ translateX: shakeMove }] }]}
       >
         {[...places].map(function showDigit(place) {
           return (
@@ -108,7 +108,7 @@ export function EmailCodeField({
           )
         })}
 
-        <Animated.View style={[looks.closedLine, { opacity: closing }]} />
+        <Animated.View style={[styles.closedLine, { opacity: closing }]} />
       </Animated.View>
 
       {/* One real field over the digits, so a paste and the code from the email work. */}
@@ -122,7 +122,7 @@ export function EmailCodeField({
         inputMode="numeric"
         ref={ref}
         selectionColor={design.transparent}
-        style={looks.unseenField}
+        style={styles.unseenField}
         textContentType="oneTimeCode"
         underlineColorAndroid={design.transparent}
         value={code}
@@ -139,22 +139,22 @@ export function EmailCodeField({
 }
 
 function CodeDigit({ digit, isInUse, isNext, isWrong }: CodeDigitProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isFilled = digit != ''
 
   return (
-    <View style={looks.place}>
-      <View style={looks.digitRoom}>
-        {isFilled && <Text style={looks.digit}>{digit}</Text>}
-        {isNext && <View style={looks.caret} />}
+    <View style={styles.place}>
+      <View style={styles.digitRoom}>
+        {isFilled && <Text style={styles.digit}>{digit}</Text>}
+        {isNext && <View style={styles.caret} />}
       </View>
 
       <View
         style={[
-          looks.stroke,
-          (isFilled || isNext) && looks.strokeStrong,
-          isInUse && looks.strokeInUse,
-          isWrong && looks.strokeWrong,
+          styles.stroke,
+          (isFilled || isNext) && styles.strokeStrong,
+          isInUse && styles.strokeInUse,
+          isWrong && styles.strokeWrong,
         ]}
       />
     </View>
@@ -173,8 +173,8 @@ function pickPhoneDirection(): ViewStyle | null {
 
 const PHONE_DIRECTION = pickPhoneDirection()
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     field: {
       width: '100%',
     },
@@ -238,7 +238,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

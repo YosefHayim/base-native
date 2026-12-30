@@ -17,12 +17,12 @@ export function SplitButtonCardPicture() {
       label={copy.sampleLabel}
       onPress={doNothing}
       size="lg"
-      style={looks.button}
+      style={styles.button}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   button: {
     alignSelf: 'center',
   },

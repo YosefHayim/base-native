@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 
@@ -40,15 +40,15 @@ export function CallButton({
   isOnPicture = false,
   onPress,
 }: CallButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isClosed = disabled || isWaiting
 
   const plateLooks = {
-    quiet: looks.quiet,
-    on: looks.on,
-    accept: looks.accept,
-    end: looks.end,
+    quiet: styles.quiet,
+    on: styles.on,
+    accept: styles.accept,
+    end: styles.end,
   }
 
   const inks = {
@@ -78,19 +78,19 @@ export function CallButton({
 
   function pickPlateLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.plate,
-      size == 'lg' && looks.plateLarge,
+      styles.plate,
+      size == 'lg' && styles.plateLarge,
       plateLooks[variant],
-      isOnPicture && variant == 'quiet' && looks.quietOnPicture,
-      isOnPicture && variant == 'on' && looks.onOnPicture,
-      isOnPicture && looks.ringOnPicture,
-      pressed && looks.pressed,
-      disabled && looks.closed,
+      isOnPicture && variant == 'quiet' && styles.quietOnPicture,
+      isOnPicture && variant == 'on' && styles.onOnPicture,
+      isOnPicture && styles.ringOnPicture,
+      pressed && styles.pressed,
+      disabled && styles.closed,
     ]
   }
 
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
@@ -104,18 +104,18 @@ export function CallButton({
         {isWaiting && <ActivityIndicator color={ink} />}
 
         {isWaiting == false && (
-          <View style={variant == 'end' && icon == 'phone' && looks.hungUp}>
+          <View style={variant == 'end' && icon == 'phone' && styles.hungUp}>
             <Icon color={ink} height={iconSide} name={icon} width={iconSide} />
           </View>
         )}
 
-        {isCrossed && <View style={[looks.cross, { backgroundColor: ink }]} />}
+        {isCrossed && <View style={[styles.cross, { backgroundColor: ink }]} />}
       </Pressable>
 
       <Text
         aria-hidden={true}
         numberOfLines={2}
-        style={[looks.label, isOnPicture && looks.labelOnPicture]}
+        style={[styles.label, isOnPicture && styles.labelOnPicture]}
       >
         {label}
       </Text>
@@ -131,8 +131,8 @@ const DARK_INK = '#111113'
 const PLATE_SIDE = 64
 const LARGE_PLATE_SIDE = 76
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       width: 84,
       flexShrink: 1,
@@ -200,7 +200,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

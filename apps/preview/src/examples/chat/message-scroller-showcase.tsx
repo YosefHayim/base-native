@@ -36,15 +36,15 @@ export function MessageScrollerShowcase() {
   return (
     <ShowcaseSheet>
       <MessageScrollerProvider>
-        <MessageScroller entrance="none" style={looks.frame}>
+        <MessageScroller entrance="none" style={styles.frame}>
           <MessageScrollerViewport>
-            <MessageScrollerContent style={looks.lines}>
+            <MessageScrollerContent style={styles.lines}>
               {copy.showcaseUpdates.map(showUpdate)}
               <Arrival isDelivered={isDelivered} />
             </MessageScrollerContent>
           </MessageScrollerViewport>
 
-          <MessageScrollerButton style={looks.jump} />
+          <MessageScrollerButton style={styles.jump} />
         </MessageScroller>
       </MessageScrollerProvider>
 
@@ -77,7 +77,7 @@ function Arrival({ isDelivered }: { isDelivered: boolean }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     height: 260,
   },

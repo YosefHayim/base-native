@@ -9,16 +9,16 @@ export function ReactionPickerCardPicture() {
     <ReactionPicker
       defaultValue={copy.startCounts}
       label={copy.startText}
-      style={looks.message}
+      style={styles.message}
     >
-      <Bubble entrance="none" style={looks.bubble} variant="muted">
+      <Bubble entrance="none" style={styles.bubble} variant="muted">
         <BubbleContent>{copy.startText}</BubbleContent>
       </Bubble>
     </ReactionPicker>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   message: {
     width: 200,
     alignSelf: 'center',

@@ -43,9 +43,9 @@ export function DevelopingPhotoShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcase.prompt}</Text>
+        <Text style={styles.line}>{copy.showcase.prompt}</Text>
       </View>
 
       <DevelopingPhoto
@@ -54,13 +54,13 @@ export function DevelopingPhotoShowcase() {
         onDeveloped={rememberDeveloped}
         progress={stepsDone / STEPS_OF_THE_MAKER}
         seconds={9}
-        style={looks.print}
+        style={styles.print}
       >
         <LighthousePicture />
       </DevelopingPhoto>
 
-      <View style={looks.footer}>
-        <Text style={looks.line}>{pickStatus(stepsDone, isDeveloped)}</Text>
+      <View style={styles.footer}>
+        <Text style={styles.line}>{pickStatus(stepsDone, isDeveloped)}</Text>
         <Button
           disabled={isDeveloped == false}
           entrance="none"
@@ -95,7 +95,7 @@ function pickStatus(stepsDone: number, isDeveloped: boolean) {
 const STEPS_OF_THE_MAKER = 5
 const STEP_MILLISECONDS = 900
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

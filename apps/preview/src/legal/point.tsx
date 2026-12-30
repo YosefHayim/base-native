@@ -15,19 +15,19 @@ interface LegalPointProps {
 
 export function LegalPoint({ name, text, children }: LegalPointProps) {
   return (
-    <View role="listitem" style={looks.point}>
-      <View style={looks.nameColumn}>
-        <Text style={looks.name}>{name}</Text>
+    <View role="listitem" style={styles.point}>
+      <View style={styles.nameColumn}>
+        <Text style={styles.name}>{name}</Text>
       </View>
-      <View style={looks.textColumn}>
-        {text != null && <Text style={looks.text}>{writeFacts(text)}</Text>}
+      <View style={styles.textColumn}>
+        {text != null && <Text style={styles.text}>{writeFacts(text)}</Text>}
         {children}
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The name stands above its text where a window is narrow.
   point: {
     flexDirection: 'row',

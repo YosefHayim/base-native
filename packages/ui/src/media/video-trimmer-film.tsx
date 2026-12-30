@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import {
   listFrameTimes,
   pickNearestPicture,
@@ -40,7 +40,7 @@ export function Film({
   frames,
   renderFrame,
 }: FilmProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const pictureCount = pickPictureCount(width)
 
   // The handles move many times a second, the pictures below them never do.
@@ -56,14 +56,14 @@ export function Film({
           const picture = pickNearestPicture(frames, share)
 
           return (
-            <View key={seconds} style={looks.picture}>
+            <View key={seconds} style={styles.picture}>
               {renderFrame?.(seconds)}
               {renderFrame == null && picture != null && (
                 <Image
                   accessible={false}
                   resizeMode="cover"
                   source={picture}
-                  style={looks.image}
+                  style={styles.image}
                 />
               )}
             </View>
@@ -71,7 +71,7 @@ export function Film({
         },
       )
     },
-    [duration, frames, looks, pictureCount, renderFrame],
+    [duration, frames, styles, pictureCount, renderFrame],
   )
 
   const cutBefore: ViewStyle = {
@@ -87,7 +87,7 @@ export function Film({
     return (
       <View
         aria-hidden={true}
-        style={[looks.film, looks.roundStart, looks.roundEnd]}
+        style={[styles.film, styles.roundStart, styles.roundEnd]}
       />
     )
   }
@@ -99,14 +99,14 @@ export function Film({
     <View
       aria-hidden={true}
       style={[
-        looks.film,
-        isStartCut && looks.roundStart,
-        isEndCut && looks.roundEnd,
+        styles.film,
+        isStartCut && styles.roundStart,
+        isEndCut && styles.roundEnd,
       ]}
     >
       {pictures}
-      <View style={[looks.cut, cutBefore]} />
-      <View style={[looks.cut, cutAfter]} />
+      <View style={[styles.cut, cutBefore]} />
+      <View style={[styles.cut, cutAfter]} />
     </View>
   )
 }
@@ -123,8 +123,8 @@ function pickPictureCount(width: number): number {
   return Math.max(Math.round(width / PICTURE_WIDTH), 1)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     film: {
       height: FILM_HEIGHT,
       flexDirection: 'row',
@@ -160,7 +160,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

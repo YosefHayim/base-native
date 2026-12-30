@@ -8,10 +8,10 @@ import { StillNote } from '@/docs/card-pictures/still-parts'
 
 export function PopoverCardPicture() {
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <Button entrance="none" label={copy.trigger} variant="outline" />
-      <View style={looks.card}>
-        <Text style={looks.title}>{title}</Text>
+      <View style={styles.card}>
+        <Text style={styles.title}>{title}</Text>
         <StillNote>{note}</StillNote>
       </View>
     </View>
@@ -21,7 +21,7 @@ export function PopoverCardPicture() {
 const title = 'Dimensions'
 const note = 'Set the width and height of the layer.'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     alignSelf: 'stretch',
     alignItems: 'center',

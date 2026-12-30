@@ -21,8 +21,8 @@ function SwitchStory({ label, size, isDisabled }: SwitchStoryProps) {
   }
 
   return (
-    <View style={looks.line}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.line}>
+      <Text style={styles.label}>{label}</Text>
       <Switch
         disabled={isDisabled}
         label={label}
@@ -34,7 +34,7 @@ function SwitchStory({ label, size, isDisabled }: SwitchStoryProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,10 +1,4 @@
-import {
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { type ReactNode, useEffect, useLayoutEffect } from 'react'
 import {
   Animated,
   Easing,
@@ -14,15 +8,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { rememberFocus } from '../device/loading-cover-focus'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
-import { planCoverStep } from './loading-cover-time'
 import { Spinner } from './spinner'
+import { useCoverVisible } from './use-cover-visible'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -54,7 +48,7 @@ export function LoadingCover({
   delay = 300,
   style,
 }: LoadingCoverProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isVisible = useCoverVisible(busy, delay)
   const contentOpacity = useAnimatedValue(1)
@@ -106,8 +100,8 @@ export function LoadingCover({
         inert={isBlocked}
         pointerEvents={pickPointerEvents(isBlocked)}
         style={[
-          looks.content,
-          hasOwnHeight(style) && looks.fillingContent,
+          styles.content,
+          hasOwnHeight(style) && styles.fillingContent,
           { opacity: contentOpacity },
         ]}
       >
@@ -115,7 +109,7 @@ export function LoadingCover({
       </Animated.View>
 
       {isBlocked && (
-        <View style={looks.cover}>
+        <View style={styles.cover}>
           {isVisible && <CoverPlate label={label} />}
         </View>
       )}
@@ -126,7 +120,7 @@ export function LoadingCover({
 }
 
 function CoverPlate({ label }: CoverPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const arrival = useAnimatedValue(0)
 
@@ -155,48 +149,16 @@ function CoverPlate({ label }: CoverPlateProps) {
 
   return (
     <Animated.View
-      style={[looks.plate, { opacity: arrival, transform: [{ scale }] }]}
+      style={[styles.plate, { opacity: arrival, transform: [{ scale }] }]}
     >
       <View aria-hidden={true}>
         <Spinner entrance="none" />
       </View>
-      <Text numberOfLines={2} style={looks.label}>
+      <Text numberOfLines={2} style={styles.label}>
         {label}
       </Text>
     </Animated.View>
   )
-}
-
-function useCoverVisible(busy: boolean, delay: number): boolean {
-  const [isVisible, setIsVisible] = useState(false)
-  const visibleSince = useRef(0)
-
-  useEffect(
-    function followWork() {
-      const step = planCoverStep({
-        busy,
-        visible: isVisible,
-        delay,
-        visibleMilliseconds: Date.now() - visibleSince.current,
-      })
-
-      if (step == null) {
-        return
-      }
-
-      const stepTimer = setTimeout(function takeStep() {
-        visibleSince.current = Date.now()
-        setIsVisible(step.visible)
-      }, step.afterMilliseconds)
-
-      return function stopWaiting() {
-        clearTimeout(stepTimer)
-      }
-    },
-    [busy, delay, isVisible],
-  )
-
-  return isVisible
 }
 
 // The content fills a place with a height, such as a whole screen. Without one
@@ -231,8 +193,8 @@ function pickPointerEvents(isBlocked: boolean): 'none' | 'auto' {
 const FADE_MILLISECONDS = 200
 const COVERED_OPACITY = 0.35
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     content: {
       flexShrink: 1,
     },
@@ -268,7 +230,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

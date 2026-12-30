@@ -8,12 +8,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
-import { ChevronRightMark } from '../icons/marks'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import {
   Collapsible,
   CollapsibleContent,
@@ -24,7 +24,7 @@ import { Text } from '../words-and-labels/text'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
 
-type TraceInk = Looks['quietInk'] | Looks['errorInk']
+type TraceInk = Styles['quietInk'] | Styles['errorInk']
 
 interface TraceOpenFlags {
   isOpen: boolean
@@ -87,56 +87,64 @@ interface TraceCollapsibleContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-function showTraceLineChild(children: ReactNode, ink: TraceInk, looks: Looks) {
+function showTraceLineChild(
+  children: ReactNode,
+  ink: TraceInk,
+  styles: Styles,
+) {
   if (typeof children == 'string') {
-    return <Text style={[looks.title, ink]}>{children}</Text>
+    return <Text style={[styles.title, ink]}>{children}</Text>
   }
 
   return children
 }
 
 export function Trace({ children, style, entrance }: TraceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Entrance preset={entrance} style={[looks.trace, style]}>
+    <Entrance preset={entrance} style={[styles.trace, style]}>
       {children}
     </Entrance>
   )
 }
 
 export function TraceLine({ children, status, style }: TraceLineProps) {
-  const looks = useLooks(describeLooks)
-  const ink = pickTraceLineInk(status, looks)
-  const shownChild = showTraceLineChild(children, ink, looks)
+  const styles = useStyles(createStyles)
+  const ink = pickTraceLineInk(status, styles)
+  const shownChild = showTraceLineChild(children, ink, styles)
 
   return (
     <SharedTraceStatus value={status}>
-      <View style={[looks.line, style]}>{shownChild}</View>
+      <View style={[styles.line, style]}>{shownChild}</View>
     </SharedTraceStatus>
   )
 }
 
-function showTraceIconChild(children: ReactNode, ink: TraceInk, looks: Looks) {
+function showTraceIconChild(
+  children: ReactNode,
+  ink: TraceInk,
+  styles: Styles,
+) {
   if (typeof children == 'string') {
-    return <Text style={[looks.mark, ink]}>{children}</Text>
+    return <Text style={[styles.mark, ink]}>{children}</Text>
   }
 
   return children
 }
 
 export function TraceIcon({ children, style }: TraceIconProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const status = useContext(SharedTraceStatus)
-  const ink = pickTraceLineInk(status, looks)
-  const shownChild = showTraceIconChild(children, ink, looks)
+  const ink = pickTraceLineInk(status, styles)
+  const shownChild = showTraceIconChild(children, ink, styles)
 
   return (
     <View
       accessibilityElementsHidden={true}
       accessible={false}
       importantForAccessibility="no-hide-descendants"
-      style={[looks.icon, style]}
+      style={[styles.icon, style]}
     >
       {shownChild}
     </View>
@@ -144,21 +152,21 @@ export function TraceIcon({ children, style }: TraceIconProps) {
 }
 
 export function TraceTitle({ children, style }: TraceTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const status = useContext(SharedTraceStatus)
-  const ink = pickTraceLineInk(status, looks)
+  const ink = pickTraceLineInk(status, styles)
 
   return (
-    <Text numberOfLines={1} style={[looks.title, ink, style]}>
+    <Text numberOfLines={1} style={[styles.title, ink, style]}>
       {children}
     </Text>
   )
 }
 
 export function TraceDescription({ children, style }: TraceDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 export function TraceCollapsible({
@@ -169,7 +177,7 @@ export function TraceCollapsible({
   open,
   style,
 }: TraceCollapsibleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
   const openFlags: TraceOpenFlags = { isOpen }
 
@@ -180,7 +188,7 @@ export function TraceCollapsible({
         disabled={disabled}
         onOpenChange={changeOpen}
         open={isOpen}
-        style={[looks.traceCollapsible, style]}
+        style={[styles.traceCollapsible, style]}
       >
         {children}
       </Collapsible>
@@ -227,7 +235,7 @@ function TraceMark() {
       importantForAccessibility="no-hide-descendants"
       style={turnLook}
     >
-      <ChevronRightMark color={design.mutedForeground} />
+      <ChevronRightIcon color={design.mutedForeground} width={16} />
     </Animated.View>
   )
 }
@@ -236,19 +244,19 @@ export function TraceCollapsibleTrigger({
   children,
   style,
 }: TraceCollapsibleTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <CollapsibleTrigger style={[looks.triggerRow, style]}>
+    <CollapsibleTrigger style={[styles.triggerRow, style]}>
       {children}
       <TraceMark />
     </CollapsibleTrigger>
   )
 }
 
-function showTraceCollapsibleChild(children: ReactNode, looks: Looks) {
+function showTraceCollapsibleChild(children: ReactNode, styles: Styles) {
   if (typeof children == 'string') {
-    return <Text style={looks.description}>{children}</Text>
+    return <Text style={styles.description}>{children}</Text>
   }
 
   return children
@@ -258,18 +266,18 @@ export function TraceCollapsibleContent({
   children,
   style,
 }: TraceCollapsibleContentProps) {
-  const looks = useLooks(describeLooks)
-  const shownChild = showTraceCollapsibleChild(children, looks)
+  const styles = useStyles(createStyles)
+  const shownChild = showTraceCollapsibleChild(children, styles)
 
   return (
-    <CollapsibleContent style={[looks.content, style]}>
+    <CollapsibleContent style={[styles.content, style]}>
       {shownChild}
     </CollapsibleContent>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     trace: {
       alignItems: 'stretch',
       flexDirection: 'column',
@@ -325,27 +333,27 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickTraceLineInk(
   status: TraceLineStatus | undefined,
-  looks: Looks,
+  styles: Styles,
 ): TraceInk {
   switch (status) {
     case 'running':
-      return looks.quietInk
+      return styles.quietInk
 
     case 'error':
-      return looks.errorInk
+      return styles.errorInk
 
     case 'pending':
-      return looks.quietInk
+      return styles.quietInk
 
     case undefined:
-      return looks.quietInk
+      return styles.quietInk
   }
 }
 
@@ -365,4 +373,4 @@ const SharedTraceStatus = createContext<TraceLineStatus | undefined>(undefined)
 
 const SharedTraceOpen = createContext<TraceOpenFlags | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

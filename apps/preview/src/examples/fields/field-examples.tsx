@@ -26,7 +26,7 @@ export function FieldExamples() {
           name={copy.verticalCaption}
           span="half"
         >
-          <Field entrance="none" style={looks.field}>
+          <Field entrance="none" style={styles.field}>
             <FieldLabel>{copy.fieldLabel}</FieldLabel>
             <InputGroup entrance="none">
               <InputGroupInput placeholder={copy.fieldPlaceholder} />
@@ -40,7 +40,7 @@ export function FieldExamples() {
             entrance="none"
             invalid
             orientation="vertical"
-            style={looks.field}
+            style={styles.field}
           >
             <FieldLabel>{copy.fieldLabel}</FieldLabel>
             <InputGroup entrance="none" invalid>
@@ -54,7 +54,7 @@ export function FieldExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     maxWidth: design.dialogMaxWidth,
     width: '100%',

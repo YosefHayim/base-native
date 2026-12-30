@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Spinner } from '../feedback/spinner'
 import type { PlacesMapWords } from './places-map-words'
 
@@ -24,7 +24,7 @@ export function PlacesMapButtons({
   isFindingMyPlace,
   onZoom,
 }: PlacesMapButtonsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handleZoomIn() {
     onZoom(1)
@@ -35,15 +35,15 @@ export function PlacesMapButtons({
   }
 
   return (
-    <View style={looks.buttons}>
-      <View style={looks.plate}>
+    <View style={styles.buttons}>
+      <View style={styles.plate}>
         <MapButton
           disabled={canZoomIn == false}
           label={words.zoomIn}
           onPress={handleZoomIn}
           sign="M10 4V16M4 10H16"
         />
-        <View style={looks.line} />
+        <View style={styles.line} />
         <MapButton
           disabled={canZoomOut == false}
           label={words.zoomOut}
@@ -53,7 +53,7 @@ export function PlacesMapButtons({
       </View>
 
       {onFindMyPlace != null && (
-        <View style={looks.plate}>
+        <View style={styles.plate}>
           <MapButton
             isBusy={isFindingMyPlace}
             label={words.myPlace}
@@ -84,7 +84,7 @@ function MapButton({
   disabled = false,
   onPress,
 }: MapButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -97,9 +97,9 @@ function MapButton({
       onPress={onPress}
       style={function pickStyle({ pressed }) {
         return [
-          looks.button,
-          pressed && looks.pressed,
-          disabled && looks.disabled,
+          styles.button,
+          pressed && styles.pressed,
+          disabled && styles.disabled,
         ]
       }}
     >
@@ -124,8 +124,8 @@ function MapButton({
 
 const BUTTON_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     buttons: {
       gap: 8,
     },
@@ -158,7 +158,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

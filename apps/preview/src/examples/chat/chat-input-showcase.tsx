@@ -134,21 +134,23 @@ export function ChatInputShowcase() {
   )
 
   return (
-    <View style={looks.screen}>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.quiet}>{copy.showcaseLine}</Text>
+    <View style={styles.screen}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.quiet}>{copy.showcaseLine}</Text>
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.lines}
+        contentContainerStyle={styles.lines}
         onContentSizeChange={scrollToLatest}
         onLayout={scrollToLatest}
         ref={threadRef}
-        style={looks.thread}
+        style={styles.thread}
       >
         {lines.map(showLine)}
-        {isAnswering && <Text style={looks.quiet}>{copy.showcaseWriting}</Text>}
+        {isAnswering && (
+          <Text style={styles.quiet}>{copy.showcaseWriting}</Text>
+        )}
       </ScrollView>
 
       <ChatInput
@@ -161,7 +163,7 @@ export function ChatInputShowcase() {
         onSend={handleSend}
         onStop={handleStop}
         placeholder={copy.showcasePlaceholder}
-        style={looks.input}
+        style={styles.input}
       />
     </View>
   )
@@ -194,7 +196,7 @@ function pickAnswer(lines: readonly ChatLine[]): string {
 function showLine(line: ChatLine) {
   if (line.kind == 'note') {
     return (
-      <Text key={line.id} style={looks.quiet}>
+      <Text key={line.id} style={styles.quiet}>
         {line.text}
       </Text>
     )
@@ -209,7 +211,7 @@ function showLine(line: ChatLine) {
   }
 
   return (
-    <View key={line.id} style={looks.mine}>
+    <View key={line.id} style={styles.mine}>
       {line.files.map(showSentFile)}
       {line.text != '' && (
         <Bubble align="end" entrance="fade">
@@ -222,14 +224,14 @@ function showLine(line: ChatLine) {
 
 function showSentFile(file: ChatFile) {
   return (
-    <View key={file.id} style={looks.sentFile}>
+    <View key={file.id} style={styles.sentFile}>
       <FileIcon entrance="none" height={20} kind={file.kind} width={20} />
-      <Text style={looks.quiet}>{file.name}</Text>
+      <Text style={styles.quiet}>{file.name}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // A fixed height, so the field grows upward and the page stays still.
   screen: {
     width: '100%',

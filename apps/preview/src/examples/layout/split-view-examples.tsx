@@ -14,7 +14,7 @@ export function SplitViewExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.phoneNote} title={copy.phoneTitle}>
         <ExampleCase api={copy.phoneApi} name={copy.phoneName} span="full">
-          <View style={[looks.window, looks.phone]}>
+          <View style={[styles.window, styles.phone]}>
             <Plants />
           </View>
         </ExampleCase>
@@ -22,7 +22,7 @@ export function SplitViewExamples() {
 
       <ExampleGroup note={copy.emptyNote} title={copy.emptyTitle}>
         <ExampleCase api={copy.emptyApi} name={copy.emptyName} span="full">
-          <View style={looks.window}>
+          <View style={styles.window}>
             <Plants />
           </View>
         </ExampleCase>
@@ -31,7 +31,7 @@ export function SplitViewExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     width: '100%',
     height: 460,

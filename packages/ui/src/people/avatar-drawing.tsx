@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { AnimalDrawing } from './avatar-animals'
 import { pickAvatarColors } from './avatar-drawing-colors'
 import { FormsDrawing } from './avatar-forms'
@@ -39,7 +39,7 @@ export function AvatarDrawing({
   person,
   people,
 }: AvatarDrawingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   // People bring their own light, and a veil would take it away.
   if (family == 'people') {
@@ -55,10 +55,10 @@ export function AvatarDrawing({
   }
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.whole}>
+    <View aria-hidden pointerEvents="none" style={styles.whole}>
       <FamilyDrawing blinks={blinks} family={family} personName={personName} />
-      <View style={[looks.whole, looks.pageVeil]} />
-      <View style={[looks.whole, looks.brandVeil]} />
+      <View style={[styles.whole, styles.pageVeil]} />
+      <View style={[styles.whole, styles.brandVeil]} />
     </View>
   )
 }
@@ -93,8 +93,8 @@ function FamilyDrawing({ personName, family, blinks }: FamilyDrawingProps) {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       ...StyleSheet.absoluteFill,
     },
@@ -109,7 +109,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

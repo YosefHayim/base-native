@@ -200,7 +200,7 @@ function LongWords({ direction }: LongWordsProps) {
 
   return (
     <DirectionProvider direction={direction} entrance="none">
-      <View style={looks.narrow}>
+      <View style={styles.narrow}>
         <SocialButton
           entrance="none"
           words={{ failed: ENDLESS_WORDS, loading: LONG_WORDS }}
@@ -244,7 +244,7 @@ const LONG_WORDS = 'Waiting for you in the other window'
 const ENDLESS_WORDS =
   'Google closed the window before you were finished, press to try again'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrow: {
     width: 350,
   },
@@ -292,7 +292,7 @@ interface LogosInBothColorsProps {
 function LogosInBothColors({ status }: LogosInBothColorsProps) {
   return listSocialPlatforms().map(function showBothColors(platform) {
     return (
-      <View key={platform} style={looks.narrow}>
+      <View key={platform} style={styles.narrow}>
         <SocialButton
           entrance="none"
           label={LOGO_WORDS}
@@ -358,7 +358,7 @@ function showIconOnly() {
 
 function showIconsInAColumn() {
   return (
-    <View style={looks.narrow}>
+    <View style={styles.narrow}>
       <SocialButton entrance="none" platform="google" />
       <SocialButton entrance="none" platform="apple" size="md" />
     </View>
@@ -414,7 +414,7 @@ export const IconOnlyIsASquareInAColumn: Story = {
 function showAppleInAColorfulApp() {
   return (
     <DesignProvider colorMode="light" design={BLUE_WORDS}>
-      <View style={looks.start}>
+      <View style={styles.start}>
         <SocialButton
           entrance="none"
           label={copy.showcaseApple}
@@ -441,7 +441,7 @@ async function checkAppleRules({ canvas }: PlayStep) {
 
 function showWaitingWithoutLight() {
   return (
-    <View style={looks.start}>
+    <View style={styles.start}>
       <SocialButton
         entrance="none"
         glow="none"

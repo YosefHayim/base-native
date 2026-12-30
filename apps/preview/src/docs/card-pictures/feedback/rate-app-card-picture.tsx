@@ -9,7 +9,7 @@ export function RateAppCardPicture() {
       appName={copy.appName}
       entrance="none"
       store="apple-app-store"
-      style={looks.card}
+      style={styles.card}
       onOpenStore={doNothing}
       onWriteToUs={doNothing}
     />
@@ -19,7 +19,7 @@ export function RateAppCardPicture() {
 // The whole card of the list leads to the page of the component.
 function doNothing() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 290,
     alignSelf: 'center',

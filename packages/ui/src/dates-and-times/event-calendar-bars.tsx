@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { type EventTools, useEventHandle } from './event-calendar-handle'
 import { type EventBar, limitBars, placeBars } from './event-calendar-places'
@@ -70,7 +70,7 @@ export function EventBars({
   tools,
   onMorePress,
 }: EventBarsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [width, setWidth] = useState(0)
   const columnCount = rows[0]?.length ?? 1
   const columnWidth = width / columnCount
@@ -151,7 +151,7 @@ export function EventBars({
       onLayout={rememberWidth}
       pointerEvents="box-none"
       ref={areaRef}
-      style={[looks.area, { height: rows.length * rowHeight }]}
+      style={[styles.area, { height: rows.length * rowHeight }]}
       {...areaTouches}
     >
       {rows.map(function drawRow(days, row) {
@@ -168,9 +168,9 @@ export function EventBars({
             key={firstDay?.getTime()}
             pointerEvents="box-none"
             style={[
-              looks.row,
+              styles.row,
               { top: rowTop, height: rowHeight },
-              bars.some(isCarried) && looks.carriedRow,
+              bars.some(isCarried) && styles.carriedRow,
             ]}
           >
             {heldEvent != null && (
@@ -221,9 +221,9 @@ export function EventBars({
                   hitSlop={{ top: 8, bottom: 12 }}
                   key={day.getTime()}
                   onPress={showDay}
-                  style={[looks.more, place]}
+                  style={[styles.more, place]}
                 >
-                  <Text numberOfLines={1} style={looks.moreWords}>
+                  <Text numberOfLines={1} style={styles.moreWords}>
                     {tools.words.more(count)}
                   </Text>
                 </Pressable>
@@ -251,7 +251,7 @@ function LandingPlace({
   event: CalendarEvent
   days: readonly Date[]
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const firstDay = days[0]
 
   if (firstDay == null) {
@@ -277,7 +277,7 @@ function LandingPlace({
     width: toPercent((lastColumn - firstColumn + 1) / days.length),
   }
 
-  return <View pointerEvents="none" style={[looks.landing, place]} />
+  return <View pointerEvents="none" style={[styles.landing, place]} />
 }
 
 function Bar({
@@ -292,7 +292,7 @@ function Bar({
   onWebClick,
   onCancel,
 }: BarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { event, firstColumn, lastColumn } = bar
   const { writer, now, isChangeable } = tools
   const isWhole = isDayLong(event)
@@ -319,26 +319,26 @@ function Bar({
   }
 
   return (
-    <View style={[looks.place, place, isHeld && readHeldPlace(carry)]}>
+    <View style={[styles.place, place, isHeld && readHeldPlace(carry)]}>
       <View
         ref={handleRef}
         style={[
-          looks.bar,
-          isWhole && looks.wholeBar,
-          isTinted && looks.tintedBar,
-          isPrimary && looks.primaryBar,
-          isWhole && event.variant == 'outline' && looks.outlineBar,
-          bar.startsBefore && looks.openStart,
-          bar.endsAfter && looks.openEnd,
-          (isChangeable || tools.isPressable) && looks.touchable,
-          isHeld && looks.heldBar,
+          styles.bar,
+          isWhole && styles.wholeBar,
+          isTinted && styles.tintedBar,
+          isPrimary && styles.primaryBar,
+          isWhole && event.variant == 'outline' && styles.outlineBar,
+          bar.startsBefore && styles.openStart,
+          bar.endsAfter && styles.openEnd,
+          (isChangeable || tools.isPressable) && styles.touchable,
+          isHeld && styles.heldBar,
         ]}
         {...handleParts}
       >
-        {isTinted && <View style={[looks.tint, lineColor]} />}
+        {isTinted && <View style={[styles.tint, lineColor]} />}
         {isPrimary == false && bar.startsBefore == false && (
           <View
-            style={[looks.line, isWhole == false && looks.mark, lineColor]}
+            style={[styles.line, isWhole == false && styles.mark, lineColor]}
           />
         )}
         <Text
@@ -346,15 +346,15 @@ function Bar({
           maxFontSizeMultiplier={1.1}
           numberOfLines={1}
           style={[
-            looks.title,
-            isPrimary && looks.primaryTitle,
-            isPast && looks.pastTitle,
+            styles.title,
+            isPrimary && styles.primaryTitle,
+            isPast && styles.pastTitle,
           ]}
         >
           {event.title}
         </Text>
         {hasTime && isWhole == false && (
-          <Text aria-hidden numberOfLines={1} style={looks.time}>
+          <Text aria-hidden numberOfLines={1} style={styles.time}>
             {writer.time(event.from)}
           </Text>
         )}
@@ -363,7 +363,7 @@ function Bar({
       {isChangeable && isWhole && (bar.endsAfter == false || carry != null) && (
         <View
           aria-hidden
-          style={[looks.grip, RESIZE_CURSOR]}
+          style={[styles.grip, RESIZE_CURSOR]}
           {...describeTouches({ id: event.id, grip: 'end' })}
         />
       )}
@@ -382,10 +382,10 @@ function toPercent(share: number): DimensionValue {
   return `${share * 100}%`
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const radius = Math.min(design.radiusMedium, 6)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     area: {
       position: 'absolute',
       top: 0,
@@ -516,7 +516,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

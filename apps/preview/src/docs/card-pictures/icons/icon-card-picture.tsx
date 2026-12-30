@@ -14,7 +14,7 @@ const sampleNames: readonly IconName[] = [
 
 export function IconCardPicture() {
   return (
-    <View style={looks.grid}>
+    <View style={styles.grid}>
       {sampleNames.map(function showIcon(name) {
         return <Icon key={name} name={name} />
       })}
@@ -22,7 +22,7 @@ export function IconCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   grid: {
     width: 168,
     flexDirection: 'row',

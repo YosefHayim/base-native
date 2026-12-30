@@ -8,9 +8,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
@@ -26,7 +26,7 @@ interface SeparatorProps {
   entrance?: EntrancePreset
 }
 
-type SeparatorLook = Looks['horizontal'] | Looks['vertical']
+type SeparatorLook = Styles['horizontal'] | Styles['vertical']
 
 export function Separator({
   orientation = 'horizontal',
@@ -34,8 +34,8 @@ export function Separator({
   style,
   entrance,
 }: SeparatorProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickSeparatorLook(orientation, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickSeparatorLook(orientation, styles)
 
   if (decorative) {
     return (
@@ -76,8 +76,8 @@ export function JumpSeparator({
   onValueChange,
   style,
 }: JumpSeparatorProps) {
-  const looks = useLooks(describeLooks)
-  const { rows } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { rows } = useStyles(describePanelLooks)
   const design = useDesign()
   const nameRef = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -118,33 +118,33 @@ export function JumpSeparator({
   }
 
   return (
-    <View style={[looks.jumpLine, style]}>
+    <View style={[styles.jumpLine, style]}>
       <Pressable
         accessibilityRole="button"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         onPress={open}
         ref={nameRef}
-        style={looks.jumpName}
+        style={styles.jumpName}
       >
         {function showName({ pressed }) {
           return (
             <View
-              style={[looks.name, (pressed || isOpen) && looks.namePressed]}
+              style={[styles.name, (pressed || isOpen) && styles.namePressed]}
             >
-              <Text numberOfLines={1} style={looks.nameWords}>
+              <Text numberOfLines={1} style={styles.nameWords}>
                 {thisPlace.label}
               </Text>
-              <ChevronDownMark color={design.mutedForeground} size={14} />
+              <ChevronDownIcon color={design.mutedForeground} width={14} />
             </View>
           )
         }}
       </Pressable>
 
-      <View style={looks.jumpRule} />
+      <View style={styles.jumpRule} />
 
       {thisPlace.detail != null && (
-        <Text style={looks.detail}>{thisPlace.detail}</Text>
+        <Text style={styles.detail}>{thisPlace.detail}</Text>
       )}
 
       <FloatingPanel
@@ -185,21 +185,25 @@ interface PlaceRowProps {
 }
 
 function PlaceRow({ place, isHere, onPress }: PlaceRowProps) {
-  const looks = useLooks(describeLooks)
-  const panel = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const panel = useStyles(describePanelLooks)
 
   return (
     <PanelRow
       isChosen={isHere}
       onPress={onPress}
       role="option"
-      style={looks.place}
+      style={styles.place}
     >
       <View style={panel.markSlot}>{isHere && <CheckMark />}</View>
-      <Text style={[panel.words, isHere && panel.wordsChosen, looks.placeName]}>
+      <Text
+        style={[panel.words, isHere && panel.wordsChosen, styles.placeName]}
+      >
         {place.label}
       </Text>
-      {place.detail != null && <Text style={looks.detail}>{place.detail}</Text>}
+      {place.detail != null && (
+        <Text style={styles.detail}>{place.detail}</Text>
+      )}
     </PanelRow>
   )
 }
@@ -208,8 +212,8 @@ const JUMP_LINE_HEIGHT = 44
 const LEAST_LIST_WIDTH = 220
 const MOST_LIST_WIDTH = 320
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     horizontal: {
       height: 1,
       width: '100%',
@@ -273,22 +277,22 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickSeparatorLook(
   orientation: SeparatorOrientation,
-  looks: Looks,
+  styles: Styles,
 ): SeparatorLook {
   switch (orientation) {
     case 'horizontal':
-      return looks.horizontal
+      return styles.horizontal
 
     case 'vertical':
-      return looks.vertical
+      return styles.vertical
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

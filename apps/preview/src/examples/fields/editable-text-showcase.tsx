@@ -11,19 +11,19 @@ export function EditableTextShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.caption}>{copy.budgetTitle}</Text>
+        <Text style={styles.caption}>{copy.budgetTitle}</Text>
         <EditableText
           defaultValue={copy.titleText}
           entrance="none"
           label={copy.titleLabel}
           required={true}
-          textStyle={looks.title}
+          textStyle={styles.title}
           onSave={saveSlowly}
         />
       </View>
 
       <View>
-        <Text style={looks.caption}>{copy.clientLabel}</Text>
+        <Text style={styles.caption}>{copy.clientLabel}</Text>
         <EditableText
           defaultValue={copy.clientText}
           entrance="none"
@@ -34,14 +34,14 @@ export function EditableTextShowcase() {
       </View>
 
       <View>
-        <Text style={looks.caption}>{copy.noteLabel}</Text>
+        <Text style={styles.caption}>{copy.noteLabel}</Text>
         <EditableText
           defaultValue={copy.noteText}
           entrance="none"
           label={copy.noteLabel}
           multiline={true}
           placeholder={copy.placeholder}
-          textStyle={looks.note}
+          textStyle={styles.note}
           onSave={saveSlowly}
         />
       </View>
@@ -56,7 +56,7 @@ function saveSlowly() {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   caption: {
     marginBottom: 5,
     color: design.mutedForeground,

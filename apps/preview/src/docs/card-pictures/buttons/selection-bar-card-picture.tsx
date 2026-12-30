@@ -15,10 +15,10 @@ const ACTIONS: SelectionBarAction[] = [
 ]
 
 export function SelectionBarCardPicture() {
-  return <SelectionBar actions={ACTIONS} count={3} style={looks.sample} />
+  return <SelectionBar actions={ACTIONS} count={3} style={styles.sample} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 220,
   },

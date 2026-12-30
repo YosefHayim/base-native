@@ -57,7 +57,7 @@ export function ToggleSpread({ isOn, color, place }: ToggleSpreadProps) {
   if (place == null) {
     return (
       <Animated.View
-        style={[looks.whole, { backgroundColor: color, opacity: spread }]}
+        style={[styles.whole, { backgroundColor: color, opacity: spread }]}
       />
     )
   }
@@ -72,7 +72,7 @@ export function ToggleSpread({ isOn, color, place }: ToggleSpreadProps) {
   })
 
   return (
-    <View style={[looks.point, { start: place.start, top: place.top }]}>
+    <View style={[styles.point, { start: place.start, top: place.top }]}>
       <Animated.View
         style={{
           width: radius * 2,
@@ -96,7 +96,7 @@ export function readFarthestCorner(place: SpreadPlace): number {
   return Math.hypot(across, down)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     position: 'absolute',
     top: 0,

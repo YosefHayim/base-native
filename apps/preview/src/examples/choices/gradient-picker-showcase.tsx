@@ -23,11 +23,11 @@ export function GradientPickerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.playlist}>
-        <GradientFill style={looks.cover} value={cover} />
-        <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
-          <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <View style={styles.playlist}>
+        <GradientFill style={styles.cover} value={cover} />
+        <View style={styles.words}>
+          <Text style={styles.title}>{copy.showcaseTitle}</Text>
+          <Text accessibilityLiveRegion="polite" style={styles.line}>
             {pickLine(isSaved)}
           </Text>
         </View>
@@ -82,7 +82,7 @@ function pickLine(isSaved: boolean) {
   return copy.showcaseLine
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   playlist: {
     flexDirection: 'row',
     alignItems: 'center',

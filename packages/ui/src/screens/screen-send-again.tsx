@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { writeSecondsLeft } from './use-resend-wait'
 
@@ -42,22 +42,22 @@ export function ScreenSendAgain({
   onOtherEmail,
 }: ScreenSendAgainProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isCounting = secondsLeft > 0
   const canSendAgain = isCounting == false && isSending == false
 
   return (
-    <View style={[looks.row, isCentered && looks.centeredRow]}>
+    <View style={[styles.row, isCentered && styles.centeredRow]}>
       {isCounting && isSending == false && (
-        <View style={looks.link}>
-          <Text style={looks.counting}>
+        <View style={styles.link}>
+          <Text style={styles.counting}>
             {words.sendAgainIn(writeSecondsLeft(secondsLeft))}
           </Text>
         </View>
       )}
 
       {isSending && (
-        <View style={looks.link}>
+        <View style={styles.link}>
           <ActivityIndicator color={design.mutedForeground} />
         </View>
       )}
@@ -74,10 +74,10 @@ export function ScreenSendAgain({
 }
 
 function QuietLink({ label, onPress }: QuietLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLinkLook({ pressed }: PressableStateCallbackType) {
-    return [looks.link, pressed && looks.pressed]
+    return [styles.link, pressed && styles.pressed]
   }
 
   return (
@@ -87,13 +87,13 @@ function QuietLink({ label, onPress }: QuietLinkProps) {
       style={pickLinkLook}
       onPress={onPress}
     >
-      <Text style={looks.linkWords}>{label}</Text>
+      <Text style={styles.linkWords}>{label}</Text>
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -122,7 +122,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

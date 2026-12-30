@@ -12,9 +12,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
@@ -72,7 +72,7 @@ export function OptionList({
   showSelectAll,
   words,
 }: OptionListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const [search, setSearch] = useState('')
   const searchField = useRef<TextInputInstance>(null)
@@ -209,7 +209,7 @@ export function OptionList({
   const countWords = words.chosenCount(chosenValues.length, limit)
 
   return (
-    <View onKeyDown={handleKeyDown} style={looks.panel}>
+    <View onKeyDown={handleKeyDown} style={styles.panel}>
       {showSearch && (
         <SearchLine
           ref={searchField}
@@ -225,8 +225,8 @@ export function OptionList({
         />
       )}
 
-      <View style={looks.countRow}>
-        <Text style={looks.quietWords}>{countWords}</Text>
+      <View style={styles.countRow}>
+        <Text style={styles.quietWords}>{countWords}</Text>
 
         {showSelectAll && foundOptions.length > 0 && (
           <Pressable
@@ -234,7 +234,7 @@ export function OptionList({
             hitSlop={8}
             onPress={toggleEvery}
           >
-            <Text style={looks.everyWords}>{everyLabel}</Text>
+            <Text style={styles.everyWords}>{everyLabel}</Text>
           </Pressable>
         )}
       </View>
@@ -244,13 +244,13 @@ export function OptionList({
         keyboardShouldPersistTaps="handled"
         nestedScrollEnabled={true}
         role="group"
-        style={looks.scroller}
+        style={styles.scroller}
       >
         {groups.map(function showGroup(group) {
           return (
             <View key={group.title}>
               {group.title != null && (
-                <Text role="heading" style={looks.groupTitle}>
+                <Text role="heading" style={styles.groupTitle}>
                   {group.title}
                 </Text>
               )}
@@ -260,7 +260,7 @@ export function OptionList({
         })}
 
         {foundOptions.length == 0 && (
-          <Text style={looks.nothingFound}>{words.nothingFound}</Text>
+          <Text style={styles.nothingFound}>{words.nothingFound}</Text>
         )}
       </ScrollView>
 
@@ -277,7 +277,7 @@ function OptionRow({
   onPress,
   rememberRow,
 }: OptionRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const rowHeight = useRowHeight()
 
@@ -286,10 +286,10 @@ function OptionRow({
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.option,
+      styles.option,
       { minHeight: rowHeight },
-      (pressed || isHovered || isFocused) && looks.optionTouched,
-      isBlocked && looks.optionBlocked,
+      (pressed || isHovered || isFocused) && styles.optionTouched,
+      isBlocked && styles.optionBlocked,
     ]
   }
 
@@ -324,12 +324,12 @@ function OptionRow({
       onPress={onPress}
       style={pickRowLook}
     >
-      <View style={[looks.box, isChosen && looks.boxChosen]}>
+      <View style={[styles.box, isChosen && styles.boxChosen]}>
         {isChosen && <CheckMark color={design.primaryForeground} />}
       </View>
       <HighlightText
         search={search}
-        style={looks.optionWords}
+        style={styles.optionWords}
         text={option.label}
         variant="quiet"
       />
@@ -340,8 +340,8 @@ function OptionRow({
 const VISIBLE_ROWS = 6.5
 const BOX_SIDE = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     panel: {
       flexShrink: 1,
     },
@@ -415,7 +415,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -6,8 +6,8 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { LockIcon } from '../icons/single/lock-glyph'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import type { PrivacyPurpose } from './privacy-choices-rules'
@@ -66,7 +66,7 @@ interface LockedSignProps {
 
 // Stands where the switches of the others are, so nobody tries to press it.
 function LockedSign({ label }: LockedSignProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -74,9 +74,9 @@ function LockedSign({ label }: LockedSignProps) {
       accessibilityLabel={label}
       accessibilityRole="image"
       accessible={true}
-      style={looks.locked}
+      style={styles.locked}
     >
-      <Icon color={design.mutedForeground} height={20} name="lock" width={20} />
+      <LockIcon color={design.mutedForeground} height={20} width={20} />
     </View>
   )
 }
@@ -87,7 +87,7 @@ interface PurposeDetailsProps {
 }
 
 function PurposeDetails({ purpose, words }: PurposeDetailsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpen, setIsOpen] = useState(false)
   const { title, keeps = [], keptFor, sharedWith = [] } = purpose
 
@@ -102,7 +102,7 @@ function PurposeDetails({ purpose, words }: PurposeDetailsProps) {
   }
 
   function pickTriggerLook({ pressed }: PressableStateCallbackType) {
-    return [looks.trigger, pressed && looks.pressed]
+    return [styles.trigger, pressed && styles.pressed]
   }
 
   return (
@@ -116,12 +116,12 @@ function PurposeDetails({ purpose, words }: PurposeDetailsProps) {
           setIsOpen(isOpen == false)
         }}
       >
-        <Text style={looks.triggerWords}>{words.details}</Text>
+        <Text style={styles.triggerWords}>{words.details}</Text>
         <ScreenRowArrow open={isOpen} />
       </Pressable>
 
       {isOpen && (
-        <Entrance preset="fade" style={looks.facts}>
+        <Entrance preset="fade" style={styles.facts}>
           {keeps.length > 0 && (
             <PurposeFact label={words.keeps} value={keeps.join(', ')} />
           )}
@@ -141,12 +141,12 @@ interface PurposeFactProps {
 }
 
 function PurposeFact({ label, value }: PurposeFactProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessible={true} style={looks.fact}>
-      <Text style={looks.factLabel}>{label}</Text>
-      <Text style={looks.factValue}>{value}</Text>
+    <View accessible={true} style={styles.fact}>
+      <Text style={styles.factLabel}>{label}</Text>
+      <Text style={styles.factValue}>{value}</Text>
     </View>
   )
 }
@@ -154,8 +154,8 @@ function PurposeFact({ label, value }: PurposeFactProps) {
 const TOUCH_SIDE = 44
 const SWITCH_WIDTH = 48
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     locked: {
       width: SWITCH_WIDTH,
       alignItems: 'center',
@@ -201,7 +201,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

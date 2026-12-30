@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -21,7 +21,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
@@ -153,7 +153,7 @@ export function OrderSummary({
   style,
   entrance,
 }: OrderSummaryProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const screen = useWindowDimensions()
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
@@ -214,7 +214,7 @@ export function OrderSummary({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View style={[looks.card, variant == 'outline' && looks.outlined]}>
+      <View style={[styles.card, variant == 'outline' && styles.outlined]}>
         <Heading
           isFoldable={isFoldable}
           isOpen={isOpen}
@@ -224,7 +224,7 @@ export function OrderSummary({
         />
 
         <OrderSummaryFold isOpen={isOpen}>
-          <View style={looks.lines}>
+          <View style={styles.lines}>
             {lines.map(function showLine(line) {
               return (
                 <LineRow
@@ -237,10 +237,10 @@ export function OrderSummary({
             })}
           </View>
 
-          {children != null && <View style={looks.between}>{children}</View>}
+          {children != null && <View style={styles.between}>{children}</View>}
 
           {hasOnlyLines == false && (
-            <View style={looks.parts}>
+            <View style={styles.parts}>
               {parts.map(function showPart(part) {
                 return (
                   <PartRow
@@ -256,25 +256,25 @@ export function OrderSummary({
           )}
         </OrderSummaryFold>
 
-        <View style={looks.total}>
-          <View style={looks.totalRow}>
-            <View style={looks.totalWords}>
-              <Text style={looks.totalLabel}>{words.total}</Text>
+        <View style={styles.total}>
+          <View style={styles.totalRow}>
+            <View style={styles.totalWords}>
+              <Text style={styles.totalLabel}>{words.total}</Text>
 
-              <CrossFade name={changeWords} style={looks.change}>
-                <Text aria-hidden numberOfLines={2} style={looks.changeWords}>
+              <CrossFade name={changeWords} style={styles.change}>
+                <Text aria-hidden numberOfLines={2} style={styles.changeWords}>
                   {changeWords}
                 </Text>
               </CrossFade>
             </View>
 
-            <MovingNumber effect={numberEffect} style={looks.totalAmount}>
+            <MovingNumber effect={numberEffect} style={styles.totalAmount}>
               {writeAmount(total)}
             </MovingNumber>
           </View>
 
           {hasIncludedTax && (
-            <Text style={looks.quiet}>
+            <Text style={styles.quiet}>
               {`${words.taxIncluded} ${writeAmount(tax)}`}
             </Text>
           )}
@@ -356,23 +356,23 @@ function namePart(part: OrderPart, words: OrderSummaryPriceWords): string {
 }
 
 function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const turn = useTurn(isOpen)
 
   const words = (
     <>
-      <Text style={looks.title}>{title}</Text>
-      <Text style={looks.pieces}>{pieces}</Text>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.pieces}>{pieces}</Text>
     </>
   )
 
   if (isFoldable == false) {
-    return <View style={looks.heading}>{words}</View>
+    return <View style={styles.heading}>{words}</View>
   }
 
   function pickHeadingLook({ pressed }: PressableStateCallbackType) {
-    return [looks.heading, pressed && looks.pressed]
+    return [styles.heading, pressed && styles.pressed]
   }
 
   const rotate = turn.interpolate({
@@ -390,7 +390,7 @@ function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
     >
       {words}
       <Animated.View style={{ transform: [{ rotate }] }}>
-        <ChevronDownMark color={design.mutedForeground} size={16} />
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
       </Animated.View>
     </Pressable>
   )
@@ -422,26 +422,26 @@ function useTurn(isOpen: boolean): Animated.Value {
 }
 
 function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { title, description, quantity = 1, price, media } = line
 
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       {media}
 
-      <View style={looks.lineWords}>
-        <Text style={looks.lineTitle}>{title}</Text>
+      <View style={styles.lineWords}>
+        <Text style={styles.lineTitle}>{title}</Text>
 
-        {description != null && <Text style={looks.quiet}>{description}</Text>}
+        {description != null && <Text style={styles.quiet}>{description}</Text>}
 
         {quantity != 1 && (
           <Text
-            style={looks.quiet}
+            style={styles.quiet}
           >{`${quantity} × ${writeAmount(price)}`}</Text>
         )}
       </View>
 
-      <MovingNumber effect={numberEffect} style={looks.lineAmount}>
+      <MovingNumber effect={numberEffect} style={styles.lineAmount}>
         {writeAmount(readLineCents(line))}
       </MovingNumber>
     </View>
@@ -449,11 +449,13 @@ function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
 }
 
 function PartRow({ part, words, writeAmount, numberEffect }: PartRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.part}>
-      <Text style={[looks.partLabel, part.kind == 'discount' && looks.strong]}>
+    <View style={styles.part}>
+      <Text
+        style={[styles.partLabel, part.kind == 'discount' && styles.strong]}
+      >
         {namePart(part, words)}
       </Text>
 
@@ -468,18 +470,18 @@ function PartRow({ part, words, writeAmount, numberEffect }: PartRowProps) {
 }
 
 function PartAmount({ part, words, writeAmount, numberEffect }: PartRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (part.cents == null) {
-    return <Text style={looks.quiet}>{words.notKnownYet}</Text>
+    return <Text style={styles.quiet}>{words.notKnownYet}</Text>
   }
 
   if (part.kind == 'delivery' && part.cents == 0) {
-    return <Text style={looks.partAmount}>{words.free}</Text>
+    return <Text style={styles.partAmount}>{words.free}</Text>
   }
 
   return (
-    <MovingNumber effect={numberEffect} style={looks.partAmount}>
+    <MovingNumber effect={numberEffect} style={styles.partAmount}>
       {writeAmount(part.cents)}
     </MovingNumber>
   )
@@ -487,8 +489,8 @@ function PartAmount({ part, words, writeAmount, numberEffect }: PartRowProps) {
 
 const TOUCH_HEIGHT = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       alignSelf: 'stretch',
     },
@@ -628,7 +630,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Android adds room above the letters, which pushes a large amount down.
@@ -640,4 +642,4 @@ function pickEvenLines() {
   return {}
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

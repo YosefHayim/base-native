@@ -76,7 +76,7 @@ export function TextInput({
   const { isFocused, enterField, leaveField } = useFieldFocus()
   const look = [
     addSide(direction, style),
-    focusedLook != null && looks.withoutBrowserRing,
+    focusedLook != null && styles.withoutBrowserRing,
     isFocused && readFocusedLook(focusedLook),
   ]
 
@@ -112,13 +112,13 @@ function addSide(
   style: StyleProp<TextStyle>,
 ): StyleProp<TextStyle> {
   if (Platform.OS == 'web' && direction == 'rtl') {
-    return [looks.fromTheRight, style]
+    return [styles.fromTheRight, style]
   }
 
   return style
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fromTheRight: {
     textAlign: 'right',
   },

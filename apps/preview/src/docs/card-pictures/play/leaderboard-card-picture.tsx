@@ -8,12 +8,12 @@ export function LeaderboardCardPicture() {
     <Leaderboard
       label={copy.sampleLabel}
       players={copy.podiumPlayers}
-      style={looks.board}
+      style={styles.board}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     width: 220,
     alignSelf: 'center',

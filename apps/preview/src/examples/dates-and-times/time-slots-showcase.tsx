@@ -44,9 +44,9 @@ export function TimeSlotsShowcase() {
   if (isBooked) {
     return (
       <ShowcaseSheet view="booked">
-        <View style={looks.booked}>
-          <Text style={looks.title}>{copy.showcaseBookedTitle}</Text>
-          <Text style={looks.bookedLine}>
+        <View style={styles.booked}>
+          <Text style={styles.title}>{copy.showcaseBookedTitle}</Text>
+          <Text style={styles.bookedLine}>
             {writeStart(copy.showcaseBookedLine)}
           </Text>
         </View>
@@ -69,9 +69,9 @@ export function TimeSlotsShowcase() {
 
   return (
     <ShowcaseSheet view="choosing">
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <TimeSlots
@@ -96,7 +96,7 @@ export function TimeSlotsShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

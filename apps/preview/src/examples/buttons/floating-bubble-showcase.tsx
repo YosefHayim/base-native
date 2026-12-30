@@ -45,28 +45,28 @@ export function FloatingBubbleShowcase() {
     <ShowcaseSheet>
       <WindowBox
         id="bubble-screen"
-        style={looks.screen}
+        style={styles.screen}
         windowLooks={screenLooks}
       >
-        <View style={looks.page}>
-          <Text style={looks.quiet}>{words.date}</Text>
+        <View style={styles.page}>
+          <Text style={styles.quiet}>{words.date}</Text>
 
-          <View style={looks.route}>
+          <View style={styles.route}>
             <Place code={words.fromCode} name={words.from} />
-            <View style={looks.way}>
-              <View style={looks.wayLine} />
+            <View style={styles.way}>
+              <View style={styles.wayLine} />
               <Icon color="foreground" height={20} name="plane" width={20} />
-              <View style={looks.wayLine} />
+              <View style={styles.wayLine} />
             </View>
             <Place code={words.toCode} isAtEnd name={words.to} />
           </View>
 
-          <View style={looks.facts}>
+          <View style={styles.facts}>
             {words.facts.map(function showFact(fact) {
               return (
-                <View key={fact.id} style={looks.fact}>
-                  <Text style={looks.quiet}>{fact.name}</Text>
-                  <Text style={looks.factValue}>{fact.value}</Text>
+                <View key={fact.id} style={styles.fact}>
+                  <Text style={styles.quiet}>{fact.name}</Text>
+                  <Text style={styles.factValue}>{fact.value}</Text>
                 </View>
               )
             })}
@@ -76,9 +76,9 @@ export function FloatingBubbleShowcase() {
             <View>
               {words.stops.map(function showStop(stop) {
                 return (
-                  <View key={stop.id} style={looks.stop}>
-                    <Text style={looks.stopTime}>{stop.time}</Text>
-                    <Text style={looks.stopName}>{stop.name}</Text>
+                  <View key={stop.id} style={styles.stop}>
+                    <Text style={styles.stopTime}>{stop.time}</Text>
+                    <Text style={styles.stopName}>{stop.name}</Text>
                   </View>
                 )
               })}
@@ -86,9 +86,9 @@ export function FloatingBubbleShowcase() {
           )}
 
           {isMessageShown && (
-            <View style={looks.message}>
-              <Text style={looks.sender}>{words.agent}</Text>
-              <Text style={looks.messageWords}>{words.message}</Text>
+            <View style={styles.message}>
+              <Text style={styles.sender}>{words.agent}</Text>
+              <Text style={styles.messageWords}>{words.message}</Text>
               <Button
                 entrance="none"
                 label={words.hideMessage}
@@ -100,8 +100,8 @@ export function FloatingBubbleShowcase() {
           )}
 
           {isBubbleShown == false && (
-            <View style={looks.gone}>
-              <Text aria-live="polite" style={looks.quiet}>
+            <View style={styles.gone}>
+              <Text aria-live="polite" style={styles.quiet}>
                 {words.removed}
               </Text>
               <Button
@@ -115,12 +115,12 @@ export function FloatingBubbleShowcase() {
           )}
         </View>
 
-        <View onLayout={measureBar} style={looks.bar}>
+        <View onLayout={measureBar} style={styles.bar}>
           {words.tabs.map(function showTab(tab, place) {
             const isCurrent = place == 0
 
             return (
-              <View key={tab.id} style={looks.tab}>
+              <View key={tab.id} style={styles.tab}>
                 <Icon
                   color={pickTabInk(isCurrent)}
                   height={20}
@@ -128,7 +128,7 @@ export function FloatingBubbleShowcase() {
                   width={20}
                 />
                 <Text
-                  style={[looks.tabLabel, isCurrent && looks.currentTabLabel]}
+                  style={[styles.tabLabel, isCurrent && styles.currentTabLabel]}
                 >
                   {tab.label}
                 </Text>
@@ -146,12 +146,12 @@ export function FloatingBubbleShowcase() {
             onPress={toggleMessage}
             onRemove={removeBubble}
           >
-            <Text style={looks.initials}>{words.initials}</Text>
+            <Text style={styles.initials}>{words.initials}</Text>
           </FloatingBubble>
         )}
       </WindowBox>
 
-      <Text style={looks.quiet}>{words.hint}</Text>
+      <Text style={styles.quiet}>{words.hint}</Text>
     </ShowcaseSheet>
   )
 }
@@ -164,9 +164,9 @@ interface PlaceProps {
 
 function Place({ code, name, isAtEnd = false }: PlaceProps) {
   return (
-    <View style={isAtEnd && looks.placeAtEnd}>
-      <Text style={looks.code}>{code}</Text>
-      <Text style={looks.quiet}>{name}</Text>
+    <View style={isAtEnd && styles.placeAtEnd}>
+      <Text style={styles.code}>{code}</Text>
+      <Text style={styles.quiet}>{name}</Text>
     </View>
   )
 }
@@ -187,7 +187,7 @@ const screenLooks: WindowLook[] = [
   { below: narrowestTablet, look: { marginInline: -18 } },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     height: 440,
     marginTop: -24,

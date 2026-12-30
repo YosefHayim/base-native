@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -28,7 +28,7 @@ const CORNER_WIDTH = 3
 
 export function CropFrame({ isMoving, ...frameSize }: CropFrameProps) {
   const { isCircle, frameWidthShare, frameHeightShare, stageRatio } = frameSize
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const guides = useFade(isMoving)
 
@@ -45,8 +45,8 @@ export function CropFrame({ isMoving, ...frameSize }: CropFrameProps) {
   }
 
   return (
-    <View pointerEvents="none" style={looks.whole}>
-      <Animated.View style={[looks.whole, { opacity: veil }]}>
+    <View pointerEvents="none" style={styles.whole}>
+      <Animated.View style={[styles.whole, { opacity: veil }]}>
         <Svg
           height="100%"
           viewBox={`0 0 ${STAGE_UNITS} ${STAGE_UNITS / stageRatio}`}
@@ -60,24 +60,24 @@ export function CropFrame({ isMoving, ...frameSize }: CropFrameProps) {
         </Svg>
       </Animated.View>
 
-      <View style={[looks.frame, spot]}>
+      <View style={[styles.frame, spot]}>
         <Animated.View
-          style={[looks.guides, isCircle && looks.round, { opacity: guides }]}
+          style={[styles.guides, isCircle && styles.round, { opacity: guides }]}
         >
-          <View style={[looks.lineAcross, looks.firstThirdDown]} />
-          <View style={[looks.lineAcross, looks.secondThirdDown]} />
-          <View style={[looks.lineDown, looks.firstThirdAcross]} />
-          <View style={[looks.lineDown, looks.secondThirdAcross]} />
+          <View style={[styles.lineAcross, styles.firstThirdDown]} />
+          <View style={[styles.lineAcross, styles.secondThirdDown]} />
+          <View style={[styles.lineDown, styles.firstThirdAcross]} />
+          <View style={[styles.lineDown, styles.secondThirdAcross]} />
         </Animated.View>
 
-        <View style={[looks.edge, isCircle && looks.round]} />
+        <View style={[styles.edge, isCircle && styles.round]} />
 
         {isCircle == false && (
           <>
-            <View style={[looks.corner, looks.topStart]} />
-            <View style={[looks.corner, looks.topEnd]} />
-            <View style={[looks.corner, looks.bottomStart]} />
-            <View style={[looks.corner, looks.bottomEnd]} />
+            <View style={[styles.corner, styles.topStart]} />
+            <View style={[styles.corner, styles.topEnd]} />
+            <View style={[styles.corner, styles.bottomStart]} />
+            <View style={[styles.corner, styles.bottomEnd]} />
           </>
         )}
       </View>
@@ -129,10 +129,10 @@ function drawVeil({
   return `${stage}M${left} ${top}h${width}v${height}h${-width}Z`
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const cornerPlace = 1 - CORNER_WIDTH
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     whole: {
       position: 'absolute',
       top: 0,
@@ -221,7 +221,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

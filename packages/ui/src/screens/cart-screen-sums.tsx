@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { MovingNumber } from '../motion/moving-number'
 import type { OrderPart } from '../shop/order-summary-sums'
 import { Text } from '../words-and-labels/text'
@@ -28,10 +28,10 @@ export function CartSums({
   writeAmount,
   children,
 }: CartSumsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.whole}>
+    <View style={styles.whole}>
       {freeDeliveryFrom != null && delivery.kind != 'unknown' && (
         <WayToFreeDelivery
           delivery={delivery}
@@ -43,12 +43,12 @@ export function CartSums({
 
       {children}
 
-      <View style={looks.sums}>
+      <View style={styles.sums}>
         {parts.map(function showPart(part) {
           return (
-            <View key={part.id} style={looks.sum}>
-              <Text style={looks.label}>{namePart(part, words)}</Text>
-              <MovingNumber style={looks.amount}>
+            <View key={part.id} style={styles.sum}>
+              <Text style={styles.label}>{namePart(part, words)}</Text>
+              <MovingNumber style={styles.amount}>
                 {writePartAmount({ part, words, writeAmount })}
               </MovingNumber>
             </View>
@@ -104,7 +104,7 @@ function WayToFreeDelivery({
   words,
   writeAmount,
 }: WayToFreeDeliveryProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let sentence = words.freeNow
   let share = 1
 
@@ -116,18 +116,18 @@ function WayToFreeDelivery({
   }
 
   return (
-    <View style={looks.way}>
-      <Text style={looks.wayWords}>{sentence}</Text>
-      <View aria-hidden style={looks.wayTrack}>
-        <View style={[looks.wayFilled, { flexGrow: share }]} />
+    <View style={styles.way}>
+      <Text style={styles.wayWords}>{sentence}</Text>
+      <View aria-hidden style={styles.wayTrack}>
+        <View style={[styles.wayFilled, { flexGrow: share }]} />
         <View style={{ flexGrow: 1 - share }} />
       </View>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       gap: 20,
     },
@@ -173,7 +173,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

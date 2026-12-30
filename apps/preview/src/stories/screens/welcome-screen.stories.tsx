@@ -22,7 +22,7 @@ const meta = {
   // The pages need a height to share, as a phone gives them.
   render: function showOnPhone(args) {
     return (
-      <View style={looks.phone}>
+      <View style={styles.phone}>
         <WelcomeScreen {...args} />
       </View>
     )
@@ -190,7 +190,7 @@ export const WithLessMotion: Story = {
 export const OnePage: Story = {
   render: function showOnePage({ onStart }) {
     return (
-      <View style={looks.phone}>
+      <View style={styles.phone}>
         <WelcomeScreen pages={welcomePages.slice(0, 1)} onStart={onStart} />
       </View>
     )
@@ -198,7 +198,7 @@ export const OnePage: Story = {
   play: seeNothingToTurn,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: PHONE_WIDTH,
     height: 760,

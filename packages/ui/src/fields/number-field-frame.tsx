@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -56,21 +56,21 @@ export function TypedFieldFrame({
   frameRef,
   children,
 }: TypedFieldFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hasError = error != null && error != ''
 
   return (
-    <Entrance preset={entrance} style={[looks.fill, style]}>
-      <View style={isDisabled && looks.disabled}>
-        <Text style={looks.label}>{label}</Text>
+    <Entrance preset={entrance} style={[styles.fill, style]}>
+      <View style={isDisabled && styles.disabled}>
+        <Text style={styles.label}>{label}</Text>
 
         <View
           ref={frameRef}
           collapsable={false}
           style={[
-            looks.frame,
-            isFocused && looks.frameFocused,
-            hasError && looks.frameInvalid,
+            styles.frame,
+            isFocused && styles.frameFocused,
+            hasError && styles.frameInvalid,
           ]}
         >
           {children}
@@ -106,14 +106,14 @@ export function describeField({ description, error, noteId }: FieldNoteProps) {
 }
 
 function FieldNote({ description, error, noteId }: FieldNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (error != null && error != '') {
     return (
       <Text
         accessibilityRole="alert"
         id={noteId}
-        style={[looks.note, looks.error]}
+        style={[styles.note, styles.error]}
       >
         {error}
       </Text>
@@ -125,7 +125,7 @@ function FieldNote({ description, error, noteId }: FieldNoteProps) {
   }
 
   return (
-    <Text accessibilityLiveRegion="polite" id={noteId} style={looks.note}>
+    <Text accessibilityLiveRegion="polite" id={noteId} style={styles.note}>
       {description}
     </Text>
   )
@@ -186,8 +186,8 @@ export function useNumberAlign() {
   return 'left'
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Otherwise a field in a centered place is as narrow as its number.
     fill: {
       alignSelf: 'stretch',
@@ -227,7 +227,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

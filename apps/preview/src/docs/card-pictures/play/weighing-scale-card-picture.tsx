@@ -13,12 +13,12 @@ export function WeighingScaleCardPicture() {
       defaultWeights={twoReasons}
       endLabel={copy.showcase.go}
       startLabel={copy.showcase.stay}
-      style={looks.scale}
+      style={styles.scale}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scale: {
     width: 260,
   },

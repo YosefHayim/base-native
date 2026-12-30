@@ -84,7 +84,7 @@ export const RightToLeft: Story = {
   render: function showRightToLeft() {
     return (
       <DirectionProvider direction="rtl">
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <CompareChanges
             after={hebrewAfter}
             before={hebrewBefore}
@@ -97,7 +97,7 @@ export const RightToLeft: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 340,
   },

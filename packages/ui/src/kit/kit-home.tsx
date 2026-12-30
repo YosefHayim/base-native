@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { Text } from 'touchmade/text'
@@ -20,7 +20,7 @@ export function KitHome({
   insets,
   onOpenScreen,
 }: KitHomeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const pageRoom = {
     paddingTop: insets.top + PAGE_PADDING,
     paddingBottom: insets.bottom + PAGE_PADDING,
@@ -28,11 +28,11 @@ export function KitHome({
 
   return (
     <ScrollView
-      contentContainerStyle={[looks.content, pageRoom]}
+      contentContainerStyle={[styles.content, pageRoom]}
       keyboardShouldPersistTaps="handled"
-      style={looks.page}
+      style={styles.page}
     >
-      <Text aria-level={1} role="heading" style={looks.title}>
+      <Text aria-level={1} role="heading" style={styles.title}>
         My app
       </Text>
 
@@ -61,8 +61,8 @@ export function KitHome({
 
 const PAGE_PADDING = 20
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       flex: 1,
       backgroundColor: design.background,
@@ -82,7 +82,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

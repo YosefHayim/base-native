@@ -46,7 +46,7 @@ export function ApprovalCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.days}>
+      <View style={styles.days}>
         {copy.showcaseDays.map(function showDay(day) {
           return (
             <CalendarDay
@@ -68,11 +68,11 @@ export function ApprovalCardShowcase() {
         value={answer}
       />
 
-      <View style={looks.footer}>
+      <View style={styles.footer}>
         <CrossFade name={String(answer == 'waiting')}>
-          <View style={looks.answerRoom}>
+          <View style={styles.answerRoom}>
             {answer == 'waiting' && (
-              <Text style={looks.hint}>{copy.showcaseHint}</Text>
+              <Text style={styles.hint}>{copy.showcaseHint}</Text>
             )}
 
             {answer != 'waiting' && (
@@ -97,21 +97,21 @@ function CalendarDay({ dayName, events }: CalendarDayProps) {
   })
 
   return (
-    <View style={looks.day}>
-      <Text style={looks.dayName}>{dayName}</Text>
+    <View style={styles.day}>
+      <Text style={styles.dayName}>{dayName}</Text>
 
       <CrossFade name={eventTimes.join(', ')}>
-        <View style={looks.events}>
+        <View style={styles.events}>
           {events.map(function showEvent(event) {
             const isDentist = event.name == copy.showcaseOldVisit.name
 
             return (
               <View
                 key={event.time}
-                style={[looks.event, isDentist && looks.dentist]}
+                style={[styles.event, isDentist && styles.dentist]}
               >
-                <Text style={looks.eventTime}>{event.time}</Text>
-                <Text numberOfLines={1} style={looks.eventName}>
+                <Text style={styles.eventTime}>{event.time}</Text>
+                <Text numberOfLines={1} style={styles.eventName}>
                   {event.name}
                 </Text>
               </View>
@@ -137,7 +137,7 @@ function CalendarMark() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   days: {
     flexDirection: 'row',
     gap: 12,

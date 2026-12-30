@@ -13,7 +13,7 @@ const PEOPLE_IN_ROW = 5
 // The same five people in every look, so only the drawing differs.
 export function PeopleRow({ people, size }: PeopleRowProps) {
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       {chosenPeople.slice(0, PEOPLE_IN_ROW).map(function showPerson(example) {
         return (
           <Avatar
@@ -30,7 +30,7 @@ export function PeopleRow({ people, size }: PeopleRowProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: 8,

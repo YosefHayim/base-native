@@ -41,7 +41,7 @@ export function AddressBookExamples() {
           <FullAddressBook />
         </ExampleCase>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl">
               <AddressBook
                 addresses={[hebrewHome, office]}
@@ -100,7 +100,7 @@ function FullAddressBook() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

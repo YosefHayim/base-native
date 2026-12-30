@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Animated, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
@@ -29,7 +29,7 @@ export function PageHeaderPicture({
   scrolledDown,
   staysInBar,
 }: PageHeaderPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const { distance, smallestScale, moveDown } = journey
@@ -93,15 +93,15 @@ export function PageHeaderPicture({
   return (
     <Animated.View
       pointerEvents="none"
-      style={[looks.picture, place, { transformOrigin }, pickMovement()]}
+      style={[styles.picture, place, { transformOrigin }, pickMovement()]}
     >
       {picture}
     </Animated.View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picture: {
       position: 'absolute',
       overflow: 'hidden',
@@ -111,7 +111,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -10,7 +10,11 @@ import {
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -63,7 +67,7 @@ export function Blister({
   onFocus,
   onMount,
 }: BlisterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const [heldName, setHeldName] = useState<string>()
@@ -241,33 +245,33 @@ export function Blister({
       onResponderTerminate={letGo}
       onResponderTerminationRequest={giveTouchToScrolling}
       onStartShouldSetResponder={canTakeTouch}
-      style={[looks.cell, takeable && looks.takeable]}
+      style={[styles.cell, takeable && styles.takeable]}
       tabIndex={tabIndex}
       {...(Platform.OS == 'web' && webClicks)}
     >
-      <View style={[looks.dome, domeSize]}>
+      <View style={[styles.dome, domeSize]}>
         <Socket look={look} shape={shape} />
 
-        <Animated.View style={[looks.layer, tornMove]}>
+        <Animated.View style={[styles.layer, tornMove]}>
           <TornFoil id={dose.id} shape={shape} />
         </Animated.View>
 
-        <Animated.View style={[looks.layer, pillMove]}>
+        <Animated.View style={[styles.layer, pillMove]}>
           <Pill color={dose.color} shape={shape} />
         </Animated.View>
 
-        <Animated.View style={[looks.layer, dentMove]}>
+        <Animated.View style={[styles.layer, dentMove]}>
           <DomeDent shape={shape} />
         </Animated.View>
 
-        <Animated.View style={[looks.layer, lightMove]}>
+        <Animated.View style={[styles.layer, lightMove]}>
           <DomeLight shape={shape} />
         </Animated.View>
       </View>
 
       <Text
         numberOfLines={1}
-        style={[looks.label, look == 'due' && looks.dueLabel]}
+        style={[styles.label, look == 'due' && styles.dueLabel]}
       >
         {dose.label}
       </Text>
@@ -292,8 +296,8 @@ function giveTouchToScrolling() {
   return Platform.OS != 'web'
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     cell: {
       flex: 1,
       minHeight: 44,
@@ -334,7 +338,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

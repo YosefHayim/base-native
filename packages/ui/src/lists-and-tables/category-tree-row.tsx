@@ -9,10 +9,11 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
-import { ChevronDownMark, ChevronRightMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { MinusIcon } from '../icons/single/minus-glyph'
 import { Text } from '../words-and-labels/text'
 import type { CategoryRow, PickedPart } from './category-tree-rules'
 
@@ -42,7 +43,7 @@ export function CategoryTreeRow({
   ref,
 }: CategoryTreeRowProps) {
   const { category, level, hasChildren, isOpen, isDisabled } = row
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const indentSteps = Math.min(level - 1, MOST_INDENT_STEPS)
 
@@ -76,9 +77,9 @@ export function CategoryTreeRow({
       accessibilityLabel={joinWords(category.label, countWords)}
       style={function pickRowLook({ pressed }) {
         return [
-          looks.row,
+          styles.row,
           { paddingStart: indentSteps * INDENT },
-          pressed && isDisabled == false && looks.pressedRow,
+          pressed && isDisabled == false && styles.pressedRow,
         ]
       }}
       tabIndex={pickTabIndex(isTabStop)}
@@ -91,53 +92,54 @@ export function CategoryTreeRow({
         return (
           <View
             key={step}
-            style={[looks.guide, { start: step * INDENT + CHEVRON_WIDTH / 2 }]}
+            style={[styles.guide, { start: step * INDENT + CHEVRON_WIDTH / 2 }]}
           />
         )
       })}
 
-      {hasChildren == false && <View style={looks.chevron} />}
+      {hasChildren == false && <View style={styles.chevron} />}
 
       {hasChildren && (
         <Pressable
           accessible={false}
           aria-hidden={true}
           focusable={false}
-          style={looks.chevron}
+          style={styles.chevron}
           tabIndex={-1}
           onPress={handleChevronPress}
         >
-          {isOpen && <ChevronDownMark color={design.mutedForeground} />}
+          {isOpen && (
+            <ChevronDownIcon color={design.mutedForeground} width={16} />
+          )}
           {isOpen == false && (
-            <ChevronRightMark color={design.mutedForeground} />
+            <ChevronRightIcon color={design.mutedForeground} width={16} />
           )}
         </Pressable>
       )}
 
       <View
         style={[
-          looks.box,
-          pickedPart != 'none' && looks.filledBox,
-          isDisabled && looks.disabled,
+          styles.box,
+          pickedPart != 'none' && styles.filledBox,
+          isDisabled && styles.disabled,
         ]}
       >
         {pickedPart == 'all' && <CheckMark color={design.primaryForeground} />}
         {pickedPart == 'some' && (
-          <Icon
+          <MinusIcon
             color="primaryForeground"
             height={PARTLY_MARK_SIDE}
-            name="minus"
             strokeWidth={2.5}
             width={PARTLY_MARK_SIDE}
           />
         )}
       </View>
 
-      <Text style={[looks.label, isDisabled && looks.disabled]}>
+      <Text style={[styles.label, isDisabled && styles.disabled]}>
         {category.label}
       </Text>
 
-      {countWords != '' && <Text style={looks.count}>{countWords}</Text>}
+      {countWords != '' && <Text style={styles.count}>{countWords}</Text>}
     </Pressable>
   )
 }
@@ -226,10 +228,10 @@ function listSteps(stepCount: number): readonly number[] {
   return [...Array(stepCount).keys()]
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const roundestCorner = 5
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     row: {
       minHeight: ROW_HEIGHT,
       flexDirection: 'row',
@@ -288,7 +290,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

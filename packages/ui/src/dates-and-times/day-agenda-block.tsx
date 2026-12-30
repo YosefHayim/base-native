@@ -11,7 +11,7 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
@@ -105,11 +105,11 @@ export function AgendaBlock({
   onStep,
   onCancel,
 }: AgendaBlockProps) {
-  const looks = useLooks(describeBlockLooks)
+  const styles = useStyles(describeBlockLooks)
   const blockRef = useRef<ComponentRef<typeof View>>(null)
   const isHeld = heldGrip != null && isGap == false
   const placeStyle = useBlockPlace(frame, isHeld, pickSettleTime(isGap))
-  const variantLooks = pickVariantLooks(event, isPast, looks)
+  const variantLooks = pickVariantLooks(event, isPast, styles)
 
   const innerHeight = frame.height - BLOCK_GAP
   const hasTimeLine = innerHeight >= TIME_LINE_HEIGHT
@@ -228,10 +228,10 @@ export function AgendaBlock({
   return (
     <Animated.View
       style={[
-        looks.place,
-        isAtDayEdge == false && looks.placeBesideOther,
+        styles.place,
+        isAtDayEdge == false && styles.placeBesideOther,
         placeStyle,
-        isHeld && looks.heldPlace,
+        isHeld && styles.heldPlace,
       ]}
     >
       <View
@@ -240,11 +240,11 @@ export function AgendaBlock({
         aria-describedby={pickHintId(isChangeable, hintId)}
         ref={blockRef}
         style={[
-          looks.block,
+          styles.block,
           variantLooks.block,
-          isTouchable && looks.touchable,
-          isHeld && looks.heldBlock,
-          isGap && looks.gapBlock,
+          isTouchable && styles.touchable,
+          isHeld && styles.heldBlock,
+          isGap && styles.gapBlock,
         ]}
         {...(isTouchable && buttonParts)}
       >
@@ -253,28 +253,28 @@ export function AgendaBlock({
             aria-hidden
             maxFontSizeMultiplier={1.1}
             numberOfLines={1}
-            style={looks.gapTime}
+            style={styles.gapTime}
           >
             {isNarrow && startWords}
             {isNarrow == false && timeWords}
           </Text>
         )}
 
-        <View style={[looks.bar, variantLooks.bar, isGap && looks.unseen]} />
+        <View style={[styles.bar, variantLooks.bar, isGap && styles.unseen]} />
 
         <View
           aria-hidden
           style={[
-            looks.words,
-            hasRoomAbove && looks.wordsWithRoom,
-            hasTimeLine == false && looks.wordsInOneLine,
-            isGap && looks.unseen,
+            styles.words,
+            hasRoomAbove && styles.wordsWithRoom,
+            hasTimeLine == false && styles.wordsInOneLine,
+            isGap && styles.unseen,
           ]}
         >
           <Text
             maxFontSizeMultiplier={1.1}
             numberOfLines={1}
-            style={[looks.title, variantLooks.title]}
+            style={[styles.title, variantLooks.title]}
           >
             {event.title}
           </Text>
@@ -283,7 +283,7 @@ export function AgendaBlock({
             <Text
               maxFontSizeMultiplier={1.1}
               numberOfLines={1}
-              style={[looks.detail, variantLooks.detail]}
+              style={[styles.detail, variantLooks.detail]}
             >
               {isNarrow && startWords}
               {isNarrow == false && timeWords}
@@ -294,7 +294,7 @@ export function AgendaBlock({
             <Text
               maxFontSizeMultiplier={1.1}
               numberOfLines={1}
-              style={[looks.detail, variantLooks.detail]}
+              style={[styles.detail, variantLooks.detail]}
             >
               {event.description}
             </Text>
@@ -310,14 +310,14 @@ export function AgendaBlock({
           accessible={Platform.OS == 'web'}
           importantForAccessibility="no"
           onKeyDown={handleGripKeyDown}
-          style={[looks.grip, { height: gripHeight }, RESIZE_CURSOR]}
+          style={[styles.grip, { height: gripHeight }, RESIZE_CURSOR]}
           tabIndex={0}
           {...describeTouches(event, 'end')}
         >
           {hasRoomAbove && (
             <View
               pointerEvents="none"
-              style={[looks.gripSign, variantLooks.gripSign]}
+              style={[styles.gripSign, variantLooks.gripSign]}
             />
           )}
         </View>
@@ -488,24 +488,24 @@ type BlockLooks = ReturnType<typeof describeBlockLooks>
 function pickVariantLooks(
   event: AgendaEvent,
   isPast: boolean,
-  looks: BlockLooks,
+  styles: BlockLooks,
 ) {
   if (event.variant == 'primary' && isPast == false) {
     return {
-      block: looks.primaryBlock,
-      bar: looks.noBar,
-      title: looks.primaryTitle,
-      detail: looks.primaryDetail,
-      gripSign: looks.primaryGripSign,
+      block: styles.primaryBlock,
+      bar: styles.noBar,
+      title: styles.primaryTitle,
+      detail: styles.primaryDetail,
+      gripSign: styles.primaryGripSign,
     }
   }
 
-  const title = isPast && looks.pastTitle
+  const title = isPast && styles.pastTitle
 
   if (event.variant == 'outline') {
     return {
-      block: looks.outlineBlock,
-      bar: looks.noBar,
+      block: styles.outlineBlock,
+      bar: styles.noBar,
       title,
       detail: null,
       gripSign: null,
@@ -514,7 +514,7 @@ function pickVariantLooks(
 
   return {
     block: null,
-    bar: isPast && looks.pastBar,
+    bar: isPast && styles.pastBar,
     title,
     detail: null,
     gripSign: null,
@@ -524,7 +524,7 @@ function pickVariantLooks(
 function describeBlockLooks(design: Design) {
   const radius = Math.min(design.radiusMedium, 8)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       paddingBottom: BLOCK_GAP,
@@ -653,7 +653,7 @@ function describeBlockLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeBlockLooks)
+prepareStyles(describeBlockLooks)

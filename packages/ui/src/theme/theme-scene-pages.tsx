@@ -171,13 +171,13 @@ function BothPages({ children }: ThemeScenePagesProps) {
 
   return (
     <SharedScenePages value={pages}>
-      <View collapsable={false} ref={rootRef} style={[looks.pages, backdrop]}>
+      <View collapsable={false} ref={rootRef} style={[styles.pages, backdrop]}>
         <PageLayer
           color={colors[oldTheme].page}
           placed={findPiece('old', 0)}
           size={size}
         >
-          <View collapsable={false} ref={firstPageRef} style={looks.page}>
+          <View collapsable={false} ref={firstPageRef} style={styles.page}>
             {children}
           </View>
         </PageLayer>
@@ -229,7 +229,7 @@ function PageCopy({ name, theme, color, children, onReady }: PageCopyProps) {
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
       ref={copyRef}
-      style={[looks.page, { backgroundColor: color }]}
+      style={[styles.page, { backgroundColor: color }]}
       onLayout={handleLayout}
     >
       <SharedScenePages value={SECOND_PAGE}>
@@ -417,7 +417,7 @@ const WHOLE_FIRST_PAGE: PlacedPiece = {
   place: 1,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pages: {
     flex: 1,
     overflow: 'hidden',

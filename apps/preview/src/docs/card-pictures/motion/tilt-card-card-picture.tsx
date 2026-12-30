@@ -6,14 +6,14 @@ import copy from '@/copy/tilt-card.json'
 
 export function TiltCardCardPicture() {
   return (
-    <View style={looks.turned}>
-      <TiltCard radius={14} style={looks.outside}>
-        <View style={looks.card}>
+    <View style={styles.turned}>
+      <TiltCard radius={14} style={styles.outside}>
+        <View style={styles.card}>
           <TiltLayer depth={50}>
-            <Text style={looks.title}>{copy.sampleTitle}</Text>
+            <Text style={styles.title}>{copy.sampleTitle}</Text>
           </TiltLayer>
           <TiltLayer depth={25}>
-            <Text style={looks.line}>{copy.sampleLine}</Text>
+            <Text style={styles.line}>{copy.sampleLine}</Text>
           </TiltLayer>
         </View>
       </TiltCard>
@@ -21,7 +21,7 @@ export function TiltCardCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Leans a little already, so a still picture shows what it does.
   turned: {
     transform: [

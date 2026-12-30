@@ -19,15 +19,16 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { Spinner } from './spinner'
@@ -90,7 +91,7 @@ export function PullToRefresh({
   style,
   entrance,
 }: PullToRefreshProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
   const frozenPhase = readFrozenPhase(status)
@@ -447,7 +448,7 @@ export function PullToRefresh({
   const travelLook = {
     transform: [{ translateY: travel }],
   }
-  const clipLook = [looks.clip, style]
+  const clipLook = [styles.clip, style]
 
   return (
     <Entrance preset={entrance}>
@@ -472,7 +473,9 @@ export function PullToRefresh({
         }
         style={clipLook}
       >
-        <Animated.View style={[pickColumnLook(frozenPhase, looks), travelLook]}>
+        <Animated.View
+          style={[pickColumnLook(frozenPhase, styles), travelLook]}
+        >
           <PullCue cues={cues} phase={shownPhase} />
           {children}
         </Animated.View>
@@ -506,14 +509,14 @@ export function pickPullPhase(gesture: PullGesture): PullStatus {
 }
 
 function PullCue({ phase, cues }: PullCueProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const cue = readCue(phase, cues)
 
   if (cue == null) {
-    return <View style={looks.cue} />
+    return <View style={styles.cue} />
   }
 
-  const cueLook = pickCueLook(phase, looks)
+  const cueLook = pickCueLook(phase, styles)
   const isRefreshing = phase == 'refreshing'
 
   return (
@@ -522,7 +525,7 @@ function PullCue({ phase, cues }: PullCueProps) {
       accessibilityLiveRegion={readLiveRegion(isRefreshing)}
       aria-busy={isRefreshing}
       accessible={true}
-      style={looks.cue}
+      style={styles.cue}
     >
       <PullMark phase={phase} />
       <Text style={cueLook}>{cue}</Text>
@@ -538,10 +541,10 @@ function PullMark({ phase }: PullMarkProps) {
       return null
 
     case 'pulling':
-      return <ChevronDownMark color={design.foreground} />
+      return <ChevronDownIcon color={design.foreground} width={16} />
 
     case 'ready':
-      return <ChevronUpMark color={design.foreground} />
+      return <ChevronUpIcon color={design.foreground} width={16} />
 
     case 'refreshing':
       return <Spinner entrance="none" size="lg" />
@@ -558,8 +561,8 @@ const PULL_SLOP = 8
 const PULL_MOVE_MILLISECONDS = 180
 const DONE_HOLD_MILLISECONDS = 700
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     clip: {
       width: '100%',
       overflow: 'hidden',
@@ -593,10 +596,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function readFrozenPhase(phase: PullStatus | undefined): PullStatus | null {
   if (phase == null) {
@@ -628,12 +631,12 @@ function isFrozenCueOpen(frozenPhase: PullStatus | null) {
   return true
 }
 
-function pickColumnLook(frozenPhase: PullStatus | null, looks: Looks) {
+function pickColumnLook(frozenPhase: PullStatus | null, styles: Styles) {
   if (isFrozenCueOpen(frozenPhase)) {
-    return looks.columnOpen
+    return styles.columnOpen
   }
 
-  return looks.column
+  return styles.column
 }
 
 function readShownPhase(
@@ -666,22 +669,22 @@ function readCue(phase: PullStatus, cues: PullCues): string | null {
   }
 }
 
-function pickCueLook(phase: PullStatus, looks: Looks) {
+function pickCueLook(phase: PullStatus, styles: Styles) {
   switch (phase) {
     case 'idle':
-      return looks.cueQuiet
+      return styles.cueQuiet
 
     case 'pulling':
-      return looks.cueQuiet
+      return styles.cueQuiet
 
     case 'ready':
-      return looks.cueArmed
+      return styles.cueArmed
 
     case 'refreshing':
-      return looks.cueQuiet
+      return styles.cueQuiet
 
     case 'done':
-      return looks.cueArmed
+      return styles.cueArmed
   }
 }
 
@@ -799,4 +802,4 @@ function readPullHandlers(
   return pan.panHandlers
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

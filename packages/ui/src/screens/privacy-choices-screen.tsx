@@ -9,9 +9,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { useLocale } from '../design/locale'
@@ -19,6 +19,7 @@ import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { shieldScene } from '../illustrations/illustration-shield'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -145,7 +146,7 @@ function Choices({
   locale,
   words,
 }: ChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const [savedIds, setSavedIds] = useState(givenIds)
   const [acceptedIds, setAcceptedIds] = useState(function readFirstIds() {
@@ -234,7 +235,7 @@ function Choices({
     <ScreenFrame
       words={{ back: words.back }}
       footer={
-        <View style={looks.footer}>
+        <View style={styles.footer}>
           <Receivers receivers={receivers} words={words} />
 
           <View accessibilityLiveRegion="polite">
@@ -270,8 +271,8 @@ function Choices({
 
           {/* A no is as easy as a yes: same size, same look, side by side. */}
           {isSaved == false && optionalPurposes.length > 0 && (
-            <View style={looks.quickAnswers}>
-              <View style={looks.quickAnswer}>
+            <View style={styles.quickAnswers}>
+              <View style={styles.quickAnswer}>
                 <ScreenButton
                   disabled={isSending && saveWay != 'necessary'}
                   isWaiting={isWaitingFor('necessary')}
@@ -282,7 +283,7 @@ function Choices({
                   }}
                 />
               </View>
-              <View style={looks.quickAnswer}>
+              <View style={styles.quickAnswer}>
                 <ScreenButton
                   disabled={isSending && saveWay != 'all'}
                   isWaiting={isWaitingFor('all')}
@@ -327,7 +328,7 @@ interface ReceiversProps {
 
 // Changes with every switch, so people see what a yes does before they save it.
 function Receivers({ receivers, words }: ReceiversProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let line = words.sharedWithNobody
   let sign: IconName = 'lock'
@@ -338,9 +339,9 @@ function Receivers({ receivers, words }: ReceiversProps) {
   }
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.receivers}>
+    <View accessibilityLiveRegion="polite" style={styles.receivers}>
       <Icon color={design.mutedForeground} height={18} name={sign} width={18} />
-      <Text style={looks.receiversWords}>{line}</Text>
+      <Text style={styles.receiversWords}>{line}</Text>
     </View>
   )
 }
@@ -350,21 +351,20 @@ interface SavedNoteProps {
 }
 
 function SavedNote({ words }: SavedNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <Entrance preset="fade" style={looks.saved}>
-      <Icon
+    <Entrance preset="fade" style={styles.saved}>
+      <CheckIcon
         color={design.foreground}
         height={22}
-        name="check"
         strokeWidth={2}
         width={22}
       />
-      <View style={looks.savedWords}>
-        <Text style={looks.savedTitle}>{words.saved}</Text>
-        <Text style={looks.savedLine}>{words.changeLater}</Text>
+      <View style={styles.savedWords}>
+        <Text style={styles.savedTitle}>{words.saved}</Text>
+        <Text style={styles.savedLine}>{words.changeLater}</Text>
       </View>
     </Entrance>
   )
@@ -376,10 +376,10 @@ interface PolicyLinkProps {
 }
 
 function PolicyLink({ label, onPress }: PolicyLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.policy, pressed && looks.pressed]
+    return [styles.policy, pressed && styles.pressed]
   }
 
   return (
@@ -389,7 +389,7 @@ function PolicyLink({ label, onPress }: PolicyLinkProps) {
       style={pickLook}
       onPress={onPress}
     >
-      <Text style={looks.policyWords}>{label}</Text>
+      <Text style={styles.policyWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -399,21 +399,21 @@ interface LoadingChoicesProps {
 }
 
 function LoadingChoices({ label }: LoadingChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View accessible={true} aria-busy={true} aria-label={label} role="status">
       {LOADING_WIDTHS.map(function showLoadingRow(width) {
         return (
-          <View key={width} style={looks.loadingRow}>
-            <View style={looks.loadingWords}>
+          <View key={width} style={styles.loadingRow}>
+            <View style={styles.loadingWords}>
               <Skeleton
                 entrance="none"
-                style={[looks.loadingTitle, { width }]}
+                style={[styles.loadingTitle, { width }]}
               />
-              <Skeleton entrance="none" style={looks.loadingLine} />
+              <Skeleton entrance="none" style={styles.loadingLine} />
             </View>
-            <Skeleton entrance="none" style={looks.loadingSwitch} />
+            <Skeleton entrance="none" style={styles.loadingSwitch} />
           </View>
         )
       })}
@@ -423,8 +423,8 @@ function LoadingChoices({ label }: LoadingChoicesProps) {
 
 const LOADING_WIDTHS = [148, 112, 164, 126] as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     footer: {
       gap: 12,
     },
@@ -507,7 +507,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

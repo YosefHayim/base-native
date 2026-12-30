@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { countFittingChips, type MultiSelectOption } from './multi-select-rules'
 
@@ -39,7 +39,7 @@ export function ChosenChips({
   removeLabel,
   disabled,
 }: ChosenChipsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [rowWidth, setRowWidth] = useState(0)
   const [widths, setWidths] = useState<MeasuredWidths>({})
 
@@ -77,7 +77,7 @@ export function ChosenChips({
     <View
       onLayout={rememberRowWidth}
       pointerEvents="box-none"
-      style={looks.row}
+      style={styles.row}
     >
       {shownOptions.map(function showChip(option) {
         function handleRemovePress() {
@@ -96,8 +96,8 @@ export function ChosenChips({
       })}
 
       {foldedCount > 0 && (
-        <View pointerEvents="none" style={looks.folded}>
-          <Text numberOfLines={1} style={looks.words}>
+        <View pointerEvents="none" style={styles.folded}>
+          <Text numberOfLines={1} style={styles.words}>
             +{foldedCount}
           </Text>
         </View>
@@ -107,7 +107,7 @@ export function ChosenChips({
         aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
-        style={looks.unseenRow}
+        style={styles.unseenRow}
       >
         {measuredOptions.map(function measureChip(option) {
           function rememberWidth(event: LayoutChangeEvent) {
@@ -130,10 +130,10 @@ export function ChosenChips({
 }
 
 function Chip({ label, onRemovePress, removeLabel, disabled }: ChipProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View pointerEvents="box-none" style={looks.chip}>
+    <View pointerEvents="box-none" style={styles.chip}>
       <ChipLabel label={label} />
 
       <Pressable
@@ -143,7 +143,7 @@ function Chip({ label, onRemovePress, removeLabel, disabled }: ChipProps) {
         disabled={disabled}
         hitSlop={REMOVE_TOUCH_MARGIN}
         onPress={onRemovePress}
-        style={looks.remove}
+        style={styles.remove}
       >
         <Cross />
       </Pressable>
@@ -152,23 +152,23 @@ function Chip({ label, onRemovePress, removeLabel, disabled }: ChipProps) {
 }
 
 function UnseenChip({ label }: ChipLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View pointerEvents="none" style={looks.chip}>
+    <View pointerEvents="none" style={styles.chip}>
       <ChipLabel label={label} />
-      <View style={looks.remove} />
+      <View style={styles.remove} />
     </View>
   )
 }
 
 // A press on the words goes through to the field's own button.
 function ChipLabel({ label }: ChipLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View pointerEvents="none" style={looks.chipLabel}>
-      <Text numberOfLines={1} style={looks.words}>
+    <View pointerEvents="none" style={styles.chipLabel}>
+      <Text numberOfLines={1} style={styles.words}>
         {label}
       </Text>
     </View>
@@ -198,11 +198,11 @@ const FOLDED_WIDTH = 40
 const REMOVE_TOUCH_MARGIN = 8
 const CHIP_INSET = 5
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const chipHeight = design.controlHeight - CHIP_INSET * 2
   const chipCorner = Math.max(design.radiusMedium - CHIP_INSET, 0)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     row: {
       flexGrow: 1,
       flexShrink: 1,
@@ -258,7 +258,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -30,7 +30,7 @@ export function ScrollProgressRing({ track }: ScrollProgressRingProps) {
   }
 
   return (
-    <View aria-hidden style={looks.ring}>
+    <View aria-hidden style={styles.ring}>
       <Svg height={SIDE} width={SIDE}>
         {/* The first word is at the top, not at the side. */}
         <G transform={`rotate(-90 ${SIDE / 2} ${SIDE / 2})`}>
@@ -116,7 +116,7 @@ const AROUND = 2 * Math.PI * RADIUS
 const GAP = 3
 const STEPS = 240
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     width: SIDE,

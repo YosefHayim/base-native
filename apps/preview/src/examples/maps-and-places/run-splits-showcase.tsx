@@ -9,9 +9,9 @@ import { LAKE_RUN } from '@/examples/maps-and-places/run-splits-run'
 export function RunSplitsShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseDate}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseDate}</Text>
       </View>
 
       <RunSplits entrance="none" points={LAKE_RUN} />
@@ -19,7 +19,7 @@ export function RunSplitsShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

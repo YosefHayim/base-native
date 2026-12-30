@@ -20,18 +20,18 @@ export function HighlightTextShowcase() {
         value={search}
       />
 
-      <View style={looks.dishes}>
+      <View style={styles.dishes}>
         {copy.dishes.map(function showDish(dish) {
           return (
             <View key={dish.name}>
               <HighlightText
                 search={search}
-                style={looks.name}
+                style={styles.name}
                 text={dish.name}
               />
               <HighlightText
                 search={search}
-                style={looks.line}
+                style={styles.line}
                 text={dish.line}
               />
             </View>
@@ -42,7 +42,7 @@ export function HighlightTextShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   dishes: {
     gap: 14,
   },

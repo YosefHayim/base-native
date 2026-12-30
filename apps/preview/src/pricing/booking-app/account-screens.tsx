@@ -98,13 +98,13 @@ export function PastVisits({ story, onNext, onBack }: AppScreenProps) {
           const paidPrice = pickPlace(firstServices, visit.service).price
 
           return (
-            <View key={visit.date} style={looks.past}>
+            <View key={visit.date} style={styles.past}>
               <ServicePicture height={48} service={service} width={60} />
-              <View style={looks.pastWords}>
-                <Text numberOfLines={1} style={looks.pastName}>
+              <View style={styles.pastWords}>
+                <Text numberOfLines={1} style={styles.pastName}>
                   {service.name}
                 </Text>
-                <Text style={looks.pastLine}>
+                <Text style={styles.pastLine}>
                   {`${visit.date}, ${writePrice(paidPrice)}`}
                 </Text>
               </View>
@@ -282,7 +282,7 @@ export function DeleteAccount({ onBack }: AppScreenProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   past: {
     minHeight: 78,
     flexDirection: 'row',

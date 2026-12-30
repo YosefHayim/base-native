@@ -37,15 +37,15 @@ export function ChatSearch({
   }
 
   return (
-    <View style={[looks.bar, { borderColor: design.border }]}>
-      <View style={looks.fieldRow}>
+    <View style={[styles.bar, { borderColor: design.border }]}>
+      <View style={styles.fieldRow}>
         <SearchBar
           autoFocus={true}
           entrance="none"
           label={messagesWords.searchChat}
           placeholder={messagesWords.searchChat}
           showCancel={false}
-          style={looks.field}
+          style={styles.field}
           value={search}
           onCancel={onClose}
           onChangeText={onSearchChange}
@@ -53,17 +53,17 @@ export function ChatSearch({
         <Pressable
           accessibilityLabel={messagesWords.endSearch}
           accessibilityRole="button"
-          style={looks.step}
+          style={styles.step}
           onPress={onClose}
         >
           <CloseMark color={design.foreground} />
         </Pressable>
       </View>
 
-      <View style={looks.results}>
+      <View style={styles.results}>
         <Text
           accessibilityLiveRegion="polite"
-          style={[looks.count, { color: design.mutedForeground }]}
+          style={[styles.count, { color: design.mutedForeground }]}
         >
           {count}
         </Text>
@@ -103,7 +103,7 @@ function StepButton({ icon, label, disabled, onPress }: StepButtonProps) {
       accessibilityLabel={label}
       accessibilityRole="button"
       disabled={disabled}
-      style={[looks.step, disabled && looks.stepOff]}
+      style={[styles.step, disabled && styles.stepOff]}
       onPress={onPress}
     >
       <Icon color={design.foreground} height={22} name={icon} width={22} />
@@ -111,7 +111,7 @@ function StepButton({ icon, label, disabled, onPress }: StepButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bar: {
     borderBottomWidth: StyleSheet.hairlineWidth,
     paddingTop: 8,

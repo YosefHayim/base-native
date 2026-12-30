@@ -27,7 +27,7 @@ export function DetailListExamples() {
           <DetailList
             details={copy.contactDetails}
             entrance="none"
-            style={looks.wide}
+            style={styles.wide}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -38,7 +38,7 @@ export function DetailListExamples() {
             columns="one"
             details={copy.bankDetails}
             entrance="none"
-            style={looks.narrow}
+            style={styles.narrow}
           />
         </ExampleCase>
 
@@ -47,7 +47,7 @@ export function DetailListExamples() {
             columns="one"
             details={PAYMENT_DETAILS}
             entrance="none"
-            style={looks.narrow}
+            style={styles.narrow}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -55,7 +55,7 @@ export function DetailListExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     width: '100%',
     maxWidth: 680,

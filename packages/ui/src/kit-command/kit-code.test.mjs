@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, test } from 'vitest'
 
-import packageDetails from '../../package.json'
+import { listPublishedNames } from '../component-copies.mjs'
 import { kitChoices } from './kit-choices.mjs'
 import { readKitCode, settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
 
@@ -35,13 +35,11 @@ function keepsThePlaces() {
 }
 
 function hasAPlaceForEveryComponent() {
-  const namesWithoutPlace = Object.keys(packageDetails.exports)
-    .map(function readName(path) {
-      return path.replace('./', '')
-    })
-    .filter(function hasNoPlace(name) {
+  const namesWithoutPlace = listPublishedNames().filter(
+    function hasNoPlace(name) {
       return kitChoices.includes(name) == false
-    })
+    },
+  )
 
   // A new component? Add it to the end of kit-choices.mjs.
   expect(namesWithoutPlace).toEqual([])

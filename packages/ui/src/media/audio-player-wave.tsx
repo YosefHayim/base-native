@@ -14,7 +14,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -87,7 +87,7 @@ export function AudioPlayerWave({
   onSeek,
 }: AudioPlayerWaveProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [width, setWidth] = useState(0)
@@ -339,10 +339,10 @@ export function AudioPlayerWave({
         onFocus={showFocus}
         onKeyDown={seekByKey}
         onLayout={rememberWidth}
-        style={[looks.track, isFocused && looks.focused]}
+        style={[styles.track, isFocused && styles.focused]}
         tabIndex={0}
       >
-        <View aria-hidden={true} pointerEvents="none" style={looks.drawing}>
+        <View aria-hidden={true} pointerEvents="none" style={styles.drawing}>
           <WaveBars
             barWidth={sizes.barWidth}
             color={design.switchTrack}
@@ -350,7 +350,7 @@ export function AudioPlayerWave({
             width={width}
           />
 
-          <View style={[looks.played, { width: playedWidth }]}>
+          <View style={[styles.played, { width: playedWidth }]}>
             <WaveBars
               barWidth={sizes.barWidth}
               color={design.primary}
@@ -362,8 +362,8 @@ export function AudioPlayerWave({
           {width > 0 && (
             <View
               style={[
-                looks.head,
-                scrub != null && looks.heldHead,
+                styles.head,
+                scrub != null && styles.heldHead,
                 { start: playedWidth },
               ]}
             />
@@ -400,10 +400,10 @@ interface WaveBarsProps {
 }
 
 function WaveBars({ color, outline, width, barWidth }: WaveBarsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.bars, { width }]}>
+    <View style={[styles.bars, { width }]}>
       <Svg height={WAVE_HEIGHT} width={width}>
         <Path
           d={outline}
@@ -422,13 +422,13 @@ interface ChapterMarkProps {
 }
 
 function ChapterMark({ place }: ChapterMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (place == null) {
     return null
   }
 
-  return <View style={[looks.chapterMark, { start: place }]} />
+  return <View style={[styles.chapterMark, { start: place }]} />
 }
 
 function findPlace(position: number, view: WaveView, width: number): number {
@@ -506,8 +506,8 @@ const CLOSE_MILLISECONDS = 320
 const KEY_SECONDS = 5
 const PAGE_KEY_SECONDS = 15
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     track: {
       height: WAVE_HEIGHT + 12,
       justifyContent: 'center',
@@ -565,7 +565,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

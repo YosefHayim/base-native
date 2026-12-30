@@ -201,7 +201,7 @@ export function IconsPanel() {
 function IconWall({ set }: { set: IconSet }) {
   return (
     <MenuLive href={set.href} title={set.title}>
-      <View key={set.title} style={looks.wall}>
+      <View key={set.title} style={styles.wall}>
         {set.wall}
       </View>
     </MenuLive>
@@ -217,13 +217,13 @@ function WallCell({ perRow, children }: WallCellProps) {
   const side = wallSide / perRow
 
   return (
-    <View style={[looks.cell, { width: side, height: side }]}>{children}</View>
+    <View style={[styles.cell, { width: side, height: side }]}>{children}</View>
   )
 }
 
 const wallSide = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wall: {
     width: wallSide,
     height: wallSide,

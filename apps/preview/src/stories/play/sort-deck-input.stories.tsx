@@ -148,7 +148,7 @@ async function readWordsFromRightToLeft({ canvas }: PlayStep) {
 
 function showInANarrowPlace() {
   return (
-    <View style={looks.narrow}>
+    <View style={styles.narrow}>
       <Expenses sides={THREE_SIDES} />
     </View>
   )
@@ -216,7 +216,7 @@ export const ButtonsStayInsideANarrowPlace: Story = {
   play: keepButtonsInside,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrow: {
     width: 218,
   },

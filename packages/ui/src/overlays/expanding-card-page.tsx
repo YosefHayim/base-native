@@ -21,14 +21,14 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { AnimatedText } from '../words-and-labels/text'
 import {
   type CardParts,
@@ -88,7 +88,7 @@ export function ExpandingCardPage({
   onClose,
 }: ExpandingCardPageProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const goBack = useWindowBackButton(open, onClose)
@@ -438,11 +438,11 @@ export function ExpandingCardPage({
         ref={stageRef}
         // Places are measured from the left edge in both directions.
         dir="ltr"
-        style={[looks.stage, describePhoneDirection('ltr')]}
+        style={[styles.stage, describePhoneDirection('ltr')]}
       >
         <Animated.View
           style={[
-            looks.scrim,
+            styles.scrim,
             { opacity: Animated.multiply(growth, scrimLight) },
           ]}
         >
@@ -451,22 +451,22 @@ export function ExpandingCardPage({
             aria-hidden
             focusable={false}
             onPress={onClose}
-            style={looks.fill}
+            style={styles.fill}
             tabIndex={-1}
           />
         </Animated.View>
 
         {travel != null && (
-          <Animated.View style={[looks.card, describeCardMove(travel)]}>
+          <Animated.View style={[styles.card, describeCardMove(travel)]}>
             <Animated.View
               style={[
-                looks.shadow,
+                styles.shadow,
                 describeCorners(travel),
                 { opacity: growth },
               ]}
             />
 
-            <Animated.View style={[looks.window, describeCorners(travel)]}>
+            <Animated.View style={[styles.window, describeCorners(travel)]}>
               <ScrollView
                 bounces={false}
                 onScroll={rememberScroll}
@@ -484,7 +484,7 @@ export function ExpandingCardPage({
                   }}
                 >
                   <Animated.View
-                    style={[looks.picture, describePictureMove(travel)]}
+                    style={[styles.picture, describePictureMove(travel)]}
                   >
                     {picture}
                   </Animated.View>
@@ -492,7 +492,7 @@ export function ExpandingCardPage({
                   <AnimatedText
                     accessibilityRole="header"
                     style={[
-                      looks.title,
+                      styles.title,
                       describeTitleSize(design, travel.title.growth),
                       describeWordMove(travel.title),
                     ]}
@@ -503,7 +503,7 @@ export function ExpandingCardPage({
                   {description != null && (
                     <AnimatedText
                       style={[
-                        looks.description,
+                        styles.description,
                         describeDescriptionSize(
                           design,
                           travel.description.growth,
@@ -525,7 +525,7 @@ export function ExpandingCardPage({
                     <View
                       dir={pageDirection}
                       style={[
-                        looks.body,
+                        styles.body,
                         describePhoneDirection(pageDirection),
                         { paddingBottom: design.dialogPadding + bottomInset },
                       ]}
@@ -539,7 +539,7 @@ export function ExpandingCardPage({
               <Animated.View
                 pointerEvents="box-none"
                 style={[
-                  looks.closePlace,
+                  styles.closePlace,
                   { top: topInset, opacity: arrive(BODY_ARRIVES_AT) },
                 ]}
               >
@@ -554,16 +554,16 @@ export function ExpandingCardPage({
                     hitSlop={CLOSE_REACH}
                     onPress={onClose}
                     ref={closeRef}
-                    style={looks.close}
+                    style={styles.close}
                   >
-                    <CloseMark color={design.foreground} />
+                    <CloseIcon color={design.foreground} width={16} />
                   </Pressable>
                 </View>
               </Animated.View>
 
               <Animated.View
                 style={[
-                  looks.edge,
+                  styles.edge,
                   describeCorners(travel),
                   travel.fillsScreen && { opacity: move(1, 0) },
                 ]}
@@ -680,8 +680,8 @@ const CLOSE_REACH = 8
 const CLOSE_SIDE = 36
 const CLOSE_MARGIN = 14
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       flex: 1,
       overflow: 'hidden',
@@ -759,7 +759,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

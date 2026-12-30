@@ -1,13 +1,13 @@
 ---
 
 name: touchmade
-description: Builds React Native and Expo screens from Touchmade, a library of components and whole app screens that are copied into the app. Use when an app has `touchmade` in its package.json or a `components/ui/design/design-provider.tsx` file, or when the user names Touchmade. Also use when an Expo or React Native app without any component library needs UI (a screen, form, button, picker, calendar, chart, chat, sheet, toast, checkout, sign in, onboarding, dark mode, theme), to ask the user whether to add Touchmade before anything is installed or changed.
+description: Builds React Native and Expo screens from Touchmade, a library of components and whole app screens that are copied into the app. Use when an app has `touchmade` in its package.json or a `touchmade.json` file, or when the user names Touchmade. Also use when an Expo or React Native app without any component library needs UI (a screen, form, button, picker, calendar, chart, chat, sheet, toast, checkout, sign in, onboarding, dark mode, theme), to ask the user whether to add Touchmade before anything is installed or changed.
 license: MIT
 ---
 
 # Touchmade
 
-A command copies the source of a component into the app, and from then on the file belongs to the app. There are no class names and there is no build step.
+A command copies one file for each component into the app, and from then on that file belongs to the app. Everything else it imports comes from the npm package `touchmade`. There are no class names and there is no build step.
 
 Never write a component, a prop or an import from memory. The list grows, so read it each time.
 
@@ -15,29 +15,19 @@ Never write a component, a prop or an import from memory. The list grows, so rea
 
 Go on when one of these is true:
 
-- The app has `touchmade` in `package.json`, or a `components/ui/design/design-provider.tsx`. In version 3 that file lies directly in `components/ui/`.
+- The app has `touchmade` in `package.json`, or a `touchmade.json`. An app from version 3 or 4 may only have a `design-provider.tsx` in `components/ui/`.
 - The user named Touchmade in the request.
 
-Otherwise **stop and ask the user first**. Say that Touchmade would install two packages, copy files into the app, and change the root layout and `app.json`. If the app has another component library, name it in the question. Without a yes, or when you can't ask, build the screen without Touchmade.
+Otherwise **stop and ask the user first**. Say that Touchmade would install packages, copy files into the app, and change the root layout and `app.json`. If the app has another component library, name it in the question. Without a yes, or when you can't ask, build the screen without Touchmade.
 
 ## 1. Prepare the app once
 
 Check every step, also in an app that has Touchmade already. Only skip what you have seen in the file that the step names.
 
 1. Look at `expo` in `package.json`. Touchmade works with Expo 58 and 59. With another version, stop and tell the user.
-2. `touchmade` is in `package.json`. If not, install it with the package manager of the app:
-
-   ```sh
-   npm install touchmade
-   ```
-
-3. **`react-native-svg` is in `package.json` too.** Most components draw with it. If it isn't there, run this, even when `node_modules` has it:
-
-   ```sh
-   npx expo install react-native-svg
-   ```
-
-4. Look at the installed version with `npm ls touchmade`. This skill is written for version 4. An app with version 3 has other prop names and no folders in `components/ui/`. Ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md). Without a yes, the app stays on version 3, and some things are different: leave out step 6 and `search`, run `npx touchmade add` inside `src` with one name per command, and leave the folder out of every import, so `buttons/button` is only `button`. Never use `--dry-run`, `--view` or `--diff` there: version 3 doesn't know them and writes the files. Take every prop from the copied file.
+2. `add` installs what a component needs: `touchmade`, and `react-native-svg` when the component draws with it. With `--no-install` it installs nothing, and then you run what it prints.
+3. **An app with whole folders in `components/ui/`, such as `buttons/` and `design/`, is from version 4.** It keeps working and keeps getting whole folders. To change over, ask the user first, save their changes, delete the folder and add the components again.
+4. Look at the installed version with `npm ls touchmade`, if it is there. This skill is written for version 4. Version 5 copies one file for each component, and this skill says so already. An app with version 3 has other prop names and no folders in `components/ui/`. Ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md). Without a yes, the app stays on version 3, and some things are different: leave out step 6 and `search`, run `npx touchmade add` inside `src` with one name per command, and leave the folder out of every import, so `buttons/button` is only `button`. Never use `--dry-run`, `--view` or `--diff` there: version 3 doesn't know them and writes the files. Take every prop from the copied file.
 5. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
 6. Save where the components go. In a monorepo, go into the app first:
 
@@ -46,22 +36,22 @@ Check every step, also in an app that has Touchmade already. Only skip what you 
    ```
 
    It writes the folder into `touchmade.json`, and from then on every command works from any folder of the app. In an app with `src` that is `src/components/ui`, because `@/` means `src` there. Is `touchmade.json` there already? Then skip this step. For another folder, add `--path <folder>`.
-7. Add the first components (part 3). They bring `design/design.ts` and `design/design-provider.tsx`.
-8. Put one provider around the whole app. With Expo Router that is the root `_layout.tsx`. Keep what is already in it, and put the provider around it:
+7. `init` also writes `app-design.tsx` into that folder, with the app's design. Put `<AppDesign>` around the whole app. With Expo Router that is the root `_layout.tsx`. Keep what is already in it.
+8. Set the design in `app-design.tsx`:
 
    ```tsx
-   import { Stack } from 'expo-router'
-   import { createDesign } from '@/components/ui/design/design'
-   import { DesignProvider, prepareDesign } from '@/components/ui/design/design-provider'
+   import type { ReactNode } from 'react'
+   import { createDesign } from 'touchmade/design'
+   import { DesignProvider, prepareDesign } from 'touchmade/design-provider'
 
    const design = createDesign({ brand: '#0f766e', corners: 'round' })
 
    prepareDesign(design)
 
-   export default function RootLayout() {
+   export function AppDesign({ children }: { children: ReactNode }) {
      return (
        <DesignProvider colorMode="system" design={design}>
-         <Stack screenOptions={{ headerShown: false }} />
+         {children}
        </DesignProvider>
      )
    }
@@ -108,8 +98,8 @@ npx touchmade add time-slots choice-card button text
 ```
 
 - A name is the last part of the address, `time-slots`, not the title, "Time slots". One wrong name, and nothing is copied. The answer shows the closest names.
-- Every file they need comes along, each in the folder of its purpose. The command prints where.
-- Import from the copied file, with its folder. The examples on the website say `touchmade/time-slots`. In the app it is `@/components/ui/dates-and-times/time-slots`, or a relative path when the app has no `@/`.
+- Each name becomes one file, such as `components/ui/time-slots.tsx`. The command prints where. What the file imports comes from the package, and an added component uses your own copy of another one when the app has it.
+- Import from the copied file. The examples on the website say `touchmade/time-slots`. In the app it is `@/components/ui/time-slots`, or a relative path when the app has no `@/`.
 - A file that is already there and differs stays as it is, and is listed under `Kept`. Run the same command with `--diff`: the line with a minus is the one of the app, the line with a plus is the one of this version. Don't add `--overwrite` before you know why it differs.
 - `--dry-run` shows which files would come, and `--view` shows their code. Both write nothing.
 - It stops at files "of an older version": they are from version 3. Follow [references/change-a-copy.md](references/change-a-copy.md), and don't add `--beside`.
@@ -151,10 +141,10 @@ The text of the component has the exact props and an example. Ask the user befor
 ## 7. Common mistakes
 
 - **An import with `@/` doesn't find a copied file:** the command ran next to `src`, without `touchmade.json`. Run `npx touchmade init --path src/components/ui`, and add them again. Then delete the misplaced files, but only the ones that the first command listed as written. The `components` folder next to `src` may hold files of the user, so never delete the folder itself.
-- **Type errors inside `components/ui/`:** old and new files are mixed. Look at what the command lists under `Kept`. Don't repair the copied file.
-- **One component has other corners or colors than the rest:** it is imported from `touchmade/…`, which has a provider of its own. Import the copied file.
+- **Type errors inside `components/ui/`:** the package is older than a copied file, so run `npm install touchmade@latest`. In an app with whole folders from version 4, old and new files are mixed: look at what the command lists under `Kept`. Don't repair the copied file.
+- **A change to a component doesn't show:** it is imported from `touchmade/…`. Import the copied file.
 - **A color isn't drawn on the web:** there, a color of the design is a CSS variable, so `${design.primary}22` is nothing. For a paler one, use a `View` with that color and `opacity`.
-- **A page stays light in the dark:** its styles use `design` imported from `design.ts`, or a fixed color. Use `useLooks` or `useDesign()` inside the component.
+- **A page stays light in the dark:** its styles use `design` imported from `touchmade/design`, or a fixed color. Use `useStyles` or `useDesign()` inside the component.
 - **The last choices of a `toggle-group` are cut off:** it doesn't wrap. Use a `chip-group`.
 - **A long chat is slow:** use `MessageScrollerList` with `messages` and `renderMessage`, not `MessageScrollerContent`. It draws only what is near the screen.
 - **The main button of a whole screen isn't at the bottom:** the screen is inside a `ScrollView`. Take it out.
@@ -164,7 +154,7 @@ The text of the component has the exact props and an example. Ask the user befor
 
 ## 8. Check the result
 
-1. `touchmade` and `react-native-svg` are both in `package.json`.
+1. `touchmade` is in `package.json`, and `react-native-svg` when the command asked for it.
 2. `npx tsc --noEmit` has no errors. If only `global.css`, `.module.css` or the address of a page of the app is wrong, run `npx expo customize tsconfig.json`: it writes the missing types.
 3. `npx expo export -p web` works, if the app runs on the web. That isn't enough: an app that builds can still open an empty page.
 4. Open every screen and look at it, light and dark, 390 wide and 320 wide. Nothing is cut off, and every text can be read.

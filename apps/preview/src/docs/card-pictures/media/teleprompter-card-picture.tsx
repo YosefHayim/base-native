@@ -4,10 +4,10 @@ import { Teleprompter } from 'touchmade/teleprompter'
 import copy from '@/copy/teleprompter.json'
 
 export function TeleprompterCardPicture() {
-  return <Teleprompter size="sm" style={looks.prompter} text={copy.speech} />
+  return <Teleprompter size="sm" style={styles.prompter} text={copy.speech} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   prompter: {
     width: 260,
     height: 250,

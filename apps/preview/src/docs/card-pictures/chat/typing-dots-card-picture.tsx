@@ -6,10 +6,10 @@ import { giveFace } from '@/docs/example-apps/example-people'
 const WRITERS = [{ name: 'Noa' }, { name: 'Daan' }].map(giveFace)
 
 export function TypingDotsCardPicture() {
-  return <TypingDots people={WRITERS} style={looks.middle} />
+  return <TypingDots people={WRITERS} style={styles.middle} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     alignSelf: 'center',
   },

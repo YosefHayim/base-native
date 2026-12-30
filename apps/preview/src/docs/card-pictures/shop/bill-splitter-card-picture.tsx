@@ -8,13 +8,13 @@ export function BillSplitterCardPicture() {
     <BillSplitter
       defaultValue={copy.sampleShares}
       people={copy.samplePeople}
-      style={looks.bill}
+      style={styles.bill}
       total={copy.sampleTotal}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bill: {
     width: 220,
     maxWidth: '100%',

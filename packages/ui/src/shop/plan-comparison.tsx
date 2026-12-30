@@ -21,7 +21,7 @@ import {
 } from 'react-native'
 import { Toggle } from '../choices/toggle'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -131,7 +131,7 @@ export function PlanComparison({
   style,
   entrance,
 }: PlanComparisonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('planComparison', englishWords, passedWords)
   const { fontScale } = useWindowDimensions()
   const isMotionReduced = useReducedMotion()
@@ -240,9 +240,9 @@ export function PlanComparison({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       {canHideRows && (
-        <View style={looks.tools}>
+        <View style={styles.tools}>
           <Toggle
             entrance="none"
             onPressedChange={setIsShort}
@@ -259,10 +259,10 @@ export function PlanComparison({
         accessibilityLabel={label}
         onLayout={measureWidth}
         role="group"
-        style={[looks.table, isMeasured == false && looks.unmeasured]}
+        style={[styles.table, isMeasured == false && styles.unmeasured]}
       >
         <View aria-hidden={true} style={{ width: featureWidth }}>
-          <View style={[looks.corner, { height: headHeight }]}>
+          <View style={[styles.corner, { height: headHeight }]}>
             {isSwiped &&
               plans.map(function showDot(plan, planIndex) {
                 const isInView =
@@ -271,7 +271,7 @@ export function PlanComparison({
                 return (
                   <View
                     key={plan.name}
-                    style={[looks.dot, isInView && looks.dotInView]}
+                    style={[styles.dot, isInView && styles.dotInView]}
                   />
                 )
               })}
@@ -284,8 +284,8 @@ export function PlanComparison({
                 key={feature.name}
                 open={isRowOpen(feature)}
               >
-                <View style={looks.nameRoom}>
-                  <Text numberOfLines={2} style={looks.featureName}>
+                <View style={styles.nameRoom}>
+                  <Text numberOfLines={2} style={styles.featureName}>
                     {feature.name}
                   </Text>
                 </View>
@@ -294,7 +294,7 @@ export function PlanComparison({
           })}
         </View>
 
-        <View style={looks.plans}>
+        <View style={styles.plans}>
           <ScrollView
             decelerationRate="fast"
             horizontal={true}
@@ -304,14 +304,14 @@ export function PlanComparison({
             scrollEventThrottle={32}
             showsHorizontalScrollIndicator={false}
             snapToInterval={planWidth}
-            style={looks.scroller}
+            style={styles.scroller}
           >
             <View>
               {chosenIndex >= 0 && isMeasured && (
                 <ChosenPlate planIndex={chosenIndex} planWidth={planWidth} />
               )}
 
-              <View style={[looks.heads, { height: headHeight }]}>
+              <View style={[styles.heads, { height: headHeight }]}>
                 {plans.map(function showHead(plan, planIndex) {
                   function chooseThisPlan() {
                     choosePlan(plan.name, planIndex)
@@ -356,9 +356,9 @@ export function PlanComparison({
           </ScrollView>
 
           {firstPlanInView > 0 && (
-            <View style={[looks.edge, looks.startEdge]} />
+            <View style={[styles.edge, styles.startEdge]} />
           )}
-          {hasMorePlans && <View style={[looks.edge, looks.endEdge]} />}
+          {hasMorePlans && <View style={[styles.edge, styles.endEdge]} />}
         </View>
       </View>
     </Entrance>
@@ -367,7 +367,7 @@ export function PlanComparison({
 
 // Both halves of a row fold in the same moment, so they look like one.
 function FoldingRow({ children, open, height }: FoldingRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const openShare = useAnimatedValue(Number(open))
 
@@ -389,17 +389,17 @@ function FoldingRow({ children, open, height }: FoldingRowProps) {
     <Animated.View
       aria-hidden={open == false}
       style={[
-        looks.row,
+        styles.row,
         { opacity: openShare, height: Animated.multiply(openShare, height) },
       ]}
     >
-      <View style={[looks.rowContent, { height }]}>{children}</View>
+      <View style={[styles.rowContent, { height }]}>{children}</View>
     </Animated.View>
   )
 }
 
 function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   let shift = planIndex * planWidth
@@ -428,7 +428,7 @@ function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
     <Animated.View
       aria-hidden={true}
       style={[
-        looks.chosenPlate,
+        styles.chosenPlate,
         { width: planWidth, transform: [{ translateX: place }] },
       ]}
     />
@@ -436,7 +436,7 @@ function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
 }
 
 function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const spokenPlan = [plan.name, plan.price, plan.note]
     .filter(Boolean)
@@ -449,20 +449,20 @@ function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
       aria-selected={chosen}
       aria-pressed={chosen}
       onPress={onPress}
-      style={[looks.head, { width }]}
+      style={[styles.head, { width }]}
     >
-      <View style={[looks.choice, chosen && looks.chosenChoice]}>
+      <View style={[styles.choice, chosen && styles.chosenChoice]}>
         {chosen && <CheckMark color={design.primaryForeground} />}
       </View>
 
-      <Text numberOfLines={1} style={looks.planName}>
+      <Text numberOfLines={1} style={styles.planName}>
         {plan.name}
       </Text>
-      <Text adjustsFontSizeToFit={true} numberOfLines={1} style={looks.price}>
+      <Text adjustsFontSizeToFit={true} numberOfLines={1} style={styles.price}>
         {plan.price}
       </Text>
       {plan.note != null && (
-        <Text numberOfLines={1} style={looks.note}>
+        <Text numberOfLines={1} style={styles.note}>
           {plan.note}
         </Text>
       )}
@@ -471,14 +471,14 @@ function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
 }
 
 function PlanCell({ planValue, spokenValue, width }: PlanCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       accessibilityLabel={spokenValue}
       accessible={true}
       role="img"
-      style={[looks.cell, { width }]}
+      style={[styles.cell, { width }]}
     >
       <PlanMark planValue={planValue} />
     </View>
@@ -486,12 +486,12 @@ function PlanCell({ planValue, spokenValue, width }: PlanCellProps) {
 }
 
 function PlanMark({ planValue }: PlanMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (typeof planValue == 'string') {
     return (
-      <Text numberOfLines={2} style={looks.words}>
+      <Text numberOfLines={2} style={styles.words}>
         {planValue}
       </Text>
     )
@@ -501,7 +501,7 @@ function PlanMark({ planValue }: PlanMarkProps) {
     return <CheckMark color={design.primaryInk} />
   }
 
-  return <View style={looks.missing} />
+  return <View style={styles.missing} />
 }
 
 const GUESSED_WIDTH = 320
@@ -524,8 +524,8 @@ function readHeadHeight(plans: readonly ComparedPlan[]): number {
   return HEAD_HEIGHT - NOTE_HEIGHT
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 12,
@@ -670,7 +670,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

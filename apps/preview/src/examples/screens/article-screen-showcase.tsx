@@ -41,7 +41,7 @@ function TwoArticles() {
         picture: (
           <Image
             source={{ uri: copy.nextArticle.picture }}
-            style={looks.nextPicture}
+            style={styles.nextPicture}
           />
         ),
         onOpen: openOtherArticle,
@@ -51,7 +51,7 @@ function TwoArticles() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   nextPicture: {
     width: 72,
     height: 72,

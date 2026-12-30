@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import {
   type PageSide,
   pickOutline,
@@ -29,7 +29,7 @@ export const OUTLINE_WIDTH = 1
 
 // The tray is cut open here, so the tab and its page are one sheet.
 export function OpenTab(openTab: OpenTabProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { start, length, list, pageSide } = openTab
   const end = start + length
@@ -70,20 +70,20 @@ export function OpenTab(openTab: OpenTabProps) {
   return (
     <>
       <View
-        style={[looks.page, pickRoundCorners(pageSide, corner).tab, tabPlace]}
+        style={[styles.page, pickRoundCorners(pageSide, corner).tab, tabPlace]}
       />
-      <View style={[looks.page, footBeforePlace]}>
+      <View style={[styles.page, footBeforePlace]}>
         <View
           style={[
-            looks.trayCorner,
+            styles.trayCorner,
             pickRoundCorners(pageSide, before).footBefore,
           ]}
         />
       </View>
-      <View style={[looks.page, footAfterPlace]}>
+      <View style={[styles.page, footAfterPlace]}>
         <View
           style={[
-            looks.trayCorner,
+            styles.trayCorner,
             pickRoundCorners(pageSide, after).footAfter,
           ]}
         />
@@ -94,7 +94,7 @@ export function OpenTab(openTab: OpenTabProps) {
 
 // One line along the whole list that climbs over the open tab.
 export function LineOverTab(openTab: OpenTabProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { start, length, list, pageSide } = openTab
   const end = start + length
@@ -166,25 +166,25 @@ export function LineOverTab(openTab: OpenTabProps) {
 
   return (
     <>
-      <View style={[looks.line, lineBeforePlace]} />
+      <View style={[styles.line, lineBeforePlace]} />
       <View
         style={[
-          looks.outline,
+          styles.outline,
           outline.footBefore,
           footCorners.footBefore,
           footBeforePlace,
         ]}
       />
-      <View style={[looks.outline, outline.tab, tabCorners.tab, tabPlace]} />
+      <View style={[styles.outline, outline.tab, tabCorners.tab, tabPlace]} />
       <View
         style={[
-          looks.outline,
+          styles.outline,
           outline.footAfter,
           footCorners.footAfter,
           footAfterPlace,
         ]}
       />
-      <View style={[looks.line, lineAfterPlace]} />
+      <View style={[styles.line, lineAfterPlace]} />
     </>
   )
 }
@@ -194,8 +194,8 @@ export function readTabCorner(design: Design): number {
   return Math.max(design.radiusLarge - TRAY_EDGE, 0)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       position: 'absolute',
       backgroundColor: design.background,
@@ -214,7 +214,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

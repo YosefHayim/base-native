@@ -17,7 +17,7 @@ export function CategoryTreeShowcase() {
     <ShowcaseSheet>
       <View>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <CategoryTree
@@ -46,7 +46,7 @@ function writeButton(pickedCount: number): string {
   return copy.showSeveral.replace('{count}', String(pickedCount))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

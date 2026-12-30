@@ -28,7 +28,7 @@ export function TextFieldShowcase() {
     return (
       <ShowcaseSheet view="sent">
         <ShowcaseTitle>{copy.showcaseSent}</ShowcaseTitle>
-        <Text style={looks.line}>{email}</Text>
+        <Text style={styles.line}>{email}</Text>
         <Button
           entrance="none"
           label={copy.showcaseUndo}
@@ -62,7 +62,7 @@ export function TextFieldShowcase() {
       />
 
       {isEmailUnfinished && (
-        <Text style={looks.error}>{copy.showcaseEmailError}</Text>
+        <Text style={styles.error}>{copy.showcaseEmailError}</Text>
       )}
 
       <Button
@@ -75,7 +75,7 @@ export function TextFieldShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

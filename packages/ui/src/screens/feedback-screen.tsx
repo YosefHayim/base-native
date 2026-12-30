@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -102,7 +102,7 @@ export function FeedbackScreen({
   style,
 }: FeedbackScreenProps) {
   const words = useWords('feedbackScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const [mood, setMood] = useState<number | null>(null)
   const [message, setMessage] = useState(defaultMessage)
@@ -187,7 +187,7 @@ export function FeedbackScreen({
   }
 
   function pickReviewLook({ pressed }: PressableStateCallbackType) {
-    return [looks.review, pressed && looks.pressed]
+    return [styles.review, pressed && styles.pressed]
   }
 
   return (
@@ -198,7 +198,7 @@ export function FeedbackScreen({
         <>
           <View accessibilityLiveRegion="polite">
             {screenProblem != null && (
-              <Text style={looks.problem}>{screenProblem}</Text>
+              <Text style={styles.problem}>{screenProblem}</Text>
             )}
           </View>
 
@@ -240,7 +240,7 @@ export function FeedbackScreen({
           style={pickReviewLook}
           onPress={onReviewInStore}
         >
-          <Text style={looks.reviewWords}>{words.reviewInStore}</Text>
+          <Text style={styles.reviewWords}>{words.reviewInStore}</Text>
         </Pressable>
       )}
     </ScreenFrame>
@@ -261,8 +261,8 @@ function writeCount(lettersLeft: number) {
   return String(lettersLeft)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     problem: {
       color: design.destructiveInk,
       fontSize: 15,
@@ -286,7 +286,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

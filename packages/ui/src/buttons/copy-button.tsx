@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { type CopyForApp, copyText } from '../device/copy-text'
@@ -63,7 +63,7 @@ export function CopyButton({
   style,
   entrance,
 }: CopyButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useSharedWords({
     ...passedWords,
@@ -72,7 +72,7 @@ export function CopyButton({
   const [isCopied, setIsCopied] = useState(false)
   const [copyCount, setCopyCount] = useState(0)
   const shownLabel = pickShownLabel(isCopied, words.copy, words.copied)
-  const plateLook = pickPlateLook(variant, size, looks)
+  const plateLook = pickPlateLook(variant, size, styles)
   const plateHeight = readPlateHeight(size, design)
 
   useEffect(
@@ -106,11 +106,11 @@ export function CopyButton({
 
   function pickPressedLook({ pressed }: PressableStateCallbackType) {
     if (disabled) {
-      return [plateLook, looks.disabled]
+      return [plateLook, styles.disabled]
     }
 
     if (pressed) {
-      return [plateLook, looks.pressed]
+      return [plateLook, styles.pressed]
     }
 
     return plateLook
@@ -127,11 +127,11 @@ export function CopyButton({
         onPress={handlePress}
         style={pickPressedLook}
       >
-        <View style={looks.face}>
+        <View style={styles.face}>
           <CopyGlyph isCopied={isCopied} />
 
           {variant == 'words' && (
-            <Text numberOfLines={1} style={looks.label}>
+            <Text numberOfLines={1} style={styles.label}>
               {shownLabel}
             </Text>
           )}
@@ -148,7 +148,7 @@ export function CopyButton({
 }
 
 function CopyGlyph({ isCopied }: CopyGlyphProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const checkProgress = useAnimatedValue(HIDDEN)
@@ -186,12 +186,12 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
   }
 
   return (
-    <View style={looks.glyph}>
+    <View style={styles.glyph}>
       <Animated.View style={{ opacity: sheetsOpacity }}>
         <TwoSheets color={design.foreground} />
       </Animated.View>
 
-      <Animated.View style={[looks.check, checkMotion]}>
+      <Animated.View style={[styles.check, checkMotion]}>
         <CheckMark color={design.primaryInk} />
       </Animated.View>
     </View>
@@ -222,12 +222,12 @@ function TwoSheets({ color }: TwoSheetsProps) {
 
 // Both words hold the width open, so the button keeps its size when they swap.
 function WidthHolders({ label, copiedLabel }: WidthHoldersProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden={true} style={looks.widthHolders}>
-      <Text style={looks.label}>{label}</Text>
-      <Text style={looks.label}>{copiedLabel}</Text>
+    <View aria-hidden={true} style={styles.widthHolders}>
+      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.label}>{copiedLabel}</Text>
     </View>
   )
 }
@@ -288,8 +288,8 @@ const GLYPH_SIDE = 16
 const GLYPH_STROKE_WIDTH = 1.5
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       alignItems: 'center',
       justifyContent: 'center',
@@ -351,36 +351,36 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickPlateLook(
   variant: CopyButtonVariant,
   size: CopyButtonSize,
-  looks: Looks,
+  styles: Styles,
 ) {
-  const sizeLook = pickSizeLook(size, looks)
+  const sizeLook = pickSizeLook(size, styles)
 
   if (variant == 'icon') {
-    return [looks.plate, sizeLook, looks.iconOnly]
+    return [styles.plate, sizeLook, styles.iconOnly]
   }
 
-  return [looks.plate, sizeLook]
+  return [styles.plate, sizeLook]
 }
 
-function pickSizeLook(size: CopyButtonSize, looks: Looks) {
+function pickSizeLook(size: CopyButtonSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.small
+      return styles.small
 
     case 'md':
-      return looks.medium
+      return styles.medium
 
     case 'lg':
-      return looks.large
+      return styles.large
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

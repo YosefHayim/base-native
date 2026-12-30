@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepFinger } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
@@ -55,7 +55,7 @@ export function CallFloatingTile({
   onPress,
   arrivesAfter = 0,
 }: CallFloatingTileProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -180,11 +180,11 @@ export function CallFloatingTile({
   return (
     <View
       pointerEvents="box-none"
-      style={[looks.layer, pickPhoneDirection('ltr')]}
+      style={[styles.layer, pickPhoneDirection('ltr')]}
     >
       <Animated.View
         style={[
-          looks.tile,
+          styles.tile,
           place.tile,
           { opacity, transform: position.getTranslateTransform() },
         ]}
@@ -194,12 +194,12 @@ export function CallFloatingTile({
           accessibilityActions={[{ name: 'move', label: moveLabel }]}
           accessibilityLabel={label}
           accessibilityRole="button"
-          style={looks.inside}
+          style={styles.inside}
           onAccessibilityAction={goToNextCorner}
           onPress={press}
           {...keyWatcher}
         >
-          <View style={[looks.inside, pickPhoneDirection(direction)]}>
+          <View style={[styles.inside, pickPhoneDirection(direction)]}>
             {children}
           </View>
         </Pressable>
@@ -233,8 +233,8 @@ function keepTouch() {
 const DRAG_SLOP = 6
 const ARRIVE_MILLISECONDS = 120
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     layer: {
       ...StyleSheet.absoluteFill,
     },
@@ -264,7 +264,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

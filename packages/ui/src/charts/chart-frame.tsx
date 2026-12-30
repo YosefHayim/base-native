@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CrossFade } from '../motion/cross-fade'
@@ -79,7 +79,7 @@ export function ChartFrame({
   gap,
   widest,
 }: ChartFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [slot, setSlot] = useState<number | null>(null)
@@ -219,7 +219,7 @@ export function ChartFrame({
       onKeyDown={handleKeyDown}
       onLayout={measureWidth}
       role="slider"
-      style={[looks.drawing, { maxWidth: widest }, gap != null && { gap }]}
+      style={[styles.drawing, { maxWidth: widest }, gap != null && { gap }]}
       tabIndex={0}
     >
       <CrossFade milliseconds={CHANGE_MILLISECONDS} name={`legend-${isLine}`}>
@@ -228,10 +228,10 @@ export function ChartFrame({
 
       {axis == 'vertical' && (
         <>
-          <View style={looks.plotRow}>
+          <View style={styles.plotRow}>
             <TickColumn scale={scale} size={size} writeAmount={formatTick} />
 
-            <View style={looks.plot}>
+            <View style={styles.plot}>
               <LevelLines scale={scale} size={size} />
               {plot}
             </View>
@@ -240,7 +240,7 @@ export function ChartFrame({
           <CrossFade
             milliseconds={CHANGE_MILLISECONDS}
             name={labels.join(', ')}
-            style={looks.labels}
+            style={styles.labels}
           >
             <LabelRow labels={labels} plotWidth={size.width} />
           </CrossFade>
@@ -249,10 +249,10 @@ export function ChartFrame({
 
       {axis == 'horizontal' && (
         <>
-          <View style={looks.plotRow}>
+          <View style={styles.plotRow}>
             <SideLabels labels={labels} />
 
-            <View style={looks.plot}>
+            <View style={styles.plot}>
               <UprightLines scale={scale} size={size} />
               {plot}
             </View>
@@ -332,8 +332,8 @@ function writeSummary(
   return summaries.join('. ')
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     drawing: {
       width: '100%',
       flexGrow: 1,
@@ -356,7 +356,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

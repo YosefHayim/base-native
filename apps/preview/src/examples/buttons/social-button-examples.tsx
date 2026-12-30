@@ -69,7 +69,7 @@ function TonePlates({ tone, isIconOnly }: TonePlatesProps) {
   }
 
   return (
-    <View style={looks.line}>{listSocialPlatforms().map(showPlatform)}</View>
+    <View style={styles.line}>{listSocialPlatforms().map(showPlatform)}</View>
   )
 }
 
@@ -99,7 +99,7 @@ function showWaitingExample(platform: SocialPlatform) {
         label={copy[platform]}
         platform={platform}
         status="loading"
-        style={looks.waiting}
+        style={styles.waiting}
       />
     </ExampleCase>
   )
@@ -114,14 +114,14 @@ interface GlowExample {
 function showGlowExample({ name, api, glow }: GlowExample) {
   return (
     <ExampleCase api={api} key={name} name={name} span="half">
-      <View style={looks.glowPair}>
+      <View style={styles.glowPair}>
         <SocialButton
           entrance="none"
           glow={glow}
           label={copy.google}
           platform="google"
           status="loading"
-          style={looks.waiting}
+          style={styles.waiting}
           variant="color"
         />
         <SocialButton
@@ -130,7 +130,7 @@ function showGlowExample({ name, api, glow }: GlowExample) {
           label={copy.discord}
           platform="discord"
           status="loading"
-          style={looks.waiting}
+          style={styles.waiting}
           variant="color"
         />
       </View>
@@ -184,7 +184,7 @@ export function SocialButtonExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   waiting: {
     width: '100%',
     maxWidth: 280,

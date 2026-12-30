@@ -47,14 +47,14 @@ const FEED_LINES: readonly string[] = [
 
 function showFeedLine(line: string) {
   return (
-    <Text key={line} style={looks.line}>
+    <Text key={line} style={styles.line}>
       {line}
     </Text>
   )
 }
 
 function PullFeed() {
-  return <View style={looks.feed}>{FEED_LINES.map(showFeedLine)}</View>
+  return <View style={styles.feed}>{FEED_LINES.map(showFeedLine)}</View>
 }
 
 function showPullExample(example: PullExample) {
@@ -84,7 +84,7 @@ export function PullToRefreshExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   feed: {
     paddingHorizontal: design.buttonPaddingHorizontal,
   },

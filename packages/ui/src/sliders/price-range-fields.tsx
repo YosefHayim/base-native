@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text, TextInput } from '../words-and-labels/text'
 import { type PriceHandle, readTypedPrice } from './price-range-rules'
 
@@ -23,7 +23,7 @@ export function PriceField({
   disabled,
   onPriceTyped,
 }: PriceFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // Null while nobody types.
   const [typedText, setTypedText] = useState<string | null>(null)
   const isTyping = typedText != null
@@ -45,12 +45,12 @@ export function PriceField({
   return (
     <View
       style={[
-        looks.field,
-        isTyping && looks.focusedField,
-        disabled && looks.disabledField,
+        styles.field,
+        isTyping && styles.focusedField,
+        disabled && styles.disabledField,
       ]}
     >
-      <Text aria-hidden={true} numberOfLines={1} style={looks.label}>
+      <Text aria-hidden={true} numberOfLines={1} style={styles.label}>
         {label}
       </Text>
 
@@ -63,7 +63,7 @@ export function PriceField({
         onFocus={startTyping}
         returnKeyType="done"
         selectTextOnFocus={true}
-        style={looks.input}
+        style={styles.input}
         submitBehavior="blurAndSubmit"
         value={typedText ?? shownPrice}
       />
@@ -71,8 +71,8 @@ export function PriceField({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     field: {
       flex: 1,
       minWidth: 0,
@@ -112,7 +112,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

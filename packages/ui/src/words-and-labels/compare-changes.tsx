@@ -8,12 +8,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ChangedLine } from './compare-changes-line'
 import {
@@ -58,7 +58,7 @@ export function CompareChanges({
   style,
   entrance,
 }: CompareChangesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'compareChanges',
     englishCompareChangesWords,
@@ -89,19 +89,19 @@ export function CompareChanges({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View aria-label={label} onLayout={measureWidth} role="group">
-        <View style={looks.summary}>
+        <View style={styles.summary}>
           {isUnchanged && (
-            <Text style={looks.summaryWords}>{words.noChanges}</Text>
+            <Text style={styles.summaryWords}>{words.noChanges}</Text>
           )}
 
           {isUnchanged == false && (
             <>
-              <Text style={looks.summaryWords}>
+              <Text style={styles.summaryWords}>
                 {words.removedCount(countLines(lines, 'removed'))}
               </Text>
-              <Text style={looks.summaryWords}>
+              <Text style={styles.summaryWords}>
                 {words.addedCount(countLines(lines, 'added'))}
               </Text>
             </>
@@ -147,7 +147,7 @@ function JoinedVersions({
   words,
   onOpenFold,
 }: VersionsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const parts = foldUnchanged({
     rows: lines,
     isUnchanged: isSameLine,
@@ -155,7 +155,7 @@ function JoinedVersions({
   })
 
   return (
-    <View role="list" style={looks.lines}>
+    <View role="list" style={styles.lines}>
       {parts.map(function drawPart(part) {
         const firstLine = part.rows[0]?.afterNumber ?? 0
 
@@ -193,7 +193,7 @@ function PairedVersions({
   words,
   onOpenFold,
 }: VersionsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const parts = foldUnchanged({
     rows: pairLines(lines),
     isUnchanged: isSamePair,
@@ -202,12 +202,12 @@ function PairedVersions({
 
   return (
     <>
-      <View style={looks.pair}>
-        <Text style={looks.version}>{words.before}</Text>
-        <Text style={looks.version}>{words.after}</Text>
+      <View style={styles.pair}>
+        <Text style={styles.version}>{words.before}</Text>
+        <Text style={styles.version}>{words.after}</Text>
       </View>
 
-      <View role="list" style={looks.lines}>
+      <View role="list" style={styles.lines}>
         {parts.map(function drawPart(part) {
           const firstLine = part.rows[0]?.after?.afterNumber ?? 0
 
@@ -241,17 +241,17 @@ interface PairedLineProps {
 
 // A line that is the same in both is drawn twice and heard once.
 function PairedLine({ pair: { before, after }, words }: PairedLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isSame = before?.kind == 'same'
 
   return (
-    <View role="none" style={looks.pair}>
+    <View role="none" style={styles.pair}>
       <View
         accessibilityElementsHidden={isSame}
         aria-hidden={isSame}
         importantForAccessibility={pickImportance(isSame)}
         role="none"
-        style={looks.half}
+        style={styles.half}
       >
         <ChangedLine
           line={before}
@@ -259,7 +259,7 @@ function PairedLine({ pair: { before, after }, words }: PairedLineProps) {
           words={words}
         />
       </View>
-      <View role="none" style={looks.half}>
+      <View role="none" style={styles.half}>
         <ChangedLine
           line={after}
           lineNumber={after?.afterNumber ?? null}
@@ -278,7 +278,7 @@ interface FoldProps {
 }
 
 function Fold({ firstLine, lineCount, words, onOpen }: FoldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handleOpen() {
     onOpen(firstLine)
@@ -289,10 +289,10 @@ function Fold({ firstLine, lineCount, words, onOpen }: FoldProps) {
       <Pressable
         accessibilityRole="button"
         onPress={handleOpen}
-        style={looks.fold}
+        style={styles.fold}
       >
-        <Icon color="mutedForeground" height={14} name="plus" width={14} />
-        <Text style={looks.foldWords}>{words.unchangedCount(lineCount)}</Text>
+        <PlusIcon color="mutedForeground" height={14} width={14} />
+        <Text style={styles.foldWords}>{words.unchangedCount(lineCount)}</Text>
       </Pressable>
     </View>
   )
@@ -305,8 +305,8 @@ function writePairKey({ before, after }: LinePair): string {
   return `${before?.beforeNumber}-${after?.afterNumber}`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       overflow: 'hidden',
@@ -367,7 +367,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

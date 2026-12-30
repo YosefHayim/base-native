@@ -36,11 +36,11 @@ export function FlipCardShowcase() {
       <ShowcaseSheet>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-        <View style={looks.result}>
-          <Text style={looks.score}>
+        <View style={styles.result}>
+          <Text style={styles.score}>
             {`${knownCount} ${copy.showcaseOf} ${words.length}`}
           </Text>
-          <Text style={looks.line}>{copy.showcaseKnownLine}</Text>
+          <Text style={styles.line}>{copy.showcaseKnownLine}</Text>
         </View>
 
         <Button
@@ -54,30 +54,30 @@ export function FlipCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {`${wordIndex + 1} ${copy.showcaseOf} ${words.length}`}
         </Text>
       </View>
 
       <FlipCard
         back={
-          <View style={looks.side}>
-            <Text style={looks.word}>{shownWord.meaning}</Text>
-            <Text style={looks.sentence}>{shownWord.sentence}</Text>
+          <View style={styles.side}>
+            <Text style={styles.word}>{shownWord.meaning}</Text>
+            <Text style={styles.sentence}>{shownWord.sentence}</Text>
           </View>
         }
         flipped={isMeaningShown}
         front={
-          <View style={looks.side}>
-            <Text style={looks.word}>{shownWord.word}</Text>
+          <View style={styles.side}>
+            <Text style={styles.word}>{shownWord.word}</Text>
           </View>
         }
         key={shownWord.word}
         onFlippedChange={setIsMeaningShown}
         words={{ showBack: copy.showMeaning, showFront: copy.showWord }}
-        style={looks.card}
+        style={styles.card}
       />
 
       <Answers
@@ -98,15 +98,15 @@ interface AnswersProps {
 function Answers({ isMeaningShown, onKnown, onNotYet }: AnswersProps) {
   if (isMeaningShown == false) {
     return (
-      <View style={looks.answers}>
-        <Text style={[looks.line, looks.hint]}>{copy.showcaseHint}</Text>
+      <View style={styles.answers}>
+        <Text style={[styles.line, styles.hint]}>{copy.showcaseHint}</Text>
       </View>
     )
   }
 
   return (
-    <View style={looks.answers}>
-      <View style={looks.answer}>
+    <View style={styles.answers}>
+      <View style={styles.answer}>
         <Button
           entrance="none"
           label={copy.showcaseAgain}
@@ -114,14 +114,14 @@ function Answers({ isMeaningShown, onKnown, onNotYet }: AnswersProps) {
           variant="outline"
         />
       </View>
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <Button entrance="none" label={copy.showcaseKnown} onPress={onKnown} />
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

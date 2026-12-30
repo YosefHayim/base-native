@@ -35,7 +35,7 @@ function DocsWithSlowPage() {
   })
 
   return (
-    <View style={looks.window}>
+    <View style={styles.window}>
       <ExpoRoot
         context={siteFiles}
         location="/getting-started"
@@ -149,7 +149,7 @@ function createSiteFiles(SlowRoute: ComponentType) {
 
 function LeftPage() {
   return (
-    <View style={looks.longPage}>
+    <View style={styles.longPage}>
       <PageTitle title="Long page" />
       <Text>The page being left</Text>
     </View>
@@ -165,7 +165,7 @@ function SlowPage() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     height: 700,
   },

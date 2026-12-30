@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -105,7 +105,7 @@ export function TextEditor({
   style,
   entrance,
 }: TextEditorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('textEditors', englishTextEditorsWords, passedWords)
   const editing = useEditorWriting({ value, defaultValue, onChangeText })
   const [isReading, setIsReading] = useState(false)
@@ -221,8 +221,8 @@ export function TextEditor({
       <Entrance
         preset={entrance}
         style={[
-          looks.root,
-          isFocused && isReading == false && looks.rootFocused,
+          styles.root,
+          isFocused && isReading == false && styles.rootFocused,
           style,
         ]}
       >
@@ -233,12 +233,12 @@ export function TextEditor({
 }
 
 export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useEditorShare()
 
   if (share.isReading) {
     return (
-      <View style={[looks.surface, pickSurfaceLook(share.size, looks)]}>
+      <View style={[styles.surface, pickSurfaceLook(share.size, styles)]}>
         <TextEditorReading
           canShowPicture={share.canShowPicture}
           text={share.writing.text}
@@ -248,7 +248,7 @@ export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
   }
 
   return (
-    <View style={looks.surface}>
+    <View style={styles.surface}>
       {share.isLinking && <EditorLinkForm />}
       <EditorField style={style} />
     </View>
@@ -256,13 +256,13 @@ export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
 }
 
 export function TextEditorToolbar({ style }: TextEditorToolbarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { level, canPickImage, isReading, toolbar } = useEditorShare()
 
   return (
     <View
       accessibilityRole="toolbar"
-      style={[looks.toolbar, pickToolbarLook(toolbar, looks), style]}
+      style={[styles.toolbar, pickToolbarLook(toolbar, styles), style]}
     >
       <ButtonGroup names={MARK_BUTTONS[level]} />
       <ButtonGroup names={LIST_BUTTONS[level]} />
@@ -279,10 +279,10 @@ export function TextEditorToolbar({ style }: TextEditorToolbarProps) {
 
 // On a narrow screen a whole group moves to the next line.
 function ButtonGroup({ names }: ButtonGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.buttonGroup}>
+    <View style={styles.buttonGroup}>
       {names.map(function showButton(name) {
         return <EditorButton key={name} name={name} />
       })}
@@ -295,17 +295,17 @@ export function TextEditorTooltip({
   hint,
   style,
 }: TextEditorTooltipProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { activeFormats, words } = useEditorShare()
   const activeNames = activeFormats.map(function readName(format) {
     return words[format]
   })
 
   return (
-    <View style={[looks.tooltip, style]}>
-      <View style={looks.tooltipHeading}>
-        <Text style={looks.tooltipTitle}>{title}</Text>
-        <Text numberOfLines={1} style={looks.tooltipHint}>
+    <View style={[styles.tooltip, style]}>
+      <View style={styles.tooltipHeading}>
+        <Text style={styles.tooltipTitle}>{title}</Text>
+        <Text numberOfLines={1} style={styles.tooltipHint}>
           {activeNames.join(', ') || hint}
         </Text>
       </View>
@@ -316,7 +316,7 @@ export function TextEditorTooltip({
 }
 
 function EditorButton({ name }: EditorButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const share = useEditorShare()
   const isActive = isButtonOn(name, share)
@@ -329,11 +329,11 @@ function EditorButton({ name }: EditorButtonProps) {
 
   function pickFaceLook({ pressed, hovered }: ButtonState) {
     return [
-      looks.buttonFace,
-      hovered && looks.buttonHovered,
-      isActive && looks.buttonActive,
-      pressed && looks.buttonPressed,
-      isDisabled && looks.buttonDisabled,
+      styles.buttonFace,
+      hovered && styles.buttonHovered,
+      isActive && styles.buttonActive,
+      pressed && styles.buttonPressed,
+      isDisabled && styles.buttonDisabled,
     ]
   }
 
@@ -345,7 +345,7 @@ function EditorButton({ name }: EditorButtonProps) {
       aria-selected={isActive}
       aria-pressed={isActive}
       disabled={isDisabled}
-      style={looks.button}
+      style={styles.button}
       onPress={handlePress}
       {...(Platform.OS == 'web' && webEvents)}
     >
@@ -421,31 +421,31 @@ const LIST_BUTTONS: Record<EditorLevel, readonly EditorButtonName[]> = {
   advanced: ['bulletList', 'orderedList', 'quote'],
 }
 
-function pickSurfaceLook(size: EditorSize, looks: Looks) {
+function pickSurfaceLook(size: EditorSize, styles: Styles) {
   if (size == 'sm') {
-    return looks.surfaceSmall
+    return styles.surfaceSmall
   }
 
-  return looks.surfaceMedium
+  return styles.surfaceMedium
 }
 
-function pickToolbarLook(toolbar: EditorToolbarMode, looks: Looks) {
+function pickToolbarLook(toolbar: EditorToolbarMode, styles: Styles) {
   switch (toolbar) {
     case 'static':
-      return looks.toolbarStatic
+      return styles.toolbarStatic
     case 'floating':
-      return looks.toolbarFloating
+      return styles.toolbarFloating
     case 'contextual':
       return null
   }
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 const TOUCH_SIZE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Without overflow hidden: with it an iPhone rebuilds the view when the ring
     // appears, and the field loses the keyboard at once.
     root: {
@@ -556,7 +556,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

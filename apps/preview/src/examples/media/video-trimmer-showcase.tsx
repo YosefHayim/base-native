@@ -47,14 +47,14 @@ export function VideoTrimmerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {writeLine()}
         </Text>
       </View>
 
-      <View style={looks.screen}>
+      <View style={styles.screen}>
         <FilmFrame seconds={position} />
       </View>
 
@@ -82,7 +82,7 @@ export function VideoTrimmerShowcase() {
 // In the middle of the leap, so the first screen already shows what this is about.
 const FIRST_POSITION = 10.75
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

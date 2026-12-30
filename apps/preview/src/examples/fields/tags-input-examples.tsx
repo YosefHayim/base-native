@@ -61,7 +61,7 @@ export function TagsInputExamples() {
           name={copy.languageName}
           span="half"
         >
-          <View dir="rtl" style={looks.fullWidth}>
+          <View dir="rtl" style={styles.fullWidth}>
             <TagsInput
               defaultValue={copy.languageTags}
               words={{
@@ -87,7 +87,7 @@ function describeRemovalInHebrew(tag: string): string {
   return `${copy.languageRemove} ${tag}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fullWidth: {
     width: '100%',
   },

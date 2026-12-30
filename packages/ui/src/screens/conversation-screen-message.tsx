@@ -10,10 +10,11 @@ import {
 } from '../chat/reaction-picker-words'
 import { SwipeReply } from '../chat/swipe-reply'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Avatar, AvatarImage } from '../people/avatar'
 import { Text } from '../words-and-labels/text'
@@ -74,7 +75,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   words,
   actions,
 }: ConversationMessageRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { message, isFirstOfAuthor, isLastOfAuthor, isStatusShown } = line
   const isMine = message.mine == true
   const authorName = readAuthorName(message, personName, words)
@@ -96,9 +97,9 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   }
 
   return (
-    <View style={[looks.row, isFirstOfAuthor && looks.rowOfNewAuthor]}>
+    <View style={[styles.row, isFirstOfAuthor && styles.rowOfNewAuthor]}>
       {isGroup && isMine == false && (
-        <View aria-hidden={true} style={looks.facePlace}>
+        <View aria-hidden={true} style={styles.facePlace}>
           {isLastOfAuthor && (
             <Avatar
               blinks={false}
@@ -115,9 +116,9 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
         </View>
       )}
 
-      <View style={looks.column}>
+      <View style={styles.column}>
         {isGroup && isMine == false && isFirstOfAuthor && (
-          <Text style={looks.author}>{authorName}</Text>
+          <Text style={styles.author}>{authorName}</Text>
         )}
 
         {/* A press on the message offers Answer too, for a mouse and a keyboard. */}
@@ -132,17 +133,17 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
           <Bubble
             align={align}
             entrance={entrance}
-            style={looks.bubble}
+            style={styles.bubble}
             variant={variant}
           >
             <BubbleContent
               style={[
-                looks.plate,
-                isMine && isLastOfAuthor && looks.plateLastMine,
-                isMine == false && isLastOfAuthor && looks.plateLastTheirs,
-                isWordless && looks.plateWordless,
-                isPointedAt && looks.platePointedAt,
-                message.status == 'sending' && looks.plateSending,
+                styles.plate,
+                isMine && isLastOfAuthor && styles.plateLastMine,
+                isMine == false && isLastOfAuthor && styles.plateLastTheirs,
+                isWordless && styles.plateWordless,
+                isPointedAt && styles.platePointedAt,
+                message.status == 'sending' && styles.plateSending,
               ]}
             >
               {answered != null && (
@@ -156,7 +157,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
               )}
 
               {message.attachment != null && (
-                <View style={isWordless == false && looks.attachment}>
+                <View style={isWordless == false && styles.attachment}>
                   {message.attachment}
                 </View>
               )}
@@ -167,13 +168,13 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
                 aria-expanded={isChosen}
                 hitSlop={6}
                 style={[
-                  looks.textPlace,
-                  isWordless && looks.timePlace,
-                  isWordless && isMine && looks.timePlaceMine,
-                  isWordless == false && isMine && looks.ringMine,
-                  hasSomethingAbove && looks.textBelow,
-                  isMine && isLastOfAuthor && looks.plateLastMine,
-                  isMine == false && isLastOfAuthor && looks.plateLastTheirs,
+                  styles.textPlace,
+                  isWordless && styles.timePlace,
+                  isWordless && isMine && styles.timePlaceMine,
+                  isWordless == false && isMine && styles.ringMine,
+                  hasSomethingAbove && styles.textBelow,
+                  isMine && isLastOfAuthor && styles.plateLastMine,
+                  isMine == false && isLastOfAuthor && styles.plateLastTheirs,
                 ]}
                 onLongPress={function chooseMessage() {
                   actions.onChoose(message.id)
@@ -183,10 +184,10 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
                 }}
               >
                 {isWordless && (
-                  <Text style={looks.timeInside}>{message.time}</Text>
+                  <Text style={styles.timeInside}>{message.time}</Text>
                 )}
                 {isWordless == false && (
-                  <Text style={[looks.text, isMine && looks.textMine]}>
+                  <Text style={[styles.text, isMine && styles.textMine]}>
                     {message.text}
                   </Text>
                 )}
@@ -211,8 +212,8 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
         )}
 
         {isChosen && (
-          <View style={[looks.tools, isMine && looks.toolsMine]}>
-            <Text style={looks.time}>{message.time}</Text>
+          <View style={[styles.tools, isMine && styles.toolsMine]}>
+            <Text style={styles.time}>{message.time}</Text>
             <ToolButton
               icon="undo"
               label={words.answer}
@@ -294,11 +295,14 @@ interface ReactionChoicesProps {
 }
 
 function ReactionChoices({ reactions, isMine, onReact }: ReactionChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const reactionWords = useWords('reactionPicker', englishReactionWords)
 
   return (
-    <Entrance preset="fade" style={[looks.choices, isMine && looks.toolsMine]}>
+    <Entrance
+      preset="fade"
+      style={[styles.choices, isMine && styles.toolsMine]}
+    >
       {listUsualReactions(reactionWords).map(function showChoice({
         emoji,
         label,
@@ -313,12 +317,12 @@ function ReactionChoices({ reactions, isMine, onReact }: ReactionChoicesProps) {
             accessibilityLabel={`${reactionWords.react}: ${label}`}
             accessibilityRole="button"
             aria-pressed={isGiven}
-            style={[looks.choice, isGiven && looks.choiceGiven]}
+            style={[styles.choice, isGiven && styles.choiceGiven]}
             onPress={function choose() {
               onReact(emoji)
             }}
           >
-            <Text style={looks.choiceSign}>{emoji}</Text>
+            <Text style={styles.choiceSign}>{emoji}</Text>
           </Pressable>
         )
       })}
@@ -333,18 +337,18 @@ interface ToolButtonProps {
 }
 
 function ToolButton({ icon, label, onPress }: ToolButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.tool}
+      style={styles.tool}
       onPress={onPress}
     >
       <Icon color={design.foreground} height={16} name={icon} width={16} />
-      <Text style={looks.toolLabel}>{label}</Text>
+      <Text style={styles.toolLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -364,29 +368,29 @@ function AnsweredQuote({
   words,
   onGoTo,
 }: AnsweredQuoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityHint={words.goToAnswered}
       accessibilityLabel={`${name}: ${readMessageWords(message)}`}
       accessibilityRole="button"
-      style={[looks.quote, isMine && looks.ringMine]}
+      style={[styles.quote, isMine && styles.ringMine]}
       onPress={function goToAnswered() {
         onGoTo(message.id)
       }}
     >
-      <View style={[looks.quoteLine, isMine && looks.quoteLineMine]} />
-      <View style={looks.quoteWords}>
+      <View style={[styles.quoteLine, isMine && styles.quoteLineMine]} />
+      <View style={styles.quoteWords}>
         <Text
           numberOfLines={1}
-          style={[looks.quoteName, isMine && looks.textMine]}
+          style={[styles.quoteName, isMine && styles.textMine]}
         >
           {name}
         </Text>
         <Text
           numberOfLines={1}
-          style={[looks.quoteText, isMine && looks.quoteTextMine]}
+          style={[styles.quoteText, isMine && styles.quoteTextMine]}
         >
           {readMessageWords(message)}
         </Text>
@@ -402,7 +406,7 @@ interface StatusLineProps {
 }
 
 function StatusLine({ message, words, actions }: StatusLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (message.status == 'failed') {
@@ -411,20 +415,17 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
         accessibilityLabel={`${words.notSent}. ${words.resend}`}
         accessibilityRole="button"
         disabled={actions.canResend == false}
-        style={looks.failed}
+        style={styles.failed}
         onPress={function resend() {
           actions.onResend(message.id)
         }}
       >
-        <Icon
-          color={design.destructiveInk}
-          height={16}
-          name="warning"
-          width={16}
-        />
-        <Text style={looks.failedWords}>{words.notSent}</Text>
+        <WarningIcon color={design.destructiveInk} height={16} width={16} />
+        <Text style={styles.failedWords}>{words.notSent}</Text>
         {actions.canResend && (
-          <Text style={[looks.failedWords, looks.resend]}>{words.resend}</Text>
+          <Text style={[styles.failedWords, styles.resend]}>
+            {words.resend}
+          </Text>
         )}
       </Pressable>
     )
@@ -432,17 +433,23 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
 
   if (message.status == 'read') {
     return (
-      <MessageStatus label={words.read} status="read" style={looks.status} />
+      <MessageStatus label={words.read} status="read" style={styles.status} />
     )
   }
 
   if (message.status == 'sending') {
     return (
-      <MessageStatus label={words.sending} status="sent" style={looks.status} />
+      <MessageStatus
+        label={words.sending}
+        status="sent"
+        style={styles.status}
+      />
     )
   }
 
-  return <MessageStatus label={words.sent} status="sent" style={looks.status} />
+  return (
+    <MessageStatus label={words.sent} status="sent" style={styles.status} />
+  )
 }
 
 export function readAuthorName(
@@ -464,8 +471,8 @@ const TOUCH_SIDE = 44
 const TAIL_CORNER = 6
 const BUBBLE_CORNER = 20
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'flex-end',
@@ -680,7 +687,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -22,21 +22,21 @@ function goBack() {}
 
 function ThreeScreens() {
   return (
-    <View style={looks.row}>
-      <View style={looks.screen} testID={FIRST_STEP}>
+    <View style={styles.row}>
+      <View style={styles.screen} testID={FIRST_STEP}>
         <ScreenFrame pageId="name" title={FIRST_STEP} />
       </View>
-      <View style={looks.screen} testID={SECOND_STEP}>
+      <View style={styles.screen} testID={SECOND_STEP}>
         <ScreenFrame onBack={goBack} pageId="address" title={SECOND_STEP} />
       </View>
-      <View style={looks.screen} testID={ONE_SCREEN}>
+      <View style={styles.screen} testID={ONE_SCREEN}>
         <ScreenFrame title={ONE_SCREEN} />
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     height: 400,
     flexDirection: 'row',

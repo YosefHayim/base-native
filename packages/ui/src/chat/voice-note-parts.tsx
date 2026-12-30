@@ -8,7 +8,7 @@ import {
 import Svg, { Path, Rect } from 'react-native-svg'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 
 export type VoiceNoteSign =
   'mic' | 'play' | 'pause' | 'stop' | 'send' | 'bin' | 'lock'
@@ -55,7 +55,7 @@ export function VoiceNoteButton({
     [takesFocus],
   )
 
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const inks = {
     solid: design.primaryForeground,
     soft: design.foreground,
@@ -71,9 +71,9 @@ export function VoiceNoteButton({
       onPress={onPress}
       ref={button}
       style={[
-        looks.button,
-        look == 'solid' && looks.solid,
-        look == 'soft' && looks.soft,
+        styles.button,
+        look == 'solid' && styles.solid,
+        look == 'soft' && styles.soft,
       ]}
     >
       <VoiceNoteMark ink={inks[look]} sign={sign} />
@@ -116,8 +116,8 @@ export function VoiceNoteMark({ sign, ink, side = 20 }: VoiceNoteMarkProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       width: 44,
       height: 44,
@@ -133,7 +133,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -26,7 +26,7 @@ export function ExpandingCardExamples() {
             ratio={1.8}
             title={peaks.title}
           >
-            <Text style={looks.words}>{peaks.lead}</Text>
+            <Text style={styles.words}>{peaks.lead}</Text>
           </ExpandingCard>
         </ExampleCase>
 
@@ -37,7 +37,7 @@ export function ExpandingCardExamples() {
             picture={<MadeiraPicture place="headland" />}
             title={headland.title}
           >
-            <Text style={looks.words}>{headland.lead}</Text>
+            <Text style={styles.words}>{headland.lead}</Text>
           </ExpandingCard>
         </ExampleCase>
       </ExampleGroup>
@@ -60,7 +60,7 @@ function SurpriseWalk() {
   }
 
   return (
-    <View style={looks.surprise}>
+    <View style={styles.surprise}>
       <ExpandingCard
         layout="row"
         onOpenChange={setIsOpen}
@@ -68,7 +68,7 @@ function SurpriseWalk() {
         picture={<MadeiraPicture place="waterfall" />}
         title={waterfall.title}
       >
-        <Text style={looks.words}>{waterfall.lead}</Text>
+        <Text style={styles.words}>{waterfall.lead}</Text>
       </ExpandingCard>
       <Button
         entrance="none"
@@ -80,7 +80,7 @@ function SurpriseWalk() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     color: design.foreground,
     fontSize: 17,

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from './text'
 
@@ -17,21 +17,21 @@ interface KbdGroupProps {
 }
 
 function KbdLabel({ children }: KbdProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.label}>{children}</Text>
+    return <Text style={styles.label}>{children}</Text>
   }
 
   return <>{children}</>
 }
 
 export function Kbd({ children, style, entrance }: KbdProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Entrance preset={entrance}>
-      <View style={[looks.keycap, style]}>
+      <View style={[styles.keycap, style]}>
         <KbdLabel>{children}</KbdLabel>
       </View>
     </Entrance>
@@ -39,17 +39,17 @@ export function Kbd({ children, style, entrance }: KbdProps) {
 }
 
 export function KbdGroup({ children, style }: KbdGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 const KEYCAP_MIN_SIZE = 22
 
 const keycapRadius = 6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     keycap: {
       minWidth: KEYCAP_MIN_SIZE,
       minHeight: KEYCAP_MIN_SIZE,
@@ -78,7 +78,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

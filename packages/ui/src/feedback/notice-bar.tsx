@@ -9,10 +9,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -81,13 +81,13 @@ export function NoticeBar({
   style,
   entrance,
 }: NoticeBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const [isNoticeShown, setIsNoticeShown] = useState(true)
   const [laneWidth, setLaneWidth] = useState(0)
   const [messageWidth, setMessageWidth] = useState(0)
-  const chosenLook = pickNoticeLook(variant, looks)
+  const chosenLook = pickNoticeLook(variant, styles)
   const inkColor = readNoticeInkColor(variant, design)
   const noticeTravel = pickNoticeTravel(
     messageWidth,
@@ -96,7 +96,7 @@ export function NoticeBar({
   )
   const travelDistance = noticeTravel.distance
   const isTraveling = noticeTravel.scrolls && isMotionReduced == false
-  const messageRoom = pickMessageRoom(isMotionReduced, looks)
+  const messageRoom = pickMessageRoom(isMotionReduced, styles)
 
   function handleLaneLayout(layoutEvent: LayoutChangeEvent) {
     const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
@@ -151,18 +151,18 @@ export function NoticeBar({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.shell, style]}>
-      <View accessibilityRole="alert" style={[looks.plate, chosenLook.plate]}>
+    <Entrance preset={entrance} style={[styles.shell, style]}>
+      <View accessibilityRole="alert" style={[styles.plate, chosenLook.plate]}>
         <NoticeMark icon={icon} inkColor={inkColor} />
-        <View onLayout={handleLaneLayout} style={looks.lane}>
+        <View onLayout={handleLaneLayout} style={styles.lane}>
           <EndlessMove
             stops={noticeStops}
-            style={[looks.track, messageRoom.shrinkLook]}
+            style={[styles.track, messageRoom.shrinkLook]}
           >
             <Text
               numberOfLines={messageRoom.lineCount}
               onLayout={handleMessageLayout}
-              style={[looks.message, messageRoom.shrinkLook, chosenLook.ink]}
+              style={[styles.message, messageRoom.shrinkLook, chosenLook.ink]}
             >
               {message}
             </Text>
@@ -184,14 +184,14 @@ export function NoticeBar({
 }
 
 function NoticeMark({ icon, inkColor }: NoticeMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (icon == null) {
     return null
   }
 
   return (
-    <View style={looks.noticeMark}>
+    <View style={styles.noticeMark}>
       <Icon
         color={inkColor}
         height={NOTICE_MARK_SIZE}
@@ -225,7 +225,7 @@ function NoticeClose({
   inkColor,
   onCloseNotice,
 }: NoticeCloseProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handleCloseNotice() {
     onCloseNotice()
@@ -236,15 +236,15 @@ function NoticeClose({
       accessibilityLabel={closeLabel}
       accessibilityRole="button"
       onPress={handleCloseNotice}
-      style={looks.closePress}
+      style={styles.closePress}
     >
-      <CloseMark color={inkColor} />
+      <CloseIcon color={inkColor} width={16} />
     </Pressable>
   )
 }
 
 function NoticeRepeat({ inkLook, message, scrolls }: NoticeRepeatProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (scrolls == false) {
     return null
@@ -254,17 +254,17 @@ function NoticeRepeat({ inkLook, message, scrolls }: NoticeRepeatProps) {
     <View
       accessibilityElementsHidden={true}
       importantForAccessibility="no-hide-descendants"
-      style={looks.repeatMessage}
+      style={styles.repeatMessage}
     >
-      <Text numberOfLines={1} style={[looks.message, inkLook]}>
+      <Text numberOfLines={1} style={[styles.message, inkLook]}>
         {message}
       </Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     shell: {
       alignSelf: 'stretch',
       width: '100%',
@@ -358,10 +358,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 export function pickNoticeTravel(
   messageWidth: number,
@@ -390,37 +390,37 @@ export function pickNoticeTravel(
   return { distance: 0, scrolls: false }
 }
 
-function pickNoticeLook(tone: NoticeVariant, looks: Looks): NoticeLook {
+function pickNoticeLook(tone: NoticeVariant, styles: Styles): NoticeLook {
   switch (tone) {
     case 'default':
       return {
-        ink: looks.neutralInk,
-        plate: looks.neutralPlate,
+        ink: styles.neutralInk,
+        plate: styles.neutralPlate,
       }
 
     case 'info':
       // Guide colors are the info tone.
       return {
-        ink: looks.guideInk,
-        plate: looks.guidePlate,
+        ink: styles.guideInk,
+        plate: styles.guidePlate,
       }
 
     case 'success':
       return {
-        ink: looks.successInk,
-        plate: looks.successPlate,
+        ink: styles.successInk,
+        plate: styles.successPlate,
       }
 
     case 'warning':
       return {
-        ink: looks.warningInk,
-        plate: looks.warningPlate,
+        ink: styles.warningInk,
+        plate: styles.warningPlate,
       }
 
     case 'destructive':
       return {
-        ink: looks.dangerInk,
-        plate: looks.dangerPlate,
+        ink: styles.dangerInk,
+        plate: styles.dangerPlate,
       }
   }
 }
@@ -445,9 +445,9 @@ function readNoticeInkColor(tone: NoticeVariant, design: Design): string {
 }
 
 // A long message that may not travel wraps, so all of it can be read.
-function pickMessageRoom(isMotionReduced: boolean, looks: Looks) {
+function pickMessageRoom(isMotionReduced: boolean, styles: Styles) {
   if (isMotionReduced) {
-    return { lineCount: ANY_LINE_COUNT, shrinkLook: looks.wrappingMessage }
+    return { lineCount: ANY_LINE_COUNT, shrinkLook: styles.wrappingMessage }
   }
 
   return { lineCount: 1, shrinkLook: null }
@@ -464,4 +464,4 @@ function readNoticeScrollDuration(distance: number): number {
   return duration
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

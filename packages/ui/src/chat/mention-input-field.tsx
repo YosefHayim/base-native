@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text, TextInput } from '../words-and-labels/text'
 import { listPieces, type MentionMessage } from './mention-input-rules'
 
@@ -55,7 +55,7 @@ export function MentionField({
   onFocus,
   onKeyPress,
 }: MentionFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { fontScale } = useWindowDimensions()
   const lineHeight = readLineHeight(design) * fontScale
@@ -93,7 +93,12 @@ export function MentionField({
       <TextInput
         ref={fieldRef}
         {...fieldProps}
-        style={[looks.words, looks.typedWords, looks.phoneField, { maxHeight }]}
+        style={[
+          styles.words,
+          styles.typedWords,
+          styles.phoneField,
+          { maxHeight },
+        ]}
       >
         <StyledPieces message={message} />
       </TextInput>
@@ -103,9 +108,9 @@ export function MentionField({
   // A browser's field has one color. So its words are see-through there, and the
   // same words lie behind it, where a name can have its own ground.
   return (
-    <ScrollView style={[looks.scroller, { maxHeight }]}>
+    <ScrollView style={[styles.scroller, { maxHeight }]}>
       <View>
-        <Text aria-hidden={true} style={[looks.words, looks.wordsBehind]}>
+        <Text aria-hidden={true} style={[styles.words, styles.wordsBehind]}>
           <StyledPieces message={message} />
           {readEndSign(message.text)}
         </Text>
@@ -117,9 +122,9 @@ export function MentionField({
             'aria-activedescendant': activePersonId,
           })}
           style={[
-            looks.words,
-            looks.overWords,
-            message.text != '' && looks.seeThrough,
+            styles.words,
+            styles.overWords,
+            message.text != '' && styles.seeThrough,
           ]}
           value={message.text}
         />
@@ -133,7 +138,7 @@ interface StyledPiecesProps {
 }
 
 function StyledPieces({ message }: StyledPiecesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
@@ -142,9 +147,9 @@ function StyledPieces({ message }: StyledPiecesProps) {
           <Text
             key={piece.start}
             style={[
-              looks.typedWords,
-              piece.personId != null && looks.name,
-              piece.personId != null && Platform.OS == 'web' && looks.nameEdge,
+              styles.typedWords,
+              piece.personId != null && styles.name,
+              piece.personId != null && Platform.OS == 'web' && styles.nameEdge,
             ]}
           >
             {piece.text}
@@ -180,8 +185,8 @@ function readLinePadding(design: Design): number {
   return (readTouchArea(design) - readLineHeight(design)) / 2
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     scroller: {
       flex: 1,
       minWidth: 0,
@@ -229,7 +234,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

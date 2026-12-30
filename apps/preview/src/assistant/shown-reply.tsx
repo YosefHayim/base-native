@@ -35,7 +35,7 @@ export function ShownReply({ reply, onSearch }: ShownReplyProps) {
           icon={<Icon height={16} name="search" width={16} />}
           label={words.search}
           size="sm"
-          style={looks.search}
+          style={styles.search}
           variant="outline"
           onPress={onSearch}
         />
@@ -62,17 +62,17 @@ function FoundThings({ answer }: FoundThingsProps) {
       })}
 
       {answer.pages.length > 0 && (
-        <View style={looks.pages}>
+        <View style={styles.pages}>
           {answer.pages.map(function showPage({ address, title }) {
             return (
               <HoverLink
-                hoveredStyle={looks.hoveredPage}
+                hoveredStyle={styles.hoveredPage}
                 href={address as Href}
                 key={address}
-                style={looks.page}
+                style={styles.page}
               >
                 <Icon height={16} name="file-text" width={16} />
-                <Text style={looks.pageTitle}>{title}</Text>
+                <Text style={styles.pageTitle}>{title}</Text>
               </HoverLink>
             )
           })}
@@ -82,7 +82,7 @@ function FoundThings({ answer }: FoundThingsProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   search: {
     alignSelf: 'flex-start',
   },

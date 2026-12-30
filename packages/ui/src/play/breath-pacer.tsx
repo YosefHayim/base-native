@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -94,7 +94,7 @@ export function BreathPacer({
   words: passedWords,
   style,
 }: BreathPacerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [isRunning, changeRunning] = useOwnValue(
     running,
@@ -174,12 +174,12 @@ export function BreathPacer({
   }
 
   return (
-    <View style={[looks.frame, FRAMES[size], style]}>
+    <View style={[styles.frame, FRAMES[size], style]}>
       <View
         aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
-        style={[looks.drawing, FRAMES[size]]}
+        style={[styles.drawing, FRAMES[size]]}
       >
         <BreathRing
           hasBegun={hasBegun}
@@ -192,13 +192,13 @@ export function BreathPacer({
         <BreathFlower openness={openness} side={FRAMES[size].width} />
 
         <View
-          style={[looks.pearl, PEARLS[size], isPressed && looks.pressedPearl]}
+          style={[styles.pearl, PEARLS[size], isPressed && styles.pressedPearl]}
         >
           <AnimatedText
             adjustsFontSizeToFit
             numberOfLines={2}
             style={[
-              looks.word,
+              styles.word,
               WORDS[size],
               { fontSize: wordSize },
               isWordFading && { opacity: wordLight },
@@ -216,7 +216,7 @@ export function BreathPacer({
           onPress={handlePress}
           onPressIn={pressDown}
           onPressOut={letGo}
-          style={looks.pressArea}
+          style={styles.pressArea}
         />
       )}
 
@@ -308,8 +308,8 @@ const WORDS = {
   lg: { fontSize: 22, lineHeight: 26 },
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'center',
       alignItems: 'center',
@@ -346,10 +346,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const PEARL_SHADOW =
   '0 6px 18px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.12)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

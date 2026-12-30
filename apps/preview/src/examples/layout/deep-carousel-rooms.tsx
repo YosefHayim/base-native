@@ -39,25 +39,25 @@ export function drawRooms(rooms: readonly Room[] = copy.rooms) {
 
     return (
       <DeepCarouselCard key={room.name} label={room.name}>
-        <View style={looks.picture}>
+        <View style={styles.picture}>
           <ScenePicture light={light} mirrored={false} scene={scene} />
         </View>
 
-        <View style={looks.words}>
-          <Text numberOfLines={1} style={looks.name}>
+        <View style={styles.words}>
+          <Text numberOfLines={1} style={styles.name}>
             {room.name}
           </Text>
-          <Text numberOfLines={1} style={looks.line}>
+          <Text numberOfLines={1} style={styles.line}>
             {room.line}
           </Text>
-          <Text style={looks.price}>{room.price}</Text>
+          <Text style={styles.price}>{room.price}</Text>
         </View>
       </DeepCarouselCard>
     )
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     flex: 1,
     overflow: 'hidden',

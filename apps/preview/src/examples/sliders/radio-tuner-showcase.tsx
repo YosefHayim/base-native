@@ -41,12 +41,12 @@ export function RadioTunerShowcase() {
         value={stationId}
       />
 
-      <View style={looks.playing}>
-        <View style={looks.words}>
-          <Text numberOfLines={1} style={looks.song}>
+      <View style={styles.playing}>
+        <View style={styles.words}>
+          <Text numberOfLines={1} style={styles.song}>
             {station?.song}
           </Text>
-          <Text numberOfLines={1} style={looks.artist}>
+          <Text numberOfLines={1} style={styles.artist}>
             {station?.artist}
           </Text>
         </View>
@@ -62,7 +62,7 @@ export function RadioTunerShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   playing: {
     flexDirection: 'row',
     alignItems: 'center',

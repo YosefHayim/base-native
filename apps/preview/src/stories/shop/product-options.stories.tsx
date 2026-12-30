@@ -118,7 +118,7 @@ function showPreview() {
 
 function showOnANarrowPhone() {
   return (
-    <View style={looks.narrowPhone}>
+    <View style={styles.narrowPhone}>
       <ProductOptionsShowcase />
     </View>
   )
@@ -161,7 +161,7 @@ export const EveryState: Story = {
   play: saysWhatIsMissing,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrowPhone: {
     width: 320,
     paddingHorizontal: 12,

@@ -17,7 +17,7 @@ export const eveningInk = '#ffffff'
 // everywhere.
 export function EveningPicture() {
   return (
-    <View aria-hidden style={looks.picture}>
+    <View aria-hidden style={styles.picture}>
       <Svg
         height="100%"
         preserveAspectRatio="xMidYMid slice"
@@ -49,7 +49,7 @@ export function EveningPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     position: 'absolute',
     top: 0,

@@ -51,7 +51,7 @@ function PotGlaze({ id, light, dark }: PotGlazeProps) {
 
 function MugPicture() {
   return (
-    <View aria-hidden style={looks.plate}>
+    <View aria-hidden style={styles.plate}>
       <Svg height={SIDE} viewBox="0 0 48 48" width={SIDE}>
         <Rect fill="#e6dccb" height="48" width="48" />
         <PotGlaze dark="#c9b99c" id="pot-mug" light="#f3ead9" />
@@ -79,7 +79,7 @@ function MugPicture() {
 
 function BowlPicture() {
   return (
-    <View aria-hidden style={looks.plate}>
+    <View aria-hidden style={styles.plate}>
       <Svg height={SIDE} viewBox="0 0 48 48" width={SIDE}>
         <Rect fill="#f1ddd3" height="48" width="48" />
         <PotGlaze dark="#8f3f27" id="pot-bowl" light="#cf6c4a" />
@@ -97,7 +97,7 @@ function BowlPicture() {
 
 function VasePicture() {
   return (
-    <View aria-hidden style={looks.plate}>
+    <View aria-hidden style={styles.plate}>
       <Svg height={SIDE} viewBox="0 0 48 48" width={SIDE}>
         <Rect fill="#dbe3e9" height="48" width="48" />
         <PotGlaze dark="#4d6071" id="pot-vase" light="#9db1c1" />
@@ -123,7 +123,7 @@ function VasePicture() {
 
 const SIDE = 48
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: SIDE,
     height: SIDE,

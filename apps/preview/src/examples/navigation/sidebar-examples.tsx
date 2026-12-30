@@ -61,7 +61,7 @@ function SimpleColumn() {
   return (
     <>
       <SidebarHeader>
-        <Text style={looks.header}>{copy.header}</Text>
+        <Text style={styles.header}>{copy.header}</Text>
       </SidebarHeader>
 
       <SidebarContent>
@@ -76,7 +76,7 @@ function SidebarLayout({ layout }: SidebarLayoutProps) {
 
   if (isDualTier) {
     return (
-      <SidebarProvider style={looks.frame}>
+      <SidebarProvider style={styles.frame}>
         <Sidebar
           selectedRailName={copy.firstPage}
           entrance={NO_ENTRANCE}
@@ -86,23 +86,23 @@ function SidebarLayout({ layout }: SidebarLayoutProps) {
           <SimpleColumn />
         </Sidebar>
 
-        <SidebarInset style={looks.inset}>
-          <SidebarTrigger style={looks.trigger} />
-          <Text style={looks.page}>{copy.pageTitle}</Text>
+        <SidebarInset style={styles.inset}>
+          <SidebarTrigger style={styles.trigger} />
+          <Text style={styles.page}>{copy.pageTitle}</Text>
         </SidebarInset>
       </SidebarProvider>
     )
   }
 
   return (
-    <SidebarProvider style={looks.frame}>
+    <SidebarProvider style={styles.frame}>
       <Sidebar entrance={NO_ENTRANCE} layout={SIMPLE_LAYOUT}>
         <SimpleColumn />
       </Sidebar>
 
-      <SidebarInset style={looks.inset}>
-        <SidebarTrigger style={looks.trigger} />
-        <Text style={looks.page}>{copy.pageTitle}</Text>
+      <SidebarInset style={styles.inset}>
+        <SidebarTrigger style={styles.trigger} />
+        <Text style={styles.page}>{copy.pageTitle}</Text>
       </SidebarInset>
     </SidebarProvider>
   )
@@ -131,7 +131,7 @@ export function SidebarExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
     width: '100%',

@@ -11,7 +11,7 @@ export function TimePickerShowcase() {
     <ShowcaseSheet>
       <View>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <TimePicker
@@ -23,12 +23,12 @@ export function TimePickerShowcase() {
         placeholder={copy.pickupPlaceholder}
       />
 
-      <Text style={looks.line}>{copy.pickupReady}</Text>
+      <Text style={styles.line}>{copy.pickupReady}</Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

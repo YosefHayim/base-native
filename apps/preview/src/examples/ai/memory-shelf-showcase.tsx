@@ -53,15 +53,15 @@ export function MemoryShelfShowcase() {
         />
       )}
 
-      <View accessibilityLiveRegion="polite" style={looks.answer}>
-        <Text style={looks.answerTitle}>{copy.showcaseAnswerTitle}</Text>
-        <Text style={looks.answerWords}>{answer}</Text>
+      <View accessibilityLiveRegion="polite" style={styles.answer}>
+        <Text style={styles.answerTitle}>{copy.showcaseAnswerTitle}</Text>
+        <Text style={styles.answerWords}>{answer}</Text>
       </View>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   answer: {
     gap: 2,
     paddingTop: 14,

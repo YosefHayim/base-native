@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -43,7 +43,7 @@ export function ShrinkingRoom({
   place,
   corner,
 }: ShrinkingRoomProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(isSmall)
   const smallness = useAnimatedValue(Number(isSmall))
@@ -97,7 +97,7 @@ export function ShrinkingRoom({
   return (
     <Animated.View
       style={[
-        looks.room,
+        styles.room,
         {
           opacity,
           transform: [
@@ -132,7 +132,7 @@ export function SpeakingFace({
   level,
   flyingPictureId,
 }: SpeakingFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const loudness = useAnimatedValue(level)
@@ -156,13 +156,13 @@ export function SpeakingFace({
   })
 
   return (
-    <View aria-hidden={true} style={looks.facePlace}>
+    <View aria-hidden={true} style={styles.facePlace}>
       {isCalling && <CallRings color={design.foreground} side={FACE_SIDE} />}
       {isCalling == false && (
-        <Animated.View style={[looks.voiceRing, { transform: [{ scale }] }]} />
+        <Animated.View style={[styles.voiceRing, { transform: [{ scale }] }]} />
       )}
 
-      <View style={looks.face}>
+      <View style={styles.face}>
         <FlyingPicture id={flyingPictureId} side={pickAvatarSize('xl', design)}>
           <Avatar
             entrance="none"
@@ -203,12 +203,12 @@ export function WarningBar({
   onMutedChange,
   onVideoChange,
 }: WarningBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
     <Entrance key={warning} preset="rise">
-      <View style={looks.warning}>
+      <View style={styles.warning}>
         <Icon
           color={design.foreground}
           height={20}
@@ -216,12 +216,12 @@ export function WarningBar({
           width={20}
         />
 
-        <View style={looks.warningWords}>
-          <Text style={looks.warningTitle}>
+        <View style={styles.warningWords}>
+          <Text style={styles.warningTitle}>
             {describeWarning(warning, personName, words)}
           </Text>
           {warning == 'lost' && (
-            <Text style={looks.warningLine}>{words.lostLine}</Text>
+            <Text style={styles.warningLine}>{words.lostLine}</Text>
           )}
         </View>
 
@@ -252,16 +252,16 @@ interface WarningButtonProps {
 }
 
 function WarningButton({ label, onPress }: WarningButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.warningButton}
+      style={styles.warningButton}
       onPress={onPress}
     >
-      <Text style={looks.warningButtonLabel}>{label}</Text>
+      <Text style={styles.warningButtonLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -303,7 +303,7 @@ export function SmallCall({
   hasWarning,
   picture,
 }: SmallCallProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let stateIcon: IconName | null = null
 
@@ -317,9 +317,9 @@ export function SmallCall({
 
   if (picture != null) {
     return (
-      <View style={looks.smallVideo}>
-        <View style={looks.smallPicture}>{picture}</View>
-        <View style={looks.smallTimePlate}>
+      <View style={styles.smallVideo}>
+        <View style={styles.smallPicture}>{picture}</View>
+        <View style={styles.smallTimePlate}>
           {stateIcon != null && (
             <Icon
               color={design.destructiveForeground}
@@ -328,7 +328,7 @@ export function SmallCall({
               width={14}
             />
           )}
-          <Text numberOfLines={1} style={looks.smallTimeOnPicture}>
+          <Text numberOfLines={1} style={styles.smallTimeOnPicture}>
             {line}
           </Text>
         </View>
@@ -337,7 +337,7 @@ export function SmallCall({
   }
 
   return (
-    <View style={looks.smallVoice}>
+    <View style={styles.smallVoice}>
       <Avatar
         blinks={false}
         entrance="none"
@@ -347,11 +347,11 @@ export function SmallCall({
       >
         {person.photo != null && <AvatarImage src={person.photo} />}
       </Avatar>
-      <View style={looks.smallWords}>
-        <Text numberOfLines={1} style={looks.smallName}>
+      <View style={styles.smallWords}>
+        <Text numberOfLines={1} style={styles.smallName}>
           {person.name}
         </Text>
-        <Text numberOfLines={1} style={looks.smallTime}>
+        <Text numberOfLines={1} style={styles.smallTime}>
           {line}
         </Text>
       </View>
@@ -380,8 +380,8 @@ const LOUDEST_RING = 1.5
 const VOICE_MILLISECONDS = 120
 const SHRINK_MILLISECONDS = 340
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     room: {
       flex: 1,
       minHeight: 0,
@@ -501,7 +501,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

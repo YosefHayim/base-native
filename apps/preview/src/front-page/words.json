@@ -134,10 +134,10 @@
   "code": {
     "title": "Customize every component",
     "titleEnd": "in your own project",
-    "line": "You get the source code, so you can change anything. Drag the slider to change the width in switch.tsx.",
+    "line": "The component is one file in your project, so you can change it. Drag the slider to change the width in switch.tsx.",
     "command": "npx touchmade add switch",
     "folder": "components/ui",
-    "facts": "{folder}, {files} files, {kilobytes} KB",
+    "facts": "{folder}, one file, {kilobytes} KB",
     "changeLabel": "TRACK_WIDTH",
     "switchLabel": "Your switch"
   },
@@ -164,7 +164,7 @@
       },
       {
         "question": "What happens to my changes when you update a component?",
-        "answer": "The command keeps every file you changed and lists it. Add --diff to see what is different, or --overwrite to take the new version."
+        "answer": "The shared parts are updated through npm. A copied file you changed stays as it is, and the command lists it. Add --diff to see what is different, or --overwrite to take the new version."
       },
       {
         "question": "Does it have dark mode?",
@@ -184,7 +184,7 @@
       },
       {
         "question": "What do I have to install?",
-        "answer": "Most components use react-native-svg for icons and charts. The others need only React Native. There is no Tailwind, no Babel plugin and no setup file."
+        "answer": "The command installs the touchmade package, and react-native-svg when a component draws with it. There is no Tailwind, no Babel plugin and no setup file."
       },
       {
         "question": "Who is it for?",

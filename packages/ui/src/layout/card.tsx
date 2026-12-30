@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -48,17 +48,17 @@ interface CardFooterProps {
 }
 
 export function Card({ children, style, entrance }: CardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.card, style]}>{children}</View>
+    <Entrance preset={entrance} style={styles.fill}>
+      <View style={[styles.card, style]}>{children}</View>
     </Entrance>
   )
 }
 
 export function CardHeader({ children, style }: CardHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hasAction = Children.toArray(children).some(
     function isCardAction(child) {
       return isValidElement(child) && child.type == CardAction
@@ -67,31 +67,31 @@ export function CardHeader({ children, style }: CardHeaderProps) {
 
   if (hasAction) {
     return (
-      <View style={[looks.header, looks.headerWithAction, style]}>
+      <View style={[styles.header, styles.headerWithAction, style]}>
         {children}
       </View>
     )
   }
 
-  return <View style={[looks.header, style]}>{children}</View>
+  return <View style={[styles.header, style]}>{children}</View>
 }
 
 export function CardTitle({ children, style }: CardTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.title, style]}>{children}</Text>
+  return <Text style={[styles.title, style]}>{children}</Text>
 }
 
 export function CardDescription({ children, style }: CardDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 export function CardAction({ children, style }: CardActionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.action, style]}>{children}</View>
+  return <View style={[styles.action, style]}>{children}</View>
 }
 
 export function CardContent({ children, style }: CardContentProps) {
@@ -103,16 +103,16 @@ export function CardContent({ children, style }: CardContentProps) {
 }
 
 export function CardFooter({ children, style }: CardFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.footer, style]}>{children}</View>
+  return <View style={[styles.footer, style]}>{children}</View>
 }
 
 // The corner action is out of flow, so the title and description keep this much clear.
 const ACTION_SLOT_WIDTH = 64
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       width: '100%',
     },
@@ -153,7 +153,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

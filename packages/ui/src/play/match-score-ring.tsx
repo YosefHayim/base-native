@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, Easing, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -13,7 +13,7 @@ interface ScoredRingProps {
 
 // Runs out from the badge of the team that just scored, once.
 export function ScoredRing({ side }: ScoredRingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const share = useAnimatedValue(0)
@@ -47,7 +47,7 @@ export function ScoredRing({ side }: ScoredRingProps) {
     <Animated.View
       pointerEvents="none"
       style={[
-        looks.ring,
+        styles.ring,
         {
           width: side,
           height: side,
@@ -62,8 +62,8 @@ export function ScoredRing({ side }: ScoredRingProps) {
 
 const RUN_MILLISECONDS = 900
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     ring: {
       position: 'absolute',
       top: 0,
@@ -73,7 +73,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

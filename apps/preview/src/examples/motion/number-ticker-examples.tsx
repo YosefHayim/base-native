@@ -52,14 +52,14 @@ export function NumberTickerExamples() {
               <NumberTicker
                 format={writeEuros}
                 numberEffect={effect}
-                style={looks.centered}
+                style={styles.centered}
                 value={effectPrices[priceIndex] ?? 0}
               />
             </ExampleCase>
           )
         })}
 
-        <View style={looks.effectButton}>
+        <View style={styles.effectButton}>
           <Button
             entrance="none"
             label={copy.effectsNext}
@@ -109,7 +109,7 @@ function ChangingNumber({ numbers, ...ticker }: ChangingNumberProps) {
   }
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <View>
         <NumberTicker value={numbers[shownIndex] ?? 0} {...ticker} />
       </View>
@@ -139,7 +139,7 @@ function writeShare(share: number): string {
   return `${share}%`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     alignItems: 'center',
     gap: 16,

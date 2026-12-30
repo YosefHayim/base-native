@@ -1,7 +1,8 @@
 import { StyleSheet, View } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { Button } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { Badge } from '../words-and-labels/badge'
@@ -33,7 +34,7 @@ export function DeviceRow({
   onSignOut,
 }: DeviceRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { name, icon = 'globe' } = device
   const isGone = step == 'left'
   let buttonStatus: ButtonStatus = 'idle'
@@ -43,37 +44,37 @@ export function DeviceRow({
   }
 
   return (
-    <View style={looks.row}>
-      <View aria-hidden={true} style={[looks.picture, isGone && looks.quiet]}>
+    <View style={styles.row}>
+      <View aria-hidden={true} style={[styles.picture, isGone && styles.quiet]}>
         <Icon color={design.foreground} height={20} name={icon} width={20} />
       </View>
 
-      <View style={looks.words}>
-        <View style={looks.nameLine}>
-          <Text style={[looks.name, isGone && looks.goneName]}>{name}</Text>
+      <View style={styles.words}>
+        <View style={styles.nameLine}>
+          <Text style={[styles.name, isGone && styles.goneName]}>{name}</Text>
           {isThisDevice && (
             <Badge entrance="none" variant="secondary">
               {words.thisDevice}
             </Badge>
           )}
         </View>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {writeAppAndPlace(device, words.unknownPlace)}
         </Text>
         {lastActive != null && isGone == false && (
-          <Text style={looks.line}>{lastActive}</Text>
+          <Text style={styles.line}>{lastActive}</Text>
         )}
       </View>
 
       {isGone && (
-        <View style={looks.gone}>
+        <View style={styles.gone}>
           <CheckMark color={design.mutedForeground} />
-          <Text style={looks.line}>{words.signedOut}</Text>
+          <Text style={styles.line}>{words.signedOut}</Text>
         </View>
       )}
 
       {isGone == false && onSignOut != null && (
-        <Button
+        <StatusButton
           entrance="none"
           label={words.signOut}
           size="sm"
@@ -101,16 +102,16 @@ export function SignOutQuestion({
   onCancel,
   onSignOut,
 }: SignOutQuestionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.question}>
-      <View style={looks.questionWords}>
-        <Text style={looks.name}>{question}</Text>
-        <Text style={looks.line}>{words.warning}</Text>
+    <View style={styles.question}>
+      <View style={styles.questionWords}>
+        <Text style={styles.name}>{question}</Text>
+        <Text style={styles.line}>{words.warning}</Text>
       </View>
 
-      <View style={looks.answers}>
+      <View style={styles.answers}>
         <Button
           entrance="none"
           label={words.cancel}
@@ -134,8 +135,8 @@ const PICTURE_SIDE = 40
 const ROW_PADDING = 12
 const ROW_GAP = 12
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -201,7 +202,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

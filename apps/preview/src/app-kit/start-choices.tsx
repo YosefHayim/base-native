@@ -29,7 +29,7 @@ export function StartChoices({
 
   return (
     <KitSection line={copy.startLine} title={copy.startTitle}>
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           entrance="none"
           icon={<Icon color="primaryForeground" name="refresh" width={14} />}
@@ -55,7 +55,7 @@ export function StartChoices({
           )
         })}
       </View>
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           disabled={canUndo == false}
           entrance="none"
@@ -79,7 +79,7 @@ export function StartChoices({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   buttons: {
     flexDirection: 'row',
     flexWrap: 'wrap',

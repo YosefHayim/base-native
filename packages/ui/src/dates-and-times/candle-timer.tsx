@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -82,7 +82,7 @@ export function CandleTimer({
   disabled: isDisabled = false,
   style,
 }: CandleTimerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('candleTimer', englishCandleTimerWords, {
     ...passedWords,
     timerName: label ?? passedWords?.timerName,
@@ -168,7 +168,7 @@ export function CandleTimer({
   }
 
   return (
-    <View style={[looks.frame, isDisabled && looks.disabled, style]}>
+    <View style={[styles.frame, isDisabled && styles.disabled, style]}>
       <CandleMarkLabels
         counterweight
         marks={marks}
@@ -177,7 +177,7 @@ export function CandleTimer({
         shareLeft={shareLeft}
       />
 
-      <View style={looks.column}>
+      <View style={styles.column}>
         <Pressable
           accessibilityLabel={pickSpokenWords()}
           accessibilityRole="button"
@@ -185,7 +185,7 @@ export function CandleTimer({
           onPress={handlePress}
           onPressIn={startPress}
           onPressOut={endPress}
-          style={[looks.stage, stageSize]}
+          style={[styles.stage, stageSize]}
         >
           <CandlePicture
             isBurnedDown={isBurnedDown}
@@ -202,9 +202,9 @@ export function CandleTimer({
           <Text
             aria-hidden
             style={[
-              looks.time,
-              pickTimeSize(size, looks),
-              isBurning == false && looks.timeResting,
+              styles.time,
+              pickTimeSize(size, styles),
+              isBurning == false && styles.timeResting,
             ]}
           >
             {formatTime(Math.ceil(shownSeconds))}
@@ -253,8 +253,8 @@ function useFinish({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       flexDirection: 'row',
       justifyContent: 'center',
@@ -297,21 +297,21 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickTimeSize(size: CandleSize, looks: Looks) {
+function pickTimeSize(size: CandleSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.timeSmall
+      return styles.timeSmall
 
     case 'md':
-      return looks.timeMedium
+      return styles.timeMedium
 
     case 'lg':
-      return looks.timeLarge
+      return styles.timeLarge
   }
 }
 
@@ -328,4 +328,4 @@ function pickScale(size: CandleSize): number {
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

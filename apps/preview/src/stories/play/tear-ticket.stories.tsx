@@ -143,7 +143,7 @@ function RefusedTicket() {
   }
 
   return (
-    <View style={looks.door}>
+    <View style={styles.door}>
       <TearTicket
         stub={<Text>Row 4</Text>}
         torn={false}
@@ -192,7 +192,7 @@ function LockedTicket() {
   }
 
   return (
-    <View style={looks.door}>
+    <View style={styles.door}>
       <TearTicket
         disabled={isLocked}
         words={{ used: 'Used', tearOffStub: 'Tear off row 4' }}
@@ -221,7 +221,7 @@ async function lockDuringTheHold({ canvas, userEvent }: PlayStep) {
   await expect(stub).toBeInTheDocument()
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   door: { width: 360, gap: 16, padding: 24 },
 })
 

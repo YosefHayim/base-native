@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { readStatusBarHeight } from '../device/status-bar-height'
 import { useControlledOpen } from '../hooks/use-controlled-open'
@@ -57,7 +57,7 @@ export function ExpandingCard({
   style,
 }: ExpandingCardProps) {
   const closeLabel = useSharedWords(passedWords).close
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isOnScreen = useIsOnScreen()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -121,15 +121,15 @@ export function ExpandingCard({
 
   function pickCardLook({ pressed }: PressState) {
     return [
-      looks.card,
-      isRow && looks.rowCard,
-      pressed && looks.pressedCard,
-      isPlaceEmpty && looks.emptyPlace,
+      styles.card,
+      isRow && styles.rowCard,
+      pressed && styles.pressedCard,
+      isPlaceEmpty && styles.emptyPlace,
     ]
   }
 
   return (
-    <View collapsable={false} ref={cardRef} style={[looks.outside, style]}>
+    <View collapsable={false} ref={cardRef} style={[styles.outside, style]}>
       <Pressable
         accessibilityLabel={joinWords(title, description)}
         accessibilityRole="button"
@@ -142,31 +142,31 @@ export function ExpandingCard({
           collapsable={false}
           ref={pictureRef}
           style={[
-            looks.picture,
-            isRow && looks.rowPicture,
+            styles.picture,
+            isRow && styles.rowPicture,
             isRow == false && { aspectRatio: ratio },
           ]}
         >
-          <View style={looks.pictureFill}>{picture}</View>
+          <View style={styles.pictureFill}>{picture}</View>
         </View>
 
-        <View style={[looks.words, isRow && looks.rowWords]}>
-          <View collapsable={false} ref={titleRef} style={looks.wordBox}>
-            <Text style={looks.title}>{title}</Text>
+        <View style={[styles.words, isRow && styles.rowWords]}>
+          <View collapsable={false} ref={titleRef} style={styles.wordBox}>
+            <Text style={styles.title}>{title}</Text>
           </View>
 
           {description != null && (
             <View
               collapsable={false}
               ref={descriptionRef}
-              style={looks.wordBox}
+              style={styles.wordBox}
             >
-              <Text style={looks.description}>{description}</Text>
+              <Text style={styles.description}>{description}</Text>
             </View>
           )}
         </View>
 
-        <View style={looks.edge} />
+        <View style={styles.edge} />
       </Pressable>
 
       {isPageShown && (
@@ -246,8 +246,8 @@ const NO_FRAME: Frame = { x: 0, y: 0, width: 0, height: 0 }
 
 const ROW_PICTURE_WIDTH = 104
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
     },
@@ -314,7 +314,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

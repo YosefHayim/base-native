@@ -16,7 +16,7 @@ export function StartAgain({ onPress, hidesWords = false }: StartAgainProps) {
       accessibilityLabel={en.stageStartAgain}
       accessibilityRole="button"
       hitSlop={8}
-      style={[looks.button, hidesWords && looks.withoutWords]}
+      style={[styles.button, hidesWords && styles.withoutWords]}
       onPress={onPress}
     >
       <Icon
@@ -26,13 +26,13 @@ export function StartAgain({ onPress, hidesWords = false }: StartAgainProps) {
         width={15}
       />
       {hidesWords == false && (
-        <Text style={looks.label}>{en.stageStartAgain}</Text>
+        <Text style={styles.label}>{en.stageStartAgain}</Text>
       )}
     </Pressable>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   button: {
     height: 32,
     flexDirection: 'row',

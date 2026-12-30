@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import {
   GuestPicker,
@@ -8,6 +7,7 @@ import {
   hasMissingAge,
   useGuestSummary,
 } from 'touchmade/guest-picker'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/guest-picker.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
@@ -31,10 +31,10 @@ export function GuestPickerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.titles}>
+      <View style={styles.titles}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
-        <Text style={looks.line}>{summary}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{summary}</Text>
       </View>
 
       <GuestPicker
@@ -43,7 +43,7 @@ export function GuestPickerShowcase() {
         onValueChange={handleGuestsChange}
       />
 
-      <Button
+      <StatusButton
         disabled={hasMissingAge(guests)}
         disabledReason={copy.agesFirst}
         entrance="none"
@@ -57,7 +57,7 @@ export function GuestPickerShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   titles: {
     gap: 2,
   },

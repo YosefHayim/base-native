@@ -18,17 +18,17 @@ export function RatingShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.summary}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.average}>{averageText}</Text>
+      <View style={styles.summary}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.average}>{averageText}</Text>
         <RatingStars entrance="none" size="lg" value={average} />
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {reviewCount} {copy.showcaseReviews}
         </Text>
       </View>
 
-      <View style={looks.yours}>
-        <Text style={looks.question}>{copy.showcaseQuestion}</Text>
+      <View style={styles.yours}>
+        <Text style={styles.question}>{copy.showcaseQuestion}</Text>
         <RatingStars
           entrance="none"
           label={copy.showcaseQuestion}
@@ -37,7 +37,7 @@ export function RatingShowcase() {
           step={0.5}
           value={chosenScore}
         />
-        <Text style={looks.line}>{readAnswer(chosenScore)}</Text>
+        <Text style={styles.line}>{readAnswer(chosenScore)}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -70,7 +70,7 @@ function readAverage(chosenScore: number) {
   return newTotal / (EARLIER_REVIEWS + 1)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   summary: {
     alignItems: 'center',
     gap: 8,

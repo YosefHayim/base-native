@@ -10,13 +10,13 @@ export function DocumentViewerCardPicture() {
     <DocumentViewer
       pages={leasePages}
       renderPage={drawLease}
-      style={looks.viewer}
+      style={styles.viewer}
       title={copy.leaseTitle}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   viewer: {
     width: 260,
     height: 320,

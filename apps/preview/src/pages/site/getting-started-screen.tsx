@@ -6,7 +6,6 @@ import { DesignProvider } from 'touchmade/design-provider'
 import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/getting-started.json'
-import componentFacts from '@/docs/catalogue/component-facts.json'
 import {
   CommandLine,
   PackageManagers,
@@ -48,9 +47,6 @@ const blueDesign = createDesign({
   density: 'roomy',
 })
 
-const buttonFacts = componentFacts.byInstallCommand['npx touchmade add button']
-const firstTime = copy.firstTime.replace('{files}', String(buttonFacts.files))
-
 export function GettingStartedScreen() {
   const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
 
@@ -65,7 +61,6 @@ export function GettingStartedScreen() {
         <GuideText lines={[copy.newLine]} />
         <GuideCode sample={copy.newCommand} />
         <GuideText lines={[copy.needsLine]} />
-        <CommandLine command={copy.needsCommand} />
         <GuideLink
           href={`/getting-started#${ERRORS_ID}`}
           label={copy.errorsLink}
@@ -78,7 +73,7 @@ export function GettingStartedScreen() {
         <CommandLine
           command={writeInstallCommand(copy.addCommand, chosenManager)}
         />
-        <GuideText lines={[firstTime, copy.filesLine]} />
+        <GuideText lines={[copy.firstTime, copy.filesLine]} />
         <GuideCode sample={copy.files} />
         <GuideText lines={[copy.assistantLine]} />
         <GuideLink href="/with-ai" label={copy.assistantLink} />
@@ -137,7 +132,7 @@ function BlueControls() {
   return (
     <GuideScene caption={copy.ownLink} href="/design" id="start-colors">
       <DesignProvider colorMode={pageTheme} design={blueDesign}>
-        <View style={looks.controls}>
+        <View style={styles.controls}>
           <Switch
             checked={isOn}
             entrance="none"
@@ -161,8 +156,8 @@ interface InstallError {
 
 function showError({ id, message, meaning, command }: InstallError) {
   return (
-    <View key={id} style={looks.error}>
-      <Text selectable style={looks.message} testID="guide-output">
+    <View key={id} style={styles.error}>
+      <Text selectable style={styles.message} testID="guide-output">
         {message}
       </Text>
       <GuideText lines={[meaning]} />
@@ -171,7 +166,7 @@ function showError({ id, message, meaning, command }: InstallError) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   controls: {
     flexDirection: 'row',
     alignItems: 'center',

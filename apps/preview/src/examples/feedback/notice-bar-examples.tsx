@@ -104,7 +104,7 @@ const NOTICE_EXAMPLES: readonly NoticeBoardCase[] = [
 
 const SCROLL_WINDOW_WIDTH = 520
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fill: {
     alignSelf: 'stretch',
     width: '100%',
@@ -126,10 +126,10 @@ function pickNoticeSpan(isScrollLane: boolean): 'half' | 'full' {
 
 function pickNoticeStyle(isScrollLane: boolean) {
   if (isScrollLane) {
-    return looks.scrollWindow
+    return styles.scrollWindow
   }
 
-  return looks.fill
+  return styles.fill
 }
 
 function showNoticeExample(example: NoticeBoardCase) {

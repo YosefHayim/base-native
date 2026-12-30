@@ -15,10 +15,10 @@ export function SeparatorShowcase() {
     <ShowcaseSheet>
       <WindowBox
         id="house-expenses"
-        style={looks.sheet}
+        style={styles.sheet}
         windowLooks={sheetLooks}
       >
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
         <Separator entrance="none" />
         <MonthList />
       </WindowBox>
@@ -31,7 +31,7 @@ const sheetLooks: WindowLook[] = [
   { below: narrowestTablet, look: { marginInline: -18 } },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     height: 420,
     overflow: 'hidden',

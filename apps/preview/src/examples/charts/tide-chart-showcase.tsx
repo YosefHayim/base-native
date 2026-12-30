@@ -30,9 +30,9 @@ export function TideChartShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseDate}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseDate}</Text>
       </View>
 
       <TideChart
@@ -44,7 +44,7 @@ export function TideChartShowcase() {
         value={minute}
       />
 
-      <Text style={looks.line}>{copy.showcasePlan}</Text>
+      <Text style={styles.line}>{copy.showcasePlan}</Text>
 
       <Button
         disabled={minute == NOW}
@@ -57,7 +57,7 @@ export function TideChartShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

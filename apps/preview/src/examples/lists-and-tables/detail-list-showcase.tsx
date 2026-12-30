@@ -9,7 +9,7 @@ import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
 export function DetailListShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.top}>
+      <View style={styles.top}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Badge entrance="none" variant="secondary">
           {copy.showcaseStatus}
@@ -21,7 +21,7 @@ export function DetailListShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   top: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -136,7 +136,7 @@ function RecentSearchesExample() {
   }
 
   return (
-    <View style={looks.recent}>
+    <View style={styles.recent}>
       <SearchBar
         words={{ cancel: copy.submitCancel }}
         entrance="none"
@@ -146,11 +146,11 @@ function RecentSearchesExample() {
         onSubmit={rememberSearch}
       />
 
-      <View style={looks.recentList}>
-        <Text style={looks.recentTitle}>{copy.recentTitle}</Text>
+      <View style={styles.recentList}>
+        <Text style={styles.recentTitle}>{copy.recentTitle}</Text>
         {recentSearches.map(function showSearch(search) {
           return (
-            <Text key={search} style={looks.recentSearch}>
+            <Text key={search} style={styles.recentSearch}>
               {search}
             </Text>
           )
@@ -160,7 +160,7 @@ function RecentSearchesExample() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   recent: {
     width: '100%',
     gap: 16,

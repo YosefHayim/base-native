@@ -69,15 +69,15 @@ export function OwnerPage({
   onNext,
 }: OwnerPageProps) {
   return (
-    <View style={looks.app}>
-      <View style={looks.page}>
+    <View style={styles.app}>
+      <View style={styles.page}>
         <View>
-          <Text style={looks.title}>{title}</Text>
-          {line != null && <Text style={looks.line}>{line}</Text>}
+          <Text style={styles.title}>{title}</Text>
+          {line != null && <Text style={styles.line}>{line}</Text>}
         </View>
         {children}
       </View>
-      <View style={looks.tabs}>
+      <View style={styles.tabs}>
         <TabBar
           entrance="none"
           tabs={tabs}
@@ -126,7 +126,7 @@ export function Diary({ story, onNext }: AppScreenProps) {
         events={events}
         fromHour={FIRST_SHOWN_HOUR}
         size="sm"
-        style={looks.agenda}
+        style={styles.agenda}
         toHour={LAST_SHOWN_HOUR}
         onEventPress={function openStoryVisit({ title }) {
           if (title == clientName) {
@@ -160,11 +160,11 @@ export function VisitRequest({ story, onNext, onBack }: AppScreenProps) {
       onBack={onBack}
     >
       <Sheet>
-        <View style={looks.person}>
+        <View style={styles.person}>
           <Avatar entrance="none" name={clientName} size="lg" />
           <View>
-            <Text style={looks.name}>{clientName}</Text>
-            <Text style={looks.line}>{writeVisitDate(story.start)}</Text>
+            <Text style={styles.name}>{clientName}</Text>
+            <Text style={styles.line}>{writeVisitDate(story.start)}</Text>
           </View>
         </View>
         <SheetLine />
@@ -176,17 +176,17 @@ export function VisitRequest({ story, onNext, onBack }: AppScreenProps) {
       </Sheet>
 
       <View>
-        <Text style={looks.label}>{copy.note}</Text>
-        <Text style={looks.body}>{copy.noteText}</Text>
+        <Text style={styles.label}>{copy.note}</Text>
+        <Text style={styles.body}>{copy.noteText}</Text>
       </View>
 
       <Pressable
         accessibilityRole="button"
-        style={looks.missed}
+        style={styles.missed}
         onPress={onNext}
       >
-        <Text style={looks.missedWords}>{copy.missed}</Text>
-        <Text style={looks.line}>{writeStory(copy.missedLine, story)}</Text>
+        <Text style={styles.missedWords}>{copy.missed}</Text>
+        <Text style={styles.line}>{writeStory(copy.missedLine, story)}</Text>
       </Pressable>
     </AppPage>
   )
@@ -207,16 +207,16 @@ export function Week({ story, onNext }: AppScreenProps) {
       title={copy.weekTitle}
       onNext={onNext}
     >
-      <View style={looks.week}>
+      <View style={styles.week}>
         {openDates.map(function showDay(date) {
           const visits = listVisits(date, story.services, storyVisit)
 
           return (
-            <View key={date} style={looks.weekDay}>
-              <Text style={looks.weekDayName}>
+            <View key={date} style={styles.weekDay}>
+              <Text style={styles.weekDayName}>
                 {writeShortWeekday(new Date(date))}
               </Text>
-              <View style={looks.weekColumn}>
+              <View style={styles.weekColumn}>
                 {visits.map(function showVisit(visit) {
                   const isStoryVisit = visit.client == clientName
                   const [firstName] = visit.client.split(' ')
@@ -225,8 +225,8 @@ export function Week({ story, onNext }: AppScreenProps) {
                     <View
                       key={visit.from}
                       style={[
-                        looks.weekVisit,
-                        isStoryVisit && looks.storyVisit,
+                        styles.weekVisit,
+                        isStoryVisit && styles.storyVisit,
                         {
                           top: (visit.from - OPENING_MINUTE) * minuteHeight,
                           height: (visit.to - visit.from) * minuteHeight - 3,
@@ -236,8 +236,8 @@ export function Week({ story, onNext }: AppScreenProps) {
                       <Text
                         numberOfLines={1}
                         style={[
-                          looks.weekVisitName,
-                          isStoryVisit && looks.storyVisitName,
+                          styles.weekVisitName,
+                          isStoryVisit && styles.storyVisitName,
                         ]}
                       >
                         {firstName}
@@ -298,19 +298,19 @@ export function Clients({ story, onNext }: AppScreenProps) {
             <Pressable
               key={visit.client}
               accessibilityRole="button"
-              style={looks.client}
+              style={styles.client}
               onPress={onNext}
             >
               <PersonSign name={visit.client} />
-              <View style={looks.clientWords}>
-                <Text numberOfLines={1} style={looks.name}>
+              <View style={styles.clientWords}>
+                <Text numberOfLines={1} style={styles.name}>
                   {visit.client}
                 </Text>
-                <Text numberOfLines={1} style={looks.line}>
+                <Text numberOfLines={1} style={styles.line}>
                   {visit.service.name}
                 </Text>
               </View>
-              <Text style={looks.line}>
+              <Text style={styles.line}>
                 {writeMoment(visit.date, visit.from)}
               </Text>
             </Pressable>
@@ -356,7 +356,7 @@ export function Inbox({ onNext }: AppScreenProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     flex: 1,
   },

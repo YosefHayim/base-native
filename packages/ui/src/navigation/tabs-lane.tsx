@@ -15,7 +15,7 @@ import {
 } from 'react-native'
 import { readCenteredOffset } from '../choices/centered-offset'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
@@ -37,7 +37,7 @@ export function TabsLane({
   hasTray,
   style,
 }: TabsLaneProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null)
@@ -80,10 +80,10 @@ export function TabsLane({
   return (
     <ScrollView
       ref={scroller}
-      contentContainerStyle={looks.content}
+      contentContainerStyle={styles.content}
       horizontal={true}
       showsHorizontalScrollIndicator={false}
-      style={[looks.lane, hasTray && looks.trayCorners, style]}
+      style={[styles.lane, hasTray && styles.trayCorners, style]}
       onContentSizeChange={setContentLength}
       onLayout={rememberWindow}
     >
@@ -92,8 +92,8 @@ export function TabsLane({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     lane: {
       alignSelf: 'flex-start',
       flexGrow: 0,
@@ -107,7 +107,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

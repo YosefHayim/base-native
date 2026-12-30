@@ -45,15 +45,19 @@ export function AspectRatioShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <AspectRatio entrance="none" ratio={chosenCrop.ratio} style={looks.photo}>
+      <AspectRatio
+        entrance="none"
+        ratio={chosenCrop.ratio}
+        style={styles.photo}
+      >
         <Image
           accessibilityLabel={copy.showcasePhotoLabel}
           source={{ uri: copy.showcasePhotoAddress }}
-          style={looks.picture}
+          style={styles.picture}
         />
       </AspectRatio>
 
-      <View style={looks.crops}>{CROPS.map(showCropButton)}</View>
+      <View style={styles.crops}>{CROPS.map(showCropButton)}</View>
     </ShowcaseSheet>
   )
 }
@@ -66,7 +70,7 @@ function pickVariant(isChosen: boolean): ButtonVariant {
   return 'outline'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   photo: {
     borderRadius: design.radiusLarge,
     backgroundColor: design.secondary,

@@ -19,15 +19,15 @@ export const NameStream = memo(function NameStream() {
   return (
     <div id="rows-names">
       <div id="rows-names-words">
-        <Text aria-level={2} role="heading" style={looks.title}>
+        <Text aria-level={2} role="heading" style={styles.title}>
           {writeWithKitCounts(words.names.title)}
         </Text>
         <HoverLink
           href="/components"
-          hoveredStyle={looks.hovered}
-          style={looks.browse}
+          hoveredStyle={styles.hovered}
+          style={styles.browse}
         >
-          <Text style={looks.browseWords}>{words.names.browse}</Text>
+          <Text style={styles.browseWords}>{words.names.browse}</Text>
         </HoverLink>
       </div>
 
@@ -79,7 +79,7 @@ function NameLine({ line }: { line: readonly CatalogueEntry[] }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 20,

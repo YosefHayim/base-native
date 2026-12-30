@@ -10,10 +10,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Progress } from '../feedback/progress'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { Text } from '../words-and-labels/text'
 import { FilePicture, FolderPicture } from './file-browser-folder'
 import {
@@ -59,7 +60,7 @@ export function EntryView({
   justLeft,
   answers,
 }: EntryViewProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const pressRef = useRef<PressableInstance | null>(null)
   const [isTouched, setIsTouched] = useState(false)
   const isUploaded = entry.status == null
@@ -98,11 +99,11 @@ export function EntryView({
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.press,
-      isGrid && looks.tile,
-      isGrid == false && looks.row,
-      (justLeft || pressed) && looks.marked,
-      chosen && looks.chosen,
+      styles.press,
+      isGrid && styles.tile,
+      isGrid == false && styles.row,
+      (justLeft || pressed) && styles.marked,
+      chosen && styles.chosen,
     ]
   }
 
@@ -111,12 +112,12 @@ export function EntryView({
   let shownFacts: string | undefined = allFacts
   let pictureWidth = 40
   let nameLines = 1
-  let wordsLook: ViewStyle = looks.rowWords
+  let wordsLook: ViewStyle = styles.rowWords
 
   // Under a picture there is room for one. A screen reader still hears all.
   if (isGrid) {
     shownFacts = facts[0]
-    wordsLook = looks.tileWords
+    wordsLook = styles.tileWords
     pictureWidth = TILE_PICTURE
   }
 
@@ -126,7 +127,7 @@ export function EntryView({
   }
 
   const picture = (
-    <View style={isUploaded == false && looks.waiting}>
+    <View style={isUploaded == false && styles.waiting}>
       {isFolder(entry) && (
         <FolderPicture
           lifted={isTouched}
@@ -141,7 +142,7 @@ export function EntryView({
   )
 
   return (
-    <View style={isGrid == false && looks.rowFrame}>
+    <View style={isGrid == false && styles.rowFrame}>
       <Pressable
         accessibilityLabel={`${entry.name}, ${allFacts}`}
         accessibilityRole={pickRole(canBeChosen)}
@@ -161,13 +162,13 @@ export function EntryView({
         <View style={wordsLook}>
           <Text
             numberOfLines={nameLines}
-            style={[looks.name, isGrid && looks.centered]}
+            style={[styles.name, isGrid && styles.centered]}
           >
             {entry.name}
           </Text>
           <Text
             numberOfLines={1}
-            style={[looks.description, isGrid && looks.centered]}
+            style={[styles.description, isGrid && styles.centered]}
           >
             {shownFacts}
           </Text>
@@ -175,14 +176,14 @@ export function EntryView({
           {entry.status == 'uploading' && (
             <Progress
               entrance="none"
-              style={looks.progress}
+              style={styles.progress}
               value={entry.progress ?? 0}
             />
           )}
         </View>
 
         {canBeChosen && (
-          <View style={isGrid && looks.tileCheck}>
+          <View style={isGrid && styles.tileCheck}>
             <ChosenCheck chosen={chosen} />
           </View>
         )}
@@ -208,7 +209,7 @@ interface UploadButtonsProps {
 }
 
 function UploadButtons({ entry, words, isGrid, answers }: UploadButtonsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function retry() {
@@ -220,7 +221,7 @@ function UploadButtons({ entry, words, isGrid, answers }: UploadButtonsProps) {
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.uploadButton, pressed && looks.uploadButtonPressed]
+    return [styles.uploadButton, pressed && styles.uploadButtonPressed]
   }
 
   let iconSide = 18
@@ -233,23 +234,22 @@ function UploadButtons({ entry, words, isGrid, answers }: UploadButtonsProps) {
     <View
       pointerEvents="box-none"
       style={[
-        isGrid && looks.tileButtons,
-        isGrid == false && looks.uploadButtons,
+        isGrid && styles.tileButtons,
+        isGrid == false && styles.uploadButtons,
       ]}
     >
       {entry.status == 'failed' && answers.onRetry != null && (
-        <View style={isGrid && looks.tileRetry}>
+        <View style={isGrid && styles.tileRetry}>
           <Pressable
             accessibilityLabel={`${words.tryAgain}: ${entry.name}`}
             accessibilityRole="button"
             onPress={retry}
             style={pickLook}
           >
-            <View style={isGrid && looks.cornerPlate}>
-              <Icon
+            <View style={isGrid && styles.cornerPlate}>
+              <RefreshIcon
                 color={design.foreground}
                 height={iconSide}
-                name="refresh"
                 width={iconSide}
               />
             </View>
@@ -258,18 +258,17 @@ function UploadButtons({ entry, words, isGrid, answers }: UploadButtonsProps) {
       )}
 
       {answers.onCancel != null && (
-        <View style={isGrid && looks.tileCancel}>
+        <View style={isGrid && styles.tileCancel}>
           <Pressable
             accessibilityLabel={`${words.cancel}: ${entry.name}`}
             accessibilityRole="button"
             onPress={cancel}
             style={pickLook}
           >
-            <View style={isGrid && looks.cornerPlate}>
-              <Icon
+            <View style={isGrid && styles.cornerPlate}>
+              <CloseIcon
                 color={design.mutedForeground}
                 height={iconSide}
-                name="close"
                 width={iconSide}
               />
             </View>
@@ -285,11 +284,11 @@ interface ChosenCheckProps {
 }
 
 function ChosenCheck({ chosen }: ChosenCheckProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View style={[looks.check, chosen && looks.checkChosen]}>
+    <View style={[styles.check, chosen && styles.checkChosen]}>
       {chosen && <CheckMark color={design.primaryForeground} />}
     </View>
   )
@@ -361,8 +360,8 @@ const TILE_TOP = 12
 const CORNER_REACH = 18
 const NAME_LINE = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rowFrame: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -490,7 +489,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

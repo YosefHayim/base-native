@@ -20,8 +20,8 @@ export function CatalogueCard({
     <HoverLink
       accessibilityLabel={entry.name}
       href={entry.href}
-      hoveredStyle={looks.hoveredCard}
-      style={looks.card}
+      hoveredStyle={styles.hoveredCard}
+      style={styles.card}
     >
       <GalleryCardPicture
         href={entry.href}
@@ -29,8 +29,8 @@ export function CatalogueCard({
         isShownFirst={isShownFirst}
       />
 
-      <View style={looks.caption}>
-        <Text numberOfLines={1} style={looks.name}>
+      <View style={styles.caption}>
+        <Text numberOfLines={1} style={styles.name}>
           {entry.name}
         </Text>
       </View>
@@ -38,7 +38,7 @@ export function CatalogueCard({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     overflow: 'hidden',
     borderWidth: 1,

@@ -39,8 +39,8 @@ export function HeaderNavigationShowcase() {
     }
 
     return (
-      <View style={looks.added}>
-        <Text style={looks.line}>{copy.showcaseAdded}</Text>
+      <View style={styles.added}>
+        <Text style={styles.line}>{copy.showcaseAdded}</Text>
         <Button
           entrance="none"
           label={copy.showcaseRemove}
@@ -53,7 +53,7 @@ export function HeaderNavigationShowcase() {
   }
 
   return (
-    <View style={looks.window}>
+    <View style={styles.window}>
       <HeaderNavigation
         closeMenuLabel={copy.closeMenu}
         currentCaption={copy.currentCaption}
@@ -66,16 +66,16 @@ export function HeaderNavigationShowcase() {
         onPrimaryPress={addRide}
       />
 
-      <View style={looks.page}>
-        <Text style={looks.heading}>{copy.showcaseNext}</Text>
-        <Text style={looks.line}>{copy.showcaseNextLine}</Text>
+      <View style={styles.page}>
+        <Text style={styles.heading}>{copy.showcaseNext}</Text>
+        <Text style={styles.line}>{copy.showcaseNextLine}</Text>
         {showNewRide()}
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     width: '100%',
     overflow: 'hidden',

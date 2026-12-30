@@ -45,7 +45,7 @@ function PhotoAlbum({
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       {PHOTOS.map(function showPhoto(photo) {
         function handleDelete() {
           deletePhoto(photo)
@@ -74,7 +74,7 @@ function PhotoAlbum({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: 360,
     height: 420,

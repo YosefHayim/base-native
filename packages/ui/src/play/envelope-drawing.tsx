@@ -61,7 +61,7 @@ const LINING_LINES = drawLiningLines()
 
 function EnvelopeSheet({ children }: SheetProps) {
   return (
-    <Svg height="100%" style={looks.sheet} viewBox={SHEET} width="100%">
+    <Svg height="100%" style={styles.sheet} viewBox={SHEET} width="100%">
       {children}
     </Svg>
   )
@@ -448,7 +448,7 @@ function roundPlace(place: number): number {
   return Math.round(place * 10) / 10
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     position: 'absolute',
     top: 0,

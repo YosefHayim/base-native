@@ -52,7 +52,7 @@ function TurningRing() {
   }
 
   return (
-    <EndlessMove stops={stops} style={looks.ring}>
+    <EndlessMove stops={stops} style={styles.ring}>
       <RingDrawing>
         <Arc color={design.border} from={0} length={1} />
         <Arc color={design.primaryInk} from={0} length={0.28} />
@@ -95,7 +95,7 @@ function RingDrawing({ children }: { children: ReactNode }) {
   const middle = RING_SIDE / 2
 
   return (
-    <Svg height={RING_SIDE} style={looks.ring} width={RING_SIDE}>
+    <Svg height={RING_SIDE} style={styles.ring} width={RING_SIDE}>
       <G transform={`rotate(-90 ${middle} ${middle})`}>{children}</G>
     </Svg>
   )
@@ -134,7 +134,7 @@ const calmTurn: MoveStop[] = [
   { rotateDegrees: 360, milliseconds: 4000 },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     top: 0,

@@ -6,15 +6,16 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
+import { TagIcon } from '../icons/single/tag-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ScreenField } from '../screens/screen-field'
@@ -93,7 +94,7 @@ export function CouponField({
   style,
   entrance,
 }: CouponFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const words = useWords('couponField', englishWords, passedWords)
 
@@ -202,13 +203,13 @@ export function CouponField({
             autoCorrect={false}
             autoFocus={wantsKeyboard}
             end={
-              <Button
+              <StatusButton
                 disabled={tidyCode(typedCode) == ''}
                 entrance="none"
                 label={words.apply}
                 words={{ loading: words.checking }}
                 status={pickButtonStatus(isChecking)}
-                style={looks.apply}
+                style={styles.apply}
                 onPress={checkCode}
               />
             }
@@ -246,7 +247,7 @@ export function CouponField({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
       <CrossFade name={view}>{showView()}</CrossFade>
       <Announcement words={spokenWords} />
       <Announcement words={ticketProblem} />
@@ -295,10 +296,10 @@ function pickButtonStatus(isChecking: boolean): ButtonStatus {
 }
 
 function AddLine({ label, onPress }: AddLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLineLook({ pressed }: PressableStateCallbackType) {
-    return [looks.add, pressed && looks.pressed]
+    return [styles.add, pressed && styles.pressed]
   }
 
   return (
@@ -308,15 +309,15 @@ function AddLine({ label, onPress }: AddLineProps) {
       style={pickLineLook}
       onPress={onPress}
     >
-      <Icon color="mutedForeground" height={18} name="tag" width={18} />
-      <Text style={looks.addWords}>{label}</Text>
-      <Icon color="mutedForeground" height={16} name="plus" width={16} />
+      <TagIcon color="mutedForeground" height={18} width={18} />
+      <Text style={styles.addWords}>{label}</Text>
+      <PlusIcon color="mutedForeground" height={16} width={16} />
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -346,7 +347,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -43,7 +43,7 @@ export function OrderSummaryExamples() {
             folding="always"
             lines={potteryLines}
             locale={copy.locale}
-            style={looks.order}
+            style={styles.order}
           />
         </ExampleCase>
         <ExampleCase api={copy.openApi} name={copy.openName} span="half">
@@ -53,7 +53,7 @@ export function OrderSummaryExamples() {
             folding="never"
             lines={potteryLines}
             locale={copy.locale}
-            style={looks.order}
+            style={styles.order}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -71,7 +71,7 @@ export function OrderSummaryExamples() {
             folding="never"
             lines={potteryLines.slice(0, 2)}
             locale={copy.locale}
-            style={looks.order}
+            style={styles.order}
             tax={612}
           />
         </ExampleCase>
@@ -83,7 +83,7 @@ export function OrderSummaryExamples() {
             words={germanLabels}
             lines={germanPotteryLines}
             locale="de-DE"
-            style={looks.order}
+            style={styles.order}
             tax={1434}
             taxIncluded
             title={copy.germanTitle}
@@ -96,7 +96,7 @@ export function OrderSummaryExamples() {
             folding="never"
             lines={potteryLines.slice(1)}
             locale={copy.locale}
-            style={looks.order}
+            style={styles.order}
           />
         </ExampleCase>
         <ExampleCase api={copy.largeApi} name={copy.largeName} span="half">
@@ -107,7 +107,7 @@ export function OrderSummaryExamples() {
             folding="never"
             lines={potteryLines.slice(1)}
             locale={copy.locale}
-            style={looks.order}
+            style={styles.order}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -115,7 +115,7 @@ export function OrderSummaryExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   order: {
     width: '100%',
     maxWidth: 340,

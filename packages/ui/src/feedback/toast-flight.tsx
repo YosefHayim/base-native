@@ -89,18 +89,18 @@ export function ToastFlight({
       aria-hidden={true}
       dir="ltr"
       pointerEvents="none"
-      style={[looks.lane, Platform.OS != 'web' && FROM_THE_LEFT]}
+      style={[styles.lane, Platform.OS != 'web' && FROM_THE_LEFT]}
     >
       <View
         style={[
-          looks.box,
+          styles.box,
           {
             left: box.left,
             top: box.top,
             width: box.width,
             height: box.height,
           },
-          isClipped && looks.clipped,
+          isClipped && styles.clipped,
         ]}
       >
         <FlightBody {...track} color={colors.buttonEdge} inset={0} />
@@ -233,7 +233,7 @@ function FlightBody({ plan, progress, box, inset, color }: FlightBodyProps) {
           <Animated.View
             // biome-ignore lint/suspicious/noArrayIndexKey: a body always has the same four corners
             key={`circle-${order}`}
-            style={[looks.circle, colorLook, circleLook]}
+            style={[styles.circle, colorLook, circleLook]}
           />
         )
       })}
@@ -243,7 +243,7 @@ function FlightBody({ plan, progress, box, inset, color }: FlightBodyProps) {
           <Animated.View
             // biome-ignore lint/suspicious/noArrayIndexKey: a body always has the same two bars
             key={`bar-${order}`}
-            style={[looks.bar, colorLook, barLook]}
+            style={[styles.bar, colorLook, barLook]}
           />
         )
       })}
@@ -325,8 +325,8 @@ function FlightNeck({
   }
 
   return (
-    <Animated.View style={[looks.neckWindow, neckLooks.window]}>
-      <Animated.View style={[looks.box, sheetSize, neckLooks.sheet]}>
+    <Animated.View style={[styles.neckWindow, neckLooks.window]}>
+      <Animated.View style={[styles.box, sheetSize, neckLooks.sheet]}>
         <Svg {...sheetSize}>
           {neckFrames.map(function drawNeckFrame({ path, cell }) {
             const { left, top } = readCellPlace(cell)
@@ -478,7 +478,7 @@ function createSteps(
   return progress.interpolate({ inputRange, outputRange })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Its corner is the one of the toast, inside the border of the plate.
   lane: {
     position: 'absolute',

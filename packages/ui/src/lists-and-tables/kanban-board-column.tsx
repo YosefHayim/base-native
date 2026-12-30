@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useStyles } from '../design/design-provider'
+import { LockIcon } from '../icons/single/lock-glyph'
 import { Text } from '../words-and-labels/text'
 import { COLUMN_HEADING, type KanbanColumn } from './kanban-board-rules'
 
@@ -27,7 +27,7 @@ export function KanbanColumnPlate({
   emptyLabel,
   children,
 }: KanbanColumnPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { limit } = column
 
   let countText = String(cardCount)
@@ -39,34 +39,34 @@ export function KanbanColumnPlate({
   return (
     <View
       style={[
-        looks.column,
+        styles.column,
         { width },
-        state == 'landing' && looks.landing,
-        state == 'refusing' && looks.refusing,
+        state == 'landing' && styles.landing,
+        state == 'refusing' && styles.refusing,
       ]}
     >
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <Text
           aria-level={3}
           numberOfLines={1}
           role="heading"
-          style={looks.label}
+          style={styles.label}
         >
           {column.label}
         </Text>
 
         {state == 'refusing' && (
-          <View style={looks.full}>
-            <Icon color="mutedForeground" height={13} name="lock" width={13} />
-            <Text style={looks.count}>{fullLabel}</Text>
+          <View style={styles.full}>
+            <LockIcon color="mutedForeground" height={13} width={13} />
+            <Text style={styles.count}>{fullLabel}</Text>
           </View>
         )}
 
-        <Text style={looks.count}>{countText}</Text>
+        <Text style={styles.count}>{countText}</Text>
       </View>
 
       {cardCount == 0 && emptyLabel != '' && (
-        <Text style={looks.empty}>{emptyLabel}</Text>
+        <Text style={styles.empty}>{emptyLabel}</Text>
       )}
 
       {children}
@@ -74,8 +74,8 @@ export function KanbanColumnPlate({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       borderWidth: 1,
       borderColor: design.transparent,
@@ -124,7 +124,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

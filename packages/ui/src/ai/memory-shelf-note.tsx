@@ -2,7 +2,7 @@ import { type ComponentRef, useEffect, useId, useRef } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -41,7 +41,7 @@ export function MemoryNote({
   onFocusTaken,
   onPress,
 }: MemoryNoteProps) {
-  const looks = useLooks(describeNoteLooks)
+  const styles = useStyles(describeNoteLooks)
   const timeScale = useTimeScale()
   const noteRef = useRef<ComponentRef<typeof View>>(null)
   const turn = useAnimatedValue(Number(isTurned))
@@ -112,8 +112,8 @@ export function MemoryNote({
   }
 
   return (
-    <Animated.View role="listitem" style={[looks.place, arrivalStyle]}>
-      {isOpen && <View style={looks.gap} />}
+    <Animated.View role="listitem" style={[styles.place, arrivalStyle]}>
+      {isOpen && <View style={styles.gap} />}
 
       <Pressable
         accessibilityLabel={spokenParts.join('. ')}
@@ -121,36 +121,36 @@ export function MemoryNote({
         aria-expanded={isOpen}
         onPress={handlePress}
         ref={noteRef}
-        style={[looks.press, isOpen && looks.away]}
+        style={[styles.press, isOpen && styles.away]}
       >
         <Animated.View
           aria-hidden
-          style={[looks.paper, describeTurn(turn, 'front')]}
+          style={[styles.paper, describeTurn(turn, 'front')]}
         >
           <PaperLight />
 
           {memory.state == 'new' && (
-            <View style={looks.newMark}>
-              <View style={looks.newDot} />
-              <Text style={looks.newWord}>{newLabel}</Text>
+            <View style={styles.newMark}>
+              <View style={styles.newDot} />
+              <Text style={styles.newWord}>{newLabel}</Text>
             </View>
           )}
 
-          <Text style={looks.words}>{memory.text}</Text>
-          <Text style={looks.source}>{memory.source}</Text>
-          {isUnsaved && <Text style={looks.newWord}>{unsavedLabel}</Text>}
+          <Text style={styles.words}>{memory.text}</Text>
+          <Text style={styles.source}>{memory.source}</Text>
+          {isUnsaved && <Text style={styles.newWord}>{unsavedLabel}</Text>}
         </Animated.View>
 
         <Animated.View
           aria-hidden
-          style={[looks.paper, looks.back, describeTurn(turn, 'back')]}
+          style={[styles.paper, styles.back, describeTurn(turn, 'back')]}
         >
-          <View style={looks.pauseSign}>
-            <View style={looks.pauseBar} />
-            <View style={looks.pauseBar} />
+          <View style={styles.pauseSign}>
+            <View style={styles.pauseBar} />
+            <View style={styles.pauseBar} />
           </View>
-          <Text style={looks.source}>{pausedLabel}</Text>
-          {isUnsaved && <Text style={looks.newWord}>{unsavedLabel}</Text>}
+          <Text style={styles.source}>{pausedLabel}</Text>
+          {isUnsaved && <Text style={styles.newWord}>{unsavedLabel}</Text>}
         </Animated.View>
       </Pressable>
     </Animated.View>
@@ -212,7 +212,7 @@ function describeTurn(turn: Animated.Value, side: 'front' | 'back') {
 }
 
 function describeNoteLooks(design: Design) {
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     place: {
       flex: 1,
     },
@@ -306,7 +306,7 @@ function describeNoteLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeNoteLooks)
+prepareStyles(describeNoteLooks)

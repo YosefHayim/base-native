@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { HEAD_HEIGHT } from './project-timeline-grid'
 import type { TimelineRow, TimelineTask } from './project-timeline-tasks'
@@ -38,7 +38,7 @@ export function TimelineNames({
   readDaysTooEarly,
   onPress,
 }: TimelineNamesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function readHeldWords(id: string) {
     if (id == heldTaskId) {
@@ -52,8 +52,8 @@ export function TimelineNames({
     <View
       pointerEvents="box-none"
       style={[
-        looks.names,
-        isNarrow && looks.namesAbove,
+        styles.names,
+        isNarrow && styles.namesAbove,
         { height: HEAD_HEIGHT + rowsHeight },
       ]}
     >
@@ -65,11 +65,11 @@ export function TimelineNames({
             <View
               key={`${row.name} ${top}`}
               pointerEvents="none"
-              style={[looks.groupRow, { top }]}
+              style={[styles.groupRow, { top }]}
             >
               <Text
                 numberOfLines={1}
-                style={[looks.groupName, isNarrow && looks.groupNameAbove]}
+                style={[styles.groupName, isNarrow && styles.groupNameAbove]}
               >
                 {row.name}
               </Text>
@@ -117,7 +117,7 @@ function TaskName({
   words,
   onPress,
 }: TaskNameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let detail = task.person ?? ''
 
   if (daysTooEarly > 0) {
@@ -138,16 +138,16 @@ function TaskName({
       accessibilityRole="button"
       hitSlop={{ top: 4, bottom: 4 }}
       onPress={showTask}
-      style={[looks.name, { top, height }, isNarrow && looks.nameAbove]}
+      style={[styles.name, { top, height }, isNarrow && styles.nameAbove]}
     >
-      <Text aria-hidden numberOfLines={1} style={looks.nameWords}>
+      <Text aria-hidden numberOfLines={1} style={styles.nameWords}>
         {task.title}
       </Text>
       {detail != '' && (
         <Text
           aria-hidden
           numberOfLines={1}
-          style={[looks.detail, daysTooEarly > 0 && looks.earlyDetail]}
+          style={[styles.detail, daysTooEarly > 0 && styles.earlyDetail]}
         >
           {detail}
         </Text>
@@ -156,8 +156,8 @@ function TaskName({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     names: {
       width: NAMES_WIDTH,
       borderEndWidth: 1,
@@ -233,7 +233,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

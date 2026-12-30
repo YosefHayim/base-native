@@ -46,10 +46,9 @@ export function OwnCode() {
     }
   }
 
-  const openPath = `${code.folder}/${facts.sourceFile}`
+  const openPath = `${code.folder}/${OPEN_FILE}`
   const folderLine = code.facts
     .replace('{folder}', code.folder)
-    .replace('{files}', String(facts.files))
     .replace('{kilobytes}', String(facts.kilobytes))
 
   return (
@@ -66,13 +65,7 @@ export function OwnCode() {
       <div id="rows-code-files">
         <p>{folderLine}</p>
         <ul>
-          {componentFacts.switchFiles.map(function showFile(fileName) {
-            return (
-              <li key={fileName} data-open={fileName == OPEN_FILE}>
-                {fileName}
-              </li>
-            )
-          })}
+          <li data-open>{OPEN_FILE}</li>
         </ul>
       </div>
 

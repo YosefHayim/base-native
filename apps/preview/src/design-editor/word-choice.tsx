@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import { docsColors } from '@/docs/theme/docs-colors'
 
@@ -34,7 +34,7 @@ export function WordChoice<Id extends string>({
   isShort,
   onChoose,
 }: WordChoiceProps<Id>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const words = choices.map(function showWord(choice) {
     const isChosen = choice.id == chosenId
@@ -48,10 +48,10 @@ export function WordChoice<Id extends string>({
         accessibilityRole="button"
         aria-pressed={isChosen}
         key={choice.id}
-        style={[looks.word, isChosen && looks.chosenWord]}
+        style={[styles.word, isChosen && styles.chosenWord]}
         onPress={handlePress}
       >
-        <Text style={[looks.name, choice.look, isChosen && looks.chosenName]}>
+        <Text style={[styles.name, choice.look, isChosen && styles.chosenName]}>
           {choice.name}
         </Text>
       </Pressable>
@@ -63,7 +63,7 @@ export function WordChoice<Id extends string>({
   }
 
   return (
-    <View aria-label={title} role="group" style={looks.words}>
+    <View aria-label={title} role="group" style={styles.words}>
       {words}
     </View>
   )
@@ -76,12 +76,12 @@ function ShortLine({
   title: string
   children: ReactNode
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <ScrollView
       aria-label={title}
-      contentContainerStyle={looks.shortLine}
+      contentContainerStyle={styles.shortLine}
       horizontal
       role="group"
       showsHorizontalScrollIndicator={false}
@@ -91,8 +91,8 @@ function ShortLine({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     words: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -124,7 +124,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

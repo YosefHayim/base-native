@@ -10,7 +10,7 @@ import copy from '@/copy/input-group.json'
 
 export function InputGroupCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <InputGroup entrance="none">
         <InputGroupAddon>
           <InputGroupText>{copy.addon}</InputGroupText>
@@ -21,7 +21,7 @@ export function InputGroupCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

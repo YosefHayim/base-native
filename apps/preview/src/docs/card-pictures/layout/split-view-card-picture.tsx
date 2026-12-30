@@ -7,18 +7,21 @@ const TEXT_LINES = [88, 96, 72]
 // The list with one row chosen, the divider with its grip, and the detail.
 export function SplitViewCardPicture() {
   return (
-    <View aria-hidden style={looks.frame}>
-      <View style={looks.list}>
+    <View aria-hidden style={styles.frame}>
+      <View style={styles.list}>
         {ROWS.map(function drawRow(width) {
           const isChosen = width == 46
 
           return (
-            <View key={width} style={[looks.row, isChosen && looks.chosenRow]}>
+            <View
+              key={width}
+              style={[styles.row, isChosen && styles.chosenRow]}
+            >
               <View
                 style={[
-                  looks.rowWords,
+                  styles.rowWords,
                   { width },
-                  isChosen && looks.chosenWords,
+                  isChosen && styles.chosenWords,
                 ]}
               />
             </View>
@@ -26,21 +29,21 @@ export function SplitViewCardPicture() {
         })}
       </View>
 
-      <View style={looks.divider}>
-        <View style={looks.grip} />
+      <View style={styles.divider}>
+        <View style={styles.grip} />
       </View>
 
-      <View style={looks.detail}>
-        <View style={looks.title} />
+      <View style={styles.detail}>
+        <View style={styles.title} />
         {TEXT_LINES.map(function drawText(width) {
-          return <View key={width} style={[looks.text, { width }]} />
+          return <View key={width} style={[styles.text, { width }]} />
         })}
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 206,
     height: 124,

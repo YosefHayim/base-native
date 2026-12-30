@@ -9,11 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { ShimmerText } from '../motion/shimmer-text'
 import { Text } from '../words-and-labels/text'
 import { useMovingNumber } from './thinking-trail-sign'
@@ -88,7 +88,7 @@ export function ThinkingTrail({
   style,
 }: ThinkingTrailProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('thinkingTrail', englishWords, passedWords)
   const doneHeading = doneLabel ?? words.stepCount(steps.length)
   const progress = readTrailProgress(steps, isBusy)
@@ -154,7 +154,7 @@ export function ThinkingTrail({
   }
 
   function pickHeadingLook({ pressed }: PressableStateCallbackType) {
-    return [looks.heading, pressed && looks.headingPressed]
+    return [styles.heading, pressed && styles.headingPressed]
   }
 
   function showStep(step: ThinkingStep, stepPosition: number) {
@@ -197,8 +197,8 @@ export function ThinkingTrail({
   }
 
   return (
-    <View onLayout={rememberShown} style={[looks.frame, style]}>
-      <View style={looks.headingPlace}>
+    <View onLayout={rememberShown} style={[styles.frame, style]}>
+      <View style={styles.headingPlace}>
         <Pressable
           accessibilityRole="button"
           aria-expanded={isOpen}
@@ -216,7 +216,7 @@ export function ThinkingTrail({
           />
 
           <Animated.View style={chevronLook}>
-            <ChevronDownMark color={design.mutedForeground} size={14} />
+            <ChevronDownIcon color={design.mutedForeground} width={14} />
           </Animated.View>
         </Pressable>
       </View>
@@ -237,7 +237,7 @@ function TrailHeading({
   doneLabel,
   workingLabel,
 }: TrailHeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const runningStep = steps.find(function isRunning(step) {
     return step.state == 'running'
   })
@@ -247,7 +247,7 @@ function TrailHeading({
       <Text
         accessibilityLiveRegion="polite"
         numberOfLines={1}
-        style={looks.headingWords}
+        style={styles.headingWords}
       >
         {doneLabel}
       </Text>
@@ -261,14 +261,14 @@ function TrailHeading({
   // The open trail already shows the light on the running step itself.
   if (isOpen) {
     return (
-      <Text numberOfLines={1} style={looks.headingWords}>
+      <Text numberOfLines={1} style={styles.headingWords}>
         {workingLabel}
       </Text>
     )
   }
 
   return (
-    <View style={looks.headingLight}>
+    <View style={styles.headingLight}>
       <ShimmerText size="sm">{runningStep.title}</ShimmerText>
     </View>
   )
@@ -302,8 +302,8 @@ const HEADING_GAP = 8
 // Room between the words and the ring that shows keyboard focus.
 const HEADING_EDGE = 6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -339,7 +339,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

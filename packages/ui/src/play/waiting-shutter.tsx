@@ -10,7 +10,11 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { KEEP_FINGER } from '../device/keep-finger'
@@ -91,7 +95,7 @@ export function WaitingShutter({
   words: passedWords,
   style,
 }: WaitingShutterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords('waitingShutter', englishWords, passedWords)
   const isAppInFront = useAppInFront()
@@ -282,11 +286,11 @@ export function WaitingShutter({
   })
 
   return (
-    <View onLayout={measureHeight} style={[looks.frame, style]}>
+    <View onLayout={measureHeight} style={[styles.frame, style]}>
       <View
         aria-hidden={isOpen == false}
         inert={isOpen == false}
-        style={looks.behind}
+        style={styles.behind}
       >
         {children}
       </View>
@@ -302,14 +306,14 @@ export function WaitingShutter({
         onStartShouldSetResponder={takesPull}
         pointerEvents={pickPointerEvents(isOpen)}
         style={[
-          looks.cover,
-          isOpen == false && looks.pullable,
+          styles.cover,
+          isOpen == false && styles.pullable,
           { opacity: cover },
         ]}
       >
         <Animated.View
           style={[
-            looks.shutter,
+            styles.shutter,
             { bottom: `${firstGap * 100}%` },
             { transform: [{ translateY: lifted }] },
           ]}
@@ -318,27 +322,27 @@ export function WaitingShutter({
         </Animated.View>
 
         <Animated.View
-          style={[looks.box, { transform: [{ translateY: boxLift }] }]}
+          style={[styles.box, { transform: [{ translateY: boxLift }] }]}
         />
 
         <Animated.View
           style={[
-            looks.hangingSign,
+            styles.hangingSign,
             { transform: [{ translateY: signLift }, { rotate: signTurn }] },
           ]}
         >
-          <View style={looks.chains}>
+          <View style={styles.chains}>
             <BeadChain />
             <BeadChain />
           </View>
 
-          <View style={looks.sign}>
-            <Text numberOfLines={2} style={looks.title}>
+          <View style={styles.sign}>
+            <Text numberOfLines={2} style={styles.title}>
               {title}
             </Text>
-            <Text style={looks.line}>{line}</Text>
+            <Text style={styles.line}>{line}</Text>
 
-            <View style={looks.button}>
+            <View style={styles.button}>
               <Button
                 entrance="none"
                 label={buttonLabel}
@@ -348,7 +352,7 @@ export function WaitingShutter({
               />
             </View>
 
-            <Text numberOfLines={1} style={looks.hint}>
+            <Text numberOfLines={1} style={styles.hint}>
               {hint}
             </Text>
           </View>
@@ -374,8 +378,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       minHeight: 340,
@@ -468,7 +472,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -47,7 +47,7 @@ export function LivePillExamples() {
           <LivePill
             description={copy.trailingDescription}
             layout="compact"
-            leading={<View style={looks.recordingDot} />}
+            leading={<View style={styles.recordingDot} />}
             title={copy.trailingTitle}
             trailing={<SoundBars />}
           />
@@ -72,16 +72,16 @@ function DeepWorkPill() {
       progress={0.6}
       title={copy.openTitle}
     >
-      <View style={looks.details}>
-        <Text style={looks.line}>{copy.openLine}</Text>
+      <View style={styles.details}>
+        <Text style={styles.line}>{copy.openLine}</Text>
 
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           <Button
             entrance="none"
             label={copy.openLonger}
             onPress={closePill}
             size="sm"
-            style={looks.action}
+            style={styles.action}
             variant="secondary"
           />
           <Button
@@ -89,7 +89,7 @@ function DeepWorkPill() {
             label={copy.openEnd}
             onPress={closePill}
             size="sm"
-            style={looks.action}
+            style={styles.action}
             variant="secondary"
           />
         </View>
@@ -100,9 +100,9 @@ function DeepWorkPill() {
 
 function SoundBars() {
   return (
-    <View style={looks.sound}>
+    <View style={styles.sound}>
       {SOUND_HEIGHTS.map(function drawBar(height) {
-        return <View key={height} style={[looks.soundBar, { height }]} />
+        return <View key={height} style={[styles.soundBar, { height }]} />
       })}
     </View>
   )
@@ -110,7 +110,7 @@ function SoundBars() {
 
 const SOUND_HEIGHTS = [6, 13, 9, 18, 11, 5]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   recordingDot: {
     width: 10,
     height: 10,

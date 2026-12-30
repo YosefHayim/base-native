@@ -16,23 +16,31 @@ export function MovingBackgroundExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.variantNote} title={copy.variantTitle}>
         <ExampleCase api={copy.glowApi} name={copy.glowName} span="half">
-          <MovingBackground style={looks.screen} variant="glow" />
+          <MovingBackground style={styles.screen} variant="glow" />
         </ExampleCase>
         <ExampleCase api={copy.linesApi} name={copy.linesName} span="half">
-          <MovingBackground color={PINE} style={looks.screen} variant="lines" />
+          <MovingBackground
+            color={PINE}
+            style={styles.screen}
+            variant="lines"
+          />
         </ExampleCase>
         <ExampleCase api={copy.grainApi} name={copy.grainName} span="half">
-          <MovingBackground color={CLAY} style={looks.screen} variant="grain" />
+          <MovingBackground
+            color={CLAY}
+            style={styles.screen}
+            variant="grain"
+          />
         </ExampleCase>
         <ExampleCase api={copy.dotsApi} name={copy.dotsName} span="half">
-          <MovingBackground style={looks.screen} variant="dots" />
+          <MovingBackground style={styles.screen} variant="dots" />
         </ExampleCase>
       </ExampleGroup>
     </ExampleBoard>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     height: 200,

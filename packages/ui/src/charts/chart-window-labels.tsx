@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { LABEL_LINE_HEIGHT } from './chart-axis'
 import {
@@ -24,10 +24,10 @@ export function ChartWindowLabels({
   view,
   plotWidth,
 }: ChartWindowLabelsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       {view.labels.map(function showLabel({ slot, strength }) {
         const words = labels[slot] ?? ''
         const center = readCenterInWindow({
@@ -44,7 +44,7 @@ export function ChartWindowLabels({
         }
 
         return (
-          <Text key={slot} numberOfLines={1} style={[looks.label, place]}>
+          <Text key={slot} numberOfLines={1} style={[styles.label, place]}>
             {words}
           </Text>
         )
@@ -53,8 +53,8 @@ export function ChartWindowLabels({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       height: LABEL_LINE_HEIGHT,
       pointerEvents: 'none',
@@ -69,7 +69,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

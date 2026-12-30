@@ -5,7 +5,7 @@ import copy from '@/copy/rotating-words.json'
 
 export function RotatingWordsCardPicture() {
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <RotatingWords
         align="center"
         sentence={copy.sampleSentence}
@@ -16,7 +16,7 @@ export function RotatingWordsCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     width: 190,
   },

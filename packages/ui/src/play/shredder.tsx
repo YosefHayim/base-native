@@ -20,7 +20,11 @@ import {
 import { Button } from '../buttons/button'
 import { type Carry, useCarry } from '../dates-and-times/event-carry'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useBackButton } from '../hooks/use-back-button'
@@ -103,7 +107,7 @@ export function Shredder({
     takeOut: takeOutLabel,
     shredded: shreddedLabel,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
 
@@ -406,8 +410,8 @@ export function Shredder({
   const isPaperInMachine = stage != 'resting' || isPulled
 
   return (
-    <View style={[looks.outside, disabled && looks.off, style]}>
-      <View ref={areaRef} style={looks.tray} {...areaTouches}>
+    <View style={[styles.outside, disabled && styles.off, style]}>
+      <View ref={areaRef} style={styles.tray} {...areaTouches}>
         <Animated.View
           accessibilityLabel={`${words.shred}, ${label}`}
           accessibilityRole="button"
@@ -420,28 +424,28 @@ export function Shredder({
           onLayout={measureDocument}
           ref={paper}
           style={[
-            looks.document,
-            isShredded && looks.gone,
+            styles.document,
+            isShredded && styles.gone,
             { transform: [{ translateY: fed }] },
           ]}
           tabIndex={readTabStop(isOff)}
           {...describeTouches(PAPER_HANDLE)}
           {...(Platform.OS == 'web' && { onClick: pressOnTheWeb })}
         >
-          <View aria-hidden inert style={looks.untouchable}>
+          <View aria-hidden inert style={styles.untouchable}>
             {children}
           </View>
         </Animated.View>
       </View>
 
       <Animated.View
-        style={[looks.machine, { transform: [{ translateX: shake }] }]}
+        style={[styles.machine, { transform: [{ translateX: shake }] }]}
       >
-        <View style={looks.slot} />
-        <View style={[looks.lamp, isPastReturn && looks.warningLamp]} />
+        <View style={styles.slot} />
+        <View style={[styles.lamp, isPastReturn && styles.warningLamp]} />
       </Animated.View>
 
-      <View style={looks.bin}>
+      <View style={styles.bin}>
         {isPaperInMachine && documentSize.height > 0 && (
           <Strips documentSize={documentSize} fall={fall} fed={fed}>
             {children}
@@ -452,7 +456,7 @@ export function Shredder({
       <View
         accessible={isAsking == false}
         ref={footer}
-        style={looks.footer}
+        style={styles.footer}
         tabIndex={-1}
       >
         {isAsking && (
@@ -474,7 +478,7 @@ export function Shredder({
           </>
         )}
         {isAsking == false && (
-          <Text style={[looks.hint, isPastReturn && looks.warningHint]}>
+          <Text style={[styles.hint, isPastReturn && styles.warningHint]}>
             {footerWords}
           </Text>
         )}
@@ -508,8 +512,8 @@ const BIN_HEIGHT = 104
 const MACHINE_HEIGHT = 34
 const PAPER_MARGIN = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -598,7 +602,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

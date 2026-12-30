@@ -77,9 +77,9 @@ function CheckboxExample({ kind, label }: CheckboxExampleProps) {
   const chosenCheckbox = showCheckbox()
 
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       {chosenCheckbox}
-      <Text style={looks.label}>{label}</Text>
+      <Text style={styles.label}>{label}</Text>
     </View>
   )
 }
@@ -112,7 +112,7 @@ export function CheckboxExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     width: '100%',
     flexDirection: 'row',

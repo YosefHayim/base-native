@@ -9,7 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -116,7 +120,7 @@ export function WeighingScale({
     empty: emptyLabel,
     level: levelLabel,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale()
   const [weights, changeWeights] = useOwnValue(
@@ -239,7 +243,7 @@ export function WeighingScale({
     <View
       accessibilityLabel={words.scale}
       role="group"
-      style={[looks.root, disabled && looks.disabled, style]}
+      style={[styles.root, disabled && styles.disabled, style]}
     >
       <View
         onLayout={rememberWidth}
@@ -282,14 +286,14 @@ export function WeighingScale({
         })}
       </View>
 
-      <View style={looks.table} />
+      <View style={styles.table} />
 
-      <View style={looks.captions}>
+      <View style={styles.captions}>
         <SideCaption label={startLabel} total={formatWeight(totals.start)} />
         <SideCaption label={endLabel} total={formatWeight(totals.end)} />
       </View>
 
-      <Text accessibilityLiveRegion="polite" style={looks.outcome}>
+      <Text accessibilityLiveRegion="polite" style={styles.outcome}>
         {outcome}
       </Text>
     </View>
@@ -297,13 +301,13 @@ export function WeighingScale({
 }
 
 function Plate({ side, down }: { side: ScaleSide; down: number }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       style={[
-        looks.plate,
-        side == 'end' && looks.endPlate,
+        styles.plate,
+        side == 'end' && styles.endPlate,
         { transform: [{ translateY: down }] },
       ]}
     />
@@ -311,14 +315,14 @@ function Plate({ side, down }: { side: ScaleSide; down: number }) {
 }
 
 function SideCaption({ label, total }: SideCaptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.caption}>
-      <Text numberOfLines={1} style={looks.total}>
+    <View style={styles.caption}>
+      <Text numberOfLines={1} style={styles.total}>
         {total}
       </Text>
-      <Text numberOfLines={2} style={looks.sideName}>
+      <Text numberOfLines={2} style={styles.sideName}>
         {label}
       </Text>
     </View>
@@ -381,8 +385,8 @@ function sum(amounts: readonly number[]): number {
   return total
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
       maxWidth: 420,
@@ -447,9 +451,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const PLATE_THICKNESS = 8
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

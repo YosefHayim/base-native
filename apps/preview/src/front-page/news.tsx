@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useRef, useState } from 'react'
 import { StyleSheet } from 'react-native'
-import { Button } from 'touchmade/button'
 import { hasEmailShape } from 'touchmade/email-address'
+import { StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
 
 import { waitingListLinks } from '@/legal/link-addresses'
@@ -86,11 +86,11 @@ export function News() {
               kind="email"
               label={news.field}
               placeholder={news.placeholder}
-              style={looks.field}
+              style={styles.field}
               value={email}
               onChangeText={changeEmail}
             />
-            <Button
+            <StatusButton
               entrance="none"
               label={news.join}
               words={{ loading: news.sending }}
@@ -115,7 +115,7 @@ export function News() {
       </div>
 
       <div id="rows-news-letter">
-        <WhenNear style={looks.letter}>
+        <WhenNear style={styles.letter}>
           <NewsLetter />
         </WhenNear>
       </div>
@@ -131,7 +131,7 @@ function pickButtonStatus(newsState: NewsState) {
   return 'idle'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     flex: 1,
   },

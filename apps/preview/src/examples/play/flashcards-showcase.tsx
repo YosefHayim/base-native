@@ -9,9 +9,9 @@ import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
 export function FlashcardsShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <Flashcards cards={copy.showcaseCards} entrance="none" />
@@ -19,7 +19,7 @@ export function FlashcardsShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

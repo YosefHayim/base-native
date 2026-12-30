@@ -45,18 +45,18 @@ export function DocsTopBar({
     <WindowBox
       id="docs-top-bar"
       role="banner"
-      style={[looks.bar, isFloating && looks.floatingBar]}
+      style={[styles.bar, isFloating && styles.floatingBar]}
       windowLooks={barLooks}
     >
       <WindowBox
         id="docs-menu-button"
-        style={[looks.menuButton, isFloating && looks.shownMenuButton]}
+        style={[styles.menuButton, isFloating && styles.shownMenuButton]}
         windowLooks={menuButtonLooks}
       >
         <MenuButton isMenuOpen={isMenuOpen} onMenuToggle={onMenuToggle} />
       </WindowBox>
 
-      <HoverLink href="/" hoveredStyle={null} style={looks.brand}>
+      <HoverLink href="/" hoveredStyle={null} style={styles.brand}>
         <BrandWord label={en.productName} />
       </HoverLink>
 
@@ -64,18 +64,18 @@ export function DocsTopBar({
         accessibilityLabel={en.mainMenu}
         id="docs-top-links"
         role="navigation"
-        style={looks.links}
+        style={styles.links}
         windowLooks={linksLooks}
       >
         <HeaderMenu />
       </WindowBox>
 
-      <View style={looks.tools}>
+      <View style={styles.tools}>
         <SearchButton />
 
         <WindowBox
           id="docs-top-signs"
-          style={looks.signs}
+          style={styles.signs}
           windowLooks={signsLooks}
         >
           <WebsiteSigns />
@@ -151,12 +151,12 @@ function SearchButton() {
       <Pressable
         accessibilityLabel={en.searchButton}
         accessibilityRole="button"
-        style={looks.pressArea}
+        style={styles.pressArea}
         onPress={handleOpen}
       >
         <WindowBox
           id="docs-search"
-          style={looks.search}
+          style={styles.search}
           windowLooks={searchLooks}
         >
           <Icon
@@ -167,12 +167,12 @@ function SearchButton() {
           />
           <WindowBox
             id="docs-search-words"
-            style={looks.searchWords}
+            style={styles.searchWords}
             windowLooks={searchWordsLooks}
           >
-            <Text style={looks.searchLabel}>{en.topSearch}</Text>
-            <View style={looks.shortcut}>
-              <Text style={looks.shortcutLabel}>{en.searchShortcut}</Text>
+            <Text style={styles.searchLabel}>{en.topSearch}</Text>
+            <View style={styles.shortcut}>
+              <Text style={styles.shortcutLabel}>{en.searchShortcut}</Text>
             </View>
           </WindowBox>
         </WindowBox>
@@ -191,12 +191,12 @@ function ThemeSwitcher() {
   const labels = { light: en.themeDark, dark: en.themeLight }
 
   return (
-    <View style={looks.pressArea}>
-      {scene == null && <View style={looks.themePlate} />}
+    <View style={styles.pressArea}>
+      {scene == null && <View style={styles.themePlate} />}
       <PageThemeToggle
         label={labels[pageTheme]}
         spread={scene ?? 'none'}
-        style={looks.themeToggle}
+        style={styles.themeToggle}
       />
     </View>
   )
@@ -215,7 +215,7 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
         accessibilityRole="button"
         aria-expanded={true}
         id="close-list"
-        style={looks.pressArea}
+        style={styles.pressArea}
         onPress={onMenuToggle}
       >
         <Icon height={18} name="close" width={18} />
@@ -228,7 +228,7 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
       accessibilityLabel={en.openMenu}
       accessibilityRole="button"
       aria-expanded={false}
-      style={looks.pressArea}
+      style={styles.pressArea}
       onPress={onMenuToggle}
     >
       <Icon height={18} name="menu" width={18} />
@@ -236,7 +236,7 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bar: {
     height: topBarHeight,
     flexDirection: 'row',

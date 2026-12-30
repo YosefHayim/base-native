@@ -39,10 +39,10 @@ export function ThemeToggleShowcase() {
   }
 
   return (
-    <View style={looks.showcase}>
-      <View style={looks.top}>
+    <View style={styles.showcase}>
+      <View style={styles.top}>
         <PageThemeToggle label={copy.themeLabel} />
-        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        <Text style={styles.hint}>{copy.showcaseHint}</Text>
         {isMotionReduced == false && (
           <PauseButton isPaused={isPaused} onPress={togglePause} />
         )}
@@ -52,7 +52,7 @@ export function ThemeToggleShowcase() {
         accessibilityLabel={copy.showcaseGrid}
         id="theme-effects-wall"
         role="group"
-        style={looks.wall}
+        style={styles.wall}
       >
         {SCENE_NAMES.map(function showScene(name, place) {
           return (
@@ -83,12 +83,12 @@ function PauseButton({ isPaused, onPress }: PauseButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      style={looks.pauseButton}
+      style={styles.pauseButton}
       onPress={onPress}
     >
       {isPaused && <Icon name="play" width={16} />}
       {isPaused == false && <Icon name="pause" width={16} />}
-      <Text style={looks.pauseLabel}>{pickPauseLabel(isPaused)}</Text>
+      <Text style={styles.pauseLabel}>{pickPauseLabel(isPaused)}</Text>
     </Pressable>
   )
 }
@@ -101,7 +101,7 @@ function pickPauseLabel(isPaused: boolean) {
   return copy.showcasePause
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Kept at the top of its frame, so it doesn't move while the page arrives.
   showcase: {
     width: '100%',

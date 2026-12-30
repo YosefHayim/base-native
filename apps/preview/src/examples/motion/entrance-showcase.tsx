@@ -29,14 +29,14 @@ export function EntranceShowcase() {
   }
 
   return (
-    <View style={[looks.stageAndTiles, isNarrow && looks.stageAboveTiles]}>
-      <View style={looks.stage}>
-        <Entrance key={playCount} preset={preset} style={looks.card}>
+    <View style={[styles.stageAndTiles, isNarrow && styles.stageAboveTiles]}>
+      <View style={styles.stage}>
+        <Entrance key={playCount} preset={preset} style={styles.card}>
           <Booking isBooked={isBooked} onPress={bookOrChange} />
         </Entrance>
       </View>
 
-      <View style={[looks.tiles, isNarrow && looks.tilesBelow]}>
+      <View style={[styles.tiles, isNarrow && styles.tilesBelow]}>
         <EntranceTiles
           chosenPreset={preset}
           label={copy.tilesLabel}
@@ -57,12 +57,12 @@ function Booking({ isBooked, onPress }: BookingProps) {
   if (isBooked) {
     return (
       <>
-        <Text style={looks.title}>{copy.bookedTitle}</Text>
-        <Text style={looks.line}>{copy.bookedLine}</Text>
+        <Text style={styles.title}>{copy.bookedTitle}</Text>
+        <Text style={styles.line}>{copy.bookedLine}</Text>
         <Button
           entrance="none"
           label={copy.bookedChange}
-          style={looks.button}
+          style={styles.button}
           variant="outline"
           onPress={onPress}
         />
@@ -72,19 +72,19 @@ function Booking({ isBooked, onPress }: BookingProps) {
 
   return (
     <>
-      <Text style={looks.title}>{copy.cardTitle}</Text>
-      <Text style={looks.line}>{copy.cardLine}</Text>
+      <Text style={styles.title}>{copy.cardTitle}</Text>
+      <Text style={styles.line}>{copy.cardLine}</Text>
       <Button
         entrance="none"
         label={copy.cardConfirm}
-        style={looks.button}
+        style={styles.button}
         onPress={onPress}
       />
     </>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stageAndTiles: {
     width: '100%',
     flexDirection: 'row',

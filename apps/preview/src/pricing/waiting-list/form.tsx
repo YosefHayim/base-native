@@ -4,6 +4,7 @@ import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { hasEmailShape } from 'touchmade/email-address'
 import { Icon } from 'touchmade/icon'
+import { StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/pricing.json'
@@ -77,18 +78,18 @@ export function WaitingListForm() {
 
   if (formMoment == 'check-inbox') {
     return (
-      <View id={ANSWER_ID} role="status" style={looks.form} tabIndex={-1}>
-        <View style={looks.answerTitle}>
+      <View id={ANSWER_ID} role="status" style={styles.form} tabIndex={-1}>
+        <View style={styles.answerTitle}>
           <Icon color={design.primaryInk} height={22} name="mail" width={22} />
-          <Text style={looks.strong}>{words.inboxTitle}</Text>
+          <Text style={styles.strong}>{words.inboxTitle}</Text>
         </View>
-        <Text style={looks.answerLine}>
+        <Text style={styles.answerLine}>
           {words.inboxLine.replace('{email}', email.trim())}
         </Text>
         <Button
           entrance="none"
           label={words.otherEmail}
-          style={looks.otherButton}
+          style={styles.otherButton}
           variant="outline"
           onPress={handleOtherAddress}
         />
@@ -110,7 +111,7 @@ export function WaitingListForm() {
   const hasProblem = line != words.listLine
 
   return (
-    <View id={FORM_ID} style={looks.form}>
+    <View id={FORM_ID} style={styles.form}>
       <View onKeyDown={joinWithEnter}>
         <TextField
           disabled={isSending}
@@ -135,29 +136,29 @@ export function WaitingListForm() {
       />
 
       {isSending && (
-        <Button
+        <StatusButton
           entrance="none"
           label={words.join}
           words={{ loading: words.sending }}
           status="loading"
-          style={looks.button}
+          style={styles.button}
         />
       )}
       {isSending == false && (
         <Button
           entrance="none"
           label={buttonLabel}
-          style={looks.button}
+          style={styles.button}
           onPress={handleJoin}
         />
       )}
 
       {hasProblem && (
-        <Text accessibilityRole="alert" style={[looks.line, looks.problem]}>
+        <Text accessibilityRole="alert" style={[styles.line, styles.problem]}>
           {line}
         </Text>
       )}
-      {hasProblem == false && <Text style={looks.line}>{line}</Text>}
+      {hasProblem == false && <Text style={styles.line}>{line}</Text>}
     </View>
   )
 }
@@ -173,7 +174,7 @@ const trapLook = {
   pointerEvents: 'none',
 } as const
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Every state is as tall as the form, so nothing around it moves.
   form: {
     minHeight: 204,

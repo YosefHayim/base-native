@@ -21,7 +21,7 @@ export function RadioGroupShowcase() {
 
       <RadioGroup
         entrance="none"
-        style={looks.group}
+        style={styles.group}
         value={shippingName}
         onValueChange={setShippingName}
       >
@@ -29,22 +29,22 @@ export function RadioGroupShowcase() {
           return (
             <RadioGroupItem
               key={shipping.name}
-              style={looks.choice}
+              style={styles.choice}
               value={shipping.name}
             >
-              <View style={looks.words}>
-                <Text style={looks.label}>{shipping.name}</Text>
-                <Text style={looks.line}>{shipping.arrives}</Text>
+              <View style={styles.words}>
+                <Text style={styles.label}>{shipping.name}</Text>
+                <Text style={styles.line}>{shipping.arrives}</Text>
               </View>
-              <Text style={looks.label}>{shipping.price}</Text>
+              <Text style={styles.label}>{shipping.price}</Text>
             </RadioGroupItem>
           )
         })}
       </RadioGroup>
 
-      <View style={looks.totalRow}>
-        <Text style={looks.line}>{copy.showcaseTotal}</Text>
-        <Text accessibilityLiveRegion="polite" style={looks.total}>
+      <View style={styles.totalRow}>
+        <Text style={styles.line}>{copy.showcaseTotal}</Text>
+        <Text accessibilityLiveRegion="polite" style={styles.total}>
           {chosenShipping?.total}
         </Text>
       </View>
@@ -52,7 +52,7 @@ export function RadioGroupShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   group: {
     alignItems: 'stretch',
   },

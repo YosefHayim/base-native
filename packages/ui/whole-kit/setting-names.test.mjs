@@ -39,6 +39,8 @@ const wrappersAndIcons = [
   'AlertDialog',
   'ContextMenu',
   'ContextMenuSub',
+  // The tabs draw it and pass it its settings.
+  'GlassDrop',
   'Icon',
   'IllustrationIcon',
   'Text',
@@ -51,7 +53,22 @@ const wrapperAndIconEndings = ['Mark', 'Provider']
 const settings = listSettings()
 
 function listControlFiles() {
-  return Object.values(packageDetails.exports)
+  return Object.entries(packageDetails.exports)
+    .filter(function isNoPart([name]) {
+      // A part is a piece of a control, not a control people add.
+      return name.replace('./', '').includes('/') == false
+    })
+    .map(function readTarget([, target]) {
+      return target
+    })
+    .flatMap(function listTargets(target) {
+      if (typeof target == 'string') {
+        return [target]
+      }
+
+      // The same file can stand under several platforms.
+      return [...new Set(Object.values(target))]
+    })
     .filter(function isControl(publishedPath) {
       return publishedPath.endsWith('.tsx')
     })

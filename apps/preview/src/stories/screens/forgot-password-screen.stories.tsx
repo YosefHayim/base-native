@@ -150,7 +150,7 @@ export const SendAgainTwice: Story = {
   decorators: [
     function onAPhone(ShowStory) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <ShowStory />
         </View>
       )
@@ -177,7 +177,7 @@ export const NoConnection: Story = {
   play: showLostConnection,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 844,

@@ -22,7 +22,7 @@ const rooms = Array.from({ length: 60 }, function writeRoom(_, index) {
 
 function LongListNearTheBottom() {
   return (
-    <View style={looks.bottom}>
+    <View style={styles.bottom}>
       <NativeSelect defaultValue="Room 1" label="Meet in">
         {rooms.map(function showRoom(room) {
           return (
@@ -134,7 +134,7 @@ export const ALongListTakesTheKeyboard: Story = {
   play: chooseWithTheKeyboard,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bottom: {
     justifyContent: 'flex-end',
     height: 500,

@@ -44,7 +44,7 @@ export function FileScreen({ file, photos, insets, onBack }: FileScreenProps) {
   if (file.kind == 'video') {
     return (
       <DarkScreen file={file} insets={insets} onBack={onBack}>
-        <View style={looks.middle}>
+        <View style={styles.middle}>
           <VideoPlayer
             entrance="none"
             size="lg"
@@ -123,7 +123,7 @@ function PhotoScreen({ file, photos, insets, onBack }: FileScreenProps) {
   return (
     <View
       style={[
-        looks.whole,
+        styles.whole,
         {
           paddingTop: insets.top,
           paddingBottom: insets.bottom,
@@ -163,13 +163,13 @@ function DarkScreen({ file, insets, onBack, children }: DarkScreenProps) {
   const design = useDesign()
 
   return (
-    <View style={[looks.whole, { backgroundColor: design.viewerBackground }]}>
-      <View style={[looks.whole, { paddingTop: insets.top }]}>
+    <View style={[styles.whole, { backgroundColor: design.viewerBackground }]}>
+      <View style={[styles.whole, { paddingTop: insets.top }]}>
         {children}
-        <Text style={[looks.name, { color: design.viewerInk }]}>
+        <Text style={[styles.name, { color: design.viewerInk }]}>
           {file.name}
         </Text>
-        <View style={[looks.foot, { paddingBottom: insets.bottom + 12 }]}>
+        <View style={[styles.foot, { paddingBottom: insets.bottom + 12 }]}>
           <ScreenButton
             label={messagesWords.close}
             variant="outline"
@@ -230,7 +230,7 @@ function TextScreen({ file, insets, onBack }: TextScreenProps) {
       <Text
         numberOfLines={LINES_ON_A_PAGE}
         style={[
-          looks.paper,
+          styles.paper,
           {
             padding: MARGIN * scale,
             fontSize: LETTER_SIZE * scale,
@@ -250,7 +250,7 @@ function TextScreen({ file, insets, onBack }: TextScreenProps) {
       onBack={onBack}
     >
       {isFirstPart && (
-        <Text style={[looks.firstPart, { color: design.mutedForeground }]}>
+        <Text style={[styles.firstPart, { color: design.mutedForeground }]}>
           {messagesWords.firstPart}
         </Text>
       )}
@@ -267,7 +267,7 @@ function TextScreen({ file, insets, onBack }: TextScreenProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     flex: 1,
     minHeight: 0,

@@ -7,7 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import { Text } from '../words-and-labels/text'
 import type { SocialButtonStatus } from './social-button'
@@ -62,7 +62,7 @@ export function SocialWords({
   room,
   onMeasure,
 }: SocialWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isLoadingShown = shownStatus == 'loading' && words.loadingLabel != null
   const isDoneShown = shownStatus == 'done' && words.doneLabel != null
   const isFailureShown = shownStatus == 'failed' && words.failedLabel != null
@@ -91,11 +91,11 @@ export function SocialWords({
   }
 
   return (
-    <View onLayout={measureLabel} style={looks.label}>
+    <View onLayout={measureLabel} style={styles.label}>
       <Animated.View style={{ opacity }}>
         <Text
           numberOfLines={1}
-          style={[looks.words, { color, fontSize: titleSize }]}
+          style={[styles.words, { color, fontSize: titleSize }]}
         >
           {words.label}
         </Text>
@@ -141,7 +141,7 @@ function StatusWords({
   words,
   onMeasure,
 }: StatusWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isPresent, opacity } = useFade(isShown)
 
   function measureWords(event: LayoutChangeEvent) {
@@ -153,10 +153,10 @@ function StatusWords({
   }
 
   return (
-    <Animated.View style={[looks.statusWords, { width: room, opacity }]}>
+    <Animated.View style={[styles.statusWords, { width: room, opacity }]}>
       <Text
         numberOfLines={1}
-        style={[looks.words, { color, fontSize: titleSize }]}
+        style={[styles.words, { color, fontSize: titleSize }]}
         onLayout={measureWords}
       >
         {words}
@@ -202,8 +202,8 @@ export function pickShownWidth({
   return widths.label
 }
 
-function describeLooks() {
-  const looks = StyleSheet.create({
+function createStyles() {
+  const styles = StyleSheet.create({
     label: {
       flexShrink: 1,
     },
@@ -219,7 +219,7 @@ function describeLooks() {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

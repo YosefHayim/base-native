@@ -41,7 +41,7 @@ export function MarkdownShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <Markdown
           onTextChange={setText}
           size="sm"
@@ -71,7 +71,7 @@ export function MarkdownShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   answer: {
     minHeight: 356,
   },

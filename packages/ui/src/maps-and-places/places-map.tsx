@@ -17,7 +17,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
+import {
+  prepareStyles,
+  useLanguage,
+  useStyles,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -107,7 +111,7 @@ export function PlacesMap({
   style,
   entrance,
 }: PlacesMapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { locale } = useLanguage()
   const words = useWords('placesMap', englishPlacesMapWords, passedWords)
   const [chosenId, changeChosenId] = useOwnValue(
@@ -401,12 +405,12 @@ export function PlacesMap({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         onLayout={handleLayout}
         onPointerLeave={handlePointerLeave}
         ref={mapRef}
-        style={[looks.map, scrollsUpAndDown]}
+        style={[styles.map, scrollsUpAndDown]}
         {...touch.answers}
       >
         <View
@@ -414,7 +418,7 @@ export function PlacesMap({
           accessible={true}
           onKeyDown={handleKeyDown}
           role="application"
-          style={looks.keyTarget}
+          style={styles.keyTarget}
           tabIndex={0}
         />
 
@@ -435,23 +439,23 @@ export function PlacesMap({
 
       {fingerHint.isShown && <PlacesMapHint words={words.useTwoFingers} />}
 
-      <View pointerEvents="box-none" style={looks.top}>
-        <View pointerEvents="box-none" style={looks.topStart}>
+      <View pointerEvents="box-none" style={styles.top}>
+        <View pointerEvents="box-none" style={styles.topStart}>
           <Pressable
             accessibilityRole="button"
             aria-expanded={list != 'closed'}
             onPress={handleListPress}
             ref={listButton}
             style={function pickStyle({ pressed }) {
-              return [looks.listButton, pressed && looks.pressed]
+              return [styles.listButton, pressed && styles.pressed]
             }}
           >
-            <Text style={looks.listWords}>{viewTitle}</Text>
+            <Text style={styles.listWords}>{viewTitle}</Text>
           </Pressable>
 
           {myPlace == 'missing' && (
-            <View style={looks.problem}>
-              <Text style={looks.problemWords}>{words.myPlaceFailed}</Text>
+            <View style={styles.problem}>
+              <Text style={styles.problemWords}>{words.myPlaceFailed}</Text>
             </View>
           )}
         </View>
@@ -468,7 +472,7 @@ export function PlacesMap({
         )}
       </View>
 
-      <View pointerEvents="box-none" style={looks.bottom}>
+      <View pointerEvents="box-none" style={styles.bottom}>
         {tiles != null && <PlacesMapCredit tiles={tiles} />}
 
         {list != 'closed' && (
@@ -538,8 +542,8 @@ const DEFAULT_HEIGHT = 440
 const EDGE = 10
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       height: DEFAULT_HEIGHT,
@@ -617,7 +621,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

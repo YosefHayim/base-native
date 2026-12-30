@@ -27,7 +27,7 @@ interface FamilyExampleProps {
 
 function FamilyExample({ drawing }: FamilyExampleProps) {
   return (
-    <View style={looks.people}>
+    <View style={styles.people}>
       {copy.samplePeople.map(function showPerson(name) {
         return (
           <Avatar
@@ -174,7 +174,7 @@ export function AvatarExamples() {
           name={copy.presenceName}
           span="half"
         >
-          <View style={looks.people}>{PRESENT_PEOPLE.map(showPresence)}</View>
+          <View style={styles.people}>{PRESENT_PEOPLE.map(showPresence)}</View>
         </ExampleCase>
 
         <ExampleCase
@@ -182,7 +182,7 @@ export function AvatarExamples() {
           name={copy.presenceSizesName}
           span="half"
         >
-          <View style={[looks.people, looks.sizes]}>
+          <View style={[styles.people, styles.sizes]}>
             {AVATAR_SIZES.map(showPresenceSize)}
           </View>
         </ExampleCase>
@@ -191,7 +191,7 @@ export function AvatarExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sizes: {
     alignItems: 'center',
   },

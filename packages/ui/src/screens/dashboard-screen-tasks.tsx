@@ -6,9 +6,10 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Icon } from '../icons/icon'
+import { CheckCircleIcon } from '../icons/single/check-circle-glyph'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   type DashboardTask,
@@ -50,7 +51,7 @@ export function TaskLines({
   onFinish,
   isLeading = false,
 }: TaskLinesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isFoldOpen, setIsFoldOpen] = useState(false)
   const { shownTasks, foldedTasks } = foldDoneTasks(tasks, doneTasks, isLeading)
 
@@ -67,7 +68,7 @@ export function TaskLines({
   }
 
   function pickFoldLook({ pressed }: PressableStateCallbackType) {
-    return [looks.fold, pressed && looks.pressed]
+    return [styles.fold, pressed && styles.pressed]
   }
 
   return (
@@ -84,8 +85,8 @@ export function TaskLines({
             setIsFoldOpen(isFoldOpen == false)
           }}
         >
-          <View style={looks.foldLine} />
-          <Text style={looks.foldWords}>
+          <View style={styles.foldLine} />
+          <Text style={styles.foldWords}>
             {words.doneTasks(foldedTasks.length)}
           </Text>
           <ScreenRowArrow open={isFoldOpen} />
@@ -101,7 +102,7 @@ export function TaskLines({
 // done folds away, and can be taken back from there.
 export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const nextTask = pickNextTask(tasks, doneTasks)
   const otherTasks = tasks.filter(function isOther(task) {
     return task != nextTask
@@ -110,13 +111,13 @@ export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
   return (
     <View>
       {nextTask != null && (
-        <View style={looks.next}>
-          <Text style={looks.nextTitle}>{nextTask.title}</Text>
+        <View style={styles.next}>
+          <Text style={styles.nextTitle}>{nextTask.title}</Text>
           <TaskWhy isLarge={true} task={nextTask} words={words} />
 
-          <View style={looks.buttons}>
+          <View style={styles.buttons}>
             {onFinish != null && (
-              <View style={looks.button}>
+              <View style={styles.button}>
                 <ScreenButton
                   label={words.finishTask}
                   onPress={function finishNext() {
@@ -126,7 +127,7 @@ export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
               </View>
             )}
             {nextTask.onPress != null && (
-              <View style={looks.button}>
+              <View style={styles.button}>
                 <ScreenButton
                   label={words.open}
                   variant="outline"
@@ -139,17 +140,16 @@ export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
       )}
 
       {nextTask == null && (
-        <View accessibilityLiveRegion="polite" style={looks.allDone}>
-          <View style={looks.allDoneSign}>
-            <Icon
+        <View accessibilityLiveRegion="polite" style={styles.allDone}>
+          <View style={styles.allDoneSign}>
+            <CheckCircleIcon
               color={design.foreground}
               height={40}
-              name="check-circle"
               strokeWidth={1.25}
               width={40}
             />
           </View>
-          <Text style={looks.nextTitle}>{words.allDone}</Text>
+          <Text style={styles.nextTitle}>{words.allDone}</Text>
         </View>
       )}
 
@@ -171,7 +171,7 @@ interface TaskWhyProps {
 }
 
 function TaskWhy({ task, words, isLarge = false }: TaskWhyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { line, late: isLate = false } = task
 
   if (line == null && isLate == false) {
@@ -179,8 +179,8 @@ function TaskWhy({ task, words, isLarge = false }: TaskWhyProps) {
   }
 
   return (
-    <Text style={[looks.why, isLarge && looks.whyLarge]}>
-      {isLate && <Text style={looks.late}>{words.late}</Text>}
+    <Text style={[styles.why, isLarge && styles.whyLarge]}>
+      {isLate && <Text style={styles.late}>{words.late}</Text>}
       {isLate && line != null && ' · '}
       {line}
     </Text>
@@ -195,7 +195,7 @@ interface TaskLineProps {
 }
 
 function TaskLine({ task, isDone, words, onFinish }: TaskLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const spokenParts = [task.title]
 
   if (task.late == true && isDone == false) {
@@ -208,8 +208,8 @@ function TaskLine({ task, isDone, words, onFinish }: TaskLineProps) {
 
   const taskWords = (
     <>
-      <View style={looks.words}>
-        <Text style={[looks.title, isDone && looks.titleDone]}>
+      <View style={styles.words}>
+        <Text style={[styles.title, isDone && styles.titleDone]}>
           {task.title}
         </Text>
         {isDone == false && <TaskWhy task={task} words={words} />}
@@ -219,17 +219,17 @@ function TaskLine({ task, isDone, words, onFinish }: TaskLineProps) {
   )
 
   function pickWordsLook({ pressed }: PressableStateCallbackType) {
-    return [looks.lineWords, pressed && looks.pressed]
+    return [styles.lineWords, pressed && styles.pressed]
   }
 
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       {onFinish != null && (
         <Pressable
           accessibilityLabel={task.title}
           accessibilityRole="checkbox"
           aria-checked={isDone}
-          style={looks.check}
+          style={styles.check}
           onPress={function pressCheck() {
             onFinish(task.id, isDone == false)
           }}
@@ -238,7 +238,9 @@ function TaskLine({ task, isDone, words, onFinish }: TaskLineProps) {
         </Pressable>
       )}
 
-      {task.onPress == null && <View style={looks.lineWords}>{taskWords}</View>}
+      {task.onPress == null && (
+        <View style={styles.lineWords}>{taskWords}</View>
+      )}
 
       {task.onPress != null && (
         <Pressable
@@ -260,15 +262,14 @@ interface CheckSignProps {
 
 function CheckSign({ isDone }: CheckSignProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.sign, isDone && looks.signDone]}>
+    <View style={[styles.sign, isDone && styles.signDone]}>
       {isDone && (
-        <Icon
+        <CheckIcon
           color={design.primaryForeground}
           height={16}
-          name="check"
           strokeWidth={2.25}
           width={16}
         />
@@ -280,8 +281,8 @@ function CheckSign({ isDone }: CheckSignProps) {
 const TOUCH_SIDE = 44
 const SIGN_SIDE = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     next: {
       paddingBottom: 28,
     },
@@ -401,7 +402,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

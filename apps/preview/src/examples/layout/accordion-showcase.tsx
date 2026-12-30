@@ -14,9 +14,9 @@ import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
 export function AccordionShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <Accordion collapsible defaultValue="Water" entrance="none" type="single">
@@ -35,7 +35,7 @@ function showSection(section: { title: string; body: string }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

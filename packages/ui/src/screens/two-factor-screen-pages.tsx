@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { type CopyForApp, canCopyText, copyText } from '../device/copy-text'
 import { PhoneField } from '../fields/phone-field'
 import { useBackButton } from '../hooks/use-back-button'
@@ -148,7 +148,7 @@ export function KeyPage({
   onCopy,
   onNext,
 }: KeyPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [place, setPlace] = useState<AppPlace>('this-phone')
   const isOnThisPhone = place == 'this-phone'
   let keyLabel = words.keyThere
@@ -221,7 +221,7 @@ export function KeyPage({
             onChoose={choosePlace}
           />
 
-          <View key={place} style={looks.keyParts}>
+          <View key={place} style={styles.keyParts}>
             {shownPart}
             <KeyPlate
               keyText={secret?.key ?? null}
@@ -312,7 +312,7 @@ export function CodePage({
   onResend,
   onOtherPhone,
 }: CodePageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const codeField = useRef<TextInputInstance>(null)
   let title = words.appCodeTitle
   let line = words.appCodeLine
@@ -354,7 +354,7 @@ export function CodePage({
       title={title}
       onBack={onBack}
     >
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <EmailCodeField
           autoFocus={autoFocus}
           code={code}
@@ -370,7 +370,7 @@ export function CodePage({
         <Problem message={problem} />
 
         {mayBeTheClock(way, wrongCount) && (
-          <Text accessibilityLiveRegion="polite" style={looks.quietWords}>
+          <Text accessibilityLiveRegion="polite" style={styles.quietWords}>
             {words.clock}
           </Text>
         )}
@@ -396,14 +396,14 @@ interface SendAgainProps {
 const RESEND_SECONDS = 30
 
 function SendAgain({ words, onOtherPhone, onResend }: SendAgainProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { secondsLeft, startAgain } = useResendWait(RESEND_SECONDS)
   const [isSentAgain, setIsSentAgain] = useState(false)
 
   return (
     <View>
       {isSentAgain && (
-        <Text accessibilityLiveRegion="polite" style={looks.quietWords}>
+        <Text accessibilityLiveRegion="polite" style={styles.quietWords}>
           {words.sentAgain}
         </Text>
       )}
@@ -466,7 +466,7 @@ export function RecoveryPage({
   onSave,
   onNext,
 }: RecoveryPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isCopied, setIsCopied] = useState(false)
   const [isSaved, setIsSaved] = useState(false)
   const [isWarned, setIsWarned] = useState(false)
@@ -529,7 +529,9 @@ export function RecoveryPage({
       footer={
         <>
           <View accessibilityLiveRegion="polite">
-            {needsWarning && <Text style={looks.warning}>{words.notKept}</Text>}
+            {needsWarning && (
+              <Text style={styles.warning}>{words.notKept}</Text>
+            )}
           </View>
           <ScreenButton label={nextLabel} onPress={goOn} />
         </>
@@ -540,7 +542,7 @@ export function RecoveryPage({
     >
       <RecoveryCodes codes={codes} label={words.recoveryCodes} />
 
-      <View style={looks.keepWays}>
+      <View style={styles.keepWays}>
         {canCopyText(onCopy) && (
           <ScreenButton
             label={copyLabel}
@@ -606,8 +608,8 @@ function Problem({ message }: ProblemProps) {
   return <ProblemLine message={message} />
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     keyParts: {
       gap: 24,
     },
@@ -630,7 +632,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

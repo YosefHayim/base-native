@@ -48,13 +48,13 @@ export function MessageExamples() {
 
 function BothSidesExample() {
   return (
-    <MessageGroup style={looks.chat}>
+    <MessageGroup style={styles.chat}>
       <Message entrance="none">
         <MessageAvatar>{copy.startAvatar}</MessageAvatar>
 
         <MessageContent>
           <MessageHeader>{copy.startHeader}</MessageHeader>
-          <Text style={looks.note}>{copy.startNote}</Text>
+          <Text style={styles.note}>{copy.startNote}</Text>
           <MessageFooter>{copy.startFooter}</MessageFooter>
         </MessageContent>
       </Message>
@@ -62,9 +62,9 @@ function BothSidesExample() {
       <Message align="end" entrance="none">
         <MessageAvatar>{copy.endAvatar}</MessageAvatar>
 
-        <MessageContent style={looks.mine}>
+        <MessageContent style={styles.mine}>
           <MessageHeader>{copy.endHeader}</MessageHeader>
-          <Text style={looks.note}>{copy.endNote}</Text>
+          <Text style={styles.note}>{copy.endNote}</Text>
           <MessageFooter>{copy.endFooter}</MessageFooter>
         </MessageContent>
       </Message>
@@ -74,17 +74,17 @@ function BothSidesExample() {
 
 export function StatusExample() {
   return (
-    <MessageGroup style={looks.chat}>
+    <MessageGroup style={styles.chat}>
       <Message align="end" entrance="none">
-        <MessageContent style={looks.mine}>
-          <Text style={looks.note}>{copy.readNote}</Text>
+        <MessageContent style={styles.mine}>
+          <Text style={styles.note}>{copy.readNote}</Text>
           <MessageStatus label={copy.readMark} status="read" />
         </MessageContent>
       </Message>
 
       <Message align="end" entrance="none">
-        <MessageContent style={looks.mine}>
-          <Text style={looks.note}>{copy.sentNote}</Text>
+        <MessageContent style={styles.mine}>
+          <Text style={styles.note}>{copy.sentNote}</Text>
           <MessageStatus label={copy.sentMark} status="sent" />
         </MessageContent>
       </Message>
@@ -99,9 +99,9 @@ export function ReactionsExample() {
 
       <MessageContent>
         <MessageHeader>{copy.startHeader}</MessageHeader>
-        <Text style={looks.note}>{copy.reactionNote}</Text>
+        <Text style={styles.note}>{copy.reactionNote}</Text>
 
-        <View style={looks.reactions}>
+        <View style={styles.reactions}>
           <MessageReaction count={copy.likeStart} label={copy.likeLabel} />
           <MessageReaction count={copy.thanksStart} label={copy.thanksLabel} />
         </View>
@@ -110,7 +110,7 @@ export function ReactionsExample() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   chat: {
     gap: 20,
   },

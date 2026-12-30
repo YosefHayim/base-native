@@ -10,9 +10,9 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useLanguage,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords, WeekStart } from '../design/language'
@@ -21,7 +21,9 @@ import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark, PlusMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Tabs, TabsList, TabsTrigger } from '../navigation/tabs'
 import { Text } from '../words-and-labels/text'
@@ -113,7 +115,7 @@ export function EventCalendar({
   style,
   entrance,
 }: EventCalendarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const language = useLanguage()
   const locale = useLocale()
   const vibrate = useVibration()
@@ -403,17 +405,17 @@ export function EventCalendar({
     <Tabs
       entrance="none"
       onValueChange={chooseTab}
-      style={isNarrow && looks.wideTabs}
+      style={isNarrow && styles.wideTabs}
       value={shownView}
     >
-      <TabsList style={isNarrow && looks.wideTabs}>
-        <TabsTrigger style={isNarrow && looks.wideTab} value="month">
+      <TabsList style={isNarrow && styles.wideTabs}>
+        <TabsTrigger style={isNarrow && styles.wideTab} value="month">
           {allLabels.month}
         </TabsTrigger>
-        <TabsTrigger style={isNarrow && looks.wideTab} value="week">
+        <TabsTrigger style={isNarrow && styles.wideTab} value="week">
           {allLabels.week}
         </TabsTrigger>
-        <TabsTrigger style={isNarrow && looks.wideTab} value="day">
+        <TabsTrigger style={isNarrow && styles.wideTab} value="day">
           {allLabels.day}
         </TabsTrigger>
       </TabsList>
@@ -436,24 +438,24 @@ export function EventCalendar({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View
         onLayout={rememberWidth}
-        style={[looks.inside, disabled && looks.disabled]}
+        style={[styles.inside, disabled && styles.disabled]}
       >
-        <View style={looks.header}>
+        <View style={styles.header}>
           <Text
             aria-live="polite"
             numberOfLines={1}
             role="heading"
-            style={[looks.title, isNarrow && looks.narrowTitle]}
+            style={[styles.title, isNarrow && styles.narrowTitle]}
           >
             {title}
           </Text>
 
           {isNarrow == false && viewChoice}
 
-          <View style={looks.buttons}>
+          <View style={styles.buttons}>
             {now != null && isTodayShown == false && (
               <Button
                 entrance="none"
@@ -482,7 +484,7 @@ export function EventCalendar({
             {onAdd != null && disabled == false && (
               <Button
                 entrance="none"
-                icon={<PlusMark size={16} />}
+                icon={<PlusIcon width={16} />}
                 label={allLabels.add}
                 onPress={addFromButton}
                 size="icon-sm"
@@ -554,7 +556,7 @@ export function EventCalendar({
         )}
 
         {Platform.OS == 'web' && (
-          <Text aria-hidden id={hintId} style={looks.unseen}>
+          <Text aria-hidden id={hintId} style={styles.unseen}>
             {allLabels.keyboardHint}
           </Text>
         )}
@@ -577,10 +579,10 @@ function pickAddPress(
 
 function pickBackMark(pointsLeft: boolean) {
   if (pointsLeft) {
-    return <ChevronRightMark size={16} />
+    return <ChevronRightIcon width={16} />
   }
 
-  return <ChevronLeftMark size={16} />
+  return <ChevronLeftIcon width={16} />
 }
 
 function pickFirstDate(
@@ -636,8 +638,8 @@ function readPageKey(
   return firstShownDay.getTime()
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       minHeight: 560,
@@ -681,7 +683,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

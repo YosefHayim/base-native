@@ -42,7 +42,7 @@ export function CardLight({ box, across, down, strength }: CardLightProps) {
       aria-hidden
       dir="ltr"
       pointerEvents="none"
-      style={[looks.layer, FROM_THE_LEFT]}
+      style={[styles.layer, FROM_THE_LEFT]}
     >
       <Animated.View style={lightPlace}>
         <Svg height={reach * 2} width={reach * 2}>
@@ -69,7 +69,7 @@ const FROM_THE_LEFT = pickPhoneDirection('ltr')
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     top: 0,

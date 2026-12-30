@@ -7,7 +7,8 @@
       "!apps/preview/public/english-words.ts",
       "!apps/preview/built-site/readme-text.md",
       "!README.md",
-      "!packages/ui/README.md"
+      "!packages/ui/README.md",
+      "!packages/ui/src/icons/single"
     ]
   },
   "vcs": {

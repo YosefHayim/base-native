@@ -7,7 +7,7 @@ export function PassportStampsCardPicture() {
   return (
     <PassportStamps
       stamps={cityStamps}
-      style={looks.book}
+      style={styles.book}
       title={copy.showcaseBook}
     />
   )
@@ -40,7 +40,7 @@ const cityStamps = [
   },
 ] as const
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   book: {
     width: 200,
     alignSelf: 'center',

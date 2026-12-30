@@ -13,7 +13,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
 import type { Feeling } from 'touchmade/vibration'
 
 import copy from '@/copy/design-editor.json'
@@ -65,7 +65,7 @@ interface BoardProps extends SettingsBoardProps {
 }
 
 function Board({ felt, settings }: BoardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [boardWidth, setBoardWidth] = useState(0)
   const boardRef = useRef<ComponentRef<typeof View>>(null)
   const { focusRing } = useDesign()
@@ -100,7 +100,7 @@ function Board({ felt, settings }: BoardProps) {
       aria-label={copy.board}
       ref={boardRef}
       role="region"
-      style={[looks.board, isNarrow && looks.narrowBoard]}
+      style={[styles.board, isNarrow && styles.narrowBoard]}
       onLayout={handleLayout}
     >
       {boardWidth > 0 && (
@@ -108,7 +108,7 @@ function Board({ felt, settings }: BoardProps) {
           {/* Another entrance or speed draws it again, so it can be seen. */}
           <TryOut felt={felt} key={`${settings.entrance} ${settings.speed}`} />
           <StudioBar />
-          <View style={looks.columns}>
+          <View style={styles.columns}>
             <StudioScreens boardWidth={boardWidth} />
           </View>
         </>
@@ -175,16 +175,16 @@ function StudioScreens({ boardWidth }: { boardWidth: number }) {
 }
 
 function Column({ children }: { children: ReactNode }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={looks.column}>{children}</View>
+  return <View style={styles.column}>{children}</View>
 }
 
 const BOARD_GAP = 16
 const NARROW_PAGE_PADDING = 20
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     board: {
       width: '100%',
       minHeight: 900,
@@ -218,7 +218,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

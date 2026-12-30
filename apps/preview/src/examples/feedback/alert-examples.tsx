@@ -85,7 +85,7 @@ function StackedAlert({ sample }: AlertExampleProps) {
     <Alert
       entrance="none"
       layout={sample.layout}
-      style={looks.fill}
+      style={styles.fill}
       variant={sample.variant}
     >
       <AlertCopy message={sample.message} title={sample.title} />
@@ -111,7 +111,7 @@ function ActionAlert({ sample }: AlertExampleProps) {
       entrance="none"
       layout={sample.layout}
       onClose={hideAlert}
-      style={looks.fill}
+      style={styles.fill}
       variant={sample.variant}
     >
       <AlertCopy message={sample.message} title={sample.title} />
@@ -150,7 +150,7 @@ export function AlertExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fill: {
     alignSelf: 'stretch',
     width: '100%',

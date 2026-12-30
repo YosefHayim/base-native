@@ -26,19 +26,19 @@ export function HoverCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.comment}>
-        <Text style={looks.body}>{copy.showcase.comment}</Text>
+      <View style={styles.comment}>
+        <Text style={styles.body}>{copy.showcase.comment}</Text>
 
         <HoverCard entrance="none">
           <HoverCardTrigger>
-            <Text style={looks.name}>{copy.showcase.name}</Text>
+            <Text style={styles.name}>{copy.showcase.name}</Text>
           </HoverCardTrigger>
 
           <HoverCardContent align="start" side="top">
-            <View style={looks.person}>
-              <View style={looks.words}>
-                <Text style={looks.personName}>{copy.showcase.name}</Text>
-                <Text style={looks.line}>{copy.showcase.role}</Text>
+            <View style={styles.person}>
+              <View style={styles.words}>
+                <Text style={styles.personName}>{copy.showcase.name}</Text>
+                <Text style={styles.line}>{copy.showcase.role}</Text>
               </View>
 
               <Button
@@ -55,7 +55,7 @@ export function HoverCardShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   comment: {
     gap: 8,
   },

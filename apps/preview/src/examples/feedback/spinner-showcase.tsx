@@ -18,13 +18,13 @@ export function SpinnerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseAccount}</Text>
+        <Text style={styles.line}>{copy.showcaseAccount}</Text>
       </View>
 
       <CrossFade name={String(isSyncing)}>
-        <View style={looks.status}>
+        <View style={styles.status}>
           <SyncStatus isSyncing={isSyncing} />
         </View>
       </CrossFade>
@@ -48,7 +48,7 @@ function SyncStatus({ isSyncing }: SyncStatusProps) {
     return <Spinner entrance="none" label={copy.showcaseSyncing} />
   }
 
-  return <Text style={looks.line}>{copy.showcaseStopped}</Text>
+  return <Text style={styles.line}>{copy.showcaseStopped}</Text>
 }
 
 function readButtonLabel(isSyncing: boolean) {
@@ -67,7 +67,7 @@ function readButtonVariant(isSyncing: boolean) {
   return 'primary'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

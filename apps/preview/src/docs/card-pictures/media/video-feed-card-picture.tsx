@@ -24,7 +24,7 @@ const STILL_CLIPS = FILM_CLIPS.map(function addActions(clip) {
 export function VideoFeedCardPicture() {
   return (
     <FittedCardPicture cardPictureHeight={440} cardPictureWidth={248}>
-      <View style={looks.phone}>
+      <View style={styles.phone}>
         <VideoFeed
           arrows={false}
           clips={STILL_CLIPS}
@@ -46,12 +46,12 @@ function showStill(clip: (typeof STILL_CLIPS)[number]) {
   return (
     <Image
       source={{ uri: films[clip.film].posterAddress }}
-      style={looks.still}
+      style={styles.still}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 248,
   },

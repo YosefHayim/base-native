@@ -6,14 +6,14 @@ import copy from '@/copy/progress.json'
 
 export function ProgressCardPicture() {
   return (
-    <View style={looks.plate}>
-      <Text style={looks.caption}>{copy.caption}</Text>
+    <View style={styles.plate}>
+      <Text style={styles.caption}>{copy.caption}</Text>
       <Progress entrance="none" value={fortyPercent} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
     gap: design.captionGap,

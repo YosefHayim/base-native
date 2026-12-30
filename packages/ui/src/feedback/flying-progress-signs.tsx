@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -18,7 +18,7 @@ interface FinishedSealProps {
 // The closed ring fills up, shows its check mark, and becomes the small count
 // in the corner.
 export function FinishedSeal({ onEnd }: FinishedSealProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
@@ -82,7 +82,7 @@ export function FinishedSeal({ onEnd }: FinishedSealProps) {
   return (
     <Animated.View
       style={[
-        looks.seal,
+        styles.seal,
         {
           transform: [
             {
@@ -119,21 +119,23 @@ export function FinishedSeal({ onEnd }: FinishedSealProps) {
 
 // What a glance has to know: what failed, or how many run, or how many are ready.
 export function JobCountPlate({ counts }: { counts: JobCounts }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (counts.failed > 0) {
     return (
-      <View style={[looks.plate, looks.failedPlate]}>
-        <Text style={[looks.count, looks.failedCount]}>{counts.failed}</Text>
+      <View style={[styles.plate, styles.failedPlate]}>
+        <Text style={[styles.count, styles.failedCount]}>{counts.failed}</Text>
       </View>
     )
   }
 
   if (counts.running > 1) {
     return (
-      <View style={[looks.plate, looks.runningPlate]}>
-        <Text style={[looks.count, looks.runningCount]}>{counts.running}</Text>
+      <View style={[styles.plate, styles.runningPlate]}>
+        <Text style={[styles.count, styles.runningCount]}>
+          {counts.running}
+        </Text>
       </View>
     )
   }
@@ -143,9 +145,9 @@ export function JobCountPlate({ counts }: { counts: JobCounts }) {
   }
 
   return (
-    <View style={[looks.plate, looks.donePlate]}>
+    <View style={[styles.plate, styles.donePlate]}>
       <CheckSign color={design.primaryForeground} side={11} thickness={2.4} />
-      <Text style={[looks.count, looks.doneCount]}>{counts.done}</Text>
+      <Text style={[styles.count, styles.doneCount]}>{counts.done}</Text>
     </View>
   )
 }
@@ -176,8 +178,8 @@ const PLATE_OUTSIDE = 4
 // From the middle of the ring to the middle of the plate.
 const CORNER_WAY = RING_SIDE / 2 - PLATE_HEIGHT / 2 + PLATE_OUTSIDE
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     seal: {
       ...StyleSheet.absoluteFill,
       alignItems: 'center',
@@ -228,7 +230,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

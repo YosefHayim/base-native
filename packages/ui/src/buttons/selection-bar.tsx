@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -20,6 +20,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { AnimatedText, Text } from '../words-and-labels/text'
 import { listShownActions } from './selection-bar-actions'
 
@@ -106,7 +107,7 @@ export function SelectionBar({
 }: SelectionBarProps) {
   const words = useWords('selectionBar', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isOpen = count > 0
@@ -272,21 +273,21 @@ export function SelectionBar({
   })
 
   return (
-    <View style={[looks.outside, style]}>
+    <View style={[styles.outside, style]}>
       <Announcement words={spokenCount} />
 
       {isMounted && (
         <Animated.View
           aria-hidden={isOpen == false}
           inert={isOpen == false}
-          style={[looks.window, { height: pickHeight() }]}
+          style={[styles.window, { height: pickHeight() }]}
         >
-          <View onLayout={rememberHeight} style={looks.gutter}>
-            <View style={looks.bar}>
-              <View style={looks.heading}>
+          <View onLayout={rememberHeight} style={styles.gutter}>
+            <View style={styles.bar}>
+              <View style={styles.heading}>
                 <AnimatedText
                   numberOfLines={1}
-                  style={[looks.count, countMotion]}
+                  style={[styles.count, countMotion]}
                 >
                   {words.selected(shown.count)}
                 </AnimatedText>
@@ -298,16 +299,11 @@ export function SelectionBar({
                   onPress={onClear}
                   style={pickClearLook}
                 >
-                  <Icon
-                    color={design.foreground}
-                    height={16}
-                    name="close"
-                    width={16}
-                  />
+                  <CloseIcon color={design.foreground} height={16} width={16} />
                 </Pressable>
               </View>
 
-              {tiles.length > 0 && <View style={looks.actions}>{tiles}</View>}
+              {tiles.length > 0 && <View style={styles.actions}>{tiles}</View>}
             </View>
           </View>
         </Animated.View>
@@ -316,13 +312,13 @@ export function SelectionBar({
   )
 
   function pickClearLook({ pressed }: PressableStateCallbackType) {
-    return [looks.clear, pressed && looks.pressed]
+    return [styles.clear, pressed && styles.pressed]
   }
 }
 
 function ActionTile({ action, onPress }: ActionTileProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isDisabled = action.disabled == true
   let iconInk = design.foreground
 
@@ -332,7 +328,11 @@ function ActionTile({ action, onPress }: ActionTileProps) {
   }
 
   function pickTileLook({ pressed }: PressableStateCallbackType) {
-    return [looks.tile, pressed && looks.pressed, isDisabled && looks.disabled]
+    return [
+      styles.tile,
+      pressed && styles.pressed,
+      isDisabled && styles.disabled,
+    ]
   }
 
   return (
@@ -344,7 +344,7 @@ function ActionTile({ action, onPress }: ActionTileProps) {
       style={pickTileLook}
     >
       <Icon color={iconInk} height={20} name={action.icon} width={20} />
-      <Text numberOfLines={1} style={looks.tileLabel}>
+      <Text numberOfLines={1} style={styles.tileLabel}>
         {action.label}
       </Text>
     </Pressable>
@@ -359,8 +359,8 @@ const RISE_MILLISECONDS = 340
 const SETTLE_MILLISECONDS = 220
 const SETTLE_DISTANCE = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
       minWidth: 240,
@@ -434,7 +434,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

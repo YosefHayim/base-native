@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { type Direction, useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -113,7 +113,7 @@ export function SunPath({
   numberEffect: passedNumberEffect,
   style,
 }: SunPathProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const numberEffect = useNumberEffect(passedNumberEffect)
   const words = useWords('sunPath', englishWords, {
     ...passedWords,
@@ -171,15 +171,15 @@ export function SunPath({
   } as const
 
   return (
-    <View style={[looks.root, style]} {...frameTouches}>
+    <View style={[styles.root, style]} {...frameTouches}>
       <View
         accessible
         onLayout={rememberWidth}
-        style={[looks.sky, { height }, isDraggable && looks.skyWithDrag]}
+        style={[styles.sky, { height }, isDraggable && styles.skyWithDrag]}
         {...(isDraggable && sliderSettings)}
         {...(isDraggable == false && pictureSettings)}
       >
-        <View style={[looks.still, direction == 'rtl' && looks.mirrored]}>
+        <View style={[styles.still, direction == 'rtl' && styles.mirrored]}>
           <SunPathSky
             marks={allMarks}
             minute={shownMinute}
@@ -190,7 +190,7 @@ export function SunPath({
 
         <View
           style={[
-            looks.time,
+            styles.time,
             { start: placeTimeStart(placeAcross(shownMinute, width), width) },
           ]}
         >
@@ -198,7 +198,7 @@ export function SunPath({
             effect={numberEffect}
             numberOfLines={1}
             style={[
-              looks.timeWords,
+              styles.timeWords,
               { color: pickSkyLight(measureSunHeight(shownMinute, plan)).ink },
             ]}
           >
@@ -225,7 +225,7 @@ function MarkLabels({
   direction,
   formatTime,
 }: MarkLabelsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { fontScale } = useWindowDimensions()
 
   const nextMark = marks.find(function isAhead(mark) {
@@ -257,7 +257,7 @@ function MarkLabels({
         width={width}
       />
 
-      <View style={looks.labels}>
+      <View style={styles.labels}>
         {marks.map(function showLabel(mark, position) {
           return (
             <View
@@ -278,19 +278,19 @@ function MarkLabels({
 }
 
 function MarkLabel({ label, time, isNext }: MarkLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessible style={looks.label}>
+    <View accessible style={styles.label}>
       <Text
         numberOfLines={1}
-        style={[looks.labelWords, isNext && looks.nextLabelWords]}
+        style={[styles.labelWords, isNext && styles.nextLabelWords]}
       >
         {label}
       </Text>
       <Text
         numberOfLines={1}
-        style={[looks.labelTime, isNext && looks.nextLabelWords]}
+        style={[styles.labelTime, isNext && styles.nextLabelWords]}
       >
         {time}
       </Text>
@@ -300,12 +300,12 @@ function MarkLabel({ label, time, isNext }: MarkLabelProps) {
 
 function LabelLines({ spots, labels, width, direction }: LabelLinesProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       aria-hidden
-      style={[looks.lines, direction == 'rtl' && looks.mirrored]}
+      style={[styles.lines, direction == 'rtl' && styles.mirrored]}
     >
       <Svg
         height={LINES_HEIGHT}
@@ -376,8 +376,8 @@ function describeLabelPlace(labels: readonly PlacedLabel[], position: number) {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
     },
@@ -440,7 +440,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

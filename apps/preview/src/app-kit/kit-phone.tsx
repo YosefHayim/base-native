@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Spinner } from 'touchmade/spinner'
 
 import copy from '@/copy/app-kit.json'
@@ -45,17 +45,17 @@ export function KitPhone({ kit, firstScreen, startCount }: KitPhoneProps) {
 }
 
 function WaitingGlass() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.glass}>
+    <View style={styles.glass}>
       <Spinner />
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     glass: {
       flex: 1,
       alignItems: 'center',
@@ -64,7 +64,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

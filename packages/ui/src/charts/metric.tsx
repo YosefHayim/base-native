@@ -6,9 +6,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { FeaturedIcon } from '../icons/featured-icon'
-import { ArrowDownMark, ArrowUpMark } from '../icons/marks'
+import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
@@ -64,19 +65,19 @@ interface MetricProps {
   entrance?: EntrancePreset
 }
 
-function showMark(mark: string | null, looks: Looks) {
+function showMark(mark: string | null, styles: Styles) {
   if (mark == null) {
     return null
   }
 
   return (
     <FeaturedIcon size="sm" variant="light">
-      <Text style={looks.markGlyph}>{mark}</Text>
+      <Text style={styles.markGlyph}>{mark}</Text>
     </FeaturedIcon>
   )
 }
 
-function showMenu(menu: MetricMenu | null, looks: Looks) {
+function showMenu(menu: MetricMenu | null, styles: Styles) {
   if (menu == null) {
     return null
   }
@@ -99,8 +100,8 @@ function showMenu(menu: MetricMenu | null, looks: Looks) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger style={looks.overflow}>
-        <Text style={looks.overflowLabel}>{menu.overflowLabel}</Text>
+      <DropdownMenuTrigger style={styles.overflow}>
+        <Text style={styles.overflowLabel}>{menu.overflowLabel}</Text>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>
@@ -110,19 +111,19 @@ function showMenu(menu: MetricMenu | null, looks: Looks) {
   )
 }
 
-function showChange(change: MetricChange | null, looks: Looks) {
+function showChange(change: MetricChange | null, styles: Styles) {
   if (change == null) {
     return null
   }
 
-  const changeLook = pickChangeLook(change.trend, looks)
+  const changeLook = pickChangeLook(change.trend, styles)
 
   return (
     <CrossFade name={`${change.trend} ${change.amount} ${change.comparison}`}>
-      <View style={looks.changeLine}>
+      <View style={styles.changeLine}>
         <TrendMark trend={change.trend} />
         <Text style={changeLook}>{change.amount}</Text>
-        <Text style={looks.comparison}>{change.comparison}</Text>
+        <Text style={styles.comparison}>{change.comparison}</Text>
       </View>
     </CrossFade>
   )
@@ -132,10 +133,10 @@ function TrendMark({ trend }: TrendMarkProps) {
   const design = useDesign()
 
   if (trend == 'positive') {
-    return <ArrowUpMark />
+    return <ArrowUpIcon width={16} />
   }
 
-  return <ArrowDownMark color={design.destructiveInk} />
+  return <ArrowDownIcon color={design.destructiveInk} width={16} />
 }
 
 function showDrawing(line: MetricLine | null, chartType: MetricChartType) {
@@ -160,24 +161,24 @@ export function Metric({
   style,
   entrance,
 }: MetricProps) {
-  const looks = useLooks(describeLooks)
-  const shownMark = showMark(mark, looks)
-  const shownMenu = showMenu(menu, looks)
-  const shownChange = showChange(change, looks)
+  const styles = useStyles(createStyles)
+  const shownMark = showMark(mark, styles)
+  const shownMenu = showMenu(menu, styles)
+  const shownChange = showChange(change, styles)
   const shownLine = showDrawing(line, chartType)
 
   return (
-    <Entrance preset={entrance} style={looks.frame}>
-      <View style={[looks.card, style]}>
+    <Entrance preset={entrance} style={styles.frame}>
+      <View style={[styles.card, style]}>
         {shownMark}
 
-        <View style={looks.copy}>
-          <View style={looks.labelLine}>
-            <Text style={looks.label}>{label}</Text>
+        <View style={styles.copy}>
+          <View style={styles.labelLine}>
+            <Text style={styles.label}>{label}</Text>
             {shownMenu}
           </View>
 
-          <MovingNumber effect={numberEffect} style={looks.figure}>
+          <MovingNumber effect={numberEffect} style={styles.figure}>
             {figure}
           </MovingNumber>
           {shownChange}
@@ -191,8 +192,8 @@ export function Metric({
 
 const cardMaxWidth = 320
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       maxWidth: cardMaxWidth,
@@ -274,19 +275,19 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickChangeLook(trend: MetricTrend, looks: Looks): TextStyle {
+function pickChangeLook(trend: MetricTrend, styles: Styles): TextStyle {
   switch (trend) {
     case 'positive':
-      return looks.changePositive
+      return styles.changePositive
 
     case 'negative':
-      return looks.changeNegative
+      return styles.changeNegative
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

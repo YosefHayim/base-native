@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import type { CartItem } from 'touchmade/cart-items'
 import { CrossFade } from 'touchmade/cross-fade'
 import type { Design } from 'touchmade/design'
-import { useDesign, useLooks } from 'touchmade/design-provider'
+import { useDesign, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
 import { ProductOptions } from 'touchmade/product-options'
 import { RatingStars } from 'touchmade/rating-stars'
@@ -48,7 +48,7 @@ export function ProductScreen({
   onOpenCart,
   onBack,
 }: ProductScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { id, title, line, optionId, variants } = product
   const { stock, items, chosenValues } = shop
   const shownVariant =
@@ -74,14 +74,14 @@ export function ProductScreen({
       onBack={onBack}
     >
       <CrossFade milliseconds={240} name={shownVariant.valueId}>
-        <View style={looks.photo}>{showPhoto(id, shownVariant.valueId)}</View>
+        <View style={styles.photo}>{showPhoto(id, shownVariant.valueId)}</View>
       </CrossFade>
 
-      <View style={looks.heading}>
-        <Text accessibilityRole="header" style={looks.title}>
+      <View style={styles.heading}>
+        <Text accessibilityRole="header" style={styles.title}>
           {title}
         </Text>
-        <Text style={looks.line}>{line}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
 
       <ProductOptions
@@ -191,7 +191,7 @@ function rememberWhoAsked() {}
 const EVERYTHING: ReviewFilter = { stars: null, topicId: null }
 
 function Reviews({ product: { reviews, topics } }: { product: Product }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [filter, setFilter] = useState(EVERYTHING)
 
   const shownReviews = reviews.filter(function fits({ stars, text }) {
@@ -203,8 +203,8 @@ function Reviews({ product: { reviews, topics } }: { product: Product }) {
   })
 
   return (
-    <View style={looks.reviews}>
-      <Text accessibilityRole="header" style={looks.partTitle}>
+    <View style={styles.reviews}>
+      <Text accessibilityRole="header" style={styles.partTitle}>
         {shopWords.reviews}
       </Text>
 
@@ -228,17 +228,17 @@ function Reviews({ product: { reviews, topics } }: { product: Product }) {
 }
 
 function ReviewRow({ review }: { review: Review }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { author, stars, text, detail } = review
 
   return (
-    <View style={looks.review}>
-      <View style={looks.author}>
-        <Text style={looks.name}>{author}</Text>
+    <View style={styles.review}>
+      <View style={styles.author}>
+        <Text style={styles.name}>{author}</Text>
         <RatingStars entrance="none" size="sm" value={stars} />
       </View>
-      <Text style={looks.words}>{text}</Text>
-      <Text style={looks.detail}>{detail}</Text>
+      <Text style={styles.words}>{text}</Text>
+      <Text style={styles.detail}>{detail}</Text>
     </View>
   )
 }
@@ -280,8 +280,8 @@ function countTopics(
   })
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     photo: {
       aspectRatio: 1.35,
       overflow: 'hidden',
@@ -348,5 +348,5 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }

@@ -8,6 +8,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,6 +16,19 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
 import { settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
 import { kitComponents, kitRoles, kitScreens, kitTopics } from './kit-list.mjs'
+
+const require = createRequire(import.meta.url)
+
+// Node finds a file of this package the way an app does.
+function isPublished(importName) {
+  try {
+    require.resolve(importName)
+
+    return true
+  } catch {
+    return false
+  }
+}
 
 const sourceFolder = fileURLToPath(new URL('..', import.meta.url))
 const commandFile = join(sourceFolder, 'add-component.mjs')
@@ -81,10 +95,12 @@ function findBrokenImports(appFolder) {
         return part.slice(0, part.indexOf("'"))
       })
       .filter(function isBroken(importName) {
+        if (importName.startsWith('touchmade/')) {
+          return isPublished(importName) == false
+        }
+
         if (importName.startsWith('.') == false) {
-          return (
-            importName.startsWith('touchmade/') || importName.startsWith('#')
-          )
+          return importName.startsWith('#')
         }
 
         const target = resolve(dirname(filePath), importName)
@@ -369,16 +385,16 @@ describe('a kit in an app you already have', function describeExisting() {
   test('never overwrites a file you changed', function keepChanges() {
     const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
     const cartData = join(appFolder, 'kit/data/cart-screen.ts')
-    const button = join(appFolder, 'components/ui/buttons/button.tsx')
+    const stepper = join(appFolder, 'components/ui/stepper.tsx')
 
     runTouchmade(['add', '--kit', shopCode], appFolder)
     writeFileSync(cartData, 'my server')
-    writeFileSync(button, 'my button')
+    writeFileSync(stepper, 'my stepper')
 
     const again = runTouchmade(['add', '--kit', shopCode], appFolder)
 
     expect(readFileSync(cartData, 'utf8')).toBe('my server')
-    expect(readFileSync(button, 'utf8')).toBe('my button')
+    expect(readFileSync(stepper, 'utf8')).toBe('my stepper')
     expect(again.stdout).toContain('Kept 1 file')
     expect(again.stdout).toContain(cartData)
 
@@ -390,7 +406,40 @@ describe('a kit in an app you already have', function describeExisting() {
     // The connection to a server is the work of a person, whatever the option.
     expect(readFileSync(cartData, 'utf8')).toBe('my server')
     expect(replaced.stdout).toContain(cartData)
-    expect(readFileSync(button, 'utf8')).not.toBe('my button')
+    expect(readFileSync(stepper, 'utf8')).not.toBe('my stepper')
+  })
+
+  test('copies only the picks into a new app', function onlyPicks() {
+    const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
+
+    runTouchmade(['add', '--kit', shopCode], appFolder)
+
+    const copies = readdirSync(join(appFolder, 'components/ui')).toSorted()
+
+    expect(copies).toEqual([
+      'cart-screen.tsx',
+      'checkout-screen.tsx',
+      'stepper.tsx',
+    ])
+  })
+
+  test('gives an app from version 4 every file, in folders', function version4() {
+    const appFolder = makeExistingApp({
+      dependencies: { expo: '58.1.5' },
+      folders: ['components/ui/design'],
+    })
+
+    writeFileSync(join(appFolder, 'components/ui/design/design.ts'), '')
+
+    const { status } = runTouchmade(
+      ['add', '--kit', shopCode, '--replace'],
+      appFolder,
+    )
+    const button = join(appFolder, 'components/ui/buttons/button.tsx')
+
+    expect(status).toBe(0)
+    expect(existsSync(button)).toBe(true)
+    expect(findBrokenImports(appFolder)).toEqual([])
   })
 
   test('joins the picks of an earlier kit', function joinPicks() {

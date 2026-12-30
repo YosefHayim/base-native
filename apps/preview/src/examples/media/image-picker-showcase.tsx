@@ -44,7 +44,7 @@ export function ImagePickerShowcase() {
         <AdjustedPhoto
           label={photo.label}
           source={{ uri: photo.uri }}
-          style={looks.savedPhoto}
+          style={styles.savedPhoto}
           value={amounts}
         />
         <EntryHeading line={copy.showcaseSaved} />
@@ -87,14 +87,14 @@ interface EntryHeadingProps {
 
 function EntryHeading({ line }: EntryHeadingProps) {
   return (
-    <View style={looks.heading}>
+    <View style={styles.heading}>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-      <Text style={looks.line}>{line}</Text>
+      <Text style={styles.line}>{line}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

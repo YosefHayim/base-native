@@ -14,7 +14,7 @@ const SHARE_LEFT = 0.7
 // A still picture of the disc at work.
 export function IntervalTimerCardPicture() {
   return (
-    <View style={looks.face}>
+    <View style={styles.face}>
       <Svg
         fill="none"
         height={SIDE}
@@ -40,15 +40,15 @@ export function IntervalTimerCardPicture() {
         />
       </Svg>
 
-      <View style={looks.disc}>
-        <Text style={looks.name}>{copy.sampleWork}</Text>
-        <Text style={looks.time}>28</Text>
+      <View style={styles.disc}>
+        <Text style={styles.name}>{copy.sampleWork}</Text>
+        <Text style={styles.time}>28</Text>
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   face: {
     width: SIDE,
     height: SIDE,

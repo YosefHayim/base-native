@@ -93,7 +93,7 @@ function Fade({ color, opacity, side, size }: FadeProps) {
     <Animated.View
       aria-hidden
       pointerEvents="none"
-      style={[looks.fade, place, { opacity }]}
+      style={[styles.fade, place, { opacity }]}
     >
       <Svg height="100%" width="100%">
         <Defs>
@@ -158,7 +158,7 @@ const gradientWays = {
   right: { x1: '1', y1: '0', x2: '0', y2: '0' },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fade: {
     position: 'absolute',
   },

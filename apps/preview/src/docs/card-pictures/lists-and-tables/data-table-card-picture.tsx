@@ -15,7 +15,7 @@ interface Bill {
 
 export function DataTableCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <DataTable
         columns={columns}
         defaultSelectedIds={chosenBills}
@@ -33,7 +33,7 @@ export function DataTableCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: 232,
   },

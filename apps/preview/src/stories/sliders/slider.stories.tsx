@@ -11,7 +11,7 @@ import { wait } from '@/stories/steps/wait'
 const storyWidth = 240
 const storyThumb = 40
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: storyWidth,
     gap: design.captionGap,
@@ -47,8 +47,8 @@ function SliderStory() {
   const caption = readThumbCaption(thumbs)
 
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{caption}</Text>
+    <View style={styles.sample}>
+      <Text style={styles.caption}>{caption}</Text>
       <Slider
         label={copy.volumeName}
         onValueChange={handleSliderChange}
@@ -73,7 +73,7 @@ export const Forty: Story = {}
 
 function PriceRange() {
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <Slider
         defaultValue={[20, 70]}
         describeValue={function sayEuros(euros) {

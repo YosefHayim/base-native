@@ -18,7 +18,7 @@ export function IllustrationsExamples() {
 
       <ExampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
         <ExampleCase api={copy.sizesApi} name={copy.sizesName} span="full">
-          <View style={looks.sizes}>
+          <View style={styles.sizes}>
             <Illustration entrance="none" size="sm" subject="box" />
             <Illustration entrance="none" size="md" subject="box" />
             <Illustration entrance="none" size="lg" subject="box" />
@@ -85,7 +85,7 @@ export function IllustrationsExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sizes: {
     flexDirection: 'row',
     flexWrap: 'wrap',

@@ -14,9 +14,9 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -116,7 +116,7 @@ export function ConfirmSlider({
   entrance,
 }: ConfirmSliderProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('confirmSlider', englishWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
@@ -153,9 +153,9 @@ export function ConfirmSlider({
   const isMeasured = plateWidth > 0
   const shownLabel = pickLabel()
   const wordsLooks = [
-    looks.words,
-    isSlide && looks.wordsAfterPlate,
-    isAtEnd && looks.wordsBeforeMark,
+    styles.words,
+    isSlide && styles.wordsAfterPlate,
+    isAtEnd && styles.wordsBeforeMark,
   ]
 
   const plateShift = progress.interpolate({
@@ -413,7 +413,7 @@ export function ConfirmSlider({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         accessibilityActions={[{ name: 'activate', label }]}
         accessibilityHint={hint ?? pickHint(words)}
@@ -429,11 +429,11 @@ export function ConfirmSlider({
         onKeyDown={handleKeyDown}
         onKeyUp={letGo}
         style={[
-          looks.track,
-          isSlide && looks.slideTrack,
-          isSlide == false && looks.holdTrack,
+          styles.track,
+          isSlide && styles.slideTrack,
+          isSlide == false && styles.holdTrack,
           isSlide == false && { borderColor: colors.edge },
-          disabled && looks.disabled,
+          disabled && styles.disabled,
         ]}
         tabIndex={0}
         {...(Platform.OS == 'web' && webClicks)}
@@ -444,7 +444,7 @@ export function ConfirmSlider({
           <Text
             accessibilityLiveRegion="polite"
             numberOfLines={1}
-            style={looks.label}
+            style={styles.label}
           >
             {shownLabel}
           </Text>
@@ -452,12 +452,12 @@ export function ConfirmSlider({
 
         <View
           onLayout={rememberPlateWidth}
-          style={[looks.window, isSlide && looks.slideWindow]}
+          style={[styles.window, isSlide && styles.slideWindow]}
         >
           <Animated.View
             style={[
-              looks.plate,
-              isSlide && looks.slidePlate,
+              styles.plate,
+              isSlide && styles.slidePlate,
               {
                 width: pickPlateWidth(),
                 backgroundColor: colors.plate,
@@ -473,7 +473,7 @@ export function ConfirmSlider({
               >
                 <Text
                   numberOfLines={1}
-                  style={[looks.label, { color: colors.ink }]}
+                  style={[styles.label, { color: colors.ink }]}
                 >
                   {shownLabel}
                 </Text>
@@ -481,7 +481,7 @@ export function ConfirmSlider({
             )}
 
             {(isSlide || isAtEnd) && (
-              <View style={[looks.mark, { backgroundColor: colors.plate }]}>
+              <View style={[styles.mark, { backgroundColor: colors.plate }]}>
                 <PlateMark
                   ink={colors.ink}
                   isBusy={busy}
@@ -553,7 +553,7 @@ function PlateMark({
   isRightToLeft,
   ink,
 }: PlateMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isBusy) {
     return <BusyMark ink={ink} />
@@ -574,7 +574,7 @@ function PlateMark({
   }
 
   return (
-    <View style={isRightToLeft && looks.mirrored}>
+    <View style={isRightToLeft && styles.mirrored}>
       <Svg fill="none" height={MARK_SIDE} viewBox="0 0 24 24" width={MARK_SIDE}>
         <Path
           d="M5 12h14M13 6l6 6-6 6"
@@ -748,12 +748,12 @@ function giveTouchToScrolling() {
   return Platform.OS != 'web'
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const plateHeight = readPlateHeight(design)
   const plateRadius = Math.max(design.radiusExtraLarge - TRACK_INSET, 0)
   const markPlace = plateHeight + 8
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -836,7 +836,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

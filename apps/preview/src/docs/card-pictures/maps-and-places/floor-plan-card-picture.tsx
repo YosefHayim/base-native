@@ -14,7 +14,7 @@ export function FloorPlanCardPicture() {
       defaultValue={{ living: 1 }}
       doors={doors}
       rooms={rooms}
-      style={looks.plan}
+      style={styles.plan}
       windows={windows}
     />
   )
@@ -63,7 +63,7 @@ const windows: FloorOpening[] = [
   { from: [0, 1.6], to: [0, 3.4] },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plan: {
     width: 200,
     alignSelf: 'center',

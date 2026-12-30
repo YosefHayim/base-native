@@ -82,8 +82,8 @@ export function GlidingPhone({
     <Animated.View
       inert={isShown == false}
       style={[
-        looks.phone,
-        isAway && isShown == false && looks.away,
+        styles.phone,
+        isAway && isShown == false && styles.away,
         {
           width: slotWidth,
           opacity: moving.opacity,
@@ -100,7 +100,7 @@ export function GlidingPhone({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     position: 'absolute',
     bottom: 0,

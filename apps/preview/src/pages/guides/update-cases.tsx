@@ -24,7 +24,7 @@ export function UpdateCases() {
   const { line, output } = cases[chosenCase]
 
   return (
-    <View id="update-cases" style={looks.cases} testID="guide-choices">
+    <View id="update-cases" style={styles.cases} testID="guide-choices">
       <Segments
         chosen={chosenCase}
         hasLabels={true}
@@ -33,8 +33,8 @@ export function UpdateCases() {
         segments={caseSegments}
         onChoose={setChosenCase}
       />
-      <View style={looks.terminal}>
-        <Text selectable style={looks.output}>
+      <View style={styles.terminal}>
+        <Text selectable style={styles.output}>
           {output}
         </Text>
         {chosenCase == 'difference' && <ChangedLines />}
@@ -51,24 +51,24 @@ function ChangedLines() {
 
   return (
     <>
-      <Text selectable style={[looks.output, looks.removedLine]}>
+      <Text selectable style={[styles.output, styles.removedLine]}>
         {removedLine.start}
-        <Text style={looks.removedWord}>{removedLine.changedWord}</Text>
+        <Text style={styles.removedWord}>{removedLine.changedWord}</Text>
         {removedLine.end}
       </Text>
-      <Text selectable style={[looks.output, looks.addedLine]}>
+      <Text selectable style={[styles.output, styles.addedLine]}>
         {addedLine.start}
-        <Text style={looks.addedWord}>{addedLine.changedWord}</Text>
+        <Text style={styles.addedWord}>{addedLine.changedWord}</Text>
         {addedLine.end}
       </Text>
-      <Text selectable style={looks.output}>
+      <Text selectable style={styles.output}>
         {restOfOutput}
       </Text>
     </>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   cases: {
     gap: 16,
     marginTop: 8,

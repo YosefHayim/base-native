@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Button, type ButtonStatus } from 'touchmade/button'
+import { Button } from 'touchmade/button'
 import { ButtonGroup } from 'touchmade/button-group'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/button-group.json'
 
@@ -43,7 +44,7 @@ export function ButtonGroupWithStatus({
 
   return (
     <ButtonGroup entrance="none">
-      <Button
+      <StatusButton
         words={{ finished: copy.archived, loading: copy.archiving }}
         entrance="none"
         label={copy.leading}

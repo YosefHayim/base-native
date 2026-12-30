@@ -172,11 +172,11 @@ const OrbDrawing = memo(function OrbDrawing({ motion, size }: OrbDrawingProps) {
 
   return (
     <>
-      <Animated.View style={[looks.layer, describeGlow(motion)]}>
+      <Animated.View style={[styles.layer, describeGlow(motion)]}>
         <OrbGlow />
       </Animated.View>
 
-      <Animated.View style={[looks.layer, describeBody(motion)]}>
+      <Animated.View style={[styles.layer, describeBody(motion)]}>
         {ringIndexes.map(function drawRing(ringIndex) {
           return (
             <OrbRing
@@ -221,7 +221,7 @@ function OrbRing({ motion, ringIndex, size }: OrbRingProps) {
   })
 
   return (
-    <Animated.View style={[looks.layer, ringMotion]}>
+    <Animated.View style={[styles.layer, ringMotion]}>
       <Svg aria-hidden height={side} width={side}>
         <Circle
           cx={side / 2}
@@ -276,7 +276,7 @@ function startLoop(movingValue: Animated.Value, milliseconds: number) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     top: 0,

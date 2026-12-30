@@ -2,7 +2,11 @@ import { useMemo, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -78,7 +82,7 @@ export function TimeSlots({
   style,
   entrance,
 }: TimeSlotsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('timeSlots', englishTimeSlotsWords, passedWords)
   const format = useTimeFormat(clock)
   const vibrate = useVibration()
@@ -192,8 +196,8 @@ export function TimeSlots({
   function showTimes() {
     if (failed) {
       return (
-        <View accessibilityRole="alert" style={looks.message}>
-          <Text style={looks.messageTitle}>{words.failed}</Text>
+        <View accessibilityRole="alert" style={styles.message}>
+          <Text style={styles.messageTitle}>{words.failed}</Text>
           {onTryAgain != null && (
             <Button
               entrance="none"
@@ -246,9 +250,9 @@ export function TimeSlots({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       {days.length > 0 && isInBuiltPage && zoneId == null && (
-        <View style={looks.daysRoom} />
+        <View style={styles.daysRoom} />
       )}
 
       {days.length > 0 && (isInBuiltPage == false || zoneId != null) && (
@@ -295,7 +299,7 @@ function DayWithoutRoom({
   words,
   onOpenDay,
 }: DayWithoutRoomProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   let title = words.noTimes
 
@@ -305,9 +309,9 @@ function DayWithoutRoom({
 
   if (nearestFree == null) {
     return (
-      <View style={looks.message}>
-        <Text style={looks.messageTitle}>{title}</Text>
-        <Text style={looks.messageLine}>{words.nothingFree}</Text>
+      <View style={styles.message}>
+        <Text style={styles.messageTitle}>{title}</Text>
+        <Text style={styles.messageLine}>{words.nothingFree}</Text>
         <Announcement words={title} />
       </View>
     )
@@ -338,13 +342,13 @@ function DayWithoutRoom({
   }
 
   return (
-    <View style={looks.message}>
-      <Text style={looks.messageTitle}>{title}</Text>
+    <View style={styles.message}>
+      <Text style={styles.messageTitle}>{title}</Text>
       <Button
         entrance="none"
         label={line.replace('{day}', freeDay)}
         onPress={openFreeDay}
-        style={looks.nextButton}
+        style={styles.nextButton}
         variant="outline"
       />
       <Announcement words={title} />
@@ -352,8 +356,8 @@ function DayWithoutRoom({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: design.dialogGap,
@@ -386,7 +390,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

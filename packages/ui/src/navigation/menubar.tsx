@@ -20,7 +20,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
@@ -95,7 +95,7 @@ interface MenubarContentProps {
 }
 
 export function Menubar({ children, style, entrance }: MenubarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const barRef = useRef<ViewInstance | null>(null)
   const triggers = useRef<BarTrigger[]>([])
@@ -165,7 +165,7 @@ export function Menubar({ children, style, entrance }: MenubarProps) {
         <View
           accessibilityRole="menubar"
           ref={barRef}
-          style={[looks.bar, style]}
+          style={[styles.bar, style]}
         >
           {children}
         </View>
@@ -175,19 +175,19 @@ export function Menubar({ children, style, entrance }: MenubarProps) {
 }
 
 export function MenubarMenu({ children, style }: MenubarMenuProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const menuKey = useId()
   const triggerRef = useRef<ViewInstance | null>(null)
 
   return (
     <SharedMenu value={{ menuKey, triggerRef }}>
-      <View style={[looks.menu, style]}>{children}</View>
+      <View style={[styles.menu, style]}>{children}</View>
     </SharedMenu>
   )
 }
 
 export function MenubarTrigger({ children, style }: MenubarTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { openMenuKey, changeMenu, addTrigger } = useBar()
   const { menuKey, triggerRef } = useMenu()
   const isOpen = openMenuKey == menuKey
@@ -227,10 +227,14 @@ export function MenubarTrigger({ children, style }: MenubarTriggerProps) {
       onPress={toggleMenu}
       ref={triggerRef}
       style={function pickTriggerLook({ pressed }) {
-        return [looks.trigger, (isOpen || pressed) && looks.triggerOpen, style]
+        return [
+          styles.trigger,
+          (isOpen || pressed) && styles.triggerOpen,
+          style,
+        ]
       }}
     >
-      <PanelWords style={looks.triggerWords}>{children}</PanelWords>
+      <PanelWords style={styles.triggerWords}>{children}</PanelWords>
     </Pressable>
   )
 }
@@ -250,7 +254,7 @@ export function MenubarContent({
   sideOffset = PANEL_GAP + BAR_EDGE,
   style,
 }: MenubarContentProps) {
-  const { rows } = useLooks(describePanelLooks)
+  const { rows } = useStyles(describePanelLooks)
   const { openMenuKey, changeMenu, changeMenuAt, stepMenu } = useBar()
   const { menuKey, triggerRef } = useMenu()
 
@@ -286,8 +290,8 @@ const BAR_BORDER_WIDTH = 1
 // The panel keeps its distance to the bar and not to the word in it.
 const BAR_EDGE = BAR_INSET + BAR_BORDER_WIDTH
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       alignItems: 'stretch',
       backgroundColor: design.background,
@@ -316,7 +320,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function useBar(): BarShare {
@@ -343,4 +347,4 @@ function useMenu(): MenuShare {
 const SharedBar = createContext<BarShare | null>(null)
 const SharedMenu = createContext<MenuShare | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

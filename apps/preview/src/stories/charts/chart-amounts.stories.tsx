@@ -40,7 +40,7 @@ function writeDollars(amount: number) {
   return amount.toLocaleString('en', { style: 'currency', currency: 'USD' })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // As narrow as the smallest phone.
   phone: {
     width: 320,
@@ -50,7 +50,7 @@ const looks = StyleSheet.create({
 
 function LongAmountsStory() {
   return (
-    <View style={looks.phone} testID="phone">
+    <View style={styles.phone} testID="phone">
       <WaterfallChart
         entrance="none"
         formatValue={writeDollars}
@@ -116,7 +116,7 @@ function LongAmountsStory() {
 
 function MissingNumbersStory() {
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <WaterfallChart
         entrance="none"
         label="Balance"

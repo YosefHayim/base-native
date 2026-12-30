@@ -78,10 +78,10 @@ export function ChangingWords({
     return (
       <MovingNumber
         effect={numberEffect}
-        frameStyle={looks.words}
+        frameStyle={styles.words}
         numberOfLines={1}
         onLayout={rememberWidth}
-        style={[looks.words, textStyle]}
+        style={[styles.words, textStyle]}
       >
         {words}
       </MovingNumber>
@@ -98,7 +98,7 @@ export function ChangingWords({
       numberOfLines={1}
       onLayout={rememberWidth}
       style={[
-        looks.words,
+        styles.words,
         textStyle,
         { opacity: presence, transform: [{ translateY: lift }] },
       ]}
@@ -146,7 +146,7 @@ export function ProgressRing({ progress, color, label }: ProgressRingProps) {
       aria-valuemax={100}
       aria-valuemin={0}
       aria-valuenow={Math.round(shownProgress * 100)}
-      style={looks.ring}
+      style={styles.ring}
     >
       <Svg
         fill="none"
@@ -197,7 +197,7 @@ const RING_RADIUS = RING_CENTER - RING_STROKE / 2
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS
 const RING_MILLISECONDS = 700
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     alignSelf: 'flex-start',
   },

@@ -30,7 +30,7 @@ export function MonthPickerExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.fieldApi} name={copy.fieldName} span="half">
-          <View style={looks.fields}>
+          <View style={styles.fields}>
             <MonthPicker
               defaultMonth={march}
               label={copy.fieldMonth}
@@ -55,7 +55,7 @@ export function MonthPickerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fields: {
     width: '100%',
     maxWidth: 300,

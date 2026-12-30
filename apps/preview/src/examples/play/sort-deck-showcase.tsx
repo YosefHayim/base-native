@@ -18,14 +18,14 @@ function toCard(expense: (typeof copy.showcaseExpenses)[number]) {
     id: expense.id,
     label: `${expense.merchant}, ${amount}, ${expense.details}, ${expense.note}`,
     content: (
-      <View style={looks.expense}>
+      <View style={styles.expense}>
         <View>
-          <Text style={looks.merchant}>{expense.merchant}</Text>
-          <Text style={looks.line}>{expense.details}</Text>
+          <Text style={styles.merchant}>{expense.merchant}</Text>
+          <Text style={styles.line}>{expense.details}</Text>
         </View>
 
-        <Text style={looks.amount}>{amount}</Text>
-        <Text style={looks.note}>{expense.note}</Text>
+        <Text style={styles.amount}>{amount}</Text>
+        <Text style={styles.note}>{expense.note}</Text>
       </View>
     ),
   }
@@ -41,9 +41,9 @@ export function SortDeckShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>
           {`${approvedTotal} ${copy.showcaseApproved}`}
         </Text>
       </View>
@@ -68,10 +68,10 @@ const SUMMARY_SIDES: SortDeckSide[] = ['right', 'up', 'left']
 
 function Summary({ decisions, onRestart }: SummaryProps) {
   return (
-    <View style={looks.summary}>
-      <Text style={looks.merchant}>{copy.showcaseDone}</Text>
+    <View style={styles.summary}>
+      <Text style={styles.merchant}>{copy.showcaseDone}</Text>
 
-      <View style={looks.rows}>
+      <View style={styles.rows}>
         {SUMMARY_SIDES.map(function drawRow(side) {
           const sideDecisions = decisions.filter(function isOnSide(decision) {
             return decision.side == side
@@ -79,11 +79,11 @@ function Summary({ decisions, onRestart }: SummaryProps) {
           const total = writeEuros(sumCents(decisions, side))
 
           return (
-            <View key={side} style={looks.row}>
-              <Text style={looks.rowWord}>
+            <View key={side} style={styles.row}>
+              <Text style={styles.rowWord}>
                 {`${copy.showcaseResults[side]} ${sideDecisions.length}`}
               </Text>
-              <Text style={looks.rowSum}>{total}</Text>
+              <Text style={styles.rowSum}>{total}</Text>
             </View>
           )
         })}
@@ -119,7 +119,7 @@ function writeEuros(cents: number) {
   return `€${(cents / 100).toFixed(2)}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

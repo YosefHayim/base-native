@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
 import { SearchBar } from '../fields/search-bar'
@@ -24,6 +24,9 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { CloudIcon } from '../icons/single/cloud-glyph'
+import { EditIcon } from '../icons/single/edit-glyph'
 import { Illustration } from '../illustrations/illustration'
 import { Text } from '../words-and-labels/text'
 import {
@@ -93,7 +96,7 @@ export function InboxScreen({
   insets = NO_INSETS,
   style,
 }: InboxScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('inboxScreen', englishInboxScreenWords, passedWords)
 
   const [search, setSearch] = useState(defaultSearch)
@@ -133,7 +136,7 @@ export function InboxScreen({
   }
 
   const listContent = [
-    looks.listContent,
+    styles.listContent,
     { paddingBottom: insets.bottom + roomAtTheEnd },
   ]
 
@@ -231,32 +234,32 @@ export function InboxScreen({
 
   if (isArchived && onUndoArchive != null) {
     undoBar = (
-      <View style={looks.undoBar}>
-        <Text numberOfLines={2} style={looks.undoWords}>
+      <View style={styles.undoBar}>
+        <Text numberOfLines={2} style={styles.undoWords}>
           {words.archived(archivedConversation.name)}
         </Text>
         <Pressable
           accessibilityLabel={words.undo}
           accessibilityRole="button"
-          style={looks.undoButton}
+          style={styles.undoButton}
           onPress={undoArchive}
         >
-          <Text style={looks.undoLabel}>{words.undo}</Text>
+          <Text style={styles.undoLabel}>{words.undo}</Text>
         </Pressable>
       </View>
     )
   }
 
   const header = (
-    <View style={looks.header}>
-      <Text accessibilityRole="header" style={looks.title}>
+    <View style={styles.header}>
+      <Text accessibilityRole="header" style={styles.title}>
         {words.title}
       </Text>
 
       {status == 'offline' && (
-        <View style={looks.offline}>
+        <View style={styles.offline}>
           <OfflineSign />
-          <Text style={looks.offlineWords}>{words.offline}</Text>
+          <Text style={styles.offlineWords}>{words.offline}</Text>
         </View>
       )}
 
@@ -287,15 +290,15 @@ export function InboxScreen({
   return (
     <KeyboardAvoidingView
       behavior="padding"
-      style={[looks.screen, { paddingTop: insets.top }, style]}
+      style={[styles.screen, { paddingTop: insets.top }, style]}
     >
-      <View style={looks.bar}>
+      <View style={styles.bar}>
         {onBack != null && <BackButton label={words.back} onPress={onBack} />}
         {onCompose != null && (
           <Pressable
             accessibilityLabel={words.compose}
             accessibilityRole="button"
-            style={[looks.barButton, looks.compose]}
+            style={[styles.barButton, styles.compose]}
             onPress={onCompose}
           >
             <ComposeSign />
@@ -304,7 +307,7 @@ export function InboxScreen({
       </View>
 
       {status == 'loading' && (
-        <View style={looks.list}>
+        <View style={styles.list}>
           {header}
           <LoadingRows label={words.loadingMessages} />
         </View>
@@ -314,7 +317,7 @@ export function InboxScreen({
         <ScrollView
           contentContainerStyle={listContent}
           keyboardShouldPersistTaps="handled"
-          style={looks.list}
+          style={styles.list}
         >
           {header}
           <FailedNote undoBar={undoBar} words={words} onRetry={onRetry} />
@@ -343,13 +346,13 @@ export function InboxScreen({
             keyExtractor={readId}
             keyboardShouldPersistTaps="handled"
             renderItem={showRow}
-            style={looks.list}
+            style={styles.list}
           />
         </InboxSearch>
       )}
 
       {undoBar != null && isMoment == false && (
-        <View style={[looks.undoPlace, { bottom: insets.bottom + 16 }]}>
+        <View style={[styles.undoPlace, { bottom: insets.bottom + 16 }]}>
           {undoBar}
         </View>
       )}
@@ -378,7 +381,7 @@ function WaitingLine({
   onOpen,
   onUnreadOnlyChange,
 }: WaitingLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
 
@@ -392,35 +395,30 @@ function WaitingLine({
 
   if (longestWaiting == null && isUnreadOnly == false) {
     return (
-      <View style={looks.waitingLine}>
-        <Icon
-          color={design.mutedForeground}
-          height={18}
-          name="check"
-          width={18}
-        />
-        <Text style={looks.allRead}>{words.allRead}</Text>
+      <View style={styles.waitingLine}>
+        <CheckIcon color={design.mutedForeground} height={18} width={18} />
+        <Text style={styles.allRead}>{words.allRead}</Text>
       </View>
     )
   }
 
   return (
-    <View style={looks.waitingLine}>
+    <View style={styles.waitingLine}>
       <Pressable
         accessibilityLabel={words.unread(waitingCount)}
         accessibilityRole="button"
         aria-pressed={isUnreadOnly}
         hitSlop={4}
-        style={looks.unreadTouch}
+        style={styles.unreadTouch}
         onPress={function toggleUnread() {
           onUnreadOnlyChange(isUnreadOnly == false)
         }}
       >
         <View
-          style={[looks.unreadButton, isUnreadOnly && looks.unreadButtonOn]}
+          style={[styles.unreadButton, isUnreadOnly && styles.unreadButtonOn]}
         >
           <Text
-            style={[looks.unreadWords, isUnreadOnly && looks.unreadWordsOn]}
+            style={[styles.unreadWords, isUnreadOnly && styles.unreadWordsOn]}
           >
             {words.unread(waitingCount)}
           </Text>
@@ -431,12 +429,12 @@ function WaitingLine({
         <Pressable
           accessibilityLabel={words.waitedLongest(longestWaiting.name)}
           accessibilityRole="button"
-          style={looks.longest}
+          style={styles.longest}
           onPress={function openLongestWaiting() {
             onOpen(longestWaiting.id)
           }}
         >
-          <Text numberOfLines={2} style={looks.longestWords}>
+          <Text numberOfLines={2} style={styles.longestWords}>
             {words.waitedLongest(longestWaiting.name)}
           </Text>
           <Icon
@@ -457,7 +455,7 @@ interface BackButtonProps {
 }
 
 function BackButton({ label, onPress }: BackButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   let arrow: IconName = 'chevron-left'
@@ -470,7 +468,7 @@ function BackButton({ label, onPress }: BackButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.barButton}
+      style={styles.barButton}
       onPress={onPress}
     >
       <Icon color={design.foreground} height={24} name={arrow} width={24} />
@@ -481,15 +479,13 @@ function BackButton({ label, onPress }: BackButtonProps) {
 function ComposeSign() {
   const design = useDesign()
 
-  return <Icon color={design.foreground} height={24} name="edit" width={24} />
+  return <EditIcon color={design.foreground} height={24} width={24} />
 }
 
 function OfflineSign() {
   const design = useDesign()
 
-  return (
-    <Icon color={design.mutedForeground} height={18} name="cloud" width={18} />
-  )
+  return <CloudIcon color={design.mutedForeground} height={18} width={18} />
 }
 
 interface EmptyNoteProps {
@@ -563,7 +559,7 @@ interface FailedNoteProps {
 }
 
 function FailedNote({ undoBar, words, onRetry }: FailedNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { send, isSending, problem } = useScreenSend(words.stillFailed)
 
   return (
@@ -574,7 +570,7 @@ function FailedNote({ undoBar, words, onRetry }: FailedNoteProps) {
       undoBar={undoBar}
     >
       {problem != null && (
-        <Text role="alert" style={looks.problem}>
+        <Text role="alert" style={styles.problem}>
           {problem.message}
         </Text>
       )}
@@ -600,10 +596,10 @@ interface NoteProps {
 }
 
 function Note({ title, line, picture, undoBar, children }: NoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.note}>
+    <View style={styles.note}>
       <ScreenMoment
         footer={children}
         line={line}
@@ -621,19 +617,19 @@ interface LoadingRowsProps {
 }
 
 function LoadingRows({ label }: LoadingRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View accessible={true} aria-busy={true} aria-label={label} role="status">
       {LOADING_WIDTHS.map(function showLoadingRow(width) {
         return (
-          <View key={width} style={looks.loadingRow}>
-            <Skeleton entrance="none" style={looks.loadingFace} />
-            <View style={looks.loadingWords}>
-              <Skeleton entrance="none" style={looks.loadingName} />
+          <View key={width} style={styles.loadingRow}>
+            <Skeleton entrance="none" style={styles.loadingFace} />
+            <View style={styles.loadingWords}>
+              <Skeleton entrance="none" style={styles.loadingName} />
               <Skeleton
                 entrance="none"
-                style={[looks.loadingLine, { width }]}
+                style={[styles.loadingLine, { width }]}
               />
             </View>
           </View>
@@ -651,8 +647,8 @@ const ROWS_ON_ONE_SCREEN = 12
 const TOUCH_SIDE = 44
 const LOADING_WIDTHS = [212, 168, 236, 190, 148, 224, 176] as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       minHeight: 0,
@@ -835,7 +831,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

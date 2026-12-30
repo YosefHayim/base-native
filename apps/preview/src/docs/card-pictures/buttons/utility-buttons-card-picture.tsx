@@ -6,7 +6,7 @@ import copy from '@/copy/utility-buttons.json'
 
 export function UtilityButtonsCardPicture() {
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <UtilityButton action="copy" entrance="none" label={copy.copy} />
       <UtilityButton action="edit" entrance="none" label={copy.edit} />
       <UtilityButton action="expand" entrance="none" label={copy.expand} />
@@ -16,7 +16,7 @@ export function UtilityButtonsCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: design.actionGap,

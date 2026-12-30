@@ -29,19 +29,19 @@ export function SelectShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.amount}>{copy.showcaseAmount}</Text>
-        <Text style={looks.line}>{copy.showcaseExpense}</Text>
+        <Text style={styles.amount}>{copy.showcaseAmount}</Text>
+        <Text style={styles.line}>{copy.showcaseExpense}</Text>
       </View>
 
-      <View style={looks.field}>
-        <Text style={looks.label}>{copy.showcaseCategory}</Text>
+      <View style={styles.field}>
+        <Text style={styles.label}>{copy.showcaseCategory}</Text>
 
         <Select
           entrance="none"
           value={category}
           onValueChange={handleCategoryChange}
         >
-          <SelectTrigger label={copy.showcaseCategory} style={looks.trigger}>
+          <SelectTrigger label={copy.showcaseCategory} style={styles.trigger}>
             <SelectValue placeholder={copy.showcasePlaceholder} />
           </SelectTrigger>
 
@@ -75,7 +75,7 @@ function readSaveLabel(isSaved: boolean, category: string) {
   return copy.showcaseSave
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   amount: {
     color: design.foreground,
     fontSize: 30,

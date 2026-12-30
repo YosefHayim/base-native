@@ -21,9 +21,9 @@ function toCard({ id, name, line }: NamedLine) {
     id,
     label: `${name}, ${line}`,
     content: (
-      <View style={looks.side}>
-        <Text style={looks.name}>{name}</Text>
-        <Text style={looks.line}>{line}</Text>
+      <View style={styles.side}>
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
     ),
   }
@@ -71,7 +71,7 @@ export function SortDeckExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   side: {
     flex: 1,
     justifyContent: 'flex-end',

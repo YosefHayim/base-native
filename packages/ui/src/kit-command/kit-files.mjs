@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { writePackagePath } from '../component-copies.mjs'
 import { pickComponentFile } from '../component-files.mjs'
 import { readFirstSettings, writeDesignFile } from './design-file.mjs'
 import { kitComponents, kitScreens } from './kit-list.mjs'
@@ -25,6 +26,7 @@ export function planKitFiles({
   routesFolder,
   isNewApp,
   componentsFolder,
+  copiesEveryPart,
 }) {
   const files = [
     { path: DESIGN_FILE, content: writeDesignFile(kit.settings) },
@@ -38,20 +40,28 @@ export function planKitFiles({
   }
 
   const everyFile = addTemplates(files)
+  const componentNames = new Set(kit.picks)
 
-  const neededNames = everyFile.flatMap(function listNeeded({ content }) {
-    return listImports(content)
-      .filter(isKitComponent)
-      .map(function dropPackage(importName) {
-        return importName.replace('touchmade/', '')
-      })
-  })
+  // Otherwise the rest comes from the package.
+  if (copiesEveryPart) {
+    for (const { content } of everyFile) {
+      for (const importName of listImports(content).filter(isKitComponent)) {
+        componentNames.add(importName.replace('touchmade/', ''))
+      }
+    }
+  }
+
+  const copies = {
+    componentsFolder,
+    copiesEveryPart,
+    copiedNames: [...componentNames],
+  }
 
   return {
     files: everyFile.map(function connectFile(file) {
-      return connectImports({ ...file, componentsFolder })
+      return connectImports(file, copies)
     }),
-    componentNames: [...new Set([...kit.picks, ...neededNames])],
+    componentNames: [...componentNames],
     // Any component can stand in a code, but not all of them have an example.
     picksWithoutExample: kit.picks.filter(function hasNoExample(name) {
       return [...kitComponents, ...kitScreens].every(
@@ -140,10 +150,9 @@ function isKitComponent(importName) {
   return importName.startsWith('touchmade/')
 }
 
-// The templates import touchmade/button and #kit/picked. In the app these are
-// files, and every import says the way to them.
-function connectImports({ path, content, componentsFolder }) {
-  const wayToComponents = writeWay(path, componentsFolder)
+// The templates import touchmade/button and #kit/picked. In the app a copied
+// component is a file, and every import says the way to it.
+function connectImports({ path, content }, copies) {
   const kitFolder = writeWay(path, KIT_FOLDER)
   let connectedContent = content.replaceAll(
     " from '#kit/",
@@ -151,38 +160,48 @@ function connectImports({ path, content, componentsFolder }) {
   )
 
   for (const importName of listImports(content).filter(isKitComponent)) {
-    const name = importName.replace('touchmade/', '')
-    const folder = findFolderOfComponent(name)
+    const place = findPlaceOfComponent({ path, importName, copies })
 
     connectedContent = connectedContent.replace(
       ` from '${importName}'`,
-      ` from '${wayToComponents}/${folder}/${name}'`,
+      ` from '${place}'`,
     )
   }
 
   return { path, content: connectedContent }
 }
 
-// The button lies in components/ui/buttons, like in the kit.
-function findFolderOfComponent(name) {
-  const componentFile = pickComponentFile(name, sourceDirectory)
+function findPlaceOfComponent({ path, importName, copies }) {
+  const name = importName.replace('touchmade/', '')
+  const wayToComponents = writeWay(path, copies.componentsFolder)
 
-  return basename(dirname(componentFile))
+  // The button lies in components/ui/buttons, like in the kit.
+  if (copies.copiesEveryPart) {
+    const componentFile = pickComponentFile(name, sourceDirectory)
+    const folder = basename(dirname(componentFile))
+
+    return `${wayToComponents}/${folder}/${name}`
+  }
+
+  if (copies.copiedNames.includes(name)) {
+    return `${wayToComponents}/${name}`
+  }
+
+  return writePackagePath(name)
 }
 
 // Whether a design file is still what the command wrote, for whatever code.
-export function isUntouchedDesign(designContent, componentsFolder) {
+export function isUntouchedDesign(designContent, copies) {
   const firstSettings = readFirstSettings(designContent)
 
   if (firstSettings == null) {
     return false
   }
 
-  const firstFile = connectImports({
-    componentsFolder,
-    path: DESIGN_FILE,
-    content: writeDesignFile(firstSettings),
-  })
+  const firstFile = connectImports(
+    { path: DESIGN_FILE, content: writeDesignFile(firstSettings) },
+    { ...copies, copiedNames: [] },
+  )
 
   return isSameCode(designContent, firstFile.content)
 }

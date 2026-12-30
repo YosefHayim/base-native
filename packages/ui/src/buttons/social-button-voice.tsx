@@ -64,7 +64,7 @@ function VoiceRings({
       ],
     }
 
-    return <Animated.View key={lag} style={[looks.ring, ringLook]} />
+    return <Animated.View key={lag} style={[styles.ring, ringLook]} />
   }
 
   return (
@@ -82,7 +82,7 @@ const RING_REACH = 7
 // Two words and a breath: uneven, as people talk.
 const RING_LAGS = [0, 0.3]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ring: {
     ...StyleSheet.absoluteFill,
   },

@@ -30,7 +30,7 @@ interface ToneCase {
 function showSize({ api, name, side }: SizeCase) {
   return (
     <ExampleCase key={name} api={api} name={name} span="third">
-      <View style={looks.iconWell}>
+      <View style={styles.iconWell}>
         <Icon name="calendar" width={side} />
       </View>
     </ExampleCase>
@@ -40,7 +40,7 @@ function showSize({ api, name, side }: SizeCase) {
 function showLine({ api, name, strokeWidth }: LineCase) {
   return (
     <ExampleCase key={name} api={api} name={name} span="third">
-      <View style={looks.iconWell}>
+      <View style={styles.iconWell}>
         <Icon name="bell" strokeWidth={strokeWidth} width={32} />
       </View>
     </ExampleCase>
@@ -50,7 +50,7 @@ function showLine({ api, name, strokeWidth }: LineCase) {
 function showTone({ api, color, name }: ToneCase) {
   return (
     <ExampleCase key={name} api={api} name={name} span="third">
-      <View style={looks.iconWell}>
+      <View style={styles.iconWell}>
         <Icon color={color} name="warning" width={32} />
       </View>
     </ExampleCase>
@@ -75,7 +75,7 @@ export function IconExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   iconWell: {
     width: '100%',
     minHeight: design.controlHeightLarge,

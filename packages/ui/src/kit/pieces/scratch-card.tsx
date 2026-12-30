@@ -11,12 +11,12 @@ export function ScratchCardPiece() {
       label="Scratch to see your gift"
       words={{ reveal: 'Show my gift' }}
     >
-      <Text style={[looks.gift, { color: foreground }]}>10% off today</Text>
+      <Text style={[styles.gift, { color: foreground }]}>10% off today</Text>
     </ScratchCard>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   gift: {
     fontSize: 24,
     fontWeight: '700',

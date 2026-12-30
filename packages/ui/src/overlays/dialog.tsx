@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { ToastWindow } from '../feedback/toast-window'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -66,12 +66,12 @@ interface DialogFaceProps extends DialogWordsProps {
 }
 
 function DialogWords(words: DialogWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
-      <View style={looks.heading} onLayout={words.onHeadingLayout}>
-        <Text accessibilityRole="header" style={looks.title}>
+      <View style={styles.heading} onLayout={words.onHeadingLayout}>
+        <Text accessibilityRole="header" style={styles.title}>
           {words.title}
         </Text>
         <CloseButton
@@ -80,8 +80,8 @@ function DialogWords(words: DialogWordsProps) {
           onPress={words.onClose}
         />
       </View>
-      <Text style={looks.message}>{words.message}</Text>
-      <View style={looks.actions} onLayout={words.onFooterLayout}>
+      <Text style={styles.message}>{words.message}</Text>
+      <View style={styles.actions} onLayout={words.onFooterLayout}>
         {words.children}
       </View>
     </>
@@ -89,15 +89,15 @@ function DialogWords(words: DialogWordsProps) {
 }
 
 function DialogFace({ layout, ...face }: DialogFaceProps): ReactElement {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = <DialogWords {...face} />
 
   switch (layout) {
     case 'horizontal':
       return (
         <>
-          <View style={looks.plate} />
-          <View style={looks.side}>{words}</View>
+          <View style={styles.plate} />
+          <View style={styles.side}>{words}</View>
         </>
       )
 
@@ -107,7 +107,7 @@ function DialogFace({ layout, ...face }: DialogFaceProps): ReactElement {
 }
 
 function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isShown == false) {
     return null
@@ -116,10 +116,10 @@ function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      style={looks.closeButton}
+      style={styles.closeButton}
       onPress={onPress}
     >
-      <Text style={looks.closeLabel}>{label}</Text>
+      <Text style={styles.closeLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -136,7 +136,7 @@ export function Dialog({
   style,
   entrance,
 }: DialogProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
 
@@ -203,7 +203,7 @@ export function Dialog({
     inputRange: [0, 1],
     outputRange: [pickClosedScale(isMotionReduced), 1],
   })
-  const cardArrangement = pickCardArrangement(layout, looks)
+  const cardArrangement = pickCardArrangement(layout, styles)
   const design = useDesign()
   const room = useModalRoom()
 
@@ -240,16 +240,16 @@ export function Dialog({
       >
         <View
           style={[
-            looks.fill,
+            styles.fill,
             {
               paddingTop: design.dialogGap + room.top,
               paddingBottom: design.dialogGap + room.bottom + room.keyboard,
             },
           ]}
         >
-          <Animated.View style={[looks.scrim, { opacity: fade }]}>
+          <Animated.View style={[styles.scrim, { opacity: fade }]}>
             <WindowBackdrop
-              style={looks.scrimPress}
+              style={styles.scrimPress}
               onPress={handleRequestClose}
             />
           </Animated.View>
@@ -258,7 +258,7 @@ export function Dialog({
               ref={focusWindow}
               tabIndex={-1}
               style={[
-                looks.card,
+                styles.card,
                 cardArrangement,
                 { opacity: fade, transform: [{ scale: cardScale }] },
                 style,
@@ -295,8 +295,8 @@ const NOT_MEASURED = { top: 0, bottom: 0 }
 const horizontalPlateWidth = 160
 const MESSAGE_LINE_HEIGHT = 21
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       flex: 1,
       alignItems: 'center',
@@ -373,10 +373,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function shouldMountNow(isOpen: boolean, isMounted: boolean) {
   if (isOpen == false) {
@@ -400,11 +400,11 @@ function pickClosedScale(isMotionReduced: boolean): number {
 
 function pickCardArrangement(
   layout: DialogLayout,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle | null {
   switch (layout) {
     case 'horizontal':
-      return looks.cardHorizontal
+      return styles.cardHorizontal
 
     case 'stacked':
       return null
@@ -414,4 +414,4 @@ function pickCardArrangement(
 const DIALOG_FADE_MILLISECONDS = 200
 const dialogClosedScale = 0.95
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

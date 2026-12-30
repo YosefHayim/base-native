@@ -29,7 +29,7 @@ function showPlayerExample(example: PlayerExample) {
       name={example.name}
       span="half"
     >
-      <View style={looks.player}>
+      <View style={styles.player}>
         <FilmPlayer
           film={films.marble}
           showThumbnailOverlay
@@ -50,7 +50,7 @@ export function VideoPlayerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   player: {
     alignSelf: 'stretch',
     width: '100%',

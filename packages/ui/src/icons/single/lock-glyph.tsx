@@ -1,0 +1,12 @@
+// Written from the drawings by single-icons.test.mjs. Do not change it here.
+import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
+import { box, line } from '../icon-shapes'
+
+export const lockShapes = [
+  box({ x: 5, y: 10.5, width: 14, height: 10, corner: 3 }),
+  line('M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5'),
+]
+
+export function LockIcon(props: DrawnIconProps) {
+  return <DrawnIcon {...props} shapes={lockShapes} />
+}

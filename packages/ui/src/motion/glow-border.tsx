@@ -90,7 +90,7 @@ export function GlowBorder({
         <Animated.View
           aria-hidden
           pointerEvents="none"
-          style={[looks.light, { opacity }]}
+          style={[styles.light, { opacity }]}
         >
           <RunningLight
             box={box}
@@ -133,7 +133,7 @@ function RunningLight({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   light: {
     position: 'absolute',
     top: -SHINE_ROOM,

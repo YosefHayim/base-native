@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -105,7 +105,7 @@ export function SeatMap({
   words: passedWords,
   style,
 }: SeatMapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('seatMap', englishSeatMapWords, passedWords)
   const [askedIds, setAskedIds] = useOwnValue(value, defaultValue)
   const [windowWidth, setWindowWidth] = useState(0)
@@ -317,14 +317,14 @@ export function SeatMap({
   // fingers always belong to the room, not to the browser.
   function pickTouchStyle() {
     if (Platform.OS != 'web') {
-      return looks.unscaled
+      return styles.unscaled
     }
 
     if (isZoomed) {
-      return looks.grabbable
+      return styles.grabbable
     }
 
-    return looks.scrollable
+    return styles.scrollable
   }
 
   // Only watches the start of a touch, so a press still reaches its seat.
@@ -463,14 +463,14 @@ export function SeatMap({
   }
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       <Stage label={words.stage} />
 
       <View
         // A seating plan is a picture of a room, so it is never mirrored.
         dir="ltr"
         onLayout={rememberWidth}
-        style={[looks.window, windowPlace, pickTouchStyle()]}
+        style={[styles.window, windowPlace, pickTouchStyle()]}
         onMoveShouldSetResponder={isPinchOrPan}
         onMoveShouldSetResponderCapture={isPinchOrPan}
         onResponderGrant={keepFinger}
@@ -479,7 +479,7 @@ export function SeatMap({
         onStartShouldSetResponderCapture={noteTouchStart}
       >
         {windowWidth > 0 && (
-          <View style={[looks.plan, planPlace]}>
+          <View style={[styles.plan, planPlace]}>
             {plan.rowNames.map(function showRowName(rowName) {
               const top = rowName.startTop * scale
               const height = SEAT_SIDE * scale
@@ -489,8 +489,8 @@ export function SeatMap({
                 <View aria-hidden={true} key={rowName.id}>
                   <Text
                     style={[
-                      looks.rowName,
-                      looks.firstName,
+                      styles.rowName,
+                      styles.firstName,
                       { top, width, lineHeight: height },
                     ]}
                   >
@@ -498,7 +498,7 @@ export function SeatMap({
                   </Text>
                   <Text
                     style={[
-                      looks.rowName,
+                      styles.rowName,
                       {
                         left: planPlace.width - width,
                         top,
@@ -547,23 +547,23 @@ export function SeatMap({
         {isZoomed && <EdgeFade />}
       </View>
 
-      <Text accessibilityLiveRegion="polite" style={looks.notice}>
+      <Text accessibilityLiveRegion="polite" style={styles.notice}>
         {notice}
       </Text>
 
-      <View style={looks.foot}>
-        <View style={looks.legend}>
+      <View style={styles.foot}>
+        <View style={styles.legend}>
           {listLegend().map(function showLegendEntry(entry) {
             return (
-              <View key={entry.words} style={looks.legendEntry}>
+              <View key={entry.words} style={styles.legendEntry}>
                 <SeatMark kind={entry.kind} look={entry.look} side={18} />
-                <Text style={looks.legendWords}>{entry.words}</Text>
+                <Text style={styles.legendWords}>{entry.words}</Text>
               </View>
             )
           })}
         </View>
 
-        <View style={looks.closeness}>
+        <View style={styles.closeness}>
           {isZoomed && (
             <Overview
               chosenIds={chosenIds}
@@ -577,17 +577,17 @@ export function SeatMap({
           <Pressable
             accessibilityRole="button"
             onPress={toggleZoom}
-            style={looks.zoom}
+            style={styles.zoom}
           >
             <Svg height={14} viewBox="0 0 14 14" width={14}>
               <Path
                 d={pickZoomSign(isZoomed)}
-                stroke={looks.zoomWords.color}
+                stroke={styles.zoomWords.color}
                 strokeLinecap="round"
                 strokeWidth={1.5}
               />
             </Svg>
-            <Text style={looks.zoomWords}>{zoomLabel}</Text>
+            <Text style={styles.zoomWords}>{zoomLabel}</Text>
           </Pressable>
         </View>
       </View>
@@ -597,10 +597,10 @@ export function SeatMap({
 
 function Stage({ label }: { label: string }) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Svg
         height={STAGE_HEIGHT}
         preserveAspectRatio="none"
@@ -622,7 +622,7 @@ function Stage({ label }: { label: string }) {
           strokeWidth={3}
         />
       </Svg>
-      <Text style={looks.stageWords}>{label}</Text>
+      <Text style={styles.stageWords}>{label}</Text>
     </View>
   )
 }
@@ -630,12 +630,12 @@ function Stage({ label }: { label: string }) {
 // Lets the seats sink into the card at the edges instead of being cut hard.
 function EdgeFade() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const edges = [
-    { id: 'seatMapStart', style: looks.fadeStart, from: [0, 0], to: [1, 0] },
-    { id: 'seatMapEnd', style: looks.fadeEnd, from: [1, 0], to: [0, 0] },
-    { id: 'seatMapTop', style: looks.fadeTop, from: [0, 0], to: [0, 1] },
-    { id: 'seatMapBottom', style: looks.fadeBottom, from: [0, 1], to: [0, 0] },
+    { id: 'seatMapStart', style: styles.fadeStart, from: [0, 0], to: [1, 0] },
+    { id: 'seatMapEnd', style: styles.fadeEnd, from: [1, 0], to: [0, 0] },
+    { id: 'seatMapTop', style: styles.fadeTop, from: [0, 0], to: [0, 1] },
+    { id: 'seatMapBottom', style: styles.fadeBottom, from: [0, 1], to: [0, 0] },
   ]
 
   return edges.map(function showEdge(edge) {
@@ -670,11 +670,11 @@ function Overview({
   scale,
 }: OverviewProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const height = (OVERVIEW_WIDTH * plan.height) / plan.width
 
   return (
-    <View aria-hidden={true} pointerEvents="none" style={looks.overview}>
+    <View aria-hidden={true} pointerEvents="none" style={styles.overview}>
       <Svg
         height={height}
         viewBox={`0 0 ${plan.width} ${plan.height}`}
@@ -746,8 +746,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       gap: 8,
     },
@@ -871,7 +871,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

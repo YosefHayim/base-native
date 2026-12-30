@@ -10,7 +10,7 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -80,7 +80,7 @@ export function TimelineBar({
   onWebClick,
   onCancel,
 }: TimelineBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { words, writer, isChangeable, isPressable } = tools
   const { left, width } = useBarGlide(place, isHeld)
   const { isPointedAt, pointerParts } = usePointedAt()
@@ -201,44 +201,44 @@ export function TimelineBar({
     <Animated.View
       {...pointerParts}
       style={[
-        looks.place,
+        styles.place,
         { left, width, top: place.top },
-        isHeld && looks.heldPlace,
+        isHeld && styles.heldPlace,
       ]}
     >
       <View
         accessibilityLabel={spokenWords}
         accessible
         style={[
-          looks.touchPlace,
-          task.milestone && looks.milestoneTouchPlace,
-          isTouchable && looks.touchable,
+          styles.touchPlace,
+          task.milestone && styles.milestoneTouchPlace,
+          isTouchable && styles.touchable,
         ]}
         {...(isTouchable && buttonParts)}
       >
         {task.milestone && (
           <View
             style={[
-              looks.diamond,
-              isTooEarly && looks.earlyDiamond,
-              isHeld && looks.held,
+              styles.diamond,
+              isTooEarly && styles.earlyDiamond,
+              isHeld && styles.held,
             ]}
           />
         )}
         {task.milestone != true && (
           <View
             style={[
-              looks.bar,
-              isTooEarly && looks.earlyBar,
-              isHeld && looks.held,
+              styles.bar,
+              isTooEarly && styles.earlyBar,
+              isHeld && styles.held,
             ]}
           >
             <View
               style={[
-                looks.done,
+                styles.done,
                 doneSide,
                 { width: `${progress * 100}%` },
-                progress == 1 && looks.finished,
+                progress == 1 && styles.finished,
               ]}
             />
           </View>
@@ -249,21 +249,21 @@ export function TimelineBar({
         <View
           aria-hidden
           style={[
-            looks.grip,
+            styles.grip,
             pickGripSide(tools.isRightToLeft, place.width),
             RESIZE_CURSOR,
           ]}
           {...describeTouches({ id: task.id, grip: 'end' })}
         >
           {(isPointedAt || isHeld) && (
-            <View pointerEvents="none" style={looks.gripSign} />
+            <View pointerEvents="none" style={styles.gripSign} />
           )}
         </View>
       )}
 
       {isHeld && hasTag && (
-        <View aria-hidden pointerEvents="none" style={looks.tagPlace}>
-          <Text numberOfLines={1} style={looks.tag}>
+        <View aria-hidden pointerEvents="none" style={styles.tagPlace}>
+          <Text numberOfLines={1} style={styles.tag}>
             {writeSpanWithDays(task, writer, words)}
           </Text>
         </View>
@@ -324,8 +324,8 @@ function pickGripSide(isRightToLeft: boolean, barWidth: number) {
   return { right: -overhang }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       height: BAR_HEIGHT,
@@ -420,7 +420,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { createGlide } from '../hooks/use-gliding-place'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -61,7 +61,7 @@ export function LeaderboardPodium({
   describe,
   onPlayerPress,
 }: LeaderboardPodiumProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [placeWidth, setPlaceWidth] = useState(0)
 
   // Who stands here from the start is simply there. Others climb up later.
@@ -76,7 +76,7 @@ export function LeaderboardPodium({
   }
 
   return (
-    <View onLayout={measurePlaces} style={looks.podium}>
+    <View onLayout={measurePlaces} style={styles.podium}>
       {players.map(function drawBlock(player, index) {
         return (
           <Block index={index} key={`block-${player.id}`} rank={player.rank} />
@@ -126,13 +126,13 @@ function PodiumPerson({
   spokenText,
   onPress,
 }: PodiumPersonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const stand = usePodiumStand({ index, placeWidth, arrives })
 
   const words = (
     <>
       <Animated.View
-        style={[looks.face, { transform: [{ scale: stand.size }] }]}
+        style={[styles.face, { transform: [{ scale: stand.size }] }]}
       >
         <Avatar
           entrance="none"
@@ -141,11 +141,11 @@ function PodiumPerson({
           size="xl"
         />
       </Animated.View>
-      <Animated.View style={[looks.nameAndPoints, { opacity: stand.words }]}>
-        <Text numberOfLines={1} style={looks.name}>
+      <Animated.View style={[styles.nameAndPoints, { opacity: stand.words }]}>
+        <Text numberOfLines={1} style={styles.name}>
           {nameText}
         </Text>
-        <MovingNumber usualEffect="roll" style={looks.points}>
+        <MovingNumber usualEffect="roll" style={styles.points}>
           {pointsText}
         </MovingNumber>
       </Animated.View>
@@ -156,7 +156,7 @@ function PodiumPerson({
     <Animated.View
       role="listitem"
       style={[
-        looks.person,
+        styles.person,
         {
           start: `${readPodiumStart(index, PLACE_PERCENT)}%`,
           bottom: readBlockHeight(index) + 6,
@@ -170,7 +170,7 @@ function PodiumPerson({
           accessibilityLabel={spokenText}
           accessible
           role="img"
-          style={looks.personWords}
+          style={styles.personWords}
         >
           {words}
         </View>
@@ -181,7 +181,7 @@ function PodiumPerson({
           accessibilityLabel={spokenText}
           accessibilityRole="button"
           onPress={onPress}
-          style={looks.personWords}
+          style={styles.personWords}
         >
           {words}
         </Pressable>
@@ -277,7 +277,7 @@ function createWordsReturn(words: Animated.Value, timeScale: number) {
 
 function Block({ index, rank }: BlockProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const height = readBlockHeight(index)
   const isFirst = index == 0
 
@@ -295,7 +295,7 @@ function Block({ index, rank }: BlockProps) {
     <View
       aria-hidden
       style={[
-        looks.block,
+        styles.block,
         { height, start: `${readPodiumStart(index, PLACE_PERCENT)}%` },
       ]}
     >
@@ -309,7 +309,9 @@ function Block({ index, rank }: BlockProps) {
         <Path d={`M0 ${TOP_FACE}H100V${height}H0Z`} fill={front} />
       </Svg>
 
-      <Text style={[looks.blockRank, isFirst && looks.firstRank]}>{rank}</Text>
+      <Text style={[styles.blockRank, isFirst && styles.firstRank]}>
+        {rank}
+      </Text>
     </View>
   )
 }
@@ -353,8 +355,8 @@ function readFaceSize(index: number): number {
   return 0.7
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     podium: {
       height: PODIUM_HEIGHT,
       marginHorizontal: 12,
@@ -416,7 +418,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

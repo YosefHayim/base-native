@@ -34,11 +34,11 @@ export function TypewriterShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View style={looks.question}>
-        <Text style={looks.questionText}>{topic.question}</Text>
+      <View style={styles.question}>
+        <Text style={styles.questionText}>{topic.question}</Text>
       </View>
 
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <Typewriter lines={topic.answer} onFinish={finishAnswer} />
       </View>
 
@@ -53,7 +53,7 @@ export function TypewriterShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   question: {
     maxWidth: '86%',
     alignSelf: 'flex-end',

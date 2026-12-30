@@ -74,15 +74,15 @@ export function HabitGardenShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{writeDate(date)}</Text>
+        <Text style={styles.line}>{writeDate(date)}</Text>
       </View>
 
-      <View style={looks.gardenWithButtons}>
+      <View style={styles.gardenWithButtons}>
         <HabitGarden habits={plants} />
 
-        <View style={looks.buttons}>
+        <View style={styles.buttons}>
           {habits.map(function showButton(habit) {
             function handlePress() {
               toggleToday(habit.id)
@@ -100,8 +100,8 @@ export function HabitGardenShowcase() {
         </View>
       </View>
 
-      <View style={looks.footer}>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <View style={styles.footer}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {writeKeptLine(keptIds.length)}
         </Text>
         <Button
@@ -118,14 +118,14 @@ export function HabitGardenShowcase() {
 
 function TodayButton({ label, isKept, onPress }: TodayButtonProps) {
   return (
-    <View style={looks.buttonPlace}>
+    <View style={styles.buttonPlace}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="checkbox"
         aria-checked={isKept}
         hitSlop={6}
         onPress={onPress}
-        style={[looks.button, isKept && looks.buttonKept]}
+        style={[styles.button, isKept && styles.buttonKept]}
       >
         {isKept && <CheckMark color={design.primaryForeground} />}
       </Pressable>
@@ -137,7 +137,7 @@ function TodayButton({ label, isKept, onPress }: TodayButtonProps) {
 const FIRST_DATE = 18
 const LAST_DATE = 31
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     flexWrap: 'wrap',

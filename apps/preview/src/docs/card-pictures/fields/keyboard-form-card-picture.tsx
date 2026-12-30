@@ -7,27 +7,27 @@ import copy from '@/copy/keyboard-form.json'
 // The bar only shows while somebody types, so the still picture draws it.
 export function KeyboardFormCardPicture() {
   return (
-    <View aria-hidden style={looks.screen}>
-      <View style={looks.field} />
-      <View style={[looks.field, looks.fieldFocused]}>
-        <Text style={looks.words}>{copy.streetValue}</Text>
+    <View aria-hidden style={styles.screen}>
+      <View style={styles.field} />
+      <View style={[styles.field, styles.fieldFocused]}>
+        <Text style={styles.words}>{copy.streetValue}</Text>
       </View>
 
-      <View style={looks.bar}>
+      <View style={styles.bar}>
         <ChevronUpMark color={design.foreground} />
         <ChevronDownMark color={design.foreground} />
-        <Text style={looks.count}>{copy.sampleCount}</Text>
-        <Text style={looks.done}>{copy.sampleDone}</Text>
+        <Text style={styles.count}>{copy.sampleCount}</Text>
+        <Text style={styles.done}>{copy.sampleDone}</Text>
       </View>
-      <View style={looks.keyboard}>
-        <View style={looks.keys} />
-        <View style={looks.keys} />
+      <View style={styles.keyboard}>
+        <View style={styles.keys} />
+        <View style={styles.keys} />
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: 200,
     alignSelf: 'center',

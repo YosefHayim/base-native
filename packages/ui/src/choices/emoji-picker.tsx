@@ -18,7 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -119,7 +119,7 @@ export function EmojiPicker({
   style,
 }: EmojiPickerProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const [ownRecent, setOwnRecent] = useState<string[]>([])
   const [shownOwnRecent, setShownOwnRecent] = useState<string[]>([])
@@ -420,11 +420,11 @@ export function EmojiPicker({
           }
         }}
         style={function pickCellLooks({ pressed }) {
-          return [looks.cell, pressed && looks.cellPressed]
+          return [styles.cell, pressed && styles.cellPressed]
         }}
         tabIndex={tabIndex}
       >
-        <Text style={looks.emoji}>{shownEmoji}</Text>
+        <Text style={styles.emoji}>{shownEmoji}</Text>
       </Pressable>
     )
   }
@@ -442,8 +442,8 @@ export function EmojiPicker({
 
     if (row.title != null) {
       return (
-        <View key={row.key} style={[looks.row, place]}>
-          <Text role="heading" style={looks.title}>
+        <View key={row.key} style={[styles.row, place]}>
+          <Text role="heading" style={styles.title}>
             {row.title}
           </Text>
         </View>
@@ -453,13 +453,13 @@ export function EmojiPicker({
     const blanks = Array.from(Array(columns - row.entries.length).keys())
 
     return (
-      <View key={row.key} style={[looks.row, place]}>
+      <View key={row.key} style={[styles.row, place]}>
         {row.entries.map(function renderEntry(entry, column) {
           return renderCell(entry, row.firstPlace + column)
         })}
 
         {blanks.map(function renderBlank(blank) {
-          return <View key={blank} style={looks.cell} />
+          return <View key={blank} style={styles.cell} />
         })}
       </View>
     )
@@ -494,8 +494,8 @@ export function EmojiPicker({
   })
 
   return (
-    <View style={[looks.frame, style]}>
-      <View style={looks.top}>
+    <View style={[styles.frame, style]}>
+      <View style={styles.top}>
         <TextInput
           accessibilityLabel={words.searchEmoji}
           onChangeText={changeQuery}
@@ -503,8 +503,8 @@ export function EmojiPicker({
           placeholder={words.searchEmoji}
           placeholderTextColor={design.mutedForeground}
           ref={searchField}
-          focusedLook={looks.searchFocused}
-          style={looks.search}
+          focusedLook={styles.searchFocused}
+          style={styles.search}
           value={query}
         />
 
@@ -521,13 +521,13 @@ export function EmojiPicker({
             setToneTarget('')
           }}
           ref={toneButton}
-          style={looks.toneButton}
+          style={styles.toneButton}
         >
-          <Text style={looks.emoji}>{applySkinTone('✋', tone)}</Text>
+          <Text style={styles.emoji}>{applySkinTone('✋', tone)}</Text>
         </Pressable>
       </View>
 
-      <View onLayout={measure} style={looks.grid}>
+      <View onLayout={measure} style={styles.grid}>
         <ScrollView
           keyboardShouldPersistTaps="handled"
           onScroll={followScroll}
@@ -538,13 +538,13 @@ export function EmojiPicker({
         </ScrollView>
 
         {sections.length == 0 && (
-          <View style={looks.empty}>
-            <Text style={looks.title}>{words.noEmojiFound}</Text>
+          <View style={styles.empty}>
+            <Text style={styles.title}>{words.noEmojiFound}</Text>
           </View>
         )}
       </View>
 
-      <View style={looks.bottom}>
+      <View style={styles.bottom}>
         {toneTarget != '' && (
           <ToneChoices
             chosenTone={tone}
@@ -567,7 +567,7 @@ export function EmojiPicker({
 }
 
 function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl'
@@ -610,11 +610,11 @@ function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
         setWidth(event.nativeEvent.layout.width)
       }}
       role="tablist"
-      style={looks.tabs}
+      style={styles.tabs}
     >
       {width > 0 && (
-        <Animated.View style={[looks.tabMark, movement]}>
-          <View style={looks.tabMarkFill} />
+        <Animated.View style={[styles.tabMark, movement]}>
+          <View style={styles.tabMarkFill} />
         </Animated.View>
       )}
 
@@ -628,12 +628,12 @@ function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
               onPress(section.id)
             }}
             role="tab"
-            style={looks.tab}
+            style={styles.tab}
           >
             <Text
               style={[
-                looks.tabPicture,
-                section.id != currentId && looks.tabResting,
+                styles.tabPicture,
+                section.id != currentId && styles.tabResting,
               ]}
             >
               {section.picture}
@@ -646,10 +646,10 @@ function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
 }
 
 function ToneChoices({ emoji, chosenTone, words, onPress }: ToneChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View role="radiogroup" style={looks.tabs}>
+    <View role="radiogroup" style={styles.tabs}>
       {SKIN_TONES.map(function renderTone(tone) {
         return (
           <Pressable
@@ -660,9 +660,9 @@ function ToneChoices({ emoji, chosenTone, words, onPress }: ToneChoicesProps) {
               onPress(tone)
             }}
             role="radio"
-            style={[looks.tone, tone == chosenTone && looks.cellPressed]}
+            style={[styles.tone, tone == chosenTone && styles.cellPressed]}
           >
-            <Text style={looks.emoji}>{applySkinTone(emoji, tone)}</Text>
+            <Text style={styles.emoji}>{applySkinTone(emoji, tone)}</Text>
           </Pressable>
         )
       })}
@@ -704,8 +704,8 @@ function pickColumns(width: number) {
   return Math.max(Math.floor((width - 16) / EMOJI_HEIGHT), 5)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       overflow: 'hidden',
@@ -813,7 +813,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

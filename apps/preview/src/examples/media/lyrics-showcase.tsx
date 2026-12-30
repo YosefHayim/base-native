@@ -27,16 +27,16 @@ export function LyricsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.song}>
+      <View style={styles.song}>
         <View
           accessibilityLabel={copy.showcaseCover}
           role="img"
-          style={looks.cover}
+          style={styles.cover}
         >
           <Cover art="windows" />
         </View>
-        <View style={looks.words}>
-          <Text numberOfLines={1} style={looks.title}>
+        <View style={styles.words}>
+          <Text numberOfLines={1} style={styles.title}>
             {copy.showcaseSong}
           </Text>
           <SoundLine line={copy.showcaseBand} problem={sound.problem} />
@@ -45,7 +45,7 @@ export function LyricsShowcase() {
           accessibilityLabel={label}
           accessibilityRole="button"
           onPress={togglePlaying}
-          style={looks.play}
+          style={styles.play}
         >
           <Icon color="primaryForeground" name={sign} width={20} />
         </Pressable>
@@ -57,13 +57,13 @@ export function LyricsShowcase() {
         onSeek={sound.setPosition}
         playing={sound.isPlaying && sound.isLoading == false}
         position={sound.position}
-        style={looks.lyrics}
+        style={styles.lyrics}
       />
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   song: {
     flexDirection: 'row',
     alignItems: 'center',

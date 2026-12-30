@@ -10,12 +10,12 @@ export function KanbanBoardCardPicture() {
       columnWidth={100}
       defaultCards={copy.sampleCards}
       label={copy.sampleLabel}
-      style={looks.board}
+      style={styles.board}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     width: 212,
     alignSelf: 'center',

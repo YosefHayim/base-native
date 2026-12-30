@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { CrossFade } from '../motion/cross-fade'
 import { readTextDirection } from '../motion/moving-number-text'
 import { Text } from '../words-and-labels/text'
@@ -35,7 +35,7 @@ interface ChartAmountProps {
 
 // The numbers of the part of a chart that somebody pressed.
 export function ChartDetails({ name, note, figures }: ChartDetailsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [width, setWidth] = useState(0)
 
   const writtenFigures = figures.map(function writeFigure({ figure, label }) {
@@ -53,25 +53,25 @@ export function ChartDetails({ name, note, figures }: ChartDetailsProps) {
     <View
       accessibilityLiveRegion="polite"
       onLayout={measureWidth}
-      style={looks.frame}
+      style={styles.frame}
     >
       <CrossFade name={contentName}>
-        <View style={looks.details}>
-          <Text style={looks.name}>{name}</Text>
+        <View style={styles.details}>
+          <Text style={styles.name}>{name}</Text>
 
-          {note != null && <Text style={looks.quiet}>{note}</Text>}
+          {note != null && <Text style={styles.quiet}>{note}</Text>}
 
-          <View style={looks.figures}>
+          <View style={styles.figures}>
             {figures.map(function showFigure({ figure, label }) {
               return (
-                <View key={label} style={looks.figureColumn}>
+                <View key={label} style={styles.figureColumn}>
                   <ChartAmount
                     room={(width - roomForGaps) / figures.length}
-                    style={looks.figure}
+                    style={styles.figure}
                   >
                     {figure}
                   </ChartAmount>
-                  <Text style={looks.quiet}>{label}</Text>
+                  <Text style={styles.quiet}>{label}</Text>
                 </View>
               )
             })}
@@ -130,11 +130,11 @@ interface ChartEmptyProps {
 
 // Takes the place of the drawing, so nothing jumps when the numbers arrive.
 export function ChartEmpty({ children }: ChartEmptyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.empty}>
-      <Text style={looks.emptyLine}>{children}</Text>
+    <View style={styles.empty}>
+      <Text style={styles.emptyLine}>{children}</Text>
     </View>
   )
 }
@@ -144,8 +144,8 @@ const DIGIT_SHARE = 0.61
 const FIGURE_GAP = 12
 const EMPTY_HEIGHT = 160
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       paddingTop: 16,
       borderTopWidth: StyleSheet.hairlineWidth,
@@ -201,7 +201,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

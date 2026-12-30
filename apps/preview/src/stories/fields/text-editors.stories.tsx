@@ -36,7 +36,7 @@ function Note({ firstNote, hasPicker = true }: NoteProps) {
   }
 
   return (
-    <View style={looks.note}>
+    <View style={styles.note}>
       <TextEditor
         level="advanced"
         placeholder="Note"
@@ -52,7 +52,7 @@ function Note({ firstNote, hasPicker = true }: NoteProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   note: {
     width: 360,
     gap: 16,

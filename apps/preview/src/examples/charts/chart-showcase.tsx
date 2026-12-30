@@ -34,15 +34,15 @@ export function ChartShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
       <Tabs
         entrance="none"
         onValueChange={setMonthId}
-        style={looks.centered}
+        style={styles.centered}
         value={monthId}
       >
         <TabsList>
@@ -59,7 +59,7 @@ export function ChartShowcase() {
       />
 
       <Tabs entrance="none" onValueChange={setTypeName} value={typeName}>
-        <TabsList style={looks.types}>
+        <TabsList style={styles.types}>
           {SHOWN_TYPES.map(function showType({ name }) {
             return (
               <TabsTrigger key={name} value={name}>
@@ -73,7 +73,7 @@ export function ChartShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   centered: {
     alignSelf: 'center',
   },

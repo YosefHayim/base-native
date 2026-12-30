@@ -57,25 +57,25 @@ export function SettingsDrawer({
   return (
     <WindowBox
       id="stage-settings-place"
-      style={looks.place}
+      style={styles.place}
       windowLooks={placeLooks}
     >
       <WindowBox
         accessibilityLabel={en.playgroundSettings}
         id="stage-settings"
         role="complementary"
-        style={looks.drawer}
+        style={styles.drawer}
         tabIndex={-1}
         windowLooks={drawerLooks}
       >
         <View
           id={hasMoreBelow ? 'stage-settings-with-more' : 'stage-settings-end'}
-          style={looks.edge}
+          style={styles.edge}
         >
           <ScrollView
             id="stage-settings-list"
             scrollEventThrottle={32}
-            style={looks.list}
+            style={styles.list}
             onContentSizeChange={function readWholeHeight(_width, height) {
               setWholeHeight(height)
             }}
@@ -101,7 +101,7 @@ export function SettingsDrawer({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     position: 'absolute',
     end: pageSide,

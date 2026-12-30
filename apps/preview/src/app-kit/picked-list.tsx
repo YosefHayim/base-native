@@ -2,7 +2,7 @@ import { type ComponentRef, useRef } from 'react'
 import { Platform, StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Icon, type IconName } from 'touchmade/icon'
 import { kitComponents, kitScreens } from 'touchmade/kit-command/kit-list.mjs'
 
@@ -26,7 +26,7 @@ export function PickedList({
   onToggleColorMixLock,
   onRemove,
 }: PickedListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const listRef = useRef<ComponentRef<typeof View>>(null)
 
   // The button that was pressed goes away, so the keys move on to the next row.
@@ -55,15 +55,15 @@ export function PickedList({
   }
 
   return (
-    <View ref={listRef} role="list" style={looks.list}>
-      <View role="listitem" style={looks.row}>
-        <Text style={looks.name}>{copy.colorMix}</Text>
+    <View ref={listRef} role="list" style={styles.list}>
+      <View role="listitem" style={styles.row}>
+        <Text style={styles.name}>{copy.colorMix}</Text>
         <LockButton
           isLocked={isColorMixLocked}
           title={copy.colorMix}
           onPress={onToggleColorMixLock}
         />
-        <View style={looks.noButton} />
+        <View style={styles.noButton} />
       </View>
 
       {picks.map(function showPick(name) {
@@ -82,8 +82,8 @@ export function PickedList({
         }
 
         return (
-          <View key={name} role="listitem" style={[looks.row, looks.nextRow]}>
-            <Text numberOfLines={1} style={looks.name}>
+          <View key={name} role="listitem" style={[styles.row, styles.nextRow]}>
+            <Text numberOfLines={1} style={styles.name}>
               {title}
             </Text>
             {isComponent && (
@@ -162,8 +162,8 @@ function SignButton({ icon, label, onPress }: SignButtonProps) {
 
 const SMALL_BUTTON_SIDE = 32
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     list: {
       borderWidth: 1,
       borderColor: docsColors.hairline,
@@ -194,7 +194,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

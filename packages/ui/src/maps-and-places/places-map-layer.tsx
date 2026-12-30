@@ -9,7 +9,11 @@ import {
 } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
+import {
+  prepareStyles,
+  useLanguage,
+  useStyles,
+} from '../design/design-provider'
 import type { MapPoint } from './location-picker-points'
 import { type MapCamera, type MapSize, projectPoint } from './places-map-camera'
 import { PlacesMapGround } from './places-map-ground'
@@ -48,7 +52,7 @@ export function PlacesMapLayer({
   words,
   onGroupPress,
 }: PlacesMapLayerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { locale } = useLanguage()
 
   const groupZoom = roundDownToHalf(camera.zoom)
@@ -92,7 +96,7 @@ export function PlacesMapLayer({
       dir="ltr"
       pointerEvents="box-none"
       style={[
-        looks.layer,
+        styles.layer,
         pickPhoneDirection(),
         {
           transform: [
@@ -125,11 +129,11 @@ export function PlacesMapLayer({
             key={key}
             pointerEvents="none"
             style={[
-              looks.myPlace,
+              styles.myPlace,
               { left, top, transform: [{ scale: layer.pinStretch }] },
             ]}
           >
-            <View style={looks.myPlaceDot} />
+            <View style={styles.myPlaceDot} />
           </Animated.View>
         )
       })}
@@ -232,8 +236,8 @@ const tileLooks = StyleSheet.create({
   },
 })
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     layer: {
       ...StyleSheet.absoluteFill,
     },
@@ -259,7 +263,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

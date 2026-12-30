@@ -15,7 +15,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -109,7 +109,7 @@ export function PeekLens({
   diameter,
   position,
 }: PeekLensProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { place, focus, appearing } = position
 
   const scale = appearing.interpolate({
@@ -139,15 +139,15 @@ export function PeekLens({
   }
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.room}>
-      <Animated.View style={[looks.lens, lensLook]}>
-        <Animated.View style={[looks.words, wordsLook]}>
+    <View aria-hidden pointerEvents="none" style={styles.room}>
+      <Animated.View style={[styles.lens, lensLook]}>
+        <Animated.View style={[styles.words, wordsLook]}>
           {lines.map(function renderLine(line) {
             return (
-              <View key={line.id} style={looks.line}>
+              <View key={line.id} style={styles.line}>
                 {line.words.map(function renderWord(word) {
                   return (
-                    <Text key={word.id} style={[textLook, looks.ink]}>
+                    <Text key={word.id} style={[textLook, styles.ink]}>
                       {writeWordWithSpace(word)}
                     </Text>
                   )
@@ -167,7 +167,7 @@ export function PeekLens({
 // a thin rim closes the round.
 function Glass() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // A paint address breaks on the colons that useId puts in.
   const glassId = useId().replaceAll(':', '')
   const edgePaint = `peek-edge-${glassId}`
@@ -175,7 +175,7 @@ function Glass() {
   const rimPaint = `peek-rim-${glassId}`
 
   return (
-    <View style={looks.glass}>
+    <View style={styles.glass}>
       <Svg height="100%" viewBox="0 0 100 100" width="100%">
         <Defs>
           <RadialGradient cx="50%" cy="50%" id={edgePaint} r="50%">
@@ -225,8 +225,8 @@ function createRestingPosition(): LensPosition {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     room: {
       ...StyleSheet.absoluteFill,
       alignItems: 'center',
@@ -257,7 +257,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -11,12 +11,12 @@ export function MentionInputCardPicture() {
       defaultValue={copy.filled}
       label={copy.fieldLabel}
       people={copy.people.map(giveFace)}
-      style={looks.field}
+      style={styles.field}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: 200,
     alignSelf: 'center',

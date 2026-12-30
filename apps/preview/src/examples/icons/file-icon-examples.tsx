@@ -62,7 +62,7 @@ export function FileIconExamples() {
 
       <ExampleGroup note={copy.kindsNote} title={copy.kindsTitle}>
         <ExampleCase api={copy.kindsApi} name={copy.kindsName} span="full">
-          <View style={looks.kinds}>{fileIconKinds.map(showKindIcon)}</View>
+          <View style={styles.kinds}>{fileIconKinds.map(showKindIcon)}</View>
         </ExampleCase>
       </ExampleGroup>
     </ExampleBoard>
@@ -71,7 +71,7 @@ export function FileIconExamples() {
 
 const kindGap = 8
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   kinds: {
     alignItems: 'flex-start',
     flexDirection: 'row',

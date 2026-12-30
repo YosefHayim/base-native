@@ -7,20 +7,20 @@ import { MadeiraPicture } from '@/examples/overlays/expanding-card-pictures'
 
 export function ParallaxHeaderCardPicture() {
   return (
-    <View style={looks.screen}>
+    <View style={styles.screen}>
       <ParallaxHeader
         description={copy.sampleLine}
         height={136}
         picture={<MadeiraPicture place="peaks" />}
         title={copy.sampleTitle}
       >
-        <Text style={looks.words}>{copy.sampleWords}</Text>
+        <Text style={styles.words}>{copy.sampleWords}</Text>
       </ParallaxHeader>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: 200,
     height: 190,

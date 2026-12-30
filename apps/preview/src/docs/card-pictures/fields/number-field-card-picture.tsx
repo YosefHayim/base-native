@@ -5,7 +5,7 @@ import copy from '@/copy/number-field.json'
 
 export function NumberFieldCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <NumberField
         defaultValue={4}
         entrance="none"
@@ -18,7 +18,7 @@ export function NumberFieldCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

@@ -57,7 +57,7 @@ const BADGE_CASES: readonly BadgeCase[] = [
 function BadgeExample({ kind }: BadgeExampleProps) {
   if (kind == LIGHT_BADGE) {
     return (
-      <View style={looks.darkPlate}>
+      <View style={styles.darkPlate}>
         <RatingBadge
           entrance={NO_ENTRANCE}
           description={copy.badgeSubtitle}
@@ -153,7 +153,7 @@ export function RatingExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   darkPlate: {
     padding: design.dialogGap,
     borderRadius: design.radiusMedium,

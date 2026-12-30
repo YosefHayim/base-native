@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
 import { docsColors } from '@/docs/theme/docs-colors'
 import en from '@/en.json'
 import { SettingField } from './setting-field'
@@ -28,7 +28,7 @@ export function SettingsPanel({
   onChange,
   onReset,
 }: SettingsPanelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function showSetting(setting: Setting) {
     function handleChange(nextValue: unknown) {
@@ -36,7 +36,7 @@ export function SettingsPanel({
     }
 
     return (
-      <View key={setting.id} style={layout == 'above' && looks.cell}>
+      <View key={setting.id} style={layout == 'above' && styles.cell}>
         <SettingField
           setting={setting}
           shownValue={shownValues[setting.id]}
@@ -49,20 +49,22 @@ export function SettingsPanel({
   return (
     <View
       style={[
-        looks.panel,
-        layout == 'beside' && looks.panelBeside,
-        layout == 'above' && looks.panelAbove,
-        layout == 'below' && looks.panelBelow,
+        styles.panel,
+        layout == 'beside' && styles.panelBeside,
+        layout == 'above' && styles.panelAbove,
+        layout == 'below' && styles.panelBelow,
       ]}
     >
-      <View style={looks.header}>
-        <Text aria-level={3} role="heading" style={looks.title}>
+      <View style={styles.header}>
+        <Text aria-level={3} role="heading" style={styles.title}>
           {en.playgroundSettings}
         </Text>
         <ResetButton onPress={onReset} />
       </View>
 
-      <View style={[looks.settings, layout == 'above' && looks.settingsInRows]}>
+      <View
+        style={[styles.settings, layout == 'above' && styles.settingsInRows]}
+      >
         {settings.map(showSetting)}
       </View>
     </View>
@@ -70,13 +72,13 @@ export function SettingsPanel({
 }
 
 function ResetButton({ onPress }: ResetButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
     <Pressable
       accessibilityRole="button"
-      style={looks.resetButton}
+      style={styles.resetButton}
       onPress={onPress}
     >
       <Svg fill="none" height={14} viewBox="0 0 16 16" width={14}>
@@ -88,13 +90,13 @@ function ResetButton({ onPress }: ResetButtonProps) {
           strokeWidth={1.5}
         />
       </Svg>
-      <Text style={looks.resetLabel}>{en.playgroundReset}</Text>
+      <Text style={styles.resetLabel}>{en.playgroundReset}</Text>
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     panel: {
       gap: 14,
       padding: 20,
@@ -148,7 +150,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

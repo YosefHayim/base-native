@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -57,7 +57,7 @@ export function TimePicker({
   style,
   entrance,
 }: TimePickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const format = useTimeFormat(clock)
   const field = useRef<ViewInstance>(null)
   const [currentValue, changeValue] = useOwnValue(
@@ -102,8 +102,8 @@ export function TimePicker({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <Text aria-hidden={true} style={looks.caption}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <Text aria-hidden={true} style={styles.caption}>
         {label}
       </Text>
 
@@ -145,8 +145,8 @@ function readChosenTime(clockTime: string | null | undefined): number | null {
   return readClockTime(clockTime)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: design.captionGap,
@@ -158,7 +158,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

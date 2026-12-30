@@ -10,9 +10,11 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Icon } from '../icons/icon'
+import { BellOffIcon } from '../icons/single/bell-off-glyph'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
+import { PinIcon } from '../icons/single/pin-glyph'
 import { FlyingPicture } from '../media/flying-picture'
 import { Avatar, type AvatarDrawingFamily, AvatarImage } from '../people/avatar'
 import { HighlightText } from '../words-and-labels/highlight-text'
@@ -49,7 +51,7 @@ export const InboxRow = memo(function InboxRow({
   onPinnedChange,
   onArchive,
 }: InboxRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isReached, setIsReached] = useState(false)
   const wasPulled = useRef(false)
@@ -138,7 +140,7 @@ export const InboxRow = memo(function InboxRow({
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, pressed && looks.pressed]
+    return [styles.row, pressed && styles.pressed]
   }
 
   return (
@@ -183,7 +185,7 @@ export const InboxRow = memo(function InboxRow({
             onPress(id)
           }}
         >
-          <View aria-hidden={true} style={looks.face}>
+          <View aria-hidden={true} style={styles.face}>
             <FlyingPicture id={flyingPictureId} side={INBOX_FACE_SIDE}>
               <Avatar
                 blinks={false}
@@ -192,7 +194,7 @@ export const InboxRow = memo(function InboxRow({
                 name={name}
                 person={person}
                 size="lg"
-                style={looks.avatar}
+                style={styles.avatar}
                 {...(presence != null && { presence })}
               >
                 {photo != null && <AvatarImage src={photo} />}
@@ -200,49 +202,47 @@ export const InboxRow = memo(function InboxRow({
             </FlyingPicture>
           </View>
 
-          <View style={looks.words}>
-            <View style={looks.firstLine}>
+          <View style={styles.words}>
+            <View style={styles.firstLine}>
               <SearchedText
-                style={[looks.name, unread && looks.nameUnread]}
+                style={[styles.name, unread && styles.nameUnread]}
                 text={name}
               />
 
               {isPinned && (
-                <Icon
+                <PinIcon
                   color={design.mutedForeground}
                   height={14}
-                  name="pin"
                   width={14}
                 />
               )}
 
               {isMuted && (
-                <Icon
+                <BellOffIcon
                   color={design.mutedForeground}
                   height={14}
-                  name="bell-off"
                   width={14}
                 />
               )}
 
               <Text
                 style={[
-                  looks.time,
-                  unread && looks.timeUnread,
-                  hasMoreButton && (isReached || open) && looks.timeHidden,
+                  styles.time,
+                  unread && styles.timeUnread,
+                  hasMoreButton && (isReached || open) && styles.timeHidden,
                 ]}
               >
                 {time}
               </Text>
             </View>
 
-            <View style={looks.secondLine}>
+            <View style={styles.secondLine}>
               <LastLine conversation={conversation} words={words} />
 
               {unread && (
-                <View style={[looks.count, isMuted && looks.countMuted]}>
+                <View style={[styles.count, isMuted && styles.countMuted]}>
                   <Text
-                    style={[looks.countText, isMuted && looks.countTextMuted]}
+                    style={[styles.countText, isMuted && styles.countTextMuted]}
                   >
                     {conversation.unreadCount}
                   </Text>
@@ -257,7 +257,7 @@ export const InboxRow = memo(function InboxRow({
             accessibilityLabel={words.more(name)}
             accessibilityRole="button"
             aria-expanded={open}
-            style={[looks.more, (isReached || open) && looks.moreShown]}
+            style={[styles.more, (isReached || open) && styles.moreShown]}
             onBlur={function leaveMore() {
               setIsReached(false)
             }}
@@ -268,12 +268,7 @@ export const InboxRow = memo(function InboxRow({
               onOpenChange(id, open == false)
             }}
           >
-            <Icon
-              color={design.foreground}
-              height={20}
-              name="ellipsis"
-              width={20}
-            />
+            <EllipsisIcon color={design.foreground} height={20} width={20} />
           </Pressable>
         )}
       </View>
@@ -307,12 +302,12 @@ interface LastLineProps {
 // What matters most right now: who is typing, what you never sent, or the last
 // message.
 function LastLine({ conversation, words }: LastLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { typingNames, draft, status, lastMessage } = conversation
 
   if (typingNames != null && typingNames.length > 0) {
     return (
-      <Text numberOfLines={1} style={[looks.message, looks.messageLoud]}>
+      <Text numberOfLines={1} style={[styles.message, styles.messageLoud]}>
         {words.typing(typingNames)}
       </Text>
     )
@@ -320,8 +315,8 @@ function LastLine({ conversation, words }: LastLineProps) {
 
   if (draft != null && draft != '') {
     return (
-      <Text numberOfLines={1} style={looks.message}>
-        <Text style={looks.messageLoud}>{words.draft} </Text>
+      <Text numberOfLines={1} style={styles.message}>
+        <Text style={styles.messageLoud}>{words.draft} </Text>
         {draft}
       </Text>
     )
@@ -329,8 +324,8 @@ function LastLine({ conversation, words }: LastLineProps) {
 
   if (status == 'failed') {
     return (
-      <Text numberOfLines={1} style={looks.message}>
-        <Text style={looks.messageFailed}>{words.notSent} </Text>
+      <Text numberOfLines={1} style={styles.message}>
+        <Text style={styles.messageFailed}>{words.notSent} </Text>
         {lastMessage}
       </Text>
     )
@@ -338,7 +333,7 @@ function LastLine({ conversation, words }: LastLineProps) {
 
   return (
     <SearchedText
-      style={[looks.message, isUnread(conversation) && looks.messageUnread]}
+      style={[styles.message, isUnread(conversation) && styles.messageUnread]}
       text={writeLastMessage(conversation, words)}
     />
   )
@@ -391,8 +386,8 @@ const IS_WEB = Platform.OS == 'web'
 const GAP_AFTER_FACE = 14
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -516,7 +511,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

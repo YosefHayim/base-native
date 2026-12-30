@@ -36,7 +36,7 @@ import {
 const STATUS_BAR = 40
 const BUTTON_BAR = 48
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   lowSentence: {
     paddingTop: 60,
   },
@@ -294,7 +294,7 @@ const SOURCES = [
 
 function SourceInSentence() {
   return (
-    <View style={looks.lowSentence}>
+    <View style={styles.lowSentence}>
       <Text>
         Coffee costs sleep. <SourcePeek label="1" sources={SOURCES} />
       </Text>
@@ -339,7 +339,7 @@ function SourceAtTheVeryEnd() {
   const { height } = useWindowDimensions()
 
   return (
-    <View style={[looks.wholePage, { height }]}>
+    <View style={[styles.wholePage, { height }]}>
       <SourcePeek label="1" sources={SOURCES} />
     </View>
   )
@@ -371,7 +371,7 @@ const TABLE_WORDS = {
 
 function TableWithALongName() {
   return (
-    <View style={looks.narrowTable}>
+    <View style={styles.narrowTable}>
       <Table entrance="none">
         <TableHeader>
           <TableRow>

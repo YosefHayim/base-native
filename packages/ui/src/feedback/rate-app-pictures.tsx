@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
+
+import { MailIcon } from '../icons/single/mail-glyph'
+import { StarIcon } from '../icons/single/star-glyph'
 
 export type RateDoor = 'store' | 'team'
 
@@ -21,7 +23,7 @@ const LIFT = 5
 // Many notes on a wall for the store, one closed letter for the team. Pictures
 // only: the words below say the same.
 export function DoorPicture({ door, isTouched }: DoorPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const lift = useAnimatedValue(0)
 
@@ -42,27 +44,27 @@ export function DoorPicture({ door, isTouched }: DoorPictureProps) {
 
   if (door == 'team') {
     return (
-      <View aria-hidden style={looks.stage}>
-        <Animated.View style={[looks.note, looks.letter, risen]}>
-          <Icon color="foreground" name="mail" width={26} />
+      <View aria-hidden style={styles.stage}>
+        <Animated.View style={[styles.note, styles.letter, risen]}>
+          <MailIcon color="foreground" width={26} />
         </Animated.View>
       </View>
     )
   }
 
   return (
-    <View aria-hidden style={looks.stage}>
-      <View style={[looks.note, looks.noteBehind, looks.noteBefore]}>
-        <View style={looks.line} />
-        <View style={[looks.line, looks.shortLine]} />
+    <View aria-hidden style={styles.stage}>
+      <View style={[styles.note, styles.noteBehind, styles.noteBefore]}>
+        <View style={styles.line} />
+        <View style={[styles.line, styles.shortLine]} />
       </View>
-      <View style={[looks.note, looks.noteBehind, looks.noteAfter]}>
-        <View style={looks.line} />
-        <View style={[looks.line, looks.shortLine]} />
+      <View style={[styles.note, styles.noteBehind, styles.noteAfter]}>
+        <View style={styles.line} />
+        <View style={[styles.line, styles.shortLine]} />
       </View>
-      <Animated.View style={[looks.note, looks.noteInFront, risen]}>
-        <Icon color="foreground" name="star" width={18} />
-        <View style={looks.line} />
+      <Animated.View style={[styles.note, styles.noteInFront, risen]}>
+        <StarIcon color="foreground" width={18} />
+        <View style={styles.line} />
       </Animated.View>
     </View>
   )
@@ -70,8 +72,8 @@ export function DoorPicture({ door, isTouched }: DoorPictureProps) {
 
 const STAGE_HEIGHT = 84
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       height: STAGE_HEIGHT,
       alignItems: 'center',
@@ -125,7 +127,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

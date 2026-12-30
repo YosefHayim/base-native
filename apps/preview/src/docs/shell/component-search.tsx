@@ -93,16 +93,16 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
 
   return (
     <Modal transparent visible onRequestClose={onClose}>
-      <View style={looks.screen}>
+      <View style={styles.screen}>
         <Pressable
           accessibilityLabel={en.closeMenu}
-          style={looks.scrim}
+          style={styles.scrim}
           tabIndex={-1}
           onPress={onClose}
         />
 
-        <View accessibilityLabel={en.searchButton} style={looks.panel}>
-          <View style={looks.field}>
+        <View accessibilityLabel={en.searchButton} style={styles.panel}>
+          <View style={styles.field}>
             <Icon
               color="mutedForeground"
               height={18}
@@ -116,7 +116,7 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
               autoFocus
               placeholder={writeWithComponentCount(en.searchPlaceholder)}
               placeholderTextColor={design.mutedForeground}
-              style={looks.input}
+              style={styles.input}
               value={typedText}
               onChangeText={handleType}
               onKeyPress={handleKeyPress}
@@ -125,18 +125,18 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
           </View>
 
           {isNothingFound && (
-            <View style={looks.empty}>
-              <Text style={looks.emptyTitle}>{en.searchEmptyTitle}</Text>
-              <Text style={looks.emptyLine}>{en.searchEmptyLine}</Text>
+            <View style={styles.empty}>
+              <Text style={styles.emptyTitle}>{en.searchEmptyTitle}</Text>
+              <Text style={styles.emptyLine}>{en.searchEmptyLine}</Text>
             </View>
           )}
 
           {isNothingFound == false && (
             <ScrollView
-              contentContainerStyle={looks.found}
+              contentContainerStyle={styles.found}
               id="docs-found"
               keyboardShouldPersistTaps="handled"
-              style={looks.results}
+              style={styles.results}
             >
               {foundComponents.map(showComponent)}
             </ScrollView>
@@ -182,19 +182,19 @@ function SearchRow({ component, isHighlighted, onChoose }: SearchRowProps) {
       ref={keepHighlightedRowVisible}
       accessibilityRole="link"
       aria-current={isHighlighted}
-      style={[looks.row, isMarked && looks.markedRow]}
+      style={[styles.row, isMarked && styles.markedRow]}
       onHoverIn={handleHoverIn}
       onHoverOut={handleHoverOut}
       onPress={handlePress}
     >
       <Sign href={component.link.href} size={SIGN_SIZE} />
-      <Text style={looks.rowName}>{component.link.label}</Text>
-      <Text style={looks.rowGroup}>{component.groupTitle}</Text>
+      <Text style={styles.rowName}>{component.link.label}</Text>
+      <Text style={styles.rowGroup}>{component.groupTitle}</Text>
     </Pressable>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     flex: 1,
     alignItems: 'center',

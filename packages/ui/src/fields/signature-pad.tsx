@@ -10,7 +10,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
@@ -86,7 +86,7 @@ export function SignaturePad({
   style,
   entrance,
 }: SignaturePadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('signaturePad', englishWords, {
     ...passedWords,
     signHere: placeholder ?? passedWords?.signHere,
@@ -177,7 +177,7 @@ export function SignaturePad({
   // Everything on the pad ignores touches, so a point is always measured from
   // the corner of the pad itself.
   return (
-    <Entrance preset={entrance} style={[looks.root, style]}>
+    <Entrance preset={entrance} style={[styles.root, style]}>
       <View
         accessibilityLabel={`${label}, ${pickStateWord()}`}
         accessibilityRole="image"
@@ -191,26 +191,28 @@ export function SignaturePad({
         onResponderTerminationRequest={keepSigning}
         onStartShouldSetResponder={canSign}
         style={[
-          looks.pad,
-          invalid && looks.padInvalid,
-          disabled && looks.padDisabled,
+          styles.pad,
+          invalid && styles.padInvalid,
+          disabled && styles.padDisabled,
         ]}
       >
-        <View style={looks.guide}>
+        <View style={styles.guide}>
           <SigningMark />
 
-          <View style={looks.line}>
-            {isEmpty && <Text style={looks.placeholder}>{words.signHere}</Text>}
+          <View style={styles.line}>
+            {isEmpty && (
+              <Text style={styles.placeholder}>{words.signHere}</Text>
+            )}
           </View>
         </View>
 
-        <View style={looks.ink}>
+        <View style={styles.ink}>
           <SignatureInk strokes={strokes} />
           {isSigning && <SignatureInk strokes={[strokeInHand]} />}
         </View>
       </View>
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           disabled={isErasingBlocked}
@@ -279,8 +281,8 @@ const SHORTEST_STEP = 2
 
 const NO_STROKES: readonly SignatureStroke[] = []
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
       gap: design.captionGap,
@@ -338,7 +340,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function readPoint(
@@ -424,4 +426,4 @@ export function writeSignatureSvg(
   ].join('')
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

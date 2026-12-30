@@ -15,7 +15,7 @@ import type { FormatValue } from '../charts/chart-reading'
 import type { PlotSize } from '../charts/chart-scale'
 import { ChartShape } from '../charts/chart-shape'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -112,7 +112,7 @@ export function PriceRange({
   entrance,
 }: PriceRangeProps) {
   const words = useWords('priceRange', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const [range, setRange] = useOwnValue(value, defaultValue, onValueChange)
@@ -330,12 +330,12 @@ export function PriceRange({
   const barsStart = Animated.multiply(chosenStart, -1)
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <View style={looks.heading}>
-        <Text style={looks.label}>{label}</Text>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <View style={styles.heading}>
+        <Text style={styles.label}>{label}</Text>
 
         {countLabel != null && (
-          <Text style={looks.count}>
+          <Text style={styles.count}>
             {`${countInRange(counts, range, scale)} ${countLabel}`}
           </Text>
         )}
@@ -345,17 +345,17 @@ export function PriceRange({
         <View
           {...pictureTouches}
           onLayout={measureRail}
-          style={[looks.touchArea, disabled && looks.disabled]}
+          style={[styles.touchArea, disabled && styles.disabled]}
         >
           {railWidth > 0 && (
             <>
-              <View style={looks.plot}>
-                <View style={looks.otherBars}>{bars}</View>
-                <View style={looks.rail} />
+              <View style={styles.plot}>
+                <View style={styles.otherBars}>{bars}</View>
+                <View style={styles.rail} />
 
                 <Animated.View
                   style={[
-                    looks.chosenPart,
+                    styles.chosenPart,
                     {
                       width: chosenWidth,
                       transform: [{ translateX: chosenStart }],
@@ -364,7 +364,7 @@ export function PriceRange({
                 >
                   <Animated.View
                     style={[
-                      looks.chosenBars,
+                      styles.chosenBars,
                       {
                         width: railWidth,
                         transform: [{ translateX: barsStart }],
@@ -374,7 +374,7 @@ export function PriceRange({
                     {bars}
                   </Animated.View>
 
-                  <View style={looks.chosenRail} />
+                  <View style={styles.chosenRail} />
                 </Animated.View>
               </View>
 
@@ -406,7 +406,7 @@ export function PriceRange({
         </View>
       </View>
 
-      <View style={looks.fields}>
+      <View style={styles.fields}>
         <PriceField
           disabled={disabled}
           handle="lowest"
@@ -416,7 +416,7 @@ export function PriceRange({
           shownPrice={formatValue(lowest)}
         />
 
-        <View style={looks.dash} />
+        <View style={styles.dash} />
 
         <PriceField
           disabled={disabled}
@@ -442,7 +442,7 @@ function RangeHandle({
   disabled,
   onStep,
 }: RangeHandleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const size = useAnimatedValue(1)
@@ -524,13 +524,13 @@ function RangeHandle({
       onKeyDown={handleKeyDown}
       role="slider"
       style={[
-        looks.handle,
+        styles.handle,
         { transform: [{ translateX: place }, { scale: size }] },
       ]}
       tabIndex={pickTabIndex()}
     >
-      <View style={looks.grip} />
-      <View style={looks.grip} />
+      <View style={styles.grip} />
+      <View style={styles.grip} />
     </Animated.View>
   )
 }
@@ -580,8 +580,8 @@ function readKeySteps(key: string, isRightToLeft: boolean): number {
   return 0
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 12,
@@ -690,7 +690,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

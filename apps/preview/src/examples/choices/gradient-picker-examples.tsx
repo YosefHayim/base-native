@@ -43,7 +43,7 @@ export function GradientPickerExamples() {
             colors={copy.colors}
             defaultValue={water}
             entrance="none"
-            style={looks.picker}
+            style={styles.picker}
           />
         </ExampleCase>
 
@@ -52,19 +52,19 @@ export function GradientPickerExamples() {
             colors={copy.colors}
             defaultValue={lamp}
             entrance="none"
-            style={looks.picker}
+            style={styles.picker}
           />
         </ExampleCase>
       </ExampleGroup>
 
       <ExampleGroup note={copy.usedNote} title={copy.usedTitle}>
         <ExampleCase api={copy.usedApi} name={copy.usedName} span="full">
-          <View style={looks.covers}>
+          <View style={styles.covers}>
             {musicCovers.map(function showCover({ title, gradient }) {
               return (
-                <View key={title} style={looks.coverPlace}>
-                  <GradientFill style={looks.cover} value={gradient} />
-                  <Text style={looks.coverTitle}>{title}</Text>
+                <View key={title} style={styles.coverPlace}>
+                  <GradientFill style={styles.cover} value={gradient} />
+                  <Text style={styles.coverTitle}>{title}</Text>
                 </View>
               )
             })}
@@ -75,7 +75,7 @@ export function GradientPickerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picker: {
     maxWidth: 340,
   },

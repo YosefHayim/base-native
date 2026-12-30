@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Skeleton } from '../feedback/skeleton'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
@@ -44,7 +44,7 @@ export function TimeSlotsTimes({
   words,
   onTimePress,
 }: TimeSlotsTimesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [columnCount, setColumnCount] = useState(FIRST_COLUMN_COUNT)
   const [focusedSlot, setFocusedSlot] = useState<PlacedSlot | null>(null)
@@ -117,7 +117,7 @@ export function TimeSlotsTimes({
     return (
       <View
         key={slot.start.getTime()}
-        style={[looks.place, { width: `${100 / columnCount}%` }]}
+        style={[styles.place, { width: `${100 / columnCount}%` }]}
       >
         <CalendarCell
           isChosen={isChosen}
@@ -137,17 +137,17 @@ export function TimeSlotsTimes({
             onTimePress(placed)
           }}
           style={[
-            looks.time,
-            isFree == false && looks.takenTime,
-            isChosen && looks.chosenTime,
+            styles.time,
+            isFree == false && styles.takenTime,
+            isChosen && styles.chosenTime,
           ]}
         >
           <Text
             numberOfLines={1}
             style={[
-              looks.clock,
-              isFree == false && looks.takenClock,
-              isChosen && looks.chosenClock,
+              styles.clock,
+              isFree == false && styles.takenClock,
+              isChosen && styles.chosenClock,
             ]}
           >
             {time}
@@ -155,7 +155,7 @@ export function TimeSlotsTimes({
           {left != '' && (
             <Text
               numberOfLines={1}
-              style={[looks.left, isChosen && looks.chosenLeft]}
+              style={[styles.left, isChosen && styles.chosenLeft]}
             >
               {left}
             </Text>
@@ -166,12 +166,12 @@ export function TimeSlotsTimes({
   }
 
   return (
-    <View onLayout={measureRoom} style={looks.parts}>
+    <View onLayout={measureRoom} style={styles.parts}>
       {parts.map(function showPart({ part, rows: rowsOfPart }) {
         return (
-          <View key={part} style={looks.part}>
+          <View key={part} style={styles.part}>
             <PartHeading part={part} words={words} />
-            <View style={looks.times}>{rowsOfPart.flat().map(showTime)}</View>
+            <View style={styles.times}>{rowsOfPart.flat().map(showTime)}</View>
           </View>
         )
       })}
@@ -180,7 +180,7 @@ export function TimeSlotsTimes({
 }
 
 export function TimeSlotsWaiting({ words }: { words: TimeSlotsWords }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
@@ -188,15 +188,15 @@ export function TimeSlotsWaiting({ words }: { words: TimeSlotsWords }) {
       aria-busy={true}
       accessible
       role="status"
-      style={looks.parts}
+      style={styles.parts}
     >
-      <View style={looks.part}>
-        <Skeleton entrance="none" style={looks.waitingHeading} />
-        <View style={looks.times}>
+      <View style={styles.part}>
+        <Skeleton entrance="none" style={styles.waitingHeading} />
+        <View style={styles.times}>
           {WAITING_TIMES.map(function showWaitingTime(name) {
             return (
-              <View key={name} style={[looks.place, looks.waitingPlace]}>
-                <Skeleton entrance="none" style={looks.waitingTime} />
+              <View key={name} style={[styles.place, styles.waitingPlace]}>
+                <Skeleton entrance="none" style={styles.waitingTime} />
               </View>
             )
           })}
@@ -215,21 +215,21 @@ function PartHeading({
   part: DayPart
   words: TimeSlotsWords
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.heading}>
-      <View style={looks.sign}>
+    <View style={styles.heading}>
+      <View style={styles.sign}>
         {DAY_PARTS.map(function showMark(otherPart) {
           return (
             <View
               key={otherPart}
-              style={[looks.mark, otherPart == part && looks.ownMark]}
+              style={[styles.mark, otherPart == part && styles.ownMark]}
             />
           )
         })}
       </View>
-      <Text accessibilityRole="header" style={looks.headingWords}>
+      <Text accessibilityRole="header" style={styles.headingWords}>
         {words[part]}
       </Text>
     </View>
@@ -238,8 +238,8 @@ function PartHeading({
 
 const HALF_GAP = 4
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     parts: {
       gap: design.dialogGap,
     },
@@ -337,7 +337,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

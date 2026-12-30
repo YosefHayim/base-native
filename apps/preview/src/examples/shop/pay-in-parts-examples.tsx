@@ -112,7 +112,7 @@ export function PayInPartsExamples() {
 
       <ExampleGroup note={copy.otherNote} title={copy.otherTitle}>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl">
               <PayInParts
                 {...plan}
@@ -141,7 +141,7 @@ export function PayInPartsExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

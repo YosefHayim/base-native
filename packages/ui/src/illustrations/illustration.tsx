@@ -138,7 +138,7 @@ export function Illustration({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View
         {...describeForReaders(label, hasOwnContent)}
         ref={sceneFrame}
@@ -237,7 +237,7 @@ function describeForReaders(label: string | null, hasOwnContent: boolean) {
   return { 'aria-hidden': hasOwnContent == false }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     flexShrink: 0,
     alignItems: 'center',

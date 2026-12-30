@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -69,7 +69,7 @@ export function Countdown({
   style,
   entrance,
 }: CountdownProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onFinish)
   const isWaitingForClock = millisecondsLeft == null
   const parts = splitTimeLeft(millisecondsLeft ?? 0, units)
@@ -119,7 +119,7 @@ export function Countdown({
         accessibilityLabel={pickSpokenTime()}
         accessibilityRole="timer"
         accessible
-        style={pickRowLook(variant, looks)}
+        style={pickRowLook(variant, styles)}
       >
         {parts.map(showPart)}
       </View>
@@ -133,18 +133,18 @@ function CountdownBox({
   numberEffect,
   size,
 }: CountdownPartProps) {
-  const looks = useLooks(describeLooks)
-  const boxSize = pickBoxSize(size, looks)
+  const styles = useStyles(createStyles)
+  const boxSize = pickBoxSize(size, styles)
 
   return (
-    <View aria-hidden style={[looks.box, boxSize.box]}>
+    <View aria-hidden style={[styles.box, boxSize.box]}>
       <MovingNumber
         effect={numberEffect}
-        style={[looks.figure, boxSize.figure]}
+        style={[styles.figure, boxSize.figure]}
       >
         {figure}
       </MovingNumber>
-      <Text numberOfLines={1} style={[looks.caption, boxSize.caption]}>
+      <Text numberOfLines={1} style={[styles.caption, boxSize.caption]}>
         {label}
       </Text>
     </View>
@@ -157,15 +157,15 @@ function CountdownWord({
   numberEffect,
   size,
 }: CountdownPartProps) {
-  const looks = useLooks(describeLooks)
-  const wordSize = pickWordSize(size, looks)
+  const styles = useStyles(createStyles)
+  const wordSize = pickWordSize(size, styles)
 
   return (
-    <View aria-hidden style={looks.word}>
-      <MovingNumber effect={numberEffect} style={[looks.figure, wordSize]}>
+    <View aria-hidden style={styles.word}>
+      <MovingNumber effect={numberEffect} style={[styles.figure, wordSize]}>
         {figure}
       </MovingNumber>
-      <Text style={[looks.suffix, wordSize]}>{label}</Text>
+      <Text style={[styles.suffix, wordSize]}>{label}</Text>
     </View>
   )
 }
@@ -220,8 +220,8 @@ function useMillisecondsLeft(
   return millisecondsLeft
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     boxes: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -309,56 +309,56 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickRowLook(variant: CountdownVariant, looks: Looks) {
+function pickRowLook(variant: CountdownVariant, styles: Styles) {
   switch (variant) {
     case 'boxes':
-      return looks.boxes
+      return styles.boxes
 
     case 'line':
-      return looks.line
+      return styles.line
   }
 }
 
-function pickBoxSize(size: CountdownSize, looks: Looks) {
+function pickBoxSize(size: CountdownSize, styles: Styles) {
   switch (size) {
     case 'sm':
       return {
-        box: looks.boxSmall,
-        figure: looks.figureSmall,
-        caption: looks.captionSmall,
+        box: styles.boxSmall,
+        figure: styles.figureSmall,
+        caption: styles.captionSmall,
       }
 
     case 'md':
       return {
-        box: looks.boxMedium,
-        figure: looks.figureMedium,
-        caption: looks.captionMedium,
+        box: styles.boxMedium,
+        figure: styles.figureMedium,
+        caption: styles.captionMedium,
       }
 
     case 'lg':
       return {
-        box: looks.boxLarge,
-        figure: looks.figureLarge,
-        caption: looks.captionLarge,
+        box: styles.boxLarge,
+        figure: styles.figureLarge,
+        caption: styles.captionLarge,
       }
   }
 }
 
-function pickWordSize(size: CountdownSize, looks: Looks) {
+function pickWordSize(size: CountdownSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.wordSmall
+      return styles.wordSmall
 
     case 'md':
-      return looks.wordMedium
+      return styles.wordMedium
 
     case 'lg':
-      return looks.wordLarge
+      return styles.wordLarge
   }
 }
 
@@ -525,4 +525,4 @@ export function sayTimeLeft(
   return words.timeLeft(spokenCounts.join(', '))
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

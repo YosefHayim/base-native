@@ -81,14 +81,14 @@ export function DocsNavLink({ link, hasSign }: DocsNavLinkProps) {
     <HoverLink
       href={link.href}
       isCurrent={isCurrent}
-      style={[looks.link, isCurrent && looks.current]}
+      style={[styles.link, isCurrent && styles.current]}
     >
-      <View style={looks.sign}>
+      <View style={styles.sign}>
         {hasSign && <Sign href={link.href} size={SIGN_SIZE} />}
       </View>
       <Text
         numberOfLines={1}
-        style={[looks.label, isCurrent && looks.currentLabel]}
+        style={[styles.label, isCurrent && styles.currentLabel]}
       >
         {link.label}
       </Text>
@@ -96,7 +96,7 @@ export function DocsNavLink({ link, hasSign }: DocsNavLinkProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   link: {
     height: 32,
     flexDirection: 'row',

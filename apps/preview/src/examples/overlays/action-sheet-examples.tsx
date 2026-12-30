@@ -46,8 +46,8 @@ export function ActionSheetExamples() {
 
         <ExampleCase api={copy.closedApi} name={copy.closedName} span="third">
           <ActionSheet entrance={NO_ENTRANCE}>
-            <ActionSheetTrigger style={looks.trigger}>
-              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+            <ActionSheetTrigger style={styles.trigger}>
+              <Text style={styles.triggerLabel}>{copy.trigger}</Text>
             </ActionSheetTrigger>
 
             <ActionSheetPanel>
@@ -68,7 +68,7 @@ export function ActionSheetExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     alignSelf: 'flex-start',
     justifyContent: 'center',

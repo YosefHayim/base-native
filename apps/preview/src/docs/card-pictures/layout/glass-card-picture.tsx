@@ -7,19 +7,19 @@ import { MadeiraPicture } from '@/examples/overlays/expanding-card-pictures'
 
 export function GlassCardPicture() {
   return (
-    <View style={looks.picture}>
-      <View style={looks.behind}>
+    <View style={styles.picture}>
+      <View style={styles.behind}>
         <MadeiraPicture place="peaks" />
       </View>
-      <Glass style={looks.card}>
-        <Text style={looks.title}>{copy.sampleTitle}</Text>
-        <Text style={looks.line}>{copy.sampleLine}</Text>
+      <Glass style={styles.card}>
+        <Text style={styles.title}>{copy.sampleTitle}</Text>
+        <Text style={styles.line}>{copy.sampleLine}</Text>
       </Glass>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     width: 200,
     height: 140,

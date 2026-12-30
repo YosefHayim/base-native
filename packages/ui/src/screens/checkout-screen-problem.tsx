@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface CheckoutProblemProps {
@@ -12,23 +12,18 @@ interface CheckoutProblemProps {
 // iPhone doesn't know alerts and live regions.
 export function CheckoutProblem({ message }: CheckoutProblemProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.problem}>
-      <Icon
-        color={design.destructiveInk}
-        height={16}
-        name="warning"
-        width={16}
-      />
-      <Text style={looks.words}>{message}</Text>
+    <View style={styles.problem}>
+      <WarningIcon color={design.destructiveInk} height={16} width={16} />
+      <Text style={styles.words}>{message}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     problem: {
       flexDirection: 'row',
       gap: 8,
@@ -41,7 +36,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -22,7 +22,7 @@ import {
 } from '../buttons/thumb-menu-page'
 import { EmojiPicker } from '../choices/emoji-picker'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
@@ -31,7 +31,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { SmileIcon } from '../icons/single/smile-glyph'
 import { Entrance } from '../motion/entrance'
 import { ReactionCounts } from './reaction-picker-counts'
 import {
@@ -109,7 +109,7 @@ export function ReactionPicker({
   style,
 }: ReactionPickerProps) {
   const words = useWords('reactionPicker', englishReactionWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const screen = useModalSize()
   const direction = useDirection()
@@ -471,7 +471,7 @@ export function ReactionPicker({
                 accessible={false}
                 onPress={closeByDimPress}
                 onPressIn={rememberDimPress}
-                style={looks.dim}
+                style={styles.dim}
                 tabIndex={-1}
               />
             </Entrance>
@@ -480,7 +480,7 @@ export function ReactionPicker({
               aria-hidden={true}
               dir={direction}
               pointerEvents="none"
-              style={[looks.lifted, liftedPlace]}
+              style={[styles.lifted, liftedPlace]}
             >
               {children}
             </View>
@@ -530,7 +530,7 @@ export function ReactionPicker({
     return (
       <Entrance
         preset="grow"
-        style={[looks.panel, { left: readLeft(panelLeft, width), top, width }]}
+        style={[styles.panel, { left: readLeft(panelLeft, width), top, width }]}
       >
         <View dir={direction}>
           <EmojiPicker onValueChange={giveFromPanel} />
@@ -540,7 +540,7 @@ export function ReactionPicker({
   }
 
   return (
-    <View style={[looks.outside, style]} {...watchers} {...frameTouches}>
+    <View style={[styles.outside, style]} {...watchers} {...frameTouches}>
       <View
         accessibilityActions={spokenActions}
         accessibilityLabel={label}
@@ -551,7 +551,7 @@ export function ReactionPicker({
         }}
         onStartShouldSetResponderCapture={startHold}
         ref={frame}
-        style={looks.message}
+        style={styles.message}
         {...(Platform.OS == 'web' && webEvents)}
       >
         {holdBackPresses(children, openedByThisPress)}
@@ -567,13 +567,13 @@ export function ReactionPicker({
         onFocus={showButton}
         onPress={openByButton}
         style={[
-          looks.button,
-          align == 'start' && looks.buttonAtEnd,
-          align == 'end' && looks.buttonAtStart,
-          isButtonShown && disabled == false && looks.buttonShown,
+          styles.button,
+          align == 'start' && styles.buttonAtEnd,
+          align == 'end' && styles.buttonAtStart,
+          isButtonShown && disabled == false && styles.buttonShown,
         ]}
       >
-        <Icon color={design.mutedForeground} name="smile" width={20} />
+        <SmileIcon color={design.mutedForeground} width={20} />
       </Pressable>
 
       <ReactionCounts
@@ -599,8 +599,8 @@ const PANEL_HEIGHT = 384
 const BUTTON_SIZE = 36
 const NO_COUNTS: readonly ReactionCount[] = []
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
     },
@@ -648,7 +648,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

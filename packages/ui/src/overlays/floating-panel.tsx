@@ -28,7 +28,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { readPoints } from '../device/read-points'
 import { pickImportance } from '../device/screen-reader-reach'
@@ -191,8 +191,8 @@ function OpenPanel({
   isClosing,
   style,
 }: OpenPanelProps) {
-  const looks = useLooks(describeLooks)
-  const { surface } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { surface } = useStyles(describePanelLooks)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const isLiquid = useSelectionMotion() == 'liquid'
@@ -531,10 +531,10 @@ function OpenPanel({
 
     if (place == null || standing == null) {
       return {
-        room: [looks.standing, room, looks.unmeasured],
+        room: [styles.standing, room, styles.unmeasured],
         card: [
           surface,
-          looks.standing,
+          styles.standing,
           { left: 0, top: 0, maxHeight: windowHeight - WINDOW_MARGIN * 2 },
           widths,
           style,
@@ -546,10 +546,10 @@ function OpenPanel({
 
     if (isGrown) {
       return {
-        room: [looks.standing, room],
+        room: [styles.standing, room],
         card: [
           surface,
-          looks.standing,
+          styles.standing,
           pickHold(place, frame.height),
           widths,
           style,
@@ -587,8 +587,8 @@ function OpenPanel({
 
     return {
       room: [
-        looks.standing,
-        looks.cutting,
+        styles.standing,
+        styles.cutting,
         plate,
         {
           left: mirrorLeft(
@@ -605,7 +605,7 @@ function OpenPanel({
       card: [
         surface,
         style,
-        looks.carried,
+        styles.carried,
         {
           left: mirrorLeft(wordsPlace.left, plateInnerWidth, to.width),
           top: wordsPlace.top,
@@ -642,7 +642,7 @@ function OpenPanel({
 
   if (scrolls) {
     rows = (
-      <ScrollView keyboardShouldPersistTaps="handled" style={looks.scroller}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={styles.scroller}>
         {children}
       </ScrollView>
     )
@@ -684,7 +684,7 @@ function OpenPanel({
           collapsable={false}
           pointerEvents="none"
           ref={layerNode}
-          style={looks.layer}
+          style={styles.layer}
         />
         {ignoresTouches == false && standing != null && (
           <PressBeside onPress={onClose} standing={standing} />
@@ -700,7 +700,7 @@ function OpenPanel({
         collapsable={false}
         pointerEvents="box-none"
         ref={layerNode}
-        style={looks.layer}
+        style={styles.layer}
       >
         {card}
       </View>
@@ -716,8 +716,8 @@ function OpenPanel({
       transparent
       visible
     >
-      <View collapsable={false} ref={layerNode} style={looks.window}>
-        <WindowBackdrop onPress={pressOutside} style={looks.outside} />
+      <View collapsable={false} ref={layerNode} style={styles.window}>
+        <WindowBackdrop onPress={pressOutside} style={styles.outside} />
         <WindowTop coversBars={false}>{card}</WindowTop>
       </View>
     </Modal>
@@ -731,7 +731,7 @@ interface PressBesideProps {
 
 // Above and below the field, so the field itself can still be pressed.
 function PressBeside({ standing, onPress }: PressBesideProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { width, height } = useWindowDimensions()
   const { anchor, origin } = standing
   const anchorBottom = anchor.top + anchor.height
@@ -743,7 +743,7 @@ function PressBeside({ standing, onPress }: PressBesideProps) {
         accessible={false}
         onPress={onPress}
         style={[
-          looks.standing,
+          styles.standing,
           { left, top: -origin.top, width, height: anchor.top },
         ]}
       />
@@ -751,7 +751,7 @@ function PressBeside({ standing, onPress }: PressBesideProps) {
         accessible={false}
         onPress={onPress}
         style={[
-          looks.standing,
+          styles.standing,
           {
             left,
             top: anchorBottom - origin.top,
@@ -942,8 +942,8 @@ function useKeyboardTop() {
   return keyboardTop
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     window: {
       ...StyleSheet.absoluteFill,
     },
@@ -995,7 +995,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

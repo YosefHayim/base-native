@@ -18,12 +18,12 @@ export function DialogCardPicture() {
       cardPictureWidth={cardPictureWidth}
     >
       <StillDialogCard>
-        <View style={looks.heading}>
+        <View style={styles.heading}>
           <StillTitle>{copy.cardTitle}</StillTitle>
           <StillNote>{copy.close}</StillNote>
         </View>
         <StillNote>{copy.message}</StillNote>
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           <Button
             entrance="none"
             label={copy.cancel}
@@ -45,7 +45,7 @@ export function DialogCardPicture() {
 const cardPictureWidth = 280
 const cardPictureHeight = 184
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',

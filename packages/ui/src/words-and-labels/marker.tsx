@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from './text'
 
@@ -29,19 +29,21 @@ interface MarkerChildProps {
 }
 
 function MarkerChild({ children }: MarkerChildProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.words}>{children}</Text>
+    return <Text style={styles.words}>{children}</Text>
   }
 
   return <>{children}</>
 }
 
 function MarkerRule() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View accessibilityRole="none" accessible={false} style={looks.rule} />
+  return (
+    <View accessibilityRole="none" accessible={false} style={styles.rule} />
+  )
 }
 
 export function Marker({
@@ -50,13 +52,13 @@ export function Marker({
   style,
   entrance,
 }: MarkerProps): ReactElement {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   switch (variant) {
     case 'default':
       return (
-        <Entrance preset={entrance} style={looks.row}>
-          <View style={[looks.row, style]}>
+        <Entrance preset={entrance} style={styles.row}>
+          <View style={[styles.row, style]}>
             <MarkerChild>{children}</MarkerChild>
           </View>
         </Entrance>
@@ -64,8 +66,8 @@ export function Marker({
 
     case 'separator':
       return (
-        <Entrance preset={entrance} style={looks.row}>
-          <View style={[looks.row, style]}>
+        <Entrance preset={entrance} style={styles.row}>
+          <View style={[styles.row, style]}>
             <MarkerRule />
             <MarkerChild>{children}</MarkerChild>
             <MarkerRule />
@@ -75,8 +77,8 @@ export function Marker({
 
     case 'border':
       return (
-        <Entrance preset={entrance} style={looks.row}>
-          <View style={[looks.row, looks.border, style]}>
+        <Entrance preset={entrance} style={styles.row}>
+          <View style={[styles.row, styles.border, style]}>
             <MarkerChild>{children}</MarkerChild>
           </View>
         </Entrance>
@@ -85,14 +87,14 @@ export function Marker({
 }
 
 export function MarkerIcon({ children, style }: MarkerIconProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       accessibilityElementsHidden={true}
       accessible={false}
       importantForAccessibility="no-hide-descendants"
-      style={[looks.icon, style]}
+      style={[styles.icon, style]}
     >
       <MarkerChild>{children}</MarkerChild>
     </View>
@@ -100,17 +102,17 @@ export function MarkerIcon({ children, style }: MarkerIconProps) {
 }
 
 export function MarkerContent({ children, style }: MarkerContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.content, style]}>
+    <View style={[styles.content, style]}>
       <MarkerChild>{children}</MarkerChild>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       width: '100%',
       flexDirection: 'row',
@@ -145,7 +147,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

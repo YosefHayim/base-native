@@ -12,7 +12,7 @@ export function SpeedDialCardPicture() {
       cardPictureHeight={dialCardPictureHeight}
       cardPictureWidth={dialCardPictureWidth}
     >
-      <View style={looks.screen}>
+      <View style={styles.screen}>
         <SpeedDial
           buttons={dialButtons}
           entrance="none"
@@ -28,7 +28,7 @@ export function SpeedDialCardPicture() {
 const dialCardPictureWidth = 224
 const dialCardPictureHeight = 184
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The open dial is taller than the card, so it hangs from the bottom edge.
   screen: {
     height: dialCardPictureHeight,

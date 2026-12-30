@@ -13,14 +13,14 @@ export function CameraCaptureCardPicture() {
       entrance="none"
       lastPicture={<CameraCaptureScene side="land" zoom={1} />}
       modes={CARD_PICTURE_MODES}
-      style={looks.camera}
+      style={styles.camera}
     >
       <CameraCaptureScene side="sea" zoom={1.2} />
     </CameraCapture>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   camera: {
     width: 180,
     height: 230,

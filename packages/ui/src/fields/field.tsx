@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { tieNoteToField } from './field-note'
@@ -34,9 +34,9 @@ interface FieldErrorNote {
   message?: string
 }
 
-type FieldDirection = Looks['stack'] | Looks['row']
-type FieldLegendLook = Looks['legend'] | Looks['label']
-type MarkedColor = Looks['marked'] | null
+type FieldDirection = Styles['stack'] | Styles['row']
+type FieldLegendLook = Styles['legend'] | Styles['label']
+type MarkedColor = Styles['marked'] | null
 
 interface FieldSetProps {
   children: ReactNode
@@ -99,9 +99,9 @@ interface FieldErrorProps {
 }
 
 export function FieldSet({ children, style }: FieldSetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.set, style]}>{children}</View>
+  return <View style={[styles.set, style]}>{children}</View>
 }
 
 export function FieldLegend({
@@ -109,16 +109,16 @@ export function FieldLegend({
   style,
   variant = 'legend',
 }: FieldLegendProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickFieldLegendLook(variant, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickFieldLegendLook(variant, styles)
 
   return <Text style={[chosenLook, style]}>{children}</Text>
 }
 
 export function FieldGroup({ children, style }: FieldGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 export function Field({
@@ -129,15 +129,15 @@ export function Field({
   style,
   entrance,
 }: FieldProps) {
-  const looks = useLooks(describeLooks)
-  const chosenDirection = pickFieldDirection(orientation, looks)
-  const disabledLook = disabled && looks.disabled
+  const styles = useStyles(createStyles)
+  const chosenDirection = pickFieldDirection(orientation, styles)
+  const disabledLook = disabled && styles.disabled
   const fieldRef = useRef<ViewInstance | null>(null)
   const fieldInvalid: FieldInvalid = { isInvalid: invalid, fieldRef }
   const fieldStyle = [chosenDirection, disabledLook]
 
   return (
-    <Entrance preset={entrance} style={[looks.fill, style]}>
+    <Entrance preset={entrance} style={[styles.fill, style]}>
       <SharedFieldInvalid value={fieldInvalid}>
         <View
           accessibilityRole="group"
@@ -153,64 +153,66 @@ export function Field({
 }
 
 export function FieldContent({ children, style }: FieldContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.details, style]}>{children}</View>
+  return <View style={[styles.details, style]}>{children}</View>
 }
 
 export function FieldLabel({ children, style }: FieldLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const markedColor = useMarkedColor()
 
-  return <Text style={[looks.label, markedColor, style]}>{children}</Text>
+  return <Text style={[styles.label, markedColor, style]}>{children}</Text>
 }
 
 export function FieldTitle({ children, style }: FieldTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const markedColor = useMarkedColor()
 
-  return <Text style={[looks.label, markedColor, style]}>{children}</Text>
+  return <Text style={[styles.label, markedColor, style]}>{children}</Text>
 }
 
 export function FieldDescription({ children, style }: FieldDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const markedColor = useMarkedColor()
 
-  return <Text style={[looks.description, markedColor, style]}>{children}</Text>
+  return (
+    <Text style={[styles.description, markedColor, style]}>{children}</Text>
+  )
 }
 
 function FieldSeparatorLabel({ children }: FieldSeparatorLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.separatorWords}>{children}</Text>
+    return <Text style={styles.separatorWords}>{children}</Text>
   }
 
   return <View>{children}</View>
 }
 
 export function FieldSeparator({ children, style }: FieldSeparatorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // The row keeps flex on the width, so the line does not grow taller.
   if (children != null) {
     return (
-      <View style={[looks.separator, style]}>
-        <View style={looks.rule} />
+      <View style={[styles.separator, style]}>
+        <View style={styles.rule} />
         <FieldSeparatorLabel>{children}</FieldSeparatorLabel>
-        <View style={looks.rule} />
+        <View style={styles.rule} />
       </View>
     )
   }
 
   return (
-    <View style={[looks.separator, style]}>
-      <View style={looks.rule} />
+    <View style={[styles.separator, style]}>
+      <View style={styles.rule} />
     </View>
   )
 }
 
 export function FieldError({ children, errors, style }: FieldErrorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const markedColor = useMarkedColor()
   const messages = listFieldErrorMessages(errors)
   const singleMessage = readSingleMessage(messages)
@@ -238,7 +240,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
       <Text
         accessibilityRole="alert"
         nativeID={errorId}
-        style={[looks.error, markedColor, style]}
+        style={[styles.error, markedColor, style]}
       >
         {children}
       </Text>
@@ -254,7 +256,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
       <Text
         accessibilityRole="alert"
         nativeID={errorId}
-        style={[looks.error, markedColor, style]}
+        style={[styles.error, markedColor, style]}
       >
         {singleMessage}
       </Text>
@@ -263,7 +265,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
 
   function showFieldErrorLine(message: string) {
     return (
-      <Text key={message} style={[looks.error, markedColor, style]}>
+      <Text key={message} style={[styles.error, markedColor, style]}>
         {message}
       </Text>
     )
@@ -273,7 +275,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
     <View
       accessibilityRole="alert"
       nativeID={errorId}
-      style={looks.errorColumn}
+      style={styles.errorColumn}
     >
       {messages.map(showFieldErrorLine)}
     </View>
@@ -281,8 +283,8 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
 }
 const FIELD_FONT_WEIGHT = '500' as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       width: '100%',
     },
@@ -358,46 +360,46 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickFieldDirection(
   orientation: FieldOrientation,
-  looks: Looks,
+  styles: Styles,
 ): FieldDirection {
   switch (orientation) {
     case 'vertical':
-      return looks.stack
+      return styles.stack
 
     case 'horizontal':
-      return looks.row
+      return styles.row
 
     case 'responsive':
-      return looks.stack
+      return styles.stack
   }
 }
 
 function pickFieldLegendLook(
   variant: FieldLegendVariant,
-  looks: Looks,
+  styles: Styles,
 ): FieldLegendLook {
   switch (variant) {
     case 'legend':
-      return looks.legend
+      return styles.legend
 
     case 'label':
-      return looks.label
+      return styles.label
   }
 }
 
 function useMarkedColor(): MarkedColor {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fieldInvalid = useContext(SharedFieldInvalid)
 
   if (fieldInvalid.isInvalid) {
-    return looks.marked
+    return styles.marked
   }
 
   return null
@@ -453,4 +455,4 @@ const SharedFieldInvalid = createContext<FieldInvalid>({
   fieldRef: null,
 })
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -58,11 +58,11 @@ function FoundRow({ icon, name, detail, onChoose }: FoundRowProps) {
   return (
     <CommandItem
       onPress={chooseThis}
-      style={looks.row}
+      style={styles.row}
       value={`${name} ${detail}`}
     >
       <Icon color="mutedForeground" height={18} name={icon} width={18} />
-      <Text style={looks.rowName}>{name}</Text>
+      <Text style={styles.rowName}>{name}</Text>
       <CommandShortcut>{detail}</CommandShortcut>
     </CommandItem>
   )
@@ -82,19 +82,19 @@ export function FindAnything() {
   }
 
   return (
-    <View style={looks.find}>
+    <View style={styles.find}>
       <Pressable
         accessibilityRole="button"
         onPress={openSearch}
-        style={looks.findButton}
+        style={styles.findButton}
       >
         <Icon color="mutedForeground" height={18} name="search" width={18} />
-        <Text style={looks.findWords}>{copy.findOpen}</Text>
+        <Text style={styles.findWords}>{copy.findOpen}</Text>
       </Pressable>
 
-      <View style={looks.found}>
-        <Text style={looks.time}>{copy.findOpenNow}</Text>
-        <Text aria-live="polite" style={looks.foundName}>
+      <View style={styles.found}>
+        <Text style={styles.time}>{copy.findOpenNow}</Text>
+        <Text aria-live="polite" style={styles.foundName}>
           {foundName}
         </Text>
       </View>
@@ -105,13 +105,13 @@ export function FindAnything() {
         open={isOpen}
         title={copy.findTitle}
       >
-        <CommandInput placeholder={copy.findPlaceholder} style={looks.field} />
+        <CommandInput placeholder={copy.findPlaceholder} style={styles.field} />
 
-        <CommandList style={looks.list}>
+        <CommandList style={styles.list}>
           <CommandEmpty>{copy.findEmpty}</CommandEmpty>
 
           <CommandGroup>
-            <Text style={looks.heading}>{copy.findTonight}</Text>
+            <Text style={styles.heading}>{copy.findTonight}</Text>
 
             {copy.findGuests.map(function showGuest(guest) {
               return (
@@ -129,7 +129,7 @@ export function FindAnything() {
           <CommandSeparator />
 
           <CommandGroup>
-            <Text style={looks.heading}>{copy.findScreens}</Text>
+            <Text style={styles.heading}>{copy.findScreens}</Text>
             <FoundRow
               detail=""
               icon="map"
@@ -168,11 +168,11 @@ export function ChangeReservation() {
   }
 
   return (
-    <View style={looks.change}>
-      <View style={looks.reservation}>
-        <View style={looks.reservationWords}>
-          <Text style={looks.guest}>{copy.changeGuest}</Text>
-          <Text aria-live="polite" style={looks.time}>
+    <View style={styles.change}>
+      <View style={styles.reservation}>
+        <View style={styles.reservationWords}>
+          <Text style={styles.guest}>{copy.changeGuest}</Text>
+          <Text aria-live="polite" style={styles.time}>
             {time}
           </Text>
         </View>
@@ -195,31 +195,31 @@ export function ChangeReservation() {
             <CommandItem
               disabled={isSeated}
               onPress={seatGuests}
-              style={looks.row}
+              style={styles.row}
               value={copy.changeSeat}
             >
               <Icon height={18} name="check" width={18} />
-              <Text style={looks.rowName}>{copy.changeSeat}</Text>
+              <Text style={styles.rowName}>{copy.changeSeat}</Text>
             </CommandItem>
 
             <CommandItem
               disabled={isSeated || isMoved}
               onPress={moveToLater}
-              style={looks.row}
+              style={styles.row}
               value={copy.changeMove}
             >
               <Icon height={18} name="clock" width={18} />
-              <Text style={looks.rowName}>{copy.changeMove}</Text>
+              <Text style={styles.rowName}>{copy.changeMove}</Text>
             </CommandItem>
 
             <CommandItem
               disabled={isSeated == false && isMoved == false}
               onPress={startAgain}
-              style={looks.row}
+              style={styles.row}
               value={copy.changeUndo}
             >
               <Icon height={18} name="undo" width={18} />
-              <Text style={looks.rowName}>{copy.changeUndo}</Text>
+              <Text style={styles.rowName}>{copy.changeUndo}</Text>
             </CommandItem>
           </CommandGroup>
         </CommandList>
@@ -251,10 +251,10 @@ export function SayWhatIsWrong() {
                 disabled={isChanged}
                 key={setting.id}
                 onPress={changeSetting}
-                style={looks.row}
+                style={styles.row}
                 value={`${setting.name} ${setting.alsoCalled}`}
               >
-                <Text style={looks.rowName}>{setting.name}</Text>
+                <Text style={styles.rowName}>{setting.name}</Text>
                 {isChanged && <CommandShortcut>{setting.next}</CommandShortcut>}
                 {isChanged == false && (
                   <CommandShortcut>{setting.now}</CommandShortcut>
@@ -268,7 +268,7 @@ export function SayWhatIsWrong() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   find: {
     width: '100%',
     maxWidth: 420,

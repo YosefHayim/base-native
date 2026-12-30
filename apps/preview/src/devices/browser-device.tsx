@@ -41,31 +41,31 @@ export function BrowserDevice({
   }
 
   return (
-    <View style={[looks.window, { width, height }]} testID="device">
-      <View aria-hidden style={looks.tabs}>
-        <View style={looks.dots}>
+    <View style={[styles.window, { width, height }]} testID="device">
+      <View aria-hidden style={styles.tabs}>
+        <View style={styles.dots}>
           {windowDots.map(function showDot(dot) {
             return <WindowDot key={dot.name} color={dot.color} />
           })}
         </View>
 
-        <View style={looks.tab}>
+        <View style={styles.tab}>
           <TabShape />
-          <View style={looks.tabWords}>
+          <View style={styles.tabWords}>
             <TabSign />
-            <Text numberOfLines={1} style={looks.tabTitle}>
+            <Text numberOfLines={1} style={styles.tabTitle}>
               {title}
             </Text>
             <Icon color={signColor} height={11} name="close" width={11} />
           </View>
         </View>
 
-        <View style={looks.newTab}>
+        <View style={styles.newTab}>
           <Icon color={signColor} height={14} name="plus" width={14} />
         </View>
       </View>
 
-      <View style={looks.tools}>
+      <View style={styles.tools}>
         <Pressable
           accessibilityLabel={en.stageBrowserBack}
           accessibilityRole="button"
@@ -78,13 +78,13 @@ export function BrowserDevice({
           <Icon color={backColor} height={16} name="arrow-left" width={16} />
         </Pressable>
 
-        <View aria-hidden style={looks.drawnTools}>
+        <View aria-hidden style={styles.drawnTools}>
           <Icon color={quietColor} height={16} name="arrow-right" width={16} />
           <Icon color={signColor} height={15} name="refresh" width={15} />
 
-          <View style={looks.address}>
+          <View style={styles.address}>
             <Icon color={signColor} height={12} name="lock" width={12} />
-            <Text numberOfLines={1} style={looks.addressLetters}>
+            <Text numberOfLines={1} style={styles.addressLetters}>
               {en.stageWebAddress}
             </Text>
           </View>
@@ -93,10 +93,10 @@ export function BrowserDevice({
         </View>
       </View>
 
-      <View style={looks.page} testID="app-screen">
+      <View style={styles.page} testID="app-screen">
         {children}
       </View>
-      <View style={looks.rim} />
+      <View style={styles.rim} />
     </View>
   )
 }
@@ -160,7 +160,7 @@ function TabShape() {
   return (
     <Svg
       height={TAB_HEIGHT}
-      style={looks.tabShape}
+      style={styles.tabShape}
       viewBox={`${-FOOT} 0 ${TAB_WIDTH + FOOT * 2} ${TAB_HEIGHT}`}
       width={TAB_WIDTH + FOOT * 2}
     >
@@ -212,7 +212,7 @@ const rimLight = [
   `inset 0px 0px 0px 1px ${readMetalColor('windowInside')}`,
 ].join(', ')
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     borderRadius: 13,
     borderCurve: 'continuous',

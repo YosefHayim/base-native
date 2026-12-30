@@ -9,7 +9,7 @@ export function SunPathCardPicture() {
       draggable={false}
       label={copy.showcaseLabel}
       size="sm"
-      style={looks.sky}
+      style={styles.sky}
       sunrise={371}
       sunset={1265}
       value={1200}
@@ -17,7 +17,7 @@ export function SunPathCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sky: {
     width: 200,
     alignSelf: 'center',

@@ -9,7 +9,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { mixColors } from '../design/mix-colors'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
@@ -52,22 +52,22 @@ export function PassportPage({
   onTouchPaper,
   onLandingEnd,
 }: PassportPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <PaperPrint />
 
-      <View style={looks.heading}>
-        <Text numberOfLines={1} style={looks.title}>
+      <View style={styles.heading}>
+        <Text numberOfLines={1} style={styles.title}>
           {title}
         </Text>
-        <Text style={looks.pageNumber}>{pageNumber}</Text>
+        <Text style={styles.pageNumber}>{pageNumber}</Text>
       </View>
 
       {isBookEmpty && (
-        <View style={looks.emptyPlace}>
-          <Text style={looks.emptyWords}>{emptyWords}</Text>
+        <View style={styles.emptyPlace}>
+          <Text style={styles.emptyWords}>{emptyWords}</Text>
         </View>
       )}
 
@@ -99,7 +99,7 @@ export function PassportPage({
 // The fine two-color print of a passport, the thread that holds the pages, and
 // the shade where the page bends into the back of the book.
 function PaperPrint() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const drawingId = `paper-${useId().replaceAll(':', '')}`
@@ -115,7 +115,7 @@ function PaperPrint() {
   return (
     <View
       aria-hidden
-      style={[looks.print, isRightToLeft && looks.printFromTheRight]}
+      style={[styles.print, isRightToLeft && styles.printFromTheRight]}
     >
       <Svg
         height="100%"
@@ -178,8 +178,8 @@ function PaperPrint() {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       width: '100%',
       height: '100%',
@@ -239,7 +239,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const PAPER_WAVES = drawPaperWaves()
@@ -248,4 +248,4 @@ const PAPER_ROSETTE = drawPaperRosette()
 // A shadow is dark in every design.
 const SHADE = '#000000'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

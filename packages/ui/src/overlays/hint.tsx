@@ -15,7 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -76,7 +76,7 @@ export function Hint({
   style,
   entrance,
 }: HintProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -145,7 +145,7 @@ export function Hint({
   }
 
   return (
-    <View style={[looks.anchor, style]}>
+    <View style={[styles.anchor, style]}>
       <HintCallout
         controlWidth={controlWidth}
         entrance={entrance}
@@ -177,7 +177,7 @@ function HintCallout({
   message,
   onCalloutTap,
 }: HintCalloutProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isHidden) {
     return null
@@ -187,10 +187,10 @@ function HintCallout({
     <Entrance preset={entrance}>
       <View
         onPointerDownCapture={onCalloutTap}
-        style={[looks.callout, readCalloutWidth(controlWidth)]}
+        style={[styles.callout, readCalloutWidth(controlWidth)]}
       >
-        <Text style={looks.messageWords}>{message}</Text>
-        <View style={[looks.tail, readTailPlace(controlWidth)]} />
+        <Text style={styles.messageWords}>{message}</Text>
+        <View style={[styles.tail, readTailPlace(controlWidth)]} />
       </View>
     </Entrance>
   )
@@ -226,7 +226,7 @@ function readInBuiltPage() {
 }
 
 function HintPageCatcher({ isOpen, message, onPageTap }: HintPageCatcherProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // A web page built ahead of time cannot hold a modal, so there it waits for the screen.
   const isOnScreen = useSyncExternalStore(
     subscribeToNothing,
@@ -246,7 +246,7 @@ function HintPageCatcher({ isOpen, message, onPageTap }: HintPageCatcherProps) {
       transparent
       visible
     >
-      <View ref={focusWindow} style={looks.pageCatcher} tabIndex={-1}>
+      <View ref={focusWindow} style={styles.pageCatcher} tabIndex={-1}>
         {/* On a phone the window hides the callout from a screen reader, so its
             words are read here and a double tap closes it. A keyboard has
             Escape. */}
@@ -254,7 +254,7 @@ function HintPageCatcher({ isOpen, message, onPageTap }: HintPageCatcherProps) {
           accessibilityLabel={message}
           accessibilityRole="button"
           onPress={onPageTap}
-          style={looks.pageCatcher}
+          style={styles.pageCatcher}
           tabIndex={-1}
         />
       </View>
@@ -268,8 +268,8 @@ const tailTurn = '45deg'
 const HINT_CALLOUT_MAX_WIDTH = 240
 const MESSAGE_LINE_HEIGHT = 20
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     anchor: {
       alignItems: 'flex-start',
       alignSelf: 'flex-start',
@@ -307,7 +307,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickMember(host: object, memberName: string): unknown {
@@ -358,4 +358,4 @@ function findPageTarget(): PageTarget | null {
   return documentHost
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

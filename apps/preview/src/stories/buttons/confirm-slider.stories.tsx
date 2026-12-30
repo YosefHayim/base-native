@@ -133,7 +133,7 @@ function GrowingBill() {
   }
 
   return (
-    <View style={looks.bill}>
+    <View style={styles.bill}>
       <ConfirmSlider
         confirmedLabel={copy.showcase.paid}
         label={`Slide to pay ${price}`}
@@ -168,7 +168,7 @@ function RefusedBill() {
   }
 
   return (
-    <View style={looks.bill}>
+    <View style={styles.bill}>
       <ConfirmSlider
         confirmed={false}
         confirmedLabel={copy.showcase.paid}
@@ -268,7 +268,7 @@ function RestlessTrip() {
   }
 
   return (
-    <View style={looks.bill}>
+    <View style={styles.bill}>
       <ConfirmSlider
         confirmed={false}
         confirmedLabel={copy.showcase.paid}
@@ -347,7 +347,7 @@ const BESIDE_THE_PLATE = 120
 const LONGER_THAN_A_HOLD = 1600
 const LONG_WAIT = { timeout: 8000 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bill: { gap: 16, width: 320, padding: 24 },
 })
 

@@ -7,10 +7,10 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
 import { CheckMark } from '../icons/check-mark'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface ReasonsProps {
@@ -35,7 +35,7 @@ export function Reasons({
   onReasonPress,
   onClose,
 }: ReasonsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [contentHeight, setContentHeight] = useState(0)
   const shownHeight = useGlide({
@@ -50,41 +50,41 @@ export function Reasons({
   }
 
   function pickReasonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.reason, pressed && looks.reasonPressed]
+    return [styles.reason, pressed && styles.reasonPressed]
   }
 
   return (
     <View
       aria-hidden={isOpen == false}
       inert={isOpen == false}
-      style={[looks.window, windowLook]}
+      style={[styles.window, windowLook]}
     >
-      <View onLayout={measureContent} style={looks.content}>
+      <View onLayout={measureContent} style={styles.content}>
         {isAnswered && (
-          <View style={[looks.panel, looks.thanks]}>
+          <View style={[styles.panel, styles.thanks]}>
             <CheckMark color={design.primaryInk} />
-            <Text accessibilityLiveRegion="polite" style={looks.title}>
+            <Text accessibilityLiveRegion="polite" style={styles.title}>
               {thanksLabel}
             </Text>
           </View>
         )}
 
         {isAnswered == false && (
-          <View style={looks.panel}>
-            <View style={looks.heading}>
-              <Text style={looks.title}>{title}</Text>
+          <View style={styles.panel}>
+            <View style={styles.heading}>
+              <Text style={styles.title}>{title}</Text>
               <Pressable
                 accessibilityLabel={closeLabel}
                 accessibilityRole="button"
                 hitSlop={CLOSE_TOUCH_ROOM}
                 onPress={onClose}
-                style={looks.close}
+                style={styles.close}
               >
-                <CloseMark color={design.mutedForeground} size={14} />
+                <CloseIcon color={design.mutedForeground} width={14} />
               </Pressable>
             </View>
 
-            <View style={looks.reasons}>
+            <View style={styles.reasons}>
               {reasons.map(function showReason(reason) {
                 function chooseReason() {
                   onReasonPress(reason)
@@ -97,7 +97,7 @@ export function Reasons({
                     onPress={chooseReason}
                     style={pickReasonLook}
                   >
-                    <Text style={looks.reasonWords}>{reason}</Text>
+                    <Text style={styles.reasonWords}>{reason}</Text>
                   </Pressable>
                 )
               })}
@@ -111,8 +111,8 @@ export function Reasons({
 
 const CLOSE_TOUCH_ROOM = 10
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     window: {
       overflow: 'hidden',
     },
@@ -180,7 +180,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

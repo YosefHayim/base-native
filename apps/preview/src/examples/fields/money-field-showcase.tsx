@@ -18,9 +18,9 @@ export function MoneyFieldShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
       <MoneyField
@@ -41,9 +41,9 @@ export function MoneyFieldShowcase() {
         onValueChange={setTipCents}
       />
 
-      <View style={looks.total}>
-        <Text style={looks.note}>{copy.showcaseEach}</Text>
-        <Text style={looks.amount}>{writeDollars(eachCents)}</Text>
+      <View style={styles.total}>
+        <Text style={styles.note}>{copy.showcaseEach}</Text>
+        <Text style={styles.amount}>{writeDollars(eachCents)}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -68,7 +68,7 @@ function writeDollars(cents: number) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

@@ -7,13 +7,13 @@ const trail = [copy.homeFolder, ...copy.folders]
 
 export function BreadcrumbCardPicture() {
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <Breadcrumb crumbs={trail} entrance="none" />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Room for the pile, one page above and this page.
   place: {
     width: 184,

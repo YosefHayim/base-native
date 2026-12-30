@@ -21,7 +21,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -31,7 +31,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -122,7 +122,7 @@ export function NotificationStack({
   style,
   entrance,
 }: NotificationStackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('notificationStack', englishWords, passedWords)
   const { fontScale } = useWindowDimensions()
   const isRightToLeft = useRightToLeft()
@@ -228,7 +228,7 @@ export function NotificationStack({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <Animated.View
         accessibilityLabel={label}
         onKeyDown={handleKeyDown}
@@ -236,8 +236,8 @@ export function NotificationStack({
         style={{ height: shownHeight }}
       >
         {isOpen && (
-          <Entrance preset="fade" style={looks.header}>
-            <Text numberOfLines={1} style={looks.label}>
+          <Entrance preset="fade" style={styles.header}>
+            <Text numberOfLines={1} style={styles.label}>
               {label}
             </Text>
 
@@ -331,7 +331,7 @@ function StackCard({
   onPress,
   onRemove,
 }: StackCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const place = placeCard({ index, isOpen, cardHeight })
@@ -475,8 +475,8 @@ function StackCard({
       onPointerEnter={startHover}
       onPointerLeave={endHover}
       style={[
-        looks.card,
-        isBehind && looks.behindCard,
+        styles.card,
+        isBehind && styles.behindCard,
         {
           height: cardHeight,
           zIndex: FRONT_LAYER - index,
@@ -500,22 +500,22 @@ function StackCard({
         onKeyDown={handleKeyDown}
         onPress={handlePress}
         ref={pressable}
-        style={looks.face}
+        style={styles.face}
         tabIndex={pickTabIndex(isBehind)}
       >
         {notification.media}
 
-        <View style={looks.words}>
-          <View style={looks.titleRow}>
-            <Text numberOfLines={1} style={looks.title}>
+        <View style={styles.words}>
+          <View style={styles.titleRow}>
+            <Text numberOfLines={1} style={styles.title}>
               {notification.title}
             </Text>
             {notification.time != null && (
-              <Text style={looks.time}>{notification.time}</Text>
+              <Text style={styles.time}>{notification.time}</Text>
             )}
           </View>
 
-          <Text numberOfLines={2} style={looks.description}>
+          <Text numberOfLines={2} style={styles.description}>
             {notification.description}
           </Text>
         </View>
@@ -527,9 +527,9 @@ function StackCard({
           accessibilityRole="button"
           hitSlop={6}
           onPress={removeByButton}
-          style={[looks.remove, isCrossShown && looks.shownRemove]}
+          style={[styles.remove, isCrossShown && styles.shownRemove]}
         >
-          <CloseMark size={12} />
+          <CloseIcon width={12} />
         </Pressable>
       )}
     </Animated.View>
@@ -550,16 +550,16 @@ interface HeaderButtonProps {
 }
 
 function HeaderButton({ label, onPress }: HeaderButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityRole="button"
       hitSlop={8}
       onPress={onPress}
-      style={looks.headerButton}
+      style={styles.headerButton}
     >
-      <Text style={looks.headerButtonLabel}>{label}</Text>
+      <Text style={styles.headerButtonLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -608,8 +608,8 @@ function pickTabIndex(isBehind: boolean) {
   return 0
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       // The cards lie behind each other inside the pile, never behind the page.
@@ -714,7 +714,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

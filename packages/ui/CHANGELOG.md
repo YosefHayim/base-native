@@ -1,5 +1,57 @@
 # What changed in Touchmade
 
+## 5.0.0, not released
+
+`npx touchmade add button` now writes one file, `components/ui/button.tsx` (`src/components/ui/button.tsx` in an app with a `src` folder). Its other imports come from the `touchmade` package.
+
+- The command installs `touchmade`, and `react-native-svg` only when the component draws with it. `--no-install` skips that. `react-native-svg` is now an optional peer dependency.
+- The shared parts are updated through npm. Only the copied file is your app's own.
+- If your app has its own copy of a button, other components you add use that copy. A part that stays in the package keeps the button of the package.
+- When your app has an older `touchmade`, `add` installs the one that the new component needs.
+- `npx touchmade init` writes `touchmade.json` and `components/ui/app-design.tsx`, with your app's design.
+- A kit copies only what was picked.
+- New names: `useStyles`, `createStyles` and `prepareStyles` replace `useLooks`, `createLooks` and `prepareLooks`.
+
+### Coming from version 4
+
+An app with components in folders keeps working and keeps getting whole folders. To change over:
+
+1. Save your own changes to the files in `components/ui`.
+2. Delete the folder.
+3. Add your components again, then put your changes back.
+
+### The button does one job
+
+A button with a label, an icon, a look, a size and `onPress` or `disabled` needs no change. What it did besides a press is now a component of its own, so you add it only when you need it.
+
+| In version 4                                                                         | Now                                                                      |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `<Button status onStatusChange failedReason>`                                        | `<StatusButton status onStatusChange failedReason>`                      |
+| `<Button disabled disabledReason>`                                                   | `<StatusButton disabled disabledReason>`                                 |
+| `<Button confirm={{ question: 'Sure?', yes: 'Delete', no: 'Keep' }}>`                | `<ConfirmButton question="Sure?" words={{ yes: 'Delete', no: 'Keep' }}>` |
+| `<Button count hasDot>`                                                              | `<CountButton count hasDot>`                                             |
+| The words `button.finished`, `button.failed`, `button.loading` and `button.tryAgain` | `statusButton.finished` and so on                                        |
+| The words `button.yes` and `button.no`                                               | `confirmButton.yes` and `confirmButton.no`                               |
+
+A button can't count and show a status at the same time any more.
+
+### New
+
+- **Five ways a button moves:** Liquid, as before, and Jelly, Key, Ink and Magnet. Change `usualMovement` in your `button.tsx`, and import the movement from `touchmade/press-movements/jelly`.
+- **`gliding-list`:** rows glide to their new place when one is added, removed or moved.
+- **`entrance-group` and `entrance-words`:** parts or words appear one after another when you reach them.
+- **`glass-drop`:** a clear drop in front of the tabs. Pass it to a tab bar or tabs with `drop`.
+- **`skeleton-group`:** one light over all loading plates, and the content fades in.
+- **`crossed-out-text`:** a line runs through a finished task.
+- **Icons one by one:** `touchmade/icons/bell` brings only that icon. Nine of them can move, such as `touchmade/moving-icons/bell`.
+
+### Better in the components you know
+
+- **Checkbox:** the check is drawn line by line.
+- **Slider:** it gives way a little past its end, and springs back.
+- **Swipe action:** it takes any content, answers a quick flick, and can press one action with a full pull.
+- **Toast:** in a sheet it always stands at the bottom, where it covers neither the title nor the buttons, and it keeps its time when a dialog opens.
+
 ## 4.1.0
 
 12 new components, and nothing to change in your app.

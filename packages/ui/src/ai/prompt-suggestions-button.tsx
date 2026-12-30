@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
 import { Text } from '../words-and-labels/text'
 
 export type PromptSuggestionsVariant = 'chip' | 'card'
@@ -46,7 +47,7 @@ export function SuggestionButton({
   isDisabled,
   onPress,
 }: SuggestionButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isReached, setIsReached] = useState(false)
   const presence = useMoved(Number(isLeftOut == false))
   const arrow = useMoved(Number(isReached || isPicked))
@@ -66,12 +67,12 @@ export function SuggestionButton({
 
   function pickPlateLook({ pressed, hovered = false }: HoverState) {
     return [
-      looks.plate,
-      isCard && looks.card,
-      isCard == false && looks.chip,
-      hovered && looks.plateTouched,
-      pressed && looks.platePressed,
-      isPicked && looks.platePicked,
+      styles.plate,
+      isCard && styles.card,
+      isCard == false && styles.chip,
+      hovered && styles.plateTouched,
+      pressed && styles.platePressed,
+      isPicked && styles.platePicked,
     ]
   }
 
@@ -85,7 +86,7 @@ export function SuggestionButton({
   return (
     <Animated.View
       role="listitem"
-      style={[presenceLook, isCard && pickCardPlace(layout, looks)]}
+      style={[presenceLook, isCard && pickCardPlace(layout, styles)]}
     >
       <Pressable
         accessibilityLabel={writeSpokenWords(suggestion)}
@@ -107,21 +108,21 @@ export function SuggestionButton({
 }
 
 function ChipFace({ suggestion }: Pick<FaceProps, 'suggestion'>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
       {suggestion.icon != null && (
         <Icon color="mutedForeground" name={suggestion.icon} width={16} />
       )}
-      <Text style={looks.title}>{suggestion.title}</Text>
+      <Text style={styles.title}>{suggestion.title}</Text>
     </>
   )
 }
 
 // The arrow comes up when the card is reached: this one will be sent.
 function CardFace({ suggestion, arrow }: FaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const arrowRise = arrow.interpolate({
     inputRange: [0, 1],
     outputRange: [6, 0],
@@ -131,20 +132,20 @@ function CardFace({ suggestion, arrow }: FaceProps) {
   return (
     <>
       {suggestion.icon != null && (
-        <View style={looks.cardIcon}>
+        <View style={styles.cardIcon}>
           <Icon color="mutedForeground" name={suggestion.icon} width={18} />
         </View>
       )}
 
-      <View style={looks.words}>
-        <Text style={looks.title}>{suggestion.title}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{suggestion.title}</Text>
         {suggestion.description != null && (
-          <Text style={looks.description}>{suggestion.description}</Text>
+          <Text style={styles.description}>{suggestion.description}</Text>
         )}
       </View>
 
-      <Animated.View aria-hidden style={[looks.arrow, arrowLook]}>
-        <Icon color="foreground" name="arrow-up" width={16} />
+      <Animated.View aria-hidden style={[styles.arrow, arrowLook]}>
+        <ArrowUpIcon color="foreground" width={16} />
       </Animated.View>
     </>
   )
@@ -186,8 +187,8 @@ const MOVE_MILLISECONDS = 180
 const LEFT_OUT_INK = 0.4
 const CARD_WIDTH = 216
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       borderWidth: 1,
       borderColor: design.border,
@@ -253,17 +254,17 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickCardPlace(layout: 'row' | 'wrap', looks: Looks) {
+function pickCardPlace(layout: 'row' | 'wrap', styles: Styles) {
   if (layout == 'row') {
-    return looks.cardInRow
+    return styles.cardInRow
   }
 
-  return looks.cardInWrap
+  return styles.cardInWrap
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -10,7 +10,7 @@ import {
 
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useScrollsUnlessThrown } from './use-scrolls-unless-thrown'
 
 interface TossBinSlotProps {
@@ -40,7 +40,7 @@ export function TossBinSlot({
   onLose,
   onPress,
 }: TossBinSlotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const touchAreaRef = useRef<ComponentRef<typeof View>>(null)
 
   useScrollsUnlessThrown(touchAreaRef)
@@ -77,7 +77,7 @@ export function TossBinSlot({
   }
 
   return (
-    <View onLayout={onMeasure} style={looks.cell}>
+    <View onLayout={onMeasure} style={styles.cell}>
       <View
         accessibilityActions={[{ name: 'activate', label }]}
         accessibilityLabel={label}
@@ -93,16 +93,16 @@ export function TossBinSlot({
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={takesTouch}
         ref={touchAreaRef}
-        style={[looks.touchArea, disabled && looks.disabled]}
+        style={[styles.touchArea, disabled && styles.disabled]}
         tabIndex={pickTabIndex(disabled)}
         {...(Platform.OS == 'web' && { onClick: handleWebClick })}
       >
-        {isAway && <View style={looks.freePlace} />}
+        {isAway && <View style={styles.freePlace} />}
 
         <View
           aria-hidden={isAway}
           pointerEvents="none"
-          style={[looks.thing, isAway && looks.awayThing]}
+          style={[styles.thing, isAway && styles.awayThing]}
         >
           {children}
         </View>
@@ -123,8 +123,8 @@ function pickTabIndex(disabled: boolean) {
   return 0
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     cell: {
       width: '50%',
       padding: CELL_GAP / 2,
@@ -159,9 +159,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 export const CELL_GAP = 8
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

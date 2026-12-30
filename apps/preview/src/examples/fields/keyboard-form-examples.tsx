@@ -40,7 +40,7 @@ function ShortForm({ bar, isCityLocked = false }: ShortFormProps) {
   const [doorCode, setDoorCode] = useState('')
 
   return (
-    <View style={looks.screen}>
+    <View style={styles.screen}>
       <KeyboardForm bar={bar}>
         <TextField
           label={copy.streetLabel}
@@ -66,7 +66,7 @@ function ShortForm({ bar, isCityLocked = false }: ShortFormProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     height: 240,

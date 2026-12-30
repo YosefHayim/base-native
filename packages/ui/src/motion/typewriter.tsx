@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 
@@ -56,7 +56,7 @@ function TypedLines({
   variant = 'default',
   style,
 }: TypewriterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [letterCounts] = useState(lines.map(countLetters))
   const [step, setStep] = useState(FIRST_STEP)
@@ -116,7 +116,7 @@ function TypedLines({
     return (
       <View
         key={`${lineIndex} ${line}`}
-        style={isLooping && looks.lineInOnePlace}
+        style={isLooping && styles.lineInOnePlace}
       >
         <TypedLine
           hasCaret={isCurrentLine && isStandingStill == false}
@@ -136,13 +136,13 @@ function TypedLines({
   }
 
   return (
-    <View style={[looks.frame, style]}>
-      <View aria-hidden style={pickLinesLook(isLooping, looks)}>
+    <View style={[styles.frame, style]}>
+      <View aria-hidden style={pickLinesLook(isLooping, styles)}>
         {lines.map(showLine)}
       </View>
 
-      <View style={looks.spokenFrame}>
-        <Text style={[pickLetters(size, looks), looks.untypedLetters]}>
+      <View style={styles.spokenFrame}>
+        <Text style={[pickLetters(size, styles), styles.untypedLetters]}>
           {lines.join('\n')}
         </Text>
       </View>
@@ -158,7 +158,7 @@ function TypedLine({
   size,
   variant,
 }: TypedLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const letters = Array.from(line)
   const typedLetters = letters.slice(0, letterCount).join('')
   const untypedLetters = letters.slice(letterCount).join('')
@@ -166,17 +166,17 @@ function TypedLine({
   // The letters to come are there without a colour. They hold the place, so a
   // word never jumps to the next line while it is typed.
   return (
-    <Text style={[pickLetters(size, looks), pickInk(variant, looks)]}>
+    <Text style={[pickLetters(size, styles), pickInk(variant, styles)]}>
       {typedLetters}
       {hasCaret && <Caret isBlinking={isCaretBlinking} />}
       {hasCaret == false && <Text>{CARET_SPACE}</Text>}
-      <Text style={looks.untypedLetters}>{untypedLetters}</Text>
+      <Text style={styles.untypedLetters}>{untypedLetters}</Text>
     </Text>
   )
 }
 
 function Caret({ isBlinking }: CaretProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isDark, setIsDark] = useState(false)
 
   useEffect(
@@ -203,7 +203,7 @@ function Caret({ isBlinking }: CaretProps) {
     return <Text>{CARET_SPACE}</Text>
   }
 
-  return <Text style={looks.caret}>{CARET_SPACE}</Text>
+  return <Text style={styles.caret}>{CARET_SPACE}</Text>
 }
 
 const FIRST_STEP: TypingStep = {
@@ -221,8 +221,8 @@ const READING_MILLISECONDS = 1800
 const NEXT_LINE_MILLISECONDS = 320
 const ERASING_SPEED = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -277,39 +277,39 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickLinesLook(isLooping: boolean, looks: Looks) {
+function pickLinesLook(isLooping: boolean, styles: Styles) {
   if (isLooping) {
-    return looks.linesInOnePlace
+    return styles.linesInOnePlace
   }
 
-  return looks.lines
+  return styles.lines
 }
 
-function pickLetters(size: TypewriterSize, looks: Looks) {
+function pickLetters(size: TypewriterSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.lettersSmall
+      return styles.lettersSmall
 
     case 'md':
-      return looks.lettersMedium
+      return styles.lettersMedium
 
     case 'lg':
-      return looks.lettersLarge
+      return styles.lettersLarge
   }
 }
 
-function pickInk(variant: TypewriterVariant, looks: Looks) {
+function pickInk(variant: TypewriterVariant, styles: Styles) {
   switch (variant) {
     case 'default':
-      return looks.defaultInk
+      return styles.defaultInk
 
     case 'muted':
-      return looks.mutedInk
+      return styles.mutedInk
   }
 }
 
@@ -448,4 +448,4 @@ export function countShownLetters({
   return 0
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

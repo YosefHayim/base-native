@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -25,7 +25,7 @@ interface ProgressProps {
 }
 
 export function Progress({ label, value, style, entrance }: ProgressProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const clampedProgress = clampProgress(value)
@@ -83,7 +83,7 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
   const shiftLook = { transform: [{ translateX: shift }] }
 
   return (
-    <Entrance preset={entrance} style={[looks.track, style]}>
+    <Entrance preset={entrance} style={[styles.track, style]}>
       <View
         accessibilityLabel={label}
         accessibilityRole="progressbar"
@@ -91,9 +91,9 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
         aria-valuemax={FULL_PROGRESS}
         aria-valuenow={clampedProgress}
         onLayout={handleTrackLayout}
-        style={looks.measure}
+        style={styles.measure}
       >
-        <Animated.View style={[looks.fill, shiftLook]} />
+        <Animated.View style={[styles.fill, shiftLook]} />
       </View>
     </Entrance>
   )
@@ -101,8 +101,8 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
 
 const TRACK_HEIGHT = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     track: {
       width: '100%',
       height: TRACK_HEIGHT,
@@ -125,7 +125,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 export function clampProgress(value: number | null): number {
@@ -160,4 +160,4 @@ export function readFillShift(
 const EMPTY_PROGRESS = 0
 const FULL_PROGRESS = 100
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

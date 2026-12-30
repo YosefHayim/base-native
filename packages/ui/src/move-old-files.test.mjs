@@ -168,7 +168,8 @@ function addsAfterTheMove() {
   openApp(APP_OF_VERSION_3, function updates({ readAppFile, runCommand }) {
     runCommand('move')
 
-    const outcome = runCommand('add', 'button')
+    // The fixture has a node_modules folder, so add would install for real.
+    const outcome = runCommand('add', 'button', '--no-install')
 
     expect(outcome.status).toBe(0)
     expect(outcome.stdout).toContain('Kept 4 files')
@@ -226,6 +227,8 @@ function copiesBesideWhenAsked() {
   const files = {
     'components/ui/button.tsx': "import { Text } from './text'\n",
     'components/ui/text.tsx': '// from another kit\n',
+    // An app from version 4, which gets its files in folders.
+    'components/ui/design/design.ts': '',
   }
 
   openApp(files, function addsBeside({ readAppFile, runCommand }) {
@@ -244,7 +247,11 @@ function copiesBesideWhenAsked() {
 // A new Expo app comes with a components/ui/collapsible.tsx of its own.
 function leavesAFileOfTheApp() {
   const ownCode = "import { ThemedText } from '@/components/themed-text'\n"
-  const files = { 'components/ui/collapsible.tsx': ownCode }
+  const files = {
+    'components/ui/collapsible.tsx': ownCode,
+    // An app from version 4, which gets its files in folders.
+    'components/ui/design/design.ts': '',
+  }
 
   openApp(files, function addsBeside({ readAppFile, runCommand }) {
     const moving = runCommand('move')
@@ -657,7 +664,13 @@ function leavesAFileWithANewName() {
   openApp(files, function moves({ readAppFile, runCommand }) {
     runCommand('move')
 
-    const { stdout } = runCommand('add', 'gift-card', '--replace')
+    // The fixture has a node_modules folder, so add would install for real.
+    const { stdout } = runCommand(
+      'add',
+      'gift-card',
+      '--replace',
+      '--no-install',
+    )
 
     expect(stdout).toContain('Not from Touchmade, so they stay')
     expect(readAppFile('components/ui/gift-card.tsx')).toBe(

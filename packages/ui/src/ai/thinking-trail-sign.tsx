@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -41,7 +41,7 @@ export function ThinkingTrailSign({
   waitingLabel,
 }: ThinkingTrailSignProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hasStarted = state != 'waiting'
   const isFilled = state == 'running' || state == 'failed'
   const glyphPath = pickGlyphPath(kind, state)
@@ -74,35 +74,35 @@ export function ThinkingTrailSign({
   })
 
   return (
-    <View style={looks.sign}>
+    <View style={styles.sign}>
       {state == 'waiting' && (
         <View
           accessibilityLabel={waitingLabel}
           accessible={Platform.OS != 'web'}
           role="img"
-          style={looks.wholeSign}
+          style={styles.wholeSign}
         />
       )}
 
-      <Animated.View style={[looks.dot, { opacity: dotOpacity }]} />
+      <Animated.View style={[styles.dot, { opacity: dotOpacity }]} />
 
       <Animated.View
         style={[
-          looks.wholeSign,
+          styles.wholeSign,
           { opacity: beadOpacity, transform: [{ scale: beadScale }] },
         ]}
       >
         {state == 'running' && <Breath />}
 
-        <View style={[looks.wholeSign, looks.bead]}>
+        <View style={[styles.wholeSign, styles.bead]}>
           <Glyph ink={design.mutedForeground} path={glyphPath} />
         </View>
 
         <Animated.View
           style={[
-            looks.wholeSign,
-            looks.fill,
-            state == 'failed' && looks.fillFailed,
+            styles.wholeSign,
+            styles.fill,
+            state == 'failed' && styles.fillFailed,
             { opacity: fill },
           ]}
         >
@@ -146,13 +146,13 @@ export function useMovingNumber({
 }
 
 function Breath() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
 
   return (
     <EndlessMove
       stops={pickBreaths(isMotionReduced)}
-      style={[looks.wholeSign, looks.fill]}
+      style={[styles.wholeSign, styles.fill]}
     />
   )
 }
@@ -252,8 +252,8 @@ const PENCIL_PATH =
 const PROMPT_PATH = 'M5 6.5l5.5 5.5L5 17.5M13 17.5h6.5'
 const CROSS_PATH = 'M7 7l10 10M17 7 7 17'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     sign: {
       width: SIGN_SIZE,
       height: SIGN_SIZE,
@@ -290,7 +290,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

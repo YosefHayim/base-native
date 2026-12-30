@@ -26,9 +26,9 @@ function fits(chosenValues: readonly string[] | undefined, value: string) {
 
 function showExpense(expense: Expense) {
   return (
-    <View key={expense.name} style={looks.row}>
-      <Text style={looks.name}>{expense.name}</Text>
-      <Text style={looks.amount}>{writeAmount(expense.amount)}</Text>
+    <View key={expense.name} style={styles.row}>
+      <Text style={styles.name}>{expense.name}</Text>
+      <Text style={styles.amount}>{writeAmount(expense.amount)}</Text>
     </View>
   )
 }
@@ -56,8 +56,8 @@ export function FilterBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.head}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <View style={styles.head}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
         <FilterBar
           entrance="none"
@@ -69,16 +69,16 @@ export function FilterBarShowcase() {
       </View>
 
       <CrossFade name={shownNames.join()}>
-        <View style={looks.expenses}>
+        <View style={styles.expenses}>
           {shownExpenses.map(showExpense)}
 
           {shownExpenses.length == 0 && (
-            <Text style={looks.amount}>{copy.showcaseEmpty}</Text>
+            <Text style={styles.amount}>{copy.showcaseEmpty}</Text>
           )}
 
-          <View style={[looks.row, looks.total]}>
-            <Text style={looks.totalWord}>{copy.showcaseTotal}</Text>
-            <Text style={looks.totalWord}>{writeAmount(total)}</Text>
+          <View style={[styles.row, styles.total]}>
+            <Text style={styles.totalWord}>{copy.showcaseTotal}</Text>
+            <Text style={styles.totalWord}>{writeAmount(total)}</Text>
           </View>
         </View>
       </CrossFade>
@@ -86,7 +86,7 @@ export function FilterBarShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   head: {
     gap: 8,
   },

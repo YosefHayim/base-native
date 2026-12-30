@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -110,7 +110,7 @@ export function ProfileScreen({
   onBack,
 }: ProfileScreenProps) {
   const words = useWords('profileScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [screenWidth, setScreenWidth] = useState(0)
   const scrolled = useAnimatedValue(0)
@@ -161,33 +161,33 @@ export function ProfileScreen({
   )
 
   return (
-    <View style={[looks.screen, style]} onLayout={measureScreen}>
+    <View style={[styles.screen, style]} onLayout={measureScreen}>
       <Animated.ScrollView
         contentContainerStyle={[
-          looks.content,
+          styles.content,
           {
             paddingTop: insets.top + BAR_HEIGHT + PICTURE_DROP,
             paddingBottom: insets.bottom + 32,
           },
         ]}
         scrollEventThrottle={16}
-        style={looks.scroll}
+        style={styles.scroll}
         onScroll={handleScroll}
       >
-        <View style={looks.picturePlace} />
+        <View style={styles.picturePlace} />
 
-        <View style={looks.heading}>
-          <Text accessibilityRole="header" style={looks.name}>
+        <View style={styles.heading}>
+          <Text accessibilityRole="header" style={styles.name}>
             {person.name}
           </Text>
           {person.userName != null && (
-            <Text style={looks.userName}>{person.userName}</Text>
+            <Text style={styles.userName}>{person.userName}</Text>
           )}
           <PersonLine line={person.line} words={words} onEdit={onEdit} />
         </View>
 
         {numbers.length > 0 && (
-          <View style={looks.numbers}>
+          <View style={styles.numbers}>
             {numbers.map(function drawNumber(number) {
               return (
                 <NumberPlace
@@ -202,8 +202,8 @@ export function ProfileScreen({
 
         {sections.map(function drawSection(section) {
           return (
-            <View key={section.id} style={looks.section}>
-              <Text accessibilityRole="header" style={looks.sectionTitle}>
+            <View key={section.id} style={styles.section}>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>
                 {section.title}
               </Text>
               {section.children}
@@ -212,19 +212,19 @@ export function ProfileScreen({
         })}
       </Animated.ScrollView>
 
-      <View style={[looks.bar, { height: insets.top + BAR_HEIGHT }]}>
-        <Animated.View style={[looks.barLine, { opacity: smallNameShare }]} />
+      <View style={[styles.bar, { height: insets.top + BAR_HEIGHT }]}>
+        <Animated.View style={[styles.barLine, { opacity: smallNameShare }]} />
 
         {onBack != null && (
           <BarButton icon={backIcon} label={words.back} onPress={onBack} />
         )}
 
-        <View aria-hidden style={looks.barMiddle}>
+        <View aria-hidden style={styles.barMiddle}>
           <AnimatedText
             numberOfLines={1}
             style={[
-              looks.smallName,
-              onBack == null && looks.smallNameWithoutBack,
+              styles.smallName,
+              onBack == null && styles.smallNameWithoutBack,
               {
                 opacity: smallNameShare,
                 transform: [{ translateY: smallNameRise }],
@@ -279,7 +279,7 @@ function TravellingPicture({
   top,
   children,
 }: TravellingPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   let sideways = -roomBesidePage
@@ -316,7 +316,7 @@ function TravellingPicture({
     <Animated.View
       pointerEvents="box-none"
       style={[
-        looks.picture,
+        styles.picture,
         {
           top: top + BAR_HEIGHT + PICTURE_DROP,
           start: roomBesidePage + SIDE_GAP,
@@ -337,10 +337,10 @@ interface PersonLineProps {
 }
 
 function PersonLine({ line, words, onEdit }: PersonLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (line != null && line != '') {
-    return <Text style={looks.line}>{line}</Text>
+    return <Text style={styles.line}>{line}</Text>
   }
 
   if (onEdit == null) {
@@ -351,10 +351,10 @@ function PersonLine({ line, words, onEdit }: PersonLineProps) {
     <Pressable
       accessibilityLabel={words.addLine}
       accessibilityRole="button"
-      style={looks.addLine}
+      style={styles.addLine}
       onPress={onEdit}
     >
-      <Text style={looks.addLineWords}>{words.addLine}</Text>
+      <Text style={styles.addLineWords}>{words.addLine}</Text>
     </Pressable>
   )
 }
@@ -365,14 +365,14 @@ interface NumberPlaceProps {
 }
 
 function NumberPlace({ number, effect }: NumberPlaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const inside = (
     <>
-      <MovingNumber effect={effect} style={looks.amount}>
+      <MovingNumber effect={effect} style={styles.amount}>
         {number.amount}
       </MovingNumber>
-      <Text style={looks.numberLabel}>{number.label}</Text>
+      <Text style={styles.numberLabel}>{number.label}</Text>
     </>
   )
 
@@ -381,7 +381,7 @@ function NumberPlace({ number, effect }: NumberPlaceProps) {
       <View
         accessibilityLabel={`${number.amount} ${number.label}`}
         accessible={true}
-        style={looks.number}
+        style={styles.number}
       >
         {inside}
       </View>
@@ -389,7 +389,7 @@ function NumberPlace({ number, effect }: NumberPlaceProps) {
   }
 
   function pickNumberLook({ pressed }: PressableStateCallbackType) {
-    return [looks.number, pressed && looks.pressed]
+    return [styles.number, pressed && styles.pressed]
   }
 
   return (
@@ -412,10 +412,10 @@ interface BarButtonProps {
 
 function BarButton({ icon, label, onPress }: BarButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.barButton, pressed && looks.pressed]
+    return [styles.barButton, pressed && styles.pressed]
   }
 
   return (
@@ -436,10 +436,10 @@ interface EditButtonProps {
 }
 
 function EditButton({ label, onPress }: EditButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.edit, pressed && looks.pressed]
+    return [styles.edit, pressed && styles.pressed]
   }
 
   return (
@@ -449,7 +449,7 @@ function EditButton({ label, onPress }: EditButtonProps) {
       style={pickButtonLook}
       onPress={onPress}
     >
-      <Text style={looks.editWords}>{label}</Text>
+      <Text style={styles.editWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -467,8 +467,8 @@ const PICTURE_DROP = 12
 const PICTURE_TRAVEL =
   PICTURE_DROP + BAR_HEIGHT - (BAR_HEIGHT - SMALL_PICTURE_SIDE) / 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.background,
@@ -616,7 +616,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

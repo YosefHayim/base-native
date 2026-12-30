@@ -15,13 +15,13 @@ interface RecipePart {
 export function TabsShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.summary}>{copy.showcaseSummary}</Text>
+        <Text style={styles.summary}>{copy.showcaseSummary}</Text>
       </View>
 
       <Tabs defaultValue="ingredients" entrance="none" swipeable={true}>
-        <TabsList style={looks.list}>
+        <TabsList style={styles.list}>
           {copy.showcaseParts.map(showTrigger)}
         </TabsList>
 
@@ -41,7 +41,7 @@ function showTrigger(part: RecipePart) {
 
 function showPanel(part: RecipePart) {
   return (
-    <TabsContent key={part.name} style={looks.panel} value={part.name}>
+    <TabsContent key={part.name} style={styles.panel} value={part.name}>
       {part.lines.map(showLine)}
     </TabsContent>
   )
@@ -51,13 +51,13 @@ function showLine(line: string, position: number) {
   const hasLineAbove = position > 0
 
   return (
-    <Text key={line} style={[looks.line, hasLineAbove && looks.lineAbove]}>
+    <Text key={line} style={[styles.line, hasLineAbove && styles.lineAbove]}>
       {line}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

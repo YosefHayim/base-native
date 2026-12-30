@@ -7,13 +7,13 @@ const samplePhotos = MADEIRA_PHOTOS.slice(2)
 
 export function PhotoPileCardPicture() {
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <PhotoPile defaultSpread items={samplePhotos} size="sm" />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The pile keeps room above and below for an open photo, not needed here.
   sample: {
     width: 220,

@@ -88,7 +88,7 @@ export function ProductOptionsExamples() {
           />
         </ExampleCase>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.hebrew}>
+          <View style={styles.hebrew}>
             <DirectionProvider direction="rtl">
               <ProductOptions
                 currency="ILS"
@@ -108,7 +108,7 @@ export function ProductOptionsExamples() {
 
 function rememberWhoAsked() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   hebrew: {
     width: '100%',
   },

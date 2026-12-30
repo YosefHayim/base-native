@@ -36,7 +36,7 @@ function FirstPhoto() {
 
 function showFirstPhoto() {
   return (
-    <View style={looks.photo}>
+    <View style={styles.photo}>
       <FirstPhoto />
     </View>
   )
@@ -45,7 +45,7 @@ function showFirstPhoto() {
 function showFromTheRight() {
   return (
     <DirectionProvider direction="rtl" entrance="none">
-      <View style={looks.photo}>
+      <View style={styles.photo}>
         <ImagePicker defaultTool="light" source={{ uri: copy.forest.uri }} />
       </View>
     </DirectionProvider>
@@ -113,7 +113,7 @@ export const FromTheRight: Story = {
   play: slideToTheLeftForMore,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   photo: {
     width: 300,
   },

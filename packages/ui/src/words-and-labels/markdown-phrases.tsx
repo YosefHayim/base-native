@@ -8,7 +8,7 @@ import {
   type TextStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import {
   CODE_FONT,
   LINE_HEIGHT_SHARE,
@@ -38,7 +38,7 @@ export function MarkdownPhrases({
   isStillWriting = false,
   style,
 }: MarkdownPhrasesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const letterSize = useLetterSize()
   const phrases = listShownPhrases(words, isStillWriting)
   const lettersLook = {
@@ -47,7 +47,7 @@ export function MarkdownPhrases({
   }
 
   return (
-    <Text style={[looks.words, lettersLook, style]}>
+    <Text style={[styles.words, lettersLook, style]}>
       {phrases.map(function showPhrase(phrase, place) {
         const phraseKey = String(place)
 
@@ -73,14 +73,14 @@ function listShownPhrases(
 }
 
 function PhraseText({ phrase }: PhraseTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { onLinkPress } = useContext(SharedReading)
   const phraseLook = [
-    looks.phrase,
-    phrase.isBold && looks.bold,
-    phrase.isItalic && looks.italic,
-    phrase.isStruck && looks.struck,
-    phrase.isCode && looks.code,
+    styles.phrase,
+    phrase.isBold && styles.bold,
+    phrase.isItalic && styles.italic,
+    phrase.isStruck && styles.struck,
+    phrase.isCode && styles.code,
     phrase.opacity < 1 && { opacity: phrase.opacity },
   ]
   const { link } = phrase
@@ -106,7 +106,7 @@ function PhraseText({ phrase }: PhraseTextProps) {
       {...describeWebLink(link)}
       accessibilityRole="link"
       onPress={handlePress}
-      style={[phraseLook, looks.link]}
+      style={[phraseLook, styles.link]}
     >
       {phrase.words}
     </Text>
@@ -139,8 +139,8 @@ function describeWebLink(link: string): object {
   return { href: link, hrefAttrs: { rel: 'noreferrer', target: '_blank' } }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     words: {
       color: design.foreground,
     },
@@ -173,7 +173,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

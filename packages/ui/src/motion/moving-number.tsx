@@ -110,7 +110,7 @@ export function MovingNumber({
 
   if (isMotionReduced) {
     return (
-      <View style={[looks.frame, frameStyle]}>
+      <View style={[styles.frame, frameStyle]}>
         <Text {...textProps}>{text}</Text>
       </View>
     )
@@ -314,7 +314,7 @@ function MovingText({
     return (
       <Animated.View
         key={piece.id}
-        style={[looks.leaving, { left, width }, describeShift(shift)]}
+        style={[styles.leaving, { left, width }, describeShift(shift)]}
       >
         <MovingPiece
           characters=""
@@ -330,7 +330,7 @@ function MovingText({
   }
 
   return (
-    <View style={[looks.frame, frameStyle]}>
+    <View style={[styles.frame, frameStyle]}>
       <Text
         {...textProps}
         style={[style, change.isMoving && { color: design.transparent }]}
@@ -343,7 +343,7 @@ function MovingText({
         dir="ltr"
         ref={overlay}
         style={[
-          looks.overlay,
+          styles.overlay,
           pickPhoneDirection('ltr'),
           letters.box,
           {
@@ -353,19 +353,19 @@ function MovingText({
               isRightToLeft,
             ),
           },
-          change.isMoving == false && looks.unseen,
+          change.isMoving == false && styles.unseen,
         ]}
       >
         <View
           dir={readTextDirection(text)}
-          style={[looks.row, pickPhoneDirection(readTextDirection(text))]}
+          style={[styles.row, pickPhoneDirection(readTextDirection(text))]}
         >
           {parts.map(function showPart(part) {
             return (
               <View
                 dir="ltr"
                 key={part.id}
-                style={[looks.row, pickPhoneDirection('ltr')]}
+                style={[styles.row, pickPhoneDirection('ltr')]}
               >
                 {splitIntoPieces(part).map(showPiece)}
               </View>
@@ -443,12 +443,12 @@ function CountingText({
   const isCounting = count == 'counting'
 
   return (
-    <View style={[looks.frame, frameStyle]}>
+    <View style={[styles.frame, frameStyle]}>
       <Text
         {...textProps}
         style={[
           style,
-          isCounting && looks.behindTheCount,
+          isCounting && styles.behindTheCount,
           isCounting && { color: design.transparent },
         ]}
       >
@@ -473,7 +473,7 @@ const USUAL_FONT_SIZE = 14
 // Moved pieces can't end a line, and a browser drops a space at such an end.
 const FIRM_SPACE = '\u00a0'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     flexShrink: 1,
   },

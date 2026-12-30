@@ -1,7 +1,7 @@
 import { memo, useContext } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
 import type { ListBlock, ListItem, MarkdownBlock } from './markdown-blocks'
 import { MarkdownCode } from './markdown-code-box'
@@ -55,10 +55,10 @@ export function MarkdownBlocks({
   isDone = false,
   depth = 0,
 }: MarkdownBlocksProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={pickBlocksGap(depth, looks)}>
+    <View style={pickBlocksGap(depth, styles)}>
       {blocks.map(function showBlock(block, place) {
         const blockKey = String(place)
 
@@ -85,7 +85,7 @@ const Block = memo(function Block({
   isDone,
   depth,
 }: BlockProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   switch (block.kind) {
     case 'heading':
@@ -102,14 +102,14 @@ const Block = memo(function Block({
       return (
         <MarkdownPhrases
           isStillWriting={isStillWriting}
-          style={isDone && looks.doneWords}
+          style={isDone && styles.doneWords}
           words={block.words}
         />
       )
 
     case 'quote':
       return (
-        <View style={looks.quote}>
+        <View style={styles.quote}>
           <MarkdownBlocks
             blocks={block.blocks}
             isStillWriting={isStillWriting}
@@ -127,7 +127,7 @@ const Block = memo(function Block({
       return <MarkdownTable isStillWriting={isStillWriting} table={block} />
 
     case 'rule':
-      return <View role="separator" style={looks.rule} />
+      return <View role="separator" style={styles.rule} />
   }
 }, isSameBlock)
 
@@ -143,7 +143,7 @@ function isSameBlock(before: BlockProps, after: BlockProps): boolean {
 }
 
 function Heading({ level, words, isFirst, isStillWriting }: HeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const letterSize = useLetterSize() * readHeadingScale(level)
   const lettersLook = {
     fontSize: letterSize,
@@ -155,11 +155,11 @@ function Heading({ level, words, isFirst, isStillWriting }: HeadingProps) {
     <View
       aria-level={level}
       role="heading"
-      style={[looks.heading, isFirst == false && looks.headingAfterText]}
+      style={[styles.heading, isFirst == false && styles.headingAfterText]}
     >
       <MarkdownPhrases
         isStillWriting={isStillWriting}
-        style={[looks.headingWords, lettersLook]}
+        style={[styles.headingWords, lettersLook]}
         words={words}
       />
     </View>
@@ -167,7 +167,7 @@ function Heading({ level, words, isFirst, isStillWriting }: HeadingProps) {
 }
 
 function List({ list, isStillWriting, depth }: ListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const letterSize = useLetterSize()
   const lastNumber = (list.firstNumber ?? 0) + list.items.length - 1
   const signLook = {
@@ -176,13 +176,13 @@ function List({ list, isStillWriting, depth }: ListProps) {
   }
 
   return (
-    <View role="list" style={looks.list}>
+    <View role="list" style={styles.list}>
       {list.items.map(function showItem(item, place) {
         const isLastItem = place == list.items.length - 1
 
         return (
-          <View key={item.line} role="listitem" style={looks.item}>
-            <View style={[looks.sign, signLook]}>
+          <View key={item.line} role="listitem" style={styles.item}>
+            <View style={[styles.sign, signLook]}>
               <ItemSign
                 depth={depth}
                 item={item}
@@ -190,7 +190,7 @@ function List({ list, isStillWriting, depth }: ListProps) {
               />
             </View>
 
-            <View style={looks.itemWords}>
+            <View style={styles.itemWords}>
               <MarkdownBlocks
                 blocks={item.blocks}
                 depth={depth + 1}
@@ -206,7 +206,7 @@ function List({ list, isStillWriting, depth }: ListProps) {
 }
 
 function ItemSign({ item, itemNumber, depth }: ItemSignProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const letterSize = useLetterSize()
 
   if (item.task != null) {
@@ -219,7 +219,7 @@ function ItemSign({ item, itemNumber, depth }: ItemSignProps) {
       lineHeight: letterSize * LINE_HEIGHT_SHARE,
     }
 
-    return <Text style={[looks.number, numberLook]}>{`${itemNumber}.`}</Text>
+    return <Text style={[styles.number, numberLook]}>{`${itemNumber}.`}</Text>
   }
 
   const bulletPlace = {
@@ -229,13 +229,13 @@ function ItemSign({ item, itemNumber, depth }: ItemSignProps) {
   return (
     <View
       aria-hidden
-      style={[looks.bullet, bulletPlace, depth > 0 && looks.innerBullet]}
+      style={[styles.bullet, bulletPlace, depth > 0 && styles.innerBullet]}
     />
   )
 }
 
 function TaskBox({ item }: { item: ListItem }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const letterSize = useLetterSize()
   const { canChangeTasks, changeTask } = useContext(SharedReading)
@@ -257,7 +257,7 @@ function TaskBox({ item }: { item: ListItem }) {
       disabled={canChangeTasks == false}
       hitSlop={TASK_BOX_TOUCH_ROOM}
       onPress={handlePress}
-      style={[looks.taskBox, boxPlace, isDone && looks.taskBoxDone]}
+      style={[styles.taskBox, boxPlace, isDone && styles.taskBoxDone]}
     >
       {isDone && <CheckMark color={design.primaryForeground} />}
     </Pressable>
@@ -312,8 +312,8 @@ const BULLET_SIDE = 5
 const TASK_BOX_SIDE = 18
 const TASK_BOX_TOUCH_ROOM = 13
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     blocks: {
       gap: 12,
     },
@@ -388,17 +388,17 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickBlocksGap(depth: number, looks: Looks) {
+function pickBlocksGap(depth: number, styles: Styles) {
   if (depth > 0) {
-    return looks.innerBlocks
+    return styles.innerBlocks
   }
 
-  return looks.blocks
+  return styles.blocks
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

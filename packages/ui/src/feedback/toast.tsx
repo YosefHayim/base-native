@@ -1,5 +1,4 @@
 import {
-  createContext,
   type ReactNode,
   type RefObject,
   useContext,
@@ -25,7 +24,7 @@ import {
 } from 'react-native'
 import type { PressedButton } from '../buttons/pressed-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -33,7 +32,9 @@ import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { useSharedWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
-import { CloseMark, InfoMark, WarningMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { InfoIcon } from '../icons/single/info-glyph'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { type LeaveTimer, startLeaveTimer } from './leave-timer'
@@ -48,9 +49,11 @@ import {
 } from './toast-pile-places'
 import { pickToastPlace } from './toast-place'
 import { readRoute } from './toast-route'
+import { SharedEdge, type SharedToast, SharedToastContext } from './toast-share'
 import {
   pickStayMilliseconds,
   type ShownToast,
+  type ToastMemory,
   type ToastVariant,
   toast,
   toastShelf,
@@ -69,7 +72,7 @@ import {
   type ToastEdge,
   useSwipeAway,
 } from './use-swipe-away'
-import { type FlightMoves, useToastFlight } from './use-toast-flight'
+import { useToastFlight } from './use-toast-flight'
 
 export { type ToastVariant, toast } from './toast-shelf'
 
@@ -113,6 +116,8 @@ interface ToastProps {
 interface ToastPlateProps extends ToastProps {
   round: number
   isLeaving: boolean
+  // Left out for a toast that an app draws itself.
+  memory?: ToastMemory
   seat?: LiquidSeat | null
   // The person took it back, so it runs back into its button.
   undoneRef?: RefObject<boolean>
@@ -165,14 +170,6 @@ interface ToastCardProps {
   closeLabel: string
 }
 
-interface SharedToast {
-  variant: ToastVariant
-  // Null when the toast has nobody to tell that it was closed.
-  dismiss: (() => void) | null
-  // How its sign and its words move while it comes out of its button.
-  flightMoves: FlightMoves | null
-}
-
 interface FlightLook {
   buttonColor: string | null
   isDestructive: boolean
@@ -209,7 +206,7 @@ function PlacedToaster({
   style,
   entrance,
 }: ToasterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useSharedWords(passedWords)
   const key = useId()
@@ -245,10 +242,6 @@ function PlacedToaster({
     [key, toasterId],
   )
 
-  if (isNewest == false) {
-    return null
-  }
-
   const pile = {
     toasts: ownToasts.map(function describeInPile({ id, isLeaving }) {
       return {
@@ -267,14 +260,44 @@ function PlacedToaster({
     toastsHeight = findFrontToast(pile.toasts)?.height ?? 0
   }
 
+  const paddingUnderToasts =
+    design.dialogGap + Math.max(bottomInset, floor.height)
+  let wantedEdge = readEdge(position)
+
+  if (floor.keepsToastsAtBottom) {
+    wantedEdge = 'bottom'
+  }
+
+  let toastsReach = 0
+
+  if (isNewest && ownToasts.length > 0 && wantedEdge == 'bottom') {
+    // The sheet's own gap parts this room from what is above it.
+    toastsReach = paddingUnderToasts + toastsHeight
+  }
+
+  const { tellToastsReach } = floor
+
+  useEffect(
+    function makeRoomInSheet() {
+      tellToastsReach(toastsReach)
+
+      return function giveRoomBack() {
+        tellToastsReach(0)
+      }
+    },
+    [tellToastsReach, toastsReach],
+  )
+
+  if (isNewest == false) {
+    return null
+  }
+
   function measureToasts(event: LayoutChangeEvent) {
     setListHeight(event.nativeEvent.layout.height)
     setPileWidth(event.nativeEvent.layout.width)
   }
 
   function pickPlace() {
-    const wantedEdge = readEdge(position)
-
     if (dialog == null) {
       let paddingTop = design.dialogGap
 
@@ -284,10 +307,7 @@ function PlacedToaster({
 
       return {
         edge: wantedEdge,
-        look: {
-          paddingTop,
-          paddingBottom: design.dialogGap + Math.max(bottomInset, floor.height),
-        },
+        look: { paddingTop, paddingBottom: paddingUnderToasts },
       }
     }
 
@@ -304,7 +324,7 @@ function PlacedToaster({
   }
 
   const { edge, look } = pickPlace()
-  const alignLook = pickAlignLook(position, looks)
+  const alignLook = pickAlignLook(position, styles)
   // Where they fit is only known once they are drawn.
   const isWaitingForSize = dialog != null && toastsHeight == 0
 
@@ -329,9 +349,9 @@ function PlacedToaster({
         pointerEvents="box-none"
         preset={entrance}
         style={[
-          looks.viewport,
+          styles.viewport,
           alignLook,
-          pickEdgeLook(edge, looks),
+          pickEdgeLook(edge, styles),
           look,
           style,
         ]}
@@ -341,9 +361,9 @@ function PlacedToaster({
           pointerEvents="box-none"
           ref={pileNode}
           style={[
-            looks.room,
+            styles.room,
             { height: pileHeight },
-            isWaitingForSize && looks.unseen,
+            isWaitingForSize && styles.unseen,
           ]}
           onLayout={measureToasts}
         >
@@ -392,11 +412,11 @@ function PlacedToaster({
     <Entrance
       pointerEvents="box-none"
       preset={entrance}
-      style={[looks.viewport, pickEdgeLook(edge, looks), look, style]}
+      style={[styles.viewport, pickEdgeLook(edge, styles), look, style]}
     >
       <View
         pointerEvents="box-none"
-        style={[looks.toasts, alignLook, isWaitingForSize && looks.unseen]}
+        style={[styles.toasts, alignLook, isWaitingForSize && styles.unseen]}
         onLayout={measureToasts}
       >
         <SharedEdge value={edge}>
@@ -444,7 +464,7 @@ function ToastCard({
   showCloseButton,
   closeLabel,
 }: ToastCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { id, title, variant, description, picture, actionLabel } = shownToast
 
   const duration = pickStayMilliseconds({
@@ -456,13 +476,16 @@ function ToastCard({
   // An iPhone says nothing by itself when an alert appears.
   useEffect(
     function sayToastOnIphone() {
-      if (Platform.OS == 'ios') {
-        AccessibilityInfo.announceForAccessibility(
-          `${title}. ${description ?? ''}`,
-        )
+      const spokenWords = `${title}. ${description ?? ''}`
+
+      if (
+        Platform.OS == 'ios' &&
+        toastShelf.isNewToHear(shownToast.memory, spokenWords)
+      ) {
+        AccessibilityInfo.announceForAccessibility(spokenWords)
       }
     },
-    [description, title],
+    [description, title, shownToast.memory],
   )
 
   function removeToast() {
@@ -514,6 +537,7 @@ function ToastCard({
     <ToastPlate
       duration={duration}
       isLeaving={shownToast.isLeaving}
+      memory={shownToast.memory}
       progressLabel={shownToast.progressLabel}
       progressPortion={shownToast.progressPortion}
       round={shownToast.round}
@@ -522,22 +546,22 @@ function ToastCard({
       variant={variant}
       onClose={removeToast}
     >
-      <View style={looks.row}>
-        {picture != null && <View style={looks.beside}>{picture}</View>}
+      <View style={styles.row}>
+        {picture != null && <View style={styles.beside}>{picture}</View>}
 
         {picture == null && variant != 'default' && (
-          <View style={looks.beside}>
+          <View style={styles.beside}>
             <ToastIcon />
           </View>
         )}
 
-        <View style={looks.wordsAndAction}>
-          {showCloseButton && <View style={looks.words}>{words}</View>}
+        <View style={styles.wordsAndAction}>
+          {showCloseButton && <View style={styles.words}>{words}</View>}
 
           {showCloseButton == false && (
             <Pressable
               accessibilityRole="button"
-              style={looks.words}
+              style={styles.words}
               onPress={pressWords}
             >
               {words}
@@ -550,7 +574,7 @@ function ToastCard({
         </View>
 
         {showCloseButton && (
-          <ToastClose label={closeLabel} style={looks.closeInRow} />
+          <ToastClose label={closeLabel} style={styles.closeInRow} />
         )}
       </View>
     </ToastPlate>
@@ -565,7 +589,7 @@ export function ToastViewport({
   bottomInset = 0,
   style,
 }: ToastViewportProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const edge = readEdge(position)
 
@@ -578,10 +602,10 @@ export function ToastViewport({
     <View
       pointerEvents="box-none"
       style={[
-        looks.viewport,
-        looks.toasts,
-        pickEdgeLook(edge, looks),
-        pickAlignLook(position, looks),
+        styles.viewport,
+        styles.toasts,
+        pickEdgeLook(edge, styles),
+        pickAlignLook(position, styles),
         insetLook,
         style,
       ]}
@@ -592,7 +616,7 @@ export function ToastViewport({
 }
 
 export function Toast({ onClose, style, ...plate }: ToastProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (onClose == null) {
     return <ToastPlate {...plate} isLeaving={false} round={0} style={style} />
@@ -603,7 +627,7 @@ export function Toast({ onClose, style, ...plate }: ToastProps) {
       {...plate}
       isLeaving={false}
       round={0}
-      style={[looks.roomForClose, style]}
+      style={[styles.roomForClose, style]}
       onClose={onClose}
     />
   )
@@ -618,17 +642,25 @@ function ToastPlate({
   onClose,
   round,
   isLeaving,
+  memory,
   seat = null,
   undoneRef,
   style,
 }: ToastPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const edge = useContext(SharedEdge)
 
-  const opacity = useAnimatedValue(0)
-  const presence = useAnimatedValue(0)
+  // One that was on the screen already starts in full view.
+  let startShare = 0
+
+  if (memory?.hasArrived) {
+    startShare = 1
+  }
+
+  const opacity = useAnimatedValue(startShare)
+  const presence = useAnimatedValue(startShare)
   const room = useAnimatedValue(1)
   const [plateHeight, setPlateHeight] = useState(0)
   // A toast that changes starts a new round, so it takes its room again.
@@ -767,9 +799,14 @@ function ToastPlate({
     }
 
     const isFirstTime = hasArrived.current == false
+    const wasShownBefore = memory?.hasArrived == true
     hasArrived.current = true
 
-    if (isFirstTime && flyOut()) {
+    if (memory != null) {
+      memory.hasArrived = true
+    }
+
+    if (isFirstTime && wasShownBefore == false && flyOut()) {
       return
     }
 
@@ -829,7 +866,8 @@ function ToastPlate({
         return
       }
 
-      const leaveTimer = startLeaveTimer(duration, dismiss)
+      const millisecondsLeft = memory?.millisecondsLeft ?? duration
+      const leaveTimer = startLeaveTimer(millisecondsLeft, dismiss)
 
       leaveTimerRef.current = leaveTimer
 
@@ -837,7 +875,13 @@ function ToastPlate({
         leaveTimer.pause()
       }
 
-      return leaveTimer.stop
+      return function rememberTimeLeft() {
+        const timeLeft = leaveTimer.stop()
+
+        if (memory != null) {
+          memory.millisecondsLeft = timeLeft
+        }
+      }
     },
     [canBeDismissed, duration, isLeaving, round],
   )
@@ -901,10 +945,10 @@ function ToastPlate({
 
   function pickRoomLook() {
     if (seat == null) {
-      return [looks.room, isFolding && foldingLook]
+      return [styles.room, isFolding && foldingLook]
     }
 
-    return [looks.seat, pickEdgeLook(edge, looks), pileLooks.room]
+    return [styles.seat, pickEdgeLook(edge, styles), pileLooks.room]
   }
 
   function pickPlateTouches() {
@@ -968,12 +1012,12 @@ function ToastPlate({
           accessibilityRole="alert"
           pointerEvents={pickPlateTouches()}
           style={[
-            looks.plate,
-            isDestructive && looks.destructivePlate,
+            styles.plate,
+            isDestructive && styles.destructivePlate,
             canBeDismissed && swipePlateLook,
             style,
             // The liquid under the words is the plate until it is at rest.
-            flight != null && looks.clearPlate,
+            flight != null && styles.clearPlate,
             movingLook,
           ]}
           onLayout={measurePlate}
@@ -983,7 +1027,7 @@ function ToastPlate({
               <Animated.View
                 aria-hidden={true}
                 pointerEvents="none"
-                style={[looks.shadow, flightMoves?.shadow]}
+                style={[styles.shadow, flightMoves?.shadow]}
               />
               <ToastFlight
                 colors={flightColors}
@@ -998,7 +1042,7 @@ function ToastPlate({
 
           {seat != null && (
             <Animated.View
-              style={[looks.contents, pileLooks.words, flightMoves?.words]}
+              style={[styles.contents, pileLooks.words, flightMoves?.words]}
             >
               {contents}
             </Animated.View>
@@ -1010,19 +1054,19 @@ function ToastPlate({
 }
 
 function ToastProgress({ label, portion }: ToastProgressProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.progress}>
+    <View style={styles.progress}>
       <View
         accessibilityRole="progressbar"
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={Math.round(portion * 100)}
-        style={looks.progressTrack}
+        style={styles.progressTrack}
       >
-        <View style={[looks.progressFill, { flexGrow: portion }]} />
-        <View style={[looks.progressRest, { flexGrow: 1 - portion }]} />
+        <View style={[styles.progressFill, { flexGrow: portion }]} />
+        <View style={[styles.progressRest, { flexGrow: 1 - portion }]} />
       </View>
 
       <ToastDescription>{label}</ToastDescription>
@@ -1031,16 +1075,16 @@ function ToastProgress({ label, portion }: ToastProgressProps) {
 }
 
 export function ToastIcon() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { variant, flightMoves } = useToastPart()
 
   return (
-    <Animated.View aria-hidden style={[looks.iconSlot, flightMoves?.signTurn]}>
+    <Animated.View aria-hidden style={[styles.iconSlot, flightMoves?.signTurn]}>
       <Animated.View
         style={[
-          looks.iconSlot,
-          flightMoves != null && looks.signWindow,
+          styles.iconSlot,
+          flightMoves != null && styles.signWindow,
           flightMoves?.signWindow,
         ]}
       >
@@ -1053,14 +1097,14 @@ export function ToastIcon() {
 }
 
 export function ToastTitle({ children, style }: ToastWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { variant } = useToastPart()
 
   return (
     <ToastWords
       style={[
-        looks.title,
-        pickToastTitleLook(variant, looks),
+        styles.title,
+        pickToastTitleLook(variant, styles),
         swipeWordsLook,
         style,
       ]}
@@ -1071,7 +1115,7 @@ export function ToastTitle({ children, style }: ToastWordsProps) {
 }
 
 export function ToastDescription({ children, style }: ToastWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { variant } = useToastPart()
 
   if (children == null) {
@@ -1081,8 +1125,8 @@ export function ToastDescription({ children, style }: ToastWordsProps) {
   return (
     <ToastWords
       style={[
-        looks.description,
-        variant == 'destructive' && looks.wordsOnRed,
+        styles.description,
+        variant == 'destructive' && styles.wordsOnRed,
         swipeWordsLook,
         style,
       ]}
@@ -1101,7 +1145,7 @@ function ToastWords({ children, style }: ToastWordsProps) {
 }
 
 export function ToastClose({ label, style }: ToastCloseProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useSharedWords({ close: label })
   const { dismiss, variant } = useToastPart()
@@ -1121,24 +1165,24 @@ export function ToastClose({ label, style }: ToastCloseProps) {
       accessibilityLabel={words.close}
       accessibilityRole="button"
       hitSlop={(TOUCH_SIDE - design.controlHeightSmall) / 2}
-      style={[looks.closeButton, { outlineColor: crossColor }, style]}
+      style={[styles.closeButton, { outlineColor: crossColor }, style]}
       onPress={dismiss}
     >
-      <CloseMark color={crossColor} />
+      <CloseIcon color={crossColor} width={16} />
     </Pressable>
   )
 }
 
 export function ToastAction({ children, onPress, style }: ToastActionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { variant } = useToastPart()
 
   function pickActionLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.action,
-      variant == 'destructive' && looks.actionOnRed,
-      pressed && looks.actionPressed,
+      styles.action,
+      variant == 'destructive' && styles.actionOnRed,
+      pressed && styles.actionPressed,
       style,
     ]
   }
@@ -1150,7 +1194,7 @@ export function ToastAction({ children, onPress, style }: ToastActionProps) {
       style={pickActionLook}
       onPress={onPress}
     >
-      <ToastWords style={looks.actionLabel}>{children}</ToastWords>
+      <ToastWords style={styles.actionLabel}>{children}</ToastWords>
     </Pressable>
   )
 }
@@ -1164,8 +1208,8 @@ const TOAST_LINE_HEIGHT = 20
 const SMALLEST_WORDS_WIDTH = 120
 const PROGRESS_HEIGHT = 6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     viewport: {
       position: 'absolute',
       zIndex: 1,
@@ -1357,10 +1401,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 // Built pages are drawn before anyone called for a toast.
 const noToasts: readonly ShownToast[] = []
@@ -1389,27 +1433,27 @@ function pickSlideStart(edge: ToastEdge): number {
   return SLIDE_DISTANCE
 }
 
-function pickEdgeLook(edge: ToastEdge, looks: Looks) {
+function pickEdgeLook(edge: ToastEdge, styles: Styles) {
   if (edge == 'top') {
-    return looks.atTop
+    return styles.atTop
   }
 
-  return looks.atBottom
+  return styles.atBottom
 }
 
-function pickAlignLook(position: ToastPosition, looks: Looks) {
+function pickAlignLook(position: ToastPosition, styles: Styles) {
   switch (position) {
     case 'top-left':
     case 'bottom-left':
-      return looks.atStart
+      return styles.atStart
 
     case 'top-center':
     case 'bottom-center':
-      return looks.atCenter
+      return styles.atCenter
 
     case 'top-right':
     case 'bottom-right':
-      return looks.atEnd
+      return styles.atEnd
   }
 }
 
@@ -1475,7 +1519,7 @@ function pickFlightColors({ buttonColor, isDestructive, design }: FlightLook) {
   }
 }
 
-function pickToastTitleLook(variant: ToastVariant, looks: Looks) {
+function pickToastTitleLook(variant: ToastVariant, styles: Styles) {
   switch (variant) {
     case 'default':
     case 'info':
@@ -1484,17 +1528,17 @@ function pickToastTitleLook(variant: ToastVariant, looks: Looks) {
       return null
 
     case 'quiet':
-      return looks.mutedTitle
+      return styles.mutedTitle
 
     case 'accent':
     case 'success':
-      return looks.brandTitle
+      return styles.brandTitle
 
     case 'error':
-      return looks.errorTitle
+      return styles.errorTitle
 
     case 'destructive':
-      return looks.wordsOnRed
+      return styles.wordsOnRed
   }
 }
 
@@ -1502,25 +1546,25 @@ function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
   switch (variant) {
     case 'default':
     case 'info':
-      return <InfoMark color={design.foreground} />
+      return <InfoIcon color={design.foreground} width={16} />
 
     case 'quiet':
-      return <InfoMark color={design.mutedForeground} />
+      return <InfoIcon color={design.mutedForeground} width={16} />
 
     case 'accent':
-      return <InfoMark color={design.primaryInk} />
+      return <InfoIcon color={design.primaryInk} width={16} />
 
     case 'success':
       return <CheckMark color={design.primaryInk} />
 
     case 'warning':
-      return <WarningMark color={design.foreground} />
+      return <WarningIcon color={design.foreground} width={16} />
 
     case 'error':
-      return <WarningMark color={design.destructiveInk} />
+      return <WarningIcon color={design.destructiveInk} width={16} />
 
     case 'destructive':
-      return <WarningMark color={design.destructiveForeground} />
+      return <WarningIcon color={design.destructiveForeground} width={16} />
 
     case 'loading':
       return <Spinner entrance="none" />
@@ -1537,7 +1581,4 @@ function useToastPart(): SharedToast {
   return sharedPart
 }
 
-const SharedToastContext = createContext<SharedToast | null>(null)
-const SharedEdge = createContext<ToastEdge>('bottom')
-
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

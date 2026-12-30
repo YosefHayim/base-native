@@ -23,7 +23,7 @@ const AMOUNT = '$1,240'
 const IN_THE_MIDDLE = 'Kiln Street'
 const PHONE_HEIGHT = 480
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: 320,
   },
@@ -41,11 +41,11 @@ const looks = StyleSheet.create({
 function TextsFromTheRight() {
   return (
     <DirectionProvider direction="rtl" entrance="none">
-      <View style={looks.page}>
+      <View style={styles.page}>
         <Text>{ENGLISH}</Text>
         <Text>{HEBREW}</Text>
         <Text>{AMOUNT}</Text>
-        <Text style={looks.middle}>{IN_THE_MIDDLE}</Text>
+        <Text style={styles.middle}>{IN_THE_MIDDLE}</Text>
       </View>
     </DirectionProvider>
   )
@@ -106,9 +106,9 @@ const standsOnTheRight: Story['play'] = async function standsOnTheRight({
 
 function PageFromTheRight() {
   return (
-    <View style={looks.phone}>
-      <DirectionProvider direction="rtl" entrance="none" style={looks.fill}>
-        <View style={looks.fill} testID="page" />
+    <View style={styles.phone}>
+      <DirectionProvider direction="rtl" entrance="none" style={styles.fill}>
+        <View style={styles.fill} testID="page" />
       </DirectionProvider>
     </View>
   )

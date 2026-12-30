@@ -10,7 +10,7 @@ const SHOULDER_PAIN: BodyMapValue = {
 
 export function BodyMapCardPicture() {
   return (
-    <View style={looks.window}>
+    <View style={styles.window}>
       <BodyMap
         defaultValue={SHOULDER_PAIN}
         label={copy.showcaseTitle}
@@ -20,7 +20,7 @@ export function BodyMapCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     height: 190,
     alignSelf: 'center',

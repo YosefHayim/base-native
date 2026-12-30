@@ -33,7 +33,7 @@ export function InputGroupShowcase() {
     return (
       <ShowcaseSheet view="claimed">
         <ShowcaseTitle>{copy.showcaseClaimed}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {copy.showcasePrefix}
           {shopName}
         </Text>
@@ -72,17 +72,17 @@ export function InputGroupShowcase() {
       </InputGroup>
 
       {isTaken && (
-        <Text style={[looks.error, looks.note]}>{copy.showcaseTaken}</Text>
+        <Text style={[styles.error, styles.note]}>{copy.showcaseTaken}</Text>
       )}
 
       {isTaken == false && (
-        <Text style={[looks.line, looks.note]}>{copy.showcaseFree}</Text>
+        <Text style={[styles.line, styles.note]}>{copy.showcaseFree}</Text>
       )}
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

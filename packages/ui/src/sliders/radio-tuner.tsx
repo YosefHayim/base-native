@@ -13,7 +13,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -238,7 +242,7 @@ function Tuner({
   style,
 }: TunerProps) {
   const words = useWords('radioTuner', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -600,7 +604,7 @@ function Tuner({
   const mark = formatMark(settleOnStep(position, scale))
 
   return (
-    <View {...frameTouches} style={[looks.frame, style]}>
+    <View {...frameTouches} style={[styles.frame, style]}>
       <View
         {...pictureTouches}
         accessibilityActions={ADJUST_ACTIONS}
@@ -611,10 +615,10 @@ function Tuner({
         accessible={true}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
-        style={[looks.window, disabled && looks.disabled]}
+        style={[styles.window, disabled && styles.disabled]}
         tabIndex={0}
       >
-        <View aria-hidden={true} onLayout={rememberWidth} style={looks.inside}>
+        <View aria-hidden={true} onLayout={rememberWidth} style={styles.inside}>
           <TunerLamp signal={readLampPower()} />
           <TunerReadout
             hasNumbersOnly={hasNumbersOnly}
@@ -647,12 +651,12 @@ function TunerReadout({
   mark,
   unitLabel,
 }: TunerReadoutProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
 
   if (hasNumbersOnly) {
     return (
-      <View style={looks.readout}>
+      <View style={styles.readout}>
         <NoisyName
           isMotionReduced={isMotionReduced}
           name={mark}
@@ -660,7 +664,7 @@ function TunerReadout({
           signal={1}
         />
         {unitLabel != '' && (
-          <Text numberOfLines={1} style={looks.quiet}>
+          <Text numberOfLines={1} style={styles.quiet}>
             {unitLabel}
           </Text>
         )}
@@ -676,8 +680,8 @@ function TunerReadout({
   })
 
   return (
-    <View style={looks.readout}>
-      <Text numberOfLines={1} style={looks.quiet}>
+    <View style={styles.readout}>
+      <Text numberOfLines={1} style={styles.quiet}>
         {`${mark} ${unitLabel}`.trim()}
       </Text>
       <NoisyName
@@ -689,7 +693,7 @@ function TunerReadout({
       {hasDescriptions && (
         <Text
           numberOfLines={1}
-          style={[looks.quiet, { opacity: signal * signal }]}
+          style={[styles.quiet, { opacity: signal * signal }]}
         >
           {station?.description ?? ''}
         </Text>
@@ -731,8 +735,8 @@ function runStrip({ strip, target, step, timeScale, whenThere }: StripRun) {
   })
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -771,11 +775,11 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // The strip lies a little behind the glass, so the frame throws a soft shadow in.
 const GLASS_EDGE =
   'inset 0 1px 4px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(127, 127, 127, 0.22)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

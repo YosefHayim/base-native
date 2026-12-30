@@ -29,13 +29,13 @@ export function CountdownShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcase.detail}</Text>
+        <Text style={styles.line}>{copy.showcase.detail}</Text>
       </View>
 
-      <View style={looks.sale}>
-        <Text style={looks.line}>{ticket.caption}</Text>
+      <View style={styles.sale}>
+        <Text style={styles.line}>{ticket.caption}</Text>
         <Countdown
           endsAt={endsAt}
           entrance="none"
@@ -44,9 +44,9 @@ export function CountdownShowcase() {
         />
       </View>
 
-      <View style={looks.ticket}>
-        <Text style={looks.ticketName}>{ticket.name}</Text>
-        <Text style={looks.price}>{ticket.price}</Text>
+      <View style={styles.ticket}>
+        <Text style={styles.ticketName}>{ticket.name}</Text>
+        <Text style={styles.price}>{ticket.price}</Text>
       </View>
 
       {isOver && (
@@ -98,7 +98,7 @@ function pickTicket(isOver: boolean) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

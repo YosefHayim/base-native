@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { Text, TextInput } from '../words-and-labels/text'
 import {
@@ -72,7 +72,7 @@ function TypedTimeField({
   disabled,
   invalid,
 }: TimeFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [typedText, setTypedText] = useState<string | null>(null)
   const [isFocused, setIsFocused] = useState(false)
@@ -165,8 +165,8 @@ function TypedTimeField({
   const state = { isDisabled: disabled, isFocused, isInvalid }
 
   return (
-    <View style={looks.column}>
-      <View style={pickFieldLook(state, looks)}>
+    <View style={styles.column}>
+      <View style={pickFieldLook(state, styles)}>
         <TextInput
           accessibilityLabel={label}
           aria-disabled={disabled}
@@ -178,7 +178,7 @@ function TypedTimeField({
           placeholder={placeholder}
           placeholderTextColor={design.mutedForeground}
           selectTextOnFocus={true}
-          style={looks.words}
+          style={styles.words}
           submitBehavior="submit"
           value={typedText ?? writeTimeOrNothing(time, format)}
           onBlur={handleBlur}
@@ -195,7 +195,7 @@ function TypedTimeField({
           aria-expanded={isOpen}
           disabled={disabled}
           onPress={onOpenPress}
-          style={looks.clockButton}
+          style={styles.clockButton}
         >
           <ClockDrawing time={time} />
         </Pressable>
@@ -220,7 +220,7 @@ function PressedTimeField({
   disabled,
   invalid,
 }: TimeFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownTime = writeTimeOrNothing(time, format)
   const state = { isDisabled: disabled, isFocused: isOpen, isInvalid: invalid }
 
@@ -248,16 +248,16 @@ function PressedTimeField({
       disabled={disabled}
       onAccessibilityAction={handleAccessibilityAction}
       onPress={onOpenPress}
-      style={pickFieldLook(state, looks)}
+      style={pickFieldLook(state, styles)}
     >
       <Text
         numberOfLines={1}
-        style={[looks.pressedWords, time == null && looks.placeholder]}
+        style={[styles.pressedWords, time == null && styles.placeholder]}
       >
         {time == null && placeholder}
         {shownTime}
       </Text>
-      <View style={looks.clockButton}>
+      <View style={styles.clockButton}>
         <ClockDrawing time={time} />
       </View>
     </Pressable>
@@ -265,14 +265,14 @@ function PressedTimeField({
 }
 
 function FieldNote({ isRefused, note }: { isRefused: boolean; note: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
       {note != '' && (
         <Text
           aria-hidden={true}
-          style={[looks.note, isRefused && looks.refusedNote]}
+          style={[styles.note, isRefused && styles.refusedNote]}
         >
           {note}
         </Text>
@@ -359,8 +359,8 @@ function pickKeyboard({ clock }: TimeFormat) {
   return 'default'
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       alignSelf: 'stretch',
     },
@@ -424,30 +424,30 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickFieldLook(
   { isDisabled, isFocused, isInvalid }: FieldState,
-  looks: Looks,
+  styles: Styles,
 ) {
-  const fieldLook: ViewStyle[] = [looks.field]
+  const fieldLook: ViewStyle[] = [styles.field]
 
   if (isFocused) {
-    fieldLook.push(looks.fieldFocused)
+    fieldLook.push(styles.fieldFocused)
   }
 
   if (isInvalid) {
-    fieldLook.push(looks.fieldInvalid)
+    fieldLook.push(styles.fieldInvalid)
   }
 
   if (isDisabled) {
-    fieldLook.push(looks.fieldDisabled)
+    fieldLook.push(styles.fieldDisabled)
   }
 
   return fieldLook
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

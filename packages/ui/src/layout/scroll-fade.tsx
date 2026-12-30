@@ -185,7 +185,7 @@ export function ScrollFade({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <FadedEdges
         colors={colors}
         contentLength={track.contentLength}
@@ -247,7 +247,7 @@ function OwnScroller({
       scrollEventThrottle={16}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
-      style={[looks.scroller, describeFocusRoom(isHorizontal, fadeSize)]}
+      style={[styles.scroller, describeFocusRoom(isHorizontal, fadeSize)]}
       {...describeLabel(label)}
     >
       {children}
@@ -298,7 +298,7 @@ function pickColors(
   return { first: fadeColor.start, last: fadeColor.end }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
   },

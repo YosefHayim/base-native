@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 import { usePlayingPosition } from './audio-player-clock'
@@ -28,7 +28,7 @@ interface PressState {
 
 export function PanelButton({ isOpen, label, onPress }: PanelButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let arrow: IconName = 'chevron-up'
 
   if (isOpen) {
@@ -36,18 +36,22 @@ export function PanelButton({ isOpen, label, onPress }: PanelButtonProps) {
   }
 
   function pickButtonLook({ pressed }: PressState) {
-    return [looks.button, isOpen && looks.openButton, pressed && looks.pressed]
+    return [
+      styles.button,
+      isOpen && styles.openButton,
+      pressed && styles.pressed,
+    ]
   }
 
   return (
-    <View style={looks.buttonPlace}>
+    <View style={styles.buttonPlace}>
       <Pressable
         accessibilityRole="button"
         aria-expanded={isOpen}
         onPress={onPress}
         style={pickButtonLook}
       >
-        <Text style={looks.words}>{label}</Text>
+        <Text style={styles.words}>{label}</Text>
         <Icon
           color={design.foreground}
           name={arrow}
@@ -66,7 +70,7 @@ interface BarProgressProps {
 }
 
 export function BarProgress({ playing, position, seconds }: BarProgressProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { shown } = usePlayingPosition({
     position,
     playing,
@@ -76,8 +80,8 @@ export function BarProgress({ playing, position, seconds }: BarProgressProps) {
   const played = Math.min(shown / seconds, 1) * 100
 
   return (
-    <PlayingDirection style={looks.progress}>
-      <View style={[looks.played, { width: `${played}%` }]} />
+    <PlayingDirection style={styles.progress}>
+      <View style={[styles.played, { width: `${played}%` }]} />
     </PlayingDirection>
   )
 }
@@ -88,11 +92,11 @@ interface GlowProps {
 
 // The cover's own color falls softly on the player around it.
 export function Glow({ tint }: GlowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const glowId = useId()
 
   return (
-    <View aria-hidden={true} pointerEvents="none" style={looks.fill}>
+    <View aria-hidden={true} pointerEvents="none" style={styles.fill}>
       <Svg height="100%" width="100%">
         <Defs>
           <LinearGradient id={glowId} x1="0" x2="0" y1="0" y2="1">
@@ -137,8 +141,8 @@ export function focusOn(target: ViewInstance | null) {
   AccessibilityInfo.sendAccessibilityEvent(target, 'focus')
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       ...StyleSheet.absoluteFill,
     },
@@ -178,7 +182,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

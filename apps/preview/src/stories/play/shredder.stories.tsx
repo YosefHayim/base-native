@@ -25,9 +25,9 @@ const calmDesign = createDesign({ motion: { speed: 'off' } })
 
 function showContract() {
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <Shredder label="Contract">
-        <View style={looks.paper}>
+        <View style={styles.paper}>
           <Text>Signed in 2019</Text>
         </View>
       </Shredder>
@@ -49,14 +49,14 @@ function KeptContract() {
   }
 
   return (
-    <View style={looks.place} testID="place">
+    <View style={styles.place} testID="place">
       <Shredder
         disabled={isOff}
         label="Contract"
         onShreddedChange={countShred}
         shredded={false}
       >
-        <View style={looks.paper}>
+        <View style={styles.paper}>
           <Text>Signed in 2019</Text>
         </View>
       </Shredder>
@@ -215,7 +215,7 @@ function findWords(canvas: PlayStep['canvas'], words: string) {
 const PAPER_HEIGHT = 160
 const RESTING_WORDS = 'Hold it, then pull it into the slot'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: { width: 300, padding: 20 },
   paper: { height: PAPER_HEIGHT, padding: 20 },
 })

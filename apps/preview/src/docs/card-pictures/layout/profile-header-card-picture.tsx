@@ -12,7 +12,7 @@ export function ProfileHeaderCardPicture() {
       cardPictureHeight={headerCardPictureHeight}
       cardPictureWidth={headerCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <Card entrance="none">
           <ProfileHeader
             defaultValue="baking"
@@ -30,7 +30,7 @@ export function ProfileHeaderCardPicture() {
 const headerCardPictureWidth = 300
 const headerCardPictureHeight = 168
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

@@ -38,7 +38,7 @@ export function MonthList() {
       ref={list}
       showsVerticalScrollIndicator={false}
       stickyHeaderIndices={linePositions}
-      style={looks.list}
+      style={styles.list}
     >
       {copy.months.flatMap(function showMonth(month) {
         function rememberHeight(event: LayoutChangeEvent) {
@@ -50,19 +50,19 @@ export function MonthList() {
             key={month.id}
             onValueChange={goToMonth}
             places={copy.months}
-            style={looks.line}
+            style={styles.line}
             value={month.id}
           />,
           <View
             key={`${month.id}-rows`}
             onLayout={rememberHeight}
-            style={looks.rows}
+            style={styles.rows}
           >
             {month.rows.map(function showExpense({ label, detail }) {
               return (
-                <View key={label} style={looks.row}>
-                  <Text style={looks.words}>{label}</Text>
-                  <Text style={looks.amount}>{detail}</Text>
+                <View key={label} style={styles.row}>
+                  <Text style={styles.words}>{label}</Text>
+                  <Text style={styles.amount}>{detail}</Text>
                 </View>
               )
             })}
@@ -70,14 +70,14 @@ export function MonthList() {
         ]
       })}
 
-      <View style={looks.end} />
+      <View style={styles.end} />
     </ScrollView>
   )
 }
 
 const LINE_HEIGHT = 44
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     flex: 1,
   },

@@ -38,7 +38,7 @@ export function EdgeEffect({
 
       <View
         style={[
-          looks.rim,
+          styles.rim,
           { borderRadius: radius, backgroundColor: paint.border },
         ]}
       >
@@ -80,9 +80,9 @@ function EdgeGlow({
   const inset = measureCornerInset(blur, radius + spread)
 
   return (
-    <View style={[looks.glow, place]}>
+    <View style={[styles.glow, place]}>
       {blur > 0 && (
-        <View style={[looks.glow, { left: inset, top: inset }]}>
+        <View style={[styles.glow, { left: inset, top: inset }]}>
           <LightRibbon
             {...ribbon}
             height={ribbon.height - inset * 2}
@@ -93,7 +93,7 @@ function EdgeGlow({
       )}
 
       {spread > 0 && (
-        <View style={[looks.rim, { borderRadius: radius + spread }]}>
+        <View style={[styles.rim, { borderRadius: radius + spread }]}>
           <LightRibbon {...ribbon} />
         </View>
       )}
@@ -112,7 +112,7 @@ function measureCornerInset(blur: number, radius: number): number {
 const RIM_WIDTH = 2
 const USUAL_GLOW: ShownGlow = { opacity: 0.4, blur: 13, spread: 0 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   glow: {
     position: 'absolute',
   },

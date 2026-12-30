@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, G, Line, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { listZeros, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -111,15 +111,15 @@ export function GoalBar({
   style,
   entrance,
 }: GoalBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shownWords = useWords('goalBar', englishWords, words)
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       {goals.length == 0 && (
-        <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.emptyWords}>{shownWords.empty}</Text>
+        <View accessibilityLabel={label} role="group" style={styles.empty}>
+          <Text style={styles.emptyWords}>{shownWords.empty}</Text>
         </View>
       )}
 
@@ -143,7 +143,7 @@ function GoalFrame({
   color,
   words,
 }: GoalFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
@@ -211,7 +211,7 @@ function GoalFrame({
       {
         name: words.earlier,
         written: writeEarlier(goal),
-        mark: <View style={looks.earlierSign} />,
+        mark: <View style={styles.earlierSign} />,
       },
     ]
   }
@@ -281,7 +281,7 @@ function GoalFrame({
   const shownGoal = goals[slot ?? 0]
 
   return (
-    <View {...readerProps} onLayout={measureWidth} style={looks.frame}>
+    <View {...readerProps} onLayout={measureWidth} style={styles.frame}>
       {shownGoal != null && (
         <ChartHeading
           figures={[
@@ -293,7 +293,7 @@ function GoalFrame({
             {
               name: words.goal,
               written: writeGoal(shownGoal),
-              mark: <View style={looks.goalSign} />,
+              mark: <View style={styles.goalSign} />,
             },
             describeDistance(shownGoal),
             ...listEarlierFigure(shownGoal),
@@ -306,13 +306,13 @@ function GoalFrame({
 
       <View style={{ height: goals.length * rowHeight }}>
         {isInRows && slot != null && (
-          <View style={[looks.plate, { top: slot * rowHeight }]} />
+          <View style={[styles.plate, { top: slot * rowHeight }]} />
         )}
 
         {width > 0 && (
           <View
             aria-hidden={true}
-            style={[looks.drawing, isRightToLeft && looks.mirrored]}
+            style={[styles.drawing, isRightToLeft && styles.mirrored]}
           >
             <GoalRows
               color={color}
@@ -328,12 +328,12 @@ function GoalFrame({
             const captionName = `caption-${index}`
 
             return (
-              <View key={captionName} style={looks.captionRow}>
-                <View style={looks.caption}>
-                  <Text numberOfLines={1} style={looks.name}>
+              <View key={captionName} style={styles.captionRow}>
+                <View style={styles.caption}>
+                  <Text numberOfLines={1} style={styles.name}>
                     {goal.name}
                   </Text>
-                  <Text style={looks.share}>{writeShare(goal)}</Text>
+                  <Text style={styles.share}>{writeShare(goal)}</Text>
                 </View>
               </View>
             )
@@ -475,8 +475,8 @@ function GoalRows({ goals, color, width, isInRows }: GoalRowsProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -550,7 +550,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -4,13 +4,13 @@ import { Stepper } from 'touchmade/stepper'
 
 export function StepperCardPicture() {
   return (
-    <View style={looks.booking}>
-      <View style={looks.guestRow}>
-        <Text style={looks.guestKind}>Adults</Text>
+    <View style={styles.booking}>
+      <View style={styles.guestRow}>
+        <Text style={styles.guestKind}>Adults</Text>
         <Stepper defaultValue={2} entrance="none" />
       </View>
-      <View style={looks.guestRow}>
-        <Text style={looks.guestKind}>Children</Text>
+      <View style={styles.guestRow}>
+        <Text style={styles.guestKind}>Children</Text>
         <Stepper defaultValue={1} entrance="none" />
       </View>
     </View>
@@ -19,7 +19,7 @@ export function StepperCardPicture() {
 
 const bookingWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   booking: {
     width: bookingWidth,
     gap: design.buttonPaddingSmall,

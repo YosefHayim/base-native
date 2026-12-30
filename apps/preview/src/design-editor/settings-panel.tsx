@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
 
@@ -12,14 +12,14 @@ import {
 } from './setting-choice'
 
 export function SettingsPanel({ settings, onSettingsChange }: SettingsControl) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-label={copy.settings} role="group" style={looks.panel}>
+    <View aria-label={copy.settings} role="group" style={styles.panel}>
       {settingTitles.map(function showSetting({ name, title }) {
         return (
-          <View key={name} style={looks.setting}>
-            <Text style={looks.title}>{title}</Text>
+          <View key={name} style={styles.setting}>
+            <Text style={styles.title}>{title}</Text>
             <SettingChoice
               isShort={false}
               settingName={name}
@@ -35,8 +35,8 @@ export function SettingsPanel({ settings, onSettingsChange }: SettingsControl) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     panel: {
       gap: 28,
     },
@@ -50,7 +50,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

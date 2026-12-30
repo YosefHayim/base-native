@@ -57,15 +57,15 @@ export function WaitingListScreen() {
   }
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <View id={ANSWER_ID} role="status" tabIndex={-1}>
-        <Text aria-level={1} role="heading" style={looks.title}>
+        <Text aria-level={1} role="heading" style={styles.title}>
           {title}
         </Text>
-        <Text style={looks.line}>{line}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         {canChoose && (
           <Button entrance="none" label={words.join} onPress={handleJoin} />
         )}
@@ -103,7 +103,7 @@ function readConfirmCode() {
   return addressParts.get('code') ?? ''
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: '100%',
     maxWidth: 720,

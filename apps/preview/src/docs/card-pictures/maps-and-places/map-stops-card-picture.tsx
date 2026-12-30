@@ -17,14 +17,14 @@ export function MapStopsCardPicture() {
       entrance="none"
       readTravelMinutes={readWalkingMinutes}
       startsAt={HALF_PAST_NINE}
-      style={looks.map}
+      style={styles.map}
     >
       {renderTown}
     </MapStops>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   map: {
     width: 220,
     height: 250,

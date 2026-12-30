@@ -11,11 +11,14 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { FilterIcon } from '../icons/single/filter-glyph'
 import { Text } from '../words-and-labels/text'
 import { ColumnFilter, findFilter } from './data-table-column-filter'
 import { PanelLine, TablePanel } from './data-table-panel'
@@ -55,7 +58,7 @@ export function ColumnHeading({
   isActive,
   onFocus,
 }: ColumnHeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { words, sort, sortBy, measureColumn } = useDataTable()
   const sortRef = useCellFocus<PressableInstance>(isActive)
   const isScrolled = useIsScrolledSideways()
@@ -78,9 +81,9 @@ export function ColumnHeading({
 
   function pickSortLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.sort,
-      isNumber && looks.numberSort,
-      pressed && column.isSortable && looks.pressed,
+      styles.sort,
+      isNumber && styles.numberSort,
+      pressed && column.isSortable && styles.pressed,
     ]
   }
 
@@ -99,9 +102,9 @@ export function ColumnHeading({
       <View
         onLayout={handleLayout}
         style={[
-          looks.heading,
-          isNumber && looks.numberHeading,
-          column.isLastPinned && isScrolled && looks.lastPinned,
+          styles.heading,
+          isNumber && styles.numberHeading,
+          column.isLastPinned && isScrolled && styles.lastPinned,
         ]}
         {...describeOnWeb({
           'aria-colindex': columnIndex + 1,
@@ -123,7 +126,7 @@ export function ColumnHeading({
         >
           <Text
             numberOfLines={1}
-            style={[looks.label, direction != null && looks.sortedLabel]}
+            style={[styles.label, direction != null && styles.sortedLabel]}
           >
             {column.heading}
           </Text>
@@ -144,17 +147,15 @@ function SortArrow({ direction }: SortArrowProps) {
       return null
 
     case 'ascending':
-      return <Icon color="foreground" height={14} name="arrow-up" width={14} />
+      return <ArrowUpIcon color="foreground" height={14} width={14} />
 
     case 'descending':
-      return (
-        <Icon color="foreground" height={14} name="arrow-down" width={14} />
-      )
+      return <ArrowDownIcon color="foreground" height={14} width={14} />
   }
 }
 
 function ColumnMenu({ column, isActive }: ColumnMenuProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
   const { words } = table
   const buttonRef = useRef<PressableInstance | null>(null)
@@ -187,7 +188,7 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
   }
 
   function pickMenuLook({ pressed, hovered = false }: HoverFace) {
-    return [looks.menu, (pressed || hovered || isOpen) && looks.menuInUse]
+    return [styles.menu, (pressed || hovered || isOpen) && styles.menuInUse]
   }
 
   return (
@@ -203,16 +204,9 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
         style={pickMenuLook}
         {...describeOnWeb({ tabIndex: pickTabIndex(isActive) })}
       >
-        {isFiltered && (
-          <Icon color="foreground" height={14} name="filter" width={14} />
-        )}
+        {isFiltered && <FilterIcon color="foreground" height={14} width={14} />}
         {isFiltered == false && (
-          <Icon
-            color="mutedForeground"
-            height={14}
-            name="chevron-down"
-            width={14}
-          />
+          <ChevronDownIcon color="mutedForeground" height={14} width={14} />
         )}
       </Pressable>
 
@@ -223,7 +217,7 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
         title={column.heading}
       >
         {column.isFilterable && (
-          <View style={looks.filterPart}>
+          <View style={styles.filterPart}>
             <ColumnFilter column={column} />
           </View>
         )}
@@ -242,7 +236,7 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
 }
 
 function ResizeEdge({ column }: ResizeEdgeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const table = useDataTable()
   const isRightToLeft = useRightToLeft()
@@ -289,9 +283,9 @@ function ResizeEdge({ column }: ResizeEdgeProps) {
       onResponderTerminate={endResize}
       onResponderTerminationRequest={neverGives}
       onStartShouldSetResponder={alwaysTakes}
-      style={[looks.edge, RESIZE_CURSOR]}
+      style={[styles.edge, RESIZE_CURSOR]}
     >
-      <View style={[looks.edgeLine, { backgroundColor: edgeColor }]} />
+      <View style={[styles.edgeLine, { backgroundColor: edgeColor }]} />
     </View>
   )
 }
@@ -343,8 +337,8 @@ const MENU_HIT_SLOP = { top: 8, bottom: 8, left: 4, right: 12 }
 // React Native's types leave this cursor out.
 const RESIZE_CURSOR: object = { cursor: 'col-resize' }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     heading: {
       flex: 1,
       minWidth: 0,
@@ -423,7 +417,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

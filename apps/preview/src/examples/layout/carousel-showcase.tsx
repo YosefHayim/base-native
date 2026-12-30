@@ -29,11 +29,11 @@ export function CarouselShowcase() {
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <Carousel entrance="none">
-        <CarouselContent style={looks.track}>
+        <CarouselContent style={styles.track}>
           {copy.showcaseSteps.map(showStep)}
         </CarouselContent>
 
-        <View style={looks.controls}>
+        <View style={styles.controls}>
           <CarouselPrevious label={copy.previous} />
           <CarouselDots currentLabel={copy.currentSlide} labels={stepTitles} />
           <CarouselNext label={copy.next} />
@@ -46,15 +46,15 @@ export function CarouselShowcase() {
 function showStep(step: Step) {
   return (
     <CarouselItem key={step.number}>
-      <View style={looks.step}>
-        <Text style={looks.number}>{step.number}</Text>
-        <Text style={looks.line}>{step.line}</Text>
+      <View style={styles.step}>
+        <Text style={styles.number}>{step.number}</Text>
+        <Text style={styles.line}>{step.line}</Text>
       </View>
     </CarouselItem>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   track: {
     height: 168,
   },

@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -62,7 +62,7 @@ export function SavedCardsRemovedRow({
   onUndo,
   onHoldChange,
 }: SavedCardsRemovedRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isHeld, holdParts } = useUndoHold()
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
@@ -116,8 +116,8 @@ export function SavedCardsRemovedRow({
   }
 
   return (
-    <View {...holdParts} style={looks.row}>
-      <Text style={looks.words}>{words}</Text>
+    <View {...holdParts} style={styles.row}>
+      <Text style={styles.words}>{words}</Text>
       <Button
         entrance="none"
         label={undoLabel}
@@ -130,7 +130,7 @@ export function SavedCardsRemovedRow({
         <Animated.View
           aria-hidden
           style={[
-            looks.line,
+            styles.line,
             { transform: [{ scaleX: timeLeft }], transformOrigin: lineStart },
           ]}
         />
@@ -139,8 +139,8 @@ export function SavedCardsRemovedRow({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       minHeight: 68,
       flexDirection: 'row',
@@ -166,7 +166,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

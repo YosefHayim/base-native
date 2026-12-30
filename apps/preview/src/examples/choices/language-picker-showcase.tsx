@@ -33,8 +33,8 @@ export function LanguagePickerShowcase() {
 
   return (
     <ScreenPhone hint={copy.hint}>
-      <CrossFade name={view} style={looks.screen}>
-        <View style={looks.room}>
+      <CrossFade name={view} style={styles.screen}>
+        <View style={styles.room}>
           {isWelcomed && code != null && (
             <WelcomeScreen code={code} onBack={chooseAgain} />
           )}
@@ -74,8 +74,8 @@ function WelcomeScreen({ code, onBack }: WelcomeScreenProps) {
 
   return (
     <DirectionProvider direction={direction}>
-      <View style={looks.welcome}>
-        <Text style={looks.title}>{welcome.title}</Text>
+      <View style={styles.welcome}>
+        <Text style={styles.title}>{welcome.title}</Text>
         <Button
           entrance="none"
           label={welcome.back}
@@ -90,7 +90,7 @@ function WelcomeScreen({ code, onBack }: WelcomeScreenProps) {
 
 const SCREEN_HEIGHT = 760
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     flex: 1,
   },

@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 import { RatingStars } from '../choices/rating-stars'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -83,7 +83,7 @@ export function ReviewSummary({
   entrance,
 }: ReviewSummaryProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'reviewSummary',
     englishReviewSummaryWords,
@@ -123,11 +123,11 @@ export function ReviewSummary({
 
   if (total == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.outside, style]}>
-        <View style={looks.empty}>
+      <Entrance preset={entrance} style={[styles.outside, style]}>
+        <View style={styles.empty}>
           <RatingStars entrance="none" size="lg" value={0} />
-          <Text style={looks.emptyTitle}>{words.noReviews}</Text>
-          <Text style={looks.quiet}>{words.noReviewsNote}</Text>
+          <Text style={styles.emptyTitle}>{words.noReviews}</Text>
+          <Text style={styles.quiet}>{words.noReviewsNote}</Text>
         </View>
       </Entrance>
     )
@@ -180,8 +180,8 @@ export function ReviewSummary({
   ]
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <View style={looks.top}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <View style={styles.top}>
         <View
           accessibilityLabel={`${words.averageStars.replace(
             '{average}',
@@ -189,21 +189,21 @@ export function ReviewSummary({
           )}, ${writeReviews(total)}`}
           accessible={true}
           role="img"
-          style={looks.average}
+          style={styles.average}
         >
-          <Text style={looks.averageNumber}>{shownAverage}</Text>
-          <View style={looks.underAverage}>
+          <Text style={styles.averageNumber}>{shownAverage}</Text>
+          <View style={styles.underAverage}>
             <RatingStars
               color={starColor}
               entrance="none"
               size="md"
               value={average}
             />
-            <Text style={looks.quiet}>{writeReviews(total)}</Text>
+            <Text style={styles.quiet}>{writeReviews(total)}</Text>
           </View>
         </View>
 
-        <View style={looks.bars}>
+        <View style={styles.bars}>
           <StarBars
             chosenStars={filter.stars}
             color={starColor}
@@ -221,10 +221,10 @@ export function ReviewSummary({
       </View>
 
       {topics.length > 0 && (
-        <View style={looks.topics}>
+        <View style={styles.topics}>
           <View>
-            <Text style={looks.title}>{words.mentions}</Text>
-            <Text style={looks.quiet}>{words.mentionsNote}</Text>
+            <Text style={styles.title}>{words.mentions}</Text>
+            <Text style={styles.quiet}>{words.mentionsNote}</Text>
           </View>
           <TopicChips
             chosenId={filter.topicId}
@@ -247,11 +247,11 @@ export function ReviewSummary({
         <Announcement words={filterLine} />
         <CrossFade name={filterLine}>
           {filterLine != '' && (
-            <View style={looks.filter}>
-              <View style={looks.filterWords}>
-                <Text style={looks.filterLine}>{filterLine}</Text>
+            <View style={styles.filter}>
+              <View style={styles.filterWords}>
+                <Text style={styles.filterLine}>{filterLine}</Text>
                 {chosenTopic != null && filter.stars == null && (
-                  <Text style={looks.quiet}>
+                  <Text style={styles.quiet}>
                     {words.happyShare.replace(
                       '{percent}',
                       writeHappyShare(chosenTopic),
@@ -261,19 +261,19 @@ export function ReviewSummary({
               </View>
               <Pressable
                 accessibilityRole="button"
-                style={looks.showAll}
+                style={styles.showAll}
                 onPress={function showAll() {
                   changeFilter(NO_REVIEW_FILTER)
                 }}
               >
-                <Text style={looks.showAllLabel}>{words.showAll}</Text>
+                <Text style={styles.showAllLabel}>{words.showAll}</Text>
               </Pressable>
             </View>
           )}
         </CrossFade>
       </View>
 
-      <View style={looks.reviews}>
+      <View style={styles.reviews}>
         {helpfulReviews.map(function drawReview({ heading, review }) {
           if (review == null) {
             return null
@@ -310,8 +310,8 @@ function writeReviewDate(date: string, locale: string | undefined): string {
   return days.format(new Date(`${day}T00:00:00Z`))
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: 20,
@@ -413,7 +413,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

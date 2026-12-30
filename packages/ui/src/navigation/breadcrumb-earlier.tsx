@@ -7,10 +7,11 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
@@ -41,8 +42,8 @@ export function EarlierPages({
   foldedCount,
   onCrumbPress,
 }: EarlierPagesProps) {
-  const looks = useLooks(describeLooks)
-  const { rows } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { rows } = useStyles(describePanelLooks)
   const words = useWords('breadcrumb', englishBreadcrumbWords)
   const buttonRef = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -66,12 +67,14 @@ export function EarlierPages({
 
   function showFace({ pressed }: PressableStateCallbackType) {
     return (
-      <View style={looks.pile}>
-        {foldedCount > 2 && <View style={[looks.edge, looks.lowestEdge]} />}
-        {foldedCount > 1 && <View style={looks.edge} />}
+      <View style={styles.pile}>
+        {foldedCount > 2 && <View style={[styles.edge, styles.lowestEdge]} />}
+        {foldedCount > 1 && <View style={styles.edge} />}
 
-        <View style={[looks.plate, (pressed || isOpen) && looks.platePressed]}>
-          <Text style={looks.count}>{foldedCount}</Text>
+        <View
+          style={[styles.plate, (pressed || isOpen) && styles.platePressed]}
+        >
+          <Text style={styles.count}>{foldedCount}</Text>
         </View>
       </View>
     )
@@ -85,7 +88,7 @@ export function EarlierPages({
         aria-expanded={isOpen}
         onPress={open}
         ref={buttonRef}
-        style={looks.button}
+        style={styles.button}
       >
         {showFace}
       </Pressable>
@@ -139,7 +142,7 @@ function PageRow({
   onChoose,
   onStay,
 }: PageRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function choose() {
     if (isThisPage) {
@@ -155,22 +158,24 @@ function PageRow({
       isChosen={isThisPage}
       onPress={choose}
       role="menuitemradio"
-      style={looks.row}
+      style={styles.row}
     >
-      <View style={looks.rail}>
-        <View style={[looks.railHalf, isFirst && looks.railGone]} />
-        <View style={[looks.dot, isThisPage && looks.dotHere]} />
-        <View style={[looks.railHalf, isThisPage && looks.railGone]} />
+      <View style={styles.rail}>
+        <View style={[styles.railHalf, isFirst && styles.railGone]} />
+        <View style={[styles.dot, isThisPage && styles.dotHere]} />
+        <View style={[styles.railHalf, isThisPage && styles.railGone]} />
       </View>
 
       <Text
         numberOfLines={2}
-        style={[looks.page, isThisPage && looks.pageHere]}
+        style={[styles.page, isThisPage && styles.pageHere]}
       >
         {crumb.label}
       </Text>
 
-      {crumb.detail != null && <Text style={looks.detail}>{crumb.detail}</Text>}
+      {crumb.detail != null && (
+        <Text style={styles.detail}>{crumb.detail}</Text>
+      )}
     </PanelRow>
   )
 }
@@ -181,7 +186,7 @@ interface WayBackProps {
 }
 
 function WayBack({ crumb, onPress }: WayBackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   function goBack() {
@@ -193,14 +198,14 @@ function WayBack({ crumb, onPress }: WayBackProps) {
       accessibilityLabel={crumb.label}
       accessibilityRole="link"
       onPress={goBack}
-      style={looks.button}
+      style={styles.button}
     >
       {function showFace({ pressed }) {
         return (
-          <View style={looks.pile}>
-            <View style={[looks.plate, pressed && looks.platePressed]}>
-              {isRightToLeft && <ChevronRightMark />}
-              {isRightToLeft == false && <ChevronLeftMark />}
+          <View style={styles.pile}>
+            <View style={[styles.plate, pressed && styles.platePressed]}>
+              {isRightToLeft && <ChevronRightIcon width={16} />}
+              {isRightToLeft == false && <ChevronLeftIcon width={16} />}
             </View>
           </View>
         )
@@ -216,8 +221,8 @@ const EDGE_STEP = 3
 const RAIL_WIDTH = 1.5
 const DOT_SIDE = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       width: EARLIER_PAGES_WIDTH,
       height: 44,
@@ -312,7 +317,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

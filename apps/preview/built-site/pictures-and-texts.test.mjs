@@ -134,7 +134,7 @@ function describePicturesAndTexts() {
     const text = readBuiltFile('/your-code.md')
 
     expect(text).toContain('\n### One place\n')
-    expect(text).toContain('\n### Every button\n')
+    expect(text).toContain('\n### Your button\n')
     expect(text).toContain('\n### --overwrite\n')
     expect(text).toContain('+       height: design.controlHeight,')
   })

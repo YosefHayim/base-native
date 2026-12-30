@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { type ReactNode, useContext, useState } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -8,19 +8,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { type MessageAlign, SharedMessageAlign } from './message-align'
 
-type MessageAlign = 'start' | 'end'
+type MessageDirection = Styles['rowStart'] | Styles['rowEnd']
 
-interface MessageAlignShare {
-  align: MessageAlign
-}
-
-type MessageDirection = Looks['rowStart'] | Looks['rowEnd']
-
-type MessageFooterAlign = Looks['footerStart'] | Looks['footerEnd']
+type MessageFooterAlign = Styles['footerStart'] | Styles['footerEnd']
 
 interface MessagePlacement {
   direction: MessageDirection
@@ -66,7 +61,7 @@ interface MessageFooterProps {
 
 type MessageStatusName = 'sent' | 'read'
 
-type ReceiptLook = Looks['receiptSent'] | Looks['receiptRead']
+type ReceiptLook = Styles['receiptSent'] | Styles['receiptRead']
 
 interface MessageStatusProps {
   status: MessageStatusName
@@ -89,9 +84,9 @@ function StringChild({ children, look }: StringChildProps) {
 }
 
 export function MessageGroup({ children, style }: MessageGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 export function Message({
@@ -100,13 +95,13 @@ export function Message({
   style,
   entrance,
 }: MessageProps) {
-  const looks = useLooks(describeLooks)
-  const chosenPlacement = pickMessagePlacement(align, looks)
+  const styles = useStyles(createStyles)
+  const chosenPlacement = pickMessagePlacement(align, styles)
   const share = { align }
-  const messageStyle = [looks.message, chosenPlacement.direction, style]
+  const messageStyle = [styles.message, chosenPlacement.direction, style]
 
   return (
-    <Entrance preset={entrance} style={looks.message}>
+    <Entrance preset={entrance} style={styles.message}>
       <SharedMessageAlign value={share}>
         <View style={messageStyle}>{children}</View>
       </SharedMessageAlign>
@@ -115,52 +110,52 @@ export function Message({
 }
 
 export function MessageAvatar({ children, style }: MessageAvatarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.avatar, style]}>
-      <StringChild look={looks.avatarMark}>{children}</StringChild>
+    <View style={[styles.avatar, style]}>
+      <StringChild look={styles.avatarMark}>{children}</StringChild>
     </View>
   )
 }
 
 export function MessageContent({ children, style }: MessageContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.column, style]}>{children}</View>
+  return <View style={[styles.column, style]}>{children}</View>
 }
 
 export function MessageHeader({ children, style }: MessageHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.mutedRow, style]}>
-      <StringChild look={looks.mutedText}>{children}</StringChild>
+    <View style={[styles.mutedRow, style]}>
+      <StringChild look={styles.mutedText}>{children}</StringChild>
     </View>
   )
 }
 
 export function MessageFooter({ children, style }: MessageFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useContext(SharedMessageAlign)
-  const chosenPlacement = pickMessagePlacement(share.align, looks)
+  const chosenPlacement = pickMessagePlacement(share.align, styles)
 
   return (
-    <View style={[looks.mutedRow, chosenPlacement.footer, style]}>
-      <StringChild look={looks.mutedText}>{children}</StringChild>
+    <View style={[styles.mutedRow, chosenPlacement.footer, style]}>
+      <StringChild look={styles.mutedText}>{children}</StringChild>
     </View>
   )
 }
 
 export function MessageStatus({ status, label, style }: MessageStatusProps) {
-  const looks = useLooks(describeLooks)
-  const receiptLook = pickReceiptLook(status, looks)
+  const styles = useStyles(createStyles)
+  const receiptLook = pickReceiptLook(status, styles)
 
   return <Text style={[receiptLook, style]}>{label}</Text>
 }
 
 export function MessageReaction({ label, count, style }: MessageReactionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [shownCount, setShownCount] = useState(count)
 
   function handlePress() {
@@ -175,10 +170,10 @@ export function MessageReaction({ label, count, style }: MessageReactionProps) {
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [looks.reaction, looks.reactionPressed, style]
+      return [styles.reaction, styles.reactionPressed, style]
     }
 
-    return [looks.reaction, style]
+    return [styles.reaction, style]
   }
 
   return (
@@ -188,16 +183,16 @@ export function MessageReaction({ label, count, style }: MessageReactionProps) {
       onPress={handlePress}
       style={pickPressedLook}
     >
-      <Text style={looks.reactionLabel}>{label}</Text>
-      <Text style={looks.reactionCount}>{shownCountLabel}</Text>
+      <Text style={styles.reactionLabel}>{label}</Text>
+      <Text style={styles.reactionCount}>{shownCountLabel}</Text>
     </Pressable>
   )
 }
 
 const circleDivisor = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       flexDirection: 'column',
       alignSelf: 'stretch',
@@ -286,45 +281,41 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickMessagePlacement(
   align: MessageAlign,
-  looks: Looks,
+  styles: Styles,
 ): MessagePlacement {
   switch (align) {
     case 'start':
       return {
-        direction: looks.rowStart,
-        footer: looks.footerStart,
+        direction: styles.rowStart,
+        footer: styles.footerStart,
       }
 
     case 'end':
       return {
-        direction: looks.rowEnd,
-        footer: looks.footerEnd,
+        direction: styles.rowEnd,
+        footer: styles.footerEnd,
       }
   }
 }
 
 function pickReceiptLook(
   receipt: MessageStatusName,
-  looks: Looks,
+  styles: Styles,
 ): ReceiptLook {
   switch (receipt) {
     case 'sent':
-      return looks.receiptSent
+      return styles.receiptSent
 
     case 'read':
-      return looks.receiptRead
+      return styles.receiptRead
   }
 }
 
-const messageAlignStart: MessageAlignShare = { align: 'start' }
-
-const SharedMessageAlign = createContext<MessageAlignShare>(messageAlignStart)
-
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

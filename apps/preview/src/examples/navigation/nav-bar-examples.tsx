@@ -94,7 +94,7 @@ export function LargeTitlePage() {
   const largeTitle = useLargeTitle()
 
   return (
-    <View style={looks.screen}>
+    <View style={styles.screen}>
       <NavBar
         entrance="none"
         largeTitle={largeTitle}
@@ -114,7 +114,7 @@ function LargeTitleList() {
   const largeTitle = useLargeTitle()
 
   return (
-    <View style={looks.screen}>
+    <View style={styles.screen}>
       <NavBar
         backLabel={copy.back}
         entrance="none"
@@ -136,14 +136,14 @@ function LargeTitleList() {
 
 function showWalk(walk: Walk) {
   return (
-    <View key={walk.name} style={looks.walk}>
-      <Text style={looks.walkName}>{walk.name}</Text>
-      <Text style={looks.walkLength}>{walk.length}</Text>
+    <View key={walk.name} style={styles.walk}>
+      <Text style={styles.walkName}>{walk.name}</Text>
+      <Text style={styles.walkLength}>{walk.length}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     height: 320,

@@ -12,7 +12,11 @@ import {
 } from 'react-native'
 import { useWeekSwipe } from '../dates-and-times/week-strip-swipe'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -107,7 +111,7 @@ export function TournamentBracket({
   style,
   entrance,
 }: TournamentBracketProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'tournamentBracket',
     englishTournamentBracketWords,
@@ -361,8 +365,8 @@ export function TournamentBracket({
 
   if (rounds.length == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.bracket, style]}>
-        <Text style={looks.emptyLine}>{words.noMatches}</Text>
+      <Entrance preset={entrance} style={[styles.bracket, style]}>
+        <Text style={styles.emptyLine}>{words.noMatches}</Text>
       </Entrance>
     )
   }
@@ -455,7 +459,7 @@ export function TournamentBracket({
         key={round}
         role="list"
         style={[
-          looks.round,
+          styles.round,
           { start: round * columnWidth, width: columnWidth },
         ]}
       >
@@ -513,11 +517,11 @@ export function TournamentBracket({
   const across = Animated.multiply(place, columnWidth * forward)
 
   return (
-    <Entrance preset={entrance} style={[looks.bracket, style]}>
+    <Entrance preset={entrance} style={[styles.bracket, style]}>
       <View
         accessibilityLabel={label}
         role="group"
-        style={[looks.bracket, frameWidth == null && looks.unseen]}
+        style={[styles.bracket, frameWidth == null && styles.unseen]}
         onLayout={rememberWidth}
       >
         {lastRound > 0 && (
@@ -541,21 +545,21 @@ export function TournamentBracket({
 
         <View
           {...(lastRound > 0 && swipeHandlers)}
-          style={[looks.window, scrollsUpAndDown]}
+          style={[styles.window, scrollsUpAndDown]}
         >
           <Animated.View
-            style={[looks.track, { transform: [{ translateX: across }] }]}
+            style={[styles.track, { transform: [{ translateX: across }] }]}
           >
             {wholeRounds > 1 && (
               // In a browser the list itself has the name of its round.
-              <View aria-hidden={Platform.OS == 'web'} style={looks.names}>
+              <View aria-hidden={Platform.OS == 'web'} style={styles.names}>
                 {rounds.map(function nameRound(round, number) {
                   return (
                     <Text
                       // biome-ignore lint/suspicious/noArrayIndexKey: a round is its place
                       key={number}
                       numberOfLines={1}
-                      style={[looks.roundName, { width: columnWidth }]}
+                      style={[styles.roundName, { width: columnWidth }]}
                     >
                       {writeRoundName(round, words)}
                     </Text>
@@ -582,8 +586,8 @@ const ROW_GAP = 14
 // Its title stands in the space above it.
 const ROWS_TO_THIRD_PLACE = 1.3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bracket: {
       width: '100%',
       gap: 14,
@@ -618,7 +622,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

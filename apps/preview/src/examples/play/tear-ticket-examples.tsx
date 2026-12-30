@@ -34,7 +34,7 @@ export function TearTicketExamples() {
           <TearTicket
             words={{ used: copy.coatStamp, tearOffStub: copy.coatTear }}
             stub={<StubWords label={copy.coatStubLabel} mark={copy.coatStub} />}
-            style={looks.ticket}
+            style={styles.ticket}
           >
             <TicketWords detail={copy.coatDetail} title={copy.coatTitle} />
           </TearTicket>
@@ -51,7 +51,7 @@ export function TearTicketExamples() {
             stub={
               <StubWords label={copy.ferryStubLabel} mark={copy.ferryStub} />
             }
-            style={looks.narrowTicket}
+            style={styles.narrowTicket}
           >
             <TicketWords detail={copy.ferryDetail} title={copy.ferryTitle} />
           </TearTicket>
@@ -64,7 +64,7 @@ export function TearTicketExamples() {
             defaultTorn
             words={{ used: copy.usedStamp }}
             stub={<StubWords label={copy.usedStubLabel} mark={copy.usedStub} />}
-            style={looks.ticket}
+            style={styles.ticket}
           >
             <TicketWords detail={copy.usedDetail} title={copy.usedTitle} />
           </TearTicket>
@@ -83,7 +83,7 @@ export function TearTicketExamples() {
                 mark={copy.disabledStub}
               />
             }
-            style={looks.ticket}
+            style={styles.ticket}
           >
             <TicketWords
               detail={copy.disabledDetail}
@@ -97,7 +97,7 @@ export function TearTicketExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
-          <View style={looks.ticket}>
+          <View style={styles.ticket}>
             <DirectionProvider direction="rtl" entrance="none">
               <TearTicket
                 words={{ used: copy.rtlStamp, tearOffStub: copy.rtlTear }}
@@ -131,7 +131,7 @@ function LunchVoucher() {
   }
 
   return (
-    <View style={looks.withButton}>
+    <View style={styles.withButton}>
       <TearTicket
         onTornChange={setIsTorn}
         words={{ used: copy.appStamp }}
@@ -154,23 +154,23 @@ function LunchVoucher() {
 
 function TicketWords({ title, detail }: TicketWordsProps) {
   return (
-    <View style={looks.words}>
-      <Text style={looks.title}>{title}</Text>
-      <Text style={looks.quiet}>{detail}</Text>
+    <View style={styles.words}>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.quiet}>{detail}</Text>
     </View>
   )
 }
 
 function StubWords({ label, mark }: StubWordsProps) {
   return (
-    <View style={looks.stub}>
-      <Text style={looks.quiet}>{label}</Text>
-      <Text style={looks.mark}>{mark}</Text>
+    <View style={styles.stub}>
+      <Text style={styles.quiet}>{label}</Text>
+      <Text style={styles.mark}>{mark}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ticket: {
     width: '100%',
     maxWidth: 320,

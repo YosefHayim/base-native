@@ -28,13 +28,13 @@ export function PieChartShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
-      <View style={looks.centered}>
+      <View style={styles.centered}>
         <PieChart entrance="none" layout="legend" slices={slices} />
       </View>
 
-      <View style={looks.centered}>
+      <View style={styles.centered}>
         <Tabs entrance="none" onValueChange={setMonth} value={month}>
           <TabsList>
             <TabsTrigger value="january">{copy.showcaseJanuary}</TabsTrigger>
@@ -46,7 +46,7 @@ export function PieChartShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   centered: {
     alignItems: 'center',
   },

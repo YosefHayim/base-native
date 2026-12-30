@@ -36,9 +36,9 @@ export function BreathPacerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <BreathPacer
@@ -51,9 +51,11 @@ export function BreathPacerShowcase() {
         words={{ start: pickStartLabel(step) }}
       />
 
-      <View style={looks.under}>
-        <Text style={looks.rounds}>{describeRounds(step, finishedRounds)}</Text>
-        <Text style={looks.line}>{pickHint(step)}</Text>
+      <View style={styles.under}>
+        <Text style={styles.rounds}>
+          {describeRounds(step, finishedRounds)}
+        </Text>
+        <Text style={styles.line}>{pickHint(step)}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -103,7 +105,7 @@ function pickStartLabel(step: EveningStep) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

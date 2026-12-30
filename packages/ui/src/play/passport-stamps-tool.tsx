@@ -78,8 +78,8 @@ export function StampTool({ way, shape, ink, turn }: StampToolProps) {
   }
 
   return (
-    <View aria-hidden style={looks.tool}>
-      <Animated.View style={[looks.shadow, shadowMovement]}>
+    <View aria-hidden style={styles.tool}>
+      <Animated.View style={[styles.shadow, shadowMovement]}>
         <Svg height="100%" viewBox="0 0 120 120" width="100%">
           {SOFT_EDGES.map(function drawSoftEdge(edge) {
             return (
@@ -98,7 +98,7 @@ export function StampTool({ way, shape, ink, turn }: StampToolProps) {
         </Svg>
       </Animated.View>
 
-      <Animated.View style={[looks.body, toolMovement]}>
+      <Animated.View style={[styles.body, toolMovement]}>
         <Svg height="100%" viewBox="0 -120 120 240" width="100%">
           <Defs>
             <LinearGradient
@@ -175,7 +175,7 @@ export function StampTool({ way, shape, ink, turn }: StampToolProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tool: {
     ...StyleSheet.absoluteFill,
     pointerEvents: 'none',

@@ -54,8 +54,8 @@ export function DropdownMenuExamples() {
       <ExampleGroup note={copy.menuNote} title={copy.menuTitle}>
         <ExampleCase api={copy.accountApi} name={copy.accountName} span="half">
           <DropdownMenu entrance="none">
-            <DropdownMenuTrigger style={looks.trigger}>
-              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+            <DropdownMenuTrigger style={styles.trigger}>
+              <Text style={styles.triggerLabel}>{copy.trigger}</Text>
             </DropdownMenuTrigger>
 
             <DropdownMenuContent>
@@ -79,7 +79,7 @@ export function DropdownMenuExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     alignSelf: 'flex-start',
     justifyContent: 'center',

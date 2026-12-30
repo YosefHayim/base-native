@@ -77,7 +77,7 @@ export function CropPhoto({
   }
 
   return (
-    <View pointerEvents="none" style={[looks.photo, spot]}>
+    <View pointerEvents="none" style={[styles.photo, spot]}>
       {picture}
 
       {source != null && picture == null && (
@@ -85,7 +85,7 @@ export function CropPhoto({
           accessible={false}
           onLoad={onLoad}
           source={source}
-          style={looks.image}
+          style={styles.image}
         />
       )}
     </View>
@@ -159,7 +159,7 @@ export function writePercent(share: number): `${number}%` {
   return `${Math.round(share * 1000000) / 10000}%`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   photo: {
     position: 'absolute',
   },

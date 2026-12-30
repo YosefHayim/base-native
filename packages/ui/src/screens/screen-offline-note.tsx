@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { CloudIcon } from '../icons/single/cloud-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface ScreenOfflineNoteProps {
@@ -10,19 +10,19 @@ interface ScreenOfflineNoteProps {
 
 // Stands under the title and says what still works without a connection.
 export function ScreenOfflineNote({ words }: ScreenOfflineNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.note}>
-      <Icon color={design.foreground} height={18} name="cloud" width={18} />
-      <Text style={looks.words}>{words}</Text>
+    <View accessibilityLiveRegion="polite" style={styles.note}>
+      <CloudIcon color={design.foreground} height={18} width={18} />
+      <Text style={styles.words}>{words}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     note: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -41,7 +41,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

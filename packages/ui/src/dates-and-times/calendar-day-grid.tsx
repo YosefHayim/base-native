@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
   useLanguage,
-  useLooks,
+  useStyles,
 } from '../design/design-provider'
 import type { WeekStart } from '../design/language'
 import { useLocale } from '../design/locale'
@@ -97,7 +97,7 @@ export function CalendarDayGrid({
   createKeyboard,
   onDayPress,
 }: CalendarDayGridProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { weekStartsOn } = useLanguage()
   const isLiquid = useSelectionMotion() == 'liquid'
@@ -129,7 +129,7 @@ export function CalendarDayGrid({
     const dayKey = writePeriodKey('days', day)
 
     if (cell.kind == 'empty') {
-      return <View key={dayKey} style={looks.emptyDay} />
+      return <View key={dayKey} style={styles.emptyDay} />
     }
 
     const flags = readCalendarDayFlags({ day, mode, selectedDay, selectedSpan })
@@ -161,9 +161,9 @@ export function CalendarDayGrid({
   return (
     <TravellingMarkRoom
       inFront={true}
-      markStyle={looks.chosenDay}
+      markStyle={styles.chosenDay}
       radius={design.radiusMedium}
-      style={looks.grid}
+      style={styles.grid}
     >
       {hasBand && (
         <CalendarRangeBand
@@ -180,7 +180,7 @@ export function CalendarDayGrid({
 
       {weeks.map(function showWeek(week) {
         return (
-          <View key={String(week[0]?.day)} style={looks.week}>
+          <View key={String(week[0]?.day)} style={styles.week}>
             {week.map(showCell)}
           </View>
         )
@@ -242,20 +242,20 @@ function useRangeNumber(stretch: RangeStretch | null): number {
 
 // The number of a day once more, as it looks where the mark lies over it.
 function DayOnMark({ day, today }: DayOnMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.day}>
-      <Text style={[looks.dayLabel, looks.chosenDayLabel]}>
+    <View style={styles.day}>
+      <Text style={[styles.dayLabel, styles.chosenDayLabel]}>
         {String(day.getDate())}
       </Text>
-      {today && <View style={[looks.todayMark, looks.chosenTodayMark]} />}
+      {today && <View style={[styles.todayMark, styles.chosenTodayMark]} />}
     </View>
   )
 }
 
 export function CalendarWeekdays() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { weekStartsOn } = useLanguage()
   const locale = useLocale()
   const weekdays = useMemo(
@@ -266,11 +266,11 @@ export function CalendarWeekdays() {
   )
 
   return (
-    <View style={looks.week}>
+    <View style={styles.week}>
       {weekdays.map(function showWeekday(weekday) {
         return (
-          <View key={weekday.id} style={looks.weekday}>
-            <Text style={looks.weekdayLabel}>{weekday.label}</Text>
+          <View key={weekday.id} style={styles.weekday}>
+            <Text style={styles.weekdayLabel}>{weekday.label}</Text>
           </View>
         )
       })}
@@ -292,7 +292,7 @@ export function CalendarDay({
   onPress,
   style,
 }: CalendarDayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const isChosen = selected || rangeStart || rangeEnd
   const { stopRef, hasOwnMark } = useMarkStop(
@@ -314,26 +314,26 @@ export function CalendarDay({
       keyboard={keyboard}
       label={writeSpokenDay(day, locale)}
       style={[
-        looks.day,
-        rangeMiddle && growing == false && looks.middleDay,
-        isFilled && looks.chosenDay,
-        disabled && looks.disabledDay,
+        styles.day,
+        rangeMiddle && growing == false && styles.middleDay,
+        isFilled && styles.chosenDay,
+        disabled && styles.disabledDay,
         style,
       ]}
       onPress={press}
     >
       <Text
         style={[
-          looks.dayLabel,
-          outside && rangeMiddle == false && looks.quietDayLabel,
-          disabled && looks.quietDayLabel,
-          isFilled && looks.chosenDayLabel,
+          styles.dayLabel,
+          outside && rangeMiddle == false && styles.quietDayLabel,
+          disabled && styles.quietDayLabel,
+          isFilled && styles.chosenDayLabel,
         ]}
       >
         {String(day.getDate())}
       </Text>
       {today && (
-        <View style={[looks.todayMark, isFilled && looks.chosenTodayMark]} />
+        <View style={[styles.todayMark, isFilled && styles.chosenTodayMark]} />
       )}
     </CalendarCell>
   )
@@ -398,10 +398,10 @@ const rangeCorners = StyleSheet.create({
   },
 })
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const cellSide = design.controlHeight
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     grid: {
       gap: WEEK_GAP,
     },
@@ -462,7 +462,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

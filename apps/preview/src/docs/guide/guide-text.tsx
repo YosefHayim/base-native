@@ -21,9 +21,9 @@ interface GuideSectionProps {
 
 export function GuideSection({ id, title, step, children }: GuideSectionProps) {
   return (
-    <View id={id} style={looks.section} testID="guide-section">
-      <Text aria-level={2} role="heading" style={looks.title}>
-        {step != null && <Text style={looks.step}>{`${step}  `}</Text>}
+    <View id={id} style={styles.section} testID="guide-section">
+      <Text aria-level={2} role="heading" style={styles.title}>
+        {step != null && <Text style={styles.step}>{`${step}  `}</Text>}
         {title}
       </Text>
       {children}
@@ -39,7 +39,7 @@ interface GuideTextProps {
 export function GuideText({ lines }: GuideTextProps) {
   return lines.map(function showParagraph(line) {
     return (
-      <Text key={line} style={looks.text}>
+      <Text key={line} style={styles.text}>
         {readWrittenPieces(line).map(showPiece)}
       </Text>
     )
@@ -50,7 +50,7 @@ function showPiece({ start, letters, isCode }: WrittenPiece) {
   return (
     <Text
       key={start}
-      style={isCode && looks.code}
+      style={isCode && styles.code}
       {...(isCode && { testID: 'guide-name' })}
     >
       {letters}
@@ -65,8 +65,12 @@ interface GuideLinkProps {
 
 export function GuideLink({ href, label }: GuideLinkProps) {
   return (
-    <HoverLink href={href} hoveredStyle={looks.hoveredLink} style={looks.link}>
-      <Text style={looks.linkLabel}>{label}</Text>
+    <HoverLink
+      href={href}
+      hoveredStyle={styles.hoveredLink}
+      style={styles.link}
+    >
+      <Text style={styles.linkLabel}>{label}</Text>
       <Icon
         color={docsColors.accent}
         height={16}
@@ -85,10 +89,10 @@ interface GuideFileProps {
 
 export function GuideFile({ name, code }: GuideFileProps) {
   return (
-    <View style={looks.file}>
-      <View style={looks.fileName}>
+    <View style={styles.file}>
+      <View style={styles.fileName}>
         <Icon color="mutedForeground" height={15} name="file" width={15} />
-        <Text style={looks.fileWords} testID="guide-file">
+        <Text style={styles.fileWords} testID="guide-file">
           {name}
         </Text>
       </View>
@@ -105,12 +109,12 @@ interface GuideCodeProps {
 // phone too.
 export function GuideCode({ sample }: GuideCodeProps) {
   return (
-    <View style={looks.codeBox} testID="guide-code">
+    <View style={styles.codeBox} testID="guide-code">
       <ScrollView
-        contentContainerStyle={looks.codeRoom}
+        contentContainerStyle={styles.codeRoom}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={looks.codePlace}
+        style={styles.codePlace}
         tabIndex={0}
       >
         <CodeText sample={sample} />
@@ -132,8 +136,8 @@ interface GuidePromptProps {
 // colored like code.
 export function GuidePrompt({ words }: GuidePromptProps) {
   return (
-    <View style={looks.codeBox}>
-      <Text selectable style={looks.prompt} testID="guide-output">
+    <View style={styles.codeBox}>
+      <Text selectable style={styles.prompt} testID="guide-output">
         {words}
       </Text>
       <CopyCodeButton
@@ -145,7 +149,7 @@ export function GuidePrompt({ words }: GuidePromptProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   section: {
     width: '100%',
     gap: 20,

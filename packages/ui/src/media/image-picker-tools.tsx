@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { scrollsUpAndDown } from '../device/web-touches'
 import {
   type MarkerChoices,
@@ -42,7 +42,7 @@ export function PhotoTools({
   disabled,
   onToolPress,
 }: PhotoToolsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const canCarryMarker = useSelectionMotion() == 'liquid' && disabled == false
@@ -65,7 +65,7 @@ export function PhotoTools({
     <View
       accessibilityRole="toolbar"
       key={String(isRightToLeft)}
-      style={[looks.track, scrollsUpAndDown]}
+      style={[styles.track, scrollsUpAndDown]}
       {...(canCarryMarker && marker.touches)}
     >
       {marker.goal != null && (
@@ -102,7 +102,7 @@ function ToolChoice({
   disabled,
   marker,
 }: ToolChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isUnderMarker = marker.shownValue == tool
 
   return (
@@ -113,19 +113,19 @@ function ToolChoice({
       aria-disabled={disabled}
       aria-pressed={isChosen}
       disabled={disabled}
-      style={looks.tool}
+      style={styles.tool}
       {...marker.readChoiceEvents(tool)}
     >
       <Text
         maxFontSizeMultiplier={1.3}
         numberOfLines={1}
-        style={[looks.toolName, isUnderMarker && looks.chosenToolName]}
+        style={[styles.toolName, isUnderMarker && styles.chosenToolName]}
       >
         {label}
       </Text>
       <Text
         maxFontSizeMultiplier={1.3}
-        style={[looks.toolAmount, amount != 0 && looks.changedAmount]}
+        style={[styles.toolAmount, amount != 0 && styles.changedAmount]}
       >
         {writeAmount(amount)}
       </Text>
@@ -135,8 +135,8 @@ function ToolChoice({
 
 const TRACK_PADDING = 3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     track: {
       flexDirection: 'row',
       padding: TRACK_PADDING,
@@ -177,7 +177,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

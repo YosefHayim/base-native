@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepFinger } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -92,7 +92,7 @@ export function ReceiptPrinter({
     ...passedWords,
     receipt: label ?? passedWords?.receipt,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const content = JSON.stringify(lines)
 
@@ -349,34 +349,34 @@ export function ReceiptPrinter({
   }
 
   return (
-    <View style={[looks.outside, style]}>
-      <View style={looks.printer}>
-        <View style={[looks.light, isComplete == false && looks.lightOn]} />
-        <View style={looks.slot} />
+    <View style={[styles.outside, style]}>
+      <View style={styles.printer}>
+        <View style={[styles.light, isComplete == false && styles.lightOn]} />
+        <View style={styles.slot} />
       </View>
 
       <View
         ref={paperView}
-        style={[looks.room, { minHeight: paper.height + EDGE_DEPTH }]}
+        style={[styles.room, { minHeight: paper.height + EDGE_DEPTH }]}
       >
         <Animated.View style={pullMove} {...pullTouches}>
           {isTorn && <Edge path={drawTear} width={paper.width} />}
 
           <Animated.View
             style={[
-              looks.window,
-              isPullable && looks.pullable,
+              styles.window,
+              isPullable && styles.pullable,
               windowHeight != null && { height: windowHeight },
             ]}
           >
-            <View key={content} onLayout={rememberPaper} style={looks.sheet}>
-              <View style={looks.veil} />
+            <View key={content} onLayout={rememberPaper} style={styles.sheet}>
+              <View style={styles.veil} />
               {isTorn == false && <SlotShade />}
 
               <View
                 aria-hidden={true}
                 importantForAccessibility="no-hide-descendants"
-                style={looks.rows}
+                style={styles.rows}
               >
                 {lines.map(function printRow(line) {
                   function measureRow(event: LayoutChangeEvent) {
@@ -400,25 +400,25 @@ export function ReceiptPrinter({
       </View>
 
       {isComplete && (
-        <Text style={looks.spoken}>
+        <Text style={styles.spoken}>
           {`${words.receipt}. ${writeReceiptText(lines)}`}
         </Text>
       )}
 
-      <Text accessibilityLiveRegion="polite" style={looks.spoken}>
+      <Text accessibilityLiveRegion="polite" style={styles.spoken}>
         {status}
       </Text>
 
-      <View style={looks.under}>
-        {isTorn && <Text style={looks.quiet}>{words.tornOff}</Text>}
+      <View style={styles.under}>
+        {isTorn && <Text style={styles.quiet}>{words.tornOff}</Text>}
 
         {isPullable && (
           <Pressable
             accessibilityRole="button"
             onPress={tear}
-            style={looks.button}
+            style={styles.button}
           >
-            <Text style={looks.buttonWords}>{words.tearOff}</Text>
+            <Text style={styles.buttonWords}>{words.tearOff}</Text>
           </Pressable>
         )}
       </View>
@@ -431,30 +431,34 @@ function isTouchedElement(node: unknown): node is TouchedElement {
 }
 
 function Row({ line }: RowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   switch (line.kind) {
     case 'rule':
-      return <View style={looks.rule} />
+      return <View style={styles.rule} />
 
     case 'heading':
-      return <Text style={[looks.ink, looks.heading]}>{line.label}</Text>
+      return <Text style={[styles.ink, styles.heading]}>{line.label}</Text>
 
     case 'note':
-      return <Text style={[looks.ink, looks.note]}>{line.label}</Text>
+      return <Text style={[styles.ink, styles.note]}>{line.label}</Text>
 
     case 'code':
       return <Code text={line.label} />
 
     default:
       return (
-        <View style={looks.row}>
+        <View style={styles.row}>
           <Text
-            style={[looks.ink, looks.name, line.kind == 'total' && looks.total]}
+            style={[
+              styles.ink,
+              styles.name,
+              line.kind == 'total' && styles.total,
+            ]}
           >
             {line.label}
           </Text>
-          <Text style={[looks.ink, line.kind == 'total' && looks.total]}>
+          <Text style={[styles.ink, line.kind == 'total' && styles.total]}>
             {line.amount}
           </Text>
         </View>
@@ -463,7 +467,7 @@ function Row({ line }: RowProps) {
 }
 
 function Code({ text }: { text: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const bars = listCodeBars(text)
   const lastBar = bars[bars.length - 1]
   let codeWidth = 1
@@ -473,7 +477,7 @@ function Code({ text }: { text: string }) {
   }
 
   return (
-    <View style={looks.code}>
+    <View style={styles.code}>
       <Svg
         height={34}
         preserveAspectRatio="none"
@@ -492,7 +496,7 @@ function Code({ text }: { text: string }) {
           )
         })}
       </Svg>
-      <Text style={[looks.ink, looks.note]}>{text}</Text>
+      <Text style={[styles.ink, styles.note]}>{text}</Text>
     </View>
   )
 }
@@ -523,11 +527,11 @@ function Edge({ path, width }: EdgeProps) {
 
 // The paper curves out of the slot, so its top lies in the printer's shadow.
 function SlotShade() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const gradientId = useId()
 
   return (
-    <View style={looks.shade}>
+    <View style={styles.shade}>
       <Svg height="100%" width="100%">
         <Defs>
           <LinearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
@@ -555,14 +559,14 @@ const LINE_MARGIN = 9
 const TEAR_DISTANCE = 56
 const TORN_DROP = 14
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const monospace = Platform.select({
     web: 'ui-monospace, Menlo, Consolas, monospace',
     ios: 'Menlo',
     default: 'monospace',
   })
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     outside: {
       width: 300,
       maxWidth: '100%',
@@ -725,7 +729,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

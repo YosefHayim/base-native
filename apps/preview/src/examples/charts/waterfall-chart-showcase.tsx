@@ -10,9 +10,9 @@ const showcaseWords = { end: copy.showcaseEnd }
 export function WaterfallChartShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
       <WaterfallChart
@@ -38,7 +38,7 @@ export function writeEuros(amount: number) {
   return money
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

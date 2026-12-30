@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
 import { DigitReel } from './digit-reel'
@@ -48,7 +48,7 @@ export function NumberTicker({
   size = 'md',
   style,
 }: NumberTickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const writeInLanguage = useNumberWriter()
   const design = useDesign()
   const { fontScale } = useWindowDimensions()
@@ -57,13 +57,13 @@ export function NumberTicker({
   // of the reel is always exactly as high as its digit.
   const fontSize = Math.round(pickFontSize(size, design) * fontScale)
   const rowHeight = Math.round(fontSize * LINE_HEIGHT_SHARE)
-  const letterStyle = [looks.letters, { fontSize, lineHeight: rowHeight }]
+  const letterStyle = [styles.letters, { fontSize, lineHeight: rowHeight }]
   const writeNumber = format ?? writeInLanguage
   const text = writeNumber(value)
 
   if (numberEffect == 'roll') {
     return (
-      <View style={[looks.frame, style]}>
+      <View style={[styles.frame, style]}>
         <RollingNumber
           letterStyle={letterStyle}
           rowHeight={rowHeight}
@@ -75,7 +75,7 @@ export function NumberTicker({
   }
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       <MovingNumber
         accessibilityLiveRegion="polite"
         allowFontScaling={false}
@@ -95,7 +95,7 @@ function RollingNumber({
   rowHeight,
   letterStyle,
 }: RollingNumberProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [change, setChange] = useState({
     value,
     isRising: true,
@@ -134,7 +134,11 @@ function RollingNumber({
       <View
         aria-hidden
         dir="ltr"
-        style={[looks.pieces, { height: rowHeight }, pickPhoneDirection('ltr')]}
+        style={[
+          styles.pieces,
+          { height: rowHeight },
+          pickPhoneDirection('ltr'),
+        ]}
       >
         {splitIntoPieces(text).map(showPiece)}
       </View>
@@ -143,7 +147,7 @@ function RollingNumber({
         accessibilityLiveRegion="polite"
         allowFontScaling={false}
         numberOfLines={1}
-        style={[letterStyle, looks.spokenText]}
+        style={[letterStyle, styles.spokenText]}
       >
         {text}
       </Text>
@@ -154,8 +158,8 @@ function RollingNumber({
 const ROLL_MILLISECONDS = 700
 const LINE_HEIGHT_SHARE = 1.2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'flex-start',
     },
@@ -178,7 +182,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickFontSize(size: NumberTickerSize, design: Design): number {
@@ -247,4 +251,4 @@ export function writeWithCommas(value: number): string {
   return `${wholeText}.${decimals}`
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

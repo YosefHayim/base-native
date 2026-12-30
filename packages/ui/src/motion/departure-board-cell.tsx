@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -65,13 +65,13 @@ export function FlapCell({
   accent: hasAccent,
   waitMilliseconds,
 }: FlapCellProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
   const isMotionReduced = useReducedMotion()
   const [landing, setLanding] = useState<Landing>({ letter, isOnTheWay: false })
 
   if (isMotionReduced || landing.letter == letter) {
     return (
-      <View style={looks.cell}>
+      <View style={styles.cell}>
         <HalfLetter
           accent={hasAccent}
           half="upper"
@@ -90,7 +90,7 @@ export function FlapCell({
   }
 
   return (
-    <View style={looks.cell}>
+    <View style={styles.cell}>
       <FallingFlap
         accent={hasAccent}
         from={landing.letter}
@@ -115,7 +115,7 @@ function FallingFlap({
   waitMilliseconds,
   onLanded,
 }: FallingFlapProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
   const timeScale = useTimeScale()
   const fall = useAnimatedValue(0)
 
@@ -159,24 +159,24 @@ function FallingFlap({
       <HalfLetter accent={hasAccent} half="lower" letter={from} size={size} />
       <Animated.View
         style={[
-          looks.half,
-          looks.lowerHalf,
-          looks.shade,
+          styles.half,
+          styles.lowerHalf,
+          styles.shade,
           describeCastShadow(fall),
         ]}
       />
 
       <Animated.View
-        style={[looks.half, looks.upperFlap, describeFrontFall(fall, size)]}
+        style={[styles.half, styles.upperFlap, describeFrontFall(fall, size)]}
       >
         <HalfLetter accent={hasAccent} half="upper" letter={from} size={size} />
         <Animated.View
-          style={[looks.half, looks.shade, describeFrontShade(fall)]}
+          style={[styles.half, styles.shade, describeFrontShade(fall)]}
         />
       </Animated.View>
 
       <Animated.View
-        style={[looks.half, looks.lowerFlap, describeBackFall(fall, size)]}
+        style={[styles.half, styles.lowerFlap, describeBackFall(fall, size)]}
       >
         <HalfLetter
           accent={hasAccent}
@@ -186,9 +186,9 @@ function FallingFlap({
         />
         <Animated.View
           style={[
-            looks.half,
-            looks.lowerHalf,
-            looks.light,
+            styles.half,
+            styles.lowerHalf,
+            styles.light,
             describeGlint(fall),
           ]}
         />
@@ -203,24 +203,24 @@ function HalfLetter({
   size,
   accent: hasAccent,
 }: HalfLetterProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
   const isLower = half == 'lower'
 
   return (
     <View
       style={[
-        looks.half,
-        looks.halfFace,
-        isLower && looks.lowerHalf,
-        isLower && looks.lowerFace,
+        styles.half,
+        styles.halfFace,
+        isLower && styles.lowerHalf,
+        isLower && styles.lowerFace,
       ]}
     >
       <Text
         allowFontScaling={false}
         style={[
-          looks.letter,
-          hasAccent && looks.accentLetter,
-          isLower && looks.lowerLetter,
+          styles.letter,
+          hasAccent && styles.accentLetter,
+          isLower && styles.lowerLetter,
         ]}
       >
         {letter}
@@ -230,12 +230,12 @@ function HalfLetter({
 }
 
 function Axle({ size }: AxleProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
 
   return (
     <>
-      <View style={looks.axle} />
-      <View style={looks.hinges} />
+      <View style={styles.axle} />
+      <View style={styles.hinges} />
     </>
   )
 }
@@ -393,7 +393,7 @@ function describeCastShadow(fall: Animated.Value) {
   return { opacity }
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   return {
     sm: describeSizeLooks(design, cellSizes.sm),
     md: describeSizeLooks(design, cellSizes.md),
@@ -405,7 +405,7 @@ function describeSizeLooks(design: Design, cellSize: CellSize) {
   const halfHeight = cellSize.height / 2
   const corner = Math.min(cellSize.corner, design.radiusMedium)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     cell: {
       flexGrow: 1,
       flexBasis: 0,
@@ -490,7 +490,7 @@ function describeSizeLooks(design: Design, cellSize: CellSize) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -8,11 +8,11 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Text, TextInput } from '../words-and-labels/text'
 import {
   describeField,
@@ -85,7 +85,7 @@ export function PhoneField({
   entrance,
 }: PhoneFieldProps) {
   const words = useWords('phoneField', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()
@@ -218,15 +218,15 @@ export function PhoneField({
         aria-expanded={isListOpen}
         disabled={disabled}
         ref={buttonRef}
-        style={looks.country}
+        style={styles.country}
         onPress={openList}
       >
         <CountryFlag country={namedCountry} />
-        <Text style={looks.dial}>{`+${namedCountry.dial}`}</Text>
-        <ChevronDownMark color={arrowColor} size={14} />
+        <Text style={styles.dial}>{`+${namedCountry.dial}`}</Text>
+        <ChevronDownIcon color={arrowColor} width={14} />
       </Pressable>
 
-      <View style={looks.inputSlot}>
+      <View style={styles.inputSlot}>
         <TextInput
           ref={inputRef}
           accessibilityLabel={label}
@@ -237,7 +237,7 @@ export function PhoneField({
           placeholder={placeholder ?? pickPlaceholder(phone.country)}
           placeholderTextColor={design.mutedForeground}
           selection={caretPlace}
-          style={looks.input}
+          style={styles.input}
           textAlign={numberAlign}
           textContentType="telephoneNumber"
           underlineColorAndroid={design.transparent}
@@ -266,8 +266,8 @@ export function PhoneField({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     country: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -303,7 +303,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function listShownCountries(
@@ -327,4 +327,4 @@ function listShownCountries(
   })
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

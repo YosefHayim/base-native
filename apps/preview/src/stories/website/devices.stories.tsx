@@ -19,8 +19,8 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function ShownScreen() {
   return (
-    <View style={looks.screen} testID="screen">
-      <Text style={looks.words}>The app stands here</Text>
+    <View style={styles.screen} testID="screen">
+      <Text style={styles.words}>The app stands here</Text>
     </View>
   )
 }
@@ -77,7 +77,7 @@ export const Browser: Story = { render: showBrowser }
 
 function showIphoneFromRightToLeft() {
   return (
-    <View dir="rtl" style={looks.device}>
+    <View dir="rtl" style={styles.device}>
       <PhoneStage device="iphone" width={180}>
         <ShownScreen />
       </PhoneStage>
@@ -101,7 +101,7 @@ export const ScreenIsWholeFromRightToLeft: Story = {
   play: showsTheWholeScreen,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   device: {
     width: 180,
   },

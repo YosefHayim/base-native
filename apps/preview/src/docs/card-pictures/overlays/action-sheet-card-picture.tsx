@@ -18,7 +18,7 @@ export function ActionSheetCardPicture() {
       cardPictureWidth={actionSheetCardPictureWidth}
     >
       <ActionSheet entrance="none">
-        <View style={looks.sheet}>
+        <View style={styles.sheet}>
           <ActionSheetGroup>
             <ActionSheetChoice label={copy.share} />
             <ActionSheetChoice label={copy.remove} variant="destructive" />
@@ -33,7 +33,7 @@ export function ActionSheetCardPicture() {
 const actionSheetCardPictureWidth = 224
 const actionSheetCardPictureHeight = 180
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     height: actionSheetCardPictureHeight,
     justifyContent: 'flex-end',

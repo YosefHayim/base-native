@@ -11,7 +11,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -100,7 +100,7 @@ export function ApprovalCard({
   style,
 }: ApprovalCardProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const timeScale = useTimeScale()
 
@@ -194,10 +194,10 @@ export function ApprovalCard({
   }
 
   return (
-    <View style={[looks.card, style]}>
-      <View style={looks.head}>
-        <View style={looks.rail}>
-          <View style={looks.agent}>{icon}</View>
+    <View style={[styles.card, style]}>
+      <View style={styles.head}>
+        <View style={styles.rail}>
+          <View style={styles.agent}>{icon}</View>
           {changes.length > 0 && (
             <HoldLine
               changeCount={changes.length}
@@ -208,10 +208,10 @@ export function ApprovalCard({
           )}
         </View>
 
-        <View style={looks.heading}>
-          <Text style={looks.title}>{title}</Text>
+        <View style={styles.heading}>
+          <Text style={styles.title}>{title}</Text>
           {description != null && (
-            <Text style={looks.description}>{description}</Text>
+            <Text style={styles.description}>{description}</Text>
           )}
         </View>
       </View>
@@ -220,7 +220,7 @@ export function ApprovalCard({
 
       <RiskLine risk={risk} words={riskLabel} />
 
-      <View onLayout={rememberButtonsWidth} style={looks.footer}>
+      <View onLayout={rememberButtonsWidth} style={styles.footer}>
         {isWaiting && (
           <>
             <Button
@@ -228,7 +228,7 @@ export function ApprovalCard({
               label={shownLabels.decline}
               onPress={handleDecline}
               size="lg"
-              style={looks.decline}
+              style={styles.decline}
               variant="outline"
             />
             <HoldButton
@@ -259,7 +259,7 @@ export function ApprovalCard({
 
 function RiskLine({ risk, words }: RiskLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const filledBarCount = countRiskBars(risk)
 
   let filledColor = design.foreground
@@ -273,7 +273,7 @@ function RiskLine({ risk, words }: RiskLineProps) {
       <View
         key={barHeight}
         style={[
-          looks.riskBar,
+          styles.riskBar,
           { height: barHeight },
           place < filledBarCount && { backgroundColor: filledColor },
         ]}
@@ -282,9 +282,9 @@ function RiskLine({ risk, words }: RiskLineProps) {
   }
 
   return (
-    <View style={looks.risk}>
-      <View style={looks.riskBars}>{RISK_BAR_HEIGHTS.map(showBar)}</View>
-      <Text style={looks.riskWords}>{words}</Text>
+    <View style={styles.risk}>
+      <View style={styles.riskBars}>{RISK_BAR_HEIGHTS.map(showBar)}</View>
+      <Text style={styles.riskWords}>{words}</Text>
     </View>
   )
 }
@@ -351,10 +351,10 @@ function readClock(locale: string | undefined): string {
   return clock.format(new Date())
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const riskLineHeight = design.labelSize + 4
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     card: {
       alignSelf: 'stretch',
       padding: design.dialogGap,
@@ -437,7 +437,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

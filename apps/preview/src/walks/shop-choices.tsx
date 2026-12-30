@@ -7,7 +7,7 @@ import {
   listMissingParts,
 } from 'touchmade/address-search'
 import type { Design } from 'touchmade/design'
-import { useLooks } from 'touchmade/design-provider'
+import { useStyles } from 'touchmade/design-provider'
 import type { OrderLine } from 'touchmade/order-summary-sums'
 import { SavedCards } from 'touchmade/saved-cards'
 import { ScreenButton } from 'touchmade/screen-button'
@@ -41,7 +41,7 @@ const addressFields: readonly AddressField[] = [
 ]
 
 export function AddressScreen({ shop, insets, onBack }: ChoiceScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { addresses, address, typedAddress } = shop
   const isFinished =
     typedAddress != null &&
@@ -88,8 +88,8 @@ export function AddressScreen({ shop, insets, onBack }: ChoiceScreenProps) {
         </ScreenRowGroup>
       </View>
 
-      <View style={looks.part}>
-        <Text accessibilityRole="header" style={looks.partTitle}>
+      <View style={styles.part}>
+        <Text accessibilityRole="header" style={styles.partTitle}>
           {shopWords.otherAddress}
         </Text>
         <AddressSearch
@@ -190,8 +190,8 @@ export function PaymentScreen({ shop, insets, onBack }: ChoiceScreenProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     part: {
       gap: 14,
     },
@@ -204,5 +204,5 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }

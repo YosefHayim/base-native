@@ -53,10 +53,10 @@ export function TimelineShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
       <Timeline entrance="none" moments={moments} />
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           disabled={currentStep == STEPS.length}
@@ -75,7 +75,7 @@ export function TimelineShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: design.titleSize,

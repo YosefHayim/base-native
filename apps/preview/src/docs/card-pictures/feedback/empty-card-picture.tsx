@@ -21,7 +21,7 @@ export function EmptyCardPicture() {
       cardPictureHeight={emptyCardPictureHeight}
       cardPictureWidth={emptyCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <Empty entrance="none">
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -45,7 +45,7 @@ const shortDescription = 'Add one to begin.'
 const emptyCardPictureWidth = 260
 const emptyCardPictureHeight = 228
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

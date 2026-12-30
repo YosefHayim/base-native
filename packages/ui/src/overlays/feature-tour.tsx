@@ -21,7 +21,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
@@ -186,7 +186,7 @@ function TourStage({
   onSkip,
   style,
 }: TourStageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const direction = useDirection()
   const stageRef = useRef<ViewInstance | null>(null)
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
@@ -260,9 +260,9 @@ function TourStage({
       collapsable={false}
       onLayout={rememberStageSize}
       ref={stageRef}
-      style={[looks.stage, isReady == false && looks.unmeasured]}
+      style={[styles.stage, isReady == false && styles.unmeasured]}
     >
-      {measuredTarget == null && <View style={looks.scrim} />}
+      {measuredTarget == null && <View style={styles.scrim} />}
 
       {measuredTarget != null && (
         <TourSpotlight
@@ -276,10 +276,10 @@ function TourStage({
         accessibilityViewIsModal
         dir={direction}
         onLayout={rememberCardHeight}
-        style={[looks.card, cardLook, pickTallestCard(stageSize), style]}
+        style={[styles.card, cardLook, pickTallestCard(stageSize), style]}
       >
-        <View style={looks.top}>
-          <Text style={looks.progress}>{progress}</Text>
+        <View style={styles.top}>
+          <Text style={styles.progress}>{progress}</Text>
           {isLastStep == false && (
             <Button
               entrance="none"
@@ -294,21 +294,21 @@ function TourStage({
         <ScrollView
           alwaysBounceVertical={false}
           ref={scrollRef}
-          style={looks.scrolledWords}
+          style={styles.scrolledWords}
         >
           <View
             accessibilityLiveRegion="polite"
             accessible
             ref={wordsRef}
-            style={looks.words}
+            style={styles.words}
             tabIndex={-1}
           >
-            <Text style={looks.title}>{shownStep.title}</Text>
-            <Text style={looks.text}>{shownStep.text}</Text>
+            <Text style={styles.title}>{shownStep.title}</Text>
+            <Text style={styles.text}>{shownStep.text}</Text>
           </View>
         </ScrollView>
 
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           {place > 0 && (
             <Button
               entrance="none"
@@ -333,7 +333,7 @@ function TourStage({
 // The dark around the part is the shadow of one empty frame, so the frame can
 // have round corners and travel to the next part.
 function TourSpotlight({ target, place, stageWidth }: TourSpotlightProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const width = target.width + SPOTLIGHT_ROOM * 2
   const height = target.height + SPOTLIGHT_ROOM * 2
@@ -347,7 +347,7 @@ function TourSpotlight({ target, place, stageWidth }: TourSpotlightProps) {
     height: useTourGlide(height, place),
   }
 
-  return <Animated.View style={[looks.spotlight, placeLook]} />
+  return <Animated.View style={[styles.spotlight, placeLook]} />
 }
 
 // Travels when the step changes. When the page scrolls or gets another size it
@@ -401,8 +401,8 @@ const SCRIM_REACH = 6000
 
 const NO_SIZE: TourSize = { width: 0, height: 0 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       flex: 1,
       overflow: 'hidden',
@@ -473,7 +473,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickModalMotion(isMotionReduced: boolean) {
@@ -623,4 +623,4 @@ function readOnServer() {
   return false
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

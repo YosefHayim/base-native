@@ -23,10 +23,10 @@ export function Questions() {
             return (
               <AccordionItem key={question} value={question}>
                 <AccordionTrigger>
-                  <Text style={looks.question}>{question}</Text>
+                  <Text style={styles.question}>{question}</Text>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <Text style={looks.answer}>{answer}</Text>
+                  <Text style={styles.answer}>{answer}</Text>
                 </AccordionContent>
               </AccordionItem>
             )
@@ -37,7 +37,7 @@ export function Questions() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   question: {
     color: design.foreground,
     fontSize: 18,

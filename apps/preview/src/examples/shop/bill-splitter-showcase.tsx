@@ -29,9 +29,9 @@ export function BillSplitterShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <BillSplitter
@@ -44,22 +44,22 @@ export function BillSplitterShowcase() {
         value={shares}
       />
 
-      <View style={looks.list}>
+      <View style={styles.list}>
         {diners.map(function showDiner(diner, dinerIndex) {
           const share = shares[diner.id] ?? 0
 
           return (
             <View
               key={diner.id}
-              style={[looks.row, dinerIndex > 0 && looks.laterRow]}
+              style={[styles.row, dinerIndex > 0 && styles.laterRow]}
             >
-              <View style={looks.diner}>
-                <Text style={looks.name}>{diner.name}</Text>
-                <Text numberOfLines={1} style={looks.line}>
+              <View style={styles.diner}>
+                <Text style={styles.name}>{diner.name}</Text>
+                <Text numberOfLines={1} style={styles.line}>
                   {diner.dish}
                 </Text>
               </View>
-              <Text style={looks.amount}>{writeAmount(share)}</Text>
+              <Text style={styles.amount}>{writeAmount(share)}</Text>
             </View>
           )
         })}
@@ -87,8 +87,10 @@ interface AskButtonProps {
 function AskButton({ isAsked, othersAmount, onAsk, onChange }: AskButtonProps) {
   if (isAsked) {
     return (
-      <View accessibilityLiveRegion="polite" style={looks.asked}>
-        <Text style={[looks.line, looks.askedLine]}>{copy.showcaseAsked}</Text>
+      <View accessibilityLiveRegion="polite" style={styles.asked}>
+        <Text style={[styles.line, styles.askedLine]}>
+          {copy.showcaseAsked}
+        </Text>
         <Button
           entrance="none"
           label={copy.showcaseAgain}
@@ -100,8 +102,8 @@ function AskButton({ isAsked, othersAmount, onAsk, onChange }: AskButtonProps) {
   }
 
   return (
-    <View style={looks.asked}>
-      <Text style={[looks.line, looks.askedLine]}>{copy.showcaseHint}</Text>
+    <View style={styles.asked}>
+      <Text style={[styles.line, styles.askedLine]}>{copy.showcaseHint}</Text>
       <Button
         entrance="none"
         label={`${copy.showcaseAsk} ${othersAmount}`}
@@ -115,7 +117,7 @@ function writeAmount(cents: number) {
   return (cents / 100).toFixed(2)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

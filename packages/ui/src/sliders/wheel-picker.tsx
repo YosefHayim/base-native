@@ -23,9 +23,9 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
@@ -141,7 +141,7 @@ export function WheelPicker({
   entrance,
   style,
 }: WheelPickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('wheelPicker', englishWords, passedWords)
   const passedDefaultChosen = defaultValue ?? null
   const cancelPick = onCancel ?? null
@@ -212,15 +212,15 @@ export function WheelPicker({
     return null
   }
 
-  const panelLook = [looks.panel, style]
+  const panelLook = [styles.panel, style]
   const hasTitleLine = toolbarWidth < ONE_LINE_TOOLBAR
 
   return (
     <Entrance preset={entrance} style={panelLook}>
-      {hasTitleLine && <Text style={looks.titleLine}>{words.title}</Text>}
+      {hasTitleLine && <Text style={styles.titleLine}>{words.title}</Text>}
 
-      <View onLayout={measureToolbar} style={looks.toolbar}>
-        <View style={looks.slotStart}>
+      <View onLayout={measureToolbar} style={styles.toolbar}>
+        <View style={styles.slotStart}>
           <Button
             entrance="none"
             label={words.cancel}
@@ -230,9 +230,9 @@ export function WheelPicker({
           />
         </View>
         {hasTitleLine == false && (
-          <Text style={looks.title}>{words.title}</Text>
+          <Text style={styles.title}>{words.title}</Text>
         )}
-        <View style={looks.slotEnd}>
+        <View style={styles.slotEnd}>
           <Button
             entrance="none"
             label={words.confirm}
@@ -242,7 +242,7 @@ export function WheelPicker({
           />
         </View>
       </View>
-      <View style={looks.lanes}>{columns.map(showColumn)}</View>
+      <View style={styles.lanes}>{columns.map(showColumn)}</View>
     </Entrance>
   )
 }
@@ -252,7 +252,7 @@ function WheelColumnLane({
   onRestChoice,
   restingIndex,
 }: WheelColumnLaneProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const design = useDesign()
   const timeScale = useTimeScale()
@@ -465,7 +465,7 @@ function WheelColumnLane({
 
   function showChoice(choice: WheelChoice, place: number) {
     const distance = Math.abs(place - shownIndex)
-    const choiceLook = pickChoiceLook(distance, looks)
+    const choiceLook = pickChoiceLook(distance, styles)
 
     // The slot height is fixed, so the label cannot grow with the
     // system text size.
@@ -483,15 +483,15 @@ function WheelColumnLane({
 
   const restingChoice = pickChoiceAt(choices, shownIndex)
   const laneLabel = pickLaneLabel(restingChoice)
-  const laneLook = [looks.lane, pickLaneShare(choices, looks)]
+  const laneLook = [styles.lane, pickLaneShare(choices, styles)]
   const lastPlace = pickLastPlace(choices.length)
   const stackMotion = {
     transform: [{ translateY: shift }],
   }
   const laneChildren = (
     <>
-      <View pointerEvents="none" style={looks.restBand} />
-      <Animated.View pointerEvents="none" style={[looks.stack, stackMotion]}>
+      <View pointerEvents="none" style={styles.restBand} />
+      <Animated.View pointerEvents="none" style={[styles.stack, stackMotion]}>
         {choices.map(showChoice)}
       </Animated.View>
     </>
@@ -533,11 +533,11 @@ function WheelColumnLane({
   )
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const choiceHeight = design.controlHeight
   const centerOffset = choiceHeight * CENTER_SLOT
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     panel: {
       alignSelf: 'stretch',
       backgroundColor: design.background,
@@ -634,10 +634,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 // The place a column rests on after a drag.
 // travel is how far the wheel has moved toward later choices.
@@ -860,14 +860,14 @@ function pickChoiceAt(
   return choice
 }
 
-function pickLaneShare(choices: readonly WheelChoice[], looks: Looks) {
+function pickLaneShare(choices: readonly WheelChoice[], styles: Styles) {
   const longestLabel = pickLongestLabel(choices)
 
   if (longestLabel.length <= SHORT_LABEL_LENGTH) {
-    return looks.laneShort
+    return styles.laneShort
   }
 
-  return looks.laneWide
+  return styles.laneWide
 }
 
 function pickLongestLabel(choices: readonly WheelChoice[]): string {
@@ -891,16 +891,16 @@ function pickLaneLabel(choice: WheelChoice | null): string | null {
   return choice.label
 }
 
-function pickChoiceLook(distance: number, looks: Looks) {
+function pickChoiceLook(distance: number, styles: Styles) {
   if (distance == 0) {
-    return [looks.choiceLabel, looks.choiceResting]
+    return [styles.choiceLabel, styles.choiceResting]
   }
 
   if (distance == 1) {
-    return [looks.choiceLabel, looks.choiceNear]
+    return [styles.choiceLabel, styles.choiceNear]
   }
 
-  return [looks.choiceLabel, looks.choiceFar]
+  return [styles.choiceLabel, styles.choiceFar]
 }
 
 function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
@@ -911,4 +911,4 @@ function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
   return pan.panHandlers
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -7,11 +7,11 @@ import { StillMenu, StillRow } from '@/docs/card-pictures/still-parts'
 
 export function ContextMenuCardPicture() {
   return (
-    <View style={looks.stack}>
-      <View style={looks.pressedRow}>
-        <Text style={looks.rowLabel}>{copy.rowLabel}</Text>
+    <View style={styles.stack}>
+      <View style={styles.pressedRow}>
+        <Text style={styles.rowLabel}>{copy.rowLabel}</Text>
       </View>
-      <View style={looks.menu}>
+      <View style={styles.menu}>
         <StillMenu>
           <StillRow isHighlighted label={open} />
           <StillRow label={copyLink} />
@@ -28,7 +28,7 @@ const remove = 'Delete'
 const menuWidth = 180
 const menuOverlap = -8
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     alignSelf: 'stretch',
   },

@@ -20,10 +20,10 @@ function MarkerStory({ label, variant = 'default' }: MarkerStoryProps) {
 
   if (isDefault) {
     return (
-      <View style={looks.frame}>
+      <View style={styles.frame}>
         <Marker>
           <MarkerIcon>
-            <View style={looks.iconDot} />
+            <View style={styles.iconDot} />
           </MarkerIcon>
           <MarkerContent>{label}</MarkerContent>
         </Marker>
@@ -32,7 +32,7 @@ function MarkerStory({ label, variant = 'default' }: MarkerStoryProps) {
   }
 
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       <Marker variant={variant}>
         <MarkerContent>{label}</MarkerContent>
       </Marker>
@@ -42,7 +42,7 @@ function MarkerStory({ label, variant = 'default' }: MarkerStoryProps) {
 
 const storyWidth = 240
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: storyWidth,
   },

@@ -5,7 +5,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { pickHigherStop, pickLowerStop, pickPressedStop } from './sheet-rules'
 
 interface SheetHandleProps {
@@ -23,7 +23,7 @@ export function SheetHandle({
   stops,
   onStopChange,
 }: SheetHandleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownPercent = Math.round(shownStop * 100)
 
   function raiseSheet() {
@@ -78,7 +78,7 @@ export function SheetHandle({
       aria-valuemin={0}
       aria-valuenow={shownPercent}
       aria-valuetext={`${shownPercent}%`}
-      style={looks.handle}
+      style={styles.handle}
       tabIndex={0}
       onAccessibilityAction={handleScreenReaderAction}
       onKeyDown={handleKeyDown}
@@ -89,9 +89,9 @@ export function SheetHandle({
 }
 
 export function SheetHandleBar() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={looks.bar} />
+  return <View style={styles.bar} />
 }
 
 const HANDLE_ACTIONS = [
@@ -102,8 +102,8 @@ const HANDLE_ACTIONS = [
 
 const BAR_HEIGHT = 5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     handle: {
       alignItems: 'center',
       justifyContent: 'center',
@@ -119,7 +119,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

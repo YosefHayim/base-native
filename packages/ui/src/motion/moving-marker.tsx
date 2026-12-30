@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useMarkerStrength } from '../hooks/use-selection-motion'
 import {
@@ -85,7 +85,7 @@ export function MarkerPlate({
   raised = true,
   style,
 }: MarkerPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const appStrength = useMarkerStrength()
 
   const box = readMarkerBox({
@@ -98,8 +98,8 @@ export function MarkerPlate({
     <MarkerLane>
       <View
         style={[
-          looks.plate,
-          raised && looks.raisedPlate,
+          styles.plate,
+          raised && styles.raisedPlate,
           raised && { boxShadow: writeShadow(box.lift) },
           style,
           {
@@ -110,7 +110,7 @@ export function MarkerPlate({
           },
         ]}
       >
-        {raised && <View style={looks.light} />}
+        {raised && <View style={styles.light} />}
       </View>
     </MarkerLane>
   )
@@ -119,7 +119,7 @@ export function MarkerPlate({
 // Places are measured from the left. In here left stays left, also where
 // reading starts at the right. A browser listens to `dir`, a phone to the style.
 export function MarkerLane({ children, style }: MarkerLaneProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isPhone = Platform.OS != 'web'
 
   return (
@@ -127,7 +127,7 @@ export function MarkerLane({ children, style }: MarkerLaneProps) {
       aria-hidden={true}
       dir="ltr"
       pointerEvents="none"
-      style={[looks.lane, isPhone && FROM_THE_LEFT, style]}
+      style={[styles.lane, isPhone && FROM_THE_LEFT, style]}
     >
       {children}
     </View>
@@ -151,8 +151,8 @@ const EDGE_SHADOW = '0 0 0 0.5px rgba(0, 0, 0, 0.06)'
 // would make quiet words on the plate hard to read.
 const LIGHT_FROM_ABOVE = 'rgba(255, 255, 255, 0.18)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     lane: {
       position: 'absolute',
       top: 0,
@@ -179,7 +179,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

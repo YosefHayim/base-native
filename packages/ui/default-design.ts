@@ -19,11 +19,11 @@ vi.mock('./src/design/design-provider', async function useDefaultDesign() {
     useDesign: function readDefaultDesign() {
       return design
     },
-    useLooks: function describeDefaultLooks<Looks>(
-      describeLooks: (design: Design) => Looks,
+    useStyles: function createDefaultStyles<Styles>(
+      createStyles: (design: Design) => Styles,
     ) {
-      return describeLooks(design)
+      return createStyles(design)
     },
-    prepareLooks: function skipPreparing() {},
+    prepareStyles: function skipPreparing() {},
   }
 })

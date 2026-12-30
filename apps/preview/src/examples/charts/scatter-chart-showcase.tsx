@@ -8,9 +8,9 @@ import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 export function ScatterChartShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
       <ScatterChart
@@ -30,7 +30,7 @@ export function writeEuros(amount: number) {
   return copy.money.replace('{amount}', amount.toLocaleString('en-GB'))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -108,7 +108,7 @@ export function NumberKeypad({
     ...passedWords,
     keypad: label ?? passedWords?.keypad,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const keypadRef = useRef<ComponentRef<typeof View>>(null)
   const [shownValue, changeValue] = useOwnValue(
@@ -118,8 +118,8 @@ export function NumberKeypad({
   )
 
   const hasDecimals = kind == 'amount' && extraKey == null
-  const rowLooks = [looks.row, isRightToLeft && looks.rowKeptLeftToRight]
-  const digitLooks = [looks.digit, pickDigitSize(size, looks)]
+  const rowLooks = [styles.row, isRightToLeft && styles.rowKeptLeftToRight]
+  const digitLooks = [styles.digit, pickDigitSize(size, styles)]
 
   function pressKey(key: string) {
     const nextValue = typeOnKeypad(shownValue, key, {
@@ -195,7 +195,7 @@ export function NumberKeypad({
           size={size}
         >
           {extraKey.icon ?? (
-            <Text numberOfLines={1} style={looks.extraLabel}>
+            <Text numberOfLines={1} style={styles.extraLabel}>
               {extraKey.label}
             </Text>
           )}
@@ -204,7 +204,7 @@ export function NumberKeypad({
     }
 
     if (hasDecimals == false) {
-      return <View style={looks.emptyPlace} />
+      return <View style={styles.emptyPlace} />
     }
 
     function pressDecimalSign() {
@@ -224,13 +224,13 @@ export function NumberKeypad({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         accessibilityLabel={words.keypad}
         onKeyDown={typeOnRealKeyboard}
         ref={keypadRef}
         role="group"
-        style={[looks.keypad, disabled && looks.disabled]}
+        style={[styles.keypad, disabled && styles.disabled]}
         tabIndex={-1}
       >
         <View style={rowLooks}>{['1', '2', '3'].map(showDigit)}</View>
@@ -267,15 +267,15 @@ function KeypadKey({
   holdLabel,
   children,
 }: KeypadKeyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickKeyLooks({ pressed }: KeyFaceProps) {
     return [
-      looks.key,
-      pickKeySize(size, looks),
-      isDigit && looks.digitPlate,
-      pressed && looks.pressedKey,
-      pressed && isDigit && looks.pressedDigitPlate,
+      styles.key,
+      pickKeySize(size, styles),
+      isDigit && styles.digitPlate,
+      pressed && styles.pressedKey,
+      pressed && isDigit && styles.pressedDigitPlate,
     ]
   }
 
@@ -404,8 +404,8 @@ function listKeyActions(holdLabel: string | undefined) {
   return [{ name: 'longpress', label: holdLabel }]
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -475,35 +475,35 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickKeySize(size: KeypadSize, looks: Looks) {
+function pickKeySize(size: KeypadSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.keySmall
+      return styles.keySmall
 
     case 'md':
-      return looks.keyMedium
+      return styles.keyMedium
 
     case 'lg':
-      return looks.keyLarge
+      return styles.keyLarge
   }
 }
 
-function pickDigitSize(size: KeypadSize, looks: Looks) {
+function pickDigitSize(size: KeypadSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.digitSmall
+      return styles.digitSmall
 
     case 'md':
-      return looks.digitMedium
+      return styles.digitMedium
 
     case 'lg':
-      return looks.digitLarge
+      return styles.digitLarge
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

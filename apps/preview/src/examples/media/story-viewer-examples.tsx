@@ -54,7 +54,7 @@ function FrameStories() {
   }
 
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       {isOpen == false && (
         <Button
           entrance="none"
@@ -69,7 +69,7 @@ function FrameStories() {
         open={isOpen}
         stage="frame"
         stories={studioStories}
-        style={looks.viewer}
+        style={styles.viewer}
       />
     </View>
   )
@@ -120,7 +120,7 @@ function PressedRings({ size }: PressedRingsProps) {
         seen={HALF_SEEN}
         size={size}
         stories={studioStories}
-        style={looks.rings}
+        style={styles.rings}
       />
       <StoryViewer
         onOpenChange={setIsOpen}
@@ -136,7 +136,7 @@ function PressedRings({ size }: PressedRingsProps) {
 
 const HALF_SEEN = ['glazes', 'kiln', 'table']
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 260,
     aspectRatio: 9 / 16,

@@ -10,13 +10,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRowHeight } from '../hooks/use-row-height'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { pickAvatarSize } from '../people/avatar'
@@ -116,11 +116,11 @@ export function ActivityFeed({
   style,
   entrance,
 }: ActivityFeedProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('activityFeed', englishWords, passedWords)
 
   return (
-    <Entrance preset={entrance} style={[looks.feed, style]}>
+    <Entrance preset={entrance} style={[styles.feed, style]}>
       {items.map(function showEntry(item) {
         return (
           <ActivityEntry
@@ -144,7 +144,7 @@ function ActivityEntry({
   onItemPress,
   onItemOpen,
 }: ActivityEntryProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isOpen, setIsOpen] = useState(startsOpen)
   const [seenChangeIds, setSeenChangeIds] = useState<readonly string[]>([])
@@ -248,7 +248,7 @@ function ActivityEntry({
   })
 
   return (
-    <View style={looks.entry}>
+    <View style={styles.entry}>
       <ActivityPile
         changes={item.changes}
         hasHistory={hasHistory}
@@ -256,11 +256,11 @@ function ActivityEntry({
         lineTops={topsInEntry}
       />
 
-      <View style={looks.body}>
+      <View style={styles.body}>
         <View onLayout={rememberHeadHeight}>
           <EntryHead isOpen={pickHeadState()} onPress={pickHeadPress()}>
-            <View style={looks.titleLine}>
-              <Text style={looks.title}>{item.title}</Text>
+            <View style={styles.titleLine}>
+              <Text style={styles.title}>{item.title}</Text>
               <ChangeTime
                 isNew={isNew(newestChange)}
                 timeLabel={newestChange.timeLabel}
@@ -274,7 +274,7 @@ function ActivityEntry({
           </EntryHead>
 
           {item.content != null && (
-            <View style={looks.content}>{item.content}</View>
+            <View style={styles.content}>{item.content}</View>
           )}
         </View>
 
@@ -282,13 +282,13 @@ function ActivityEntry({
           <Animated.View
             aria-hidden={isOpen == false}
             style={[
-              looks.window,
+              styles.window,
               isMoving && { height: windowHeight, opacity: openness },
             ]}
           >
             <View
               onLayout={rememberHistoryHeight}
-              style={isMoving && looks.movingHistory}
+              style={isMoving && styles.movingHistory}
             >
               {earlierChanges.map(function showEarlierChange(change) {
                 function rememberLineTop(event: LayoutChangeEvent) {
@@ -303,9 +303,9 @@ function ActivityEntry({
                   <View
                     key={change.id}
                     onLayout={rememberLineTop}
-                    style={looks.earlierChange}
+                    style={styles.earlierChange}
                   >
-                    <View style={looks.earlierLine}>
+                    <View style={styles.earlierLine}>
                       <ChangeLine change={change} />
                     </View>
                     <ChangeTime
@@ -335,14 +335,14 @@ function ActivityEntry({
 }
 
 function EntryHead({ children, isOpen, onPress }: EntryHeadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickHeadLook({ pressed }: PressableStateCallbackType) {
-    return [looks.head, pressed && looks.pressed]
+    return [styles.head, pressed && styles.pressed]
   }
 
   if (onPress == null) {
-    return <View style={looks.head}>{children}</View>
+    return <View style={styles.head}>{children}</View>
   }
 
   return (
@@ -358,29 +358,29 @@ function EntryHead({ children, isOpen, onPress }: EntryHeadProps) {
 }
 
 function ChangeLine({ change }: ChangeLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.change}>
-      <Text style={looks.sentence}>
-        <Text style={looks.personName}>{change.personName}</Text>
+    <View style={styles.change}>
+      <Text style={styles.sentence}>
+        <Text style={styles.personName}>{change.personName}</Text>
         {` ${change.action}`}
       </Text>
 
-      {change.note != null && <Text style={looks.note}>{change.note}</Text>}
+      {change.note != null && <Text style={styles.note}>{change.note}</Text>}
     </View>
   )
 }
 
 function ChangeTime({ timeLabel, isNew, unreadLabel }: ChangeTimeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.time}>
+    <View style={styles.time}>
       {isNew && (
-        <View aria-label={unreadLabel} role="img" style={looks.newDot} />
+        <View aria-label={unreadLabel} role="img" style={styles.newDot} />
       )}
-      <Text style={looks.timeLabel}>{timeLabel}</Text>
+      <Text style={styles.timeLabel}>{timeLabel}</Text>
     </View>
   )
 }
@@ -392,7 +392,7 @@ function MoreButton({
   isOpen,
   onPress,
 }: MoreButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const rowHeight = useRowHeight()
 
@@ -410,7 +410,7 @@ function MoreButton({
   })
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.more, roomForFinger, pressed && looks.pressed]
+    return [styles.more, roomForFinger, pressed && styles.pressed]
   }
 
   return (
@@ -420,11 +420,11 @@ function MoreButton({
       onPress={onPress}
       style={pickButtonLook}
     >
-      <Text style={looks.moreLabel}>{earlierLabel}</Text>
-      {newLabel != null && <Text style={looks.newLabel}>{newLabel}</Text>}
+      <Text style={styles.moreLabel}>{earlierLabel}</Text>
+      {newLabel != null && <Text style={styles.newLabel}>{newLabel}</Text>}
 
       <Animated.View style={{ transform: [{ rotate: chevronTurn }] }}>
-        <ChevronDownMark color={design.mutedForeground} size={CHEVRON_SIDE} />
+        <ChevronDownIcon color={design.mutedForeground} width={CHEVRON_SIDE} />
       </Animated.View>
     </Pressable>
   )
@@ -478,11 +478,11 @@ const CHEVRON_SIDE = 14
 const DOT_SIDE = 7
 const PRESSED_OPACITY = 0.6
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const lineHeight = readLineHeight(design)
   const faceSide = pickAvatarSize('md', design)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     feed: {
       width: '100%',
       gap: design.dialogGap + design.actionGap,
@@ -589,7 +589,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

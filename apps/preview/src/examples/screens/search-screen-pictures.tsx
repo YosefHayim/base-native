@@ -75,14 +75,14 @@ interface ClassDayProps {
 
 export function ClassDay({ day, month }: ClassDayProps) {
   return (
-    <View style={looks.day}>
-      <Text style={looks.month}>{month}</Text>
-      <Text style={looks.dayNumber}>{day}</Text>
+    <View style={styles.day}>
+      <Text style={styles.month}>{month}</Text>
+      <Text style={styles.dayNumber}>{day}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   day: {
     width: SIDE,
     height: SIDE,

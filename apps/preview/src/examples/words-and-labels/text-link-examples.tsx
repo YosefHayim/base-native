@@ -19,7 +19,7 @@ export function TextLinkExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.placesNote} title={copy.placesTitle}>
         <ExampleCase api={copy.inAppApi} name={copy.inAppName} span="half">
-          <Text style={looks.words}>
+          <Text style={styles.words}>
             {copy.sampleBefore}
             <TextLink href="/terms" onOpenInApp={stayHere}>
               {copy.sampleLink}
@@ -29,7 +29,7 @@ export function TextLinkExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.outsideApi} name={copy.outsideName} span="half">
-          <Text style={looks.words}>
+          <Text style={styles.words}>
             {copy.outsideBefore}
             <TextLink href="https://example.com">{copy.outsideLink}</TextLink>
             {copy.outsideAfter}
@@ -37,7 +37,7 @@ export function TextLinkExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.phoneApi} name={copy.phoneName} span="half">
-          <Text style={looks.words}>
+          <Text style={styles.words}>
             {copy.phoneBefore}
             <TextLink href="tel:+31201234567">{copy.phoneLink}</TextLink>
             {copy.phoneAfter}
@@ -45,7 +45,7 @@ export function TextLinkExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.refusedApi} name={copy.refusedName} span="half">
-          <Text style={looks.words}>
+          <Text style={styles.words}>
             {copy.refusedBefore}
             <TextLink href={copy.refusedAddress}>{copy.refusedLink}</TextLink>
             {copy.refusedAfter}
@@ -55,7 +55,7 @@ export function TextLinkExamples() {
 
       <ExampleGroup note={copy.linesNote} title={copy.linesTitle}>
         <ExampleCase api={copy.longApi} name={copy.longName} span="half">
-          <Text style={looks.words}>
+          <Text style={styles.words}>
             {copy.longBefore}
             <TextLink href="https://example.com/journal">
               {copy.longLink}
@@ -65,7 +65,7 @@ export function TextLinkExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.addressApi} name={copy.addressName} span="half">
-          <Text style={looks.words}>
+          <Text style={styles.words}>
             {copy.addressBefore}
             <TextLink href={copy.addressLink}>{copy.addressLink}</TextLink>
             {copy.addressAfter}
@@ -76,7 +76,7 @@ export function TextLinkExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     width: '100%',
     color: design.mutedForeground,

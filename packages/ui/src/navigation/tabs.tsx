@@ -1,6 +1,5 @@
 import {
   Children,
-  createContext,
   isValidElement,
   type ReactElement,
   type ReactNode,
@@ -27,7 +26,7 @@ import {
   type UnreadCountWords,
 } from '../buttons/unread-count-words'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -44,6 +43,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane } from '../motion/moving-marker'
 import type { MarkerFrame } from '../motion/moving-marker-shape'
 import { Text } from '../words-and-labels/text'
+import { type TabDrop, useIsDropShown } from './tab-drop'
 import { TabsLane } from './tabs-lane'
 import { pickLaneLook, pickTabsLook } from './tabs-list-look'
 import {
@@ -56,6 +56,7 @@ import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
 import type { PageSide, TabListSize } from './tabs-opening'
 import { writeTabId } from './tabs-page-rules'
 import { type TabPage, TabsPages } from './tabs-pages'
+import { DrawnInDrop, SharedTabs, SharedTabsList } from './tabs-share'
 import { StillMarker } from './tabs-still-marker'
 
 type TabsOrientation = 'horizontal' | 'vertical'
@@ -71,7 +72,7 @@ interface TabsProps {
   entrance?: EntrancePreset
 }
 
-interface TabsState {
+export interface TabsState {
   tabsId: string
   selectedTab: string | null
   // The first page is simply there, and every page after it fades in.
@@ -85,8 +86,6 @@ interface TabsState {
   rememberDisabledTab: (tab: string, isDisabled: boolean) => void
 }
 
-const SharedTabs = createContext<TabsState | null>(null)
-
 export function Tabs({
   children,
   style,
@@ -97,7 +96,7 @@ export function Tabs({
   swipeable = false,
   entrance,
 }: TabsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const tabsId = useId()
   const isRightToLeft = useRightToLeft()
   const [currentTab, changeTab] = useOwnValue(
@@ -213,8 +212,8 @@ export function Tabs({
       <Entrance
         preset={entrance}
         style={[
-          looks.tabs,
-          orientation == 'vertical' && looks.tabsBesidePage,
+          styles.tabs,
+          orientation == 'vertical' && styles.tabsBesidePage,
           style,
         ]}
       >
@@ -228,9 +227,12 @@ interface TabsListProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   variant?: TabsListVariant
+  // A clear drop in front of the tabs, such as GlassDrop from glass-drop. It
+  // glides sideways, so tabs below each other keep their usual mark.
+  drop?: TabDrop
 }
 
-interface TabsListState {
+export interface TabsListState {
   variant: TabsListVariant
   pageSide: PageSide
   marker: MarkerChoices
@@ -238,14 +240,15 @@ interface TabsListState {
   isMarkerReady: boolean
 }
 
-const SharedTabsList = createContext<TabsListState | null>(null)
-
 export function TabsList({
   children,
   style,
   variant = 'default',
+  drop: Drop,
 }: TabsListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
+  const design = useDesign()
+  const canShowDrop = useIsDropShown(Drop)
   const isRightToLeft = useRightToLeft()
   const listRef = useRef<ViewInstance>(null)
   const [list, setList] = useState<TabListSize | null>(null)
@@ -253,6 +256,8 @@ export function TabsList({
     useTabs()
 
   const isInColumn = orientation == 'vertical'
+  const isDropShown = canShowDrop && isInColumn == false
+
   const pageSide = pickPageSide(isInColumn, isRightToLeft)
   const marker = useMarkerChoices({
     value: selectedTab,
@@ -275,6 +280,16 @@ export function TabsList({
     marker.measureAgain()
   }
 
+  const listStyle = [
+    styles.list,
+    pickListLook(variant, styles),
+    isInColumn && styles.listInColumn,
+    isInColumn && variant == 'default' && styles.trayInColumn,
+    isInColumn && variant == 'border' && styles.linedListInColumn,
+    isInColumn && style,
+    isInColumn == false && pickTabsLook(style),
+  ]
+
   // The other direction puts every tab in a new place, and a browser only
   // reports a new size. Drawn anew, they are all measured again.
   const tabList = (
@@ -283,36 +298,29 @@ export function TabsList({
       ref={listRef}
       accessibilityRole="tablist"
       aria-orientation={orientation}
-      style={[
-        looks.list,
-        pickListLook(variant, looks),
-        isInColumn && looks.listInColumn,
-        isInColumn && variant == 'default' && looks.trayInColumn,
-        isInColumn && variant == 'border' && looks.linedListInColumn,
-        isInColumn && style,
-        isInColumn == false && pickTabsLook(style),
-      ]}
+      style={listStyle}
       onLayout={rememberSize}
+      {...(isDropShown && marker.touches)}
     >
       {variant == 'line' && (
         <View
-          style={[looks.baseLine, isInColumn && looks.baseLineBesidePage]}
+          style={[styles.baseLine, isInColumn && styles.baseLineBesidePage]}
         />
       )}
 
       {variant == 'border' && isMarkerReady == false && (
         <View
           style={[
-            looks.baseLine,
-            looks.stillOutline,
-            isInColumn && looks.baseLineBesidePage,
-            isInColumn && looks.stillOutlineBesidePage,
+            styles.baseLine,
+            styles.stillOutline,
+            isInColumn && styles.baseLineBesidePage,
+            isInColumn && styles.stillOutlineBesidePage,
           ]}
         />
       )}
 
-      {marker.goal != null && list != null && (
-        <MarkerLane style={looks.markerLane}>
+      {isDropShown == false && marker.goal != null && list != null && (
+        <MarkerLane style={styles.markerLane}>
           {swipedFrames == null && (
             <TabsMarker
               goal={marker.goal}
@@ -338,6 +346,18 @@ export function TabsList({
       )}
 
       {children}
+
+      {isDropShown && Drop != null && marker.goal != null && list != null && (
+        <Drop
+          goal={marker.goal}
+          row={list}
+          rowStyle={listStyle}
+          surface={pickDropSurface(variant, design)}
+          onMove={marker.followMarker}
+        >
+          <DrawnInDrop value={true}>{children}</DrawnInDrop>
+        </Drop>
+      )}
     </View>
   )
 
@@ -377,10 +397,11 @@ export function TabsTrigger({
   hasDot = false,
   words: passedWords,
 }: TabsTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
   const { tabsId, selectedTab, orientation, rememberDisabledTab } = useTabs()
   const { variant, marker, isMarkerReady } = useTabsList()
+  const isInDrop = useContext(DrawnInDrop)
 
   const isOpen = isTriggerSelected(selectedTab, value)
   const isUnderMarker = isTriggerSelected(marker.shownValue, value)
@@ -403,6 +424,10 @@ export function TabsTrigger({
   // biome-ignore lint/correctness/useExhaustiveDependencies: both functions are new on every drawing and do the same
   useEffect(
     function tellDisabled() {
+      if (isInDrop) {
+        return
+      }
+
       rememberDisabledTab(value, disabled)
       marker.rememberDisabled(value, disabled)
 
@@ -413,6 +438,46 @@ export function TabsTrigger({
     },
     [value, disabled],
   )
+
+  const face = (
+    <>
+      {isOpen && isMarkerReady == false && (
+        <StillMarker isInColumn={isInColumn} variant={variant} />
+      )}
+
+      {label != '' && (
+        <Text
+          numberOfLines={1}
+          style={[
+            styles.label,
+            isUnderMarker && styles.openLabel,
+            isUnderMarker && variant == 'brand' && styles.brandLabel,
+          ]}
+        >
+          {label}
+        </Text>
+      )}
+
+      {label == '' && children}
+
+      <UnreadCount count={count} hasDot={hasDot} variant="quiet" />
+    </>
+  )
+
+  if (isInDrop) {
+    return (
+      <View
+        style={[
+          styles.trigger,
+          isBare && styles.bareTrigger,
+          disabled && styles.disabledTrigger,
+          style,
+        ]}
+      >
+        {face}
+      </View>
+    )
+  }
 
   return (
     <Pressable
@@ -429,36 +494,17 @@ export function TabsTrigger({
       onPressOut={onPressOut}
       style={function pickTriggerLook({ pressed }) {
         return [
-          looks.trigger,
-          isBare && looks.bareTrigger,
-          isInColumn && looks.triggerInColumn,
-          isInColumn && isBare && looks.bareTriggerInColumn,
-          pressed && looks.pressedTrigger,
-          disabled && looks.disabledTrigger,
+          styles.trigger,
+          isBare && styles.bareTrigger,
+          isInColumn && styles.triggerInColumn,
+          isInColumn && isBare && styles.bareTriggerInColumn,
+          pressed && styles.pressedTrigger,
+          disabled && styles.disabledTrigger,
           style,
         ]
       }}
     >
-      {isOpen && isMarkerReady == false && (
-        <StillMarker isInColumn={isInColumn} variant={variant} />
-      )}
-
-      {label != '' && (
-        <Text
-          numberOfLines={1}
-          style={[
-            looks.label,
-            isUnderMarker && looks.openLabel,
-            isUnderMarker && variant == 'brand' && looks.brandLabel,
-          ]}
-        >
-          {label}
-        </Text>
-      )}
-
-      {label == '' && children}
-
-      <UnreadCount count={count} hasDot={hasDot} variant="quiet" />
+      {face}
     </Pressable>
   )
 }
@@ -490,7 +536,7 @@ interface OpenPanelProps {
 }
 
 function OpenPanel({ tab, children, style }: OpenPanelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fadeScale = useFadeScale()
   const { tabsId, orientation, hasChangedTab } = useTabs()
   const [opacity] = useState(function createOpacity() {
@@ -523,7 +569,7 @@ function OpenPanel({ tab, children, style }: OpenPanelProps) {
       aria-labelledby={writeTabId(tabsId, tab)}
       role="tabpanel"
       style={[
-        orientation == 'vertical' && looks.panelBesideTabs,
+        orientation == 'vertical' && styles.panelBesideTabs,
         style,
         { opacity },
       ]}
@@ -576,9 +622,9 @@ function showWords(children: ReactNode): ReactNode {
 }
 
 function PanelWords({ children }: { children: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={looks.panelWords}>{children}</Text>
+  return <Text style={styles.panelWords}>{children}</Text>
 }
 
 // "Step {number}" arrives as two parts. Empty when there is more than words.
@@ -600,6 +646,19 @@ function hasOwnHeight(style: StyleProp<ViewStyle>): boolean {
   const { height, flex, flexGrow } = StyleSheet.flatten(style) ?? {}
 
   return height != null || (flex ?? 0) > 0 || (flexGrow ?? 0) > 0
+}
+
+// The drop is filled with what lies behind the tabs, so they don't show twice.
+function pickDropSurface(variant: TabsListVariant, design: Design) {
+  if (variant == 'default') {
+    return design.secondary
+  }
+
+  if (variant == 'brand') {
+    return design.primary
+  }
+
+  return design.background
 }
 
 function pickPageSide(isInColumn: boolean, isRightToLeft: boolean): PageSide {
@@ -651,30 +710,30 @@ function isBareVariant(variant: TabsListVariant): boolean {
   return variant == 'line' || variant == 'underline' || variant == 'minimal'
 }
 
-function pickListLook(variant: TabsListVariant, looks: Looks) {
+function pickListLook(variant: TabsListVariant, styles: Styles) {
   if (variant == 'default') {
-    return looks.tray
+    return styles.tray
   }
 
   if (variant == 'border') {
-    return looks.linedList
+    return styles.linedList
   }
 
   if (isBareVariant(variant)) {
-    return looks.bareList
+    return styles.bareList
   }
 
-  return looks.plates
+  return styles.plates
 }
 
 const FADE_MILLISECONDS = 180
 const FINGER_ROOM = { top: 4, bottom: 4 }
 const WORD_GAP = 20
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const tabCorner = readTabCorner(design)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     tabs: {
       gap: design.actionGap,
       minWidth: 0,
@@ -795,9 +854,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

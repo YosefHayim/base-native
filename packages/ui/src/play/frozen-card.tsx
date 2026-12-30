@@ -9,7 +9,11 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
@@ -88,7 +92,7 @@ export function FrozenCard({
     freeze: freezeLabel,
     thaw: thawLabel,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const { flakes, dropFlake } = useFlakes()
 
@@ -268,13 +272,13 @@ export function FrozenCard({
   }
 
   return (
-    <View style={[looks.outside, style]}>
+    <View style={[styles.outside, style]}>
       <View>
         <View
           aria-hidden={isFrozen}
           inert={isFrozen}
           onLayout={rememberSize}
-          style={disabled && looks.off}
+          style={disabled && styles.off}
         >
           {children}
         </View>
@@ -291,12 +295,12 @@ export function FrozenCard({
           onResponderTerminationRequest={keepRubbing}
           onStartShouldSetResponder={canRub}
           style={[
-            looks.ice,
+            styles.ice,
             cornerRadius != null && { borderRadius: cornerRadius },
-            isFrozen == false && looks.untouchable,
+            isFrozen == false && styles.untouchable,
           ]}
         >
-          <View style={looks.frost}>
+          <View style={styles.frost}>
             <Frost pose={pose} rubbed={rubbed} />
           </View>
         </View>
@@ -324,8 +328,8 @@ function countJerks(rubbedShare: number): number {
   return Math.floor(rubbedShare * JERK_COUNT)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       gap: design.dialogGap,
     },
@@ -349,7 +353,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

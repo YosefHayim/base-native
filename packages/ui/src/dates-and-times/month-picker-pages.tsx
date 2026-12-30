@@ -8,21 +8,19 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import {
-  ChevronDownMark,
-  ChevronLeftMark,
-  ChevronRightMark,
-  ChevronUpMark,
-} from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Text } from '../words-and-labels/text'
 import type { CellKeyboard } from './calendar-cell'
 import type { CalendarSpan } from './calendar-days'
@@ -86,7 +84,7 @@ export function MonthPickerPages({
   words,
   onChoose,
 }: MonthPickerPagesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const locale = useLocale()
   const vibrate = useVibration()
@@ -235,9 +233,9 @@ export function MonthPickerPages({
     <View
       onKeyDown={closeYears}
       onLayout={measureWidth}
-      style={[looks.room, isYearUnknown && looks.unseen]}
+      style={[styles.room, isYearUnknown && styles.unseen]}
     >
-      <View style={looks.header}>
+      <View style={styles.header}>
         <TurnButton
           isDisabled={canTurnPage({ page, step: -1, limits }) == false}
           label={previousLabel}
@@ -246,7 +244,7 @@ export function MonthPickerPages({
         />
 
         {mode == 'year' && (
-          <Text accessibilityRole="header" style={looks.titleWords}>
+          <Text accessibilityRole="header" style={styles.titleWords}>
             {title}
           </Text>
         )}
@@ -260,12 +258,12 @@ export function MonthPickerPages({
             ref={titleRef}
             style={pickTitleLook}
           >
-            <Text style={looks.titleWords}>{title}</Text>
+            <Text style={styles.titleWords}>{title}</Text>
             {isInYears && (
-              <ChevronUpMark color={design.mutedForeground} size={14} />
+              <ChevronUpIcon color={design.mutedForeground} width={14} />
             )}
             {isInYears == false && (
-              <ChevronDownMark color={design.mutedForeground} size={14} />
+              <ChevronDownIcon color={design.mutedForeground} width={14} />
             )}
           </Pressable>
         )}
@@ -291,7 +289,7 @@ export function MonthPickerPages({
   )
 
   function pickTitleLook({ pressed }: { pressed: boolean }) {
-    return [looks.title, pressed && looks.pressedTitle]
+    return [styles.title, pressed && styles.pressedTitle]
   }
 }
 
@@ -303,7 +301,7 @@ function SpanLine({
   span: CalendarSpan | null
   words: MonthPickerWords
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   let line = words.chooseMonths
   let count = ''
@@ -318,17 +316,17 @@ function SpanLine({
   }
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.spanLine}>
-      <Text style={[looks.span, span?.from == null && looks.quietSpan]}>
+    <View accessibilityLiveRegion="polite" style={styles.spanLine}>
+      <Text style={[styles.span, span?.from == null && styles.quietSpan]}>
         {line}
       </Text>
-      <Text style={looks.count}>{count}</Text>
+      <Text style={styles.count}>{count}</Text>
     </View>
   )
 }
 
 function TurnButton({ label, step, isDisabled, onTurn }: TurnButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   // Later months lie at the end side, which is the left from right to left.
   const pointsLeft = (step == -1) != useRightToLeft()
@@ -342,10 +340,12 @@ function TurnButton({ label, step, isDisabled, onTurn }: TurnButtonProps) {
       onPress={function turn() {
         onTurn(step)
       }}
-      style={[looks.turnButton, isDisabled && looks.disabledTurnButton]}
+      style={[styles.turnButton, isDisabled && styles.disabledTurnButton]}
     >
-      {pointsLeft && <ChevronLeftMark color={design.foreground} />}
-      {pointsLeft == false && <ChevronRightMark color={design.foreground} />}
+      {pointsLeft && <ChevronLeftIcon color={design.foreground} width={16} />}
+      {pointsLeft == false && (
+        <ChevronRightIcon color={design.foreground} width={16} />
+      )}
     </Pressable>
   )
 }
@@ -372,8 +372,8 @@ function createLeavingKeyboard(): CellKeyboard {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     room: {
       gap: design.captionGap,
     },
@@ -441,7 +441,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

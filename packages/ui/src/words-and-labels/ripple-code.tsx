@@ -13,9 +13,9 @@ import Svg, { Path } from 'react-native-svg'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -83,7 +83,7 @@ export function RippleCode({
   style,
   entrance,
 }: RippleCodeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const vibrate = useVibration()
   const timeScale = useTimeScale()
@@ -228,7 +228,7 @@ export function RippleCode({
         onResponderRelease={endTouch}
         onResponderTerminate={dropTouch}
         onStartShouldSetResponder={takeTouch}
-        style={[looks.plate, plateShape]}
+        style={[styles.plate, plateShape]}
         tabIndex={0}
         {...(Platform.OS == 'web' && { onClick: handleWebClick })}
       >
@@ -331,8 +331,8 @@ function takeTouch() {
   return true
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       borderRadius: design.radiusMedium,
       backgroundColor: design.qrPlate,
@@ -342,7 +342,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

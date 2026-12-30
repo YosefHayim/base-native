@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -76,7 +76,7 @@ export function PermissionPreview({
     englishPermissionPreviewWords,
     passedWords,
   )
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [shownPrecision, changePrecision] = useOwnValue(
     precision,
     defaultPrecision,
@@ -191,14 +191,14 @@ export function PermissionPreview({
   }
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       {title != null && (
-        <View style={looks.heading}>
-          <Text role="heading" style={looks.title}>
+        <View style={styles.heading}>
+          <Text role="heading" style={styles.title}>
             {title}
           </Text>
           {description != null && (
-            <Text style={looks.description}>{description}</Text>
+            <Text style={styles.description}>{description}</Text>
           )}
         </View>
       )}
@@ -210,7 +210,7 @@ export function PermissionPreview({
           accessibilityLabel={words.precision}
           role="radiogroup"
           onKeyDown={chooseWithArrow}
-          style={looks.choices}
+          style={styles.choices}
         >
           <PrecisionChoice
             choiceRef={approximateChoice}
@@ -230,7 +230,7 @@ export function PermissionPreview({
       )}
 
       {(sees.length > 0 || neverSees.length > 0) && (
-        <View style={looks.columns}>
+        <View style={styles.columns}>
           <SightColumn
             heading={words.sees}
             lines={sees}
@@ -246,11 +246,11 @@ export function PermissionPreview({
         </View>
       )}
 
-      <Text accessibilityLiveRegion="polite" style={looks.spokenOnly}>
+      <Text accessibilityLiveRegion="polite" style={styles.spokenOnly}>
         {announcement}
       </Text>
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <AnswerButton
           disabled={isAnswered}
           isChosen={isAnswered && given?.answer == 'decline'}
@@ -283,7 +283,7 @@ function PrecisionChoice({
   isChosen,
   onChoose,
 }: PrecisionChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function choose() {
     onChoose(precision)
@@ -302,10 +302,10 @@ function PrecisionChoice({
       onPress={choose}
       ref={choiceRef}
       role="radio"
-      style={[looks.choice, isChosen && looks.chosenChoice]}
+      style={[styles.choice, isChosen && styles.chosenChoice]}
       tabIndex={tabPlace}
     >
-      <Text style={[looks.choiceWords, isChosen && looks.chosenWords]}>
+      <Text style={[styles.choiceWords, isChosen && styles.chosenWords]}>
         {label}
       </Text>
     </Pressable>
@@ -326,7 +326,7 @@ function AnswerButton({
   isChosen,
   onPress,
 }: AnswerButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const chosenState = { 'aria-pressed': isChosen }
 
   return (
@@ -337,21 +337,21 @@ function AnswerButton({
       role="button"
       style={function styleAnswer({ pressed }) {
         return [
-          looks.answer,
-          pressed && looks.pressedAnswer,
-          disabled && looks.disabledAnswer,
-          isChosen && looks.chosenAnswer,
+          styles.answer,
+          pressed && styles.pressedAnswer,
+          disabled && styles.disabledAnswer,
+          isChosen && styles.chosenAnswer,
         ]
       }}
       {...chosenState}
     >
-      <Text style={looks.answerWords}>{label}</Text>
+      <Text style={styles.answerWords}>{label}</Text>
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 14,
@@ -441,7 +441,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

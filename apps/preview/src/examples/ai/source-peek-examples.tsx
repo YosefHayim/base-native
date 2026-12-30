@@ -20,14 +20,14 @@ export function SourcePeekExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.groupNote} title={copy.groupTitle}>
         <ExampleCase api={copy.oneApi} name={copy.oneName} span="half">
-          <Text style={looks.smallWords}>
+          <Text style={styles.smallWords}>
             {copy.oneSentence}
             <SourcePeek label="1" sources={firstSource} />
           </Text>
         </ExampleCase>
 
         <ExampleCase api={copy.manyApi} name={copy.manyName} span="half">
-          <Text style={looks.largeWords}>
+          <Text style={styles.largeWords}>
             {copy.manySentence}
             <SourcePeek label="1–3" sources={copy.sources} />
           </Text>
@@ -41,7 +41,7 @@ export function SourcePeekExamples() {
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
           <DirectionProvider direction="rtl" entrance="none">
-            <Text style={looks.words}>
+            <Text style={styles.words}>
               {copy.rtlSentence}
               <SourcePeek
                 words={{
@@ -74,8 +74,8 @@ function HeldPeek() {
   }
 
   return (
-    <View style={looks.held}>
-      <Text style={looks.words}>
+    <View style={styles.held}>
+      <Text style={styles.words}>
         {copy.heldSentence}
         <SourcePeek
           label="2"
@@ -96,7 +96,7 @@ function HeldPeek() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   smallWords: {
     color: design.foreground,
     fontSize: 14,

@@ -67,7 +67,7 @@ export function CameraScreen({
   return (
     <View
       style={[
-        looks.screen,
+        styles.screen,
         {
           paddingTop: insets.top,
           paddingBottom: insets.bottom,
@@ -79,7 +79,7 @@ export function CameraScreen({
         disabled={status == 'asking'}
         entrance="none"
         modes={onlyPhotos}
-        style={looks.camera}
+        style={styles.camera}
         zoomSteps={[]}
         onCapture={async function capture() {
           if (isTaking.current) {
@@ -109,7 +109,7 @@ export function CameraScreen({
         {picture}
       </CameraCapture>
 
-      <View style={looks.foot}>
+      <View style={styles.foot}>
         <ScreenButton
           label={messagesWords.close}
           variant="outline"
@@ -120,7 +120,7 @@ export function CameraScreen({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     flex: 1,
     minHeight: 0,

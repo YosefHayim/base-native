@@ -114,12 +114,12 @@ export function UnlockRing({
   return (
     <Animated.View
       style={[
-        looks.whole,
+        styles.whole,
         wholeSize,
         { transform: [{ translateX: sideStep }] },
       ]}
     >
-      <View style={looks.ring}>
+      <View style={styles.ring}>
         <Svg height={ringSide} width={ringSide}>
           {isInParts == false && (
             <RingPart
@@ -152,7 +152,7 @@ export function UnlockRing({
       </View>
 
       {isChecking && (
-        <Animated.View style={[looks.ring, { transform: [{ rotate: turn }] }]}>
+        <Animated.View style={[styles.ring, { transform: [{ rotate: turn }] }]}>
           <Svg height={ringSide} width={ringSide}>
             <RingPart
               color={lineColor}
@@ -214,7 +214,7 @@ const PART_GAP = 12
 // The part that runs around is a third of the ring.
 const RUNNER_SHARE = 3
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     alignItems: 'center',
     justifyContent: 'center',

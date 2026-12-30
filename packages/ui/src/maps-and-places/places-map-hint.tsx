@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 
 interface PlacesMapHintProps {
@@ -35,19 +35,19 @@ export function useShortHint() {
 
 // Only for a finger on a screen, so a screen reader doesn't say it.
 export function PlacesMapHint({ words }: PlacesMapHintProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.cover}>
-      <View style={looks.plate}>
-        <Text style={looks.words}>{words}</Text>
+    <View aria-hidden pointerEvents="none" style={styles.cover}>
+      <View style={styles.plate}>
+        <Text style={styles.words}>{words}</Text>
       </View>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     cover: {
       ...StyleSheet.absoluteFill,
       alignItems: 'center',
@@ -69,7 +69,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

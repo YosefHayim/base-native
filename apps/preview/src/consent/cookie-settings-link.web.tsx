@@ -26,7 +26,7 @@ export function CookieSettingsLink({
       role="button"
       style={StyleSheet.flatten([
         style,
-        looks.signAndLabel,
+        styles.signAndLabel,
         isHovered && hoveredStyle,
       ])}
       onHoverIn={function startHover() {
@@ -43,7 +43,7 @@ export function CookieSettingsLink({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   signAndLabel: {
     flexDirection: 'row',
     alignItems: 'center',

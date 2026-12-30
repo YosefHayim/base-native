@@ -83,17 +83,17 @@ export function ShareSheetShowcase() {
       <View
         accessibilityLabel={copy.cakePicture}
         role="img"
-        style={looks.photo}
+        style={styles.photo}
       >
         <CakePicture />
       </View>
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.recipe}</ShowcaseTitle>
-        <Text style={looks.quiet}>{copy.recipeAbout}</Text>
+        <Text style={styles.quiet}>{copy.recipeAbout}</Text>
       </View>
 
-      <View style={looks.sharing}>
+      <View style={styles.sharing}>
         {/* Together, so the closed sheet leaves no gap under the button. */}
         <View>
           <Button entrance="none" label={copy.open} onPress={openSheet} />
@@ -120,7 +120,7 @@ export function ShareSheetShowcase() {
         </View>
 
         {sentNames.length > 0 && (
-          <Text style={[looks.quiet, looks.sent]}>
+          <Text style={[styles.quiet, styles.sent]}>
             {`${copy.sentTo} ${sentNames.join(', ')}`}
           </Text>
         )}
@@ -271,7 +271,7 @@ function Lemon() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   photo: {
     height: 164,
     overflow: 'hidden',

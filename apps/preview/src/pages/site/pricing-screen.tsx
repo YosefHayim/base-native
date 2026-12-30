@@ -8,13 +8,13 @@ import { screenCount } from '@/pricing/booking-app/screens'
 // preview app on a phone only says what it is about.
 export function PricingScreen() {
   return (
-    <Text role="heading" style={looks.title}>
+    <Text role="heading" style={styles.title}>
       {words.claim.replace('{count}', String(screenCount))}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     padding: 24,
     color: design.foreground,

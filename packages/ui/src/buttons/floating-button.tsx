@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -56,38 +56,42 @@ export function pickFloatingButtonSpan(
   return 'beside'
 }
 
-function pickMainPlate(isDisabled: boolean, isPressed: boolean, looks: Looks) {
+function pickMainPlate(
+  isDisabled: boolean,
+  isPressed: boolean,
+  styles: Styles,
+) {
   if (isDisabled) {
-    return [looks.mainPlate, looks.disabled]
+    return [styles.mainPlate, styles.disabled]
   }
 
   if (isPressed) {
-    return [looks.mainPlate, looks.mainPressed]
+    return [styles.mainPlate, styles.mainPressed]
   }
 
-  return looks.mainPlate
+  return styles.mainPlate
 }
 
-function pickCompanionPlate(isPressed: boolean, looks: Looks) {
+function pickCompanionPlate(isPressed: boolean, styles: Styles) {
   if (isPressed) {
-    return [looks.companionPlate, looks.companionPressed]
+    return [styles.companionPlate, styles.companionPressed]
   }
 
-  return looks.companionPlate
+  return styles.companionPlate
 }
 
-function pickCompanionLabel(isPressed: boolean, looks: Looks) {
+function pickCompanionLabel(isPressed: boolean, styles: Styles) {
   if (isPressed) {
-    return [looks.companionLabel, looks.companionLabelPressed]
+    return [styles.companionLabel, styles.companionLabelPressed]
   }
 
-  return looks.companionLabel
+  return styles.companionLabel
 }
 
 function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isPressed, setIsPressed] = useState(false)
-  const plateLook = pickMainPlate(isDisabled, isPressed, looks)
+  const plateLook = pickMainPlate(isDisabled, isPressed, styles)
 
   function handlePressIn() {
     if (isDisabled) {
@@ -111,7 +115,7 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
       onPressOut={handlePressOut}
       style={plateLook}
     >
-      <Text numberOfLines={1} style={looks.mainLabel}>
+      <Text numberOfLines={1} style={styles.mainLabel}>
         {label}
       </Text>
     </Pressable>
@@ -119,10 +123,10 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
 }
 
 function CompanionButton({ label, onPress }: CompanionButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isPressed, setIsPressed] = useState(false)
-  const plateLook = pickCompanionPlate(isPressed, looks)
-  const labelLook = pickCompanionLabel(isPressed, looks)
+  const plateLook = pickCompanionPlate(isPressed, styles)
+  const labelLook = pickCompanionLabel(isPressed, styles)
 
   function handlePressIn() {
     setIsPressed(true)
@@ -168,7 +172,7 @@ export function FloatingButton({
   style,
   entrance,
 }: FloatingButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const companionLabel = secondaryLabel ?? null
   const span = pickFloatingButtonSpan(companionLabel)
 
@@ -193,8 +197,8 @@ export function FloatingButton({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.dock, style]}>
-      <View style={looks.bar}>
+    <Entrance preset={entrance} style={[styles.dock, style]}>
+      <View style={styles.bar}>
         <CompanionSlot
           label={companionLabel}
           onPress={handleCompanionPress}
@@ -212,8 +216,8 @@ export function FloatingButton({
 
 const dockLayer = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     dock: {
       position: 'absolute',
       bottom: 0,
@@ -274,9 +278,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -49,7 +49,7 @@ export function PortraitScreen({
       ref={screen}
       onLayout={measure}
       style={[
-        looks.screen,
+        styles.screen,
         {
           paddingTop: insets.top,
           paddingBottom: insets.bottom,
@@ -66,7 +66,7 @@ export function PortraitScreen({
             address: '',
             label: person.name,
             drawing: (
-              <View style={looks.middle}>
+              <View style={styles.middle}>
                 <FlyingPicture id={person.id} side={side}>
                   <ScreenPicture
                     drawing={drawing}
@@ -87,7 +87,7 @@ export function PortraitScreen({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     flex: 1,
     minHeight: 0,

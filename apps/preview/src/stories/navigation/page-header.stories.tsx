@@ -116,7 +116,7 @@ async function longListFillsTheBar({ canvas }: PlayStep) {
 function ArabicPage() {
   return (
     <DirectionProvider direction="rtl">
-      <View style={looks.arabicPage}>
+      <View style={styles.arabicPage}>
         <PageHeader
           crumbs={[
             { id: 'trips', label: 'الرحلات' },
@@ -128,13 +128,13 @@ function ArabicPage() {
             <View
               accessibilityLabel="صورة"
               accessibilityRole="image"
-              style={looks.arabicPicture}
+              style={styles.arabicPicture}
             />
           }
           primaryLabel="انضم"
           title="الوادي الأخضر"
         >
-          <View style={looks.longPage} />
+          <View style={styles.longPage} />
         </PageHeader>
       </View>
     </DirectionProvider>
@@ -157,7 +157,7 @@ async function seatsFromTheRight({ canvas }: PlayStep) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   arabicPage: {
     width: 340,
     height: 480,

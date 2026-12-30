@@ -48,20 +48,20 @@ const SMALL_EVENTS: readonly SmallEvent[] = [
 
 export function EventCalendarCardPicture() {
   return (
-    <View aria-hidden style={looks.frame}>
+    <View aria-hidden style={styles.frame}>
       {LINES.map(function drawLine(top) {
-        return <View key={top} style={[looks.line, { top }]} />
+        return <View key={top} style={[styles.line, { top }]} />
       })}
 
       {SMALL_EVENTS.map(function drawEvent({ title, ...place }, position) {
         return (
           <View
             key={title}
-            style={[looks.event, place, position == 2 && looks.strongEvent]}
+            style={[styles.event, place, position == 2 && styles.strongEvent]}
           >
             <Text
               numberOfLines={1}
-              style={[looks.title, position == 2 && looks.strongTitle]}
+              style={[styles.title, position == 2 && styles.strongTitle]}
             >
               {title}
             </Text>
@@ -69,12 +69,12 @@ export function EventCalendarCardPicture() {
         )
       })}
 
-      <View style={looks.now} />
+      <View style={styles.now} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: DAY_WIDTH * 3,
     height: 126,

@@ -28,12 +28,12 @@ export function IllustrationsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.screen}>
+      <View style={styles.screen}>
         <Illustration key={moment} subject={subject} />
 
-        <View style={looks.words}>
-          <Text style={looks.title}>{title}</Text>
-          <Text style={looks.line}>{line}</Text>
+        <View style={styles.words}>
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.line}>{line}</Text>
         </View>
       </View>
 
@@ -66,7 +66,7 @@ const MOMENTS: Record<Moment, MomentWords> = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     alignItems: 'center',
     gap: 16,

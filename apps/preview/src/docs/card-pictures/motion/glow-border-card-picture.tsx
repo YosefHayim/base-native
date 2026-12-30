@@ -7,9 +7,9 @@ import copy from '@/copy/glow-border.json'
 export function GlowBorderCardPicture() {
   return (
     <GlowBorder radius={CORNERS} thickness={2}>
-      <View style={looks.card}>
-        <Text style={looks.title}>{copy.sampleTitle}</Text>
-        <Text style={looks.line}>{copy.sampleLine}</Text>
+      <View style={styles.card}>
+        <Text style={styles.title}>{copy.sampleTitle}</Text>
+        <Text style={styles.line}>{copy.sampleLine}</Text>
       </View>
     </GlowBorder>
   )
@@ -17,7 +17,7 @@ export function GlowBorderCardPicture() {
 
 const CORNERS = 14
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     minWidth: 164,
     gap: 4,

@@ -38,15 +38,15 @@ export function DeviceBody({ drawing, scale, children }: DeviceBodyProps) {
   return (
     <View style={bodyLook} testID="device">
       <DeviceKeys drawing={drawing} scale={scale} />
-      <View style={[looks.screen, screenLook]}>
-        <View style={[looks.content, contentLook]}>{children}</View>
+      <View style={[styles.screen, screenLook]}>
+        <View style={[styles.content, contentLook]}>{children}</View>
       </View>
       <DeviceFrame drawing={drawing} scale={scale} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     position: 'absolute',
     overflow: 'hidden',

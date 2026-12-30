@@ -9,9 +9,9 @@ import {
 
 export function CommandCardPicture() {
   return (
-    <View style={looks.palette}>
+    <View style={styles.palette}>
       <StillList>
-        <View style={looks.search}>
+        <View style={styles.search}>
           <StillNote>{placeholder}</StillNote>
         </View>
         <StillRow isHighlighted label={newNote} />
@@ -27,7 +27,7 @@ const newNote = 'New note'
 const searchNotes = 'Search notes'
 const openSettings = 'Open settings'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   palette: {
     alignSelf: 'stretch',
   },

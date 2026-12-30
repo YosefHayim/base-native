@@ -20,12 +20,12 @@ export const Default: Story = {}
 
 function showPlacedPlates() {
   return (
-    <View style={looks.card} testID="card">
-      <FeaturedIcon entrance="none" style={looks.inTheCorner}>
+    <View style={styles.card} testID="card">
+      <FeaturedIcon entrance="none" style={styles.inTheCorner}>
         <View testID="in the corner" />
       </FeaturedIcon>
 
-      <FeaturedIcon entrance="none" style={looks.inTheMiddle}>
+      <FeaturedIcon entrance="none" style={styles.inTheMiddle}>
         <View testID="in the middle" />
       </FeaturedIcon>
     </View>
@@ -48,7 +48,7 @@ export const StylePlacesThePlate: Story = {
   play: placesThePlates,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 200,
     height: 120,

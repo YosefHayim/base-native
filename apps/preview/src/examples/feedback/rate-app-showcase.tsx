@@ -32,9 +32,9 @@ export function RateAppShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.round}>
+      <View style={styles.round}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text aria-live="polite" style={looks.note}>
+        <Text aria-live="polite" style={styles.note}>
           {describeMoment(history)}
         </Text>
         <Button
@@ -68,7 +68,7 @@ export function RateAppShowcase() {
       />
 
       {openedNote != '' && (
-        <Text aria-live="polite" style={looks.note}>
+        <Text aria-live="polite" style={styles.note}>
           {openedNote}
         </Text>
       )}
@@ -94,7 +94,7 @@ function describeMoment(history: RatingHistory) {
   return `${copy.showcaseWaiting} ${deliveriesLeft}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   round: {
     gap: 12,
   },

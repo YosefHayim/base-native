@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -67,7 +67,7 @@ export function IdentityPiece({
   framed,
   style,
 }: IdentityPieceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const plateSize = {
     width,
     height: width / WIDTH_PER_HEIGHT[shape],
@@ -75,7 +75,7 @@ export function IdentityPiece({
   }
 
   return (
-    <Unmirrored aria-hidden={true} style={[looks.plate, plateSize, style]}>
+    <Unmirrored aria-hidden={true} style={[styles.plate, plateSize, style]}>
       {framed == null && <PieceSketch shape={shape} />}
       {framed != null && <FramedPart framed={framed} width={width} />}
     </Unmirrored>
@@ -83,13 +83,13 @@ export function IdentityPiece({
 }
 
 export function PictureView({ uri, view }: IdentityPicture) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (view != null) {
-    return <Unmirrored style={looks.fill}>{view}</Unmirrored>
+    return <Unmirrored style={styles.fill}>{view}</Unmirrored>
   }
 
-  return <Image resizeMode="cover" source={{ uri }} style={looks.fill} />
+  return <Image resizeMode="cover" source={{ uri }} style={styles.fill} />
 }
 
 interface FramedPartProps {
@@ -100,7 +100,7 @@ interface FramedPartProps {
 // The whole picture is drawn at its own size and made smaller, so the piece
 // shows exactly what stood in the frame.
 function FramedPart({ framed, width }: FramedPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { picture, room, frame } = framed
   const scale = width / frame.width
   const wholePicture = {
@@ -112,7 +112,7 @@ function FramedPart({ framed, width }: FramedPartProps) {
   }
 
   return (
-    <View style={[looks.wholePicture, wholePicture]}>
+    <View style={[styles.wholePicture, wholePicture]}>
       <PictureView {...picture} />
     </View>
   )
@@ -182,17 +182,17 @@ export function PieceStack({
   isBeingChecked = false,
   mark,
 }: PieceStackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lift = useTurns(isBeingChecked, shapes.length)
   const placeLooks = {
-    front: looks.stackFront,
-    page: looks.stackFront,
-    back: looks.stackBack,
-    face: looks.stackFace,
+    front: styles.stackFront,
+    page: styles.stackFront,
+    back: styles.stackBack,
+    face: styles.stackFace,
   }
 
   return (
-    <View aria-hidden={true} style={looks.stack}>
+    <View aria-hidden={true} style={styles.stack}>
       {shapes.map(function showPiece(shape, turn) {
         const liftOfPiece = lift.interpolate({
           inputRange: [turn, turn + 0.35, turn + 0.65, turn + 1],
@@ -204,21 +204,21 @@ export function PieceStack({
           <Animated.View
             key={shape}
             style={[
-              looks.stackPlace,
+              styles.stackPlace,
               placeLooks[shape],
               { transform: [{ translateY: liftOfPiece }] },
             ]}
           >
             <IdentityPiece
               shape={shape}
-              style={[looks.lying, shape == 'back' && looks.lyingBack]}
+              style={[styles.lying, shape == 'back' && styles.lyingBack]}
               width={STACK_WIDTHS[shape]}
             />
           </Animated.View>
         )
       })}
 
-      {mark != null && <View style={looks.stackMark}>{mark}</View>}
+      {mark != null && <View style={styles.stackMark}>{mark}</View>}
     </View>
   )
 }
@@ -266,8 +266,8 @@ const STACK_WIDTHS: Readonly<Record<PieceShape, number>> = {
   face: 88,
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       overflow: 'hidden',
       borderWidth: 1,
@@ -318,7 +318,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

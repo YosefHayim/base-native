@@ -35,7 +35,7 @@ function OpenAndClose() {
 
       <View testID="place">
         <CrossFade name={String(isOpen)}>
-          {isOpen && <Text style={looks.detail}>The detail</Text>}
+          {isOpen && <Text style={styles.detail}>The detail</Text>}
         </CrossFade>
       </View>
     </View>
@@ -53,7 +53,7 @@ function TypedText() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   detail: {
     height: DETAIL_HEIGHT,
   },

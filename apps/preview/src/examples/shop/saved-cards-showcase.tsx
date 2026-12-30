@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { type SavedCard, SavedCards } from 'touchmade/saved-cards'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/saved-cards.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
@@ -81,7 +81,7 @@ export function SavedCardsShowcase() {
         onValueChange={setCardId}
       />
 
-      <Button
+      <StatusButton
         disabled={cardId == null}
         words={{ finished: copy.paid }}
         entrance="none"

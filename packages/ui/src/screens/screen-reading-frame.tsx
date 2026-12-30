@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon, type IconName } from '../icons/icon'
 import type { ScreenInsets } from './screen-insets'
@@ -45,7 +45,7 @@ export function ScreenReadingFrame({
   style,
 }: ScreenReadingFrameProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   let backArrow: IconName = 'chevron-left'
 
@@ -67,14 +67,14 @@ export function ScreenReadingFrame({
   }
 
   return (
-    <View style={[looks.screen, { paddingTop: insets.top }, style]}>
-      <View style={looks.bar}>
-        <View style={looks.barSide}>
+    <View style={[styles.screen, { paddingTop: insets.top }, style]}>
+      <View style={styles.bar}>
+        <View style={styles.barSide}>
           {onBack != null && (
             <Pressable
               accessibilityLabel={backLabel}
               accessibilityRole="button"
-              style={looks.back}
+              style={styles.back}
               onPress={onBack}
             >
               <Icon
@@ -87,15 +87,15 @@ export function ScreenReadingFrame({
           )}
         </View>
 
-        <View style={looks.barMiddle}>{whereAmI}</View>
-        <View style={[looks.barSide, looks.barEnd]}>{action}</View>
+        <View style={styles.barMiddle}>{whereAmI}</View>
+        <View style={[styles.barSide, styles.barEnd]}>{action}</View>
       </View>
 
-      <View style={looks.track}>
-        <Animated.View style={[looks.read, { width: readWidth }]} />
+      <View style={styles.track}>
+        <Animated.View style={[styles.read, { width: readWidth }]} />
       </View>
 
-      <View style={looks.room}>
+      <View style={styles.room}>
         <ScrollView
           contentContainerStyle={{ paddingBottom: bottomRoom }}
           ref={scroller}
@@ -103,7 +103,7 @@ export function ScreenReadingFrame({
           onContentSizeChange={measureParts}
           onScroll={followScroll}
         >
-          <View ref={page} style={looks.page}>
+          <View ref={page} style={styles.page}>
             {children}
           </View>
         </ScrollView>
@@ -113,9 +113,9 @@ export function ScreenReadingFrame({
 
       {footer != null && (
         <View
-          style={[looks.footer, { paddingBottom: insets.bottom + FOOTER_GAP }]}
+          style={[styles.footer, { paddingBottom: insets.bottom + FOOTER_GAP }]}
         >
-          <View style={looks.footerInside}>{footer}</View>
+          <View style={styles.footerInside}>{footer}</View>
         </View>
       )}
     </View>
@@ -126,8 +126,8 @@ const TOUCH_SIDE = 44
 const FOOTER_GAP = 16
 const WIDEST_TEXT = 560
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.background,
@@ -190,7 +190,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

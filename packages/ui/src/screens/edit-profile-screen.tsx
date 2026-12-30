@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
@@ -127,7 +127,7 @@ export function EditProfileScreen({
   onBack,
 }: EditProfileScreenProps) {
   const words = useWords('editProfileScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const nameField = useRef<TextInputInstance>(null)
   const userNameField = useRef<TextInputInstance>(null)
   const aboutField = useRef<TextInputInstance>(null)
@@ -313,10 +313,10 @@ export function EditProfileScreen({
         <>
           <View accessibilityLiveRegion="polite">
             {isAskedToStay && (
-              <Text style={looks.unsaved}>{words.unsaved}</Text>
+              <Text style={styles.unsaved}>{words.unsaved}</Text>
             )}
             {isAboutTheScreen && (
-              <Text style={looks.problem}>{problem.message}</Text>
+              <Text style={styles.problem}>{problem.message}</Text>
             )}
           </View>
           <ScreenButton
@@ -350,7 +350,7 @@ export function EditProfileScreen({
         </FlyingPicture>
       </PictureButton>
 
-      <View style={looks.fields}>
+      <View style={styles.fields}>
         <ScreenField
           autoCapitalize="words"
           autoComplete="name"
@@ -400,14 +400,14 @@ interface PictureButtonProps {
 }
 
 function PictureButton({ label, children, onPress }: PictureButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (onPress == null) {
     return children
   }
 
   function pickPictureLook({ pressed }: PressableStateCallbackType) {
-    return [looks.picture, pressed && looks.pressed]
+    return [styles.picture, pressed && styles.pressed]
   }
 
   return (
@@ -418,15 +418,15 @@ function PictureButton({ label, children, onPress }: PictureButtonProps) {
       onPress={onPress}
     >
       {children}
-      <Text style={looks.pictureWords}>{label}</Text>
+      <Text style={styles.pictureWords}>{label}</Text>
     </Pressable>
   )
 }
 
 const PICTURE_SIDE = 80
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picture: {
       alignSelf: 'flex-start',
       flexDirection: 'row',
@@ -456,7 +456,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

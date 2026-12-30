@@ -46,17 +46,17 @@ export function StayScreen({ stay, onStayChange }: StayScreenProps) {
   }
 
   return (
-    <View style={looks.screen}>
-      <View style={looks.heading}>
+    <View style={styles.screen}>
+      <View style={styles.heading}>
         <Avatar entrance="none" size="lg">
           <AvatarFallback>{copy.stayInitials}</AvatarFallback>
         </Avatar>
 
-        <View style={looks.names}>
-          <Text numberOfLines={1} style={looks.name}>
+        <View style={styles.names}>
+          <Text numberOfLines={1} style={styles.name}>
             {copy.stayName}
           </Text>
-          <Text style={looks.quiet}>{copy.stayPlace}</Text>
+          <Text style={styles.quiet}>{copy.stayPlace}</Text>
         </View>
 
         {stay.isBooked && <Badge entrance="none">{copy.booked}</Badge>}
@@ -71,15 +71,15 @@ export function StayScreen({ stay, onStayChange }: StayScreenProps) {
         captionLayout="dropdown"
         entrance="none"
         mode="range"
-        style={looks.calendar}
+        style={styles.calendar}
         value={stay.dates}
         onValueChange={handleDatesChange}
       />
 
-      <View style={looks.line}>
+      <View style={styles.line}>
         <View>
-          <Text style={looks.label}>{copy.pickup}</Text>
-          <Text style={looks.quiet}>{copy.pickupPrice}</Text>
+          <Text style={styles.label}>{copy.pickup}</Text>
+          <Text style={styles.quiet}>{copy.pickupPrice}</Text>
         </View>
 
         <Switch
@@ -90,14 +90,14 @@ export function StayScreen({ stay, onStayChange }: StayScreenProps) {
         />
       </View>
 
-      <View style={looks.line}>
+      <View style={styles.line}>
         {nightCount == 0 && (
-          <Text style={looks.quiet}>{copy.chooseCheckOut}</Text>
+          <Text style={styles.quiet}>{copy.chooseCheckOut}</Text>
         )}
         {nightCount > 0 && (
-          <Text style={looks.quiet}>{writeNightCount(nightCount)}</Text>
+          <Text style={styles.quiet}>{writeNightCount(nightCount)}</Text>
         )}
-        {nightCount > 0 && <Text style={looks.price}>{`€${price}`}</Text>}
+        {nightCount > 0 && <Text style={styles.price}>{`€${price}`}</Text>}
       </View>
 
       {stay.isBooked && (
@@ -122,7 +122,7 @@ export function StayScreen({ stay, onStayChange }: StayScreenProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: 316,
     gap: 14,

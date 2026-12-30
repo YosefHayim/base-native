@@ -106,14 +106,14 @@ export function DigitReel({
   })
 
   return (
-    <View style={[looks.reelWindow, { height: rowHeight }]}>
+    <View style={[styles.reelWindow, { height: rowHeight }]}>
       <Animated.View style={{ transform: [{ translateY: reelShift }] }}>
         {REEL_ROWS.map(function showReelRow(row) {
           return (
             <View key={row} style={{ height: rowHeight }}>
               <Text
                 allowFontScaling={false}
-                style={[letterStyle, looks.digit, { lineHeight: rowHeight }]}
+                style={[letterStyle, styles.digit, { lineHeight: rowHeight }]}
               >
                 {row % DIGIT_COUNT}
               </Text>
@@ -131,7 +131,7 @@ const DIGIT_COUNT = 10
 // Zero is there twice, so the roll from 9 to 0 has no gap.
 const REEL_ROWS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   reelWindow: {
     overflow: 'hidden',
   },

@@ -17,14 +17,15 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -102,7 +103,7 @@ export function CodeScanner({
   style,
   entrance,
 }: CodeScannerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [size, setSize] = useState<ViewSize | null>(null)
   const [isTorchOn, changeTorchOn] = useOwnValue(
     torch,
@@ -132,24 +133,24 @@ export function CodeScanner({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         aria-label={words.scannerName}
         onLayout={rememberSize}
         role="group"
-        style={looks.view}
+        style={styles.view}
       >
-        <View style={looks.camera}>{children}</View>
+        <View style={styles.camera}>{children}</View>
 
         {size != null && (
           <FrameOverCamera code={codeInSight} size={size} status={status} />
         )}
 
-        <View pointerEvents="box-none" style={looks.bottom}>
+        <View pointerEvents="box-none" style={styles.bottom}>
           <Message key={status} status={status} words={messages[status]} />
 
           {(onTorchChange != null || onTypePress != null) && (
-            <View pointerEvents="box-none" style={looks.tools}>
+            <View pointerEvents="box-none" style={styles.tools}>
               {onTorchChange != null && (
                 <TorchButton
                   isOn={isTorchOn}
@@ -164,7 +165,7 @@ export function CodeScanner({
                   onPress={onTypePress}
                   style={pickTypeLook}
                 >
-                  <Text numberOfLines={1} style={looks.toolWords}>
+                  <Text numberOfLines={1} style={styles.toolWords}>
                     {words.typeCode}
                   </Text>
                 </Pressable>
@@ -177,7 +178,7 @@ export function CodeScanner({
   )
 
   function pickTypeLook({ pressed }: PressState) {
-    return [looks.tool, looks.typeTool, pressed && looks.toolPressed]
+    return [styles.tool, styles.typeTool, pressed && styles.toolPressed]
   }
 }
 
@@ -223,7 +224,7 @@ interface FrameOverCameraProps {
 
 function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const frame = useMovingFrame(pickFrame({ size, code, status }))
   const glow = useBreath(status == 'searching' && code == null)
 
@@ -244,8 +245,8 @@ function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
   }
 
   return (
-    <View aria-hidden={true} pointerEvents="none" style={looks.camera}>
-      <Svg height={height} style={looks.drawing} width={width}>
+    <View aria-hidden={true} pointerEvents="none" style={styles.camera}>
+      <Svg height={height} style={styles.drawing} width={width}>
         <Path
           d={`M0 0H${width}V${height}H0Z${outline}`}
           fill={design.viewerBackground}
@@ -254,7 +255,7 @@ function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
         />
       </Svg>
 
-      <Animated.View style={[looks.drawing, { opacity: glow }]}>
+      <Animated.View style={[styles.drawing, { opacity: glow }]}>
         <Svg fill="none" height={height} width={width}>
           <Path
             d={brackets}
@@ -275,7 +276,7 @@ function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
       </Animated.View>
 
       {status != 'searching' && (
-        <View style={[looks.badgePlace, badgePlace]}>
+        <View style={[styles.badgePlace, badgePlace]}>
           <Badge key={status} status={status} />
         </View>
       )}
@@ -289,14 +290,13 @@ interface BadgeProps {
 
 function Badge({ status }: BadgeProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (status == 'invalid') {
     return (
-      <Entrance preset="pop" style={[looks.badge, looks.invalidBadge]}>
-        <Icon
+      <Entrance preset="pop" style={[styles.badge, styles.invalidBadge]}>
+        <CloseIcon
           color={design.destructiveForeground}
-          name="close"
           strokeWidth={2.5}
           width={BADGE_MARK_SIDE}
         />
@@ -305,10 +305,9 @@ function Badge({ status }: BadgeProps) {
   }
 
   return (
-    <Entrance preset="pop" style={looks.badge}>
-      <Icon
+    <Entrance preset="pop" style={styles.badge}>
+      <CheckIcon
         color={design.primaryForeground}
-        name="check"
         strokeWidth={2.5}
         width={BADGE_MARK_SIDE}
       />
@@ -322,24 +321,24 @@ interface MessageProps {
 }
 
 function Message({ status, words }: MessageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Entrance
       preset="rise"
       style={[
-        looks.message,
-        status == 'found' && looks.foundMessage,
-        status == 'invalid' && looks.invalidMessage,
+        styles.message,
+        status == 'found' && styles.foundMessage,
+        status == 'invalid' && styles.invalidMessage,
       ]}
     >
       <Text
         accessibilityLiveRegion="polite"
         numberOfLines={2}
         style={[
-          looks.messageWords,
-          status == 'found' && looks.foundWords,
-          status == 'invalid' && looks.invalidWords,
+          styles.messageWords,
+          status == 'found' && styles.foundWords,
+          status == 'invalid' && styles.invalidWords,
         ]}
       >
         {words}
@@ -356,7 +355,7 @@ interface TorchButtonProps {
 
 function TorchButton({ isOn, label, onPress }: TorchButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   let ink = design.viewerInk
 
@@ -366,10 +365,10 @@ function TorchButton({ isOn, label, onPress }: TorchButtonProps) {
 
   function pickLook({ pressed }: PressState) {
     return [
-      looks.tool,
-      looks.torch,
-      pressed && looks.toolPressed,
-      isOn && looks.torchOn,
+      styles.tool,
+      styles.torch,
+      pressed && styles.toolPressed,
+      isOn && styles.torchOn,
     ]
   }
 
@@ -537,8 +536,8 @@ function useBreath(isBreathing: boolean): Animated.Value {
   return glow
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       aspectRatio: 3 / 4,
@@ -651,7 +650,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

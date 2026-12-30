@@ -73,8 +73,8 @@ export function PlateSurface({ children, paint, radius }: PlateSurfaceProps) {
   const borderLook = { borderRadius: radius, borderColor: paint.border }
 
   return (
-    <View style={[looks.surface, plateLook]}>
-      <View style={[looks.border, borderLook]} />
+    <View style={[styles.surface, plateLook]}>
+      <View style={[styles.border, borderLook]} />
       {children}
     </View>
   )
@@ -91,7 +91,7 @@ export function PlateCover({ color, inset, radius }: PlateCoverProps) {
     backgroundColor: color,
   }
 
-  return <View style={[looks.layer, place]} />
+  return <View style={[styles.layer, place]} />
 }
 
 export function SoftSpot({ color, radius }: SoftSpotProps) {
@@ -145,7 +145,7 @@ export function usePaintId(): string {
   return useId().replaceAll(':', '')
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
   },

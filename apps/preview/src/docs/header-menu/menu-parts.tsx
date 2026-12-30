@@ -16,8 +16,8 @@ interface MenuBoardProps {
 // that works at the end.
 export function MenuBoard({ live, children }: MenuBoardProps) {
   return (
-    <View style={looks.board}>
-      <View style={looks.links}>{children}</View>
+    <View style={styles.board}>
+      <View style={styles.links}>{children}</View>
       {live}
     </View>
   )
@@ -48,21 +48,21 @@ export function MenuLink({
     <Link href={href} asChild>
       <Pressable
         style={StyleSheet.flatten([
-          looks.link,
-          isWide && looks.wideLink,
-          isMarked && looks.markedLink,
+          styles.link,
+          isWide && styles.wideLink,
+          isMarked && styles.markedLink,
         ])}
         testID="menu-link"
         onFocus={onMark}
         onHoverIn={onMark}
       >
-        <View style={looks.sign}>{sign}</View>
-        <View style={looks.words}>
-          <View style={looks.titleLine}>
-            <Text style={looks.title}>{title}</Text>
-            {count != null && <Text style={looks.count}>{count}</Text>}
+        <View style={styles.sign}>{sign}</View>
+        <View style={styles.words}>
+          <View style={styles.titleLine}>
+            <Text style={styles.title}>{title}</Text>
+            {count != null && <Text style={styles.count}>{count}</Text>}
           </View>
-          <Text numberOfLines={1} style={looks.line}>
+          <Text numberOfLines={1} style={styles.line}>
             {line}
           </Text>
         </View>
@@ -78,10 +78,10 @@ interface MenuEndLinkProps {
 
 export function MenuEndLink({ href, label }: MenuEndLinkProps) {
   return (
-    <View style={looks.end}>
+    <View style={styles.end}>
       <Link href={href} asChild>
-        <Pressable style={looks.endLink} testID="menu-link">
-          <Text style={looks.endLabel}>{label}</Text>
+        <Pressable style={styles.endLink} testID="menu-link">
+          <Text style={styles.endLabel}>{label}</Text>
           <View testID="menu-arrow">
             <Icon height={14} name="arrow-right" width={14} />
           </View>
@@ -100,13 +100,13 @@ interface MenuLiveProps {
 
 export function MenuLive({ title, href, children }: MenuLiveProps) {
   return (
-    <View style={looks.live}>
-      <View style={looks.liveTop}>
-        {href == null && <Text style={looks.liveTitle}>{title}</Text>}
+    <View style={styles.live}>
+      <View style={styles.liveTop}>
+        {href == null && <Text style={styles.liveTitle}>{title}</Text>}
         {href != null && (
           <Link href={href} asChild>
-            <Pressable style={looks.liveLink} testID="menu-link">
-              <Text style={looks.liveTitle}>{title}</Text>
+            <Pressable style={styles.liveLink} testID="menu-link">
+              <Text style={styles.liveTitle}>{title}</Text>
               <View testID="menu-arrow">
                 <Icon
                   color="mutedForeground"
@@ -119,14 +119,14 @@ export function MenuLive({ title, href, children }: MenuLiveProps) {
           </Link>
         )}
       </View>
-      <View style={looks.liveStage} testID="menu-live-stage">
+      <View style={styles.liveStage} testID="menu-live-stage">
         {children}
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     flexDirection: 'row',
     gap: 8,

@@ -19,10 +19,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useRowHeight } from '../hooks/use-row-height'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from '../overlays/floating-panel'
 import {
@@ -127,7 +127,7 @@ export function NavigationMenu({
   style,
   entrance,
 }: NavigationMenuProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const listRef = useRef<ViewInstance | null>(null)
   const openTriggerRef = useRef<ViewInstance | null>(null)
   const triggers = useRef<SectionTrigger[]>([])
@@ -210,7 +210,7 @@ export function NavigationMenu({
   return (
     <Entrance preset={entrance}>
       <SharedNavigationMenu value={sharedMenu}>
-        <View style={[looks.root, style]}>
+        <View style={[styles.root, style]}>
           {children}
           {viewport && <NavigationMenuViewport />}
         </View>
@@ -223,7 +223,7 @@ export function NavigationMenuList({
   children,
   style,
 }: NavigationMenuListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const { listRef } = useNavigationMenu()
 
@@ -240,7 +240,7 @@ export function NavigationMenuList({
   }, [])
 
   return (
-    <View collapsable={false} ref={listRef} style={[looks.list, style]}>
+    <View collapsable={false} ref={listRef} style={[styles.list, style]}>
       {children}
     </View>
   )
@@ -251,12 +251,12 @@ export function NavigationMenuItem({
   value: sectionName,
   style,
 }: NavigationMenuItemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const triggerRef = useRef<ViewInstance | null>(null)
 
   return (
     <SharedSection value={{ sectionName, triggerRef }}>
-      <View style={[looks.section, style]}>{children}</View>
+      <View style={[styles.section, style]}>{children}</View>
     </SharedSection>
   )
 }
@@ -265,7 +265,7 @@ export function NavigationMenuTrigger({
   children,
   style,
 }: NavigationMenuTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { openName, openTriggerRef, toggleSection, ...menu } =
     useNavigationMenu()
   const { sectionName, triggerRef } = useSection()
@@ -289,12 +289,12 @@ export function NavigationMenuTrigger({
       }}
       ref={triggerRef}
       style={function pickTriggerLook({ pressed }) {
-        return [looks.trigger, (pressed || isOpen) && looks.pointed, style]
+        return [styles.trigger, (pressed || isOpen) && styles.pointed, style]
       }}
     >
-      <MenuWords style={looks.triggerLabel}>{children}</MenuWords>
-      <View style={isOpen && looks.chevronOpen}>
-        <ChevronDownMark />
+      <MenuWords style={styles.triggerLabel}>{children}</MenuWords>
+      <View style={isOpen && styles.chevronOpen}>
+        <ChevronDownIcon width={16} />
       </View>
     </Pressable>
   )
@@ -304,7 +304,7 @@ export function NavigationMenuContent({
   children,
   style,
 }: NavigationMenuContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { sectionName, triggerRef } = useSection()
   const { close, isViewportShown, openName, ...menu } = useNavigationMenu()
 
@@ -338,7 +338,7 @@ export function NavigationMenuContent({
       leastWidth={PANEL_MIN_WIDTH}
       onClose={close}
       onPressOutside={menu.changeSectionAt}
-      style={[looks.links, style]}
+      style={[styles.links, style]}
     >
       {children}
     </FloatingPanel>
@@ -351,7 +351,7 @@ export function NavigationMenuLink({
   onPress,
   style,
 }: NavigationMenuLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const rowHeight = useRowHeight()
   const { close } = useNavigationMenu()
   const [isPointed, setIsPointed] = useState(false)
@@ -382,14 +382,14 @@ export function NavigationMenuLink({
         const isMarked = pressed || isPointed || active
 
         return [
-          looks.link,
+          styles.link,
           { minHeight: rowHeight },
-          isMarked && looks.pointed,
+          isMarked && styles.pointed,
           style,
         ]
       }}
     >
-      <MenuWords style={looks.linkLabel}>{children}</MenuWords>
+      <MenuWords style={styles.linkLabel}>{children}</MenuWords>
     </Pressable>
   )
 }
@@ -397,7 +397,7 @@ export function NavigationMenuLink({
 export function NavigationMenuIndicator({
   style,
 }: NavigationMenuIndicatorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { openName } = useNavigationMenu()
   const section = useContext(SharedSection)
   let isShown = openName != null
@@ -410,15 +410,15 @@ export function NavigationMenuIndicator({
     return null
   }
 
-  return <View accessible={false} style={[looks.indicator, style]} />
+  return <View accessible={false} style={[styles.indicator, style]} />
 }
 
 export function NavigationMenuViewport({
   children,
   style,
 }: NavigationMenuViewportProps) {
-  const looks = useLooks(describeLooks)
-  const { surface } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { surface } = useStyles(describePanelLooks)
   const menu = useNavigationMenu()
   const { openName, isViewportShown } = menu
   let panel: SectionPanel | undefined
@@ -428,7 +428,7 @@ export function NavigationMenuViewport({
   }
 
   if (panel == null && children != null) {
-    return <View style={[surface, looks.idle, style]}>{children}</View>
+    return <View style={[surface, styles.idle, style]}>{children}</View>
   }
 
   return (
@@ -442,7 +442,7 @@ export function NavigationMenuViewport({
       onClose={menu.close}
       onPressOutside={menu.changeSectionAt}
       openerRef={menu.openTriggerRef}
-      style={[looks.links, style, panel?.panelStyle]}
+      style={[styles.links, style, panel?.panelStyle]}
     >
       {children}
       {panel?.children}
@@ -452,8 +452,8 @@ export function NavigationMenuViewport({
 
 const PANEL_MIN_WIDTH = 200
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
       flexDirection: 'column',
@@ -516,7 +516,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function useNavigationMenu(): NavigationMenuShared {
@@ -545,4 +545,4 @@ function useSection(): NavigationMenuSection {
 const SharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
 const SharedSection = createContext<NavigationMenuSection | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

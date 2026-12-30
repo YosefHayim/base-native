@@ -26,12 +26,12 @@ export function BarsEffect({
       transform: [{ scaleY: followClock(clock, measureBar) }],
     }
 
-    return <Animated.View key={barNumber} style={[looks.bar, barLook]} />
+    return <Animated.View key={barNumber} style={[styles.bar, barLook]} />
   }
 
   return (
     <PlateSurface paint={paint} radius={radius}>
-      <View style={looks.bars}>{[...barNumbers].map(showBar)}</View>
+      <View style={styles.bars}>{[...barNumbers].map(showBar)}</View>
     </PlateSurface>
   )
 }
@@ -49,7 +49,7 @@ function measureSound(share: number, barNumber: number): number {
   return 0.12 + slowBeat * 0.42 + fastBeat * (0.16 + 0.3 * loudness)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bars: {
     ...StyleSheet.absoluteFill,
     flexDirection: 'row',

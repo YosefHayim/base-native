@@ -8,9 +8,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -63,7 +63,7 @@ export function BubbleChoice({
   style,
   entrance,
 }: BubbleChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('bubbleChoice', englishBubbleChoiceWords, passedWords)
   const vibrate = useVibration()
   const [pickedValues, changePickedValues] = useOwnValue(
@@ -97,10 +97,10 @@ export function BubbleChoice({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.group, style]}>
+    <Entrance preset={entrance} style={[styles.group, style]}>
       {(showLabel || limit != null) && (
-        <View style={looks.heading}>
-          {showLabel && <Text style={looks.label}>{label}</Text>}
+        <View style={styles.heading}>
+          {showLabel && <Text style={styles.label}>{label}</Text>}
 
           {limit != null && (
             <LimitWords
@@ -117,7 +117,7 @@ export function BubbleChoice({
         aria-label={label}
         onLayout={measureWidth}
         role="group"
-        style={looks.box}
+        style={styles.box}
       >
         <BubbleBox
           choices={choices}
@@ -141,7 +141,7 @@ interface LimitWordsProps {
 }
 
 function LimitWords({ count, limit, isRefused, words }: LimitWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let shownWords = words.chosenCount(count, limit)
 
   if (isRefused) {
@@ -150,7 +150,7 @@ function LimitWords({ count, limit, isRefused, words }: LimitWordsProps) {
 
   return (
     <>
-      <Text style={[looks.limit, isRefused && looks.refusal]}>
+      <Text style={[styles.limit, isRefused && styles.refusal]}>
         {shownWords}
       </Text>
       <Announcement words={shownWords} />
@@ -178,7 +178,7 @@ function BubbleBox({
   isDisabled,
   onPress,
 }: BubbleBoxProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { labelSize } = useDesign()
 
   const bubbleLooks = useMemo(
@@ -217,7 +217,7 @@ function BubbleBox({
 
   return (
     <View
-      style={[{ height: target.height }, isMeasured == false && looks.unseen]}
+      style={[{ height: target.height }, isMeasured == false && styles.unseen]}
     >
       {choices.map(function drawChoice(choice, choiceNumber) {
         const isPicked = pickedValues.includes(choice.value)
@@ -255,8 +255,8 @@ function BubbleBox({
 // The box of a phone, so the page barely moves once the real width is known.
 const USUAL_WIDTH = 340
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       width: '100%',
       gap: design.actionGap,
@@ -290,7 +290,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

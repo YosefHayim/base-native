@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSharedWords } from '../hooks/use-words'
@@ -70,7 +70,7 @@ export function ScreenFrame({
   insets = NO_INSETS,
   style,
 }: ScreenFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useSharedWords(passedWords)
   const scrollView = useRef<ScrollViewInstance>(null)
   const heights = useRef({ room: 0, content: 0, scrolled: 0 })
@@ -127,24 +127,27 @@ export function ScreenFrame({
   return (
     <KeyboardAvoidingView
       behavior="padding"
-      style={[looks.screen, { paddingTop: insets.top }, style]}
+      style={[styles.screen, { paddingTop: insets.top }, style]}
       onLayout={measureScreen}
     >
       {hasBar && (
-        <View style={looks.bar}>
+        <View style={styles.bar}>
           {onBack != null && (
             <BackButton label={words.back} sign={backSign} onPress={onBack} />
           )}
-          {action != null && <View style={looks.action}>{action}</View>}
+          {action != null && <View style={styles.action}>{action}</View>}
         </View>
       )}
 
       <ScrollView
-        contentContainerStyle={[looks.content, isMoment && looks.momentContent]}
+        contentContainerStyle={[
+          styles.content,
+          isMoment && styles.momentContent,
+        ]}
         keyboardShouldPersistTaps="handled"
         ref={scrollView}
         scrollEventThrottle={16}
-        style={looks.scroll}
+        style={styles.scroll}
         onContentSizeChange={measureContent}
         onLayout={measureRoom}
         onScroll={followScroll}
@@ -164,11 +167,11 @@ export function ScreenFrame({
         {isMoment == false && picture}
 
         {isMoment == false && title != null && (
-          <View style={looks.heading}>
-            <Text accessibilityRole="header" style={looks.title}>
+          <View style={styles.heading}>
+            <Text accessibilityRole="header" style={styles.title}>
               {title}
             </Text>
-            {line != null && <Text style={looks.line}>{line}</Text>}
+            {line != null && <Text style={styles.line}>{line}</Text>}
           </View>
         )}
 
@@ -176,12 +179,12 @@ export function ScreenFrame({
       </ScrollView>
 
       {footer != null && (
-        <View style={[looks.moreLine, hasMoreBelow && looks.shownMoreLine]} />
+        <View style={[styles.moreLine, hasMoreBelow && styles.shownMoreLine]} />
       )}
 
       {footer != null && (
         <View
-          style={[looks.footer, { paddingBottom: insets.bottom + FOOTER_GAP }]}
+          style={[styles.footer, { paddingBottom: insets.bottom + FOOTER_GAP }]}
         >
           {footer}
         </View>
@@ -192,7 +195,7 @@ export function ScreenFrame({
 
 function BackButton({ label, sign, onPress }: BackButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   let icon: IconName = 'chevron-left'
 
@@ -208,7 +211,7 @@ function BackButton({ label, sign, onPress }: BackButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.back}
+      style={styles.back}
       onPress={onPress}
     >
       <Icon color={design.foreground} height={24} name={icon} width={24} />
@@ -221,8 +224,8 @@ const FOOTER_GAP = 16
 const TOUCH_SIDE = 44
 const WIDEST_CONTENT = 440
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.background,
@@ -292,7 +295,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

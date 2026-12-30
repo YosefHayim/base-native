@@ -15,7 +15,7 @@ export function TreeViewShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View style={looks.files}>
+      <View style={styles.files}>
         <TreeView
           branches={copy.showcaseFolders}
           size="md"
@@ -26,8 +26,8 @@ export function TreeViewShowcase() {
         />
       </View>
 
-      <View style={looks.setting}>
-        <Text style={looks.label}>{copy.showcaseGuides}</Text>
+      <View style={styles.setting}>
+        <Text style={styles.label}>{copy.showcaseGuides}</Text>
         <Switch
           entrance="none"
           label={copy.showcaseGuides}
@@ -39,7 +39,7 @@ export function TreeViewShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Pulls the chevrons, which sit inside their rows, onto the title's edge.
   files: {
     marginHorizontal: -12,

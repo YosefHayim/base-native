@@ -34,7 +34,7 @@ export function ScaleDrawing({ tip }: ScaleDrawingProps) {
   }
 
   return (
-    <View style={looks.drawing}>
+    <View style={styles.drawing}>
       <Svg height={DRAWING_HEIGHT} width="100%">
         <Arm across="25%" down={-rightDown} />
         <Arm across="75%" down={rightDown} />
@@ -60,7 +60,7 @@ export function ScaleDrawing({ tip }: ScaleDrawingProps) {
         </G>
       </Svg>
 
-      <View style={looks.body}>
+      <View style={styles.body}>
         <ScaleBody needleTurn={readNeedleTurn(rightDown)} />
       </View>
     </View>
@@ -197,7 +197,7 @@ const MARK_TURNS = [-52, -26, 0, 26, 52]
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   drawing: {
     position: 'absolute',
     bottom: 0,

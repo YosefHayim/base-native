@@ -22,7 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -93,7 +93,7 @@ export function Lyrics({
     lyrics: label ?? passedWords?.lyrics,
   })
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
 
@@ -308,7 +308,7 @@ export function Lyrics({
   const webWheel = { onWheel: startReading }
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       <ScrollView
         accessibilityLabel={words.lyrics}
         contentContainerStyle={{ paddingVertical: height / 2 }}
@@ -320,7 +320,7 @@ export function Lyrics({
         role="group"
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
-        style={[SOFT_EDGES, height == 0 && looks.unmeasured]}
+        style={[SOFT_EDGES, height == 0 && styles.unmeasured]}
         {...(Platform.OS == 'web' && webWheel)}
       >
         {rows.map(function showRow(row, rowNumber) {
@@ -348,13 +348,13 @@ export function Lyrics({
       </ScrollView>
 
       {isFollowing == false && (
-        <View pointerEvents="box-none" style={looks.followPlace}>
+        <View pointerEvents="box-none" style={styles.followPlace}>
           <Entrance preset="fade">
             <Pressable
               accessibilityRole="button"
               onPress={followAgain}
               style={function pickFollowLook({ pressed }) {
-                return [looks.follow, pressed && looks.pressedFollow]
+                return [styles.follow, pressed && styles.pressedFollow]
               }}
             >
               <Icon
@@ -363,7 +363,7 @@ export function Lyrics({
                 strokeWidth={2}
                 width={16}
               />
-              <Text style={looks.followWords}>{words.backToSong}</Text>
+              <Text style={styles.followWords}>{words.backToSong}</Text>
             </Pressable>
           </Entrance>
         </View>
@@ -387,8 +387,8 @@ const SOFT_EDGES = {
     'linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)',
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       height: 320,
@@ -425,7 +425,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -96,11 +96,11 @@ export const ChoosesDinner: Story = {
 
 function CommandInARow() {
   return (
-    <View style={looks.row} testID="row">
-      <Command entrance="none" style={looks.sharing}>
+    <View style={styles.row} testID="row">
+      <Command entrance="none" style={styles.sharing}>
         <CommandInput />
       </Command>
-      <View style={looks.neighbour} />
+      <View style={styles.neighbour} />
     </View>
   )
 }
@@ -127,7 +127,7 @@ export const StyleShapesTheRoot: Story = {
   play: takeTheRoomTheStyleAsksFor,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     width: 600,
     flexDirection: 'row',

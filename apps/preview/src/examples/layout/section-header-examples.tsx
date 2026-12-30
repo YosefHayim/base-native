@@ -76,7 +76,7 @@ export function SectionHeaderExamples() {
         </ExampleCase>
 
         <ExampleCase line={copy.foldedLine} name={copy.foldedName} span="half">
-          <View style={looks.listPiece}>
+          <View style={styles.listPiece}>
             <SectionHeader
               action={{ label: copy.add, icon: 'plus' }}
               count={copy.breads.length}
@@ -88,7 +88,7 @@ export function SectionHeaderExamples() {
               title={copy.sectionTitle}
             />
 
-            <View style={looks.rows}>
+            <View style={styles.rows}>
               {firstBread != null && <BreadRow bread={firstBread} />}
               {secondBread != null && <BreadRow bread={secondBread} />}
             </View>
@@ -113,7 +113,7 @@ export function SectionHeaderExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   listPiece: {
     alignSelf: 'stretch',
   },

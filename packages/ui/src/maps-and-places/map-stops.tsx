@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -88,7 +88,7 @@ export function MapStops({
   style,
   entrance,
 }: MapStopsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [givenStops, changeStops] = useOwnValue(
     stops,
     defaultStops,
@@ -143,9 +143,9 @@ export function MapStops({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <View onLayout={rememberHeight} style={looks.view}>
-        <View style={looks.map}>{renderMap()}</View>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <View onLayout={rememberHeight} style={styles.view}>
+        <View style={styles.map}>{renderMap()}</View>
 
         <MapStopsSheet
           header={
@@ -224,15 +224,15 @@ function SheetWords({
   formatTime,
   words,
 }: SheetWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (chosenStop != null && isOpen == false) {
     return (
-      <View style={looks.words}>
+      <View style={styles.words}>
         <MapStopPin chosen number={chosenStop.position} />
 
-        <View style={looks.lines}>
-          <Text numberOfLines={2} style={looks.name}>
+        <View style={styles.lines}>
+          <Text numberOfLines={2} style={styles.name}>
             {chosenStop.stop.label}
           </Text>
           <StopLine
@@ -253,26 +253,26 @@ function SheetWords({
   const duration = formatDuration(totalMinutes, words)
 
   return (
-    <View style={looks.words}>
-      <View style={looks.lines}>
-        <Text numberOfLines={1} style={looks.title}>
+    <View style={styles.words}>
+      <View style={styles.lines}>
+        <Text numberOfLines={1} style={styles.title}>
           {words.count(plannedStops.length)}
         </Text>
 
         {lateStops.length > 0 && (
-          <Text numberOfLines={1} style={[looks.line, looks.lateLine]}>
+          <Text numberOfLines={1} style={[styles.line, styles.lateLine]}>
             {words.tooLate(lateStops.length)}
           </Text>
         )}
 
         {lateStops.length == 0 && lastStop != null && (
-          <Text numberOfLines={1} style={looks.line}>
+          <Text numberOfLines={1} style={styles.line}>
             {words.ends(formatTime(lastStop.leaves))}
           </Text>
         )}
       </View>
 
-      <Text style={looks.bigTime}>{duration}</Text>
+      <Text style={styles.bigTime}>{duration}</Text>
     </View>
   )
 }
@@ -298,7 +298,7 @@ function StopRow({
   formatTime,
   words,
 }: StopRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const orderedIds = order.map(function readId(stop) {
     return stop.id
   })
@@ -335,12 +335,12 @@ function StopRow({
       aria-selected={chosen}
       aria-pressed={chosen}
       onPress={press}
-      style={looks.words}
+      style={styles.words}
     >
       <MapStopPin chosen={chosen} number={position} />
 
-      <View style={looks.lines}>
-        <Text style={looks.name}>{stop.label}</Text>
+      <View style={styles.lines}>
+        <Text style={styles.name}>{stop.label}</Text>
         <StopLine formatTime={formatTime} planned={planned} words={words} />
       </View>
     </Pressable>
@@ -373,18 +373,18 @@ function describeDetail(
 }
 
 function StopLine({ planned, formatTime, words }: StopLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isLate = planned.isTooLate
   const detail = describeDetail(planned, formatTime, words)
 
   return (
-    <View style={looks.timeAndDetail}>
-      <Text style={[looks.line, looks.time, isLate && looks.lateLine]}>
+    <View style={styles.timeAndDetail}>
+      <Text style={[styles.line, styles.time, isLate && styles.lateLine]}>
         {formatTime(planned.arrives)}
       </Text>
 
       {detail != null && (
-        <Text style={[looks.line, isLate && looks.lateLine]}>{detail}</Text>
+        <Text style={[styles.line, isLate && styles.lateLine]}>{detail}</Text>
       )}
     </View>
   )
@@ -398,8 +398,8 @@ function readNoTravel() {
   return 0
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       height: DEFAULT_HEIGHT,
@@ -471,7 +471,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

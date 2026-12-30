@@ -36,7 +36,7 @@ export function PassportStampsExamples() {
 
       <ExampleGroup note={copy.wordsNote} title={copy.wordsTitle}>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.bookWidth}>
+          <View style={styles.bookWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <PassportStamps
                 words={hebrewWords}
@@ -71,13 +71,13 @@ function CafeBook() {
   }
 
   return (
-    <View style={looks.cafe}>
+    <View style={styles.cafe}>
       <PassportStamps
         stamps={cafeVisits.slice(0, visitCount)}
         title={copy.turnBook}
       />
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           disabled={visitCount == cafeVisits.length}
           label={copy.turnAdd}
@@ -241,7 +241,7 @@ const hebrewWords = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   cafe: {
     width: '100%',
     maxWidth: 360,

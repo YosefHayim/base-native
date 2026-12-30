@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { I18nManager, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { DocumentHit, DocumentPage } from './document-viewer-rules'
 
 export interface DrawnPage {
@@ -32,7 +32,7 @@ export function PageSheet({
   shownHitId,
   resting = true,
 }: PageSheetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isDrawn, setIsDrawn] = useState(resting)
   const { width, height } = drawnPage
 
@@ -43,9 +43,9 @@ export function PageSheet({
   const isPrinted = isDrawn && renderPage != null
 
   return (
-    <View dir="ltr" style={[looks.paper, { width, height }]}>
+    <View dir="ltr" style={[styles.paper, { width, height }]}>
       {isPrinted == false && <PaperLines height={height} width={width} />}
-      {isPrinted && <View style={looks.fill}>{renderPage(drawnPage)}</View>}
+      {isPrinted && <View style={styles.fill}>{renderPage(drawnPage)}</View>}
 
       {hits.map(function showHit(hit) {
         return (
@@ -53,9 +53,9 @@ export function PageSheet({
             key={hit.id}
             pointerEvents="none"
             style={[
-              looks.hit,
+              styles.hit,
               placeHit(hit, drawnPage),
-              hit.id == shownHitId && looks.shownHit,
+              hit.id == shownHitId && styles.shownHit,
             ]}
           />
         )
@@ -71,16 +71,16 @@ interface PaperLinesProps {
 
 // Quiet lines until the app may draw the page, so nobody sees an empty sheet.
 function PaperLines({ width, height }: PaperLinesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lineHeight = Math.max(width * 0.014, 1)
 
   return (
-    <View style={[looks.fill, { gap: height * 0.022, padding: width * 0.12 }]}>
+    <View style={[styles.fill, { gap: height * 0.022, padding: width * 0.12 }]}>
       {LINE_WIDTHS.map(function showLine(lineWidth) {
         return (
           <View
             key={lineWidth}
-            style={[looks.line, { width: lineWidth, height: lineHeight }]}
+            style={[styles.line, { width: lineWidth, height: lineHeight }]}
           />
         )
       })}
@@ -129,8 +129,8 @@ const MARKER = '#ffe89c'
 const SHOWN_MARKER = '#ffc46b'
 const SHOWN_EDGE = '#d97706'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     paper: {
       isolation: 'isolate',
       overflow: 'hidden',
@@ -162,7 +162,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

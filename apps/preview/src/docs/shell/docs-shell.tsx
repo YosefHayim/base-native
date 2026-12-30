@@ -108,16 +108,16 @@ function WebsiteFrame({ children }: DocsShellProps) {
       <PagePreparationContext value={preparePage}>
         <NewsBar />
 
-        <View style={looks.shell}>
+        <View style={styles.shell}>
           <DocsTopBar
             isFloating={isWidePage}
             isMenuOpen={isMenuOpen}
             onMenuToggle={handleMenuToggle}
           />
 
-          <View style={looks.belowTopBar}>
+          <View style={styles.belowTopBar}>
             {isFrontPage && (
-              <ScrollView id="front-page" role="main" style={looks.frontPage}>
+              <ScrollView id="front-page" role="main" style={styles.frontPage}>
                 {children}
                 <Footer isBesideList={false} />
               </ScrollView>
@@ -128,7 +128,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
                 id={SCROLLER_ID}
                 keyboardShouldPersistTaps="handled"
                 role="main"
-                style={looks.frontPage}
+                style={styles.frontPage}
               >
                 {children}
                 {isPageLoading == false && <Footer isBesideList={false} />}
@@ -138,23 +138,23 @@ function WebsiteFrame({ children }: DocsShellProps) {
             {isWidePage == false && (
               <ScrollView
                 key={pathname}
-                contentContainerStyle={looks.pageColumn}
+                contentContainerStyle={styles.pageColumn}
                 id={SCROLLER_ID}
                 keyboardShouldPersistTaps="handled"
                 role="main"
-                style={looks.page}
+                style={styles.page}
               >
                 {isComponentPage && (
-                  <View style={looks.pageBody}>{children}</View>
+                  <View style={styles.pageBody}>{children}</View>
                 )}
 
                 {isComponentPage == false && (
                   <WindowBox
                     id="docs-page"
-                    style={looks.pagePadding}
+                    style={styles.pagePadding}
                     windowLooks={pagePaddingLooks}
                   >
-                    <View style={looks.pageBody}>{children}</View>
+                    <View style={styles.pageBody}>{children}</View>
                   </WindowBox>
                 )}
 
@@ -166,9 +166,9 @@ function WebsiteFrame({ children }: DocsShellProps) {
 
             <View
               style={[
-                looks.overPage,
-                isWidePage && looks.belowFloatingBar,
-                isListHidden && looks.hidden,
+                styles.overPage,
+                isWidePage && styles.belowFloatingBar,
+                isListHidden && styles.hidden,
               ]}
             >
               <WakingPart
@@ -183,7 +183,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
               />
             </View>
 
-            <View style={looks.overPage}>
+            <View style={styles.overPage}>
               <PageWait
                 isPageLoading={isPageLoading}
                 isPageLost={isPageLost}
@@ -208,7 +208,7 @@ function Footer(props: DocsFooterProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shell: {
     flex: 1,
     overflow: 'hidden',

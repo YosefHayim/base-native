@@ -49,7 +49,7 @@ const SCENE_APIS: Record<SceneName, string> = {
 
 // Room for the figures that look out of the button. The button of a scene is 44
 // high, so nothing moves when the scenes arrive.
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sceneRoom: {
     minHeight: 32 + 44 + 12,
     paddingTop: 32,
@@ -73,7 +73,7 @@ export function ThemeToggleExamples() {
               name={copy.sceneNames[name]}
               span="half"
             >
-              <View style={looks.sceneRoom}>
+              <View style={styles.sceneRoom}>
                 {scene != null && (
                   <PageThemeToggle label={copy.themeLabel} spread={scene} />
                 )}

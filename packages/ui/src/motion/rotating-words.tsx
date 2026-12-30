@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { SharedDirection } from '../design/shared-direction'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -102,7 +102,7 @@ export function RotatingWords({
   label,
   style,
 }: RotatingWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const isOnScreen = useIsOnScreen(frame)
@@ -126,12 +126,12 @@ export function RotatingWords({
 
   const letterHeight = pickLetterHeight(size, design)
   const look = {
-    letters: pickLetters(size, looks),
+    letters: pickLetters(size, styles),
     row: [
-      looks.row,
+      styles.row,
       { columnGap: letterHeight * SPACE_SHARE },
-      isAtTheRight && looks.atTheRight,
-      align == 'center' && looks.centered,
+      isAtTheRight && styles.atTheRight,
+      align == 'center' && styles.centered,
     ],
   }
 
@@ -212,13 +212,13 @@ export function RotatingWords({
       onPointerEnter={holdStill}
       onPointerLeave={goOn}
       ref={frame}
-      style={[looks.frame, style]}
+      style={[styles.frame, style]}
     >
       <SharedDirection value={sentenceDirection}>
         <View
           aria-hidden
           dir={sentenceDirection}
-          style={[looks.pile, pickPhoneDirection(sentenceDirection)]}
+          style={[styles.pile, pickPhoneDirection(sentenceDirection)]}
         >
           {words.map(measureSentence)}
 
@@ -234,8 +234,8 @@ export function RotatingWords({
         </View>
       </SharedDirection>
 
-      <View style={looks.spokenFrame}>
-        <Text style={[look.letters, looks.unseen]}>
+      <View style={styles.spokenFrame}>
+        <Text style={[look.letters, styles.unseen]}>
           {label ?? writeSpokenSentence(sentence, words)}
         </Text>
       </View>
@@ -250,7 +250,7 @@ function HiddenSentence({
   isRightToLeft,
   onMeasure,
 }: HiddenSentenceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function measureWord({ nativeEvent }: LayoutChangeEvent) {
     onMeasure({ wordWidth: nativeEvent.layout.width })
@@ -264,10 +264,10 @@ function HiddenSentence({
     }
 
     return (
-      <View key={id} onLayout={measurePiece} style={looks.piece}>
+      <View key={id} onLayout={measurePiece} style={styles.piece}>
         {before != '' && <Text style={look.letters}>{before}</Text>}
         {changes && (
-          <View onLayout={measureWord} style={looks.word}>
+          <View onLayout={measureWord} style={styles.word}>
             <Text style={look.letters}>{word}</Text>
           </View>
         )}
@@ -276,7 +276,7 @@ function HiddenSentence({
     )
   }
 
-  return <View style={[look.row, looks.hidden]}>{pieces.map(hidePiece)}</View>
+  return <View style={[look.row, styles.hidden]}>{pieces.map(hidePiece)}</View>
 }
 
 function ShownSentence({
@@ -288,7 +288,7 @@ function ShownSentence({
   letterHeight,
   isRightToLeft,
 }: ShownSentenceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const word = words[turn.wordIndex] ?? words[0] ?? ''
   const lastWord = words[turn.lastWordIndex] ?? ''
@@ -303,9 +303,9 @@ function ShownSentence({
     if (hasChanged == false) {
       return (
         <>
-          <Text style={[look.letters, looks.changingInk]}>{word}</Text>
+          <Text style={[look.letters, styles.changingInk]}>{word}</Text>
           {ending != '' && (
-            <Text style={[look.letters, looks.ink]}>{ending}</Text>
+            <Text style={[look.letters, styles.ink]}>{ending}</Text>
           )}
         </>
       )
@@ -323,14 +323,14 @@ function ShownSentence({
 
     return (
       <>
-        <View style={looks.word}>
+        <View style={styles.word}>
           <WordMove
             from={RESTING_LOOK}
             milliseconds={LEAVE_MILLISECONDS}
-            style={[looks.leavingWord, leavingSize]}
+            style={[styles.leavingWord, leavingSize]}
             to={{ opacity: 0, shift: 0, drop: -rise }}
           >
-            <Text style={[look.letters, looks.changingInk]}>{lastWord}</Text>
+            <Text style={[look.letters, styles.changingInk]}>{lastWord}</Text>
           </WordMove>
 
           <WordMove
@@ -339,7 +339,7 @@ function ShownSentence({
             milliseconds={SLIDE_MILLISECONDS}
             to={RESTING_LOOK}
           >
-            <Text style={[look.letters, looks.changingInk]}>{word}</Text>
+            <Text style={[look.letters, styles.changingInk]}>{word}</Text>
           </WordMove>
         </View>
 
@@ -349,7 +349,7 @@ function ShownSentence({
             milliseconds={SLIDE_MILLISECONDS}
             to={RESTING_LOOK}
           >
-            <Text style={[look.letters, looks.ink]}>{ending}</Text>
+            <Text style={[look.letters, styles.ink]}>{ending}</Text>
           </WordMove>
         )}
       </>
@@ -367,10 +367,10 @@ function ShownSentence({
         from={{ ...RESTING_LOOK, ...move }}
         key={`${turn.count} ${id}`}
         milliseconds={SLIDE_MILLISECONDS}
-        style={looks.piece}
+        style={styles.piece}
         to={RESTING_LOOK}
       >
-        {start != '' && <Text style={[look.letters, looks.ink]}>{start}</Text>}
+        {start != '' && <Text style={[look.letters, styles.ink]}>{start}</Text>}
         {changes && showChangingWord(after)}
       </WordMove>
     )
@@ -397,8 +397,8 @@ const RISE_SHARE = 0.6
 // A space in most fonts is about a quarter of the letters' size.
 const SPACE_SHARE = 0.25
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -475,21 +475,21 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickLetters(size: RotatingWordsSize, looks: Looks) {
+function pickLetters(size: RotatingWordsSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.lettersSmall
+      return styles.lettersSmall
 
     case 'md':
-      return looks.lettersMedium
+      return styles.lettersMedium
 
     case 'lg':
-      return looks.lettersLarge
+      return styles.lettersLarge
   }
 }
 
@@ -506,4 +506,4 @@ function pickLetterHeight(size: RotatingWordsSize, design: Design): number {
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

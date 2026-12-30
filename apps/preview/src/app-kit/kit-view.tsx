@@ -178,8 +178,8 @@ export function KitView({ kit, onKitChange }: KitViewProps) {
   // The list of picks grows below the choices, so they never move.
   if (viewWidth >= NARROWEST_ROOM_BESIDE_PHONE) {
     return (
-      <View style={looks.sideBySide} onLayout={handleLayout}>
-        <View style={looks.column}>
+      <View style={styles.sideBySide} onLayout={handleLayout}>
+        <View style={styles.column}>
           {start}
           <EveryChoice isShort={false} picks={picks} onToggle={handleToggle} />
           {picked}
@@ -190,12 +190,12 @@ export function KitView({ kit, onKitChange }: KitViewProps) {
   }
 
   return (
-    <View style={looks.stack} onLayout={handleLayout}>
+    <View style={styles.stack} onLayout={handleLayout}>
       {viewWidth > 0 && (
         <>
           {start}
           <EveryChoice isShort={true} picks={picks} onToggle={handleToggle} />
-          <View style={looks.middle}>{phone}</View>
+          <View style={styles.middle}>{phone}</View>
           {picked}
         </>
       )}
@@ -224,7 +224,7 @@ function readTakeLine(pickCount: number) {
 const SECTION_GAP = 40
 const VIEW_TOP = 12
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sideBySide: {
     width: '100%',
     paddingTop: VIEW_TOP,

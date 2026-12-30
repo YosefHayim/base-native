@@ -14,7 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -23,7 +23,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { HeartIcon } from '../icons/single/heart-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
@@ -92,7 +92,7 @@ export function DoubleTapLike({
   entrance,
 }: DoubleTapLikeProps) {
   const words = useWords('doubleTapLike', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [isLiked, setIsLiked] = useOwnValue(liked, defaultLiked, onLikedChange)
   const [isHeartOnItsWay, setIsHeartOnItsWay] = useState(false)
@@ -218,11 +218,11 @@ export function DoubleTapLike({
   const webClick = { onClick: handleWebClick }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View
         aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
-        style={looks.picture}
+        style={styles.picture}
       >
         {children}
       </View>
@@ -238,7 +238,7 @@ export function DoubleTapLike({
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onLayout={rememberFrameSize}
-        style={[looks.touch, opens && looks.pointer]}
+        style={[styles.touch, opens && styles.pointer]}
         tabIndex={pickTabIndex()}
         {...touches}
         {...(Platform.OS == 'web' && webClick)}
@@ -253,7 +253,7 @@ export function DoubleTapLike({
         onPress={toggleLiked}
       />
 
-      <View aria-hidden={true} style={looks.hearts}>
+      <View aria-hidden={true} style={styles.hearts}>
         {hearts.map(function showHeart(heart) {
           return (
             <FlyingHeart
@@ -280,7 +280,7 @@ function LikeButton({
   onPress,
 }: LikeButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [isFocused, setIsFocused] = useState(false)
   const fill = useAnimatedValue(Number(isFilled))
@@ -320,9 +320,9 @@ function LikeButton({
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.button,
-      pressed && looks.pressed,
-      isAlwaysSeen == false && isFocused == false && looks.unseen,
+      styles.button,
+      pressed && styles.pressed,
+      isAlwaysSeen == false && isFocused == false && styles.unseen,
     ]
   }
 
@@ -336,9 +336,9 @@ function LikeButton({
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={design.viewerInk} height={22} name="heart" width={22} />
+      <HeartIcon color={design.viewerInk} height={22} width={22} />
 
-      <Animated.View style={[looks.fill, { transform: [{ scale: fill }] }]}>
+      <Animated.View style={[styles.fill, { transform: [{ scale: fill }] }]}>
         <HeartPicture color={color} side={27} />
       </Animated.View>
     </Pressable>
@@ -357,8 +357,8 @@ const HEART_SIDES = { sm: 64, md: 92, lg: 128 }
 const BUTTON_SIDE = 44
 const BUTTON_INSET = 12
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       overflow: 'hidden',
@@ -407,10 +407,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Dark enough for a white line on the lightest picture.
 const BUTTON_SHADE = 'rgba(0, 0, 0, 0.38)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

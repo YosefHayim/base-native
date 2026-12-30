@@ -29,10 +29,10 @@ export function ChartHeading({
   }
 
   return (
-    <View style={looks.heading}>
-      <View style={looks.words}>
+    <View style={styles.heading}>
+      <View style={styles.words}>
         <ShowcaseTitle>{title}</ShowcaseTitle>
-        <Text style={looks.line}>{line}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
 
       {choices.length > 0 && (
@@ -57,7 +57,7 @@ export function ChartHeading({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 14,
   },

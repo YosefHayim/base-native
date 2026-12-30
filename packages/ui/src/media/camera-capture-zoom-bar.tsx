@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -43,7 +43,7 @@ export function CameraZoomBar({
   disabled,
   onPlaceChange,
 }: CameraZoomBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const drag = useRef<ZoomDrag | null>(null)
   const [isHeld, setIsHeld] = useState(false)
@@ -173,8 +173,10 @@ export function CameraZoomBar({
 
   function renderStep(step: CameraZoomStep, index: number) {
     return (
-      <View key={step.label} pointerEvents="none" style={looks.step}>
-        <Text style={[looks.words, index == nearestPlace && looks.chosenWords]}>
+      <View key={step.label} pointerEvents="none" style={styles.step}>
+        <Text
+          style={[styles.words, index == nearestPlace && styles.chosenWords]}
+        >
           {step.label}
         </Text>
       </View>
@@ -196,12 +198,12 @@ export function CameraZoomBar({
         onAccessibilityAction={handleAction}
         onKeyDown={handleKeyDown}
         role="slider"
-        style={looks.bar}
+        style={styles.bar}
         tabIndex={0}
       >
         <Animated.View
           pointerEvents="none"
-          style={[looks.thumb, { transform: [{ translateX: thumbShift }] }]}
+          style={[styles.thumb, { transform: [{ translateX: thumbShift }] }]}
         />
         {steps.map(renderStep)}
       </View>
@@ -224,8 +226,8 @@ function readThumbShift(place: number, isRightToLeft: boolean): number {
   return place * STEP_WIDTH
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       outlineColor: design.viewerInk,
       flexDirection: 'row',
@@ -264,7 +266,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

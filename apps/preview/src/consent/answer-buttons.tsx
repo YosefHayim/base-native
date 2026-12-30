@@ -16,14 +16,14 @@ export function AnswerButtons({ consent }: AnswerButtonsProps) {
       <Button
         entrance="none"
         label={words.no}
-        style={looks.answer}
+        style={styles.answer}
         variant="secondary"
         onPress={consent.sayNo}
       />
       <Button
         entrance="none"
         label={words.ok}
-        style={looks.answer}
+        style={styles.answer}
         variant="secondary"
         onPress={consent.sayOk}
       />
@@ -31,7 +31,7 @@ export function AnswerButtons({ consent }: AnswerButtonsProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   answer: {
     flexGrow: 1,
     flexBasis: 0,

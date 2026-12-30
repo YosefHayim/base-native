@@ -9,7 +9,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import {
   type BreathPart,
   type BreathParts,
@@ -71,7 +71,7 @@ export const BreathFlower = memo(function BreathFlower({
 })
 
 function Petal({ openness, side, turnDegrees }: PetalProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const reactId = useId()
   const paintId = `breath-petal-${reactId.replaceAll(':', '')}`
@@ -106,7 +106,7 @@ function Petal({ openness, side, turnDegrees }: PetalProps) {
   )
 
   return (
-    <Animated.View style={[looks.layer, looks.middle, petalPlace]}>
+    <Animated.View style={[styles.layer, styles.middle, petalPlace]}>
       <Svg
         aria-hidden
         height={petalLength * 2}
@@ -158,7 +158,7 @@ export function BreathRing({
   place,
   side,
 }: BreathRingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   const roundLength = readRoundLength(parts)
@@ -181,7 +181,7 @@ export function BreathRing({
 
   return (
     <>
-      <Svg aria-hidden height={side} style={looks.layer} width={side}>
+      <Svg aria-hidden height={side} style={styles.layer} width={side}>
         <G transform={`rotate(-90, ${middle}, ${middle})`}>
           {parts.map(function drawPart(part) {
             const start = (part.start / roundLength) * ringLength
@@ -207,16 +207,16 @@ export function BreathRing({
       </Svg>
 
       <Animated.View
-        style={[looks.layer, { transform: [{ rotate: beadTurn }] }]}
+        style={[styles.layer, { transform: [{ rotate: beadTurn }] }]}
       >
-        <View style={looks.bead} />
+        <View style={styles.bead} />
       </Animated.View>
     </>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     layer: {
       position: 'absolute',
       top: 0,
@@ -237,7 +237,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

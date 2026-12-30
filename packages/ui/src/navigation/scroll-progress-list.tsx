@@ -1,10 +1,10 @@
 import type { RefObject } from 'react'
 import { Animated, StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRowHeight } from '../hooks/use-row-height'
-import { Icon } from '../icons/icon'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
@@ -32,8 +32,8 @@ export function ScrollProgressList({
   onClose,
 }: ScrollProgressListProps) {
   const design = useDesign()
-  const panel = useLooks(describePanelLooks)
-  const looks = useLooks(describeLooks)
+  const panel = useStyles(describePanelLooks)
+  const styles = useStyles(createStyles)
   const rowHeight = useRowHeight()
   const isMotionReduced = useReducedMotion()
   const { sections, sectionId, wayBackShare } = useReadingNow(track)
@@ -63,17 +63,12 @@ export function ScrollProgressList({
               track.jumpBack(isMotionReduced == false)
             }}
           >
-            <View style={looks.sign}>
-              <Icon
-                color={design.foreground}
-                height={16}
-                name="undo"
-                width={16}
-              />
+            <View style={styles.sign}>
+              <UndoIcon color={design.foreground} height={16} width={16} />
             </View>
-            <Text style={[panel.words, looks.words]}>{words.wayBack}</Text>
+            <Text style={[panel.words, styles.words]}>{words.wayBack}</Text>
           </PanelRow>
-          <View style={looks.border} />
+          <View style={styles.border} />
         </>
       )}
 
@@ -95,10 +90,10 @@ export function ScrollProgressList({
               track.jumpTo(id, isMotionReduced == false)
             }}
           >
-            <View style={looks.sign}>
-              <View style={[looks.piece, { height: pieceHeight }]}>
+            <View style={styles.sign}>
+              <View style={[styles.piece, { height: pieceHeight }]}>
                 <Animated.View
-                  style={[looks.read, { transform: [{ translateY }] }]}
+                  style={[styles.read, { transform: [{ translateY }] }]}
                 />
               </View>
             </View>
@@ -106,8 +101,8 @@ export function ScrollProgressList({
               numberOfLines={2}
               style={[
                 panel.words,
-                looks.words,
-                isCurrent && looks.currentWords,
+                styles.words,
+                isCurrent && styles.currentWords,
               ]}
             >
               {title}
@@ -123,8 +118,8 @@ const LEAST_WIDTH = 232
 const MOST_WIDTH = 320
 const PIECE_GAP = 3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     sign: {
       width: 16,
       alignSelf: 'stretch',
@@ -158,7 +153,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

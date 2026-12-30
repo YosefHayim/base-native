@@ -6,13 +6,13 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { FileIcon } from '../icons/file-icon'
 import { Icon, type IconName } from '../icons/icon'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Text } from '../words-and-labels/text'
@@ -57,11 +57,14 @@ export function DownloadRow({
   onOpen,
   onRemove,
 }: DownloadRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View role="listitem" style={[looks.row, isFirst == false && looks.later]}>
+    <View
+      role="listitem"
+      style={[styles.row, isFirst == false && styles.later]}
+    >
       <OpenArea download={download} words={words} onOpen={onOpen}>
         {download.kind != null && (
           <View aria-hidden>
@@ -77,7 +80,7 @@ export function DownloadRow({
           accessibilityRole="button"
           aria-disabled={isAsked}
           disabled={isAsked}
-          style={looks.press}
+          style={styles.press}
           onPress={function askForAction() {
             onAction(download, action)
           }}
@@ -86,9 +89,9 @@ export function DownloadRow({
             return (
               <View
                 style={[
-                  looks.plate,
-                  pressed && looks.pressedPlate,
-                  isAsked && looks.asked,
+                  styles.plate,
+                  pressed && styles.pressedPlate,
+                  isAsked && styles.asked,
                 ]}
               >
                 <Icon
@@ -103,7 +106,7 @@ export function DownloadRow({
       )}
 
       {action == null && hasActionPlace && goesOn(download) && (
-        <View style={looks.press} />
+        <View style={styles.press} />
       )}
 
       {onRemove != null && (
@@ -111,13 +114,13 @@ export function DownloadRow({
           accessibilityLabel={`${words.remove}, ${download.title}`}
           accessibilityRole="button"
           style={function pickRemoveLook({ pressed }) {
-            return [looks.press, looks.remove, pressed && looks.asked]
+            return [styles.press, styles.remove, pressed && styles.asked]
           }}
           onPress={function removeDownload() {
             onRemove(download.id)
           }}
         >
-          <CloseMark color={design.mutedForeground} />
+          <CloseIcon color={design.mutedForeground} width={16} />
         </Pressable>
       )}
     </View>
@@ -133,11 +136,11 @@ interface OpenAreaProps {
 
 // Only a file that is here can be opened.
 function OpenArea({ download, words, onOpen, children }: OpenAreaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
 
   if (onOpen == null || download.state != 'done') {
-    return <View style={looks.open}>{children}</View>
+    return <View style={styles.open}>{children}</View>
   }
 
   // The label takes the place of the words inside, so it says the size as well.
@@ -148,7 +151,7 @@ function OpenArea({ download, words, onOpen, children }: OpenAreaProps) {
       accessibilityLabel={`${words.open}, ${download.title}, ${amount}`}
       accessibilityRole="button"
       style={function pickOpenLook({ pressed }) {
-        return [looks.open, pressed && looks.asked]
+        return [styles.open, pressed && styles.asked]
       }}
       onPress={function openFile() {
         onOpen(download.id)
@@ -165,25 +168,25 @@ interface DownloadWordsProps {
 }
 
 function DownloadWords({ download, words }: DownloadWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const reason = writeReason(download, words)
   const amount = writeAmount(download, words, locale)
   const hasFailed = download.state == 'failed'
 
   return (
-    <View style={looks.words}>
-      <Text numberOfLines={2} style={looks.title}>
+    <View style={styles.words}>
+      <Text numberOfLines={2} style={styles.title}>
         {download.title}
       </Text>
 
-      <View style={looks.status}>
+      <View style={styles.status}>
         {reason != '' && (
-          <Text style={[looks.detail, hasFailed && looks.failed]}>
+          <Text style={[styles.detail, hasFailed && styles.failed]}>
             {reason}
           </Text>
         )}
-        {amount != '' && <Text style={looks.detail}>{amount}</Text>}
+        {amount != '' && <Text style={styles.detail}>{amount}</Text>}
       </View>
 
       {goesOn(download) && <DownloadProgress download={download} />}
@@ -192,7 +195,7 @@ function DownloadWords({ download, words }: DownloadWordsProps) {
 }
 
 function DownloadProgress({ download }: { download: Download }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const percent = readDownloadPercent(download)
@@ -207,7 +210,7 @@ function DownloadProgress({ download }: { download: Download }) {
       <Progress
         entrance="none"
         label={download.title}
-        style={looks.progress}
+        style={styles.progress}
         value={percent}
       />
     )
@@ -219,10 +222,10 @@ function DownloadProgress({ download }: { download: Download }) {
     <View
       accessibilityLabel={download.title}
       accessibilityRole="progressbar"
-      style={[looks.progress, looks.unknownTrack]}
+      style={[styles.progress, styles.unknownTrack]}
     >
       {download.state == 'downloading' && isMotionReduced == false && (
-        <EndlessMove stops={wander} style={looks.sliver} />
+        <EndlessMove stops={wander} style={styles.sliver} />
       )}
     </View>
   )
@@ -262,8 +265,8 @@ const FINGER_SIDE = 44
 const PLATE_SIDE = 34
 const ACTION_ICON_SIDE = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -349,7 +352,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

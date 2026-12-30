@@ -22,9 +22,9 @@ import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -124,7 +124,7 @@ export function TearTicket({
   disabled = false,
   style,
 }: TearTicketProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('tearTicket', englishWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
@@ -363,14 +363,14 @@ export function TearTicket({
   }
 
   return (
-    <View style={[looks.frame, isSideBySide && looks.sideBySide, style]}>
-      {isMeasured == false && <View style={looks.uncutPaper} />}
+    <View style={[styles.frame, isSideBySide && styles.sideBySide, style]}>
+      {isMeasured == false && <View style={styles.uncutPaper} />}
 
       <Animated.View
         onLayout={rememberMainBox}
         style={[
-          looks.main,
-          isSideBySide && looks.wideMain,
+          styles.main,
+          isSideBySide && styles.wideMain,
           describeSettling(motion.settle, stubPlace),
         ]}
       >
@@ -385,7 +385,7 @@ export function TearTicket({
         <View
           accessibilityLiveRegion="polite"
           pointerEvents="none"
-          style={[looks.stampPlace, describeStampPlace(stubPlace)]}
+          style={[styles.stampPlace, describeStampPlace(stubPlace)]}
         >
           {isTorn && isMeasured && (
             <TicketStamp
@@ -401,15 +401,15 @@ export function TearTicket({
         aria-hidden={isTorn}
         onLayout={rememberStubBox}
         pointerEvents={pickPointerEvents(isStubReachable)}
-        style={[looks.stub, describeFlight(motion, stubPlace)]}
+        style={[styles.stub, describeFlight(motion, stubPlace)]}
       >
         {isMeasured && <TicketPaper isStub place={stubPlace} tear={tear} />}
 
         <View
           style={[
-            looks.stubContent,
+            styles.stubContent,
             describeStubTurn(stubPlace, tear),
-            disabled && looks.disabled,
+            disabled && styles.disabled,
           ]}
         >
           {stub}
@@ -432,7 +432,7 @@ export function TearTicket({
             onResponderTerminate={letGo}
             onResponderTerminationRequest={keepTouch}
             onStartShouldSetResponder={canTakeTouch}
-            style={[looks.pullArea, disabled && looks.lockedPullArea]}
+            style={[styles.pullArea, disabled && styles.lockedPullArea]}
             tabIndex={0}
             {...(Platform.OS == 'web' && { onClick: handleWebClick })}
           />
@@ -444,7 +444,7 @@ export function TearTicket({
 
 function TicketPaper({ place, tear, isStub }: PaperProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // A paint address breaks on the colons that useId puts in.
   const shadeId = `tear-ticket-shade-${useId().replaceAll(':', '')}`
 
@@ -468,7 +468,7 @@ function TicketPaper({ place, tear, isStub }: PaperProps) {
   const shadeEnd = placeOnScreen(readShadeEnd(place, tear), place)
 
   return (
-    <View pointerEvents="none" style={looks.paper}>
+    <View pointerEvents="none" style={styles.paper}>
       <Svg
         fill="none"
         height={height + PAPER_ROOM * 2}
@@ -533,7 +533,7 @@ function TicketPaper({ place, tear, isStub }: PaperProps) {
 }
 
 function TicketStamp({ label, room, stamp }: StampProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fontSize = pickStampFontSize(label, room - STAMP_EDGES)
 
   const opacity = stamp.interpolate({
@@ -549,12 +549,12 @@ function TicketStamp({ label, room, stamp }: StampProps) {
   return (
     <Animated.View
       style={[
-        looks.stampEdge,
+        styles.stampEdge,
         { opacity, transform: [{ rotate: STAMP_TURN }, { scale }] },
       ]}
     >
-      <View style={looks.stampInnerEdge}>
-        <Text style={[looks.stampLabel, { fontSize }]}>{label}</Text>
+      <View style={styles.stampInnerEdge}>
+        <Text style={[styles.stampLabel, { fontSize }]}>{label}</Text>
       </View>
     </Animated.View>
   )
@@ -834,8 +834,8 @@ function keepTouch() {
 
 const FALL_RADIANS = 0.5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // The stub falls in front of what comes after the ticket.
     frame: {
       alignSelf: 'stretch',
@@ -921,9 +921,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const PAPER_PADDING = 18
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

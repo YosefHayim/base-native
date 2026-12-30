@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Text } from '../words-and-labels/text'
 
@@ -39,30 +39,30 @@ export function ScreenButton({
   onPress,
 }: ScreenButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isClosed = disabled || isWaiting
 
   const plateLooks = {
-    main: looks.mainPlate,
-    outline: looks.outlinePlate,
-    quiet: looks.quietPlate,
-    danger: looks.dangerPlate,
+    main: styles.mainPlate,
+    outline: styles.outlinePlate,
+    quiet: styles.quietPlate,
+    danger: styles.dangerPlate,
   }
 
   const labelLooks = {
-    main: looks.mainLabel,
-    outline: looks.outlineLabel,
-    quiet: looks.quietLabel,
-    danger: looks.dangerLabel,
+    main: styles.mainLabel,
+    outline: styles.outlineLabel,
+    quiet: styles.quietLabel,
+    danger: styles.dangerLabel,
   }
 
   function pickPlateLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.plate,
+      styles.plate,
       plateLooks[variant],
       { outlineColor: design[inks[variant]] },
-      pressed && looks.pressed,
-      disabled && looks.closed,
+      pressed && styles.pressed,
+      disabled && styles.closed,
     ]
   }
 
@@ -77,13 +77,13 @@ export function ScreenButton({
       onPress={onPress}
     >
       {/* The words keep their place while waiting, so the button never changes size. */}
-      <View style={[looks.inside, isWaiting && looks.hidden]}>
+      <View style={[styles.inside, isWaiting && styles.hidden]}>
         {sign}
-        <Text style={[looks.label, labelLooks[variant]]}>{label}</Text>
+        <Text style={[styles.label, labelLooks[variant]]}>{label}</Text>
       </View>
 
       {isWaiting && (
-        <View style={looks.waiting}>
+        <View style={styles.waiting}>
           <ActivityIndicator color={design[inks[variant]]} />
         </View>
       )}
@@ -91,8 +91,8 @@ export function ScreenButton({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       minHeight: 52,
       alignItems: 'center',
@@ -159,7 +159,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

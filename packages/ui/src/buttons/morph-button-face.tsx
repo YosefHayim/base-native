@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 
@@ -42,7 +42,7 @@ export function MorphButtonFace({
   labelRef,
   isLabelHidden = false,
 }: MorphButtonFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const ink = pickInk(variant, design)
   const { height, padding } = pickSize(size, design)
@@ -56,9 +56,9 @@ export function MorphButtonFace({
   return (
     <View
       style={[
-        looks.face,
+        styles.face,
         { height, minWidth: height, paddingHorizontal },
-        icon != null && isIconOnly == false && looks.faceWithIcon,
+        icon != null && isIconOnly == false && styles.faceWithIcon,
       ]}
     >
       {icon != null && (
@@ -69,9 +69,9 @@ export function MorphButtonFace({
         <View
           collapsable={false}
           ref={labelRef}
-          style={isLabelHidden && looks.hidden}
+          style={isLabelHidden && styles.hidden}
         >
-          <Text numberOfLines={1} style={[looks.label, { color: ink }]}>
+          <Text numberOfLines={1} style={[styles.label, { color: ink }]}>
             {label}
           </Text>
         </View>
@@ -82,9 +82,9 @@ export function MorphButtonFace({
 
 // The same letters as the label, only larger, so one can grow into the other.
 export function MorphTitleWords({ children, color }: TitleWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.title, { color }]}>{children}</Text>
+  return <Text style={[styles.title, { color }]}>{children}</Text>
 }
 
 export function pickPlateColor(
@@ -166,8 +166,8 @@ function pickSize(size: MorphButtonSize, design: Design) {
 const ICON_SIDE = 16
 const LINE_SHARE = 1.4
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     face: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -193,7 +193,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

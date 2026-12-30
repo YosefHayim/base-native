@@ -7,7 +7,7 @@ import { ScrollAreaExamples } from '@/examples/layout/scroll-area-examples'
 const barSlotHeight = 176
 const barSlotWidth = 240
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   verticalSlot: {
     flexDirection: 'row',
     alignItems: 'stretch',
@@ -22,7 +22,7 @@ const looks = StyleSheet.create({
 
 function showVerticalBar() {
   return (
-    <View style={looks.verticalSlot}>
+    <View style={styles.verticalSlot}>
       <ScrollBar orientation="vertical" />
     </View>
   )
@@ -30,7 +30,7 @@ function showVerticalBar() {
 
 function showHorizontalBar() {
   return (
-    <View style={looks.horizontalSlot}>
+    <View style={styles.horizontalSlot}>
       <ScrollBar orientation="horizontal" />
     </View>
   )

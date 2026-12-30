@@ -98,26 +98,26 @@ export function IphoneDevice({
     >
       <View
         style={[
-          looks.status,
-          looks.iphoneStatus,
-          isFull && looks.statusOverApp,
+          styles.status,
+          styles.iphoneStatus,
+          isFull && styles.statusOverApp,
         ]}
       >
-        <Text style={[looks.iphoneTime, hasLightSigns && looks.lightTime]}>
+        <Text style={[styles.iphoneTime, hasLightSigns && styles.lightTime]}>
           {copy.deviceTime}
         </Text>
         <IphoneSigns color={pickSignColor(hasLightSigns)} />
       </View>
-      <View style={looks.island}>
+      <View style={styles.island}>
         <CameraLens side={12} />
       </View>
 
       {children}
       <View
         style={[
-          looks.homeLine,
-          isFull && looks.homeLineOverApp,
-          hasLightSigns && looks.lightHomeLine,
+          styles.homeLine,
+          isFull && styles.homeLineOverApp,
+          hasLightSigns && styles.lightHomeLine,
         ]}
       />
     </PhoneBody>
@@ -140,27 +140,27 @@ export function AndroidDevice({
     >
       <View
         style={[
-          looks.status,
-          looks.androidStatus,
-          isFull && looks.statusOverApp,
+          styles.status,
+          styles.androidStatus,
+          isFull && styles.statusOverApp,
         ]}
       >
-        <Text style={[looks.androidTime, hasLightSigns && looks.lightTime]}>
+        <Text style={[styles.androidTime, hasLightSigns && styles.lightTime]}>
           {copy.deviceTime}
         </Text>
         <AndroidSigns color={pickSignColor(hasLightSigns)} />
       </View>
-      <View style={looks.lens}>
+      <View style={styles.lens}>
         <CameraLens side={12} />
       </View>
 
       {children}
       <View
         style={[
-          looks.homeLine,
-          looks.androidHomeLine,
-          isFull && looks.homeLineOverApp,
-          hasLightSigns && looks.lightHomeLine,
+          styles.homeLine,
+          styles.androidHomeLine,
+          isFull && styles.homeLineOverApp,
+          hasLightSigns && styles.lightHomeLine,
         ]}
       />
     </PhoneBody>
@@ -237,7 +237,7 @@ function PhoneBody({
             return (
               <Animated.View
                 key={layer}
-                style={[looks.layer, { transform: [{ translateX: slide }] }]}
+                style={[styles.layer, { transform: [{ translateX: slide }] }]}
               >
                 <DeviceSideLayer drawing={drawing} />
               </Animated.View>
@@ -245,7 +245,7 @@ function PhoneBody({
           })}
 
         <DeviceBody drawing={drawing} scale={scale}>
-          <View style={looks.screen}>{children}</View>
+          <View style={styles.screen}>{children}</View>
         </DeviceBody>
       </Animated.View>
     </View>
@@ -276,7 +276,7 @@ function useFacing(isUsed: boolean, isStraight: boolean) {
 
 const HOLE_BLACK = '#000000'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     top: 0,

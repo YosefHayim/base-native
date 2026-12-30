@@ -7,16 +7,16 @@ import copy from '@/copy/loading-cover.json'
 export function LoadingCoverCardPicture() {
   return (
     <LoadingCover busy={true} label={copy.showcaseBusy}>
-      <View style={looks.card}>
-        <Text style={looks.title}>{copy.showcaseRoute}</Text>
-        <Text style={looks.time}>{copy.showcaseMorningLeaves}</Text>
-        <Text style={looks.line}>{copy.showcaseDay}</Text>
+      <View style={styles.card}>
+        <Text style={styles.title}>{copy.showcaseRoute}</Text>
+        <Text style={styles.time}>{copy.showcaseMorningLeaves}</Text>
+        <Text style={styles.line}>{copy.showcaseDay}</Text>
       </View>
     </LoadingCover>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 208,
     gap: 6,

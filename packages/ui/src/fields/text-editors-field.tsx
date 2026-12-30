@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text, TextInput } from '../words-and-labels/text'
 import type { EditorWriting } from './text-editors-changes'
 import type { EditorButtonName } from './text-editors-icon'
@@ -30,11 +30,11 @@ const THICK_LETTERS = {
 
 // The field where the Markdown is written.
 export function EditorField({ style }: EditorFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const share = useEditorShare()
   const { text } = share.writing
-  const sizeLook = pickSizeLook(share.size, looks)
+  const sizeLook = pickSizeLook(share.size, styles)
 
   function handleKeyPress(event: TextInputKeyPressEvent) {
     const buttonName = readShortcut(event)
@@ -67,7 +67,7 @@ export function EditorField({ style }: EditorFieldProps) {
   // A phone draws the look of each word inside the field itself.
   if (Platform.OS != 'web') {
     return (
-      <TextInput {...fieldProps} style={[looks.words, sizeLook, style]}>
+      <TextInput {...fieldProps} style={[styles.words, sizeLook, style]}>
         {text != '' && <StyledPieces writing={share.writing} />}
       </TextInput>
     )
@@ -87,10 +87,10 @@ export function EditorField({ style }: EditorFieldProps) {
   // A browser's field has one look and doesn't grow with its words. So the same
   // words lie behind it: they give it its height and show how each word looks.
   return (
-    <View style={[looks.stack, sizeLook]}>
+    <View style={[styles.stack, sizeLook]}>
       <Text
         aria-hidden={true}
-        style={[looks.words, looks.wordsBehind, lineByLineLook, style]}
+        style={[styles.words, styles.wordsBehind, lineByLineLook, style]}
       >
         <StyledPieces writing={share.writing} />
         {ZERO_WIDTH_SPACE}
@@ -100,9 +100,9 @@ export function EditorField({ style }: EditorFieldProps) {
         {...fieldProps}
         value={showBullets(text)}
         style={[
-          looks.words,
+          styles.words,
           style,
-          looks.overWords,
+          styles.overWords,
           text != '' && seeThroughLook,
         ]}
         onKeyPress={handleKeyPress}
@@ -119,11 +119,11 @@ interface StyledPiecesProps {
 }
 
 function StyledPieces({ writing }: StyledPiecesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return listFieldPieces(writing).map(function showPiece(piece) {
     return (
-      <Text key={piece.start} style={listPieceLooks(piece, looks)}>
+      <Text key={piece.start} style={listPieceLooks(piece, styles)}>
         {piece.words}
       </Text>
     )
@@ -132,7 +132,7 @@ function StyledPieces({ writing }: StyledPiecesProps) {
 
 function listPieceLooks(
   piece: FieldPiece,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<TextStyle>[] {
   const { marks, link, isHeading } = piece
   const isStruck = marks.includes('strike')
@@ -143,26 +143,26 @@ function listPieceLooks(
     return [
       marks.includes('bold') && THICK_LETTERS,
       isHeading && piece.isSign == false && THICK_LETTERS,
-      piece.isSign && looks.sign,
-      piece.isSign && piece.isOnCaretLine == false && looks.farSign,
-      marks.includes('code') && looks.codeGround,
-      link != null && looks.link,
-      isStruck && looks.struck,
-      link != null && isStruck && looks.struckLink,
+      piece.isSign && styles.sign,
+      piece.isSign && piece.isOnCaretLine == false && styles.farSign,
+      marks.includes('code') && styles.codeGround,
+      link != null && styles.link,
+      isStruck && styles.struck,
+      link != null && isStruck && styles.struckLink,
     ]
   }
 
   return [
-    isHeading && looks.heading,
-    piece.isSign && looks.sign,
-    piece.isSign && looks.farSign,
-    marks.includes('bold') && looks.bold,
-    marks.includes('italic') && looks.italic,
-    marks.includes('code') && looks.codeGround,
-    marks.includes('code') && looks.codeLetters,
-    link != null && looks.link,
-    isStruck && looks.struck,
-    link != null && isStruck && looks.struckLink,
+    isHeading && styles.heading,
+    piece.isSign && styles.sign,
+    piece.isSign && styles.farSign,
+    marks.includes('bold') && styles.bold,
+    marks.includes('italic') && styles.italic,
+    marks.includes('code') && styles.codeGround,
+    marks.includes('code') && styles.codeLetters,
+    link != null && styles.link,
+    isStruck && styles.struck,
+    link != null && isStruck && styles.struckLink,
   ]
 }
 
@@ -202,18 +202,18 @@ function isHeld(
   return Reflect.get(keyPress, keyName) == true
 }
 
-function pickSizeLook(size: EditorSize, looks: Looks) {
+function pickSizeLook(size: EditorSize, styles: Styles) {
   if (size == 'sm') {
-    return looks.small
+    return styles.small
   }
 
-  return looks.medium
+  return styles.medium
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stack: {
       width: '100%',
       flexGrow: 1,
@@ -284,7 +284,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

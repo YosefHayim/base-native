@@ -9,9 +9,10 @@ import {
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { Text, TextInput } from '../words-and-labels/text'
 import type { SearchFilter } from './search-screen-rules'
 
@@ -39,13 +40,13 @@ export function SearchScreenField({
   onSubmit,
 }: SearchScreenFieldProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const field = useRef<TextInputInstance>(null)
   const [isFocused, setIsFocused] = useState(false)
   const isWaitingLong = useIsWaitingLong(isWaiting)
 
   return (
-    <View style={[looks.field, isFocused && looks.fieldFocused]}>
+    <View style={[styles.field, isFocused && styles.fieldFocused]}>
       <TextInput
         accessibilityLabel={label}
         autoCapitalize="none"
@@ -56,7 +57,7 @@ export function SearchScreenField({
         ref={field}
         returnKeyType="search"
         role="searchbox"
-        style={looks.input}
+        style={styles.input}
         value={typed}
         onBlur={function leave() {
           setIsFocused(false)
@@ -69,17 +70,12 @@ export function SearchScreenField({
       />
 
       {/* Lies over the field, so a press on it still opens the keyboard. */}
-      <View style={looks.sign}>
+      <View style={styles.sign}>
         {isWaitingLong && (
           <ActivityIndicator color={design.mutedForeground} size="small" />
         )}
         {isWaitingLong == false && (
-          <Icon
-            color={design.mutedForeground}
-            height={20}
-            name="search"
-            width={20}
-          />
+          <SearchIcon color={design.mutedForeground} height={20} width={20} />
         )}
       </View>
 
@@ -87,18 +83,13 @@ export function SearchScreenField({
         <Pressable
           accessibilityLabel={clearLabel}
           accessibilityRole="button"
-          style={looks.clear}
+          style={styles.clear}
           onPress={function clearField() {
             onType('')
             field.current?.focus()
           }}
         >
-          <Icon
-            color={design.mutedForeground}
-            height={20}
-            name="close"
-            width={20}
-          />
+          <CloseIcon color={design.mutedForeground} height={20} width={20} />
         </Pressable>
       )}
     </View>
@@ -143,17 +134,17 @@ export function SearchScreenFilters({
   label,
   onPress,
 }: SearchScreenFiltersProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <ScrollView
       accessibilityLabel={label}
-      contentContainerStyle={looks.filters}
+      contentContainerStyle={styles.filters}
       horizontal={true}
       keyboardShouldPersistTaps="handled"
       role="group"
       showsHorizontalScrollIndicator={false}
-      style={looks.filterLine}
+      style={styles.filterLine}
     >
       {filters.map(function showFilter(filter) {
         return (
@@ -178,10 +169,10 @@ interface FilterButtonProps {
 }
 
 function FilterButton({ label, isOn, onPress }: FilterButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickTouchLook({ pressed }: PressableStateCallbackType) {
-    return [looks.filterTouch, pressed && looks.pressed]
+    return [styles.filterTouch, pressed && styles.pressed]
   }
 
   return (
@@ -192,8 +183,8 @@ function FilterButton({ label, isOn, onPress }: FilterButtonProps) {
       style={pickTouchLook}
       onPress={onPress}
     >
-      <View style={[looks.filter, isOn && looks.filterOn]}>
-        <Text style={[looks.filterWords, isOn && looks.filterWordsOn]}>
+      <View style={[styles.filter, isOn && styles.filterOn]}>
+        <Text style={[styles.filterWords, isOn && styles.filterWordsOn]}>
           {label}
         </Text>
       </View>
@@ -204,8 +195,8 @@ function FilterButton({ label, isOn, onPress }: FilterButtonProps) {
 const TOUCH_SIDE = 44
 const SIDE_GAP = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     field: {
       flex: 1,
       height: 52,
@@ -283,7 +274,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -56,7 +56,7 @@ function EveryControl() {
 
   return (
     <View
-      style={[looks.page, { backgroundColor: design.background }]}
+      style={[styles.page, { backgroundColor: design.background }]}
       testID="page"
     >
       <TextField
@@ -94,7 +94,7 @@ function EveryControl() {
 
 function keepAsItIs() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     gap: 16,
     padding: 24,

@@ -14,16 +14,16 @@ export function AudioPlayerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.song}>
+      <View style={styles.song}>
         <View
           accessibilityLabel={`${copy.showcaseCover} ${song.title}`}
           role="img"
-          style={looks.cover}
+          style={styles.cover}
         >
           <Cover art={song.art} />
         </View>
-        <View style={looks.words}>
-          <Text numberOfLines={1} style={looks.title}>
+        <View style={styles.words}>
+          <Text numberOfLines={1} style={styles.title}>
             {song.title}
           </Text>
           <SoundLine line={albumCopy.showcaseBand} problem={sound.problem} />
@@ -51,7 +51,7 @@ export function AudioPlayerShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   song: {
     flexDirection: 'row',
     alignItems: 'center',

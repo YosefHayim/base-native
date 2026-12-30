@@ -77,8 +77,8 @@ function TabBarExample() {
   const pageLabel = readPageLabel(activeName)
 
   return (
-    <View style={looks.phone}>
-      <Text style={looks.pageLabel}>{pageLabel}</Text>
+    <View style={styles.phone}>
+      <Text style={styles.pageLabel}>{pageLabel}</Text>
       <TabBar
         value={activeName}
         entrance="none"
@@ -129,8 +129,8 @@ function MovingCountExample() {
   ]
 
   return (
-    <View style={looks.phone}>
-      <View style={looks.buttons}>
+    <View style={styles.phone}>
+      <View style={styles.buttons}>
         <Button
           entrance="none"
           label={copy.receiveLabel}
@@ -178,7 +178,7 @@ export function TabBarExamples() {
 
 const PHONE_MIN_HEIGHT = 220
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     alignSelf: 'stretch',
     backgroundColor: design.secondary,

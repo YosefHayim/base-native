@@ -9,14 +9,19 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   isEveryStampSeated,
@@ -107,7 +112,7 @@ export function PassportStamps({
     chosenId: null,
     news: '',
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const words = useWords('passportStamps', englishWords, passedWords)
@@ -247,12 +252,12 @@ export function PassportStamps({
   }
 
   return (
-    <View style={[looks.frame, disabled && looks.disabled, style]}>
-      <Animated.View style={[looks.cover, bookMovement]}>
-        <View style={[looks.sheet, looks.lowestSheet]} />
-        <View style={[looks.sheet, looks.middleSheet]} />
+    <View style={[styles.frame, disabled && styles.disabled, style]}>
+      <Animated.View style={[styles.cover, bookMovement]}>
+        <View style={[styles.sheet, styles.lowestSheet]} />
+        <View style={[styles.sheet, styles.middleSheet]} />
 
-        <View style={looks.openPage}>
+        <View style={styles.openPage}>
           {drawPage(lyingPage)}
 
           {turning != null && (
@@ -267,13 +272,13 @@ export function PassportStamps({
         </View>
       </Animated.View>
 
-      <View style={looks.foot}>
-        <View style={looks.arrow}>
+      <View style={styles.foot}>
+        <View style={styles.arrow}>
           {pageCount > 1 && (
             <Button
               disabled={disabled || page == 0}
               entrance="none"
-              icon={<Icon name="chevron-left" />}
+              icon={<ChevronLeftIcon />}
               label={words.previousPage}
               onPress={openPreviousPage}
               size="icon-lg"
@@ -282,15 +287,15 @@ export function PassportStamps({
           )}
         </View>
 
-        <View style={looks.caption}>
+        <View style={styles.caption}>
           {chosenStamp != null && <StampFacts stamp={chosenStamp} />}
           {chosenStamp == null && (
             <>
-              <Text style={looks.captionTitle}>
+              <Text style={styles.captionTitle}>
                 {words.stampCount(stamps.length)}
               </Text>
               {pageCount > 1 && (
-                <Text style={looks.captionLine}>
+                <Text style={styles.captionLine}>
                   {words.pageOf(page + 1, pageCount)}
                 </Text>
               )}
@@ -298,12 +303,12 @@ export function PassportStamps({
           )}
         </View>
 
-        <View style={looks.arrow}>
+        <View style={styles.arrow}>
           {pageCount > 1 && (
             <Button
               disabled={disabled || page == pageCount - 1}
               entrance="none"
-              icon={<Icon name="chevron-right" />}
+              icon={<ChevronRightIcon />}
               label={words.nextPage}
               onPress={openNextPage}
               size="icon-lg"
@@ -319,7 +324,7 @@ export function PassportStamps({
 }
 
 function StampFacts({ stamp }: { stamp: PassportStamp }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { place, region, date, note } = stamp
   let whereAndWhen = date
 
@@ -329,9 +334,9 @@ function StampFacts({ stamp }: { stamp: PassportStamp }) {
 
   return (
     <>
-      <Text style={looks.captionTitle}>{place}</Text>
-      <Text style={looks.captionLine}>{whereAndWhen}</Text>
-      {note != null && <Text style={looks.captionLine}>{note}</Text>}
+      <Text style={styles.captionTitle}>{place}</Text>
+      <Text style={styles.captionLine}>{whereAndWhen}</Text>
+      {note != null && <Text style={styles.captionLine}>{note}</Text>}
     </>
   )
 }
@@ -344,7 +349,7 @@ interface TurningSheetProps {
 
 // Turns around the thread of the book, away from the reader or back again.
 function TurningSheet({ goes, onEnd, children }: TurningSheetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const lift = useAnimatedValue(Number(goes == 'back'))
@@ -400,13 +405,13 @@ function TurningSheet({ goes, onEnd, children }: TurningSheetProps) {
       importantForAccessibility="no-hide-descendants"
       inert
       style={[
-        looks.turningSheet,
-        isRightToLeft && looks.turningFromTheRight,
+        styles.turningSheet,
+        isRightToLeft && styles.turningFromTheRight,
         turnMovement,
       ]}
     >
       {children}
-      <Animated.View style={[looks.turningShade, shadeMovement]} />
+      <Animated.View style={[styles.turningShade, shadeMovement]} />
     </Animated.View>
   )
 }
@@ -417,8 +422,8 @@ function listIds(stamps: readonly PassportStamp[]): string[] {
   })
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       maxWidth: 360,
@@ -509,10 +514,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // A shadow is dark in every design.
 const SHADE = '#000000'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

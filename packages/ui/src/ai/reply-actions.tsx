@@ -16,7 +16,9 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
+import { CopyIcon } from '../icons/single/copy-glyph'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
+import { ShareIcon } from '../icons/single/share-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ActionButton } from './reply-actions-button'
 import { Reasons } from './reply-actions-reasons'
@@ -191,7 +193,7 @@ export function ReplyActions({
         <Animated.View
           aria-label={words.aboutThisAnswer}
           role="group"
-          style={[looks.row, { opacity: ink }]}
+          style={[styles.row, { opacity: ink }]}
         >
           <CopyAction
             copiedLabel={words.copied}
@@ -224,13 +226,13 @@ export function ReplyActions({
 
           {onRetry != null && (
             <ActionButton label={words.tryAgain} move="turn" onPress={onRetry}>
-              <Icon color="mutedForeground" name="refresh" width={ICON_SIDE} />
+              <RefreshIcon color="mutedForeground" width={ICON_SIDE} />
             </ActionButton>
           )}
 
           {onShare != null && (
             <ActionButton label={words.share} onPress={onShare}>
-              <Icon color="mutedForeground" name="share" width={ICON_SIDE} />
+              <ShareIcon color="mutedForeground" width={ICON_SIDE} />
             </ActionButton>
           )}
         </Animated.View>
@@ -294,7 +296,7 @@ function CopyAction({ text, label, copiedLabel, onCopy }: CopyActionProps) {
 
   return (
     <ActionButton label={label} onPress={handlePress}>
-      <Icon color="mutedForeground" name="copy" width={ICON_SIDE} />
+      <CopyIcon color="mutedForeground" width={ICON_SIDE} />
     </ActionButton>
   )
 }
@@ -367,7 +369,7 @@ const THANKS_MILLISECONDS = 2000
 // The first icon stands exactly under the first letter of the answer.
 const ROW_EDGE = -9
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

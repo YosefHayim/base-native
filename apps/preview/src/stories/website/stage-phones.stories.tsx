@@ -55,7 +55,7 @@ function CounterScreen() {
 
 function StageWithCounter() {
   return (
-    <View style={looks.window}>
+    <View style={styles.window}>
       <Stage
         codeSample=""
         description="A screen to press on"
@@ -172,7 +172,7 @@ export const SwitchIsGoneWithoutAPhone: Story = {
   play: showPhonesOnlyForThePhone,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     minHeight: 860,
   },

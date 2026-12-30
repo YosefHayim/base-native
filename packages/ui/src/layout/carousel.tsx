@@ -21,10 +21,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -108,7 +109,7 @@ export function Carousel({
   visibleCount = 1,
   entrance,
 }: CarouselProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
@@ -221,7 +222,7 @@ export function Carousel({
     <Entrance preset={entrance}>
       <SharedCarousel value={share}>
         <SharedCarouselScroller value={scrollerRef}>
-          <View style={[looks.root, style]}>{children}</View>
+          <View style={[styles.root, style]}>{children}</View>
         </SharedCarouselScroller>
       </SharedCarousel>
     </Entrance>
@@ -229,7 +230,7 @@ export function Carousel({
 }
 
 export function CarouselContent({ children, style }: CarouselContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useCarouselShare()
   const scrollerRef = useCarouselScroller()
   const slideCount = Children.count(children)
@@ -268,14 +269,14 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
   return (
     <ScrollView
       ref={scrollerRef}
-      contentContainerStyle={isPaged == false && looks.peekTrack}
+      contentContainerStyle={isPaged == false && styles.peekTrack}
       horizontal={shared.orientation == 'horizontal'}
       pagingEnabled={isPaged}
       scrollEventThrottle={scrollEventThrottle}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
       snapToInterval={snapInterval}
-      style={[looks.viewport, style]}
+      style={[styles.viewport, style]}
       onLayout={handleContentLayout}
       onMomentumScrollEnd={handleScrollSettle}
       onScroll={handleScrollSettle}
@@ -286,10 +287,10 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
 }
 
 export function CarouselItem({ children, style }: CarouselItemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useCarouselShare()
 
-  return <View style={[looks.slide, shared.slideSize, style]}>{children}</View>
+  return <View style={[styles.slide, shared.slideSize, style]}>{children}</View>
 }
 
 function CarouselStep({
@@ -300,13 +301,13 @@ function CarouselStep({
   onPress,
   style,
 }: CarouselStepProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickControlLook(isDisabled, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickControlLook(isDisabled, styles)
   const accessibleLabel = readControlLabel(label, mark)
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [chosenLook, looks.pressed, style]
+      return [chosenLook, styles.pressed, style]
     }
 
     return [chosenLook, style]
@@ -328,8 +329,8 @@ function CarouselStep({
 }
 
 function SlideDot({ isCurrent }: SlideDotProps) {
-  const looks = useLooks(describeLooks)
-  const tone = pickDotTone(isCurrent, looks)
+  const styles = useStyles(createStyles)
+  const tone = pickDotTone(isCurrent, styles)
 
   return <View aria-selected={isCurrent} style={tone} />
 }
@@ -339,7 +340,7 @@ export function CarouselDots({
   labels,
   style,
 }: CarouselDotsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useCarouselShare()
   const caption = readSlideLabel(labels, shared.slideIndex)
 
@@ -350,16 +351,16 @@ export function CarouselDots({
   }
 
   return (
-    <View style={[looks.dots, style]}>
+    <View style={[styles.dots, style]}>
       <Text
         accessibilityLabel={nameWithChoice(currentLabel, caption)}
         accessibilityLiveRegion="polite"
-        style={looks.slideCaption}
+        style={styles.slideCaption}
       >
         {caption}
       </Text>
 
-      <View style={looks.dotLine}>{labels.map(showDot)}</View>
+      <View style={styles.dotLine}>{labels.map(showDot)}</View>
     </View>
   )
 }
@@ -435,8 +436,8 @@ export function CarouselNext({ children, label, style }: CarouselControlProps) {
 
 const dotSide = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       gap: design.actionGap,
     },
@@ -491,10 +492,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function readPageLength(
   orientation: CarouselOrientation,
@@ -665,20 +666,20 @@ function readSnapInterval(
   return stepLength
 }
 
-function pickDotTone(isCurrent: boolean, looks: Looks): StyleProp<ViewStyle> {
+function pickDotTone(isCurrent: boolean, styles: Styles): StyleProp<ViewStyle> {
   if (isCurrent) {
-    return [looks.dot, looks.currentDot]
+    return [styles.dot, styles.currentDot]
   }
 
-  return looks.dot
+  return styles.dot
 }
 
 function CarouselStepMark({ mark }: CarouselStepMarkProps) {
   if (mark == '‹') {
-    return <ChevronLeftMark />
+    return <ChevronLeftIcon width={16} />
   }
 
-  return <ChevronRightMark />
+  return <ChevronRightIcon width={16} />
 }
 
 function readControlLabel(label: string | undefined, mark: string): string {
@@ -701,13 +702,13 @@ function readSlideLabel(labels: readonly string[], slideIndex: number): string {
 
 function pickControlLook(
   isDisabled: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isDisabled) {
-    return [looks.control, looks.disabled]
+    return [styles.control, styles.disabled]
   }
 
-  return looks.control
+  return styles.control
 }
 
 function useCarouselShare(): CarouselShare {
@@ -736,4 +737,4 @@ const SharedCarousel = createContext<CarouselShare | null>(null)
 const SharedCarouselScroller =
   createContext<RefObject<ScrollViewInstance | null> | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

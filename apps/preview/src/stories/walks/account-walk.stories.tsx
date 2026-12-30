@@ -20,7 +20,7 @@ const meta = {
   decorators: [
     function inAPhone(ShowStory) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <ShowStory />
         </View>
       )
@@ -318,7 +318,7 @@ export const TheOtherWayAround: Story = {
   decorators: [
     function fromRightToLeft(ShowStory) {
       return (
-        <DirectionProvider direction="rtl" style={looks.fill}>
+        <DirectionProvider direction="rtl" style={styles.fill}>
           <ShowStory />
         </DirectionProvider>
       )
@@ -331,7 +331,7 @@ export const TheOtherWayAround: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 780,

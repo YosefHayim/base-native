@@ -11,6 +11,7 @@ export const OPTIONS_OF_COMMANDS = {
   init: {
     ...FOR_EVERY_COMMAND,
     path: { type: 'string', short: 'p' },
+    'no-install': { type: 'boolean' },
     force: { type: 'boolean', short: 'f' },
     yes: { type: 'boolean', short: 'y' },
   },
@@ -21,6 +22,7 @@ export const OPTIONS_OF_COMMANDS = {
     diff: { type: 'boolean' },
     'dry-run': { type: 'boolean' },
     kit: { type: 'string' },
+    'no-install': { type: 'boolean' },
     overwrite: { type: 'boolean', short: 'o' },
     path: { type: 'string', short: 'p' },
     replace: { type: 'boolean' },

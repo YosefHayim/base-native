@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -63,7 +63,7 @@ export function PollAnswer({
   onPress,
 }: PollAnswerProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [rowWidth, setRowWidth] = useState(0)
 
@@ -126,14 +126,14 @@ export function PollAnswer({
       onLayout={measureWidth}
       onPress={onPress}
       style={function pickRowLook({ pressed }) {
-        return [looks.row, pressed && looks.pressedRow]
+        return [styles.row, pressed && styles.pressedRow]
       }}
     >
       {rowWidth > 0 && (
         <Animated.View
           style={[
-            looks.bar,
-            looks.othersBar,
+            styles.bar,
+            styles.othersBar,
             { transform: [{ translateX: barShift }] },
           ]}
         />
@@ -150,14 +150,14 @@ export function PollAnswer({
           aria-hidden
           importantForAccessibility="no-hide-descendants"
           style={[
-            looks.bar,
-            looks.ownBar,
+            styles.bar,
+            styles.ownBar,
             { opacity: owned, transform: [{ translateX: barShift }] },
           ]}
         >
           <Animated.View
             style={[
-              looks.ownWords,
+              styles.ownWords,
               { transform: [{ translateX: wordsShift }] },
             ]}
           >
@@ -183,7 +183,7 @@ function AnswerWords({
   ink,
   checkInk,
 }: AnswerWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shown = useMovingAmount(Number(resultsShown), FILL_MILLISECONDS)
   const voters = option.voters ?? []
   const shownVoters = voters
@@ -208,7 +208,7 @@ function AnswerWords({
   }
 
   return (
-    <View style={looks.words}>
+    <View style={styles.words}>
       {final == false && (
         <Marker
           checkInk={checkInk}
@@ -218,22 +218,22 @@ function AnswerWords({
         />
       )}
 
-      <View style={looks.labelLine}>
-        <Text style={[looks.label, { color: ink }]}>{option.label}</Text>
+      <View style={styles.labelLine}>
+        <Text style={[styles.label, { color: ink }]}>{option.label}</Text>
         {final && chosen && <CheckMark color={ink} />}
       </View>
 
       <Animated.View
         style={[
-          looks.outcome,
+          styles.outcome,
           { opacity: shown, transform: [{ translateY: arrival }] },
         ]}
       >
         {shownVoters.length > 0 && (
-          <View style={looks.faces}>
+          <View style={styles.faces}>
             {shownVoters.map(function drawFace({ name, person }) {
               return (
-                <View key={name} style={looks.face}>
+                <View key={name} style={styles.face}>
                   <Avatar
                     entrance="none"
                     name={name}
@@ -248,8 +248,8 @@ function AnswerWords({
 
         <MovingNumber
           usualEffect="count"
-          frameStyle={looks.percentPlace}
-          style={[looks.percent, { color: ink }]}
+          frameStyle={styles.percentPlace}
+          style={[styles.percent, { color: ink }]}
         >
           {percentText}
         </MovingNumber>
@@ -259,18 +259,18 @@ function AnswerWords({
 }
 
 function Marker({ chosen, multiple, ink, checkInk }: MarkerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       style={[
-        looks.marker,
-        multiple && looks.squareMarker,
+        styles.marker,
+        multiple && styles.squareMarker,
         chosen && { borderColor: ink, backgroundColor: ink },
       ]}
     >
       {chosen && (
-        <View style={looks.markerCheck}>
+        <View style={styles.markerCheck}>
           <CheckMark color={checkInk} />
         </View>
       )}
@@ -307,8 +307,8 @@ function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
   return moving
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       minHeight: design.controlHeightLarge + 8,
       overflow: 'hidden',
@@ -404,7 +404,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

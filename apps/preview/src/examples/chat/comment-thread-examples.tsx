@@ -25,7 +25,7 @@ export function CommentThreadExamples() {
             defaultComments={longComments}
             number={4}
             quote={copy.longQuote}
-            style={looks.thread}
+            style={styles.thread}
             user={writer}
           />
         </ExampleCase>
@@ -41,7 +41,7 @@ export function CommentThreadExamples() {
             number={4}
             quote={copy.longQuote}
             resolvedNote={copy.resolvedPreviewNote}
-            style={looks.thread}
+            style={styles.thread}
             user={writer}
           />
         </ExampleCase>
@@ -55,7 +55,7 @@ export function CommentThreadExamples() {
         <ExampleCase api={copy.emptyApi} name={copy.emptyName} span="half">
           <CommentThread
             quote={copy.emptyQuote}
-            style={looks.thread}
+            style={styles.thread}
             user={writer}
           />
         </ExampleCase>
@@ -108,7 +108,7 @@ function ThreadWithFailure() {
       onCommentsChange={setComments}
       onRetry={sendAgain}
       quote={copy.failedQuote}
-      style={looks.thread}
+      style={styles.thread}
       user={writer}
     />
   )
@@ -118,7 +118,7 @@ function ThreeMarks() {
   const [selectedNumber, setSelectedNumber] = useState(1)
 
   return (
-    <View style={looks.marks}>
+    <View style={styles.marks}>
       {copy.markLabels.map(function showMark(label, position) {
         const number = position + 1
 
@@ -141,7 +141,7 @@ function ThreeMarks() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   thread: {
     maxWidth: 440,
   },

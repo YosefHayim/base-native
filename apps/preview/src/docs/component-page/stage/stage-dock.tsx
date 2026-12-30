@@ -61,7 +61,7 @@ export function StageDock({
   onSettingsToggle,
 }: StageDockProps) {
   return (
-    <WindowBox id="stage-dock" style={looks.dock} windowLooks={dockLooks}>
+    <WindowBox id="stage-dock" style={styles.dock} windowLooks={dockLooks}>
       <Segments
         chosen={view}
         label={en.stageView}
@@ -79,7 +79,7 @@ export function StageDock({
         />
       )}
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         {Platform.OS == 'web' && (
           <DockButton isOn={isDark} label={en.stageDark} onPress={onDarkToggle}>
             <Icon
@@ -108,9 +108,9 @@ export function StageDock({
           id="stage-settings-button"
           role="button"
           style={[
-            looks.button,
-            looks.settings,
-            isSettingsOpen && looks.pressed,
+            styles.button,
+            styles.settings,
+            isSettingsOpen && styles.pressed,
           ]}
           onPress={onSettingsToggle}
         >
@@ -120,7 +120,9 @@ export function StageDock({
             name="settings"
             width={18}
           />
-          <Text style={[looks.label, { color: pickSignColor(isSettingsOpen) }]}>
+          <Text
+            style={[styles.label, { color: pickSignColor(isSettingsOpen) }]}
+          >
             {en.playgroundSettings}
           </Text>
         </Pressable>
@@ -152,9 +154,9 @@ function DockButton({ label, isOn, children, onPress }: DockButtonProps) {
       accessibilityLabel={label}
       role="button"
       style={[
-        looks.button,
-        isHovered && looks.hovered,
-        isOn == true && looks.pressed,
+        styles.button,
+        isHovered && styles.hovered,
+        isOn == true && styles.pressed,
       ]}
       onHoverIn={function showHover() {
         setIsHovered(true)
@@ -170,7 +172,7 @@ function DockButton({ label, isOn, children, onPress }: DockButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   dock: {
     zIndex: 2,
     alignSelf: 'center',

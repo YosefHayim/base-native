@@ -37,12 +37,12 @@ export function NumberKeypadShowcase() {
 
     return (
       <ShowcaseSheet>
-        <View style={looks.receipt}>
-          <Text style={looks.receiptTitle}>
+        <View style={styles.receipt}>
+          <Text style={styles.receiptTitle}>
             {copy.showcase.sent.replace('{amount}', sentDollars)}
           </Text>
-          <Text style={looks.line}>{copy.showcase.arrives}</Text>
-          <Text style={looks.line}>
+          <Text style={styles.line}>{copy.showcase.arrives}</Text>
+          <Text style={styles.line}>
             {copy.showcase.left.replace('{balance}', dollarsLeft)}
           </Text>
         </View>
@@ -62,16 +62,16 @@ export function NumberKeypadShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.receiver}>
-        <Text style={looks.receiverName}>{copy.showcase.to}</Text>
-        <Text style={looks.line}>{copy.showcase.account}</Text>
+      <View style={styles.receiver}>
+        <Text style={styles.receiverName}>{copy.showcase.to}</Text>
+        <Text style={styles.line}>{copy.showcase.account}</Text>
       </View>
 
-      <View style={looks.amountArea}>
+      <View style={styles.amountArea}>
         <Text
           accessibilityLiveRegion="polite"
           numberOfLines={1}
-          style={[looks.amount, isTooMuch && looks.refused]}
+          style={[styles.amount, isTooMuch && styles.refused]}
         >
           {formatTypedDollars(amount)}
         </Text>
@@ -102,7 +102,7 @@ function BalanceLine({ balanceCents, missingCents }: BalanceLineProps) {
     const missingDollars = formatDollars(missingCents)
 
     return (
-      <Text role="alert" style={[looks.line, looks.refused]}>
+      <Text role="alert" style={[styles.line, styles.refused]}>
         {copy.showcase.tooMuch.replace('{missing}', missingDollars)}
       </Text>
     )
@@ -111,7 +111,7 @@ function BalanceLine({ balanceCents, missingCents }: BalanceLineProps) {
   const balanceDollars = formatDollars(balanceCents)
 
   return (
-    <Text style={looks.line}>
+    <Text style={styles.line}>
       {copy.showcase.balance.replace('{balance}', balanceDollars)}
     </Text>
   )
@@ -135,7 +135,7 @@ function formatTypedDollars(amount: string): string {
   return `$${wholeDollars}.${decimals}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   receiver: {
     alignItems: 'center',
     gap: 2,

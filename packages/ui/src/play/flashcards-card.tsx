@@ -14,7 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -77,7 +77,7 @@ export function FlashcardsCard({
   onThrow,
   onGone,
 }: FlashcardsCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const isTop = depth == 0 && leaving == null
@@ -316,11 +316,11 @@ export function FlashcardsCard({
 
   return (
     <Animated.View
-      style={[looks.card, isTop && DRAG_LOOK, layer, place]}
+      style={[styles.card, isTop && DRAG_LOOK, layer, place]}
       {...frameTouches}
     >
       {depth == 0 && (
-        <Animated.View style={[looks.shadow, { opacity: shade }]} />
+        <Animated.View style={[styles.shadow, { opacity: shade }]} />
       )}
 
       <View {...pictureTouches}>
@@ -336,9 +336,9 @@ export function FlashcardsCard({
           }
           flipped={isTurned}
           front={
-            <View style={looks.face}>
+            <View style={styles.face}>
               {card.frontContent ?? (
-                <Text style={[looks.words, pickWordSize(card.front, looks)]}>
+                <Text style={[styles.words, pickWordSize(card.front, styles)]}>
                   {card.front}
                 </Text>
               )}
@@ -350,23 +350,23 @@ export function FlashcardsCard({
       </View>
 
       {missedWords != null && isTurned == false && (
-        <View pointerEvents="none" style={looks.top}>
-          <Text style={looks.missed}>{missedWords}</Text>
+        <View pointerEvents="none" style={styles.top}>
+          <Text style={styles.missed}>{missedWords}</Text>
         </View>
       )}
 
       <Animated.View
         pointerEvents="none"
-        style={[looks.mark, looks.knewMark, { opacity: knewClearness }]}
+        style={[styles.mark, styles.knewMark, { opacity: knewClearness }]}
       >
-        <Text style={[looks.markWord, looks.knewWord]}>{knewWord}</Text>
+        <Text style={[styles.markWord, styles.knewWord]}>{knewWord}</Text>
       </Animated.View>
 
       <Animated.View
         pointerEvents="none"
-        style={[looks.mark, looks.againMark, { opacity: againClearness }]}
+        style={[styles.mark, styles.againMark, { opacity: againClearness }]}
       >
-        <Text style={looks.markWord}>{againWord}</Text>
+        <Text style={styles.markWord}>{againWord}</Text>
       </Animated.View>
     </Animated.View>
   )
@@ -380,15 +380,15 @@ interface AnswerSideProps {
 
 // The question stays above its answer, so the two are learned together.
 function AnswerSide({ question, answer, note }: AnswerSideProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.face}>
-      <Text numberOfLines={2} style={looks.question}>
+    <View style={styles.face}>
+      <Text numberOfLines={2} style={styles.question}>
         {question}
       </Text>
-      <Text style={[looks.words, pickWordSize(answer, looks)]}>{answer}</Text>
-      {note != null && <Text style={looks.note}>{note}</Text>}
+      <Text style={[styles.words, pickWordSize(answer, styles)]}>{answer}</Text>
+      {note != null && <Text style={styles.note}>{note}</Text>}
     </View>
   )
 }
@@ -448,8 +448,8 @@ const DRAG_LOOK: WebDragLook = { touchAction: 'pan-y', cursor: 'pointer' }
 const LONG_WORDS = 24
 const LONGEST_WORDS = 90
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       position: 'absolute',
       top: 0,
@@ -546,21 +546,21 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickWordSize(words: string, looks: Looks) {
+function pickWordSize(words: string, styles: Styles) {
   if (words.length > LONGEST_WORDS) {
-    return looks.longestWords
+    return styles.longestWords
   }
 
   if (words.length > LONG_WORDS) {
-    return looks.longWords
+    return styles.longWords
   }
 
-  return looks.shortWords
+  return styles.shortWords
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

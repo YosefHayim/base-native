@@ -17,7 +17,7 @@
   "known": {
     "title": "Ask for screens by name",
     "line": "This prompt adds a full sign up. Change the names to get other screens.",
-    "prompt": "Add a sign up with a code by email to my Expo app. There's no server yet, so pretend: the right code is 204060. Take the screens from Touchmade: go into src and run npx touchmade add sign-up-screen, then the same for email-code-screen and success-screen, and npx expo install react-native-svg. They land in src/components/ui. Read the props in those files, don't change the files, and write only what connects them.",
+    "prompt": "Add a sign up with a code by email to my Expo app. There's no server yet, so pretend: the right code is 204060. Take the screens from Touchmade: run npx touchmade init, then npx touchmade add sign-up-screen email-code-screen success-screen. They land in src/components/ui. Read the props in those files, don't change the files, and write only what connects them.",
     "link": "Build the same sign up by hand"
   },
   "unknown": {
@@ -37,8 +37,8 @@
       },
       {
         "id": "folder",
-        "name": "Run it inside src",
-        "line": "In a new Expo app your code is in `src`, so the components belong there too."
+        "name": "Run init first",
+        "line": "`npx touchmade init` finds the folder of your code, so the components land in `src` when your app has one."
       },
       {
         "id": "props",

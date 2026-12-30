@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import { FilterClause } from '../choices/filter-bar'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { SearchBar } from '../fields/search-bar'
 import { Icon, type IconName } from '../icons/icon'
@@ -57,19 +57,19 @@ interface HoverFace {
 // While rows are chosen, what can be done with them takes the place of the
 // search. The rows below never move.
 export function DataTableToolbar({ style }: TablePartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
 
   if (table.selectedIds.length > 0) {
     return (
-      <View style={[looks.toolbar, style]}>
+      <View style={[styles.toolbar, style]}>
         <ChosenRows />
       </View>
     )
   }
 
   return (
-    <View style={[looks.toolbar, style]}>
+    <View style={[styles.toolbar, style]}>
       {table.showSearch && (
         <SearchBar
           words={{ clearSearch: table.words.clearSearch }}
@@ -77,12 +77,12 @@ export function DataTableToolbar({ style }: TablePartProps) {
           onChangeText={table.searchFor}
           placeholder={table.words.search}
           showCancel={false}
-          style={looks.search}
+          style={styles.search}
           value={table.search}
         />
       )}
 
-      <View style={looks.tools}>
+      <View style={styles.tools}>
         <FilterMenu />
         <ColumnsMenu />
       </View>
@@ -91,7 +91,7 @@ export function DataTableToolbar({ style }: TablePartProps) {
 }
 
 function ChosenRows() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
   const { words, selectedIds, selected, matchingLines } = table
   const matchingIds = matchingLines.map(readId)
@@ -115,7 +115,7 @@ function ChosenRows() {
   const isMoreToChoose = isWholePageChosen && chosenInSight < matchingIds.length
 
   return (
-    <View role="toolbar" style={looks.chosen}>
+    <View role="toolbar" style={styles.chosen}>
       <Announcement words={`${countLabel} ${hiddenLabel}`} />
 
       <ToolButton
@@ -125,12 +125,12 @@ function ChosenRows() {
         onPress={table.clearSelection}
       />
 
-      <View style={looks.chosenWords}>
-        <Text numberOfLines={1} style={looks.chosenCount}>
+      <View style={styles.chosenWords}>
+        <Text numberOfLines={1} style={styles.chosenCount}>
           {countLabel}
         </Text>
         {hiddenLabel != '' && (
-          <Text numberOfLines={1} style={looks.hiddenCount}>
+          <Text numberOfLines={1} style={styles.hiddenCount}>
             {hiddenLabel}
           </Text>
         )}
@@ -140,15 +140,15 @@ function ChosenRows() {
         <Pressable
           accessibilityRole="button"
           onPress={table.selectMatching}
-          style={looks.everyMatch}
+          style={styles.everyMatch}
         >
-          <Text numberOfLines={1} style={looks.everyMatchLabel}>
+          <Text numberOfLines={1} style={styles.everyMatchLabel}>
             {words.selectMatching(writeCount(matchingIds.length, table))}
           </Text>
         </Pressable>
       )}
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         {table.actions?.map(function showAction(action) {
           return <ChosenAction action={action} key={action.id} />
         })}
@@ -267,7 +267,7 @@ function FilterMenu() {
 }
 
 function ColumnsMenu() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
   const { hiddenColumnIds, isNarrow, words, preparedColumns } = table
   const buttonRef = useRef<PressableInstance | null>(null)
@@ -300,7 +300,7 @@ function ColumnsMenu() {
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          style={looks.columnList}
+          style={styles.columnList}
         >
           {preparedColumns.map(function showColumn(column) {
             const isShown = hiddenColumnIds.includes(column.id) == false
@@ -327,7 +327,7 @@ function ColumnsMenu() {
 
 // Every filter in plain words, each with its own way out.
 export function DataTableFilterChips({ style }: TablePartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
 
   if (table.filters.length == 0) {
@@ -335,7 +335,7 @@ export function DataTableFilterChips({ style }: TablePartProps) {
   }
 
   return (
-    <View style={[looks.chips, style]}>
+    <View style={[styles.chips, style]}>
       {table.filters.map(function showChip(filter) {
         return <FilterChip filter={filter} key={filter.columnId} />
       })}
@@ -409,14 +409,14 @@ export function ToolButton({
   expanded,
   buttonRef,
 }: ToolButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickButtonLook({ pressed, hovered = false }: HoverFace) {
     return [
-      looks.tool,
-      isLabelShown == false && looks.toolWithoutLabel,
-      (pressed || hovered || expanded == true) && looks.toolInUse,
-      disabled && looks.disabled,
+      styles.tool,
+      isLabelShown == false && styles.toolWithoutLabel,
+      (pressed || hovered || expanded == true) && styles.toolInUse,
+      disabled && styles.disabled,
     ]
   }
 
@@ -433,7 +433,7 @@ export function ToolButton({
     >
       <Icon color={iconColor} height={16} name={icon} width={16} />
       {isLabelShown && (
-        <Text numberOfLines={1} style={looks.toolLabel}>
+        <Text numberOfLines={1} style={styles.toolLabel}>
           {label}
         </Text>
       )}
@@ -443,8 +443,8 @@ export function ToolButton({
 
 const TOOLBAR_HEIGHT = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     toolbar: {
       minHeight: TOOLBAR_HEIGHT,
       alignItems: 'center',
@@ -533,7 +533,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

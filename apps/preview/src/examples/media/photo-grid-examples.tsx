@@ -75,7 +75,7 @@ function OpeningGrid() {
   }
 
   return (
-    <View style={looks.opening}>
+    <View style={styles.opening}>
       <PhotoGrid
         height={280}
         label={copy.sampleLabel}
@@ -83,7 +83,7 @@ function OpeningGrid() {
         photos={HOLIDAY_ALBUM}
         renderPhoto={drawAlbumPhoto}
       />
-      <Text style={looks.line}>{openWords}</Text>
+      <Text style={styles.line}>{openWords}</Text>
     </View>
   )
 }
@@ -91,7 +91,7 @@ function OpeningGrid() {
 const FIRST_CHOICE = ['0-1', '0-2']
 const BARE_COLUMNS = [3, 4, 6]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   opening: {
     width: '100%',
     gap: 12,

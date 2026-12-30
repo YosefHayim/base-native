@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -34,7 +34,7 @@ export function OrderRoad({
   label,
 }: OrderRoadProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { offset, measureRoad } = useDrive(share)
   let signColor = design.foreground
 
@@ -47,29 +47,29 @@ export function OrderRoad({
       accessibilityLabel={label}
       accessible
       role="img"
-      style={looks.road}
+      style={styles.road}
       onLayout={measureRoad}
     >
-      <View style={looks.track} />
+      <View style={styles.track} />
 
-      <View style={looks.stops}>
+      <View style={styles.stops}>
         {stopIds.map(function showStop(stopId, place) {
           const isPassed = place / (stopIds.length - 1) < share
 
           return (
             <View
               key={stopId}
-              style={[looks.stop, isPassed && looks.passedStop]}
+              style={[styles.stop, isPassed && styles.passedStop]}
             />
           )
         })}
       </View>
 
-      <View style={looks.lane}>
+      <View style={styles.lane}>
         <View style={{ flexGrow: share }} />
         <Animated.View style={{ transform: [{ translateX: offset }] }}>
-          <View style={looks.done} />
-          <View style={[looks.parcel, isDelivered && looks.parcelAtDoor]}>
+          <View style={styles.done} />
+          <View style={[styles.parcel, isDelivered && styles.parcelAtDoor]}>
             <Icon color={signColor} height={22} name={sign} width={22} />
           </View>
         </Animated.View>
@@ -138,8 +138,8 @@ const STOP_SIDE = 10
 // Longer than any phone or tablet. The lane cuts it off.
 const LONGEST_ROAD = 2000
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     road: {
       height: PARCEL_SIDE,
       justifyContent: 'center',
@@ -197,7 +197,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

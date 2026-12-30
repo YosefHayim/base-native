@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -14,7 +14,7 @@ interface MapStopPinProps {
 
 // The same mark on the map and in the list, so the eye finds a stop in both.
 export function MapStopPin({ number, chosen = false }: MapStopPinProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const growth = useAnimatedValue(Number(chosen))
 
@@ -45,10 +45,14 @@ export function MapStopPin({ number, chosen = false }: MapStopPinProps) {
 
   return (
     <Animated.View
-      style={[looks.pin, chosen && looks.chosenPin, { transform: [{ scale }] }]}
+      style={[
+        styles.pin,
+        chosen && styles.chosenPin,
+        { transform: [{ scale }] },
+      ]}
     >
-      <View style={[looks.face, chosen && looks.chosenFace]}>
-        <Text style={[looks.number, chosen && looks.chosenNumber]}>
+      <View style={[styles.face, chosen && styles.chosenFace]}>
+        <Text style={[styles.number, chosen && styles.chosenNumber]}>
           {number}
         </Text>
       </View>
@@ -60,8 +64,8 @@ const PIN_SIDE = 28
 const RIM = 2.5
 const CHOSEN_SCALE = 1.14
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     pin: {
       width: PIN_SIDE,
       height: PIN_SIDE,
@@ -94,7 +98,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

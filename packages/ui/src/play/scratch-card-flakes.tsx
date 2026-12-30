@@ -72,7 +72,7 @@ export function useFlakes() {
 
 export function FallingFlakes({ flakes, color }: FallingFlakesProps) {
   return (
-    <View aria-hidden={true} style={looks.air}>
+    <View aria-hidden={true} style={styles.air}>
       {flakes.map(function renderFlake(flake) {
         return <FlakePiece color={color} flake={flake} key={flake.key} />
       })}
@@ -108,7 +108,7 @@ function FlakePiece({ flake, color }: FlakePieceProps) {
   return (
     <Animated.View
       style={[
-        looks.flake,
+        styles.flake,
         {
           width,
           height,
@@ -150,7 +150,7 @@ function createFlakes(): Flake[] {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   air: {
     ...StyleSheet.absoluteFill,
     pointerEvents: 'none',

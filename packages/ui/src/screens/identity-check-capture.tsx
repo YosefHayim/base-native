@@ -11,9 +11,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
@@ -23,6 +23,7 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import type { ScreenProblem } from '../hooks/use-screen-send'
 import { Icon, type IconName } from '../icons/icon'
+import { CameraIcon } from '../icons/single/camera-glyph'
 import { Text } from '../words-and-labels/text'
 import { CameraFrame } from './identity-check-frame'
 import {
@@ -98,7 +99,7 @@ export function IdentityCapture({
   onUse,
   onBack,
 }: IdentityCaptureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const vibrate = useVibration()
   const [bar, setBar] = useState<Place | null>(null)
@@ -188,17 +189,17 @@ export function IdentityCapture({
   return (
     <View
       style={[
-        looks.screen,
+        styles.screen,
         { paddingTop: insets.top, paddingBottom: insets.bottom },
       ]}
     >
-      <View style={looks.bar} onLayout={rememberBar}>
+      <View style={styles.bar} onLayout={rememberBar}>
         <BackButton label={words.back} onPress={goBack} />
       </View>
 
-      <View style={looks.finder} onLayout={rememberFinder}>
+      <View style={styles.finder} onLayout={rememberFinder}>
         {cameraBlocked == false && (
-          <Unmirrored style={looks.fill}>{camera(shot, document)}</Unmirrored>
+          <Unmirrored style={styles.fill}>{camera(shot, document)}</Unmirrored>
         )}
 
         {isCheckingPicture && <PictureView {...taken.picture} />}
@@ -213,7 +214,7 @@ export function IdentityCapture({
         )}
 
         {cameraBlocked && (
-          <View style={looks.blocked}>
+          <View style={styles.blocked}>
             <BlockedSign />
           </View>
         )}
@@ -221,16 +222,16 @@ export function IdentityCapture({
 
       <Announcement words={`${title}\n${line}`} />
 
-      <View style={looks.words}>
-        <Text accessibilityRole="header" style={looks.title}>
+      <View style={styles.words}>
+        <Text accessibilityRole="header" style={styles.title}>
           {title}
         </Text>
-        <Text style={[looks.line, problem != null && looks.problem]}>
+        <Text style={[styles.line, problem != null && styles.problem]}>
           {line}
         </Text>
       </View>
 
-      <View style={looks.controls}>
+      <View style={styles.controls}>
         {cameraBlocked && onOpenSettings != null && (
           <ScreenButton label={words.openSettings} onPress={onOpenSettings} />
         )}
@@ -261,7 +262,7 @@ export function IdentityCapture({
         )}
       </View>
 
-      <Unmirrored pointerEvents="none" style={looks.fill}>
+      <Unmirrored pointerEvents="none" style={styles.fill}>
         {shots.map(function showSlot(neededShot, slotNumber) {
           const slotShape = pickShape(document, neededShot)
           const slotPlace = slots[slotNumber]
@@ -283,9 +284,9 @@ export function IdentityCapture({
               key={neededShot}
               shape={slotShape}
               style={[
-                looks.slot,
+                styles.slot,
                 { left: slotPlace.left, top: slotPlace.top },
-                isCurrent && looks.currentSlot,
+                isCurrent && styles.currentSlot,
               ]}
               width={slotPlace.width}
             />
@@ -327,7 +328,7 @@ interface FlightProps {
 
 // The picture leaves the camera and lies down on its place in the bar.
 function Flight({ framed, finder, slot, children, onLand }: FlightProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const progress = useAnimatedValue(0)
 
@@ -386,7 +387,7 @@ function Flight({ framed, finder, slot, children, onLand }: FlightProps) {
   return (
     <Animated.View
       style={[
-        looks.flight,
+        styles.flight,
         { left: start.left, top: start.top },
         { transform },
       ]}
@@ -403,7 +404,7 @@ interface BackButtonProps {
 
 function BackButton({ label, onPress }: BackButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   let icon: IconName = 'chevron-left'
 
@@ -415,7 +416,7 @@ function BackButton({ label, onPress }: BackButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.back}
+      style={styles.back}
       onPress={onPress}
     >
       <Icon color={design.foreground} height={24} name={icon} width={24} />
@@ -426,7 +427,7 @@ function BackButton({ label, onPress }: BackButtonProps) {
 function BlockedSign() {
   const design = useDesign()
 
-  return <Icon color={design.viewerInk} height={40} name="camera" width={40} />
+  return <CameraIcon color={design.viewerInk} height={40} width={40} />
 }
 
 interface ShutterProps {
@@ -437,10 +438,10 @@ interface ShutterProps {
 
 function Shutter({ label, isWaiting, onPress }: ShutterProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickDiscLook({ pressed }: PressableStateCallbackType) {
-    return [looks.shutter, pressed && looks.shutterPressed]
+    return [styles.shutter, pressed && styles.shutterPressed]
   }
 
   return (
@@ -453,7 +454,7 @@ function Shutter({ label, isWaiting, onPress }: ShutterProps) {
       style={pickDiscLook}
       onPress={onPress}
     >
-      <View style={looks.shutterDisc}>
+      <View style={styles.shutterDisc}>
         {isWaiting && <ActivityIndicator color={design.primaryForeground} />}
       </View>
     </Pressable>
@@ -467,8 +468,8 @@ const SHUTTER_RING = 4
 const SHUTTER_GAP = 4
 const DISC_SIDE = SHUTTER_SIDE - 2 * (SHUTTER_RING + SHUTTER_GAP)
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.background,
@@ -576,7 +577,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

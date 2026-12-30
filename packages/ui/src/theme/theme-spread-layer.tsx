@@ -135,7 +135,7 @@ export function ThemeSpreadLayer({
       <Animated.View
         aria-hidden
         onLayout={handleLayout}
-        style={[looks.layer, { opacity }]}
+        style={[styles.layer, { opacity }]}
       >
         {size != null && (
           <SpreadShape
@@ -164,7 +164,7 @@ function SpreadShape({ color, picture }: SpreadShapeProps) {
       return (
         <View
           style={[
-            looks.layer,
+            styles.layer,
             { backgroundColor: color, opacity: picture.opacity },
           ]}
         />
@@ -207,7 +207,7 @@ const FADE_MILLISECONDS = 260
 const NEW_THEME_DRAWING_MILLISECONDS = 60
 const ALL_ORIENTATIONS: ('portrait' | 'landscape')[] = ['portrait', 'landscape']
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     flex: 1,
   },

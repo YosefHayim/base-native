@@ -1,5 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { expect, test } from 'vitest'
 
 import packageDetails from '../package.json'
@@ -30,9 +30,21 @@ test('every file lies in a folder, and no two files share a name', function isSo
 })
 
 test('every published name leads to a file', function leadsToAFile() {
-  const publishedPaths = Object.values(packageDetails.exports)
+  // Some names have one file for each platform.
+  const publishedPaths = Object.values(packageDetails.exports).flatMap(
+    function listTargets(target) {
+      if (typeof target == 'string') {
+        return [target]
+      }
+
+      return Object.values(target)
+    },
+  )
+  const packageFolder = join(kitFolder, '..')
+
+  // One line publishes every icon: "./src/icons/single/*-glyph.tsx".
   const lostPaths = publishedPaths.filter(function isLost(path) {
-    return existsSync(join(kitFolder, '..', path)) == false
+    return globSync(path, { cwd: packageFolder }).length == 0
   })
 
   expect(publishedPaths.length).toBeGreaterThan(400)
@@ -63,7 +75,7 @@ test('every file that a license names is there', function namesRealFiles() {
 
 test('the website and a kit find the files of every folder', function findsFolders() {
   const folders = kitFiles.map(function readFolder({ path }) {
-    return path.split('/')[0]
+    return dirname(path)
   })
   const placesInTheKit = [
     // The start of a whole app is touchmade/kit/kit-app, with its folder.

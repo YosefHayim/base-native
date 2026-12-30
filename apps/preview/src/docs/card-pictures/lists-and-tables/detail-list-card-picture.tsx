@@ -9,12 +9,12 @@ export function DetailListCardPicture() {
       columns="one"
       details={copy.orderDetails.slice(0, 3)}
       entrance="none"
-      style={looks.list}
+      style={styles.list}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: 216,
   },
