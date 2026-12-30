@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -61,4 +62,14 @@ export const englishOrderTrackingScreenWords = {
   call: 'Call {name}',
   message: 'Write to {name}',
   copyOrderNumber: 'Copy the order number',
+}
+
+export function useTrackingWords(
+  passedWords: Partial<OrderTrackingWords> | undefined,
+) {
+  return useWords(
+    'orderTrackingScreen',
+    englishOrderTrackingScreenWords,
+    passedWords,
+  )
 }
