@@ -26,13 +26,7 @@ import { Text } from '../words-and-labels/text'
 import { ChosenChips } from './multi-select-chips'
 import { type MultiSelectWords, OptionList } from './multi-select-list'
 import type { MultiSelectOption } from './multi-select-rules'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    multiSelect: MultiSelectWords
-  }
-}
+import { englishMultiSelectWords } from './multi-select-words'
 
 export interface MultiSelectProps {
   label: string
@@ -99,22 +93,6 @@ interface MultiSelectState {
 
 const NOTHING_CHOSEN: readonly string[] = []
 
-const englishWords = {
-  selectAll: 'Select all',
-  clearAll: 'Clear all',
-  nothingFound: 'Nothing found',
-  chosenCount(count: number, limit: number | null) {
-    if (limit == null) {
-      return `${count} chosen`
-    }
-
-    return `${count} of ${limit} chosen`
-  },
-  remove(label: string) {
-    return `Remove ${label}`
-  },
-}
-
 const SharedMultiSelect = createContext<MultiSelectState | null>(null)
 
 export function MultiSelectRoot({
@@ -142,7 +120,7 @@ export function MultiSelectRoot({
     onValueChange,
   )
   const [isOpen, setIsOpen] = useState(false)
-  const words = useWords('multiSelect', englishWords, passedWords)
+  const words = useWords('multiSelect', englishMultiSelectWords, passedWords)
   const chosenOptions = listChosenOptions(chosenValues, options)
 
   function removeValue(removedValue: string) {

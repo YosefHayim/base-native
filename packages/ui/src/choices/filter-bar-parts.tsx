@@ -17,30 +17,7 @@ import {
   removeFilter,
   removeOptionalFilters,
 } from './filter-bar-rules'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    filterBar: FilterBarWords
-  }
-}
-
-interface FilterBarWords {
-  addFilter: string
-  remove: string
-  clear: string
-  or: (earlier: string, last: string) => string
-}
-
-const englishWords = {
-  addFilter: 'Add a filter',
-  remove: 'Remove',
-  clear: 'Clear',
-  // Between the last two choices, such as "Travel or Food".
-  or(earlier: string, last: string) {
-    return `${earlier} or ${last}`
-  },
-}
+import { englishFilterBarWords, type FilterBarWords } from './filter-bar-words'
 
 export interface FilterBarProps {
   // What the sentence is about, such as "Expenses".
@@ -72,7 +49,7 @@ export function useFilterSentence({
   onValueChange,
   words: passedWords,
 }: FilterBarProps) {
-  const words = useWords('filterBar', englishWords, passedWords)
+  const words = useWords('filterBar', englishFilterBarWords, passedWords)
   const [choices, changeChoices] = useOwnValue(
     value,
     defaultValue,

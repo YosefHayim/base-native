@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-unused-styles -- the chips read these by name */
 import { StyleSheet, View } from 'react-native'
 
 import { drawInsideRing } from '../design/inside-ring'
@@ -91,7 +92,7 @@ const RING_ROOM = 4
 const ICON_SIZE = 16
 
 function createStyles(design: Design) {
-  const styles = StyleSheet.create({
+  return StyleSheet.create({
     group: {
       width: '100%',
       gap: design.captionGap,
@@ -211,8 +212,6 @@ function createStyles(design: Design) {
       opacity: 0.7,
     },
   })
-
-  return styles
 }
 
 prepareStyles(createStyles)

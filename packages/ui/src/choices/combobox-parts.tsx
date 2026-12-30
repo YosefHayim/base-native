@@ -44,26 +44,7 @@ import { opensPanel } from '../overlays/panel-keys'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
 import { areOnlyWords, readPlainWords } from '../words-and-labels/plain-words'
 import { Text, TextInput } from '../words-and-labels/text'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    combobox: ComboboxWords
-  }
-}
-
-interface ComboboxWords {
-  showChoices: string
-  clearChoice: string
-  removeChoice: string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  showChoices: 'Show choices',
-  clearChoice: 'Clear',
-  removeChoice: 'Remove',
-}
+import { type ComboboxWords, englishComboboxWords } from './combobox-words'
 
 export interface ComboboxProps {
   children: ReactNode
@@ -447,7 +428,7 @@ export function useComboboxField({
   words: passedWords,
 }: ComboboxInputProps) {
   const shared = useComboboxShared()
-  const words = useWords('combobox', englishWords, passedWords)
+  const words = useWords('combobox', englishComboboxWords, passedWords)
 
   function toggleList() {
     shared.changeOpen(shared.isOpen == false)
@@ -485,7 +466,7 @@ export function useComboboxChip(
   children: ReactNode,
   passedWords: SomeWords<ComboboxWords> | undefined,
 ) {
-  const words = useWords('combobox', englishWords, passedWords)
+  const words = useWords('combobox', englishComboboxWords, passedWords)
   const shared = useComboboxShared()
   const chipWords = readPlainWords(children)
 
