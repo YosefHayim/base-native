@@ -16,11 +16,9 @@ import {
 } from './grouped-bars-parts'
 
 export type { ChartReading, ChartSeries } from './chart-scale'
-export type {
-  GroupedBarsLayout,
-  GroupedBarsWords,
-} from './grouped-bars-parts'
+export type { GroupedBarsLayout } from './grouped-bars-parts'
 export type { BarsSpan } from './grouped-bars-span'
+export type { GroupedBarsWords } from './grouped-bars-words'
 
 // Room for an amount above the highest bar.
 const NAME_HEIGHT = 18

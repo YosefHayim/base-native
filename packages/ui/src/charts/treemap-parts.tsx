@@ -149,12 +149,11 @@ export function useTreemap(settings: TreemapProps, mapHeight: number) {
     openedWords = `${openPart.name}, ${formatValue(readPartAmount(openPart))}`
   }
 
-  return {
+  const map = {
     parts,
     words,
     formatValue,
     isRightToLeft,
-    heading,
     room,
     view: shownView,
     isMoving: shownView != targetView,
@@ -172,9 +171,12 @@ export function useTreemap(settings: TreemapProps, mapHeight: number) {
     goBack,
     measureWidth,
   }
+
+  // The ref stands beside the rest, which is read while drawing.
+  return { heading, map }
 }
 
-export type TreemapState = ReturnType<typeof useTreemap>
+export type TreemapState = ReturnType<typeof useTreemap>['map']
 
 export function readNameFit(
   { part, amount, box }: PlacedPart,

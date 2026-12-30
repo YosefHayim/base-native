@@ -40,7 +40,7 @@ const BACK_ICON_SIZE = 18
 
 export function Treemap(settings: TreemapProps) {
   const styles = useStyles(createStyles)
-  const map = useTreemap(settings, MAP_HEIGHT)
+  const { heading, map } = useTreemap(settings, MAP_HEIGHT)
 
   return (
     <Entrance
@@ -48,7 +48,7 @@ export function Treemap(settings: TreemapProps) {
       style={[styles.outside, settings.style]}
     >
       <View style={styles.header}>
-        <View ref={map.heading} style={styles.heading} tabIndex={-1}>
+        <View ref={heading} style={styles.heading} tabIndex={-1}>
           <Text numberOfLines={1} style={styles.headingName}>
             {map.headingName}
           </Text>

@@ -60,14 +60,11 @@ import {
   readBarsRange,
 } from './grouped-bars-places'
 import { type BarsSpan, keepSpan, toWindow } from './grouped-bars-span'
-import { GroupedBarsStrip, type StripWords } from './grouped-bars-strip'
+import { GroupedBarsStrip } from './grouped-bars-strip'
+import { englishWords, type GroupedBarsWords } from './grouped-bars-words'
 import { useChartReader } from './use-chart-reader'
 
 export type GroupedBarsLayout = 'grouped' | 'stacked'
-
-export interface GroupedBarsWords extends StripWords {
-  empty: string
-}
 
 export interface GroupedBarsProps {
   label: string
@@ -81,21 +78,6 @@ export interface GroupedBarsProps {
   words?: Partial<GroupedBarsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    groupedBars: GroupedBarsWords
-  }
-}
-
-const englishWords = {
-  empty: 'Nothing to show yet',
-  // Only heard, with a screen reader.
-  span: 'Shown part',
-  spanStart: 'Start of the shown part',
-  spanEnd: 'End of the shown part',
 }
 
 // What every piece of one chart shares.
