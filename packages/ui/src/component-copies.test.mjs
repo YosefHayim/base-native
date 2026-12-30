@@ -264,6 +264,30 @@ describe('an app from version 4', function describeVersion4() {
   })
 })
 
+test('the copied moving number imports only what the package shares', function compilesInAnApp() {
+  const [copy] = planComponentCopies({
+    names: ['moving-number'],
+    sourceDirectory,
+    destinationDirectory: join(sourceDirectory, 'an-app-that-is-not-there'),
+  })
+
+  const packageImports = copy.content
+    .split('\n')
+    .filter(function takesFromThePackage(line) {
+      return line.includes("from 'touchmade/")
+    })
+    .map(function readImportName(line) {
+      return line.split("'")[1]
+    })
+
+  const missingImports = packageImports.filter(function isMissing(importName) {
+    return isPublished(importName) == false
+  })
+
+  expect(packageImports.length).toBeGreaterThan(0)
+  expect(missingImports).toEqual([])
+})
+
 test('package.json publishes exactly what the copies can import', function upToDate() {
   expect(packageDetails.exports).toEqual(listExports())
   // It reads every file of the kit, which takes a while on a busy computer.

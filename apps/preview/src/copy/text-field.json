@@ -37,6 +37,16 @@
       "notes": "Runs with the typed text after each change. Required."
     },
     {
+      "name": "onSubmitEditing",
+      "kind": "() => void",
+      "notes": "Runs on Enter in a browser, and on the key that ends typing on a phone."
+    },
+    {
+      "name": "autoFocus",
+      "kind": "boolean",
+      "notes": "Default false. The cursor is in the field as soon as it appears."
+    },
+    {
       "name": "kind",
       "kind": "text | email | password | number | telephone | url",
       "notes": "Default text."

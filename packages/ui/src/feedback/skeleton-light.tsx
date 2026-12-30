@@ -12,6 +12,7 @@ import { StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 import { useDesign } from '../design/design-provider'
+import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { EndlessMove } from '../motion/endless-move'
@@ -87,7 +88,8 @@ export function SkeletonLight() {
       ref={ownRef}
       onLayout={rememberPlace}
       pointerEvents="none"
-      style={styles.plate}
+      // Places are measured from the left, also right to left.
+      style={[styles.plate, keepsLeftOnLeft()]}
     >
       {stops != null && (
         <EndlessMove stops={stops} style={styles.light}>
@@ -120,10 +122,8 @@ export function SkeletonLight() {
 }
 
 const styles = StyleSheet.create({
-  // Places are measured from the left, also right to left.
   plate: {
     ...StyleSheet.absoluteFill,
-    direction: 'ltr',
   },
   light: {
     position: 'absolute',

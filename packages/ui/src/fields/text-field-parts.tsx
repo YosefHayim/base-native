@@ -30,6 +30,10 @@ export interface TextFieldProps {
   value: string
   placeholder: string
   onChangeText: (typedText: string) => void
+  // Enter in a browser, and the key that ends typing on a phone.
+  onSubmitEditing?: () => void
+  // The cursor is in the field as soon as it appears.
+  autoFocus?: boolean
   kind?: FieldKind
   disabled?: boolean
   invalid?: boolean
@@ -104,6 +108,8 @@ export function TextFieldInput({
     value,
     placeholder,
     onChangeText,
+    onSubmitEditing,
+    autoFocus = false,
     kind = 'text',
     disabled: isDisabled = false,
     invalid: isInvalid = false,
@@ -136,6 +142,7 @@ export function TextFieldInput({
         aria-disabled={isDisabled}
         aria-invalid={isInvalid}
         autoCapitalize={autoCapitalize}
+        autoFocus={autoFocus}
         editable={isDisabled == false}
         keyboardType={keyboardType}
         placeholder={placeholder}
@@ -146,6 +153,8 @@ export function TextFieldInput({
         onBlur={handleBlur}
         onChangeText={handleType}
         onFocus={handleFocus}
+        // Only the app's own: with one, a browser no longer sends the form.
+        onSubmitEditing={onSubmitEditing}
       />
     )
   }
