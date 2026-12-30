@@ -1,0 +1,200 @@
+import { useState } from 'react'
+import type { IconName } from 'touchmade/icon'
+import { Slider } from 'touchmade/slider'
+import { Switch } from 'touchmade/switch'
+import { TextField } from 'touchmade/text-field'
+import { TurningMedal } from 'touchmade/turning-medal'
+
+import { CopyCommand } from '@/home/copy-command'
+
+import {
+  type CoinChoices,
+  firstCoinChoices,
+  writeCoinSource,
+} from './coin-source'
+import words from './words.json'
+
+const { coin } = words
+
+const SMALLEST_COIN = 140
+const LARGEST_COIN = 250
+const LONGEST_ENGRAVING = 10
+
+export function CoinWorkshop() {
+  const [choices, setChoices] = useState(firstCoinChoices)
+
+  function change(changedChoices: Partial<CoinChoices>) {
+    setChoices(function keepTheRest(knownChoices) {
+      return { ...knownChoices, ...changedChoices }
+    })
+  }
+
+  function handleSize([size]: readonly number[]) {
+    if (size != null) {
+      change({ size })
+    }
+  }
+
+  function handleEngraving(record: string) {
+    change({ record: record.slice(0, LONGEST_ENGRAVING), side: 'back' })
+  }
+
+  function handleBack(isBack: boolean) {
+    if (isBack) {
+      change({ side: 'back' })
+      return
+    }
+
+    change({ side: 'front' })
+  }
+
+  function handleLock(isLocked: boolean) {
+    change({ isLocked })
+  }
+
+  function handleReset() {
+    setChoices(firstCoinChoices)
+  }
+
+  const icon = coin.icons.find(function isChosen({ name }) {
+    return name == choices.icon
+  })
+
+  return (
+    <section className="rows-section" id="next-coin">
+      <h2>{coin.title}</h2>
+      <p className="next-line">{coin.line}</p>
+
+      <div id="next-coin-board">
+        <div data-theme-scope="dark" data-rows-design="" id="next-coin-stage">
+          <div
+            id="next-coin-light"
+            style={{ color: choices.metal ?? 'var(--tm-primary)' }}
+          />
+          <TurningMedal
+            date={coin.date}
+            disabled={choices.isLocked}
+            icon={(icon?.name ?? 'star') as IconName}
+            label={coin.label}
+            {...(choices.metal != null && { metal: choices.metal })}
+            onSideChange={function keepSide(side) {
+              change({ side })
+            }}
+            record={choices.record ?? coin.record}
+            side={choices.side}
+            size={choices.size}
+          />
+          <p>{coin.hint}</p>
+        </div>
+
+        <figure id="next-coin-code">
+          <figcaption dir="ltr">{coin.file}</figcaption>
+          <pre>
+            {writeCoinSource(choices).map(function showLine(line) {
+              return (
+                <div data-changed={line.isChanged} key={line.place}>
+                  <i aria-hidden="true">{line.place}</i>
+                  <code key={line.text}>{line.text}</code>
+                </div>
+              )
+            })}
+          </pre>
+          <CopyCommand command={coin.command} />
+        </figure>
+
+        <div id="next-coin-controls">
+          <fieldset>
+            <legend>{coin.metalLabel}</legend>
+            <div className="next-swatches">
+              {coin.metals.map(function showMetal({ name, color }) {
+                return (
+                  <button
+                    aria-label={name}
+                    aria-pressed={color == choices.metal}
+                    key={name}
+                    onClick={function wearMetal() {
+                      change({ metal: color })
+                    }}
+                    style={{ color: color ?? 'var(--tm-primary)' }}
+                    title={name}
+                    type="button"
+                  />
+                )
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>{coin.iconLabel}</legend>
+            <div className="next-chips">
+              {coin.icons.map(function showIcon({ name, title }) {
+                return (
+                  <button
+                    aria-pressed={name == (choices.icon ?? 'star')}
+                    key={name}
+                    onClick={function engraveIcon() {
+                      change({ icon: name, side: 'front' })
+                    }}
+                    type="button"
+                  >
+                    {title}
+                  </button>
+                )
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>
+              {coin.sizeLabel}
+              <b>{choices.size}</b>
+            </legend>
+            <Slider
+              entrance="none"
+              label={coin.sizeLabel}
+              max={LARGEST_COIN}
+              min={SMALLEST_COIN}
+              onValueChange={handleSize}
+              step={2}
+              value={[choices.size]}
+            />
+          </fieldset>
+
+          <fieldset>
+            <legend>{coin.recordLabel}</legend>
+            <TextField
+              aria-label={coin.recordLabel}
+              onChangeText={handleEngraving}
+              placeholder={coin.record}
+              value={choices.record ?? coin.record}
+            />
+          </fieldset>
+
+          <fieldset>
+            <legend>{coin.stateLabel}</legend>
+            <div className="next-switch-row">
+              <span>{coin.back}</span>
+              <Switch
+                checked={choices.side == 'back'}
+                label={coin.back}
+                onCheckedChange={handleBack}
+              />
+            </div>
+            <div className="next-switch-row">
+              <span>{coin.locked}</span>
+              <Switch
+                checked={choices.isLocked}
+                label={coin.locked}
+                onCheckedChange={handleLock}
+              />
+            </div>
+          </fieldset>
+
+          <button id="next-coin-reset" onClick={handleReset} type="button">
+            {coin.reset}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
