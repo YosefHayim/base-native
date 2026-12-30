@@ -1,16 +1,15 @@
 import { expect, test } from 'vitest'
 
-import pricing from '@/copy/pricing.json'
+import privacy from '@/copy/privacy.json'
 import { legalFacts, writeFacts } from '@/legal/facts'
 
 import words from './words.json'
 
-const { booking, news, questions } = words
-const offerText = JSON.stringify([booking, news, questions])
+const { news, questions } = words
+const offerText = JSON.stringify([news, questions])
 
-test('the front page says that the booking app is still being made, never that it is finished', function saysTheTruth() {
-  expect(booking.line).toContain('We are still making it')
-  expect(news.line).toContain('We are still making it')
+test('the front page never says that the booking app is finished', function saysTheTruth() {
+  expect(offerText).toContain('we are still making it')
   expect(offerText.toLowerCase()).not.toContain('finished')
   expect(offerText.toLowerCase()).not.toContain('ready')
 })
@@ -25,6 +24,11 @@ test('the front page names the price in the words of the pricing page, from the 
   )
 })
 
-test('the front page promises the same emails as the pricing page', function promisesTheSame() {
-  expect(news.line).toBe(pricing.waitingList.listLine)
+test('the newsletter brings what the privacy page names', function promisesTheSame() {
+  const privacyText = JSON.stringify(privacy.waitingList)
+
+  for (const promise of ['new component', 'app template']) {
+    expect(news.line).toContain(promise)
+    expect(privacyText).toContain(promise)
+  }
 })

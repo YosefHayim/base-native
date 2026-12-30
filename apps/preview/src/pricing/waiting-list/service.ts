@@ -5,7 +5,11 @@ const UNKNOWN_CODE = 404
 const TOO_MANY_TRIES = 429
 const FULL_TODAY = 503
 
+// The backend calls them apps. The newsletter is a list like every other.
+export type ListName = 'booking' | 'newsletter'
+
 export interface JoinForm {
+  listName: ListName
   email: string
   // A field that people never see. Whoever fills it in is a robot, and the
   // backend saves nothing.
@@ -19,10 +23,10 @@ export type LeaveAnswer = 'left' | 'old-link' | 'failed'
 
 export const waitingList = {
   // The backend never tells whether an address was on the list already.
-  async join({ email, robotTrap }: JoinForm): Promise<JoinAnswer> {
+  async join({ listName, email, robotTrap }: JoinForm): Promise<JoinAnswer> {
     const status = await send('/waiting-list', {
       email: email.trim(),
-      appName: 'booking',
+      appName: listName,
       robotTrap,
     })
 
