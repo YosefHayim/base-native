@@ -20,6 +20,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from 'touchmade/dropdown-menu'
+import { Field, FieldLabel } from 'touchmade/field'
 import {
   InputGroup,
   InputGroupButton,
@@ -46,6 +47,8 @@ const WORDS = {
   rome: 'Rome',
   news: 'News by email',
   terms: 'I accept the terms',
+  days: 'Days you work',
+  monday: 'Monday',
 }
 
 const RUST = {
@@ -180,6 +183,22 @@ function LabelledSettings() {
   )
 }
 
+function LabelledByItsField() {
+  return (
+    <View style={styles.column}>
+      <Field orientation="horizontal">
+        <Checkbox />
+        <FieldLabel>{WORDS.terms}</FieldLabel>
+      </Field>
+
+      <Field>
+        <FieldLabel>{WORDS.days}</FieldLabel>
+        <Checkbox label={WORDS.monday} />
+      </Field>
+    </View>
+  )
+}
+
 function AccentColor() {
   return (
     <ColorPicker defaultValue={RUST.name} swatches={[RUST]}>
@@ -250,6 +269,19 @@ async function findEachByItsVisibleLabel({ canvas }: PlayStep) {
 export const ALabelNamesItsSwitchAndCheckbox: Story = {
   render: LabelledSettings,
   play: findEachByItsVisibleLabel,
+}
+
+async function findEachByItsField({ canvas }: PlayStep) {
+  const terms = await canvas.findByRole('checkbox', { name: WORDS.terms })
+  const monday = canvas.getByRole('checkbox', { name: WORDS.monday })
+
+  await expect(terms).toBeInTheDocument()
+  await expect(monday).toBeInTheDocument()
+}
+
+export const AFieldNamesItsCheckboxWithoutAnId: Story = {
+  render: LabelledByItsField,
+  play: findEachByItsField,
 }
 
 export const NamedWithoutWords: Story = { play: findEachByName }

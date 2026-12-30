@@ -189,6 +189,11 @@ export function writePackagePath(importPath) {
     return `${PACKAGE}/${iconFolder.published}/${iconName}`
   }
 
+  // What every component needs has the shortest import.
+  if (name == PACKAGE) {
+    return PACKAGE
+  }
+
   if (publishedPaths.includes(`./${name}`)) {
     return `${PACKAGE}/${name}`
   }
@@ -199,6 +204,9 @@ export function writePackagePath(importPath) {
 // The names people can add: "button", and not "parts/button-pose".
 export function listPublishedNames() {
   return publishedPaths
+    .filter(function hasAName(path) {
+      return path != '.'
+    })
     .map(function dropDot(path) {
       return path.replace('./', '')
     })

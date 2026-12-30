@@ -6,6 +6,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
 } from 'react'
 import {
   type StyleProp,
@@ -20,6 +21,7 @@ import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { tieNoteToField } from './field-note'
+import { SharedFieldWords } from './field-words'
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
 type FieldLegendVariant = 'legend' | 'label'
@@ -135,6 +137,7 @@ export function Field({
   const fieldRef = useRef<ViewInstance | null>(null)
   const fieldInvalid: FieldInvalid = { isInvalid: invalid, fieldRef }
   const fieldStyle = [chosenDirection, disabledLook]
+  const [labelWords, tellLabelWords] = useState<string>()
 
   return (
     <Entrance preset={entrance} style={[styles.fill, style]}>
@@ -145,7 +148,9 @@ export function Field({
           ref={fieldRef}
           style={fieldStyle}
         >
-          {children}
+          <SharedFieldWords value={{ labelWords, tellLabelWords }}>
+            {children}
+          </SharedFieldWords>
         </View>
       </SharedFieldInvalid>
     </Entrance>
@@ -161,6 +166,22 @@ export function FieldContent({ children, style }: FieldContentProps) {
 export function FieldLabel({ children, style }: FieldLabelProps) {
   const styles = useStyles(createStyles)
   const markedColor = useMarkedColor()
+  const { tellLabelWords } = useContext(SharedFieldWords)
+
+  useEffect(
+    function nameTheControl() {
+      if (typeof children != 'string') {
+        return
+      }
+
+      tellLabelWords(children)
+
+      return function forgetWords() {
+        tellLabelWords(undefined)
+      }
+    },
+    [children, tellLabelWords],
+  )
 
   return <Text style={[styles.label, markedColor, style]}>{children}</Text>
 }

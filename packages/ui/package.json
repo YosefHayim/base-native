@@ -31,6 +31,7 @@
   "license": "MIT",
   "author": "YosefHayim",
   "exports": {
+    ".": "./src/design/touchmade.ts",
     "./button": "./src/buttons/button.tsx",
     "./text-field": "./src/fields/text-field.tsx",
     "./switch": "./src/choices/switch.tsx",
@@ -634,7 +635,7 @@
     "./parts/chart-swatch": "./src/charts/chart-swatch.tsx",
     "./parts/chart-window": "./src/charts/chart-window.ts",
     "./parts/chart-window-labels": "./src/charts/chart-window-labels.tsx",
-    "./parts/checkbox-fill": "./src/choices/checkbox-fill.tsx",
+    "./parts/checkbox-parts": "./src/choices/checkbox-parts.tsx",
     "./parts/checkout-payment": "./src/screens/checkout-payment.ts",
     "./parts/checkout-screen-focus": {
       "browser": "./src/screens/checkout-screen-focus.web.ts",
@@ -790,6 +791,7 @@
       "react-native": "./src/fields/field-note.ts",
       "default": "./src/fields/field-note.web.ts"
     },
+    "./parts/field-words": "./src/fields/field-words.ts",
     "./parts/figure-on-pages": "./src/theme/figure-on-pages.ts",
     "./parts/figure-parts": "./src/theme/figure-parts.ts",
     "./parts/file-browser-bars": "./src/lists-and-tables/file-browser-bars.tsx",
@@ -800,7 +802,6 @@
     "./parts/file-icon-registry": "./src/icons/file-icon-registry.ts",
     "./parts/file-upload-line": "./src/media/file-upload-line.tsx",
     "./parts/filter-bar-rules": "./src/choices/filter-bar-rules.ts",
-    "./parts/finger-room": "./src/device/finger-room.tsx",
     "./parts/first-frame-rules": {
       "browser": "./src/device/first-frame-rules.web.tsx",
       "react-native": "./src/device/first-frame-rules.tsx",
@@ -1387,7 +1388,6 @@
     "./parts/signed-in-devices-row": "./src/lists-and-tables/signed-in-devices-row.tsx",
     "./parts/signed-in-devices-rules": "./src/lists-and-tables/signed-in-devices-rules.ts",
     "./parts/signed-in-devices-words": "./src/lists-and-tables/signed-in-devices-words.ts",
-    "./parts/signs": "./src/icons/signs.tsx",
     "./parts/size-guide-answer": "./src/shop/size-guide-answer.tsx",
     "./parts/size-guide-rules": "./src/shop/size-guide-rules.ts",
     "./parts/size-guide-table": "./src/shop/size-guide-table.tsx",
@@ -1599,7 +1599,6 @@
     "./parts/use-call-seconds": "./src/screens/use-call-seconds.ts",
     "./parts/use-cart-coupon": "./src/screens/use-cart-coupon.ts",
     "./parts/use-chart-reader": "./src/charts/use-chart-reader.ts",
-    "./parts/use-checkbox-sign": "./src/choices/use-checkbox-sign.ts",
     "./parts/use-checkout-payment": "./src/screens/use-checkout-payment.ts",
     "./parts/use-controlled-open": "./src/hooks/use-controlled-open.ts",
     "./parts/use-conversation-news": "./src/screens/use-conversation-news.ts",

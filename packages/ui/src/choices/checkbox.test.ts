@@ -1,8 +1,23 @@
 import type { ReactElement } from 'react'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import { design } from '../design/design'
-import { Checkbox, pickNextChecked } from './checkbox'
+import { CheckboxBox, pickNextChecked } from './checkbox-parts'
+
+// The box is called as a plain function, so React's hooks have no renderer.
+vi.mock('react', async function useStillHooks(importReact) {
+  const react = await importReact<typeof import('react')>()
+
+  return {
+    ...react,
+    useContext: function readNothing() {
+      return {}
+    },
+    useState: function keepState(starting: unknown) {
+      return [starting, function ignoreChange() {}]
+    },
+  }
+})
 
 interface DrawnBox {
   // The mark comes first, and then the room for a finger in a browser.
@@ -15,7 +30,10 @@ interface DrawnCheckbox {
 }
 
 function readDrawnBox(checked: boolean | 'indeterminate') {
-  const entrance = Checkbox({ checked }) as ReactElement<DrawnCheckbox>
+  const entrance = CheckboxBox({
+    checked,
+    boxStyle: {},
+  }) as ReactElement<DrawnCheckbox>
 
   return entrance.props.children
 }

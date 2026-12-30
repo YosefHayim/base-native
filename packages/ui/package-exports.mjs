@@ -83,6 +83,7 @@ export function listExports() {
   })
 
   return {
+    '.': './src/design/touchmade.ts',
     ...Object.fromEntries([...namedFiles, ...partFiles, ...movementFiles]),
     ...ICONS,
   }

@@ -22,6 +22,7 @@ const sections = [
   { id: 'change', title: copy.change.title },
   { id: 'update', title: copy.update.title },
   { id: 'remove', title: copy.remove.title },
+  { id: 'size', title: copy.size.title },
   { id: 'package', title: copy.package.title },
 ]
 
@@ -55,6 +56,14 @@ export function YourCodeGuide() {
         <GuideText lines={copy.remove.lines} />
         <CommandLine command={copy.remove.command} />
         <GuideText lines={[copy.remove.after]} />
+      </GuideSection>
+
+      <GuideSection id="size" title={copy.size.title}>
+        <GuideText lines={copy.size.lines} />
+        <GuideLink
+          href="https://docs.expo.dev/guides/tree-shaking/"
+          label={copy.size.link}
+        />
       </GuideSection>
 
       <GuideSection id="package" title={copy.package.title}>

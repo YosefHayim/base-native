@@ -279,7 +279,7 @@
     },
     "npx touchmade add checkbox": {
       "files": 1,
-      "kilobytes": 6,
+      "kilobytes": 2,
       "needsSvg": false,
       "sourceFile": "choices/checkbox.tsx"
     },
@@ -621,7 +621,7 @@
     },
     "npx touchmade add field": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 11,
       "needsSvg": false,
       "sourceFile": "fields/field.tsx"
     },

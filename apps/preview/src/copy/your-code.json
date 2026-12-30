@@ -104,6 +104,15 @@
     "command": "npx tsc --noEmit",
     "after": "A component you don't import doesn't end up in your app."
   },
+  "size": {
+    "title": "Your app only gets what you use",
+    "lines": [
+      "The `touchmade` package holds every component, but your users don't download them all. When Expo builds your app for the store, it leaves out every file that no screen uses. You don't have to set anything up.",
+      "For developers: this is tree shaking, which Expo turns on by default since SDK 54. It only runs in production builds, so the development build is larger. In a new Expo 58 app with every component in its folder, showing one checkbox added 28 KB of JavaScript on iPhone. A button added 166 KB, together with `react-native-svg`, which draws its edge.",
+      "The files in your own project stay where they are. If you don't use a component any more, delete its file."
+    ],
+    "link": "Tree shaking in the Expo docs"
+  },
   "package": {
     "title": "Import a component without copying it",
     "lines": [
