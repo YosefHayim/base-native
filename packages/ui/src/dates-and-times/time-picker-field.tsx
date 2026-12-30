@@ -1,4 +1,4 @@
-import { useStyles } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { createTimePickerStyles } from './time-picker'
 import { type TimeFieldProps, TimeInput } from './time-picker-input'
 
@@ -8,3 +8,5 @@ export function TimeField(settings: TimeFieldProps) {
 
   return <TimeInput {...settings} looks={looks} />
 }
+
+prepareStyles(createTimePickerStyles)

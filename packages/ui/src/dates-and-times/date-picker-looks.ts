@@ -1,8 +1,8 @@
 // The looks that date-picker.tsx gives to the pieces of its picker.
 import { createContext, useContext } from 'react'
-import type { createStyles } from './date-picker'
+import type { createDatePickerStyles } from './date-picker'
 
-export type DatePickerLooks = ReturnType<typeof createStyles>
+export type DatePickerLooks = ReturnType<typeof createDatePickerStyles>
 
 export const SharedDatePickerLooks = createContext<DatePickerLooks | null>(null)
 

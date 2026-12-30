@@ -9,7 +9,7 @@ export type { DatePickerMode } from './date-picker-parts'
 export type { DatePickerWords } from './date-picker-words'
 
 export function DatePicker(settings: DatePickerProps) {
-  const styles = useStyles(createStyles)
+  const styles = useStyles(createDatePickerStyles)
 
   return (
     <SharedDatePickerLooks.Provider value={styles}>
@@ -34,9 +34,10 @@ const LEAST_LINE = 16
 const NARROWEST_DAY = 200
 const NARROWEST_TIME = 116
 
-// The pieces of the picker read these looks by their names.
+// The pieces of the picker read these looks by their names. The repeat picker
+// takes the looks of its day field from here too.
 /* eslint-disable react-native/no-unused-styles */
-export function createStyles(design: Design) {
+export function createDatePickerStyles(design: Design) {
   const styles = StyleSheet.create({
     // The button that opens the calendar.
     field: {
@@ -253,4 +254,4 @@ export function createStyles(design: Design) {
   return styles
 }
 
-prepareStyles(createStyles)
+prepareStyles(createDatePickerStyles)
