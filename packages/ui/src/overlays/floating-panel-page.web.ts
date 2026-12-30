@@ -753,8 +753,13 @@ export function nameRole(element: unknown, role: string) {
 // A closed hint has no words, so a screen reader then ignores this.
 export function describeButton(button: unknown, hint: unknown) {
   if (isPageElement(button) && isPageElement(hint)) {
-    // Around a child, the button is inside.
-    const describedPart = button.querySelector(FOCUSABLE) ?? button
+    let describedPart = button
+
+    // A plain box around a child is no button: the button is inside. A dialog
+    // has a role, and keeps its own description.
+    if (button.matches('div:not([role])')) {
+      describedPart = button.querySelector(FOCUSABLE) ?? button
+    }
 
     describedPart.setAttribute('aria-describedby', hint.id)
   }
