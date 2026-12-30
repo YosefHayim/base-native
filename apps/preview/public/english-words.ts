@@ -1220,7 +1220,7 @@ export const language = createLanguage({
       remove: 'Remove',
       clear: 'Clear',
       // Between the last two choices, such as "Travel or Food".
-      or(earlier: string, last: string) {
+      or(earlier, last) {
         return `${earlier} or ${last}`
       },
     },
