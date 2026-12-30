@@ -1,6 +1,5 @@
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { splitSearchedText } from './highlight-text-rules'
 import { Text } from './text'
 
