@@ -1,0 +1,37 @@
+{
+  "title": "Thank you",
+  "portal": "Open Polar’s customer portal",
+  "searchDescription": "What happens after you buy lifetime access to Touchmade.",
+  "description": "If you have just paid for lifetime access, this page explains what happens next and where to find your code.",
+  "notOnSale": "Lifetime access isn’t for sale yet, so nobody has been charged. This page explains what will happen after a purchase, once it is.",
+  "help": {
+    "title": "If something is missing",
+    "line": "Write to us at {email} from the address you bought with, and we will be glad to help you."
+  },
+  "key": {
+    "press": "Press the key to walk through what happens next",
+    "again": "Press the key to start over",
+    "label": "Lifetime access",
+    "engraved": "Lifetime"
+  },
+  "steps": [
+    {
+      "name": "Your receipt",
+      "text": "Polar emails it to the address you entered at the checkout. If it hasn’t arrived after a few minutes, please look in your spam folder."
+    },
+    {
+      "name": "Your GitHub invitation",
+      "text": "Sign in to Polar’s customer portal with the same email address, and accept your invitation to our private repository from there."
+    },
+    {
+      "name": "Your download",
+      "text": "The same portal holds the files, so you can download whatever is ready, whenever you like."
+    },
+    {
+      "name": "Your first command",
+      "text": "The Booking app is still being made. In the meantime, add any free component to your own project.",
+      "command": "npx touchmade add button"
+    }
+  ],
+  "nothingCharged": "Opening this page does not charge you or confirm an order. Your receipt from Polar is the proof of your purchase."
+}

@@ -1,0 +1,13 @@
+{
+  "button": "Get lifetime access",
+  "shortButton": "Get access",
+  "opening": "Opening the secure checkout",
+  "closed": "The checkout is closed. Press the button again whenever you are ready.",
+  "failed": "The checkout didn’t open here.",
+  "offline": "You appear to be offline. Reconnect to the internet and press the button again.",
+  "openInstead": "Open the checkout on Polar’s own page",
+  "footerNewsLine": "We email you when new components come out. Subscribers also get 20% off lifetime access, with a code by email",
+  "frontState": "The Booking app is still being made, so it is not part of your download yet",
+  "frontFreeAnswer": "Yes, the components are free. We also sell lifetime access to our paid templates and components for {launchPrice}. The first template is Booking, and we are still making it. The price goes up later, and whoever buys at the launch price keeps their access.",
+  "pricingWhenAnswer": "Lifetime access is on sale now. The Booking app itself is still being made, and it is yours at no extra cost as soon as we release it."
+}
