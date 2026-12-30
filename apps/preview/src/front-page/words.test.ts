@@ -15,13 +15,12 @@ test('the front page never says that the booking app is finished', function says
 })
 
 test('the front page names the price in the words of the pricing page, from the same facts', function namesOnePrice() {
-  const { firstPrice, firstBuyers, laterPrice } = legalFacts
+  const { launchPrice } = legalFacts
 
   expect(offerText).not.toContain('$')
-  expect(offerText).not.toContain(`${firstBuyers} buyers`)
-  expect(writeFacts(offerText)).toContain(
-    `${firstPrice} for the first ${firstBuyers} buyers, then ${laterPrice}`,
-  )
+  expect(offerText).not.toContain('buyers, then')
+  expect(writeFacts(offerText)).toContain(`${launchPrice} at launch`)
+  expect(offerText).toContain('keeps their access')
 })
 
 test('the newsletter brings what the privacy page names', function promisesTheSame() {

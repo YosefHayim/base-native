@@ -2,7 +2,7 @@
   "title": "Terms",
   "searchDescription": "What you may expect from touchmade.dev: free components without an account, and Booking, our first app, which isn’t for sale yet.",
   "description": "The website and the components are free, and you need no account. Our first app, Booking, isn’t for sale yet. When it is, you pay once and have {refundDays} days to change your mind.",
-  "changed": "Last changed on 28 December 2026",
+  "changed": "Last changed on 30 December 2026",
   "seller": {
     "title": "Who is behind Touchmade",
     "line": "One person runs Touchmade and answers for it. Write to us about anything on this page."
@@ -43,11 +43,15 @@
       },
       {
         "name": "The price",
-        "text": "{firstPrice} for the first {firstBuyers} buyers, then {laterPrice}, in US dollars. You pay once. There is no subscription."
+        "text": "{launchPrice}, in US dollars. This is a launch price and it goes up later. If you buy at the launch price, you keep your access when it goes up. You pay once. There is no subscription."
       },
       {
         "name": "Lifetime access",
         "text": "The price also covers every paid template and paid component that we release later, for as long as we release them. We don’t promise how many there will be, or when."
+      },
+      {
+        "name": "Half price for subscribers",
+        "text": "Newsletter subscribers get a code for 20% off lifetime access, by email when it goes on sale. One code for one purchase."
       },
       {
         "name": "Who you pay",

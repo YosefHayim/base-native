@@ -31,7 +31,7 @@
   },
   "claim": "A booking app in {count} screens",
   "claimLine": "We are still making it, but you can try the screens",
-  "claimPrice": "{firstPrice} for the first {firstBuyers} buyers",
+  "claimPrice": "{launchPrice} launch price",
   "rowLabel": "The {count} screens of the app. Arrow keys move along, Enter opens one.",
   "clientSide": "What clients see",
   "clientSideLine": "{count} screens, from sign up to moving a visit",
@@ -355,9 +355,9 @@
     "team": "Team"
   },
   "buy": {
-    "title": "What you will get for {firstPrice}",
+    "title": "What you will get for {launchPrice}",
     "once": "once",
-    "later": "For the first {firstBuyers} buyers, then {laterPrice}",
+    "later": "A launch price that goes up later. Buy at it and you keep your access",
     "currency": "In US dollars, plus tax where your country asks for it",
     "legalPages": "Before you buy",
     "lines": [

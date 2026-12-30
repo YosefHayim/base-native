@@ -98,11 +98,78 @@
     ],
     "label": "An example of a request"
   },
-  "booking": {
-    "title": "Booking app template",
-    "line": "An app for the clients, an app for the owner and all of the source code, built with these free components. We are still making it, so nothing is on sale yet",
-    "price": "$99",
-    "priceLine": "once for the first 10 buyers, then $149",
-    "button": "See the Booking template"
+  "access": {
+    "title": "Lifetime access",
+    "line": "One payment and it is yours, with every paid template and component we release later",
+    "price": "{launchPrice}",
+    "priceLine": "once. A launch price that goes up later, and you keep your access",
+    "elsewhere": {
+      "title": "What others charge",
+      "line": "React Native, paid once, before tax. Read on their price pages on {date}. What each one holds differs, and most of our paid parts don’t exist yet",
+      "ours": "Touchmade lifetime access"
+    },
+    "terms": "No subscription. You get code, not a server. The open source components stay under the MIT license",
+    "button": "Tell me when it is ready",
+    "state": "Nothing is on sale yet, and there is no date",
+    "holds": [
+      {
+        "icon": "mobile",
+        "name": "The Booking app",
+        "line": "The first one inside, still being made"
+      },
+      {
+        "icon": "grid",
+        "name": "Every paid template",
+        "line": "Those we release later too"
+      },
+      {
+        "icon": "gift",
+        "name": "Every paid component",
+        "line": "Those we release later too"
+      }
+    ],
+    "promise": "We don’t promise how many there will be, or when",
+    "demo": {
+      "business": "Olive Room",
+      "stepsLabel": "Screens of the Booking app",
+      "steps": ["Service", "Time", "Confirm", "Booked"]
+    }
+  },
+  "first": {
+    "title": "Build your first screen right here",
+    "line": "Add or remove parts. The phone and the command follow",
+    "partsLabel": "Parts of the screen",
+    "command": "npx touchmade add",
+    "pick": "Choose a part to get its command",
+    "button": "Get started",
+    "startParts": [
+      "picture",
+      "turning-medal",
+      "trend-line",
+      "slider",
+      "confirm-slider"
+    ],
+    "parts": [
+      { "name": "picture", "label": "Picture" },
+      { "name": "turning-medal", "label": "3D coin" },
+      { "name": "trend-line", "label": "Chart" },
+      { "name": "slider", "label": "Slider" },
+      { "name": "confirm-slider", "label": "Slide to pay" },
+      { "name": "switch", "label": "Switch" }
+    ],
+    "screen": {
+      "title": "Olive Room",
+      "photo": "A bowl of hair color and a brush",
+      "medal": "Your tenth visit is on us",
+      "medalRecord": "10",
+      "medalDate": "Visits",
+      "visits": [2, 3, 3, 5, 6, 8, 9],
+      "visitsLabel": "Visits this year",
+      "tip": "Tip {percent}%",
+      "tipLabel": "Tip",
+      "remind": "Remind me",
+      "pay": "Slide to pay $65",
+      "paid": "Paid"
+    }
   }
 }

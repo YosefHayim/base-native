@@ -10,10 +10,8 @@ export const legalFacts = {
   refundDays: 14,
   // The longest that sending the money back may take in Europe and in Israel.
   payBackDays: 14,
-  firstPrice: '$99',
-  // So many people pay the first price, everybody after them the later one.
-  firstBuyers: 10,
-  laterPrice: '$149',
+  // It goes up later. The later price is not decided, so none is named.
+  launchPrice: '$29.99',
 }
 
 export function writeFacts(text: string) {
@@ -22,7 +20,5 @@ export function writeFacts(text: string) {
     .replaceAll('{polarEmail}', legalFacts.polarEmail)
     .replaceAll('{refundDays}', `${legalFacts.refundDays}`)
     .replaceAll('{payBackDays}', `${legalFacts.payBackDays}`)
-    .replaceAll('{firstPrice}', legalFacts.firstPrice)
-    .replaceAll('{firstBuyers}', `${legalFacts.firstBuyers}`)
-    .replaceAll('{laterPrice}', legalFacts.laterPrice)
+    .replaceAll('{launchPrice}', legalFacts.launchPrice)
 }
