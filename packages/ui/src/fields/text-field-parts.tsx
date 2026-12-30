@@ -30,6 +30,10 @@ export interface TextFieldProps {
   value: string
   placeholder: string
   onChangeText: (typedText: string) => void
+  // Enter in a browser, and the key that ends typing on a phone.
+  onSubmitEditing?: () => void
+  // The cursor is in the field as soon as it appears.
+  autoFocus?: boolean
   kind?: FieldKind
   disabled?: boolean
   invalid?: boolean
@@ -104,6 +108,8 @@ export function TextFieldInput({
     value,
     placeholder,
     onChangeText,
+    onSubmitEditing,
+    autoFocus = false,
     kind = 'text',
     disabled: isDisabled = false,
     invalid: isInvalid = false,
@@ -128,6 +134,11 @@ export function TextFieldInput({
     onChangeText(nextTypedText)
   }
 
+  // The app gets no key event, because it has the typed text already.
+  function handleSubmit() {
+    onSubmitEditing?.()
+  }
+
   function showField(fieldLook: StyleProp<TextStyle>) {
     return (
       <TextInput
@@ -136,6 +147,7 @@ export function TextFieldInput({
         aria-disabled={isDisabled}
         aria-invalid={isInvalid}
         autoCapitalize={autoCapitalize}
+        autoFocus={autoFocus}
         editable={isDisabled == false}
         keyboardType={keyboardType}
         placeholder={placeholder}
@@ -146,6 +158,7 @@ export function TextFieldInput({
         onBlur={handleBlur}
         onChangeText={handleType}
         onFocus={handleFocus}
+        onSubmitEditing={handleSubmit}
       />
     )
   }
