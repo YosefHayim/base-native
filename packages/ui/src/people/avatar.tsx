@@ -1,10 +1,4 @@
-import {
-  Children,
-  createContext,
-  type ReactNode,
-  useContext,
-  useState,
-} from 'react'
+import { Children, type ReactNode, useContext, useState } from 'react'
 import {
   Image,
   type ImageStyle,
@@ -19,6 +13,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
+import { type AvatarSize, SharedAvatarSize } from './avatar-size'
 import type { DrawnPerson } from './people-description'
 import type { PeopleLook } from './people-look'
 import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
@@ -27,8 +22,6 @@ export type { AvatarDrawingFamily } from './avatar-drawing'
 export type { DrawnPerson } from './people-description'
 export type { PeopleLook } from './people-look'
 export type { Presence } from './presence-mark'
-
-type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
 
 interface AvatarProps {
   name?: string
@@ -94,8 +87,6 @@ interface LettersProps {
   children: ReactNode
   look: StyleProp<TextStyle>
 }
-
-const SharedAvatarSize = createContext<AvatarSize>('md')
 
 function Letters({ children, look }: LettersProps) {
   if (typeof children == 'string') {

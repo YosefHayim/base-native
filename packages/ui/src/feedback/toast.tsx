@@ -1,5 +1,4 @@
 import {
-  createContext,
   type ReactNode,
   type RefObject,
   useContext,
@@ -48,6 +47,7 @@ import {
 } from './toast-pile-places'
 import { pickToastPlace } from './toast-place'
 import { readRoute } from './toast-route'
+import { SharedEdge, type SharedToast, SharedToastContext } from './toast-share'
 import {
   pickStayMilliseconds,
   type ShownToast,
@@ -69,7 +69,7 @@ import {
   type ToastEdge,
   useSwipeAway,
 } from './use-swipe-away'
-import { type FlightMoves, useToastFlight } from './use-toast-flight'
+import { useToastFlight } from './use-toast-flight'
 
 export { type ToastVariant, toast } from './toast-shelf'
 
@@ -163,14 +163,6 @@ interface ToastCardProps {
   usualDuration: number
   showCloseButton: boolean
   closeLabel: string
-}
-
-interface SharedToast {
-  variant: ToastVariant
-  // Null when the toast has nobody to tell that it was closed.
-  dismiss: (() => void) | null
-  // How its sign and its words move while it comes out of its button.
-  flightMoves: FlightMoves | null
 }
 
 interface FlightLook {
@@ -1536,8 +1528,5 @@ function useToastPart(): SharedToast {
 
   return sharedPart
 }
-
-const SharedToastContext = createContext<SharedToast | null>(null)
-const SharedEdge = createContext<ToastEdge>('bottom')
 
 prepareStyles(createStyles)

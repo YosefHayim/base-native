@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -10,12 +10,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
-
-interface CollapsibleOpen {
-  isOpen: boolean
-  isDisabled: boolean
-  changeOpen: (nextOpen: boolean) => void
-}
+import { type CollapsibleOpen, SharedCollapsibleOpen } from './collapsible-open'
 
 interface CollapsibleProps {
   open?: boolean
@@ -175,8 +170,5 @@ function pickTriggerLook(
 
   return [styles.trigger, style]
 }
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedCollapsibleOpen = createContext<CollapsibleOpen | null>(null)
 
 prepareStyles(createStyles)

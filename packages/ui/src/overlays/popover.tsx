@@ -1,7 +1,5 @@
 import {
-  createContext,
   type ReactNode,
-  type RefObject,
   useContext,
   useId,
   useLayoutEffect,
@@ -29,20 +27,7 @@ import {
   type PanelAlign,
   type PanelSide,
 } from './floating-panel-rules'
-
-interface PopoverShared {
-  isOpen: boolean
-  changeOpen: (nextOpen: boolean) => void
-  // The panel stands at the anchor, and without one at the trigger.
-  anchorRef: RefObject<ViewInstance | null>
-  triggerRef: RefObject<ViewInstance | null>
-  // A screen reader calls the panel like its title, and without one like the
-  // button that opened it.
-  titleId: string
-  triggerId: string
-  hasTitle: boolean
-  tellHasTitle: (hasTitle: boolean) => void
-}
+import { type PopoverShared, SharedPopover } from './popover-share'
 
 interface PopoverProps {
   open?: boolean
@@ -296,7 +281,5 @@ function usePopover(): PopoverShared {
 
   return popover
 }
-
-const SharedPopover = createContext<PopoverShared | null>(null)
 
 prepareStyles(createStyles)

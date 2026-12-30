@@ -1,6 +1,5 @@
 import {
   Children,
-  createContext,
   isValidElement,
   type ReactElement,
   type ReactNode,
@@ -56,6 +55,7 @@ import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
 import type { PageSide, TabListSize } from './tabs-opening'
 import { writeTabId } from './tabs-page-rules'
 import { type TabPage, TabsPages } from './tabs-pages'
+import { SharedTabs, SharedTabsList } from './tabs-share'
 import { StillMarker } from './tabs-still-marker'
 
 type TabsOrientation = 'horizontal' | 'vertical'
@@ -71,7 +71,7 @@ interface TabsProps {
   entrance?: EntrancePreset
 }
 
-interface TabsState {
+export interface TabsState {
   tabsId: string
   selectedTab: string | null
   // The first page is simply there, and every page after it fades in.
@@ -84,8 +84,6 @@ interface TabsState {
   selectTab: (nextTab: string) => void
   rememberDisabledTab: (tab: string, isDisabled: boolean) => void
 }
-
-const SharedTabs = createContext<TabsState | null>(null)
 
 export function Tabs({
   children,
@@ -230,15 +228,13 @@ interface TabsListProps {
   variant?: TabsListVariant
 }
 
-interface TabsListState {
+export interface TabsListState {
   variant: TabsListVariant
   pageSide: PageSide
   marker: MarkerChoices
   // The moving marker is drawn. Before that the open tab draws its own.
   isMarkerReady: boolean
 }
-
-const SharedTabsList = createContext<TabsListState | null>(null)
 
 export function TabsList({
   children,
