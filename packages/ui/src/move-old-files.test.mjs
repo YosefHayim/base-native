@@ -664,7 +664,13 @@ function leavesAFileWithANewName() {
   openApp(files, function moves({ readAppFile, runCommand }) {
     runCommand('move')
 
-    const { stdout } = runCommand('add', 'gift-card', '--replace')
+    // The fixture has a node_modules folder, so add would install for real.
+    const { stdout } = runCommand(
+      'add',
+      'gift-card',
+      '--replace',
+      '--no-install',
+    )
 
     expect(stdout).toContain('Not from Touchmade, so they stay')
     expect(readAppFile('components/ui/gift-card.tsx')).toBe(
