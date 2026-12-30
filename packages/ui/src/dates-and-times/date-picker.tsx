@@ -43,6 +43,9 @@ interface DatePickerProps extends DateLimits {
   value?: Date | null
   defaultValue?: Date | null
   onValueChange?: (moment: Date | null) => void
+  // The first and the last day, for the range layouts.
+  range?: CalendarSpan | null
+  defaultRange?: CalendarSpan | null
   onRangeChange?: (range: CalendarSpan) => void
   minuteStep?: number
   clock?: Clock
@@ -57,6 +60,8 @@ export function DatePicker({
   value,
   defaultValue = null,
   onValueChange,
+  range,
+  defaultRange = null,
   onRangeChange,
   minDate,
   maxDate,
@@ -107,6 +112,8 @@ export function DatePicker({
         <SpanPicker
           hasPresets={layout == 'rangePresets'}
           limits={limits}
+          passedSpan={range}
+          startingSpan={defaultRange}
           words={words}
           onSpanChange={onRangeChange}
         />

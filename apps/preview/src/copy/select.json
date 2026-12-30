@@ -170,7 +170,7 @@
     {
       "name": "SelectItem children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "What the control draws. The field shows its words, also when they are several, such as Pack of {size}, or stand beside an icon."
     },
     {
       "name": "SelectItem disabled",

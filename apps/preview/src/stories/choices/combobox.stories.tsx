@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, screen } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import {
   Combobox,
   ComboboxContent,
@@ -70,6 +72,81 @@ async function showsThePresetLabel({ canvas }: PlayStep) {
 export const PresetValue: Story = {
   render: ComboboxShowcase,
   play: showsThePresetLabel,
+}
+
+const SOLD_OUT = 'pack-12'
+const PACK_WORDS = 'Pack of '
+
+function FruitOfTheApp() {
+  const [fruit, setFruit] = useState<string | null>(null)
+
+  function takeFruit(nextFruit: string | null) {
+    if (nextFruit != SOLD_OUT) {
+      setFruit(nextFruit)
+    }
+  }
+
+  function forgetFruit() {
+    setFruit(null)
+  }
+
+  return (
+    <View style={looks.field}>
+      <Combobox entrance="none" value={fruit} onValueChange={takeFruit}>
+        <ComboboxInput label="Fruit" />
+
+        <ComboboxContent>
+          <ComboboxItem value="apple">{copy.apple}</ComboboxItem>
+          <ComboboxItem value="pack-6">
+            {PACK_WORDS}
+            {6}
+          </ComboboxItem>
+          <ComboboxItem value={SOLD_OUT}>
+            {PACK_WORDS}
+            {12}
+          </ComboboxItem>
+        </ComboboxContent>
+      </Combobox>
+
+      <Button label="Forget" onPress={forgetFruit} />
+    </View>
+  )
+}
+
+async function followsTheChoiceOfTheApp({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByLabelText('Fruit')
+  const arrow = canvas.getByRole('button', { name: 'Show choices' })
+  const forget = canvas.getByRole('button', { name: 'Forget' })
+
+  async function choose(name: string) {
+    await userEvent.click(arrow)
+    await userEvent.click(await screen.findByRole('option', { name }))
+  }
+
+  await choose(copy.apple)
+  await expect(field).toHaveValue(copy.apple)
+
+  await userEvent.click(forget)
+  await expect(field).toHaveValue('')
+
+  await choose('Pack of 6')
+  await expect(field).toHaveValue('Pack of 6')
+
+  // The app refuses this one, so the field stays with what the app has.
+  await choose('Pack of 12')
+  await expect(field).toHaveValue('Pack of 6')
+
+  await userEvent.clear(field)
+  await userEvent.type(field, 'App')
+  await expect(field).toHaveValue('App')
+
+  await userEvent.click(forget)
+  await expect(field).toHaveValue('')
+}
+
+export const ChoiceOfTheApp: Story = {
+  render: FruitOfTheApp,
+  play: followsTheChoiceOfTheApp,
 }
 
 function ComboboxReading({ direction }: { direction: Direction }) {

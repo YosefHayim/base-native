@@ -90,6 +90,27 @@ export function isSpanAllowed(
   )
 }
 
+export function isSameSpan(
+  span: CalendarSpan | null,
+  otherSpan: CalendarSpan | null,
+): boolean {
+  const hasSameFirstDay = isSameDayOrNone(span?.from, otherSpan?.from)
+  const hasSameLastDay = isSameDayOrNone(span?.to, otherSpan?.to)
+
+  return hasSameFirstDay && hasSameLastDay
+}
+
+function isSameDayOrNone(
+  day: Date | null | undefined,
+  otherDay: Date | null | undefined,
+): boolean {
+  if (day == null || otherDay == null) {
+    return day == otherDay
+  }
+
+  return isSameDay(day, otherDay)
+}
+
 export function writeLongDay(day: Date, locale: string | undefined): string {
   return day.toLocaleDateString(locale, {
     day: 'numeric',

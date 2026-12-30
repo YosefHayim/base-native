@@ -253,7 +253,7 @@ export function Dialog({
               onPress={handleRequestClose}
             />
           </Animated.View>
-          <ToastWindow card={cardPlaces}>
+          <ToastWindow card={cardPlaces} isOpen={isOpen}>
             <Animated.View
               ref={focusWindow}
               tabIndex={-1}

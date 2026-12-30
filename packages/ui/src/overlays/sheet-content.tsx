@@ -295,7 +295,13 @@ export function SheetContent({
 
           <SharedSheetPanelContext value={panel}>
             <WindowTop coversBars={room.coversBars}>
-              <ToastFloor height={toastFloor}>{children}</ToastFloor>
+              <ToastFloor
+                height={toastFloor}
+                isOpen={isOpen}
+                isUnderStatusBar={isAtBottom == false}
+              >
+                {children}
+              </ToastFloor>
             </WindowTop>
           </SharedSheetPanelContext>
 

@@ -7,8 +7,10 @@ import {
   useId,
   useLayoutEffect,
   useRef,
+  useState,
 } from 'react'
 import {
+  type LayoutChangeEvent,
   Modal,
   Pressable,
   type StyleProp,
@@ -20,7 +22,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import {
+  readCardPlaces,
+  ToastWindow,
+  UNKNOWN_CARD,
+} from '../feedback/toast-window'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -218,12 +225,18 @@ export function AlertDialogContent({
   style,
 }: AlertDialogContentProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const openFlags = useAlertDialogOpen()
   const { isOpen, titleId, questionRef } = openFlags
   const room = useModalRoom()
   const goBack = useWindowBackButton(openFlags.isOpen, keepAsking)
   const widthLook = pickContentWidth(size, looks)
   const arrangement = pickContentArrangement(layout, looks)
+  const [cardPlaces, setCardPlaces] = useState(UNKNOWN_CARD)
+
+  function measureCard(event: LayoutChangeEvent) {
+    setCardPlaces(readCardPlaces(event))
+  }
 
   useLayoutEffect(
     function startOnQuestion() {
@@ -269,24 +282,27 @@ export function AlertDialogContent({
           style={[
             looks.center,
             {
-              marginTop: room.top,
-              marginBottom: room.bottom + room.keyboard,
+              paddingTop: design.dialogGap + room.top,
+              paddingBottom: design.dialogGap + room.bottom + room.keyboard,
             },
           ]}
         >
-          <View
-            accessibilityViewIsModal
-            aria-labelledby={titleId}
-            aria-modal
-            ref={questionRef}
-            role="alertdialog"
-            style={[looks.content, arrangement, widthLook, style]}
-            tabIndex={-1}
-          >
-            <WindowTop coversBars={room.coversBars}>
-              <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
-            </WindowTop>
-          </View>
+          <ToastWindow card={cardPlaces} isOpen={isOpen}>
+            <View
+              accessibilityViewIsModal
+              aria-labelledby={titleId}
+              aria-modal
+              ref={questionRef}
+              role="alertdialog"
+              style={[looks.content, arrangement, widthLook, style]}
+              tabIndex={-1}
+              onLayout={measureCard}
+            >
+              <WindowTop coversBars={room.coversBars}>
+                <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
+              </WindowTop>
+            </View>
+          </ToastWindow>
         </View>
       </View>
     </Modal>

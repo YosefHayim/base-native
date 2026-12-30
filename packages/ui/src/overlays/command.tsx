@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import {
+  type LayoutChangeEvent,
   Modal,
   Platform,
   Pressable,
@@ -20,6 +21,11 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
+import {
+  readCardPlaces,
+  ToastWindow,
+  UNKNOWN_CARD,
+} from '../feedback/toast-window'
 import { SearchLine } from '../fields/search-line'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useSharedWords } from '../hooks/use-words'
@@ -206,6 +212,11 @@ export function CommandDialog({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const room = useModalRoom()
+  const [cardPlaces, setCardPlaces] = useState(UNKNOWN_CARD)
+
+  function measureCard(event: LayoutChangeEvent) {
+    setCardPlaces(readCardPlaces(event))
+  }
 
   function handleClosePress() {
     onOpenChange(false)
@@ -234,33 +245,36 @@ export function CommandDialog({
       >
         <WindowBackdrop style={looks.scrim} onPress={handleClosePress} />
 
-        <View
-          accessibilityViewIsModal
-          ref={focusWindow}
-          style={[looks.dialogCard, style]}
-          tabIndex={-1}
-        >
-          <View style={looks.dialogHeading}>
-            <View style={looks.dialogCopy}>
-              <Text accessibilityRole="header" style={looks.dialogTitle}>
-                {title}
-              </Text>
-              <Text style={looks.dialogDescription}>{description}</Text>
+        <ToastWindow card={cardPlaces} isOpen={open}>
+          <View
+            accessibilityViewIsModal
+            ref={focusWindow}
+            style={[looks.dialogCard, style]}
+            tabIndex={-1}
+            onLayout={measureCard}
+          >
+            <View style={looks.dialogHeading}>
+              <View style={looks.dialogCopy}>
+                <Text accessibilityRole="header" style={looks.dialogTitle}>
+                  {title}
+                </Text>
+                <Text style={looks.dialogDescription}>{description}</Text>
+              </View>
+
+              <CommandDialogClose
+                isShown={showCloseButton}
+                words={passedWords}
+                onPress={handleClosePress}
+              />
             </View>
 
-            <CommandDialogClose
-              isShown={showCloseButton}
-              words={passedWords}
-              onPress={handleClosePress}
-            />
+            <WindowTop coversBars={room.coversBars}>
+              <SharedStartsInField value={Platform.OS == 'web'}>
+                <Command>{children}</Command>
+              </SharedStartsInField>
+            </WindowTop>
           </View>
-
-          <WindowTop coversBars={room.coversBars}>
-            <SharedStartsInField value={Platform.OS == 'web'}>
-              <Command>{children}</Command>
-            </SharedStartsInField>
-          </WindowTop>
-        </View>
+        </ToastWindow>
       </View>
     </Modal>
   )

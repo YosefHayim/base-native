@@ -27,6 +27,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { opensPanel } from '../overlays/panel-keys'
 import { PanelRow } from '../overlays/panel-row'
+import { areOnlyWords, readPlainWords } from '../words-and-labels/plain-words'
 import { Text } from '../words-and-labels/text'
 
 export type NativeSelectSize = 'sm' | 'md'
@@ -77,7 +78,7 @@ function PlainWords({ children, style }: PlainWordsProps) {
     return null
   }
 
-  if (typeof children == 'string') {
+  if (areOnlyWords(children)) {
     return <Text style={style}>{children}</Text>
   }
 
@@ -150,6 +151,7 @@ export function NativeSelect({
     onValueChange,
   )
   const chosenLabel = readChosenLabel(children, selectedChoice)
+  const spokenLabel = readPlainWords(chosenLabel)
   const sizeLook = pickSizeLook(size, looks)
 
   function closeList() {
@@ -185,7 +187,7 @@ export function NativeSelect({
       <SharedNativeSelect value={share}>
         <View ref={anchorNode} collapsable={false} style={looks.anchor}>
           <Pressable
-            accessibilityLabel={nameWithChoice(label, chosenLabel)}
+            accessibilityLabel={nameWithChoice(label, spokenLabel)}
             accessibilityRole="combobox"
             aria-disabled={disabled}
             aria-expanded={isListOpen}

@@ -42,6 +42,7 @@ import {
 import { opensPanel } from '../overlays/panel-keys'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
+import { areOnlyWords, readPlainWords } from '../words-and-labels/plain-words'
 import { Text, TextInput } from '../words-and-labels/text'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -214,10 +215,8 @@ interface ComboboxValueProps {
 }
 
 function SlotWords({ children, style }: SlotWordsProps) {
-  const words = readWords(children)
-
-  if (words != null) {
-    return <Text style={style}>{words}</Text>
+  if (areOnlyWords(children)) {
+    return <Text style={style}>{children}</Text>
   }
 
   return children
@@ -267,16 +266,31 @@ export function Combobox(props: ComboboxProps) {
   const [isFieldUntouched, setIsFieldUntouched] = useState(true)
   const [knownChoices, setKnownChoices] = useState<readonly KnownChoice[]>([])
   const pickedChoice = readPickedChoice(isControlled, props.value, storedChoice)
-  const pickedLabel = readPickedLabel({
-    knownChoices,
-    pickedChoice,
-    storedChoice,
-    storedLabel,
-  })
+  const [followedChoice, setFollowedChoice] = useState(pickedChoice)
+  const pickedLabel =
+    findPresetLabel(props.children, pickedChoice) ??
+    readPickedLabel({
+      knownChoices,
+      pickedChoice,
+      storedChoice,
+      storedLabel,
+    })
   let untouchedLabel: string | null = null
 
   if (isFieldUntouched) {
-    untouchedLabel = findPresetLabel(props.children, pickedChoice)
+    untouchedLabel = pickedLabel
+  }
+
+  // The app chose something else, which goes before what is typed so far.
+  if (pickedChoice != followedChoice) {
+    setFollowedChoice(pickedChoice)
+    forgetTyped()
+  }
+
+  // The field then shows the choice, which is the app's when it passes one.
+  function forgetTyped() {
+    setTypedWords('')
+    setIsFieldUntouched(true)
   }
 
   function rememberChoice(choice: string, label: string) {
@@ -367,8 +381,7 @@ export function Combobox(props: ComboboxProps) {
 
     setStoredChoice(choice)
     setStoredLabel(label)
-    setTypedWords(label)
-    setIsFieldUntouched(false)
+    forgetTyped()
     publishPicked(props.onValueChange, choice)
     setIsOpen(false)
   }
@@ -380,8 +393,7 @@ export function Combobox(props: ComboboxProps) {
 
     setStoredChoice(null)
     setStoredLabel(null)
-    setTypedWords('')
-    setIsFieldUntouched(false)
+    forgetTyped()
     publishPicked(props.onValueChange, null)
     setIsOpen(true)
   }
@@ -791,6 +803,7 @@ export function ComboboxChip({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useComboboxShared()
+  const chipWords = readPlainWords(children)
 
   function handleRemovePressEvent() {
     shared.clearPicked()
@@ -804,7 +817,7 @@ export function ComboboxChip({
         isBlocked={shared.isParentDisabled}
         isShown={showRemove}
         label={
-          nameWithChoice(words.removeChoice, children) ?? words.removeChoice
+          nameWithChoice(words.removeChoice, chipWords) ?? words.removeChoice
         }
         mark={<CloseMark color={design.mutedForeground} />}
         onPress={handleRemovePressEvent}
@@ -1120,14 +1133,6 @@ function readIsListEmpty(
   return kept.length == 0
 }
 
-function readWords(children: ReactNode): string | null {
-  if (typeof children == 'string') {
-    return children
-  }
-
-  return null
-}
-
 // The rows are not mounted until the list opens, so a value that was set
 // from the start finds its words in the elements themselves.
 export function findPresetLabel(
@@ -1154,13 +1159,7 @@ export function findPresetLabel(
 }
 
 function readChoiceLabel(children: ReactNode, choice: string): string {
-  const words = readWords(children)
-
-  if (words == null) {
-    return choice
-  }
-
-  return words
+  return readPlainWords(children) ?? choice
 }
 
 function readHint(hint: string | undefined): string {
