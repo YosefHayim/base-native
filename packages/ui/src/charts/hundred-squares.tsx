@@ -1,379 +1,23 @@
-import { useState } from 'react'
-import {
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import Svg from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { StyleSheet, View } from 'react-native'
+
 import { drawInsideRing } from '../design/inside-ring'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-import { MISSING_AMOUNT, writeKnownAmount } from './chart-amounts'
-import { ChartAmount, countMostLetters } from './chart-details'
-import type { FormatValue } from './chart-reading'
-import { writeExactShare } from './chart-share'
-import { SquareMark } from './hundred-squares-mark'
+import { ChartAmount } from './chart-details'
 import {
-  type CountedPart,
-  countParts,
-  findPartOfSquare,
-  findSquareAt,
-  SQUARE_COUNT,
-  SQUARES_IN_ROW,
-  type SquaresPart,
-} from './hundred-squares-rules'
-import { ScatterTouchArea } from './scatter-chart-touch'
+  type HundredSquaresProps,
+  type HundredSquaresState,
+  PartPress,
+  PartSwatch,
+  SquaresGrid,
+  useHundredSquares,
+  usePartRow,
+} from './hundred-squares-parts'
+import type { CountedPart } from './hundred-squares-rules'
 
 export type { SquaresPart } from './hundred-squares-rules'
-
-export interface HundredSquaresWords {
-  eachSquare: string
-  tooSmall: string
-  belowZero: string
-  empty: string
-  others: (count: number) => string
-  // Only heard, with a screen reader.
-  squares: (count: number) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    hundredSquares: HundredSquaresWords
-  }
-}
-
-interface HundredSquaresProps {
-  label: string
-  parts: readonly SquaresPart[]
-  // The name of the part that stands out. Null shows all of them alike.
-  value?: string | null
-  defaultValue?: string | null
-  onValueChange?: (partName: string | null) => void
-  formatValue?: FormatValue
-  // The smallest ones above this number become one part.
-  mostParts?: number
-  words?: Partial<HundredSquaresWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface SquaresProps {
-  parts: readonly CountedPart[]
-  side: number
-  shownName: string | null
-}
-
-interface PartRowProps {
-  part: CountedPart
-  place: number
-  isShown: boolean
-  words: HundredSquaresWords
-  amount: string
-  roomForAmount: number
-  mostLetters: number
-  onPress: () => void
-}
-
-const englishWords = {
-  eachSquare: 'Each square is 1%',
-  tooSmall: 'Too small for a square',
-  belowZero: 'Below zero, so not part of the whole',
-  empty: 'Nothing to share yet',
-  others(count: number) {
-    return `${count} others`
-  },
-  // Only heard, with a screen reader.
-  squares(count: number) {
-    if (count == 1) {
-      return '1 square'
-    }
-
-    return `${count} squares`
-  },
-}
-
-export function HundredSquares({
-  label,
-  parts,
-  value,
-  defaultValue = null,
-  onValueChange,
-  formatValue = String,
-  mostParts = 5,
-  words: passedWords,
-  style,
-  entrance,
-}: HundredSquaresProps) {
-  const styles = useStyles(createStyles)
-  const words = useWords('hundredSquares', englishWords, passedWords)
-  const isRightToLeft = useRightToLeft()
-  const [width, setWidth] = useState(0)
-  const [chosenName, changeChosenName] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
-  const [touchedName, setTouchedName] = useState<string | null>(null)
-
-  const countedParts = countParts({
-    parts,
-    mostParts,
-    writeOthers: words.others,
-  })
-
-  const shownName = touchedName ?? chosenName
-  const isWide = width >= NARROWEST_ROW
-  let side = Math.min(width, WIDEST_GRID)
-  let widthOfNames = width
-
-  if (isWide) {
-    side = GRID_BESIDE_NAMES
-    widthOfNames = width - GRID_BESIDE_NAMES - GAP_BESIDE_GRID
-  }
-
-  const mostLetters = countMostLetters(countedParts.map(writeAmount))
-
-  function writeAmount({ amount }: CountedPart) {
-    return writeKnownAmount(amount, formatValue)
-  }
-
-  const hasSquares = countedParts.some(function hasSquare({ squares }) {
-    return squares > 0
-  })
-
-  const spokenParts = countedParts.map(function writePart({ name, squares }) {
-    return `${name} ${words.squares(squares)}`
-  })
-
-  const squaresName = countedParts.map(function writeCount({ name, squares }) {
-    return `${name} ${squares}`
-  })
-
-  let caption = words.eachSquare
-  let spokenChart = `${label}: ${spokenParts.join(', ')}`
-
-  if (hasSquares == false) {
-    caption = words.empty
-    spokenChart = `${label}: ${words.empty}`
-  }
-
-  function measureWidth(event: LayoutChangeEvent) {
-    setWidth(event.nativeEvent.layout.width)
-  }
-
-  function touchSquare(place: { x: number; y: number }) {
-    const square = findSquareAt(place, side)
-    const touchedPart = findPartOfSquare(countedParts, square)
-
-    setTouchedName(touchedPart?.name ?? null)
-  }
-
-  function stopTouching() {
-    setTouchedName(null)
-  }
-
-  return (
-    <Entrance preset={entrance} style={[styles.frame, style]}>
-      <View
-        accessibilityLabel={label}
-        onLayout={measureWidth}
-        role="group"
-        style={[styles.chart, isWide && styles.wideChart]}
-      >
-        <View style={[styles.gridColumn, isWide && styles.gridBesideNames]}>
-          <View accessibilityLabel={spokenChart} accessible={true} role="img">
-            <View style={styles.grid}>
-              {width > 0 && (
-                <View style={isRightToLeft && styles.mirrored}>
-                  <CrossFade name={squaresName.join(', ')}>
-                    <Squares
-                      parts={countedParts}
-                      shownName={shownName}
-                      side={side}
-                    />
-                  </CrossFade>
-                </View>
-              )}
-
-              <ScatterTouchArea
-                isRightToLeft={isRightToLeft}
-                onLeave={stopTouching}
-                onTouch={touchSquare}
-                plotWidth={side}
-              />
-            </View>
-          </View>
-
-          <Text style={styles.quiet}>{caption}</Text>
-        </View>
-
-        {countedParts.length > 0 && (
-          <View style={[styles.names, isWide && styles.namesBesideGrid]}>
-            {countedParts.map(function showPart(part, place) {
-              function pressPart() {
-                let nextName: string | null = part.name
-
-                if (chosenName == part.name) {
-                  nextName = null
-                }
-
-                changeChosenName(nextName)
-              }
-
-              return (
-                <PartRow
-                  amount={writeAmount(part)}
-                  isShown={part.name == shownName}
-                  key={part.name}
-                  mostLetters={mostLetters}
-                  onPress={pressPart}
-                  part={part}
-                  place={place}
-                  roomForAmount={widthOfNames * WIDEST_AMOUNTS}
-                  words={words}
-                />
-              )
-            })}
-          </View>
-        )}
-      </View>
-    </Entrance>
-  )
-}
-
-function Squares({ parts, side, shownName }: SquaresProps) {
-  const squareSide = (side - SQUARE_GAP * (SQUARES_IN_ROW - 1)) / SQUARES_IN_ROW
-
-  // A part without a square can't stand out, so the others don't step back.
-  const hasShownSquares = parts.some(function isShown({ name, squares }) {
-    return name == shownName && squares > 0
-  })
-
-  const squares = Array.from({ length: SQUARE_COUNT }).keys()
-
-  return (
-    <Svg height={side} width={side}>
-      {Array.from(squares, function drawSquare(square) {
-        const part = findPartOfSquare(parts, square)
-        const column = square % SQUARES_IN_ROW
-        const row = Math.floor(square / SQUARES_IN_ROW)
-        const isBehind = hasShownSquares && part?.name != shownName
-        let place: number | null = null
-
-        if (part != null) {
-          place = parts.indexOf(part)
-        }
-
-        return (
-          <SquareMark
-            color={part?.color}
-            isBehind={isBehind}
-            key={square}
-            place={place}
-            side={squareSide}
-            x={column * (squareSide + SQUARE_GAP)}
-            y={row * (squareSide + SQUARE_GAP)}
-          />
-        )
-      })}
-    </Svg>
-  )
-}
-
-function PartRow({
-  part,
-  place,
-  isShown,
-  words,
-  amount,
-  roomForAmount,
-  mostLetters,
-  onPress,
-}: PartRowProps) {
-  const styles = useStyles(createStyles)
-  const locale = useLocale()
-  const spokenWords = [part.name, amount]
-  const isPartOfWhole = part.share != null
-  const isTooSmall = isPartOfWhole && part.amount > 0 && part.squares == 0
-  let writtenShare = MISSING_AMOUNT
-  let note = part.joinedNames.join(', ')
-
-  if (part.share != null) {
-    writtenShare = writeExactShare(part.share, locale)
-    spokenWords.push(writtenShare, words.squares(part.squares))
-  }
-
-  if (isTooSmall) {
-    note = words.tooSmall
-  }
-
-  if (isPartOfWhole == false && part.amount < 0) {
-    note = words.belowZero
-  }
-
-  if (note != '') {
-    spokenWords.push(note)
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={spokenWords.join(', ')}
-      accessibilityRole="button"
-      aria-selected={isShown}
-      aria-pressed={isShown}
-      onPress={onPress}
-      style={[styles.row, isShown && styles.shownRow]}
-    >
-      <View style={styles.swatch}>
-        {isPartOfWhole && (
-          <Svg height={SWATCH_SIDE} width={SWATCH_SIDE}>
-            <SquareMark
-              color={part.color}
-              isBehind={false}
-              place={place}
-              side={SWATCH_SIDE}
-              x={0}
-              y={0}
-            />
-          </Svg>
-        )}
-      </View>
-
-      <View style={styles.nameColumn}>
-        <Text numberOfLines={2} style={styles.name}>
-          {part.name}
-        </Text>
-        {note != '' && <Text style={styles.quiet}>{note}</Text>}
-      </View>
-
-      <View style={styles.numbers}>
-        <Text style={styles.share}>{writtenShare}</Text>
-
-        {/* Without a number, one dash says enough. */}
-        {amount != MISSING_AMOUNT && (
-          <ChartAmount
-            mostLetters={mostLetters}
-            room={roomForAmount}
-            style={styles.amount}
-          >
-            {amount}
-          </ChartAmount>
-        )}
-      </View>
-    </Pressable>
-  )
-}
+export type { HundredSquaresWords } from './hundred-squares-words'
 
 // The name keeps its room, and longer amounts are written smaller.
 const WIDEST_AMOUNTS = 0.5
@@ -384,6 +28,105 @@ const WIDEST_GRID = 342
 const GRID_BESIDE_NAMES = 240
 const NARROWEST_ROW = 480
 const ROW_INSET = 10
+
+export function HundredSquares(settings: HundredSquaresProps) {
+  const { label, style, entrance } = settings
+  const styles = useStyles(createStyles)
+  const chart = useHundredSquares(settings, {
+    widestGrid: WIDEST_GRID,
+    gridBesideNames: GRID_BESIDE_NAMES,
+    gapBesideGrid: GAP_BESIDE_GRID,
+    narrowestRow: NARROWEST_ROW,
+  })
+  const { isWide } = chart
+
+  return (
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <View
+        accessibilityLabel={label}
+        onLayout={chart.measureWidth}
+        role="group"
+        style={[styles.chart, isWide && styles.wideChart]}
+      >
+        <View style={[styles.gridColumn, isWide && styles.gridBesideNames]}>
+          <SquaresGrid
+            chart={chart}
+            mirroredStyle={styles.mirrored}
+            squareGap={SQUARE_GAP}
+            style={styles.grid}
+          />
+
+          <Text style={styles.quiet}>{chart.caption}</Text>
+        </View>
+
+        {chart.parts.length > 0 && (
+          <View style={[styles.names, isWide && styles.namesBesideGrid]}>
+            {chart.parts.map(function showPart(part, place) {
+              return (
+                <PartRow
+                  chart={chart}
+                  key={part.name}
+                  part={part}
+                  place={place}
+                />
+              )
+            })}
+          </View>
+        )}
+      </View>
+    </Entrance>
+  )
+}
+
+// The sign and name of a part, then its share and its amount.
+function PartRow({
+  chart,
+  part,
+  place,
+}: {
+  chart: HundredSquaresState
+  part: CountedPart
+  place: number
+}) {
+  const styles = useStyles(createStyles)
+  const row = usePartRow(chart, part)
+
+  return (
+    <PartPress
+      chart={chart}
+      part={part}
+      row={row}
+      style={[styles.row, row.isShown && styles.shownRow]}
+    >
+      <View style={styles.swatch}>
+        {row.isPartOfWhole && (
+          <PartSwatch part={part} place={place} side={SWATCH_SIDE} />
+        )}
+      </View>
+
+      <View style={styles.nameColumn}>
+        <Text numberOfLines={2} style={styles.name}>
+          {part.name}
+        </Text>
+        {row.note != '' && <Text style={styles.quiet}>{row.note}</Text>}
+      </View>
+
+      <View style={styles.numbers}>
+        <Text style={styles.share}>{row.writtenShare}</Text>
+
+        {row.hasAmount && (
+          <ChartAmount
+            mostLetters={chart.mostLetters}
+            room={chart.widthOfNames * WIDEST_AMOUNTS}
+            style={styles.amount}
+          >
+            {row.amount}
+          </ChartAmount>
+        )}
+      </View>
+    </PartPress>
+  )
+}
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
