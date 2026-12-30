@@ -7,7 +7,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { ColorToken } from '../design/design'
 import type { SomeWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
@@ -159,7 +159,7 @@ export function AddToCalendar({
   return (
     <Entrance preset={entrance} style={style}>
       <View ref={button} collapsable={false}>
-        <Button
+        <StatusButton
           disabled={disabled || hasTime == false}
           entrance="none"
           failedReason={words.didNotOpen(failedName)}

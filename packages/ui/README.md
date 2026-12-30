@@ -131,7 +131,7 @@ Give it [touchmade.dev/llms.txt](https://touchmade.dev/llms.txt), the list of al
 - Expo 58 or 59, with React 19.3 and React Native 0.88 or 0.89.
 - iPhone, Android or the web.
 - The `touchmade` package, for the parts that components share.
-- `react-native-svg` only for components that draw with it. 67 of the 371 work without it.
+- `react-native-svg` only for components that draw with it. 69 of the 371 work without it.
 
 There is no Babel plugin and nothing to set up. The components use the `StyleSheet` and `Animated` of React Native.
 

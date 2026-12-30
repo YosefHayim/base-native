@@ -259,6 +259,27 @@
     "page": "https://touchmade.dev/components/button"
   },
   {
+    "name": "status-button",
+    "title": "Status button",
+    "group": "Actions",
+    "description": "A button that says what its press is doing: it works, it is done, or it failed and why. It also says why it can't be pressed yet.",
+    "page": "https://touchmade.dev/components/button"
+  },
+  {
+    "name": "confirm-button",
+    "title": "Confirm button",
+    "group": "Actions",
+    "description": "A button that asks once more before it runs, and comes apart into the two answers.",
+    "page": "https://touchmade.dev/components/button"
+  },
+  {
+    "name": "count-button",
+    "title": "Count button",
+    "group": "Actions",
+    "description": "A button with a number or a dot at its corner for what is unread.",
+    "page": "https://touchmade.dev/components/button"
+  },
+  {
     "name": "button-group",
     "title": "Button group",
     "group": "Actions",

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 import {
   listPublishedNames,
+  PRESS_MOVEMENTS,
   writePackagePath,
 } from './src/component-copies.mjs'
 import {
@@ -77,7 +78,14 @@ export function listExports() {
     return [`${PARTS}${name}`, describeFile(name)]
   })
 
-  return { ...Object.fromEntries([...namedFiles, ...partFiles]), ...ICONS }
+  const movementFiles = PRESS_MOVEMENTS.map(function describeMovement(name) {
+    return [`./press-movements/${name}`, describeFile(name)]
+  })
+
+  return {
+    ...Object.fromEntries([...namedFiles, ...partFiles, ...movementFiles]),
+    ...ICONS,
+  }
 }
 
 function writeExports() {

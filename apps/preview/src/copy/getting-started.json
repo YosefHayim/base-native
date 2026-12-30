@@ -54,7 +54,7 @@
     },
     {
       "id": "missing-svg",
-      "message": "Unable to resolve \"react-native-svg\" from \"node_modules/touchmade/src/buttons/button-liquid.tsx\"",
+      "message": "Unable to resolve \"react-native-svg\" from \"node_modules/touchmade/src/buttons/press-movements/liquid-plate.tsx\"",
       "meaning": "The component needs `react-native-svg`, and it isn't installed. Install it, then stop Expo and start it again.",
       "command": "npx expo install react-native-svg"
     },

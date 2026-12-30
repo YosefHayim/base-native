@@ -154,11 +154,22 @@ const FOLDERS_OF_ICONS = [
   { folder: '/moving/', ending: '-moving', published: 'moving-icons' },
 ]
 
+// How a button moves when it is pressed. People pick one by its name.
+export const PRESS_MOVEMENTS = ['liquid', 'jelly', 'key', 'ink', 'magnet']
+
 // What people use by name is touchmade/button, and a single icon is
 // touchmade/icons/bell. What only belongs to a component is
 // touchmade/parts/button-pose.
 export function writePackagePath(importPath) {
   const name = basename(importPath)
+
+  if (
+    importPath.includes('/press-movements/') &&
+    PRESS_MOVEMENTS.includes(name)
+  ) {
+    return `${PACKAGE}/press-movements/${name}`
+  }
+
   const iconFolder = FOLDERS_OF_ICONS.find(function holdsIcon(icons) {
     return importPath.includes(icons.folder) && name.endsWith(icons.ending)
   })

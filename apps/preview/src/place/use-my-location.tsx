@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { Icon, type IconName } from 'touchmade/icon'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/my-place.json'
@@ -80,7 +80,7 @@ function PlaceControl({
 }: PlaceControlProps) {
   return (
     <View style={styles.control} testID="use-my-location">
-      <Button
+      <StatusButton
         entrance="none"
         icon={<Icon height={18} name={iconName} width={18} />}
         label={label}

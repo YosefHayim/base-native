@@ -6,6 +6,7 @@ import { DesignProvider } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-board.json'
 import { DesignBoard } from '@/pages/flows/design-board'
+import { findPlate } from '@/stories/steps/find-plate'
 
 const meta = {
   title: 'Design provider',
@@ -29,7 +30,7 @@ async function changesEveryControlAtOnce({ canvas, userEvent }: PlayStep) {
   )
   await userEvent.click(canvas.getByRole('button', { name: copy.roomyDensity }))
 
-  await expect(save).toHaveStyle({
+  await expect(findPlate(save)).toHaveStyle({
     backgroundColor: 'rgb(37, 99, 235)',
     borderTopLeftRadius: '0px',
     height: '44px',
@@ -54,7 +55,9 @@ async function reachesWindowsOutsideThePage({ canvas, userEvent }: PlayStep) {
   const keep = await screen.findByRole('button', { name: copy.dialogKeep })
   const title = await screen.findByText(copy.dialogTitle)
 
-  await expect(keep).toHaveStyle({ backgroundColor: 'rgb(37, 99, 235)' })
+  await expect(findPlate(keep)).toHaveStyle({
+    backgroundColor: 'rgb(37, 99, 235)',
+  })
   await expect(title).toHaveStyle({ color: 'rgb(250, 250, 250)' })
 }
 
@@ -76,8 +79,10 @@ async function givesOnlyOnePartAnotherBrand({ canvas }: PlayStep) {
   const shopButton = canvas.getByRole('button', { name: 'Pay the shop' })
   const partnerButton = canvas.getByRole('button', { name: 'Pay the partner' })
 
-  await expect(shopButton).toHaveStyle({ backgroundColor: 'rgb(37, 99, 235)' })
-  await expect(partnerButton).toHaveStyle({
+  await expect(findPlate(shopButton)).toHaveStyle({
+    backgroundColor: 'rgb(37, 99, 235)',
+  })
+  await expect(findPlate(partnerButton)).toHaveStyle({
     backgroundColor: 'rgb(159, 18, 57)',
   })
 }

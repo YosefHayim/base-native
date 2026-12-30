@@ -231,4 +231,5 @@ describe('an app from version 4', function describeVersion4() {
 
 test('package.json publishes exactly what the copies can import', function upToDate() {
   expect(packageDetails.exports).toEqual(listExports())
-})
+  // It reads every file of the kit, which takes a while on a busy computer.
+}, 30000)

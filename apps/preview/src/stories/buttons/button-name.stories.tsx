@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { DesignProvider } from 'touchmade/design-provider'
 import { createLanguage } from 'touchmade/language'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/button.json'
 
@@ -10,20 +10,18 @@ const german = createLanguage({
   locale: 'de',
   words: {
     shared: { tryAgain: 'Erneut versuchen' },
-    button: { finished: 'Fertig' },
+    statusButton: { finished: 'Fertig' },
   },
 })
 
 interface NamedButtonProps {
-  count?: number
   label: string
   status: ButtonStatus
 }
 
-function NamedButton({ count, label, status }: NamedButtonProps) {
+function NamedButton({ label, status }: NamedButtonProps) {
   return (
-    <Button
-      count={count ?? null}
+    <StatusButton
       failedReason={copy.deleteFailedReason}
       label={label}
       status={status}
@@ -105,14 +103,6 @@ export const DoneNameUsesTheLanguageOfTheApp: Story = {
   args: { status: 'done' },
   render: GermanButton,
   play: expectSeenAndNamed('Fertig', `Fertig, ${copy.deleteLabel}`),
-}
-
-export const NameKeepsTheCount: Story = {
-  args: { count: 3, status: 'failed' },
-  play: expectSeenAndNamed(
-    'Try again',
-    `Try again, ${copy.deleteLabel}, 3 unread`,
-  ),
 }
 
 export const NameSaysTheSameWordsOnce: Story = {

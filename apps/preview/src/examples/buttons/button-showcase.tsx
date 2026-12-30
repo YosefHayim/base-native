@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
+import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import buttonCopy from '@/copy/button.json'
 import copy from '@/copy/showcases.json'
@@ -69,7 +70,7 @@ export function ButtonShowcase() {
       </View>
 
       <View style={styles.buttons}>
-        <Button
+        <StatusButton
           entrance="none"
           words={{
             finished: buttonCopy.showcaseDeleted,

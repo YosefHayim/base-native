@@ -20,7 +20,13 @@ export function EntranceWords({ children, preset, style }: EntranceWordsProps) {
   const words = children.split(' ').filter(function isWord(word) {
     return word != ''
   })
-  const fontSize = StyleSheet.flatten(style)?.fontSize ?? design.bodySize
+  const ownFontSize = StyleSheet.flatten(style)?.fontSize
+  let fontSize = design.bodySize
+
+  if (typeof ownFontSize == 'number') {
+    fontSize = ownFontSize
+  }
+
   const textStyle = [{ color: design.foreground, fontSize }, style]
 
   return (

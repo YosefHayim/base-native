@@ -506,4 +506,7 @@ export const kitChoices = [
   'glass-drop',
   'crossed-out-text',
   'skeleton-group',
+  'status-button',
+  'confirm-button',
+  'count-button',
 ]

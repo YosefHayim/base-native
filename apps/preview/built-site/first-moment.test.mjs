@@ -143,8 +143,10 @@ function describeFirstMoment() {
     const redButton = stage
       .getByRole('button', { name: 'Delete album', includeHidden: true })
       .first()
+    // The button gives its plate to its movement, so the color lies one step in.
+    const redPlate = redButton.locator('> *').first()
 
-    expect(await redButton.evaluate(readGroundColor)).toBe('rgb(220, 38, 38)')
+    expect(await redPlate.evaluate(readGroundColor)).toBe('rgb(220, 38, 38)')
   }, 30000)
 
   test('before the page wakes up, the phones make room when the words beside them take one more line', async function makesRoomForWords() {

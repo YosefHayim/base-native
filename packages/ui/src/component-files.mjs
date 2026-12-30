@@ -6,12 +6,27 @@ import { basename, dirname, join } from 'node:path'
 // pieces of a kit even have the names of the components they show.
 const FOLDERS_OF_KITS = ['kit', 'kit-command']
 
+// Also the folders inside others, such as buttons/press-movements.
 export function listComponentFolders(sourceDirectory) {
-  return readdirSync(sourceDirectory, { withFileTypes: true })
-    .filter(function hasComponents(entry) {
-      return (
-        entry.isDirectory() && FOLDERS_OF_KITS.includes(entry.name) == false
+  return listFolders(sourceDirectory)
+    .filter(function hasComponents(folder) {
+      return FOLDERS_OF_KITS.includes(folder) == false
+    })
+    .flatMap(function addInnerFolders(folder) {
+      const innerFolders = listFolders(join(sourceDirectory, folder)).map(
+        function addOuterFolder(innerFolder) {
+          return join(folder, innerFolder)
+        },
       )
+
+      return [folder, ...innerFolders]
+    })
+}
+
+function listFolders(directory) {
+  return readdirSync(directory, { withFileTypes: true })
+    .filter(function isFolder(entry) {
+      return entry.isDirectory()
     })
     .map(function readName(entry) {
       return entry.name

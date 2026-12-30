@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import {
   prepareStyles,
@@ -417,7 +417,7 @@ export function ReturnItems({
             <CrossFade name={String(isSent)}>
               {isSent && <SentLine line={words.sent} />}
               {isSent == false && (
-                <Button
+                <StatusButton
                   disabled={request.lines.length == 0}
                   disabledReason={words.pickFirst}
                   entrance="none"

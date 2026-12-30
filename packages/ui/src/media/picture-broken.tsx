@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { Button } from '../buttons/button'
+import { StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { RefreshIcon } from '../icons/single/refresh-glyph'
@@ -68,7 +68,7 @@ export function BrokenPicture({
         </Text>
       </View>
 
-      <Button
+      <StatusButton
         entrance="none"
         label={words.tryAgain}
         words={{ loading: words.tryAgain }}

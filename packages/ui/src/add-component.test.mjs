@@ -97,8 +97,33 @@ function copiesTheButtonIntoTheDestination() {
   }
 }
 
+function findsAFileInAFolderInsideAnother() {
+  const picked = pickComponentFile('liquid', sourceDirectory)
+
+  expect(picked).toBe(
+    join(sourceDirectory, 'buttons', 'press-movements', 'liquid.tsx'),
+  )
+}
+
+function bringsOnlyWhatAPlainButtonNeeds() {
+  const fileNames = listFileNames('button')
+
+  expect(fileNames).toContain('liquid.tsx')
+
+  // A button that works, asks or counts brings these when an app needs it.
+  expect(fileNames).not.toContain('status-button.tsx')
+  expect(fileNames).not.toContain('confirm-button.tsx')
+  expect(fileNames).not.toContain('button-unread-count.tsx')
+  expect(fileNames.length).toBeLessThanOrEqual(35)
+}
+
 describe('pickComponentFile', function describePickComponentFile() {
   test('rejects a path', rejectsAPath)
+  test(
+    'finds a file in a folder inside another',
+    findsAFileInAFolderInsideAnother,
+  )
+  test('brings only what a plain button needs', bringsOnlyWhatAPlainButtonNeeds)
   test('rejects an unknown name', rejectsAnUnknownName)
   test('finds the button file', findsTheButtonFile)
 })

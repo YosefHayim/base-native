@@ -8,9 +8,6 @@ import { kitFiles, kitFolder } from './kit-files.mjs'
 // An app copies one component file, and the package keeps its own copy of it for
 // the other components. So what such a file creates exists twice.
 
-// Still create shared state in their own file. Take each off once it is moved.
-const SKIPPED_FOR_NOW = ['button']
-
 const componentList = readFileSync(
   join(kitFolder, 'kit-command/component-list.json'),
   'utf8',
@@ -75,11 +72,7 @@ test('a component file that others import creates no shared state itself', funct
       const [name] = fileName.split('.')
       const place = dropEnding(path)
 
-      return (
-        componentNames.includes(name) &&
-        SKIPPED_FOR_NOW.includes(name) == false &&
-        importedPlaces.has(place)
-      )
+      return componentNames.includes(name) && importedPlaces.has(place)
     })
     .filter(function hasOwnState({ source }) {
       return source.split('\n').some(createsSharedState)

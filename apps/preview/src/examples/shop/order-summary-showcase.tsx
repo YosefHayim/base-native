@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { type Coupon, CouponField } from 'touchmade/coupon-field'
 import { design } from 'touchmade/design'
 import {
@@ -10,6 +9,7 @@ import {
   readOrderTotal,
   writeMoney,
 } from 'touchmade/order-summary'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/order-summary.json'
@@ -99,7 +99,7 @@ export function OrderSummaryShowcase() {
         </ToggleGroup>
       </View>
 
-      <Button
+      <StatusButton
         words={{ finished: copy.paid }}
         entrance="none"
         label={`${copy.pay} ${total}`}

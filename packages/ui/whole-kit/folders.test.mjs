@@ -1,5 +1,5 @@
 import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { expect, test } from 'vitest'
 
 import packageDetails from '../package.json'
@@ -75,7 +75,7 @@ test('every file that a license names is there', function namesRealFiles() {
 
 test('the website and a kit find the files of every folder', function findsFolders() {
   const folders = kitFiles.map(function readFolder({ path }) {
-    return path.split('/')[0]
+    return dirname(path)
   })
   const placesInTheKit = [
     // The start of a whole app is touchmade/kit/kit-app, with its folder.

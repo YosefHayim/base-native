@@ -177,7 +177,7 @@
     },
     "npx touchmade add button": {
       "files": 1,
-      "kilobytes": 28,
+      "kilobytes": 13,
       "needsSvg": true,
       "sourceFile": "buttons/button.tsx"
     },
@@ -2043,20 +2043,20 @@
     },
     "npx touchmade add toast": {
       "files": 1,
-      "kilobytes": 36,
+      "kilobytes": 37,
       "needsSvg": true,
       "sourceFile": "feedback/toast.tsx"
     },
     "npx touchmade add toggle": {
       "files": 1,
       "kilobytes": 9,
-      "needsSvg": true,
+      "needsSvg": false,
       "sourceFile": "choices/toggle.tsx"
     },
     "npx touchmade add toggle-group": {
       "files": 1,
       "kilobytes": 19,
-      "needsSvg": true,
+      "needsSvg": false,
       "sourceFile": "choices/toggle-group.tsx"
     },
     "npx touchmade add tooltip": {
