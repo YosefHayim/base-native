@@ -20,7 +20,7 @@
     {
       "name": "direction",
       "kind": "ltr | rtl",
-      "notes": "Which way the text reads. Default ltr, left to right. With rtl, an English name or a number stands on the right too, when it is drawn with Text from touchmade/text."
+      "notes": "Which way the text reads. Default ltr, left to right. With rtl, an English name or a number stands on the right too, when it is drawn with Text from touchmade/text. On a phone it turns the layout of the views inside, but not of a dialog or a sheet, which open in a window of their own."
     },
     {
       "name": "style",
