@@ -41,6 +41,8 @@ function createSeedFiles(): UploadFile[] {
   ]
 }
 
+function leaveFiles() {}
+
 function ChosenUpload() {
   const [files, setFiles] = useState(createSeedFiles)
 
@@ -144,6 +146,17 @@ async function keepTheClosedZoneShut({ canvas }: PlayStep) {
   await expect(chosenFile).toBeNull()
 }
 
+// The files of a form that is on its way stay as they are.
+async function keepTheFiles({ canvas }: PlayStep) {
+  await expect(canvas.getByRole('button', { name: copy.retry })).toBeDisabled()
+
+  for (const removeButton of canvas.getAllByRole('button', {
+    name: /^Remove/,
+  })) {
+    await expect(removeButton).toBeDisabled()
+  }
+}
+
 async function addTheSampleImage({ canvas, userEvent }: PlayStep) {
   const imagesHint = canvas.getByText(copy.imagesOnlyHint)
   const zone = canvas.getByRole('button', { name: copy.prompt })
@@ -182,6 +195,24 @@ export const ProgressFill: Story = {
 export const Disabled: Story = {
   render: DisabledUpload,
   play: keepTheClosedZoneShut,
+}
+
+export const DisabledWithFiles: Story = {
+  render: function showLockedFiles() {
+    return (
+      <FileUpload
+        disabled
+        files={createSeedFiles()}
+        hint={copy.hint}
+        prompt={copy.prompt}
+        retryLabel={copy.retry}
+        onPress={leaveFiles}
+        onRemove={leaveFiles}
+        onRetry={leaveFiles}
+      />
+    )
+  },
+  play: keepTheFiles,
 }
 
 export const ImagesOnly: Story = {

@@ -340,8 +340,10 @@ import { couponWalletPlayground } from '@/docs/playgrounds/shop/coupon-wallet'
 import { creditCardPlayground } from '@/docs/playgrounds/shop/credit-card'
 import { giftCardPlayground } from '@/docs/playgrounds/shop/gift-card'
 import { orderSummaryPlayground } from '@/docs/playgrounds/shop/order-summary'
+import { payInPartsPlayground } from '@/docs/playgrounds/shop/pay-in-parts'
 import { planComparisonPlayground } from '@/docs/playgrounds/shop/plan-comparison'
 import { productOptionsPlayground } from '@/docs/playgrounds/shop/product-options'
+import { returnItemsPlayground } from '@/docs/playgrounds/shop/return-items'
 import { reviewSummaryPlayground } from '@/docs/playgrounds/shop/review-summary'
 import { savedCardsPlayground } from '@/docs/playgrounds/shop/saved-cards'
 import { sizeGuidePlayground } from '@/docs/playgrounds/shop/size-guide'
@@ -511,8 +513,10 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/buy-bar': buyBarPlayground,
   '/components/address-book': addressBookPlayground,
   '/components/coupon-wallet': couponWalletPlayground,
+  '/components/return-items': returnItemsPlayground,
   '/components/gift-card': giftCardPlayground,
   '/components/order-summary': orderSummaryPlayground,
+  '/components/pay-in-parts': payInPartsPlayground,
   '/components/heat-map': heatMapPlayground,
   '/components/candlestick-chart': candlestickChartPlayground,
   '/components/grouped-bars': groupedBarsPlayground,

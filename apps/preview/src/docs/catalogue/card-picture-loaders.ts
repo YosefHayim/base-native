@@ -586,6 +586,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       await import('@/docs/card-pictures/shop/coupon-wallet-card-picture')
     ).CouponWalletCardPicture
   },
+  async '/components/return-items'() {
+    return (await import('@/docs/card-pictures/shop/return-items-card-picture'))
+      .ReturnItemsCardPicture
+  },
   async '/components/gift-card'() {
     return (await import('@/docs/card-pictures/shop/gift-card-card-picture'))
       .GiftCardCardPicture
@@ -594,6 +598,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/shop/order-summary-card-picture')
     ).OrderSummaryCardPicture
+  },
+  async '/components/pay-in-parts'() {
+    return (await import('@/docs/card-pictures/shop/pay-in-parts-card-picture'))
+      .PayInPartsCardPicture
   },
   async '/components/heat-map'() {
     return (await import('@/docs/card-pictures/charts/heat-map-card-picture'))

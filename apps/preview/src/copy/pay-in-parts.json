@@ -1,0 +1,113 @@
+{
+  "title": "Pay in parts",
+  "description": "A purchase in several payments: the date and the amount of each one, and what is left. It never takes money itself.",
+  "locale": "en-US",
+  "showcaseTitle": "Linen sofa",
+  "showcaseLine": "An example. No money moves here.",
+  "startAgain": "Start again",
+  "note": "Your bank said no",
+  "longNote": "Your bank asks you to confirm this payment in its own app first, and that can take until the next working day",
+  "stateTitle": "What can happen to a payment",
+  "stateNote": "Paid, waiting, on its way and refunded have their own signs, and one sign stands for late or failed, so nobody needs the colors. A payment is late when its whole day is over. A fee is part of its amount and is always named. Refunded money leaves the sums.",
+  "nextName": "One paid, one next",
+  "nextApi": "onPay={…}",
+  "lateName": "A late payment",
+  "lateApi": "dueOn: March 23",
+  "failedName": "A payment that failed",
+  "failedApi": "status: 'failed'",
+  "processingName": "On its way",
+  "processingApi": "status: 'processing'",
+  "earlyName": "Paid early",
+  "earlyApi": "paidOn: March 12",
+  "doneName": "All paid",
+  "doneApi": "status: 'paid'",
+  "feeName": "A fee for paying late",
+  "feeApi": "fee: 500",
+  "refundedName": "One payment refunded",
+  "refundedApi": "status: 'refunded'",
+  "splitTitle": "Splitting an amount",
+  "splitNote": "splitPayments shares every cent. $100 in three is $33.34, $33.33 and $33.33. A plan that starts on January 31 goes on at the end of February, then on March 31.",
+  "centsName": "$100 in three",
+  "centsApi": "count: 3, pace: 'month'",
+  "yenName": "Yen has no cents",
+  "yenApi": "currency=\"JPY\"",
+  "longName": "Two years of payments",
+  "longApi": "count: 24",
+  "largeName": "Very large amounts",
+  "largeApi": "currency=\"VND\"",
+  "otherTitle": "Another language, no frame and no payments",
+  "otherNote": "Dates and amounts follow the language of the app. Without onPay there is no button.",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={{…}}",
+  "ghostName": "Without a frame",
+  "ghostApi": "variant=\"ghost\"",
+  "emptyName": "No payments yet",
+  "emptyApi": "payments={[]}",
+  "hebrewWords": {
+    "leftToPay": "נשאר לשלם",
+    "allPaid": "הכול שולם",
+    "empty": "אין עדיין תשלומים",
+    "paid": "שולם",
+    "processing": "בדרך",
+    "refunded": "הוחזר",
+    "failed": "התשלום לא עבר",
+    "next": "התשלום הבא",
+    "pay": "לתשלום",
+    "showFewer": "להציג פחות"
+  },
+  "hebrewPaidOf": "שולמו {paid} מתוך {total}",
+  "hebrewPaidOn": "שולם ב־{day}",
+  "hebrewPaidEarly": "שולם מוקדם, ב־{day}",
+  "hebrewLate": "איחור של {days} ימים",
+  "hebrewDueIn": "בעוד {days} ימים",
+  "installCommand": "npx touchmade add pay-in-parts",
+  "manualImport": "import { PayInParts } from 'touchmade/pay-in-parts'",
+  "codeSample": "import {\n  PayInParts,\n  type PlanPayment,\n  splitPayments,\n} from 'touchmade/pay-in-parts'\n\n// $100.00 in four payments, every two weeks. In an app with real money your\n// server makes the plan and says what is paid.\nconst [firstPayment, ...otherPayments] = splitPayments({\n  total: 10000,\n  count: 4,\n  firstDay: new Date(2027, 2, 9),\n  pace: 'two-weeks',\n})\n\nasync function openCheckout(payment: PlanPayment) {\n  // Open your own checkout for payment.amount here.\n}\n\nexport function SofaPayments() {\n  const payments: PlanPayment[] = [...otherPayments]\n\n  if (firstPayment != null) {\n    payments.unshift({ ...firstPayment, paidOn: new Date(2027, 2, 9) })\n  }\n\n  return <PayInParts currency=\"USD\" payments={payments} onPay={openCheckout} />\n}",
+  "api": [
+    {
+      "name": "payments",
+      "kind": "PlanPayment[]",
+      "notes": "id, amount in whole cents and dueOn, and if you like status as open, processing, failed, paid or refunded, paidOn, the fee inside the amount, and a note. splitPayments makes them from a total. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "onPay",
+      "kind": "(payment: PlanPayment) => void | Promise<void>",
+      "notes": "Opens your own checkout for the payment that failed, is late or comes next. The button waits for the promise, so end it once the payments have changed. Without it there is no button."
+    },
+    {
+      "name": "today",
+      "kind": "Date",
+      "notes": "Decides which payment is late. The device decides by default."
+    },
+    {
+      "name": "variant",
+      "kind": "'outline' | 'ghost'",
+      "notes": "Default outline. Ghost has no frame."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<PayInPartsWords>",
+      "notes": "Other words for leftToPay, allPaid, paidOf, processing, failed, late, dueIn, pay and the rest."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

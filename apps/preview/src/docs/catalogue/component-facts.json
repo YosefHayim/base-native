@@ -627,7 +627,7 @@
     },
     "npx touchmade add file-browser": {
       "files": 104,
-      "kilobytes": 445,
+      "kilobytes": 446,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/file-browser.tsx"
     },
@@ -1303,6 +1303,12 @@
       "needsSvg": true,
       "sourceFile": "fields/password-field.tsx"
     },
+    "npx touchmade add pay-in-parts": {
+      "files": 73,
+      "kilobytes": 304,
+      "needsSvg": true,
+      "sourceFile": "shop/pay-in-parts.tsx"
+    },
     "npx touchmade add paywall-screen": {
       "files": 40,
       "kilobytes": 135,
@@ -1554,6 +1560,12 @@
       "kilobytes": 125,
       "needsSvg": true,
       "sourceFile": "layout/resizable.tsx"
+    },
+    "npx touchmade add return-items": {
+      "files": 110,
+      "kilobytes": 463,
+      "needsSvg": true,
+      "sourceFile": "shop/return-items.tsx"
     },
     "npx touchmade add review-summary": {
       "files": 55,

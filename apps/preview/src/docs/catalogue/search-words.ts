@@ -62,6 +62,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     inTitle: 'Animated number counter',
     others: ['Animated counter'],
   },
+  '/components/pay-in-parts': {
+    inTitle: 'Installment payment plan',
+    others: ['Buy now pay later', 'Payment schedule'],
+  },
   '/components/phone-field': { inTitle: 'Phone number input' },
   '/components/price-range': { inTitle: 'Price range slider' },
   '/components/rate-app': {
@@ -79,6 +83,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   '/components/size-guide': {
     inTitle: 'Size guide, size chart',
     others: ['Size chart', 'Size finder'],
+  },
+  '/components/return-items': {
+    inTitle: 'Return and refund form',
+    others: ['Order return', 'Refund request'],
   },
   '/components/sheet': { inTitle: 'Sheet and bottom sheet' },
   '/components/sign-in-screen': {

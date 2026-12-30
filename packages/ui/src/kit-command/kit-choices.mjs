@@ -498,4 +498,6 @@ export const kitChoices = [
   'size-guide',
   'match-score',
   'tournament-bracket',
+  'pay-in-parts',
+  'return-items',
 ]
