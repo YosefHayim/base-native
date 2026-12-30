@@ -1,0 +1,157 @@
+{
+  "title": "Signed-in devices",
+  "description": "Every device that is signed in, with its place and when it was used last. Sign one out, or all others at once.",
+  "phone": {
+    "name": "Pixel 11",
+    "place": "Haifa, Israel"
+  },
+  "laptop": {
+    "name": "MacBook Pro",
+    "app": "Chrome",
+    "place": "Haifa, Israel"
+  },
+  "tablet": {
+    "name": "Galaxy Tab",
+    "app": "Your app",
+    "place": "Lisbon, Portugal"
+  },
+  "windows": {
+    "name": "Windows computer",
+    "app": "Edge",
+    "place": "São Paulo, Brazil"
+  },
+  "mystery": {
+    "name": "Unknown device"
+  },
+  "longOne": {
+    "name": "The old computer in the back office that everybody uses",
+    "app": "A browser with a remarkably long name",
+    "place": "Llanfairpwllgwyngyll, United Kingdom"
+  },
+  "outTitle": "Signing out",
+  "outNote": "Nobody can take a sign-out back, so it asks first. This device has no button, because that would be a mistake.",
+  "allName": "One, or all others",
+  "allApi": "onSignOut={…}\nonSignOutOthers={…}",
+  "failsName": "A sign-out that fails",
+  "failsApi": "onSignOut={…}",
+  "failsLine": "Sign one out. It stays in the list, and says why.",
+  "unknownTitle": "What nobody knows",
+  "unknownNote": "An unknown place or time is said, and never left out. It can be the one that matters.",
+  "mysteryName": "No place and no time",
+  "mysteryApi": "place: null\nlastActiveAt: null",
+  "thisName": "This device is not known",
+  "thisApi": "thisDeviceId={null}",
+  "stateTitle": "Before the list, and without one",
+  "stateNote": "While your app loads the devices, and when it can't.",
+  "loadingName": "Loading",
+  "loadingApi": "status=\"loading\"",
+  "failedName": "Failed",
+  "failedApi": "status=\"failed\"\nonRetry={…}",
+  "aloneName": "Only this device",
+  "aloneApi": "devices={[phone]}",
+  "readName": "Only to look at",
+  "readApi": "devices={…}",
+  "longName": "Very long words",
+  "longApi": "name: '…'",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={{…}}",
+  "hebrewPhone": {
+    "name": "הטלפון של נועה",
+    "place": "חיפה, ישראל"
+  },
+  "hebrewLaptop": {
+    "name": "מחשב נייד",
+    "app": "Chrome",
+    "place": "חיפה, ישראל"
+  },
+  "hebrewWords": {
+    "title": "מכשירים מחוברים",
+    "thisDevice": "המכשיר הזה",
+    "signOut": "ניתוק",
+    "signedOut": "נותק",
+    "warning": "כדי לחזור, צריך להתחבר שם מחדש.",
+    "notSignedOut": "המכשיר עדיין לא נותק. בדקו את החיבור ונסו שוב.",
+    "signOutOthers": "ניתוק כל שאר המכשירים",
+    "othersNotSignedOut": "ייתכן שחלק מהמכשירים עדיין מחוברים. בדקו את החיבור ונסו שוב.",
+    "placeNote": "המקום נקבע לפי החיבור לאינטרנט, ולכן הוא יכול להיות שגוי.",
+    "thisDeviceUnknown": "אי אפשר לדעת באיזה מהמכשירים אתם משתמשים עכשיו. בדקו היטב לפני שמנתקים.",
+    "unknownPlace": "מקום לא ידוע",
+    "noOthers": "אין מכשירים מחוברים נוספים",
+    "empty": "אין מכשירים להצגה",
+    "failed": "רשימת המכשירים לא נטענה",
+    "activeNow": "פעיל עכשיו",
+    "yesterday": "אתמול",
+    "unknownTime": "פעילות אחרונה: לא ידוע",
+    "othersSignedOut": "כל שאר המכשירים נותקו",
+    "cancel": "ביטול",
+    "loading": "טוען",
+    "tryAgain": "ניסיון נוסף"
+  },
+  "hebrewQuestion": "לנתק את {name}?",
+  "hebrewOthersQuestion": "לנתק מכשירים נוספים: {count}?",
+  "hebrewMinutes": "פעיל לפני {count} דקות",
+  "hebrewHour": "פעיל לפני שעה",
+  "hebrewHours": "פעיל לפני {count} שעות",
+  "hebrewLastActive": "פעילות אחרונה: {day}",
+  "hebrewSignedOutDevice": "{name} נותק",
+  "installCommand": "npx touchmade add signed-in-devices",
+  "manualImport": "import { SignedInDevices } from 'touchmade/signed-in-devices'",
+  "codeSample": "import { useState } from 'react'\nimport { type SignedInDevice, SignedInDevices } from 'touchmade/signed-in-devices'\n\n// Your server keeps one entry for each sign-in, and knows which one asks.\nconst signIns: SignedInDevice[] = [\n  { id: 'a1', name: 'Pixel 11', icon: 'mobile', place: 'Haifa, Israel' },\n  {\n    id: 'b2',\n    name: 'MacBook Pro',\n    icon: 'laptop',\n    app: 'Chrome',\n    place: 'Haifa, Israel',\n    lastActiveAt: new Date('2027-01-12T09:00:00Z'),\n  },\n]\n\nexport function Devices() {\n  const [devices, setDevices] = useState(signIns)\n\n  // Throw when it fails, and the device stays signed in on the screen too.\n  async function signOut(deviceId: string) {\n    const response = await fetch(`https://example.com/sign-ins/${deviceId}`, {\n      method: 'DELETE',\n    })\n\n    if (response.ok == false) {\n      throw new Error('The device is still signed in')\n    }\n\n    setDevices(function dropDevice(devicesBefore) {\n      return devicesBefore.filter(function staysSignedIn(device) {\n        return device.id != deviceId\n      })\n    })\n  }\n\n  return (\n    <SignedInDevices devices={devices} thisDeviceId=\"a1\" onSignOut={signOut} />\n  )\n}",
+  "api": [
+    {
+      "name": "devices",
+      "kind": "SignedInDevice[]",
+      "notes": "id and name, and if you like an icon, an app, a place and lastActiveAt. The id belongs to the sign-in, so a phone that signs in again gets a new one. The one used last comes first. Required."
+    },
+    {
+      "name": "thisDeviceId",
+      "kind": "string | null",
+      "notes": "The device in somebody's hand. It stands first and has no button. Without it the list warns, and there is no button for all others."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'failed'",
+      "notes": "Default ready. How the list itself is doing. Keep it ready while you load the list again."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => void",
+      "notes": "Shows Try again when the list failed."
+    },
+    {
+      "name": "onSignOut",
+      "kind": "(deviceId: string) => Promise<void> | void",
+      "notes": "Shows Sign out for every other device. Runs after a yes. If it throws, the device stays signed in and says so."
+    },
+    {
+      "name": "onSignOutOthers",
+      "kind": "() => Promise<void> | void",
+      "notes": "Shows one button for all other devices. If it throws, pass the list again, because some of them may be signed out."
+    },
+    {
+      "name": "now",
+      "kind": "Date",
+      "notes": "The time to count from. Default: the clock of the device."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the list. Default Signed-in devices."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SignedInDevicesWords>",
+      "notes": "Other words for signOut, thisDevice, question, warning, activeNow, unknownPlace, placeNote and the rest."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

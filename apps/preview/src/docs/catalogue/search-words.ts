@@ -26,6 +26,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     inTitle: 'Add to calendar button',
     others: ['ICS file', 'Save the date'],
   },
+  '/components/account-switcher': {
+    inTitle: 'Account switcher',
+    others: ['Team switcher', 'Workspace switcher'],
+  },
   '/components/body-map': { inTitle: 'Body map, body highlighter' },
   '/components/command': { inTitle: 'Command palette' },
   '/components/confirm-slider': {
@@ -72,6 +76,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   '/components/sign-in-screen': {
     inTitle: 'Sign-in and login screen',
     others: ['Login screen template'],
+  },
+  '/components/signed-in-devices': {
+    inTitle: 'Signed-in devices',
+    others: ['Active sessions', 'Session manager'],
   },
   '/components/sort-deck': {
     inTitle: 'Tinder-style swipe cards',

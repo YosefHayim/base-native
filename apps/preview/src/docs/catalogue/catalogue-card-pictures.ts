@@ -189,6 +189,7 @@ import { KanbanBoardCardPicture } from '@/docs/card-pictures/lists-and-tables/ka
 import { ListFooterCardPicture } from '@/docs/card-pictures/lists-and-tables/list-footer-card-picture'
 import { ReorderListCardPicture } from '@/docs/card-pictures/lists-and-tables/reorder-list-card-picture'
 import { SectionListCardPicture } from '@/docs/card-pictures/lists-and-tables/section-list-card-picture'
+import { SignedInDevicesCardPicture } from '@/docs/card-pictures/lists-and-tables/signed-in-devices-card-picture'
 import { SwipeActionCardPicture } from '@/docs/card-pictures/lists-and-tables/swipe-action-card-picture'
 import { TableCardPicture } from '@/docs/card-pictures/lists-and-tables/table-card-picture'
 import { TimelineCardPicture } from '@/docs/card-pictures/lists-and-tables/timeline-card-picture'
@@ -269,6 +270,7 @@ import { ShareSheetCardPicture } from '@/docs/card-pictures/overlays/share-sheet
 import { SheetCardPicture } from '@/docs/card-pictures/overlays/sheet-card-picture'
 import { StepTrayCardPicture } from '@/docs/card-pictures/overlays/step-tray-card-picture'
 import { TooltipCardPicture } from '@/docs/card-pictures/overlays/tooltip-card-picture'
+import { AccountSwitcherCardPicture } from '@/docs/card-pictures/people/account-switcher-card-picture'
 import { AvatarCardPicture } from '@/docs/card-pictures/people/avatar-card-picture'
 import { BreathPacerCardPicture } from '@/docs/card-pictures/play/breath-pacer-card-picture'
 import { CardWalletCardPicture } from '@/docs/card-pictures/play/card-wallet-card-picture'
@@ -486,6 +488,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/candlestick-chart': CandlestickChartCardPicture,
   '/components/grouped-bars': GroupedBarsCardPicture,
   '/components/file-browser': FileBrowserCardPicture,
+  '/components/signed-in-devices': SignedInDevicesCardPicture,
   '/components/comment-thread': CommentThreadCardPicture,
   '/components/document-viewer': DocumentViewerCardPicture,
   '/components/chip-group': ChipGroupCardPicture,
@@ -667,6 +670,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/show-more': ShowMoreCardPicture,
   '/components/shimmer-text': ShimmerTextCardPicture,
   '/components/sidebar': SidebarCardPicture,
+  '/components/account-switcher': AccountSwitcherCardPicture,
   '/components/sign-in-screen': SignInScreenCardPicture,
   '/components/sign-up-screen': SignUpScreenCardPicture,
   '/components/forgot-password-screen': ForgotPasswordScreenCardPicture,

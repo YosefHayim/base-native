@@ -188,6 +188,7 @@ import { kanbanBoardPlayground } from '@/docs/playgrounds/lists-and-tables/kanba
 import { listFooterPlayground } from '@/docs/playgrounds/lists-and-tables/list-footer'
 import { reorderListPlayground } from '@/docs/playgrounds/lists-and-tables/reorder-list'
 import { sectionListPlayground } from '@/docs/playgrounds/lists-and-tables/section-list'
+import { signedInDevicesPlayground } from '@/docs/playgrounds/lists-and-tables/signed-in-devices'
 import { swipeActionPlayground } from '@/docs/playgrounds/lists-and-tables/swipe-action'
 import { tablePlayground } from '@/docs/playgrounds/lists-and-tables/table'
 import { timelinePlayground } from '@/docs/playgrounds/lists-and-tables/timeline'
@@ -268,6 +269,7 @@ import { shareSheetPlayground } from '@/docs/playgrounds/overlays/share-sheet'
 import { sheetPlayground } from '@/docs/playgrounds/overlays/sheet'
 import { stepTrayPlayground } from '@/docs/playgrounds/overlays/step-tray'
 import { tooltipPlayground } from '@/docs/playgrounds/overlays/tooltip'
+import { accountSwitcherPlayground } from '@/docs/playgrounds/people/account-switcher'
 import { avatarPlayground } from '@/docs/playgrounds/people/avatar'
 import { breathPacerPlayground } from '@/docs/playgrounds/play/breath-pacer'
 import { cardWalletPlayground } from '@/docs/playgrounds/play/card-wallet'
@@ -510,6 +512,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/candlestick-chart': candlestickChartPlayground,
   '/components/grouped-bars': groupedBarsPlayground,
   '/components/file-browser': fileBrowserPlayground,
+  '/components/signed-in-devices': signedInDevicesPlayground,
   '/components/comment-thread': commentThreadPlayground,
   '/components/document-viewer': documentViewerPlayground,
   '/components/chip-group': chipGroupPlayground,
@@ -648,6 +651,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/shimmer-text': shimmerTextPlayground,
   '/components/show-more': showMorePlayground,
   '/components/sidebar': sidebarPlayground,
+  '/components/account-switcher': accountSwitcherPlayground,
   '/components/sign-in-screen': signInScreenPlayground,
   '/components/sign-up-screen': signUpScreenPlayground,
   '/components/forgot-password-screen': forgotPasswordScreenPlayground,

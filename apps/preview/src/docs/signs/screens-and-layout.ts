@@ -464,6 +464,12 @@ const navigationSigns: Record<string, ListSign> = {
     moving: [dot(6.75, 8.5), dot(6.75, 12), dot(6.75, 15.5)],
     movement: arriveFrom({ x: -2.5 }),
   },
+  'account-switcher': {
+    // A person, and the two ways to another one.
+    still: personOnTheLeft,
+    moving: [line('M15.75 9l2.75-2.75 2.75 2.75M15.75 14l2.75 2.75 2.75-2.75')],
+    movement: slide({ y: 1.5 }),
+  },
   'header-navigation': {
     still: [
       box({ x: 3, y: 4.5, width: 18, height: 15, corner: 3.5 }),

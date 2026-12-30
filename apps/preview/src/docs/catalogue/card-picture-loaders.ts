@@ -607,6 +607,13 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       )
     ).FileBrowserCardPicture
   },
+  async '/components/signed-in-devices'() {
+    return (
+      await import(
+        '@/docs/card-pictures/lists-and-tables/signed-in-devices-card-picture'
+      )
+    ).SignedInDevicesCardPicture
+  },
   async '/components/comment-thread'() {
     return (
       await import('@/docs/card-pictures/chat/comment-thread-card-picture')
@@ -1511,6 +1518,11 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/navigation/sidebar-card-picture')
     ).SidebarCardPicture
+  },
+  async '/components/account-switcher'() {
+    return (
+      await import('@/docs/card-pictures/people/account-switcher-card-picture')
+    ).AccountSwitcherCardPicture
   },
   async '/components/sign-in-screen'() {
     return (

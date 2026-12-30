@@ -7,6 +7,12 @@
       "needsSvg": true,
       "sourceFile": "layout/accordion.tsx"
     },
+    "npx touchmade add account-switcher": {
+      "files": 99,
+      "kilobytes": 418,
+      "needsSvg": true,
+      "sourceFile": "people/account-switcher.tsx"
+    },
     "npx touchmade add action-sheet": {
       "files": 30,
       "kilobytes": 93,
@@ -1740,6 +1746,12 @@
       "kilobytes": 231,
       "needsSvg": true,
       "sourceFile": "fields/signature-pad.tsx"
+    },
+    "npx touchmade add signed-in-devices": {
+      "files": 75,
+      "kilobytes": 297,
+      "needsSvg": true,
+      "sourceFile": "lists-and-tables/signed-in-devices.tsx"
     },
     "npx touchmade add skeleton": {
       "files": 23,

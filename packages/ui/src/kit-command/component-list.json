@@ -945,6 +945,13 @@
     "page": "https://touchmade.dev/components/sidebar"
   },
   {
+    "name": "account-switcher",
+    "title": "Account switcher",
+    "group": "Navigation",
+    "description": "Change between accounts or workspaces. The old one stays open until the new one is ready, and a switch that fails says so.",
+    "page": "https://touchmade.dev/components/account-switcher"
+  },
+  {
     "name": "header-navigation",
     "title": "Header navigation",
     "group": "Navigation",
@@ -1923,6 +1930,13 @@
     "group": "Data",
     "description": "Folders and files as a list or as pictures. A folder shows what is in it before you open it, and coming back you find the one you left.",
     "page": "https://touchmade.dev/components/file-browser"
+  },
+  {
+    "name": "signed-in-devices",
+    "title": "Signed-in devices",
+    "group": "Data",
+    "description": "Every device that is signed in, with its place and when it was used last. Sign one out, or all others at once.",
+    "page": "https://touchmade.dev/components/signed-in-devices"
   },
   {
     "name": "stacked-meter",

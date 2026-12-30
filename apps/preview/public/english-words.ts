@@ -28,6 +28,27 @@ export const language = createLanguage({
       tryAgain: 'Try again',
       undo: 'Undo',
     },
+    accountSwitcher: {
+      add: 'Add an account',
+      signIn: 'Sign in',
+      signedOut: 'Signed out',
+      choose: 'Choose an account',
+      empty: 'No account yet',
+      switchingTo(name: string) {
+        return `Opening ${name}`
+      },
+      notSwitched(name: string) {
+        return `${name} did not open. Try again.`
+      },
+      // Only heard, with a screen reader.
+      switchAccount: 'Switch account',
+      switchedTo(name: string) {
+        return `You are in ${name} now`
+      },
+      unreadElsewhere(count: number) {
+        return `${count} unread in other accounts`
+      },
+    },
     activityFeed: {
       earlier(count: number) {
         return `${count} earlier`
@@ -3250,6 +3271,57 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       signed: 'signed',
       notSigned: 'not signed',
+    },
+    signedInDevices: {
+      title: 'Signed-in devices',
+      thisDevice: 'This device',
+      signOut: 'Sign out',
+      signedOut: 'Signed out',
+      question(device: string) {
+        return `Sign out ${device}?`
+      },
+      warning: 'To come back, somebody has to sign in there again.',
+      notSignedOut:
+        'It is not signed out yet. Check your connection and try again.',
+      signOutOthers: 'Sign out all other devices',
+      othersQuestion(count: number) {
+        if (count == 1) {
+          return 'Sign out 1 other device?'
+        }
+
+        return `Sign out ${count} other devices?`
+      },
+      othersNotSignedOut:
+        'Some devices may still be signed in. Check your connection and try again.',
+      placeNote: 'Places come from the internet connection, so they can be wrong.',
+      thisDeviceUnknown:
+        "We can't tell which of these you are using now. Look twice before you sign one out.",
+      unknownPlace: 'Unknown place',
+      noOthers: 'You are not signed in anywhere else',
+      empty: 'No devices to show',
+      failed: 'Your devices did not load',
+      activeNow: 'Active now',
+      minutesAgo(minutes: number) {
+        return `Active ${minutes} minutes ago`
+      },
+      hoursAgo(hours: number) {
+        if (hours == 1) {
+          return 'Active 1 hour ago'
+        }
+
+        return `Active ${hours} hours ago`
+      },
+      // The day is yesterday, Monday or December 3.
+      lastActive(day: string) {
+        return `Last active: ${day}`
+      },
+      yesterday: 'yesterday',
+      unknownTime: 'Last active: unknown',
+      // Only heard, with a screen reader.
+      signedOutDevice(device: string) {
+        return `${device} is signed out`
+      },
+      othersSignedOut: 'All other devices are signed out',
     },
     socialButton: {
       // Only heard, with a screen reader.

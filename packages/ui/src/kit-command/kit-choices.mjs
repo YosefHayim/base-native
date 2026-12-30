@@ -493,4 +493,6 @@ export const kitChoices = [
   'add-to-calendar',
   'download-list',
   'rate-app',
+  'account-switcher',
+  'signed-in-devices',
 ]
