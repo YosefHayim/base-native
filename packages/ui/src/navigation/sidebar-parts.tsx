@@ -20,7 +20,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SharedWords } from '../design/language'
 import { SharedDirection } from '../design/shared-direction'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
@@ -30,22 +29,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
 import { pickBarsLook, useModalRoom } from '../overlays/modal-room'
 import { WindowTop } from '../overlays/window-top'
-
-interface SidebarWords extends Pick<SharedWords, 'close'> {
-  toggleSidebar: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    sidebar: SidebarWords
-  }
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  toggleSidebar: 'Toggle sidebar',
-}
+import { englishSidebarWords } from './sidebar-words'
 
 const PHONE_WIDTH = 768
 const SMALL_BUTTON_ROOM = { top: 8, bottom: 8, left: 8, right: 8 }
@@ -267,7 +251,7 @@ function PhoneColumn({
   scrimStyle,
   renderRows,
 }: SidebarColumnProps) {
-  const words = useWords('sidebar', englishWords)
+  const words = useWords('sidebar', englishSidebarWords)
   const room = useModalRoom()
   const { openMobile, setOpenMobile } = useSidebar()
   // In a browser the window stands outside the page, which knows its direction.
@@ -400,7 +384,7 @@ export function ToggleButton({
   pressedStyle,
   style,
 }: ToggleButtonProps) {
-  const words = useWords('sidebar', englishWords)
+  const words = useWords('sidebar', englishSidebarWords)
   const { isMobile, open, openMobile, toggleSidebar } = useSidebar()
   let isShown = open
 
@@ -424,7 +408,7 @@ export function ToggleButton({
 }
 
 export function ColumnEdge({ style }: { style: StyleProp<ViewStyle> }) {
-  const words = useWords('sidebar', englishWords)
+  const words = useWords('sidebar', englishSidebarWords)
   const { toggleSidebar } = useSidebar()
 
   return (
