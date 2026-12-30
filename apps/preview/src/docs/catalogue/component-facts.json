@@ -1,5 +1,5 @@
 {
-  "kitVersion": "4.0.1",
+  "kitVersion": "4.1.0",
   "byInstallCommand": {
     "npx touchmade add accordion": {
       "files": 28,
