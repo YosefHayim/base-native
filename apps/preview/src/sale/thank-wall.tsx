@@ -15,13 +15,20 @@ import {
 const FIRST_WAVE_MILLISECONDS = 1400
 
 interface ThankWallProps {
+  canChangeName: boolean
   name: string
   date: string
   onNameChange: (name: string) => void
 }
 
 // The library says thank you: a wall of switches that spells it, with the name.
-export function ThankWall({ name, date, onNameChange }: ThankWallProps) {
+export function ThankWall({
+  canChangeName,
+  name,
+  date,
+  onNameChange,
+}: ThankWallProps) {
+  const [isChanging, setIsChanging] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wallRef = useRef<ReturnType<typeof startSwitchWall>>(null)
   const hasArrived = useRef(false)
@@ -35,6 +42,10 @@ export function ThankWall({ name, date, onNameChange }: ThankWallProps) {
   }
 
   const spoken = copy.wall.replace('{words}', words)
+
+  function focusField(field: HTMLInputElement | null) {
+    field?.focus({ preventScroll: true })
+  }
 
   function handlePointerMove(event: PointerEvent) {
     wallRef.current?.brush(event.clientX, event.clientY)
@@ -120,22 +131,38 @@ export function ThankWall({ name, date, onNameChange }: ThankWallProps) {
       </div>
 
       <div className="thank-name">
-        <label htmlFor="thanked-name">{copy.field}</label>
-        <input
-          autoComplete="off"
-          dir="auto"
-          id="thanked-name"
-          maxLength={LONGEST_THANKED_NAME}
-          spellCheck={false}
-          value={name}
-          onChange={function handleTyping(event) {
-            onNameChange(event.target.value)
-          }}
-        />
-        <small>{copy.kept}</small>
+        {isChanging && (
+          <>
+            <label htmlFor="thanked-name">{copy.field}</label>
+            <input
+              autoComplete="off"
+              // The buyer asked for the field, so typing starts there.
+              ref={focusField}
+              dir="auto"
+              id="thanked-name"
+              maxLength={LONGEST_THANKED_NAME}
+              spellCheck={false}
+              value={name}
+              onChange={function handleTyping(event) {
+                onNameChange(event.target.value)
+              }}
+            />
+          </>
+        )}
         <button type="button" onClick={handleSave}>
           {copy.save}
         </button>
+        {canChangeName && isChanging == false && (
+          <button
+            className="thank-change"
+            type="button"
+            onClick={function openField() {
+              setIsChanging(true)
+            }}
+          >
+            {copy.change}
+          </button>
+        )}
       </div>
     </>
   )
