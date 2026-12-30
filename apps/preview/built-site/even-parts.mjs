@@ -7,20 +7,17 @@ import { BaseSequencer } from 'vitest/node'
 const SECONDS_OF_SLOW_FILES = {
   'shared-links.test.mjs': 88,
   'visitor-changes-answer.test.mjs': 86,
-  'front-page-forward.test.mjs': 82,
   'search-engines.test.mjs': 77,
   'first-moment.test.mjs': 75,
   'visitor-counting.test.mjs': 73,
   'pricing.test.mjs': 68,
   'visitor-failed-count.test.mjs': 61,
   'visitor-consent.test.mjs': 60,
-  'front-page.test.mjs': 55,
   'visitor-question-look.test.mjs': 50,
   'list-signs.test.mjs': 49,
   'page-weight.test.mjs': 31,
   'late-card-pictures.test.mjs': 30,
   'list-preview.test.mjs': 29,
-  'front-page-scripts.test.mjs': 28,
   'slow-phone.test.mjs': 28,
 }
 const SECONDS_OF_QUICK_FILE = 10

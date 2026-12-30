@@ -8,9 +8,21 @@
   "teamTitle": "Team",
   "teamInvite": "Invite someone",
   "team": [
-    { "name": "Maya Levin", "role": "Design", "state": "Owner" },
-    { "name": "Omar Haddad", "role": "Mobile", "state": "Admin" },
-    { "name": "Elena Rossi", "role": "Support", "state": "Member" }
+    {
+      "name": "Maya Levin",
+      "role": "Design",
+      "state": "Owner"
+    },
+    {
+      "name": "Omar Haddad",
+      "role": "Mobile",
+      "state": "Admin"
+    },
+    {
+      "name": "Elena Rossi",
+      "role": "Support",
+      "state": "Member"
+    }
   ],
   "workspace": "Workspace",
   "workspaceName": "Harbor Studio",
@@ -19,32 +31,7 @@
   "weeklyReport": "Weekly report",
   "volume": "Volume",
   "saveChanges": "Save changes",
-  "devicesTitle": "The same component",
-  "devicesTitleEnd": "on iPhone, Android and the web",
-  "devicesLine": "Move money in one and watch the other two update.",
   "deviceTime": "9:41",
-  "deviceAddress": "tally.example",
-  "bank": "Tally",
-  "bankOwner": "Maya Levin",
-  "bankBalance": "Balance",
-  "bankMove": "Move €50 to Lisbon",
-  "bankPayments": [
-    { "name": "Forno da Vila", "line": "Today, 08:12", "amount": "−€2.50" },
-    { "name": "Marta Reis", "line": "Yesterday", "amount": "+€480.00" },
-    { "name": "Metro Lisboa", "line": "Yesterday", "amount": "−€6.80" },
-    { "name": "Livraria Bertrand", "line": "Friday", "amount": "−€18.90" },
-    { "name": "Pingo Doce", "line": "Friday", "amount": "−€42.15" }
-  ],
-  "bankHomeTab": "Home",
-  "bankCardTab": "Card",
-  "bankGoalTab": "Goal",
-  "bankCard": "Your card",
-  "bankCardExpiry": "08 / 29",
-  "bankCardDigits": "4821",
-  "bankFreeze": "Freeze card",
-  "bankFreezeLine": "Stops every payment",
-  "bankGoal": "Trip to Lisbon",
-  "bankAdd": "Add €50",
   "stayName": "Alfama studio",
   "stayInitials": "AS",
   "stayPlace": "Lisbon, 2 guests",

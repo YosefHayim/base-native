@@ -16,8 +16,6 @@ import {
 import { createPageStyleSheet } from '@/docs/theme/page-style-sheet'
 import { applyStoredThemeEarly } from '@/docs/theme/theme-document'
 import { CopyAgainMessage, keepPressesEarly } from '@/docs/window/early-presses'
-import { builtRowParts } from '@/front-page/built-row-parts'
-import { loadedRowParts } from '@/front-page/loaded-row-parts'
 import { builtScreens } from '@/pricing/booking-app/built-screens'
 import { loadedScreens } from '@/pricing/booking-app/loaded-screens'
 import { firstFontFile } from '@/site-font/style-sheet'
@@ -27,7 +25,6 @@ import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 
 // Only the build reads this file, so no visitor loads all of them.
 loadedCardPictures.addAll(catalogueCardPictures)
-loadedRowParts.addAll(builtRowParts)
 loadedScreens.addAll(builtScreens)
 addBuiltWakingParts()
 

@@ -5,7 +5,7 @@ import { splitEvenly } from './even-parts.mjs'
 const slowFiles = [
   '/site/shared-links.test.mjs',
   '/site/visitor-changes-answer.test.mjs',
-  '/site/front-page-forward.test.mjs',
+  '/site/search-engines.test.mjs',
 ]
 const quickFiles = [
   '/site/section-bar.test.mjs',

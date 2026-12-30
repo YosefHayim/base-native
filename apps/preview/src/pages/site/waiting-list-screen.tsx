@@ -49,7 +49,7 @@ export function WaitingListScreen() {
 
   // Only a new page load goes down to the form. The router stays at the top.
   function openNewsletter() {
-    window.location.assign('/#rows-news')
+    window.location.assign('/#footer-news')
   }
 
   function openPricing() {
