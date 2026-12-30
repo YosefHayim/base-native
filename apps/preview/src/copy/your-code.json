@@ -42,8 +42,8 @@
         "code": "const design = createDesign({\n  brand: '#0a7a4a',\n  corners: 'square',\n})"
       },
       "component": {
-        "label": "Every button",
-        "line": "Edit the file. The button is now 56 high, so both buttons grew and the switch stayed the same.",
+        "label": "Your button",
+        "line": "Edit the file. The button is now 56 high, so both buttons grew and the switch stayed the same. Components you didn't copy keep the package's button.",
         "file": "components/ui/button.tsx",
         "code": "sizeMedium: {\n  height: 56,\n  paddingHorizontal: design.buttonPaddingHorizontal,\n},"
       }

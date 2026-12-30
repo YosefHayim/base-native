@@ -8,7 +8,7 @@ The commands here run next to `package.json`, and the paths are the ones of an a
 
 ## Before you change one
 
-- A copy of a component that others use, such as `text.tsx` or `button.tsx`, changes them all in this app. Colors, sizes and corners of the whole app belong in `createDesign`.
+- A change to a copied component, such as `text.tsx` or `button.tsx`, also shows in the other copied files that use it. Components that come from the package keep the package's version. Colors, sizes and corners of the whole app belong in `createDesign`.
 - For something new around a component, write your own file outside `components/ui/` that uses it.
 - For another look, add a new `variant` next to the ones that are there. Keep the old ones, the prop names and the exports.
 - Colors come from `design`, inside `createStyles`, as in the rest of the file.
