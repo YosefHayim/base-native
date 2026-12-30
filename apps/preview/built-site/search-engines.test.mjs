@@ -9,16 +9,6 @@ import { readPagesWithoutScripts } from './read-pages.mjs'
 
 const NOINDEX_START = '<meta name="robots" content="noindex"'
 
-const OLD_ADDRESSES = [
-  '/components/sonner',
-  '/components/bottom-sheet',
-  '/components/drawer',
-  '/components/sortable-table',
-  '/components/card-header',
-  '/components/badge-group',
-  '/theme',
-]
-
 const WINDOW_ADDRESSES = [
   '/preview-room',
   '/on-device',
@@ -152,11 +142,7 @@ function describeSearchEngines() {
     const pagesForVisitors = builtPages.filter(function isForVisitors({
       address,
     }) {
-      return (
-        isCopy(address) == false &&
-        isWindowInsideTheSite(address) == false &&
-        OLD_ADDRESSES.includes(address) == false
-      )
+      return isCopy(address) == false && isWindowInsideTheSite(address) == false
     })
     const expectedAddresses = pagesForVisitors.map(function writeFullAddress({
       address,
@@ -237,9 +223,8 @@ function describeSearchEngines() {
     for (const { address, linkedPaths } of searchPages) {
       const lostPaths = linkedPaths.filter(function leadsNowhere(path) {
         return (
-          OLD_ADDRESSES.includes(path) ||
-          (builtAddresses.includes(path) == false &&
-            existsSync(`${builtFolder}${path}`) == false)
+          builtAddresses.includes(path) == false &&
+          existsSync(`${builtFolder}${path}`) == false
         )
       })
 

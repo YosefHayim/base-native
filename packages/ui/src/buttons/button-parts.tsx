@@ -31,6 +31,7 @@ export interface ButtonProps
     | 'accessibilityLabel'
     | 'aria-busy'
     | 'focusable'
+    | 'onLongPress'
     | 'onPressIn'
     | 'testID'
   > {

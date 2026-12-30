@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
+import { Text, View } from 'react-native'
 import { expect } from 'storybook/test'
 import { type FieldKind, TextField } from 'touchmade/text-field'
 
@@ -98,4 +99,46 @@ export const Disabled: Story = {
   args: {
     isDisabled: true,
   },
+}
+
+function SendingStory({ label, placeholder }: TextFieldStoryProps) {
+  const [typedText, setTypedText] = useState('')
+  const [sentText, setSentText] = useState('')
+
+  function send() {
+    setSentText(typedText)
+  }
+
+  return (
+    <View>
+      <TextField
+        autoFocus
+        label={label}
+        placeholder={placeholder}
+        value={typedText}
+        onChangeText={setTypedText}
+        onSubmitEditing={send}
+      />
+
+      <Text>{sentText}</Text>
+    </View>
+  )
+}
+
+async function typeAndSend({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByRole('textbox', { name: en.textFieldLabel })
+
+  // The field has the cursor without a press.
+  await expect(field).toHaveFocus()
+
+  await userEvent.keyboard('Ada{Enter}')
+
+  await expect(canvas.getByText('Ada')).toBeVisible()
+}
+
+export const Sends: Story = {
+  render: function renderSendingStory(args) {
+    return <SendingStory {...args} />
+  },
+  play: typeAndSend,
 }

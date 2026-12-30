@@ -1,5 +1,17 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- On the web, line signs, crossed out text, straight line icons and the skeleton light no longer show the red error "Invalid style property of direction".
+- The space bar ticks a checkbox, turns a switch and picks a choice on the web, also with react-native-web 0.21.
+- `TextField` takes `onSubmitEditing` and `autoFocus`.
+- `npx touchmade add moving-number` copies a file that compiles.
+- `TooltipTrigger` and `ContextMenuTrigger` take `asChild`, to go around a button or a row without a button of their own.
+- `style` on `Tooltip` now styles the box around the trigger. Style the bubble on `TooltipContent`.
+- `AvatarImage` shows a photo of the app too: `src={require('./maya.webp')}`.
+- `DirectionProvider` turns the layout on phones too, not only on the web.
+- On Android, hidden measuring texts no longer show as black text.
+
 ## 5.0.0
 
 `npx touchmade add button` now writes one file, `components/ui/button.tsx` (`src/components/ui/button.tsx` in an app with a `src` folder). Its other imports come from the `touchmade` package.

@@ -62,7 +62,7 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const SEE_THROUGH = 'rgba(0, 0, 0, 0)'
+const SEE_THROUGH = 'rgba(0, 0, 0, 0.004)'
 
 // The pieces that move are the text's neighbor, and no screen reader reads them.
 function readPieces(text: HTMLElement): HTMLElement {

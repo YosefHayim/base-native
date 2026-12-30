@@ -1,37 +1,9 @@
 import { copyFile, readFile, writeFile } from 'node:fs/promises'
 
-import { RENAMED_COMPONENTS } from '../../../packages/ui/src/renamed-components.mjs'
-import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { CHECKOUT_ID_KEY } from '../src/sale/checkout-id.ts'
 import { listBuiltPages, NOINDEX_TAG } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
 import { saveSitemap } from './sitemap.mjs'
-
-// GitHub Pages can't send a redirect, so each old address is a page that moves
-// on at once. The script also keeps the settings of a link somebody sent.
-const MOVED_ADDRESSES = [
-  ...RENAMED_COMPONENTS.map(function toMovedAddress({ oldName, newName }) {
-    return { file: `components/${oldName}`, to: `/components/${newName}` }
-  }),
-  { file: 'theme', to: '/design' },
-]
-
-function writeMovedPage(to) {
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>This page moved | Touchmade</title>
-    <link rel="canonical" href="${siteUrl}${to}">
-    <script>location.replace('${to}' + location.search + location.hash)</script>
-    <meta http-equiv="refresh" content="0; url=${to}">
-  </head>
-  <body>
-    <a href="${to}">This page moved. Go on.</a>
-  </body>
-</html>
-`
-}
 
 // The room for the pictures, the page behind the link in an email, the page
 // after a purchase and the page for a wrong address. robots.txt must not block
@@ -101,10 +73,6 @@ async function keepEmailsReadable() {
 }
 
 export async function finishPages() {
-  for (const { file, to } of MOVED_ADDRESSES) {
-    await writeFile(`${builtFolder}/${file}.html`, writeMovedPage(to))
-  }
-
   await keepWindowsOutOfSearch()
   await hideCheckoutId()
   await keepEmailsReadable()

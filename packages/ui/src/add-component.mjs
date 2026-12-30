@@ -44,6 +44,7 @@ import {
   findComponentsPlace,
   findSettingsFile,
   findWriteProblem,
+  listPlacesOfCopies,
   pickPlaceForNewApp,
   writeSettingsFile,
 } from './kit-command/components-place.mjs'
@@ -52,17 +53,9 @@ import {
   printDifferences,
   printPlan,
 } from './kit-command/print-copies.mjs'
-import {
-  findSameNames,
-  listPlacesOfCopies,
-  moveOldFiles,
-} from './move-old-files.mjs'
-import { RENAMED_COMPONENTS } from './renamed-components.mjs'
 
 // Names below it only share a few letters by chance.
 const LOWEST_LIKENESS_TO_SUGGEST = 0.45
-
-const MOST_LINES_WORTH_A_LOOK = 10
 
 const MOST_SEARCH_RESULTS = 100
 
@@ -75,16 +68,15 @@ const USAGE = `usage: touchmade <command>
       [--diff [file]]     show what is different, write nothing
       [--dry-run]         show which files would come, write nothing
       [--view [file]]     show the code, write nothing
-      [--path <folder>] [--all] [--beside] [--no-install]
+      [--path <folder>] [--all] [--no-install]
   add --kit <code>        copy a kit from https://touchmade.dev/design
-      [--overwrite] [--path <folder>] [--beside]
+      [--overwrite] [--path <folder>]
   create <folder> --kit <code> [--no-install]
                           make a new app with a kit in it
   search <words>          find a component  [--limit] [--offset] [--json]
   view <name>             show the code of a component
   docs <name>             show the page of a component  [--json]
   info                    show what your app has  [--json]
-  move                    put the files of version 3 into their folders
 
 Every command also takes --cwd <folder> and --silent.`
 
@@ -127,25 +119,7 @@ function measureLikeness(typedName, publishedName) {
 }
 
 function listClosestNames(typedName) {
-  const alikeNames = listAlikeNames(typedName)
-
-  const renamed = RENAMED_COMPONENTS.find(function isOldName({ oldName }) {
-    return oldName == typedName
-  })
-
-  if (renamed == null) {
-    return alikeNames.slice(0, 3)
-  }
-
-  const otherNames = alikeNames.filter(function isAnotherName(name) {
-    return name != renamed.newName
-  })
-
-  return [renamed.newName, ...otherNames].slice(0, 3)
-}
-
-function listAlikeNames(typedName) {
-  return listPublishedNames()
+  const alikeNames = listPublishedNames()
     .map(function addLikeness(name) {
       return { name, likeness: measureLikeness(typedName, name) }
     })
@@ -158,6 +132,8 @@ function listAlikeNames(typedName) {
     .map(function readName({ name }) {
       return name
     })
+
+  return alikeNames.slice(0, 3)
 }
 
 function printUnknownName(name) {
@@ -172,113 +148,6 @@ function printUnknownName(name) {
 
 function printFile(filePath) {
   console.log(filePath)
-}
-
-function printFilesOfTheApp(filesOfTheApp) {
-  if (filesOfTheApp.length == 0) {
-    return
-  }
-
-  console.log('\nNot from Touchmade, so they stay, beside the new ones:')
-  filesOfTheApp.forEach(printFile)
-}
-
-function stopAtOldCopies(sameCommand, oldCopies) {
-  if (oldCopies.length == 0) {
-    return
-  }
-
-  console.error(
-    'Nothing was copied. These files of an older version are already there:',
-  )
-  oldCopies.forEach(function printOldCopy(filePath) {
-    console.error(filePath)
-  })
-  console.error('\nSince version 4 the files lie in folders, such as buttons.')
-  console.error('To move yours, with your changes: npx touchmade move')
-  console.error('Then run this command again.')
-  console.error('\nThey have nothing to do with Touchmade? To leave them there')
-  console.error(`and add the new ones too: ${sameCommand} --beside`)
-  process.exit(2)
-}
-
-function runMove() {
-  const { problem, moved, movedForOnePlatform, corrected, broken, worthALook } =
-    moveOldFiles({
-      sourceDirectory: readSourceDirectory(),
-      destinationDirectory: chooseDestinationDirectory(),
-    })
-
-  if (problem != null) {
-    stopWithProblem(problem)
-  }
-
-  if (moved.length == 0 && corrected.length == 0) {
-    console.log('No files of an older version lie directly in components/ui.')
-    printBrokenLines(broken)
-    printLinesWorthALook(worthALook)
-    return
-  }
-
-  moved.forEach(printFile)
-
-  if (movedForOnePlatform.length > 0) {
-    console.log('\nYour own versions for one platform moved along:')
-    movedForOnePlatform.forEach(printFile)
-  }
-
-  if (corrected.length > 0) {
-    console.log('\nThe imports in these files lead to the new places:')
-    corrected.forEach(printFile)
-  }
-
-  console.log(
-    '\nYour changes are still in the files. To compare them with this',
-  )
-  console.log('version: npx touchmade add <name> --diff')
-
-  printBrokenLines(broken)
-  printLinesWorthALook(worthALook)
-
-  console.log(
-    '\nNow start your app and run its type check. They also find a path',
-  )
-  console.log(
-    'that this command can not read, such as one put together in code.',
-  )
-}
-
-function printBrokenLines(lines) {
-  if (lines.length == 0) {
-    return
-  }
-
-  process.exitCode = 1
-  console.log(
-    '\nThe files are moved, but your app is not ready yet. These lines',
-  )
-  console.log('lead to an old place. Correct them by hand:')
-  lines.forEach(printLine)
-}
-
-function printLinesWorthALook(lines) {
-  if (lines.length == 0) {
-    return
-  }
-
-  const shownLines = lines.slice(0, MOST_LINES_WORTH_A_LOOK)
-  const hiddenCount = lines.length - shownLines.length
-
-  console.log('\nThese lines may be worth a look, if they mean a moved file:')
-  shownLines.forEach(printLine)
-
-  if (hiddenCount > 0) {
-    console.log(`and ${hiddenCount} more`)
-  }
-}
-
-function printLine({ file, line, text }) {
-  console.log(`${file}:${line}  ${text}`)
 }
 
 // The copies an app has already get the new ones too, wherever they lie.
@@ -439,10 +308,6 @@ function writeSameCommand({ words, options }) {
     parts.push(`--cwd "${options.cwd}"`)
   }
 
-  if (options.beside) {
-    parts.push('--beside')
-  }
-
   return parts.join(' ')
 }
 
@@ -467,18 +332,12 @@ function addComponents({ names: words, options }) {
   stopAtUnknownNames(names)
 
   const sameCommand = writeSameCommand({ words, options })
-  const isReplacing = options.overwrite == true || options.replace == true
+  const isReplacing = options.overwrite == true
   const destinationDirectory = chooseDestinationDirectory(options.path)
   const copyRequest = {
     names,
     sourceDirectory: readSourceDirectory(),
     destinationDirectory,
-  }
-
-  const { oldCopies, filesOfTheApp } = findSameNames(copyRequest)
-
-  if (options.beside != true) {
-    stopAtOldCopies(sameCommand, oldCopies)
   }
 
   stopAtWriteProblem(copyRequest)
@@ -502,15 +361,8 @@ function addComponents({ names: words, options }) {
     ...copyRequest,
     isReplacing,
   })
-  const bringsOneFileEach = hasEveryPart(destinationDirectory) == false
 
   written.forEach(printFile)
-
-  // Only these names come along when every component is one file.
-  if (bringsOneFileEach == false) {
-    printFilesOfTheApp(filesOfTheApp)
-  }
-
   printConnected(connected)
   printKept(sameCommand, kept)
 
@@ -719,9 +571,7 @@ function initApp({ names, options }) {
     sourceDirectory: readSourceDirectory(),
     destinationDirectory: place,
   }
-  const { oldCopies } = findSameNames(copyRequest)
 
-  stopAtOldCopies('npx touchmade init', oldCopies)
   stopAtWriteProblem(copyRequest)
 
   printFile(writeSettingsFile({ appRoot, place }))
@@ -810,18 +660,14 @@ function addKit({ names, options }) {
     code,
     appFolder: chooseAppFolder(),
     destinationDirectory: chooseDestinationDirectory(options.path),
-    isReplacing: options.overwrite == true || options.replace == true,
-    isBeside: options.beside == true,
+    isReplacing: options.overwrite == true,
   })
 
   if (added.problem != null) {
     stopWithProblem(added.problem)
   }
 
-  stopAtOldCopies(sameCommand, added.oldCopies)
-
   added.written.forEach(printFile)
-  printFilesOfTheApp(added.filesOfTheApp)
   printKept(sameCommand, added.kept)
   printKeptData(added.keptData)
   printKeptDesign({ ...added, sameCommand })
@@ -955,8 +801,6 @@ function runCommand(command, words) {
     printPages({ names, options })
   } else if (command == 'info' && names.length == 0) {
     printInfo(options)
-  } else if (command == 'move' && names.length == 0) {
-    runMove()
   } else {
     stopWithUsage()
   }
@@ -992,11 +836,6 @@ function runCli() {
     runCommand(command, words)
   } catch (error) {
     console.error({ error })
-
-    if (command == 'move') {
-      console.error('Your files are all there. Run this again to finish it.')
-    }
-
     process.exit(1)
   }
 }

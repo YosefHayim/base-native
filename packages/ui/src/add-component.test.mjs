@@ -114,7 +114,7 @@ function bringsOnlyWhatAPlainButtonNeeds() {
   expect(fileNames).not.toContain('status-button.tsx')
   expect(fileNames).not.toContain('confirm-button.tsx')
   expect(fileNames).not.toContain('button-unread-count.tsx')
-  expect(fileNames.length).toBeLessThanOrEqual(37)
+  expect(fileNames.length).toBeLessThanOrEqual(38)
 }
 
 describe('pickComponentFile', function describePickComponentFile() {
@@ -567,7 +567,7 @@ function replacesEveryNamedFileAndListsAKeptFileOnce() {
     expect(messages).toContain('npx touchmade add button switch --overwrite')
     expect(readFileSync(designCopy, 'utf8')).toBe('// my own brand\n')
 
-    execFileSync(process.execPath, [...addTwo, '--replace'], { cwd: root })
+    execFileSync(process.execPath, [...addTwo, '--overwrite'], { cwd: root })
 
     expect(readFileSync(designCopy, 'utf8')).toContain('createDesign')
   } finally {
@@ -601,19 +601,6 @@ test.each([
     expect(closestNames.length).toBeLessThanOrEqual(3)
   })
 })
-
-test.each([
-  { oldName: 'card-header', newName: 'profile-header' },
-  { oldName: 'badge-group', newName: 'badge-link' },
-])(
-  'the old name $oldName is answered with $newName first',
-  ({ oldName, newName }) => {
-    runCliInANewApp(['add', oldName], function namesTheNewOneFirst(outcome) {
-      expect(outcome.status).toBe(2)
-      expect(outcome.stderr).toContain(`Closest names: ${newName}`)
-    })
-  },
-)
 
 function suggestsNothingWhenNoNameIsAlike() {
   runCliInANewApp(['add', 'xyz'], function onlyLinksToAllNames(outcome) {

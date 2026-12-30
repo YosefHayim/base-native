@@ -17,8 +17,6 @@ import {
   readCopyState,
 } from '../component-copies.mjs'
 import { pickComponentFile } from '../component-files.mjs'
-import { findSameNames } from '../move-old-files.mjs'
-import { readNewNames } from '../renamed-components.mjs'
 import { hasInstalledPackages, readPackagesOfApp } from './app-packages.mjs'
 import { findWriteProblem } from './components-place.mjs'
 import { readKitCode } from './kit-code.mjs'
@@ -35,14 +33,12 @@ import { joinPickedFile } from './picked-file.mjs'
 const sourceDirectory = fileURLToPath(new URL('..', import.meta.url))
 
 // Puts a kit into the app in this folder. Gives { problem } when nothing could
-// be written, { oldCopies } when files of an older version are in the way, or
-// else what was written, what was kept and how to go on.
+// be written, or else what was written, what was kept and how to go on.
 export function addKitToApp({
   code,
   appFolder,
   destinationDirectory,
   isReplacing,
-  isBeside,
 }) {
   const { kit, problem } = readKitForThisVersion(code)
 
@@ -75,16 +71,6 @@ export function addKitToApp({
     componentsFolder,
     copiesEveryPart,
   })
-  const { oldCopies, filesOfTheApp } = findSameNames({
-    names: plan.componentNames,
-    sourceDirectory,
-    destinationDirectory,
-  })
-
-  if (oldCopies.length > 0 && isBeside == false) {
-    return { problem: null, oldCopies }
-  }
-
   const kitDestinations = plan.files.map(function findDestination({ path }) {
     return join(appFolder, ...path.split('/'))
   })
@@ -135,8 +121,6 @@ export function addKitToApp({
   return {
     ...outcome,
     problem: null,
-    oldCopies: [],
-    filesOfTheApp,
     missingLines,
     keptDesign,
     designFile: join(appFolder, DESIGN_FILE),
@@ -327,8 +311,7 @@ function readKitForThisVersion(code) {
     return { kit, problem }
   }
 
-  const picks = readNewNames(kit.picks)
-  const goneNames = picks.filter(function isGone(name) {
+  const goneNames = kit.picks.filter(function isGone(name) {
     return pickComponentFile(name, sourceDirectory) == null
   })
 
@@ -342,7 +325,7 @@ function readKitForThisVersion(code) {
     return { kit: null, problem: problemWithGoneNames }
   }
 
-  return { kit: { ...kit, picks }, problem: null }
+  return { kit, problem: null }
 }
 
 // Null for an app without Expo Router.

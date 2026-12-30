@@ -92,7 +92,7 @@
     "after": [
       "Then check `git diff`. Lines you had changed show in red. Put them back, or leave them out if you don't need them any more.",
       "If you add a new component and the package is older than it, TypeScript can say that something doesn't exist. Run `npm install touchmade@latest`.",
-      "An app from version 4, with folders in `components/ui`, keeps working and keeps getting whole folders. To change over, save your own changes, delete the folder and add the components again. From version 3, run `npx touchmade@latest move` first."
+      "An app from version 4, with folders in `components/ui`, keeps working and keeps getting whole folders. To change over, save your own changes, delete the folder and add the components again."
     ],
     "link": "See what changed in each version"
   },

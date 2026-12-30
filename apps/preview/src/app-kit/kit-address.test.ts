@@ -79,12 +79,6 @@ describe('the address of a kit', function describeAddress() {
     expect(kit.picks).toEqual(['button'])
   })
 
-  test('knows a component by its old name', function knowOldName() {
-    const { kit } = readKitAddress({ picks: 'button.badge-group' })
-
-    expect(kit.picks).toEqual(['button', 'badge-link'])
-  })
-
   test('takes a component once', function takeOnce() {
     expect(readKitAddress({ picks: 'button.button' }).kit.picks).toEqual([
       'button',
