@@ -26,8 +26,8 @@ import {
   type PaginationPartProps,
   type PaginationProps,
   type PaginationStepProps,
-  pickNeighborPage,
   readNumberedRow,
+  readStepPresses,
   StepWords,
   useHasStepArrow,
   useStepSize,
@@ -173,12 +173,12 @@ export function PaginationNumbered({
 }: PaginationNumberedProps) {
   const styles = useStyles(createStyles)
   const stepSize = useStepSizeBesidePages()
-  const picking = {
+  const { pickPreviousPage, pickNextPage } = readStepPresses({
     currentLabel,
     onPickPage: onPageChange,
     pageLabels,
     hasHiddenPages: showBreak,
-  }
+  })
 
   return (
     <PageRow
@@ -186,12 +186,7 @@ export function PaginationNumbered({
       justify="between"
       style={[styles.stepsBesidePages, style]}
     >
-      <PaginationPrevious
-        size={stepSize}
-        onPress={function pickPreviousPage() {
-          pickNeighborPage(picking, 'previous')
-        }}
-      >
+      <PaginationPrevious size={stepSize} onPress={pickPreviousPage}>
         {previousLabel}
       </PaginationPrevious>
 
@@ -202,12 +197,7 @@ export function PaginationNumbered({
         onPickPage={onPageChange}
       />
 
-      <PaginationNext
-        size={stepSize}
-        onPress={function pickNextPage() {
-          pickNeighborPage(picking, 'next')
-        }}
-      >
+      <PaginationNext size={stepSize} onPress={pickNextPage}>
         {nextLabel}
       </PaginationNext>
     </PageRow>
@@ -253,12 +243,12 @@ export function PaginationButtonGroup({
 }: PaginationButtonGroupProps) {
   const styles = useStyles(createStyles)
   const currentPlace = pageLabels.indexOf(currentLabel)
-  const picking = {
+  const { pickPreviousPage, pickNextPage } = readStepPresses({
     currentLabel,
     onPickPage: onPageChange,
     pageLabels,
     hasHiddenPages: false,
-  }
+  })
 
   return (
     <PageRow isFramed={false} justify={align} style={style}>
@@ -266,9 +256,7 @@ export function PaginationButtonGroup({
         <GroupStep
           direction="previous"
           label={previousLabel}
-          onPress={function pickPreviousPage() {
-            pickNeighborPage(picking, 'previous')
-          }}
+          onPress={pickPreviousPage}
         />
 
         <TravellingMarkRoom
@@ -293,13 +281,7 @@ export function PaginationButtonGroup({
           })}
         </TravellingMarkRoom>
 
-        <GroupStep
-          direction="next"
-          label={nextLabel}
-          onPress={function pickNextPage() {
-            pickNeighborPage(picking, 'next')
-          }}
-        />
+        <GroupStep direction="next" label={nextLabel} onPress={pickNextPage} />
       </View>
     </PageRow>
   )
@@ -318,12 +300,12 @@ export function PaginationAdvanced({
 }: PaginationAdvancedProps) {
   const styles = useStyles(createStyles)
   const stepSize = useStepSizeBesidePages()
-  const picking = {
+  const { pickPreviousPage, pickNextPage } = readStepPresses({
     currentLabel,
     onPickPage: onPageChange,
     pageLabels,
     hasHiddenPages: showBreak,
-  }
+  })
   let justify: 'center' | 'between' = 'between'
 
   if (centered) {
@@ -335,12 +317,7 @@ export function PaginationAdvanced({
       <Text style={[styles.words, styles.quietWords]}>{caption}</Text>
 
       <View style={styles.pagesWithSteps}>
-        <PaginationPrevious
-          size={stepSize}
-          onPress={function pickPreviousPage() {
-            pickNeighborPage(picking, 'previous')
-          }}
-        >
+        <PaginationPrevious size={stepSize} onPress={pickPreviousPage}>
           {previousLabel}
         </PaginationPrevious>
 
@@ -351,12 +328,7 @@ export function PaginationAdvanced({
           onPickPage={onPageChange}
         />
 
-        <PaginationNext
-          size={stepSize}
-          onPress={function pickNextPage() {
-            pickNeighborPage(picking, 'next')
-          }}
-        >
+        <PaginationNext size={stepSize} onPress={pickNextPage}>
           {nextLabel}
         </PaginationNext>
       </View>
