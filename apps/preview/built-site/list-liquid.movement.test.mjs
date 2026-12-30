@@ -180,12 +180,12 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
     await page.waitForTimeout(800)
     await page.mouse.move(900, 500)
     await expect
-      .poll(async function isBack() {
-        const { isOnCurrent } = await readList(page)
+      .poll(async function isShown() {
+        const { isShown } = await readList(page)
 
-        return isOnCurrent
+        return isShown
       })
-      .toBe(true)
+      .toBe(false)
     await page.context().close()
   })
 
