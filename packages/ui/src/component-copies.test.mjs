@@ -159,6 +159,15 @@ describe('a new app', function describeNewApp() {
     expect(readComponent('button-group.tsx')).toContain("'./button'")
   })
 
+  test('sees no change in a file that nobody changed', function seesNoChange() {
+    add('button-group')
+    add('button')
+
+    const [buttonGroup] = listCopies('button-group')
+
+    expect(buttonGroup.copyState).toBe('same')
+  })
+
   test('points earlier copies to a newly added button', function pointsEarlier() {
     add('button-group')
 
