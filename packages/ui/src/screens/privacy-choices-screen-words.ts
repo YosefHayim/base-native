@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -63,4 +64,15 @@ export const englishPrivacyChoicesScreenWords = {
   failed: "That didn't save. Check your connection and try again.",
   // Only heard, with a screen reader.
   loadingChoices: 'Loading your choices',
+}
+
+// The words of the screen and of each of its areas.
+export function usePrivacyChoicesWords(
+  passedWords: Partial<PrivacyChoicesWords> | undefined,
+) {
+  return useWords(
+    'privacyChoicesScreen',
+    englishPrivacyChoicesScreenWords,
+    passedWords,
+  )
 }
