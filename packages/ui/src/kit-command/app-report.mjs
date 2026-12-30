@@ -66,7 +66,7 @@ export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
 
 export function printReport(report) {
   const facts = [
-    ['Touchmade', report.touchmade],
+    ['This command', report.touchmade],
     ['App', report.app],
     ['Components', report.componentsFolder],
     ['Settings', report.settingsFile ?? 'no touchmade.json'],
