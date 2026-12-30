@@ -11,7 +11,7 @@ export type { PollResults } from './poll-parts'
 export type { PollCount, PollOption } from './poll-rules'
 
 export function Poll(settings: PollProps) {
-  const { label, description, disabled, style } = settings
+  const { label, description, disabled = false, style } = settings
   const styles = useStyles(createStyles)
   const poll = usePoll(settings)
 
