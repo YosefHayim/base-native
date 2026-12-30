@@ -7,8 +7,12 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from './text'

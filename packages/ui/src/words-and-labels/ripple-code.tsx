@@ -11,13 +11,13 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
+} from '../design/touchmade'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
