@@ -11,10 +11,14 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'

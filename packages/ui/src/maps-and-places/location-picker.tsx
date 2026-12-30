@@ -1,326 +1,105 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
-import {
-  type AccessibilityActionEvent,
-  type KeyDownEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
-  useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
 import { Spinner } from '../feedback/spinner'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import {
+  type LocationPickerProps,
+  MapPinArea,
+  MyPlaceButton,
+  type PlaceWords,
+  useLocationPicker,
+} from './location-picker-parts'
 import { LocationPickerPin } from './location-picker-pin'
-import {
-  formatPoint,
-  isSamePlace,
-  type MapPoint,
-  movePoint,
-} from './location-picker-points'
-import {
-  englishLocationPickerWords,
-  type LocationPickerWords,
-} from './location-picker-words'
-import {
-  type FindAddress,
-  type PickedAddress,
-  useFoundAddress,
-} from './use-found-address'
 
+export type {
+  LocationPickerMap,
+  PickedLocation,
+} from './location-picker-parts'
 export type { MapPoint } from './location-picker-points'
+export type { LocationPickerWords } from './location-picker-words'
 export type { FindAddress, PickedAddress } from './use-found-address'
 
-// What the map of the app needs, and what it has to tell.
-export interface LocationPickerMap {
-  // The middle of the map. Go there when it changes.
-  point: MapPoint
-  onMoveStart: () => void
-  onMoveEnd: (point: MapPoint) => void
+interface PlaceLinesProps {
+  place: PlaceWords | null
+  problem: string | undefined
+  isMoving: boolean
 }
 
-export interface PickedLocation {
-  point: MapPoint
-  address: PickedAddress | null
-}
-
-interface LocationPickerProps {
-  children: ReactNode | ((map: LocationPickerMap) => ReactNode)
-  value?: MapPoint
-  defaultValue?: MapPoint
-  onValueChange?: (point: MapPoint) => void
-  onFindAddress: FindAddress
-  // Without it there is no button for it. Null means that it isn't known.
-  onFindMyPlace?: () => Promise<MapPoint | null>
-  onConfirm?: (location: PickedLocation) => void
-  // How far an arrow key moves the map.
-  stepMeters?: number
-  words?: SomeWords<LocationPickerWords>
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-type MyPlace = 'unknown' | 'looking' | 'missing'
-
-export function LocationPicker({
-  children,
-  value,
-  defaultValue = NOWHERE,
-  onValueChange,
-  onFindAddress,
-  onFindMyPlace,
-  onConfirm,
-  stepMeters = 10,
-  words: passedWords,
-  disabled = false,
-  style,
-  entrance,
-}: LocationPickerProps) {
+export function LocationPicker(settings: LocationPickerProps) {
+  const { onFindMyPlace, disabled = false, style, entrance } = settings
+  const picker = useLocationPicker(settings)
   const styles = useStyles(createStyles)
-  const vibrate = useVibration()
-  const words = useWords(
-    'locationPicker',
-    englishLocationPickerWords,
-    passedWords,
-  )
-  const [point, goTo] = useOwnValue(value, defaultValue, onValueChange)
-  const [isMoving, setIsMoving] = useState(false)
-  const [myPlace, setMyPlace] = useState<MyPlace>('unknown')
-
-  const moveCount = useRef(0)
-
-  // By a finger, by the keys, or by the app after a search.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: every new place counts
-  useEffect(
-    function countMove() {
-      moveCount.current += 1
-    },
-    [isMoving, point.latitude, point.longitude],
-  )
-
-  const { found, tryAgain } = useFoundAddress({
-    point,
-    isMoving,
-    onFindAddress,
-  })
-  const address = found?.address ?? null
-  const canConfirm = found != null && isMoving == false && disabled == false
-
-  function renderMap() {
-    if (typeof children != 'function') {
-      return children
-    }
-
-    return children({ point, onMoveStart: lift, onMoveEnd: land })
-  }
-
-  function lift() {
-    setIsMoving(true)
-    setMyPlace('unknown')
-  }
-
-  function land(nextPoint: MapPoint) {
-    setIsMoving(false)
-    vibrate('tick')
-
-    // The map reports its own arrival too, and that is no new place.
-    if (isSamePlace(point, nextPoint) == false) {
-      goTo(nextPoint)
-    }
-  }
-
-  async function goToMyPlace() {
-    const movesAtStart = moveCount.current
-
-    setMyPlace('looking')
-
-    let nextPoint: MapPoint | null = null
-
-    try {
-      nextPoint = (await onFindMyPlace?.()) ?? null
-    } catch {
-      nextPoint = null
-    }
-
-    // Somebody who moved the map since then has chosen another place.
-    if (moveCount.current != movesAtStart) {
-      setMyPlace('unknown')
-      return
-    }
-
-    if (nextPoint == null) {
-      setMyPlace('missing')
-      return
-    }
-
-    setMyPlace('unknown')
-    goTo(nextPoint)
-  }
-
-  function moveMap(direction: MapDirection, steps = 1) {
-    if (disabled) {
-      return
-    }
-
-    const { east, north } = METERS_TOWARD[direction]
-    const meters = stepMeters * steps
-
-    goTo(movePoint(point, { east: east * meters, north: north * meters }))
-  }
-
-  // A map is never mirrored, so the arrows mean the same in every language.
-  function handleKeyDown(event: KeyDownEvent) {
-    const { key, shiftKey } = event.nativeEvent
-    const direction = readKeyDirection(key)
-
-    if (direction == null) {
-      return
-    }
-
-    // The arrows would also scroll the page.
-    event.preventDefault()
-
-    if (shiftKey) {
-      moveMap(direction, STEPS_WITH_SHIFT)
-      return
-    }
-
-    moveMap(direction)
-  }
-
-  function handleAccessibilityAction(event: AccessibilityActionEvent) {
-    const direction = MAP_DIRECTIONS.find(function isNamed(candidate) {
-      return candidate == event.nativeEvent.actionName
-    })
-
-    if (direction != null) {
-      moveMap(direction)
-    }
-  }
-
-  function confirm() {
-    if (canConfirm) {
-      onConfirm?.({ point, address })
-    }
-  }
-
-  function describePlace(): PlaceWords | null {
-    if (found == null) {
-      return null
-    }
-
-    if (found.hasFailed) {
-      return { title: words.addressFailed, line: formatPoint(point) }
-    }
-
-    if (address == null) {
-      return { title: words.noAddress, line: formatPoint(point) }
-    }
-
-    return { title: address.title, line: address.description ?? '' }
-  }
-
-  const place = describePlace()
-  const problem = pickProblem({ address, myPlace, words })
-  let news = words.findingAddress
-
-  if (place != null) {
-    news = `${place.title}. ${problem ?? place.line}`
-  }
+  const { words } = picker
 
   return (
     <Entrance preset={entrance} style={[styles.outside, style]}>
       <View style={styles.map}>
-        {renderMap()}
+        {picker.map}
 
-        <View
-          accessibilityActions={[
-            { name: 'north', label: words.moveNorth },
-            { name: 'south', label: words.moveSouth },
-            { name: 'east', label: words.moveEast },
-            { name: 'west', label: words.moveWest },
-          ]}
-          accessibilityLabel={words.map}
-          accessible={true}
-          onAccessibilityAction={handleAccessibilityAction}
-          onKeyDown={handleKeyDown}
-          pointerEvents="none"
-          role="application"
+        <MapPinArea
+          moveMap={picker.moveMap}
           style={styles.pinLayer}
-          tabIndex={0}
+          words={words}
         >
-          <LocationPickerPin lifted={isMoving} />
-        </View>
+          <LocationPickerPin lifted={picker.isMoving} />
+        </MapPinArea>
 
         {onFindMyPlace != null && (
-          <Pressable
-            accessibilityLabel={words.myPlace}
-            accessibilityRole="button"
-            aria-busy={myPlace == 'looking'}
-            aria-disabled={disabled}
-            disabled={disabled || myPlace == 'looking'}
-            onPress={goToMyPlace}
-            style={function pickStyle({ pressed }) {
-              return [styles.myPlace, pressed && styles.pressed]
-            }}
+          <MyPlaceButton
+            disabled={disabled}
+            isLooking={picker.isLookingForMyPlace}
+            label={words.myPlace}
+            onPress={picker.goToMyPlace}
+            pressedStyle={styles.pressed}
+            style={styles.myPlace}
           >
-            {myPlace == 'looking' && <Spinner entrance="none" size="sm" />}
-            {myPlace != 'looking' && <MyPlaceSign />}
-          </Pressable>
+            {picker.isLookingForMyPlace && (
+              <Spinner entrance="none" size="sm" />
+            )}
+            {picker.isLookingForMyPlace == false && <MyPlaceSign />}
+          </MyPlaceButton>
         )}
       </View>
 
       <View style={styles.panel}>
-        <PlaceLines isMoving={isMoving} place={place} problem={problem} />
+        <PlaceLines
+          isMoving={picker.isMoving}
+          place={picker.place}
+          problem={picker.problem}
+        />
 
-        {found?.hasFailed == true && (
+        {picker.hasFailed && (
           <Button
             entrance="none"
             label={words.tryAgain}
-            onPress={tryAgain}
+            onPress={picker.tryAgain}
             size="lg"
             variant="outline"
           />
         )}
 
         <Button
-          disabled={canConfirm == false || address?.problem != null}
+          disabled={picker.cannotConfirm}
           entrance="none"
           label={words.confirm}
-          onPress={confirm}
+          onPress={picker.confirm}
           size="lg"
         />
       </View>
 
-      <Announcement words={news} />
+      <Announcement words={picker.news} />
     </Entrance>
   )
-}
-
-interface PlaceWords {
-  title: string
-  line: string
-}
-
-interface PlaceLinesProps {
-  place: PlaceWords | null
-  problem: string | undefined
-  isMoving: boolean
 }
 
 // Always the same height, so the map above never moves by itself.
@@ -380,57 +159,6 @@ function MyPlaceSign() {
   )
 }
 
-interface ProblemSource {
-  address: PickedAddress | null
-  myPlace: MyPlace
-  words: LocationPickerWords
-}
-
-function pickProblem({ address, myPlace, words }: ProblemSource) {
-  if (myPlace == 'missing') {
-    return words.myPlaceFailed
-  }
-
-  return address?.problem
-}
-
-type MapDirection = 'north' | 'south' | 'east' | 'west'
-
-const MAP_DIRECTIONS: readonly MapDirection[] = [
-  'north',
-  'south',
-  'east',
-  'west',
-]
-
-const METERS_TOWARD = {
-  north: { east: 0, north: 1 },
-  south: { east: 0, north: -1 },
-  east: { east: 1, north: 0 },
-  west: { east: -1, north: 0 },
-}
-
-function readKeyDirection(key: string): MapDirection | undefined {
-  switch (key) {
-    case 'ArrowUp':
-      return 'north'
-
-    case 'ArrowDown':
-      return 'south'
-
-    case 'ArrowRight':
-      return 'east'
-
-    case 'ArrowLeft':
-      return 'west'
-
-    default:
-      return undefined
-  }
-}
-
-const NOWHERE: MapPoint = { latitude: 0, longitude: 0 }
-const STEPS_WITH_SHIFT = 5
 const DEFAULT_HEIGHT = 520
 const MY_PLACE_SIDE = 48
 

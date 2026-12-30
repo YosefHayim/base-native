@@ -1,38 +1,20 @@
-import { useState } from 'react'
-import {
-  type ImageSourcePropType,
-  type LayoutChangeEvent,
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 import { PickerButton, ROOM_AROUND_PLATE } from '../choices/picker-button'
-import type { Design } from '../design/design'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
-  useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
+} from '../design/touchmade'
 import { EyeIcon } from '../icons/single/eye-glyph'
 import { PictureIcon } from '../icons/single/picture-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
-  BAND_AMOUNTS,
-  fillAmounts,
-  findNearestBand,
-  type PhotoAmounts,
-  type PhotoTool,
-  type SomePhotoAmounts,
-} from './image-picker-amounts'
+  type ImagePickerProps,
+  keepFromTheLeft,
+  useImagePicker,
+} from './image-picker-parts'
 import { AdjustedPhoto } from './image-picker-photo'
 import { PhotoScale } from './image-picker-scale'
 import { PhotoSlideArea } from './image-picker-slide'
@@ -41,49 +23,7 @@ import { PhotoTools } from './image-picker-tools'
 
 export type { PhotoAmounts, PhotoTool } from './image-picker-amounts'
 export { AdjustedPhoto } from './image-picker-photo'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    imagePicker: ImagePickerWords
-  }
-}
-
-export interface ImagePickerWords {
-  choose: string
-  chooseAnother: string
-  light: string
-  contrast: string
-  color: string
-  warmth: string
-  showOriginal: string
-  // One line under the photo. It says what can be done next.
-  pickTool: string
-  pickBand: string
-  fineTune: string
-  original: string
-  failed: string
-}
-
-interface ImagePickerProps {
-  // Nothing until the person has chosen a photo.
-  source?: ImageSourcePropType | null
-  // What is on the photo, for a screen reader.
-  label?: string
-  // Opens the photos of the phone. Without it the photo can't be changed.
-  onChoosePhoto?: () => void
-  value?: SomePhotoAmounts
-  defaultValue?: SomePhotoAmounts
-  onValueChange?: (amounts: PhotoAmounts) => void
-  // Starts with the test strip of this tool.
-  defaultTool?: PhotoTool
-  // Width divided by height.
-  ratio?: number
-  disabled?: boolean
-  words?: SomeWords<ImagePickerWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
+export type { ImagePickerWords } from './image-picker-words'
 
 interface EmptyFrameProps {
   label: string
@@ -92,58 +32,22 @@ interface EmptyFrameProps {
   onPress: (() => void) | undefined
 }
 
-const englishWords = {
-  choose: 'Choose a photo',
-  light: 'Light',
-  contrast: 'Contrast',
-  color: 'Color',
-  warmth: 'Warmth',
-  pickTool: 'Pick what to change',
-  pickBand: 'Press what looks right',
-  fineTune: 'Slide on the photo to tune',
-  original: 'The photo as it was',
-  failed: "This photo didn't load",
-  // Only heard, with a screen reader.
-  chooseAnother: 'Choose another photo',
-  showOriginal: 'Show the photo as it was',
-}
-
-export function ImagePicker({
-  source,
-  label,
-  onChoosePhoto,
-  value,
-  defaultValue = {},
-  onValueChange,
-  defaultTool,
-  ratio = 4 / 3,
-  disabled = false,
-  words: passedWords,
-  style,
-  entrance,
-}: ImagePickerProps) {
+export function ImagePicker(settings: ImagePickerProps) {
+  const {
+    source,
+    label,
+    onChoosePhoto,
+    ratio = 4 / 3,
+    disabled = false,
+    style,
+    entrance,
+  } = settings
+  const picker = useImagePicker(settings)
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const words = useWords('imagePicker', englishWords, passedWords)
-  const vibrate = useVibration()
-  const isRightToLeft = useRightToLeft()
+  const { words, tool, toolLabel, amounts } = picker
 
-  const [currentAmounts, changeAmounts] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
-  const [tool, setTool] = useState<PhotoTool | null>(defaultTool ?? null)
-  const [isStripOpen, setIsStripOpen] = useState(defaultTool != null)
-  const [isOriginalShown, setIsOriginalShown] = useState(false)
-  const [photoWidth, setPhotoWidth] = useState(0)
-  const [failedSource, setFailedSource] = useState<string | null>(null)
-
-  const amounts = fillAmounts(currentAmounts)
-  const sourceName = JSON.stringify(source)
-  const hasFailed = source != null && failedSource == sourceName
-
-  if (source == null || hasFailed) {
+  if (source == null || picker.hasFailed) {
     return (
       <Entrance preset={entrance} style={[styles.picker, style]}>
         <EmptyFrame
@@ -152,7 +56,7 @@ export function ImagePicker({
           onPress={onChoosePhoto}
           ratio={ratio}
         />
-        {hasFailed && (
+        {picker.hasFailed && (
           <Text accessibilityLiveRegion="polite" style={styles.line}>
             {words.failed}
           </Text>
@@ -161,87 +65,20 @@ export function ImagePicker({
     )
   }
 
-  function changeAmount(amount: number) {
-    if (tool == null) {
-      return
-    }
-
-    const nextAmounts = { ...amounts, [tool]: amount }
-
-    changeAmounts(nextAmounts)
-  }
-
-  function pickBand(amount: number) {
-    vibrate('tick')
-    changeAmount(amount)
-    setIsStripOpen(false)
-  }
-
-  // The chosen tool opens and closes its strip.
-  function pressTool(pressedTool: PhotoTool) {
-    setIsOriginalShown(false)
-    setTool(pressedTool)
-    setIsStripOpen(pressedTool != tool || isStripOpen == false)
-  }
-
-  function toggleOriginal() {
-    setIsOriginalShown(isOriginalShown == false)
-  }
-
-  function rememberWidth(event: LayoutChangeEvent) {
-    setPhotoWidth(event.nativeEvent.layout.width)
-  }
-
-  function rememberFailure() {
-    setFailedSource(sourceName)
-  }
-
-  function readLine() {
-    if (isOriginalShown) {
-      return words.original
-    }
-
-    if (tool == null) {
-      return words.pickTool
-    }
-
-    if (isStripOpen) {
-      return words.pickBand
-    }
-
-    return words.fineTune
-  }
-
-  let amount = null
-  let toolLabel = null
-  let place = 0
-
-  if (tool != null) {
-    amount = amounts[tool]
-    toolLabel = words[tool]
-    place = findNearestBand(amount)
-  }
-
-  if (isRightToLeft) {
-    place = BAND_AMOUNTS.length - 1 - place
-  }
-
-  const isStripShown = isStripOpen && isOriginalShown == false
-
   return (
     <Entrance preset={entrance} style={[styles.picker, style]}>
-      <View dir="ltr" style={[styles.bench, isPhone && FROM_THE_LEFT]}>
+      <View dir="ltr" style={[styles.bench, keepFromTheLeft]}>
         <View
-          onLayout={rememberWidth}
+          onLayout={picker.rememberWidth}
           style={[styles.photo, { aspectRatio: ratio }]}
         >
           {tool != null && toolLabel != null && (
             <PhotoStrip
               amounts={amounts}
               disabled={disabled}
-              isOpen={isStripShown}
-              isRightToLeft={isRightToLeft}
-              onPick={pickBand}
+              isOpen={picker.isStripShown}
+              isRightToLeft={picker.isRightToLeft}
+              onPick={picker.pickBand}
               source={source}
               tool={tool}
               toolLabel={toolLabel}
@@ -249,20 +86,20 @@ export function ImagePicker({
           )}
 
           <SpreadingBand
-            isSpread={isStripOpen == false}
-            photoWidth={photoWidth}
-            place={place}
+            isSpread={picker.isStripOpen == false}
+            photoWidth={picker.photoWidth}
+            place={picker.place}
           >
             <AdjustedPhoto
               label={label}
-              onError={rememberFailure}
+              onError={picker.rememberFailure}
               source={source}
               style={styles.wholePhoto}
               value={amounts}
             />
           </SpreadingBand>
 
-          {isOriginalShown && (
+          {picker.isOriginalShown && (
             <AdjustedPhoto
               source={source}
               style={styles.wholePhoto}
@@ -270,44 +107,44 @@ export function ImagePicker({
             />
           )}
 
-          {isStripShown == false && (
+          {picker.isStripShown == false && (
             <PhotoSlideArea
-              amount={amount ?? 0}
+              amount={picker.amount ?? 0}
               disabled={disabled}
-              isRightToLeft={isRightToLeft}
+              isRightToLeft={picker.isRightToLeft}
               label={toolLabel}
-              onAmountChange={changeAmount}
-              onOriginalShownChange={setIsOriginalShown}
-              photoWidth={photoWidth}
+              onAmountChange={picker.changeAmount}
+              onOriginalShownChange={picker.setIsOriginalShown}
+              photoWidth={picker.photoWidth}
             />
           )}
         </View>
 
         <PhotoScale
-          amount={amount}
-          isRightToLeft={isRightToLeft}
-          photoWidth={photoWidth}
+          amount={picker.amount}
+          isRightToLeft={picker.isRightToLeft}
+          photoWidth={picker.photoWidth}
         />
       </View>
 
       <PhotoTools
         amounts={amounts}
         disabled={disabled}
-        onToolPress={pressTool}
+        onToolPress={picker.pressTool}
         tool={tool}
         toolLabels={words}
       />
 
       <View style={styles.footer}>
         <Text accessibilityLiveRegion="polite" style={styles.line}>
-          {readLine()}
+          {picker.line}
         </Text>
 
         <PickerButton
           disabled={disabled}
           label={words.showOriginal}
-          on={isOriginalShown}
-          onPress={toggleOriginal}
+          on={picker.isOriginalShown}
+          onPress={picker.toggleOriginal}
         >
           <EyeIcon color={design.foreground} height={20} width={20} />
         </PickerButton>
@@ -368,11 +205,6 @@ function EmptyFrame({ label, ratio, disabled, onPress }: EmptyFrameProps) {
     </Pressable>
   )
 }
-
-// Places on the photo are counted from the left, also where reading starts at
-// the right. A browser listens to `dir`, a phone to the style.
-const FROM_THE_LEFT = { direction: 'ltr' } as const
-const isPhone = Platform.OS != 'web'
 
 const EMPTY_BAND_STRENGTHS = [0.14, 0.1, 0.07, 0.04, 0.02]
 

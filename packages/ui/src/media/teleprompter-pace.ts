@@ -1,4 +1,4 @@
-import { countSpokenWords } from './teleprompter-words'
+import { countSpokenWords } from './teleprompter-word-count'
 
 export interface PromptParagraph {
   id: string
