@@ -54,6 +54,13 @@ export function createLettering() {
     return `<g ${fill}>${letters.join('')}</g>`
   }
 
+  function measure(text, { size, weight = 'regular' }) {
+    const font = FONTS[weight]
+    const run = font.layout(text)
+
+    return (run.advanceWidth * size) / font.unitsPerEm
+  }
+
   function writeShapes() {
     const paths = [...shapes].map(function writePath([id, outline]) {
       return `<path id="${id}" d="${outline}"/>`
@@ -62,5 +69,5 @@ export function createLettering() {
     return paths.join('')
   }
 
-  return { write, writeShapes }
+  return { write, measure, writeShapes }
 }

@@ -9,7 +9,6 @@ function writeGradient({ id, kind = 'linearGradient', shape, stops }) {
 }
 
 const DOWN = 'x1="0" y1="0" x2="0" y2="1"'
-const ACROSS = 'x1="0" y1="0" x2="1" y2="0"'
 
 function writeRound({ id, color, opacity }) {
   return writeGradient({
@@ -28,59 +27,6 @@ function writeRound({ id, color, opacity }) {
 export function writeMaterials() {
   return [
     writeGradient({
-      id: 'gloss',
-      shape: DOWN,
-      stops: [
-        [0, '#fff', 0.42],
-        [0.45, '#fff', 0.04],
-        [1, '#000', 0.3],
-      ],
-    }),
-    writeGradient({
-      id: 'side',
-      shape: DOWN,
-      stops: [
-        [0, '#000', 0.34],
-        [1, '#000', 0.74],
-      ],
-    }),
-    writeGradient({
-      id: 'groove',
-      shape: DOWN,
-      stops: [
-        [0, '#000', 1],
-        [1, '#1c1d26', 1],
-      ],
-    }),
-    writeGradient({
-      id: 'paper',
-      shape: 'x1="0" y1="0" x2="1" y2="1"',
-      stops: [
-        [0, '#fffdf7', 1],
-        [1, '#d9d2c3', 1],
-      ],
-    }),
-    writeGradient({
-      id: 'metal',
-      shape: 'x1="0" y1="0" x2="1" y2="1"',
-      stops: [
-        [0, '#fff', 0.7],
-        [0.3, '#fff', 0],
-        [0.55, '#000', 0.35],
-        [0.75, '#fff', 0.35],
-        [1, '#000', 0.5],
-      ],
-    }),
-    writeGradient({
-      id: 'glint',
-      shape: ACROSS,
-      stops: [
-        [0, '#fff', 0],
-        [0.5, '#fff', 0.55],
-        [1, '#fff', 0],
-      ],
-    }),
-    writeGradient({
       id: 'beam',
       shape: DOWN,
       stops: [
@@ -98,15 +44,10 @@ export function writeMaterials() {
         [1, '#6d6d82', 1],
       ],
     }),
-    writeRound({ id: 'shade', color: '#000', opacity: 0.85 }),
     ...Object.entries(BRANDS).map(function writeLight([name, color]) {
       return writeRound({ id: `${name}Light`, color, opacity: 0.85 })
     }),
   ].join('')
-}
-
-export function drawShadow({ x, y, width, height }) {
-  return `<ellipse cx="${x}" cy="${y}" rx="${width}" ry="${height}" fill="url(#shade)"/>`
 }
 
 function drawLights({ width, height, floor, light }) {

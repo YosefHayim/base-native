@@ -1,3 +1,4 @@
+import { drawInvite, drawInvoices, drawPreferences, INVITE } from './cast.mjs'
 import { createLettering } from './lettering.mjs'
 import {
   BRANDS,
@@ -8,48 +9,49 @@ import {
   writeMovement,
   writePicture,
 } from './look.mjs'
+import { drawStage, writeMaterials } from './stage.mjs'
 import {
-  drawBall,
-  drawCoin,
-  drawDrop,
-  drawKey,
-  drawSlider,
-  drawTicket,
-  drawToggle,
-  KEY,
+  box,
+  COLORS,
+  createText,
+  drawCalendar,
+  drawCard,
+  drawChart,
+  drawCheckbox,
+  drawSwitch,
+  drawToast,
   place,
-  SLIDER,
-  TOGGLE,
-} from './objects.mjs'
-import { drawShadow, drawStage, writeMaterials } from './stage.mjs'
+} from './ui.mjs'
 
-const LOOP_SECONDS = 14
-const BALL_RADIUS = 34
+const LOOP_SECONDS = 12
+const BALL_RADIUS = 20
 
 export const HERO_LAYOUTS = {
   wide: {
     width: 1200,
-    height: 680,
-    floor: 500,
-    mark: { x: 60, y: 54, size: 44 },
-    headline: { x: 60, y: 170, size: 46 },
-    coin: { x: 772, y: 112, radius: 146 },
-    key: { x: 456, y: 366, scale: 1.14 },
-    slider: { x: 340, y: 598, scale: 1.24 },
-    toggle: { x: 790, y: 564, scale: 1.08 },
-    ticket: { x: 1012, y: 356, scale: 1.2 },
+    height: 736,
+    floor: 610,
+    mark: { x: 60, y: 46, size: 44 },
+    headline: { x: 60, y: 152, size: 42 },
+    invite: { x: 402, y: 270, scale: 1.04 },
+    preferences: { x: 40, y: 290, scale: 0.98 },
+    calendar: { x: 852, y: 36, scale: 0.98 },
+    invoices: { x: 852, y: 398, scale: 0.98 },
+    chart: { x: 584, y: 48, width: 236 },
+    toast: { x: 44, y: 646, scale: 1 },
   },
   phone: {
     width: 600,
-    height: 1120,
-    floor: 900,
+    height: 1296,
+    floor: 1200,
     mark: { x: 40, y: 42, size: 52 },
-    headline: { x: 40, y: 178, size: 44 },
-    coin: { x: 540, y: 372, radius: 112 },
-    key: { x: 222, y: 448, scale: 1 },
-    slider: { x: 300, y: 1028, scale: 1.2 },
-    toggle: { x: 148, y: 720, scale: 1.02 },
-    ticket: { x: 430, y: 726, scale: 0.98 },
+    headline: { x: 40, y: 172, size: 44 },
+    invite: { x: 40, y: 286, scale: 1.3 },
+    preferences: { x: 40, y: 932, scale: 1 },
+    calendar: { x: 386, y: 932, scale: 0.98 },
+    invoices: null,
+    chart: null,
+    toast: { x: 140, y: 838, scale: 1.3 },
   },
 }
 
@@ -75,21 +77,24 @@ function writeWords({ lettering, layout }) {
       })
     },
   )
-  const count = lettering.write('For React Native and Expo', {
+  const platforms = lettering.write('For React Native and Expo', {
     x: headline.x,
     y: headline.y + headline.size * 2.2,
     size: 22,
     fill: `fill="${SOFT}"`,
   })
 
-  return shape + name + lines.join('') + count
+  return shape + name + lines.join('') + platforms
 }
 
-// Where the ball touches each object, on the picture.
+// Where the ball touches, on the picture.
 function listTouchPoints(layout) {
-  const { mark, key, slider, toggle, ticket } = layout
+  const { mark, invite, preferences } = layout
   const markScale = mark.size / 72
-  const sliderStart = -SLIDER.width / 2 + SLIDER.height / 2
+
+  function onInvite(x, y) {
+    return { x: invite.x + x * invite.scale, y: invite.y + y * invite.scale }
+  }
 
   return {
     home: {
@@ -97,21 +102,15 @@ function listTouchPoints(layout) {
       y: mark.y + (MARK_DOT.y - 14) * markScale,
       scale: (MARK_DOT.radius * markScale) / BALL_RADIUS,
     },
-    key: { x: key.x + 118 * key.scale, y: key.y - 26 },
-    knob: { x: slider.x + sliderStart * slider.scale, y: slider.y - 12 },
-    end: { x: slider.x - sliderStart * slider.scale, y: slider.y - 12 },
-    stub: { x: ticket.x + 34, y: ticket.y + 108 * ticket.scale },
-    torn: { x: ticket.x + 60, y: ticket.y + 148 * ticket.scale },
-    toggle: {
-      x: toggle.x + (-TOGGLE.width / 2 + TOGGLE.height / 2) * toggle.scale,
-      y: toggle.y - 16,
+    field: onInvite(250, 134),
+    select: onInvite(310, 212),
+    option: onInvite(200, 297),
+    checkbox: onInvite(34, 292),
+    report: {
+      x: preferences.x + 274 * preferences.scale,
+      y: preferences.y + 131 * preferences.scale,
     },
-    switched: {
-      x:
-        toggle.x +
-        (-TOGGLE.width / 2 + TOGGLE.height / 2 + TOGGLE.travel) * toggle.scale,
-      y: toggle.y - 16,
-    },
+    send: onInvite(290, 364),
   }
 }
 
@@ -122,69 +121,31 @@ function writeFlight(points) {
     return `transform:translate(${point.x}px,${point.y}px) scale(${scale})`
   }
 
-  // The highest point of a hop between two places.
-  function over(from, to) {
-    const x = (from.x + to.x) / 2
-    const y = Math.max(60, Math.min(from.y, to.y) - 130)
-
-    return at({ x, y }, 1.18)
-  }
-
   return [
     [0, at(home, home.scale)],
-    [5, at(home, home.scale)],
-    [8, over(home, points.key)],
-    [12, at(points.key)],
-    [14, at({ x: points.key.x, y: points.key.y + 30 })],
-    [20, at({ x: points.key.x, y: points.key.y + 30 })],
-    [22, at(points.key)],
-    [25, over(points.key, points.knob)],
-    [29, at(points.knob)],
-    [31, at(points.knob)],
-    [43, at(points.end)],
-    [46, over(points.end, points.stub)],
-    [50, at(points.stub)],
-    [52, at(points.stub)],
-    [58, at(points.torn)],
-    [61, over(points.torn, points.toggle)],
-    [66, at(points.toggle)],
-    [68, at(points.toggle)],
-    [72, at(points.switched)],
-    [76, at(points.switched)],
-    [81, over(points.switched, home)],
-    [86, at(home, home.scale)],
+    [4, at(home, home.scale)],
+    [10, at(points.field)],
+    [11, at(points.field, 0.78)],
+    [13, at(points.field)],
+    [23, at(points.field)],
+    [28, at(points.select)],
+    [29, at(points.select, 0.78)],
+    [31, at(points.select)],
+    [37, at(points.option)],
+    [39, at(points.option, 0.78)],
+    [41, at(points.option)],
+    [46, at(points.checkbox)],
+    [47.5, at(points.checkbox, 0.78)],
+    [49, at(points.checkbox)],
+    [55, at(points.report)],
+    [56.5, at(points.report, 0.78)],
+    [58, at(points.report)],
+    [65, at(points.send)],
+    [66.5, at(points.send, 0.78)],
+    [69, at(points.send)],
+    [76, at({ x: 30, y: 262 })],
+    [82, at(home, home.scale)],
     [100, at(home, home.scale)],
-  ]
-}
-
-function writeSquash() {
-  const round = 'transform:scale(1,1)'
-  const flat = 'transform:scale(1.28,.72)'
-  const landings = [12, 29, 50, 66, 86]
-  const stops = [[0, round]]
-
-  for (const landing of landings) {
-    stops.push(
-      [landing - 2, 'transform:scale(.88,1.14)'],
-      [landing + 0.6, flat],
-      [landing + 2.4, round],
-    )
-  }
-
-  stops.push([100, round])
-
-  return stops
-}
-
-// The new color reaches the objects one after the other, from the switch.
-function writeColorChange(reachedAt) {
-  return [
-    [0, `fill:${BRANDS.blue}`],
-    [reachedAt, `fill:${BRANDS.blue}`],
-    [reachedAt + 3, `fill:${BRANDS.violet}`],
-    [93, `fill:${BRANDS.violet}`],
-    [98, `fill:${BRANDS.blue}`],
-    [100, `fill:${BRANDS.blue}`],
   ]
 }
 
@@ -195,156 +156,99 @@ function writeSteps(property, steps) {
   })
 }
 
-function writeDropMovements({ side, start, fall }) {
-  return {
-    [`drop${side}`]: [
-      [0, 'transform:translateY(0) scale(.2);opacity:0'],
-      [start, 'transform:translateY(0) scale(.2);opacity:0'],
-      [start + 6, 'transform:translateY(16px) scale(1.15,1.3);opacity:1'],
-      [start + 12, `transform:translateY(${fall - 8}px) scale(1);opacity:1`],
-      [start + 13, `transform:translateY(${fall}px) scale(1.5,.2);opacity:0`],
-      [100, `transform:translateY(${fall}px) scale(.2);opacity:0`],
-    ],
-    [`puddle${side}`]: writeSteps('opacity', [
-      [0, 0],
-      [start + 12, 0],
-      [start + 14, 0.85],
-      [86, 0.85],
-      [95, 0],
-      [100, 0],
-    ]),
-  }
+// Shown only from one moment of the loop to another.
+function writeShown(from, to) {
+  return writeSteps('opacity', [
+    [0, 0],
+    [from, 0],
+    [from + 1.5, 1],
+    [to, 1],
+    [to + 2, 0],
+    [100, 0],
+  ])
 }
 
-function writeMovements({ layout, points, fall }) {
-  const { coin, toggle } = layout
-  const travel = SLIDER.width - SLIDER.height
+function writeHidden(from, to) {
+  return writeSteps('opacity', [
+    [0, 1],
+    [from, 1],
+    [from + 1.5, 0],
+    [to, 0],
+    [to + 2, 1],
+    [100, 1],
+  ])
+}
+
+// The name is uncovered letter by letter, as it is typed.
+function writeTyping(text) {
+  const stops = [
+    [0, 'transform:translateX(170px)'],
+    [11, 'transform:translateX(170px)'],
+    [11.2, 'transform:translateX(0)'],
+  ]
+
+  for (const [position] of [...INVITE.name].entries()) {
+    const typed = INVITE.name.slice(0, position + 1)
+    const width = text.measure(typed, { size: 15 })
+    stops.push([13 + position, `transform:translateX(${width}px)`])
+  }
+
+  stops.push([100, 'transform:translateX(170px)'])
+
+  return stops
+}
+
+// The new color reaches the parts one after the other, from the button.
+function writeColorChange(reachedAt) {
+  return [
+    [0, `fill:${BRANDS.blue}`],
+    [reachedAt, `fill:${BRANDS.blue}`],
+    [reachedAt + 4, `fill:${BRANDS.violet}`],
+    [93, `fill:${BRANDS.violet}`],
+    [98, `fill:${BRANDS.blue}`],
+    [100, `fill:${BRANDS.blue}`],
+  ]
+}
+
+function writeMovements({ points, text }) {
   const movements = {
     fly: writeFlight(points),
-    squash: writeSquash(),
-    ballShadow: writeSteps('opacity', [
-      [0, 0],
-      [8, 1],
-      [81, 1],
-      [86, 0],
-      [100, 0],
-    ]),
-    keyFace: writeSteps('transform', [
+    halo: writeShown(6, 72),
+    typing: writeTyping(text),
+    focusName: writeShown(10, 26),
+    focusRole: writeShown(29, 40),
+    menu: writeShown(30, 40),
+    picked: writeShown(36, 41),
+    member: writeHidden(39, 94),
+    designer: writeShown(40, 93),
+    ticked: writeShown(47, 93),
+    switched: writeShown(56.5, 93),
+    pressed: writeSteps('transform', [
       [0, 'translateY(0)'],
-      [12, 'translateY(0)'],
-      [14, 'translateY(30px)'],
-      [20, 'translateY(30px)'],
-      [22.5, 'translateY(-7px)'],
-      [24.5, 'translateY(3px)'],
-      [26, 'translateY(0)'],
+      [66, 'translateY(0)'],
+      [67.5, 'translateY(3px)'],
+      [70, 'translateY(0)'],
       [100, 'translateY(0)'],
     ]),
-    ...writeDropMovements({ side: 'Left', start: 15, fall }),
-    ...writeDropMovements({ side: 'Right', start: 20, fall }),
-    knob: writeSteps('transform', [
-      [0, 'translateX(0)'],
-      [31, 'translateX(0)'],
-      [43, `translateX(${travel}px)`],
-      [91, `translateX(${travel}px)`],
-      [97, 'translateX(0)'],
-      [100, 'translateX(0)'],
+    earlier: writeHidden(64, 93),
+    answer: writeSteps('transform', [
+      [0, 'translateY(40px)'],
+      [68, 'translateY(40px)'],
+      [73, 'translateY(0)'],
+      [100, 'translateY(0)'],
     ]),
-    ask: writeSteps('opacity', [
-      [0, 1],
-      [32, 1],
-      [37, 0],
-      [93, 0],
-      [96, 1],
-      [100, 1],
-    ]),
-    paid: writeSteps('opacity', [
-      [0, 0],
-      [40, 0],
-      [44, 1],
-      [91, 1],
-      [94, 0],
-      [100, 0],
-    ]),
-    stub: writeSteps('transform', [
-      [0, 'translate(0,0) rotate(0deg)'],
-      [52, 'translate(0,0) rotate(0deg)'],
-      [55, 'translate(8px,12px) rotate(5deg)'],
-      [60, 'translate(30px,48px) rotate(16deg)'],
-      [62, 'translate(30px,38px) rotate(11deg)'],
-      [64, 'translate(30px,44px) rotate(13deg)'],
-      [91, 'translate(30px,44px) rotate(13deg)'],
-      [98, 'translate(0,0) rotate(0deg)'],
-      [100, 'translate(0,0) rotate(0deg)'],
-    ]),
-    seam: writeSteps('opacity', [
-      [0, 1],
-      [52, 1],
-      [53, 0],
-      [97, 0],
-      [98, 1],
-      [100, 1],
-    ]),
-    stubShadow: writeSteps('opacity', [
-      [0, 0],
-      [53, 0],
-      [60, 1],
-      [91, 1],
-      [97, 0],
-      [100, 0],
-    ]),
-    thumb: writeSteps('transform', [
-      [0, 'translateX(0)'],
-      [68, 'translateX(0)'],
-      [72, `translateX(${TOGGLE.travel}px)`],
-      [92, `translateX(${TOGGLE.travel}px)`],
-      [97, 'translateX(0)'],
-      [100, 'translateX(0)'],
-    ]),
-    lit: writeSteps('opacity', [
-      [0, 0],
-      [68, 0],
-      [72, 1],
-      [92, 1],
-      [97, 0],
-      [100, 0],
-    ]),
-    wave: [
-      [0, 'transform:scale(0);opacity:0'],
-      [70, 'transform:scale(0);opacity:0'],
-      [72, 'transform:scale(.1);opacity:1'],
-      [84, 'transform:scale(1);opacity:0'],
-      [100, 'transform:scale(1);opacity:0'],
-    ],
+    answerShown: writeShown(68, 92),
     relit: writeSteps('opacity', [
       [0, 0],
-      [71, 0],
+      [70, 0],
       [80, 1],
       [93, 1],
       [98, 0],
       [100, 0],
     ]),
-    brandNear: writeColorChange(72),
-    brandMid: writeColorChange(75),
-    brandFar: writeColorChange(78),
-    coin: writeSteps('transform', [
-      [0, 'scaleX(1)'],
-      [34, 'scaleX(1)'],
-      [42, 'scaleX(.08)'],
-      [50, 'scaleX(1)'],
-      [76, 'scaleX(1)'],
-      [81, 'scaleX(.08)'],
-      [86, 'scaleX(1)'],
-      [100, 'scaleX(1)'],
-    ]),
-    glint: writeSteps('transform', [
-      [0, `translateX(${-coin.radius * 2.4}px)`],
-      [8, `translateX(${-coin.radius * 2.4}px)`],
-      [24, `translateX(${coin.radius * 2.4}px)`],
-      [73, `translateX(${coin.radius * 2.4}px)`],
-      [74, `translateX(${-coin.radius * 2.4}px)`],
-      [90, `translateX(${coin.radius * 2.4}px)`],
-      [100, `translateX(${coin.radius * 2.4}px)`],
-    ]),
+    brandNear: writeColorChange(70),
+    brandMid: writeColorChange(73),
+    brandFar: writeColorChange(76),
   }
   const written = Object.entries(movements).map(function writeOne([
     name,
@@ -352,35 +256,134 @@ function writeMovements({ layout, points, fall }) {
   ]) {
     return writeMovement(name, { seconds: LOOP_SECONDS, stops })
   })
-  const { home } = points
-  const styles = [
-    `.brandNear,.brandMid,.brandFar{fill:${BRANDS.blue}}`,
-    `.fly{transform:translate(${home.x}px,${home.y}px) scale(${home.scale})}`,
-    `.squash{transform-origin:0 ${BALL_RADIUS}px}`,
-    `.stub{transform-origin:0 70px}`,
-    `.wave{transform-origin:${toggle.x}px ${toggle.y}px;opacity:0}`,
+
+  return written.join('')
+}
+
+// What appears on the invitation while somebody fills it in.
+function writeInviteChanges(text) {
+  const { field, select, checkboxes, name } = INVITE
+  const caret = `<path class="focusName" opacity="0" d="M40 ${field.y + 12}v20" stroke="#fff" stroke-width="1.5"/>`
+  const cover = `<g class="typing" transform="translate(170 0)"><rect x="39" y="${field.y + 8}" width="130" height="28" fill="${COLORS.card}"/>${caret}</g>`
+  const focus = [
+    { frame: field, className: 'focusName' },
+    { frame: select, className: 'focusRole' },
+  ].map(function drawFocus({ frame, className }) {
+    const ring = box({
+      ...frame,
+      height: 44,
+      attributes: 'fill="none" stroke="#fff" stroke-width="2"',
+    })
+
+    return `<g class="${className}" opacity="0">${ring}</g>`
+  })
+  const options = ['Admin', 'Designer', 'Member'].map(
+    function writeOption(option, position) {
+      return text.write(option, { x: 40, y: 264 + position * 38, size: 14 })
+    },
+  )
+  const picked = box({
+    x: 30,
+    y: 277,
+    width: 340,
+    height: 32,
+    radius: 6,
+    attributes: `fill="${COLORS.muted}"`,
+  })
+  const menu = `<g class="menu" opacity="0">${place({ x: 24, y: 236 }, drawCard({ width: 352, height: 126, radius: 12 }))}<g class="picked" opacity="0">${picked}</g>${options.join('')}</g>`
+  const role = [
+    { label: 'Member', className: 'member', opacity: 1 },
+    { label: 'Designer', className: 'designer', opacity: 0 },
+  ].map(function writeRole({ label, className, opacity }) {
+    const word = text.write(label, { x: 38, y: select.y + 27 })
+
+    return `<g class="${className}" opacity="${opacity}">${word}</g>`
+  })
+  const tick = `<g class="ticked" opacity="0">${drawCheckbox({ x: checkboxes.x, y: checkboxes.second, brand: 'brandNear', isChecked: true })}</g>`
+
+  return (
+    text.write(name, { x: 38, y: field.y + 27 }) +
+    cover +
+    role.join('') +
+    focus.join('') +
+    tick +
+    menu
+  )
+}
+
+function writeToasts({ text, toast }) {
+  const earlier = drawToast(text, {
+    width: 320,
+    title: 'Invoice 1042 sent',
+    line: 'Harbor Studio, €1,240.00',
+    brand: 'brandFar',
+  })
+  const answer = drawToast(text, {
+    width: 320,
+    title: 'Invite sent',
+    line: 'Priya Raman can now join',
+    brand: 'brandNear',
+  })
+
+  return place(
+    toast,
+    `<g class="earlier">${earlier}</g><g class="answerShown" opacity="0"><g class="answer">${answer}</g></g>`,
+  )
+}
+
+// A shade over the parts that stand further back.
+function placeFurtherBack(position, { width, height }, drawing) {
+  const veil = box({
+    x: 0,
+    y: 0,
+    width,
+    height,
+    radius: 18,
+    attributes: 'fill="#05060a" opacity=".18"',
+  })
+
+  return place(position, drawing + veil)
+}
+
+function writeBackParts({ text, layout }) {
+  const { preferences, calendar, invoices, chart } = layout
+  const switched = `<g class="switched" opacity="0">${drawSwitch({ x: 252, y: 118, brand: 'brandMid', isOn: true })}</g>`
+  const parts = [
+    placeFurtherBack(
+      calendar,
+      { width: 320, height: 318 },
+      drawCalendar(text, { brand: 'brandFar' }),
+    ),
   ]
 
-  return { styles: styles.join(''), movements: written.join('') }
+  if (chart != null) {
+    const bars = drawChart(text, { width: chart.width, brand: 'brandFar' })
+    parts.push(
+      placeFurtherBack(chart, { width: chart.width, height: 164 }, bars),
+    )
+  }
+
+  if (invoices != null) {
+    const table = drawInvoices(text, { brand: 'brandMid' })
+    parts.push(placeFurtherBack(invoices, { width: 460, height: 300 }, table))
+  }
+
+  parts.push(
+    place(preferences, drawPreferences(text, { brand: 'brandMid' }) + switched),
+  )
+
+  return parts.join('')
 }
 
 export function drawHero({ layoutName }) {
   const layout = HERO_LAYOUTS[layoutName]
-  const { width, height, floor, coin, key, slider, toggle, ticket } = layout
+  const { width, height, floor, invite, toast } = layout
   const lettering = createLettering()
+  const text = createText(lettering)
   const points = listTouchPoints(layout)
-  const lip = (KEY.height / 2 + KEY.depth) * key.scale
-  const fall = 56
-  const { styles, movements } = writeMovements({ layout, points, fall })
-  const drops = [
-    { side: 'Left', x: -104 },
-    { side: 'Right', x: 76 },
-  ].map(function drawOneDrop({ side, x }) {
-    const drop = drawDrop({ brand: 'brandNear', fall, side })
-
-    return place({ x: key.x + x * key.scale, y: key.y + lip }, drop)
-  })
-  const ball = `<g class="fly"><g class="ballShadow" opacity="0">${drawShadow({ x: 18, y: 46, width: 46, height: 20 })}</g><g class="squash">${drawBall({ radius: BALL_RADIUS })}</g></g>`
+  const front =
+    drawInvite(text, { brand: 'brandNear' }) + writeInviteChanges(text)
+  const ball = `<g class="fly"><g class="halo" opacity="0"><circle r="${BALL_RADIUS * 1.7}" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/></g><circle r="${BALL_RADIUS}" fill="url(#ball)"/></g>`
   const scene = [
     drawStage({
       width,
@@ -388,24 +391,21 @@ export function drawHero({ layoutName }) {
       floor,
       otherLights: [{ light: 'violetLight', className: 'relit' }],
     }),
-    place(coin, drawCoin({ brand: 'brandFar', radius: coin.radius })),
     writeWords({ lettering, layout }),
-    place(key, drawKey({ lettering, brand: 'brandNear', label: 'Continue' })),
-    drops.join(''),
-    place(slider, drawSlider({ lettering, brand: 'brandMid' })),
-    place(toggle, drawToggle({ brand: 'brandNear' })),
-    place(ticket, drawTicket({ lettering, brand: 'brandMid' })),
-    `<circle class="wave" cx="${toggle.x}" cy="${toggle.y}" r="${width * 0.8}" fill="url(#violetLight)"/>`,
+    writeBackParts({ text, layout }),
+    place(invite, front),
+    writeToasts({ text, toast }),
     ball,
   ].join('')
+  const { home } = points
 
   return writePicture({
     width,
     height,
     title:
       'Touchmade, the component library for premium mobile apps, for React Native and Expo',
-    styles,
-    movements,
+    styles: `.brandNear,.brandMid,.brandFar{fill:${BRANDS.blue}}.fly{transform:translate(${home.x}px,${home.y}px) scale(${home.scale})}`,
+    movements: writeMovements({ points, text }),
     shapes: writeMaterials() + lettering.writeShapes(),
     drawing: `<g clip-path="url(#stage)">${scene}</g>`,
   })

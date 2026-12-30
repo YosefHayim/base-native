@@ -1,68 +1,64 @@
+import { drawInvite, drawPreferences, INVITE } from './cast.mjs'
 import { createLettering } from './lettering.mjs'
 import { BRANDS, writeMovement, writePicture } from './look.mjs'
-import {
-  drawBall,
-  drawCoin,
-  drawKey,
-  drawSlider,
-  drawToggle,
-  place,
-} from './objects.mjs'
 import { drawStage, writeMaterials } from './stage.mjs'
+import { createText, drawCalendar, place } from './ui.mjs'
 
 const LOOP_SECONDS = 15
 
 const LAYOUTS = {
   wide: {
     width: 1200,
-    height: 440,
-    floor: 300,
-    key: { x: 232, y: 164, scale: 0.86 },
-    coin: { x: 600, y: 164, radius: 116 },
-    toggle: { x: 964, y: 108, scale: 0.9 },
-    slider: { x: 964, y: 240, scale: 0.82 },
-    balls: { x: 456, y: 378, gap: 72 },
+    height: 540,
+    floor: 450,
+    invite: { x: 400, y: 36, scale: 1 },
+    preferences: { x: 44, y: 74, scale: 1 },
+    calendar: { x: 836, y: 81, scale: 1 },
+    balls: { x: 456, y: 494, gap: 72 },
   },
   phone: {
     width: 600,
-    height: 830,
-    floor: 640,
-    key: { x: 300, y: 312, scale: 1 },
-    coin: { x: 162, y: 134, radius: 98 },
-    toggle: { x: 436, y: 134, scale: 1 },
-    slider: { x: 300, y: 540, scale: 1.14 },
-    balls: { x: 108, y: 730, gap: 96 },
+    height: 1160,
+    floor: 1050,
+    invite: { x: 40, y: 34, scale: 1.3 },
+    preferences: { x: 24, y: 596, scale: 1.04 },
+    calendar: { x: 372, y: 610, scale: 1 },
+    balls: { x: 108, y: 1100, gap: 96 },
   },
+}
+
+// The name and the role stand written in the form.
+function writeFilledIn(text) {
+  const { field, select, name } = INVITE
+
+  return (
+    text.write(name, { x: 38, y: field.y + 27 }) +
+    text.write('Designer', { x: 38, y: select.y + 27 })
+  )
 }
 
 export function drawOneDesign({ layoutName }) {
   const layout = LAYOUTS[layoutName]
-  const { width, height, floor, key, coin, toggle, slider, balls } = layout
+  const { width, height, floor, invite, preferences, calendar, balls } = layout
   const lettering = createLettering()
+  const text = createText(lettering)
   const colors = Object.values(BRANDS)
   const swatches = colors.map(function drawSwatch(color, position) {
-    const place = `translate(${balls.x + position * balls.gap} ${balls.y})`
-
-    return `<g transform="${place}"><ellipse cx="3" cy="18" rx="28" ry="14" fill="url(#shade)"/><circle r="21" fill="${color}"/><circle r="21" fill="url(#gloss)"/></g>`
+    return `<circle cx="${balls.x + position * balls.gap}" cy="${balls.y}" r="17" fill="${color}"/>`
   })
   const colorStops = []
-  const ballStops = []
+  const ringStops = []
 
   for (const [position, color] of colors.entries()) {
     const start = position * 20
-    const spot = `transform:translate(${balls.x + position * balls.gap}px,${balls.y - 8}px)`
-    const hop = `transform:translate(${balls.x + (position + 0.5) * balls.gap}px,${balls.y - 56}px)`
+    const spot = `transform:translateX(${position * balls.gap}px)`
 
     colorStops.push([start + 2, `fill:${color}`], [start + 18, `fill:${color}`])
-    ballStops.push([start, spot], [start + 14, spot])
-
-    if (position < colors.length - 1) {
-      ballStops.push([start + 17, hop])
-    }
+    ringStops.push([start + 2, spot], [start + 18, spot])
   }
 
   colorStops.push([100, `fill:${BRANDS.blue}`])
-  ballStops.push([100, `transform:translate(${balls.x}px,${balls.y - 8}px)`])
+  ringStops.push([100, 'transform:translateX(0)'])
 
   const otherColors = Object.keys(BRANDS).slice(1)
   const lampMovements = otherColors.map(
@@ -86,24 +82,24 @@ export function drawOneDesign({ layoutName }) {
   const movements = [
     ...lampMovements,
     writeMovement('brand', { seconds: LOOP_SECONDS, stops: colorStops }),
-    writeMovement('picker', { seconds: LOOP_SECONDS, stops: ballStops }),
+    writeMovement('ring', { seconds: LOOP_SECONDS, stops: ringStops }),
   ]
+  const invitation = drawInvite(text, { brand: 'brand' }) + writeFilledIn(text)
   const drawing = [
     drawStage({ width, height, floor, otherLights }),
-    place(key, drawKey({ lettering, brand: 'brand', label: 'Start workout' })),
-    place(coin, drawCoin({ brand: 'brand', radius: coin.radius })),
-    place(toggle, drawToggle({ brand: 'brand', isOn: true })),
-    place(slider, drawSlider({ lettering, brand: 'brand' })),
+    place(preferences, drawPreferences(text, { brand: 'brand' })),
+    place(calendar, drawCalendar(text, { brand: 'brand' })),
+    place(invite, invitation),
     ...swatches,
-    `<g class="picker">${drawBall({ radius: 13 })}</g>`,
+    `<circle class="ring" cx="${balls.x}" cy="${balls.y}" r="24" fill="none" stroke="#fff" stroke-width="2.5"/>`,
   ].join('')
 
   return writePicture({
     width,
     height,
     title:
-      'A key, a coin, a switch and a slider all change together when the brand color changes',
-    styles: `.brand{fill:${BRANDS.blue}}.picker{transform:translate(${balls.x}px,${balls.y - 8}px)}`,
+      'A form, the preferences and a calendar take each new brand color together',
+    styles: `.brand{fill:${BRANDS.blue}}`,
     movements: movements.join(''),
     shapes: writeMaterials() + lettering.writeShapes(),
     drawing: `<g clip-path="url(#stage)">${drawing}</g>`,

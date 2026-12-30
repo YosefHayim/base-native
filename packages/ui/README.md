@@ -27,7 +27,7 @@ Set your brand color, corners and spacing in a single file. Every component and 
 <p><a href="https://touchmade.dev">
   <picture>
     <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-phone.svg">
-    <img alt="One brand color applied to every component at once" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-wide.svg">
+    <img alt="A form, the preferences and a calendar take each new brand color together" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-wide.svg">
   </picture>
 </a></p>
 

@@ -135,7 +135,7 @@ export function writeReadme() {
     ),
     oneDesignPicture: writePicture(
       'one-design',
-      'One brand color applied to every component at once',
+      'A form, the preferences and a calendar take each new brand color together',
     ),
     components: componentCount,
     illustrations: Object.keys(illustrations.scenes).length,
