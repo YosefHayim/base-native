@@ -501,4 +501,9 @@ export const kitChoices = [
   'pay-in-parts',
   'return-items',
   'gliding-list',
+  'entrance-group',
+  'entrance-words',
+  'glass-drop',
+  'crossed-out-text',
+  'skeleton-group',
 ]

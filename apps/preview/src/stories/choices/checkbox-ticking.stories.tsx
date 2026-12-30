@@ -18,7 +18,7 @@ function Task({ words, isDoneAtFirst = false }: TaskProps) {
   return (
     <View style={styles.task}>
       <Checkbox checked={isDone} label={words} onCheckedChange={setIsDone} />
-      <CrossedOutText isCrossedOut={isDone}>{words}</CrossedOutText>
+      <CrossedOutText crossedOut={isDone}>{words}</CrossedOutText>
     </View>
   )
 }

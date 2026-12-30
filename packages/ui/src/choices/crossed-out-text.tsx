@@ -18,7 +18,7 @@ import { Text } from '../words-and-labels/text'
 
 interface CrossedOutTextProps {
   children: ReactNode
-  isCrossedOut: boolean
+  crossedOut: boolean
   style?: StyleProp<TextStyle>
 }
 
@@ -29,25 +29,25 @@ const LINE_THICKNESS = 1.5
 // Words that get a line through them, such as a finished task.
 export function CrossedOutText({
   children,
-  isCrossedOut,
+  crossedOut,
   style,
 }: CrossedOutTextProps) {
   const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
-  const crossedShare = useAnimatedValue(Number(isCrossedOut))
+  const crossedShare = useAnimatedValue(Number(crossedOut))
   const { lines, frameRef, onTextLayout } = useTextLines()
 
   useEffect(
     function drawLines() {
       let milliseconds = UNCROSSING_MILLISECONDS
 
-      if (isCrossedOut) {
+      if (crossedOut) {
         milliseconds = CROSSING_MILLISECONDS
       }
 
       const drawing = Animated.timing(crossedShare, {
-        toValue: Number(isCrossedOut),
+        toValue: Number(crossedOut),
         duration: milliseconds * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
@@ -58,7 +58,7 @@ export function CrossedOutText({
         drawing.stop()
       }
     },
-    [crossedShare, isCrossedOut, timeScale],
+    [crossedShare, crossedOut, timeScale],
   )
 
   // A line grows from the side where reading starts.
@@ -72,7 +72,7 @@ export function CrossedOutText({
     <View ref={frameRef} style={styles.root}>
       <Text
         onTextLayout={onTextLayout}
-        style={[styles.words, style, isCrossedOut && styles.crossedWords]}
+        style={[styles.words, style, crossedOut && styles.crossedWords]}
       >
         {children}
       </Text>

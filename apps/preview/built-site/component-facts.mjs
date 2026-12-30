@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { planOneFileEach } from '../../../packages/ui/src/component-copies.mjs'
 import {
   needsSvg,
   pickComponentFile,
@@ -9,6 +10,8 @@ import {
 
 export const ADD_COMMAND = 'npx touchmade add '
 const BYTES_IN_A_KILOBYTE = 1024
+// A folder that doesn't exist, as in an app without components.
+const EMPTY_APP = 'app-without-components'
 
 const kitFolder = fileURLToPath(
   new URL('../../../packages/ui/src', import.meta.url),
@@ -86,15 +89,19 @@ export function listCopiedFiles(command) {
 }
 
 function describeCommand(command) {
-  const files = listCopiedFiles(command)
+  const copies = planOneFileEach({
+    names: listAddedNames(command),
+    sourceDirectory: kitFolder,
+    destinationDirectory: EMPTY_APP,
+  })
   let bytes = 0
 
-  for (const file of files) {
-    bytes += statSync(file).size
+  for (const copy of copies) {
+    bytes += Buffer.byteLength(copy.content)
   }
 
   return {
-    files: files.length,
+    files: copies.length,
     kilobytes: Math.ceil(bytes / BYTES_IN_A_KILOBYTE),
     // Also when only a part of it draws with it.
     needsSvg: listAddedNames(command).some(function drawsWithSvg(name) {

@@ -257,7 +257,11 @@ export function pickMovement(
   return movements[preset]
 }
 
-function describeMoment({ movement, progress, isRightToLeft }: MovementMoment) {
+export function describeMoment({
+  movement,
+  progress,
+  isRightToLeft,
+}: MovementMoment) {
   const { moves, stops = [0, 1], solidAt = 1, origin } = movement
 
   // A springy movement goes past its end, and opacity must stop at 1.

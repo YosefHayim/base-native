@@ -399,7 +399,7 @@ export function findItemLabel(
 const SHOWN_ROWS = 7.5
 
 function createStyles(design: Design) {
-  return StyleSheet.create({
+  const styles = StyleSheet.create({
     anchor: {
       alignSelf: 'flex-start',
     },
@@ -444,6 +444,8 @@ function createStyles(design: Design) {
       paddingVertical: design.captionGap,
     },
   })
+
+  return styles
 }
 
 prepareStyles(createStyles)

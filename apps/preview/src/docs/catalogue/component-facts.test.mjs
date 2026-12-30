@@ -35,10 +35,11 @@ function addToEmptyApp(name) {
   const app = mkdtempSync(join(tmpdir(), 'touchmade-facts-'))
 
   try {
-    execFileSync(process.execPath, [addCommand, 'add', name], {
-      cwd: app,
-      stdio: 'pipe',
-    })
+    const commandWords = execFileSync(
+      process.execPath,
+      [addCommand, 'add', name],
+      { cwd: app, stdio: 'pipe', encoding: 'utf8' },
+    )
 
     const folder = join(app, 'components', 'ui')
     const files = readdirSync(folder, { recursive: true })
@@ -57,10 +58,9 @@ function addToEmptyApp(name) {
 
     return {
       files: files.length,
-      kilobytes: Math.round(bytes / 1024),
-      needsSvg: files.some(function drawsWithSvg(file) {
-        return readFileSync(file, 'utf8').includes("from 'react-native-svg'")
-      }),
+      kilobytes: Math.ceil(bytes / 1024),
+      // The command says which packages the app still needs.
+      needsSvg: commandWords.includes('react-native-svg'),
     }
   } finally {
     rmSync(app, { recursive: true })

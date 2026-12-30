@@ -39,6 +39,8 @@ const wrappersAndIcons = [
   'AlertDialog',
   'ContextMenu',
   'ContextMenuSub',
+  // The tabs draw it and pass it its settings.
+  'GlassDrop',
   'Icon',
   'IllustrationIcon',
   'Text',
