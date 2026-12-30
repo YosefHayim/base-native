@@ -49,7 +49,13 @@ export function Button({
       variant={variant}
       plate={plate}
       movement={shownMovement}
-      looks={styles}
+      looks={{
+        outside: styles.outside,
+        pressed: styles.pressed,
+        disabled: styles.disabled,
+        drainedLabel: styles.drainedLabel,
+        linkLabelPressed: styles.linkLabelPressed,
+      }}
     >
       <ButtonRow style={styles.iconAndLabel}>
         <ButtonFaceIcon />
