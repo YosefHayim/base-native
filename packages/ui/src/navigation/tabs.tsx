@@ -8,21 +8,20 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
+import { TabButton, useTabPlace } from './tabs-button'
 import { type TabsListVariant, UNDERLINE_WIDTH } from './tabs-marker'
 import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
+import { TabPanel } from './tabs-panel'
 import {
   readPlainWords,
-  TabButton,
-  TabPanel,
   type TabsContentProps,
   type TabsListProps,
   type TabsProps,
-  TabsRoot,
-  TabsRow,
   type TabsTriggerProps,
   useIsInColumn,
-  useTabPlace,
 } from './tabs-parts'
+import { TabsRoot } from './tabs-root'
+import { TabsRow } from './tabs-row'
 
 export {
   isTriggerSelected,
