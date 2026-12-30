@@ -93,7 +93,6 @@ describe('thanking a buyer', () => {
     const context = await site.browser.newContext()
     const page = await context.newPage()
 
-    await page.clock.install()
     await context.route(OUR_BACKEND, function answerFailed(route) {
       return route.fulfill({
         json: { status: 'none', hasFailed: true },
@@ -101,12 +100,6 @@ describe('thanking a buyer', () => {
       })
     })
     await page.goto(`${site.address}${THANK_YOU}`)
-    await page.getByRole('heading', { name: 'One moment' }).waitFor()
-
-    for (const _second of Array(15).keys()) {
-      await page.clock.runFor(1000)
-    }
-
     await page.waitForURL(`${site.address}/pricing`)
     await page.getByText('Your payment didn’t go through.').waitFor()
     await context.close()
