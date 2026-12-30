@@ -48,7 +48,8 @@ export function Key({ children, ...press }: PressMovementProps) {
   )
 }
 
-// The side of the key: the plate's own color in shadow, or its outline.
+// The side of the key: the plate's own color dulled, so that it shows under a
+// black and under a white plate, or the outline of an outlined one.
 function Edge({ plate }: { plate: ButtonPlate }) {
   return (
     <View
@@ -70,6 +71,7 @@ function Edge({ plate }: { plate: ButtonPlate }) {
 
 const EDGE_DEPTH = 4
 const TRAVEL_MILLISECONDS = 70
+const DULLING_COLOR = '#6b6b6b'
 
 const styles = StyleSheet.create({
   edge: {
@@ -81,7 +83,7 @@ const styles = StyleSheet.create({
   },
   shade: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#000000',
-    opacity: 0.35,
+    backgroundColor: DULLING_COLOR,
+    opacity: 0.5,
   },
 })

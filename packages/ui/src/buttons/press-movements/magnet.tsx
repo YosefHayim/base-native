@@ -7,6 +7,7 @@ import {
 } from 'react-native'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import { readPlateLook } from './moving-plate'
 import type { PressMovementProps } from './press-movement'
 
@@ -16,6 +17,7 @@ export function Magnet({ children, ...press }: PressMovementProps) {
   const node = useRef<ComponentRef<typeof View>>(null)
   const leanAcross = useAnimatedValue(0)
   const leanDown = useAnimatedValue(0)
+  const isMotionReduced = useReducedMotion()
 
   function springTo(across: number, down: number) {
     const useNativeDriver = canUseNativeDriver()
@@ -27,7 +29,7 @@ export function Magnet({ children, ...press }: PressMovementProps) {
   function leanTowards(left: number, top: number) {
     const frame = node.current?.getBoundingClientRect()
 
-    if (frame == null || Number.isFinite(left) == false) {
+    if (isMotionReduced || frame == null || Number.isFinite(left) == false) {
       return
     }
 

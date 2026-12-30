@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Animated } from 'react-native'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import { readPlateLook } from './moving-plate'
 import type { PressMovementProps } from './press-movement'
 
@@ -9,12 +10,13 @@ import type { PressMovementProps } from './press-movement'
 export function Jelly({ children, ...press }: PressMovementProps) {
   const { isPressed } = press
   const squash = useAnimatedValue(0)
+  const isMotionReduced = useReducedMotion()
 
   useEffect(
     function followThePress() {
       let goal = 0
 
-      if (isPressed) {
+      if (isPressed && isMotionReduced == false) {
         goal = 1
       }
 
@@ -32,7 +34,7 @@ export function Jelly({ children, ...press }: PressMovementProps) {
         wobble.stop()
       }
     },
-    [isPressed, squash],
+    [isPressed, isMotionReduced, squash],
   )
 
   const scaleX = squash.interpolate({

@@ -8,7 +8,7 @@
   "needsTitle": "Create an app or open yours",
   "newLine": "If you already have an app, go to its folder and skip these two commands.",
   "newCommand": "npx create-expo-app@latest my-app\ncd my-app",
-  "needsLine": "Touchmade works in apps made with Expo 58 or Expo 59. 66 of the 371 components need nothing else. The others draw icons or charts with `react-native-svg`, so install that now and you won't have to think about it again.",
+  "needsLine": "Touchmade works in apps made with Expo 58 or Expo 59. 67 of the 371 components need nothing else. The others draw icons or charts with `react-native-svg`, so install that now and you won't have to think about it again.",
   "needsCommand": "npx expo install react-native-svg",
   "addTitle": "Add a button",
   "addLine": "Run both next to the `package.json` of your app. The first one finds the folder of your code and saves it in `touchmade.json`. The second one copies the button there. If your app has no `src` folder, leave `src/` out of every path on this page.",

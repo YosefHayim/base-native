@@ -211,15 +211,16 @@ export function Button({
   // would tell a phone that it is not disabled, so it says nothing instead.
   const locksPress = (isDisabled && saysWhyDisabled == false) || undefined
 
-  const press = useButtonPress({
-    plate,
-    isDisabled,
-    isBlocked,
-    followsFinger: Movement != null,
-    onPress,
-    onPressIn,
-    onRefusedPress,
-  })
+  const { node, touch, nudge, handlePressIn, handlePress, refuseAndPassOn } =
+    useButtonPress({
+      plate,
+      isDisabled,
+      isBlocked,
+      followsFinger: Movement != null,
+      onPress,
+      onPressIn,
+      onRefusedPress,
+    })
 
   function isGivingWay({ pressed }: PressState): boolean {
     return pressed && isDisabled == false && isBlocked == false
@@ -313,9 +314,9 @@ export function Button({
       <Movement
         isDisabled={losesItsColor}
         isPressed={isGivingWay(state)}
-        nudge={press.nudge}
+        nudge={nudge}
         plate={plate}
-        touch={press.touch}
+        touch={touch}
       >
         {face}
       </Movement>
@@ -346,9 +347,9 @@ export function Button({
         aria-disabled={isDisabled}
         disabled={locksPress}
         hitSlop={readTouchMargin(plate.height)}
-        onPress={press.handlePress}
-        onPressIn={press.handlePressIn}
-        ref={press.node}
+        onPress={handlePress}
+        onPressIn={handlePressIn}
+        ref={node}
         style={pickPressableLook}
         {...pressableProps}
       >
@@ -358,7 +359,7 @@ export function Button({
       {Movement != null && isDisabled && saysWhyDisabled == false && (
         <View
           aria-hidden={true}
-          onStartShouldSetResponder={press.refuseAndPassOn}
+          onStartShouldSetResponder={refuseAndPassOn}
           style={StyleSheet.absoluteFill}
         />
       )}

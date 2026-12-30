@@ -81,17 +81,19 @@ export function Ink({
         <Animated.View
           aria-hidden={true}
           pointerEvents="none"
-          style={{
-            position: 'absolute',
-            start: across - radius,
-            top: down - radius,
-            width: radius * 2,
-            height: radius * 2,
-            borderRadius: radius,
-            backgroundColor: plate.labelColor,
-            opacity: strength,
-            transform: [{ scale: spread }],
-          }}
+          style={[
+            styles.drop,
+            {
+              start: across - radius,
+              top: down - radius,
+              width: radius * 2,
+              height: radius * 2,
+              borderRadius: radius,
+              backgroundColor: plate.labelColor,
+              opacity: strength,
+              transform: [{ scale: spread }],
+            },
+          ]}
         />
       )}
       {children}
@@ -107,5 +109,8 @@ const FADE_DELAY_MILLISECONDS = 160
 const styles = StyleSheet.create({
   clipped: {
     overflow: 'hidden',
+  },
+  drop: {
+    position: 'absolute',
   },
 })
