@@ -1,47 +1,36 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { Platform, StyleSheet, View } from 'react-native'
+
 import {
-  Animated,
-  Easing,
-  Platform,
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
-import { writeMoney } from './money-text'
 import { OrderSummaryFold } from './order-summary-fold'
 import {
-  countPieces,
-  explainChange,
-  listAmountMistakes,
-  listOrderParts,
-  type OrderAmounts,
-  type OrderChange,
+  OrderSummaryHeading,
+  type OrderSummaryPriceWords,
+  type OrderSummaryProps,
+  useOrderSummary,
+} from './order-summary-parts'
+import {
   type OrderLine,
   type OrderPart,
   readLineCents,
-  readPartsTotal,
 } from './order-summary-sums'
 
 export { writeMoney } from './money-text'
+export type {
+  OrderSummaryFolding,
+  OrderSummaryPriceWords,
+  OrderSummaryVariant,
+} from './order-summary-parts'
 export type {
   OrderAmounts,
   OrderDiscount,
@@ -49,189 +38,37 @@ export type {
 } from './order-summary-sums'
 export { readOrderTotal } from './order-summary-sums'
 
-export type OrderSummaryFolding = 'phone' | 'always' | 'never'
-
-export type OrderSummaryVariant = 'outline' | 'ghost'
-
-export interface OrderSummaryPriceWords {
-  subtotal: string
-  delivery: string
-  tax: string
-  total: string
-  free: string
-  notKnownYet: string
-  taxIncluded: string
-  countPieces: (pieces: number) => string
-}
-
-interface OrderSummaryWords extends OrderSummaryPriceWords {
-  title: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    orderSummary: OrderSummaryWords
-  }
-}
-
-const englishWords = {
-  title: 'Your order',
-  subtotal: 'Subtotal',
-  delivery: 'Delivery',
-  tax: 'Tax',
-  total: 'Total',
-  free: 'Free',
-  notKnownYet: 'Next step',
-  taxIncluded: 'Includes tax of',
-  countPieces: function countInEnglish(pieces: number) {
-    if (pieces == 1) {
-      return '1 item'
-    }
-
-    return `${pieces} items`
-  },
-}
-
-interface OrderSummaryProps extends OrderAmounts {
-  currency: string
-  locale?: string
-  title?: string
-  folding?: OrderSummaryFolding
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  variant?: OrderSummaryVariant
-  words?: SomeWords<OrderSummaryWords>
-  numberEffect?: NumberEffect
-  // Between the lines and the sums, such as a coupon field.
-  children?: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-type WriteAmount = (cents: number) => string
-
-interface HeadingProps {
-  title: string
-  pieces: string
-  isOpen: boolean
-  isFoldable: boolean
-  onPress: () => void
-}
-
-interface LineRowProps {
-  line: OrderLine
-  writeAmount: WriteAmount
-  numberEffect: NumberEffect | undefined
-}
-
-interface PartRowProps {
-  part: OrderPart
-  words: OrderSummaryPriceWords
-  writeAmount: WriteAmount
-  numberEffect: NumberEffect | undefined
-}
-
-export function OrderSummary({
-  lines,
-  discounts,
-  delivery,
-  tax,
-  taxIncluded = false,
-  currency,
-  locale: passedLocale,
-  title: passedTitle,
-  folding = 'phone',
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  variant = 'outline',
-  words: passedWords,
-  numberEffect,
-  children,
-  style,
-  entrance,
-}: OrderSummaryProps) {
+export function OrderSummary(settings: OrderSummaryProps) {
+  const { variant = 'outline', numberEffect, children } = settings
   const styles = useStyles(createStyles)
-  const locale = useLocale(passedLocale)
-  const screen = useWindowDimensions()
-  const folded = useControlledOpen(open, defaultOpen, onOpenChange)
-
-  const words = useWords('orderSummary', englishWords, {
-    ...passedWords,
-    title: passedTitle ?? passedWords?.title,
-  })
-  const parts = listOrderParts({
-    lines,
-    discounts,
-    delivery,
-    tax,
-    taxIncluded,
-  })
-  const total = readPartsTotal(parts)
-  const change = useRecentChange(parts)
-
-  const isFoldable = canFold(folding, screen.width)
-  const isOpen = folded.isOpen || isFoldable == false
-  const hasOnlyLines = parts.length == 1
-  const hasIncludedTax = taxIncluded && tax != null
-  const mistakes = listAmountMistakes({ lines, discounts }).join(' ')
-
-  useEffect(
-    function warnDeveloper() {
-      if (__DEV__ && mistakes != '') {
-        console.warn(`OrderSummary: ${mistakes}`)
-      }
-    },
-    [mistakes],
-  )
-
-  function writeAmount(cents: number) {
-    return writeMoney({ cents, currency, locale })
-  }
-
-  function toggleFold() {
-    folded.changeOpen(folded.isOpen == false)
-  }
-
-  function describeChange({ cents, changedParts }: OrderChange) {
-    const reasons = changedParts.map(function nameChangedPart(part) {
-      return namePart(part, words)
-    })
-    const amount = writeMoney({ cents, currency, locale, hasPlus: true })
-
-    return `${amount} ${reasons.join(', ')}`
-  }
-
-  let changeWords = ''
-  let spokenChange = ''
-
-  if (change != null) {
-    changeWords = describeChange(change)
-    spokenChange = `${words.total} ${writeAmount(total)}, ${changeWords}`
-  }
+  const design = useDesign()
+  const order = useOrderSummary(settings)
 
   return (
-    <Entrance preset={entrance} style={style}>
+    <Entrance preset={settings.entrance} style={settings.style}>
       <View style={[styles.card, variant == 'outline' && styles.outlined]}>
-        <Heading
-          isFoldable={isFoldable}
-          isOpen={isOpen}
-          pieces={words.countPieces(countPieces(lines))}
-          title={words.title}
-          onPress={toggleFold}
-        />
+        <OrderSummaryHeading
+          arrow={<ChevronDownIcon color={design.mutedForeground} width={16} />}
+          isFoldable={order.isFoldable}
+          isOpen={order.isOpen}
+          pressedStyle={styles.pressed}
+          spokenName={`${order.words.title}, ${order.pieces}`}
+          style={styles.heading}
+          onPress={order.toggleFold}
+        >
+          <Text style={styles.title}>{order.words.title}</Text>
+          <Text style={styles.pieces}>{order.pieces}</Text>
+        </OrderSummaryHeading>
 
-        <OrderSummaryFold isOpen={isOpen}>
+        <OrderSummaryFold isOpen={order.isOpen}>
           <View style={styles.lines}>
-            {lines.map(function showLine(line) {
+            {settings.lines.map(function showLine(line) {
               return (
                 <LineRow
                   key={line.id}
                   line={line}
                   numberEffect={numberEffect}
-                  writeAmount={writeAmount}
+                  writeAmount={order.writeAmount}
                 />
               )
             })}
@@ -239,16 +76,17 @@ export function OrderSummary({
 
           {children != null && <View style={styles.between}>{children}</View>}
 
-          {hasOnlyLines == false && (
+          {order.hasOnlyLines == false && (
             <View style={styles.parts}>
-              {parts.map(function showPart(part) {
+              {order.parts.map(function showPart(part) {
                 return (
                   <PartRow
                     key={part.id}
-                    words={words}
+                    name={part.name}
+                    words={order.words}
                     numberEffect={numberEffect}
                     part={part}
-                    writeAmount={writeAmount}
+                    writeAmount={order.writeAmount}
                   />
                 )
               })}
@@ -259,166 +97,37 @@ export function OrderSummary({
         <View style={styles.total}>
           <View style={styles.totalRow}>
             <View style={styles.totalWords}>
-              <Text style={styles.totalLabel}>{words.total}</Text>
+              <Text style={styles.totalLabel}>{order.words.total}</Text>
 
-              <CrossFade name={changeWords} style={styles.change}>
+              <CrossFade name={order.changeWords} style={styles.change}>
                 <Text aria-hidden numberOfLines={2} style={styles.changeWords}>
-                  {changeWords}
+                  {order.changeWords}
                 </Text>
               </CrossFade>
             </View>
 
             <MovingNumber effect={numberEffect} style={styles.totalAmount}>
-              {writeAmount(total)}
+              {order.totalText}
             </MovingNumber>
           </View>
 
-          {hasIncludedTax && (
-            <Text style={styles.quiet}>
-              {`${words.taxIncluded} ${writeAmount(tax)}`}
-            </Text>
+          {order.includedTaxLine != null && (
+            <Text style={styles.quiet}>{order.includedTaxLine}</Text>
           )}
         </View>
 
-        <Announcement words={spokenChange} />
+        <Announcement words={order.spokenChange} />
       </View>
     </Entrance>
   )
 }
 
-const CHANGE_MILLISECONDS = 6000
-const TURN_MILLISECONDS = 200
-const PHONE_WIDTH = 640
+type WriteAmount = (cents: number) => string
 
-function canFold(folding: OrderSummaryFolding, screenWidth: number): boolean {
-  switch (folding) {
-    case 'always':
-      return true
-
-    case 'never':
-      return false
-
-    case 'phone':
-      return screenWidth < PHONE_WIDTH
-  }
-}
-
-// What moved the total stands beside it for a moment.
-function useRecentChange(parts: readonly OrderPart[]): OrderChange | null {
-  const key = JSON.stringify(parts)
-  const [seen, setSeen] = useState({ key, parts })
-  const [change, setChange] = useState<OrderChange | null>(null)
-
-  if (seen.key != key) {
-    const nextChange = explainChange(seen.parts, parts)
-
-    setSeen({ key, parts })
-
-    if (nextChange != null) {
-      setChange(nextChange)
-    }
-  }
-
-  useEffect(
-    function forgetAfterAMoment() {
-      if (change == null) {
-        return
-      }
-
-      const timer = setTimeout(function forget() {
-        setChange(null)
-      }, CHANGE_MILLISECONDS)
-
-      return function stopWaiting() {
-        clearTimeout(timer)
-      }
-    },
-    [change],
-  )
-
-  return change
-}
-
-function namePart(part: OrderPart, words: OrderSummaryPriceWords): string {
-  switch (part.kind) {
-    case 'lines':
-      return words.subtotal
-
-    case 'discount':
-      return part.label ?? ''
-
-    case 'delivery':
-      return words.delivery
-
-    case 'tax':
-      return words.tax
-  }
-}
-
-function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const turn = useTurn(isOpen)
-
-  const words = (
-    <>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.pieces}>{pieces}</Text>
-    </>
-  )
-
-  if (isFoldable == false) {
-    return <View style={styles.heading}>{words}</View>
-  }
-
-  function pickHeadingLook({ pressed }: PressableStateCallbackType) {
-    return [styles.heading, pressed && styles.pressed]
-  }
-
-  const rotate = turn.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '180deg'],
-  })
-
-  return (
-    <Pressable
-      accessibilityLabel={`${title}, ${pieces}`}
-      accessibilityRole="button"
-      aria-expanded={isOpen}
-      style={pickHeadingLook}
-      onPress={onPress}
-    >
-      {words}
-      <Animated.View style={{ transform: [{ rotate }] }}>
-        <ChevronDownIcon color={design.mutedForeground} width={16} />
-      </Animated.View>
-    </Pressable>
-  )
-}
-
-function useTurn(isOpen: boolean): Animated.Value {
-  const timeScale = useTimeScale()
-  const turn = useAnimatedValue(Number(isOpen))
-
-  useEffect(
-    function turnChevron() {
-      const turning = Animated.timing(turn, {
-        toValue: Number(isOpen),
-        duration: TURN_MILLISECONDS * timeScale,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      turning.start()
-
-      return function stopTurning() {
-        turning.stop()
-      }
-    },
-    [isOpen, turn, timeScale],
-  )
-
-  return turn
+interface LineRowProps {
+  line: OrderLine
+  writeAmount: WriteAmount
+  numberEffect: NumberEffect | undefined
 }
 
 function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
@@ -448,23 +157,26 @@ function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
   )
 }
 
-function PartRow({ part, words, writeAmount, numberEffect }: PartRowProps) {
+interface PartRowProps {
+  part: OrderPart
+  name: string
+  words: OrderSummaryPriceWords
+  writeAmount: WriteAmount
+  numberEffect: NumberEffect | undefined
+}
+
+function PartRow(row: PartRowProps) {
   const styles = useStyles(createStyles)
 
   return (
     <View style={styles.part}>
       <Text
-        style={[styles.partLabel, part.kind == 'discount' && styles.strong]}
+        style={[styles.partLabel, row.part.kind == 'discount' && styles.strong]}
       >
-        {namePart(part, words)}
+        {row.name}
       </Text>
 
-      <PartAmount
-        words={words}
-        numberEffect={numberEffect}
-        part={part}
-        writeAmount={writeAmount}
-      />
+      <PartAmount {...row} />
     </View>
   )
 }
