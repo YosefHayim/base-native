@@ -32,7 +32,7 @@ export const HERO_LAYOUTS = {
   },
   phone: {
     width: 600,
-    height: 1070,
+    height: 1110,
     mark: { x: 40, y: 40, size: 60 },
     headline: {
       x: 40,
@@ -45,7 +45,7 @@ export const HERO_LAYOUTS = {
     command: null,
     button: { x: 40, y: 468, width: 520, height: 76 },
     slider: { x: 40, y: 568, width: 520, height: 76 },
-    settings: { x: 40, y: 668, width: 244, height: 150 },
+    settings: { x: 40, y: 668, width: 244, height: 374 },
     ticket: { x: 308, y: 668, width: 252 },
   },
 }
@@ -128,27 +128,34 @@ function writeSlider({ lettering, slider, theme }) {
 
 function writeSettings({ lettering, settings, theme }) {
   const { x, y, width } = settings
-  const rows = [
-    { label: 'Violet brand', top: y + 26, isOn: false },
-    { label: 'Reminders', top: y + 92, isOn: true },
-  ].map(function writeRow({ label, top, isOn }) {
+  const settingsRows = [
+    { label: 'Violet brand', isOn: false },
+    { label: 'Reminders', isOn: true },
+    { label: 'Face ID', isOn: true },
+    { label: 'Offline', isOn: false },
+    { label: 'Sounds', isOn: true },
+  ]
+  const rowsThatFit = settingsRows.slice(0, Math.floor(settings.height / 72))
+  const rows = rowsThatFit.map(function writeRow({ label, isOn }, position) {
+    const top = y + 26 + position * 68
     const words = lettering.write(label, {
       x: x + 22,
       y: top + 21,
       size: 19,
       fill: `fill="${theme.ink}"`,
     })
+    const divider = `<path d="M${x + 22} ${top - 19}H${x + width - 22}" stroke="${theme.edge}"/>`
+    const toggle = drawSwitch({ x: x + width - 70, y: top, theme, isOn })
 
-    return words + drawSwitch({ x: x + width - 70, y: top, theme, isOn })
+    if (position == 0) {
+      return words + toggle
+    }
+
+    return divider + words + toggle
   })
   const flicked = `<g class="flicked" opacity="0">${drawSwitch({ x: x + width - 70, y: y + 26, theme, isOn: true })}</g>`
 
-  return (
-    drawCard({ ...settings, theme }) +
-    rows.join('') +
-    flicked +
-    `<path d="M${x + 22} ${y + 75}H${x + width - 22}" stroke="${theme.edge}"/>`
-  )
+  return drawCard({ ...settings, theme }) + rows.join('') + flicked
 }
 
 function writeTicket({ lettering, ticket, theme }) {
