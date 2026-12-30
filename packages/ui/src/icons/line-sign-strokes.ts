@@ -17,6 +17,9 @@ export interface LineSignProps {
 interface Stroke {
   key: string
   look: ViewStyle
+  // How the line lies, for a sign that is drawn line after line.
+  angle: number
+  length: number
 }
 
 const SQUARE_SIDE = 16
@@ -31,14 +34,14 @@ export function listStrokes(sign: LineSignProps): Stroke[] {
 
     return {
       key: `${start.x} ${start.y} ${end.x} ${end.y}`,
-      look: placeStroke(start, end, sign),
+      ...placeStroke(start, end, sign),
     }
   })
 }
 
 // The view lies flat with its middle halfway between the two corners, and is
 // then turned around its middle.
-function placeStroke(start: Point, end: Point, sign: LineSignProps): ViewStyle {
+function placeStroke(start: Point, end: Point, sign: LineSignProps) {
   const scale = sign.size / SQUARE_SIDE
   const thickness = sign.thickness * scale
 
@@ -51,7 +54,7 @@ function placeStroke(start: Point, end: Point, sign: LineSignProps): ViewStyle {
   const length = Math.hypot(width, height) + thickness
   const angle = Math.atan2(height, width)
 
-  return {
+  const look: ViewStyle = {
     position: 'absolute',
     left: middleX - length / 2,
     top: middleY - thickness / 2,
@@ -61,4 +64,6 @@ function placeStroke(start: Point, end: Point, sign: LineSignProps): ViewStyle {
     backgroundColor: sign.color,
     transform: [{ rotate: `${angle}rad` }],
   }
+
+  return { look, angle, length }
 }

@@ -18,8 +18,8 @@ import { FingerRoom, readFingerMargin } from '../device/finger-room'
 import { CheckSign, MinusSign } from '../icons/signs'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-
-type CheckboxChecked = boolean | 'indeterminate'
+import { CheckboxFill } from './checkbox-fill'
+import { type CheckboxChecked, useCheckboxSign } from './use-checkbox-sign'
 
 interface CheckboxProps {
   // What a screen reader says. Nothing is shown.
@@ -49,7 +49,6 @@ export function Checkbox({
   const styles = useStyles(createStyles)
   const vibrate = useVibration()
 
-  const isFilled = checked != false
   const fingerMargin = readFingerMargin(design.switchThumb)
 
   function handlePress() {
@@ -77,32 +76,43 @@ export function Checkbox({
         // Android would fade the two lines of the check one by one, and show
         // where they meet.
         needsOffscreenAlphaCompositing={disabled}
-        style={[
-          styles.box,
-          isFilled && styles.boxFilled,
-          disabled && styles.disabled,
-        ]}
+        style={[styles.box, disabled && styles.disabled]}
         onPress={handlePress}
       >
-        <CheckboxSign checked={checked}>{children}</CheckboxSign>
+        <CheckboxFilling checked={checked}>{children}</CheckboxFilling>
         <FingerRoom margin={fingerMargin + BOX_LINE_WIDTH} />
       </Pressable>
     </Entrance>
   )
 }
 
-interface CheckboxSignProps {
+interface CheckboxFillingProps {
   checked: CheckboxChecked
   children: ReactNode
 }
 
-function CheckboxSign({ checked, children }: CheckboxSignProps) {
+function CheckboxFilling({ checked, children }: CheckboxFillingProps) {
+  const styles = useStyles(createStyles)
+  const { sign, isDrawnIn } = useCheckboxSign(checked)
+
+  return (
+    <CheckboxFill isShown={checked != false} style={styles.filling}>
+      <CheckboxSign sign={sign} isDrawnIn={isDrawnIn}>
+        {children}
+      </CheckboxSign>
+    </CheckboxFill>
+  )
+}
+
+interface CheckboxSignProps {
+  sign: CheckboxChecked
+  isDrawnIn: boolean
+  children: ReactNode
+}
+
+function CheckboxSign({ sign, isDrawnIn, children }: CheckboxSignProps) {
   const design = useDesign()
   const styles = useStyles(createStyles)
-
-  if (checked == false) {
-    return null
-  }
 
   if (typeof children == 'string') {
     return (
@@ -116,11 +126,11 @@ function CheckboxSign({ checked, children }: CheckboxSignProps) {
     return children
   }
 
-  if (checked == 'indeterminate') {
+  if (sign == 'indeterminate') {
     return <MinusSign color={design.primaryForeground} />
   }
 
-  return <CheckSign color={design.primaryForeground} />
+  return <CheckSign color={design.primaryForeground} isDrawnIn={isDrawnIn} />
 }
 
 // A press checks everything that is not fully checked yet.
@@ -159,7 +169,17 @@ function createStyles(design: Design) {
       borderColor: design.emptyControl,
       backgroundColor: design.background,
     },
-    boxFilled: {
+    // Lies on top of the empty box, its line included.
+    filling: {
+      position: 'absolute',
+      top: -BOX_LINE_WIDTH,
+      left: -BOX_LINE_WIDTH,
+      width: boxSize,
+      height: boxSize,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: BOX_LINE_WIDTH,
+      borderRadius: Math.min(design.radiusMedium / 2, ROUNDEST_CORNER),
       borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
