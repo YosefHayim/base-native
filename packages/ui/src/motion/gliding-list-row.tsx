@@ -182,7 +182,8 @@ export function GlidingListRow({
       position: 'absolute' as const,
       top: place.top,
       start: place.start,
-      width: place.width,
+      // The measure is rounded down, and words would wrap without this point.
+      width: place.width + 1,
       height: place.height,
     }
   }

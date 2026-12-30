@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import { DirectionProvider } from 'touchmade/direction'
 import { SwipeAction, type SwipeRest } from 'touchmade/swipe-action'
 
@@ -202,8 +203,8 @@ function TwoRows() {
         ]}
       >
         <View style={styles.richRow}>
-          <Text>Ceramic mug</Text>
-          <Text>$18</Text>
+          <Text style={styles.words}>Ceramic mug</Text>
+          <Text style={styles.words}>$18</Text>
         </View>
       </SwipeAction>
       <SwipeAction
@@ -212,7 +213,7 @@ function TwoRows() {
         title="Garden ideas"
         trailingButtons={[{ name: 'pin', label: 'Pin' }]}
       />
-      <Text>Pressed {pressedName}</Text>
+      <Text style={styles.words}>Pressed {pressedName}</Text>
     </View>
   )
 }
@@ -300,7 +301,8 @@ export const OpenedWithASwipe: Story = {
 
 const styles = StyleSheet.create({
   row: { width: ROW_WIDTH },
-  rows: { width: ROW_WIDTH, gap: 8 },
+  words: { color: design.foreground },
+  rows: { width: ROW_WIDTH, maxWidth: '100%', gap: 8 },
   richRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

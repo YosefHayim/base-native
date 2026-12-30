@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
 import { Text } from 'touchmade/text'
 
 import { GlidingList } from '../../../../../packages/ui/src/motion/gliding-list'
@@ -40,7 +41,7 @@ function TaskList({ wraps = false }: TaskListProps) {
         onPress={removeTask}
         style={styles.task}
       >
-        <Text>{task}</Text>
+        <Text style={styles.words}>{task}</Text>
       </Pressable>
     )
   }
@@ -54,10 +55,10 @@ function TaskList({ wraps = false }: TaskListProps) {
   return (
     <View style={styles.page}>
       <Pressable accessibilityRole="button" onPress={addTask}>
-        <Text>Add</Text>
+        <Text style={styles.words}>Add</Text>
       </Pressable>
       <Pressable accessibilityRole="button" onPress={reverseTasks}>
-        <Text>Reverse</Text>
+        <Text style={styles.words}>Reverse</Text>
       </Pressable>
       <GlidingList style={listStyle}>{tasks.map(showTask)}</GlidingList>
     </View>
@@ -94,12 +95,25 @@ async function removesAndAddsRows({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByRole('button', { name: 'Apples' })).toBeVisible()
 }
 
+export const RightToLeft: Story = {
+  render: function showRightToLeft() {
+    return (
+      <DirectionProvider direction="rtl" entrance="none">
+        <View dir="rtl">
+          <TaskList wraps />
+        </View>
+      </DirectionProvider>
+    )
+  },
+}
+
 export const Default: Story = { play: removesAndAddsRows }
 
 export const Tags: Story = { args: { wraps: true } }
 
 const styles = StyleSheet.create({
   page: { width: 288, maxWidth: '100%', gap: 12 },
+  words: { color: design.foreground },
   column: { gap: 8 },
   wrapping: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   task: {
