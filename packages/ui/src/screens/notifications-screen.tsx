@@ -223,12 +223,12 @@ export function NotificationsScreen({
         filter={filter}
         footer={footer}
         header={header}
-        isLoading={status == 'loading'}
-        isOffline={isOffline}
         locale={locale}
         memory={rowMemory}
         notifications={notifications}
         now={now}
+        offline={isOffline}
+        waiting={status == 'loading'}
         words={passedWords}
         onAnswer={onAnswer}
         onOpen={onOpen}

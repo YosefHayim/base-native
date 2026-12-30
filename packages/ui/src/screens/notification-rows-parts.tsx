@@ -28,8 +28,9 @@ export interface NotificationRowsProps {
   now: Date
   // 'all', 'unread' or the id of a kind.
   filter?: string
-  isLoading?: boolean
-  isOffline?: boolean
+  // True until the notifications have arrived.
+  waiting?: boolean
+  offline?: boolean
   locale?: string | undefined
   words?: Partial<NotificationsWords> | undefined
   // Stands over the rows and scrolls with them.

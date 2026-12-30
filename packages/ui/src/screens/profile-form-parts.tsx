@@ -267,10 +267,10 @@ export function useProfileForm({
       onChangeText: typeAbout,
     },
     screenProblem,
-    isAskedToStay,
+    askedToStay: isAskedToStay,
     saveButton: {
       label: words.save,
-      isWaiting: isSending,
+      waiting: isSending,
       onPress: save,
     },
     leave: onBack,

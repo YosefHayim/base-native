@@ -49,15 +49,19 @@ export function ProfileFormEnd({ form, style }: ProfileFormPartProps) {
   return (
     <View style={[styles.end, style]}>
       <View accessibilityLiveRegion="polite">
-        {form.isAskedToStay && (
+        {form.askedToStay && (
           <Text style={styles.unsaved}>{form.words.unsaved}</Text>
         )}
         {form.screenProblem != null && (
           <Text style={styles.problem}>{form.screenProblem}</Text>
         )}
       </View>
-      <ScreenButton {...form.saveButton} />
-      {form.isAskedToStay && (
+      <ScreenButton
+        isWaiting={form.saveButton.waiting}
+        label={form.saveButton.label}
+        onPress={form.saveButton.onPress}
+      />
+      {form.askedToStay && (
         <ScreenButton
           label={form.words.leave}
           variant="outline"

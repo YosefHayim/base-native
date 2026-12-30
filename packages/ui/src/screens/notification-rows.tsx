@@ -24,7 +24,7 @@ export function NotificationRows(settings: NotificationRowsProps) {
   const styles = useStyles(createStyles)
   const rows = useNotificationRows(settings)
 
-  if (settings.isLoading) {
+  if (settings.waiting) {
     return (
       <View style={[styles.list, settings.style]}>
         {settings.header}
@@ -45,7 +45,7 @@ export function NotificationRows(settings: NotificationRowsProps) {
         dayWords={rows.writeRowDay(item, section)}
         locale={rows.locale}
         notification={item}
-        offline={settings.isOffline == true}
+        offline={settings.offline == true}
         open={rows.openRowId == item.id}
         words={rows.words}
         onAnswer={settings.onAnswer && rows.answer}

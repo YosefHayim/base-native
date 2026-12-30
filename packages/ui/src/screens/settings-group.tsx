@@ -8,7 +8,7 @@ import { type SettingsWords, useSettingsWords } from './settings-screen-words'
 interface SettingsGroupProps {
   group: SettingsOfGroup
   // True while the rows are what a search found.
-  isSearched?: boolean
+  searched?: boolean
   words?: Partial<SettingsWords> | undefined
   style?: StyleProp<ViewStyle>
 }
@@ -16,7 +16,7 @@ interface SettingsGroupProps {
 // A title, its rows of settings and the note under them.
 export function SettingsGroup({
   group,
-  isSearched = false,
+  searched = false,
   words: passedWords,
   style,
 }: SettingsGroupProps) {
@@ -28,7 +28,7 @@ export function SettingsGroup({
         return (
           <SettingsScreenRow
             failedMessage={words.failed}
-            isSearched={isSearched}
+            isSearched={searched}
             key={row.id}
             row={row}
           />

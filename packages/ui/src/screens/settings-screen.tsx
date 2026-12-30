@@ -78,7 +78,7 @@ export function SettingsScreen({
         return (
           <SettingsGroup
             group={group}
-            isSearched={isSearching}
+            searched={isSearching}
             key={group.id}
             words={passedWords}
           />
