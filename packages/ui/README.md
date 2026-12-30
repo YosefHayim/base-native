@@ -1,22 +1,50 @@
-# Touchmade
-
-Touchmade is a library of 371 components for React Native and Expo, and 36 of them are whole app screens.
-
 <p><a href="https://touchmade.dev">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/components-dark.png">
-    <img alt="Components of Touchmade side by side: a checkout screen, a row of drawn people, a chart of orders, a star rating, a switch and a video call" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/components-light.png">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-wide-dark.svg">
+    <img alt="React Native components made to be touched: the dot of the Touchmade mark presses a button, slides to pay, tears a ticket and changes the brand color" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-wide-light.svg">
   </picture>
 </a></p>
+
+Touchmade is a library of 371 components for React Native and Expo, and 36 of them are whole app screens. It is for the moment when your app already works and you want it to feel as good as it behaves. The buttons give way under a thumb, a payment asks to be slid across, and a ticket tears along its dots, so people notice the care you put in even if they never say so.
+
+You can [press every component in your browser](https://touchmade.dev/components) before you install anything. When one belongs in your app, run these two commands in your Expo project:
 
 ```bash
 npx touchmade@latest init
 npx touchmade@latest add button
 ```
 
-The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes one file, `components/ui/button.tsx`, and that file is yours to change. What it imports comes from the npm package `touchmade`, which the command installs. You can [try every component](https://touchmade.dev/components) in the browser first.
+## The code lands in your project
+
+The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes a single short file, `components/ui/button.tsx`, which is yours to read and change like anything else you wrote. The shared code behind it stays in the npm package `touchmade`, which the command installs for you, so your project stays tidy as you add more.
+
+<p><a href="https://touchmade.dev">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-wide-dark.svg">
+    <img alt="The command npx touchmade add button brings one file, button.tsx, and the button works in your app" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-wide-light.svg">
+  </picture>
+</a></p>
+
+## One design for the whole app
+
+Choose your brand color, your corners and your spacing once, and every component follows, in light and in dark. That is why a screen you build on Friday still looks like it belongs to the one you built on Monday. The components also work in languages that are read from right to left.
+
+<p><a href="https://touchmade.dev">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-wide-dark.svg">
+    <img alt="Switches, a progress bar and a button change together when the brand color changes" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-wide-light.svg">
+  </picture>
+</a></p>
 
 ## What is in it
+
+Most of the work in an app is made of ordinary parts, and they are all here, from text fields and tabs to whole screens for signing in, chatting and checking out.
 
 | Group | Components | For |
 | --- | --: | --- |
@@ -33,9 +61,9 @@ The first command finds the folder of your code and writes your app's design to 
 | Chat | 33 | Messages, chat inputs and AI replies |
 | Icons and media | 22 | Icons, flags, images and video |
 
-Next to the usual parts there is a [ticket](https://touchmade.dev/components/tear-ticket) that tears, a [tape measure](https://touchmade.dev/components/tape-measure) you pull, a [receipt](https://touchmade.dev/components/receipt-printer) that prints and a [globe](https://touchmade.dev/components/dot-globe) you can turn. There are also 40 moving [illustrations](https://touchmade.dev/components/illustrations) for screens that have nothing to show yet.
+Some are there to make people smile. You can pull a [tape measure](https://touchmade.dev/components/tape-measure), watch a [receipt](https://touchmade.dev/components/receipt-printer) print, tear a [ticket](https://touchmade.dev/components/tear-ticket) or spin a [globe](https://touchmade.dev/components/dot-globe). For the screens that have nothing to show yet, there are 40 moving [illustrations](https://touchmade.dev/components/illustrations).
 
-All of them follow one design. You choose the color, the corners and the spacing once, and every component has a light and a dark look. They also work in languages that are read from right to left.
+Everything here is free and open source under the MIT license, including for paid work and apps you build for clients.
 
 <details>
 <summary>The name of every component</summary>

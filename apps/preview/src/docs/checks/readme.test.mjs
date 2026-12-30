@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 
 import { describe, expect, test } from 'vitest'
-
 import { readmeFile, writeReadme } from '../../../built-site/readme.mjs'
+import { drawReadmePictures } from '../../../built-site/readme-art/pictures.mjs'
 import { catalogueEntries } from '../catalogue/catalogue'
 import comparison from '../catalogue/other-libraries.json'
 
@@ -43,10 +43,19 @@ function describeReadme() {
     const pictures = readAddressesAfter('touchmade/touchmade/raw/main/')
     const files = readAddressesAfter('touchmade/touchmade/blob/main/')
 
-    expect(pictures).toHaveLength(2)
+    expect(pictures).toHaveLength(12)
 
     for (const path of [...pictures, ...files]) {
       expect(existsSync(new URL(path, repositoryFolder)), path).toBe(true)
+    }
+  })
+
+  // Failed? Run `pnpm --filter preview facts` to draw them again.
+  test('its pictures show the current number of components', function areUpToDate() {
+    for (const { file, svg } of drawReadmePictures()) {
+      const path = new URL(`.github/readme/${file}`, repositoryFolder)
+
+      expect(readFileSync(path, 'utf8'), file).toBe(svg)
     }
   })
 

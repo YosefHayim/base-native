@@ -1,30 +1,37 @@
-# Touchmade
+{heroPicture}
 
-Touchmade is a library of {components} components for React Native and Expo, and {screens} of them are whole app screens.
+Touchmade is a library of {components} components for React Native and Expo, and {screens} of them are whole app screens. It is for the moment when your app already works and you want it to feel as good as it behaves. The buttons give way under a thumb, a payment asks to be slid across, and a ticket tears along its dots, so people notice the care you put in even if they never say so.
 
-<p><a href="https://touchmade.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/components-dark.png">
-    <img alt="Components of Touchmade side by side: a checkout screen, a row of drawn people, a chart of orders, a star rating, a switch and a video call" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/components-light.png">
-  </picture>
-</a></p>
+You can [press every component in your browser](https://touchmade.dev/components) before you install anything. When one belongs in your app, run these two commands in your Expo project:
 
 ```bash
 npx touchmade@latest init
 npx touchmade@latest add button
 ```
 
-The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes one file, `components/ui/button.tsx`, and that file is yours to change. What it imports comes from the npm package `touchmade`, which the command installs. You can [try every component](https://touchmade.dev/components) in the browser first.
+## The code lands in your project
+
+The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes a single short file, `components/ui/button.tsx`, which is yours to read and change like anything else you wrote. The shared code behind it stays in the npm package `touchmade`, which the command installs for you, so your project stays tidy as you add more.
+
+{oneFilePicture}
+
+## One design for the whole app
+
+Choose your brand color, your corners and your spacing once, and every component follows, in light and in dark. That is why a screen you build on Friday still looks like it belongs to the one you built on Monday. The components also work in languages that are read from right to left.
+
+{oneDesignPicture}
 
 ## What is in it
+
+Most of the work in an app is made of ordinary parts, and they are all here, from text fields and tabs to whole screens for signing in, chatting and checking out.
 
 | Group | Components | For |
 | --- | --: | --- |
 {groupRows}
 
-Next to the usual parts there is a [ticket](https://touchmade.dev/components/tear-ticket) that tears, a [tape measure](https://touchmade.dev/components/tape-measure) you pull, a [receipt](https://touchmade.dev/components/receipt-printer) that prints and a [globe](https://touchmade.dev/components/dot-globe) you can turn. There are also {illustrations} moving [illustrations](https://touchmade.dev/components/illustrations) for screens that have nothing to show yet.
+Some are there to make people smile. You can pull a [tape measure](https://touchmade.dev/components/tape-measure), watch a [receipt](https://touchmade.dev/components/receipt-printer) print, tear a [ticket](https://touchmade.dev/components/tear-ticket) or spin a [globe](https://touchmade.dev/components/dot-globe). For the screens that have nothing to show yet, there are {illustrations} moving [illustrations](https://touchmade.dev/components/illustrations).
 
-All of them follow one design. You choose the color, the corners and the spacing once, and every component has a light and a dark look. They also work in languages that are read from right to left.
+Everything here is free and open source under the MIT license, including for paid work and apps you build for clients.
 
 <details>
 <summary>The name of every component</summary>
