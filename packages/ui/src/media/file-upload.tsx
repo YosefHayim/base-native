@@ -101,7 +101,6 @@ function FileRow({ file, retryLabel }: FileRowProps) {
             {hasFailed && (
               <UploadRetryButton
                 fileId={file.id}
-                style={null}
                 pressedStyle={styles.pressed}
                 disabledStyle={styles.disabled}
               >
