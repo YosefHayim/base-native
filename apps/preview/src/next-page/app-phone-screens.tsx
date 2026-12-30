@@ -33,21 +33,6 @@ const cartGlazes: Record<string, string> = {
   vase: 'moss',
 }
 
-const cartItems = apps.cart.map(function addPicture(product) {
-  const glaze = cartGlazes[product.id] ?? 'speckled'
-
-  return {
-    ...product,
-    picture: (
-      <View style={styles.cartPicture}>
-        <View style={styles.filling}>
-          <PotteryPicture form={product.id} glaze={glaze} />
-        </View>
-      </View>
-    ),
-  }
-})
-
 // What the shop sells, large over the sign in.
 function ShopFront() {
   return (
@@ -84,6 +69,22 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   filling: { transform: [{ scale: 1.7 }] },
+})
+
+// Below the styles, which it reads as soon as the file is loaded.
+const cartItems = apps.cart.map(function addPicture(product) {
+  const glaze = cartGlazes[product.id] ?? 'speckled'
+
+  return {
+    ...product,
+    picture: (
+      <View style={styles.cartPicture}>
+        <View style={styles.filling}>
+          <PotteryPicture form={product.id} glaze={glaze} />
+        </View>
+      </View>
+    ),
+  }
 })
 
 interface MessagesProps {
