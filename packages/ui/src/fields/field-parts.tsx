@@ -42,8 +42,8 @@ interface FieldBoxProps {
   invalid: boolean
   disabled: boolean
   entrance: EntrancePreset | undefined
-  frameStyle: StyleProp<ViewStyle>
   style: StyleProp<ViewStyle>
+  boxStyle: StyleProp<ViewStyle>
 }
 
 interface FieldErrorNotesProps extends FieldErrorProps {
@@ -69,20 +69,20 @@ export function FieldBox({
   invalid,
   disabled,
   entrance,
-  frameStyle,
   style,
+  boxStyle,
 }: FieldBoxProps) {
   const fieldRef = useRef<ViewInstance | null>(null)
   const [labelWords, tellLabelWords] = useState<string>()
 
   return (
-    <Entrance preset={entrance} style={frameStyle}>
+    <Entrance preset={entrance} style={style}>
       <SharedFieldInvalid value={{ isInvalid: invalid, fieldRef }}>
         <View
           accessibilityRole="group"
           aria-disabled={disabled}
           ref={fieldRef}
-          style={style}
+          style={boxStyle}
         >
           <SharedFieldWords value={{ labelWords, tellLabelWords }}>
             {children}

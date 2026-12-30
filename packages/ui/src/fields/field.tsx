@@ -86,8 +86,8 @@ export function Field({
       invalid={invalid}
       disabled={disabled}
       entrance={entrance}
-      frameStyle={[styles.fill, style]}
-      style={[direction, disabled && styles.disabled]}
+      style={[styles.fill, style]}
+      boxStyle={[direction, disabled && styles.disabled]}
     >
       {children}
     </FieldBox>
