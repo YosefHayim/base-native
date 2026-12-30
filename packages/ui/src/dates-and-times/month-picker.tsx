@@ -1,298 +1,42 @@
-import { type ReactNode, useRef, useState } from 'react'
-import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useWords } from '../hooks/use-words'
-import { CalendarIcon } from '../icons/single/calendar-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { Text } from '../words-and-labels/text'
-import type { CalendarSpan } from './calendar-days'
-import { MonthPickerPages } from './month-picker-pages'
-import { pickNextSpan, readFirstDay } from './month-picker-rules'
-import {
-  englishMonthPickerWords,
-  type MonthPickerMode,
-  type MonthPickerWords,
-  writeChosenMonths,
-} from './month-picker-words'
+import { StyleSheet } from 'react-native'
+
+import { drawFocusRing } from '../design/design'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { CHOICE_HEIGHT } from './month-picker-grid'
+import { SharedMonthPickerLooks } from './month-picker-looks'
+import { type MonthPickerProps, MonthPickerRoot } from './month-picker-parts'
 
 export type { CalendarSpan } from './calendar-days'
 export type { MonthPickerMode } from './month-picker-words'
 
-interface MonthPickerBaseProps {
-  layout?: 'inline' | 'field'
-  // Above the field.
-  label?: string
-  placeholder?: string
-  disabled?: boolean
-  invalid?: boolean
-  // The year that is open at first, when nothing is chosen.
-  defaultMonth?: Date
-  minDate?: Date
-  maxDate?: Date
-  words?: SomeWords<MonthPickerWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface OneMonthProps extends MonthPickerBaseProps {
-  mode?: 'month' | 'year'
-  value?: Date | null
-  defaultValue?: Date | null
-  onValueChange?: (month: Date) => void
-  mostMonths?: undefined
-}
-
-interface MonthSpanProps extends MonthPickerBaseProps {
-  mode: 'range'
-  value?: CalendarSpan | null
-  defaultValue?: CalendarSpan | null
-  onValueChange?: (span: CalendarSpan) => void
-  // The longest span.
-  mostMonths?: number
-}
-
-type MonthPickerProps = OneMonthProps | MonthSpanProps
-
-interface MonthFieldProps extends MonthPickerBaseProps {
-  mode: MonthPickerMode
-  shownWords: string
-  words: MonthPickerWords
-  isOpen: boolean
-  onOpenChange: (isOpen: boolean) => void
-  children: ReactNode
-}
-
-export function MonthPicker(props: MonthPickerProps) {
-  const { layout = 'inline', minDate, maxDate, style } = props
+export function MonthPicker(settings: MonthPickerProps) {
   const styles = useStyles(createStyles)
-  const locale = useLocale()
-  const words = useWords('monthPicker', englishMonthPickerWords, props.words)
-  const mode = props.mode ?? 'month'
-  const { chosenDate, span, choose } = useChosenMonths(props)
-  const [isOpen, setIsOpen] = useState(false)
-
-  function chooseAndClose(date: Date) {
-    const isSpanDone = choose(date)
-
-    if (isSpanDone) {
-      setIsOpen(false)
-    }
-  }
-
-  const pages = (
-    <MonthPickerPages
-      chosenDate={chosenDate}
-      defaultMonth={props.defaultMonth}
-      limits={{ minDate, maxDate }}
-      mode={mode}
-      mostMonths={props.mostMonths}
-      span={span}
-      words={words}
-      onChoose={chooseAndClose}
-    />
-  )
-
-  if (layout == 'inline') {
-    return (
-      <Entrance preset={props.entrance} style={[styles.inline, style]}>
-        {pages}
-      </Entrance>
-    )
-  }
-
-  const shownWords = writeChosenMonths({
-    mode,
-    from: chosenDate ?? span?.from ?? null,
-    to: span?.to ?? null,
-    locale,
-  })
 
   return (
-    <MonthField
-      {...props}
-      isOpen={isOpen}
-      mode={mode}
-      shownWords={shownWords}
-      words={words}
-      onOpenChange={setIsOpen}
-    >
-      {pages}
-    </MonthField>
+    <SharedMonthPickerLooks.Provider value={styles}>
+      {/* The year between its arrows and the months, inline or in a field. */}
+      <MonthPickerRoot {...settings} />
+    </SharedMonthPickerLooks.Provider>
   )
 }
 
-// Holds what is chosen, unless the app does. `choose` answers whether the
-// choice is complete, which a span is only with its second month.
-function useChosenMonths(props: MonthPickerProps) {
-  const [storedDate, setStoredDate] = useState(function readFirstDate() {
-    if (props.mode == 'range') {
-      return null
-    }
+const TOUCH_SIDE = 44
 
-    return props.defaultValue ?? null
-  })
-  const [storedSpan, setStoredSpan] = useState(function readFirstSpan() {
-    if (props.mode == 'range') {
-      return props.defaultValue ?? null
-    }
-
-    return null
-  })
-
-  if (props.mode == 'range') {
-    let span = storedSpan
-
-    if (props.value !== undefined) {
-      span = props.value
-    }
-
-    return {
-      chosenDate: null,
-      span: span ?? { from: null, to: null },
-      choose: function chooseEdge(month: Date) {
-        const nextSpan = pickNextSpan(span, month)
-
-        setStoredSpan(nextSpan)
-        props.onValueChange?.(nextSpan)
-
-        return nextSpan.to != null
-      },
-    }
-  }
-
-  let chosenDate = storedDate
-
-  if (props.value !== undefined) {
-    chosenDate = props.value
-  }
-
-  return {
-    chosenDate,
-    span: null,
-    choose: function chooseOne(date: Date) {
-      let firstDay = readFirstDay(date)
-
-      if (props.mode == 'year') {
-        firstDay = new Date(date.getFullYear(), 0, 1)
-      }
-
-      setStoredDate(firstDay)
-      props.onValueChange?.(firstDay)
-
-      return true
-    },
-  }
-}
-
-function MonthField({
-  mode,
-  label,
-  placeholder,
-  disabled = false,
-  invalid = false,
-  shownWords,
-  words,
-  isOpen,
-  onOpenChange,
-  style,
-  entrance,
-  children,
-}: MonthFieldProps) {
-  const styles = useStyles(createStyles)
-  const field = useRef<ViewInstance>(null)
-  const hint = placeholder ?? pickHint(mode, words)
-  const spokenWords = shownWords || hint
-
-  function toggle() {
-    onOpenChange(isOpen == false)
-  }
-
-  function close() {
-    onOpenChange(false)
-  }
-
-  return (
-    <Entrance preset={entrance} style={[styles.column, style]}>
-      {label != null && <Text style={styles.label}>{label}</Text>}
-
-      <Pressable
-        accessibilityLabel={[label, spokenWords].filter(Boolean).join(', ')}
-        accessibilityRole="button"
-        aria-disabled={disabled}
-        aria-expanded={isOpen}
-        disabled={disabled}
-        hitSlop={FIELD_TOUCH_MARGIN}
-        onPress={toggle}
-        ref={field}
-        style={[
-          styles.field,
-          isOpen && styles.openField,
-          invalid && styles.invalidField,
-          disabled && styles.disabledField,
-        ]}
-      >
-        <Text
-          numberOfLines={1}
-          style={[styles.fieldWords, shownWords == '' && styles.placeholder]}
-        >
-          {spokenWords}
-        </Text>
-        <CalendarIcon color="mutedForeground" height={16} width={16} />
-      </Pressable>
-
-      <FloatingPanel
-        anchorRef={field}
-        isOpen={isOpen}
-        keys="dialog"
-        label={label ?? hint}
-        leastWidth={PANEL_WIDTH}
-        mostWidth={PANEL_WIDTH}
-        onClose={close}
-        style={styles.panel}
-      >
-        {children}
-      </FloatingPanel>
-    </Entrance>
-  )
-}
-
-const PANEL_WIDTH = 300
-const FIELD_TOUCH_MARGIN = 4
-
-function pickHint(mode: MonthPickerMode, words: MonthPickerWords): string {
-  switch (mode) {
-    case 'month':
-      return words.chooseMonth
-
-    case 'range':
-      return words.chooseMonths
-
-    case 'year':
-      return words.chooseYear
-  }
-}
-
-function createStyles(design: Design) {
+// The pieces of the picker read these looks by their names.
+/* eslint-disable react-native/no-unused-styles */
+export function createStyles(design: Design) {
   const styles = StyleSheet.create({
     inline: {
       width: 300,
       maxWidth: '100%',
     },
+
+    // The field that opens the months.
     column: {
       alignSelf: 'stretch',
       gap: design.captionGap,
     },
-    label: {
+    fieldCaption: {
       color: design.foreground,
       fontSize: design.labelSize,
       fontWeight: '500',
@@ -326,8 +70,162 @@ function createStyles(design: Design) {
     placeholder: {
       color: design.mutedForeground,
     },
+    fieldSign: {
+      color: design.mutedForeground,
+    },
+    // Floats over the page.
     panel: {
       padding: design.buttonPaddingSmall,
+    },
+
+    // The title between its two arrows.
+    pagesRoom: {
+      gap: design.captionGap,
+    },
+    // Until the picker knows which year it is.
+    unseen: {
+      opacity: 0,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    title: {
+      minHeight: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: design.captionGap,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusMedium,
+    },
+    pressedTitle: {
+      backgroundColor: design.accent,
+    },
+    titleWords: {
+      color: design.foreground,
+      fontSize: design.bodySize,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+    },
+    titleSign: {
+      color: design.mutedForeground,
+    },
+    turnButton: {
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: design.radiusMedium,
+    },
+    disabledTurnButton: {
+      opacity: 0.3,
+    },
+    turnSign: {
+      color: design.foreground,
+    },
+
+    // The months, or the years.
+    grid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+    },
+    choicePlace: {
+      width: '33.333%',
+      height: CHOICE_HEIGHT,
+      paddingVertical: 2,
+    },
+    choice: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+    },
+    // Where a span would end.
+    pointedChoice: {
+      backgroundColor: design.secondaryPressed,
+    },
+    chosenChoice: {
+      backgroundColor: design.primary,
+    },
+    disabledChoice: {
+      opacity: 0.4,
+    },
+    choiceLabel: {
+      color: design.foreground,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+    },
+    chosenLabel: {
+      color: design.primaryForeground,
+    },
+    todayMark: {
+      position: 'absolute',
+      bottom: 6,
+      width: 4,
+      height: 4,
+      borderRadius: 2,
+      backgroundColor: design.primaryInk,
+    },
+    chosenTodayMark: {
+      backgroundColor: design.primaryForeground,
+    },
+
+    // The band through a span.
+    band: {
+      position: 'absolute',
+      top: 2,
+      bottom: 2,
+      start: 0,
+      end: 0,
+      backgroundColor: design.secondary,
+    },
+    pointedBand: {
+      opacity: 0.6,
+    },
+    bandFromMiddle: {
+      start: '50%',
+    },
+    bandToMiddle: {
+      end: '50%',
+    },
+    bandStartsRow: {
+      borderTopStartRadius: design.radiusLarge,
+      borderBottomStartRadius: design.radiusLarge,
+    },
+    bandEndsRow: {
+      borderTopEndRadius: design.radiusLarge,
+      borderBottomEndRadius: design.radiusLarge,
+    },
+
+    // The span in words, under the months.
+    spanLine: {
+      minHeight: 40,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      columnGap: design.actionGap,
+      marginTop: design.captionGap,
+      paddingTop: design.actionGap,
+      borderTopWidth: 1,
+      borderTopColor: design.border,
+    },
+    spanWords: {
+      color: design.foreground,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+      lineHeight: 20,
+    },
+    quietSpan: {
+      color: design.mutedForeground,
+      fontWeight: '400',
+    },
+    spanCount: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 20,
     },
   })
 
