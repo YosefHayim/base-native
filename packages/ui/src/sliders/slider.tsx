@@ -387,7 +387,11 @@ export function Slider({
 
   function showThumb(spot: ThumbSpot, thumbPlace: number) {
     const thumbEdge = pickThumbEdge(orientation, styles)
-    const thumbAlong = placeThumbAlong(spot.percent, orientation)
+    const thumbAlong = placeThumbAlong(
+      spot.percent,
+      orientation,
+      design.switchThumb,
+    )
 
     function changeThumb(nextThumb: number) {
       if (disabled || nextThumb == spot.thumb || session.current == null) {
@@ -659,11 +663,9 @@ function createStyles(design: Design) {
     },
     thumbHorizontal: {
       top: 0,
-      marginStart: -thumbHalf,
     },
     thumbVertical: {
       left: 0,
-      marginBottom: -thumbHalf,
     },
     disabled: {
       opacity: design.disabledOpacity,
@@ -1279,18 +1281,22 @@ function pickThumbEdge(
   }
 }
 
+// The margin stands here and not in the style sheet: React Native Web may name
+// the class of a marginStart differently on the server than in the browser.
 function placeThumbAlong(
   percent: number,
   orientation: SliderOrientation,
+  thumbSide: number,
 ): ViewStyle {
   const along = readPercentLabel(percent)
+  const backToMiddle = -thumbSide / 2
 
   switch (orientation) {
     case 'horizontal':
-      return { start: along }
+      return { start: along, marginStart: backToMiddle }
 
     case 'vertical':
-      return { bottom: along }
+      return { bottom: along, marginBottom: backToMiddle }
   }
 }
 

@@ -1,12 +1,6 @@
 // Fills a new Expo app that has every component of the kit with the showcases of
 // the website: node apps/preview/new-app/fill-new-app.mjs <folder of the app>
-import {
-  copyFileSync,
-  cpSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from 'node:fs'
+import { copyFileSync, cpSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -44,18 +38,22 @@ function writeShowcaseList() {
   )
 }
 
-// The website writes touchmade/button. Here that is the copy in the app.
+// The website writes touchmade/button. Here that is the copy in the app. What an
+// app has no copy of comes from the package, in the folders the website knows.
 function writeAppSettings() {
-  const kitFolders = readdirSync(join(appFolder, 'components/ui'))
+  const websiteSettings = JSON.parse(readFileSync(websiteSettingsFile, 'utf8'))
+  const packagePlaces = websiteSettings.compilerOptions.paths[
+    'touchmade/*'
+  ].map(function findInPackage(place) {
+    return place.replace('../../packages/ui', './node_modules/touchmade')
+  })
   const settings = {
     extends: 'expo/tsconfig.base',
     compilerOptions: {
       strict: true,
       paths: {
         '@/*': ['./website/*'],
-        'touchmade/*': kitFolders.map(function writePlace(folder) {
-          return `./components/ui/${folder}/*`
-        }),
+        'touchmade/*': ['./components/ui/*', ...packagePlaces],
       },
     },
   }
@@ -65,6 +63,7 @@ function writeAppSettings() {
 
 const pageFile = fileURLToPath(new URL('app.tsx', import.meta.url))
 const assetsFolder = fileURLToPath(new URL('../assets', import.meta.url))
+const websiteSettingsFile = new URL('../tsconfig.json', import.meta.url)
 
 cpSync(websiteFolder, join(appFolder, 'website'), { recursive: true })
 cpSync(assetsFolder, join(appFolder, 'assets'), { recursive: true })

@@ -369,7 +369,6 @@ export function SwipeAction({
       dragRef.current = false
       grantRef.current = null
       armedRef.current = false
-      setFullPullSide('shut')
     }
 
     function settleSwipeFace(session: SwipeSession, nextRest: SwipeRest) {
@@ -386,7 +385,12 @@ export function SwipeAction({
       )
 
       aimedOffsetRef.current = target
-      glideFace(session.offset, target, session.timeScale)
+      glideFace({
+        offset: session.offset,
+        target,
+        timeScale: session.timeScale,
+        setFullPullSide,
+      })
 
       if (session.isControlled == false) {
         session.setOwnRest(nextRest)
@@ -482,7 +486,7 @@ export function SwipeAction({
       }
 
       aimedOffsetRef.current = target
-      glideFace(offset, target, timeScale)
+      glideFace({ offset, target, timeScale, setFullPullSide })
     },
     [
       clipWidth,
@@ -507,7 +511,12 @@ export function SwipeAction({
       // The same steps as a press on the row.
       if (session.isControlled == false) {
         aimedOffsetRef.current = 0
-        glideFace(session.offset, 0, session.timeScale)
+        glideFace({
+          offset: session.offset,
+          target: 0,
+          timeScale: session.timeScale,
+          setFullPullSide,
+        })
         session.setOwnRest('shut')
       }
 
@@ -546,7 +555,12 @@ export function SwipeAction({
     )
 
     aimedOffsetRef.current = target
-    glideFace(session.offset, target, session.timeScale)
+    glideFace({
+      offset: session.offset,
+      target,
+      timeScale: session.timeScale,
+      setFullPullSide,
+    })
     session.setOwnRest(nextRest)
     sendSessionRest(session, nextRest)
   }
@@ -1039,7 +1053,14 @@ function sendSessionRest(session: SwipeSession, nextRest: SwipeRest) {
   sendRest(nextRest)
 }
 
-function glideFace(offset: Animated.Value, target: number, timeScale: number) {
+interface FaceGlide {
+  offset: Animated.Value
+  target: number
+  timeScale: number
+  setFullPullSide: (side: SwipeRest) => void
+}
+
+function glideFace({ offset, target, timeScale, setFullPullSide }: FaceGlide) {
   offset.stopAnimation()
 
   // The words slide with the plate in JavaScript, so the native driver cannot run it.
@@ -1049,7 +1070,12 @@ function glideFace(offset: Animated.Value, target: number, timeScale: number) {
     useNativeDriver: false,
   })
 
-  motion.start()
+  // The color of a full pull stays behind the row until the row covers it.
+  motion.start(function takeColorAway({ finished }) {
+    if (finished) {
+      setFullPullSide('shut')
+    }
+  })
 }
 
 prepareStyles(createStyles)

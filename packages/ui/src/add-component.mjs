@@ -24,6 +24,7 @@ import { pickComponentFile } from './component-files.mjs'
 import { addKitToApp, createAppWithKit } from './kit-command/add-kit.mjs'
 import {
   hasInstalledPackages,
+  hasOlderPackage,
   installPackages,
   readPackageManager,
   readPackagesOfApp,
@@ -536,9 +537,21 @@ function printConnected(files) {
 function addPackages({ neededPackages, skipsInstall }) {
   const appRoot = findAppRoot(process.cwd())
   const packages = readPackagesOfApp(appRoot)
+  const { name: kitName, version } = readPackageDetails()
   const missingPackages = neededPackages.filter(function isMissing(name) {
     return packages?.[name] == null
   })
+
+  const isKitThere =
+    neededPackages.includes(kitName) &&
+    missingPackages.includes(kitName) == false
+
+  if (
+    isKitThere &&
+    hasOlderPackage({ appFolder: appRoot, name: kitName, version })
+  ) {
+    missingPackages.push(`${kitName}@${version}`)
+  }
 
   if (missingPackages.length == 0) {
     return

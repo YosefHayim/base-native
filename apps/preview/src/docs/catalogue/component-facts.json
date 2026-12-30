@@ -117,7 +117,7 @@
     },
     "npx touchmade add badge": {
       "files": 1,
-      "kilobytes": 6,
+      "kilobytes": 7,
       "needsSvg": false,
       "sourceFile": "words-and-labels/badge.tsx"
     },
@@ -135,7 +135,7 @@
     },
     "npx touchmade add bill-splitter": {
       "files": 1,
-      "kilobytes": 21,
+      "kilobytes": 22,
       "needsSvg": true,
       "sourceFile": "shop/bill-splitter.tsx"
     },
@@ -237,7 +237,7 @@
     },
     "npx touchmade add carousel": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 17,
       "needsSvg": true,
       "sourceFile": "layout/carousel.tsx"
     },
@@ -357,7 +357,7 @@
     },
     "npx touchmade add confetti": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 10,
       "needsSvg": false,
       "sourceFile": "feedback/confetti.tsx"
     },
@@ -471,7 +471,7 @@
     },
     "npx touchmade add developing-photo": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 18,
       "needsSvg": true,
       "sourceFile": "play/developing-photo.tsx"
     },
@@ -597,7 +597,7 @@
     },
     "npx touchmade add expanding-card": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "overlays/expanding-card.tsx"
     },
@@ -657,7 +657,7 @@
     },
     "npx touchmade add flashcards": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 8,
       "needsSvg": true,
       "sourceFile": "play/flashcards.tsx"
     },
@@ -675,7 +675,7 @@
     },
     "npx touchmade add floating-button": {
       "files": 1,
-      "kilobytes": 6,
+      "kilobytes": 7,
       "needsSvg": false,
       "sourceFile": "buttons/floating-button.tsx"
     },
@@ -825,7 +825,7 @@
     },
     "npx touchmade add hover-card": {
       "files": 1,
-      "kilobytes": 5,
+      "kilobytes": 6,
       "needsSvg": false,
       "sourceFile": "overlays/hover-card.tsx"
     },
@@ -903,7 +903,7 @@
     },
     "npx touchmade add input-group": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 19,
       "needsSvg": false,
       "sourceFile": "fields/input-group.tsx"
     },
@@ -1113,7 +1113,7 @@
     },
     "npx touchmade add message-scroller": {
       "files": 1,
-      "kilobytes": 24,
+      "kilobytes": 25,
       "needsSvg": true,
       "sourceFile": "chat/message-scroller.tsx"
     },
@@ -1161,7 +1161,7 @@
     },
     "npx touchmade add mood-slider": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 18,
       "needsSvg": true,
       "sourceFile": "sliders/mood-slider.tsx"
     },
@@ -1227,7 +1227,7 @@
     },
     "npx touchmade add notifications-screen": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 18,
       "needsSvg": true,
       "sourceFile": "screens/notifications-screen.tsx"
     },
@@ -1407,7 +1407,7 @@
     },
     "npx touchmade add privacy-choices-screen": {
       "files": 1,
-      "kilobytes": 13,
+      "kilobytes": 14,
       "needsSvg": true,
       "sourceFile": "screens/privacy-choices-screen.tsx"
     },
@@ -2163,7 +2163,7 @@
     },
     "npx touchmade add voice-note": {
       "files": 1,
-      "kilobytes": 23,
+      "kilobytes": 24,
       "needsSvg": true,
       "sourceFile": "chat/voice-note.tsx"
     },

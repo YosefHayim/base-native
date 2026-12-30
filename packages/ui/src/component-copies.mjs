@@ -108,7 +108,8 @@ export function planOneFileEach({
   return [...new Set(originals)].map(function planCopy(original) {
     const path = basename(original)
     const destination = join(destinationDirectory, path)
-    const content = connectToPackage(readFileSync(original, 'utf8'), isInApp)
+    const code = connectToPackage(readFileSync(original, 'utf8'), isInApp)
+    const content = `${writeFirstLine(original)}\n${code}`
 
     return {
       path,
@@ -117,6 +118,14 @@ export function planOneFileEach({
       copyState: readCopyState(destination, content),
     }
   })
+}
+
+// Says to people whose file it is. The command also knows its own copies by it,
+// because some of them import nothing from the package.
+function writeFirstLine(original) {
+  const name = readComponentName(original)
+
+  return `// From '${PACKAGE}/${name}'. This file is yours to change.`
 }
 
 // One file, and its version for the web in the rare case that it has one.

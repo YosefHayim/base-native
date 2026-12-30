@@ -168,6 +168,25 @@ describe('a new app', function describeNewApp() {
     expect(buttonGroup.copyState).toBe('same')
   })
 
+  test('uses its own copy, also when that imports nothing from the package', function ownLeafWins() {
+    // Everything that this one imports is in the app too.
+    add('entrance', 'aspect-ratio')
+
+    const [videoPlayer] = listCopies('video-player')
+
+    expect(readComponent('aspect-ratio.tsx')).not.toContain(" from 'touchmade/")
+    expect(videoPlayer.content).toContain("'./aspect-ratio'")
+  })
+
+  test('gets a newer package when its own is older than the command', function newerPackage() {
+    writeAppFile('package.json', '{"dependencies":{"touchmade":"^0.1.0"}}')
+    writeAppFile('node_modules/touchmade/package.json', '{"version":"0.1.0"}')
+
+    const { stdout } = runTouchmade('add', 'checkbox', '--no-install')
+
+    expect(stdout).toContain(`npm add touchmade@${packageDetails.version}`)
+  })
+
   test('points earlier copies to a newly added button', function pointsEarlier() {
     add('button-group')
 

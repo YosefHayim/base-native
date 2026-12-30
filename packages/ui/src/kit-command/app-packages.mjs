@@ -27,6 +27,24 @@ export function hasInstalledPackages(appFolder) {
   return folderAbove != appFolder && hasInstalledPackages(folderAbove)
 }
 
+// A new component can need a part that an older package doesn't have yet.
+export function hasOlderPackage({ appFolder, name, version }) {
+  const installedFile = listFoldersUpwards(appFolder)
+    .map(function addPath(folder) {
+      return join(folder, 'node_modules', name, 'package.json')
+    })
+    .find(existsSync)
+
+  if (installedFile == null) {
+    return false
+  }
+
+  const installed = readJson(installedFile)
+
+  // Numbers are compared as numbers, so 5.10.0 comes after 5.9.0.
+  return installed.version.localeCompare(version, 'en', { numeric: true }) == -1
+}
+
 // npm, pnpm, yarn and bun tell a command which of them started it.
 export function readPackageManager() {
   const startedBy = process.env.npm_config_user_agent ?? ''
