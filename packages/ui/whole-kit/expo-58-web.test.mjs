@@ -28,8 +28,8 @@ const KEEPS_THE_FOCUS = [
 // is full.
 const PRESSED_WHILE_DISABLED = [
   'buttons/button-parts.tsx',
-  'fields/input-group.tsx',
-  'fields/number-field.tsx',
+  'fields/input-group-parts.tsx',
+  'fields/number-field-parts.tsx',
   'layout/deep-carousel.tsx',
   'lists-and-tables/category-tree-row.tsx',
   'lists-and-tables/data-table-heading.tsx',

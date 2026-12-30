@@ -33,6 +33,7 @@ import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
 import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 import { Sheet, SheetContent, SheetTrigger } from 'touchmade/sheet'
 import { Switch } from 'touchmade/switch'
+import { TextField } from 'touchmade/text-field'
 import { Textarea } from 'touchmade/textarea'
 import { Toggle } from 'touchmade/toggle'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
@@ -49,6 +50,7 @@ const WORDS = {
   terms: 'I accept the terms',
   days: 'Days you work',
   monday: 'Monday',
+  nickname: 'Nickname',
 }
 
 const RUST = {
@@ -282,6 +284,30 @@ async function findEachByItsField({ canvas }: PlayStep) {
 export const AFieldNamesItsCheckboxWithoutAnId: Story = {
   render: LabelledByItsField,
   play: findEachByItsField,
+}
+
+function ignoreTyping() {}
+
+function TextFieldInItsField() {
+  return (
+    <View style={styles.column}>
+      <Field>
+        <FieldLabel>{WORDS.nickname}</FieldLabel>
+        <TextField value="" placeholder="" onChangeText={ignoreTyping} />
+      </Field>
+    </View>
+  )
+}
+
+async function findTextFieldByItsField({ canvas }: PlayStep) {
+  const nickname = await canvas.findByRole('textbox', { name: WORDS.nickname })
+
+  await expect(nickname).toBeInTheDocument()
+}
+
+export const AFieldNamesItsTextFieldWithoutAnId: Story = {
+  render: TextFieldInItsField,
+  play: findTextFieldByItsField,
 }
 
 export const NamedWithoutWords: Story = { play: findEachByName }

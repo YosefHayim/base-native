@@ -1,324 +1,37 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { StyleSheet } from 'react-native'
+
 import {
-  Keyboard,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  Pressable,
-  ScrollView,
-  type ScrollViewInstance,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  type FormElement,
-  findFieldBlock,
-  listTypedFields,
-  pickScrollChange,
-} from './keyboard-form-fields'
-import { readFocusedField, useKeyboardTop } from './keyboard-form-top'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import { FormScroller, type KeyboardFormProps } from './keyboard-form-parts'
 
-export type KeyboardFormBar = 'with-keyboard' | 'while-typing' | 'none'
+export type KeyboardFormBar = NonNullable<KeyboardFormProps['bar']>
 
-interface KeyboardFormProps {
-  children: ReactNode
-  bar?: KeyboardFormBar
-  words?: SomeWords<KeyboardFormWords>
-  contentStyle?: StyleProp<ViewStyle>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface FocusedPlace {
-  index: number
-  count: number
-}
-
-interface FormBarProps {
-  place: FocusedPlace
-  previousLabel: string
-  nextLabel: string
-  doneLabel: string
-  onMove: (change: number) => void
-}
-
-interface MoveButtonProps {
-  label: string
-  isBlocked: boolean
-  onPress: () => void
-  children: ReactNode
-}
-
-interface KeyboardFormWords extends Pick<SharedWords, 'done'> {
-  previousField: string
-  nextField: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    keyboardForm: KeyboardFormWords
-  }
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  previousField: 'Previous field',
-  nextField: 'Next field',
-}
-
-export function KeyboardForm({
-  children,
-  bar = 'with-keyboard',
-  words: passedWords,
-  contentStyle,
-  style,
-  entrance,
-}: KeyboardFormProps) {
-  const styles = useStyles(createStyles)
-  const words = useWords('keyboardForm', englishWords, passedWords)
-  const design = useDesign()
-  const isMotionReduced = useReducedMotion()
-  const keyboardTop = useKeyboardTop()
-
-  const frameRef = useRef<ViewInstance>(null)
-  const scrollRef = useRef<ScrollViewInstance>(null)
-  const visibleRef = useRef<ViewInstance>(null)
-  const contentRef = useRef<ViewInstance>(null)
-  const scrolledBy = useRef(0)
-  const blurTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-
-  const [formBottom, setFormBottom] = useState(0)
-  const [place, setPlace] = useState<FocusedPlace | null>(null)
-
-  const isBarShown = pickBarShown(bar, keyboardTop != null) && place != null
-
-  const coveredHeight = pickCoveredHeight(formBottom, keyboardTop)
-
-  // Android can make the whole screen shorter for the keyboard, or not. Both
-  // work, because the form looks where it ends each time.
-  useEffect(
-    function measureForKeyboard() {
-      if (keyboardTop != null) {
-        measureBottom(frameRef.current, setFormBottom)
-      }
-    },
-    [keyboardTop],
-  )
-
-  useEffect(function forgetBlurTimer() {
-    return function stopBlurTimer() {
-      clearTimeout(blurTimer.current)
-    }
-  }, [])
-
-  function measureNewSize() {
-    measureBottom(frameRef.current, setFormBottom)
-  }
-
-  function rememberScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
-    scrolledBy.current = event.nativeEvent.contentOffset.y
-  }
-
-  function rememberFocus() {
-    clearTimeout(blurTimer.current)
-    setPlace(readFocusedPlace(contentRef.current))
-    showFocusedField()
-  }
-
-  // Moving to the next field also leaves this one, so the bar waits a moment.
-  function rememberBlur() {
-    clearTimeout(blurTimer.current)
-    blurTimer.current = setTimeout(function readPlaceAgain() {
-      setPlace(readFocusedPlace(contentRef.current))
-    }, 0)
-  }
-
-  function showFocusedField() {
-    const form = contentRef.current
-    const visibleFrame = visibleRef.current?.getBoundingClientRect()
-    const field = findFocusedField(form)
-
-    if (form == null || visibleFrame == null || field == null) {
-      return
-    }
-
-    const block = findFieldBlock(form, field)
-    const scrollChange = pickScrollChange({
-      block: block.getBoundingClientRect(),
-      field: field.getBoundingClientRect(),
-      visible: visibleFrame,
-      gap: design.dialogGap,
-    })
-
-    if (scrollChange == 0) {
-      return
-    }
-
-    scrollRef.current?.scrollTo({
-      y: Math.max(scrolledBy.current + scrollChange, 0),
-      animated: isMotionReduced == false,
-    })
-  }
-
-  function moveFocus(change: number) {
-    if (place == null || contentRef.current == null) {
-      return
-    }
-
-    const fields = listTypedFields(contentRef.current)
-
-    fields[place.index + change]?.focus?.()
-  }
-
-  return (
-    <Entrance preset={entrance} style={[styles.fill, style]}>
-      <View
-        ref={frameRef}
-        collapsable={false}
-        style={[styles.fill, { paddingBottom: coveredHeight }]}
-        onLayout={measureNewSize}
-      >
-        <View
-          ref={visibleRef}
-          collapsable={false}
-          style={styles.fill}
-          onLayout={showFocusedField}
-        >
-          <ScrollView
-            ref={scrollRef}
-            keyboardShouldPersistTaps="handled"
-            scrollEventThrottle={16}
-            style={styles.fill}
-            onContentSizeChange={showFocusedField}
-            onScroll={rememberScroll}
-          >
-            <View
-              ref={contentRef}
-              collapsable={false}
-              style={[styles.content, contentStyle]}
-              onBlur={rememberBlur}
-              onFocus={rememberFocus}
-            >
-              {children}
-            </View>
-          </ScrollView>
-        </View>
-
-        {isBarShown && (
-          <FormBar
-            doneLabel={words.done}
-            nextLabel={words.nextField}
-            place={place}
-            previousLabel={words.previousField}
-            onMove={moveFocus}
-          />
-        )}
-      </View>
-    </Entrance>
-  )
-}
-
-function FormBar({
-  place,
-  previousLabel,
-  nextLabel,
-  doneLabel,
-  onMove,
-}: FormBarProps) {
+export function KeyboardForm(settings: KeyboardFormProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
 
-  function moveBack() {
-    onMove(-1)
-  }
-
-  function moveOn() {
-    onMove(1)
-  }
-
-  function finish() {
-    Keyboard.dismiss()
-  }
-
-  // A press must not take the caret, and with it the keyboard, from the field.
-  function keepCaret(event: { preventDefault: () => void }) {
-    event.preventDefault()
-  }
-
   return (
-    <View
-      accessibilityRole="toolbar"
-      style={styles.bar}
-      onPointerDown={keepCaret}
-    >
-      <MoveButton
-        isBlocked={place.index == 0}
-        label={previousLabel}
-        onPress={moveBack}
-      >
-        <ChevronUpIcon color={design.foreground} width={20} />
-      </MoveButton>
-      <MoveButton
-        isBlocked={place.index == place.count - 1}
-        label={nextLabel}
-        onPress={moveOn}
-      >
-        <ChevronDownIcon color={design.foreground} width={20} />
-      </MoveButton>
-
-      <Text aria-hidden style={styles.place}>
-        {`${place.index + 1} / ${place.count}`}
-      </Text>
-
-      <Pressable
-        accessibilityRole="button"
-        style={pickDoneLook}
-        onPress={finish}
-      >
-        <Text style={styles.doneLabel}>{doneLabel}</Text>
-      </Pressable>
-    </View>
-  )
-
-  function pickDoneLook({ pressed }: { pressed: boolean }) {
-    return [styles.done, pressed && styles.pressed]
-  }
-}
-
-function MoveButton({ label, isBlocked, onPress, children }: MoveButtonProps) {
-  const styles = useStyles(createStyles)
-
-  function pickLook({ pressed }: { pressed: boolean }) {
-    return [
-      styles.move,
-      pressed && styles.pressed,
-      isBlocked && styles.moveBlocked,
-    ]
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-disabled={isBlocked}
-      disabled={isBlocked}
-      style={pickLook}
-      onPress={onPress}
-    >
-      {children}
-    </Pressable>
+    <FormScroller
+      settings={settings}
+      style={[styles.fill, settings.style]}
+      fillStyle={styles.fill}
+      contentStyle={[styles.content, settings.contentStyle]}
+      gap={design.dialogGap}
+      barLooks={{
+        style: styles.bar,
+        moveStyle: styles.move,
+        blockedStyle: styles.moveBlocked,
+        pressedStyle: styles.pressed,
+        placeStyle: styles.place,
+        doneStyle: styles.done,
+        doneWordsStyle: styles.doneLabel,
+        arrowColor: design.foreground,
+      }}
+    />
   )
 }
 
@@ -377,60 +90,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-function pickBarShown(bar: KeyboardFormBar, isKeyboardUp: boolean): boolean {
-  switch (bar) {
-    case 'with-keyboard':
-      return isKeyboardUp
-
-    case 'while-typing':
-      return true
-
-    case 'none':
-      return false
-  }
-}
-
-function measureBottom(
-  frame: ViewInstance | null,
-  tellBottom: (bottom: number) => void,
-) {
-  frame?.measureInWindow(function readBottom(_left, top, _width, height) {
-    tellBottom(top + height)
-  })
-}
-
-function pickCoveredHeight(formBottom: number, keyboardTop: number | null) {
-  if (keyboardTop == null) {
-    return 0
-  }
-
-  return Math.max(formBottom - keyboardTop, 0)
-}
-
-function findFocusedField(form: FormElement | null): FormElement | undefined {
-  if (form == null) {
-    return undefined
-  }
-
-  const focusedField = readFocusedField()
-
-  return listTypedFields(form).find(function isFocused(field) {
-    return field == focusedField
-  })
-}
-
-function readFocusedPlace(form: FormElement | null): FocusedPlace | null {
-  const focusedField = findFocusedField(form)
-
-  if (form == null || focusedField == null) {
-    return null
-  }
-
-  const fields = listTypedFields(form)
-
-  return { index: fields.indexOf(focusedField), count: fields.length }
 }
 
 prepareStyles(createStyles)

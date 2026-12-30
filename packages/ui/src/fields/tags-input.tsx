@@ -1,478 +1,58 @@
-import { useId, useRef, useState } from 'react'
+import { StyleSheet } from 'react-native'
+
+import { drawFocusRing } from '../design/design'
 import {
-  Platform,
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  type TextInputInstance,
-  type TextInputKeyPressEvent,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import Svg, { Path } from 'react-native-svg'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text, TextInput } from '../words-and-labels/text'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import {
+  Tags,
+  TagsBox,
+  TagsCaption,
+  TagsField,
+  type TagsInputProps,
+  TagsMessage,
+  TagsTyping,
+} from './tags-input-parts'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    tagsInput: TagsInputWords
-  }
-}
+export { addTypedTags, isBackspaceHeld } from './tags-input-parts'
 
-interface TagsInputWords {
-  alreadyOnList: (tag: string) => string
-  listIsFull: string
-  removeTag: (tag: string) => string
-}
-
-const englishWords = {
-  alreadyOnList(tag: string) {
-    return `“${tag}” is already on the list.`
-  },
-  listIsFull: 'The list is full. Remove one to add another.',
-  // Only heard, with a screen reader.
-  removeTag(tag: string) {
-    return `Remove ${tag}`
-  },
-}
-
-interface TagsInputProps {
-  label: string
-  value?: readonly string[]
-  defaultValue?: readonly string[]
-  onValueChange?: (tags: readonly string[]) => void
-  placeholder?: string
-  maxTags?: number
-  disabled?: boolean
-  invalid?: boolean
-  words?: SomeWords<TagsInputWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface ChosenTagProps {
-  tag: string
-  removeLabel: string
-  isDisabled: boolean
-  isMarked: boolean
-  onRemove: (tag: string) => void
-}
-
-interface TypedTags {
-  tags: readonly string[]
-  typedText: string
-  maxTags: number
-}
-
-interface AddedTags {
-  tags: readonly string[]
-  leftoverText: string
-  doubledTag: string | null
-  isOverLimit: boolean
-}
-
-interface FieldState {
-  isDisabled: boolean
-  isFocused: boolean
-  isInvalid: boolean
-}
-
-interface BackspacePress {
-  isRepeated: boolean
-  millisecondsSinceLast: number
-  isOnPhone: boolean
-}
-
-interface SpokenWords {
-  message: string
-  selectedTag: string | null
-  removeLabel: (tag: string) => string
-}
-
-export function TagsInput({
-  label,
-  value,
-  defaultValue = NO_TAGS,
-  onValueChange,
-  placeholder = '',
-  maxTags = Number.POSITIVE_INFINITY,
-  disabled = false,
-  invalid = false,
-  words: passedWords,
-  style,
-  entrance,
-}: TagsInputProps) {
+export function TagsInput(settings: TagsInputProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const words = useWords('tagsInput', englishWords, passedWords)
-  const labelId = useId()
-  const field = useRef<TextInputInstance>(null)
-  const lastBackspaceAt = useRef(0)
-  const [tags, changeTags] = useOwnValue(value, defaultValue, onValueChange)
-  const [typedText, setTypedText] = useState('')
-  const [isFocused, setIsFocused] = useState(false)
-  const [isLastTagSelected, setIsLastTagSelected] = useState(false)
-  const [doubledTag, setDoubledTag] = useState<string | null>(null)
-  const [message, setMessage] = useState('')
-
-  const lastTag = tags.at(-1)
-  const selectedTag = pickSelectedTag(isLastTagSelected, lastTag)
-
-  function clearNotes() {
-    setIsLastTagSelected(false)
-    setDoubledTag(null)
-    setMessage('')
-  }
-
-  function addTags(textToAdd: string) {
-    const added = addTypedTags({ tags, typedText: textToAdd, maxTags })
-
-    clearNotes()
-    setTypedText(added.leftoverText)
-
-    if (added.tags.length > tags.length) {
-      changeTags(added.tags)
-    }
-
-    if (added.doubledTag != null) {
-      setDoubledTag(added.doubledTag)
-      setMessage(words.alreadyOnList(added.doubledTag))
-    }
-
-    if (added.isOverLimit) {
-      setMessage(words.listIsFull)
-    }
-  }
-
-  function removeTag(removedTag: string) {
-    const keptTags = tags.filter(function isKept(tag) {
-      return tag != removedTag
-    })
-
-    clearNotes()
-    changeTags(keptTags)
-  }
-
-  function handleRemovePress(removedTag: string) {
-    removeTag(removedTag)
-
-    // The pressed button is gone now, so a keyboard needs a new place to go on.
-    if (Platform.OS == 'web') {
-      focusField()
-    }
-  }
-
-  function handleType(nextText: string) {
-    if (nextText.includes(TAG_SEPARATOR)) {
-      addTags(nextText)
-      return
-    }
-
-    clearNotes()
-    setTypedText(nextText)
-  }
-
-  function handleKeyPress(event: TextInputKeyPressEvent) {
-    if (event.nativeEvent.key != 'Backspace') {
-      return
-    }
-
-    const isHeld = isBackspaceHeld({
-      isRepeated: isRepeatedKey(event.nativeEvent),
-      millisecondsSinceLast: event.timeStamp - lastBackspaceAt.current,
-      isOnPhone: Platform.OS != 'web',
-    })
-
-    lastBackspaceAt.current = event.timeStamp
-
-    if (typedText != '' || lastTag == null || isHeld) {
-      return
-    }
-
-    if (isLastTagSelected) {
-      removeTag(lastTag)
-      return
-    }
-
-    clearNotes()
-    setIsLastTagSelected(true)
-  }
-
-  function handleSubmit() {
-    addTags(typedText)
-  }
-
-  function handleFocus() {
-    setIsFocused(true)
-  }
-
-  function handleBlur() {
-    setIsFocused(false)
-    setIsLastTagSelected(false)
-
-    // Somebody who types a last tag and goes on to "Save" means to keep it.
-    if (typedText != '') {
-      addTags(typedText)
-    }
-  }
-
-  function focusField() {
-    field.current?.focus()
-  }
 
   return (
-    <Entrance preset={entrance} style={[styles.frame, style]}>
-      <Text nativeID={labelId} style={styles.caption}>
-        {label}
-      </Text>
+    <TagsBox settings={settings} style={[styles.frame, settings.style]}>
+      <TagsCaption style={styles.caption} />
 
-      <Pressable
-        accessible={false}
-        disabled={disabled}
-        onPress={focusField}
-        style={pickFieldLook(
-          { isDisabled: disabled, isFocused, isInvalid: invalid },
-          styles,
-        )}
-        tabIndex={-1}
+      <TagsField
+        style={styles.field}
+        focusedStyle={styles.fieldFocused}
+        invalidStyle={styles.fieldInvalid}
+        disabledStyle={styles.fieldDisabled}
       >
-        {tags.map(function showTag(tag) {
-          return (
-            <ChosenTag
-              isDisabled={disabled}
-              isMarked={tag == selectedTag || tag == doubledTag}
-              key={tag}
-              removeLabel={words.removeTag(tag)}
-              tag={tag}
-              onRemove={handleRemovePress}
-            />
-          )
-        })}
-
-        <TextInput
-          ref={field}
-          accessibilityLabel={label}
-          accessibilityLabelledBy={labelId}
-          aria-disabled={disabled}
-          aria-invalid={invalid}
-          autoCapitalize="none"
-          editable={disabled == false}
-          placeholder={pickPlaceholder(tags, placeholder)}
-          placeholderTextColor={design.mutedForeground}
-          returnKeyType="done"
-          style={[
-            styles.words,
-            { flexBasis: readWordsWidth(typedText, design) },
-          ]}
-          submitBehavior="submit"
-          value={typedText}
-          onBlur={handleBlur}
-          onChangeText={handleType}
-          onFocus={handleFocus}
-          onKeyPress={handleKeyPress}
-          onSubmitEditing={handleSubmit}
+        <Tags
+          style={styles.tag}
+          markedStyle={styles.markedTag}
+          wordsStyle={styles.tagWords}
+          markedWordsStyle={styles.markedTagWords}
+          removeStyle={styles.remove}
+          removePressedStyle={styles.removePressed}
+          crossColor={design.mutedForeground}
+          markedCrossColor={design.primaryForeground}
         />
-      </Pressable>
+        <TagsTyping style={styles.words} />
+      </TagsField>
 
-      {message != '' && (
-        <Text aria-hidden={true} style={styles.message}>
-          {message}
-        </Text>
-      )}
-
-      <Announcement
-        words={pickSpokenWords({
-          message,
-          selectedTag,
-          removeLabel: words.removeTag,
-        })}
-      />
-    </Entrance>
+      <TagsMessage style={styles.message} />
+    </TagsBox>
   )
 }
 
-function ChosenTag({
-  tag,
-  removeLabel,
-  isDisabled,
-  isMarked,
-  onRemove,
-}: ChosenTagProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const tagLook: ViewStyle[] = [styles.tag]
-  const wordsLook: TextStyle[] = [styles.tagWords]
-  let crossColor = design.mutedForeground
-
-  if (isMarked) {
-    tagLook.push(styles.markedTag)
-    wordsLook.push(styles.markedTagWords)
-    crossColor = design.primaryForeground
-  }
-
-  function handleRemove() {
-    onRemove(tag)
-  }
-
-  function pickRemoveLook({ pressed }: PressableStateCallbackType) {
-    if (pressed) {
-      return [styles.remove, styles.removePressed, { outlineColor: crossColor }]
-    }
-
-    return [styles.remove, { outlineColor: crossColor }]
-  }
-
-  return (
-    <View style={tagLook}>
-      <Text numberOfLines={1} style={wordsLook}>
-        {tag}
-      </Text>
-
-      <Pressable
-        accessibilityLabel={removeLabel}
-        accessibilityRole="button"
-        aria-disabled={isDisabled}
-        disabled={isDisabled}
-        hitSlop={REMOVE_TOUCH_MARGIN}
-        onPress={handleRemove}
-        style={pickRemoveLook}
-      >
-        <Svg height={CROSS_SIDE} viewBox="0 0 12 12" width={CROSS_SIDE}>
-          <Path
-            d="M3 3 L9 9 M9 3 L3 9"
-            stroke={crossColor}
-            strokeLinecap="round"
-            strokeWidth={CROSS_STROKE_WIDTH}
-          />
-        </Svg>
-      </Pressable>
-    </View>
-  )
-}
-
-export function addTypedTags({
-  tags,
-  typedText,
-  maxTags,
-}: TypedTags): AddedTags {
-  const nextTags = [...tags]
-  const tagsWithoutRoom: string[] = []
-  let doubledTag: string | null = null
-
-  for (const typedPart of typedText.split(TAG_SEPARATOR)) {
-    const newTag = typedPart.trim()
-
-    if (newTag == '') {
-      continue
-    }
-
-    const sameTag = findSameTag(nextTags, newTag)
-
-    if (sameTag != null) {
-      doubledTag = sameTag
-      continue
-    }
-
-    if (nextTags.length >= maxTags) {
-      tagsWithoutRoom.push(newTag)
-      continue
-    }
-
-    nextTags.push(newTag)
-  }
-
-  return {
-    tags: nextTags,
-    leftoverText: tagsWithoutRoom.join(`${TAG_SEPARATOR} `),
-    doubledTag,
-    isOverLimit: tagsWithoutRoom.length > 0,
-  }
-}
-
-function findSameTag(
-  tags: readonly string[],
-  newTag: string,
-): string | undefined {
-  return tags.find(function isSameWord(tag) {
-    return tag.toLowerCase() == newTag.toLowerCase()
-  })
-}
-
-// Holding Backspace to clear a word must not go on to clear the tags. A phone
-// doesn't say that a key is held, it only sends the key again very quickly.
-export function isBackspaceHeld({
-  isRepeated,
-  millisecondsSinceLast,
-  isOnPhone,
-}: BackspacePress): boolean {
-  if (isOnPhone) {
-    return millisecondsSinceLast < HELD_KEY_MILLISECONDS
-  }
-
-  return isRepeated
-}
-
-function isRepeatedKey(keyPress: object): boolean {
-  return 'repeat' in keyPress && keyPress.repeat == true
-}
-
-function pickSelectedTag(
-  isLastTagSelected: boolean,
-  lastTag: string | undefined,
-): string | null {
-  if (isLastTagSelected && lastTag != null) {
-    return lastTag
-  }
-
-  return null
-}
-
-function pickPlaceholder(tags: readonly string[], placeholder: string): string {
-  if (tags.length > 0) {
-    return ''
-  }
-
-  return placeholder
-}
-
-// The place to type stays next to the last tag while the words fit there.
-function readWordsWidth(typedText: string, design: Design): number {
-  const letterWidth = design.labelSize * LETTER_SHARE
-
-  return EMPTY_WORDS_WIDTH + typedText.length * letterWidth
-}
-
-function pickSpokenWords({
-  message,
-  selectedTag,
-  removeLabel,
-}: SpokenWords): string {
-  if (selectedTag != null) {
-    return removeLabel(selectedTag)
-  }
-
-  return message
-}
-
-const NO_TAGS: readonly string[] = []
-const TAG_SEPARATOR = ','
 const FIELD_INSET = 4
 const BORDER_WIDTH = 1
-const CROSS_SIDE = 12
-const CROSS_STROKE_WIDTH = 1.5
-const REMOVE_TOUCH_MARGIN = 8
-const HELD_KEY_MILLISECONDS = 300
-const EMPTY_WORDS_WIDTH = 32
-const LETTER_SHARE = 0.6
 
 function createStyles(design: Design) {
   const tagHeight = design.controlHeight - (FIELD_INSET + BORDER_WIDTH) * 2
@@ -563,29 +143,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function pickFieldLook(
-  { isDisabled, isFocused, isInvalid }: FieldState,
-  styles: Styles,
-) {
-  const fieldLook: ViewStyle[] = [styles.field]
-
-  if (isDisabled) {
-    fieldLook.push(styles.fieldDisabled)
-  }
-
-  if (isFocused) {
-    fieldLook.push(styles.fieldFocused)
-  }
-
-  if (isInvalid) {
-    fieldLook.push(styles.fieldInvalid)
-  }
-
-  return fieldLook
 }
 
 prepareStyles(createStyles)
