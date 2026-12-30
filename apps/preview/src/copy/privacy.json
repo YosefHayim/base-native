@@ -1,7 +1,7 @@
 {
   "title": "Privacy",
   "description": "What this website counts, what it keeps in your browser, and who else sees your visit.",
-  "changed": "Last changed on 29 December 2026",
+  "changed": "Last changed on 30 December 2026",
   "responsible": {
     "title": "Who is responsible",
     "line": "Touchmade runs touchmade.dev and decides what happens with your data. Write to us about anything on this page."
@@ -146,7 +146,7 @@
   },
   "waitingList": {
     "title": "The newsletter and the waiting list",
-    "line": "Only if you type your address: on the front page for the newsletter, or on the pricing page for the waiting list of the booking app. Our own server keeps both lists.",
+    "line": "Only if you type your address: on the front page or at the end of a page for the newsletter, or on the pricing page for the waiting list of the booking app. Our own server keeps both lists.",
     "points": [
       {
         "name": "What we keep",
@@ -154,7 +154,7 @@
       },
       {
         "name": "Why",
-        "text": "To write to you when you join. After that the newsletter brings new components and app templates, and the waiting list tells you the day you can buy the booking app. We don’t use the address for anything else."
+        "text": "To write to you when you join. After that the newsletter brings new components, app templates and your code for 50% off lifetime access, and the waiting list tells you the day you can buy the booking app. We don’t use the address for anything else."
       },
       {
         "name": "Legal ground",
