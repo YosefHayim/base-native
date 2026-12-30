@@ -44,6 +44,8 @@ vi.mock('react', async function keepHooksStill(readReact) {
 })
 
 const phone = Platform.OS
+// The keyboard is faked, so this is a plain function here and not a hook.
+const readKeyboardFit = useKeyboardFit
 
 afterEach(function closeKeyboard() {
   Platform.OS = phone
@@ -80,12 +82,12 @@ test('an iPhone screen keeps the room it had', function keepsIphone() {
   Platform.OS = 'ios'
   keyboard.top = 500
 
-  expect(useKeyboardFit(34)).toEqual({ keyboardOffset: -34, bottomRoom: 34 })
+  expect(readKeyboardFit(34)).toEqual({ keyboardOffset: -34, bottomRoom: 34 })
 })
 
 test('Android gives the keyboard all of its room', function givesAllRoom() {
   Platform.OS = 'android'
   keyboard.top = 341
 
-  expect(useKeyboardFit(24)).toEqual({ keyboardOffset: 0, bottomRoom: 0 })
+  expect(readKeyboardFit(24)).toEqual({ keyboardOffset: 0, bottomRoom: 0 })
 })
