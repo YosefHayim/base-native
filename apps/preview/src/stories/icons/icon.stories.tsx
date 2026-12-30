@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { Icon, type IconName, listIconNames } from 'touchmade/icon'
+import { ArrowUpIcon } from 'touchmade/icons/arrow-up'
 
 import copy from '@/copy/icon.json'
 import { IconExamples } from '@/examples/icons/icon-examples'
@@ -157,6 +158,25 @@ async function turnOnlyIconsThatFollowReading({ canvas }: PlayStep) {
   })
 
   await expect(turnedNames.toSorted()).toEqual(NAMES_THAT_TURN)
+}
+
+function showAnIconOfStraightLines() {
+  return (
+    <View testID="straight-lines">
+      <ArrowUpIcon />
+    </View>
+  )
+}
+
+async function hideItFromReaders({ canvas }: PlayStep) {
+  const drawing = canvas.getByTestId('straight-lines').querySelector('svg')
+
+  await expect(drawing).toHaveAttribute('aria-hidden', 'true')
+}
+
+export const AnIconOfStraightLinesIsNotReadAloud: Story = {
+  render: showAnIconOfStraightLines,
+  play: hideItFromReaders,
 }
 
 export const Examples: Story = {

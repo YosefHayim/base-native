@@ -226,6 +226,30 @@ export const EveryWay: Story = {
   play: pressOneWay,
 }
 
+async function seeThePasskeyFirst({ canvas }: PlayStep) {
+  const passkey = canvas.getByRole('button', { name: 'Use a passkey' })
+  const apple = canvas.getByRole('button', { name: 'Continue with Apple' })
+
+  const passkeyTop = passkey.getBoundingClientRect().top
+  const appleTop = apple.getBoundingClientRect().top
+
+  await expect(passkeyTop).toBeLessThan(appleTop)
+}
+
+export const OrderOfTheList: Story = {
+  args: { ways: ['passkey', 'apple'] },
+  play: seeThePasskeyFirst,
+}
+
+async function seeNoOtherWay({ canvas }: PlayStep) {
+  await expect(canvas.queryByText('or')).toBeNull()
+}
+
+export const NoWays: Story = {
+  args: { ways: [] },
+  play: seeNoOtherWay,
+}
+
 export const EmailOnly: Story = {
   render: function showEmailOnly({ onSignIn }) {
     return <SignInScreen onSignIn={onSignIn} />
