@@ -130,15 +130,17 @@ describe('the cursors', { timeout: 30_000 }, () => {
 
     async function readCursorOf(selector) {
       const place = page.locator(selector).first()
+      let cursor = ''
 
       // A part that wakes up is drawn once more, and the old one has no cursor.
+      // So the cursor that was waited for is kept, and not read a second time.
       await expect
-        .poll(function readCursorNow() {
-          return place.evaluate(readCursor)
+        .poll(async function readCursorNow() {
+          cursor = await place.evaluate(readCursor)
+
+          return cursor
         })
         .toContain('image-set(')
-
-      const cursor = await place.evaluate(readCursor)
 
       return cursor.split(', ').at(-1)
     }
