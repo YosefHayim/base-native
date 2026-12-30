@@ -18,7 +18,11 @@
     "src/**/*.test.tsx",
     "src/**/*.d.ts",
     "vitest.config.mts",
-    "environment.d.ts"
+    "environment.d.ts",
+    // TypeScript passes over a folder that starts with a dot, unless it is named
+    // with its files.
+    ".storybook/**/*.ts",
+    ".rnstorybook/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }
