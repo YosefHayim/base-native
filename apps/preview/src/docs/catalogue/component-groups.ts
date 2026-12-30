@@ -1,5 +1,6 @@
 // Every component stands here once: the menu, the list, the search and the types
-// are made from these lines.
+// are made from these lines. After a change here, "pnpm --filter preview facts"
+// writes the pages and the lists that follow from it.
 const writtenGroups = [
   {
     id: 'screens',
