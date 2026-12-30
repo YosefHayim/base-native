@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, screen, waitFor, within } from 'storybook/test'
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogTitle,
+} from 'touchmade/alert-dialog'
 import { Button } from 'touchmade/button'
+import { CommandDialog } from 'touchmade/command'
 import { Dialog } from 'touchmade/dialog'
 import { Toaster, toast } from 'touchmade/toast'
 
@@ -110,6 +117,78 @@ async function neverCoverTheButtons({ userEvent }: PlayStep) {
   })
 
   toast.dismiss()
+}
+
+const WINDOW_TITLE = 'Your order'
+
+const looks = StyleSheet.create({
+  roomForTheRing: {
+    padding: 8,
+  },
+})
+
+function ToastFromAlertDialog() {
+  return (
+    <>
+      <Toaster />
+      <AlertDialog open>
+        <AlertDialogContent>
+          <AlertDialogTitle>{WINDOW_TITLE}</AlertDialogTitle>
+          <Button label={copy.save} onPress={saveName} />
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  )
+}
+
+function ToastFromCommandDialog() {
+  return (
+    <>
+      <Toaster />
+      <CommandDialog
+        open
+        description={copy.message}
+        title={WINDOW_TITLE}
+        onOpenChange={keepOpen}
+      >
+        <View style={looks.roomForTheRing}>
+          <Button label={copy.save} onPress={saveName} />
+        </View>
+      </CommandDialog>
+    </>
+  )
+}
+
+async function showInFrontOfTheWindow({ userEvent }: PlayStep) {
+  const saveButton = await screen.findByRole('button', { name: copy.save })
+
+  await userEvent.click(saveButton)
+
+  await waitFor(async function standsInFrontAndClearOfTheButton() {
+    const toastWords = screen.getByText(TOAST_WORDS)
+    const wordsPlace = toastWords.getBoundingClientRect()
+    const buttonPlace = saveButton.getBoundingClientRect()
+    const elementInFront = document.elementFromPoint(
+      wordsPlace.left + wordsPlace.width / 2,
+      wordsPlace.top + wordsPlace.height / 2,
+    )
+
+    await expect(toastWords).toBeVisible()
+    await expect(elementInFront).toHaveTextContent(TOAST_WORDS)
+    await expect(isOver(wordsPlace, buttonPlace)).toBe(false)
+  })
+
+  toast.dismiss()
+}
+
+export const ToastOfTheAppInAnAlertDialog: Story = {
+  render: ToastFromAlertDialog,
+  play: showInFrontOfTheWindow,
+}
+
+export const ToastOfTheAppInACommandDialog: Story = {
+  render: ToastFromCommandDialog,
+  play: showInFrontOfTheWindow,
 }
 
 export const SmallPhone: Story = {

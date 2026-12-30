@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  isSameSpan,
   isSpanAllowed,
   joinDayAndTime,
   readLastDays,
@@ -15,6 +16,23 @@ const limits = { minDate: opening, maxDate: closing, minuteStep: 15 }
 
 const nineInTheMorning = 9 * 60
 const sixInTheEvening = 18 * 60
+
+describe('a range of the app', function describeRange() {
+  const trip = { from: new Date(2027, 2, 8), to: new Date(2027, 2, 12) }
+
+  test('is the same one at another time of the day', function ignoreTime() {
+    expect(isSameSpan(trip, { from: opening, to: closing })).toBe(true)
+  })
+
+  test('is another one without its last day', function noticeLastDay() {
+    expect(isSameSpan(trip, { from: opening, to: null })).toBe(false)
+    expect(isSameSpan(trip, null)).toBe(false)
+  })
+
+  test('is empty with and without the object around it', function noticeEmpty() {
+    expect(isSameSpan(null, { from: null, to: null })).toBe(true)
+  })
+})
 
 describe('a day with a time', function describeMoment() {
   test('become one moment', function joinMoment() {

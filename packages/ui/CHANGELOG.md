@@ -32,6 +32,16 @@ npx touchmade@latest add places-map --overwrite
 
 The first command shows what changes, and the second takes the new files. That also replaces the lines you changed yourself, so commit first.
 
+Five everyday controls work better too. What you wrote with them stays the same:
+
+- **Combobox:** the field shows the choice of your app, also when the app clears it or refuses a new one.
+- **Date picker:** the range layouts take a saved range with `range`, or `defaultRange` for the start.
+- **Select, Combobox and Native select:** a label made of several parts, such as `Pack of {size}`, is shown and read out as a whole.
+- **Checkbox:** it reacts to a finger on 44 × 44 points and looks the same.
+- **Toast:** the `Toaster` of your app shows its toasts in front of an open sheet, dialog, alert dialog or command dialog. You no longer need a second one inside them.
+
+Take `toast` and your dialogs and sheets together, whichever of them you update. They share a file, and a mix of old and new ones doesn't build.
+
 ## 4.0.0
 
 67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.

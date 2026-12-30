@@ -125,7 +125,7 @@
     {
       "name": "Toaster toasterId",
       "kind": "string",
-      "notes": "Shows only toasts called with the same toasterId. Of several without one, the newest shows them, so a Toaster inside a dialog or a sheet takes over while it is open. It never covers the buttons at the bottom of that dialog or sheet: where its own edge is full it takes the other one, so give it both insets."
+      "notes": "Shows only toasts called with the same toasterId. Of several without one, the newest shows them. While a dialog, an alert dialog, a command dialog or a sheet is open, the Toaster of the app shows its toasts there, unless that has a Toaster of its own. It never covers the buttons at the bottom of that dialog or sheet: where its own edge is full it takes the other one, so give it both insets."
     },
     {
       "name": "Toaster style",

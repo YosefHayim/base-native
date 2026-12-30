@@ -58,8 +58,8 @@ import {
 import {
   MovedToaster,
   useDialogPlaces,
-  useIsInsideDialogCard,
-  useToastFloorHeight,
+  useToastFloor,
+  useToastWindow,
 } from './toast-window'
 import { usePilePlace } from './use-pile-place'
 import { usePileSpread } from './use-pile-spread'
@@ -181,17 +181,21 @@ interface FlightLook {
 
 // One in the app is enough. It shows what toast() is called with, from anywhere.
 export function Toaster(toaster: ToasterProps) {
-  const isInsideDialogCard = useIsInsideDialogCard()
+  const { toastWindow, isVisiting } = useToastWindow()
 
-  if (isInsideDialogCard) {
-    return (
-      <MovedToaster>
-        <PlacedToaster {...toaster} />
-      </MovedToaster>
-    )
+  if (toastWindow == null) {
+    return <PlacedToaster {...toaster} />
   }
 
-  return <PlacedToaster {...toaster} />
+  return (
+    <MovedToaster
+      isVisiting={isVisiting}
+      toasterId={toaster.toasterId}
+      toastWindow={toastWindow}
+    >
+      <PlacedToaster {...toaster} />
+    </MovedToaster>
+  )
 }
 
 function PlacedToaster({
@@ -211,7 +215,7 @@ function PlacedToaster({
   const key = useId()
   const shownToasts = useShownToasts()
   const dialog = useDialogPlaces()
-  const floorHeight = useToastFloorHeight()
+  const floor = useToastFloor()
   const [listHeight, setListHeight] = useState(0)
   const [pileWidth, setPileWidth] = useState(0)
   const [heights, setHeights] = useState<Record<string, number>>({})
@@ -272,11 +276,17 @@ function PlacedToaster({
     const wantedEdge = readEdge(position)
 
     if (dialog == null) {
+      let paddingTop = design.dialogGap
+
+      if (floor.isUnderStatusBar) {
+        paddingTop += topInset
+      }
+
       return {
         edge: wantedEdge,
         look: {
-          paddingTop: design.dialogGap + topInset,
-          paddingBottom: design.dialogGap + Math.max(bottomInset, floorHeight),
+          paddingTop,
+          paddingBottom: design.dialogGap + Math.max(bottomInset, floor.height),
         },
       }
     }

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Text } from 'react-native'
 import { expect, fireEvent, screen, waitFor, within } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { Dialog } from 'touchmade/dialog'
 import { DirectionProvider } from 'touchmade/direction'
 import {
   Sheet,
@@ -96,6 +97,111 @@ function SheetWithToaster() {
       </Sheet>
     </>
   )
+}
+
+const DIALOG_WORDS = {
+  title: 'Send the order?',
+  description: 'The kitchen starts at once.',
+  close: 'Back',
+}
+
+function AppWithOneToaster() {
+  const [isOpen, setIsOpen] = useState(false)
+  const [isAsking, setIsAsking] = useState(false)
+
+  function openSheet() {
+    setIsOpen(true)
+  }
+
+  function closeSheet() {
+    setIsOpen(false)
+  }
+
+  function saveOrder() {
+    toast.success(SAVED_MESSAGE, { id: 'saved', duration: null })
+  }
+
+  function saveAndClose() {
+    saveOrder()
+    closeSheet()
+  }
+
+  function askFirst() {
+    setIsAsking(true)
+  }
+
+  return (
+    <>
+      <Toaster />
+      <Button label="Open" onPress={openSheet} />
+
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
+        <SheetContent showCloseButton={false}>
+          <SheetHeader>
+            <SheetTitle>{copy.drink}</SheetTitle>
+          </SheetHeader>
+
+          <Dialog
+            closeLabel={DIALOG_WORDS.close}
+            description={DIALOG_WORDS.description}
+            open={isAsking}
+            title={DIALOG_WORDS.title}
+            onOpenChange={setIsAsking}
+          >
+            <Button label="Send" onPress={saveOrder} />
+          </Dialog>
+
+          <SheetFooter>
+            <Button label="Save" onPress={saveOrder} />
+            <Button label="Save and close" onPress={saveAndClose} />
+            <Button label="Ask first" onPress={askFirst} />
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
+    </>
+  )
+}
+
+const HIGH_STATUS_BAR = 200
+
+function AppWithToastsAtTheTop() {
+  return (
+    <>
+      <Toaster position="top-center" topInset={HIGH_STATUS_BAR} />
+
+      <Sheet defaultOpen>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>{copy.drink}</SheetTitle>
+          </SheetHeader>
+          <Button
+            label="Save"
+            onPress={function saveOrder() {
+              toast.success(SAVED_MESSAGE)
+            }}
+          />
+        </SheetContent>
+      </Sheet>
+    </>
+  )
+}
+
+async function leavesOutTheStatusBar({ userEvent }: PlayStep) {
+  const sheet = await screen.findByRole('dialog')
+
+  await wait(PAUSE_MILLISECONDS * 3)
+  await userEvent.click(within(sheet).getByRole('button', { name: 'Save' }))
+
+  const shownToast = await within(sheet).findByRole('alert')
+
+  await waitFor(async function standsWholeInTheSheet() {
+    await expect(shownToast).toBeVisible()
+    await expect(shownToast.getBoundingClientRect().bottom).toBeLessThan(
+      window.innerHeight,
+    )
+  })
+
+  toast.dismiss()
 }
 
 function readSheetTop(): number {
@@ -331,6 +437,76 @@ async function showsToastAboveIt({ userEvent }: PlayStep) {
   toast.dismiss()
 }
 
+async function openTheSheet({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
+
+  const sheet = await screen.findByRole('dialog', { name: copy.drink })
+
+  await wait(PAUSE_MILLISECONDS * 3)
+
+  return within(sheet)
+}
+
+async function showsTheToastOfTheApp(step: PlayStep) {
+  const sheet = await openTheSheet(step)
+  const saveButton = sheet.getByRole('button', { name: 'Save' })
+
+  await step.userEvent.click(saveButton)
+
+  await waitFor(async function standsAboveTheFooter() {
+    const shownToast = sheet.getByRole('alert')
+    const toastPlace = shownToast.getBoundingClientRect()
+
+    await expect(shownToast).toBeVisible()
+    await expect(toastPlace.bottom).toBeLessThan(
+      saveButton.getBoundingClientRect().top,
+    )
+  })
+  await expect(screen.getAllByText(SAVED_MESSAGE)).toHaveLength(1)
+
+  toast.dismiss()
+}
+
+async function leavesTheToastOnThePage(step: PlayStep) {
+  const sheet = await openTheSheet(step)
+
+  await step.userEvent.click(
+    sheet.getByRole('button', { name: 'Save and close' }),
+  )
+
+  await expectClosedSheet()
+  await expect(step.canvas.getByText(SAVED_MESSAGE)).toBeVisible()
+
+  toast.dismiss()
+}
+
+async function showsTheToastInTheDialogOnTop(step: PlayStep) {
+  const sheet = await openTheSheet(step)
+
+  await step.userEvent.click(sheet.getByRole('button', { name: 'Ask first' }))
+
+  const dialog = within(
+    await screen.findByRole('dialog', { name: DIALOG_WORDS.title }),
+  )
+
+  await wait(PAUSE_MILLISECONDS * 3)
+  await step.userEvent.click(dialog.getByRole('button', { name: 'Send' }))
+
+  await waitFor(async function showInTheDialog() {
+    await expect(dialog.getByText(SAVED_MESSAGE)).toBeVisible()
+  })
+
+  await step.userEvent.click(
+    dialog.getByRole('button', { name: DIALOG_WORDS.close }),
+  )
+
+  await waitFor(async function comeBackToTheSheet() {
+    await expect(sheet.getByText(SAVED_MESSAGE)).toBeVisible()
+  })
+
+  toast.dismiss()
+}
+
 const LONG_TITLE = `${copy.topTitle}. `.repeat(12)
 const LONG_CHOICE = 'Send the order to the kitchen now'
 const OTHER_LONG_CHOICE = 'Keep the order as a draft for later'
@@ -520,6 +696,26 @@ export const SideSheetIsDraggedToItsSide: Story = {
 export const LeftIsOnTheRightInHebrew: Story = {
   render: SheetFromTheStart,
   play: dragMirroredSide,
+}
+
+export const ToastOfTheAppShowsAboveTheSheet: Story = {
+  render: AppWithOneToaster,
+  play: showsTheToastOfTheApp,
+}
+
+export const ToastAtTheTopLeavesOutTheStatusBar: Story = {
+  render: AppWithToastsAtTheTop,
+  play: leavesOutTheStatusBar,
+}
+
+export const ToastStaysWhenTheSheetCloses: Story = {
+  render: AppWithOneToaster,
+  play: leavesTheToastOnThePage,
+}
+
+export const ToastShowsAboveADialogOnTheSheet: Story = {
+  render: AppWithOneToaster,
+  play: showsTheToastInTheDialogOnTop,
 }
 
 export const ToastShowsAboveTheSheet: Story = {

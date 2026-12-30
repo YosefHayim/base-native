@@ -1,4 +1,4 @@
-import { Children, type ReactNode, useEffect, useId, useState } from 'react'
+import { type ReactNode, useEffect, useId, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -22,6 +22,7 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { ChevronDownMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { areOnlyWords } from './plain-words'
 import { Text } from './text'
 
 interface ShowMoreWords {
@@ -212,20 +213,6 @@ function ShowMoreContent({ children }: ShowMoreContentProps) {
   }
 
   return children
-}
-
-// `Hello {name}` reaches this as a list of words, and a phone only shows words
-// inside a Text.
-export function areOnlyWords(children: ReactNode): boolean {
-  const pieces = Children.toArray(children)
-
-  if (pieces.length == 0) {
-    return false
-  }
-
-  return pieces.every(function isWordOrNumber(piece) {
-    return typeof piece == 'string' || typeof piece == 'number'
-  })
 }
 
 function Fade({ color }: FadeProps) {
