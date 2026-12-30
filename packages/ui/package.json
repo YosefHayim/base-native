@@ -1,6 +1,6 @@
 {
   "name": "touchmade",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Component library for React Native and Expo. 359 components, from buttons to whole app screens, that you copy into your app and change as you like.",
   "keywords": [
     "react-native",

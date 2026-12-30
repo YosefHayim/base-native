@@ -1,5 +1,28 @@
 # What changed in Touchmade
 
+## 4.0.1
+
+Some components crashed on iPhone and Android and worked in the browser. They used `toSorted`, a function that the engine of phone apps doesn't have. If you use one of these from 4.0.0, take its new files:
+
+`address-search`, `ball-scene`, `bubble-choice`, `coupon-wallet`, `date-picker`, `dot-globe`, `falling-letters-scene`, `file-browser`, `flashcards`, `highlight-text`, `hundred-squares`, `inbox-screen`, `money-flow`, `multi-select`, `phone-field`, `places-map`, `ranked-list`, `review-summary`, `text-editors`, `theme-scenes`, `time-picker`, `two-factor-screen` and `weekly-hours`.
+
+```bash
+npx touchmade@latest add places-map --diff
+npx touchmade@latest add places-map --overwrite
+```
+
+The first command shows what changes, and the second takes the new files. That also replaces the lines you changed yourself, so commit first.
+
+Five everyday controls work better too. What you wrote with them stays the same:
+
+- **Combobox:** the field shows the choice of your app, also when the app clears it or refuses a new one.
+- **Date picker:** the range layouts take a saved range with `range`, or `defaultRange` for the start.
+- **Select, Combobox and Native select:** a label made of several parts, such as `Pack of {size}`, is shown and read out as a whole.
+- **Checkbox:** it reacts to a finger on 44 × 44 points and looks the same.
+- **Toast:** the `Toaster` of your app shows its toasts in front of an open sheet, dialog, alert dialog or command dialog. You no longer need a second one inside them.
+
+Take `toast` and your dialogs and sheets together, whichever of them you update. They share a file, and a mix of old and new ones doesn't build.
+
 ## 4.0.0
 
 67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.

@@ -38,7 +38,7 @@
     {
       "name": "Combobox value",
       "kind": "string | null",
-      "notes": "The picked choice when you control it; null means none."
+      "notes": "The picked choice when you control it; null means none. The field always shows this one, also when your app refuses a choice."
     },
     {
       "name": "Combobox onValueChange",

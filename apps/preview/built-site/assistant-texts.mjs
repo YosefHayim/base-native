@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { githubUrl, siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
+import { loadOnlyThePage } from './read-pages.mjs'
 
 // So many pages are read at the same time.
 const PAGE_COUNT = 4
@@ -17,6 +18,7 @@ function readCopy(fileName) {
 const en = readCopy('en.json')
 const home = readCopy('copy/home.json')
 const copy = readCopy('copy/getting-started.json')
+const withAi = readCopy('copy/with-ai.json')
 
 // Runs in the browser, on the page that shows all components.
 function readGroups() {
@@ -220,6 +222,12 @@ function writeOverview(groups, otherPages) {
   const paragraphs = [
     `# ${en.productName}`,
     `> ${home.title}. ${en.componentsBody.replace('{count}', componentCount)}`,
+    `### ${withAi.title}`,
+    withAi.skill.line,
+    writeCode(withAi.skill.command, 'sh'),
+    `### ${copy.needsTitle}`,
+    copy.newLine,
+    writeCode(copy.newCommand, 'sh'),
     copy.needsLine,
     writeCode(copy.needsCommand, 'sh'),
     `### ${copy.addTitle}`,
@@ -229,15 +237,19 @@ function writeOverview(groups, otherPages) {
     writeCode(copy.files, ''),
     `### ${copy.useTitle}`,
     copy.useLine,
+    `\`${copy.useFile}\`:`,
     writeCode(copy.useCode, 'tsx'),
+    `### ${copy.phoneTitle}`,
+    writeCode(copy.phoneCommand, 'sh'),
     `### ${copy.ownTitle}`,
     copy.ownLine,
+    `\`${copy.ownFile}\`:`,
     writeCode(copy.ownCode, 'tsx'),
     ...groups.map(writeGroup),
     '## More',
     [
       ...otherPages.map(writePageLine),
-      `- [Source code](${githubUrl}): Every component is one file you can read`,
+      `- [Source code](${githubUrl}): The code of every component`,
     ].join('\n'),
   ]
 
@@ -300,6 +312,9 @@ async function readOtherPages(page, siteAddress) {
 // Reads the finished pages, so a text always says what its page says.
 export async function saveAssistantTexts(site) {
   const context = await site.browser.newContext({ javaScriptEnabled: false })
+
+  await context.route('**/*', loadOnlyThePage)
+
   const listPage = await context.newPage()
 
   await listPage.goto(`${site.address}/components/index`)

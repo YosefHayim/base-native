@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import type { CalendarSpan } from 'touchmade/calendar-days'
 import { DatePicker } from 'touchmade/date-picker'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
@@ -183,6 +185,100 @@ export const CalendarCard: Story = {
 
 export const Range: Story = {
   render: RangePicker,
+}
+
+const SAVED_TRIP = {
+  from: new Date(2027, 2, 9),
+  to: new Date(2027, 2, 13),
+}
+const LATER_TRIP = {
+  from: new Date(2027, 6, 1),
+  to: new Date(2027, 6, 4),
+}
+const ONLY_FIRST_DAY = { from: new Date(2027, 2, 9), to: null }
+
+function PickerWithSavedTrip() {
+  const [trip, setTrip] = useState<CalendarSpan | null>(SAVED_TRIP)
+
+  return (
+    <>
+      <DatePicker
+        layout="rangePresets"
+        range={trip}
+        onRangeChange={function saveTrip(nextTrip) {
+          // This app takes only whole trips.
+          if (nextTrip.to != null) {
+            setTrip(nextTrip)
+          }
+        }}
+      />
+      <Button
+        label="Later trip"
+        onPress={function showLaterTrip() {
+          setTrip(LATER_TRIP)
+        }}
+      />
+      <Button
+        label="No trip"
+        onPress={function forgetTrip() {
+          setTrip(null)
+        }}
+      />
+    </>
+  )
+}
+
+async function followTheRangeOfTheApp({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText('March 9, 2027')).toBeVisible()
+  await expect(canvas.getByText('March 13, 2027')).toBeVisible()
+  await expect(
+    canvas.getByRole('button', { name: 'March 10, 2027' }),
+  ).toBeVisible()
+
+  // The app refuses a trip without a last day.
+  await userEvent.click(canvas.getByRole('button', { name: 'March 20, 2027' }))
+  await expect(canvas.getByText('March 9, 2027')).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Later trip' }))
+  await expect(canvas.getByText('July 1, 2027')).toBeVisible()
+  await expect(canvas.getByText('July 4, 2027')).toBeVisible()
+  await expect(
+    canvas.getByRole('button', { name: 'July 2, 2027' }),
+  ).toBeVisible()
+
+  const preset = canvas.getByRole('button', {
+    name: copy.labels.lastSevenDays,
+  })
+
+  await userEvent.click(preset)
+  await expect(preset).toHaveAttribute('aria-selected', 'true')
+
+  await userEvent.click(canvas.getByRole('button', { name: 'No trip' }))
+  await expect(canvas.getAllByText(copy.labels.emptyDay)).toHaveLength(2)
+  await expect(preset).toHaveAttribute('aria-selected', 'false')
+}
+
+export const RangeOfTheApp: Story = {
+  play: followTheRangeOfTheApp,
+  render: PickerWithSavedTrip,
+}
+
+function PickerStartingWithOneDay() {
+  return <DatePicker defaultRange={ONLY_FIRST_DAY} layout="range" />
+}
+
+async function finishTheRange({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText('March 9, 2027')).toBeVisible()
+  await expect(canvas.getByText(copy.labels.emptyDay)).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'March 12, 2027' }))
+
+  await expect(canvas.getByText('March 12, 2027')).toBeVisible()
+}
+
+export const RangeAtTheStart: Story = {
+  play: finishTheRange,
+  render: PickerStartingWithOneDay,
 }
 
 function ChosenTuesday() {

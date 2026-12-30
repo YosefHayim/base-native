@@ -1,5 +1,5 @@
 // Opens the web version of a new Expo app that fill-new-app.mjs has filled:
-// NEW_APP=<folder of the app> pnpm exec vitest run --config new-app/vitest.config.mts
+// NEW_APP=<folder of the app> pnpm exec vitest run --config new-app/vitest.config.mts new-app.test
 import { resolve } from 'node:path'
 import { afterAll, beforeAll, describe, test } from 'vitest'
 

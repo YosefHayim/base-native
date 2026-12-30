@@ -5,6 +5,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { nameWithChoice } from '../design/spoken-name'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
+import { useOwnValue } from '../hooks/use-own-value'
 import { Text } from '../words-and-labels/text'
 import { Calendar } from './calendar'
 import type { CalendarSpan } from './calendar-days'
@@ -12,6 +13,7 @@ import { MonthCard, readMonthCardWidth } from './date-picker-card'
 import { BINDING_HEIGHT, DayLeaf } from './date-picker-leaf'
 import {
   type DateLimits,
+  isSameSpan,
   isSpanAllowed,
   readLastDays,
   writeLongDay,
@@ -22,7 +24,16 @@ interface SpanPickerProps {
   words: AllDatePickerWords
   limits: DateLimits
   hasPresets: boolean
+  // Undefined when the picker keeps the span itself.
+  passedSpan: CalendarSpan | null | undefined
+  // Null until a day is chosen, so a page that is built ahead shows no month.
+  startingSpan: CalendarSpan | null
   onSpanChange: ((span: CalendarSpan) => void) | undefined
+}
+
+interface ChosenPreset {
+  label: string
+  span: CalendarSpan
 }
 
 // Two leaves on one line: the first day, the last day, and the time between.
@@ -30,29 +41,48 @@ export function SpanPicker({
   words,
   limits,
   hasPresets,
+  passedSpan,
+  startingSpan,
   onSpanChange,
 }: SpanPickerProps) {
   const looks = useLooks(describeLooks)
-  // Null until a day is chosen, so a page that is built ahead shows no month.
-  const [span, setSpan] = useState<CalendarSpan | null>(null)
-  const [chosenPreset, setChosenPreset] = useState<string | null>(null)
+  const [span, changeSpan] = useOwnValue(passedSpan, startingSpan, onSpanChange)
+  const [followedSpan, setFollowedSpan] = useState(span)
+  const [turnedMonth, setTurnedMonth] = useState<Date | null>(null)
+  const [chosenPreset, setChosenPreset] = useState<ChosenPreset | null>(null)
 
   const firstDay = span?.from ?? null
   const lastDay = span?.to ?? null
   const isWhole = firstDay != null && lastDay != null
 
+  // The app passed other days than the last chosen ones, so the calendar turns
+  // to them.
+  if (isSameSpan(span, followedSpan) == false) {
+    setFollowedSpan(span)
+
+    if (firstDay != null) {
+      setTurnedMonth(firstDay)
+    }
+  }
+
+  let shownPreset: string | null = null
+
+  if (chosenPreset != null && isSameSpan(chosenPreset.span, span)) {
+    shownPreset = chosenPreset.label
+  }
+
   function takeSpan(nextSpan: CalendarSpan) {
     setChosenPreset(null)
-    setSpan(nextSpan)
-    onSpanChange?.(nextSpan)
+    setFollowedSpan(nextSpan)
+    changeSpan(nextSpan)
   }
 
   function takePreset(label: string, dayCount: number) {
     const lastDays = readLastDays(dayCount, new Date())
 
-    setChosenPreset(label)
-    setSpan(lastDays)
-    onSpanChange?.(lastDays)
+    setChosenPreset({ label, span: lastDays })
+    setFollowedSpan(lastDays)
+    changeSpan(lastDays)
   }
 
   return (
@@ -86,7 +116,7 @@ export function SpanPicker({
 
       {hasPresets && (
         <Presets
-          chosenPreset={chosenPreset}
+          chosenPreset={shownPreset}
           limits={limits}
           words={words}
           onPresetPress={takePreset}
@@ -96,10 +126,12 @@ export function SpanPicker({
       <MonthCard>
         <Calendar
           {...limits}
+          {...(turnedMonth != null && { month: turnedMonth })}
           entrance="none"
           words={words.calendar}
           mode="range"
           value={span}
+          onMonthChange={setTurnedMonth}
           onValueChange={takeSpan}
         />
       </MonthCard>

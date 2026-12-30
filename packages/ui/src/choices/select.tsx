@@ -44,6 +44,7 @@ import {
 import { opensPanel } from '../overlays/panel-keys'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
+import { readPlainWords } from '../words-and-labels/plain-words'
 import { Text } from '../words-and-labels/text'
 
 export type SelectPosition = 'item-aligned' | 'popper'
@@ -521,10 +522,11 @@ export function SelectItem({
   const rowRef = useRef<ViewInstance | null>(null)
   const isChosen = select.selectedChoice == choice
   const { rememberLabel, rememberChosenRow, scrollToChosenRow } = select
+  const label = readPlainWords(children)
 
   useEffect(function recordChoiceLabel() {
-    if (typeof children == 'string') {
-      rememberLabel(choice, children)
+    if (label != null) {
+      rememberLabel(choice, label)
     }
   })
 
@@ -554,12 +556,6 @@ export function SelectItem({
   )
 
   function chooseThis() {
-    let label: string | null = null
-
-    if (typeof children == 'string') {
-      label = children
-    }
-
     select.chooseOption(choice, label)
   }
 
@@ -698,7 +694,7 @@ export function findItemLabel(
     }
 
     if (child.type == SelectItem && child.props.value == choice) {
-      return readChoiceLabel(child.props.children)
+      return readPlainWords(child.props.children)
     }
 
     const nestedLabel = findItemLabel(child.props.children, choice)
@@ -706,14 +702,6 @@ export function findItemLabel(
     if (nestedLabel != null) {
       return nestedLabel
     }
-  }
-
-  return null
-}
-
-function readChoiceLabel(children: ReactNode): string | null {
-  if (typeof children == 'string') {
-    return children
   }
 
   return null

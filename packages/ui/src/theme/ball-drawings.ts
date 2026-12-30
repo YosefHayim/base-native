@@ -57,7 +57,7 @@ function measureArea(points: readonly Point[]): number {
 
 // The shortest band around all points, clockwise.
 function wrapPoints(points: readonly Point[]): Point[] {
-  const fromLeft = points.toSorted(function compare(first, second) {
+  const fromLeft = [...points].sort(function compare(first, second) {
     return first.x - second.x || first.y - second.y
   })
 

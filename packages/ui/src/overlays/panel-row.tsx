@@ -19,6 +19,7 @@ import {
 } from 'react-native'
 import { useLooks } from '../design/design-provider'
 import { useRowHeight } from '../hooks/use-row-height'
+import { areOnlyWords } from '../words-and-labels/plain-words'
 import { Text } from '../words-and-labels/text'
 import { SharedMarkedRow } from './floating-panel'
 import { nameRole } from './floating-panel-page'
@@ -119,7 +120,16 @@ export function PanelRow({
 export function PanelWords({ children, style }: PanelWordsProps) {
   const looks = useLooks(describePanelLooks)
 
+  // `Pack of {size}` is one label, so it stays one text.
+  if (areOnlyWords(children)) {
+    return <Text style={[looks.words, style]}>{children}</Text>
+  }
+
   return Children.map(children, function showWord(child) {
+    if (typeof child == 'number') {
+      return <Text style={[looks.words, style]}>{child}</Text>
+    }
+
     if (typeof child != 'string') {
       return child
     }

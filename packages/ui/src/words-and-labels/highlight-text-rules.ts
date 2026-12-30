@@ -164,7 +164,7 @@ function joinPlaces(
   markedPlaces: readonly MarkedPlace[],
   text: string,
 ): readonly MarkedPlace[] {
-  const placesInOrder = markedPlaces.toSorted(function byStart(one, other) {
+  const placesInOrder = [...markedPlaces].sort(function byStart(one, other) {
     return one.start - other.start
   })
 
