@@ -1,10 +1,14 @@
-import copy from '@/copy/refunds.json'
 import { afterRefundDaysLinks, emailLink } from '@/legal/link-addresses'
 import { LegalLinks } from '@/legal/links'
 import { LegalPage } from '@/legal/page'
 import { LegalPoints } from '@/legal/points'
 import { LegalSection } from '@/legal/section'
 import { Seller } from '@/legal/seller'
+
+import { isOnSale } from '@/sale/checkout-link'
+import { readRefundsCopy } from '@/sale/legal-copy'
+
+const copy = readRefundsCopy(isOnSale)
 
 export function RefundsScreen() {
   const { steps, days, later, law, seller } = copy

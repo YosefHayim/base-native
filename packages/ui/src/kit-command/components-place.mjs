@@ -3,11 +3,12 @@
 import {
   existsSync,
   lstatSync,
+  readdirSync,
   realpathSync,
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 
 import {
   findAppRoot,
@@ -15,11 +16,92 @@ import {
   listFoldersUpwards,
   readJson,
 } from '../app-files.mjs'
-import { listPlacesOfCopies } from '../move-old-files.mjs'
 
 export const SETTINGS_FILE = 'touchmade.json'
 
 const USUAL_PLACE = join('components', 'ui')
+
+// Every component brings it.
+const DESIGN_FILE = 'design-provider.tsx'
+
+const FOLDERS_OF_TOOLS = [
+  'node_modules',
+  '.git',
+  '.expo',
+  '.next',
+  '.turbo',
+  '.cache',
+  '.yarn',
+]
+
+// They only mean this beside a package.json. Deeper, "android" is a name like any.
+const BUILT_FOLDERS_OF_AN_APP = ['ios', 'android', 'dist']
+
+// Every components/ui of the app that has copies already. The one in this folder
+// counts before all others.
+export function listPlacesOfCopies(folder) {
+  const placeHere = join(folder, USUAL_PLACE)
+
+  if (holdsCopies(placeHere)) {
+    return [placeHere]
+  }
+
+  const appRoot = findAppRoot(folder)
+  const places = listDesignFiles(appRoot, appRoot)
+    .map(function findComponentsFolder(designFile) {
+      const folderOfFile = dirname(designFile)
+
+      if (basename(folderOfFile) == 'design') {
+        return dirname(folderOfFile)
+      }
+
+      return folderOfFile
+    })
+    .filter(function isComponentsFolder(place) {
+      return place.toLowerCase().endsWith(USUAL_PLACE)
+    })
+
+  return [...new Set(places)]
+}
+
+function holdsCopies(componentsFolder) {
+  return ['.', 'design'].some(function hasDesign(folder) {
+    return existsSync(join(componentsFolder, folder, DESIGN_FILE))
+  })
+}
+
+// The design files of this app. Links and other packages of a repository are not
+// part of it.
+function listDesignFiles(folder, appRoot) {
+  const entries = readdirSync(folder, { withFileTypes: true })
+  const isPackage = entries.some(function isPackageFile({ name }) {
+    return name == 'package.json'
+  })
+
+  if (isPackage && folder != appRoot) {
+    return []
+  }
+
+  return entries.flatMap(function listEntry(entry) {
+    const path = join(folder, entry.name)
+
+    if (entry.isDirectory()) {
+      const isBuilt = isPackage && BUILT_FOLDERS_OF_AN_APP.includes(entry.name)
+
+      if (FOLDERS_OF_TOOLS.includes(entry.name) || isBuilt) {
+        return []
+      }
+
+      return listDesignFiles(path, appRoot)
+    }
+
+    if (entry.isFile() && entry.name == DESIGN_FILE) {
+      return [path]
+    }
+
+    return []
+  })
+}
 
 // Gives { place }, or { problem } when nobody can know which folder is meant.
 export function findComponentsPlace({ folder, typedPath }) {

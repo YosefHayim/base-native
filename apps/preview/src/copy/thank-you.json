@@ -1,0 +1,27 @@
+{
+  "title": "Thank you",
+  "tabTitle": "Your order",
+  "searchDescription": "What happens after you buy lifetime access to Touchmade.",
+  "checkingTitle": "One moment",
+  "checking": "We’re confirming your payment. It takes a few seconds.",
+  "slowTitle": "Still on its way",
+  "slow": "If you’ve paid, there is nothing you need to do while your bank and Polar finish. The link to your library arrives by email the moment it’s confirmed, so you’re free to close this page.",
+  "unreachable": "We can’t see the confirmation from here just now, and we’ll keep looking. There is nothing you need to do: the link to your library arrives by email the moment your payment is confirmed.",
+  "failed": "Your payment didn’t go through.",
+  "description": "Every premium template and component is yours from today, including the ones we haven’t made yet.",
+  "open": "Open your library",
+  "inbox": "Your receipt and a link back to your library are on their way to your inbox.",
+  "change": "Change name",
+  "field": "Name on the wall",
+  "save": "Save as a picture",
+  "help": "Need a hand? Write to {email}",
+  "wall": "A wall of switches that spells {words}",
+  "back": "Back to touchmade.dev",
+  "legal": "Legal pages",
+  "card": {
+    "brand": "touchmade",
+    "label": "Lifetime access",
+    "turn": "Turn the card over",
+    "certificate": "Certificate of ownership"
+  }
+}

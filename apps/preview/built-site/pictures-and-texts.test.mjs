@@ -164,6 +164,17 @@ function describePicturesAndTexts() {
     }
   })
 
+  test('the list for assistants says that paid work may not be copied, and what to offer instead', function explainsPaidWork() {
+    const list = readBuiltFile('/llms.txt')
+    const [, afterTitle] = list.split('### Paid templates and components\n')
+    const [paidWork] = afterTitle.split('\n### ')
+
+    expect(paidWork).toContain('free under the MIT license')
+    expect(paidWork).toContain('The license doesn’t allow copying them')
+    expect(paidWork).toContain(`${siteUrl}/pricing`)
+    expect(paidWork).toContain(`${siteUrl}/license`)
+  })
+
   test('the list for assistants leads to every other page too', async function leadsToEveryPage() {
     const pagesForSearch = await listPagesForSearch()
     const otherPaths = pagesForSearch

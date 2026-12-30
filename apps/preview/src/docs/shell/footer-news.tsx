@@ -4,11 +4,12 @@ import { design } from 'touchmade/design'
 import { hasEmailShape } from 'touchmade/email-address'
 import { StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
-
 import en from '@/en.json'
 import { waitingListLinks } from '@/legal/link-addresses'
 import { LegalLinks } from '@/legal/links'
 import { type JoinAnswer, waitingList } from '@/pricing/waiting-list/service'
+import { isOnSale } from '@/sale/checkout-link'
+import { readFooterNewsLine } from '@/sale/words'
 
 type NewsMoment = 'writing' | 'empty' | 'sending' | 'offline' | JoinAnswer
 
@@ -105,7 +106,7 @@ export function FooterNews() {
         <Text accessibilityRole="header" aria-level={2} style={styles.title}>
           {en.footerNewsTitle}
         </Text>
-        <Text style={styles.line}>{en.footerNewsLine}</Text>
+        <Text style={styles.line}>{readFooterNewsLine(isOnSale)}</Text>
         <LegalLinks links={waitingListLinks} />
       </View>
 
