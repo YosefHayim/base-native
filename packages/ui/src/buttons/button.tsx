@@ -13,6 +13,8 @@ import {
   ButtonLabel,
   type ButtonProps,
   ButtonRow,
+  type SizeNumbers,
+  type VariantColors,
 } from './button-parts'
 import { Liquid } from './press-movements/liquid'
 import type {
@@ -63,18 +65,6 @@ export function Button({
       </ButtonRow>
     </ButtonBox>
   )
-}
-
-interface VariantColors {
-  color: string
-  pressedColor: string
-  // Once the color has run out of a disabled button.
-  disabledColor: string
-  labelColor: string
-  // Null when the plate has no line around it.
-  borderColor: string | null
-  // False when only the words are seen at rest.
-  hasPlate: boolean
 }
 
 function describeVariants(
@@ -132,13 +122,6 @@ function describeVariants(
   }
 }
 
-interface SizeNumbers {
-  height: number
-  paddingHorizontal: number
-  // Only an icon size has a width of its own.
-  width?: number
-}
-
 function describeSizes(design: Design): Record<ButtonSize, SizeNumbers> {
   return {
     xs: {
@@ -168,7 +151,8 @@ function describeIconSize(side: number): SizeNumbers {
   return { width: side, height: side, paddingHorizontal: 0 }
 }
 
-// The movement this button really has, or null when it stays still.
+// The rest is for StatusButton, ConfirmButton, CountButton, ButtonGroup and
+// other parts around a button, so that they follow the looks of this file.
 export function usePressMovement({
   movement,
   variant,

@@ -8,8 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
+import { type Design, useDesign } from '../design/touchmade'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 

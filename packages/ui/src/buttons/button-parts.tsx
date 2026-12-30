@@ -57,6 +57,26 @@ export interface ButtonProps
   mark?: ReactNode
 }
 
+// The colours of one variant. button.tsx says which they are.
+export interface VariantColors {
+  color: string
+  pressedColor: string
+  // Once the color has run out of a disabled button.
+  disabledColor: string
+  labelColor: string
+  // Null when the plate has no line around it.
+  borderColor: string | null
+  // False when only the words are seen at rest.
+  hasPlate: boolean
+}
+
+export interface SizeNumbers {
+  height: number
+  paddingHorizontal: number
+  // Only an icon size has a width of its own.
+  width?: number
+}
+
 interface ButtonLooks {
   pressed: ViewStyle
   disabled: ViewStyle
