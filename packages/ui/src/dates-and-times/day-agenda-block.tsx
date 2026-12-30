@@ -6,27 +6,16 @@ import {
   type GestureResponderEvent,
   type KeyDownEvent,
   Platform,
-  StyleSheet,
   View,
   type ViewProps,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import type { EventHandle } from './day-agenda-drag'
+import { type DayAgendaLooks, useDayAgendaLooks } from './day-agenda-looks'
 import type { AgendaEvent, AgendaGrip } from './day-agenda-places'
-
-export interface AgendaWords {
-  add: string
-  end: string
-  moveEarlier: string
-  moveLater: string
-  shorten: string
-  lengthen: string
-  keyboardHint: string
-}
+import type { AgendaWords } from './day-agenda-words'
 
 interface BlockTouches {
   onStartShouldSetResponder: () => boolean
@@ -70,8 +59,7 @@ const SETTLE_MILLISECONDS = 220
 // The gap has to keep up with the finger from step to step.
 const GAP_MILLISECONDS = 90
 const LIFT_SCALE = 1.02
-const BLOCK_GAP = 2
-const LANE_GAP = 3
+export const BLOCK_GAP = 2
 // Two lines of words are 31 high, and need a little air above and below.
 const TIME_LINE_HEIGHT = 36
 const DESCRIPTION_HEIGHT = 54
@@ -105,7 +93,7 @@ export function AgendaBlock({
   onStep,
   onCancel,
 }: AgendaBlockProps) {
-  const styles = useStyles(describeBlockLooks)
+  const styles = useDayAgendaLooks()
   const blockRef = useRef<ComponentRef<typeof View>>(null)
   const isHeld = heldGrip != null && isGap == false
   const placeStyle = useBlockPlace(frame, isHeld, pickSettleTime(isGap))
@@ -483,12 +471,10 @@ function listActions({ isChangeable, isPressable, words }: ActionChoice) {
   return actions
 }
 
-type BlockLooks = ReturnType<typeof describeBlockLooks>
-
 function pickVariantLooks(
   event: AgendaEvent,
   isPast: boolean,
-  styles: BlockLooks,
+  styles: DayAgendaLooks,
 ) {
   if (event.variant == 'primary' && isPast == false) {
     return {
@@ -520,140 +506,3 @@ function pickVariantLooks(
     gripSign: null,
   }
 }
-
-function describeBlockLooks(design: Design) {
-  const radius = Math.min(design.radiusMedium, 8)
-
-  const styles = StyleSheet.create({
-    place: {
-      position: 'absolute',
-      paddingBottom: BLOCK_GAP,
-    },
-    placeBesideOther: {
-      paddingEnd: LANE_GAP,
-    },
-    heldPlace: {
-      zIndex: 2,
-    },
-    block: {
-      flex: 1,
-      flexDirection: 'row',
-      overflow: 'hidden',
-      borderRadius: radius,
-      borderCurve: 'continuous',
-      backgroundColor: design.secondary,
-    },
-    touchable: {
-      cursor: 'pointer',
-      userSelect: 'none',
-    },
-    heldBlock: {
-      boxShadow: `0 0 0 1px ${design.border}, ${design.panelShadow}`,
-    },
-    // A place cut into the day, waiting for the event that is in a hand.
-    gapBlock: {
-      alignItems: 'center',
-      justifyContent: 'flex-end',
-      borderWidth: 0,
-      backgroundColor: design.accent,
-      boxShadow: `inset 0 0 0 1.5px ${design.input}, inset 0 3px 6px rgba(0, 0, 0, 0.14)`,
-    },
-    gapTime: {
-      paddingHorizontal: 10,
-      color: design.foreground,
-      fontSize: 13,
-      fontWeight: '600',
-      fontVariant: ['tabular-nums'],
-      lineHeight: 16,
-    },
-    unseen: {
-      display: 'none',
-    },
-    primaryBlock: {
-      backgroundColor: design.primary,
-    },
-    outlineBlock: {
-      borderWidth: 1,
-      borderColor: design.border,
-      backgroundColor: design.background,
-    },
-    bar: {
-      width: 3,
-      marginVertical: 3,
-      marginStart: 3,
-      borderRadius: 1.5,
-      backgroundColor: design.primary,
-    },
-    pastBar: {
-      backgroundColor: design.switchTrack,
-    },
-    noBar: {
-      width: 0,
-    },
-    words: {
-      flex: 1,
-      justifyContent: 'center',
-      paddingHorizontal: 6,
-    },
-    wordsWithRoom: {
-      justifyContent: 'flex-start',
-      paddingTop: 5,
-    },
-    wordsInOneLine: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'flex-start',
-      gap: 6,
-    },
-    title: {
-      flexShrink: 1,
-      color: design.foreground,
-      fontSize: 12.5,
-      fontWeight: '600',
-      letterSpacing: -0.1,
-      lineHeight: 16,
-    },
-    pastTitle: {
-      color: design.mutedForeground,
-      fontWeight: '500',
-    },
-    primaryTitle: {
-      color: design.primaryForeground,
-    },
-    detail: {
-      color: design.mutedForeground,
-      fontSize: 11,
-      fontVariant: ['tabular-nums'],
-      lineHeight: 15,
-    },
-    primaryDetail: {
-      color: design.primarySoftForeground,
-    },
-    grip: {
-      position: 'absolute',
-      bottom: BLOCK_GAP,
-      start: 0,
-      end: 0,
-      alignItems: 'center',
-      justifyContent: 'flex-end',
-      paddingBottom: 3,
-      borderRadius: radius,
-      cursor: 'pointer',
-      userSelect: 'none',
-    },
-    gripSign: {
-      width: 18,
-      height: 3,
-      borderRadius: 1.5,
-      backgroundColor: design.switchTrack,
-    },
-    primaryGripSign: {
-      backgroundColor: design.primarySoftForeground,
-      opacity: 0.5,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(describeBlockLooks)
