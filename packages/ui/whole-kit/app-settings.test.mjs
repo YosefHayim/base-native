@@ -44,7 +44,6 @@ const FILES_THAT_ARE_HANDED_A_LANGUAGE = [
   'month-picker-words.ts',
   'notifications-rules.ts',
   'number-field-rules.ts',
-  'paywall-payment-line.tsx',
   'project-timeline-words.ts',
   'repeat-picker-words.ts',
   'size-guide-rules.ts',

@@ -1,65 +1,55 @@
-import type { RefObject } from 'react'
-import { StyleSheet, View, type ViewInstance } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { StyleSheet, View } from 'react-native'
+
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { LockIcon } from '../icons/single/lock-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
-import type { CheckoutPayment } from './checkout-payment'
 import { CheckoutProblem } from './checkout-screen-problem'
-import type { CheckoutWords } from './checkout-screen-words'
+import { useCheckoutWords } from './checkout-screen-words'
+import { type PayButtonProps, pickNewsName } from './pay-button-parts'
 import { ScreenButton } from './screen-button'
 
-interface CheckoutPayProps {
-  payment: CheckoutPayment
-  // What happened, in words. The focus goes there after a press.
-  newsRef: RefObject<ViewInstance | null>
-  // Already written, such as $84.20.
-  amount: string
-  // What it was before the last change.
-  amountBefore: string | null
-  // Something is missing, or there is no connection.
-  problem: string | null
-  // One line below the button, such as what somebody agrees to.
-  note: string | undefined
-  words: CheckoutWords
-  onPay: () => void
-  onCheckAgain: () => void
-  onOtherPayment: (() => void) | undefined
-}
-
-// The bottom of the checkout. While nobody knows whether a payment arrived,
+// The bottom of a checkout. While nobody knows whether a payment arrived,
 // there is no pay button at all.
-export function CheckoutPay({
+export function PayButton({
   payment,
   newsRef,
   amount,
-  amountBefore,
-  problem,
+  amountBefore = null,
+  problem = null,
   note,
-  words,
+  words: passedWords,
   onPay,
   onCheckAgain,
   onOtherPayment,
-}: CheckoutPayProps) {
+  style,
+}: PayButtonProps) {
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const { status } = payment
+  const words = useCheckoutWords(passedWords)
+  const status = payment?.status ?? 'ready'
   const isUnsure = status == 'unsure' || status == 'checking'
 
   if (isUnsure) {
     return (
-      <View style={styles.whole}>
+      <View style={[styles.whole, style]}>
         <View ref={newsRef} style={styles.sentence}>
           <Text style={styles.strong}>{words.unsure}</Text>
           <Text style={styles.quiet}>{words.unsureLine}</Text>
         </View>
-        <ScreenButton
-          isWaiting={status == 'checking'}
-          label={words.checkAgain}
-          variant="outline"
-          onPress={onCheckAgain}
-        />
+        {onCheckAgain != null && (
+          <ScreenButton
+            isWaiting={status == 'checking'}
+            label={words.checkAgain}
+            variant="outline"
+            onPress={onCheckAgain}
+          />
+        )}
       </View>
     )
   }
@@ -68,26 +58,10 @@ export function CheckoutPay({
   const isDeclined = status == 'declined'
   const payLabel = words.pay.replace('{amount}', amount)
 
-  function pickNews() {
-    if (isPaying) {
-      return 'paying'
-    }
-
-    if (problem != null) {
-      return `problem ${problem}`
-    }
-
-    if (status == 'ready') {
-      return `before ${amountBefore}`
-    }
-
-    return status
-  }
-
   return (
-    <View style={styles.whole}>
+    <View style={[styles.whole, style]}>
       <View ref={newsRef}>
-        <CrossFade name={pickNews()}>
+        <CrossFade name={pickNewsName({ status, problem, amountBefore })}>
           {isPaying && (
             <View style={styles.sentence}>
               <Text style={styles.strong}>
@@ -102,7 +76,7 @@ export function CheckoutPay({
           )}
 
           {isDeclined && problem == null && (
-            <CheckoutProblem message={payment.message ?? words.declined} />
+            <CheckoutProblem message={payment?.message ?? words.declined} />
           )}
 
           {status == 'not-charged' && problem == null && (
