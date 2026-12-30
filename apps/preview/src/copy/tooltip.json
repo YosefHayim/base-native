@@ -64,7 +64,7 @@
     {
       "name": "TooltipTrigger asChild",
       "kind": "boolean",
-      "notes": "Default false. The child is the control, such as a Button, and the trigger adds no button of its own."
+      "notes": "Default false. The child is the control, such as a Button, and the trigger adds no button of its own. It has to take onLongPress, like a Pressable or a Button: a finger that stays reads the hint, and the child is not pressed."
     },
     {
       "name": "Tooltip style",

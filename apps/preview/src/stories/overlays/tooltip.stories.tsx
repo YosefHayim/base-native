@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
@@ -112,4 +113,52 @@ async function reachTheButtonByTab({ canvas, userEvent }: PlayStep) {
 export const AroundAButton: Story = {
   render: showAroundAButton,
   play: reachTheButtonByTab,
+}
+
+function CountingButtonStory() {
+  const [pressCount, setPressCount] = useState(0)
+
+  function countPress() {
+    setPressCount(pressCount + 1)
+  }
+
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button label={copy.trigger} onPress={countPress} />
+        </TooltipTrigger>
+
+        <TooltipContent>{copy.tip}</TooltipContent>
+      </Tooltip>
+
+      <Text>{`Pressed ${pressCount}`}</Text>
+    </TooltipProvider>
+  )
+}
+
+function showCountingButton() {
+  return <CountingButtonStory />
+}
+
+// Somebody who holds a button reads its hint. The button is not pressed then.
+async function holdAndLetGo({ canvas, userEvent }: PlayStep) {
+  const button = canvas.getByRole('button', { name: copy.trigger })
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: button })
+  await new Promise(function waitLongerThanALongPress(resolve) {
+    setTimeout(resolve, 800)
+  })
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: button })
+
+  await expect(canvas.getByText('Pressed 0')).toBeVisible()
+
+  await userEvent.click(button)
+
+  await expect(canvas.getByText('Pressed 1')).toBeVisible()
+}
+
+export const HoldingDoesNotPress: Story = {
+  render: showCountingButton,
+  play: holdAndLetGo,
 }

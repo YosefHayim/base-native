@@ -1,6 +1,8 @@
 // How a tooltip works. How it looks is in tooltip.tsx.
 import {
+  cloneElement,
   createContext,
+  isValidElement,
   type ReactNode,
   type RefObject,
   useContext,
@@ -10,6 +12,7 @@ import {
   useState,
 } from 'react'
 import {
+  type GestureResponderEvent,
   type PointerEvent,
   Pressable,
   type StyleProp,
@@ -37,6 +40,7 @@ export interface TooltipProps {
 export interface TooltipTriggerProps {
   children: ReactNode
   // The child is the control, such as a Button. The trigger adds no button.
+  // It has to take onLongPress, which shows the hint to a finger.
   asChild?: boolean
   label?: string
   style?: StyleProp<ViewStyle>
@@ -65,8 +69,9 @@ interface TooltipShared {
   triggerRef: RefObject<ViewInstance | null>
 }
 
-// As long as a finger stays for a long press.
-const HOLD_MILLISECONDS = 500
+interface LongPressable {
+  onLongPress?: (event: GestureResponderEvent) => void
+}
 
 const SharedDelay = createContext(0)
 
@@ -118,30 +123,11 @@ export function TooltipOpener({
   const delay = useContext(SharedDelay)
   const { isOpen, changeOpen, triggerRef } = useTooltip()
   const [isWaiting, setIsWaiting] = useState(false)
-  const [isHeld, setIsHeld] = useState(false)
 
   const openNow = useEffectEvent(function openNow() {
     setIsWaiting(false)
     changeOpen(true)
   })
-
-  // A short touch only presses the child. A finger that stays asks for the hint.
-  useEffect(
-    function openAfterHolding() {
-      if (isHeld == false) {
-        return
-      }
-
-      const holding = setTimeout(function showHeldHint() {
-        openNow()
-      }, HOLD_MILLISECONDS)
-
-      return function stopHolding() {
-        clearTimeout(holding)
-      }
-    },
-    [isHeld],
-  )
 
   useEffect(
     function openAfterDelay() {
@@ -175,7 +161,6 @@ export function TooltipOpener({
 
   function closeHint() {
     setIsWaiting(false)
-    setIsHeld(false)
 
     if (isOpen) {
       changeOpen(false)
@@ -197,6 +182,21 @@ export function TooltipOpener({
   }
 
   if (asChild) {
+    if (isValidElement<LongPressable>(children) == false) {
+      throw new Error('TooltipTrigger asChild needs one element inside')
+    }
+
+    // With a long press of its own, the child is not pressed when the finger
+    // lifts after reading the hint.
+    function openForTheHeldFinger(event: GestureResponderEvent) {
+      if (isValidElement<LongPressable>(children)) {
+        children.props.onLongPress?.(event)
+      }
+
+      setIsWaiting(false)
+      changeOpen(true)
+    }
+
     return (
       <View
         collapsable={false}
@@ -207,13 +207,10 @@ export function TooltipOpener({
         onPointerLeave={closeHint}
         onTouchCancel={closeHint}
         onTouchEnd={closeHint}
-        onTouchStart={function startHolding() {
-          setIsHeld(true)
-        }}
         ref={triggerRef}
         style={style}
       >
-        {children}
+        {cloneElement(children, { onLongPress: openForTheHeldFinger })}
       </View>
     )
   }

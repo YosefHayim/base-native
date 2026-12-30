@@ -27,9 +27,18 @@ export function TooltipTrigger({
 }: TooltipTriggerProps) {
   const styles = useStyles(createStyles)
 
+  let face: ReactNode = (
+    <TooltipWords style={styles.triggerWords}>{children}</TooltipWords>
+  )
+
+  // The control of the app goes in as it is, so that it gets the long press.
+  if (settings.asChild) {
+    face = children
+  }
+
   return (
     <TooltipOpener {...settings} style={[styles.root, style]}>
-      <TooltipWords style={styles.triggerWords}>{children}</TooltipWords>
+      {face}
     </TooltipOpener>
   )
 }
