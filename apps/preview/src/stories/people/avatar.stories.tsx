@@ -41,6 +41,27 @@ function showPhotos() {
   )
 }
 
+// A bundler gives a photo of the app's own files as a number or an object.
+function showPhotoOfTheApp() {
+  return (
+    <Avatar entrance="none" name="Photo of the app">
+      <AvatarImage src={{ uri: PICTURE_THAT_LOADS }} alt="Bundled photo" />
+    </Avatar>
+  )
+}
+
+async function showTheBundledPhoto({ canvas }: PlayStep) {
+  await waitFor(async function findThePhoto() {
+    const photo = canvas.getByRole('img', { name: 'Bundled photo' })
+    await expect(photo).toHaveAttribute('src', PICTURE_THAT_LOADS)
+  })
+}
+
+export const PhotoOfTheApp: Story = {
+  render: showPhotoOfTheApp,
+  play: showTheBundledPhoto,
+}
+
 function showLetters() {
   return (
     <Avatar entrance="none">

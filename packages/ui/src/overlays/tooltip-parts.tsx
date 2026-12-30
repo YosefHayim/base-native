@@ -1,6 +1,8 @@
 // How a tooltip works. How it looks is in tooltip.tsx.
 import {
+  cloneElement,
   createContext,
+  isValidElement,
   type ReactNode,
   type RefObject,
   useContext,
@@ -10,8 +12,11 @@ import {
   useState,
 } from 'react'
 import {
+  type GestureResponderEvent,
+  type PointerEvent,
   Pressable,
   type StyleProp,
+  View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
@@ -19,6 +24,7 @@ import {
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
+import { isFocusFromTab } from './floating-panel-page'
 import { PANEL_GAP, type PanelSide } from './floating-panel-rules'
 
 export interface TooltipProps {
@@ -26,12 +32,16 @@ export interface TooltipProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   children: ReactNode
+  // The box around the trigger. The bubble has its own on TooltipContent.
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 export interface TooltipTriggerProps {
   children: ReactNode
+  // The child is the control, such as a Button. The trigger adds no button.
+  // It has to take onLongPress, which shows the hint to a finger.
+  asChild?: boolean
   label?: string
   style?: StyleProp<ViewStyle>
 }
@@ -54,10 +64,13 @@ interface TooltipBubbleProps extends TooltipContentProps {
 }
 
 interface TooltipShared {
-  bubbleStyle: StyleProp<ViewStyle>
   isOpen: boolean
   changeOpen: (nextOpen: boolean) => void
   triggerRef: RefObject<ViewInstance | null>
+}
+
+interface LongPressable {
+  onLongPress?: (event: GestureResponderEvent) => void
 }
 
 const SharedDelay = createContext(0)
@@ -92,10 +105,8 @@ export function TooltipState({
   )
 
   return (
-    <Entrance preset={entrance} style={rootStyle}>
-      <SharedTooltip
-        value={{ bubbleStyle: style, isOpen, changeOpen, triggerRef }}
-      >
+    <Entrance preset={entrance} style={[rootStyle, style]}>
+      <SharedTooltip value={{ isOpen, changeOpen, triggerRef }}>
         {children}
       </SharedTooltip>
     </Entrance>
@@ -103,7 +114,12 @@ export function TooltipState({
 }
 
 // Opens after the delay, on hover, focus or a held finger.
-export function TooltipOpener({ children, label, style }: TooltipTriggerProps) {
+export function TooltipOpener({
+  children,
+  asChild = false,
+  label,
+  style,
+}: TooltipTriggerProps) {
   const delay = useContext(SharedDelay)
   const { isOpen, changeOpen, triggerRef } = useTooltip()
   const [isWaiting, setIsWaiting] = useState(false)
@@ -151,6 +167,54 @@ export function TooltipOpener({ children, label, style }: TooltipTriggerProps) {
     }
   }
 
+  // Not after a press, and not when a closing menu gives the focus back.
+  function openForTheTabKey() {
+    if (isFocusFromTab()) {
+      openSoon()
+    }
+  }
+
+  // A browser also sends this for a finger, which has to stay first.
+  function openForTheMouse({ nativeEvent }: PointerEvent) {
+    if (nativeEvent.pointerType != 'touch') {
+      openSoon()
+    }
+  }
+
+  if (asChild) {
+    if (isValidElement<LongPressable>(children) == false) {
+      throw new Error('TooltipTrigger asChild needs one element inside')
+    }
+
+    // With a long press of its own, the child is not pressed when the finger
+    // lifts after reading the hint.
+    function openForTheHeldFinger(event: GestureResponderEvent) {
+      if (isValidElement<LongPressable>(children)) {
+        children.props.onLongPress?.(event)
+      }
+
+      setIsWaiting(false)
+      changeOpen(true)
+    }
+
+    return (
+      <View
+        collapsable={false}
+        onBlur={closeHint}
+        onFocus={openForTheTabKey}
+        onPointerDown={closeHint}
+        onPointerEnter={openForTheMouse}
+        onPointerLeave={closeHint}
+        onTouchCancel={closeHint}
+        onTouchEnd={closeHint}
+        ref={triggerRef}
+        style={style}
+      >
+        {cloneElement(children, { onLongPress: openForTheHeldFinger })}
+      </View>
+    )
+  }
+
   return (
     <Pressable
       accessibilityLabel={label}
@@ -178,7 +242,7 @@ export function TooltipBubble({
   cardStyle,
   style,
 }: TooltipBubbleProps) {
-  const { bubbleStyle, isOpen, changeOpen, triggerRef } = useTooltip()
+  const { isOpen, changeOpen, triggerRef } = useTooltip()
 
   function closeHint() {
     changeOpen(false)
@@ -195,7 +259,7 @@ export function TooltipBubble({
       onClose={closeHint}
       role="tooltip"
       side={side}
-      style={[cardStyle, bubbleStyle, style]}
+      style={[cardStyle, style]}
     >
       {children}
     </FloatingPanel>

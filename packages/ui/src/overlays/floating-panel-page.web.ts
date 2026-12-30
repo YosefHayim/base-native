@@ -43,6 +43,7 @@ interface PageEvent {
   key: string
   metaKey: boolean
   pointerType: string
+  shiftKey: boolean
   target: unknown
   preventDefault: () => void
   stopPropagation: () => void
@@ -92,13 +93,24 @@ const OPENER = `[aria-haspopup], ${FOCUSABLE}`
 const TYPING_PAUSE_MILLISECONDS = 600
 
 let wasKeyPressedLast = false
+let wasTabPressedLast = false
 
-function rememberKey() {
+function rememberKey({ key }: PageEvent) {
   wasKeyPressedLast = true
+
+  // Shift on its way to Shift and Tab changes nothing.
+  if (key != 'Shift') {
+    wasTabPressedLast = key == 'Tab'
+  }
 }
 
 function rememberPointer() {
   wasKeyPressedLast = false
+  wasTabPressedLast = false
+}
+
+export function isFocusFromTab() {
+  return wasTabPressedLast
 }
 
 // Pages are also built ahead of time, where there is no document.
@@ -617,7 +629,11 @@ function readKeyAlong(key: string, isRightToLeft: boolean): string {
 
 // A right click opens the menu at the mouse. The menu key and Shift with F10
 // send the same event, and then it opens at the button.
-export function followContextMenu({ button, onOpen }: MenuButton) {
+export function followContextMenu({
+  button,
+  opensByEnter,
+  onOpen,
+}: MenuButton) {
   if (isPageElement(button) == false) {
     return stopNothing
   }
@@ -647,9 +663,12 @@ export function followContextMenu({ button, onOpen }: MenuButton) {
     onOpen({ left, top: bottom })
   }
 
-  // A Mac has no menu key, so Enter opens it there too.
+  // A Mac has no menu key, so Enter opens it there too, where it is free.
   function openByKey(event: PageEvent) {
-    if (event.key == 'Enter' || event.key == 'ContextMenu') {
+    const isMenuKey =
+      event.key == 'ContextMenu' || (event.shiftKey && event.key == 'F10')
+
+    if (isMenuKey || (opensByEnter && event.key == 'Enter')) {
       event.preventDefault()
       openAtButton()
     }
@@ -734,7 +753,15 @@ export function nameRole(element: unknown, role: string) {
 // A closed hint has no words, so a screen reader then ignores this.
 export function describeButton(button: unknown, hint: unknown) {
   if (isPageElement(button) && isPageElement(hint)) {
-    button.setAttribute('aria-describedby', hint.id)
+    let describedPart = button
+
+    // A plain box around a child is no button: the button is inside. A dialog
+    // has a role, and keeps its own description.
+    if (button.matches('div:not([role])')) {
+      describedPart = button.querySelector(FOCUSABLE) ?? button
+    }
+
+    describedPart.setAttribute('aria-describedby', hint.id)
   }
 }
 

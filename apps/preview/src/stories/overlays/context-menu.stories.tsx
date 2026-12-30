@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
-import { expect, screen } from 'storybook/test'
+import { Pressable, StyleSheet, Text } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -149,4 +149,68 @@ export const LongPress: Story = {
 
 export const Variants: Story = {
   render: showVariants,
+}
+
+function PressableRow() {
+  const [pressCount, setPressCount] = useState(0)
+
+  function openRow() {
+    setPressCount(pressCount + 1)
+  }
+
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger asChild>
+        <Pressable
+          accessibilityRole="button"
+          onPress={openRow}
+          style={styles.row}
+        >
+          <Text style={styles.rowLabel}>{copy.rowLabel}</Text>
+        </Pressable>
+      </ContextMenuTrigger>
+
+      <ContextMenuContent>
+        <ContextMenuLabel>{copy.menuLabel}</ContextMenuLabel>
+        <ContextMenuItem>{copy.firstAction}</ContextMenuItem>
+      </ContextMenuContent>
+
+      <Text>{`Opened ${pressCount}`}</Text>
+    </ContextMenu>
+  )
+}
+
+function showPressableRow() {
+  return <PressableRow />
+}
+
+async function pressAndRightClick({ canvas, userEvent }: PlayStep) {
+  const row = canvas.getByRole('button', { name: copy.rowLabel })
+
+  await expect(canvas.getAllByRole('button')).toHaveLength(1)
+
+  // The menu of the story before may still be fading out.
+  await waitFor(async function waitForNoMenu() {
+    await expect(screen.queryByText(copy.menuLabel)).toBeNull()
+  })
+
+  await userEvent.click(row)
+  row.focus()
+  await userEvent.keyboard('{Enter}')
+
+  // Both open the row, and neither opens the menu.
+  await expect(canvas.getByText('Opened 2')).toBeVisible()
+  await expect(screen.queryByText(copy.menuLabel)).toBeNull()
+
+  await userEvent.pointer([{ keys: '[MouseRight]', target: row }])
+
+  await waitFor(async function showTheMenu() {
+    await expect(screen.getByText(copy.menuLabel)).toBeVisible()
+  })
+  await expect(canvas.getByText('Opened 2')).toBeVisible()
+}
+
+export const AroundAPressableRow: Story = {
+  render: showPressableRow,
+  play: pressAndRightClick,
 }

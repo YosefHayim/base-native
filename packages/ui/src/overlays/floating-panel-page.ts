@@ -27,6 +27,8 @@ export interface KeyboardPanel {
 
 export interface MenuButton {
   button: unknown
+  // False around a child that does something of its own on Enter.
+  opensByEnter: boolean
   onOpen: (point: WindowPoint) => void
 }
 
@@ -44,6 +46,11 @@ export function followPanelKeys(_panel: KeyboardPanel): () => void {
 
 export function followTriggerKeys(_triggerBar: TriggerBar): () => void {
   return stopNothing
+}
+
+// On a phone only a keyboard or a screen reader moves the focus to a view.
+export function isFocusFromTab(): boolean {
+  return true
 }
 
 // A long press opens the menu there.

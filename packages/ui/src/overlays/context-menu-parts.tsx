@@ -1,6 +1,8 @@
 // How a context menu works. How it looks is in context-menu.tsx.
 import {
+  cloneElement,
   createContext,
+  isValidElement,
   type ReactNode,
   type RefObject,
   useContext,
@@ -13,6 +15,7 @@ import {
   type GestureResponderEvent,
   Pressable,
   type StyleProp,
+  View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
@@ -40,6 +43,10 @@ interface MenuOpen {
   triggerRef: RefObject<ViewInstance | null>
   pressPoint: WindowPoint | null
   openAt: (point: WindowPoint) => void
+}
+
+interface LongPressable {
+  onLongPress?: (event: GestureResponderEvent) => void
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
@@ -84,10 +91,14 @@ export function ContextMenu({
 
 export function ContextMenuTrigger({
   children,
+  asChild = false,
   label,
   style,
 }: {
   children: ReactNode
+  // The child is the control, such as a row that opens on a press. It has to be
+  // something that takes onLongPress, such as a Pressable or a Button.
+  asChild?: boolean
   label?: string
   style?: StyleProp<ViewStyle>
 }) {
@@ -96,6 +107,7 @@ export function ContextMenuTrigger({
   const listen = useEffectEvent(function listen() {
     return followContextMenu({
       button: triggerRef.current,
+      opensByEnter: asChild == false,
       onOpen: function openMenu(point) {
         openAt(point)
       },
@@ -108,6 +120,18 @@ export function ContextMenuTrigger({
 
   function openAtFinger({ nativeEvent }: GestureResponderEvent) {
     openAt(readWindowPoint(nativeEvent))
+  }
+
+  if (asChild) {
+    if (isValidElement<LongPressable>(children) == false) {
+      throw new Error('ContextMenuTrigger asChild needs one element inside')
+    }
+
+    return (
+      <View collapsable={false} ref={triggerRef} style={style}>
+        {cloneElement(children, { onLongPress: openAtFinger })}
+      </View>
+    )
   }
 
   return (

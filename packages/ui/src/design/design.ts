@@ -129,7 +129,8 @@ const lightColors: DesignColors = {
   destructiveForeground: '#ffffff',
   destructivePressed: '#b91c1c',
   secondaryPressed: '#e0e0e3',
-  transparent: 'transparent',
+  // Not 'transparent': Android draws text of that color black.
+  transparent: '#00000001',
   codePlain: '#000000',
   codeKeyword: '#AF00DB',
   codeString: '#A31515',
@@ -169,7 +170,7 @@ const darkColors: DesignColors = {
   destructiveForeground: '#fafafa',
   destructivePressed: '#b91c1c',
   secondaryPressed: '#3f3f46',
-  transparent: 'transparent',
+  transparent: '#00000001',
   codePlain: '#D4D4D4',
   codeKeyword: '#C586C0',
   codeString: '#CE9178',
