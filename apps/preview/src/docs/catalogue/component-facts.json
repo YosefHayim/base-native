@@ -15,7 +15,7 @@
     },
     "npx touchmade add action-sheet": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 16,
       "needsSvg": false,
       "sourceFile": "overlays/action-sheet.tsx"
     },
@@ -681,7 +681,7 @@
     },
     "npx touchmade add floating-toolbar": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 17,
       "needsSvg": true,
       "sourceFile": "buttons/floating-toolbar.tsx"
     },
@@ -837,7 +837,7 @@
     },
     "npx touchmade add icon": {
       "files": 1,
-      "kilobytes": 4,
+      "kilobytes": 1,
       "needsSvg": true,
       "sourceFile": "icons/icon.tsx"
     },
@@ -1191,7 +1191,7 @@
     },
     "npx touchmade add native-select": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 10,
       "needsSvg": true,
       "sourceFile": "choices/native-select.tsx"
     },
@@ -1389,7 +1389,7 @@
     },
     "npx touchmade add popover": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 6,
       "needsSvg": false,
       "sourceFile": "overlays/popover.tsx"
     },
@@ -1677,7 +1677,7 @@
     },
     "npx touchmade add select": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 11,
       "needsSvg": true,
       "sourceFile": "choices/select.tsx"
     },
@@ -1893,7 +1893,7 @@
     },
     "npx touchmade add swipe-action": {
       "files": 1,
-      "kilobytes": 21,
+      "kilobytes": 26,
       "needsSvg": false,
       "sourceFile": "lists-and-tables/swipe-action.tsx"
     },
