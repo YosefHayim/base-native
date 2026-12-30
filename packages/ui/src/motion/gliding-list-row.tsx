@@ -1,11 +1,12 @@
 import {
+  type ComponentRef,
   type ReactNode,
   useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, type View } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
@@ -54,7 +55,7 @@ export function GlidingListRow({
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
   const isRightToLeft = useRightToLeft()
-  const rowRef = useRef<unknown>(null)
+  const rowRef = useRef<ComponentRef<typeof View>>(null)
   const placeRef = useRef<RowPlace | null>(null)
   const glideRef = useRef<Glide | null>(null)
   const across = useAnimatedValue(0)
