@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { CHANGE_MILLISECONDS } from '../hooks/use-glide'
@@ -38,6 +38,11 @@ interface TickBesidePlotProps extends TickProps {
 interface AxisProps {
   scale: ChartScale
   size: PlotSize
+}
+
+interface GridProps extends AxisProps {
+  // Instead of the grid line of the kit.
+  lineStyle?: StyleProp<ViewStyle>
 }
 
 interface LabelsProps {
@@ -110,7 +115,7 @@ function TickBesidePlot({ tick, size, writeAmount }: TickBesidePlotProps) {
   )
 }
 
-export function LevelLines({ scale, size }: AxisProps) {
+export function LevelLines({ scale, size, lineStyle }: GridProps) {
   const styles = useStyles(createStyles)
 
   return scale.ticks.map(function showLine(tick) {
@@ -119,11 +124,13 @@ export function LevelLines({ scale, size }: AxisProps) {
       opacity: fadeBeyondPlot(tick, size),
     }
 
-    return <View key={tick.amount} style={[styles.levelLine, place]} />
+    return (
+      <View key={tick.amount} style={[styles.levelLine, lineStyle, place]} />
+    )
   })
 }
 
-export function UprightLines({ scale, size }: AxisProps) {
+export function UprightLines({ scale, size, lineStyle }: GridProps) {
   const styles = useStyles(createStyles)
 
   return (
@@ -134,7 +141,12 @@ export function UprightLines({ scale, size }: AxisProps) {
           opacity: fadeBeyondPlot(tick, size),
         }
 
-        return <View key={tick.amount} style={[styles.uprightLine, place]} />
+        return (
+          <View
+            key={tick.amount}
+            style={[styles.uprightLine, lineStyle, place]}
+          />
+        )
       })}
     </View>
   )
