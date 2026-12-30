@@ -2,47 +2,32 @@ import { type ReactNode, useState } from 'react'
 import {
   KeyboardAvoidingView,
   type LayoutChangeEvent,
-  Pressable,
-  type PressableStateCallbackType,
   ScrollView,
   type StyleProp,
   StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
-import { ChatInput } from '../chat/chat-input'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { SendIcon } from '../icons/single/send-glyph'
-import { Entrance } from '../motion/entrance'
-import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar'
-import type { DrawnPerson } from '../people/people-description'
 import { Text } from '../words-and-labels/text'
-import { CallButton } from './call-button'
-import { CallRings } from './call-rings'
+import { CallAnswerButtons } from './call-answer-buttons'
 import { CallShade } from './call-shade'
+import { CallerFace, type CallPerson } from './caller-face'
 import {
-  englishIncomingCallScreenWords,
   type IncomingCallWords,
+  useIncomingCallWords,
 } from './incoming-call-screen-words'
+import { QuickReplies } from './quick-replies'
 import { ScreenButton } from './screen-button'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 
 export type CallKind = 'voice' | 'video'
 
+export type { CallPerson } from './caller-face'
 export type { IncomingCallWords } from './incoming-call-screen-words'
-
-export interface CallPerson {
-  name: string
-  photo?: string | undefined
-  // How their drawn face looks, as in Avatar.
-  person?: Partial<DrawnPerson> | undefined
-  // Your own picture in the circle instead of a photo, such as PersonDrawing.
-  portrait?: ReactNode
-}
 
 interface IncomingCallScreenProps {
   // Another id starts the screen over, so nothing meant for one caller is
@@ -94,11 +79,7 @@ function OneIncomingCall({
   style,
 }: Omit<IncomingCallScreenProps, 'callId'>) {
   const styles = useStyles(createStyles)
-  const words = useWords(
-    'incomingCallScreen',
-    englishIncomingCallScreenWords,
-    passedWords,
-  )
+  const words = useIncomingCallWords(passedWords)
   const { send, isSending, problem } = useScreenSend(words.failed)
 
   const [isSilenced, setIsSilenced] = useState(false)
@@ -167,6 +148,20 @@ function OneIncomingCall({
     })
   }
 
+  let silenceCall: (() => void) | undefined
+  let startWriting: (() => void) | undefined
+
+  if (onSilence != null && isSilenced == false) {
+    silenceCall = silence
+  }
+
+  if (onReply != null) {
+    startWriting = function startWriting() {
+      setIsWriting(true)
+    }
+  }
+
+  // Each part below is one area. To take an area out, delete it.
   return (
     <KeyboardAvoidingView
       behavior="padding"
@@ -216,13 +211,13 @@ function OneIncomingCall({
 
         {hasPicture == false && hasRoomForFace && (
           <CallerFace
-            isRinging={
+            person={person}
+            ringing={
               isRinging &&
               isSilenced == false &&
               isSending == false &&
               isWriting == false
             }
-            person={person}
           />
         )}
       </ScrollView>
@@ -238,11 +233,11 @@ function OneIncomingCall({
         )}
 
         {isRinging && isWriting && (
-          <ReplyChoices
+          <QuickReplies
             disabled={isSending}
+            name={person.name}
             ownReply={ownReply}
-            words={words}
-            title={words.replyTitle(person.name)}
+            words={passedWords}
             onOwnReplyChange={setOwnReply}
             onBack={function goBack() {
               setIsWriting(false)
@@ -252,65 +247,16 @@ function OneIncomingCall({
         )}
 
         {isRinging && isWriting == false && (
-          <>
-            <View style={styles.smallActions}>
-              {onSilence != null && isSilenced == false && (
-                <CallButton
-                  disabled={isSending}
-                  isOnPicture={hasPicture}
-                  icon="bell-off"
-                  label={words.silence}
-                  onPress={silence}
-                />
-              )}
-              {onReply != null && (
-                <CallButton
-                  disabled={isSending}
-                  isOnPicture={hasPicture}
-                  icon="chat"
-                  label={words.answerWithMessage}
-                  onPress={function startWriting() {
-                    setIsWriting(true)
-                  }}
-                />
-              )}
-              {kind == 'video' && (
-                <CallButton
-                  disabled={isSending}
-                  isOnPicture={hasPicture}
-                  icon="video"
-                  isCrossed={true}
-                  label={words.withoutVideo}
-                  onPress={function acceptWithoutVideo() {
-                    accept('voice')
-                  }}
-                />
-              )}
-            </View>
-
-            <View style={styles.mainActions}>
-              <CallButton
-                disabled={isSending}
-                icon="phone"
-                isOnPicture={hasPicture}
-                label={words.decline}
-                size="lg"
-                variant="end"
-                onPress={onDecline}
-              />
-              <CallButton
-                icon={pickAcceptIcon(kind)}
-                isOnPicture={hasPicture}
-                isWaiting={isSending}
-                label={words.accept}
-                size="lg"
-                variant="accept"
-                onPress={function acceptCall() {
-                  accept(kind)
-                }}
-              />
-            </View>
-          </>
+          <CallAnswerButtons
+            kind={kind}
+            waiting={isSending}
+            onPicture={hasPicture}
+            words={passedWords}
+            onAccept={accept}
+            onDecline={onDecline}
+            onSilence={silenceCall}
+            onMessage={startWriting}
+          />
         )}
 
         {isRinging == false && (
@@ -332,126 +278,6 @@ function OneIncomingCall({
   )
 }
 
-interface CallerFaceProps {
-  person: CallPerson
-  isRinging: boolean
-}
-
-function CallerFace({ person, isRinging }: CallerFaceProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-
-  return (
-    <View aria-hidden={true} style={styles.facePlace}>
-      {isRinging && <CallRings color={design.foreground} side={FACE_SIDE} />}
-
-      {person.portrait != null && (
-        <View style={styles.portrait}>{person.portrait}</View>
-      )}
-
-      {person.portrait == null && (
-        <View style={styles.face}>
-          <Avatar
-            entrance="none"
-            name={person.name}
-            person={person.person}
-            size="xl"
-          >
-            {person.photo != null && <AvatarImage src={person.photo} />}
-          </Avatar>
-        </View>
-      )}
-    </View>
-  )
-}
-
-interface ReplyChoicesProps {
-  title: string
-  words: IncomingCallWords
-  disabled: boolean
-  ownReply: string
-  onOwnReplyChange: (text: string) => void
-  onReply: (text: string) => void
-  onBack: () => void
-}
-
-function ReplyChoices({
-  title,
-  words,
-  disabled,
-  ownReply,
-  onOwnReplyChange,
-  onReply,
-  onBack,
-}: ReplyChoicesProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-
-  // The field empties itself. The words stay until they really went out.
-  function sendOwnReply(text: string) {
-    onOwnReplyChange(text)
-    onReply(text)
-  }
-
-  function pickReplyLook({ pressed }: PressableStateCallbackType) {
-    return [styles.reply, pressed && styles.replyPressed]
-  }
-
-  return (
-    <Entrance preset="rise" style={styles.replies}>
-      <Text accessibilityRole="header" style={styles.repliesTitle}>
-        {title}
-      </Text>
-
-      {words.replies.map(function showReply(text) {
-        return (
-          <Pressable
-            accessibilityLabel={text}
-            accessibilityRole="button"
-            disabled={disabled}
-            key={text}
-            style={pickReplyLook}
-            onPress={function chooseReply() {
-              onReply(text)
-            }}
-          >
-            <Text style={styles.replyText}>{text}</Text>
-            <SendIcon color={design.mutedForeground} height={18} width={18} />
-          </Pressable>
-        )
-      })}
-
-      <ChatInput
-        disabled={disabled}
-        entrance="none"
-        label={words.ownReply}
-        maxLines={3}
-        placeholder={words.ownReply}
-        words={{ send: words.send }}
-        value={ownReply}
-        onChangeText={onOwnReplyChange}
-        onSend={sendOwnReply}
-      />
-
-      <ScreenButton
-        disabled={disabled}
-        label={words.backToCall}
-        variant="quiet"
-        onPress={onBack}
-      />
-    </Entrance>
-  )
-}
-
-function pickAcceptIcon(kind: CallKind) {
-  if (kind == 'video') {
-    return 'video'
-  }
-
-  return 'phone'
-}
-
-const FACE_SIDE = 128
 const HEIGHT_WITH_FACE = 290
 const HEIGHT_WITH_NAME = 111
 const WIDEST_CONTENT = 440
@@ -509,21 +335,6 @@ function createStyles(design: Design) {
       lineHeight: 21,
       textAlign: 'center',
     },
-    facePlace: {
-      flex: 1,
-      minHeight: FACE_SIDE + 40,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    portrait: {
-      width: FACE_SIDE,
-      height: FACE_SIDE,
-      overflow: 'hidden',
-      borderRadius: FACE_SIDE / 2,
-    },
-    face: {
-      transform: [{ scale: FACE_SIDE / pickAvatarSize('xl', design) }],
-    },
     footer: {
       width: '100%',
       maxWidth: WIDEST_CONTENT,
@@ -547,48 +358,8 @@ function createStyles(design: Design) {
       color: design.destructiveForeground,
       backgroundColor: design.destructive,
     },
-    smallActions: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      gap: 12,
-    },
-    mainActions: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      paddingHorizontal: 16,
-    },
     afterwards: {
       gap: 12,
-    },
-    replies: {
-      gap: 8,
-    },
-    repliesTitle: {
-      paddingBottom: 6,
-      color: design.foreground,
-      fontSize: 17,
-      fontWeight: '600',
-      lineHeight: 23,
-    },
-    reply: {
-      minHeight: 52,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 12,
-      paddingVertical: 8,
-      paddingHorizontal: 16,
-      borderRadius: design.radiusExtraLarge,
-      borderCurve: 'continuous',
-      backgroundColor: design.secondary,
-    },
-    replyPressed: {
-      backgroundColor: design.secondaryPressed,
-    },
-    replyText: {
-      flex: 1,
-      color: design.secondaryForeground,
-      fontSize: 16,
-      lineHeight: 22,
     },
   })
 

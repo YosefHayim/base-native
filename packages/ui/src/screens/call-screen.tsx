@@ -7,25 +7,28 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { useBackButton } from '../hooks/use-back-button'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Text } from '../words-and-labels/text'
-import { CallButton } from './call-button'
+import { CallButtons } from './call-buttons'
 import { CallFloatingTile } from './call-floating-tile'
+import { CallPicture } from './call-picture'
 import {
   type CallConnection,
   type CallWarning,
   pickCallWarning,
   type TileCorner,
   type TileRoom,
-  type TileSize,
   writeCallTime,
 } from './call-rules'
 import {
@@ -34,14 +37,14 @@ import {
   pickSmallSize,
   ShrinkingRoom,
   SmallCall,
-  SpeakingFace,
   WarningBar,
 } from './call-screen-parts'
-import { type CallWords, englishCallScreenWords } from './call-screen-words'
+import { type CallWords, useCallWords } from './call-screen-words'
 import { CallShade } from './call-shade'
 import { ScreenButton } from './screen-button'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { useCallSeconds } from './use-call-seconds'
+import { YourPicture } from './your-picture'
 
 export type { CallConnection } from './call-rules'
 export type { CallPerson } from './call-screen-parts'
@@ -119,7 +122,7 @@ export function CallScreen({
   style,
 }: CallScreenProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('callScreen', englishCallScreenWords, passedWords)
+  const words = useCallWords(passedWords)
 
   const [isSmall, changeSmall] = useOwnValue(passedSmall, false, onSmallChange)
 
@@ -165,29 +168,11 @@ export function CallScreen({
     changeSmall(true)
   })
 
-  let secondButton: ReactNode = onSpeakerChange != null && (
-    <CallButton
-      icon="volume"
-      isOnPicture={hasBigVideo}
-      label={words.speaker}
-      pressed={isOnSpeaker}
-      variant={pickSwitchVariant(isOnSpeaker)}
-      onPress={function toggleSpeaker() {
-        onSpeakerChange(isOnSpeaker == false)
-      }}
-    />
-  )
+  let flipCamera: (() => void) | undefined
 
   // A video call is always on the speaker, so the camera takes its place.
-  if (hasYourPicture && onFlipCamera != null) {
-    secondButton = (
-      <CallButton
-        icon="refresh"
-        isOnPicture={hasBigVideo}
-        label={words.flip}
-        onPress={onFlipCamera}
-      />
-    )
+  if (hasYourPicture) {
+    flipCamera = onFlipCamera
   }
 
   let line = time
@@ -207,6 +192,7 @@ export function CallScreen({
     news = words.ended
   }
 
+  // Each part below is one area. To take an area out, delete it.
   return (
     <View
       pointerEvents="box-none"
@@ -275,21 +261,15 @@ export function CallScreen({
             )}
           </View>
 
-          <View style={styles.middle}>
-            {hasBigVideo == false && (
-              <SpeakingFace
-                flyingPictureId={flyingPictureId}
-                isCalling={status == 'calling'}
-                level={theirLevel}
-                person={person}
-              />
-            )}
-            {hasBigVideo == false && hasYourPicture && (
-              <Text style={styles.line}>
-                {words.theirVideoOff(person.name)}
-              </Text>
-            )}
-          </View>
+          <CallPicture
+            calling={status == 'calling'}
+            flyingPictureId={flyingPictureId}
+            hidden={hasBigVideo}
+            level={theirLevel}
+            person={person}
+            videoOff={hasYourPicture}
+            words={passedWords}
+          />
 
           {isOver == false && (
             <View style={styles.warningPlace}>
@@ -307,44 +287,18 @@ export function CallScreen({
           )}
 
           {isOver == false && (
-            <View style={styles.buttons}>
-              {onMutedChange != null && (
-                <CallButton
-                  icon="microphone"
-                  isCrossed={isMuted}
-                  isOnPicture={hasBigVideo}
-                  label={pickMuteLabel(isMuted, words)}
-                  pressed={isMuted}
-                  variant={pickSwitchVariant(isMuted)}
-                  onPress={function toggleMuted() {
-                    onMutedChange(isMuted == false)
-                  }}
-                />
-              )}
-
-              {secondButton}
-
-              {onVideoChange != null && (
-                <CallButton
-                  icon="video"
-                  isOnPicture={hasBigVideo}
-                  label={words.video}
-                  pressed={isFilming}
-                  variant={pickSwitchVariant(isFilming)}
-                  onPress={function toggleVideo() {
-                    onVideoChange(isFilming == false)
-                  }}
-                />
-              )}
-
-              <CallButton
-                icon="phone"
-                isOnPicture={hasBigVideo}
-                label={words.end}
-                variant="end"
-                onPress={onEnd}
-              />
-            </View>
+            <CallButtons
+              muted={isMuted}
+              onMutedChange={onMutedChange}
+              speaker={isOnSpeaker}
+              onSpeakerChange={onSpeakerChange}
+              video={isFilming}
+              onVideoChange={onVideoChange}
+              onFlipCamera={flipCamera}
+              onHangUp={onEnd}
+              onPicture={hasBigVideo}
+              words={passedWords}
+            />
           )}
 
           {isOver && (
@@ -362,12 +316,12 @@ export function CallScreen({
             </View>
           )}
 
-          {hasYourPicture && room.width > 0 && (
+          {hasYourPicture && (
             <YourPicture
-              hasWarning={warning != null}
               insets={insets}
+              raised={warning != null}
               room={room}
-              words={words}
+              words={passedWords}
             >
               {yourVideo}
             </YourPicture>
@@ -411,52 +365,6 @@ function useFirstCorner(): TileCorner {
   return 'topRight'
 }
 
-interface YourPictureProps {
-  children: ReactNode
-  hasWarning: boolean
-  room: TileSize
-  insets: ScreenInsets
-  words: CallWords
-}
-
-function YourPicture({
-  children,
-  hasWarning,
-  room,
-  insets,
-  words,
-}: YourPictureProps) {
-  const [corner, setCorner] = useState(useFirstCorner())
-  let bottom = insets.bottom + ROOM_UNDER_YOUR_PICTURE
-
-  // Moves up by itself, so it never lies on the words.
-  if (hasWarning) {
-    bottom += WARNING_HEIGHT
-  }
-
-  const place: TileRoom = {
-    room,
-    tile: YOUR_PICTURE_SIZE,
-    edges: {
-      top: insets.top + ROOM_OVER_YOUR_PICTURE,
-      bottom,
-      side: 16,
-    },
-  }
-
-  return (
-    <CallFloatingTile
-      corner={corner}
-      label={words.yourPicture}
-      moveLabel={words.moveToCorner}
-      place={place}
-      onCornerChange={setCorner}
-    >
-      {children}
-    </CallFloatingTile>
-  )
-}
-
 interface MakeSmallButtonProps {
   label: string
   isOnPicture: boolean
@@ -488,30 +396,10 @@ function MakeSmallButton({
   )
 }
 
-function pickSwitchVariant(isOn: boolean) {
-  if (isOn) {
-    return 'on'
-  }
-
-  return 'quiet'
-}
-
-function pickMuteLabel(isMuted: boolean, words: CallWords) {
-  if (isMuted) {
-    return words.muted
-  }
-
-  return words.mute
-}
-
 // A film stands in a dark room, in light and in dark.
 const DARK_ROOM = '#111113'
 
-const YOUR_PICTURE_SIZE = { width: 104, height: 146 }
-const ROOM_OVER_YOUR_PICTURE = 112
 const SMALL_ARRIVES_AFTER = 170
-const ROOM_UNDER_YOUR_PICTURE = 144
-const WARNING_HEIGHT = 64
 const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
@@ -578,14 +466,6 @@ function createStyles(design: Design) {
       fontVariant: ['tabular-nums'],
       textAlign: 'center',
     },
-    middle: {
-      flex: 1,
-      minHeight: 0,
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 20,
-      paddingHorizontal: 24,
-    },
     // Keeps its place while empty, so nothing jumps when something goes wrong.
     warningPlace: {
       width: '100%',
@@ -595,12 +475,6 @@ function createStyles(design: Design) {
       justifyContent: 'flex-end',
       marginBottom: 20,
       paddingHorizontal: 16,
-    },
-    buttons: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      gap: 4,
-      paddingHorizontal: 8,
     },
     afterwards: {
       width: '100%',
