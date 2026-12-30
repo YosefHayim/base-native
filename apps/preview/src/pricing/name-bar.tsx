@@ -5,6 +5,8 @@ import { Icon, type IconName } from 'touchmade/icon'
 
 import words from '@/copy/pricing.json'
 import { glideToSection } from '@/docs/component-page/section-glide'
+import { isOnSale } from '@/sale/checkout-link'
+import saleWords from '@/sale/words.json'
 
 import { AppIcon } from './booking-app/app-icon'
 import { type Business, LONGEST_NAME } from './business'
@@ -34,6 +36,13 @@ const LESS_MOTION = '(prefers-reduced-motion: reduce)'
 
 export const PRICE_ID = 'pricing-price'
 
+// What the button in the bar leads to: the buy key, or the field for an email.
+let ASK_TARGET = 'input'
+
+if (isOnSale) {
+  ASK_TARGET = '.buy-key'
+}
+
 export function NameBar({
   business,
   typedName,
@@ -52,7 +61,7 @@ export function NameBar({
   function handleAsk() {
     glideToSection(PRICE_ID, function focusOnEmail() {
       document
-        .querySelector<HTMLInputElement>(`#${PRICE_ID} input`)
+        .querySelector<HTMLElement>(`#${PRICE_ID} ${ASK_TARGET}`)
         ?.focus({ preventScroll: true })
     })
   }
@@ -145,6 +154,14 @@ export function NameBar({
 
   if (isNarrow) {
     askLabel = words.tellMeShort
+  }
+
+  if (isOnSale) {
+    askLabel = saleWords.button
+  }
+
+  if (isOnSale && isNarrow) {
+    askLabel = saleWords.shortButton
   }
 
   return (

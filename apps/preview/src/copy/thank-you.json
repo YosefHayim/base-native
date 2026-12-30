@@ -1,0 +1,21 @@
+{
+  "title": "Thank you",
+  "searchDescription": "What happens after you buy lifetime access to Touchmade.",
+  "description": "Every premium template and component is yours from today, including the ones we haven’t made yet.",
+  "notOnSale": "Lifetime access isn’t for sale yet, so nobody has been charged.",
+  "open": "Open your library",
+  "inbox": "Your receipt and a link back to your library are on their way to your inbox.",
+  "field": "Who are we thanking?",
+  "kept": "Your name stays in this browser.",
+  "save": "Save as a picture",
+  "help": "Need a hand? Write to {email}",
+  "wall": "A wall of switches that spells {words}",
+  "back": "Back to touchmade.dev",
+  "legal": "Legal pages",
+  "card": {
+    "brand": "touchmade",
+    "label": "Lifetime access",
+    "turn": "Turn the card over",
+    "certificate": "Certificate of ownership"
+  }
+}

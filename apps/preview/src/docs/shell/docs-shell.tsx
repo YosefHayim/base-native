@@ -26,6 +26,7 @@ import { docsFooters, websiteLists } from './late-shell-parts'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageWait } from './page-wait'
+import { THANK_YOU_PAGE } from './thank-you-page'
 import { useDrawerDismiss } from './use-drawer-dismiss'
 
 interface DocsShellProps {
@@ -43,6 +44,11 @@ export function DocsShell({ children }: DocsShellProps) {
 
   // On the phone or the tablet of the stage there is only the component.
   if (isInDevice || pathname == DEVICE_PAGE) {
+    return children
+  }
+
+  // The page after a purchase stands alone, without the website around it.
+  if (pathname == THANK_YOU_PAGE) {
     return children
   }
 

@@ -50,6 +50,11 @@ export function chooseOfferPlace({
   now,
   isPageBusy,
 }: OfferMoment): OfferPlace {
+  // Whoever just bought is not asked for anything.
+  if (visit.pathname == '/thank-you') {
+    return 'nowhere'
+  }
+
   if (memory.savedEmail != null || wasClosedLately(memory, now)) {
     return 'tab'
   }

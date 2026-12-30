@@ -95,6 +95,28 @@
       }
     ]
   },
+  "assistants": {
+    "title": "When an AI assistant writes your code",
+    "line": "The license counts for you, whoever types the code. It’s the same with Claude, Codex, Grok, Cursor or any other tool.",
+    "points": [
+      {
+        "name": "Free components",
+        "text": "Your assistant may read, copy and change every one of them."
+      },
+      {
+        "name": "Paid code you bought",
+        "text": "Your assistant may work on it in your own apps and in apps for clients."
+      },
+      {
+        "name": "Paid code you didn’t buy",
+        "text": "You may not have an assistant copy a paid template or component, or rebuild it from its demo, its pictures or files that somebody passed on."
+      },
+      {
+        "name": "Your own ideas",
+        "text": "Always yours. Anybody may make a booking app or a table. This is only about copying our work."
+      }
+    ]
+  },
   "seller": {
     "title": "Not sure about your project",
     "line": "Tell us what you want to make before you start."
