@@ -1,7 +1,8 @@
-import { readdir, readFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
+import { catalogueEntries } from '../src/docs/catalogue/catalogue.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
 const phone = { width: 390, height: 844 }
@@ -26,17 +27,9 @@ async function closeSite() {
   await site.close()
 }
 
-// Every component has a text for assistants. An address that moved has none.
-async function listComponentNames() {
-  const fileNames = await readdir(`${builtFolder}/components`)
-  const texts = fileNames.filter(function isText(fileName) {
-    return fileName.endsWith('.md')
-  })
-
-  return texts.map(function removeEnding(fileName) {
-    return fileName.replace('.md', '')
-  })
-}
+const componentNames = catalogueEntries.map(function readName({ href }) {
+  return href.replace('/components/', '')
+})
 
 async function listScriptsOfPage(path) {
   const page = await readFile(`${builtFolder}/${path}.html`, 'utf8')
@@ -123,7 +116,6 @@ function describePageWeight() {
   afterAll(closeSite)
 
   test('every component page stays below the limit for its scripts', async function staysLight() {
-    const componentNames = await listComponentNames()
     const heavyPages = []
 
     for (const componentName of componentNames) {
@@ -162,12 +154,11 @@ function describePageWeight() {
   test.each(['button', 'cart-screen', 'theme-toggle', 'data-table'])(
     'the page of %s loads no script of another component',
     async function loadsOnlyItsOwn(componentName) {
-      const allNames = await listComponentNames()
       const { page, loadedNames } = await openPage(
         `/components/${componentName}`,
       )
       const namesOfOthers = loadedNames.filter(function isOther(name) {
-        return name != componentName && allNames.includes(name)
+        return name != componentName && componentNames.includes(name)
       })
 
       expect(loadedNames).toContain(componentName)
