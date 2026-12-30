@@ -6,7 +6,7 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -202,7 +202,7 @@ export function CouponField({
             autoCorrect={false}
             autoFocus={wantsKeyboard}
             end={
-              <Button
+              <StatusButton
                 disabled={tidyCode(typedCode) == ''}
                 entrance="none"
                 label={words.apply}

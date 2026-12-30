@@ -2,10 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
-import { Button, type ButtonStatus } from 'touchmade/button'
+import { Button, type ButtonProps } from 'touchmade/button'
+import { ConfirmButton } from 'touchmade/confirm-button'
+import { CountButton } from 'touchmade/count-button'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/button.json'
 import en from '@/en.json'
@@ -28,6 +31,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingBottom: 8,
     overflow: 'hidden',
+  },
+  tilted: {
+    transform: [{ rotate: '-3deg' }],
   },
 })
 
@@ -143,10 +149,15 @@ async function pressWhileItWorks({ args, canvas, userEvent }: PlayStep) {
 }
 
 export const WorkingButtonCannotBePressed: Story = {
-  args: {
-    label: copy.payLabel,
-    onPress: recordPress,
-    status: 'loading',
+  args: { onPress: recordPress },
+  render: function workOnThePayment() {
+    return (
+      <StatusButton
+        label={copy.payLabel}
+        onPress={recordPress}
+        status="loading"
+      />
+    )
   },
   play: pressWhileItWorks,
 }
@@ -165,18 +176,23 @@ async function pressDoneButton({ args, canvas, userEvent }: PlayStep) {
     await expect(canvas.queryByText(copy.payDone)).toBeNull()
   }, TURN_BACK_TIME)
 
-  await expect(args.onStatusChange).toHaveBeenCalledWith('idle')
+  await expect(recordStatus).toHaveBeenCalledWith('idle')
   await userEvent.click(button)
   await expect(args.onPress).toHaveBeenCalledTimes(1)
 }
 
 export const DoneButtonTurnsBackByItself: Story = {
-  args: {
-    words: { finished: copy.payDone },
-    label: copy.payLabel,
-    onPress: recordPress,
-    onStatusChange: recordStatus,
-    status: 'done',
+  args: { onPress: recordPress },
+  render: function finishThePayment() {
+    return (
+      <StatusButton
+        label={copy.payLabel}
+        onPress={recordPress}
+        onStatusChange={recordStatus}
+        status="done"
+        words={{ finished: copy.payDone }}
+      />
+    )
   },
   play: pressDoneButton,
 }
@@ -190,11 +206,16 @@ async function pressFailedButton({ args, canvas, userEvent }: PlayStep) {
 }
 
 export const FailedButtonCanBePressedAtOnce: Story = {
-  args: {
-    words: { failed: copy.sendFailed },
-    label: copy.sendLabel,
-    onPress: recordPress,
-    status: 'failed',
+  args: { onPress: recordPress },
+  render: function failToSend() {
+    return (
+      <StatusButton
+        label={copy.sendLabel}
+        onPress={recordPress}
+        status="failed"
+        words={{ failed: copy.sendFailed }}
+      />
+    )
   },
   play: pressFailedButton,
 }
@@ -217,28 +238,33 @@ async function confirmDeletion({ args, canvas, userEvent }: PlayStep) {
   await expect(args.onPress).toHaveBeenCalledTimes(1)
 }
 
-const DELETE_QUESTION = {
-  question: copy.deleteQuestion,
-  yes: copy.deleteYes,
-  no: copy.deleteNo,
+const DELETE_WORDS = { yes: copy.deleteYes, no: copy.deleteNo }
+
+function askToDelete() {
+  return (
+    <ConfirmButton
+      label={copy.deleteLabel}
+      onPress={recordPress}
+      question={copy.deleteQuestion}
+      words={DELETE_WORDS}
+    />
+  )
 }
 
 export const AsksOnceMoreBeforeItDeletes: Story = {
-  args: {
-    confirm: DELETE_QUESTION,
-    label: copy.deleteLabel,
-    onPress: recordPress,
-  },
+  args: { onPress: recordPress },
+  render: askToDelete,
   play: confirmDeletion,
 }
 
 function askInAClassicApp() {
   return (
     <DesignProvider design={classicDesign}>
-      <Button
-        confirm={DELETE_QUESTION}
+      <ConfirmButton
         label={copy.deleteLabel}
         onPress={recordPress}
+        question={copy.deleteQuestion}
+        words={DELETE_WORDS}
       />
     </DesignProvider>
   )
@@ -253,7 +279,7 @@ export const AsksInAClassicAppToo: Story = {
 function workInAClassicApp() {
   return (
     <DesignProvider design={classicDesign}>
-      <Button entrance="none" label={copy.payLabel} status="loading" />
+      <StatusButton entrance="none" label={copy.payLabel} status="loading" />
     </DesignProvider>
   )
 }
@@ -273,7 +299,11 @@ function askFromRightToLeft() {
   return (
     <DirectionProvider direction="rtl">
       <View style={styles.start}>
-        <Button confirm={DELETE_QUESTION} label={copy.deleteLabel} />
+        <ConfirmButton
+          label={copy.deleteLabel}
+          question={copy.deleteQuestion}
+          words={DELETE_WORDS}
+        />
       </View>
     </DirectionProvider>
   )
@@ -311,11 +341,8 @@ async function pressBetweenTheChoices({ args, canvas, userEvent }: PlayStep) {
 }
 
 export const GapBetweenTheChoicesDeletesNothing: Story = {
-  args: {
-    confirm: DELETE_QUESTION,
-    label: copy.deleteLabel,
-    onPress: recordPress,
-  },
+  args: { onPress: recordPress },
+  render: askToDelete,
   play: pressBetweenTheChoices,
 }
 
@@ -338,11 +365,8 @@ async function keepPhoto({ args, canvas, userEvent }: PlayStep) {
 }
 
 export const KeepsEverythingAfterNo: Story = {
-  args: {
-    confirm: DELETE_QUESTION,
-    label: copy.deleteLabel,
-    onPress: recordPress,
-  },
+  args: { onPress: recordPress },
+  render: askToDelete,
   play: keepPhoto,
 }
 
@@ -356,18 +380,15 @@ async function leaveWithEscape({ args, canvas, userEvent }: PlayStep) {
 }
 
 export const EscapeTakesTheQuestionBack: Story = {
-  args: {
-    confirm: DELETE_QUESTION,
-    label: copy.deleteLabel,
-    onPress: recordPress,
-  },
+  args: { onPress: recordPress },
+  render: askToDelete,
   play: leaveWithEscape,
 }
 
 function showInATightCard() {
   return (
     <View style={styles.tightCard} testID="card">
-      <Button
+      <StatusButton
         disabled
         disabledReason={copy.lockedReason}
         entrance="none"
@@ -449,11 +470,16 @@ export const ReasonCoversTheWordsUnderItWhole: Story = {
 }
 
 export const DisabledButtonSaysWhy: Story = {
-  args: {
-    disabled: true,
-    disabledReason: copy.lockedReason,
-    label: copy.shareLabel,
-    onPress: recordPress,
+  args: { onPress: recordPress },
+  render: function lockTheButton() {
+    return (
+      <StatusButton
+        disabled
+        disabledReason={copy.lockedReason}
+        label={copy.shareLabel}
+        onPress={recordPress}
+      />
+    )
   },
   play: askWhyItIsLocked,
 }
@@ -468,7 +494,7 @@ function FailureWithANextTry() {
   }
 
   return (
-    <Button
+    <StatusButton
       failedReason={copy.deleteFailedReason}
       label={copy.deleteLabel}
       onPress={tryAgain}
@@ -499,8 +525,8 @@ function showSameWidth() {
   return (
     <View style={styles.start}>
       <Button entrance="none" label={copy.payLabel} />
-      <Button entrance="none" label={copy.payLabel} status="loading" />
-      <Button entrance="none" label={copy.payLabel} status="failed" />
+      <StatusButton entrance="none" label={copy.payLabel} status="loading" />
+      <StatusButton entrance="none" label={copy.payLabel} status="failed" />
     </View>
   )
 }
@@ -520,7 +546,7 @@ export const StatusKeepsTheWidth: Story = {
 
 function showInbox() {
   return (
-    <Button
+    <CountButton
       count={128}
       icon={<View />}
       label={copy.inboxLabel}
@@ -539,4 +565,56 @@ async function findInbox({ canvas }: PlayStep) {
 export const IconButtonSaysItsLabelAndCount: Story = {
   render: showInbox,
   play: findInbox,
+}
+
+const TILT = 'tilt'
+
+// Not a part of the kit. It proves that a movement is one component, and that
+// the button takes any of them as it is.
+const Tilt: NonNullable<ButtonProps['movement']> = function Tilt({
+  children,
+  plate,
+  isPressed,
+  isDisabled,
+}) {
+  return (
+    <View
+      style={[
+        plate.look,
+        isPressed && [plate.pressedLook, styles.tilted],
+        isDisabled && plate.disabledLook,
+      ]}
+      testID={TILT}
+    >
+      {children}
+    </View>
+  )
+}
+
+async function pressWithAnotherMovement({ args, canvas, userEvent }: PlayStep) {
+  const button = canvas.getByRole('button', { name: en.buttonPrimary })
+  const plate = canvas.getByTestId(TILT)
+  const { height } = plate.getBoundingClientRect()
+
+  await expect(height).toBe(button.getBoundingClientRect().height)
+  await expect(plate).toHaveStyle({ transform: 'none' })
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: button })
+  await waitFor(function isTiltedUnderTheFinger() {
+    expect(plate).not.toHaveStyle({ transform: 'none' })
+  })
+
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: button })
+  await waitFor(function isStraightAgain() {
+    expect(plate).toHaveStyle({ transform: 'none' })
+  })
+  await expect(args.onPress).toHaveBeenCalledTimes(1)
+}
+
+export const TakesAnyMovement: Story = {
+  args: {
+    movement: Tilt,
+    onPress: fn(),
+  },
+  play: pressWithAnotherMovement,
 }

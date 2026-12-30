@@ -1,6 +1,12 @@
 import { type GestureResponderEvent, Platform } from 'react-native'
 import { keepShare } from '../motion/liquid-body'
-import type { ButtonTouch } from './button-liquid-body'
+
+// Where a finger touches a button, from the side where reading starts, and how
+// far down as a share of its height.
+export interface ButtonTouch {
+  across: number
+  down: number
+}
 
 interface ButtonFrame {
   left: number

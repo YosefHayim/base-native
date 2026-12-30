@@ -93,3 +93,21 @@ export const OneButtonWorksInTheGroup: Story = {
   render: showWorkingGroup,
   play: archiveInTheGroup,
 }
+
+// The group has one outline. A button in it that moved by itself would leave it,
+// and hide the line above and below.
+async function staysInTheOutline({ canvas, userEvent }: PlayStep) {
+  const archive = canvas.getByRole('button', { name: copy.leading })
+
+  // A button is 36 high, and the outline takes one pixel above and one below.
+  await expect(archive.getBoundingClientRect().height).toBe(34)
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: archive })
+  await expect(archive.getBoundingClientRect().height).toBe(34)
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: archive })
+}
+
+export const PressedButtonStaysInTheOutline: Story = {
+  render: showWorkingGroup,
+  play: staysInTheOutline,
+}

@@ -6,8 +6,8 @@ import {
   AMERICAN_ADDRESS_FIELDS,
   listMissingParts,
 } from 'touchmade/address-search'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/address-search.json'
@@ -62,7 +62,7 @@ export function AddressSearchShowcase() {
       {address == null && <Text style={styles.quiet}>{copy.showcaseTry}</Text>}
 
       {address != null && (
-        <Button
+        <StatusButton
           disabled={isFinished == false}
           words={{ finished: copy.delivered }}
           entrance="none"

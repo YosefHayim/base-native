@@ -243,15 +243,6 @@ export const language = createLanguage({
         return `${limit} at most`
       },
     },
-    button: {
-      // Seen for a moment on a button that has the room for it, and heard.
-      finished: 'Done',
-      // Only heard, with a screen reader.
-      failed: 'Failed',
-      // The two answers to `confirm`.
-      yes: 'Yes',
-      no: 'No',
-    },
     buyBar: {
       buy: 'Add to cart',
       added: 'Added',
@@ -578,6 +569,10 @@ export const language = createLanguage({
       aGuess: 'A guess',
       check: 'Check',
       dimWhatIsSure: 'Dim what is sure',
+    },
+    confirmButton: {
+      yes: 'Yes',
+      no: 'No',
     },
     confirmSlider: {
       pressAgain: 'Press again to confirm',
@@ -3569,6 +3564,12 @@ export const language = createLanguage({
         return `${amount} free without it`
       },
       freeLabel: 'Free',
+    },
+    statusButton: {
+      // Seen for a moment on a button that has the room for it, and heard.
+      finished: 'Done',
+      // Only heard, with a screen reader.
+      failed: 'Failed',
     },
     stepTray: {
       // Only heard, with a screen reader.

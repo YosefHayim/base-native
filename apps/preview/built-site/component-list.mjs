@@ -21,16 +21,24 @@ function readWordsOfPage(href) {
   return JSON.parse(readFileSync(file, 'utf8'))
 }
 
-// The page of the ratings, for example, shows two components.
+// The page of the ratings, for example, shows two components. The page of the
+// button also names the parts that stand around it, each with its own words.
 function listComponentsOfPage(group, { href }) {
-  const { title, description, installCommand } = readWordsOfPage(href)
+  const words = readWordsOfPage(href)
+  const { title, description, installCommand, parts = [] } = words
 
-  return installCommand.split('\n').map(function describe(command) {
+  const shownComponents = installCommand
+    .split('\n')
+    .map(function describe(command) {
+      return { name: command.replace(ADD_COMMAND, ''), title, description }
+    })
+
+  return [...shownComponents, ...parts].map(function addPlace(component) {
     return {
-      name: command.replace(ADD_COMMAND, ''),
-      title,
+      name: component.name,
+      title: component.title,
       group: group.title,
-      description,
+      description: component.description,
       page: `${WEBSITE}${href}`,
     }
   })

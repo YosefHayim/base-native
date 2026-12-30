@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import { Button, type ButtonSize, type ButtonVariant } from 'touchmade/button'
+import { CountButton } from 'touchmade/count-button'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
@@ -172,7 +173,7 @@ export function ButtonExamples() {
 
       <ExampleGroup note={copy.unreadNote} title={copy.unreadTitle}>
         <ExampleCase api={copy.countApi} name={copy.countName} span="quarter">
-          <Button
+          <CountButton
             count={3}
             entrance="none"
             icon={<Icon name="mail" />}
@@ -187,7 +188,7 @@ export function ButtonExamples() {
           name={copy.longCountName}
           span="quarter"
         >
-          <Button
+          <CountButton
             count={128}
             entrance="none"
             icon={<Icon name="bell" />}
@@ -198,7 +199,7 @@ export function ButtonExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.dotApi} name={copy.dotName} span="quarter">
-          <Button
+          <CountButton
             entrance="none"
             hasDot={true}
             icon={<Icon name="bell" />}

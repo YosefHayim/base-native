@@ -9,7 +9,7 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
-import { Button } from '../buttons/button'
+import { StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -158,7 +158,7 @@ export function StepTrayCard({
       </ScrollView>
 
       <CrossFade milliseconds={STEP_MILLISECONDS} name={step.id}>
-        <Button
+        <StatusButton
           disabled={step.ready == false}
           entrance="none"
           label={step.buttonLabel}

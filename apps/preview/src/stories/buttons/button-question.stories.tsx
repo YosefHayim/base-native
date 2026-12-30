@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { act, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fn, spyOn, waitFor } from 'storybook/test'
-import { Button, type ButtonStatus } from 'touchmade/button'
+import { Button } from 'touchmade/button'
+import { ConfirmButton } from 'touchmade/confirm-button'
+import type { ButtonStatus } from 'touchmade/status-button'
 
 import copy from '@/copy/button.json'
 import { wait } from '@/stories/steps/wait'
@@ -12,11 +14,7 @@ const CALM_TIME = 10_000
 const TURN_BACK_TIME = { timeout: 4000 }
 const recordPress = fn()
 
-const DELETE_QUESTION = {
-  question: copy.deleteQuestion,
-  yes: copy.deleteYes,
-  no: copy.deleteNo,
-}
+const DELETE_WORDS = { yes: copy.deleteYes, no: copy.deleteNo }
 
 const styles = StyleSheet.create({
   stage: {
@@ -27,13 +25,14 @@ const styles = StyleSheet.create({
 
 const meta = {
   title: 'Button that asks',
-  component: Button,
+  component: ConfirmButton,
   args: {
-    confirm: DELETE_QUESTION,
     label: copy.deleteLabel,
     onPress: recordPress,
+    question: copy.deleteQuestion,
+    words: DELETE_WORDS,
   },
-} satisfies Meta<typeof Button>
+} satisfies Meta<typeof ConfirmButton>
 
 export default meta
 
@@ -100,7 +99,10 @@ async function askAfterItWasDone(step: PlayStep) {
 }
 
 export const AsksAgainAfterItWasDone: Story = {
-  args: { words: { finished: copy.deleteDone }, status: 'done' },
+  args: {
+    status: 'done',
+    words: { ...DELETE_WORDS, finished: copy.deleteDone },
+  },
   play: askAfterItWasDone,
 }
 
@@ -109,10 +111,11 @@ function FailureThatEnds() {
   const [status, setStatus] = useState<ButtonStatus>('failed')
 
   return (
-    <Button
-      confirm={DELETE_QUESTION}
+    <ConfirmButton
       label={copy.deleteLabel}
       onPress={recordPress}
+      question={copy.deleteQuestion}
+      words={DELETE_WORDS}
       onStatusChange={setStatus}
       status={status}
     />
@@ -144,14 +147,14 @@ function RecycledRow() {
   ]
   let label = copy.deleteLabel
   let status: ButtonStatus = 'idle'
-  let question = DELETE_QUESTION
+  let question = copy.deleteQuestion
 
   if (change == 'label') {
     label = copy.sendLabel
   }
 
   if (change == 'question') {
-    question = { ...DELETE_QUESTION, question: copy.deleteFailedReason }
+    question = copy.deleteFailedReason
   }
 
   if (change == 'status') {
@@ -160,12 +163,13 @@ function RecycledRow() {
 
   return (
     <View style={styles.stage}>
-      <Button
-        confirm={question}
+      <ConfirmButton
         disabled={change == 'disabled'}
         label={label}
         onPress={recordPress}
+        question={question}
         status={status}
+        words={DELETE_WORDS}
       />
       {changes.map(function showChange(nextChange) {
         function applyChange() {
@@ -217,10 +221,11 @@ export const QuestionEndsWhenTheButtonDoesSomethingElse: Story = {
 function AskBesideOtherThings() {
   return (
     <View style={styles.stage}>
-      <Button
-        confirm={DELETE_QUESTION}
+      <ConfirmButton
         label={copy.deleteLabel}
         onPress={recordPress}
+        question={copy.deleteQuestion}
+        words={DELETE_WORDS}
       />
       <Text>{copy.inboxLabel}</Text>
       <Button label={copy.shareLabel} />

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import {
   hasHoursProblem,
   type WeekHours,
@@ -38,7 +38,7 @@ export function WeeklyHoursShowcase() {
         onValueChange={handleHoursChange}
       />
 
-      <Button
+      <StatusButton
         disabled={hasHoursProblem(weekHours)}
         disabledReason={copy.fixFirst}
         words={{ finished: copy.saved }}

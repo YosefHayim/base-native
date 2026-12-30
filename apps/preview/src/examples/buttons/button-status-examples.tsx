@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { Button, type ButtonStatus, type ButtonVariant } from 'touchmade/button'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { ConfirmButton } from 'touchmade/confirm-button'
+import { CountButton } from 'touchmade/count-button'
 import { Icon } from 'touchmade/icon'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/button.json'
 
@@ -44,7 +47,7 @@ export function WorkingButton({
   }
 
   return (
-    <Button
+    <StatusButton
       words={{ finished: endLabel, failed: endLabel, loading: loadingLabel }}
       entrance="none"
       label={label}
@@ -57,7 +60,7 @@ export function WorkingButton({
 
 export function SyncingButton() {
   return (
-    <Button
+    <StatusButton
       entrance="none"
       icon={<Icon name="refresh" />}
       label={copy.syncLabel}
@@ -102,13 +105,13 @@ export function DeletePhotoButton() {
   }
 
   return (
-    <Button
-      confirm={{
-        question: copy.deleteQuestion,
+    <ConfirmButton
+      question={copy.deleteQuestion}
+      words={{
         yes: copy.deleteYes,
         no: copy.deleteNo,
+        finished: copy.deleteDone,
       }}
-      words={{ finished: copy.deleteDone }}
       entrance="none"
       failedReason={copy.deleteFailedReason}
       icon={
@@ -145,7 +148,7 @@ export function LockedButton() {
 
   return (
     <View style={styles.column}>
-      <Button
+      <StatusButton
         disabled={isLocked}
         disabledReason={copy.lockedReason}
         entrance="none"
@@ -183,7 +186,7 @@ export function CartButtons() {
 
   return (
     <View style={styles.column}>
-      <Button
+      <CountButton
         count={count}
         entrance="none"
         label={copy.cartLabel}
