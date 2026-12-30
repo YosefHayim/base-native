@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, relative } from 'node:path'
+import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
-  listComponentFiles,
+  needsSvg,
   pickComponentFile,
 } from '../../../packages/ui/src/component-files.mjs'
 
@@ -71,19 +71,18 @@ function findSourceFile(command) {
   return relative(kitFolder, pickComponentFile(name, kitFolder))
 }
 
-// The files that "touchmade add" writes. Some pages install two components.
+// The files that "touchmade add" writes: one for each name. Some pages install
+// two components.
 export function listCopiedFiles(command) {
-  const copiedFiles = listAddedNames(command).flatMap(function listFiles(name) {
-    const files = listComponentFiles(kitFolder, name)
+  return listAddedNames(command).map(function findFile(name) {
+    const file = pickComponentFile(name, kitFolder)
 
-    if (files == null) {
+    if (file == null) {
       throw new Error(`The kit has no component called ${name}.`)
     }
 
-    return files
+    return file
   })
-
-  return [...new Set(copiedFiles)]
 }
 
 function describeCommand(command) {
@@ -94,14 +93,13 @@ function describeCommand(command) {
     bytes += statSync(file).size
   }
 
-  const needsSvg = files.some(function drawsWithSvg(file) {
-    return readFileSync(file, 'utf8').includes("from 'react-native-svg'")
-  })
-
   return {
     files: files.length,
-    kilobytes: Math.round(bytes / BYTES_IN_A_KILOBYTE),
-    needsSvg,
+    kilobytes: Math.ceil(bytes / BYTES_IN_A_KILOBYTE),
+    // Also when only a part of it draws with it.
+    needsSvg: listAddedNames(command).some(function drawsWithSvg(name) {
+      return needsSvg(kitFolder, name)
+    }),
     sourceFile: findSourceFile(command),
   }
 }
@@ -111,15 +109,9 @@ export function writeComponentFacts() {
     return [command, describeCommand(command)]
   })
 
-  const switchFiles = listCopiedFiles(`${ADD_COMMAND}switch`)
-
   const facts = {
     kitVersion: kit.version,
     byInstallCommand: Object.fromEntries(commands),
-    // The front page shows them by name.
-    switchFiles: switchFiles.map(function readFileName(file) {
-      return basename(file)
-    }),
   }
 
   return `${JSON.stringify(facts, null, 2)}\n`
