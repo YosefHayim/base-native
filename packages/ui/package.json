@@ -891,6 +891,7 @@
     "./parts/hundred-squares-mark": "./src/charts/hundred-squares-mark.tsx",
     "./parts/hundred-squares-rules": "./src/charts/hundred-squares-rules.ts",
     "./parts/icon-registry": "./src/icons/icon-registry.ts",
+    "./parts/icon-shapes": "./src/icons/icon-shapes.ts",
     "./parts/identity-check-capture": "./src/screens/identity-check-capture.tsx",
     "./parts/identity-check-cover": "./src/screens/identity-check-cover.tsx",
     "./parts/identity-check-pages": "./src/screens/identity-check-pages.tsx",
@@ -1451,6 +1452,11 @@
     "./parts/story-viewer-rings": "./src/media/story-viewer-rings.tsx",
     "./parts/story-viewer-rules": "./src/media/story-viewer-rules.ts",
     "./parts/story-viewer-words": "./src/media/story-viewer-words.ts",
+    "./parts/straight-lines": {
+      "browser": "./src/icons/straight-lines.web.tsx",
+      "react-native": "./src/icons/straight-lines.tsx",
+      "default": "./src/icons/straight-lines.web.tsx"
+    },
     "./parts/streak-map-weeks": "./src/charts/streak-map-weeks.ts",
     "./parts/streaming-text-pace": "./src/ai/streaming-text-pace.ts",
     "./parts/sun-and-moon": "./src/theme/sun-and-moon.ts",
