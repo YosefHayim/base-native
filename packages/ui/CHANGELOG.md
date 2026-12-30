@@ -1,5 +1,24 @@
 # What changed in Touchmade
 
+## 4.1.0
+
+12 new components, and nothing to change in your app.
+
+### New components
+
+- For choosing: repeat picker, guest picker, size guide
+- For events: add to calendar
+- For files and reviews: download list, rate app
+- For accounts: account switcher, signed-in devices
+- For shops: pay in parts, return items
+- For sport: match score, tournament bracket
+
+### New in the components you know
+
+- **Social button:** `glow` changes the light around a button that waits with the effect `edge` or `voice`: how strong it is, how softly it fades and how far it reaches. `glow="none"` turns it off
+- **Select:** the chosen label follows its item when the words of the item change
+- **File upload:** with `disabled`, Remove and Try again on the files are off too
+
 ## 4.0.1
 
 Some components crashed on iPhone and Android and worked in the browser. They used `toSorted`, a function that the engine of phone apps doesn't have. If you use one of these from 4.0.0, take its new files:

@@ -783,7 +783,7 @@
     },
     "npx touchmade add guest-picker": {
       "files": 64,
-      "kilobytes": 267,
+      "kilobytes": 268,
       "needsSvg": true,
       "sourceFile": "choices/guest-picker.tsx"
     },
@@ -1770,6 +1770,12 @@
       "kilobytes": 297,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/signed-in-devices.tsx"
+    },
+    "npx touchmade add size-guide": {
+      "files": 98,
+      "kilobytes": 412,
+      "needsSvg": true,
+      "sourceFile": "shop/size-guide.tsx"
     },
     "npx touchmade add skeleton": {
       "files": 23,

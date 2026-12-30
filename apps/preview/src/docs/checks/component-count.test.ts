@@ -31,8 +31,8 @@ test('npm says the same number as the site', function countsTheSameOnNpm() {
 // The pages at the tag v3.0.0. None went away, and two only got a new name.
 const COMPONENTS_IN_3_0_0 = 292
 
-function readNewComponentsInChangelog(changelog: string): string[] {
-  const [, afterHeading = ''] = changelog.split('\n### New components\n')
+function readNewComponentsOfVersion(versionChanges: string): string[] {
+  const [, afterHeading = ''] = versionChanges.split('\n### New components\n')
   const [section = ''] = afterHeading.split('\n### ')
 
   const groups = section.split('\n').filter(function isGroup(line) {
@@ -46,13 +46,31 @@ function readNewComponentsInChangelog(changelog: string): string[] {
   })
 }
 
-test('the list of changes counts and names every component since 3.0.0', function countsNewComponents() {
+function readVersionsWithNewComponents(): string[] {
   const changelog = ts.sys.readFile('../../packages/ui/CHANGELOG.md') ?? ''
-  const newNames = new Set(readNewComponentsInChangelog(changelog))
+  const versions = changelog.split('\n## ')
+
+  return versions.filter(function hasNewComponents(versionChanges) {
+    return versionChanges.includes('\n### New components\n')
+  })
+}
+
+test('the list of changes names every component since 3.0.0', function namesNewComponents() {
+  const newNames = readVersionsWithNewComponents().flatMap(
+    readNewComponentsOfVersion,
+  )
   const newCount = catalogueEntries.length - COMPONENTS_IN_3_0_0
 
-  expect(newNames.size).toBe(newCount)
-  expect(changelog).toContain(`\n${newCount} new components, `)
+  expect(new Set(newNames).size).toBe(newCount)
+  expect(newNames).toHaveLength(newCount)
+})
+
+test('every version counts the new components that it names', function countsNewComponents() {
+  for (const versionChanges of readVersionsWithNewComponents()) {
+    const newNames = readNewComponentsOfVersion(versionChanges)
+
+    expect(versionChanges).toContain(`\n${newNames.length} new components, `)
+  }
 })
 
 test('the first steps say how many components need no other package', function countsStandaloneComponents() {

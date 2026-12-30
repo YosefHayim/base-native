@@ -276,7 +276,7 @@ function writeRhythm({
       }
 
       const firstPlace = WEEK_DAYS.indexOf(weekStartsOn)
-      const daysInOrder = weekdays.toSorted(function comesFirst(one, other) {
+      const daysInOrder = [...weekdays].sort(function comesFirst(one, other) {
         return countDaysFrom(firstPlace, one) - countDaysFrom(firstPlace, other)
       })
       const dayNames = daysInOrder.map(function writeName(weekday) {
