@@ -15,19 +15,13 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vitest'
 
 import packageDetails from '../package.json'
-import { copyComponents } from './component-copies.mjs'
+import { copyComponents, listPublishedNames } from './component-copies.mjs'
 import { listComponentFiles, pickComponentFile } from './component-files.mjs'
 
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
 
 // The names people add. The parts of the package are not among them.
-const publishedNames = Object.keys(packageDetails.exports)
-  .filter(function isNoPart(publishedPath) {
-    return publishedPath.startsWith('./parts/') == false
-  })
-  .map(function readControlName(publishedPath) {
-    return basename(publishedPath)
-  })
+const publishedNames = listPublishedNames()
 
 // An app from version 4 has the design among its files, and goes on that way.
 function makeAppOfVersion4() {
@@ -341,8 +335,7 @@ function bringsOnlyTheNotesItNeeds() {
     },
   )
 
-  for (const path of Object.keys(packageDetails.exports)) {
-    const control = basename(path)
+  for (const control of publishedNames) {
     const copiedFiles = listComponentFiles(sourceDirectory, control)
 
     const filesThatNeedANote = copiedFiles.filter(function needsNote(filePath) {

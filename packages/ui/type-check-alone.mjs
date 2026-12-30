@@ -5,7 +5,6 @@
 // - All controls together in an app with Expo Router. It brings the web types of
 //   Expo along, which add props and styles to React Native. That finds a control
 //   that clashes with them.
-import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { availableParallelism } from 'node:os'
 import { basename, dirname, join, sep } from 'node:path'
@@ -14,21 +13,7 @@ import { parentPort, Worker, workerData } from 'node:worker_threads'
 
 import { listComponentFiles } from './src/component-files.mjs'
 
-const kitFolder = dirname(fileURLToPath(import.meta.url))
 const require = createRequire(import.meta.url)
-
-export function listControlNames() {
-  const kitText = readFileSync(join(kitFolder, 'package.json'), 'utf8')
-  const kitPackage = JSON.parse(kitText)
-
-  return Object.keys(kitPackage.exports)
-    .map(function dropFolder(path) {
-      return path.replace('./', '')
-    })
-    .filter(function isNoPart(name) {
-      return name.startsWith('parts/') == false
-    })
-}
 
 // copiesFolder holds the files of the kit, and configFile is the tsconfig that a
 // new Expo app extends.

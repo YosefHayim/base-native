@@ -16,6 +16,7 @@ import {
   hasEveryPart,
   listDestinations,
   listNeededPackages,
+  listPublishedNames,
   planComponentCopies,
   planOneFileEach,
 } from './component-copies.mjs'
@@ -98,18 +99,6 @@ function readPackageDetails() {
   const packageFile = join(readSourceDirectory(), '..', 'package.json')
 
   return JSON.parse(readFileSync(packageFile, 'utf8'))
-}
-
-function listPublishedNames() {
-  const publishedPaths = Object.keys(readPackageDetails().exports)
-
-  return publishedPaths
-    .map(function readName(path) {
-      return path.replace('./', '')
-    })
-    .filter(function isNoPart(name) {
-      return name.startsWith('parts/') == false
-    })
 }
 
 // "card" becomes "c", "a", "r", "d", "ca", "ar" and "rd". The single letters

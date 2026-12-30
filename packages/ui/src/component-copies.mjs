@@ -142,20 +142,49 @@ function connectToPackage(code, isInApp) {
       return line.replace(`'${importPath}'`, `'./${name}'`)
     }
 
-    return line.replace(`'${importPath}'`, `'${writePackagePath(name)}'`)
+    return line.replace(`'${importPath}'`, `'${writePackagePath(importPath)}'`)
   })
 
   return lines.join('\n')
 }
 
-// What people use by name is touchmade/button. What only belongs to a component
-// is touchmade/parts/button-pose.
-export function writePackagePath(name) {
+// Every icon is a file of its own, so an app only gets the ones it shows.
+const FOLDERS_OF_ICONS = [
+  { folder: '/single/', ending: '-glyph', published: 'icons' },
+  { folder: '/moving/', ending: '-moving', published: 'moving-icons' },
+]
+
+// What people use by name is touchmade/button, and a single icon is
+// touchmade/icons/bell. What only belongs to a component is
+// touchmade/parts/button-pose.
+export function writePackagePath(importPath) {
+  const name = basename(importPath)
+  const iconFolder = FOLDERS_OF_ICONS.find(function holdsIcon(icons) {
+    return importPath.includes(icons.folder) && name.endsWith(icons.ending)
+  })
+
+  if (iconFolder != null) {
+    const iconName = name.slice(0, -iconFolder.ending.length)
+
+    return `${PACKAGE}/${iconFolder.published}/${iconName}`
+  }
+
   if (publishedPaths.includes(`./${name}`)) {
     return `${PACKAGE}/${name}`
   }
 
   return `${PACKAGE}/parts/${name}`
+}
+
+// The names people can add: "button", and not "parts/button-pose".
+export function listPublishedNames() {
+  return publishedPaths
+    .map(function dropDot(path) {
+      return path.replace('./', '')
+    })
+    .filter(function isNoPart(name) {
+      return name.includes('/') == false
+    })
 }
 
 // The packages that these components need in the app.

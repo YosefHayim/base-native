@@ -8,14 +8,27 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
-import packageDetails from '../../package.json'
 import { settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
 import { kitComponents, kitRoles, kitScreens, kitTopics } from './kit-list.mjs'
+
+const require = createRequire(import.meta.url)
+
+// Node finds a file of this package the way an app does.
+function isPublished(importName) {
+  try {
+    require.resolve(importName)
+
+    return true
+  } catch {
+    return false
+  }
+}
 
 const sourceFolder = fileURLToPath(new URL('..', import.meta.url))
 const commandFile = join(sourceFolder, 'add-component.mjs')
@@ -83,9 +96,7 @@ function findBrokenImports(appFolder) {
       })
       .filter(function isBroken(importName) {
         if (importName.startsWith('touchmade/')) {
-          const publishedPath = importName.replace('touchmade/', './')
-
-          return packageDetails.exports[publishedPath] == null
+          return isPublished(importName) == false
         }
 
         if (importName.startsWith('.') == false) {

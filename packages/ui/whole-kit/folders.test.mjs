@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
 
@@ -40,8 +40,11 @@ test('every published name leads to a file', function leadsToAFile() {
       return Object.values(target)
     },
   )
+  const packageFolder = join(kitFolder, '..')
+
+  // One line publishes every icon: "./src/icons/single/*-glyph.tsx".
   const lostPaths = publishedPaths.filter(function isLost(path) {
-    return existsSync(join(kitFolder, '..', path)) == false
+    return globSync(path, { cwd: packageFolder }).length == 0
   })
 
   expect(publishedPaths.length).toBeGreaterThan(400)

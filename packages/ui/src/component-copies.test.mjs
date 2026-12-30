@@ -9,13 +9,18 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import packageDetails from '../package.json'
-import { listExports, PARTS } from '../package-exports.mjs'
-import { copyComponents, planComponentCopies } from './component-copies.mjs'
+import { listExports } from '../package-exports.mjs'
+import {
+  copyComponents,
+  listPublishedNames,
+  planComponentCopies,
+} from './component-copies.mjs'
 import {
   listComponentFiles,
   listVersions,
@@ -25,13 +30,19 @@ import {
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
 const commandFile = join(sourceDirectory, 'add-component.mjs')
 
-const publishedNames = Object.keys(packageDetails.exports)
-  .filter(function isNoPart(publishedPath) {
-    return publishedPath.startsWith(PARTS) == false
-  })
-  .map(function readName(publishedPath) {
-    return basename(publishedPath)
-  })
+const publishedNames = listPublishedNames()
+const require = createRequire(import.meta.url)
+
+// Node finds a file of this package the way an app does.
+function isPublished(importName) {
+  try {
+    require.resolve(importName)
+
+    return true
+  } catch {
+    return false
+  }
+}
 
 let app = ''
 let componentsFolder = ''
@@ -117,9 +128,7 @@ describe('a new app', function describeNewApp() {
       return listCopies(name).flatMap(function checkCopy({ path, content }) {
         return listImportsOfPackage(content)
           .filter(function isLost(importName) {
-            const publishedPath = importName.replace('touchmade/', './')
-
-            return packageDetails.exports[publishedPath] == null
+            return isPublished(importName) == false
           })
           .map(function describeImport(importName) {
             return `${path}: ${importName}`
@@ -221,5 +230,5 @@ describe('an app from version 4', function describeVersion4() {
 })
 
 test('package.json publishes exactly what the copies can import', function upToDate() {
-  expect(packageDetails.exports).toEqual(listExports(packageDetails.exports))
+  expect(packageDetails.exports).toEqual(listExports())
 })

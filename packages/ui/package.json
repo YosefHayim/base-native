@@ -483,6 +483,7 @@
     "./confetti": "./src/feedback/confetti.tsx",
     "./chat-input": "./src/chat/chat-input.tsx",
     "./cross-fade": "./src/motion/cross-fade.tsx",
+    "./gliding-list": "./src/motion/gliding-list.tsx",
     "./growing-shape": "./src/motion/growing-shape.ts",
     "./moving-marker": "./src/motion/moving-marker.tsx",
     "./moving-marker-shape": "./src/motion/moving-marker-shape.ts",
@@ -728,6 +729,7 @@
     "./parts/download-list-rules": "./src/feedback/download-list-rules.ts",
     "./parts/download-list-space": "./src/feedback/download-list-space.tsx",
     "./parts/download-list-words": "./src/feedback/download-list-words.ts",
+    "./parts/drawn-icon": "./src/icons/drawn-icon.tsx",
     "./parts/drop-to-add-row": "./src/lists-and-tables/drop-to-add-row.tsx",
     "./parts/drop-to-add-rules": "./src/lists-and-tables/drop-to-add-rules.ts",
     "./parts/duration-text": "./src/dates-and-times/duration-text.ts",
@@ -837,6 +839,8 @@
       "react-native": "./src/layout/glass-transparency.ts",
       "default": "./src/layout/glass-transparency.web.ts"
     },
+    "./parts/gliding-list-places": "./src/motion/gliding-list-places.ts",
+    "./parts/gliding-list-row": "./src/motion/gliding-list-row.tsx",
     "./parts/glow-border-light": {
       "browser": "./src/motion/glow-border-light.web.tsx",
       "react-native": "./src/motion/glow-border-light.tsx",
@@ -870,7 +874,6 @@
     "./parts/hundred-squares-mark": "./src/charts/hundred-squares-mark.tsx",
     "./parts/hundred-squares-rules": "./src/charts/hundred-squares-rules.ts",
     "./parts/icon-registry": "./src/icons/icon-registry.ts",
-    "./parts/icon-shapes": "./src/icons/icon-shapes.ts",
     "./parts/identity-check-capture": "./src/screens/identity-check-capture.tsx",
     "./parts/identity-check-cover": "./src/screens/identity-check-cover.tsx",
     "./parts/identity-check-pages": "./src/screens/identity-check-pages.tsx",
@@ -1428,6 +1431,8 @@
     "./parts/sun-path-day": "./src/maps-and-places/sun-path-day.ts",
     "./parts/sun-path-light": "./src/maps-and-places/sun-path-light.ts",
     "./parts/sun-path-sky": "./src/maps-and-places/sun-path-sky.tsx",
+    "./parts/swipe-action-open-row": "./src/lists-and-tables/swipe-action-open-row.ts",
+    "./parts/swipe-action-pull": "./src/lists-and-tables/swipe-action-pull.ts",
     "./parts/swipe-reply-fold": "./src/chat/swipe-reply-fold.tsx",
     "./parts/swipe-reply-pull": "./src/chat/swipe-reply-pull.ts",
     "./parts/switch-places": "./src/choices/switch-places.ts",
@@ -1652,7 +1657,9 @@
     },
     "./parts/window-top": "./src/overlays/window-top.tsx",
     "./parts/zip-cloth": "./src/theme/zip-cloth.ts",
-    "./parts/zip-parts": "./src/theme/zip-parts.ts"
+    "./parts/zip-parts": "./src/theme/zip-parts.ts",
+    "./icons/*": "./src/icons/single/*-glyph.tsx",
+    "./moving-icons/*": "./src/icons/moving/*-moving.tsx"
   },
   "bin": {
     "touchmade": "src/add-component.mjs"

@@ -8,6 +8,10 @@ import { basename, dirname, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
+  listPublishedNames,
+  writePackagePath,
+} from './src/component-copies.mjs'
+import {
   listRelativeImports,
   listVersions,
   pickComponentFile,
@@ -17,7 +21,12 @@ const kitFolder = fileURLToPath(new URL('.', import.meta.url))
 const sourceDirectory = fileURLToPath(new URL('./src', import.meta.url))
 const packageFile = fileURLToPath(new URL('./package.json', import.meta.url))
 
-export const PARTS = './parts/'
+const PARTS = './parts/'
+
+const ICONS = {
+  './icons/*': './src/icons/single/*-glyph.tsx',
+  './moving-icons/*': './src/icons/moving/*-moving.tsx',
+}
 
 function writePath(filePath) {
   return `./${relative(kitFolder, filePath).split(sep).join('/')}`
@@ -44,27 +53,22 @@ function describeFile(name) {
   }
 }
 
-export function listExports(earlierExports) {
-  const names = Object.keys(earlierExports)
-    .filter(function isNoPart(path) {
-      return path.startsWith(PARTS) == false
-    })
-    .map(function dropFolder(path) {
-      return path.replace('./', '')
-    })
+export function listExports() {
+  const names = listPublishedNames()
 
-  const importedNames = names.flatMap(function listImported(name) {
-    const file = pickComponentFile(name, sourceDirectory)
+  const importedParts = names
+    .flatMap(function listImported(name) {
+      const file = pickComponentFile(name, sourceDirectory)
 
-    return listRelativeImports(file).map(function readName(importPath) {
-      return basename(importPath)
+      return listRelativeImports(file).map(writePackagePath)
     })
-  })
-  const partNames = [...new Set(importedNames)]
-    .filter(function isNoName(name) {
-      return names.includes(name) == false
+    .filter(function isPart(packagePath) {
+      return packagePath.startsWith('touchmade/parts/')
     })
-    .sort()
+    .map(function readName(packagePath) {
+      return basename(packagePath)
+    })
+  const partNames = [...new Set(importedParts)].sort()
 
   const namedFiles = names.map(function describeName(name) {
     return [`./${name}`, describeFile(name)]
@@ -73,13 +77,13 @@ export function listExports(earlierExports) {
     return [`${PARTS}${name}`, describeFile(name)]
   })
 
-  return Object.fromEntries([...namedFiles, ...partFiles])
+  return { ...Object.fromEntries([...namedFiles, ...partFiles]), ...ICONS }
 }
 
 function writeExports() {
   const details = JSON.parse(readFileSync(packageFile, 'utf8'))
 
-  details.exports = listExports(details.exports)
+  details.exports = listExports()
   writeFileSync(packageFile, `${JSON.stringify(details, null, 2)}\n`)
 }
 

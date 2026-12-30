@@ -1,7 +1,8 @@
 import { createRequire } from 'node:module'
 import { expect, test } from 'vitest'
 
-import { findTypeMistakes, listControlNames } from '../type-check-alone.mjs'
+import { listPublishedNames } from '../src/component-copies.mjs'
+import { findTypeMistakes } from '../type-check-alone.mjs'
 import { kitFolder } from './kit-files.mjs'
 
 // The website is an Expo app, so it has the settings that a new app starts with.
@@ -20,7 +21,7 @@ test(
     const mistakes = await findTypeMistakes({
       copiesFolder: kitFolder,
       configFile: requireInExpoApp.resolve('expo/tsconfig.base'),
-      names: listControlNames(),
+      names: listPublishedNames(),
     })
 
     expect(mistakes).toEqual([])

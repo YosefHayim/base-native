@@ -54,7 +54,7 @@ function listControlFiles() {
   return Object.entries(packageDetails.exports)
     .filter(function isNoPart([name]) {
       // A part is a piece of a control, not a control people add.
-      return name.startsWith('./parts/') == false
+      return name.replace('./', '').includes('/') == false
     })
     .map(function readTarget([, target]) {
       return target

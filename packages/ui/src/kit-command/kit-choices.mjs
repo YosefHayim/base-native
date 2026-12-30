@@ -500,4 +500,5 @@ export const kitChoices = [
   'tournament-bracket',
   'pay-in-parts',
   'return-items',
+  'gliding-list',
 ]
