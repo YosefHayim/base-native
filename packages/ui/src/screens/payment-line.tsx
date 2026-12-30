@@ -1,118 +1,60 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
+
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { BellIcon } from '../icons/single/bell-glyph'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-import { type PaywallPeriod, planPayments } from './paywall-dates'
+import {
+  listTrialDays,
+  type PaymentLineProps,
+  usePaymentDays,
+} from './payment-line-parts'
 
-const EMPTY_DAY = '\u00a0'
-
-export interface PaywallPaymentWords {
-  today: string
-  free: string
-  // Stands over the bell. {date} becomes the real day.
-  reminder: string
-}
-
-interface PaywallPaymentLineProps {
-  price: string
-  period: PaywallPeriod
-  trialDays: number
-  reminderDaysBefore: number
-  today: Date
-  locale: string | undefined
-  words: PaywallPaymentWords
-  isShortPhone: boolean
-}
-
-interface TrialDayDotsProps {
-  trialDays: number
-}
+export type { PaywallPaymentWords } from './payment-line-parts'
 
 // Answers the one question people have here: what do I pay, and on which day?
-export function PaywallPaymentLine({
-  price,
-  period,
-  trialDays,
-  reminderDaysBefore,
-  today,
-  locale,
-  words,
-  isShortPhone,
-}: PaywallPaymentLineProps) {
+export function PaymentLine({
+  compact = false,
+  style,
+  ...plan
+}: PaymentLineProps) {
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const isInBuiltPage = useIsInBuiltPage()
-  const hasTrial = trialDays > 0
-
-  const { nextPaymentOn, reminderOn } = planPayments({
-    today,
-    period,
-    trialDays,
-    reminderDaysBefore,
-  })
-
-  const dayFormatter = new Intl.DateTimeFormat(
-    locale,
-    pickDayParts(hasTrial, period),
-  )
-
-  // A built page can be read on another day, so its days come with the visit.
-  function writeDay(day: Date) {
-    if (isInBuiltPage) {
-      return EMPTY_DAY
-    }
-
-    return dayFormatter.format(day)
-  }
-
-  const nextPaymentDay = writeDay(nextPaymentOn)
-
-  let priceToday = price
-
-  if (hasTrial) {
-    priceToday = words.free
-  }
-
-  const spokenDays = [
-    `${words.today}: ${priceToday}`,
-    `${nextPaymentDay}: ${price}`,
-  ]
-
-  let reminder = ''
-  let shareAfterReminder = 0
-
-  if (reminderOn != null) {
-    reminder = words.reminder.replace('{date}', writeDay(reminderOn))
-    // The bell stands on its own day, as far along the line as that day is.
-    shareAfterReminder = (reminderDaysBefore / trialDays) * 100
-    spokenDays.splice(1, 0, reminder)
-  }
+  const days = usePaymentDays(plan)
+  const reminderEnd = `${days.shareAfterReminder}%` as const
 
   return (
     <View
       accessible={true}
-      accessibilityLabel={spokenDays.join('. ')}
+      accessibilityLabel={days.spokenDays}
       accessibilityLiveRegion="polite"
-      style={[styles.whole, isShortPhone && styles.shortWhole]}
+      style={[styles.whole, compact && styles.shortWhole, style]}
     >
-      <View
-        style={[styles.reminderPlace, { paddingEnd: `${shareAfterReminder}%` }]}
-      >
-        <Text style={styles.reminder}>{reminder}</Text>
+      <View style={[styles.reminderPlace, { paddingEnd: reminderEnd }]}>
+        <Text style={styles.reminder}>{days.reminder}</Text>
       </View>
 
       <View style={styles.track}>
         <View style={styles.line} />
-        {hasTrial && <TrialDayDots trialDays={trialDays} />}
+
+        {days.hasTrial && (
+          <View style={styles.dayDots}>
+            {listTrialDays(plan.trialDays ?? 0).map(function drawDay(day) {
+              return <View key={day} style={styles.dayDot} />
+            })}
+          </View>
+        )}
 
         <View style={styles.todayDot} />
         <View style={styles.paymentRing} />
 
-        {reminderOn != null && (
-          <View style={[styles.bellPlace, { end: `${shareAfterReminder}%` }]}>
+        {days.hasReminder && (
+          <View style={[styles.bellPlace, { end: reminderEnd }]}>
             <Entrance preset="swing">
               <BellIcon
                 color={design.foreground}
@@ -126,45 +68,17 @@ export function PaywallPaymentLine({
 
       <View style={styles.ends}>
         <View>
-          <Text style={styles.day}>{words.today}</Text>
-          <Text style={styles.price}>{priceToday}</Text>
+          <Text style={styles.day}>{days.todayWord}</Text>
+          <Text style={styles.price}>{days.priceToday}</Text>
         </View>
 
         <View style={styles.lastEnd}>
-          <Text style={styles.day}>{nextPaymentDay}</Text>
-          <Text style={styles.price}>{price}</Text>
+          <Text style={styles.day}>{days.nextPaymentDay}</Text>
+          <Text style={styles.price}>{plan.price}</Text>
         </View>
       </View>
     </View>
   )
-}
-
-function TrialDayDots({ trialDays }: TrialDayDotsProps) {
-  const styles = useStyles(createStyles)
-  const dayNumbers = Array.from({ length: trialDays + 1 }).keys()
-
-  return (
-    <View style={styles.dayDots}>
-      {[...dayNumbers].map(function drawDay(dayNumber) {
-        return <View key={dayNumber} style={styles.dayDot} />
-      })}
-    </View>
-  )
-}
-
-function pickDayParts(
-  hasTrial: boolean,
-  period: PaywallPeriod,
-): Intl.DateTimeFormatOptions {
-  if (hasTrial || period == 'week') {
-    return { weekday: 'short', day: 'numeric', month: 'short' }
-  }
-
-  if (period == 'month') {
-    return { day: 'numeric', month: 'long' }
-  }
-
-  return { day: 'numeric', month: 'long', year: 'numeric' }
 }
 
 const TRACK_HEIGHT = 28
