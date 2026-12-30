@@ -48,7 +48,6 @@ export function Checkbox({
   const design = useDesign()
   const styles = useStyles(createStyles)
   const vibrate = useVibration()
-  const { sign, isDrawnIn } = useCheckboxSign(checked)
 
   const fingerMargin = readFingerMargin(design.switchThumb)
 
@@ -80,15 +79,28 @@ export function Checkbox({
         style={[styles.box, disabled && styles.disabled]}
         onPress={handlePress}
       >
-        <CheckboxFill isShown={checked != false} style={styles.filling}>
-          <CheckboxSign sign={sign} isDrawnIn={isDrawnIn}>
-            {children}
-          </CheckboxSign>
-        </CheckboxFill>
-
+        <CheckboxFilling checked={checked}>{children}</CheckboxFilling>
         <FingerRoom margin={fingerMargin + BOX_LINE_WIDTH} />
       </Pressable>
     </Entrance>
+  )
+}
+
+interface CheckboxFillingProps {
+  checked: CheckboxChecked
+  children: ReactNode
+}
+
+function CheckboxFilling({ checked, children }: CheckboxFillingProps) {
+  const styles = useStyles(createStyles)
+  const { sign, isDrawnIn } = useCheckboxSign(checked)
+
+  return (
+    <CheckboxFill isShown={checked != false} style={styles.filling}>
+      <CheckboxSign sign={sign} isDrawnIn={isDrawnIn}>
+        {children}
+      </CheckboxSign>
+    </CheckboxFill>
   )
 }
 
