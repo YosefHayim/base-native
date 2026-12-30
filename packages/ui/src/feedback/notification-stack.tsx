@@ -31,7 +31,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -529,7 +529,7 @@ function StackCard({
           onPress={removeByButton}
           style={[styles.remove, isCrossShown && styles.shownRemove]}
         >
-          <CloseMark size={12} />
+          <CloseIcon width={12} />
         </Pressable>
       )}
     </Animated.View>

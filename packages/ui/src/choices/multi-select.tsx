@@ -13,7 +13,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { Text } from '../words-and-labels/text'
@@ -171,7 +171,7 @@ export function MultiSelect({
         )}
 
         <View pointerEvents="none">
-          <ChevronDownMark color={design.mutedForeground} />
+          <ChevronDownIcon color={design.mutedForeground} width={16} />
         </View>
       </View>
 

@@ -21,7 +21,7 @@ import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { GiftIcon } from '../icons/single/gift-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ScratchCard } from '../play/scratch-card'
@@ -197,12 +197,7 @@ export function GiftCard({
           style={[styles.faceWords, amountLook]}
         >
           <View style={styles.topLine}>
-            <Icon
-              color="primaryForeground"
-              height={18}
-              name="gift"
-              width={18}
-            />
+            <GiftIcon color="primaryForeground" height={18} width={18} />
             <Text style={styles.kind}>{words.giftCard}</Text>
             {validUntil != null && giftCard.status != 'ended' && (
               <Text style={styles.until}>
@@ -264,7 +259,7 @@ export function GiftCard({
             style={pickOpenLook}
             onPress={openCard}
           >
-            <Icon color="primary" height={16} name="gift" width={16} />
+            <GiftIcon color="primary" height={16} width={16} />
             <Text style={styles.openLabel}>{words.open}</Text>
           </Pressable>
         </Animated.View>

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { mix } from '../motion/growing-shape'
 import {
   isSpringStill,
@@ -88,7 +88,7 @@ export function FloatingBubbleTarget({
       ]}
     >
       <View style={[styles.hitPlate, { opacity: redShare }]} />
-      <Icon color="foreground" height={20} name="close" width={20} />
+      <CloseIcon color="foreground" height={20} width={20} />
     </View>
   )
 }

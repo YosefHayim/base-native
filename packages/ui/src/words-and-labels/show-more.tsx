@@ -20,7 +20,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { areOnlyWords } from './plain-words'
 import { Text } from './text'
@@ -264,7 +264,7 @@ function ShowMoreButton({
       <Text style={styles.buttonLabel}>{label}</Text>
 
       <Animated.View style={{ transform: [{ rotate: chevronTurn }] }}>
-        <ChevronDownMark color={design.primaryInk} />
+        <ChevronDownIcon color={design.primaryInk} width={16} />
       </Animated.View>
     </Pressable>
   )

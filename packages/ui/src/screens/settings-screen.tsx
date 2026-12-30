@@ -13,7 +13,8 @@ import type { SharedWords } from '../design/language'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { FlyingPicture } from '../media/flying-picture'
 import type { DrawnPerson } from '../people/people-description'
 import { Text, TextInput } from '../words-and-labels/text'
@@ -180,12 +181,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
 
   return (
     <View style={[styles.search, isFocused && styles.searchFocused]}>
-      <Icon
-        color={design.mutedForeground}
-        height={20}
-        name="search"
-        width={20}
-      />
+      <SearchIcon color={design.mutedForeground} height={20} width={20} />
       <TextInput
         accessibilityLabel={words.searchSettings}
         autoCapitalize="none"
@@ -207,12 +203,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
           style={styles.clear}
           onPress={clearSearch}
         >
-          <Icon
-            color={design.mutedForeground}
-            height={18}
-            name="close"
-            width={18}
-          />
+          <CloseIcon color={design.mutedForeground} height={18} width={18} />
         </Pressable>
       )}
     </View>

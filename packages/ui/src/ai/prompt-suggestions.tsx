@@ -23,7 +23,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -304,7 +304,7 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
         tabIndex={-1}
       >
         <View style={[styles.moreMark, isRightToLeft && styles.moreMarkLeft]}>
-          <ChevronDownMark color={design.foreground} size={14} />
+          <ChevronDownIcon color={design.foreground} width={14} />
         </View>
       </Pressable>
     </Animated.View>

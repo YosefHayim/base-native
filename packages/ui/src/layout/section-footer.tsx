@@ -21,6 +21,8 @@ import { useShare } from '../hooks/use-spring'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
 import { Icon, type IconName } from '../icons/icon'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
@@ -248,7 +250,7 @@ export function SectionFooter({
                       <Button
                         disabled={isSending}
                         entrance="none"
-                        icon={<Icon height={18} name="undo" width={18} />}
+                        icon={<UndoIcon height={18} width={18} />}
                         label={undoLabel}
                         onPress={undoAll}
                         size="icon"
@@ -320,12 +322,7 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
         </MovingNumber>
 
         <View style={{ transform: [{ rotate: `${turn * 180}deg` }] }}>
-          <Icon
-            color="mutedForeground"
-            height={16}
-            name="chevron-up"
-            width={16}
-          />
+          <ChevronUpIcon color="mutedForeground" height={16} width={16} />
         </View>
       </View>
 
@@ -356,7 +353,7 @@ function ChangeRow({ change, isSaving, onUndo }: ChangeRowProps) {
       <Button
         disabled={isSaving}
         entrance="none"
-        icon={<Icon height={18} name="undo" width={18} />}
+        icon={<UndoIcon height={18} width={18} />}
         label={words.undoChange(change.label)}
         onPress={undoThis}
         size="icon"

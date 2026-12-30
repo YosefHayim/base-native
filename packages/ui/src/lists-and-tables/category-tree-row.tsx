@@ -11,8 +11,9 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
-import { ChevronDownMark, ChevronRightMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { MinusIcon } from '../icons/single/minus-glyph'
 import { Text } from '../words-and-labels/text'
 import type { CategoryRow, PickedPart } from './category-tree-rules'
 
@@ -107,9 +108,11 @@ export function CategoryTreeRow({
           tabIndex={-1}
           onPress={handleChevronPress}
         >
-          {isOpen && <ChevronDownMark color={design.mutedForeground} />}
+          {isOpen && (
+            <ChevronDownIcon color={design.mutedForeground} width={16} />
+          )}
           {isOpen == false && (
-            <ChevronRightMark color={design.mutedForeground} />
+            <ChevronRightIcon color={design.mutedForeground} width={16} />
           )}
         </Pressable>
       )}
@@ -123,10 +126,9 @@ export function CategoryTreeRow({
       >
         {pickedPart == 'all' && <CheckMark color={design.primaryForeground} />}
         {pickedPart == 'some' && (
-          <Icon
+          <MinusIcon
             color="primaryForeground"
             height={PARTLY_MARK_SIDE}
-            name="minus"
             strokeWidth={2.5}
             width={PARTLY_MARK_SIDE}
           />

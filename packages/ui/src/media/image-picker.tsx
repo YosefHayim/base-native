@@ -21,7 +21,8 @@ import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { EyeIcon } from '../icons/single/eye-glyph'
+import { PictureIcon } from '../icons/single/picture-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -308,7 +309,7 @@ export function ImagePicker({
           on={isOriginalShown}
           onPress={toggleOriginal}
         >
-          <Icon color={design.foreground} height={20} name="eye" width={20} />
+          <EyeIcon color={design.foreground} height={20} width={20} />
         </PickerButton>
 
         {onChoosePhoto != null && (
@@ -317,12 +318,7 @@ export function ImagePicker({
             label={words.chooseAnother}
             onPress={onChoosePhoto}
           >
-            <Icon
-              color={design.foreground}
-              height={20}
-              name="picture"
-              width={20}
-            />
+            <PictureIcon color={design.foreground} height={20} width={20} />
           </PickerButton>
         )}
       </View>
@@ -361,10 +357,9 @@ function EmptyFrame({ label, ratio, disabled, onPress }: EmptyFrameProps) {
 
       <View style={styles.emptyWords}>
         <View style={styles.emptySign}>
-          <Icon
+          <PictureIcon
             color={design.primaryForeground}
             height={22}
-            name="picture"
             width={22}
           />
         </View>

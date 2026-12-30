@@ -27,7 +27,7 @@ import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import {
   type CropView,
   createWidestView,
@@ -532,7 +532,7 @@ export function ImageCropper({
               label={words.reset}
               onPress={startOver}
             >
-              <Icon color="foreground" height={18} name="undo" width={18} />
+              <UndoIcon color="foreground" height={18} width={18} />
             </CropButton>
           </View>
 

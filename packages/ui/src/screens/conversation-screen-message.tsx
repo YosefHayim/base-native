@@ -14,6 +14,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Avatar, AvatarImage } from '../people/avatar'
 import { Text } from '../words-and-labels/text'
@@ -419,12 +420,7 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
           actions.onResend(message.id)
         }}
       >
-        <Icon
-          color={design.destructiveInk}
-          height={16}
-          name="warning"
-          width={16}
-        />
+        <WarningIcon color={design.destructiveInk} height={16} width={16} />
         <Text style={styles.failedWords}>{words.notSent}</Text>
         {actions.canResend && (
           <Text style={[styles.failedWords, styles.resend]}>

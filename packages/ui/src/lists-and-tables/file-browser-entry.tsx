@@ -13,7 +13,8 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Progress } from '../feedback/progress'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { Text } from '../words-and-labels/text'
 import { FilePicture, FolderPicture } from './file-browser-folder'
 import {
@@ -246,10 +247,9 @@ function UploadButtons({ entry, words, isGrid, answers }: UploadButtonsProps) {
             style={pickLook}
           >
             <View style={isGrid && styles.cornerPlate}>
-              <Icon
+              <RefreshIcon
                 color={design.foreground}
                 height={iconSide}
-                name="refresh"
                 width={iconSide}
               />
             </View>
@@ -266,10 +266,9 @@ function UploadButtons({ entry, words, isGrid, answers }: UploadButtonsProps) {
             style={pickLook}
           >
             <View style={isGrid && styles.cornerPlate}>
-              <Icon
+              <CloseIcon
                 color={design.mutedForeground}
                 height={iconSide}
-                name="close"
                 width={iconSide}
               />
             </View>

@@ -21,7 +21,8 @@ import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark, WarningMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import type { PanelAlign, PanelSide } from '../overlays/floating-panel-rules'
@@ -181,7 +182,7 @@ export function ModelSelector({
           changeOpen(isOpen == false)
         }}
       >
-        {isGone && <WarningMark size={15} />}
+        {isGone && <WarningIcon width={15} />}
         <Text numberOfLines={1} style={styles.modelName}>
           {model.name}
         </Text>
@@ -193,7 +194,7 @@ export function ModelSelector({
             {thinkingName}
           </Text>
         )}
-        <ChevronDownMark color={design.mutedForeground} size={14} />
+        <ChevronDownIcon color={design.mutedForeground} width={14} />
       </Pressable>
 
       <FloatingPanel

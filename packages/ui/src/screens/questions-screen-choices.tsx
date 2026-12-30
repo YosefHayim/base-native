@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import type { QuestionChoice, ScaleQuestion } from './questions-screen-rules'
@@ -207,10 +207,9 @@ function ChosenSign() {
 
   return (
     <Entrance preset="pop">
-      <Icon
+      <CheckIcon
         color={design.primaryForeground}
         height={16}
-        name="check"
         strokeWidth={2.5}
         width={16}
       />

@@ -10,7 +10,9 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
   TravellingMarkRoom,
@@ -152,7 +154,7 @@ export function PaginationPrevious({
       style={style}
       onPress={onPress}
     >
-      <ChevronLeftMark />
+      <ChevronLeftIcon width={16} />
       <StepWords size={stepSize} usualWords={words.previous}>
         {children}
       </StepWords>
@@ -181,7 +183,7 @@ export function PaginationNext({
       <StepWords size={stepSize} usualWords={words.next}>
         {children}
       </StepWords>
-      <ChevronRightMark />
+      <ChevronRightIcon width={16} />
     </PaginationControl>
   )
 }
@@ -207,7 +209,7 @@ export function PaginationEllipsis({
       role="img"
       style={[styles.control, styles.square, style]}
     >
-      <EllipsisMark />
+      <EllipsisIcon width={16} />
       <PageLine isInk={passed} />
     </View>
   )
@@ -690,13 +692,13 @@ function GroupStep({ direction, label, onPress }: GroupStepProps) {
       }}
       onPress={onPress}
     >
-      {isPrevious && hasArrow && <ChevronLeftMark />}
+      {isPrevious && hasArrow && <ChevronLeftIcon width={16} />}
       {label != '' && (
         <Text numberOfLines={1} style={styles.words}>
           {label}
         </Text>
       )}
-      {isPrevious == false && hasArrow && <ChevronRightMark />}
+      {isPrevious == false && hasArrow && <ChevronRightIcon width={16} />}
       <PageLine isInk={false} />
     </Pressable>
   )

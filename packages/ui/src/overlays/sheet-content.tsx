@@ -16,7 +16,7 @@ import { ToastFloor } from '../feedback/toast-window'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { useModalRoom } from './modal-room'
 import { SheetHandle, SheetHandleBar } from './sheet-handle'
 import { useSheetMovement } from './sheet-movement'
@@ -351,7 +351,7 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
       style={pickCrossLook}
       onPress={closeSheet}
     >
-      <CloseMark color={design.secondaryForeground} />
+      <CloseIcon color={design.secondaryForeground} width={16} />
     </Pressable>
   )
 }

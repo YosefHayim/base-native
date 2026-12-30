@@ -24,6 +24,9 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { CloudIcon } from '../icons/single/cloud-glyph'
+import { EditIcon } from '../icons/single/edit-glyph'
 import { Illustration } from '../illustrations/illustration'
 import { Text } from '../words-and-labels/text'
 import {
@@ -393,12 +396,7 @@ function WaitingLine({
   if (longestWaiting == null && isUnreadOnly == false) {
     return (
       <View style={styles.waitingLine}>
-        <Icon
-          color={design.mutedForeground}
-          height={18}
-          name="check"
-          width={18}
-        />
+        <CheckIcon color={design.mutedForeground} height={18} width={18} />
         <Text style={styles.allRead}>{words.allRead}</Text>
       </View>
     )
@@ -481,15 +479,13 @@ function BackButton({ label, onPress }: BackButtonProps) {
 function ComposeSign() {
   const design = useDesign()
 
-  return <Icon color={design.foreground} height={24} name="edit" width={24} />
+  return <EditIcon color={design.foreground} height={24} width={24} />
 }
 
 function OfflineSign() {
   const design = useDesign()
 
-  return (
-    <Icon color={design.mutedForeground} height={18} name="cloud" width={18} />
-  )
+  return <CloudIcon color={design.mutedForeground} height={18} width={18} />
 }
 
 interface EmptyNoteProps {

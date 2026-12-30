@@ -13,7 +13,8 @@ import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRowHeight } from '../hooks/use-row-height'
 import { useWords } from '../hooks/use-words'
-import { CloseMark, PlusMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
   DropdownMenu,
@@ -311,7 +312,7 @@ function AddFilter({ filters, label, isLabelShown, onChoose }: AddFilterProps) {
         ]}
       >
         <View style={styles.addMark}>
-          <PlusMark color={design.foreground} size={14} />
+          <PlusIcon color={design.foreground} width={14} />
         </View>
 
         {isLabelShown && <Text style={styles.actionWords}>{label}</Text>}
@@ -410,7 +411,7 @@ export function FilterClause({
           ]
         }}
       >
-        <CloseMark color={design.mutedForeground} size={14} />
+        <CloseIcon color={design.mutedForeground} width={14} />
       </Pressable>
     </View>
   )

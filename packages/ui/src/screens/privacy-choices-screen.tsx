@@ -19,6 +19,7 @@ import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { shieldScene } from '../illustrations/illustration-shield'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -355,10 +356,9 @@ function SavedNote({ words }: SavedNoteProps) {
 
   return (
     <Entrance preset="fade" style={styles.saved}>
-      <Icon
+      <CheckIcon
         color={design.foreground}
         height={22}
-        name="check"
         strokeWidth={2}
         width={22}
       />

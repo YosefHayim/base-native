@@ -15,7 +15,7 @@ import { Announcement } from '../device/announcement'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { DownloadIcon } from '../icons/single/download-glyph'
 import { Text } from '../words-and-labels/text'
 import { DeleteHoldButton, type DeleteHoldWords } from './delete-account-hold'
 import { ScreenButton } from './screen-button'
@@ -217,12 +217,7 @@ export function DeleteAccountScreen({
           <ScreenRow
             line={words.exportLine}
             sign={
-              <Icon
-                color={design.foreground}
-                height={22}
-                name="download"
-                width={22}
-              />
+              <DownloadIcon color={design.foreground} height={22} width={22} />
             }
             title={words.export}
             onPress={onExport}

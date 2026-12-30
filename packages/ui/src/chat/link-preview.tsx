@@ -15,8 +15,8 @@ import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { Skeleton } from '../feedback/skeleton'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { LinkIcon } from '../icons/single/link-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { canOpenAddress, readSiteName } from './link-preview-address'
@@ -136,7 +136,7 @@ export function LinkPreview({
         <View style={styles.row}>
           <View style={styles.words}>
             <View style={styles.site}>
-              <Icon color={design.mutedForeground} name="link" width={14} />
+              <LinkIcon color={design.mutedForeground} width={14} />
               <Text numberOfLines={1} style={styles.siteName}>
                 {siteName}
               </Text>
@@ -177,7 +177,7 @@ export function LinkPreview({
           style={styles.remove}
         >
           <View style={styles.removeCircle}>
-            <CloseMark color={design.foreground} />
+            <CloseIcon color={design.foreground} width={16} />
           </View>
         </Pressable>
       )}

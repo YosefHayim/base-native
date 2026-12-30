@@ -15,7 +15,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { ChevronLeftMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { AnimatedText, Text } from '../words-and-labels/text'
 import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
@@ -253,7 +253,7 @@ function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
 
   function showChevron() {
     if (isBack) {
-      return <ChevronLeftMark />
+      return <ChevronLeftIcon width={16} />
     }
 
     return null

@@ -3,7 +3,8 @@ import { Button, type ButtonStatus } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
+import { ClockIcon } from '../icons/single/clock-glyph'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import { Text } from '../words-and-labels/text'
 import type { PaymentStage, PlacedPayment } from './pay-in-parts-rules'
 
@@ -124,10 +125,9 @@ function PaymentMark({ place, stage }: PaymentMarkProps) {
     case 'processing':
       return (
         <View style={styles.mark}>
-          <Icon
+          <ClockIcon
             color="mutedForeground"
             height={CLOCK_SIDE}
-            name="clock"
             width={CLOCK_SIDE}
           />
         </View>
@@ -136,10 +136,9 @@ function PaymentMark({ place, stage }: PaymentMarkProps) {
     case 'refunded':
       return (
         <View style={styles.mark}>
-          <Icon
+          <UndoIcon
             color="mutedForeground"
             height={CLOCK_SIDE}
-            name="undo"
             width={CLOCK_SIDE}
           />
         </View>

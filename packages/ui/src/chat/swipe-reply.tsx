@@ -26,8 +26,8 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import { Text } from '../words-and-labels/text'
 import { Fold } from './swipe-reply-fold'
 import {
@@ -214,17 +214,13 @@ export function SwipeReply({
         style={[styles.markPlace, describeMark(pull, direction)]}
       >
         <View style={styles.mark}>
-          <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
+          <UndoIcon color={design.mutedForeground} width={MARK_ICON} />
         </View>
 
         <Animated.View
           style={[styles.mark, styles.readyMark, describeTick(tick)]}
         >
-          <Icon
-            color={design.primaryForeground}
-            name="undo"
-            width={MARK_ICON}
-          />
+          <UndoIcon color={design.primaryForeground} width={MARK_ICON} />
         </Animated.View>
       </Animated.View>
 
@@ -251,7 +247,7 @@ export function SwipeReply({
             isButtonShown && disabled == false && styles.buttonShown,
           ]}
         >
-          <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
+          <UndoIcon color={design.mutedForeground} width={MARK_ICON} />
         </Pressable>
       )}
     </View>
@@ -338,7 +334,7 @@ export function ReplyQuote({
               onPress={onRemove}
               style={styles.close}
             >
-              <CloseMark color={design.mutedForeground} />
+              <CloseIcon color={design.mutedForeground} width={16} />
             </Pressable>
           )}
         </View>

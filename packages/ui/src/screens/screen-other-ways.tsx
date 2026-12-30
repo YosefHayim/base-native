@@ -3,7 +3,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
 import { BrandIcon } from '../icons/brand-icon'
-import { Icon } from '../icons/icon'
+import { FingerprintIcon } from '../icons/single/fingerprint-glyph'
 import { Text } from '../words-and-labels/text'
 import { ScreenButton } from './screen-button'
 
@@ -97,10 +97,9 @@ export function OtherWays({
           label={words.passkey}
           sign={
             <View style={styles.sign}>
-              <Icon
+              <FingerprintIcon
                 color={design.foreground}
                 height={20}
-                name="fingerprint"
                 width={20}
               />
             </View>

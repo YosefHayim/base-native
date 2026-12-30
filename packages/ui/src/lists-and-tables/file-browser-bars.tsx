@@ -14,6 +14,7 @@ import { drawInsideRing } from '../design/inside-ring'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon, type IconName } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -111,10 +112,9 @@ export function PathBar({
           style={styles.barButton}
         >
           <View style={styles.uploadPlate}>
-            <Icon
+            <PlusIcon
               color={design.primaryForeground}
               height={18}
-              name="plus"
               strokeWidth={2}
               width={18}
             />

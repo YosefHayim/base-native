@@ -21,8 +21,8 @@ import type { SharedWords, SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
-import { SearchMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
 import { splitFieldLook } from './android-field-look'
@@ -364,7 +364,7 @@ function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
 
   return (
     <View aria-hidden pointerEvents="none" style={styles.mark}>
-      <SearchMark color={design.mutedForeground} size={MARK_SIZE} />
+      <SearchIcon color={design.mutedForeground} width={MARK_SIZE} />
     </View>
   )
 }
@@ -394,9 +394,8 @@ function ClearButton({
       onPress={onPress}
     >
       <View style={styles.clearPlate}>
-        <Icon
+        <CloseIcon
           color="background"
-          name="close"
           strokeWidth={CLEAR_MARK_STROKE_WIDTH}
           width={CLEAR_MARK_SIZE}
         />

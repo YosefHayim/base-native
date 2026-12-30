@@ -2,7 +2,8 @@ import { StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
 import type { GuideSize, SizeUnit } from './size-guide-rules'
@@ -72,10 +73,9 @@ export function SizeAnswer({
               <Button
                 entrance="none"
                 icon={
-                  <Icon
+                  <RefreshIcon
                     color={design.primaryForeground}
                     height={16}
-                    name="refresh"
                     width={16}
                   />
                 }
@@ -133,9 +133,7 @@ function SizeButton({
     return (
       <Button
         entrance="none"
-        icon={
-          <Icon color={design.foreground} height={16} name="check" width={16} />
-        }
+        icon={<CheckIcon color={design.foreground} height={16} width={16} />}
         label={words.chosen.replaceAll('{size}', size.label)}
         size="sm"
         variant="outline"

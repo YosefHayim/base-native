@@ -37,6 +37,9 @@ export type IconShape = PathShape | CircleShape | DotShape | BoxShape
 
 export type IconDrawings = Record<string, readonly IconShape[]>
 
+export const ICON_VIEW_BOX = '0 0 24 24'
+export const ICON_STROKE_WIDTH = 1.5
+
 export function line(d: string): IconShape {
   return { d, id: `line ${d}`, kind: 'path' }
 }

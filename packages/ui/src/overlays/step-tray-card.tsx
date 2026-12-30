@@ -15,7 +15,9 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftMark, ChevronRightMark, CloseMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
 
@@ -92,10 +94,16 @@ export function StepTrayCard({
               style={pickRoundLook}
             >
               {isRightToLeft && (
-                <ChevronRightMark color={design.secondaryForeground} />
+                <ChevronRightIcon
+                  color={design.secondaryForeground}
+                  width={16}
+                />
               )}
               {isRightToLeft == false && (
-                <ChevronLeftMark color={design.secondaryForeground} />
+                <ChevronLeftIcon
+                  color={design.secondaryForeground}
+                  width={16}
+                />
               )}
             </Pressable>
           )}
@@ -128,7 +136,7 @@ export function StepTrayCard({
               onPress={onClose}
               style={pickRoundLook}
             >
-              <CloseMark color={design.secondaryForeground} />
+              <CloseIcon color={design.secondaryForeground} width={16} />
             </Pressable>
           )}
         </View>

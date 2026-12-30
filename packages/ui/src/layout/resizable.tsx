@@ -26,7 +26,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { GripMark } from '../icons/marks'
+import { GripIcon } from '../icons/single/grip-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
   describeSplitSize,
@@ -230,7 +230,7 @@ function ResizableGrip({ orientation }: ResizableGripProps) {
   return (
     <View pointerEvents="none" style={styles.gripAnchor}>
       <View style={gripLook}>
-        <GripMark />
+        <GripIcon width={16} />
       </View>
     </View>
   )

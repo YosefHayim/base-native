@@ -21,7 +21,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
@@ -390,7 +390,7 @@ function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
     >
       {words}
       <Animated.View style={{ transform: [{ rotate }] }}>
-        <ChevronDownMark color={design.mutedForeground} size={16} />
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
       </Animated.View>
     </Pressable>
   )

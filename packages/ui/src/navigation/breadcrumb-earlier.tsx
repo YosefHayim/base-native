@@ -10,7 +10,8 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
@@ -203,8 +204,8 @@ function WayBack({ crumb, onPress }: WayBackProps) {
         return (
           <View style={styles.pile}>
             <View style={[styles.plate, pressed && styles.platePressed]}>
-              {isRightToLeft && <ChevronRightMark />}
-              {isRightToLeft == false && <ChevronLeftMark />}
+              {isRightToLeft && <ChevronRightIcon width={16} />}
+              {isRightToLeft == false && <ChevronLeftIcon width={16} />}
             </View>
           </View>
         )

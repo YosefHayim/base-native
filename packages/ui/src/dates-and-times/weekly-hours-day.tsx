@@ -3,8 +3,9 @@ import { Button } from '../buttons/button'
 import { Switch } from '../choices/switch'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Text } from '../words-and-labels/text'
 import type { TimeFormat } from './time-picker-words'
 import { WeeklyHoursCopy } from './weekly-hours-copy'
@@ -145,9 +146,11 @@ export function WeeklyHoursDay({
 
           <View style={styles.chevron}>
             {isOpen && isExpanded == false && (
-              <ChevronDownMark color={design.mutedForeground} />
+              <ChevronDownIcon color={design.mutedForeground} width={16} />
             )}
-            {showsFields && <ChevronUpMark color={design.mutedForeground} />}
+            {showsFields && (
+              <ChevronUpIcon color={design.mutedForeground} width={16} />
+            )}
           </View>
         </Pressable>
       </View>
@@ -202,7 +205,7 @@ export function WeeklyHoursDay({
             <Button
               disabled={moreHours == null}
               entrance="none"
-              icon={<Icon height={16} name="plus" width={16} />}
+              icon={<PlusIcon height={16} width={16} />}
               label={words.addHours}
               size="sm"
               variant="ghost"

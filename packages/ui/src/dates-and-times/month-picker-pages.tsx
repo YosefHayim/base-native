@@ -17,12 +17,10 @@ import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import {
-  ChevronDownMark,
-  ChevronLeftMark,
-  ChevronRightMark,
-  ChevronUpMark,
-} from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Text } from '../words-and-labels/text'
 import type { CellKeyboard } from './calendar-cell'
 import type { CalendarSpan } from './calendar-days'
@@ -262,10 +260,10 @@ export function MonthPickerPages({
           >
             <Text style={styles.titleWords}>{title}</Text>
             {isInYears && (
-              <ChevronUpMark color={design.mutedForeground} size={14} />
+              <ChevronUpIcon color={design.mutedForeground} width={14} />
             )}
             {isInYears == false && (
-              <ChevronDownMark color={design.mutedForeground} size={14} />
+              <ChevronDownIcon color={design.mutedForeground} width={14} />
             )}
           </Pressable>
         )}
@@ -344,8 +342,10 @@ function TurnButton({ label, step, isDisabled, onTurn }: TurnButtonProps) {
       }}
       style={[styles.turnButton, isDisabled && styles.disabledTurnButton]}
     >
-      {pointsLeft && <ChevronLeftMark color={design.foreground} />}
-      {pointsLeft == false && <ChevronRightMark color={design.foreground} />}
+      {pointsLeft && <ChevronLeftIcon color={design.foreground} width={16} />}
+      {pointsLeft == false && (
+        <ChevronRightIcon color={design.foreground} width={16} />
+      )}
     </Pressable>
   )
 }

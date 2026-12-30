@@ -6,7 +6,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
+import { GiftIcon } from '../icons/single/gift-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   FALL_MOMENTS,
@@ -75,12 +75,7 @@ export function CardHole({
 
       <View style={styles.print}>
         {isReward && (
-          <Icon
-            color={design.primaryForeground}
-            height={20}
-            name="gift"
-            width={20}
-          />
+          <GiftIcon color={design.primaryForeground} height={20} width={20} />
         )}
         {isReward == false && (
           <Text allowFontScaling={false} style={styles.number}>

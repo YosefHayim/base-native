@@ -28,7 +28,7 @@ import { useWindowBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { MenuMark } from '../icons/marks'
+import { MenuIcon } from '../icons/single/menu-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
 import { pickBarsLook, useModalRoom } from '../overlays/modal-room'
@@ -470,7 +470,7 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
       }}
       onPress={toggleSidebar}
     >
-      <MenuMark />
+      <MenuIcon width={16} />
       <RowWords isCurrent>{children}</RowWords>
     </Pressable>
   )

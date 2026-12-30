@@ -4,6 +4,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { Skeleton } from '../feedback/skeleton'
 import { Icon, type IconName } from '../icons/icon'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Text } from '../words-and-labels/text'
 import { DataTableSlot } from './data-table-scroller'
 import {
@@ -80,7 +81,7 @@ export function OldRowsNotice() {
 
   return (
     <View accessibilityRole="alert" style={styles.notice}>
-      <Icon color="destructive" height={16} name="warning" width={16} />
+      <WarningIcon color="destructive" height={16} width={16} />
       <Text style={styles.noticeWords}>{words.oldRows}</Text>
 
       {onRetry != null && (

@@ -14,7 +14,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import type { PaywallPeriod } from './paywall-dates'
 import { PaywallPaymentLine } from './paywall-payment-line'
@@ -220,10 +220,9 @@ export function PaywallScreen({
               return (
                 <View key={benefit} style={styles.benefit}>
                   <View style={styles.benefitSign}>
-                    <Icon
+                    <CheckIcon
                       color={design.foreground}
                       height={18}
-                      name="check"
                       width={18}
                     />
                   </View>

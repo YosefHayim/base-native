@@ -24,7 +24,7 @@ import { isKeyboardFocus } from '../device/undo-focus'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Text } from '../words-and-labels/text'
 import type { GridBox, GridCell, GridPoint } from './sortable-grid-rules'
 
@@ -330,10 +330,9 @@ function RemoveSign() {
 
   return (
     <View style={styles.removeSign}>
-      <Icon
+      <CloseIcon
         color={design.viewerInk}
         height={12}
-        name="close"
         strokeWidth={2.4}
         width={12}
       />

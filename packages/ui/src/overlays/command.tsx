@@ -29,7 +29,7 @@ import {
 import { SearchLine } from '../fields/search-line'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useSharedWords } from '../hooks/use-words'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { useModalRoom } from './modal-room'
@@ -194,7 +194,7 @@ function CommandDialogClose({
       style={styles.closeButton}
       onPress={onPress}
     >
-      <CloseMark color={design.mutedForeground} />
+      <CloseIcon color={design.mutedForeground} width={16} />
     </Pressable>
   )
 }

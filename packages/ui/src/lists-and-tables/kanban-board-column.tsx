@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { LockIcon } from '../icons/single/lock-glyph'
 import { Text } from '../words-and-labels/text'
 import { COLUMN_HEADING, type KanbanColumn } from './kanban-board-rules'
 
@@ -57,7 +57,7 @@ export function KanbanColumnPlate({
 
         {state == 'refusing' && (
           <View style={styles.full}>
-            <Icon color="mutedForeground" height={13} name="lock" width={13} />
+            <LockIcon color="mutedForeground" height={13} width={13} />
             <Text style={styles.count}>{fullLabel}</Text>
           </View>
         )}

@@ -6,6 +6,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
 import { Text } from '../words-and-labels/text'
 
 export type PromptSuggestionsVariant = 'chip' | 'card'
@@ -144,7 +145,7 @@ function CardFace({ suggestion, arrow }: FaceProps) {
       </View>
 
       <Animated.View aria-hidden style={[styles.arrow, arrowLook]}>
-        <Icon color="foreground" name="arrow-up" width={16} />
+        <ArrowUpIcon color="foreground" width={16} />
       </Animated.View>
     </>
   )

@@ -20,7 +20,7 @@ import {
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -428,12 +428,7 @@ export function GradientPicker({
 
         <PickerButton disabled={disabled} label={words.turn} onPress={turn}>
           <View style={{ transform: [{ rotate: `${angle}deg` }] }}>
-            <Icon
-              color={design.foreground}
-              height={20}
-              name="arrow-up"
-              width={20}
-            />
+            <ArrowUpIcon color={design.foreground} height={20} width={20} />
           </View>
         </PickerButton>
 

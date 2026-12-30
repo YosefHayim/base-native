@@ -1,7 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { MinusIcon } from '../icons/single/minus-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import type { CompareChangesWords } from './compare-changes-words'
 import { Text } from './text'
 import { type ComparedLine, readLineText } from './text-changes'
@@ -40,19 +41,17 @@ export function ChangedLine({ line, lineNumber, words }: ChangedLineProps) {
 
       <View style={styles.sign}>
         {isRemoved && (
-          <Icon
+          <MinusIcon
             color={design.destructiveInk}
             height={SIGN_SIZE}
-            name="minus"
             strokeWidth={2.25}
             width={SIGN_SIZE}
           />
         )}
         {isAdded && (
-          <Icon
+          <PlusIcon
             color={design.foreground}
             height={SIGN_SIZE}
-            name="plus"
             strokeWidth={2.25}
             width={SIGN_SIZE}
           />

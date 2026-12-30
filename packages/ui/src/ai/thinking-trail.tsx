@@ -13,7 +13,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { ShimmerText } from '../motion/shimmer-text'
 import { Text } from '../words-and-labels/text'
 import { useMovingNumber } from './thinking-trail-sign'
@@ -216,7 +216,7 @@ export function ThinkingTrail({
           />
 
           <Animated.View style={chevronLook}>
-            <ChevronDownMark color={design.mutedForeground} size={14} />
+            <ChevronDownIcon color={design.mutedForeground} width={14} />
           </Animated.View>
         </Pressable>
       </View>

@@ -37,7 +37,8 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWeekStart } from '../hooks/use-week-start'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   addDays,
@@ -737,10 +738,10 @@ function pickPageSize(width: number) {
 
 function drawArrow(pointsRight: boolean, ink: string) {
   if (pointsRight) {
-    return <ChevronRightMark color={ink} />
+    return <ChevronRightIcon color={ink} width={16} />
   }
 
-  return <ChevronLeftMark color={ink} />
+  return <ChevronLeftIcon color={ink} width={16} />
 }
 
 // Lets a finger scroll the page up and down while the strip takes sideways.

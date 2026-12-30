@@ -2,7 +2,7 @@ import type { RefObject } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { LockIcon } from '../icons/single/lock-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
 import type { CheckoutPayment } from './checkout-payment'
@@ -121,10 +121,9 @@ export function CheckoutPay({
         isWaiting={isPaying}
         label={payLabel}
         sign={
-          <Icon
+          <LockIcon
             color={design.primaryForeground}
             height={18}
-            name="lock"
             strokeWidth={1.75}
             width={18}
           />

@@ -16,7 +16,9 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Skeleton } from '../feedback/skeleton'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ClockIcon } from '../icons/single/clock-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { Text } from '../words-and-labels/text'
 import { markFoundWords } from './help-search'
 import { ScreenButton } from './screen-button'
@@ -463,12 +465,7 @@ function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
           onSearch(text)
         }}
       >
-        <Icon
-          color={design.mutedForeground}
-          height={20}
-          name="clock"
-          width={20}
-        />
+        <ClockIcon color={design.mutedForeground} height={20} width={20} />
         <Text numberOfLines={1} style={styles.recentWords}>
           {text}
         </Text>
@@ -480,12 +477,7 @@ function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
         style={styles.forget}
         onPress={onForget}
       >
-        <Icon
-          color={design.mutedForeground}
-          height={18}
-          name="close"
-          width={18}
-        />
+        <CloseIcon color={design.mutedForeground} height={18} width={18} />
       </Pressable>
     </View>
   )
@@ -551,10 +543,9 @@ function Completions({ completions, text, onSearch }: CompletionsProps) {
                 onSearch(completion)
               }}
             >
-              <Icon
+              <SearchIcon
                 color={design.mutedForeground}
                 height={20}
-                name="search"
                 width={20}
               />
               <Text numberOfLines={1} style={styles.completionWords}>

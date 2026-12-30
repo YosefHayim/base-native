@@ -13,7 +13,7 @@ import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ChangedLine } from './compare-changes-line'
 import {
@@ -291,7 +291,7 @@ function Fold({ firstLine, lineCount, words, onOpen }: FoldProps) {
         onPress={handleOpen}
         style={styles.fold}
       >
-        <Icon color="mutedForeground" height={14} name="plus" width={14} />
+        <PlusIcon color="mutedForeground" height={14} width={14} />
         <Text style={styles.foldWords}>{words.unchangedCount(lineCount)}</Text>
       </Pressable>
     </View>

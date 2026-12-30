@@ -17,7 +17,7 @@ import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { ArrowUpMark } from '../icons/marks'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { isSendKey } from './chat-input'
@@ -281,7 +281,7 @@ export function MentionInput({
             style={styles.touchArea}
           >
             <View style={[styles.send, canSend == false && styles.sendEmpty]}>
-              <ArrowUpMark color={pickSendInk(canSend, design)} size={18} />
+              <ArrowUpIcon color={pickSendInk(canSend, design)} width={18} />
             </View>
           </Pressable>
         )}

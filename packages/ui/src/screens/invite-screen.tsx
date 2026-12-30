@@ -5,7 +5,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ShareIcon } from '../icons/single/share-glyph'
 import { Avatar } from '../people/avatar'
 import { Text } from '../words-and-labels/text'
 import { type InviteGuest, InviteTable } from './invite-screen-table'
@@ -93,10 +93,9 @@ export function InviteScreen({
             isWaiting={isSending}
             label={words.share}
             sign={
-              <Icon
+              <ShareIcon
                 color={design.primaryForeground}
                 height={20}
-                name="share"
                 width={20}
               />
             }

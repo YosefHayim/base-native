@@ -19,7 +19,8 @@ import { useLocale } from '../design/locale'
 import { FirstFrameRules } from '../device/first-frame-rules'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { MovingMarker } from '../motion/moving-marker'
 import { readRestingGoal } from '../motion/moving-marker-shape'
 import { Text } from '../words-and-labels/text'
@@ -379,10 +380,10 @@ export function DayRoomMarks({ rooms }: { rooms: readonly DayRoom[] }) {
 
 function SideMark({ color, isLeft }: { color: string; isLeft: boolean }) {
   if (isLeft) {
-    return <ChevronLeftMark color={color} />
+    return <ChevronLeftIcon color={color} width={16} />
   }
 
-  return <ChevronRightMark color={color} />
+  return <ChevronRightIcon color={color} width={16} />
 }
 
 function isRoomFree({ room }: DayRoom): boolean {

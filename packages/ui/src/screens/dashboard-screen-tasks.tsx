@@ -8,7 +8,8 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Icon } from '../icons/icon'
+import { CheckCircleIcon } from '../icons/single/check-circle-glyph'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   type DashboardTask,
@@ -141,10 +142,9 @@ export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
       {nextTask == null && (
         <View accessibilityLiveRegion="polite" style={styles.allDone}>
           <View style={styles.allDoneSign}>
-            <Icon
+            <CheckCircleIcon
               color={design.foreground}
               height={40}
-              name="check-circle"
               strokeWidth={1.25}
               width={40}
             />
@@ -267,10 +267,9 @@ function CheckSign({ isDone }: CheckSignProps) {
   return (
     <View style={[styles.sign, isDone && styles.signDone]}>
       {isDone && (
-        <Icon
+        <CheckIcon
           color={design.primaryForeground}
           height={16}
-          name="check"
           strokeWidth={2.25}
           width={16}
         />

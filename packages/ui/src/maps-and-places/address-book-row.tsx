@@ -9,6 +9,7 @@ import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { useRadioKeys } from '../hooks/use-radio-keys'
 import { Icon, type IconName } from '../icons/icon'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { Badge } from '../words-and-labels/badge'
 import { Text } from '../words-and-labels/text'
 import {
@@ -138,12 +139,7 @@ export function AddressBookRow({
             style={pickMoreLook}
             onPress={onUnfold}
           >
-            <Icon
-              color="mutedForeground"
-              height={20}
-              name="ellipsis"
-              width={20}
-            />
+            <EllipsisIcon color="mutedForeground" height={20} width={20} />
           </Pressable>
         )}
       </View>

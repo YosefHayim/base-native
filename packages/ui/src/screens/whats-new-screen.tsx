@@ -12,6 +12,7 @@ import type { SharedWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import type { IconName } from '../icons/icon-registry'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
@@ -156,10 +157,9 @@ function Change({ change, isFirst, words }: ChangeProps) {
               {openLabel}
             </Text>
             {isOpened && (
-              <Icon
+              <CheckIcon
                 color={design.mutedForeground}
                 height={16}
-                name="check"
                 width={16}
               />
             )}

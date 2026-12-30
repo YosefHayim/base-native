@@ -6,7 +6,7 @@ import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
 import { useWords } from '../hooks/use-words'
-import { WarningMark } from '../icons/marks'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import type { ListFooterStatus } from './list-footer-next-page'
@@ -123,7 +123,7 @@ function LoadFailure({ message, retryLabel, onRetry }: LoadFailureProps) {
   return (
     <View style={styles.failure}>
       <View style={styles.failureWords}>
-        <WarningMark color={design.destructiveInk} />
+        <WarningIcon color={design.destructiveInk} width={16} />
         <Text style={styles.failureMessage}>{message}</Text>
       </View>
 

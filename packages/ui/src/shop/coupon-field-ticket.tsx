@@ -7,7 +7,9 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { PercentIcon } from '../icons/single/percent-glyph'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface CouponTicketProps {
@@ -39,11 +41,9 @@ export function CouponTicket({
   return (
     <View style={styles.ticket}>
       <View style={styles.stub}>
-        {isValid && (
-          <Icon color="foreground" height={20} name="percent" width={20} />
-        )}
+        {isValid && <PercentIcon color="foreground" height={20} width={20} />}
         {isValid == false && (
-          <Icon color="destructive" height={20} name="warning" width={20} />
+          <WarningIcon color="destructive" height={20} width={20} />
         )}
       </View>
 
@@ -65,7 +65,7 @@ export function CouponTicket({
           style={pickRemoveLook}
           onPress={onRemove}
         >
-          <Icon color="mutedForeground" height={16} name="close" width={16} />
+          <CloseIcon color="mutedForeground" height={16} width={16} />
         </Pressable>
       </View>
     </View>

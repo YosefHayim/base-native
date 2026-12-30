@@ -3,7 +3,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { Icon } from '../icons/icon'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Illustration } from '../illustrations/illustration'
 import type { IllustrationScene } from '../illustrations/illustration-stage'
 import { Text } from '../words-and-labels/text'
@@ -24,12 +24,7 @@ export function ProblemLine({ message }: ProblemLineProps) {
 
   return (
     <View role="alert" style={styles.problem}>
-      <Icon
-        color={design.destructiveInk}
-        height={16}
-        name="warning"
-        width={16}
-      />
+      <WarningIcon color={design.destructiveInk} height={16} width={16} />
       <Text style={styles.problemWords}>{message}</Text>
     </View>
   )

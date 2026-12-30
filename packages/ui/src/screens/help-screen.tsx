@@ -12,6 +12,8 @@ import { type Design, drawFocusRing } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { Entrance } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
 import { englishHelpScreenWords, type HelpWords } from './help-screen-words'
@@ -234,12 +236,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
 
       {/* Lies over the field, so a press on it still opens the keyboard. */}
       <View style={styles.searchSign}>
-        <Icon
-          color={design.mutedForeground}
-          height={20}
-          name="search"
-          width={20}
-        />
+        <SearchIcon color={design.mutedForeground} height={20} width={20} />
       </View>
 
       {typed != '' && (
@@ -252,12 +249,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
             field.current?.focus()
           }}
         >
-          <Icon
-            color={design.mutedForeground}
-            height={20}
-            name="close"
-            width={20}
-          />
+          <CloseIcon color={design.mutedForeground} height={20} width={20} />
         </Pressable>
       )}
     </View>

@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { ChevronRightMark } from '../icons/marks'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -81,7 +81,7 @@ function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
         importantForAccessibility="no-hide-descendants"
         style={isOpen && styles.chevronOpen}
       >
-        <ChevronRightMark color={design.mutedForeground} />
+        <ChevronRightIcon color={design.mutedForeground} width={16} />
       </View>
     </View>
   )

@@ -19,7 +19,8 @@ import { useGlide } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -299,10 +300,10 @@ interface BackButtonProps {
 
 function BackButton({ label, toName, onPress }: BackButtonProps) {
   const isRightToLeft = useRightToLeft()
-  let arrow = <Icon height={18} name="chevron-left" width={18} />
+  let arrow = <ChevronLeftIcon height={18} width={18} />
 
   if (isRightToLeft) {
-    arrow = <Icon height={18} name="chevron-right" width={18} />
+    arrow = <ChevronRightIcon height={18} width={18} />
   }
 
   return (

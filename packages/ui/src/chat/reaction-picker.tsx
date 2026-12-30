@@ -31,7 +31,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { SmileIcon } from '../icons/single/smile-glyph'
 import { Entrance } from '../motion/entrance'
 import { ReactionCounts } from './reaction-picker-counts'
 import {
@@ -573,7 +573,7 @@ export function ReactionPicker({
           isButtonShown && disabled == false && styles.buttonShown,
         ]}
       >
-        <Icon color={design.mutedForeground} name="smile" width={20} />
+        <SmileIcon color={design.mutedForeground} width={20} />
       </Pressable>
 
       <ReactionCounts

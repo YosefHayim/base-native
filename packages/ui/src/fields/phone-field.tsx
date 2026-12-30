@@ -12,7 +12,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Text, TextInput } from '../words-and-labels/text'
 import {
   describeField,
@@ -223,7 +223,7 @@ export function PhoneField({
       >
         <CountryFlag country={namedCountry} />
         <Text style={styles.dial}>{`+${namedCountry.dial}`}</Text>
-        <ChevronDownMark color={arrowColor} size={14} />
+        <ChevronDownIcon color={arrowColor} width={14} />
       </Pressable>
 
       <View style={styles.inputSlot}>

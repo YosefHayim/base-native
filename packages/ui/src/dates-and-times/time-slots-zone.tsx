@@ -3,8 +3,8 @@ import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { GlobeIcon } from '../icons/single/globe-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
@@ -82,7 +82,7 @@ export function TimeSlotsZone({
   if (timeZones.length < 2) {
     return (
       <View style={styles.line}>
-        <Icon color="mutedForeground" height={16} name="globe" width={16} />
+        <GlobeIcon color="mutedForeground" height={16} width={16} />
         <Text style={styles.words}>{line}</Text>
       </View>
     )
@@ -99,9 +99,9 @@ export function TimeSlotsZone({
         ref={button}
         style={styles.line}
       >
-        <Icon color="mutedForeground" height={16} name="globe" width={16} />
+        <GlobeIcon color="mutedForeground" height={16} width={16} />
         <Text style={styles.words}>{line}</Text>
-        <ChevronDownMark color={design.mutedForeground} size={14} />
+        <ChevronDownIcon color={design.mutedForeground} width={14} />
       </Pressable>
 
       <FloatingPanel

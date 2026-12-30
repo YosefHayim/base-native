@@ -1,7 +1,7 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { TrophyIcon } from '../icons/single/trophy-glyph'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
 import {
@@ -156,7 +156,7 @@ function TeamLine({
       </View>
 
       {hasWon && hasCup && (
-        <Icon color={design.primaryInk} height={16} name="trophy" width={16} />
+        <TrophyIcon color={design.primaryInk} height={16} width={16} />
       )}
 
       {parts.map(function drawPart(part, place) {

@@ -12,7 +12,8 @@ import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { useWords } from '../hooks/use-words'
 import { FileIcon } from '../icons/file-icon'
-import { CloseMark, PlusMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { ArrivalLine } from './file-upload-line'
@@ -100,7 +101,7 @@ export function FileUpload({
         onPress={onPress}
       >
         <View style={styles.plusPlate}>
-          <PlusMark color={design.foreground} />
+          <PlusIcon color={design.foreground} width={16} />
         </View>
 
         <View style={styles.words}>
@@ -215,7 +216,7 @@ function FileRow({
         }}
         onPress={handleRemovePress}
       >
-        <CloseMark color={design.mutedForeground} />
+        <CloseIcon color={design.mutedForeground} width={16} />
       </Pressable>
 
       <ArrivalLine

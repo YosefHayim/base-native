@@ -12,7 +12,7 @@ import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { FileIcon } from '../icons/file-icon'
 import { Icon, type IconName } from '../icons/icon'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Text } from '../words-and-labels/text'
@@ -120,7 +120,7 @@ export function DownloadRow({
             onRemove(download.id)
           }}
         >
-          <CloseMark color={design.mutedForeground} />
+          <CloseIcon color={design.mutedForeground} width={16} />
         </Pressable>
       )}
     </View>

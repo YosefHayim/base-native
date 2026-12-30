@@ -28,7 +28,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { AnimatedText } from '../words-and-labels/text'
 import {
   type CardParts,
@@ -556,7 +556,7 @@ export function ExpandingCardPage({
                     ref={closeRef}
                     style={styles.close}
                   >
-                    <CloseMark color={design.foreground} />
+                    <CloseIcon color={design.foreground} width={16} />
                   </Pressable>
                 </View>
               </Animated.View>

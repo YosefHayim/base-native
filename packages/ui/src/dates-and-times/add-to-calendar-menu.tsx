@@ -3,7 +3,7 @@ import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { BrandIcon } from '../icons/brand-icon'
-import { Icon } from '../icons/icon'
+import { CalendarIcon } from '../icons/single/calendar-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
@@ -70,7 +70,7 @@ export function CalendarMenu({
 
 function Logo({ logo }: { logo: CalendarLogo }) {
   if (logo == 'none') {
-    return <Icon height={LOGO_SIDE} name="calendar" width={LOGO_SIDE} />
+    return <CalendarIcon height={LOGO_SIDE} width={LOGO_SIDE} />
   }
 
   return <BrandIcon height={LOGO_SIDE} name={logo} width={LOGO_SIDE} />

@@ -14,7 +14,8 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { GiftIcon } from '../icons/single/gift-glyph'
 import { Text } from '../words-and-labels/text'
 import { TicketSeam } from './coupon-field-ticket'
 
@@ -120,12 +121,7 @@ export function CouponWalletTicket({
           </Text>
         )}
         {savings == null && (
-          <Icon
-            color="secondaryForeground"
-            height={22}
-            name="gift"
-            width={22}
-          />
+          <GiftIcon color="secondaryForeground" height={22} width={22} />
         )}
       </Animated.View>
 
@@ -150,9 +146,7 @@ export function CouponWalletTicket({
             style={pickButtonLook}
             onPress={onPress}
           >
-            {isInUse && (
-              <Icon color="foreground" height={14} name="check" width={14} />
-            )}
+            {isInUse && <CheckIcon color="foreground" height={14} width={14} />}
             <Text style={[styles.label, isInUse && styles.labelInUse]}>
               {shownLabel}
             </Text>

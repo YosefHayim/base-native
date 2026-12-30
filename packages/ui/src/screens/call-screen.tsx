@@ -15,7 +15,7 @@ import { useBackButton } from '../hooks/use-back-button'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Text } from '../words-and-labels/text'
 import { CallButton } from './call-button'
 import { CallFloatingTile } from './call-floating-tile'
@@ -483,7 +483,7 @@ function MakeSmallButton({
       style={[styles.makeSmall, { outlineColor: ink }]}
       onPress={onPress}
     >
-      <Icon color={ink} height={26} name="chevron-down" width={26} />
+      <ChevronDownIcon color={ink} height={26} width={26} />
     </Pressable>
   )
 }

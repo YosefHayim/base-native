@@ -15,7 +15,8 @@ import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PauseIcon } from '../icons/single/pause-glyph'
+import { PlayIcon } from '../icons/single/play-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -506,7 +507,7 @@ function PauseButton({ isPaused, words, onPress }: PauseButtonProps) {
     return (
       <Button
         entrance="none"
-        icon={<Icon height={18} name="play" width={18} />}
+        icon={<PlayIcon height={18} width={18} />}
         label={words.goOn}
         onPress={onPress}
         size="icon"
@@ -519,7 +520,7 @@ function PauseButton({ isPaused, words, onPress }: PauseButtonProps) {
   return (
     <Button
       entrance="none"
-      icon={<Icon height={18} name="pause" width={18} />}
+      icon={<PauseIcon height={18} width={18} />}
       label={words.pause}
       onPress={onPress}
       size="icon"

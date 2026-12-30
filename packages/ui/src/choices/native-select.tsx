@@ -22,7 +22,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { useOwnValue } from '../hooks/use-own-value'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { opensPanel } from '../overlays/panel-keys'
@@ -203,7 +203,7 @@ export function NativeSelect({
             onPress={handleTriggerPress}
           >
             <PlainWords style={styles.chosen}>{chosenLabel}</PlainWords>
-            <ChevronDownMark color={design.mutedForeground} />
+            <ChevronDownIcon color={design.mutedForeground} width={16} />
           </Pressable>
         </View>
 

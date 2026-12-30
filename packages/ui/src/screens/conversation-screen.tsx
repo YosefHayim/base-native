@@ -26,7 +26,10 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
-import { CloseMark, EllipsisMark } from '../icons/marks'
+import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { CloudIcon } from '../icons/single/cloud-glyph'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { FlyingPicture } from '../media/flying-picture'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
@@ -758,12 +761,7 @@ function NewestButton({
               <Text style={styles.newestCountText}>{missedCount}</Text>
             </View>
           )}
-          <Icon
-            color={design.foreground}
-            height={20}
-            name="arrow-down"
-            width={20}
-          />
+          <ArrowDownIcon color={design.foreground} height={20} width={20} />
         </Pressable>
       </Entrance>
     </View>
@@ -799,7 +797,7 @@ function AnswerBar({ message, title, words, onClose }: AnswerBarProps) {
           style={styles.barButton}
           onPress={onClose}
         >
-          <CloseMark color={design.mutedForeground} />
+          <CloseIcon color={design.mutedForeground} width={16} />
         </Pressable>
       </View>
     </Entrance>
@@ -816,12 +814,7 @@ function OfflineLine({ words }: OfflineLineProps) {
 
   return (
     <View style={styles.offline}>
-      <Icon
-        color={design.mutedForeground}
-        height={16}
-        name="cloud"
-        width={16}
-      />
+      <CloudIcon color={design.mutedForeground} height={16} width={16} />
       <Text style={styles.offlineWords}>{words}</Text>
     </View>
   )
@@ -834,7 +827,7 @@ function TypingSign() {
   return (
     <Entrance preset="fade">
       <View aria-hidden={true} style={styles.typing}>
-        <EllipsisMark color={design.mutedForeground} size={22} />
+        <EllipsisIcon color={design.mutedForeground} width={22} />
       </View>
     </Entrance>
   )

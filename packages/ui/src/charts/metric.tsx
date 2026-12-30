@@ -8,7 +8,8 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { FeaturedIcon } from '../icons/featured-icon'
-import { ArrowDownMark, ArrowUpMark } from '../icons/marks'
+import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
@@ -132,10 +133,10 @@ function TrendMark({ trend }: TrendMarkProps) {
   const design = useDesign()
 
   if (trend == 'positive') {
-    return <ArrowUpMark />
+    return <ArrowUpIcon width={16} />
   }
 
-  return <ArrowDownMark color={design.destructiveInk} />
+  return <ArrowDownIcon color={design.destructiveInk} width={16} />
 }
 
 function showDrawing(line: MetricLine | null, chartType: MetricChartType) {

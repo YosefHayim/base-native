@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Text } from '../words-and-labels/text'
@@ -84,10 +84,9 @@ export function Bubble({
           ]}
         >
           {isPicked && (
-            <Icon
+            <CheckIcon
               color={design.primaryForeground}
               height={CHECK_SIZE}
-              name="check"
               strokeWidth={2}
               width={CHECK_SIZE}
             />

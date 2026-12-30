@@ -20,6 +20,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { AnimatedText, Text } from '../words-and-labels/text'
 import { listShownActions } from './selection-bar-actions'
 
@@ -298,12 +299,7 @@ export function SelectionBar({
                   onPress={onClear}
                   style={pickClearLook}
                 >
-                  <Icon
-                    color={design.foreground}
-                    height={16}
-                    name="close"
-                    width={16}
-                  />
+                  <CloseIcon color={design.foreground} height={16} width={16} />
                 </Pressable>
               </View>
 

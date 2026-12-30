@@ -11,7 +11,7 @@ import type { SomeWords } from '../design/language'
 import { mixAmounts, useGlide } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
@@ -149,7 +149,7 @@ export function Flashcards({
         <Button
           disabled={canUndo == false}
           entrance="none"
-          icon={<Icon height={20} name="undo" width={20} />}
+          icon={<UndoIcon height={20} width={20} />}
           label={words.undo}
           onPress={undo}
           size="icon"

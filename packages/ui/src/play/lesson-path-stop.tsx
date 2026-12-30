@@ -7,6 +7,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
+import { ArrowRightIcon } from '../icons/single/arrow-right-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   isOnStartSide,
@@ -112,10 +113,9 @@ function StepWords({ step, state, startLabel }: StepWordsProps) {
       {isCurrent && startLabel != '' && (
         <View style={styles.start}>
           <Text style={styles.startLabel}>{startLabel}</Text>
-          <Icon
+          <ArrowRightIcon
             color="primaryInk"
             height={14}
-            name="arrow-right"
             strokeWidth={2}
             width={14}
           />

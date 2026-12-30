@@ -27,7 +27,8 @@ import {
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { Spinner } from './spinner'
@@ -540,10 +541,10 @@ function PullMark({ phase }: PullMarkProps) {
       return null
 
     case 'pulling':
-      return <ChevronDownMark color={design.foreground} />
+      return <ChevronDownIcon color={design.foreground} width={16} />
 
     case 'ready':
-      return <ChevronUpMark color={design.foreground} />
+      return <ChevronUpIcon color={design.foreground} width={16} />
 
     case 'refreshing':
       return <Spinner entrance="none" size="lg" />

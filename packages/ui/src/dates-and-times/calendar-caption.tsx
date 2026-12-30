@@ -3,12 +3,10 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import {
-  ChevronDownMark,
-  ChevronLeftMark,
-  ChevronRightMark,
-  ChevronUpMark,
-} from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   type CalendarLimits,
@@ -144,10 +142,10 @@ function CalendarTitle({
         {title}
       </Text>
       {isDropdown && page.view == 'years' && (
-        <ChevronUpMark color={design.mutedForeground} />
+        <ChevronUpIcon color={design.mutedForeground} width={16} />
       )}
       {isDropdown && page.view != 'years' && (
-        <ChevronDownMark color={design.mutedForeground} />
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
       )}
     </Pressable>
   )
@@ -185,8 +183,8 @@ function TurnButton({
         isDisabled && styles.disabledTurnButton,
       ]}
     >
-      {step == -1 && <ChevronLeftMark color={arrowColor} />}
-      {step == 1 && <ChevronRightMark color={arrowColor} />}
+      {step == -1 && <ChevronLeftIcon color={arrowColor} width={16} />}
+      {step == 1 && <ChevronRightIcon color={arrowColor} width={16} />}
     </Pressable>
   )
 }

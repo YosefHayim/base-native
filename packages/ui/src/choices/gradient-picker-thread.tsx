@@ -10,7 +10,7 @@ import Svg, { Line } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import {
   type BoxPoint,
   type BoxSize,
@@ -272,7 +272,7 @@ export function Bead({
       >
         {isOff && (
           <View style={{ transform: [{ rotate: `${-turn}deg` }] }}>
-            <Icon color={THREAD_COLOR} height={16} name="close" width={16} />
+            <CloseIcon color={THREAD_COLOR} height={16} width={16} />
           </View>
         )}
       </View>

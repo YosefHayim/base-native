@@ -20,7 +20,8 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   isEveryStampSeated,
@@ -277,7 +278,7 @@ export function PassportStamps({
             <Button
               disabled={disabled || page == 0}
               entrance="none"
-              icon={<Icon name="chevron-left" />}
+              icon={<ChevronLeftIcon />}
               label={words.previousPage}
               onPress={openPreviousPage}
               size="icon-lg"
@@ -307,7 +308,7 @@ export function PassportStamps({
             <Button
               disabled={disabled || page == pageCount - 1}
               entrance="none"
-              icon={<Icon name="chevron-right" />}
+              icon={<ChevronRightIcon />}
               label={words.nextPage}
               onPress={openNextPage}
               size="icon-lg"

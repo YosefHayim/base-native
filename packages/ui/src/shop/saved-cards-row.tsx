@@ -15,7 +15,8 @@ import {
 } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { DeleteIcon } from '../icons/single/delete-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   PICTURE_HEIGHT,
@@ -185,7 +186,7 @@ export function SavedCardsRow({
           style={pickRemoveLook}
           onPress={onRemove}
         >
-          <Icon color="destructive" height={18} name="delete" width={18} />
+          <DeleteIcon color="destructive" height={18} width={18} />
         </Pressable>
       )}
 
@@ -218,7 +219,7 @@ export function SavedCardsAddRow({ label, onPress }: SavedCardsAddRowProps) {
       onPress={onPress}
     >
       <View style={styles.newCard}>
-        <Icon color="mutedForeground" height={16} name="plus" width={16} />
+        <PlusIcon color="mutedForeground" height={16} width={16} />
       </View>
       <Text style={styles.addWords}>{label}</Text>
     </Pressable>

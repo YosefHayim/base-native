@@ -12,7 +12,9 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Icon } from '../icons/icon'
+import { BellOffIcon } from '../icons/single/bell-off-glyph'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
+import { PinIcon } from '../icons/single/pin-glyph'
 import { FlyingPicture } from '../media/flying-picture'
 import { Avatar, type AvatarDrawingFamily, AvatarImage } from '../people/avatar'
 import { HighlightText } from '../words-and-labels/highlight-text'
@@ -208,19 +210,17 @@ export const InboxRow = memo(function InboxRow({
               />
 
               {isPinned && (
-                <Icon
+                <PinIcon
                   color={design.mutedForeground}
                   height={14}
-                  name="pin"
                   width={14}
                 />
               )}
 
               {isMuted && (
-                <Icon
+                <BellOffIcon
                   color={design.mutedForeground}
                   height={14}
-                  name="bell-off"
                   width={14}
                 />
               )}
@@ -268,12 +268,7 @@ export const InboxRow = memo(function InboxRow({
               onOpenChange(id, open == false)
             }}
           >
-            <Icon
-              color={design.foreground}
-              height={20}
-              name="ellipsis"
-              width={20}
-            />
+            <EllipsisIcon color={design.foreground} height={20} width={20} />
           </Pressable>
         )}
       </View>

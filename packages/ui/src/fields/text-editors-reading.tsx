@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import { listLines, readAddress } from './text-editors-changes'
 import {
@@ -137,10 +137,9 @@ function ListSign({ line }: ListSignProps) {
         style={[styles.task, line.isTaskDone && styles.taskDone]}
       >
         {line.isTaskDone && (
-          <Icon
+          <CheckIcon
             color="primaryForeground"
             height={12}
-            name="check"
             strokeWidth={2.5}
             width={12}
           />
