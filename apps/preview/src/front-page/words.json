@@ -180,7 +180,7 @@
       },
       {
         "question": "Is it really free?",
-        "answer": "Yes, the components are free. Later we will sell full apps built with them. The first one is Booking, and we are still making it. It will cost {firstPrice} for the first {firstBuyers} buyers, then {laterPrice}."
+        "answer": "Yes, the components are free. Later we will sell full apps built with them. The first one is Booking, and we are still making it. It will cost {launchPrice} at launch. The price goes up later, and whoever buys at the launch price keeps their access."
       },
       {
         "question": "What do I have to install?",

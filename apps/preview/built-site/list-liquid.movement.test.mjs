@@ -23,6 +23,10 @@ async function openList(browserSettings = {}) {
 
   await page.goto(`${site.address}/components/button`, { waitUntil: 'load' })
   await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+  // The list doesn't follow the mouse before its highlight has woken up.
+  await page.waitForSelector('#docs-list-mark[data-shown=true]', {
+    state: 'attached',
+  })
   await page.evaluate(installWatch)
 
   return page
@@ -231,6 +235,54 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
 
     expect(place).toBe(true)
     await page.context().close()
+  })
+
+  // The front page builds the list while it is still hidden.
+  test('in the drawer it lies on the row under the mouse, and leaves with it', async () => {
+    const context = await site.browser.newContext({ viewport: desktop })
+    const page = await context.newPage()
+
+    await page.goto(`${site.address}/next`, { waitUntil: 'load' })
+    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+    await page
+      .getByRole('button', { name: 'Open the list of components' })
+      .click()
+    await page.evaluate(installWatch)
+    await page.waitForTimeout(600)
+    await pointAt(page, findTitle(page, 'Screens'))
+    await expectMarkOn(page, findTitle(page, 'Screens'))
+    await page.mouse.move(900, 500)
+    await expect
+      .poll(async function isShown() {
+        const { isShown } = await readList(page)
+
+        return isShown
+      })
+      .toBe(false)
+    await context.close()
+  })
+
+  test('the drawer closes with Escape and with a press outside', async () => {
+    const context = await site.browser.newContext({ viewport: desktop })
+    const page = await context.newPage()
+    const menuButton = page.getByRole('button', {
+      name: 'Open the list of components',
+    })
+    const list = page.locator('#docs-list')
+
+    await page.goto(`${site.address}/next`, { waitUntil: 'load' })
+    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+
+    await menuButton.click()
+    await list.waitFor({ state: 'visible' })
+    await page.keyboard.press('Escape')
+    await list.waitFor({ state: 'hidden' })
+
+    await menuButton.click()
+    await list.waitFor({ state: 'visible' })
+    await page.mouse.click(900, 130)
+    await list.waitFor({ state: 'hidden' })
+    await context.close()
   })
 
   test('with less motion it only changes its place', async () => {

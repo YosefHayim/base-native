@@ -114,7 +114,7 @@ function describePricing() {
     const claim = page.locator('#pricing-claim')
     const firstPhone = page.getByText('Book your visit in a minute')
 
-    expect(await claim.textContent()).toContain(legalFacts.firstPrice)
+    expect(await claim.textContent()).toContain(legalFacts.launchPrice)
     expect(await claim.textContent()).toContain('36 screens')
     expect(await claim.textContent()).toContain('still making it')
     expect((await firstPhone.boundingBox()).y).toBeLessThan(laptop.height)
@@ -250,7 +250,7 @@ function describePricing() {
     const page = await openPricing(laptop)
     const sentForms = await answerForms(page, 202)
 
-    await page.getByLabel('Your email').fill('ada@')
+    await page.locator('#pricing-price').getByLabel('Your email').fill('ada@')
     await page
       .locator('#waiting-list-form')
       .getByRole('button', { name: 'Tell me when it is ready' })
@@ -265,8 +265,11 @@ function describePricing() {
     const page = await openPricing(laptop)
     const sentForms = await answerForms(page, 202)
 
-    await page.getByLabel('Your email').fill('ada@example.com')
-    await page.getByLabel('Your email').press('Enter')
+    await page
+      .locator('#pricing-price')
+      .getByLabel('Your email')
+      .fill('ada@example.com')
+    await page.locator('#pricing-price').getByLabel('Your email').press('Enter')
     await page.getByText('Check your inbox').waitFor()
 
     expect(sentForms).toEqual([
@@ -279,8 +282,11 @@ function describePricing() {
     const page = await openPricing(laptop)
 
     await answerForms(page, 202)
-    await page.getByLabel('Your email').fill('ada@example.com')
-    await page.getByLabel('Your email').press('Enter')
+    await page
+      .locator('#pricing-price')
+      .getByLabel('Your email')
+      .fill('ada@example.com')
+    await page.locator('#pricing-price').getByLabel('Your email').press('Enter')
 
     const answer = page.locator('#waiting-list-answer')
 
@@ -303,8 +309,14 @@ function describePricing() {
         await page.route(OUR_BACKEND, function stayQuiet() {})
       }
 
-      await page.getByLabel('Your email').fill('ada@example.com')
-      await page.getByLabel('Your email').press('Enter')
+      await page
+        .locator('#pricing-price')
+        .getByLabel('Your email')
+        .fill('ada@example.com')
+      await page
+        .locator('#pricing-price')
+        .getByLabel('Your email')
+        .press('Enter')
 
       const tryAgain = page
         .locator('#waiting-list-form')
@@ -312,9 +324,12 @@ function describePricing() {
 
       await tryAgain.waitFor({ timeout: 15000 })
 
-      expect(await page.getByLabel('Your email').inputValue()).toBe(
-        'ada@example.com',
-      )
+      expect(
+        await page
+          .locator('#pricing-price')
+          .getByLabel('Your email')
+          .inputValue(),
+      ).toBe('ada@example.com')
       await expect
         .poll(async function hasFocus() {
           return tryAgain.evaluate(function isFocused(button) {

@@ -26,6 +26,7 @@ import { docsFooters, websiteLists } from './late-shell-parts'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageWait } from './page-wait'
+import { useDrawerDismiss } from './use-drawer-dismiss'
 
 interface DocsShellProps {
   children: ReactNode
@@ -71,7 +72,8 @@ function WebsiteFrame({ children }: DocsShellProps) {
   })
 
   const isMenuOpen = menuOpenedOn == pathname
-  const isFrontPage = pathname == '/'
+  // "/next" is the front page that is still being decided.
+  const isFrontPage = pathname == '/' || pathname == '/next'
   const isPricingPage = pathname == '/pricing'
   // These two go under the header and have no list beside them.
   const isWidePage = isFrontPage || isPricingPage
@@ -92,6 +94,10 @@ function WebsiteFrame({ children }: DocsShellProps) {
   // A list that still sleeps can't close itself. On a wide page it would lie
   // over the page as the column that it was on the page before.
   const isListHidden = isWidePage && isListAwake == false
+
+  useDrawerDismiss(isMenuOpen, function closeMenu() {
+    setMenuOpenedOn(null)
+  })
 
   function handleMenuToggle() {
     if (isMenuOpen) {

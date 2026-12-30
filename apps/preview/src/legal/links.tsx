@@ -35,7 +35,8 @@ const styles = StyleSheet.create({
     columnGap: 20,
   },
   link: {
-    minHeight: 24,
+    minWidth: 44,
+    minHeight: 44,
     justifyContent: 'center',
     borderRadius: 4,
   },
