@@ -3,9 +3,8 @@ import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { Checkbox } from 'touchmade/checkbox'
+import { CrossedOutText } from 'touchmade/crossed-out-text'
 import { design } from 'touchmade/design'
-
-import { CrossedOutText } from '../../../../../packages/ui/src/choices/crossed-out-text'
 
 interface TaskProps {
   words: string
@@ -57,6 +56,38 @@ const meta = {
 export default meta
 
 type Story = StoryObj<typeof meta>
+
+function countCorners(box: HTMLElement) {
+  const line = box.querySelector('polyline')
+
+  if (line == null) {
+    return 0
+  }
+
+  return line.points.numberOfItems
+}
+
+export const EachStateHasItsOwnSign: Story = {
+  render() {
+    return (
+      <View style={styles.tasks}>
+        <Checkbox checked label="Every task" />
+        <Checkbox checked="indeterminate" label="Some tasks" />
+        <Checkbox label="No task" />
+      </View>
+    )
+  },
+  async play({ canvas }) {
+    const everyTask = canvas.getByRole('checkbox', { name: 'Every task' })
+    const someTasks = canvas.getByRole('checkbox', { name: 'Some tasks' })
+    const noTask = canvas.getByRole('checkbox', { name: 'No task' })
+
+    // A check turns once, a dash goes straight, and an empty box has no line.
+    await expect(countCorners(everyTask)).toBe(3)
+    await expect(countCorners(someTasks)).toBe(2)
+    await expect(countCorners(noTask)).toBe(0)
+  },
+}
 
 // Animations end at once in a test, so only where they end is checked here.
 export const PressedBoxGetsItsCheck: Story = {

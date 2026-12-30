@@ -6,7 +6,8 @@
 
 - The command installs `touchmade`, and `react-native-svg` only when the component draws with it. `--no-install` skips that. `react-native-svg` is now an optional peer dependency.
 - The shared parts are updated through npm. Only the copied file is your app's own.
-- If your app has its own copy of a button, other components you add use that copy.
+- If your app has its own copy of a button, other components you add use that copy. A part that stays in the package keeps the button of the package.
+- When your app has an older `touchmade`, `add` installs the one that the new component needs.
 - `npx touchmade init` writes `touchmade.json` and `components/ui/app-design.tsx`, with your app's design.
 - A kit copies only what was picked.
 - New names: `useStyles`, `createStyles` and `prepareStyles` replace `useLooks`, `createLooks` and `prepareLooks`.
