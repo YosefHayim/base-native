@@ -1,32 +1,27 @@
-import { type ReactNode, useContext } from 'react'
+import { StyleSheet } from 'react-native'
+
 import {
-  Pressable,
-  type PressableProps,
-  type StyleProp,
-  StyleSheet,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { ButtonIcon } from './button-icon'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import { joinableControls } from './button-joint'
 import {
-  joinableControls,
-  readJoinedButtonLook,
-  SharedButtonJoint,
-} from './button-joint'
-import { readTouchMargin } from './button-touch'
+  ButtonBox,
+  ButtonFaceIcon,
+  ButtonLabel,
+  type ButtonProps,
+  ButtonRow,
+} from './button-parts'
 import { Liquid } from './press-movements/liquid'
 import type {
   ButtonPlate,
   PressMovement,
 } from './press-movements/press-movement'
-import { useButtonPress } from './use-button-press'
 import { useMovementOfButton } from './use-press-movement'
+
+export type { ButtonProps } from './button-parts'
 
 // How every button of the app moves when it is pressed. For another movement in
 // the whole app, change this one word.
@@ -37,6 +32,32 @@ export type ButtonVariant =
 
 export type ButtonSize =
   'md' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  movement,
+  ...settings
+}: ButtonProps) {
+  const styles = useStyles(createStyles)
+  const plate = useButtonPlate({ variant, size })
+  const shownMovement = usePressMovement({ movement, variant })
+
+  return (
+    <ButtonBox
+      {...settings}
+      variant={variant}
+      plate={plate}
+      movement={shownMovement}
+      looks={styles}
+    >
+      <ButtonRow style={styles.iconAndLabel}>
+        <ButtonFaceIcon />
+        <ButtonLabel style={styles.label} />
+      </ButtonRow>
+    </ButtonBox>
+  )
+}
 
 interface VariantColors {
   color: string
@@ -139,232 +160,6 @@ function describeSizes(design: Design): Record<ButtonSize, SizeNumbers> {
 
 function describeIconSize(side: number): SizeNumbers {
   return { width: side, height: side, paddingHorizontal: 0 }
-}
-
-export interface ButtonProps
-  extends Pick<
-    PressableProps,
-    | 'accessibilityHint'
-    | 'accessibilityLabel'
-    | 'aria-busy'
-    | 'focusable'
-    | 'onPressIn'
-    | 'testID'
-  > {
-  label: string
-  // Before the label. An icon size shows only the icon, and the label is said.
-  icon?: ReactNode
-  onPress?: () => void
-  variant?: ButtonVariant
-  size?: ButtonSize
-  disabled?: boolean
-  // How this button moves when it is pressed. Null keeps it still.
-  movement?: PressMovement | null | undefined
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-  // The rest is for a part built around a button, such as StatusButton.
-  // Takes no press for the moment, and looks as always.
-  blocked?: boolean
-  // Called for a press while it is disabled. With it, a keyboard and a screen
-  // reader still reach the button, and a lock takes the place of its icon.
-  onRefusedPress?: (() => void) | undefined
-  // Puts something around the icon and the label.
-  renderFace?: ((iconAndLabel: ReactNode) => ReactNode) | undefined
-  // Stands at the edge of the button and not on its face, such as a count.
-  mark?: ReactNode
-}
-
-interface PressState {
-  pressed: boolean
-}
-
-export function Button({
-  label,
-  icon,
-  onPress,
-  variant = 'primary',
-  size = 'md',
-  disabled: isDisabled = false,
-  movement,
-  style,
-  entrance,
-  blocked: isBlocked = false,
-  onRefusedPress,
-  renderFace,
-  mark,
-  accessibilityLabel,
-  onPressIn,
-  ...pressableProps
-}: ButtonProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const plate = useButtonPlate({ variant, size })
-  const Movement = usePressMovement({ movement, variant })
-  const joint = useContext(SharedButtonJoint)
-  const isMotionReduced = useReducedMotion()
-  const isIconOnly = icon != null && plate.width != null
-  const saysWhyDisabled = isDisabled && onRefusedPress != null
-  // The color of an icon can't change with the plate. It only gets paler.
-  const losesItsColor = isDisabled && Movement != null && isIconOnly == false
-
-  // A button that says why it is disabled still takes the press. A false here
-  // would tell a phone that it is not disabled, so it says nothing instead.
-  const locksPress = (isDisabled && saysWhyDisabled == false) || undefined
-
-  const { node, touch, nudge, handlePressIn, handlePress, refuseAndPassOn } =
-    useButtonPress({
-      plate,
-      isDisabled,
-      isBlocked,
-      followsFinger: Movement != null,
-      onPress,
-      onPressIn,
-      onRefusedPress,
-    })
-
-  function isGivingWay({ pressed }: PressState): boolean {
-    return pressed && isDisabled == false && isBlocked == false
-  }
-
-  // Without a movement the button wears the plate itself.
-  function pickStillLook(state: PressState): StyleProp<ViewStyle> {
-    const isPushed = isGivingWay(state)
-    const joinedLook =
-      joint != null &&
-      readJoinedButtonLook({
-        joint,
-        design,
-        height: plate.height,
-        labelColor: plate.labelColor,
-      })
-
-    return [
-      plate.look,
-      isPushed && plate.pressedLook,
-      isPushed && isMotionReduced == false && styles.pressed,
-      isDisabled && styles.disabled,
-      joinedLook,
-    ]
-  }
-
-  function pickPressableLook(state: PressState): StyleProp<ViewStyle> {
-    // On a dark or colored ground the app gives the ring its color with the style.
-    const { outlineColor } = StyleSheet.flatten(style) ?? {}
-    const ringLook = outlineColor != null && { outlineColor }
-
-    if (Movement == null) {
-      return [pickStillLook(state), ringLook]
-    }
-
-    return [
-      styles.outside,
-      { width: plate.width },
-      isDisabled && isIconOnly && styles.disabled,
-      ringLook,
-    ]
-  }
-
-  function pickLabelLook({ pressed }: PressState): StyleProp<TextStyle> {
-    return [
-      styles.label,
-      { color: plate.labelColor },
-      losesItsColor && styles.drainedLabel,
-      pressed && variant == 'link' && styles.linkLabelPressed,
-    ]
-  }
-
-  function showIconAndLabel(state: PressState) {
-    if (isIconOnly) {
-      return icon
-    }
-
-    const shownLabel = (
-      <Text numberOfLines={1} style={pickLabelLook(state)}>
-        {label}
-      </Text>
-    )
-
-    if (icon == null) {
-      return shownLabel
-    }
-
-    return (
-      <View style={styles.iconAndLabel}>
-        <ButtonIcon
-          icon={icon}
-          isDrained={losesItsColor}
-          isOnColoredPlate={variant == 'primary' || variant == 'destructive'}
-          plate={plate}
-          saysWhyDisabled={saysWhyDisabled}
-        />
-        {shownLabel}
-      </View>
-    )
-  }
-
-  function showFace(state: PressState) {
-    const iconAndLabel = showIconAndLabel(state)
-    const face = renderFace?.(iconAndLabel) ?? iconAndLabel
-
-    if (Movement == null) {
-      return face
-    }
-
-    return (
-      <Movement
-        isDisabled={losesItsColor}
-        isPressed={isGivingWay(state)}
-        nudge={nudge}
-        plate={plate}
-        touch={touch}
-      >
-        {face}
-      </Movement>
-    )
-  }
-
-  // The mark comes first, so nothing on its way to it hides the words.
-  function renderContents(state: PressState) {
-    return (
-      <>
-        {mark}
-        {showFace(state)}
-      </>
-    )
-  }
-
-  let spokenLabel = accessibilityLabel
-
-  if (isIconOnly) {
-    spokenLabel ??= label
-  }
-
-  return (
-    <Entrance preset={entrance} style={style}>
-      <Pressable
-        accessibilityLabel={spokenLabel}
-        accessibilityRole="button"
-        aria-disabled={isDisabled}
-        disabled={locksPress}
-        hitSlop={readTouchMargin(plate.height)}
-        onPress={handlePress}
-        onPressIn={handlePressIn}
-        ref={node}
-        style={pickPressableLook}
-        {...pressableProps}
-      >
-        {renderContents}
-      </Pressable>
-
-      {Movement != null && isDisabled && saysWhyDisabled == false && (
-        <View
-          aria-hidden={true}
-          onStartShouldSetResponder={refuseAndPassOn}
-          style={StyleSheet.absoluteFill}
-        />
-      )}
-    </Entrance>
-  )
 }
 
 // The movement this button really has, or null when it stays still.
