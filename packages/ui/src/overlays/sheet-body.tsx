@@ -10,30 +10,35 @@ import {
   type NativeSyntheticEvent,
   ScrollView,
   type StyleProp,
-  StyleSheet,
   TextInput,
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { pickFieldScroll } from './sheet-rules'
 import { useSheetPanel } from './sheet-shared'
 
-interface SheetBodyProps {
+export interface SheetBodyProps {
   children: ReactNode
   scrollable?: boolean
   style?: StyleProp<ViewStyle>
 }
 
-// The part between the header and the footer. It takes the room that is left.
-export function SheetBody({
+interface SheetBodyAreaProps extends SheetBodyProps {
+  contentStyle: StyleProp<ViewStyle>
+  // The room under the last line of a scrolling body.
+  endRoom: number
+  // The look the app gives, which wins over the others.
+  ownStyle: StyleProp<ViewStyle>
+}
+
+export function SheetBodyArea({
   children,
   scrollable = true,
   style,
-}: SheetBodyProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
+  contentStyle,
+  endRoom,
+  ownStyle,
+}: SheetBodyAreaProps) {
   const { bodyInset, isKeyboardUp, tellHasBody } = useSheetPanel()
 
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
@@ -86,7 +91,7 @@ export function SheetBody({
 
   if (scrollable == false) {
     return (
-      <View style={[styles.body, { paddingBottom: bodyInset }, style]}>
+      <View style={[style, { paddingBottom: bodyInset }, ownStyle]}>
         {children}
       </View>
     )
@@ -96,12 +101,12 @@ export function SheetBody({
     <ScrollView
       ref={scrollRef}
       contentContainerStyle={[
-        styles.scrolledContent,
-        { paddingBottom: design.dialogGap + bodyInset },
+        contentStyle,
+        { paddingBottom: endRoom + bodyInset },
       ]}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
-      style={[styles.body, style]}
+      style={[style, ownStyle]}
       onLayout={keepFieldInView}
       onScroll={rememberScroll}
     >
@@ -109,21 +114,3 @@ export function SheetBody({
     </ScrollView>
   )
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    // As wide as the sheet, so a list runs from edge to edge.
-    body: {
-      flexGrow: 1,
-      flexShrink: 1,
-      marginHorizontal: -design.dialogPadding,
-    },
-    scrolledContent: {
-      paddingHorizontal: design.dialogPadding,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
