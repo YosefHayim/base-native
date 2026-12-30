@@ -1,10 +1,10 @@
 import { memo } from 'react'
 
-import { OwnCode } from '@/front-page/own-code'
 import { Questions } from '@/front-page/questions'
-import { ReadyScreens } from '@/front-page/ready-screens'
 
+import { AppPhones } from './app-phones'
 import { AskAssistant } from './ask-assistant'
+import { CoinWorkshop } from './coin-workshop'
 import { FirstComponent } from './first-component'
 import { GroupStage } from './group-stage'
 import { LifetimeAccess } from './lifetime-access'
@@ -13,8 +13,8 @@ export const Sections = memo(function Sections() {
   return (
     <div id="rows-below">
       <GroupStage />
-      <OwnCode />
-      <ReadyScreens />
+      <CoinWorkshop />
+      <AppPhones />
       <AskAssistant />
       <LifetimeAccess />
       <Questions />

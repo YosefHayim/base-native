@@ -82,21 +82,200 @@
     "requests": [
       {
         "text": "Add a date picker to my booking form",
-        "command": "npx touchmade add date-picker",
-        "part": "calendar"
+        "part": "date-picker",
+        "assistant": "Claude",
+        "icon": "claude"
       },
       {
         "text": "Give my support page a chat box",
-        "command": "npx touchmade add chat-input",
-        "part": "chat"
+        "part": "chat-input",
+        "assistant": "ChatGPT",
+        "icon": "chatgpt"
       },
       {
         "text": "Let people rate their order",
-        "command": "npx touchmade add rating-stars",
-        "part": "rating"
+        "part": "rating-stars",
+        "assistant": "Cursor",
+        "icon": "cursor"
+      },
+      {
+        "text": "Make paying a slide, not a tap",
+        "part": "confirm-slider",
+        "assistant": "GitHub Copilot",
+        "icon": "copilot"
+      },
+      {
+        "text": "Add search to my product list",
+        "part": "search-bar",
+        "assistant": "Gemini",
+        "icon": "gemini"
+      },
+      {
+        "text": "Let my team vote on a day",
+        "part": "poll",
+        "assistant": "v0",
+        "icon": "v0"
+      },
+      {
+        "text": "Show how strong a new password is",
+        "part": "password-field",
+        "assistant": "Lovable",
+        "icon": "lovable"
+      },
+      {
+        "text": "Chart this month's sales",
+        "part": "chart",
+        "assistant": "Grok",
+        "icon": "grok"
+      },
+      {
+        "text": "Ask for a phone number with its country",
+        "part": "phone-field",
+        "assistant": "Perplexity",
+        "icon": "perplexity"
+      },
+      {
+        "text": "Check the code we text to people",
+        "part": "input-otp",
+        "assistant": "DeepSeek",
+        "icon": "deepseek"
+      },
+      {
+        "text": "Add a keypad for the amount to send",
+        "part": "number-keypad",
+        "assistant": "Mistral",
+        "icon": "mistral"
+      },
+      {
+        "text": "Let people pick their shop color",
+        "part": "color-picker",
+        "assistant": "Qwen",
+        "icon": "qwen"
+      },
+      {
+        "text": "Collect a signature on delivery",
+        "part": "signature-pad",
+        "assistant": "Kimi",
+        "icon": "kimi",
+        "isOnlyShown": true
+      },
+      {
+        "text": "Play the lesson audio",
+        "part": "audio-player",
+        "assistant": "Claude",
+        "icon": "claude"
+      },
+      {
+        "text": "Let guests choose who is coming",
+        "part": "guest-picker",
+        "assistant": "ChatGPT",
+        "icon": "chatgpt"
+      },
+      {
+        "text": "Give me a board for my orders",
+        "part": "kanban-board",
+        "assistant": "Cursor",
+        "icon": "cursor",
+        "isOnlyShown": true
       }
     ],
-    "label": "An example of a request"
+    "followUp": "Can I change how it looks?",
+    "answer": "Yes. The file is in your project now, so edit it like your own code",
+    "label": "Example, not a live AI",
+    "firstRow": "Example requests",
+    "secondRow": "More example requests",
+    "again": "Play again",
+    "running": "I'll copy the component into your project",
+    "added": "It's added. Try it here",
+    "composer": "Write a message",
+    "notLive": "This page only plays examples. Run the command above in your own project",
+    "sides": [
+      { "id": "talk", "title": "Chat" },
+      { "id": "part", "title": "Component" }
+    ]
+  },
+  "coin": {
+    "title": "Customize every component in your own project",
+    "line": "The code is copied into your app, so every value is yours to change. Turn the coin and edit it",
+    "command": "npx touchmade add turning-medal",
+    "file": "turning-medal.tsx",
+    "label": "Race medal",
+    "record": "5 km",
+    "date": "30 December",
+    "hint": "Drag to spin, press to turn over",
+    "metalLabel": "Metal",
+    "metals": [
+      { "name": "Theme color", "color": null },
+      { "name": "Gold", "color": "#d9ab3c" },
+      { "name": "Silver", "color": "#c3c9d1" },
+      { "name": "Copper", "color": "#c0704a" },
+      { "name": "Graphite", "color": "#3f434a" }
+    ],
+    "iconLabel": "Front",
+    "icons": [
+      { "name": "star", "title": "Star" },
+      { "name": "trophy", "title": "Trophy" },
+      { "name": "flame", "title": "Flame" },
+      { "name": "heart", "title": "Heart" }
+    ],
+    "sizeLabel": "Size",
+    "recordLabel": "Engraved on the back",
+    "stateLabel": "State",
+    "back": "Show the back",
+    "locked": "Locked",
+    "reset": "Reset to the original"
+  },
+  "apps": {
+    "title": "Whole screens, ready to use",
+    "line": "Sign in, search, chat, cart and the bad moments in between. Touch any phone",
+    "messages": "Messages",
+    "shop": "Shop",
+    "account": "Account",
+    "statuses": [
+      { "id": "ready", "title": "Online" },
+      { "id": "loading", "title": "Loading" },
+      { "id": "offline", "title": "Offline" },
+      { "id": "failed", "title": "Error" }
+    ],
+    "shopScreens": [
+      { "id": "cart", "title": "Cart" },
+      { "id": "search", "title": "Search" }
+    ],
+    "accountScreens": [
+      { "id": "sign-in", "title": "Sign in" },
+      { "id": "connection", "title": "No connection" }
+    ],
+    "reply": "Sounds good, see you then",
+    "today": "Today",
+    "time": "09:41",
+    "paidTitle": "Your order is paid",
+    "paidLine": "A receipt is on its way",
+    "signedIn": "You are signed in",
+    "cart": [
+      {
+        "id": "mug",
+        "title": "Stoneware mug",
+        "description": "Blue",
+        "price": 1800,
+        "quantity": 2
+      },
+      {
+        "id": "bowl",
+        "title": "Serving bowl",
+        "description": "Sand",
+        "price": 3400,
+        "quantity": 1
+      },
+      {
+        "id": "vase",
+        "title": "Bud vase",
+        "description": "Moss",
+        "price": 2600,
+        "quantity": 1
+      }
+    ],
+    "shopName": "Kiln",
+    "all": "See all screens"
   },
   "access": {
     "title": "Lifetime access",
