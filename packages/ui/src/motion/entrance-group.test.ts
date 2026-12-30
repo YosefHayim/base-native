@@ -41,6 +41,13 @@ describe('a group of entrances', function describeGroup() {
     },
   )
 
+  test('never keeps a part waiting long', function capTheWait() {
+    const queue = { nextStart: 9000 }
+    const wait = takeTurn({ queue, now: 1000, step: 60 })
+
+    expect(wait + LONGEST_TURN_MILLISECONDS).toBe(WHOLE_GROUP_MILLISECONDS)
+  })
+
   test('does not make a part wait that comes into view later', function late() {
     const queue = { nextStart: 0 }
 
