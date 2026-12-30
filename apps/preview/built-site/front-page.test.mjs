@@ -126,6 +126,28 @@ describe('the front page', function describeFrontPage() {
     60_000,
   )
 
+  test('while the page still arrives, the stage and the buttons wait, so nothing jumps', async function waitsForTheStage() {
+    const page = await site.browser.newPage({ viewport: phone })
+
+    await page.route(`${site.address}/`, async function cutOff(route) {
+      const builtPage = await route.fetch()
+      const html = await builtPage.text()
+      const [arrivedHtml] = html.split('id="front-pay"')
+
+      await route.fulfill({
+        contentType: 'text/html; charset=utf-8',
+        body: arrivedHtml,
+      })
+    })
+    await page.goto(`${site.address}/`)
+
+    await page.locator('#front-introduction').waitFor()
+    await page.locator('#front-bench').waitFor({ state: 'attached' })
+    expect(await page.locator('#front-bench').isVisible()).toBe(false)
+    expect(await page.locator('#front-actions').isVisible()).toBe(false)
+    await page.close()
+  }, 30_000)
+
   test('whoever comes from another page gets the whole front page', async function arrivesComplete() {
     const page = await site.browser.newPage({ viewport: laptop })
 
@@ -185,7 +207,11 @@ describe('the front page', function describeFrontPage() {
     const forms = tabs.getByRole('button', { name: 'Forms' })
 
     await forms.click()
-    expect(await forms.getAttribute('aria-pressed')).toBe('true')
+    await expect
+      .poll(function isChosen() {
+        return forms.getAttribute('aria-pressed')
+      })
+      .toBe('true')
     await page
       .locator('#front-wall a[href="/components/text-field"]')
       .first()

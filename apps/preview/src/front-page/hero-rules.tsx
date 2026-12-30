@@ -53,6 +53,9 @@ const rules = [
   // On a phone the colors come first, so a thumb can press at once, and the
   // phone they change stands right under them.
   '@media (width < 620px){#front-hero{padding:72px 12px 0}#front-introduction{font-size:16px;line-height:24px}#front-actions{order:1;margin:16px 0 0}#front-assistants{margin:8px auto 10px}#front-bench{display:flex;flex-direction:column;align-items:center;padding:16px;gap:18px}.front-side{display:contents}.front-group,#front-pay,#front-screens{width:100%;max-width:300px}#front-screens{order:-2;justify-items:center}.front-key{flex:none}#front-color{display:contents}#front-color>p{display:none}#front-color>.front-colors{order:-3;width:100%;max-width:300px}#front-middle{order:-2}#front-color>div:not(.front-colors){order:-1}}',
+  // The page arrives in pieces, and a phone shows the buttons below the stage.
+  // Both wait until the part after them is here, so nothing jumps.
+  '#front-hero:not(:has(~ #front-below)) :is(#front-actions,#front-bench){visibility:hidden}',
   '@media (prefers-reduced-motion:reduce){#front-phone{transform:none;transition:none}}',
 ]
 
