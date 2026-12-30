@@ -77,6 +77,8 @@ interface WheelPickerState {
   columns: readonly WheelColumn[]
   draftIndexes: readonly number[]
   restOnChoice: (place: number, nextIndex: number) => void
+  toolbarWidth: number
+  measureToolbar: (event: LayoutChangeEvent) => void
 }
 
 const SharedWheelPicker = createContext<WheelPickerState | null>(null)
@@ -110,6 +112,13 @@ export function WheelPickerRoot({
       return pickColumnIndexes(columns, settledIds)
     },
   )
+  // Kept here, so a picker that opens again still knows its width.
+  const appWindow = useWindowDimensions()
+  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null)
+
+  function measureToolbar(event: LayoutChangeEvent) {
+    setMeasuredWidth(event.nativeEvent.layout.width)
+  }
 
   function handleConfirmPress() {
     const nextIds = pickIdsAtIndexes(columns, draftIndexes)
@@ -141,6 +150,8 @@ export function WheelPickerRoot({
     columns,
     draftIndexes,
     restOnChoice,
+    toolbarWidth: measuredWidth ?? appWindow.width,
+    measureToolbar,
   }
 
   return (
@@ -161,15 +172,9 @@ export function WheelPickerToolbar({
   cancelButton,
   confirmButton,
 }: WheelPickerToolbarProps) {
-  const { title, cancel, confirm } = useWheelPicker()
-  const appWindow = useWindowDimensions()
-  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null)
-  const toolbarWidth = measuredWidth ?? appWindow.width
+  const { title, cancel, confirm, toolbarWidth, measureToolbar } =
+    useWheelPicker()
   const hasTitleLine = toolbarWidth < oneLineFrom
-
-  function measureToolbar(event: LayoutChangeEvent) {
-    setMeasuredWidth(event.nativeEvent.layout.width)
-  }
 
   return (
     <>
