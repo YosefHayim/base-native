@@ -280,6 +280,7 @@ import { frozenCardPlayground } from '@/docs/playgrounds/play/frozen-card'
 import { habitGardenPlayground } from '@/docs/playgrounds/play/habit-garden'
 import { leaderboardPlayground } from '@/docs/playgrounds/play/leaderboard'
 import { lessonPathPlayground } from '@/docs/playgrounds/play/lesson-path'
+import { matchScorePlayground } from '@/docs/playgrounds/play/match-score'
 import { passportStampsPlayground } from '@/docs/playgrounds/play/passport-stamps'
 import { photoPilePlayground } from '@/docs/playgrounds/play/photo-pile'
 import { pillPackPlayground } from '@/docs/playgrounds/play/pill-pack'
@@ -292,6 +293,7 @@ import { sortDeckPlayground } from '@/docs/playgrounds/play/sort-deck'
 import { stickerPeelPlayground } from '@/docs/playgrounds/play/sticker-peel'
 import { tearTicketPlayground } from '@/docs/playgrounds/play/tear-ticket'
 import { tossBinPlayground } from '@/docs/playgrounds/play/toss-bin'
+import { tournamentBracketPlayground } from '@/docs/playgrounds/play/tournament-bracket'
 import { turningMedalPlayground } from '@/docs/playgrounds/play/turning-medal'
 import { waitingShutterPlayground } from '@/docs/playgrounds/play/waiting-shutter'
 import { weighingScalePlayground } from '@/docs/playgrounds/play/weighing-scale'
@@ -342,6 +344,7 @@ import { planComparisonPlayground } from '@/docs/playgrounds/shop/plan-compariso
 import { productOptionsPlayground } from '@/docs/playgrounds/shop/product-options'
 import { reviewSummaryPlayground } from '@/docs/playgrounds/shop/review-summary'
 import { savedCardsPlayground } from '@/docs/playgrounds/shop/saved-cards'
+import { sizeGuidePlayground } from '@/docs/playgrounds/shop/size-guide'
 import { dialPlayground } from '@/docs/playgrounds/sliders/dial'
 import { moodSliderPlayground } from '@/docs/playgrounds/sliders/mood-slider'
 import { priceRangePlayground } from '@/docs/playgrounds/sliders/price-range'
@@ -470,6 +473,8 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/run-splits': runSplitsPlayground,
   '/components/poll': pollPlayground,
   '/components/leaderboard': leaderboardPlayground,
+  '/components/match-score': matchScorePlayground,
+  '/components/tournament-bracket': tournamentBracketPlayground,
   '/components/kanban-board': kanbanBoardPlayground,
   '/components/lesson-path': lessonPathPlayground,
   '/components/price-range': priceRangePlayground,
@@ -548,6 +553,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/goal-bar': goalBarPlayground,
   '/components/treemap': treemapPlayground,
   '/components/product-options': productOptionsPlayground,
+  '/components/size-guide': sizeGuidePlayground,
   '/components/review-summary': reviewSummaryPlayground,
   '/components/model-selector': modelSelectorPlayground,
   '/components/flashcards': flashcardsPlayground,

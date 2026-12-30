@@ -1,0 +1,91 @@
+{
+  "title": "Tournament bracket",
+  "description": "A knockout tournament for 3 to 64 teams. Swipe from round to round, and the matches close up so nobody scrolls through empty space.",
+  "showcaseTitle": "Summer cup",
+  "showcaseLine": "Press a match to play it. The results are made up.",
+  "startAgain": "Start again",
+  "teamsTitle": "Any number of teams",
+  "teamsNote": "createBracket seeds the teams from strong to weak. When they don't fill the first round, the strongest go on without a game.",
+  "sixName": "Six teams",
+  "sixApi": "createBracket(sixTeams)",
+  "manyName": "Sixteen teams",
+  "manyApi": "createBracket(sixteenTeams)",
+  "endTitle": "The end of a tournament",
+  "endNote": "Winners go on by themselves. Correct a result and the rounds after it change too.",
+  "finishedName": "With a third place",
+  "finishedApi": "thirdPlaceMatch={match}",
+  "followedName": "One team's way",
+  "followedApi": "followedTeamId=\"harbor\"",
+  "emptyName": "Not drawn yet",
+  "emptyApi": "rounds={[]}",
+  "installCommand": "npx touchmade add tournament-bracket",
+  "manualImport": "import { createBracket, TournamentBracket } from 'touchmade/tournament-bracket'",
+  "codeSample": "import { createBracket, TournamentBracket } from 'touchmade/tournament-bracket'\n\n// From the strongest team to the weakest.\nconst rounds = createBracket([\n  { id: 'harbor', name: 'Harbor City', color: '#0f766e' },\n  { id: 'kestrels', name: 'Kestrels', color: '#b45309' },\n  { id: 'mill', name: 'Old Mill', color: '#1e3a8a' },\n  { id: 'owls', name: 'Night Owls', color: '#6b21a8' },\n  { id: 'pier', name: 'North Pier', color: '#0369a1' },\n])\n\nexport function SummerCup() {\n  return (\n    <TournamentBracket\n      followedTeamId=\"harbor\"\n      label=\"Summer cup\"\n      rounds={rounds}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the bracket. Required."
+    },
+    {
+      "name": "rounds",
+      "kind": "BracketRound[]",
+      "notes": "From the first round to the final, each with matches from top to bottom and a name if you want one. createBracket makes them from a list of teams. Required."
+    },
+    {
+      "name": "thirdPlaceMatch",
+      "kind": "Match",
+      "notes": "Shown under the final. The losers of the semi-finals go there by themselves."
+    },
+    {
+      "name": "followedTeamId",
+      "kind": "string",
+      "notes": "The id of a team. Its name and its way through the bracket stand out."
+    },
+    {
+      "name": "round",
+      "kind": "number",
+      "notes": "The round that is shown first, counted from 0. For when your app keeps it."
+    },
+    {
+      "name": "defaultRound",
+      "kind": "number",
+      "notes": "The round at the start. Default: the first one that still has a game to play."
+    },
+    {
+      "name": "onRoundChange",
+      "kind": "(round: number) => void",
+      "notes": "Called when somebody goes to another round."
+    },
+    {
+      "name": "onMatchPress",
+      "kind": "(matchId: string) => void",
+      "notes": "Makes every match a button, apart from those without a game."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Such as de-DE. Default: the app's language, or else the phone's."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<TournamentBracketWords>",
+      "notes": "Other words for final, semiFinals, roundOf and the rest."
+    },
+    {
+      "name": "matchWords",
+      "kind": "Partial<MatchScoreWords>",
+      "notes": "Other words for the state of a match, as in the match score."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

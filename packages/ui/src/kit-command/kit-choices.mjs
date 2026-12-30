@@ -495,4 +495,7 @@ export const kitChoices = [
   'rate-app',
   'account-switcher',
   'signed-in-devices',
+  'size-guide',
+  'match-score',
+  'tournament-bracket',
 ]

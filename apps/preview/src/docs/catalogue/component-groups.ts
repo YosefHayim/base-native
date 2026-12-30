@@ -153,6 +153,7 @@ const writtenGroups = [
       { href: '/components/language-picker', name: 'Language picker' },
       { href: '/components/location-picker', name: 'Location picker' },
       { href: '/components/product-options', name: 'Product options' },
+      { href: '/components/size-guide', name: 'Size guide' },
     ],
   },
   {
@@ -255,6 +256,11 @@ const writtenGroups = [
       { href: '/components/sticker-peel', name: 'Sticker peel' },
       { href: '/components/poll', name: 'Poll' },
       { href: '/components/leaderboard', name: 'Leaderboard' },
+      { href: '/components/match-score', name: 'Match score' },
+      {
+        href: '/components/tournament-bracket',
+        name: 'Tournament bracket',
+      },
       { href: '/components/lesson-path', name: 'Lesson path' },
       { href: '/components/flashcards', name: 'Flashcards' },
       { href: '/components/interval-timer', name: 'Interval timer' },

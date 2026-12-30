@@ -54,6 +54,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   },
   '/components/input-otp': { inTitle: 'OTP input' },
   '/components/kbd': { inTitle: 'Keyboard key' },
+  '/components/match-score': {
+    inTitle: 'Match score, scoreboard',
+    others: ['Live score', 'Scoreboard'],
+  },
   '/components/number-ticker': {
     inTitle: 'Animated number counter',
     others: ['Animated counter'],
@@ -71,6 +75,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   '/components/repeat-picker': {
     inTitle: 'Repeat or recurrence picker',
     others: ['Recurring event picker', 'RRULE picker'],
+  },
+  '/components/size-guide': {
+    inTitle: 'Size guide, size chart',
+    others: ['Size chart', 'Size finder'],
   },
   '/components/sheet': { inTitle: 'Sheet and bottom sheet' },
   '/components/sign-in-screen': {

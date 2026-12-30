@@ -281,6 +281,7 @@ import { FrozenCardCardPicture } from '@/docs/card-pictures/play/frozen-card-car
 import { HabitGardenCardPicture } from '@/docs/card-pictures/play/habit-garden-card-picture'
 import { LeaderboardCardPicture } from '@/docs/card-pictures/play/leaderboard-card-picture'
 import { LessonPathCardPicture } from '@/docs/card-pictures/play/lesson-path-card-picture'
+import { MatchScoreCardPicture } from '@/docs/card-pictures/play/match-score-card-picture'
 import { PassportStampsCardPicture } from '@/docs/card-pictures/play/passport-stamps-card-picture'
 import { PhotoPileCardPicture } from '@/docs/card-pictures/play/photo-pile-card-picture'
 import { PillPackCardPicture } from '@/docs/card-pictures/play/pill-pack-card-picture'
@@ -293,6 +294,7 @@ import { SortDeckCardPicture } from '@/docs/card-pictures/play/sort-deck-card-pi
 import { StickerPeelCardPicture } from '@/docs/card-pictures/play/sticker-peel-card-picture'
 import { TearTicketCardPicture } from '@/docs/card-pictures/play/tear-ticket-card-picture'
 import { TossBinCardPicture } from '@/docs/card-pictures/play/toss-bin-card-picture'
+import { TournamentBracketCardPicture } from '@/docs/card-pictures/play/tournament-bracket-card-picture'
 import { TurningMedalCardPicture } from '@/docs/card-pictures/play/turning-medal-card-picture'
 import { WaitingShutterCardPicture } from '@/docs/card-pictures/play/waiting-shutter-card-picture'
 import { WeighingScaleCardPicture } from '@/docs/card-pictures/play/weighing-scale-card-picture'
@@ -343,6 +345,7 @@ import { PlanComparisonCardPicture } from '@/docs/card-pictures/shop/plan-compar
 import { ProductOptionsCardPicture } from '@/docs/card-pictures/shop/product-options-card-picture'
 import { ReviewSummaryCardPicture } from '@/docs/card-pictures/shop/review-summary-card-picture'
 import { SavedCardsCardPicture } from '@/docs/card-pictures/shop/saved-cards-card-picture'
+import { SizeGuideCardPicture } from '@/docs/card-pictures/shop/size-guide-card-picture'
 import { DialCardPicture } from '@/docs/card-pictures/sliders/dial-card-picture'
 import { MoodSliderCardPicture } from '@/docs/card-pictures/sliders/mood-slider-card-picture'
 import { PriceRangeCardPicture } from '@/docs/card-pictures/sliders/price-range-card-picture'
@@ -446,6 +449,8 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/run-splits': RunSplitsCardPicture,
   '/components/poll': PollCardPicture,
   '/components/leaderboard': LeaderboardCardPicture,
+  '/components/match-score': MatchScoreCardPicture,
+  '/components/tournament-bracket': TournamentBracketCardPicture,
   '/components/kanban-board': KanbanBoardCardPicture,
   '/components/lesson-path': LessonPathCardPicture,
   '/components/price-range': PriceRangeCardPicture,
@@ -524,6 +529,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/goal-bar': GoalBarCardPicture,
   '/components/treemap': TreemapCardPicture,
   '/components/product-options': ProductOptionsCardPicture,
+  '/components/size-guide': SizeGuideCardPicture,
   '/components/review-summary': ReviewSummaryCardPicture,
   '/components/model-selector': ModelSelectorCardPicture,
   '/components/flashcards': FlashcardsCardPicture,

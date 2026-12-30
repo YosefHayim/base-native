@@ -536,6 +536,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: readKitShapes('map'),
     movement: growFrom(MIDDLE),
   },
+  'size-guide': {
+    // A tape with its marks, and the size that it points to.
+    still: [
+      box({ x: 2.75, y: 8, width: 18.5, height: 8, corner: 2.5 }),
+      line('M7 8v2.75M11 8v2.75M19 8v2.75'),
+    ],
+    moving: [line('M15 8v4.5')],
+    movement: slide({ x: -4 }),
+  },
   'product-options': {
     moving: [
       line(
@@ -805,6 +814,21 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     still: [box({ x: 3, y: 12.5, width: 18, height: 8.5, corner: 2 })],
     moving: [line('M7 12.5V3h10v9.5'), line('M9.5 7.75l1.75 1.75 3.25-3.25')],
     movement: arriveFrom({ y: -3 }),
+  },
+  'match-score': {
+    // Two badges, and the ball that goes from one to the other.
+    still: [circle(5.75, 12, 3), circle(18.25, 12, 3)],
+    moving: [dot(12, 9), dot(12, 15)],
+    movement: slide({ y: -1.5 }),
+  },
+  'tournament-bracket': {
+    still: [
+      line('M3 5.5h5v13H3'),
+      line('M3 5.5h1M3 18.5h1'),
+      line('M8 12h4.5'),
+    ],
+    moving: [circle(17.25, 12, 3)],
+    movement: growFrom({ x: 17.25, y: 12 }),
   },
   leaderboard: {
     moving: [
