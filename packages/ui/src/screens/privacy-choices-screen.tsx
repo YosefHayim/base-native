@@ -1,48 +1,39 @@
 import { useState } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { useLocale } from '../design/locale'
 import {
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { useLocale } from '../design/locale'
+} from '../design/touchmade'
 import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
 import { CheckIcon } from '../icons/single/check-glyph'
 import { shieldScene } from '../illustrations/illustration-shield'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { DataReceivers } from './data-receivers'
 import { LoadFailed, ProblemLine } from './order-screen-parts'
+import { PolicyLink } from './policy-link'
 import {
   hasSameIds,
-  isNecessary,
   keepOfferedIds,
   listOptionalPurposes,
   listReceivers,
   type PrivacyPurpose,
   switchPurpose,
 } from './privacy-choices-rules'
-import { PurposeRow } from './privacy-choices-screen-row'
 import {
-  englishPrivacyChoicesScreenWords,
   type PrivacyChoicesWords,
+  usePrivacyChoicesWords,
 } from './privacy-choices-screen-words'
+import { PrivacySwitches } from './privacy-switches'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'
 import { ScreenOfflineNote } from './screen-offline-note'
-import { ScreenRowGroup } from './screen-row'
 
 export type { PrivacyPurpose } from './privacy-choices-rules'
 export type { PrivacyChoicesWords } from './privacy-choices-screen-words'
@@ -78,11 +69,7 @@ export function PrivacyChoicesScreen({
   words: passedWords,
   ...choices
 }: PrivacyChoicesScreenProps) {
-  const words = useWords(
-    'privacyChoicesScreen',
-    englishPrivacyChoicesScreenWords,
-    passedWords,
-  )
+  const words = usePrivacyChoicesWords(passedWords)
   const locale = useLocale(passedLocale)
   const { onBack, insets, style } = choices
 
@@ -159,7 +146,6 @@ function Choices({
   )
 
   const optionalPurposes = listOptionalPurposes(purposes)
-  const necessaryPurposes = purposes.filter(isNecessary)
   const receivers = listReceivers(purposes, acceptedIds)
   const hasChanged = hasSameIds(acceptedIds, savedIds ?? []) == false
   let line = words.line
@@ -214,29 +200,17 @@ function Choices({
     )
   }
 
-  function showPurpose(purpose: PrivacyPurpose) {
-    return (
-      <PurposeRow
-        accepted={acceptedIds.includes(purpose.id)}
-        disabled={isSending}
-        key={purpose.id}
-        purpose={purpose}
-        words={words}
-        onSwitch={switchOne}
-      />
-    )
-  }
-
   function isWaitingFor(way: SaveWay) {
     return isSending && saveWay == way
   }
 
+  // Each area below can be taken out: delete its lines.
   return (
     <ScreenFrame
       words={{ back: words.back }}
       footer={
         <View style={styles.footer}>
-          <Receivers receivers={receivers} words={words} />
+          <DataReceivers receivers={receivers} words={words} />
 
           <View accessibilityLiveRegion="polite">
             {problem != null && <ProblemLine message={problem.message} />}
@@ -304,45 +278,16 @@ function Choices({
     >
       {offline && <ScreenOfflineNote words={words.offline} />}
 
-      {optionalPurposes.length > 0 && (
-        <ScreenRowGroup>{optionalPurposes.map(showPurpose)}</ScreenRowGroup>
-      )}
+      <PrivacySwitches
+        acceptedIds={acceptedIds}
+        disabled={isSending}
+        purposes={purposes}
+        words={words}
+        onSwitch={switchOne}
+      />
 
-      {necessaryPurposes.length > 0 && (
-        <ScreenRowGroup title={words.alwaysOn}>
-          {necessaryPurposes.map(showPurpose)}
-        </ScreenRowGroup>
-      )}
-
-      {onPolicy != null && (
-        <PolicyLink label={words.policy} onPress={onPolicy} />
-      )}
+      <PolicyLink words={words} onPress={onPolicy} />
     </ScreenFrame>
-  )
-}
-
-interface ReceiversProps {
-  receivers: readonly string[]
-  words: PrivacyChoicesWords
-}
-
-// Changes with every switch, so people see what a yes does before they save it.
-function Receivers({ receivers, words }: ReceiversProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  let line = words.sharedWithNobody
-  let sign: IconName = 'lock'
-
-  if (receivers.length > 0) {
-    line = words.sharedWith.replace('{companies}', receivers.join(', '))
-    sign = 'share'
-  }
-
-  return (
-    <View accessibilityLiveRegion="polite" style={styles.receivers}>
-      <Icon color={design.mutedForeground} height={18} name={sign} width={18} />
-      <Text style={styles.receiversWords}>{line}</Text>
-    </View>
   )
 }
 
@@ -367,30 +312,6 @@ function SavedNote({ words }: SavedNoteProps) {
         <Text style={styles.savedLine}>{words.changeLater}</Text>
       </View>
     </Entrance>
-  )
-}
-
-interface PolicyLinkProps {
-  label: string
-  onPress: () => void
-}
-
-function PolicyLink({ label, onPress }: PolicyLinkProps) {
-  const styles = useStyles(createStyles)
-
-  function pickLook({ pressed }: PressableStateCallbackType) {
-    return [styles.policy, pressed && styles.pressed]
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="link"
-      style={pickLook}
-      onPress={onPress}
-    >
-      <Text style={styles.policyWords}>{label}</Text>
-    </Pressable>
   )
 }
 
@@ -428,18 +349,6 @@ function createStyles(design: Design) {
     footer: {
       gap: 12,
     },
-    receivers: {
-      minHeight: 20,
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-      gap: 10,
-    },
-    receiversWords: {
-      flex: 1,
-      color: design.mutedForeground,
-      fontSize: 14,
-      lineHeight: 19,
-    },
     quickAnswers: {
       flexDirection: 'row',
       gap: 10,
@@ -466,21 +375,6 @@ function createStyles(design: Design) {
       color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
-    },
-    policy: {
-      minHeight: 44,
-      alignSelf: 'flex-start',
-      justifyContent: 'center',
-      marginTop: -12,
-    },
-    pressed: {
-      opacity: 0.6,
-    },
-    policyWords: {
-      color: design.foreground,
-      fontSize: 15,
-      fontWeight: '600',
-      lineHeight: 20,
     },
     loadingRow: {
       flexDirection: 'row',

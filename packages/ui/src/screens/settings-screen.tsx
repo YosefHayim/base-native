@@ -1,76 +1,27 @@
 import { type ReactNode, useState } from 'react'
-import {
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
-import { useFieldFocus } from '../hooks/use-field-focus'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
-import { FlyingPicture } from '../media/flying-picture'
-import type { DrawnPerson } from '../people/people-description'
-import { Text, TextInput } from '../words-and-labels/text'
-import { ScreenFrame } from './screen-frame'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { Text } from '../words-and-labels/text'
+import { PersonRow, type SettingsPerson } from './person-row'
 import type { ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
-import { ScreenPicture } from './screen-picture'
-import { ScreenRowArrow, ScreenRowGroup } from './screen-row'
+import { ScreenPage } from './screen-page'
+import { SettingsGroup } from './settings-group'
 import {
   countSettings,
   findSettings,
-  type SettingsGroup,
+  type SettingsGroup as SettingsOfGroup,
 } from './settings-rows'
-import { SettingsScreenRow } from './settings-screen-row'
+import { type SettingsWords, useSettingsWords } from './settings-screen-words'
+import { SettingsSearch } from './settings-search'
 
+export type { SettingsPerson } from './person-row'
 export type { SettingsGroup, SettingsRow } from './settings-rows'
-
-export interface SettingsWords
-  extends Pick<SharedWords, 'back' | 'clearSearch'> {
-  title: string
-  searchSettings: string
-  // {searched} becomes what was typed.
-  nothingFound: string
-  failed: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    settingsScreen: SettingsWords
-  }
-}
-
-const englishWords = {
-  title: 'Settings',
-  searchSettings: 'Search settings',
-  nothingFound: 'Nothing here is called “{searched}”',
-  failed: "That didn't go through. Check your connection and try again.",
-}
-
-export interface SettingsPerson {
-  name: string
-  // Such as an email, so people know which account they are in.
-  line?: string
-  // A photo of any size, cut round. Without it, the name gets its own drawing.
-  picture?: ReactNode
-  // How that drawing looks, as in Avatar.
-  person?: Partial<DrawnPerson> | undefined
-  // Inside of a FlyingPictureRoom, the picture flies from and to other screens
-  // that show one with this id.
-  flyingPictureId?: string | undefined
-  onPress?: () => void
-}
+export type { SettingsWords } from './settings-screen-words'
 
 interface SettingsScreenProps {
-  groups: readonly SettingsGroup[]
+  groups: readonly SettingsOfGroup[]
   person?: SettingsPerson
   // Stands at the very end, such as Version 4.2.
   version?: string
@@ -94,7 +45,7 @@ export function SettingsScreen({
   style,
   onBack,
 }: SettingsScreenProps) {
-  const words = useWords('settingsScreen', englishWords, passedWords)
+  const words = useSettingsWords(passedWords)
   const styles = useStyles(createStyles)
   const [searched, setSearched] = useState('')
 
@@ -103,8 +54,9 @@ export function SettingsScreen({
   const shownGroups = findSettings(groups, searched)
   const isNothingFound = isSearching && shownGroups.length == 0
 
+  // Each area below can be taken out: delete its lines.
   return (
-    <ScreenFrame
+    <ScreenPage
       words={{ back: words.back }}
       insets={insets}
       picture={picture}
@@ -115,27 +67,21 @@ export function SettingsScreen({
       {needsSearch && (
         <SettingsSearch
           searched={searched}
-          words={words}
+          words={passedWords}
           onChange={setSearched}
         />
       )}
 
-      {person != null && isSearching == false && <PersonRow person={person} />}
+      {isSearching == false && <PersonRow person={person} />}
 
       {shownGroups.map(function drawGroup(group) {
         return (
-          <ScreenRowGroup key={group.id} note={group.note} title={group.title}>
-            {group.rows.map(function drawRow(row) {
-              return (
-                <SettingsScreenRow
-                  failedMessage={words.failed}
-                  isSearched={isSearching}
-                  key={row.id}
-                  row={row}
-                />
-              )
-            })}
-          </ScreenRowGroup>
+          <SettingsGroup
+            group={group}
+            searched={isSearching}
+            key={group.id}
+            words={passedWords}
+          />
         )
       })}
 
@@ -159,171 +105,14 @@ export function SettingsScreen({
           {version}
         </Text>
       )}
-    </ScreenFrame>
-  )
-}
-
-interface SettingsSearchProps {
-  searched: string
-  words: SettingsWords
-  onChange: (searched: string) => void
-}
-
-function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-  const isRightToLeft = useRightToLeft()
-  const { isFocused, enterField, leaveField } = useFieldFocus()
-
-  function clearSearch() {
-    onChange('')
-  }
-
-  return (
-    <View style={[styles.search, isFocused && styles.searchFocused]}>
-      <SearchIcon color={design.mutedForeground} height={20} width={20} />
-      <TextInput
-        accessibilityLabel={words.searchSettings}
-        autoCapitalize="none"
-        autoCorrect={false}
-        inputMode="search"
-        placeholder={words.searchSettings}
-        placeholderTextColor={design.mutedForeground}
-        returnKeyType="search"
-        style={[styles.searchInput, isRightToLeft && styles.searchFromTheRight]}
-        value={searched}
-        onBlur={leaveField}
-        onChangeText={onChange}
-        onFocus={enterField}
-      />
-      {searched != '' && (
-        <Pressable
-          accessibilityLabel={words.clearSearch}
-          accessibilityRole="button"
-          style={styles.clear}
-          onPress={clearSearch}
-        >
-          <CloseIcon color={design.mutedForeground} height={18} width={18} />
-        </Pressable>
-      )}
-    </View>
-  )
-}
-
-interface PersonRowProps {
-  person: SettingsPerson
-}
-
-const PICTURE_SIDE = 56
-
-function PersonRow({ person }: PersonRowProps) {
-  const styles = useStyles(createStyles)
-
-  const inside = (
-    <>
-      <View aria-hidden>
-        <FlyingPicture id={person.flyingPictureId} side={PICTURE_SIDE}>
-          <ScreenPicture
-            name={person.name}
-            person={person.person}
-            picture={person.picture}
-            side={PICTURE_SIDE}
-          />
-        </FlyingPicture>
-      </View>
-      <View style={styles.personWords}>
-        <Text style={styles.personName}>{person.name}</Text>
-        {person.line != null && (
-          <Text style={styles.quietWords}>{person.line}</Text>
-        )}
-      </View>
-    </>
-  )
-
-  if (person.onPress == null) {
-    return <View style={styles.person}>{inside}</View>
-  }
-
-  function pickPersonLook({ pressed }: PressableStateCallbackType) {
-    return [styles.person, pressed && styles.pressed]
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={person.name}
-      accessibilityRole="button"
-      style={pickPersonLook}
-      onPress={person.onPress}
-    >
-      {inside}
-      <ScreenRowArrow />
-    </Pressable>
+    </ScreenPage>
   )
 }
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
-    search: {
-      minHeight: 48,
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingStart: 14,
-      borderWidth: 1,
-      borderColor: design.transparent,
-      borderRadius: design.radiusLarge,
-      borderCurve: 'continuous',
-      backgroundColor: design.accent,
-    },
-    searchFocused: {
-      borderColor: design.focusRing,
-      boxShadow: drawFocusRing(design),
-    },
-    searchInput: {
-      flex: 1,
-      minHeight: 48,
-      paddingHorizontal: 10,
-      color: design.foreground,
-      // A smaller size makes Safari on iPhone zoom into the field.
-      fontSize: 16,
-      outlineStyle: 'solid',
-      outlineWidth: 0,
-    },
-    searchFromTheRight: {
-      textAlign: 'right',
-    },
-    clear: {
-      width: 44,
-      height: 48,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    person: {
-      minHeight: 64,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 14,
-    },
-    pressed: {
-      opacity: 0.55,
-    },
-    personWords: {
-      flex: 1,
-      gap: 2,
-    },
-    personName: {
-      color: design.foreground,
-      fontSize: 18,
-      fontWeight: '600',
-      letterSpacing: -0.2,
-      lineHeight: 24,
-    },
     wholeRoom: {
       flexGrow: 1,
-    },
-    quietWords: {
-      color: design.mutedForeground,
-      fontSize: 15,
-      lineHeight: 21,
     },
     version: {
       color: design.mutedForeground,
