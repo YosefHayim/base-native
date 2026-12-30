@@ -14,6 +14,26 @@ import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
 import { keepEarlierFiles } from '../../build-steps/keep-earlier-files.mjs'
 
+const repositoryFolder = fileURLToPath(new URL('../../../../', import.meta.url))
+
+// The deploy goes on when this step fails, so a wrong path would show nowhere.
+test('the deploy runs a script that is there', function runsARealScript() {
+  const deployWorkflow = readFileSync(
+    join(repositoryFolder, '.github/workflows/pages.yml'),
+    'utf8',
+  )
+  const scriptLine = deployWorkflow
+    .split('\n')
+    .find(function runsTheScript(line) {
+      return line.includes('keep-earlier-files')
+    })
+
+  const [, scriptPath] = scriptLine.split('run: node ')
+  const scriptFile = join(repositoryFolder, scriptPath)
+
+  expect(existsSync(scriptFile)).toBe(true)
+})
+
 const playFolder = fileURLToPath(
   new URL('../../node_modules/.keep-files-play', import.meta.url),
 )
