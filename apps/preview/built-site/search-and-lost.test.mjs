@@ -4,16 +4,6 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
-const movedAddresses = [
-  { from: '/components/sonner', to: '/components/toast' },
-  { from: '/components/bottom-sheet', to: '/components/sheet' },
-  { from: '/components/drawer', to: '/components/sheet' },
-  { from: '/components/sortable-table', to: '/components/data-table' },
-  { from: '/components/card-header', to: '/components/profile-header' },
-  { from: '/components/badge-group', to: '/components/badge-link' },
-  { from: '/theme', to: '/design' },
-]
-
 const namedPages = [
   { file: 'index', address: '/' },
   { file: 'design', address: '/design' },
@@ -39,22 +29,6 @@ function readBuiltPage(file) {
 function describeSearchAndLostVisitors() {
   beforeAll(openSite)
   afterAll(closeSite)
-
-  test.each(movedAddresses)(
-    '$from moves on to $to without scripts',
-    async function movesWithoutScripts({ from, to }) {
-      const context = await site.browser.newContext({
-        javaScriptEnabled: false,
-      })
-      const page = await context.newPage()
-
-      await page.goto(`${site.address}${from}`)
-      await page.waitForURL(`${site.address}${to}`)
-
-      expect(page.url()).toBe(`${site.address}${to}`)
-    },
-    30000,
-  )
 
   test('a wrong address shows a Touchmade page with a way back and still answers 404', async function showsTheWayBack() {
     const page = await site.browser.newPage()

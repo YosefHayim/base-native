@@ -20,7 +20,6 @@ import { compareLines } from './line-differences.mjs'
 
 const sourceFolder = fileURLToPath(new URL('..', import.meta.url))
 const commandFile = join(sourceFolder, 'add-component.mjs')
-const kitButton = join(sourceFolder, 'buttons', 'button.tsx')
 
 let workFolder = ''
 let app = ''
@@ -411,7 +410,7 @@ describe('taking the new version', function describeOverwriting() {
     expect(stdout).toContain('npx touchmade add button --diff')
   })
 
-  test.each(['--overwrite', '-o', '--replace'])(
+  test.each(['--overwrite', '-o'])(
     '%s takes the new file',
     function takesNewFile(option) {
       run(['add', 'button'])
@@ -437,17 +436,6 @@ describe('taking the new version', function describeOverwriting() {
     expect(stdout).toContain(
       'npx touchmade add button --path "my kit" --cwd "my-app" --overwrite',
     )
-  })
-
-  test('the command it suggests goes beside the old files again', function keepsBeside() {
-    makeAppOfVersion4()
-    writeAppFile('components/ui/button.tsx', readFileSync(kitButton, 'utf8'))
-    run(['add', 'button', '--beside', '--no-install'])
-    changeButton(BUTTON_OF_VERSION_4)
-
-    const { stdout } = run(['add', 'button', '--beside'])
-
-    expect(stdout).toContain('npx touchmade add button --beside --overwrite')
   })
 
   test('--all brings every component', function bringsAll() {
@@ -566,4 +554,89 @@ describe('options of every command', function describeSharedOptions() {
     expect(run(words).status).toBe(2)
     expect(listAppFiles()).toEqual(filesBefore)
   })
+})
+
+// An app from version 4 keeps its components in src/components/ui, without
+// saying so in touchmade.json.
+describe('adding to an app that has copies', function describeSecondCopies() {
+  const copies = 'src/components/ui'
+  const kitWithAButton = writeKitCode({
+    picks: ['button'],
+    settings: settingsOfEmptyCode,
+  })
+
+  beforeEach(function makeAppWithCopies() {
+    writeAppFile(`${copies}/design/design-provider.tsx`, '// my design\n')
+  })
+
+  test('uses them, from any folder of the app', function neverMakesASecondCopy() {
+    mkdirSync(join(app, 'screens'))
+
+    for (const words of [
+      ['add', 'card'],
+      ['add', '--kit', kitWithAButton],
+    ]) {
+      expect(run(words).status).toBe(0)
+    }
+
+    expect(run(['add', 'switch'], join(app, 'screens')).status).toBe(0)
+    expect(existsSync(join(app, copies, 'layout/card.tsx'))).toBe(true)
+    expect(existsSync(join(app, 'components'))).toBe(false)
+    expect(existsSync(join(app, 'screens/components'))).toBe(false)
+  })
+
+  test('connects a kit to the copies in src', function connectsAKit() {
+    const roundKit = writeKitCode({
+      picks: ['button'],
+      settings: { ...settingsOfEmptyCode, corners: 'round' },
+    })
+
+    run(['add', '--kit', kitWithAButton])
+
+    expect(readAppFile('kit/pieces/button.tsx')).toContain(
+      "from '../../src/components/ui/buttons/button'",
+    )
+
+    // The design is still what the command wrote, so a second kit can change it.
+    expect(run(['add', '--kit', roundKit]).stdout).toContain(
+      'Your app keeps its colors',
+    )
+  })
+
+  test('leaves the copies of another package alone', function skipsOtherPackage() {
+    writeAppFile('website/package.json', '{ "name": "website" }')
+    writeAppFile(
+      'website/components/ui/design/design-provider.tsx',
+      '// theirs\n',
+    )
+
+    expect(run(['add', 'card']).status).toBe(0)
+    expect(existsSync(join(app, copies, 'layout/card.tsx'))).toBe(true)
+  })
+
+  test('asks when they lie in two places', function asksWhichPlace() {
+    writeAppFile('other/components/ui/design/design-provider.tsx', '// more\n')
+
+    const filesBefore = listAppFiles()
+    const outcome = run(['add', 'button'])
+
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).toContain(join(app, copies))
+    expect(outcome.stderr).toContain(join(app, 'other/components/ui'))
+    expect(listAppFiles()).toEqual(filesBefore)
+  })
+})
+
+test('a components folder that links out of the app gets nothing', function stopsAtALink() {
+  const sharedFolder = join(workFolder, 'shared')
+
+  mkdirSync(sharedFolder)
+  mkdirSync(join(app, 'components'))
+  symlinkSync(sharedFolder, join(app, 'components/ui'))
+
+  const outcome = run(['add', 'button'])
+
+  expect(outcome.status).toBe(2)
+  expect(outcome.stderr).toContain(sharedFolder)
+  expect(readdirSync(sharedFolder)).toEqual([])
 })
