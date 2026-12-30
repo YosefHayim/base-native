@@ -22,7 +22,7 @@ import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Text } from '../words-and-labels/text'
 import type { SceneChoice, ThemeChange } from './scene-choice'
-import { drawSunAndMoon } from './sun-and-moon'
+import { drawToggleSign } from './sun-and-moon'
 import type { ThemeSpread } from './theme-spreads'
 import { type ThemeMode, useThemeSpread } from './use-theme-spread'
 
@@ -193,10 +193,10 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
     }
   }, [])
 
-  const drawing = drawSunAndMoon(turned)
+  const drawing = drawToggleSign(turned)
 
   return (
-    <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
+    <Svg fill="none" height={20} viewBox="0 0 20 20" width={20}>
       <Path
         d={drawing.disc}
         stroke={design.foreground}
@@ -213,10 +213,9 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
   )
 }
 
-const TURN_MILLISECONDS = 520
+const TURN_MILLISECONDS = 360
 const SETTLE_MILLISECONDS = 100
 const SCENE_BUTTON_SIZE = 44
-const NO_COLOR = 'transparent'
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -226,17 +225,12 @@ function createStyles(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: design.radiusMedium,
-      borderWidth: 1,
-      borderColor: design.border,
-      backgroundColor: design.background,
     },
     // A scene brings its own round button.
     sceneHit: {
       width: SCENE_BUTTON_SIZE,
       height: SCENE_BUTTON_SIZE,
-      borderWidth: 0,
       borderRadius: SCENE_BUTTON_SIZE / 2,
-      backgroundColor: NO_COLOR,
     },
     stateLabel: {
       display: 'none',

@@ -11,6 +11,7 @@
 - `npx touchmade init` writes `touchmade.json` and `components/ui/app-design.tsx`, with your app's design.
 - A kit copies only what was picked.
 - New names: `useStyles`, `createStyles` and `prepareStyles` replace `useLooks`, `createLooks` and `prepareLooks`.
+- The theme button has no border or background any more, and draws a new, larger sun and moon. Its effects and scenes keep working by name, but the website shows only `circle`, `soft-circle` and `fade`.
 
 ### Coming from version 4
 

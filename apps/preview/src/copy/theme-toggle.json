@@ -1,6 +1,6 @@
 {
   "title": "Theme toggle",
-  "description": "A sun that turns into a moon. The new theme spreads over the whole screen in one of 29 ways, or a small scene brings it.",
+  "description": "A sun that turns into a moon. The new theme opens as a circle from the button, as a soft light or as a quiet fade.",
   "themeLabel": "Change the theme",
   "showcaseChapter": "Chapter 4",
   "showcaseTitle": "The last ferry",
@@ -11,14 +11,14 @@
   "showcasePlay": "Play",
   "showcaseCopy": "Copy",
   "showcaseCopied": "Copied",
-  "startTitle": "Where it starts",
-  "startNote": "spread names the way. These three begin at the button itself.",
+  "startTitle": "How it spreads",
+  "startNote": "spread names the way. Without it the theme changes at once.",
   "circleName": "A circle",
   "circleApi": "spread=\"circle\"",
   "softName": "A soft edge",
   "softApi": "spread=\"soft-circle\"",
-  "ringsName": "Rings, one after another",
-  "ringsApi": "spread=\"rings\"",
+  "fadeName": "A quiet fade",
+  "fadeApi": "spread=\"fade\"",
   "sceneTitle": "A whole scene",
   "sceneNote": "A scene is a file of its own, so only the ones you import end up in your app. Point at a button for a first look, then press it. The rope can also be pulled by hand. A press in the middle takes the scene back, or hurries it along.",
   "sceneNames": {
@@ -49,15 +49,15 @@
     "falling-letters": "Every letter falls down"
   },
   "timeTitle": "How long it takes",
-  "timeNote": "duration is in milliseconds. The default is 800, and a scene takes its own time of about two seconds.",
+  "timeNote": "duration is in milliseconds. The default is 800.",
   "quickName": "Quick",
   "quickApi": "duration={450}",
   "slowName": "Slow",
   "slowApi": "duration={1600}",
   "ownTitle": "Your own button",
   "ownNote": "useThemeSpread gives the same movement to any control. Phones first cover the screen in the new background color, then show the new theme. Browsers show the new page itself inside the shape.",
-  "ownName": "A plain button, with the sun",
-  "ownApi": "useThemeSpread({ colorMode, onColorModeChange, spread: 'sun' })",
+  "ownName": "A plain button, with the circle",
+  "ownApi": "useThemeSpread({ colorMode, onColorModeChange, spread: 'circle' })",
   "ownDark": "Read in the dark",
   "ownLight": "Read in the light",
   "installCommand": "npx touchmade add theme-toggle",
@@ -77,52 +77,17 @@
     {
       "name": "onColorModeChange",
       "kind": "(themeMode, change?) => void",
-      "notes": "Runs once for every press, with the new theme. A scene that is taken back tells the old theme again. In a browser, a rope that somebody still holds comes with change.isOnlyShown: show that theme, but don't save it yet. Required."
+      "notes": "Runs once for every press, with the new theme. Required."
     },
     {
       "name": "spread",
-      "kind": "none | circle | soft-circle | rings",
-      "notes": "How the new theme spreads over the screen. Default none, which changes it at once. The others here begin at the button."
-    },
-    {
-      "name": "spread",
-      "kind": "middle-circle | rectangle | diamond | iris",
-      "notes": "From the middle outward. iris closes from the outside in."
-    },
-    {
-      "name": "spread",
-      "kind": "rise | drop | from-start | from-end | diagonal | corner",
-      "notes": "From an edge or a corner. start and end follow the reading direction."
-    },
-    {
-      "name": "spread",
-      "kind": "doors-open | doors-close | split | blinds | comb | stairs",
-      "notes": "Doors and strips."
-    },
-    {
-      "name": "spread",
-      "kind": "tiles | checkerboard | dots | clock",
-      "notes": "Many small parts, or one hand that goes around."
-    },
-    {
-      "name": "spread",
-      "kind": "wave | sun | eclipse | ink",
-      "notes": "From nature. sun rises for the light theme and sets for the dark one."
-    },
-    {
-      "name": "spread",
-      "kind": "fade | blur",
-      "notes": "Quiet ones, without a shape. On phones blur looks like fade."
-    },
-    {
-      "name": "spread",
-      "kind": "SceneChoice",
-      "notes": "A whole scene, such as skeletonScene from touchmade/skeleton-scene. On phones, put ThemeScenePages from touchmade/theme-scene-pages around the screen. Without it the theme fades. A phone has no picture of a screen, so while a scene plays there, ThemeScenePages starts your screen a second time, and more often for zip, skater, letter, sign and samurai. What the screen does when it opens then happens again: effects, requests to a server, autofocus and open modals. Keep requests above ThemeScenePages or in a cache. Typed text only shows in the second screen when it is kept there too, but nothing is lost. A press in the middle takes the theme back."
+      "kind": "none | circle | soft-circle | fade",
+      "notes": "How the new theme spreads over the screen. Default none, which changes it at once. circle and soft-circle begin at the button."
     },
     {
       "name": "duration",
       "kind": "number",
-      "notes": "How long the spread takes, in milliseconds. Default 800, and a scene has its own time. With reduce motion the theme changes at once."
+      "notes": "How long the spread takes, in milliseconds. Default 800. With reduce motion the theme changes at once."
     },
     {
       "name": "words",

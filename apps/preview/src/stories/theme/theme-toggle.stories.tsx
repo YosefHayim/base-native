@@ -185,7 +185,7 @@ async function hearWhichThemeIsOn({ canvas, userEvent }: PlayStep) {
 
 async function changeThePage({ canvas, userEvent }: PlayStep) {
   await userEvent.click(
-    canvas.getByRole('button', { name: `${copy.showcaseWay} eclipse` }),
+    canvas.getByRole('button', { name: `${copy.showcaseWay} circle` }),
   )
   await waitForMovementToEnd()
 
