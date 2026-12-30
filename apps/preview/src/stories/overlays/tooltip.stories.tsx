@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, Text } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import {
   Tooltip,
@@ -79,4 +80,36 @@ export const Open: Story = {
   args: {
     defaultOpen: true,
   },
+}
+
+function showAroundAButton() {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button label={copy.trigger} />
+        </TooltipTrigger>
+
+        <TooltipContent>{copy.tip}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  )
+}
+
+// The button is the only button, so there is one stop for the Tab key.
+async function reachTheButtonByTab({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getAllByRole('button')).toHaveLength(1)
+
+  await userEvent.tab()
+
+  await expect(canvas.getByRole('button', { name: copy.trigger })).toHaveFocus()
+
+  await waitFor(async function showTheFadedInTip() {
+    await expect(screen.getByText(copy.tip)).toBeVisible()
+  })
+}
+
+export const AroundAButton: Story = {
+  render: showAroundAButton,
+  play: reachTheButtonByTab,
 }

@@ -29,7 +29,7 @@
   "tipApi": "TooltipContent",
   "installCommand": "npx touchmade add tooltip",
   "manualImport": "import { Tooltip } from 'touchmade/tooltip'",
-  "codeSample": "import {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from 'touchmade/tooltip'\n\nexport function TooltipSample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger>MRR</TooltipTrigger>\n        <TooltipContent>Monthly revenue</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}",
+  "codeSample": "import { Button } from 'touchmade/button'\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from 'touchmade/tooltip'\n\nexport function TooltipSample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger asChild>\n          <Button label=\"MRR\" />\n        </TooltipTrigger>\n        <TooltipContent>Monthly revenue</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}",
   "api": [
     {
       "name": "TooltipProvider delayDuration",
@@ -62,9 +62,14 @@
       "notes": "What the control draws."
     },
     {
+      "name": "TooltipTrigger asChild",
+      "kind": "boolean",
+      "notes": "Default false. The child is the control, such as a Button, and the trigger adds no button of its own."
+    },
+    {
       "name": "Tooltip style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra style on the bubble."
+      "notes": "Extra style on the box around the trigger. Style the bubble on TooltipContent."
     },
     {
       "name": "Tooltip entrance",

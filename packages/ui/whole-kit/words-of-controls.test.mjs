@@ -40,6 +40,7 @@ const TEXTS_FOR_THE_CODE = [
   'Escape',
   'Home',
   'Page',
+  'Shift',
   'Tab',
   'Georgia',
   'Menlo',
