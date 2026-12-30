@@ -22,14 +22,14 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
+import type { SharedWords } from '../design/language'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SharedWords } from '../design/language'
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
