@@ -67,14 +67,26 @@ interface ToastActionProps {
 export function Toaster(toaster: ToasterProps) {
   const styles = useStyles(createStyles)
 
-  return <ToasterBox {...toaster} Card={ToastCard} looks={styles} />
+  const looks = {
+    viewport: styles.viewport,
+    toasts: styles.toasts,
+    room: styles.room,
+  }
+
+  return <ToasterBox {...toaster} Card={ToastCard} looks={looks} />
 }
 
 // A place on the screen for toasts that an app draws itself.
 export function ToastViewport(viewport: ToastViewportProps) {
   const styles = useStyles(createStyles)
 
-  return <ToastViewportBox {...viewport} looks={styles} />
+  const looks = {
+    viewport: styles.viewport,
+    toasts: styles.toasts,
+    room: styles.room,
+  }
+
+  return <ToastViewportBox {...viewport} looks={looks} />
 }
 
 export function Toast({ onClose, style, ...plate }: ToastProps) {
@@ -148,8 +160,17 @@ function ToastPlate({
 }: ToastPlateProps & Pick<ToastProps, 'progressPortion' | 'progressLabel'>) {
   const styles = useStyles(createStyles)
 
+  const looks = {
+    room: styles.room,
+    plate: styles.plate,
+    destructivePlate: styles.destructivePlate,
+    clearPlate: styles.clearPlate,
+    contents: styles.contents,
+    shadow: styles.shadow,
+  }
+
   return (
-    <ToastPlateBox {...plate} looks={styles}>
+    <ToastPlateBox {...plate} looks={looks}>
       {children}
 
       {progressPortion != null && (
