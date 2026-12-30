@@ -1,385 +1,94 @@
-import { type ComponentRef, type ReactNode, useEffect, useRef } from 'react'
+import { StyleSheet, View } from 'react-native'
+
 import {
-  Animated,
-  type NativeSyntheticEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
-  useVibration,
-} from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+} from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
-import { readNeighborId, toggleChoice } from './choice-card-order'
+import {
+  ChoiceCardBox,
+  ChoiceCardEdge,
+  type ChoiceCardGroupProps,
+  ChoiceCardList,
+  ChoiceCardMark,
+  type ChoiceCardProps,
+} from './choice-card-parts'
 
-export interface Choice {
-  id: string
-  title: string
-  description?: string
-  // A price or a short fact at the end of the card.
-  detail?: string
-  detailNote?: string
-  // An icon or a picture above the words.
-  media?: ReactNode
-  disabled?: boolean
-  disabledReason?: string
-}
-
-interface SharedGroupProps {
-  choices: readonly Choice[]
-  label: string
-  layout?: 'rows' | 'grid'
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-interface SingleGroupProps extends SharedGroupProps {
-  type?: 'single'
-  value?: string
-  defaultValue?: string
-  onValueChange?: (chosenId: string) => void
-}
-
-interface MultipleGroupProps extends SharedGroupProps {
-  type: 'multiple'
-  value?: string[]
-  defaultValue?: string[]
-  onValueChange?: (chosenIds: string[]) => void
-}
-
-type ChoiceCardGroupProps = SingleGroupProps | MultipleGroupProps
-
-type CardElement = ComponentRef<typeof Pressable>
+export type { Choice } from './choice-card-parts'
 
 export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
-  const { choices, label, layout = 'rows', disabled = false, style } = props
   const styles = useStyles(createStyles)
-  const vibrate = useVibration()
-  const cards = useRef(new Map<string, CardElement>())
-  const [choice, setChoice] = useOwnValue(props.value, props.defaultValue)
-  const chosenIds = listIds(choice)
-
-  const openChoices = choices.filter(function isOpen(choice) {
-    return !choice.disabled
-  })
-  const chosenOpenChoice = openChoices.find(function isChosen(choice) {
-    return chosenIds.includes(choice.id)
-  })
-  // With one choice only, Tab stops once: on the chosen card or the first.
-  let tabStop = chosenOpenChoice
-
-  if (tabStop == null) {
-    tabStop = openChoices[0]
-  }
-
-  function choose(chosenId: string) {
-    if (props.type == 'multiple') {
-      const nextIds = toggleChoice({ choices, chosenIds, pressedId: chosenId })
-
-      vibrate('tick')
-      setChoice(nextIds)
-      props.onValueChange?.(nextIds)
-      return
-    }
-
-    if (chosenIds.includes(chosenId)) {
-      return
-    }
-
-    vibrate('tick')
-    setChoice(chosenId)
-    props.onValueChange?.(chosenId)
-  }
-
-  function moveFrom(fromId: string, direction: 1 | -1) {
-    const nextId = readNeighborId({ choices, fromId, direction })
-
-    if (nextId == null) {
-      return
-    }
-
-    choose(nextId)
-    cards.current.get(nextId)?.focus()
-  }
-
-  function keepCard(choiceId: string, card: CardElement | null) {
-    if (card == null) {
-      cards.current.delete(choiceId)
-      return
-    }
-
-    cards.current.set(choiceId, card)
-  }
-
-  const isSingle = props.type != 'multiple'
-  let groupRole: 'radiogroup' | 'group' = 'group'
-
-  if (isSingle) {
-    groupRole = 'radiogroup'
-  }
 
   return (
-    <View
-      accessibilityLabel={label}
-      role={groupRole}
-      style={[styles.group, layout == 'grid' && styles.grid, style]}
-    >
-      {choices.map(function drawCard(choice) {
-        return (
-          <ChoiceCard
-            choice={choice}
-            isChosen={chosenIds.includes(choice.id)}
-            isDisabled={disabled || choice.disabled == true}
-            isSingle={isSingle}
-            isTabStop={!isSingle || choice.id == tabStop?.id}
-            key={choice.id}
-            layout={layout}
-            onChoose={choose}
-            onKeep={keepCard}
-            onMove={moveFrom}
-          />
-        )
-      })}
-    </View>
+    <ChoiceCardList
+      {...props}
+      card={ChoiceCard}
+      style={[styles.group, props.layout == 'grid' && styles.grid, props.style]}
+    />
   )
 }
 
-function listIds(chosen: string | string[] | undefined) {
-  if (chosen == null) {
-    return []
-  }
-
-  if (typeof chosen == 'string') {
-    return [chosen]
-  }
-
-  return chosen
-}
-
-interface ChoiceCardProps {
-  choice: Choice
-  layout: 'rows' | 'grid'
-  isChosen: boolean
-  isDisabled: boolean
-  isSingle: boolean
-  isTabStop: boolean
-  onChoose: (chosenId: string) => void
-  onKeep: (choiceId: string, card: CardElement | null) => void
-  onMove: (fromId: string, direction: 1 | -1) => void
-}
-
-function ChoiceCard({
-  choice,
-  layout,
-  isChosen,
-  isDisabled,
-  isSingle,
-  isTabStop,
-  onChoose,
-  onKeep,
-  onMove,
-}: ChoiceCardProps) {
+function ChoiceCard(card: ChoiceCardProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const isRightToLeft = useDirection() == 'rtl'
-  const isMotionReduced = useReducedMotion()
-  const timeScale = useTimeScale()
-  const progress = useAnimatedValue(Number(isChosen))
-  const pressedScale = useAnimatedValue(1)
-  const isGrid = layout == 'grid'
-
-  useEffect(
-    function drawOrEraseTheMark() {
-      const drawing = Animated.timing(progress, {
-        toValue: Number(isChosen),
-        duration: 220 * timeScale,
-        useNativeDriver: false,
-      })
-
-      drawing.start()
-
-      return function stopDrawing() {
-        drawing.stop()
-      }
-    },
-    [isChosen, progress, timeScale],
-  )
-
-  function pressTo(scale: number) {
-    if (isMotionReduced) {
-      return
-    }
-
-    Animated.spring(pressedScale, {
-      toValue: scale,
-      speed: 40,
-      bounciness: 4,
-      useNativeDriver: canUseNativeDriver(),
-    }).start()
-  }
-
-  function sink() {
-    pressTo(0.98)
-  }
-
-  function rise() {
-    pressTo(1)
-  }
-
-  function handlePress() {
-    onChoose(choice.id)
-  }
-
-  function handleKeyDown(event: NativeSyntheticEvent<{ key: string }>) {
-    if (!isSingle) {
-      return
-    }
-
-    const key = event.nativeEvent.key
-    let onKey = 'ArrowRight'
-    let backKey = 'ArrowLeft'
-
-    if (isRightToLeft) {
-      onKey = 'ArrowLeft'
-      backKey = 'ArrowRight'
-    }
-
-    if (key == 'ArrowDown' || key == onKey) {
-      event.preventDefault()
-      onMove(choice.id, 1)
-    }
-
-    if (key == 'ArrowUp' || key == backKey) {
-      event.preventDefault()
-      onMove(choice.id, -1)
-    }
-  }
-
-  function keep(card: CardElement | null) {
-    onKeep(choice.id, card)
-  }
-
-  const spokenParts = [
-    choice.title,
-    choice.description,
-    choice.detail,
-    choice.detailNote,
-  ]
-
-  if (isDisabled) {
-    spokenParts.push(choice.disabledReason)
-  }
-
-  let role: 'radio' | 'checkbox' = 'checkbox'
-  let tabIndex: 0 | -1 = -1
-
-  if (isSingle) {
-    role = 'radio'
-  }
-
-  if (isTabStop) {
-    tabIndex = 0
-  }
-
-  const drawnWidth = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, 20],
-  })
-  const scaled = { transform: [{ scale: pressedScale }] }
+  const { choice, isSingle, isDisabled } = card
+  const isGrid = card.layout == 'grid'
 
   return (
-    <Animated.View style={[isGrid && styles.gridPlace, scaled]}>
-      <Pressable
-        accessibilityLabel={spokenParts.filter(Boolean).join(', ')}
-        accessibilityRole={role}
-        aria-disabled={isDisabled}
-        aria-checked={isChosen}
-        disabled={isDisabled}
-        ref={keep}
-        style={[styles.card, isGrid && styles.gridCard]}
-        tabIndex={tabIndex}
-        onKeyDown={handleKeyDown}
-        onPress={handlePress}
-        onPressIn={sink}
-        onPressOut={rise}
-      >
-        {/* Lies over the edge, so choosing moves nothing. */}
-        <Animated.View
-          pointerEvents="none"
-          style={[styles.chosenEdge, { opacity: progress }]}
-        />
+    <ChoiceCardBox
+      {...card}
+      placeStyle={isGrid && styles.gridPlace}
+      style={[styles.card, isGrid && styles.gridCard]}
+    >
+      <ChoiceCardEdge style={styles.chosenEdge} />
 
-        <View
-          style={[
-            styles.mark,
-            isSingle && styles.roundMark,
-            isGrid && styles.gridMark,
-            isDisabled && styles.faded,
-          ]}
-        >
-          <Animated.View
-            style={[
-              styles.markFill,
-              isSingle && styles.roundMark,
-              { opacity: progress },
-            ]}
-          />
-          {/* Widens from the start, so the check is drawn like a pen. */}
-          <Animated.View style={[styles.pen, { width: drawnWidth }]}>
-            <Svg fill="none" height={20} viewBox="0 0 20 20" width={20}>
-              <Path
-                d="M5.5 10.4l3 3 6-6.4"
-                stroke={design.primaryForeground}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.8}
-              />
-            </Svg>
-          </Animated.View>
-        </View>
+      <ChoiceCardMark
+        boxStyle={[
+          styles.mark,
+          isSingle && styles.roundMark,
+          isGrid && styles.gridMark,
+          isDisabled && styles.faded,
+        ]}
+        fillStyle={[styles.markFill, isSingle && styles.roundMark]}
+        penStyle={styles.pen}
+        checkColor={design.primaryForeground}
+        size={MARK_SIDE}
+      />
 
-        {choice.media != null && (
-          <View style={isDisabled && styles.faded}>{choice.media}</View>
+      {choice.media != null && (
+        <View style={isDisabled && styles.faded}>{choice.media}</View>
+      )}
+
+      <View style={[styles.words, isGrid && styles.gridWords]}>
+        <Text style={[styles.title, isDisabled && styles.quiet]}>
+          {choice.title}
+        </Text>
+        {choice.description != null && (
+          <Text style={styles.description}>{choice.description}</Text>
         )}
+        {isDisabled && choice.disabledReason != null && (
+          <Text style={styles.reason}>{choice.disabledReason}</Text>
+        )}
+      </View>
 
-        <View style={[styles.words, isGrid && styles.gridWords]}>
-          <Text style={[styles.title, isDisabled && styles.quiet]}>
-            {choice.title}
+      {choice.detail != null && (
+        <View style={[styles.end, isGrid && styles.gridEnd]}>
+          <Text style={[styles.detail, isDisabled && styles.quiet]}>
+            {choice.detail}
           </Text>
-          {choice.description != null && (
-            <Text style={styles.description}>{choice.description}</Text>
-          )}
-          {isDisabled && choice.disabledReason != null && (
-            <Text style={styles.reason}>{choice.disabledReason}</Text>
+          {choice.detailNote != null && (
+            <Text style={styles.description}>{choice.detailNote}</Text>
           )}
         </View>
-
-        {choice.detail != null && (
-          <View style={[styles.end, isGrid && styles.gridEnd]}>
-            <Text style={[styles.detail, isDisabled && styles.quiet]}>
-              {choice.detail}
-            </Text>
-            {choice.detailNote != null && (
-              <Text style={styles.description}>{choice.detailNote}</Text>
-            )}
-          </View>
-        )}
-      </Pressable>
-    </Animated.View>
+      )}
+    </ChoiceCardBox>
   )
 }
+
+// The square, or circle, that holds the check.
+const MARK_SIDE = 20
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -409,6 +118,7 @@ function createStyles(design: Design) {
       flexDirection: 'column',
       gap: 10,
     },
+    // Lies over the edge of a chosen card.
     chosenEdge: {
       position: 'absolute',
       top: -1,
@@ -420,14 +130,14 @@ function createStyles(design: Design) {
       borderColor: design.chosenControl,
     },
     mark: {
-      width: 20,
-      height: 20,
+      width: MARK_SIDE,
+      height: MARK_SIDE,
       borderRadius: Math.min(6, design.radiusMedium),
       borderWidth: 1,
       borderColor: design.emptyControl,
     },
     roundMark: {
-      borderRadius: 10,
+      borderRadius: MARK_SIDE / 2,
     },
     gridMark: {
       position: 'absolute',
@@ -438,8 +148,8 @@ function createStyles(design: Design) {
       position: 'absolute',
       top: -1,
       start: -1,
-      width: 20,
-      height: 20,
+      width: MARK_SIDE,
+      height: MARK_SIDE,
       borderRadius: Math.min(6, design.radiusMedium),
       backgroundColor: design.primary,
     },
@@ -447,7 +157,7 @@ function createStyles(design: Design) {
       position: 'absolute',
       top: -1,
       start: -1,
-      height: 20,
+      height: MARK_SIDE,
       overflow: 'hidden',
     },
     words: {
