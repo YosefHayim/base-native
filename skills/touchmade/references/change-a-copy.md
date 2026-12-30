@@ -1,12 +1,14 @@
 # Change a copied file
 
-The files in `components/ui/` belong to the app. Change them, but keep the way to newer versions open.
+The files in `components/ui/` belong to the app. Change them, but keep the way to newer versions open. Each component is one file there, and what it imports comes from the `touchmade` package.
+
+The steps under "Take a newer version" are for apps with whole folders, from version 3 or 4. With one file per component, `npm install touchmade@latest` updates the shared parts, and `npx touchmade add button --diff` shows what is new in the copied file.
 
 The commands here run next to `package.json`, and the paths are the ones of an app with a `src` folder. Without one, leave out `src/`. In a monorepo, the package can lie in the `node_modules` of a folder above.
 
 ## Before you change one
 
-- Many components share files, such as `words-and-labels/text.tsx`, `icons/icon.tsx` and `design/design.ts`. A change there changes them all. Colors, sizes and corners of the whole app belong in `createDesign`, not in `design.ts`.
+- A copy of a component that others use, such as `text.tsx` or `button.tsx`, changes them all in this app. Colors, sizes and corners of the whole app belong in `createDesign`.
 - For something new around a component, write your own file outside `components/ui/` that uses it.
 - For another look, add a new `variant` next to the ones that are there. Keep the old ones, the prop names and the exports.
 - Colors come from `design`, inside `createStyles`, as in the rest of the file.

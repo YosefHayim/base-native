@@ -6,7 +6,7 @@ It fills its parent, draws its own title and scrolls by itself. Don't put it in 
 
 ```tsx
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { SuccessScreen } from '@/components/ui/screens/success-screen'
+import { SuccessScreen } from '@/components/ui/success-screen'
 
 interface BookedPageProps {
   onDone: () => void
@@ -38,11 +38,11 @@ import {
   View,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Button } from '@/components/ui/buttons/button'
-import type { Design } from '@/components/ui/design/design'
-import { useStyles } from '@/components/ui/design/design-provider'
-import { TextField } from '@/components/ui/fields/text-field'
-import { Text } from '@/components/ui/words-and-labels/text'
+import type { Design } from 'touchmade/design'
+import { useStyles } from 'touchmade/design-provider'
+import { Button } from '@/components/ui/button'
+import { Text } from '@/components/ui/text'
+import { TextField } from '@/components/ui/text-field'
 
 interface NamePageProps {
   onSave: (name: string) => void
@@ -131,13 +131,13 @@ A `section-list`, a chat and every other component that scrolls by itself stands
 
 - **Space:** 20 at the sides, 24 between sections, 8 to 12 inside one. Use `gap`, not margins. A section title has `design.titleSize`.
 - **Light and dark:** a page paints its own `design.background`. The text on it is `design.foreground` or `design.mutedForeground`. Text on `design.primary` is `design.primaryForeground`. Red words are `design.destructiveInk`. Never write a fixed color.
-- **Your own words** use `Text` from `components/ui/words-and-labels/text`, so they have the font of the design.
+- **Your own words** use `Text` from `components/ui/text` if you added it, or from `touchmade/text`, so they have the font of the design.
 - **Icons:** `Icon` takes the name of a color, such as `color="mutedForeground"`.
 - **One main button** on a screen. The others are `outline`, `secondary` or `ghost`.
 - **Every request** has a waiting, a failed and an empty state.
 - **Keyboard:** `keyboardShouldPersistTaps="handled"` on a `ScrollView` with fields, or the first press on a button only closes the keyboard. A long form goes into a `keyboard-form`.
 - **Screen readers:** fill in every `label`, also where it isn't shown. A title of your own has `role="heading"`.
-- **Less motion:** the components follow the phone. For a movement of your own, ask `useReducedMotion()` from `components/ui/hooks/use-reduced-motion`.
+- **Less motion:** the components follow the phone. For a movement of your own, ask `useReducedMotion()` from `touchmade/use-reduced-motion`.
 - **Dates and money:** write them with `Intl` and the language of the app. Prices are whole cents where the text of a component says so.
 - **A date for a component**, such as `minDate`, is a `Date` in the time of the phone, not a text.
 
@@ -147,7 +147,7 @@ Use `start` and `end`, never `left` and `right`: `paddingStart`, `marginEnd`, `b
 
 ```tsx
 import type { ReactNode } from 'react'
-import { DirectionProvider } from '@/components/ui/design/direction'
+import { DirectionProvider } from 'touchmade/direction'
 
 interface HebrewAppProps {
   children: ReactNode

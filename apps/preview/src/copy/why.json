@@ -40,8 +40,8 @@
   "yours": {
     "title": "Customize it how you want",
     "lines": [
-      "One command copies the component into your project. You and your AI assistant can edit the file like any other file you have.",
-      "{alone} of the {count} components need only React Native. The others also use `react-native-svg`. There is no Tailwind and no Babel plugin to set up."
+      "One command copies the component into your project as one file. You and your AI assistant can edit it like any other file you have. What it imports comes from the `touchmade` package.",
+      "{alone} of the {count} components work without `react-native-svg`. The command installs it only when a component needs it. There is no Tailwind and no Babel plugin to set up."
     ],
     "link": "How files and updates work"
   },

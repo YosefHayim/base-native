@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { extname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { pickComponentFile } from '../../../packages/ui/src/component-files.mjs'
 import {
   settingsOfEmptyCode,
   writeKitCode,
@@ -11,10 +9,6 @@ import { componentGroups } from '../src/docs/catalogue/component-groups.ts'
 import { ADD_COMMAND } from './component-facts.mjs'
 
 const WEBSITE = 'https://touchmade.dev'
-
-const kitFolder = fileURLToPath(
-  new URL('../../../packages/ui/src', import.meta.url),
-)
 
 // The README of the repository is a link to this one, and npm shows it too.
 export const readmeFile = fileURLToPath(
@@ -61,13 +55,6 @@ function writeNamesOfGroup({ title, components }) {
   const links = components.flatMap(writeNamesOfPage)
 
   return `**${title}** ${links.join(', ')}`
-}
-
-// Written as in an import, such as "button".
-function writeImportName(componentName) {
-  const file = pickComponentFile(componentName, kitFolder)
-
-  return relative(kitFolder, file).replace(extname(file), '')
 }
 
 // "~0.88.2 || ~0.89.0" becomes "0.88 or 0.89".
@@ -130,9 +117,6 @@ export function writeReadme() {
     names: componentGroups.map(writeNamesOfGroup).join('\n\n'),
     react: writeVersions(kit.peerDependencies.react),
     reactNative: writeVersions(kit.peerDependencies['react-native']),
-    buttonFile: writeImportName('button'),
-    designFile: writeImportName('design'),
-    designProviderFile: writeImportName('design-provider'),
     exampleKit,
     countedOn: writeDate(comparison.countedOn),
     otherLibraries: comparison.libraries.length,

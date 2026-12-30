@@ -1,5 +1,24 @@
 # What changed in Touchmade
 
+## 5.0.0, not released
+
+`npx touchmade add button` now writes one file, `components/ui/button.tsx` (`src/components/ui/button.tsx` in an app with a `src` folder). Its other imports come from the `touchmade` package.
+
+- The command installs `touchmade`, and `react-native-svg` only when the component draws with it. `--no-install` skips that. `react-native-svg` is now an optional peer dependency.
+- The shared parts are updated through npm. Only the copied file is your app's own.
+- If your app has its own copy of a button, other components you add use that copy.
+- `npx touchmade init` writes `touchmade.json` and `components/ui/app-design.tsx`, with your app's design.
+- A kit copies only what was picked.
+- New names: `useStyles`, `createStyles` and `prepareStyles` replace `useLooks`, `createLooks` and `prepareLooks`.
+
+### Coming from version 4
+
+An app with components in folders keeps working and keeps getting whole folders. To change over:
+
+1. Save your own changes to the files in `components/ui`.
+2. Delete the folder.
+3. Add your components again, then put your changes back.
+
 ## 4.1.0
 
 12 new components, and nothing to change in your app.
