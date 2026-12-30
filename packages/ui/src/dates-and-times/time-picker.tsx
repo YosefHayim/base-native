@@ -19,7 +19,8 @@ export function TimePicker(settings: TimePickerProps) {
 }
 
 // The date picker and the weekly hours take the looks of their time field from
-// here too.
+// here too. The field reads these looks by their names.
+/* eslint-disable react-native/no-unused-styles */
 export function createTimePickerStyles(design: Design) {
   const styles = StyleSheet.create({
     frame: {
