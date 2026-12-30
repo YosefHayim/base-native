@@ -76,37 +76,68 @@ export function SignInTry({ movement }: SignInTryProps) {
   return (
     <View style={styles.screen}>
       <View style={styles.heading}>
+        <View style={styles.mark}>
+          <Text style={styles.markLetter}>{signInScreen.mark}</Text>
+        </View>
         <Text style={styles.title}>{signInScreen.title}</Text>
         <Text style={styles.line}>{signInScreen.line}</Text>
       </View>
 
-      {loginWays.map(function showWay(way) {
-        return <LoginButton key={way.platform} {...way} />
-      })}
+      <View style={styles.ways}>
+        {loginWays.map(function showWay(way) {
+          return <LoginButton key={way.platform} {...way} />
+        })}
+      </View>
 
-      <TextField
-        kind="email"
-        label={signInScreen.email}
-        onChangeText={setEmail}
-        placeholder={signInScreen.placeholder}
-        value={email}
-      />
-      <Button label={signInScreen.button} movement={movement} size="lg" />
+      <View style={styles.ways}>
+        <TextField
+          kind="email"
+          label={signInScreen.email}
+          onChangeText={setEmail}
+          placeholder={signInScreen.placeholder}
+          value={email}
+        />
+        <Button label={signInScreen.button} movement={movement} size="lg" />
+      </View>
     </View>
   )
 }
 
+// Drawn a little larger than on a real phone, so it can be read and pressed on
+// the small phone of a page.
+const LARGER = 1.14
+
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
-    justifyContent: 'center',
-    gap: 12,
-    paddingHorizontal: 24,
+    width: `${100 / LARGER}%`,
+    height: `${100 / LARGER}%`,
+    transform: [{ scale: LARGER }],
+    transformOrigin: 'top left',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 16,
     backgroundColor: design.background,
   },
   heading: {
-    gap: 4,
-    paddingBottom: 14,
+    gap: 6,
+  },
+  mark: {
+    width: 58,
+    height: 58,
+    marginBottom: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.primary,
+  },
+  markLetter: {
+    color: design.primaryForeground,
+    fontSize: 30,
+    fontWeight: '700',
+  },
+  ways: {
+    gap: 10,
   },
   title: {
     color: design.foreground,

@@ -9,14 +9,17 @@ import { Jelly } from 'touchmade/press-movements/jelly'
 import { Key } from 'touchmade/press-movements/key'
 import { Liquid } from 'touchmade/press-movements/liquid'
 import { Magnet } from 'touchmade/press-movements/magnet'
+import { SuccessScreen } from 'touchmade/success-screen'
 import { Switch } from 'touchmade/switch'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
-import { VoiceOrb } from 'touchmade/voice-orb'
 
 import { PhoneStage } from '@/docs/stages/phone-stage'
 
-import { BenchScreen, type BenchScreenName } from './bench-screen'
+import { writeHueColor } from './brand-hue'
+import { SignInTry } from './sign-in-try'
+import { useFirstSweep } from './use-first-sweep'
+import { usePulse } from './use-pulse'
 import words from './words.json'
 
 const { bench } = words
@@ -29,10 +32,12 @@ const feels: readonly { name: string; movement: PressMovement }[] = [
   { name: 'Ink', movement: Ink },
 ]
 
-const screens: readonly BenchScreenName[] = ['signIn', 'checkout', 'call']
-
 // How far the phone turns towards the pointer, in degrees from side to side.
 const TILT_DEGREES = 10
+
+const PAID_SCREEN_MILLISECONDS = 3600
+
+export const FIRST_HUE = 228
 
 export interface BenchLook {
   brand: string
@@ -46,16 +51,30 @@ interface BenchProps {
 
 // One phone, and around it real controls of the kit that change it.
 export function Bench({ look, onLookChange }: BenchProps) {
+  const [hue, setHue] = useState(FIRST_HUE)
   const [feelName, setFeelName] = useState('Liquid')
-  const [screen, setScreen] = useState<BenchScreenName>('signIn')
   const [screenTheme, setScreenTheme] = useState<ThemeMode>('light')
-  const [stageLight, setStageLight] = useState(60)
   const [isPaid, setIsPaid] = useState(false)
+  const { sparksRef, phoneRef, rememberTouched, sendPulse } = usePulse()
+  const endSweep = useFirstSweep({
+    restingHue: FIRST_HUE,
+    onHueChange: wearHue,
+  })
 
   const chosenFeel = feels.find(function isChosen({ name }) {
     return name == feelName
   })
   const movement = chosenFeel?.movement ?? Liquid
+
+  function wearHue(nextHue: number) {
+    setHue(nextHue)
+    onLookChange({ ...look, brand: writeHueColor(nextHue) })
+  }
+
+  function handleHue(nextHue: number) {
+    wearHue(nextHue)
+    sendPulse()
+  }
 
   // The light and the phone follow the pointer. It is written straight into the
   // style, so nothing is drawn again while the pointer moves.
@@ -79,13 +98,21 @@ export function Bench({ look, onLookChange }: BenchProps) {
     event.currentTarget.style.setProperty('--lean', '0deg')
   }
 
+  function handleTouch(event: PointerEvent<HTMLDivElement>) {
+    endSweep()
+    rememberTouched(event)
+  }
+
   function handleCorners(corners: string) {
     if (corners == 'square' || corners == 'soft' || corners == 'round') {
       onLookChange({ ...look, corners })
+      sendPulse()
     }
   }
 
   function handleDarkScreen(isDark: boolean) {
+    sendPulse()
+
     if (isDark) {
       setScreenTheme('dark')
 
@@ -97,10 +124,15 @@ export function Bench({ look, onLookChange }: BenchProps) {
 
   function handlePaid() {
     setIsPaid(true)
+    sendPulse()
 
     setTimeout(function askAgain() {
       setIsPaid(false)
-    }, 2400)
+    }, PAID_SCREEN_MILLISECONDS)
+  }
+
+  function showSignIn() {
+    setIsPaid(false)
   }
 
   return (
@@ -110,43 +142,19 @@ export function Bench({ look, onLookChange }: BenchProps) {
       data-rows-design=""
       data-theme-scope="dark"
       id="next-bench"
+      onFocusCapture={rememberTouched}
+      onKeyDownCapture={endSweep}
+      onPointerDownCapture={handleTouch}
       onPointerLeave={restPhone}
       onPointerMove={followPointer}
       role="group"
-      style={{ ['--strength' as string]: `${stageLight}%` }}
     >
+      <div aria-hidden="true" id="next-sparks" ref={sparksRef} />
+
       <div className="next-side" id="next-feel">
-        <div className="next-group" id="next-screens">
-          <p>{bench.screens}</p>
+        <div className="next-group" id="next-feels">
+          <p>{bench.feel}</p>
 
-          <ToggleGroup
-            label={bench.screens}
-            onValueChange={function chooseScreen(chosen) {
-              const chosenScreen = screens.find(function isName(name) {
-                return name == chosen
-              })
-
-              if (chosenScreen != null) {
-                setScreen(chosenScreen)
-              }
-            }}
-            type="single"
-            value={screen}
-            variant="outline"
-          >
-            {screens.map(function showScreenChoice(name) {
-              return (
-                <ToggleGroupItem key={name} label={bench[name]} value={name}>
-                  {bench[name]}
-                </ToggleGroupItem>
-              )
-            })}
-          </ToggleGroup>
-        </div>
-
-        <p>{bench.feel}</p>
-
-        <div className="next-feels">
           {feels.map(function showFeel(feel) {
             let variant: 'primary' | 'secondary' = 'secondary'
 
@@ -161,6 +169,7 @@ export function Bench({ look, onLookChange }: BenchProps) {
                 movement={feel.movement}
                 onPress={function chooseFeel() {
                   setFeelName(feel.name)
+                  sendPulse()
                 }}
                 size="lg"
                 variant={variant}
@@ -169,18 +178,32 @@ export function Bench({ look, onLookChange }: BenchProps) {
           })}
         </div>
 
-        <ConfirmSlider
-          confirmed={isPaid}
-          confirmedLabel={bench.paid}
-          label={bench.pay}
-          onConfirm={handlePaid}
-        />
+        <div id="next-pay">
+          <ConfirmSlider
+            confirmed={isPaid}
+            confirmedLabel={bench.paid}
+            label={bench.pay}
+            onConfirm={handlePaid}
+          />
+        </div>
       </div>
 
       <div id="next-middle">
-        <div data-rows-design="" data-theme-scope={screenTheme} id="next-phone">
-          <PhoneStage device="iphone" width={236}>
-            <BenchScreen movement={movement} screen={screen} />
+        <div
+          data-rows-design=""
+          data-theme-scope={screenTheme}
+          id="next-phone"
+          ref={phoneRef}
+        >
+          <PhoneStage device="iphone" width={266}>
+            {isPaid == false && <SignInTry movement={movement} />}
+            {isPaid && (
+              <SuccessScreen
+                line={bench.paidLine}
+                onDone={showSignIn}
+                title={bench.paidTitle}
+              />
+            )}
           </PhoneStage>
         </div>
       </div>
@@ -189,18 +212,27 @@ export function Bench({ look, onLookChange }: BenchProps) {
         <div className="next-group" id="next-color">
           <p>{bench.color}</p>
 
+          <Dial
+            label={bench.color}
+            max={359}
+            onValueChange={handleHue}
+            size="lg"
+            unit="°"
+            value={hue}
+          />
+
           <div className="next-colors">
-            {words.colors.map(function showColor({ name, color }) {
+            {words.colors.map(function showColor(color) {
               return (
                 <button
-                  aria-label={name}
-                  aria-pressed={color == look.brand}
-                  key={color}
+                  aria-label={color.name}
+                  aria-pressed={color.hue == hue}
+                  key={color.name}
                   onClick={function wearColor() {
-                    onLookChange({ ...look, brand: color })
+                    handleHue(color.hue)
                   }}
-                  style={{ color }}
-                  title={name}
+                  style={{ color: writeHueColor(color.hue) }}
+                  title={color.name}
                   type="button"
                 />
               )
@@ -208,42 +240,33 @@ export function Bench({ look, onLookChange }: BenchProps) {
           </div>
         </div>
 
-        <p>{bench.corners}</p>
+        <div className="next-group" id="next-finish">
+          <p>{bench.corners}</p>
 
-        <ToggleGroup
-          label={bench.corners}
-          onValueChange={handleCorners}
-          type="single"
-          value={look.corners}
-          variant="outline"
-        >
-          {words.corners.map(function showCorners({ name, value }) {
-            return (
-              <ToggleGroupItem key={value} label={name} value={value}>
-                {name}
-              </ToggleGroupItem>
-            )
-          })}
-        </ToggleGroup>
+          <ToggleGroup
+            label={bench.corners}
+            onValueChange={handleCorners}
+            type="single"
+            value={look.corners}
+            variant="outline"
+          >
+            {words.corners.map(function showCorners({ name, value }) {
+              return (
+                <ToggleGroupItem key={value} label={name} value={value}>
+                  {name}
+                </ToggleGroupItem>
+              )
+            })}
+          </ToggleGroup>
 
-        <div className="next-switch">
-          <p>{bench.darkScreen}</p>
-          <Switch
-            checked={screenTheme == 'dark'}
-            label={bench.darkScreen}
-            onCheckedChange={handleDarkScreen}
-          />
-        </div>
-
-        <div className="next-pair">
-          <Dial
-            label={bench.light}
-            onValueChange={setStageLight}
-            size="sm"
-            unit="%"
-            value={stageLight}
-          />
-          <VoiceOrb size="sm" />
+          <div className="next-switch">
+            <p>{bench.darkScreen}</p>
+            <Switch
+              checked={screenTheme == 'dark'}
+              label={bench.darkScreen}
+              onCheckedChange={handleDarkScreen}
+            />
+          </div>
         </div>
       </div>
     </div>

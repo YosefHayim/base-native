@@ -28,21 +28,17 @@
     "color": "Brand color",
     "corners": "Corners",
     "darkScreen": "Dark screen",
-    "light": "Stage light",
-    "voice": "Voice orb",
     "pay": "Slide to pay €48",
     "paid": "Paid",
-    "screens": "Screen on the phone",
-    "signIn": "Sign in",
-    "checkout": "Checkout",
-    "call": "Call"
+    "paidTitle": "Your order is paid",
+    "paidLine": "€48 went to Kiln"
   },
   "colors": [
-    { "name": "Blue", "color": "#2b50e2" },
-    { "name": "Violet", "color": "#7c3aed" },
-    { "name": "Green", "color": "#0f9d6e" },
-    { "name": "Orange", "color": "#e4572e" },
-    { "name": "Pink", "color": "#db2777" }
+    { "name": "Blue", "hue": 228 },
+    { "name": "Violet", "hue": 262 },
+    { "name": "Green", "hue": 158 },
+    { "name": "Orange", "hue": 16 },
+    { "name": "Pink", "hue": 332 }
   ],
   "corners": [
     { "name": "Square", "value": "square" },
@@ -50,6 +46,7 @@
     { "name": "Round", "value": "round" }
   ],
   "signInScreen": {
+    "mark": "K",
     "title": "Welcome back",
     "line": "Sign in to Kiln",
     "email": "Email",

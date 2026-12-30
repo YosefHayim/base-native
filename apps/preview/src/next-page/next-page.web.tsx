@@ -6,13 +6,17 @@ import { RowsDesign } from '@/front-page/rows-design'
 import { RowsRules } from '@/front-page/rows-rules'
 import { SectionRules } from '@/front-page/section-rules'
 
-import type { BenchLook } from './bench'
+import { type BenchLook, FIRST_HUE } from './bench'
+import { writeHueColor } from './brand-hue'
 import { Hero } from './hero'
 import { HeroRules } from './hero-rules'
 import { NextSectionRules } from './section-rules'
 import { Sections } from './sections'
 
-const firstLook: BenchLook = { brand: '#2b50e2', corners: 'soft' }
+const firstLook: BenchLook = {
+  brand: writeHueColor(FIRST_HUE),
+  corners: 'soft',
+}
 
 export function NextPage() {
   const [look, setLook] = useState(firstLook)
