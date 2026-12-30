@@ -15,7 +15,7 @@ Never write a component, a prop or an import from memory. The list grows, so rea
 
 Go on when one of these is true:
 
-- The app has `touchmade` in `package.json`, or a `touchmade.json`. An app from version 4 may only have a `design-provider.tsx` in `components/ui/`.
+- The app has `touchmade` in `package.json`, or a `touchmade.json`. An app from version 4 may only have a `design-provider.tsx` in `components/ui/design/`.
 - The user named Touchmade in the request.
 
 Otherwise **stop and ask the user first**. Say that Touchmade would install packages, copy files into the app, and change the root layout and `app.json`. If the app has another component library, name it in the question. Without a yes, or when you can't ask, build the screen without Touchmade.
