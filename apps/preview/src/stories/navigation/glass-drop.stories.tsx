@@ -69,7 +69,9 @@ async function chooseUnderTheDrop({ canvas, userEvent }: PlayStep) {
   const week = canvas.getByRole('tab', { name: 'Week' })
 
   // Each word of the bar is drawn twice: once to press and once in the drop.
-  await expect(canvas.getAllByText('Home')).toHaveLength(2)
+  await waitFor(async function dropIsDrawn() {
+    await expect(canvas.getAllByText('Home')).toHaveLength(2)
+  })
 
   await userEvent.click(search)
   await userEvent.click(week)
