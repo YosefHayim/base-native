@@ -6,6 +6,8 @@ import {
 } from '@/docs/component-page/late-page-sections'
 import { PageBar } from '@/docs/component-page/page-bar'
 import { PageSections } from '@/docs/component-page/page-sections'
+import { lateSections } from '@/front-page/late-sections'
+import { Sections } from '@/front-page/sections'
 import { DocsFooter } from './docs-footer'
 import { docsFooters, websiteLists } from './late-shell-parts'
 import { WebsiteList } from './website-list'
@@ -16,6 +18,7 @@ export const builtWakingParts = {
   facts: Facts,
   bar: PageBar,
   sections: PageSections,
+  frontSections: Sections,
 }
 
 // Only the build calls this, so every page is complete before its scripts.
@@ -25,4 +28,5 @@ export function addBuiltWakingParts() {
   pageFacts.addAll(builtWakingParts)
   pageBars.addAll(builtWakingParts)
   pageSections.addAll(builtWakingParts)
+  lateSections.addAll(builtWakingParts)
 }

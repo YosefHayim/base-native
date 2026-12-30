@@ -350,7 +350,7 @@ function describeWakingParts() {
 
     expect(await list.isVisible()).toBe(true)
     await page.locator('#docs-top-bar a[href="/"]').click()
-    await page.locator('#rows-scene').waitFor()
+    await page.locator('#front-hero').waitFor()
     expect(await list.isVisible()).toBe(false)
 
     // Also not in the moment between its script and its waking up.

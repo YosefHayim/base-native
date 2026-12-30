@@ -82,7 +82,6 @@ function createDocsStyleSheet(): string {
     // React Native styles have no blur, sticky, clip, mask or balanced lines.
     '#docs-top-bar{backdrop-filter:blur(16px)}',
     '#front-page *{scroll-margin-block:80px}',
-    '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     ...componentPageRules,
     ...guideRules,
     ...signRules,

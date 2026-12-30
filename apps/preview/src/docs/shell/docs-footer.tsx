@@ -1,4 +1,4 @@
-import { type Href, usePathname } from 'expo-router'
+import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
@@ -81,11 +81,6 @@ export interface DocsFooterProps {
 
 // The one footer of the whole website.
 export function DocsFooter({ isBesideList }: DocsFooterProps) {
-  const pagePath = usePathname()
-
-  // The front page has the newsletter right above, so it isn't asked twice.
-  const needsNews = pagePath != '/'
-
   return (
     <WindowBox
       id="docs-footer"
@@ -93,11 +88,9 @@ export function DocsFooter({ isBesideList }: DocsFooterProps) {
       style={[styles.footer, isBesideList == false && styles.footerAlone]}
       windowLooks={pageSideLooks}
     >
-      {needsNews && (
-        <View style={[styles.news, isBesideList == false && styles.newsAlone]}>
-          <FooterNews />
-        </View>
-      )}
+      <View style={[styles.news, isBesideList == false && styles.newsAlone]}>
+        <FooterNews />
+      </View>
 
       <WindowBox
         id="docs-footer-columns"

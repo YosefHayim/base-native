@@ -16,7 +16,7 @@ const { questions } = words
 // Answered by the kit's own accordion.
 export function Questions() {
   return (
-    <section className="rows-section" id="rows-questions">
+    <section className="front-section" id="front-questions">
       <h2>{questions.title}</h2>
 
       <Accordion

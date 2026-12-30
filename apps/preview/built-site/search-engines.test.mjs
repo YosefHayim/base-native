@@ -24,7 +24,6 @@ const WINDOW_ADDRESSES = [
   '/on-device',
   '/link-picture',
   '/waiting-list',
-  '/next',
   '/+not-found',
   '/404',
 ]

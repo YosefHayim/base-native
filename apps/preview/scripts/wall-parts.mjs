@@ -1,4 +1,4 @@
-// Writes src/next-page/wall-loaders.ts: for every component of the catalogue,
+// Writes src/front-page/wall-loaders.ts: for every component of the catalogue,
 // the script that draws it on the wall of the front page. That is its showcase,
 // which can be played with. A component without one shows its card picture.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -57,5 +57,5 @@ const written = [
   '',
 ].join('\n')
 
-writeFileSync(join(source, 'next-page', 'wall-loaders.ts'), written)
+writeFileSync(join(source, 'front-page', 'wall-loaders.ts'), written)
 console.log(`${showcases.size} showcases`)

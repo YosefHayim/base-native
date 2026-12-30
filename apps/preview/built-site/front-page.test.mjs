@@ -2,12 +2,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { openBuiltSite } from './open-built-site.mjs'
 
-// Of the 28 parts, only those that stand beside each other in this window live.
-const laptop = { width: 1440, height: 900, mostLiveParts: 17 }
-const phone = { width: 390, height: 844, mostLiveParts: 11 }
+const laptop = { width: 1440, height: 900 }
+const phone = { width: 390, height: 844 }
 
-// Letters are a little wider or narrower at some sizes.
-const ROUNDING = 5
+const MOST_WINDOWS = 30
 
 let site
 
@@ -19,282 +17,64 @@ async function closeSite() {
   await site.close()
 }
 
-async function openFrontPage({ width, height }) {
-  const page = await site.browser.newPage({ viewport: { width, height } })
-
-  await page.addInitScript(function noteShifts() {
-    window.shiftedBy = 0
-    window.shiftedParts = []
-
-    new PerformanceObserver(function addShifts(shifts) {
-      for (const shift of shifts.getEntries()) {
-        window.shiftedBy += shift.value
-
-        for (const { node, previousRect, currentRect } of shift.sources) {
-          window.shiftedParts.push({
-            size: shift.value,
-            part: (node?.outerHTML ?? 'gone').slice(0, 160),
-            from: previousRect.toJSON(),
-            to: currentRect.toJSON(),
-          })
-        }
-      }
-    }).observe({ type: 'layout-shift', buffered: true })
-  })
+async function openFrontPage(viewport) {
+  const page = await site.browser.newPage({ viewport })
 
   await page.goto(site.address)
-  await page.locator('#forward').waitFor({ state: 'attached' })
+  // The page is alive once the scripts have named its cursors.
+  await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
 
   return page
 }
 
-// The row as a visitor sees it: the parts in the window, and the live ones.
-function readParts() {
-  const slots = [...document.querySelectorAll('[data-slot]')]
+// Our own server is never asked by a test.
+async function answerForms(page, status) {
+  const sentForms = []
 
-  return slots.map(function readPart(slot) {
-    const place = slot.getBoundingClientRect()
-    const part = slot.querySelector('[data-body]')
-
-    return {
-      name: slot.getAttribute('aria-label'),
-      isSeen: place.right > 0 && place.left < window.innerWidth,
-      isLive: part?.checkVisibility() == true,
-      placeHeight: place.height,
-      partHeight: part?.getBoundingClientRect().height ?? 0,
-    }
-  })
-}
-
-// Whether each row goes from one side of the window to the other with no hole
-// that is wider than the room between two parts.
-function listFilledRows() {
-  const WIDEST_GAP = 90
-  const rooms = [...document.querySelectorAll('[data-room]')]
-
-  return rooms.map(function isFilled(room) {
-    const slots = [...room.querySelectorAll('[data-slot]')]
-    const seenPlaces = slots
-      .map(function readPlace(slot) {
-        return slot.getBoundingClientRect()
-      })
-      .filter(function isSeen({ left, right }) {
-        return right > 0 && left < window.innerWidth
-      })
-      .toSorted(function byPlace(one, other) {
-        return one.left - other.left
-      })
-
-    let filledTo = 0
-
-    for (const { left, right } of seenPlaces) {
-      if (left - filledTo > WIDEST_GAP) {
-        return false
-      }
-
-      filledTo = Math.max(filledTo, right)
+  await page.route('https://api.touchmade.dev/**', function answer(route) {
+    if (route.request().method() == 'POST') {
+      sentForms.push(route.request().postDataJSON())
     }
 
-    return window.innerWidth - filledTo <= WIDEST_GAP
+    return route.fulfill({
+      status,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': '*',
+      },
+    })
   })
+
+  return sentForms
 }
 
-async function pushRow(page, side, pixels) {
-  await page.locator(`[data-room=${side}]`).dispatchEvent('wheel', {
-    deltaX: pixels,
-    deltaY: 0,
-    bubbles: true,
-    cancelable: true,
-  })
+async function sendEmail(page, email) {
+  const news = page.locator('#footer-news')
+
+  await news.locator('input[type=email]').fill(email)
+  await news.getByRole('button', { name: 'Join the newsletter' }).click()
+
+  return news
 }
 
-function keepSeenButNotLive(parts) {
-  return parts.filter(function isEmptyPlace({ isSeen, isLive }) {
-    return isSeen && isLive == false
-  })
+function scrollOneWindow() {
+  const frontPage = document.querySelector('#front-page')
+  const before = frontPage.scrollTop
+
+  frontPage.scrollBy({ top: window.innerHeight * 0.8, behavior: 'instant' })
+
+  return frontPage.scrollTop > before
 }
 
-function keepOutOfPlace(parts) {
-  return parts.filter(function isOutOfPlace(part) {
-    const difference = Math.abs(part.placeHeight - part.partHeight)
-
-    return part.isLive && difference > ROUNDING
-  })
+function readBrandColor(part) {
+  return getComputedStyle(part).getPropertyValue('--tm-primary')
 }
 
 describe('the front page', function describeFrontPage() {
   beforeAll(openSite, 60_000)
   afterAll(closeSite)
 
-  test('the newsletter shows an example and sends one email address', async function joinsTheNewsletter() {
-    const page = await openFrontPage(laptop)
-    const news = page.locator('#rows-news')
-
-    // Whoever leaves an address can read first what happens with it.
-    const privacyLink = news.getByRole('link', { name: 'Privacy' })
-
-    expect(await privacyLink.getAttribute('href')).toContain('/privacy')
-
-    const sentForms = []
-
-    // Our own server is never asked by a test.
-    await page.route(
-      'https://api.touchmade.dev/**',
-      async function answer(route) {
-        sentForms.push(route.request().postDataJSON())
-        await route.fulfill({
-          status: 202,
-          headers: {
-            'Access-Control-Allow-Origin': '*',
-            'Access-Control-Allow-Headers': '*',
-          },
-        })
-      },
-    )
-
-    await news.scrollIntoViewIfNeeded()
-    await news.getByRole('button', { name: 'Open an example' }).click()
-    expect(
-      await news.locator('a[href^="/components"]').count(),
-    ).toBeGreaterThan(0)
-
-    await news.locator('input[type=email]').fill('ada@example.com')
-    await news.getByRole('button', { name: 'Join the newsletter' }).click()
-    await news.getByText('Check your inbox').waitFor()
-
-    const [joinForm] = sentForms.filter(function isForm(form) {
-      return form != null
-    })
-
-    expect(joinForm).toEqual({
-      email: 'ada@example.com',
-      appName: 'newsletter',
-      robotTrap: '',
-    })
-    await page.close()
-  }, 30_000)
-
-  test('an address that is not complete never leaves the newsletter form', async function keepsWrongAddress() {
-    const page = await openFrontPage(laptop)
-    const news = page.locator('#rows-news')
-    const sentForms = []
-
-    await page.route('https://api.touchmade.dev/**', function noteForm(route) {
-      if (route.request().method() == 'POST') {
-        sentForms.push(route.request().postDataJSON())
-      }
-
-      return route.abort()
-    })
-
-    await news.locator('input[type=email]').fill('ada@')
-    await news.getByRole('button', { name: 'Join the newsletter' }).click()
-    await news.getByText('That address isn’t complete').waitFor()
-
-    expect(sentForms).toEqual([])
-    await page.close()
-  }, 30_000)
-
-  test('whoever left a list gets back to the newsletter form with one press', async function leadsToTheForm() {
-    const page = await site.browser.newPage({ viewport: laptop })
-
-    await page.route('https://api.touchmade.dev/**', function answer(route) {
-      return route.fulfill({
-        status: 204,
-        headers: {
-          'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Headers': '*',
-        },
-      })
-    })
-    await page.goto(`${site.address}/waiting-list?code=example`)
-    await page.getByRole('button', { name: 'Take me off the list' }).click()
-    await page.getByRole('button', { name: 'Go to the newsletter' }).click()
-
-    const field = page.locator('#rows-news input[type=email]')
-
-    await expect
-      .poll(async function readPlace() {
-        const place = await field.boundingBox()
-
-        return place != null && place.y > 0 && place.y < laptop.height
-      })
-      .toBe(true)
-    await page.close()
-  }, 30_000)
-
-  test('the first faces stand still while the page still brings the others', async function keepsFacesInPlace() {
-    const page = await site.browser.newPage({ viewport: laptop })
-
-    await page.goto(site.address)
-
-    const { whole, unfinished } = await page.evaluate(function readFirstFace() {
-      const faces = document.querySelectorAll(
-        '[aria-label="Try Avatar"] [role=img]',
-      )
-      const [firstFace] = faces
-      const whole = firstFace.getBoundingClientRect().left
-      const rowPlace = firstFace.closest('[data-slot]')
-      const rowLeft = rowPlace.getBoundingClientRect().left
-
-      // As in a page of which only the first part has arrived.
-      faces[4].closest('[data-body] > div > div').remove()
-      faces[5].closest('[data-body] > div > div').remove()
-
-      return {
-        whole: whole - rowLeft,
-        unfinished:
-          firstFace.getBoundingClientRect().left -
-          rowPlace.getBoundingClientRect().left,
-      }
-    })
-
-    expect(unfinished).toBeCloseTo(whole, 0)
-    await page.close()
-  })
-
-  test('the seat map has its final height from the first moment', async function keepsItsHeight() {
-    const page = await openFrontPage(laptop)
-
-    await page.evaluate(function noteHeights() {
-      const slot = document.querySelector('[aria-label="Try Seat map"]')
-
-      window.seatMapHeights = []
-
-      const heightWatcher = new ResizeObserver(function noteHeight(sizes) {
-        for (const { contentRect, target } of sizes) {
-          // The picture has no height once the part itself took its place.
-          if (target.isConnected) {
-            window.seatMapHeights.push(Math.round(contentRect.height))
-          }
-        }
-      })
-
-      new MutationObserver(function watchPart() {
-        const part = slot.querySelector('[data-body]')
-
-        if (part != null) {
-          heightWatcher.observe(part)
-        }
-      }).observe(slot, { childList: true, subtree: true })
-    })
-
-    await page.getByRole('button', { name: 'Try Seat map' }).focus()
-    await page
-      .locator('[aria-label="Try Seat map"] [data-body] [aria-pressed]')
-      .first()
-      .waitFor({ state: 'attached' })
-    await page.waitForTimeout(500)
-
-    const heights = await page.evaluate(function readHeights() {
-      return [...new Set(window.seatMapHeights)]
-    })
-
-    expect(heights).toHaveLength(1)
-    await page.close()
-  }, 30_000)
-
-  test('the rows can be seen before any code has loaded', async function isBuiltAhead() {
+  test('the promise, the price and the first screen can be seen before any code has loaded', async function isBuiltAhead() {
     const page = await site.browser.newPage({
       viewport: laptop,
       javaScriptEnabled: false,
@@ -302,92 +82,84 @@ describe('the front page', function describeFrontPage() {
 
     await page.goto(site.address)
 
-    const parts = await page.locator('[data-body]').count()
+    const promise = page.getByRole('heading', { level: 1 })
+    const price = page.locator('#front-access-price')
 
-    expect(parts).toBeGreaterThan(6)
+    expect(await promise.textContent()).toContain('React Native components')
+    expect(await price.textContent()).toContain('$29.99')
+    expect(await page.getByText('Welcome back').first().isVisible()).toBe(true)
     await page.close()
   })
 
   test.each([laptop, phone])(
-    'a whole round of both rows never shows an empty place, never too many live parts, and moves nothing at $width',
-    async function goesRound(size) {
-      const page = await openFrontPage(size)
+    'from top to bottom nothing fails and nothing is wider than a window of $width',
+    async function fitsTheWindow(viewport) {
+      const page = await site.browser.newPage({ viewport })
+      const problems = []
 
-      for (let step = 0; step < 24; step += 1) {
-        await pushRow(page, 'day', 190)
-        await pushRow(page, 'night', -190)
+      page.on('pageerror', function noteProblem({ message }) {
+        problems.push(message)
+      })
+      await page.goto(site.address)
+      await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
 
-        await expect
-          .poll(async function listEmptyPlaces() {
-            return keepSeenButNotLive(await page.evaluate(readParts))
-          })
-          .toEqual([])
+      let windowCount = 0
+      let isMoving = true
 
-        const parts = await page.evaluate(readParts)
-        const liveParts = parts.filter(function isLivePart({ isLive }) {
-          return isLive
-        })
-
-        expect(liveParts.length).toBeLessThanOrEqual(size.mostLiveParts)
-
-        // A new part takes its size outside the window.
-        await expect
-          .poll(async function listPartsOutOfPlace() {
-            return keepOutOfPlace(await page.evaluate(readParts))
-          })
-          .toEqual([])
+      while (isMoving && windowCount < MOST_WINDOWS) {
+        isMoving = await page.evaluate(scrollOneWindow)
+        windowCount += 1
+        await page.waitForTimeout(250)
       }
 
-      const { shiftedBy, shiftedParts } = await page.evaluate(
-        function readShift() {
-          return {
-            shiftedBy: window.shiftedBy,
-            shiftedParts: JSON.stringify(window.shiftedParts),
-          }
-        },
-      )
+      const wider = await page.evaluate(function readWidth() {
+        const frontPage = document.querySelector('#front-page')
 
-      expect(shiftedBy, shiftedParts).toBeLessThan(0.01)
+        return frontPage.scrollWidth - frontPage.clientWidth
+      })
+
+      expect(windowCount).toBeGreaterThan(5)
+      expect(wider).toBeLessThanOrEqual(0)
+      expect(problems).toEqual([])
       await page.close()
     },
     60_000,
   )
 
-  test.each([
-    { width: 3440, height: 960 },
-    { width: 3840, height: 2000 },
-    { width: 5120, height: 1400 },
-  ])(
-    'both rows fill a window that is $width wide, wherever they are pushed',
-    async function fillsWideWindows(size) {
-      const page = await openFrontPage(size)
+  test('while the page still arrives, the stage and the buttons wait, so nothing jumps', async function waitsForTheStage() {
+    const page = await site.browser.newPage({ viewport: phone })
 
-      for (let step = 0; step < 6; step += 1) {
-        await pushRow(page, 'day', 700)
-        await pushRow(page, 'night', -700)
+    await page.route(`${site.address}/`, async function cutOff(route) {
+      const builtPage = await route.fetch()
+      const html = await builtPage.text()
+      const [arrivedHtml] = html.split('id="front-pay"')
 
-        await expect
-          .poll(function areBothFilled() {
-            return page.evaluate(listFilledRows)
-          })
-          .toEqual([true, true])
+      await route.fulfill({
+        contentType: 'text/html; charset=utf-8',
+        body: arrivedHtml,
+      })
+    })
+    await page.goto(`${site.address}/`)
 
-        await expect
-          .poll(async function listEmptyPlaces() {
-            return keepSeenButNotLive(await page.evaluate(readParts))
-          })
-          .toEqual([])
-      }
+    await page.locator('#front-introduction').waitFor()
+    await page.locator('#front-bench').waitFor({ state: 'attached' })
+    expect(await page.locator('#front-bench').isVisible()).toBe(false)
+    expect(await page.locator('#front-actions').isVisible()).toBe(false)
+    await page.close()
+  }, 30_000)
 
-      // A part that is shown twice has its name and its place for the keyboard
-      // only once.
-      const dials = page.getByRole('button', { name: 'Try Dial' })
+  test('whoever comes from another page gets the whole front page', async function arrivesComplete() {
+    const page = await site.browser.newPage({ viewport: laptop })
 
-      expect(await dials.count()).toBe(1)
-      await page.close()
-    },
-    60_000,
-  )
+    await page.goto(`${site.address}/components/button`)
+    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+    await page.locator('#docs-top-bar a[href="/"]').click()
+    await page.locator('#front-hero').waitFor()
+    await page.locator('#front-wall-tabs').waitFor()
+    await page.locator('#front-access-price').waitFor()
+    await page.locator('#footer-news').waitFor()
+    await page.close()
+  }, 30_000)
 
   test('nothing in the page has the same id as something else', async function namesEachPartOnce() {
     const page = await openFrontPage(laptop)
@@ -406,117 +178,127 @@ describe('the front page', function describeFrontPage() {
 
     expect(repeatedIds).toEqual([])
     await page.close()
-  })
+  }, 30_000)
 
-  test('a pressed part works, and keeps what somebody did when it has been away', async function keepsItsState() {
+  test('a brand color changes the keys beside the phone', async function wearsTheColor() {
     const page = await openFrontPage(laptop)
-    const slot = page.getByRole('button', { name: 'Try Switch' })
-    const stage = page.getByRole('dialog', { name: 'Switch' })
+    const swatches = page.locator('.front-colors').first()
+    const sample = page.locator('.front-key').first()
 
-    await slot.focus()
-    await page.keyboard.press('Enter')
-    await stage.getByRole('switch').click()
-    await expect
-      .poll(function readSwitch() {
-        return stage.getByRole('switch').getAttribute('aria-checked')
-      })
-      .toBe('false')
+    await swatches.getByRole('button', { name: 'Green' }).click()
 
-    await page.keyboard.press('Escape')
-    await expect
-      .poll(function isBack() {
-        return slot.locator('[role=switch]').count()
-      })
-      .toBe(1)
+    const green = await sample.evaluate(readBrandColor)
 
-    // Out of the window it rests, and then it comes back.
-    await pushRow(page, 'day', 1500)
+    await swatches.getByRole('button', { name: 'Orange' }).click()
     await expect
-      .poll(function isResting() {
-        return slot.locator('[data-body]').isHidden()
+      .poll(function readKey() {
+        return sample.evaluate(readBrandColor)
       })
-      .toBe(true)
-    await pushRow(page, 'day', -1500)
-    await expect
-      .poll(function isAwake() {
-        return slot.locator('[data-body]').isVisible()
-      })
-      .toBe(true)
-
-    expect(
-      await slot.locator('[role=switch]').getAttribute('aria-checked'),
-    ).toBe('false')
+      .not.toBe(green)
     await page.close()
   }, 30_000)
 
-  test('while a part is in the middle, the keyboard stays with it and then returns to its place', async function keepsTheKeyboard() {
+  test('a press on a group shows the parts of that group', async function showsTheGroup() {
     const page = await openFrontPage(laptop)
-    const slot = page.getByRole('button', { name: 'Try Chart' })
+    const tabs = page.locator('#front-wall-tabs')
 
-    await slot.focus()
-    await page.keyboard.press('Enter')
+    await tabs.scrollIntoViewIfNeeded()
+
+    const forms = tabs.getByRole('button', { name: 'Forms' })
+
+    await forms.click()
+    await expect
+      .poll(function isChosen() {
+        return forms.getAttribute('aria-pressed')
+      })
+      .toBe('true')
     await page
-      .locator('#root > [inert]:not(#forward)')
+      .locator('#front-wall a[href="/components/text-field"]')
       .first()
-      .waitFor({ state: 'attached' })
-
-    for (let press = 0; press < 12; press += 1) {
-      await page.keyboard.press('Tab')
-
-      const isOnWebsite = await page.evaluate(function isBehindTheStage() {
-        const stage = document.getElementById('forward')
-
-        return (
-          document.activeElement != document.body &&
-          stage.contains(document.activeElement) == false
-        )
-      })
-
-      expect(isOnWebsite).toBe(false)
-    }
-
-    await page.keyboard.press('Escape')
-    await expect
-      .poll(function readFocus() {
-        return page.evaluate(function nameFocused() {
-          return document.activeElement?.getAttribute('aria-label')
-        })
-      })
-      .toBe('Try Chart')
+      .waitFor()
     await page.close()
   }, 30_000)
 
-  test('the phones further down are there when somebody scrolls to them', async function drawsInTime() {
+  test('the newsletter sends one email address', async function joinsTheNewsletter() {
     const page = await openFrontPage(laptop)
+    const sentForms = await answerForms(page, 202)
+    const news = await sendEmail(page, 'ada@example.com')
 
-    for (const placeId of ['front-stage', 'rows-states']) {
-      const place = page.locator(`#${placeId}`)
+    // Whoever leaves an address can read what happens with it.
+    const privacyLink = news.getByRole('link', { name: 'Privacy' })
 
-      await place.scrollIntoViewIfNeeded()
-      await expect
-        .poll(function countButtons() {
-          return place.locator('[role=button], button').count()
-        })
-        .toBeGreaterThan(0)
-    }
-
+    expect(await privacyLink.getAttribute('href')).toContain('/privacy')
+    await news.getByText('Check your inbox').waitFor()
+    expect(sentForms).toEqual([
+      { email: 'ada@example.com', appName: 'newsletter', robotTrap: '' },
+    ])
     await page.close()
   }, 30_000)
 
-  test('the next part works even if the row had it at rest', async function wakesTheNextPart() {
+  test('an address typed before the page works is kept and sent', async function keepsEarlyAddress() {
+    const page = await site.browser.newPage({ viewport: laptop })
+    const sentForms = await answerForms(page, 202)
+    let letScriptsCome
+
+    const scriptsMayCome = new Promise(function keepWaiting(resolve) {
+      letScriptsCome = resolve
+    })
+
+    await page.route('**/_expo/static/js/web/*', async function hold(route) {
+      await scriptsMayCome
+      await route.continue()
+    })
+    await page.goto(site.address, { waitUntil: 'commit' })
+
+    const news = await sendEmail(page, 'ada@example.com')
+
+    letScriptsCome()
+    await news.getByText('Check your inbox').waitFor()
+    expect(sentForms).toHaveLength(1)
+    await page.close()
+  }, 30_000)
+
+  test('an address that is not complete never leaves the newsletter form', async function keepsWrongAddress() {
+    const page = await openFrontPage(laptop)
+    const sentForms = await answerForms(page, 202)
+    const news = await sendEmail(page, 'ada@')
+
+    await news.getByText('That address isn’t complete').waitFor()
+    expect(sentForms).toEqual([])
+    await page.close()
+  }, 30_000)
+
+  test('when the list is full, the typed address stays in the field', async function keepsTheAddress() {
     const page = await openFrontPage(laptop)
 
-    await page.getByRole('button', { name: 'Try Dial' }).focus()
-    await page.keyboard.press('Enter')
-    await page.getByRole('button', { name: 'Previous part' }).click()
+    await answerForms(page, 503)
 
-    const stage = page.getByRole('dialog', { name: 'Dashboard screen' })
+    const news = await sendEmail(page, 'ada@example.com')
+
+    await news.getByText('The list is full for today').waitFor()
+    expect(await news.locator('input[type=email]').inputValue()).toBe(
+      'ada@example.com',
+    )
+    await page.close()
+  }, 30_000)
+
+  test('whoever left a list gets back to the newsletter form with one press', async function leadsToTheForm() {
+    const page = await site.browser.newPage({ viewport: laptop })
+
+    await answerForms(page, 204)
+    await page.goto(`${site.address}/waiting-list?code=example`)
+    await page.getByRole('button', { name: 'Take me off the list' }).click()
+    await page.getByRole('button', { name: 'Go to the newsletter' }).click()
+
+    const field = page.locator('#footer-news input[type=email]')
 
     await expect
-      .poll(function countParts() {
-        return stage.locator('#forward-middle [data-body]').count()
+      .poll(async function isInTheWindow() {
+        const place = await field.boundingBox()
+
+        return place != null && place.y > 0 && place.y < laptop.height
       })
-      .toBe(1)
+      .toBe(true)
     await page.close()
   }, 30_000)
 })

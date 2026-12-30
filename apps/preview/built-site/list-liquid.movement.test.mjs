@@ -238,11 +238,11 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
   })
 
   // The front page builds the list while it is still hidden.
-  test('in the drawer it lies on the row under the mouse, and leaves with it', async () => {
+  test('in the drawer it lies on the row under the mouse, and then goes back to the open page', async () => {
     const context = await site.browser.newContext({ viewport: desktop })
     const page = await context.newPage()
 
-    await page.goto(`${site.address}/next`, { waitUntil: 'load' })
+    await page.goto(`${site.address}/`, { waitUntil: 'load' })
     await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
     await page
       .getByRole('button', { name: 'Open the list of components' })
@@ -253,12 +253,12 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
     await expectMarkOn(page, findTitle(page, 'Screens'))
     await page.mouse.move(900, 500)
     await expect
-      .poll(async function isShown() {
-        const { isShown } = await readList(page)
+      .poll(async function isBack() {
+        const { isOnCurrent } = await readList(page)
 
-        return isShown
+        return isOnCurrent
       })
-      .toBe(false)
+      .toBe(true)
     await context.close()
   })
 
@@ -270,7 +270,7 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
     })
     const list = page.locator('#docs-list')
 
-    await page.goto(`${site.address}/next`, { waitUntil: 'load' })
+    await page.goto(`${site.address}/`, { waitUntil: 'load' })
     await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
 
     await menuButton.click()

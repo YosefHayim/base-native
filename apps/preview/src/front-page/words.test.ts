@@ -1,33 +1,48 @@
 import { expect, test } from 'vitest'
 
-import privacy from '@/copy/privacy.json'
+import pricing from '@/copy/pricing.json'
 import { legalFacts, writeFacts } from '@/legal/facts'
 
+import otherPrices from './other-prices.json'
 import words from './words.json'
 
-const { news, questions } = words
-const offerText = JSON.stringify([news, questions])
+const offerText = JSON.stringify(words.access)
 
-test('the front page never says that the booking app is finished', function saysTheTruth() {
-  expect(offerText).toContain('we are still making it')
-  expect(offerText.toLowerCase()).not.toContain('finished')
-  expect(offerText.toLowerCase()).not.toContain('ready')
-})
-
-test('the front page names the price in the words of the pricing page, from the same facts', function namesOnePrice() {
+test('the offer names the price from the same facts as the pricing page', function namesOnePrice() {
   const { launchPrice } = legalFacts
+  const offeredPrice = writeFacts(words.access.price)
 
   expect(offerText).not.toContain('$')
-  expect(offerText).not.toContain('buyers, then')
-  expect(writeFacts(offerText)).toContain(`${launchPrice} at launch`)
-  expect(offerText).toContain('keeps their access')
+  expect(offeredPrice).toBe(launchPrice)
+  expect(writeFacts(pricing.claimPrice)).toContain(launchPrice)
+  expect(words.access.priceLine).toContain('goes up later')
+  expect(words.access.priceLine).toContain('keep your access')
 })
 
-test('the newsletter brings what the privacy page names', function promisesTheSame() {
-  const privacyText = JSON.stringify(privacy.waitingList)
+test('every price of somebody else has its own page and the day it was read', function namesSources() {
+  expect(otherPrices.checkedOn).not.toBe('')
+  expect(words.access.elsewhere.line).toContain('{date}')
 
-  for (const promise of ['new component', 'app template']) {
-    expect(news.line).toContain(promise)
-    expect(privacyText).toContain(promise)
+  for (const { link, logoSource } of otherPrices.products) {
+    expect(link.startsWith('https://')).toBe(true)
+    expect(logoSource.startsWith('https://')).toBe(true)
   }
+})
+
+test('the offer never says that something is on sale', function saysTheTruth() {
+  expect(words.access.state).toContain('Nothing is on sale yet')
+  expect(words.access.button).toBe(pricing.tellMe)
+})
+
+test('the offer promises no number of later releases', function promisesNoNumber() {
+  expect(words.access.promise).toContain('don’t promise how many')
+})
+
+test('the questions say that the booking app is still being made, and name the same price', function answersTruthfully() {
+  const answers = JSON.stringify(words.questions)
+
+  expect(answers).toContain('we are still making it')
+  expect(answers).not.toContain('$')
+  expect(writeFacts(answers)).toContain(`${legalFacts.launchPrice} at launch`)
+  expect(answers).toContain('keeps their access')
 })

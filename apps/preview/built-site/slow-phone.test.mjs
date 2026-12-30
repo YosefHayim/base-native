@@ -176,7 +176,9 @@ function describeSlowPhone() {
     async function keepsKey(keyName) {
       const { page, letScriptsCome } = await openWithoutScripts('/')
 
-      await page.getByRole('button', { name: 'Try Switch' }).focus()
+      const violet = page.getByRole('button', { name: 'Violet' })
+
+      await violet.focus()
 
       const placeBefore = await page.evaluate(readScrollPlaces)
 
@@ -184,7 +186,11 @@ function describeSlowPhone() {
       await page.waitForTimeout(TIME_TO_SCROLL)
       expect(await page.evaluate(readScrollPlaces)).toEqual(placeBefore)
       letScriptsCome()
-      await page.getByRole('dialog', { name: 'Switch' }).waitFor()
+      await expect
+        .poll(function readState() {
+          return violet.getAttribute('aria-pressed')
+        })
+        .toBe('true')
       await page.close()
     },
     30000,
