@@ -5,6 +5,7 @@ import { Switch } from 'touchmade/switch'
 import { TextField } from 'touchmade/text-field'
 import { TurningMedal } from 'touchmade/turning-medal'
 
+import { readCodePieces } from '@/docs/component-page/code-pieces'
 import { CopyCommand } from '@/home/copy-command'
 
 import {
@@ -87,14 +88,22 @@ export function CoinWorkshop() {
           <p>{coin.hint}</p>
         </div>
 
-        <figure id="next-coin-code">
+        <figure data-rows-design="" data-theme-scope="dark" id="next-coin-code">
           <figcaption dir="ltr">{coin.file}</figcaption>
           <pre>
             {writeCoinSource(choices).map(function showLine(line) {
               return (
                 <div data-changed={line.isChanged} key={line.place}>
                   <i aria-hidden="true">{line.place}</i>
-                  <code key={line.text}>{line.text}</code>
+                  <code key={line.text}>
+                    {readCodePieces(line.text).map(function showPiece(piece) {
+                      return (
+                        <span data-tone={piece.tone} key={piece.start}>
+                          {piece.letters}
+                        </span>
+                      )
+                    })}
+                  </code>
                 </div>
               )
             })}

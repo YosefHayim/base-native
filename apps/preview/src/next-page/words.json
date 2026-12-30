@@ -142,7 +142,8 @@
         "text": "Collect a signature on delivery",
         "part": "signature-pad",
         "assistant": "Kimi",
-        "icon": "kimi"
+        "icon": "kimi",
+        "isOnlyShown": true
       },
       {
         "text": "Play the lesson audio",
@@ -160,9 +161,12 @@
         "text": "Give me a board for my orders",
         "part": "kanban-board",
         "assistant": "Cursor",
-        "icon": "cursor"
+        "icon": "cursor",
+        "isOnlyShown": true
       }
     ],
+    "followUp": "Can I change how it looks?",
+    "answer": "Yes. The file is in your project now, so edit it like your own code",
     "label": "Example, not a live AI",
     "firstRow": "Example requests",
     "secondRow": "More example requests",

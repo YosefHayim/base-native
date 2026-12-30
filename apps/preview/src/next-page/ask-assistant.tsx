@@ -19,6 +19,15 @@ interface AskedRequest {
   part: string
   assistant: string
   icon: string
+  isOnlyShown?: boolean
+}
+
+function writeTalk({ text, isOnlyShown }: AskedRequest) {
+  return {
+    request: text,
+    followUp: ask.followUp,
+    isPressed: isOnlyShown != true,
+  }
 }
 
 const firstRowRequests = ask.requests.filter(function isEven(_request, place) {
@@ -41,8 +50,8 @@ export function AskAssistant() {
   function choose(request: AskedRequest) {
     setAsked(request)
     setOwnMessages([])
-    playerRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-    play(request.text)
+    playerRef.current?.scrollIntoView({ block: 'nearest' })
+    play(writeTalk(request))
   }
 
   // The played cursor presses too. Only a real hand or key ends the play.
@@ -82,11 +91,12 @@ export function AskAssistant() {
       return
     }
 
+    let hasStarted = false
     const watcher = new IntersectionObserver(
       function startOnce([seen]) {
-        if (seen?.isIntersecting) {
-          watcher.disconnect()
-          play(firstRequest.text)
+        if (seen?.isIntersecting && hasStarted == false) {
+          hasStarted = true
+          play(writeTalk(firstRequest))
         }
       },
       { threshold: 0.4 },
@@ -98,6 +108,40 @@ export function AskAssistant() {
       watcher.disconnect()
     }
   }, [])
+
+  // The newest message stays in sight when the talk is taller than its room.
+  useEffect(function showNewestMessage() {
+    const messages = document.getElementById('next-ask-messages')
+
+    if (messages != null) {
+      messages.scrollTop = messages.scrollHeight
+    }
+  })
+
+  // Once out of sight the talk is finished without presses, so a part that takes
+  // the focus never pulls the page back to itself.
+  useEffect(
+    function finishOutOfSight() {
+      const player = playerRef.current
+
+      if (player == null || cursor == null) {
+        return
+      }
+
+      const watcher = new IntersectionObserver(function finish([seen]) {
+        if (seen?.isIntersecting == false) {
+          takeOver()
+        }
+      })
+
+      watcher.observe(player)
+
+      return function stopWatching() {
+        watcher.disconnect()
+      }
+    },
+    [cursor, takeOver, playerRef],
+  )
 
   return (
     <section className="rows-section" id="next-ask">
@@ -156,6 +200,16 @@ export function AskAssistant() {
             {hasReached('added') && (
               <Bubble variant="muted">
                 <BubbleContent>{ask.added}</BubbleContent>
+              </Bubble>
+            )}
+            {hasReached('asked-more') && (
+              <Bubble align="end">
+                <BubbleContent>{ask.followUp}</BubbleContent>
+              </Bubble>
+            )}
+            {hasReached('answered') && (
+              <Bubble variant="muted">
+                <BubbleContent>{ask.answer}</BubbleContent>
               </Bubble>
             )}
             {ownMessages.map(function showOwnMessage(text, place) {

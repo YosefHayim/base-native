@@ -1,19 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 
-// How far a played request has come. Each step shows everything before it.
+// How far a played talk has come. Each step shows everything before it.
 export const EXAMPLE_STEPS = [
   'typing',
   'sent',
   'thinking',
   'running',
   'added',
-  'tried',
+  'asked-more',
+  'answered',
 ] as const
 
 export type ExampleStep = (typeof EXAMPLE_STEPS)[number]
 
 const LETTER_MILLISECONDS = 34
 const CURSOR_MILLISECONDS = 700
+const SEND_BUTTON = '#next-ask-composer [aria-label="Send"]'
+const MESSAGE_FIELD = '#next-ask-composer textarea'
+const PRESSABLE_PARTS = [
+  '[role=button]:not([aria-disabled=true])',
+  '[role=radio]',
+  '[role=switch]',
+  'button:not(:disabled)',
+  'input',
+]
+  .map(function insideStage(selector) {
+    return `#next-ask-stage ${selector}`
+  })
+  .join(', ')
 
 interface CursorPlace {
   x: number
@@ -21,8 +35,15 @@ interface CursorPlace {
   isPressing: boolean
 }
 
-// Plays one request from the first letter to the first press on the new part.
-// A visitor who touches the player ends it there and then.
+export interface PlayedTalk {
+  request: string
+  followUp: string
+  // A part that would open over the whole page, or complain, is only shown.
+  isPressed: boolean
+}
+
+// Plays one talk from the first letter to the last answer. A visitor who
+// touches the player ends it there and then.
 export function usePlayedExample() {
   const [step, setStep] = useState<ExampleStep>('typing')
   const [draft, setDraft] = useState('')
@@ -38,10 +59,10 @@ export function usePlayedExample() {
   function takeOver() {
     stop()
     setDraft('')
-    setStep('tried')
+    setStep('answered')
   }
 
-  function placeCursorOn(selector: string, isPressing: boolean) {
+  function placeCursorOn(selector: string, isPressing = false) {
     const player = playerRef.current
     const target = player?.querySelector(selector)
 
@@ -61,7 +82,7 @@ export function usePlayedExample() {
     return target
   }
 
-  async function play(request: string) {
+  async function play({ request, followUp, isPressed }: PlayedTalk) {
     stop()
 
     const thisPlay = playNumber.current
@@ -79,34 +100,42 @@ export function usePlayedExample() {
       return playNumber.current == thisPlay
     }
 
+    async function hasTypedAndSent(message: string) {
+      placeCursorOn(MESSAGE_FIELD)
+
+      if ((await hasWaited(CURSOR_MILLISECONDS)) == false) {
+        return false
+      }
+
+      const letters = Array.from(message)
+
+      for (const [place] of letters.entries()) {
+        setDraft(letters.slice(0, place + 1).join(''))
+
+        if ((await hasWaited(LETTER_MILLISECONDS)) == false) {
+          return false
+        }
+      }
+
+      placeCursorOn(SEND_BUTTON)
+
+      if ((await hasWaited(CURSOR_MILLISECONDS)) == false) {
+        return false
+      }
+
+      placeCursorOn(SEND_BUTTON, true)
+      setDraft('')
+
+      return true
+    }
+
     setStep('typing')
     setDraft('')
-    placeCursorOn('#next-ask-composer textarea', false)
 
-    if ((await hasWaited(CURSOR_MILLISECONDS)) == false) {
+    if ((await hasTypedAndSent(request)) == false) {
       return
     }
 
-    const letters = Array.from(request)
-
-    for (const [place] of letters.entries()) {
-      setDraft(letters.slice(0, place + 1).join(''))
-
-      if ((await hasWaited(LETTER_MILLISECONDS)) == false) {
-        return
-      }
-    }
-
-    placeCursorOn(
-      '#next-ask-composer [role=button]:last-of-type, #next-ask-composer button:last-of-type',
-      false,
-    )
-
-    if ((await hasWaited(CURSOR_MILLISECONDS)) == false) {
-      return
-    }
-
-    setDraft('')
     setStep('sent')
 
     for (const nextStep of ['thinking', 'running', 'added'] as const) {
@@ -117,30 +146,41 @@ export function usePlayedExample() {
       setStep(nextStep)
     }
 
-    // The part is a script of its own, so it gets a moment to arrive.
-    if ((await hasWaited(1200)) == false) {
+    if ((await hasWaited(900)) == false) {
       return
     }
 
-    const pressSelector =
-      '#next-ask-stage [role=button]:not([aria-disabled=true]), #next-ask-stage [role=radio], #next-ask-stage [role=switch], #next-ask-stage button:not(:disabled), #next-ask-stage input'
-    placeCursorOn(pressSelector, false)
-
-    if ((await hasWaited(CURSOR_MILLISECONDS)) == false) {
+    if ((await hasTypedAndSent(followUp)) == false) {
       return
     }
 
-    const pressed = placeCursorOn(pressSelector, true)
+    setStep('asked-more')
 
-    if (pressed instanceof HTMLElement) {
-      pressed.click()
+    if ((await hasWaited(1100)) == false) {
+      return
+    }
+
+    setStep('answered')
+
+    // Pressed last, so what the part opens never covers the talk before it ends.
+    if (isPressed) {
+      placeCursorOn(PRESSABLE_PARTS)
+
+      if ((await hasWaited(CURSOR_MILLISECONDS)) == false) {
+        return
+      }
+
+      const pressed = placeCursorOn(PRESSABLE_PARTS, true)
+
+      if (pressed instanceof HTMLElement) {
+        pressed.click()
+      }
     }
 
     if ((await hasWaited(900)) == false) {
       return
     }
 
-    setStep('tried')
     setCursor(null)
   }
 
