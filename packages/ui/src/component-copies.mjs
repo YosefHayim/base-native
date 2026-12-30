@@ -190,9 +190,12 @@ function findOwnCopy(name, componentsFolder) {
   return places.find(existsSync)
 }
 
-// The app can have a button of its own that has nothing to do with this kit.
-function isCopyOfComponent(filePath) {
-  return readFileSync(filePath, 'utf8').includes(`${PACKAGE}/`)
+// Since version 5 every copy imports from the package. The app can also have a
+// button of its own that has nothing to do with this kit.
+export function isCopyOfComponent(filePath) {
+  const code = readFileSync(filePath, 'utf8')
+
+  return code.includes(`'${PACKAGE}/`) || code.includes(`"${PACKAGE}/`)
 }
 
 // How a file in the app compares with the code that would be written there.
@@ -257,6 +260,11 @@ function connectOwnCopies({ destinationDirectory }) {
     let connectedCode = code
 
     for (const name of namesInApp) {
+      // A button that is built on the one of the package can't import itself.
+      if (name == readComponentName(filePath)) {
+        continue
+      }
+
       connectedCode = connectedCode
         .replaceAll(`'${PACKAGE}/${name}'`, `'./${name}'`)
         .replaceAll(`"${PACKAGE}/${name}"`, `"./${name}"`)

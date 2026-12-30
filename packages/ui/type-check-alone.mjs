@@ -21,9 +21,13 @@ export function listControlNames() {
   const kitText = readFileSync(join(kitFolder, 'package.json'), 'utf8')
   const kitPackage = JSON.parse(kitText)
 
-  return Object.keys(kitPackage.exports).map(function dropFolder(path) {
-    return path.replace('./', '')
-  })
+  return Object.keys(kitPackage.exports)
+    .map(function dropFolder(path) {
+      return path.replace('./', '')
+    })
+    .filter(function isNoPart(name) {
+      return name.startsWith('parts/') == false
+    })
 }
 
 // copiesFolder holds the files of the kit, and configFile is the tsconfig that a

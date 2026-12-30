@@ -72,13 +72,19 @@ function listAppFiles() {
   return readdirSync(app, { recursive: true }).sort()
 }
 
-const BUTTON = 'components/ui/buttons/button.tsx'
+const BUTTON = 'components/ui/button.tsx'
+const BUTTON_OF_VERSION_4 = 'components/ui/buttons/button.tsx'
+
+// An app from version 4 has the design among its files, and goes on that way.
+function makeAppOfVersion4(designCode = '// my design\n') {
+  writeAppFile('components/ui/design/design.ts', designCode)
+}
 
 // One line of the button, as somebody would change it.
-function changeButton() {
-  const code = readAppFile(BUTTON)
+function changeButton(path = BUTTON) {
+  const code = readAppFile(path)
 
-  writeAppFile(BUTTON, `// my own button\n${code}`)
+  writeAppFile(path, `// my own button\n${code}`)
 }
 
 describe('init', function describeInit() {
@@ -91,9 +97,19 @@ describe('init', function describeInit() {
     expect(JSON.parse(readAppFile('touchmade.json'))).toEqual({
       componentsFolder: 'src/components/ui',
     })
-    expect(existsSync(join(app, 'src/components/ui/design/design.ts'))).toBe(
-      true,
-    )
+    expect(readdirSync(join(app, 'src/components/ui'))).toEqual([
+      'app-design.tsx',
+    ])
+  })
+
+  test('an app from version 4 gets its design files', function bringsDesign() {
+    makeAppOfVersion4()
+
+    expect(run(['init', '--no-install']).status).toBe(0)
+    expect(
+      existsSync(join(app, 'components/ui/design/design-provider.tsx')),
+    ).toBe(true)
+    expect(existsSync(join(app, 'components/ui/app-design.tsx'))).toBe(false)
   })
 
   test('the components go to the saved folder, from any folder of the app', function usesSaved() {
@@ -102,13 +118,14 @@ describe('init', function describeInit() {
 
     run(['add', 'button'], join(app, 'source/screens'))
 
-    expect(existsSync(join(app, 'source/kit/buttons/button.tsx'))).toBe(true)
+    expect(existsSync(join(app, 'source/kit/button.tsx'))).toBe(true)
     expect(existsSync(join(app, 'source/screens/components'))).toBe(false)
   })
 
   test('an app that has components already keeps their folder', function keepsFolder() {
-    mkdirSync(join(app, 'src'))
+    // Added before the app had a src folder, so they lie beside it.
     run(['add', 'button'])
+    mkdirSync(join(app, 'src'))
 
     run(['init'])
 
@@ -144,7 +161,7 @@ describe('init', function describeInit() {
     run(['init', '--path', '.'])
 
     expect(run(['add', 'button']).status).toBe(0)
-    expect(existsSync(join(app, 'buttons/button.tsx'))).toBe(true)
+    expect(existsSync(join(app, 'button.tsx'))).toBe(true)
   })
 
   test('a file is no place for components, and nothing is saved', function refusesFile() {
@@ -208,11 +225,12 @@ describe('a folder outside the app', function describeOutside() {
 
   test.each([
     ['one folder of the components', 'components/ui/buttons', 'other'],
-    ['one file', BUTTON, 'other/button.tsx'],
+    ['one file', BUTTON_OF_VERSION_4, 'other/button.tsx'],
     ['a folder that is gone', 'components/ui/buttons', 'gone'],
   ])('is refused when %s is a link', function refusesDeepLink(_, link, target) {
     const otherFolder = join(workFolder, 'other')
 
+    makeAppOfVersion4()
     mkdirSync(otherFolder)
     mkdirSync(dirname(join(app, link)), { recursive: true })
     symlinkSync(join(workFolder, target), join(app, link))
@@ -224,6 +242,20 @@ describe('a folder outside the app', function describeOutside() {
     expect(stderr).toContain('Nothing was written')
     expect(readdirSync(otherFolder)).toEqual([])
     expect(listAppFiles()).toEqual(filesBefore)
+  })
+
+  test('is refused when the one file of a component is a link', function refusesFileLink() {
+    const link = join(app, BUTTON)
+
+    mkdirSync(dirname(link), { recursive: true })
+    writeFileSync(join(workFolder, 'button.tsx'), 'mine')
+    symlinkSync(join(workFolder, 'button.tsx'), link)
+
+    const { status, stderr } = run(['add', 'button', '--overwrite'])
+
+    expect(status).toBe(2)
+    expect(stderr).toContain('Nothing was written')
+    expect(readFileSync(link, 'utf8')).toBe('mine')
   })
 
   test('is refused when a kit would go through a link', function refusesKitLink() {
@@ -242,6 +274,7 @@ describe('a folder outside the app', function describeOutside() {
 })
 
 test('a file in the place of a folder is named, and nothing is written', function namesFile() {
+  makeAppOfVersion4()
   writeAppFile('components/ui/buttons', 'mine')
 
   const { status, stderr } = run(['add', 'button'])
@@ -276,8 +309,8 @@ describe('looking before you add', function describeLooking() {
     const { stdout } = run(['add', 'button', 'card', '--dry-run'])
     const [newFiles, keptFiles] = stdout.split('Kept, because')
 
-    expect(newFiles).toContain(join('layout', 'card.tsx'))
-    expect(keptFiles).toContain(join('buttons', 'button.tsx'))
+    expect(newFiles).toContain(join('ui', 'card.tsx'))
+    expect(keptFiles).toContain(join('ui', 'button.tsx'))
   })
 
   test('--diff shows your line, and no line that is the same everywhere', function showsLines() {
@@ -331,9 +364,9 @@ describe('looking before you add', function describeLooking() {
   })
 
   test('--diff of one file leaves out the others', function showsOneFile() {
-    run(['add', 'button'])
-    changeButton()
-    writeAppFile('components/ui/design/design.ts', '// my design\n')
+    makeAppOfVersion4()
+    run(['add', 'button', '--no-install'])
+    changeButton(BUTTON_OF_VERSION_4)
 
     const { stdout } = run(['add', 'button', '--diff', 'buttons/button.tsx'])
 
@@ -382,11 +415,14 @@ describe('taking the new version', function describeOverwriting() {
     '%s takes the new file',
     function takesNewFile(option) {
       run(['add', 'button'])
-      changeButton()
 
+      const newButton = readAppFile(BUTTON)
+
+      changeButton()
       run(['add', 'button', option])
 
-      expect(readAppFile(BUTTON)).toBe(readFileSync(kitButton, 'utf8'))
+      expect(newButton).toContain('export function Button')
+      expect(readAppFile(BUTTON)).toBe(newButton)
     },
   )
 
@@ -394,7 +430,7 @@ describe('taking the new version', function describeOverwriting() {
     const words = ['add', 'button', '--path', 'my kit', '--cwd', 'my-app']
 
     run(words, workFolder)
-    writeAppFile('my kit/buttons/button.tsx', '// my own button\n')
+    writeAppFile('my kit/button.tsx', '// my own button\n')
 
     const { stdout } = run(words, workFolder)
 
@@ -404,9 +440,10 @@ describe('taking the new version', function describeOverwriting() {
   })
 
   test('the command it suggests goes beside the old files again', function keepsBeside() {
+    makeAppOfVersion4()
     writeAppFile('components/ui/button.tsx', readFileSync(kitButton, 'utf8'))
-    run(['add', 'button', '--beside'])
-    changeButton()
+    run(['add', 'button', '--beside', '--no-install'])
+    changeButton(BUTTON_OF_VERSION_4)
 
     const { stdout } = run(['add', 'button', '--beside'])
 
@@ -458,7 +495,9 @@ describe('finding out', function describeFindingOut() {
   test('view shows the code that add would copy', function showsCode() {
     const { stdout } = run(['view', 'button'])
 
-    expect(stdout).toContain(readFileSync(kitButton, 'utf8'))
+    run(['add', 'button'])
+
+    expect(stdout).toContain(readAppFile(BUTTON))
   })
 
   test('docs leads to the page, also for two components on one page', function leadsToPage() {
@@ -476,7 +515,7 @@ describe('finding out', function describeFindingOut() {
 
     expect(report.components).toContain('button')
     expect(report.components).not.toContain('chart')
-    expect(report.changedFiles).toEqual([join('buttons', 'button.tsx')])
+    expect(report.changedFiles).toEqual(['button.tsx'])
     expect(report.packages.expo).toBe('~58.1.5')
     expect(report.packages['react-native-svg']).toBeNull()
   })
@@ -496,9 +535,7 @@ describe('a kit', function describeKit() {
 
     expect(status).toBe(0)
     expect(existsSync(join(app, 'kit/my-kit.tsx'))).toBe(true)
-    expect(existsSync(join(app, 'src/components/ui/buttons/button.tsx'))).toBe(
-      true,
-    )
+    expect(existsSync(join(app, 'src/components/ui/button.tsx'))).toBe(true)
   })
 })
 
@@ -519,7 +556,7 @@ describe('options of every command', function describeSharedOptions() {
     [['add', '--kit']],
     [['add', 'button', '--cwd']],
     [['search', 'button', '--limit', 'many']],
-    [['add', 'button', '--no-install']],
+    [['info', '--no-install']],
     [['info', 'button']],
     [['constructor']],
     [[]],

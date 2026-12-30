@@ -1343,6 +1343,8 @@
     "./parts/section-footer-changes": "./src/layout/section-footer-changes.ts",
     "./parts/section-header-places": "./src/layout/section-header-places.ts",
     "./parts/section-list-places": "./src/lists-and-tables/section-list-places.ts",
+    "./parts/select-scrolling": "./src/choices/select-scrolling.ts",
+    "./parts/select-state": "./src/choices/select-state.ts",
     "./parts/selection-bar-actions": "./src/buttons/selection-bar-actions.ts",
     "./parts/settings-rows": "./src/screens/settings-rows.ts",
     "./parts/settings-screen-row": "./src/screens/settings-screen-row.tsx",
