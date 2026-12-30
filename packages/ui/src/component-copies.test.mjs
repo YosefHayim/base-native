@@ -140,32 +140,32 @@ describe('a new app', function describeNewApp() {
   }, 30_000)
 
   test('takes the button from the package until it has its own', function fromPackage() {
-    add('button-group')
+    add('confirm-button')
 
-    expect(readComponent('button-group.tsx')).toContain("'touchmade/button'")
+    expect(readComponent('confirm-button.tsx')).toContain("'touchmade/button'")
     expect(existsSync(join(componentsFolder, 'button.tsx'))).toBe(false)
   })
 
   test('uses a button added in the same command', function sameCommand() {
-    add('button-group', 'button')
+    add('confirm-button', 'button')
 
-    expect(readComponent('button-group.tsx')).toContain("'./button'")
+    expect(readComponent('confirm-button.tsx')).toContain("'./button'")
   })
 
   test('uses its own button that it already has', function ownCopyWins() {
     add('button')
-    add('button-group')
+    add('confirm-button')
 
-    expect(readComponent('button-group.tsx')).toContain("'./button'")
+    expect(readComponent('confirm-button.tsx')).toContain("'./button'")
   })
 
   test('sees no change in a file that nobody changed', function seesNoChange() {
-    add('button-group')
+    add('confirm-button')
     add('button')
 
-    const [buttonGroup] = listCopies('button-group')
+    const [confirmButton] = listCopies('confirm-button')
 
-    expect(buttonGroup.copyState).toBe('same')
+    expect(confirmButton.copyState).toBe('same')
   })
 
   test('uses its own copy, also when that imports nothing from the package', function ownLeafWins() {
@@ -188,13 +188,13 @@ describe('a new app', function describeNewApp() {
   })
 
   test('points earlier copies to a newly added button', function pointsEarlier() {
-    add('button-group')
+    add('confirm-button')
 
     const { connected } = add('button')
 
-    expect(connected).toEqual([join(componentsFolder, 'button-group.tsx')])
-    expect(readComponent('button-group.tsx')).toContain("'./button'")
-    expect(readComponent('button-group.tsx')).not.toContain(
+    expect(connected).toEqual([join(componentsFolder, 'confirm-button.tsx')])
+    expect(readComponent('confirm-button.tsx')).toContain("'./button'")
+    expect(readComponent('confirm-button.tsx')).not.toContain(
       "'touchmade/button'",
     )
   })
@@ -202,9 +202,9 @@ describe('a new app', function describeNewApp() {
   test('does not use a button that has nothing to do with Touchmade', function foreignFile() {
     writeAppFile('components/ui/button.tsx', 'export function Button() {}\n')
 
-    add('button-group')
+    add('confirm-button')
 
-    expect(readComponent('button-group.tsx')).toContain("'touchmade/button'")
+    expect(readComponent('confirm-button.tsx')).toContain("'touchmade/button'")
     expect(readComponent('button.tsx')).toBe('export function Button() {}\n')
   })
 
