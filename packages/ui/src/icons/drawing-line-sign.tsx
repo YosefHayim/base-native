@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 
+import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -47,7 +48,7 @@ export function DrawingLineSign(sign: LineSignProps) {
   return (
     <View
       aria-hidden={true}
-      style={[styles.neverMirrored, { width: sign.size, height: sign.size }]}
+      style={[keepsLeftOnLeft(), { width: sign.size, height: sign.size }]}
     >
       {strokes.map(function drawStroke(stroke) {
         const { key, look, angle, length } = stroke
@@ -103,9 +104,3 @@ function listTimedStrokes(sign: LineSignProps) {
 
   return timedStrokes
 }
-
-const styles = StyleSheet.create({
-  neverMirrored: {
-    direction: 'ltr',
-  },
-})

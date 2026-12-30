@@ -1,5 +1,12 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- On the web, line signs, crossed out text, straight line icons and the skeleton light no longer show the red error "Invalid style property of direction".
+- The space bar ticks a checkbox, turns a switch and picks a choice on the web, also with react-native-web 0.21.
+- `TextField` takes `onSubmitEditing` and `autoFocus`.
+- `npx touchmade add moving-number` copies a file that compiles.
+
 ## 5.0.0
 
 `npx touchmade add button` now writes one file, `components/ui/button.tsx` (`src/components/ui/button.tsx` in an app with a `src` folder). Its other imports come from the `touchmade` package.

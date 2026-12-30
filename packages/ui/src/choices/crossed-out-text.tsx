@@ -9,6 +9,7 @@ import {
 
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTextLines } from '../device/text-lines'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -77,7 +78,12 @@ export function CrossedOutText({
         {children}
       </Text>
 
-      <View aria-hidden={true} pointerEvents="none" style={styles.lines}>
+      {/* Right to left would swap left and right, and the lines are measured. */}
+      <View
+        aria-hidden={true}
+        pointerEvents="none"
+        style={[styles.lines, keepsLeftOnLeft()]}
+      >
         {lines.map(function drawLine(line) {
           const shift = crossedShare.interpolate({
             inputRange: [0, 1],
@@ -115,10 +121,8 @@ function createStyles(design: Design) {
     crossedWords: {
       color: design.mutedForeground,
     },
-    // Right to left would swap left and right, and the lines are measured.
     lines: {
       ...StyleSheet.absoluteFill,
-      direction: 'ltr',
     },
     line: {
       position: 'absolute',

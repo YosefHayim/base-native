@@ -1,5 +1,6 @@
 import { processColor, StyleSheet, View } from 'react-native'
 
+import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { listStrokes } from './line-sign-strokes'
 import { splitColorNumber } from './split-color'
 import type { StraightLinesProps } from './straight-lines-props'
@@ -39,7 +40,9 @@ export function StraightLines({
       importantForAccessibility="no-hide-descendants"
       needsOffscreenAlphaCompositing={true}
       renderToHardwareTextureAndroid={true}
+      // Right to left would move the lines and not turn them.
       style={[
+        keepsLeftOnLeft(),
         styles.frame,
         { width, height, opacity },
         isTurned && styles.turned,
@@ -82,9 +85,7 @@ export function StraightLines({
 }
 
 const styles = StyleSheet.create({
-  // Right to left would move the lines and not turn them.
   frame: {
-    direction: 'ltr',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
