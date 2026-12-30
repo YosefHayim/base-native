@@ -1,6 +1,6 @@
 # What changed in Touchmade
 
-## 5.0.0, not released
+## 5.0.0
 
 `npx touchmade add button` now writes one file, `components/ui/button.tsx` (`src/components/ui/button.tsx` in an app with a `src` folder). Its other imports come from the `touchmade` package.
 
@@ -63,6 +63,7 @@ Your editor suggests all 16 ways, such as `'github'`, `'microsoft'`, `'phone'` a
 
 ### Better in the components you know
 
+- **Turning medal:** with `spins` it turns slowly without end, and a new metal pours over the old one.
 - **Checkbox:** the check is drawn line by line.
 - **Slider:** it gives way a little past its end, and springs back.
 - **Swipe action:** it takes any content, answers a quick flick, and can press one action with a full pull.
