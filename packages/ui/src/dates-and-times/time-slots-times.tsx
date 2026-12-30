@@ -1,17 +1,11 @@
 import { useState } from 'react'
-import {
-  type KeyDownEvent,
-  type LayoutChangeEvent,
-  StyleSheet,
-  View,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { type KeyDownEvent, type LayoutChangeEvent, View } from 'react-native'
 import { Skeleton } from '../feedback/skeleton'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
 import { CalendarCell } from './calendar-cell'
 import { type TimeFormat, writeTime } from './time-picker-words'
+import { useTimeSlotsLooks } from './time-slots-looks'
 import {
   DAY_PARTS,
   type DayPart,
@@ -44,7 +38,7 @@ export function TimeSlotsTimes({
   words,
   onTimePress,
 }: TimeSlotsTimesProps) {
-  const styles = useStyles(createStyles)
+  const styles = useTimeSlotsLooks()
   const isRightToLeft = useRightToLeft()
   const [columnCount, setColumnCount] = useState(FIRST_COLUMN_COUNT)
   const [focusedSlot, setFocusedSlot] = useState<PlacedSlot | null>(null)
@@ -117,7 +111,7 @@ export function TimeSlotsTimes({
     return (
       <View
         key={slot.start.getTime()}
-        style={[styles.place, { width: `${100 / columnCount}%` }]}
+        style={[styles.timePlace, { width: `${100 / columnCount}%` }]}
       >
         <CalendarCell
           isChosen={isChosen}
@@ -180,7 +174,7 @@ export function TimeSlotsTimes({
 }
 
 export function TimeSlotsWaiting({ words }: { words: TimeSlotsWords }) {
-  const styles = useStyles(createStyles)
+  const styles = useTimeSlotsLooks()
 
   return (
     <View
@@ -195,7 +189,7 @@ export function TimeSlotsWaiting({ words }: { words: TimeSlotsWords }) {
         <View style={styles.times}>
           {WAITING_TIMES.map(function showWaitingTime(name) {
             return (
-              <View key={name} style={[styles.place, styles.waitingPlace]}>
+              <View key={name} style={[styles.timePlace, styles.waitingPlace]}>
                 <Skeleton entrance="none" style={styles.waitingTime} />
               </View>
             )
@@ -215,7 +209,7 @@ function PartHeading({
   part: DayPart
   words: TimeSlotsWords
 }) {
-  const styles = useStyles(createStyles)
+  const styles = useTimeSlotsLooks()
 
   return (
     <View style={styles.heading}>
@@ -224,7 +218,10 @@ function PartHeading({
           return (
             <View
               key={otherPart}
-              style={[styles.mark, otherPart == part && styles.ownMark]}
+              style={[
+                styles.headingMark,
+                otherPart == part && styles.ownHeadingMark,
+              ]}
             />
           )
         })}
@@ -235,109 +232,3 @@ function PartHeading({
     </View>
   )
 }
-
-const HALF_GAP = 4
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    parts: {
-      gap: design.dialogGap,
-    },
-    part: {
-      gap: design.actionGap,
-    },
-    heading: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.actionGap,
-    },
-    headingWords: {
-      color: design.mutedForeground,
-      fontSize: 13,
-      fontWeight: '500',
-      lineHeight: 18,
-    },
-    sign: {
-      flexDirection: 'row',
-      gap: 2,
-    },
-    mark: {
-      width: 7,
-      height: 3,
-      borderRadius: 1.5,
-      backgroundColor: design.switchTrack,
-      opacity: 0.6,
-    },
-    ownMark: {
-      backgroundColor: design.primaryInk,
-      opacity: 1,
-    },
-    times: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      margin: -HALF_GAP,
-    },
-    place: {
-      padding: HALF_GAP,
-    },
-    time: {
-      height: Math.max(design.controlHeight, 44),
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: 4,
-      borderWidth: 1,
-      borderColor: design.border,
-      borderRadius: design.radiusMedium,
-      borderCurve: 'continuous',
-      backgroundColor: design.background,
-    },
-    takenTime: {
-      borderColor: design.transparent,
-      backgroundColor: design.accent,
-      opacity: 0.6,
-    },
-    chosenTime: {
-      borderColor: design.primary,
-      backgroundColor: design.primary,
-    },
-    clock: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-      fontVariant: ['tabular-nums'],
-      lineHeight: 18,
-    },
-    takenClock: {
-      color: design.mutedForeground,
-      fontWeight: '400',
-      textDecorationLine: 'line-through',
-    },
-    chosenClock: {
-      color: design.primaryForeground,
-    },
-    left: {
-      color: design.mutedForeground,
-      fontSize: 11,
-      lineHeight: 13,
-    },
-    chosenLeft: {
-      color: design.primaryForeground,
-      opacity: 0.8,
-    },
-    waitingHeading: {
-      width: 72,
-      height: 14,
-      marginVertical: 2,
-    },
-    waitingPlace: {
-      width: '33.333%',
-    },
-    waitingTime: {
-      height: Math.max(design.controlHeight, 44),
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
