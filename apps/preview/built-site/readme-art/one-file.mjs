@@ -69,7 +69,7 @@ export function drawOneFile({ themeName, layoutName }) {
       step: file,
       theme,
       title: 'One file arrives',
-      line: 'Short enough to read and restyle',
+      line: 'Yours to read and restyle',
     }) +
     lettering.write('components/ui/', {
       x: file.x + 24,

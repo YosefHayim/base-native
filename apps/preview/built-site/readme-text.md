@@ -11,7 +11,7 @@ npx touchmade@latest add button
 
 ## The code lands in your project
 
-The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes a single short file, `components/ui/button.tsx`, which is yours to read and change like anything else you wrote. The shared code behind it stays in the npm package `touchmade`, which the command installs for you, so your project stays tidy as you add more.
+The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes a single file, `components/ui/button.tsx`, which is yours to read and change like anything else you wrote. The shared code behind it stays in the npm package `touchmade`, which the command installs for you, so your project stays tidy as you add more.
 
 {oneFilePicture}
 
