@@ -29,7 +29,9 @@ export function Magnet({ children, ...press }: PressMovementProps) {
   function leanTowards(left: number, top: number) {
     const frame = node.current?.getBoundingClientRect()
 
-    if (isMotionReduced || frame == null || Number.isFinite(left) == false) {
+    const isStill = isMotionReduced || press.isDisabled
+
+    if (isStill || frame == null || Number.isFinite(left) == false) {
       return
     }
 
