@@ -69,6 +69,23 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
   useEffect(goBackToLastPlace, [])
   useEffect(followVisitor, [])
   useEffect(
+    function tellDrawerRules() {
+      if (typeof document == 'undefined') {
+        return
+      }
+
+      const list = document.getElementById('docs-list')
+
+      list?.setAttribute('data-floating', String(isDrawer))
+      list?.setAttribute('data-drawer', 'shut')
+
+      if (isDrawerOpen) {
+        list?.setAttribute('data-drawer', 'open')
+      }
+    },
+    [isDrawer, isDrawerOpen],
+  )
+  useEffect(
     function stopWaitingWithTheList() {
       return filterWait.stop
     },
@@ -417,9 +434,11 @@ const styles = StyleSheet.create({
     maxWidth: '92%',
     boxShadow: docsColors.floatShadow,
   },
-  closedDrawer: {
-    display: 'none',
-  },
+  // Hidden without leaving the page, so that it can be seen going.
+  closedDrawer: Platform.select({
+    web: { opacity: 0, visibility: 'hidden' },
+    default: { display: 'none' },
+  }),
   filter: {
     height: 48,
     flexDirection: 'row',
@@ -533,7 +552,7 @@ const closedDrawerLooks: WindowLook[] = [
 
 function slideAway(): WindowLook['look'] {
   if (Platform.OS == 'web') {
-    return { opacity: 0, visibility: 'hidden', transform: 'translateX(-24px)' }
+    return { opacity: 0, visibility: 'hidden' }
   }
 
   return { display: 'none' }

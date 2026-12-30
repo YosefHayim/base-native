@@ -33,7 +33,8 @@ const MOST_ROWS_BEHIND = 5
 // The one highlight of the list. It moves with the same springs as the mark in
 // tabs and choice groups, but writes only a transform for each picture.
 export function createListMark(node: HTMLElement) {
-  const width = node.offsetWidth
+  // A list that is still hidden has no width yet, so it is read again later.
+  let width = node.offsetWidth
   let pose: MarkerPose | null = null
 
   // Without a place before, it opens out of the middle of its row.
@@ -94,7 +95,12 @@ export function createListMark(node: HTMLElement) {
   }
 
   function draw(strength: MarkerStrength) {
-    if (pose == null) {
+    if (width == 0) {
+      width = node.offsetWidth
+    }
+
+    // Dividing by no width would make the browser refuse the whole place.
+    if (pose == null || width == 0) {
       return
     }
 

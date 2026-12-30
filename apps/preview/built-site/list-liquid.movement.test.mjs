@@ -233,6 +233,31 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
     await page.context().close()
   })
 
+  // The front page builds the list while it is still hidden.
+  test('in the drawer it lies on the row under the mouse, and leaves with it', async () => {
+    const context = await site.browser.newContext({ viewport: desktop })
+    const page = await context.newPage()
+
+    await page.goto(`${site.address}/next`, { waitUntil: 'load' })
+    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+    await page
+      .getByRole('button', { name: 'Open the list of components' })
+      .click()
+    await page.evaluate(installWatch)
+    await page.waitForTimeout(600)
+    await pointAt(page, findTitle(page, 'Screens'))
+    await expectMarkOn(page, findTitle(page, 'Screens'))
+    await page.mouse.move(900, 500)
+    await expect
+      .poll(async function isShown() {
+        const { isShown } = await readList(page)
+
+        return isShown
+      })
+      .toBe(false)
+    await context.close()
+  })
+
   test('with less motion it only changes its place', async () => {
     const page = await openList({ reducedMotion: 'reduce' })
 

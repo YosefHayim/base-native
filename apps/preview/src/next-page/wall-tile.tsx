@@ -27,6 +27,9 @@ const NAME_AND_EDGES = 76
 // Their showcases open over the whole page as soon as they are drawn.
 const OPEN_BY_THEMSELVES: readonly string[] = ['/components/hint']
 
+// Besides the screens, a part whose showcase is a whole phone with a switch.
+const PHONE_SHOWCASES: readonly string[] = ['/components/language-picker']
+
 // A part with one of these in its name is dragged sideways by a finger.
 const DRAGGED_PARTS = [
   'slider',
@@ -53,7 +56,8 @@ const wallParts = new Map<CatalogueHref, ComponentType>(
       const Part = lazy(async function loadPart() {
         let loadShowcase = showcaseLoaders[href] ?? sampleLoaders[href]
 
-        if (OPEN_BY_THEMSELVES.includes(href)) {
+        // Such a showcase is made for a whole page. The wall shows the picture.
+        if (OPEN_BY_THEMSELVES.includes(href) || isPhonePicture(href)) {
           loadShowcase = sampleLoaders[href]
         }
 
@@ -64,6 +68,10 @@ const wallParts = new Map<CatalogueHref, ComponentType>(
     })
   }),
 )
+
+function isPhonePicture(href: CatalogueHref) {
+  return href.endsWith('-screen') || PHONE_SHOWCASES.includes(href)
+}
 
 interface WallTileProps {
   href: CatalogueHref
@@ -93,8 +101,7 @@ export const WallTile = memo(function WallTile({
 }: WallTileProps) {
   const tile = useRef<HTMLDivElement>(null)
   const part = useRef<HTMLDivElement>(null)
-  const isScreenPicture =
-    showcaseLoaders[href] == null && href.endsWith('-screen')
+  const isScreenPicture = isPhonePicture(href)
 
   useEffect(
     function followTile() {

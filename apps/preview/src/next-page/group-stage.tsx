@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
+import { Icon } from 'touchmade/icon'
 
 import { componentGroups } from '@/docs/catalogue/component-groups'
 
 import { EndlessWall, measureCopy } from './endless-wall'
+import { GroupTabs } from './group-tabs'
 import { WallRules } from './wall-rules'
 import { WhenInReach } from './when-in-reach'
 import words from './words.json'
@@ -12,11 +14,27 @@ const WALL_HEIGHT = 662
 // Every part of a group, live, on a wall that runs sideways.
 export function GroupStage() {
   const [groupId, setGroupId] = useState('actions')
+  // The side that the next wall comes in from.
+  const [comesFrom, setComesFrom] = useState<'start' | 'end'>('end')
   const wall = useRef<HTMLDivElement>(null)
 
   const openGroup = componentGroups.find(function isOpen({ id }) {
     return id == groupId
   })
+
+  function chooseGroup(nextId: string) {
+    const groupIds = componentGroups.map(function readId({ id }) {
+      return id
+    })
+
+    setComesFrom('end')
+
+    if (groupIds.indexOf(nextId) < groupIds.indexOf(groupId)) {
+      setComesFrom('start')
+    }
+
+    setGroupId(nextId)
+  }
 
   function moveWall(direction: number) {
     const shownWall = wall.current
@@ -51,45 +69,37 @@ export function GroupStage() {
       <h2>{words.groups.title}</h2>
       <p className="next-line">{words.groups.line}</p>
 
-      <div id="next-wall-tabs">
-        {componentGroups.map(function showGroup({ id, title, components }) {
-          return (
-            <button
-              aria-pressed={id == groupId}
-              key={id}
-              onClick={function openThisGroup() {
-                setGroupId(id)
-              }}
-              type="button"
-            >
-              <span>{title}</span>
-              <b>{components.length}</b>
-            </button>
-          )
-        })}
-      </div>
+      <GroupTabs groupId={groupId} onChoose={chooseGroup} />
 
-      <WhenInReach height={WALL_HEIGHT} key={groupId}>
-        {openGroup != null && (
-          <EndlessWall components={openGroup.components} wall={wall} />
-        )}
-      </WhenInReach>
+      <div id="next-wall-frame">
+        <div className="next-wall-arrival" data-from={comesFrom} key={groupId}>
+          <WhenInReach height={WALL_HEIGHT}>
+            {openGroup != null && (
+              <EndlessWall components={openGroup.components} wall={wall} />
+            )}
+          </WhenInReach>
+        </div>
 
-      <div id="next-wall-moves">
-        <button
-          aria-label={words.groups.back}
-          onClick={function goBack() {
-            moveWall(-1)
-          }}
-          type="button"
-        />
-        <button
-          aria-label={words.groups.on}
-          onClick={function goOn() {
-            moveWall(1)
-          }}
-          type="button"
-        />
+        <div id="next-wall-moves">
+          <button
+            aria-label={words.groups.back}
+            onClick={function goBack() {
+              moveWall(-1)
+            }}
+            type="button"
+          >
+            <Icon height={18} name="chevron-right" width={18} />
+          </button>
+          <button
+            aria-label={words.groups.on}
+            onClick={function goOn() {
+              moveWall(1)
+            }}
+            type="button"
+          >
+            <Icon height={18} name="chevron-right" width={18} />
+          </button>
+        </div>
       </div>
     </section>
   )

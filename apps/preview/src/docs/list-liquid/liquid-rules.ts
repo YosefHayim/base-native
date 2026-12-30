@@ -1,3 +1,5 @@
+import { drawerRules } from '@/docs/shell/drawer-rules'
+
 const MOVE = 'cubic-bezier(.22,.8,.24,1)'
 
 const PART_HEIGHT = 12
@@ -7,6 +9,7 @@ const arrow = '[data-testid=group-arrow]'
 
 // The highlight, and how the rows answer when it reaches them.
 export const liquidRules = [
+  ...drawerRules,
   '#docs-list-groups{overflow-anchor:none}',
   // Without a place of its own it begins where the rows do, on either side.
   `#docs-list-mark{position:absolute;top:0;width:calc(100% - 10px);height:0;pointer-events:none;opacity:0;transition:opacity .2s;--mark-height:0}`,
