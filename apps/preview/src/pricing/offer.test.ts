@@ -24,7 +24,7 @@ describe('the offer on the pricing page', function describeOffer() {
   it('leaves no place for a fact empty', function checkPlaces() {
     const shownOffer = writeFacts(offerText).replaceAll('{count}', '36')
 
-    expect(shownOffer).toContain('What you will get for $99')
+    expect(shownOffer).toContain('What you will get for $29.99')
     expect(shownOffer).toContain('in the first 14 days')
     expect(shownOffer).not.toContain('count}')
     expect(shownOffer).not.toContain('Price}')
@@ -43,20 +43,24 @@ describe('the offer on the pricing page', function describeOffer() {
     expect(offerText).not.toContain('every screen')
   })
 
-  it('says beside the price and in the terms how many buyers pay the first price', function checkFirstBuyers() {
-    const shownFirstPrice = writeFacts(claimPrice)
-    const shownLaterPrice = writeFacts(buy.later)
+  it('says beside the price and in the terms that it goes up and early buyers keep their access', function checkLaunchPrice() {
+    const shownPrice = writeFacts(claimPrice)
     const shownTerms = writeFacts(JSON.stringify(terms.buying))
 
-    expect(shownFirstPrice).toBe('$99 for the first 10 buyers')
-    expect(shownLaterPrice).toBe('For the first 10 buyers, then $149')
-    expect(shownTerms).toContain('$99 for the first 10 buyers, then $149')
+    expect(shownPrice).toBe('$29.99 launch price')
+    expect(buy.later).toContain('goes up later')
+    expect(buy.later).toContain('keep your access')
+    expect(shownTerms).toContain('$29.99, in US dollars')
+    expect(shownTerms).toContain('goes up later')
+    expect(shownTerms).toContain('keep your access')
   })
 
-  it('takes the number of first buyers from the facts, never as a countdown', function checkCountdown() {
+  it('counts no buyers and never counts down', function checkCountdown() {
     const writtenTexts = JSON.stringify([words, terms])
 
-    expect(writtenTexts).not.toContain('10 buyers')
+    expect(writtenTexts).not.toContain('buyers, then')
+    expect(writtenTexts).not.toContain('first 10')
+    expect(writtenTexts).not.toContain('only now')
     expect(writtenTexts).not.toContain(' left at this price')
     expect(writtenTexts).not.toContain('places left')
   })

@@ -43,7 +43,7 @@
       },
       {
         "name": "The price",
-        "text": "{firstPrice} for the first {firstBuyers} buyers, then {laterPrice}, in US dollars. You pay once. There is no subscription."
+        "text": "{launchPrice}, in US dollars. This is a launch price and it goes up later. If you buy at the launch price, you keep your access when it goes up. You pay once. There is no subscription."
       },
       {
         "name": "Lifetime access",
@@ -51,7 +51,7 @@
       },
       {
         "name": "Half price for subscribers",
-        "text": "Newsletter subscribers get a code for 50% off lifetime access, by email when it goes on sale. One code for one purchase."
+        "text": "Newsletter subscribers get a code for 20% off lifetime access, by email when it goes on sale. One code for one purchase."
       },
       {
         "name": "Who you pay",

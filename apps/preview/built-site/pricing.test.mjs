@@ -114,7 +114,7 @@ function describePricing() {
     const claim = page.locator('#pricing-claim')
     const firstPhone = page.getByText('Book your visit in a minute')
 
-    expect(await claim.textContent()).toContain(legalFacts.firstPrice)
+    expect(await claim.textContent()).toContain(legalFacts.launchPrice)
     expect(await claim.textContent()).toContain('36 screens')
     expect(await claim.textContent()).toContain('still making it')
     expect((await firstPhone.boundingBox()).y).toBeLessThan(laptop.height)

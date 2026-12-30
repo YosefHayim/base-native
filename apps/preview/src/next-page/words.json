@@ -86,64 +86,76 @@
   },
   "access": {
     "title": "Lifetime access",
-    "line": "One payment for every paid template and paid component, those we have and those we release later",
-    "price": "{firstPrice}",
-    "priceLine": "once for the first {firstBuyers} buyers, then {laterPrice}",
-    "terms": "No subscription. You get the apps and their code, not a server. The open source components stay under the MIT license",
-    "button": "Tell me when it is ready",
-    "state": "Nothing is on sale yet, and there is no date. Join the waiting list and we write to you the day you can buy it",
-    "pass": {
-      "name": "Touchmade",
-      "title": "Lifetime access",
-      "holds": [
-        {
-          "icon": "mobile",
-          "name": "Booking app",
-          "line": "The first one inside. We are still making it"
-        },
-        {
-          "icon": "grid",
-          "name": "Paid templates",
-          "line": "Every one we release later"
-        },
-        {
-          "icon": "gift",
-          "name": "Paid components",
-          "line": "Every one we release later"
-        }
-      ],
-      "promise": "For as long as we release them. We don’t promise how many there will be, or when"
+    "line": "One payment and it is yours, with every paid template and component we release later",
+    "price": "{launchPrice}",
+    "priceLine": "once. A launch price that goes up later, and you keep your access",
+    "elsewhere": {
+      "title": "What others charge",
+      "line": "React Native, paid once, before tax. Read on their price pages on {date}. What each one holds differs, and most of our paid parts don’t exist yet",
+      "ours": "Touchmade lifetime access"
     },
-    "firstTitle": "Booking is the first one inside",
-    "firstLine": "An app for the clients and one for the owner. We are still making it, and these screens already run"
+    "terms": "No subscription. You get code, not a server. The open source components stay under the MIT license",
+    "button": "Tell me when it is ready",
+    "state": "Nothing is on sale yet, and there is no date",
+    "holds": [
+      {
+        "icon": "mobile",
+        "name": "The Booking app",
+        "line": "The first one inside, still being made"
+      },
+      {
+        "icon": "grid",
+        "name": "Every paid template",
+        "line": "Those we release later too"
+      },
+      {
+        "icon": "gift",
+        "name": "Every paid component",
+        "line": "Those we release later too"
+      }
+    ],
+    "promise": "We don’t promise how many there will be, or when",
+    "demo": {
+      "business": "Olive Room",
+      "stepsLabel": "Screens of the Booking app",
+      "steps": ["Service", "Time", "Confirm", "Booked"]
+    }
   },
   "first": {
-    "title": "Add your first component",
-    "line": "Choose your parts. They land in the phone and in one command",
+    "title": "Build your first screen right here",
+    "line": "Add or remove parts. The phone and the command follow",
     "partsLabel": "Parts of the screen",
     "command": "npx touchmade add",
     "pick": "Choose a part to get its command",
     "button": "Get started",
+    "startParts": [
+      "picture",
+      "turning-medal",
+      "trend-line",
+      "slider",
+      "confirm-slider"
+    ],
     "parts": [
-      { "name": "chip-group", "label": "Chip group" },
-      { "name": "number-field", "label": "Number field" },
-      { "name": "switch", "label": "Switch" },
-      { "name": "confirm-slider", "label": "Confirm slider" }
+      { "name": "picture", "label": "Picture" },
+      { "name": "turning-medal", "label": "3D coin" },
+      { "name": "trend-line", "label": "Chart" },
+      { "name": "slider", "label": "Slider" },
+      { "name": "confirm-slider", "label": "Slide to pay" },
+      { "name": "switch", "label": "Switch" }
     ],
     "screen": {
-      "title": "Your first screen",
-      "line": "A coffee order",
-      "empty": "Nothing here yet",
-      "sizeLabel": "Size",
-      "sizes": [
-        { "value": "small", "label": "Small" },
-        { "value": "medium", "label": "Medium" },
-        { "value": "large", "label": "Large" }
-      ],
-      "cups": "Cups",
-      "oat": "Oat milk",
-      "pay": "Slide to order",
-      "paid": "Ordered"
+      "title": "Olive Room",
+      "photo": "A bowl of hair color and a brush",
+      "medal": "Your tenth visit is on us",
+      "medalRecord": "10",
+      "medalDate": "Visits",
+      "visits": [2, 3, 3, 5, 6, 8, 9],
+      "visitsLabel": "Visits this year",
+      "tip": "Tip {percent}%",
+      "tipLabel": "Tip",
+      "remind": "Remind me",
+      "pay": "Slide to pay $65",
+      "paid": "Paid"
     }
   }
 }

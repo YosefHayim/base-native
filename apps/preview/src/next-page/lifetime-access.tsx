@@ -1,61 +1,73 @@
 import { lazy } from 'react'
+import { Icon, type IconName } from 'touchmade/icon'
 
 import { ActionLink } from '@/docs/shell/action-link'
 import { writeFacts } from '@/legal/facts'
 
 import { OfferRules } from './offer-rules'
+import { OtherPrices } from './other-prices'
 import { WhenInReach } from './when-in-reach'
 import words from './words.json'
 
 const { access } = words
 
-const PASS_HEIGHT = 430
-const PHONES_HEIGHT = 500
+const PHONE_HEIGHT = 630
 
-const AccessPass = lazy(async function loadPass() {
-  return { default: (await import('./access-pass')).AccessPass }
+const BookingPhone = lazy(async function loadPhone() {
+  return { default: (await import('./booking-phones')).BookingPhone }
 })
 
-const BookingPhones = lazy(async function loadPhones() {
-  return { default: (await import('./booking-phones')).BookingPhones }
-})
-
+// One card holds the whole offer: the price, what becomes yours and the first
+// app running.
 export function LifetimeAccess() {
-  const priceLine = writeFacts(access.priceLine)
   const price = writeFacts(access.price)
+  const priceLine = writeFacts(access.priceLine)
+  const stateLine = `${access.state}. ${access.promise}`
 
   return (
     <section className="rows-section" id="next-access">
       <OfferRules />
 
-      <div id="next-access-offer">
+      <div id="next-access-card">
         <div id="next-access-words">
           <h2>{access.title}</h2>
-          <p className="next-line">{access.line}</p>
+          <p>{access.line}</p>
 
           <p id="next-access-price">
             <strong>{price}</strong>
             <span>{priceLine}</span>
           </p>
-          <p id="next-access-terms">{access.terms}</p>
+
+          <ul>
+            {access.holds.map(function showHolding({ icon, name, line }) {
+              return (
+                <li key={name}>
+                  <Icon
+                    color="#b9d3c2"
+                    height={22}
+                    name={icon as IconName}
+                    width={22}
+                  />
+                  <span>
+                    <b>{name}</b>
+                    {line}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
 
           <ActionLink href="/pricing" label={access.button} size="lg" />
-          <p id="next-access-state">{access.state}</p>
+          <p id="next-access-state">{stateLine}</p>
+          <p id="next-access-terms">{access.terms}</p>
         </div>
 
-        <WhenInReach height={PASS_HEIGHT}>
-          <AccessPass />
+        <WhenInReach height={PHONE_HEIGHT}>
+          <BookingPhone />
         </WhenInReach>
       </div>
 
-      <div id="next-access-first">
-        <h3>{access.firstTitle}</h3>
-        <p className="next-line">{access.firstLine}</p>
-      </div>
-
-      <WhenInReach height={PHONES_HEIGHT}>
-        <BookingPhones />
-      </WhenInReach>
+      <OtherPrices />
     </section>
   )
 }

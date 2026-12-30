@@ -1,7 +1,9 @@
-import { lazy, useState } from 'react'
+import { type ComponentRef, lazy, useEffect, useRef, useState } from 'react'
+import { View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
+import { useIsNear } from '@/docs/card-pictures/use-is-near'
 import { ActionLink } from '@/docs/shell/action-link'
 import { CopyCommand } from '@/home/copy-command'
 
@@ -11,16 +13,20 @@ import words from './words.json'
 
 const { first } = words
 
-const PHONE_HEIGHT = 650
+const PHONE_HEIGHT = 620
+const BETWEEN_LANDINGS_MILLISECONDS = 320
 
 const FirstScreenPhone = lazy(async function loadPhone() {
   return { default: (await import('./first-screen-phone')).FirstScreenPhone }
 })
 
-// The end of the page: each chosen part lands in the phone and joins the one
-// command that adds them all.
+// The end of the page: the parts fly into the phone one after the other, and
+// the chosen ones join the one command that adds them all.
 export function FirstComponent() {
-  const [chosenParts, setChosenParts] = useState(['chip-group'])
+  const [chosenParts, setChosenParts] = useState(first.startParts)
+  const [landedCount, setLandedCount] = useState(0)
+  const phonePlace = useRef<ComponentRef<typeof View>>(null)
+  const isInView = useIsNear(phonePlace, '-120px 0px')
 
   function togglePart(partName: string) {
     setChosenParts(function addOrRemove(knownParts) {
@@ -34,6 +40,24 @@ export function FirstComponent() {
     })
   }
 
+  useEffect(
+    function landNextPart() {
+      if (isInView == false || landedCount >= chosenParts.length) {
+        return
+      }
+
+      const landing = setTimeout(function landOne() {
+        setLandedCount(landedCount + 1)
+      }, BETWEEN_LANDINGS_MILLISECONDS)
+
+      return function stopLanding() {
+        clearTimeout(landing)
+      }
+    },
+    [isInView, landedCount, chosenParts],
+  )
+
+  const shownParts = chosenParts.slice(0, landedCount)
   const hasParts = chosenParts.length > 0
   const command = `${first.command} ${chosenParts.join(' ')}`
 
@@ -88,11 +112,13 @@ export function FirstComponent() {
         <ActionLink href="/getting-started" label={first.button} size="lg" />
       </div>
 
-      <div id="next-first-phone">
-        <WhenInReach height={PHONE_HEIGHT}>
-          <FirstScreenPhone chosenParts={chosenParts} />
-        </WhenInReach>
-      </div>
+      <View ref={phonePlace}>
+        <div id="next-first-phone">
+          <WhenInReach height={PHONE_HEIGHT}>
+            <FirstScreenPhone shownParts={shownParts} />
+          </WhenInReach>
+        </div>
+      </View>
     </section>
   )
 }

@@ -1,0 +1,25 @@
+{
+  "checkedOn": "30 December 2026",
+  "products": [
+    {
+      "name": "HeroUI Pro, Mobile",
+      "dollars": 299,
+      "link": "https://www.heroui.pro/pricing"
+    },
+    {
+      "name": "NativewindUI, Lifetime",
+      "dollars": 299,
+      "link": "https://nativewindui.com/pricing"
+    },
+    {
+      "name": "gluestack UI Kit",
+      "dollars": 199,
+      "link": "https://gluestack.io/pricing"
+    },
+    {
+      "name": "Dopebase, one food delivery app",
+      "dollars": 129,
+      "link": "https://dopebase.com/templates"
+    }
+  ]
+}

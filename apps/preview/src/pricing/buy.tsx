@@ -38,7 +38,7 @@ export function Buy() {
 
       <div id={PRICE_ID}>
         <div id="pricing-amount">
-          <span>{legalFacts.firstPrice}</span>
+          <span>{legalFacts.launchPrice}</span>
           <div>
             <b>{copy.once}</b>
             <small>{writeFacts(copy.later)}</small>
