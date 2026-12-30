@@ -513,4 +513,13 @@ export const kitChoices = [
   'sign-in-form',
   'other-ways-to-sign-in',
   'sign-up-link',
+  'sign-up-form',
+  'agreement-line',
+  'forgot-password-form',
+  'email-code-form',
+  'new-password-form',
+  'password-saved',
+  'what-you-lose',
+  'hold-to-delete',
+  'backup-codes',
 ]

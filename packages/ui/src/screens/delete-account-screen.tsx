@@ -1,34 +1,36 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
-  type Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
 import { useLocale } from '../design/locale'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { useAnimatedValue } from '../hooks/use-animated-value'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
 import { DownloadIcon } from '../icons/single/download-glyph'
 import { Text } from '../words-and-labels/text'
-import { DeleteHoldButton, type DeleteHoldWords } from './delete-account-hold'
+import {
+  type DeleteAccountWords,
+  useDeleteAccountWords,
+} from './delete-account-screen-words'
+import { HoldToDelete } from './hold-to-delete'
+import type { HoldToDeleteProps } from './hold-to-delete-parts'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
+import { type AccountLoss, WhatYouLose } from './what-you-lose'
 
-export interface AccountLoss {
-  id: string
-  count: number
-  // What it is, such as photos.
-  label: string
-}
+export type { DeleteAccountWords } from './delete-account-screen-words'
+export type { AccountLoss } from './what-you-lose'
 
 export interface LeavingReason {
   id: string
@@ -37,37 +39,12 @@ export interface LeavingReason {
   instead?: { label: string; onPress: () => void }
 }
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    deleteAccountScreen: DeleteAccountWords
-  }
-}
-
-export interface DeleteAccountWords
-  extends DeleteHoldWords,
-    Pick<SharedWords, 'back' | 'close'> {
-  title: string
-  line: string
-  export: string
-  exportLine: string
-  why: string
-  whyNote: string
-  failed: string
-  deletedTitle: string
-  // Without a date, everything is gone at once.
-  deletedLine: string
-  deletedUntilLine: (date: string) => string
-}
-
 interface DeleteAccountScreenProps {
   losses: readonly AccountLoss[]
   reasons?: readonly LeavingReason[]
   // The day the last copy is gone. Until then, signing in brings all of it back.
   goneOn?: Date
-  onDelete: (answer: {
-    reasonId: string | null
-  }) => ScreenAnswer | Promise<ScreenAnswer>
+  onDelete: HoldToDeleteProps['onDelete']
   onExport?: (() => void) | undefined
   onDone?: (() => void) | undefined
   onBack?: (() => void) | undefined
@@ -77,24 +54,6 @@ interface DeleteAccountScreenProps {
   insets?: ScreenInsets
   words?: Partial<DeleteAccountWords>
   style?: StyleProp<ViewStyle>
-}
-
-const englishWords = {
-  title: 'Delete your account',
-  line: 'This goes with it, for you and for everyone you shared it with.',
-  export: 'Take a copy with you',
-  exportLine: 'We email you everything as one file',
-  why: 'What made you decide?',
-  whyNote: 'You don’t have to answer.',
-  hold: 'Hold to delete',
-  keepHolding: 'Keep holding to delete',
-  pressAgain: 'Press again to delete',
-  failed: 'Nothing was deleted. Check your connection and try again.',
-  deletedTitle: 'Your account is deleted',
-  deletedLine: 'Everything is gone, and we won’t email you again.',
-  deletedUntilLine: function writeUntil(date: string) {
-    return `Changed your mind? Sign in before ${date} and all of it comes back. After that it’s gone for good.`
-  },
 }
 
 export function DeleteAccountScreen({
@@ -111,35 +70,14 @@ export function DeleteAccountScreen({
   words: passedWords,
   style,
 }: DeleteAccountScreenProps) {
-  const words = useWords('deleteAccountScreen', englishWords, passedWords)
+  const words = useDeleteAccountWords(passedWords)
   const locale = useLocale(passedLocale)
   const design = useDesign()
   const styles = useStyles(createStyles)
   const [reasonId, setReasonId] = useState<string | null>(null)
   const [isDeleted, setIsDeleted] = useState(false)
-  const { isSending, problem, send } = useScreenSend(words.failed)
-
+  // Shared by the button and the numbers that run down while it is held.
   const holdProgress = useAnimatedValue(0)
-
-  function deleteAccount() {
-    send(async function askApp() {
-      try {
-        const foundProblem = await onDelete({ reasonId })
-
-        if (foundProblem == null) {
-          setIsDeleted(true)
-        } else {
-          holdProgress.setValue(0)
-        }
-
-        return foundProblem
-      } catch (error) {
-        // Nothing was deleted, so the numbers come back.
-        holdProgress.setValue(0)
-        throw error
-      }
-    })
-  }
 
   if (isDeleted) {
     let deletedLine = words.deletedLine
@@ -176,20 +114,15 @@ export function DeleteAccountScreen({
     <ScreenFrame
       words={{ back: words.back }}
       footer={
-        <>
-          <View accessibilityLiveRegion="polite">
-            {problem != null && (
-              <Text style={styles.problem}>{problem.message}</Text>
-            )}
-          </View>
-
-          <DeleteHoldButton
-            isWaiting={isSending}
-            progress={holdProgress}
-            words={words}
-            onHeld={deleteAccount}
-          />
-        </>
+        <HoldToDelete
+          progress={holdProgress}
+          reasonId={reasonId}
+          words={passedWords}
+          onDelete={onDelete}
+          onDeleted={function showDeleted() {
+            setIsDeleted(true)
+          }}
+        />
       }
       insets={insets}
       line={words.line}
@@ -198,19 +131,11 @@ export function DeleteAccountScreen({
       title={words.title}
       onBack={onBack}
     >
-      <View style={styles.losses}>
-        {losses.map(function showLoss(loss) {
-          return (
-            <LossCount
-              count={loss.count}
-              key={loss.id}
-              label={loss.label}
-              locale={locale}
-              progress={holdProgress}
-            />
-          )
-        })}
-      </View>
+      <WhatYouLose
+        locale={passedLocale}
+        losses={losses}
+        progress={holdProgress}
+      />
 
       {onExport != null && (
         <ScreenRowGroup>
@@ -262,81 +187,8 @@ export function DeleteAccountScreen({
   )
 }
 
-interface LossCountProps {
-  count: number
-  label: string
-  locale: string | undefined
-  progress: Animated.Value
-}
-
-// The number runs down while the button is held, and comes back when it is let go.
-function LossCount({ count, label, locale, progress }: LossCountProps) {
-  const styles = useStyles(createStyles)
-  const [shownCount, setShownCount] = useState(count)
-
-  useEffect(
-    function countDownWithHold() {
-      const listenerId = progress.addListener(function follow({ value }) {
-        setShownCount(Math.ceil(count * (1 - value)))
-      })
-
-      return function stopFollowing() {
-        progress.removeListener(listenerId)
-      }
-    },
-    [count, progress],
-  )
-
-  return (
-    <View
-      accessibilityLabel={`${count.toLocaleString(locale)} ${label}`}
-      accessible
-      style={styles.loss}
-    >
-      <Text
-        style={[
-          styles.count,
-          shownCount != count && styles.countMoving,
-          shownCount == 0 && styles.countGone,
-        ]}
-      >
-        {shownCount.toLocaleString(locale)}
-      </Text>
-      <Text style={styles.lossLabel}>{label}</Text>
-    </View>
-  )
-}
-
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
-    losses: {
-      gap: 6,
-    },
-    loss: {
-      flexDirection: 'row',
-      alignItems: 'baseline',
-      flexWrap: 'wrap',
-      columnGap: 10,
-    },
-    count: {
-      color: design.foreground,
-      fontSize: 40,
-      fontWeight: '600',
-      letterSpacing: -1.4,
-      lineHeight: 48,
-    },
-    // Digits of one width, so the words beside them don't tremble.
-    countMoving: {
-      fontVariant: ['tabular-nums'],
-    },
-    countGone: {
-      color: design.destructiveInk,
-    },
-    lossLabel: {
-      color: design.mutedForeground,
-      fontSize: 17,
-      lineHeight: 24,
-    },
     instead: {
       minHeight: 44,
       justifyContent: 'center',
@@ -346,11 +198,6 @@ function createStyles(design: Design) {
       color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
-      lineHeight: 21,
-    },
-    problem: {
-      color: design.destructiveInk,
-      fontSize: 15,
       lineHeight: 21,
     },
   })

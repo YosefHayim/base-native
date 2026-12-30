@@ -8,8 +8,9 @@ import {
   type ScreenProblem,
   useScreenSend,
 } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { BackupCodes } from './backup-codes'
+import type { SaveRecoveryCodes } from './backup-codes-parts'
 import { PictureCover } from './identity-check-cover'
 import type { ScreenInsets } from './screen-insets'
 import {
@@ -24,14 +25,12 @@ import {
   DonePage,
   KeyPage,
   PhonePage,
-  RecoveryPage,
-  type SaveRecoveryCodes,
   type TwoFactorKey,
   WaysPage,
 } from './two-factor-screen-pages'
 import {
-  englishTwoFactorScreenWords,
   type TwoFactorWords,
+  useTwoFactorWords,
 } from './two-factor-screen-words'
 
 export type { TwoFactorWay } from './two-factor-rules'
@@ -105,11 +104,7 @@ export function TwoFactorScreen({
   insets,
   style,
 }: TwoFactorScreenProps) {
-  const words = useWords(
-    'twoFactorScreen',
-    englishTwoFactorScreenWords,
-    passedWords,
-  )
+  const words = useTwoFactorWords(passedWords)
   const vibrate = useVibration()
   const [step, setStep] = useState<TwoFactorStep>('ways')
   const [movement, setMovement] = useState<EntrancePreset>('none')
@@ -326,10 +321,10 @@ export function TwoFactorScreen({
 
       case 'recovery':
         return (
-          <RecoveryPage
+          <BackupCodes
             codes={recoveryCodes}
             insets={insets}
-            words={words}
+            words={passedWords}
             onCopy={onCopy}
             onNext={function finish() {
               setRecoveryCodes(NO_CODES)
