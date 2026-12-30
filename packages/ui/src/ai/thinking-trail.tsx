@@ -1,243 +1,68 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
 import {
-  Animated,
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useWords } from '../hooks/use-words'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { ShimmerText } from '../motion/shimmer-text'
 import { Text } from '../words-and-labels/text'
-import { useMovingNumber } from './thinking-trail-sign'
 import {
-  measureStack,
-  pickStackPlace,
-  readHeadingHeight,
-  type ThinkingStep,
-  ThinkingTrailStep,
-} from './thinking-trail-step'
+  type ThinkingTrailProps,
+  type ThinkingTrailState,
+  TrailBox,
+  TrailChevron,
+  TrailHeadingGap,
+  TrailPress,
+  TrailSignRoom,
+  TrailSteps,
+  useThinkingTrail,
+} from './thinking-trail-parts'
+import { readHeadingHeight } from './thinking-trail-step'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    thinkingTrail: ThinkingTrailWords
-  }
-}
-
-interface ThinkingTrailWords {
-  stepCount: (count: number) => string
-  working: string
-  failed: string
-  waiting: string
-}
-
-const englishWords = {
-  stepCount(count: number) {
-    if (count == 1) {
-      return '1 step'
-    }
-
-    return `${count} steps`
-  },
-  working: 'Working',
-  failed: 'Failed',
-  // Only heard, with a screen reader.
-  waiting: 'Waiting',
-}
-
+export { readTrailProgress } from './thinking-trail-parts'
 export type { ThinkingStepKind, ThinkingStepState } from './thinking-trail-sign'
 export type { ThinkingStep } from './thinking-trail-step'
 
-type TrailProgress = 'working' | 'finished' | 'stopped'
+export function ThinkingTrail({ style, ...settings }: ThinkingTrailProps) {
+  const design = useDesign()
+  const styles = useStyles(createStyles)
+  const trail = useThinkingTrail(settings)
 
-interface ThinkingTrailProps {
-  steps: readonly ThinkingStep[]
-  busy?: boolean
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (isOpen: boolean) => void
-  doneLabel?: string
-  words?: SomeWords<ThinkingTrailWords>
-  style?: StyleProp<ViewStyle>
+  return (
+    <TrailBox style={[styles.frame, style]} trail={trail}>
+      <View style={styles.headingPlace}>
+        <TrailPress
+          pressedStyle={styles.headingPressed}
+          style={styles.heading}
+          trail={trail}
+        >
+          <TrailSignRoom gap={STACK_GAP} trail={trail} />
+
+          <TrailHeading trail={trail} />
+
+          <TrailChevron trail={trail}>
+            <ChevronDownIcon color={design.mutedForeground} width={14} />
+          </TrailChevron>
+        </TrailPress>
+      </View>
+
+      <TrailHeadingGap height={HEADING_GAP} trail={trail} />
+
+      <TrailSteps trail={trail} />
+    </TrailBox>
+  )
 }
 
 interface TrailHeadingProps {
-  steps: readonly ThinkingStep[]
-  progress: TrailProgress
-  isOpen: boolean
-  doneLabel: string
-  workingLabel: string
+  trail: ThinkingTrailState
 }
 
-export function ThinkingTrail({
-  steps,
-  busy: isBusy = false,
-  open,
-  defaultOpen,
-  onOpenChange,
-  doneLabel,
-  words: passedWords,
-  style,
-}: ThinkingTrailProps) {
-  const design = useDesign()
+function TrailHeading({ trail }: TrailHeadingProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('thinkingTrail', englishWords, passedWords)
-  const doneHeading = doneLabel ?? words.stepCount(steps.length)
-  const progress = readTrailProgress(steps, isBusy)
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen ?? progress != 'finished',
-    onOpenChange,
-  )
-  const [hasBeenShown, setHasBeenShown] = useState(false)
-  const lastProgress = useRef(progress)
-  const foldTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-
-  const openness = useMovingNumber({
-    start: Number(isOpen),
-    target: Number(isOpen),
-    milliseconds: FOLD_MILLISECONDS,
-    // A height cannot move on the native driver.
-    useNativeDriver: false,
-  })
-
-  const startedSteps = steps.filter(function hasStarted(step) {
-    return step.state != 'waiting'
-  })
-
-  const showTrail = useEffectEvent(function showTrail(isShown: boolean) {
-    if (isShown != isOpen) {
-      changeOpen(isShown)
-    }
-  })
-
-  useEffect(
-    function followWork() {
-      if (progress == lastProgress.current) {
-        return
-      }
-
-      lastProgress.current = progress
-
-      if (progress == 'working') {
-        showTrail(true)
-      }
-
-      if (progress == 'finished') {
-        foldTimer.current = setTimeout(function foldTrail() {
-          showTrail(false)
-        }, PAUSE_BEFORE_FOLD_MILLISECONDS)
-      }
-
-      return function forgetFold() {
-        clearTimeout(foldTimer.current)
-      }
-    },
-    [progress],
-  )
-
-  function handlePress() {
-    clearTimeout(foldTimer.current)
-    changeOpen(isOpen == false)
-  }
-
-  function rememberShown() {
-    setHasBeenShown(true)
-  }
-
-  function pickHeadingLook({ pressed }: PressableStateCallbackType) {
-    return [styles.heading, pressed && styles.headingPressed]
-  }
-
-  function showStep(step: ThinkingStep, stepPosition: number) {
-    return (
-      <ThinkingTrailStep
-        failedLabel={words.failed}
-        isLast={stepPosition == steps.length - 1}
-        isNew={hasBeenShown}
-        isOpen={isOpen}
-        key={step.id}
-        openness={openness}
-        stackPlace={pickStackPlace(stepPosition)}
-        step={step}
-        waitingLabel={words.waiting}
-      />
-    )
-  }
-
-  // The signs of the steps fly into this room when the trail folds.
-  const signRoomLook = {
-    width: openness.interpolate({
-      inputRange: [0, 1],
-      outputRange: [measureStack(startedSteps.length), 0],
-    }),
-    marginEnd: openness.interpolate({
-      inputRange: [0, 1],
-      outputRange: [STACK_GAP, 0],
-    }),
-  }
-  const chevronTurn = openness.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '180deg'],
-  })
-  const chevronLook = { transform: [{ rotate: chevronTurn }] }
-  const headingGapLook = {
-    height: openness.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0, HEADING_GAP],
-    }),
-  }
-
-  return (
-    <View onLayout={rememberShown} style={[styles.frame, style]}>
-      <View style={styles.headingPlace}>
-        <Pressable
-          accessibilityRole="button"
-          aria-expanded={isOpen}
-          onPress={handlePress}
-          style={pickHeadingLook}
-        >
-          <Animated.View style={signRoomLook} />
-
-          <TrailHeading
-            doneLabel={doneHeading}
-            isOpen={isOpen}
-            progress={progress}
-            steps={steps}
-            workingLabel={words.working}
-          />
-
-          <Animated.View style={chevronLook}>
-            <ChevronDownIcon color={design.mutedForeground} width={14} />
-          </Animated.View>
-        </Pressable>
-      </View>
-
-      <Animated.View style={headingGapLook} />
-
-      <View aria-hidden={isOpen == false} inert={isOpen == false} role="list">
-        {steps.map(showStep)}
-      </View>
-    </View>
-  )
-}
-
-function TrailHeading({
-  steps,
-  progress,
-  isOpen,
-  doneLabel,
-  workingLabel,
-}: TrailHeadingProps) {
-  const styles = useStyles(createStyles)
+  const { steps, progress, isOpen, words } = trail
   const runningStep = steps.find(function isRunning(step) {
     return step.state == 'running'
   })
@@ -249,20 +74,20 @@ function TrailHeading({
         numberOfLines={1}
         style={styles.headingWords}
       >
-        {doneLabel}
+        {trail.doneHeading}
       </Text>
     )
   }
 
   if (runningStep == null) {
-    return <ShimmerText size="sm">{workingLabel}</ShimmerText>
+    return <ShimmerText size="sm">{words.working}</ShimmerText>
   }
 
   // The open trail already shows the light on the running step itself.
   if (isOpen) {
     return (
       <Text numberOfLines={1} style={styles.headingWords}>
-        {workingLabel}
+        {words.working}
       </Text>
     )
   }
@@ -274,28 +99,6 @@ function TrailHeading({
   )
 }
 
-export function readTrailProgress(
-  steps: readonly ThinkingStep[],
-  isBusy: boolean,
-): TrailProgress {
-  const lastStep = steps.at(-1)
-  const hasOpenStep = steps.some(function isOpenStep(step) {
-    return step.state == 'waiting' || step.state == 'running'
-  })
-
-  if (isBusy || hasOpenStep || lastStep == null) {
-    return 'working'
-  }
-
-  if (lastStep.state == 'failed') {
-    return 'stopped'
-  }
-
-  return 'finished'
-}
-
-const FOLD_MILLISECONDS = 560
-const PAUSE_BEFORE_FOLD_MILLISECONDS = 900
 const STACK_GAP = 6
 const HEADING_GAP = 8
 
