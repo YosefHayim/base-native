@@ -37,8 +37,10 @@ export async function openCheckout({
     }, MOST_OPENING_MILLISECONDS)
   })
 
+  const loading = loadWindow()
+
   try {
-    const checkoutWindow = await Promise.race([loadWindow(), tooLate])
+    const checkoutWindow = await Promise.race([loading, tooLate])
 
     checkoutWindow.addEventListener('close', function noteClosing() {
       showMoment('closed')
@@ -47,6 +49,9 @@ export async function openCheckout({
   } catch {
     removeWindow()
     showMoment('failed')
+
+    // A window that still arrives must not cover the message.
+    loading.then(removeWindow, function keepFailedMessage() {})
   } finally {
     clearTimeout(giveUpTimer)
   }

@@ -86,3 +86,25 @@ test('without a connection nothing is loaded', async function staysOffline() {
   expect(moments).toEqual(['offline'])
   expect(loadWindow).not.toHaveBeenCalled()
 })
+
+test('a checkout that arrives after we gave up is taken away again', async function removesLateWindow() {
+  vi.useFakeTimers()
+
+  let arrive = function notYet() {}
+
+  const { moments, removeWindow, opening } = recordOpening(function load() {
+    return new Promise<CheckoutWindow>(function waitForIt(resolve) {
+      arrive = function arriveNow() {
+        resolve({ addEventListener() {} })
+      }
+    })
+  })
+
+  await vi.advanceTimersByTimeAsync(MOST_OPENING_MILLISECONDS)
+  await opening
+  arrive()
+  await vi.advanceTimersByTimeAsync(0)
+
+  expect(removeWindow).toHaveBeenCalledTimes(2)
+  expect(moments).toEqual(['opening', 'failed'])
+})
