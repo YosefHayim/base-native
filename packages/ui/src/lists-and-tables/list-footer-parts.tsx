@@ -1,33 +1,15 @@
 // How the foot of a list works. How it looks is in list-footer.tsx.
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { SharedWords, SomeWords } from '../design/language'
+import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
 import type { ListFooterStatus } from './list-footer-next-page'
-
-interface ListFooterWords extends Pick<SharedWords, 'tryAgain'> {
-  loadMore: string
-  loadingMore: string
-  loadingFailed: string
-  endReached: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    listFooter: ListFooterWords
-  }
-}
-
-const englishWords = {
-  loadMore: 'Load more',
-  loadingFailed: 'Could not load more.',
-  endReached: 'You have seen everything',
-  // Only heard, with a screen reader.
-  loadingMore: 'Loading more',
-}
+import {
+  englishListFooterWords,
+  type ListFooterWords,
+} from './list-footer-words'
 
 export interface ListFooterProps {
   status: ListFooterStatus
@@ -42,7 +24,7 @@ export interface ListFooterProps {
 export function useListFooterWords(
   passedWords: SomeWords<ListFooterWords> | undefined,
 ) {
-  return useWords('listFooter', englishWords, passedWords)
+  return useWords('listFooter', englishListFooterWords, passedWords)
 }
 
 interface ListFooterAnnouncementProps {

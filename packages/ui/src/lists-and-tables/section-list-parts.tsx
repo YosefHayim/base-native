@@ -41,24 +41,10 @@ import {
   readHeaderPush,
   readSectionLetter,
 } from './section-list-places'
-
-interface SectionListWords {
-  letters: string
-  refreshing: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    sectionList: SectionListWords
-  }
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  letters: 'Letters',
-  refreshing: 'Refreshing',
-}
+import {
+  englishSectionListWords,
+  type SectionListWords,
+} from './section-list-words'
 
 export interface SectionListControls {
   scrollToSection: (id: string) => void
@@ -139,7 +125,7 @@ export function SectionListFrame<Row extends ListRow = ListRow>({
   style,
   entrance,
 }: SectionListFrameProps<Row>) {
-  const words = useWords('sectionList', englishWords, passedWords)
+  const words = useWords('sectionList', englishSectionListWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const { fontScale } = useWindowDimensions()
   const list = useRef<FlatListInstance>(null)

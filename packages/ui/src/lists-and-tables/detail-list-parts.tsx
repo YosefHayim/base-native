@@ -16,23 +16,10 @@ import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
 import { readTextDirection } from '../motion/moving-number-text'
 import { Text } from '../words-and-labels/text'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    detailList: DetailListWords
-  }
-}
-
-interface DetailListWords {
-  notSet: string
-  copy: string
-  copied: string
-}
-
-const englishWords = {
-  notSet: 'Not set',
-}
+import {
+  type DetailListWords,
+  englishDetailListWords,
+} from './detail-list-words'
 
 export interface Detail {
   label: string
@@ -60,7 +47,7 @@ export interface DetailListProps {
 export function useDetailListWords(
   passedWords: SomeWords<DetailListWords> | undefined,
 ) {
-  return useWords('detailList', englishWords, passedWords)
+  return useWords('detailList', englishDetailListWords, passedWords)
 }
 
 interface DetailRowFrameProps {
