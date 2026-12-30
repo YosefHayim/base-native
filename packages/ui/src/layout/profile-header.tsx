@@ -1,20 +1,19 @@
-import { type ReactNode, useContext, useRef, useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { type ButtonStatus, StatusButton } from '../buttons/status-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
+import { StyleSheet, View } from 'react-native'
+
+import { StatusButton } from '../buttons/status-button'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useSpring } from '../hooks/use-spring'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon } from '../icons/icon'
 import { CheckIcon } from '../icons/single/check-glyph'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,120 +21,37 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../overlays/dropdown-menu'
-import { SharedCloseMenu } from '../overlays/panel-menu'
-import { PanelRow } from '../overlays/panel-row'
 import { Text } from '../words-and-labels/text'
 import {
-  findNextState,
-  findStatePlace,
+  type ProfileHeaderAction,
+  type ProfileHeaderProps,
   type ProfileHeaderState,
-  readStepFill,
-  readTrackEnd,
-} from './profile-header-states'
+  ProfileStateRow,
+  ProfileTrack,
+  useProfileHeader,
+} from './profile-header-parts'
 
-export type { ProfileHeaderState } from './profile-header-states'
-
-interface ProfileHeaderWords {
-  stateAt: (state: string, step: number, stepCount: number) => string
-  moreActions: string
-  notChanged: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    profileHeader: ProfileHeaderWords
-  }
-}
-
-export const englishWords = {
-  // Only heard, with a screen reader.
-  stateAt(state: string, step: number, stepCount: number) {
-    return `${state}, step ${step} of ${stepCount}`
-  },
-  moreActions: 'More actions',
-  // On the screen, when the app couldn't change the state.
-  notChanged: 'Not changed, please try again',
-}
-
-export interface ProfileHeaderAction {
-  id: string
-  label: string
-  icon?: IconName
-  variant?: 'default' | 'destructive'
-  onPress?: () => void
-}
-
-interface ProfileHeaderProps {
-  title: string
-  description?: string
-  // At the end of the first line, such as a time or a price.
-  detail?: string
-  states?: readonly ProfileHeaderState[]
-  value?: string
-  defaultValue?: string
-  // The card stays in its state until the app agreed.
-  onValueChange?: (stateId: string) => ScreenAnswer | Promise<ScreenAnswer>
-  actions?: readonly ProfileHeaderAction[]
-  words?: SomeWords<ProfileHeaderWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface TrackProps {
-  stepCount: number
-  place: number
-}
-
-interface StateRowProps {
-  state: ProfileHeaderState
-  stepPlace: number
-  place: number
-  onChoose: (stateId: string) => void
-}
-
-interface ActionRowsProps {
-  actions: readonly ProfileHeaderAction[]
-}
-
-interface StateMenuProps extends ActionRowsProps {
-  state: ProfileHeaderState
-  states: readonly ProfileHeaderState[]
-  place: number
-  label: string
-  onChoose: (stateId: string) => void
-}
-
-interface MoreActionsProps extends ActionRowsProps {
-  label: string
-}
+export type {
+  ProfileHeaderAction,
+  ProfileHeaderState,
+} from './profile-header-parts'
+export { englishWords } from './profile-header-words'
 
 // The state leads. It stands above the title, one press moves it on, and the
 // same words open every other state and the rest of the actions.
-export function ProfileHeader({
-  title,
-  description,
-  detail,
-  states = NO_STATES,
-  value,
-  defaultValue,
-  onValueChange,
-  actions = NO_ACTIONS,
-  words: passedWords,
-  style,
-  entrance,
-}: ProfileHeaderProps) {
-  const words = useWords('profileHeader', englishWords, passedWords)
+export function ProfileHeader(settings: ProfileHeaderProps) {
+  const {
+    title,
+    description,
+    detail,
+    actions = NO_ACTIONS,
+    style,
+    entrance,
+  } = settings
   const styles = useStyles(createStyles)
-  const [currentState, setCurrentState] = useOwnValue(value, defaultValue)
-  const [hasMoved, setHasMoved] = useState(false)
-  const [hasToWait, setHasToWait] = useState(false)
-  const movedAt = useRef(0)
-  const { isSending, problem, send } = useScreenSend(words.notChanged)
+  const header = useProfileHeader(settings)
+  const { state, states } = header
 
-  const place = findStatePlace(states, currentState)
-  const state = states[place]
-  const nextState = findNextState(states, place)
   const shownDetail = detail != null && (
     <Text
       numberOfLines={1}
@@ -144,51 +60,6 @@ export function ProfileHeader({
       {detail}
     </Text>
   )
-  let spokenWords = ''
-  let nextStatus: ButtonStatus = 'idle'
-
-  if (hasMoved && state != null) {
-    spokenWords = words.stateAt(state.label, place + 1, states.length)
-  }
-
-  if (problem != null) {
-    spokenWords = problem.message
-  }
-
-  if (isSending && hasToWait) {
-    nextStatus = 'loading'
-  }
-
-  function changeState(stateId: string) {
-    async function askAppToChange() {
-      const answer = onValueChange?.(stateId)
-
-      setHasToWait(answer instanceof Promise)
-
-      const foundProblem = await answer
-
-      if (foundProblem == null) {
-        movedAt.current = Date.now()
-        setHasMoved(true)
-        setCurrentState(stateId)
-      }
-
-      return foundProblem
-    }
-
-    void send(askAppToChange)
-  }
-
-  // The next button comes to the same place, and a double press would hit it too.
-  function moveOn() {
-    const isDoublePress = Date.now() - movedAt.current < DOUBLE_PRESS_WITHIN
-
-    if (nextState == null || isDoublePress) {
-      return
-    }
-
-    changeState(nextState.id)
-  }
 
   return (
     <Entrance preset={entrance} style={styles.fill}>
@@ -197,9 +68,9 @@ export function ProfileHeader({
           <View style={styles.firstLine}>
             <StateMenu
               actions={actions}
-              label={words.stateAt(state.label, place + 1, states.length)}
-              onChoose={changeState}
-              place={place}
+              label={header.stateWords}
+              onChoose={header.changeState}
+              place={header.place}
               state={state}
               states={states}
             />
@@ -220,35 +91,54 @@ export function ProfileHeader({
           </View>
 
           {states.length > 1 && (
-            <NextStep stateId={state?.id ?? ''}>
-              {nextState != null && (
-                <StatusButton
-                  entrance="none"
-                  label={state?.nextLabel ?? ''}
-                  onPress={moveOn}
-                  status={nextStatus}
-                />
-              )}
-            </NextStep>
+            <CrossFade name={state?.id ?? ''} style={styles.next}>
+              <View style={styles.nextPlace}>
+                {header.nextState != null && (
+                  <StatusButton
+                    entrance="none"
+                    label={state?.nextLabel ?? ''}
+                    onPress={header.moveOn}
+                    status={header.nextStatus}
+                  />
+                )}
+              </View>
+            </CrossFade>
           )}
 
           {state == null && shownDetail}
 
           {state == null && actions.length > 0 && (
-            <MoreActions actions={actions} label={words.moreActions} />
+            <MoreActions actions={actions} label={header.moreActionsWords} />
           )}
         </View>
 
-        {problem != null && (
-          <Text style={styles.problem}>{problem.message}</Text>
+        {header.problem != null && (
+          <Text style={styles.problem}>{header.problem.message}</Text>
         )}
 
-        <Announcement words={spokenWords} />
+        <Announcement words={header.spokenWords} />
       </View>
     </Entrance>
   )
 }
 
+interface ActionRowsProps {
+  actions: readonly ProfileHeaderAction[]
+}
+
+interface StateMenuProps extends ActionRowsProps {
+  state: ProfileHeaderState
+  states: readonly ProfileHeaderState[]
+  place: number
+  label: string
+  onChoose: (stateId: string) => void
+}
+
+interface MoreActionsProps extends ActionRowsProps {
+  label: string
+}
+
+// The words of the state, and the menu they open.
 function StateMenu({
   state,
   states,
@@ -262,7 +152,14 @@ function StateMenu({
   return (
     <DropdownMenu entrance="none" style={styles.menu}>
       <DropdownMenuTrigger label={label} style={styles.state}>
-        <Track place={place} stepCount={states.length} />
+        <ProfileTrack
+          place={place}
+          stepCount={states.length}
+          sizes={TRACK}
+          style={styles.track}
+          stepStyle={styles.step}
+          fillStyle={styles.stepFill}
+        />
 
         <CrossFade name={state.id}>
           <Text numberOfLines={1} style={styles.stateLabel}>
@@ -275,14 +172,40 @@ function StateMenu({
 
       <DropdownMenuContent style={styles.panel}>
         {states.map(function toRow(otherState, stepPlace) {
+          const isNow = stepPlace == place
+
           return (
-            <StateRow
+            <ProfileStateRow
               key={otherState.id}
+              stateId={otherState.id}
+              isNow={isNow}
               onChoose={onChoose}
-              place={place}
-              state={otherState}
-              stepPlace={stepPlace}
-            />
+              style={styles.stateRow}
+            >
+              <View
+                aria-hidden={true}
+                style={[
+                  styles.rowStep,
+                  stepPlace <= place && styles.rowStepReached,
+                ]}
+              />
+
+              <View style={styles.rowWords}>
+                <Text style={[styles.rowLabel, isNow && styles.rowLabelNow]}>
+                  {otherState.label}
+                </Text>
+
+                {otherState.description != null && (
+                  <Text style={styles.rowDescription}>
+                    {otherState.description}
+                  </Text>
+                )}
+              </View>
+
+              <View style={styles.rowMark}>
+                {isNow && <CheckIcon height={16} width={16} />}
+              </View>
+            </ProfileStateRow>
           )
         })}
 
@@ -291,84 +214,6 @@ function StateMenu({
         <ActionRows actions={actions} />
       </DropdownMenuContent>
     </DropdownMenu>
-  )
-}
-
-function NextStep({
-  stateId,
-  children,
-}: {
-  stateId: string
-  children: ReactNode
-}) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <CrossFade name={stateId} style={styles.next}>
-      <View style={styles.nextPlace}>{children}</View>
-    </CrossFade>
-  )
-}
-
-function Track({ stepCount, place }: TrackProps) {
-  const styles = useStyles(createStyles)
-  const lineEnd = useSpring(readTrackEnd(place, TRACK), 'front')
-  const steps = Array.from(Array.from({ length: stepCount }).keys())
-
-  return (
-    <View aria-hidden={true} style={styles.track}>
-      {steps.map(function toStep(stepPlace) {
-        const width = readStepFill(lineEnd, stepPlace, TRACK)
-
-        return (
-          <View key={stepPlace} style={styles.step}>
-            <View style={[styles.stepFill, { width }]} />
-          </View>
-        )
-      })}
-    </View>
-  )
-}
-
-function StateRow({ state, stepPlace, place, onChoose }: StateRowProps) {
-  const styles = useStyles(createStyles)
-  const closeMenu = useContext(SharedCloseMenu)
-  const isNow = stepPlace == place
-
-  function chooseState() {
-    if (isNow == false) {
-      onChoose(state.id)
-    }
-
-    closeMenu?.()
-  }
-
-  return (
-    <PanelRow
-      isChosen={isNow}
-      onPress={chooseState}
-      role="menuitemradio"
-      style={styles.stateRow}
-    >
-      <View
-        aria-hidden={true}
-        style={[styles.rowStep, stepPlace <= place && styles.rowStepReached]}
-      />
-
-      <View style={styles.rowWords}>
-        <Text style={[styles.rowLabel, isNow && styles.rowLabelNow]}>
-          {state.label}
-        </Text>
-
-        {state.description != null && (
-          <Text style={styles.rowDescription}>{state.description}</Text>
-        )}
-      </View>
-
-      <View style={styles.rowMark}>
-        {isNow && <CheckIcon height={16} width={16} />}
-      </View>
-    </PanelRow>
   )
 }
 
@@ -403,6 +248,7 @@ function ActionRows({ actions }: ActionRowsProps) {
   })
 }
 
+// Three dots, for a header without states.
 function MoreActions({ actions, label }: MoreActionsProps) {
   const styles = useStyles(createStyles)
 
@@ -421,12 +267,10 @@ function MoreActions({ actions, label }: MoreActionsProps) {
 
 function ignorePress() {}
 
-const NO_STATES: readonly ProfileHeaderState[] = []
 const NO_ACTIONS: readonly ProfileHeaderAction[] = []
 const TRACK = { stepWidth: 11, gap: 3 }
 const TRACK_THICKNESS = 4
 const TOUCH_HEIGHT = 44
-const DOUBLE_PRESS_WITHIN = 400
 // With less room than this, the button moves below the title.
 const WORDS_COMFORT_WIDTH = 124
 const PANEL_WIDTH = 248

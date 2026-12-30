@@ -1,206 +1,40 @@
-import { type ReactNode, useEffect, useLayoutEffect } from 'react'
-import {
-  Animated,
-  Easing,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { rememberFocus } from '../device/loading-cover-focus'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import { StyleSheet, View } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
+import {
+  CoverArrival,
+  LoadingCoverBox,
+  type LoadingCoverProps,
+} from './loading-cover-parts'
 import { Spinner } from './spinner'
-import { useCoverVisible } from './use-cover-visible'
 
-// React Native's View types omit inert. React Native Web gives it to the element,
-// where it keeps the keyboard and the screen reader out.
-declare module 'react-native' {
-  interface ViewProps {
-    inert?: boolean
-  }
-}
-
-interface LoadingCoverProps {
-  children: ReactNode
-  busy: boolean
-  label: string
-  // Milliseconds until the cover shows. Touches stop at once.
-  delay?: number
-  style?: StyleProp<ViewStyle>
-}
-
-interface CoverPlateProps {
-  label: string
-}
-
-// The content only fades back, with nothing drawn over it, so the cover fits
-// every shape and the size never changes.
-export function LoadingCover({
-  children,
-  busy,
-  label,
-  delay = 300,
-  style,
-}: LoadingCoverProps) {
+export function LoadingCover(settings: LoadingCoverProps) {
   const styles = useStyles(createStyles)
-  const timeScale = useTimeScale()
-  const isVisible = useCoverVisible(busy, delay)
-  const contentOpacity = useAnimatedValue(1)
-
-  // Nothing can be pressed from the first moment until the cover is gone.
-  const isBlocked = busy || isVisible
-
-  useLayoutEffect(
-    function keepFocusForLater() {
-      if (isBlocked == false) {
-        return
-      }
-
-      const giveFocusBack = rememberFocus()
-
-      return giveFocusBack
-    },
-    [isBlocked],
-  )
-
-  useEffect(
-    function fadeContent() {
-      const fade = Animated.timing(contentOpacity, {
-        toValue: readContentOpacity(isVisible),
-        duration: FADE_MILLISECONDS * timeScale,
-        easing: Easing.out(Easing.quad),
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      fade.start()
-
-      return function stopFade() {
-        fade.stop()
-      }
-    },
-    [contentOpacity, isVisible, timeScale],
-  )
-
-  let spokenWords = ''
-
-  if (isVisible) {
-    spokenWords = label
-  }
 
   return (
-    <View aria-busy={busy} style={style}>
-      <Animated.View
-        aria-hidden={isBlocked}
-        inert={isBlocked}
-        pointerEvents={pickPointerEvents(isBlocked)}
-        style={[
-          styles.content,
-          hasOwnHeight(style) && styles.fillingContent,
-          { opacity: contentOpacity },
-        ]}
-      >
-        {children}
-      </Animated.View>
-
-      {isBlocked && (
-        <View style={styles.cover}>
-          {isVisible && <CoverPlate label={label} />}
-        </View>
-      )}
-
-      <Announcement words={spokenWords} />
-    </View>
-  )
-}
-
-function CoverPlate({ label }: CoverPlateProps) {
-  const styles = useStyles(createStyles)
-  const timeScale = useTimeScale()
-  const arrival = useAnimatedValue(0)
-
-  useEffect(
-    function arrive() {
-      const arriving = Animated.timing(arrival, {
-        toValue: 1,
-        duration: FADE_MILLISECONDS * timeScale,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      arriving.start()
-
-      return function stopArriving() {
-        arriving.stop()
+    <LoadingCoverBox
+      {...settings}
+      coverStyle={styles.cover}
+      coveredOpacity={COVERED_OPACITY}
+      plate={
+        <CoverArrival style={styles.plate}>
+          <View aria-hidden={true}>
+            <Spinner entrance="none" />
+          </View>
+          <Text numberOfLines={2} style={styles.label}>
+            {settings.label}
+          </Text>
+        </CoverArrival>
       }
-    },
-    [arrival, timeScale],
-  )
-
-  const scale = arrival.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0.94, 1],
-  })
-
-  return (
-    <Animated.View
-      style={[styles.plate, { opacity: arrival, transform: [{ scale }] }]}
-    >
-      <View aria-hidden={true}>
-        <Spinner entrance="none" />
-      </View>
-      <Text numberOfLines={2} style={styles.label}>
-        {label}
-      </Text>
-    </Animated.View>
+    />
   )
 }
 
-// The content fills a place with a height, such as a whole screen. Without one
-// a phone would stretch it over all the room that is left.
-function hasOwnHeight(style: StyleProp<ViewStyle>): boolean {
-  const outside = StyleSheet.flatten(style) ?? {}
-
-  return (
-    outside.height != null ||
-    outside.minHeight != null ||
-    outside.flex != null ||
-    outside.flexGrow != null
-  )
-}
-
-function readContentOpacity(isVisible: boolean): number {
-  if (isVisible) {
-    return COVERED_OPACITY
-  }
-
-  return 1
-}
-
-function pickPointerEvents(isBlocked: boolean): 'none' | 'auto' {
-  if (isBlocked) {
-    return 'none'
-  }
-
-  return 'auto'
-}
-
-const FADE_MILLISECONDS = 200
 const COVERED_OPACITY = 0.35
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
-    content: {
-      flexShrink: 1,
-    },
-    fillingContent: {
-      flexGrow: 1,
-    },
     cover: {
       ...StyleSheet.absoluteFill,
       alignItems: 'center',

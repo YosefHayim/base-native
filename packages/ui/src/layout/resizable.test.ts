@@ -1,7 +1,8 @@
 import { isValidElement, type ReactNode } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import { ResizablePanelGroup } from './resizable'
+import { ResizableHandle, ResizablePanel } from './resizable'
+import { ResizableGroupBox } from './resizable-parts'
 
 // The group is called as a plain function here, so state needs no renderer.
 vi.mock('react', async function keepReactWithPlainState(importOriginal) {
@@ -43,7 +44,17 @@ function countUses(node: unknown): number {
 }
 
 function appliesTheUserStyleOnce() {
-  const drawnGroup = ResizablePanelGroup({ children: null, style: userStyle })
+  const drawnGroup = ResizableGroupBox({
+    children: null,
+    style: userStyle,
+    panelType: ResizablePanel,
+    handleType: ResizableHandle,
+    handleThickness: 1,
+    rootStyle: {},
+    fillStyle: {},
+    acrossStyle: {},
+    downStyle: {},
+  })
 
   expect(countUses(drawnGroup)).toBe(1)
 }

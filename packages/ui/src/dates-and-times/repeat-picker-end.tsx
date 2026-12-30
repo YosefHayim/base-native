@@ -5,8 +5,10 @@ import { prepareStyles, useStyles } from '../design/design-provider'
 import { Stepper } from '../navigation/stepper'
 import { Text } from '../words-and-labels/text'
 import { Calendar } from './calendar'
+import { createDatePickerStyles } from './date-picker'
 import { DayField } from './date-picker-day-field'
 import { FloatingCalendar } from './date-picker-floating-calendar'
+import { SharedDatePickerLooks } from './date-picker-looks'
 import { RepeatChoice } from './repeat-picker-choice'
 import { RepeatLine } from './repeat-picker-line'
 import {
@@ -111,6 +113,7 @@ export function RepeatEnds({
 
 function EndDay({ day, firstDay, label, disabled, onDayChange }: EndDayProps) {
   const styles = useStyles(createStyles)
+  const dayLooks = useStyles(createDatePickerStyles)
   const field = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
 
@@ -128,33 +131,36 @@ function EndDay({ day, firstDay, label, disabled, onDayChange }: EndDayProps) {
   }
 
   return (
-    <View
-      ref={field}
-      collapsable={false}
-      style={[styles.day, disabled && styles.disabled]}
-    >
-      <DayField
-        day={day}
-        disabled={disabled}
-        isOpen={isOpen}
-        words={{ openCalendar: label, placeholder: '' }}
-        onPress={toggleCalendar}
-      />
-
-      <FloatingCalendar
-        anchorRef={field}
-        isOpen={isOpen}
-        onClose={closeCalendar}
+    // The day looks as it does in a date picker.
+    <SharedDatePickerLooks.Provider value={dayLooks}>
+      <View
+        ref={field}
+        collapsable={false}
+        style={[styles.day, disabled && styles.disabled]}
       >
-        <Calendar
-          entrance="none"
-          minDate={firstDay}
-          mode="single"
-          value={day}
-          onValueChange={takeDay}
+        <DayField
+          day={day}
+          disabled={disabled}
+          isOpen={isOpen}
+          words={{ openCalendar: label, placeholder: '' }}
+          onPress={toggleCalendar}
         />
-      </FloatingCalendar>
-    </View>
+
+        <FloatingCalendar
+          anchorRef={field}
+          isOpen={isOpen}
+          onClose={closeCalendar}
+        >
+          <Calendar
+            entrance="none"
+            minDate={firstDay}
+            mode="single"
+            value={day}
+            onValueChange={takeDay}
+          />
+        </FloatingCalendar>
+      </View>
+    </SharedDatePickerLooks.Provider>
   )
 }
 
@@ -189,3 +195,4 @@ function createStyles(design: Design) {
 }
 
 prepareStyles(createStyles)
+prepareStyles(createDatePickerStyles)

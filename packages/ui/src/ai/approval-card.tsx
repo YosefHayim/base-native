@@ -1,29 +1,23 @@
-import { type ReactNode, useEffect, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  type LayoutChangeEvent,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
 import { ApprovalAnswer } from './approval-card-answer'
 import { ChangeRow, HoldLine } from './approval-card-change-row'
 import { HoldButton, pickHoldColors } from './approval-card-hold-button'
+import {
+  ApprovalBox,
+  type ApprovalCardProps,
+  ApprovalFooter,
+  useApprovalCard,
+} from './approval-card-parts'
 import {
   type ApprovalChange,
   type ApprovalRisk,
@@ -36,146 +30,19 @@ import {
 
 export type { ApprovalChange, ApprovalRisk, ApprovalValue, ApprovalWords }
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    approvalCard: ApprovalCardWords
-  }
-}
-
-interface ApprovalCardWords extends ApprovalWords {
-  lowRisk: string
-  mediumRisk: string
-  highRisk: string
-}
-
-const englishWords = {
-  hold: 'Hold to approve',
-  pressAgain: 'Press again',
-  decline: 'Decline',
-  approved: 'Approved',
-  declined: 'Declined',
-  expired: 'Expired',
-  before: 'Before',
-  after: 'After',
-  lowRisk: 'Low risk',
-  mediumRisk: 'Medium risk',
-  highRisk: 'High risk',
-  // Only heard, with a screen reader.
-  hint: 'Press and hold to approve',
-}
-
-interface ApprovalCardProps {
-  title: string
-  changes: readonly ApprovalChange[]
-  description?: string
-  icon?: ReactNode
-  risk?: ApprovalRisk
-  riskLabel?: string
-  value?: ApprovalValue
-  defaultValue?: ApprovalValue
-  onValueChange?: (value: ApprovalValue) => void
-  timeLabel?: string
-  words?: SomeWords<ApprovalCardWords>
-  style?: StyleProp<ViewStyle>
-}
-
-interface RiskLineProps {
-  risk: ApprovalRisk
-  words: string
-}
-
-export function ApprovalCard({
-  title,
-  changes,
-  description,
-  icon = <PencilMark />,
-  risk = 'low',
-  riskLabel: passedRiskLabel,
-  value,
-  defaultValue = 'waiting',
-  onValueChange,
-  timeLabel,
-  words: passedWords,
-  style,
-}: ApprovalCardProps) {
+export function ApprovalCard(settings: ApprovalCardProps) {
+  const {
+    title,
+    changes,
+    description,
+    icon = <PencilMark />,
+    risk = 'low',
+    style,
+  } = settings
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const locale = useLocale()
-  const timeScale = useTimeScale()
-
-  const [shownValue, changeValue] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
-  const [pressTime, setPressTime] = useState('')
-  const [buttonsWidth, setButtonsWidth] = useState(0)
-
-  const shownLabels = useWords('approvalCard', englishWords, passedWords)
-  const riskLabel = passedRiskLabel ?? pickRiskWords(risk, shownLabels)
-  const answerWords = pickAnswerWords(shownValue, shownLabels)
-  const isWaiting = shownValue == 'waiting'
-  const isApproved = shownValue == 'approved'
+  const card = useApprovalCard(settings)
   const holdColors = pickHoldColors(risk, design)
-  const changeWords = changes.map(listChangeWords)
-  const question = JSON.stringify([
-    title,
-    description,
-    risk,
-    riskLabel,
-    changeWords,
-  ])
-
-  // How much of the hold is done. The button, the line and the ticks follow it.
-  const progress = useAnimatedValue(Number(isApproved))
-
-  useEffect(
-    function followAnswer() {
-      const settling = Animated.timing(progress, {
-        toValue: Number(isApproved),
-        duration: SETTLE_MILLISECONDS * timeScale,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      settling.start()
-    },
-    [isApproved, progress, timeScale],
-  )
-
-  function rememberButtonsWidth(event: LayoutChangeEvent) {
-    if (isWaiting) {
-      setButtonsWidth(event.nativeEvent.layout.width)
-    }
-  }
-
-  function pickTime() {
-    if (timeLabel != null) {
-      return timeLabel
-    }
-
-    // Nobody pressed anything when a card expires.
-    if (shownValue == 'expired') {
-      return ''
-    }
-
-    return pressTime
-  }
-
-  function answer(nextValue: ApprovalValue) {
-    setPressTime(readClock(locale))
-
-    changeValue(nextValue)
-  }
-
-  function handleApprove() {
-    answer('approved')
-  }
-
-  function handleDecline() {
-    answer('declined')
-  }
 
   function showChange(change: ApprovalChange, place: number) {
     return (
@@ -184,17 +51,17 @@ export function ApprovalCard({
         changeCount={changes.length}
         color={holdColors.plate}
         key={change.label}
-        words={shownLabels}
+        words={card.words}
         markColor={holdColors.ink}
         place={place}
-        progress={progress}
-        value={shownValue}
+        progress={card.progress}
+        value={card.value}
       />
     )
   }
 
   return (
-    <View style={[styles.card, style]}>
+    <ApprovalBox card={card} style={[styles.card, style]}>
       <View style={styles.head}>
         <View style={styles.rail}>
           <View style={styles.agent}>{icon}</View>
@@ -203,7 +70,7 @@ export function ApprovalCard({
               changeCount={changes.length}
               color={holdColors.plate}
               place={0}
-              progress={progress}
+              progress={card.progress}
             />
           )}
         </View>
@@ -218,43 +85,46 @@ export function ApprovalCard({
 
       {changes.map(showChange)}
 
-      <RiskLine risk={risk} words={riskLabel} />
+      <RiskLine risk={risk} words={card.riskLabel} />
 
-      <View onLayout={rememberButtonsWidth} style={styles.footer}>
-        {isWaiting && (
+      <ApprovalFooter card={card} style={styles.footer}>
+        {card.isWaiting && (
           <>
             <Button
               entrance="none"
-              label={shownLabels.decline}
-              onPress={handleDecline}
+              label={card.words.decline}
+              onPress={card.decline}
               size="lg"
               style={styles.decline}
               variant="outline"
             />
             <HoldButton
-              words={shownLabels}
-              onApprove={handleApprove}
-              progress={progress}
-              question={question}
+              words={card.words}
+              onApprove={card.approve}
+              progress={card.progress}
+              question={card.question}
               risk={risk}
             />
           </>
         )}
 
-        {isWaiting == false && (
+        {card.isWaiting == false && (
           <ApprovalAnswer
-            buttonsWidth={buttonsWidth}
+            buttonsWidth={card.buttonsWidth}
             colors={holdColors}
-            timeLabel={pickTime()}
-            value={shownValue}
-            words={answerWords}
+            timeLabel={card.shownTime}
+            value={card.value}
+            words={card.answerWords}
           />
         )}
-      </View>
-
-      <Announcement words={answerWords} />
-    </View>
+      </ApprovalFooter>
+    </ApprovalBox>
   )
+}
+
+interface RiskLineProps {
+  risk: ApprovalRisk
+  words: string
 }
 
 function RiskLine({ risk, words }: RiskLineProps) {
@@ -305,51 +175,8 @@ function PencilMark() {
   )
 }
 
-const SETTLE_MILLISECONDS = 320
 const SPACE_BELOW_HEADING = 20
 const RISK_BAR_HEIGHTS = [5, 9, 13]
-
-function listChangeWords({ label, before, after }: ApprovalChange) {
-  return [label, before, after]
-}
-
-function pickRiskWords(risk: ApprovalRisk, words: ApprovalCardWords): string {
-  switch (risk) {
-    case 'low':
-      return words.lowRisk
-
-    case 'medium':
-      return words.mediumRisk
-
-    case 'high':
-      return words.highRisk
-  }
-}
-
-function pickAnswerWords(value: ApprovalValue, words: ApprovalWords): string {
-  switch (value) {
-    case 'waiting':
-      return ''
-
-    case 'approved':
-      return words.approved
-
-    case 'declined':
-      return words.declined
-
-    case 'expired':
-      return words.expired
-  }
-}
-
-function readClock(locale: string | undefined): string {
-  const clock = new Intl.DateTimeFormat(locale, {
-    hour: 'numeric',
-    minute: '2-digit',
-  })
-
-  return clock.format(new Date())
-}
 
 function createStyles(design: Design) {
   const riskLineHeight = design.labelSize + 4

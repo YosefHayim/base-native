@@ -1,130 +1,53 @@
-import type { ReactNode } from 'react'
-import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import { Entrance } from '../motion/entrance'
+import { TagClose, type TagProps } from './tag-parts'
 import { Text } from './text'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    tag: TagWords
-  }
-}
-
-interface TagWords {
-  removeTag: (label: string) => string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  removeTag(label: string) {
-    return `Remove ${label}`
-  },
-}
-
-interface TagProps {
-  label: string
-  onRemove?: () => void
-  words?: SomeWords<TagWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface TagCloseProps {
-  label: string
-  words: SomeWords<TagWords> | undefined
-  onRemove: () => void
-}
-
-interface PressState {
-  pressed: boolean
-}
-
-function TagClose({ label, onRemove, words: passedWords }: TagCloseProps) {
+export function Tag({ label, onRemove, words, style, entrance }: TagProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const words = useWords('tag', englishWords, passedWords)
-  const closeSide = 12
-  const closeStrokeWidth = 1.5
-
-  function pickCloseLook({ pressed }: PressState) {
-    if (pressed) {
-      return [styles.close, styles.closePressed]
-    }
-
-    return styles.close
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={words.removeTag(label)}
-      accessibilityRole="button"
-      hitSlop={design.actionGap}
-      onPress={onRemove}
-      style={pickCloseLook}
-    >
-      <Svg height={closeSide} viewBox="0 0 12 12" width={closeSide}>
-        <Path
-          d="M3 3 L9 9 M9 3 L3 9"
-          stroke={design.mutedForeground}
-          strokeLinecap="round"
-          strokeWidth={closeStrokeWidth}
-        />
-      </Svg>
-    </Pressable>
-  )
-}
-
-function TagFrame({ children }: { children: ReactNode }) {
-  const styles = useStyles(createStyles)
-
-  return <View style={styles.tag}>{children}</View>
-}
-
-export function Tag({
-  label,
-  onRemove,
-  words: passedWords,
-  style,
-  entrance,
-}: TagProps) {
-  const styles = useStyles(createStyles)
-  const closePress = onRemove ?? null
-
-  if (closePress != null) {
-    return (
-      <Entrance preset={entrance} style={style}>
-        <View style={[styles.tag, styles.closableTag]}>
-          <Text numberOfLines={1} style={styles.label}>
-            {label}
-          </Text>
-          <TagClose label={label} words={passedWords} onRemove={closePress} />
-        </View>
-      </Entrance>
-    )
-  }
 
   return (
     <Entrance preset={entrance} style={style}>
-      <TagFrame>
+      <View style={[styles.tag, onRemove != null && styles.closableTag]}>
         <Text numberOfLines={1} style={styles.label}>
           {label}
         </Text>
-      </TagFrame>
+        {onRemove != null && (
+          <TagClose
+            label={label}
+            words={words}
+            onRemove={onRemove}
+            style={styles.close}
+            pressedStyle={styles.closePressed}
+          >
+            <Svg height={CROSS_SIZE} viewBox="0 0 12 12" width={CROSS_SIZE}>
+              <Path
+                d="M3 3 L9 9 M9 3 L3 9"
+                stroke={design.mutedForeground}
+                strokeLinecap="round"
+                strokeWidth={CROSS_LINE_WIDTH}
+              />
+            </Svg>
+          </TagClose>
+        )}
+      </View>
     </Entrance>
   )
 }
 
+const CROSS_SIZE = 12
+const CROSS_LINE_WIDTH = 1.5
+
+// The circle around the cross, which is pressed.
 const CLOSE_SIZE = 18
 
 function createStyles(design: Design) {

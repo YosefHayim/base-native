@@ -8,13 +8,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
+import { useLocale } from '../design/locale'
 import {
+  type Design,
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { useLocale } from '../design/locale'
+} from '../design/touchmade'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'

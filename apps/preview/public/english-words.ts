@@ -1220,7 +1220,7 @@ export const language = createLanguage({
       remove: 'Remove',
       clear: 'Clear',
       // Between the last two choices, such as "Travel or Food".
-      or(earlier: string, last: string) {
+      or(earlier, last) {
         return `${earlier} or ${last}`
       },
     },
@@ -3186,6 +3186,19 @@ export const language = createLanguage({
       apple: 'Continue with Apple',
       google: 'Continue with Google',
       passkey: 'Use a passkey',
+      'email-link': 'Email me a link',
+      phone: 'Text me a code',
+      github: 'Continue with GitHub',
+      gitlab: 'Continue with GitLab',
+      microsoft: 'Continue with Microsoft',
+      facebook: 'Continue with Facebook',
+      linkedin: 'Continue with LinkedIn',
+      discord: 'Continue with Discord',
+      slack: 'Continue with Slack',
+      spotify: 'Continue with Spotify',
+      twitch: 'Continue with Twitch',
+      tiktok: 'Continue with TikTok',
+      x: 'Continue with X',
     },
     scrollProgress: {
       sections: 'Sections',

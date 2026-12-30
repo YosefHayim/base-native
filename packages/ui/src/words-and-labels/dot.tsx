@@ -1,5 +1,5 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
   type Presence,

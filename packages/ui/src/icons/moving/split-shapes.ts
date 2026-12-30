@@ -1,6 +1,23 @@
-import { line } from '../icon-shapes'
+import { straightLines } from '../icon-shapes'
 
 // The still download is one line. Here it is in two, so the arrow can fall into
 // the tray. A test keeps them equal to the still icon.
-export const downloadArrowShapes = [line('M12 4v11.5M7.5 11l4.5 4.5 4.5-4.5')]
-export const downloadTrayShapes = [line('M4.5 20h15')]
+export const downloadArrowShapes = [
+  straightLines(
+    [
+      [12, 4],
+      [12, 15.5],
+    ],
+    [
+      [7.5, 11],
+      [12, 15.5],
+      [16.5, 11],
+    ],
+  ),
+]
+export const downloadTrayShapes = [
+  straightLines([
+    [4.5, 20],
+    [19.5, 20],
+  ]),
+]

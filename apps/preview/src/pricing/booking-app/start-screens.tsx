@@ -225,7 +225,8 @@ export function SignIn({ business, onNext, onBack }: AppScreenProps) {
           <AppIcon color={business.color} name={business.name} side={56} />
         </View>
       }
-      onApple={onNext}
+      ways={['apple']}
+      onSignInWith={onNext}
       onBack={onBack}
       onForgotPassword={onNext}
       onSignIn={handleSignIn}

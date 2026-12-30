@@ -1,345 +1,305 @@
-import { useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { StyleSheet, View } from 'react-native'
+
 import { Button } from '../buttons/button'
-import { type ButtonStatus, StatusButton } from '../buttons/status-button'
-import type { Design } from '../design/design'
+import { StatusButton } from '../buttons/status-button'
 import {
+  type Design,
   prepareStyles,
+  useDesign,
   useStyles,
-  useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
+} from '../design/touchmade'
 import { Skeleton } from '../feedback/skeleton'
-import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { CheckMark } from '../icons/check-mark'
+import { Icon } from '../icons/icon'
+import { Badge } from '../words-and-labels/badge'
 import { Text } from '../words-and-labels/text'
-import { useDevicesNow } from './signed-in-devices-now'
-import { DeviceRow, SignOutQuestion } from './signed-in-devices-row'
 import {
-  findDevice,
-  hasKnownPlace,
-  listOtherDevices,
-  type SignedInDevice,
-  writeLastActive,
-} from './signed-in-devices-rules'
-import {
-  englishSignedInDevicesWords,
-  type SignedInDevicesWords,
-} from './signed-in-devices-words'
-import { type SignOutTarget, useDeviceSignOut } from './use-device-sign-out'
+  AllOthersSheet,
+  type AllOthersSignOut,
+  type DeviceEntry,
+  DeviceItem,
+  DeviceItems,
+  type DeviceList,
+  DeviceSheet,
+  LoadingBox,
+  SignedInDevicesFrame,
+  type SignedInDevicesProps,
+} from './signed-in-devices-parts'
+import type { SignedInDevicesWords } from './signed-in-devices-words'
 
 export type { SignedInDevice } from './signed-in-devices-rules'
 
-interface SignedInDevicesProps {
-  devices: readonly SignedInDevice[]
-  // The device in somebody's hand. It stands first and can't sign itself out.
-  thisDeviceId?: string | null
-  // How the list itself is doing.
-  status?: 'ready' | 'loading' | 'failed'
-  onRetry?: () => void
-  onSignOut?: (deviceId: string) => Promise<void> | void
-  onSignOutOthers?: () => Promise<void> | void
-  // The clock of the device decides without it.
-  now?: Date
-  label?: string
-  words?: SomeWords<SignedInDevicesWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
 export function SignedInDevices({
-  devices,
-  thisDeviceId = null,
-  status = 'ready',
   onRetry,
-  onSignOut,
-  onSignOutOthers,
-  now: passedNow,
-  label,
-  words: passedWords,
   style,
-  entrance,
+  ...settings
 }: SignedInDevicesProps) {
   const styles = useStyles(createStyles)
-  const vibrate = useVibration()
-  const locale = useLocale()
-  const now = useDevicesNow(passedNow)
-  const words = useWords(
-    'signedInDevices',
-    englishSignedInDevicesWords,
-    passedWords,
-  )
-  const [spokenWords, setSpokenWords] = useState('')
 
-  const thisDevice = findDevice(devices, thisDeviceId)
-  const otherDevices = listOtherDevices(devices, thisDeviceId)
-  const otherIds = otherDevices.map(readId)
-  const { areRowsStill, pressParts } = useMovedRowGuard(otherIds.join(' '))
-  const signOut = useDeviceSignOut({
-    deviceIds: devices.map(readId),
-    otherIds,
-    onSignOut,
-    onSignOutOthers,
-    onDone: function sayDone(target) {
-      vibrate('success')
-      setSpokenWords(describeDone(target))
-    },
-    onFail: function sayFailure(target) {
-      vibrate('warning')
-      setSpokenWords(describeFailure(target))
-    },
-  })
-  const {
-    steps,
-    asked,
-    failedIds,
-    haveOthersFailed,
-    isLeavingAll,
-    remainingCount,
-  } = signOut
-  const isSomeoneLeaving = Object.values(steps).includes('leaving')
-  const isAskingAboutAll = asked != null && asked.deviceId == null
-  const isEasyToMistake =
-    onSignOut != null && thisDevice == null && devices.length > 0
-  // The app can load the list again after a failure, and then they may be gone.
-  const hasFailedForAll = haveOthersFailed && remainingCount > 0
-
-  function describeDone({ deviceId }: SignOutTarget): string {
-    if (deviceId == null) {
-      return words.othersSignedOut
-    }
-
-    return words.signedOutDevice(nameDevice(deviceId))
-  }
-
-  function describeFailure({ deviceId }: SignOutTarget): string {
-    if (deviceId == null) {
-      return words.othersNotSignedOut
-    }
-
-    return `${nameDevice(deviceId)}: ${words.notSignedOut}`
-  }
-
-  function nameDevice(deviceId: string): string {
-    return findDevice(devices, deviceId)?.name ?? ''
-  }
-
-  function askAbout(target: SignOutTarget, question: string) {
-    if (areRowsStill()) {
-      signOut.ask(target)
-      setSpokenWords(question)
-    }
-  }
-
-  function takeBack() {
-    signOut.takeBack()
-    setSpokenWords('')
-  }
-
-  // Without knowing this device, "all others" could be this one too.
-  function canSignOutOthers(): boolean {
-    if (onSignOutOthers == null || thisDevice == null) {
-      return false
-    }
-
-    // One other device has its own button.
-    if (onSignOut != null && isLeavingAll == false) {
-      return remainingCount > 1
-    }
-
-    return remainingCount > 0
-  }
-
-  function showOtherDevice(device: SignedInDevice) {
-    const question = words.question(device.name)
-
-    if (asked?.deviceId == device.id) {
-      return (
-        <SignOutQuestion
-          question={question}
-          words={words}
-          onCancel={takeBack}
-          onSignOut={function confirm() {
-            if (areRowsStill()) {
-              signOut.signOut(device.id)
-            }
-          }}
-        />
-      )
-    }
-
-    let askFirst: (() => void) | undefined
-
-    if (onSignOut != null) {
-      askFirst = function askAboutDevice() {
-        askAbout({ deviceId: device.id }, question)
-      }
-    }
-
+  function showProblem(words: SignedInDevicesWords) {
     return (
-      <DeviceRow
-        device={device}
-        isThisDevice={false}
-        lastActive={now && writeLastActive(device, { now, locale, words })}
-        step={steps[device.id] ?? null}
-        words={words}
-        onSignOut={askFirst}
-      />
-    )
-  }
-
-  function showList() {
-    if (devices.length == 0) {
-      return <Text style={styles.note}>{words.empty}</Text>
-    }
-
-    return (
-      <View role="list">
-        {thisDevice != null && (
-          <View role="listitem">
-            <DeviceRow
-              device={thisDevice}
-              isThisDevice={true}
-              lastActive={words.activeNow}
-              step={null}
-              words={words}
-            />
-          </View>
-        )}
-
-        {otherDevices.map(function showDevice(device, place) {
-          const isRuled = place > 0 || thisDevice != null
-          let sheetName = 'device'
-
-          if (asked?.deviceId == device.id) {
-            sheetName = 'question'
-          }
-
-          return (
-            <View
-              key={device.id}
-              role="listitem"
-              style={isRuled && styles.ruled}
-            >
-              <CrossFade name={sheetName}>{showOtherDevice(device)}</CrossFade>
-
-              {failedIds.includes(device.id) && (
-                <Text style={styles.failed}>{words.notSignedOut}</Text>
-              )}
-            </View>
-          )
-        })}
-
-        {otherDevices.length == 0 && (
-          <Text style={[styles.note, styles.ruled]}>{words.noOthers}</Text>
+      <View style={[styles.card, styles.problem]}>
+        <Text style={styles.problemWords}>{words.failed}</Text>
+        {onRetry != null && (
+          <Button
+            entrance="none"
+            label={words.tryAgain}
+            size="sm"
+            variant="outline"
+            onPress={onRetry}
+          />
         )}
       </View>
     )
   }
 
-  function showAllOthers() {
-    const question = words.othersQuestion(remainingCount)
-
-    if (isAskingAboutAll) {
-      return (
-        <View style={styles.card}>
-          <SignOutQuestion
-            question={question}
-            words={words}
-            onCancel={takeBack}
-            onSignOut={signOut.signOutOthers}
-          />
-        </View>
-      )
-    }
-
-    let buttonStatus: ButtonStatus = 'idle'
-
-    if (isLeavingAll) {
-      buttonStatus = 'loading'
-    }
-
-    return (
-      <StatusButton
-        disabled={isSomeoneLeaving && isLeavingAll == false}
-        entrance="none"
-        label={words.signOutOthers}
-        status={buttonStatus}
-        variant="outline"
-        onPress={function askAboutAll() {
-          askAbout({ deviceId: null }, question)
-        }}
-      />
-    )
-  }
-
   return (
-    <Entrance preset={entrance} style={[styles.whole, style]}>
-      <Text accessibilityRole="header" style={styles.title}>
-        {label ?? words.title}
-      </Text>
-
-      <CrossFade name={status}>
-        {status == 'loading' && <LoadingDevices label={words.loading} />}
-
-        {status == 'failed' && (
-          <View style={[styles.card, styles.problem]}>
-            <Text style={styles.problemWords}>{words.failed}</Text>
-            {onRetry != null && (
-              <Button
-                entrance="none"
-                label={words.tryAgain}
-                size="sm"
-                variant="outline"
-                onPress={onRetry}
-              />
-            )}
-          </View>
-        )}
-
-        {status == 'ready' && (
-          <View {...pressParts} style={styles.parts}>
-            {isEasyToMistake && (
-              <Text style={styles.quietLine}>{words.thisDeviceUnknown}</Text>
-            )}
-
-            <View style={styles.card}>{showList()}</View>
-
-            {canSignOutOthers() && (
-              <CrossFade name={`others-${isAskingAboutAll}`}>
-                {showAllOthers()}
-              </CrossFade>
-            )}
-
-            {hasFailedForAll && (
-              <Text style={styles.failedAll}>{words.othersNotSignedOut}</Text>
-            )}
-
-            {hasKnownPlace(devices) && (
-              <Text style={styles.quietLine}>{words.placeNote}</Text>
-            )}
-          </View>
-        )}
-      </CrossFade>
-
-      <Announcement words={spokenWords} />
-    </Entrance>
+    <SignedInDevicesFrame
+      {...settings}
+      listStyle={styles.parts}
+      renderList={showList}
+      renderLoading={showLoading}
+      renderProblem={showProblem}
+      style={[styles.whole, style]}
+      titleStyle={styles.title}
+    />
   )
 }
 
-interface LoadingDevicesProps {
-  label: string
+function showLoading(words: SignedInDevicesWords) {
+  return <LoadingDevices label={words.loading} />
 }
 
-function LoadingDevices({ label }: LoadingDevicesProps) {
+function showList(list: DeviceList) {
+  return <ReadyDevices list={list} />
+}
+
+function ReadyDevices({ list }: { list: DeviceList }) {
+  const styles = useStyles(createStyles)
+  const { words, thisDevice, otherDevices, allOthers } = list
+
+  return (
+    <>
+      {list.isEasyToMistake && (
+        <Text style={styles.quietLine}>{words.thisDeviceUnknown}</Text>
+      )}
+
+      <View style={styles.card}>
+        {list.isEmpty && <Text style={styles.note}>{words.empty}</Text>}
+
+        {list.isEmpty == false && (
+          <DeviceItems>
+            {thisDevice != null && (
+              <DeviceItem>
+                <DeviceRow
+                  entry={thisDevice}
+                  isThisDevice={true}
+                  words={words}
+                />
+              </DeviceItem>
+            )}
+
+            {otherDevices.map(function showDevice(entry, place) {
+              const isRuled = place > 0 || thisDevice != null
+
+              return (
+                <DeviceItem
+                  key={entry.device.id}
+                  style={isRuled && styles.ruled}
+                >
+                  <DeviceSheet isAsking={entry.isAsking}>
+                    {entry.isAsking && (
+                      <SignOutQuestion
+                        question={entry.question}
+                        words={words}
+                        onCancel={entry.takeBack}
+                        onSignOut={entry.signOut}
+                      />
+                    )}
+                    {entry.isAsking == false && (
+                      <DeviceRow
+                        entry={entry}
+                        isThisDevice={false}
+                        words={words}
+                      />
+                    )}
+                  </DeviceSheet>
+
+                  {entry.hasFailed && (
+                    <Text style={styles.failed}>{words.notSignedOut}</Text>
+                  )}
+                </DeviceItem>
+              )
+            })}
+
+            {otherDevices.length == 0 && (
+              <Text style={[styles.note, styles.ruled]}>{words.noOthers}</Text>
+            )}
+          </DeviceItems>
+        )}
+      </View>
+
+      {allOthers != null && (
+        <SignOutAllOthers allOthers={allOthers} words={words} />
+      )}
+
+      {list.hasFailedForAll && (
+        <Text style={styles.failedAll}>{words.othersNotSignedOut}</Text>
+      )}
+
+      {list.hasPlaceNote && (
+        <Text style={styles.quietLine}>{words.placeNote}</Text>
+      )}
+    </>
+  )
+}
+
+interface DeviceRowProps {
+  entry: DeviceEntry
+  isThisDevice: boolean
+  words: SignedInDevicesWords
+}
+
+function DeviceRow({ entry, isThisDevice, words }: DeviceRowProps) {
+  const design = useDesign()
+  const styles = useStyles(createStyles)
+  const { device, appAndPlace, lastActive, isGone, askToSignOut } = entry
+  const { name, icon = 'globe' } = device
+
+  return (
+    <View style={styles.row}>
+      <View aria-hidden={true} style={[styles.picture, isGone && styles.quiet]}>
+        <Icon
+          color={design.foreground}
+          height={ICON_SIDE}
+          name={icon}
+          width={ICON_SIDE}
+        />
+      </View>
+
+      <View style={styles.words}>
+        <View style={styles.nameLine}>
+          <Text style={[styles.name, isGone && styles.goneName]}>{name}</Text>
+          {isThisDevice && (
+            <Badge entrance="none" variant="secondary">
+              {words.thisDevice}
+            </Badge>
+          )}
+        </View>
+        <Text style={styles.line}>{appAndPlace}</Text>
+        {lastActive != null && <Text style={styles.line}>{lastActive}</Text>}
+      </View>
+
+      {isGone && (
+        <View style={styles.gone}>
+          <CheckMark color={design.mutedForeground} />
+          <Text style={styles.line}>{words.signedOut}</Text>
+        </View>
+      )}
+
+      {isGone == false && askToSignOut != null && (
+        <StatusButton
+          entrance="none"
+          label={words.signOut}
+          size="sm"
+          status={entry.buttonStatus}
+          variant="outline"
+          onPress={askToSignOut}
+        />
+      )}
+    </View>
+  )
+}
+
+interface SignOutQuestionProps {
+  question: string
+  words: SignedInDevicesWords
+  onCancel: () => void
+  onSignOut: () => void
+}
+
+// Nobody can take a sign-out back, so it asks first. The safe answer comes
+// first, where the focus of the keys lands.
+function SignOutQuestion({
+  question,
+  words,
+  onCancel,
+  onSignOut,
+}: SignOutQuestionProps) {
   const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={label} role="status" style={styles.card}>
+    <View style={styles.question}>
+      <View style={styles.questionWords}>
+        <Text style={styles.name}>{question}</Text>
+        <Text style={styles.line}>{words.warning}</Text>
+      </View>
+
+      <View style={styles.answers}>
+        <Button
+          entrance="none"
+          label={words.cancel}
+          size="sm"
+          variant="outline"
+          onPress={onCancel}
+        />
+        <Button
+          entrance="none"
+          label={words.signOut}
+          size="sm"
+          variant="destructive"
+          onPress={onSignOut}
+        />
+      </View>
+    </View>
+  )
+}
+
+interface SignOutAllOthersProps {
+  allOthers: AllOthersSignOut
+  words: SignedInDevicesWords
+}
+
+function SignOutAllOthers({ allOthers, words }: SignOutAllOthersProps) {
+  const styles = useStyles(createStyles)
+  const { isAsking, isLeaving } = allOthers
+  let buttonStatus: 'idle' | 'loading' = 'idle'
+
+  if (isLeaving) {
+    buttonStatus = 'loading'
+  }
+
+  return (
+    <AllOthersSheet isAsking={isAsking}>
+      {isAsking && (
+        <View style={styles.card}>
+          <SignOutQuestion
+            question={allOthers.question}
+            words={words}
+            onCancel={allOthers.takeBack}
+            onSignOut={allOthers.signOut}
+          />
+        </View>
+      )}
+      {isAsking == false && (
+        <StatusButton
+          disabled={allOthers.isBlocked}
+          entrance="none"
+          label={words.signOutOthers}
+          status={buttonStatus}
+          variant="outline"
+          onPress={allOthers.ask}
+        />
+      )}
+    </AllOthersSheet>
+  )
+}
+
+function LoadingDevices({ label }: { label: string }) {
+  const styles = useStyles(createStyles)
+
+  return (
+    <LoadingBox label={label} style={styles.card}>
       {LOADING_NAME_WIDTHS.map(function showRow(nameWidth, place) {
         return (
           <View
@@ -360,15 +320,15 @@ function LoadingDevices({ label }: LoadingDevicesProps) {
           </View>
         )
       })}
-    </View>
+    </LoadingBox>
   )
 }
 
-function readId({ id }: SignedInDevice): string {
-  return id
-}
-
 const LOADING_NAME_WIDTHS = [132, 96, 148] as const
+const PICTURE_SIDE = 40
+const ICON_SIDE = 20
+const ROW_PADDING = 12
+const ROW_GAP = 12
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -407,6 +367,69 @@ function createStyles(design: Design) {
       color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: ROW_GAP,
+      padding: ROW_PADDING,
+    },
+    picture: {
+      width: PICTURE_SIDE,
+      height: PICTURE_SIDE,
+      alignSelf: 'flex-start',
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+      backgroundColor: design.secondary,
+    },
+    quiet: {
+      opacity: design.disabledOpacity,
+    },
+    words: {
+      flex: 1,
+      minWidth: 0,
+      gap: 1,
+    },
+    nameLine: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 8,
+      rowGap: 2,
+    },
+    name: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+      lineHeight: Math.round(design.labelSize * 1.4),
+    },
+    goneName: {
+      color: design.mutedForeground,
+    },
+    line: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+    gone: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+    },
+    question: {
+      gap: ROW_GAP,
+      padding: ROW_PADDING,
+    },
+    questionWords: {
+      gap: 1,
+    },
+    answers: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: design.actionGap,
     },
     // Under the first letter of the name.
     failed: {

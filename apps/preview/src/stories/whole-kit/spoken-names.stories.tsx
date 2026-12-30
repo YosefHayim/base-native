@@ -20,6 +20,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from 'touchmade/dropdown-menu'
+import { Field, FieldLabel } from 'touchmade/field'
 import {
   InputGroup,
   InputGroupButton,
@@ -32,6 +33,7 @@ import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
 import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 import { Sheet, SheetContent, SheetTrigger } from 'touchmade/sheet'
 import { Switch } from 'touchmade/switch'
+import { TextField } from 'touchmade/text-field'
 import { Textarea } from 'touchmade/textarea'
 import { Toggle } from 'touchmade/toggle'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
@@ -46,6 +48,9 @@ const WORDS = {
   rome: 'Rome',
   news: 'News by email',
   terms: 'I accept the terms',
+  days: 'Days you work',
+  monday: 'Monday',
+  nickname: 'Nickname',
 }
 
 const RUST = {
@@ -180,6 +185,29 @@ function LabelledSettings() {
   )
 }
 
+function ignoreSwitching() {}
+
+function LabelledByItsField() {
+  return (
+    <View style={styles.column}>
+      <Field orientation="horizontal">
+        <Checkbox />
+        <FieldLabel>{WORDS.terms}</FieldLabel>
+      </Field>
+
+      <Field>
+        <FieldLabel>{WORDS.days}</FieldLabel>
+        <Checkbox label={WORDS.monday} />
+      </Field>
+
+      <Field orientation="horizontal">
+        <FieldLabel>{WORDS.news}</FieldLabel>
+        <Switch checked={false} onCheckedChange={ignoreSwitching} />
+      </Field>
+    </View>
+  )
+}
+
 function AccentColor() {
   return (
     <ColorPicker defaultValue={RUST.name} swatches={[RUST]}>
@@ -250,6 +278,47 @@ async function findEachByItsVisibleLabel({ canvas }: PlayStep) {
 export const ALabelNamesItsSwitchAndCheckbox: Story = {
   render: LabelledSettings,
   play: findEachByItsVisibleLabel,
+}
+
+async function findEachByItsField({ canvas }: PlayStep) {
+  const terms = await canvas.findByRole('checkbox', { name: WORDS.terms })
+  const monday = canvas.getByRole('checkbox', { name: WORDS.monday })
+
+  await expect(terms).toBeInTheDocument()
+  await expect(monday).toBeInTheDocument()
+
+  const news = canvas.getByRole('switch', { name: WORDS.news })
+
+  await expect(news).toBeInTheDocument()
+}
+
+export const AFieldNamesItsCheckboxWithoutAnId: Story = {
+  render: LabelledByItsField,
+  play: findEachByItsField,
+}
+
+function ignoreTyping() {}
+
+function TextFieldInItsField() {
+  return (
+    <View style={styles.column}>
+      <Field>
+        <FieldLabel>{WORDS.nickname}</FieldLabel>
+        <TextField value="" placeholder="" onChangeText={ignoreTyping} />
+      </Field>
+    </View>
+  )
+}
+
+async function findTextFieldByItsField({ canvas }: PlayStep) {
+  const nickname = await canvas.findByRole('textbox', { name: WORDS.nickname })
+
+  await expect(nickname).toBeInTheDocument()
+}
+
+export const AFieldNamesItsTextFieldWithoutAnId: Story = {
+  render: TextFieldInItsField,
+  play: findTextFieldByItsField,
 }
 
 export const NamedWithoutWords: Story = { play: findEachByName }

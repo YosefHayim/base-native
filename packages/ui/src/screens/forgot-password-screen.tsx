@@ -1,52 +1,22 @@
-import { type ReactNode, useRef, useState } from 'react'
-import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  type TextInputInstance,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
+import { type ReactNode, useState } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
 import { Text } from '../words-and-labels/text'
-import { suggestEmail } from './email-typo'
+import { ForgotPasswordForm } from './forgot-password-form'
+import {
+  type ForgotPasswordWords,
+  useForgotPasswordWords,
+} from './forgot-password-screen-words'
 import { ScreenButton } from './screen-button'
-import { ScreenField } from './screen-field'
 import { ScreenFrame } from './screen-frame'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
+import { ScreenSendAgain } from './screen-send-again'
 import { useResendWait } from './use-resend-wait'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    forgotPasswordScreen: ForgotPasswordWords
-  }
-}
-
-export interface ForgotPasswordWords
-  extends ScreenSendAgainWords,
-    Pick<SharedWords, 'back'> {
-  title: string
-  line: string
-  email: string
-  emailPlaceholder: string
-  // Stands before an address that looks mistyped, such as anna@gmial.com.
-  didYouMean: string
-  sendLink: string
-  sentTitle: string
-  sentLine: (email: string) => string
-  sentAgain: string
-  backToSignIn: string
-  emailMissing: string
-  emailIncomplete: string
-  failed: string
-}
+export type { ForgotPasswordWords } from './forgot-password-screen-words'
 
 interface ForgotPasswordScreenProps {
   defaultEmail?: string
@@ -60,29 +30,6 @@ interface ForgotPasswordScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords = {
-  title: 'Forgot your password?',
-  line: 'Type your email and we’ll send you a link to choose a new one.',
-  email: 'Email',
-  emailPlaceholder: 'you@example.com',
-  didYouMean: 'Did you mean',
-  sendLink: 'Send the link',
-  sentTitle: 'Check your email',
-  // Never say whether an account exists. That tells a stranger who uses the app.
-  sentLine: function writeSentLine(email: string) {
-    return `If there is an account for ${email}, a link is on its way. It can take a minute, and it may be in your spam folder.`
-  },
-  sendAgain: 'Send it again',
-  sendAgainIn: function writeSendAgainIn(timeLeft: string) {
-    return `Send again in ${timeLeft}`
-  },
-  sentAgain: 'Sent once more',
-  otherEmail: 'Use another email',
-  backToSignIn: 'Back to sign in',
-  emailMissing: 'Type your email first',
-  emailIncomplete: 'This email isn’t complete, like name@example.com',
-  failed: 'That didn’t go through. Check your connection and try again.',
-}
 const SECONDS_BEFORE_SENDING_AGAIN = 30
 
 export function ForgotPasswordScreen({
@@ -91,58 +38,38 @@ export function ForgotPasswordScreen({
   onBack,
   picture,
   insets = NO_INSETS,
-  words,
+  words: passedWords,
   autoFocus = true,
   style,
 }: ForgotPasswordScreenProps) {
   const styles = useStyles(createStyles)
-  const shownWords = useWords('forgotPasswordScreen', englishWords, words)
+  const words = useForgotPasswordWords(passedWords)
+  // Kept here, so it is still typed after coming back from "sent".
   const [email, setEmail] = useState(defaultEmail)
   const [sentCount, setSentCount] = useState(0)
-  const emailField = useRef<TextInputInstance>(null)
   const resendWait = useResendWait(SECONDS_BEFORE_SENDING_AGAIN)
-  const { isSending, problem, setProblem, clearProblem, send } = useScreenSend(
-    shownWords.failed,
-  )
+  const { isSending, problem, clearProblem, send } = useScreenSend(words.failed)
 
   const trimmedEmail = email.trim()
-  const suggestedEmail = suggestEmail(email)
 
-  function changeEmail(typedEmail: string) {
+  function countSending() {
+    setSentCount(function addOne(countBefore) {
+      return countBefore + 1
+    })
+    resendWait.startAgain()
+  }
+
+  function showSent(typedEmail: string) {
     setEmail(typedEmail)
-    clearProblem()
+    countSending()
   }
 
-  function takeSuggestion() {
-    if (suggestedEmail != null) {
-      changeEmail(suggestedEmail)
-    }
-  }
-
-  function showEmailProblem(message: string) {
-    setProblem({ message })
-    emailField.current?.focus()
-  }
-
-  async function sendLink() {
-    if (trimmedEmail == '') {
-      showEmailProblem(shownWords.emailMissing)
-      return
-    }
-
-    if (looksLikeEmail(trimmedEmail) == false) {
-      showEmailProblem(shownWords.emailIncomplete)
-      return
-    }
-
+  async function sendAgain() {
     await send(async function askForLink() {
       const foundProblem = await onSend({ email: trimmedEmail })
 
       if (foundProblem == null) {
-        setSentCount(function addOne(countBefore) {
-          return countBefore + 1
-        })
-        resendWait.startAgain()
+        countSending()
       }
 
       return foundProblem
@@ -155,15 +82,15 @@ export function ForgotPasswordScreen({
   }
 
   if (sentCount > 0) {
-    const sentLine = shownWords.sentLine(trimmedEmail)
+    const sentLine = words.sentLine(trimmedEmail)
     const isSentAgain = sentCount > 1 && problem == null && isSending == false
 
     return (
       <ScreenFrame
-        words={{ back: shownWords.back }}
+        words={{ back: words.back }}
         footer={
           onBack != null && (
-            <ScreenButton label={shownWords.backToSignIn} onPress={onBack} />
+            <ScreenButton label={words.backToSignIn} onPress={onBack} />
           )
         }
         insets={insets}
@@ -172,25 +99,25 @@ export function ForgotPasswordScreen({
         picture={picture}
         placement="middle"
         style={style}
-        title={shownWords.sentTitle}
+        title={words.sentTitle}
         onBack={typeOtherEmail}
       >
-        <Announcement words={`${shownWords.sentTitle}. ${sentLine}`} />
+        <Announcement words={`${words.sentTitle}. ${sentLine}`} />
 
         <View>
           <ScreenSendAgain
             isCentered
             isSending={isSending}
             secondsLeft={resendWait.secondsLeft}
-            words={shownWords}
+            words={words}
             onOtherEmail={typeOtherEmail}
-            onSendAgain={sendLink}
+            onSendAgain={sendAgain}
           />
 
           <View accessibilityLiveRegion="polite">
             {isSentAgain && (
               <Text style={[styles.quietWords, styles.centeredWords]}>
-                {shownWords.sentAgain}
+                {words.sentAgain}
               </Text>
             )}
             {problem != null && (
@@ -205,75 +132,29 @@ export function ForgotPasswordScreen({
   }
 
   return (
-    <ScreenFrame
-      words={{ back: shownWords.back }}
-      footer={
-        <ScreenButton
-          isWaiting={isSending}
-          label={shownWords.sendLink}
-          onPress={sendLink}
-        />
-      }
-      insets={insets}
-      line={shownWords.line}
-      picture={picture}
-      style={style}
-      title={shownWords.title}
-      onBack={onBack}
-    >
-      <View>
-        <ScreenField
-          autoCapitalize="none"
-          autoComplete="email"
-          autoCorrect={false}
-          autoFocus={autoFocus}
-          inputMode="email"
-          label={shownWords.email}
-          placeholder={shownWords.emailPlaceholder}
-          problem={problem?.message}
-          readOnly={isSending}
-          ref={emailField}
-          returnKeyType="send"
-          submitBehavior="submit"
-          textContentType="username"
-          value={email}
-          onChangeText={changeEmail}
-          onSubmitEditing={sendLink}
-        />
-
-        {/* A mistyped address never gets the link, and the screen may not say so. */}
-        <View accessibilityLiveRegion="polite">
-          {suggestedEmail != null && (
-            <Pressable
-              accessibilityRole="button"
-              style={styles.suggestion}
-              onPress={takeSuggestion}
-            >
-              <Text style={styles.quietWords}>
-                {shownWords.didYouMean}{' '}
-                <Text style={styles.suggestedEmail}>{suggestedEmail}</Text>
-              </Text>
-            </Pressable>
-          )}
-        </View>
-      </View>
-    </ScreenFrame>
-  )
-}
-
-// Only a quick look. Whether the address is real shows when the email arrives.
-function looksLikeEmail(email: string) {
-  const [name, domain] = email.split('@')
-
-  if (name == null || name == '' || domain == null) {
-    return false
-  }
-
-  return (
-    domain.includes('.') &&
-    domain.startsWith('.') == false &&
-    domain.endsWith('.') == false &&
-    email.includes(' ') == false
+    <ForgotPasswordForm
+      autoFocus={autoFocus}
+      defaultEmail={email}
+      words={passedWords}
+      onSend={onSend}
+      onSent={showSent}
+      placeParts={function showPage({ field, sendButton }) {
+        return (
+          <ScreenFrame
+            words={{ back: words.back }}
+            footer={sendButton}
+            insets={insets}
+            line={words.line}
+            picture={picture}
+            style={style}
+            title={words.title}
+            onBack={onBack}
+          >
+            {field}
+          </ScreenFrame>
+        )
+      }}
+    />
   )
 }
 
@@ -281,16 +162,6 @@ function createStyles(design: Design) {
   const styles = StyleSheet.create({
     centeredWords: {
       textAlign: 'center',
-    },
-    suggestion: {
-      minHeight: 44,
-      justifyContent: 'center',
-      marginTop: 4,
-    },
-    suggestedEmail: {
-      color: design.foreground,
-      fontWeight: '600',
-      textDecorationLine: 'underline',
     },
     quietWords: {
       color: design.mutedForeground,

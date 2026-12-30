@@ -46,6 +46,10 @@
         "text": "{firstPrice} for the first {firstBuyers} buyers, then {laterPrice}, in US dollars. You pay once. There is no subscription."
       },
       {
+        "name": "Lifetime access",
+        "text": "The price also covers every paid template and paid component that we release later, for as long as we release them. We don’t promise how many there will be, or when."
+      },
+      {
         "name": "Who you pay",
         "text": "Polar Software, Inc., a company in the United States. It sells you our app, takes the payment and gives you the invoice."
       },

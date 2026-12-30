@@ -22,7 +22,7 @@ import { Text } from '../words-and-labels/text'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 
-interface ScreenFrameProps {
+export interface ScreenFrameProps {
   // Without it, the screen draws its own title.
   title?: string
   line?: string | undefined

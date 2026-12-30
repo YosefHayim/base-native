@@ -1,7 +1,6 @@
 import { type ReactNode, useContext } from 'react'
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'

@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const deleteShapes = [
   line('M4 7h16M9 7V5.5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2V7'),

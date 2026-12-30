@@ -1,419 +1,98 @@
-import {
-  type ComponentRef,
-  type RefObject,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react'
-import {
-  Animated,
-  I18nManager,
-  type LayoutChangeEvent,
-  Modal,
-  Platform,
-  ScrollView,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
+
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import type { SharedWords, SomeWords } from '../design/language'
-import { keepBetween } from '../device/keep-between'
-import { readStatusBarHeight } from '../device/status-bar-height'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
 import {
-  bringTargetIntoView,
-  followPageMoves,
-  keepReaderOnCard,
-  moveReaderToCard,
-} from './feature-tour-page'
+  type FeatureTourProps,
+  type TourCardProps,
+  TourReadingArea,
+  TourWindow,
+} from './feature-tour-parts'
 
-export interface FeatureTourStep {
-  target: RefObject<ViewInstance | null>
-  title: string
-  text: string
-}
+export { type FeatureTourStep, placeTourCard } from './feature-tour-parts'
 
-interface FeatureTourProps {
-  steps: readonly FeatureTourStep[]
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (nextOpen: boolean) => void
-  step?: number
-  defaultStep?: number
-  onStepChange?: (nextStep: number) => void
-  words?: SomeWords<FeatureTourWords>
-  style?: StyleProp<ViewStyle>
-}
-
-interface TourStageProps {
-  shownStep: FeatureTourStep
-  place: number
-  isLastStep: boolean
-  progress: string
-  forwardLabel: string
-  backLabel: string
-  skipLabel: string
-  onForward: () => void
-  onBack: () => void
-  onSkip: () => void
-  style: StyleProp<ViewStyle>
-}
-
-interface TourSize {
-  width: number
-  height: number
-}
-
-interface TourRect extends TourSize {
-  x: number
-  y: number
-}
-
-interface MeasuredStep {
-  place: number
-  target: TourRect | null
-}
-
-interface TourSpotlightProps {
-  target: TourRect
-  place: number
-  stageWidth: number
-}
-
-export function FeatureTour({
-  steps,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  step,
-  defaultStep = 0,
-  onStepChange,
-  words: passedWords,
-  style,
-}: FeatureTourProps) {
-  const words = useWords('featureTour', englishWords, passedWords)
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
-  const [place, changeStep] = useOwnValue(step, defaultStep, onStepChange)
-  const isMotionReduced = useReducedMotion()
-  const isOnScreen = useIsOnScreen()
-
-  const shownStep = steps[place]
-  const isLastStep = place == steps.length - 1
-
-  // The next time it opens, the tour starts from the beginning.
-  function closeTour() {
-    changeOpen(false)
-    changeStep(defaultStep)
-  }
-
-  function goForward() {
-    if (isLastStep) {
-      closeTour()
-      return
-    }
-
-    changeStep(place + 1)
-  }
-
-  function goBack() {
-    changeStep(place - 1)
-  }
-
-  function pickForwardLabel() {
-    if (isLastStep) {
-      return words.done
-    }
-
-    return words.next
-  }
-
-  if (isOpen == false || isOnScreen == false || shownStep == null) {
-    return null
-  }
+export function FeatureTour(settings: FeatureTourProps) {
+  const styles = useStyles(createStyles)
 
   return (
-    <Modal
-      animationType={pickModalMotion(isMotionReduced)}
-      navigationBarTranslucent
-      onRequestClose={closeTour}
-      statusBarTranslucent
-      transparent
-      visible
-    >
-      <TourStage
-        backLabel={words.back}
-        forwardLabel={pickForwardLabel()}
-        isLastStep={isLastStep}
-        onBack={goBack}
-        onForward={goForward}
-        onSkip={closeTour}
-        place={place}
-        progress={words.progress(place + 1, steps.length)}
-        shownStep={shownStep}
-        skipLabel={words.skip}
-        style={style}
-      />
-    </Modal>
+    <TourWindow
+      {...settings}
+      Card={TourCard}
+      cardStyle={styles.card}
+      scrimStyle={styles.scrim}
+      spotlightStyle={styles.spotlight}
+    />
   )
 }
 
-function TourStage({
-  shownStep,
-  place,
-  isLastStep,
+// The card of one step: how far along, the words, then the buttons.
+function TourCard({
+  title,
+  text,
   progress,
   forwardLabel,
   backLabel,
   skipLabel,
+  canGoBack,
+  canSkip,
   onForward,
   onBack,
   onSkip,
-  style,
-}: TourStageProps) {
+}: TourCardProps) {
   const styles = useStyles(createStyles)
-  const direction = useDirection()
-  const stageRef = useRef<ViewInstance | null>(null)
-  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
-  const wordsRef = useRef<ViewInstance | null>(null)
-  const [stageSize, setStageSize] = useState<TourSize | null>(null)
-  const [cardHeight, setCardHeight] = useState(0)
-  const [measuredStep, setMeasuredStep] = useState<MeasuredStep | null>(null)
-
-  const { target } = shownStep
-  const isReady = stageSize != null && measuredStep != null && cardHeight > 0
-
-  useEffect(function startReading() {
-    if (wordsRef.current != null) {
-      moveReaderToCard(wordsRef.current)
-    }
-  }, [])
-
-  useEffect(
-    function followTarget() {
-      if (stageSize == null) {
-        return
-      }
-
-      function measureStep() {
-        measureOnStage(target.current, stageRef.current, function keep(rect) {
-          setMeasuredStep({ place, target: rect })
-        })
-      }
-
-      if (target.current != null) {
-        bringTargetIntoView(target.current)
-      }
-
-      if (wordsRef.current != null) {
-        keepReaderOnCard(wordsRef.current)
-      }
-
-      scrollRef.current?.scrollTo({ y: 0, animated: false })
-      measureStep()
-
-      return followPageMoves(measureStep)
-    },
-    [place, target, stageSize],
-  )
-
-  function rememberStageSize(event: LayoutChangeEvent) {
-    const { width, height } = event.nativeEvent.layout
-
-    setStageSize({ width, height })
-  }
-
-  function rememberCardHeight(event: LayoutChangeEvent) {
-    setCardHeight(event.nativeEvent.layout.height)
-  }
-
-  const stage = stageSize ?? NO_SIZE
-  const measuredPlace = measuredStep?.place ?? place
-  const measuredTarget = measuredStep?.target ?? null
-  const cardSize = { width: readCardWidth(stage.width), height: cardHeight }
-  const cardPlace = placeTourCard({ target: measuredTarget, cardSize, stage })
-  const cardStart = turnForPhone(cardPlace.x, cardSize.width, stage.width)
-
-  const cardLook = {
-    width: cardSize.width,
-    left: useTourGlide(cardStart, measuredPlace),
-    top: useTourGlide(cardPlace.y, measuredPlace),
-  }
 
   return (
-    <View
-      collapsable={false}
-      onLayout={rememberStageSize}
-      ref={stageRef}
-      style={[styles.stage, isReady == false && styles.unmeasured]}
-    >
-      {measuredTarget == null && <View style={styles.scrim} />}
-
-      {measuredTarget != null && (
-        <TourSpotlight
-          place={measuredPlace}
-          stageWidth={stage.width}
-          target={measuredTarget}
-        />
-      )}
-
-      <Animated.View
-        accessibilityViewIsModal
-        dir={direction}
-        onLayout={rememberCardHeight}
-        style={[styles.card, cardLook, pickTallestCard(stageSize), style]}
-      >
-        <View style={styles.top}>
-          <Text style={styles.progress}>{progress}</Text>
-          {isLastStep == false && (
-            <Button
-              entrance="none"
-              label={skipLabel}
-              onPress={onSkip}
-              size="sm"
-              variant="ghost"
-            />
-          )}
-        </View>
-
-        <ScrollView
-          alwaysBounceVertical={false}
-          ref={scrollRef}
-          style={styles.scrolledWords}
-        >
-          <View
-            accessibilityLiveRegion="polite"
-            accessible
-            ref={wordsRef}
-            style={styles.words}
-            tabIndex={-1}
-          >
-            <Text style={styles.title}>{shownStep.title}</Text>
-            <Text style={styles.text}>{shownStep.text}</Text>
-          </View>
-        </ScrollView>
-
-        <View style={styles.actions}>
-          {place > 0 && (
-            <Button
-              entrance="none"
-              label={backLabel}
-              onPress={onBack}
-              size="sm"
-              variant="outline"
-            />
-          )}
+    <>
+      <View style={styles.top}>
+        <Text style={styles.progress}>{progress}</Text>
+        {canSkip && (
           <Button
             entrance="none"
-            label={forwardLabel}
-            onPress={onForward}
+            label={skipLabel}
+            onPress={onSkip}
             size="sm"
+            variant="ghost"
           />
-        </View>
-      </Animated.View>
-    </View>
+        )}
+      </View>
+
+      <TourReadingArea scrollStyle={styles.scrolledWords} style={styles.words}>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.text}>{text}</Text>
+      </TourReadingArea>
+
+      <View style={styles.actions}>
+        {canGoBack && (
+          <Button
+            entrance="none"
+            label={backLabel}
+            onPress={onBack}
+            size="sm"
+            variant="outline"
+          />
+        )}
+        <Button
+          entrance="none"
+          label={forwardLabel}
+          onPress={onForward}
+          size="sm"
+        />
+      </View>
+    </>
   )
 }
-
-// The dark around the part is the shadow of one empty frame, so the frame can
-// have round corners and travel to the next part.
-function TourSpotlight({ target, place, stageWidth }: TourSpotlightProps) {
-  const styles = useStyles(createStyles)
-
-  const width = target.width + SPOTLIGHT_ROOM * 2
-  const height = target.height + SPOTLIGHT_ROOM * 2
-  const left = turnForPhone(target.x - SPOTLIGHT_ROOM, width, stageWidth)
-  const top = target.y - SPOTLIGHT_ROOM
-
-  const placeLook = {
-    left: useTourGlide(left, place),
-    top: useTourGlide(top, place),
-    width: useTourGlide(width, place),
-    height: useTourGlide(height, place),
-  }
-
-  return <Animated.View style={[styles.spotlight, placeLook]} />
-}
-
-// Travels when the step changes. When the page scrolls or gets another size it
-// is there at once.
-function useTourGlide(goal: number, place: number): Animated.Value {
-  const isMotionReduced = useReducedMotion()
-  const timeScale = useTimeScale()
-  const shownPlace = useRef(place)
-  const isGliding = useRef(false)
-  const position = useAnimatedValue(goal)
-
-  useEffect(
-    function goToGoal() {
-      const isNewStep = shownPlace.current != place
-      const shouldGlide = isNewStep || isGliding.current
-
-      shownPlace.current = place
-
-      if (isMotionReduced || shouldGlide == false) {
-        position.setValue(goal)
-        return
-      }
-
-      isGliding.current = true
-
-      // The size and the corner of a view cannot move on the native driver.
-      Animated.timing(position, {
-        toValue: goal,
-        duration: GLIDE_MILLISECONDS * timeScale,
-        useNativeDriver: false,
-      }).start(function rememberArrival({ finished }) {
-        if (finished) {
-          isGliding.current = false
-        }
-      })
-    },
-    [goal, isMotionReduced, place, position, timeScale],
-  )
-
-  return position
-}
-
-const GLIDE_MILLISECONDS = 240
-const SPOTLIGHT_ROOM = 6
-const SCREEN_MARGIN = 16
-const CARD_GAP = 12
-const WIDEST_CARD = 320
 
 // Reaches past the edges of the largest screen.
 const SCRIM_REACH = 6000
 
-const NO_SIZE: TourSize = { width: 0, height: 0 }
-
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
-    stage: {
-      flex: 1,
-      overflow: 'hidden',
-    },
-    unmeasured: {
-      opacity: 0,
-    },
     scrim: {
       ...StyleSheet.absoluteFill,
       backgroundColor: design.scrim,
     },
+    // The frame around the part. Its second shadow is the dark around it.
     spotlight: {
       position: 'absolute',
       borderRadius: design.radiusLarge,
@@ -452,7 +131,6 @@ function createStyles(design: Design) {
     },
     words: {
       gap: design.captionGap,
-      outlineWidth: 0,
     },
     title: {
       color: design.foreground,
@@ -474,153 +152,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-function pickModalMotion(isMotionReduced: boolean) {
-  if (isMotionReduced) {
-    return 'none'
-  }
-
-  return 'fade'
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    featureTour: FeatureTourWords
-  }
-}
-
-interface FeatureTourWords extends Pick<SharedWords, 'back' | 'done'> {
-  next: string
-  skip: string
-  progress: (stepNumber: number, stepCount: number) => string
-}
-
-const englishWords = {
-  next: 'Next',
-  skip: 'Skip',
-  progress: function writeProgress(stepNumber: number, stepCount: number) {
-    return `${stepNumber} of ${stepCount}`
-  },
-}
-
-function readCardWidth(stageWidth: number): number {
-  return Math.min(WIDEST_CARD, stageWidth - SCREEN_MARGIN * 2)
-}
-
-function pickTallestCard(stageSize: TourSize | null) {
-  if (stageSize == null) {
-    return null
-  }
-
-  return { maxHeight: stageSize.height - SCREEN_MARGIN * 2 }
-}
-
-interface TourCardRoom {
-  target: TourRect | null
-  cardSize: TourSize
-  stage: TourSize
-}
-
-// Under the part when there is room, otherwise above it, then beside it. A part
-// that fills the screen gets the card over its lower end.
-export function placeTourCard({ target, cardSize, stage }: TourCardRoom) {
-  const centeredX = (stage.width - cardSize.width) / 2
-  const centeredY = (stage.height - cardSize.height) / 2
-
-  if (target == null) {
-    return { x: centeredX, y: centeredY }
-  }
-
-  const lastX = stage.width - cardSize.width - SCREEN_MARGIN
-  const lastY = stage.height - cardSize.height - SCREEN_MARGIN
-  const distance = SPOTLIGHT_ROOM + CARD_GAP
-
-  // A card too large for the screen keeps its start in sight.
-  const farthestX = Math.max(lastX, SCREEN_MARGIN)
-  const farthestY = Math.max(lastY, SCREEN_MARGIN)
-
-  const alignedX = target.x + (target.width - cardSize.width) / 2
-  const alignedY = target.y + (target.height - cardSize.height) / 2
-  const x = keepBetween(alignedX, SCREEN_MARGIN, farthestX)
-  const y = keepBetween(alignedY, SCREEN_MARGIN, farthestY)
-
-  const underTarget = target.y + target.height + distance
-  const aboveTarget = target.y - distance - cardSize.height
-  const rightOfTarget = target.x + target.width + distance
-  const leftOfTarget = target.x - distance - cardSize.width
-
-  if (underTarget <= lastY) {
-    return { x, y: keepBetween(underTarget, SCREEN_MARGIN, farthestY) }
-  }
-
-  if (aboveTarget >= SCREEN_MARGIN) {
-    return { x, y: keepBetween(aboveTarget, SCREEN_MARGIN, farthestY) }
-  }
-
-  if (rightOfTarget <= lastX) {
-    return { x: keepBetween(rightOfTarget, SCREEN_MARGIN, farthestX), y }
-  }
-
-  if (leftOfTarget >= SCREEN_MARGIN) {
-    return { x: keepBetween(leftOfTarget, SCREEN_MARGIN, farthestX), y }
-  }
-
-  return { x, y: lastY }
-}
-
-// A phone that reads from right to left counts `left` from the right side. A
-// browser does not.
-function turnForPhone(left: number, width: number, stageWidth: number) {
-  if (Platform.OS == 'web' || I18nManager.isRTL == false) {
-    return left
-  }
-
-  return stageWidth - left - width
-}
-
-// Measures from the corner of the stage, which covers the status bar.
-function measureOnStage(
-  target: ViewInstance | null,
-  stage: ViewInstance | null,
-  onMeasured: (rect: TourRect | null) => void,
-) {
-  if (target == null || stage == null) {
-    onMeasured(null)
-    return
-  }
-
-  stage.measureInWindow(function measureTarget(stageX, stageY) {
-    target.measureInWindow(function keepRect(x, y, width, height) {
-      if (width == 0 || height == 0) {
-        onMeasured(null)
-        return
-      }
-
-      const top = y - stageY + readStatusBarHeight()
-
-      onMeasured({ x: x - stageX, y: top, width, height })
-    })
-  })
-}
-
-// A web page that is built ahead of time cannot hold a modal, so there the tour
-// waits for the screen.
-function useIsOnScreen(): boolean {
-  return useSyncExternalStore(subscribeToNothing, readOnScreen, readOnServer)
-}
-
-function subscribeToNothing() {
-  return function stopListening() {}
-}
-
-function readOnScreen() {
-  return true
-}
-
-function readOnServer() {
-  return false
 }
 
 prepareStyles(createStyles)

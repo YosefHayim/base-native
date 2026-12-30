@@ -1,8 +1,8 @@
 import { type ReactNode, useLayoutEffect } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { useDesign } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
+import { useCalendarLooks } from './calendar-looks'
 import {
   createRestingRange,
   isRangeStill,
@@ -31,7 +31,7 @@ export function CalendarRangeBand({
   onGrowingChange,
   showDayOnMark,
 }: CalendarRangeBandProps) {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
   const design = useDesign()
   const daySide = design.controlHeight
 
@@ -70,8 +70,8 @@ export function CalendarRangeBand({
 
     return [
       styles.piece,
-      piece.hasStart && stretch.start == start && styles.roundStart,
-      piece.hasEnd && stretch.end == end && styles.roundEnd,
+      piece.hasStart && stretch.start == start && looks.growingRoundStart,
+      piece.hasEnd && stretch.end == end && looks.growingRoundEnd,
       place,
     ]
   }
@@ -83,7 +83,7 @@ export function CalendarRangeBand({
       return (
         <View
           key={piece.week}
-          style={[styles.days, pickPieceLook(piece, wholeRange)]}
+          style={[looks.growingDays, pickPieceLook(piece, wholeRange)]}
         />
       )
     })
@@ -95,7 +95,11 @@ export function CalendarRangeBand({
       return (
         <View
           key={piece.week}
-          style={[styles.lastDay, pickPieceLook(piece, stretch)]}
+          style={[
+            styles.lastDay,
+            looks.growingEnd,
+            pickPieceLook(piece, stretch),
+          ]}
         >
           {listTouchedDays(piece).map(function showDay({ place, start: left }) {
             return (
@@ -130,35 +134,18 @@ export function CalendarRangeBand({
   )
 }
 
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    band: {
-      ...StyleSheet.absoluteFill,
-    },
-    aboveTheDays: {
-      zIndex: 1,
-    },
-    piece: {
-      position: 'absolute',
-    },
-    days: {
-      backgroundColor: design.secondary,
-    },
-    lastDay: {
-      backgroundColor: design.primary,
-      overflow: 'hidden',
-    },
-    roundStart: {
-      borderStartStartRadius: design.radiusMedium,
-      borderEndStartRadius: design.radiusMedium,
-    },
-    roundEnd: {
-      borderStartEndRadius: design.radiusMedium,
-      borderEndEndRadius: design.radiusMedium,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
+// Only where the pieces lie. Their colors and corners come from calendar.tsx.
+const styles = StyleSheet.create({
+  band: {
+    ...StyleSheet.absoluteFill,
+  },
+  aboveTheDays: {
+    zIndex: 1,
+  },
+  piece: {
+    position: 'absolute',
+  },
+  lastDay: {
+    overflow: 'hidden',
+  },
+})

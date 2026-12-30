@@ -2,45 +2,29 @@ import { type ReactNode, useEffect, useState } from 'react'
 import {
   AccessibilityInfo,
   Platform,
-  Pressable,
   type StyleProp,
   StyleSheet,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useLocale } from '../design/locale'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
-import type { PaywallPeriod } from './paywall-dates'
-import { PaywallPaymentLine } from './paywall-payment-line'
-import { PaywallPlanChoice } from './paywall-plan-choice'
-import {
-  englishPaywallScreenWords,
-  type PaywallWords,
-} from './paywall-screen-words'
+import { PaymentLine } from './payment-line'
+import { PaywallLinks } from './paywall-links'
+import { type PaywallWords, usePaywallWords } from './paywall-screen-words'
+import { PlanChoice } from './plan-choice'
+import { findChosenPlan, type PaywallPlan } from './plan-choice-parts'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'
 import { useScreenHeight } from './use-screen-height'
-
-export interface PaywallPlan {
-  id: string
-  name: string
-  // As the store gives it, with its currency.
-  price: string
-  period: PaywallPeriod
-  line?: string
-  trialDays?: number
-  // Only when your app really sends a reminder this many days before paying.
-  reminderDaysBefore?: number
-}
+import { WhatYouGet } from './what-you-get'
 
 export type { PaywallWords } from './paywall-screen-words'
+export type { PaywallPlan } from './plan-choice-parts'
 
 interface PaywallScreenProps {
   title: string
@@ -66,12 +50,6 @@ interface PaywallScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SmallLinkProps {
-  label: string
-  disabled: boolean
-  onPress: () => void
-}
-
 export function PaywallScreen({
   title,
   line,
@@ -84,20 +62,14 @@ export function PaywallScreen({
   onPrivacy,
   onClose,
   words: passedWords,
-  locale: passedLocale,
+  locale,
   today: chosenToday,
   picture,
   insets,
   style,
 }: PaywallScreenProps) {
-  const words = useWords(
-    'paywallScreen',
-    englishPaywallScreenWords,
-    passedWords,
-  )
-  const design = useDesign()
+  const words = usePaywallWords(passedWords)
   const styles = useStyles(createStyles)
-  const locale = useLocale(passedLocale)
   const { height } = useWindowDimensions()
   // There, a button that always shows would cover the plans. It follows them.
   const { screen, isLow, measure } = useScreenHeight()
@@ -112,11 +84,7 @@ export function PaywallScreen({
 
   const { isSending, problem, clearProblem, send } = useScreenSend(words.failed)
 
-  const chosenPlan =
-    plans.find(function isChosen(plan) {
-      return plan.id == chosenPlanId
-    }) ?? plans[0]
-
+  const chosenPlan = findChosenPlan(plans, chosenPlanId)
   const trialDays = chosenPlan?.trialDays ?? 0
 
   const periodWords = {
@@ -139,12 +107,6 @@ export function PaywallScreen({
     renewalWithPrice = renewal
       .replace('{price}', chosenPlan.price)
       .replace('{period}', periodWords[chosenPlan.period])
-  }
-
-  let restoreLabel = words.restore
-
-  if (isRestoring) {
-    restoreLabel = words.restoring
   }
 
   useEffect(
@@ -173,6 +135,11 @@ export function PaywallScreen({
     setIsRestoring(false)
   }
 
+  function choosePlan(planId: string) {
+    setChosenPlanId(planId)
+    clearProblem()
+  }
+
   const footer = (
     <View>
       <View accessibilityLiveRegion="polite">
@@ -190,18 +157,18 @@ export function PaywallScreen({
 
       <Text style={styles.renewal}>{renewalWithPrice}</Text>
 
-      <View style={styles.links}>
-        <SmallLink
-          disabled={isSending}
-          label={restoreLabel}
-          onPress={restore}
-        />
-        <SmallLink disabled={false} label={words.terms} onPress={onTerms} />
-        <SmallLink disabled={false} label={words.privacy} onPress={onPrivacy} />
-      </View>
+      <PaywallLinks
+        disabled={isSending}
+        restoring={isRestoring}
+        words={passedWords}
+        onRestore={restore}
+        onTerms={onTerms}
+        onPrivacy={onPrivacy}
+      />
     </View>
   )
 
+  // Each line inside the frame is one area. To take an area out, delete it.
   return (
     <View ref={screen} style={[styles.screen, style]} onLayout={measure}>
       <ScreenFrame
@@ -215,50 +182,20 @@ export function PaywallScreen({
         {...(isLow == false && { footer })}
       >
         <View style={[styles.parts, isShortPhone && styles.shortParts]}>
-          <View style={[styles.benefits, isShortPhone && styles.shortBenefits]}>
-            {benefits.map(function showBenefit(benefit) {
-              return (
-                <View key={benefit} style={styles.benefit}>
-                  <View style={styles.benefitSign}>
-                    <CheckIcon
-                      color={design.foreground}
-                      height={18}
-                      width={18}
-                    />
-                  </View>
-                  <Text style={styles.benefitWords}>{benefit}</Text>
-                </View>
-              )
-            })}
-          </View>
+          <WhatYouGet benefits={benefits} compact={isShortPhone} />
 
-          <View
-            accessibilityRole="radiogroup"
-            style={[styles.plans, isShortPhone && styles.shortPlans]}
-          >
-            {plans.map(function showPlan(plan) {
-              return (
-                <PaywallPlanChoice
-                  disabled={isSending}
-                  isChosen={plan == chosenPlan}
-                  isShortPhone={isShortPhone}
-                  key={plan.id}
-                  line={plan.line}
-                  name={plan.name}
-                  period={periodWords[plan.period]}
-                  price={plan.price}
-                  onChoose={function choosePlan() {
-                    setChosenPlanId(plan.id)
-                    clearProblem()
-                  }}
-                />
-              )
-            })}
-          </View>
+          <PlanChoice
+            chosenPlanId={chosenPlan?.id}
+            compact={isShortPhone}
+            disabled={isSending}
+            plans={plans}
+            words={passedWords}
+            onChoose={choosePlan}
+          />
 
           {chosenPlan != null && (
-            <PaywallPaymentLine
-              isShortPhone={isShortPhone}
+            <PaymentLine
+              compact={isShortPhone}
               key={chosenPlan.id}
               locale={locale}
               period={chosenPlan.period}
@@ -266,7 +203,7 @@ export function PaywallScreen({
               reminderDaysBefore={chosenPlan.reminderDaysBefore ?? 0}
               today={openedOn}
               trialDays={trialDays}
-              words={words}
+              words={passedWords}
             />
           )}
 
@@ -274,23 +211,6 @@ export function PaywallScreen({
         </View>
       </ScreenFrame>
     </View>
-  )
-}
-
-function SmallLink({ label, disabled, onPress }: SmallLinkProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-disabled={disabled}
-      disabled={disabled}
-      style={styles.link}
-      onPress={onPress}
-    >
-      <Text style={styles.linkWords}>{label}</Text>
-    </Pressable>
   )
 }
 
@@ -308,33 +228,6 @@ function createStyles(design: Design) {
       gap: 12,
       marginTop: -10,
     },
-    benefits: {
-      gap: 10,
-    },
-    shortBenefits: {
-      gap: 4,
-    },
-    benefit: {
-      flexDirection: 'row',
-      gap: 12,
-    },
-    // As high as the first line of words, so the check stands beside it.
-    benefitSign: {
-      height: 22,
-      justifyContent: 'center',
-    },
-    benefitWords: {
-      flex: 1,
-      color: design.foreground,
-      fontSize: 16,
-      lineHeight: 22,
-    },
-    plans: {
-      gap: 10,
-    },
-    shortPlans: {
-      gap: 8,
-    },
     problem: {
       paddingBottom: 12,
       color: design.destructiveInk,
@@ -349,23 +242,6 @@ function createStyles(design: Design) {
       fontSize: 14,
       lineHeight: 20,
       textAlign: 'center',
-    },
-    links: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      justifyContent: 'center',
-      columnGap: 20,
-    },
-    link: {
-      minWidth: 44,
-      minHeight: 44,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    linkWords: {
-      color: design.foreground,
-      fontSize: 14,
-      fontWeight: '500',
     },
   })
 

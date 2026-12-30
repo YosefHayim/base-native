@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 
 import { useDesign } from '../design/design-provider'
-import type { DrawnIconProps } from './drawn-icon'
+import type { DrawnIconProps } from './icon-shapes'
 import { ArrowDownIcon } from './single/arrow-down-glyph'
 import { ArrowUpIcon } from './single/arrow-up-glyph'
 import { ChevronDownIcon } from './single/chevron-down-glyph'

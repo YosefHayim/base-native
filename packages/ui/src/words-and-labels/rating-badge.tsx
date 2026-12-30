@@ -2,10 +2,14 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { RatingSize } from '../choices/rating-stars'
 import { keepRatingInRange } from '../choices/rating-stars-rules'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'

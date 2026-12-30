@@ -1,72 +1,17 @@
-import { type ComponentRef, useRef, useState } from 'react'
-import {
-  type KeyDownEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import {
-  prepareStyles,
-  useDesign,
-  useLanguage,
-  useStyles,
-  useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  type CalendarButtonVariant,
-  CalendarCaption,
-  type CalendarCaptionLayout,
-} from './calendar-caption'
-import type { CellKeyboard } from './calendar-cell'
+import { StyleSheet } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { WEEK_GAP } from './calendar-day-grid'
+import { SharedCalendarLooks } from './calendar-looks'
 import {
   CalendarDay,
   type CalendarDayButtonProps,
-  CalendarDayGrid,
-  CalendarWeekdays,
-  readDayGridSize,
-} from './calendar-day-grid'
-import {
-  type CalendarMode,
-  type CalendarSpan,
-  listMonthWeeks,
-  pickNextRange,
-  readMonthStart,
-  readOpeningMonth,
-} from './calendar-days'
-import { CalendarMonthChoices } from './calendar-month-choices'
-import { CalendarPageStack } from './calendar-page-stack'
-import {
-  type CalendarLimits,
-  type CalendarPage,
-  type CalendarView,
-  isPeriodAllowed,
-  isPeriodSame,
-  keepInsideLimits,
-  movePeriod,
-  type PageStep,
-  pickTabStop,
-  readArrowKeyStep,
-  turnPage,
-  writePageKey,
-} from './calendar-periods'
-import {
-  type CalendarWords,
-  englishCalendarWords,
-  readPageWords,
-  writePageTitle,
-} from './calendar-words'
+  CalendarHeading,
+  CalendarPageRoom,
+  type CalendarProps,
+  CalendarRoot,
+  CalendarTodayButton,
+} from './calendar-parts'
 
 export {
   isSameCalendarDay,
@@ -79,514 +24,105 @@ export {
 } from './calendar-days'
 export type { CalendarWords } from './calendar-words'
 
-interface CalendarBaseProps {
-  month?: Date
-  defaultMonth?: Date
-  onMonthChange?: (month: Date) => void
-  defaultView?: CalendarView
-  minDate?: Date
-  maxDate?: Date
-  showOutsideDays?: boolean
-  captionLayout?: CalendarCaptionLayout
-  buttonVariant?: CalendarButtonVariant
-  showToday?: boolean
-  words?: SomeWords<CalendarWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface CalendarSingleProps extends CalendarBaseProps {
-  mode?: 'single'
-  value?: Date | null
-  onValueChange?: (day: Date) => void
-}
-
-interface CalendarRangeProps extends CalendarBaseProps {
-  mode: 'range'
-  value?: CalendarSpan | null
-  onValueChange?: (span: CalendarSpan) => void
-}
-
-type CalendarProps = CalendarSingleProps | CalendarRangeProps
-
-interface CalendarRoomProps extends CalendarBaseProps {
-  mode: CalendarMode
-  selectedDay: Date | null
-  selectedSpan: CalendarSpan | null
-  onDayChoose: (day: Date) => void
-  onTodayChoose: (today: Date) => void
-}
-
-interface CalendarPagesProps extends CalendarRoomProps {
-  today: Date
-  leastWeekCount: number
-}
-
-interface TodayButtonProps {
-  label: string
-  isDisabled: boolean
-  onPress: () => void
-}
-
-// Where the arrow keys are, and whether that place still has to take the focus.
-interface GridFocus {
-  date: Date | null
-  isWanted: boolean
-}
-
-const noFocus: GridFocus = { date: null, isWanted: false }
-
-const noLimits: CalendarLimits = {}
-
-const LONG_AGO = new Date(2009, 11, 1)
-const MOST_WEEKS_IN_MONTH = 6
-
-export function Calendar(props: CalendarProps) {
-  let selectedDay: Date | null = null
-  let selectedSpan: CalendarSpan | null = null
-
-  if (props.mode == 'range') {
-    selectedSpan = props.value ?? null
-  } else {
-    selectedDay = props.value ?? null
-  }
-
-  function chooseDay(day: Date) {
-    if (props.mode == 'range') {
-      props.onValueChange?.(pickNextRange(selectedSpan, day))
-      return
-    }
-
-    props.onValueChange?.(day)
-  }
-
-  function chooseToday(today: Date) {
-    if (props.mode == 'range') {
-      props.onValueChange?.({ from: today, to: today })
-      return
-    }
-
-    props.onValueChange?.(today)
-  }
-
-  return (
-    <Entrance preset={props.entrance}>
-      <CalendarRoom
-        {...props}
-        mode={props.mode ?? 'single'}
-        selectedDay={selectedDay}
-        selectedSpan={selectedSpan}
-        onDayChoose={chooseDay}
-        onTodayChoose={chooseToday}
-      />
-    </Entrance>
-  )
-}
-
-// A website is built on one day and read on another. So a built page marks no
-// day as today, and a month that only today would choose is an empty frame.
-function CalendarRoom(props: CalendarRoomProps) {
-  const isInBuiltPage = useIsInBuiltPage()
-
-  const [startsAsFrame] = useState(function needsToday() {
-    return (
-      isInBuiltPage &&
-      props.month == null &&
-      props.defaultMonth == null &&
-      props.selectedDay == null &&
-      props.selectedSpan == null
-    )
-  })
-
-  if (isInBuiltPage && startsAsFrame) {
-    return <CalendarFrame {...props} />
-  }
-
-  let today = new Date()
-
-  if (isInBuiltPage) {
-    today = LONG_AGO
-  }
-
-  // The month may have fewer weeks than the frame, and keeps its room.
-  let leastWeekCount = 0
-
-  if (startsAsFrame) {
-    leastWeekCount = MOST_WEEKS_IN_MONTH
-  }
-
-  return (
-    <CalendarPages {...props} leastWeekCount={leastWeekCount} today={today} />
-  )
-}
-
-// Everything of the calendar that doesn't need to know the month.
-function CalendarFrame({
-  captionLayout = 'label',
-  buttonVariant = 'ghost',
-  defaultView = 'days',
-  showToday = false,
-  words: passedWords,
-  style,
-}: CalendarRoomProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const allLabels = useWords('calendar', englishCalendarWords, passedWords)
-
-  function waitForVisit() {}
-
-  return (
-    <View style={[styles.room, style]}>
-      <CalendarCaption
-        buttonVariant={buttonVariant}
-        captionLayout={captionLayout}
-        isMonthKnown={false}
-        words={allLabels}
-        limits={noLimits}
-        page={{ view: defaultView, month: LONG_AGO }}
-        titleRef={null}
-        onTitlePress={waitForVisit}
-        onTurn={waitForVisit}
-      />
-
-      {showToday && (
-        <TodayButton
-          isDisabled={false}
-          label={allLabels.today}
-          onPress={waitForVisit}
-        />
-      )}
-
-      <View style={readDayGridSize(MOST_WEEKS_IN_MONTH, design)}>
-        {defaultView == 'days' && <CalendarWeekdays />}
-      </View>
-    </View>
-  )
-}
-
-// A caption above one room that holds the days, the months or the years.
-function CalendarPages({
-  today,
-  leastWeekCount,
-  mode,
-  selectedDay,
-  selectedSpan,
-  month,
-  defaultMonth,
-  onMonthChange,
-  defaultView = 'days',
-  minDate,
-  maxDate,
-  showOutsideDays = true,
-  captionLayout = 'label',
-  buttonVariant = 'ghost',
-  showToday = false,
-  words: passedWords,
-  style,
-  onDayChoose,
-  onTodayChoose,
-}: CalendarPagesProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const isRightToLeft = useRightToLeft()
-  const titleRef = useRef<ComponentRef<typeof View>>(null)
-  const { weekStartsOn } = useLanguage()
-  const locale = useLocale()
-  const vibrate = useVibration()
-  const isInBuiltPage = useIsInBuiltPage()
-  const limits = { minDate, maxDate }
-  const isTodayAllowed = isPeriodAllowed('days', today, limits)
-  const allLabels = useWords('calendar', englishCalendarWords, passedWords)
-
-  const [currentMonth, changeMonth] = useOwnValue(
-    month,
-    function readFirstMonth() {
-      if (defaultMonth != null) {
-        return readMonthStart(defaultMonth)
-      }
-
-      const nearestDay = keepInsideLimits(today, limits)
-
-      return readOpeningMonth(selectedDay, selectedSpan, nearestDay)
-    },
-    onMonthChange,
-  )
-
-  const daysMonth = readMonthStart(currentMonth)
-
-  // Looking around in months and years leaves the month of the days alone.
-  const [browsedPage, setBrowsedPage] = useState<CalendarPage | null>(
-    function createBrowsedPage() {
-      if (defaultView == 'days') {
-        return null
-      }
-
-      return { view: defaultView, month: daysMonth }
-    },
-  )
-
-  const [gridFocus, setGridFocus] = useState(noFocus)
-  const [hasMoved, setHasMoved] = useState(false)
-
-  const page: CalendarPage = browsedPage ?? { view: 'days', month: daysMonth }
-  const title = writePageTitle(page, locale)
-  const weeks = listMonthWeeks(daysMonth, showOutsideDays, weekStartsOn)
-  const weekCount = Math.max(weeks.length, leastWeekCount)
-  const gridSize = readDayGridSize(weekCount, design)
-  let spokenPage = ''
-
-  if (hasMoved) {
-    spokenPage = `${readPageWords(page.view, allLabels).viewName}, ${title}`
-  }
-
-  let markedDate: Date | null = daysMonth
-
-  if (page.view == 'days') {
-    markedDate = selectedDay ?? selectedSpan?.from ?? null
-  }
-
-  const tabStop = pickTabStop({
-    page,
-    candidates: [gridFocus.date, markedDate, today],
-    limits,
-  })
-
-  function openPage(nextPage: CalendarPage) {
-    if (writePageKey(nextPage) == writePageKey(page)) {
-      return
-    }
-
-    setHasMoved(true)
-
-    if (nextPage.view != 'days') {
-      setBrowsedPage(nextPage)
-      return
-    }
-
-    setBrowsedPage(null)
-
-    if (isPeriodSame('months', nextPage.month, daysMonth)) {
-      return
-    }
-
-    changeMonth(nextPage.month)
-  }
-
-  function backToDays() {
-    openPage({ view: 'days', month: daysMonth })
-  }
-
-  function handleTitlePress() {
-    setGridFocus(noFocus)
-
-    switch (page.view) {
-      case 'days':
-        openPage({ view: 'months', month: page.month })
-        return
-
-      case 'months':
-        openPage({ view: 'years', month: page.month })
-        return
-
-      case 'years':
-        backToDays()
-    }
-  }
-
-  function handleTurn(step: PageStep) {
-    vibrate('tick')
-    setGridFocus(noFocus)
-    openPage(turnPage(page, step))
-  }
-
-  function handleTodayPress() {
-    vibrate('tick')
-    setGridFocus(noFocus)
-    openPage({ view: 'days', month: readMonthStart(today) })
-    onTodayChoose(today)
-  }
-
-  function handleDayPress(day: Date) {
-    vibrate('tick')
-    setGridFocus({ date: day, isWanted: true })
-    openPage({ view: 'days', month: readMonthStart(day) })
-    onDayChoose(day)
-  }
-
-  function handleChoice(chosenMonth: Date) {
-    vibrate('tick')
-    setGridFocus({ date: null, isWanted: true })
-
-    if (page.view == 'years') {
-      openPage({ view: 'months', month: chosenMonth })
-      return
-    }
-
-    openPage({ view: 'days', month: chosenMonth })
-  }
-
-  function closeOnEscape(event: KeyDownEvent) {
-    if (event.nativeEvent.key != 'Escape' || page.view == 'days') {
-      return
-    }
-
-    // A dialog around the calendar stays open.
-    event.stopPropagation()
-    setGridFocus(noFocus)
-    backToDays()
-    titleRef.current?.focus()
-  }
-
-  function createKeyboard(date: Date): CellKeyboard {
-    const { view } = page
-    const isTabStop = tabStop != null && isPeriodSame(view, date, tabStop)
-
-    function handleArrowKey(event: KeyDownEvent) {
-      const { key } = event.nativeEvent
-      const step = readArrowKeyStep({ key, view, isRightToLeft })
-
-      if (step == 0) {
-        return
-      }
-
-      event.preventDefault()
-
-      const nextDate = movePeriod(view, date, step)
-
-      if (isPeriodAllowed(view, nextDate, limits) == false) {
-        return
-      }
-
-      setGridFocus({ date: nextDate, isWanted: true })
-      openPage({ view, month: readMonthStart(nextDate) })
-    }
-
-    function rememberFocus() {
-      setGridFocus({ date, isWanted: false })
-    }
-
-    return {
-      isTabStop,
-      shouldFocus: isTabStop && gridFocus.isWanted,
-      onArrowKey: handleArrowKey,
-      onFocusTaken: rememberFocus,
-    }
-  }
-
-  function showPage(shownPage: CalendarPage, isShown: boolean) {
-    let createPageKeyboard = createKeyboard
-
-    if (isShown == false) {
-      createPageKeyboard = createLeavingKeyboard
-    }
-
-    if (shownPage.view != 'days') {
-      return (
-        <CalendarMonthChoices
-          createKeyboard={createPageKeyboard}
-          height={gridSize.height}
-          limits={limits}
-          page={shownPage}
-          shownMonth={daysMonth}
-          today={today}
-          onChoose={handleChoice}
-        />
-      )
-    }
-
-    return (
-      <CalendarDayGrid
-        createKeyboard={createPageKeyboard}
-        isShown={isShown}
-        limits={limits}
-        mode={mode}
-        month={shownPage.month}
-        selectedDay={selectedDay}
-        selectedSpan={selectedSpan}
-        showOutsideDays={showOutsideDays}
-        today={today}
-        onDayPress={handleDayPress}
-      />
-    )
-  }
-
-  return (
-    <View
-      accessibilityLabel={title}
-      style={[styles.room, style]}
-      onKeyDown={closeOnEscape}
-    >
-      <CalendarCaption
-        buttonVariant={buttonVariant}
-        captionLayout={captionLayout}
-        isMonthKnown
-        words={allLabels}
-        limits={limits}
-        page={page}
-        titleRef={titleRef}
-        onTitlePress={handleTitlePress}
-        onTurn={handleTurn}
-      />
-
-      {showToday && (
-        <TodayButton
-          isDisabled={isTodayAllowed == false && isInBuiltPage == false}
-          label={allLabels.today}
-          onPress={handleTodayPress}
-        />
-      )}
-
-      <CalendarPageStack
-        height={gridSize.height}
-        page={page}
-        showPage={showPage}
-        width={gridSize.width}
-      />
-
-      <Announcement words={spokenPage} />
-    </View>
-  )
-}
-
-export function CalendarDayButton(props: CalendarDayButtonProps) {
-  return <CalendarDay {...props} keyboard={null} />
-}
-
-function TodayButton({ label, isDisabled, onPress }: TodayButtonProps) {
+export function Calendar(settings: CalendarProps) {
   const styles = useStyles(createStyles)
 
   return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-disabled={isDisabled}
-      disabled={isDisabled}
-      onPress={onPress}
-      style={[styles.todayButton, isDisabled && styles.disabledTodayButton]}
-    >
-      <Text style={styles.todayLabel}>{label}</Text>
-    </Pressable>
+    <CalendarRoot {...settings} looks={styles}>
+      {/* The month between its two arrows. */}
+      <CalendarHeading />
+
+      {/* Only there with showToday. */}
+      <CalendarTodayButton />
+
+      {/* The days, the months or the years. */}
+      <CalendarPageRoom />
+    </CalendarRoot>
   )
 }
 
-// A page on its way out can't be reached with the keyboard.
-function createLeavingKeyboard(): CellKeyboard {
-  function ignore() {}
+// One day on its own, outside a calendar.
+export function CalendarDayButton(settings: CalendarDayButtonProps) {
+  const styles = useStyles(createStyles)
 
-  return {
-    isTabStop: false,
-    shouldFocus: false,
-    onArrowKey: ignore,
-    onFocusTaken: ignore,
-  }
+  return (
+    <SharedCalendarLooks.Provider value={styles}>
+      <CalendarDay {...settings} keyboard={null} />
+    </SharedCalendarLooks.Provider>
+  )
 }
 
+const TODAY_DOT_SIZE = 4
+const TODAY_DOT_FROM_BOTTOM = 5
+
+// The pieces of the calendar read these looks by their names.
+/* eslint-disable react-native/no-unused-styles */
 function createStyles(design: Design) {
+  const cellSide = design.controlHeight
+
   const styles = StyleSheet.create({
     room: {
       alignSelf: 'flex-start',
       gap: design.dialogGap,
     },
+
+    // The month between its two arrows.
+    caption: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      height: design.controlHeight,
+      justifyContent: 'space-between',
+    },
+    title: {
+      alignItems: 'center',
+      borderRadius: design.radiusMedium,
+      flexDirection: 'row',
+      flexShrink: 1,
+      gap: design.captionGap,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
+    },
+    // With captionLayout="dropdown".
+    framedTitle: {
+      borderColor: design.border,
+      borderWidth: 1,
+    },
+    hoveredTitle: {
+      backgroundColor: design.accent,
+    },
+    pressedTitle: {
+      backgroundColor: design.secondaryPressed,
+    },
+    titleLabel: {
+      color: design.foreground,
+      flexShrink: 1,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+    },
+    titleArrow: {
+      color: design.mutedForeground,
+    },
+    turnButton: {
+      alignItems: 'center',
+      borderRadius: design.radiusMedium,
+      height: design.controlHeight,
+      justifyContent: 'center',
+      width: design.controlHeight,
+    },
+    turnArrow: {
+      color: design.foreground,
+    },
+    // With buttonVariant="default".
+    filledTurnButton: {
+      backgroundColor: design.primary,
+    },
+    filledTurnArrow: {
+      color: design.primaryForeground,
+    },
+    disabledTurnButton: {
+      opacity: design.disabledOpacity,
+    },
+
     todayButton: {
       alignItems: 'center',
       alignSelf: 'center',
@@ -602,6 +138,126 @@ function createStyles(design: Design) {
       color: design.foreground,
       fontSize: design.labelSize,
       fontWeight: '500',
+    },
+
+    // The days.
+    grid: {
+      gap: WEEK_GAP,
+    },
+    week: {
+      flexDirection: 'row',
+    },
+    weekday: {
+      alignItems: 'center',
+      height: cellSide,
+      justifyContent: 'center',
+      overflow: 'hidden',
+      width: cellSide,
+    },
+    weekdayLabel: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+    },
+    emptyDay: {
+      height: cellSide,
+      width: cellSide,
+    },
+    day: {
+      alignItems: 'center',
+      borderRadius: design.radiusMedium,
+      height: cellSide,
+      justifyContent: 'center',
+      width: cellSide,
+    },
+    // Between the two ends of a range.
+    middleDay: {
+      backgroundColor: design.secondary,
+    },
+    chosenDay: {
+      backgroundColor: design.primary,
+    },
+    disabledDay: {
+      opacity: design.disabledOpacity,
+    },
+    dayLabel: {
+      color: design.foreground,
+      fontSize: design.labelSize,
+    },
+    quietDayLabel: {
+      color: design.mutedForeground,
+    },
+    chosenDayLabel: {
+      color: design.primaryForeground,
+    },
+    // The dot under the number of today.
+    todayMark: {
+      backgroundColor: design.primaryInk,
+      borderRadius: TODAY_DOT_SIZE / 2,
+      bottom: TODAY_DOT_FROM_BOTTOM,
+      height: TODAY_DOT_SIZE,
+      position: 'absolute',
+      width: TODAY_DOT_SIZE,
+    },
+    chosenTodayMark: {
+      backgroundColor: design.primaryForeground,
+    },
+
+    // A range while it grows or shrinks.
+    growingDays: {
+      backgroundColor: design.secondary,
+    },
+    growingEnd: {
+      backgroundColor: design.primary,
+    },
+    growingRoundStart: {
+      borderStartStartRadius: design.radiusMedium,
+      borderEndStartRadius: design.radiusMedium,
+    },
+    growingRoundEnd: {
+      borderStartEndRadius: design.radiusMedium,
+      borderEndEndRadius: design.radiusMedium,
+    },
+
+    // The months and the years.
+    choiceRow: {
+      alignItems: 'center',
+      flex: 1,
+      flexDirection: 'row',
+      gap: design.captionGap,
+    },
+    choice: {
+      alignItems: 'center',
+      borderRadius: design.radiusMedium,
+      flex: 1,
+      height: design.controlHeight,
+      justifyContent: 'center',
+    },
+    shownChoice: {
+      backgroundColor: design.primary,
+    },
+    disabledChoice: {
+      opacity: design.disabledOpacity,
+    },
+    choiceLabel: {
+      color: design.foreground,
+      fontSize: design.labelSize,
+    },
+    disabledChoiceLabel: {
+      color: design.mutedForeground,
+    },
+    shownChoiceLabel: {
+      color: design.primaryForeground,
+    },
+    choiceTodayMark: {
+      backgroundColor: design.primaryInk,
+      borderRadius: TODAY_DOT_SIZE / 2,
+      bottom: TODAY_DOT_FROM_BOTTOM,
+      height: TODAY_DOT_SIZE,
+      position: 'absolute',
+      width: TODAY_DOT_SIZE,
+    },
+    shownChoiceTodayMark: {
+      backgroundColor: design.primaryForeground,
     },
   })
 

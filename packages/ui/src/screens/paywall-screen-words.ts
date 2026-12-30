@@ -1,5 +1,6 @@
 import type { SharedWords } from '../design/language'
-import type { PaywallPaymentWords } from './paywall-payment-line'
+import { useWords } from '../hooks/use-words'
+import type { PaywallPaymentWords } from './payment-line-parts'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -42,4 +43,10 @@ export const englishPaywallScreenWords = {
   terms: 'Terms',
   privacy: 'Privacy',
   failed: "That didn't go through, and nothing was charged. Try again.",
+}
+
+export function usePaywallWords(
+  passedWords: Partial<PaywallWords> | undefined,
+) {
+  return useWords('paywallScreen', englishPaywallScreenWords, passedWords)
 }

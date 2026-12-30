@@ -1,160 +1,44 @@
+import type { ReactNode } from 'react'
 import {
-  Children,
-  createContext,
-  isValidElement,
-  type ReactNode,
-  useContext,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
-import {
-  Modal,
-  Pressable,
   type StyleProp,
   StyleSheet,
   type TextInputProps,
   type TextStyle,
-  useWindowDimensions,
   View,
-  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
-import { SharedDirection } from '../design/shared-direction'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
+
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { MenuIcon } from '../icons/single/menu-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
-import { pickBarsLook, useModalRoom } from '../overlays/modal-room'
-import { WindowTop } from '../overlays/window-top'
 import { Text, TextInput } from '../words-and-labels/text'
+import {
+  ColumnEdge,
+  DeeperRows,
+  MarkedRoom,
+  MenuItemRow,
+  RowButton,
+  SidebarColumn,
+  type SidebarProps,
+  type SidebarProviderProps,
+  SidebarShell,
+  SidebarState,
+  SmallButton,
+  ToggleButton,
+  useRowPlace,
+} from './sidebar-parts'
 
-interface SidebarWords extends Pick<SharedWords, 'close'> {
-  toggleSidebar: string
-}
+export { useSidebar } from './sidebar-parts'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    sidebar: SidebarWords
-  }
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  toggleSidebar: 'Toggle sidebar',
-}
-
-interface SidebarShared {
-  state: 'expanded' | 'collapsed'
-  open: boolean
-  setOpen: (nextOpen: boolean) => void
-  isMobile: boolean
-  openMobile: boolean
-  setOpenMobile: (nextOpen: boolean) => void
-  toggleSidebar: () => void
-}
-
-const SharedSidebar = createContext<SidebarShared | null>(null)
-
-export function useSidebar(): SidebarShared {
-  const sidebar = useContext(SharedSidebar)
-
-  if (sidebar == null) {
-    throw new Error('Put Sidebar and its parts inside SidebarProvider.')
-  }
-
-  return sidebar
-}
-
-interface SidebarProviderProps {
-  children: ReactNode
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (nextOpen: boolean) => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function SidebarProvider({
-  children,
-  defaultOpen = true,
-  open,
-  onOpenChange,
-  style,
-}: SidebarProviderProps) {
-  const [openMobile, setOpenMobile] = useState(false)
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
-  const window = useWindowDimensions()
+export function SidebarProvider({ style, ...settings }: SidebarProviderProps) {
   const styles = useStyles(createStyles)
 
-  const isMobile = window.width < PHONE_WIDTH
-  let state: SidebarShared['state'] = 'collapsed'
-
-  if (isOpen) {
-    state = 'expanded'
-  }
-
-  function toggleSidebar() {
-    if (isMobile) {
-      setOpenMobile(openMobile == false)
-      return
-    }
-
-    changeOpen(isOpen == false)
-  }
-
-  return (
-    <SharedSidebar
-      value={{
-        state,
-        open: isOpen,
-        setOpen: changeOpen,
-        isMobile,
-        openMobile,
-        setOpenMobile,
-        toggleSidebar,
-      }}
-    >
-      <View style={[styles.provider, style]}>{children}</View>
-    </SharedSidebar>
-  )
+  return <SidebarState {...settings} style={[styles.provider, style]} />
 }
-
-type SidebarSide = 'left' | 'right'
-type SidebarVariant = 'sidebar' | 'floating' | 'inset'
-type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
-type SidebarLayout = 'simple' | 'dualTier' | 'slim'
-type SidebarRailPress = (railName: string) => void
-
-interface SidebarRailMark {
-  mark: string
-  name: string
-}
-
-interface SidebarProps {
-  children?: ReactNode
-  side?: SidebarSide
-  variant?: SidebarVariant
-  collapsible?: SidebarCollapsible
-  layout?: SidebarLayout
-  railMarks?: readonly SidebarRailMark[]
-  selectedRailName?: string | null
-  onRailPress?: SidebarRailPress
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-const noRailMarks: readonly SidebarRailMark[] = []
 
 // The open page has an ink mark at the edge of the column. However deep it lies,
 // the mark stands on that one edge, so a glance down it is enough.
@@ -164,211 +48,80 @@ export function Sidebar({
   variant = 'sidebar',
   collapsible = 'offcanvas',
   layout = 'simple',
-  railMarks = noRailMarks,
+  railMarks = [],
   selectedRailName = null,
   onRailPress,
   style,
   entrance,
 }: SidebarProps) {
   const styles = useStyles(createStyles)
-  const { isMobile } = useSidebar()
   const isSlim = layout == 'slim'
 
+  function showRows(rows: ReactNode) {
+    return (
+      <MarkedRoom
+        style={styles.markedColumn}
+        markStyle={styles.travellingRow}
+        markStyleRightToLeft={styles.travellingRowRightToLeft}
+      >
+        {rows}
+      </MarkedRoom>
+    )
+  }
+
   return (
-    <Entrance
-      preset={entrance}
+    <SidebarShell
+      entrance={entrance}
       style={[styles.sidebar, isSlim && styles.slimSidebar, isSlim && style]}
     >
       {layout != 'simple' && (
-        <SignRail
-          marks={railMarks}
-          selectedName={selectedRailName}
-          onRailPress={onRailPress}
-        />
+        <MarkedRoom
+          style={styles.rail}
+          markStyle={styles.travellingRow}
+          markStyleRightToLeft={styles.travellingRowRightToLeft}
+        >
+          {railMarks.map(function showSign({ mark, name }) {
+            return (
+              <SidebarRow
+                key={name}
+                isCurrent={name == selectedRailName}
+                label={name}
+                look={styles.sign}
+                style={null}
+                onPress={function pressSign() {
+                  onRailPress?.(name)
+                }}
+              >
+                <RowWords isCurrent={name == selectedRailName}>{mark}</RowWords>
+              </SidebarRow>
+            )
+          })}
+        </MarkedRoom>
       )}
 
-      {isSlim == false && isMobile && (
-        <PhoneColumn side={side} style={style} variant={variant}>
-          {children}
-        </PhoneColumn>
-      )}
-
-      {isSlim == false && isMobile == false && (
-        <PageColumn
-          collapsible={collapsible}
+      {isSlim == false && (
+        <SidebarColumn
           side={side}
+          collapsible={collapsible}
+          columnStyle={[
+            styles.column,
+            variant != 'sidebar' && styles.framedColumn,
+          ]}
           style={style}
-          variant={variant}
+          atStartStyle={styles.columnAtStart}
+          atEndStyle={styles.columnAtEnd}
+          foldedStyle={styles.foldedColumn}
+          hiddenStyle={styles.hiddenColumn}
+          windowStyle={styles.window}
+          windowFromTheEndStyle={styles.windowFromTheEnd}
+          phoneColumnStyle={styles.phoneColumn}
+          scrimStyle={styles.scrim}
+          renderRows={showRows}
         >
           {children}
-        </PageColumn>
+        </SidebarColumn>
       )}
-    </Entrance>
-  )
-}
-
-interface PhoneColumnProps {
-  children: ReactNode
-  side: SidebarSide
-  variant: SidebarVariant
-  style: StyleProp<ViewStyle>
-}
-
-interface PageColumnProps extends PhoneColumnProps {
-  collapsible: SidebarCollapsible
-}
-
-// The column is as narrow as the signs in its rows.
-const SharedIsFolded = createContext(false)
-
-// Beside the page. Away from it, it stays mounted and keeps what was typed.
-function PageColumn({
-  children,
-  collapsible,
-  side,
-  variant,
-  style,
-}: PageColumnProps) {
-  const styles = useStyles(createStyles)
-  const { open } = useSidebar()
-  const isFolded = open == false && collapsible == 'icon'
-  const isAway = open == false && collapsible == 'offcanvas'
-
-  return (
-    <View
-      style={[
-        styles.column,
-        side == 'left' && styles.columnAtStart,
-        side == 'right' && styles.columnAtEnd,
-        variant != 'sidebar' && styles.framedColumn,
-        isFolded && styles.foldedColumn,
-        isAway && styles.hiddenColumn,
-        style,
-        isAway && styles.hiddenColumn,
-      ]}
-    >
-      <SharedIsFolded value={isFolded}>
-        <MarkedColumn>{children}</MarkedColumn>
-      </SharedIsFolded>
-    </View>
-  )
-}
-
-// Over the page of a phone, with the rest of the page dark behind it.
-function PhoneColumn({ children, side, variant, style }: PhoneColumnProps) {
-  const styles = useStyles(createStyles)
-  const words = useWords('sidebar', englishWords)
-  const room = useModalRoom()
-  const { openMobile, setOpenMobile } = useSidebar()
-  // In a browser the window stands outside the page, which knows its direction.
-  const pageDirection = useContext(SharedDirection)
-
-  function closeColumn() {
-    setOpenMobile(false)
-  }
-
-  const goBack = useWindowBackButton(openMobile, closeColumn)
-
-  return (
-    <Modal
-      animationType="fade"
-      navigationBarTranslucent={room.coversBars}
-      statusBarTranslucent={room.coversBars}
-      transparent
-      visible={openMobile}
-      onRequestClose={goBack}
-    >
-      <WindowTop coversBars={room.coversBars}>
-        <View
-          dir={pageDirection}
-          style={[
-            styles.window,
-            side == 'right' && styles.windowFromTheEnd,
-            { paddingBottom: room.keyboard },
-          ]}
-        >
-          <View
-            style={[
-              styles.column,
-              styles.phoneColumn,
-              variant != 'sidebar' && styles.framedColumn,
-              style,
-              pickBarsLook(side, room),
-            ]}
-          >
-            <MarkedColumn>{children}</MarkedColumn>
-          </View>
-
-          <Pressable
-            accessibilityLabel={words.close}
-            accessibilityRole="button"
-            style={styles.scrim}
-            onPress={closeColumn}
-          />
-        </View>
-      </WindowTop>
-    </Modal>
-  )
-}
-
-function MarkedColumn({ children }: { children: ReactNode }) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <TravellingMarkRoom
-      markStyle={useTravellingRowLook()}
-      radius={0}
-      style={styles.markedColumn}
-    >
-      {children}
-    </TravellingMarkRoom>
-  )
-}
-
-// The mark travels in a lane that never turns around, so its ink needs a side.
-function useTravellingRowLook() {
-  const styles = useStyles(createStyles)
-  const isRightToLeft = useRightToLeft()
-
-  if (isRightToLeft) {
-    return styles.travellingRowRightToLeft
-  }
-
-  return styles.travellingRow
-}
-
-interface SignRailProps {
-  marks: readonly SidebarRailMark[]
-  selectedName: string | null
-  onRailPress: SidebarRailPress | undefined
-}
-
-function SignRail({ marks, selectedName, onRailPress }: SignRailProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <TravellingMarkRoom
-      markStyle={useTravellingRowLook()}
-      radius={0}
-      style={styles.rail}
-    >
-      {marks.map(function showSign({ mark, name }) {
-        return (
-          <SidebarRow
-            key={name}
-            isCurrent={name == selectedName}
-            label={name}
-            look={styles.sign}
-            style={null}
-            onPress={function pressSign() {
-              onRailPress?.(name)
-            }}
-          >
-            <RowWords isCurrent={name == selectedName}>{mark}</RowWords>
-          </SidebarRow>
-        )
-      })}
-    </TravellingMarkRoom>
+    </SidebarShell>
   )
 }
 
@@ -378,42 +131,21 @@ interface SidebarRowProps {
   label: string | undefined
   look: StyleProp<ViewStyle>
   onPress: (() => void) | undefined
-  // From the app, so it comes after everything of the kit.
   style: StyleProp<ViewStyle>
 }
 
-function SidebarRow({
-  children,
-  isCurrent,
-  label,
-  look,
-  onPress,
-  style,
-}: SidebarRowProps) {
+// A row of the column or a sign of the rail.
+function SidebarRow({ look, ...row }: SidebarRowProps) {
   const styles = useStyles(createStyles)
-  const { stopRef, hasOwnMark } = useMarkStop(isCurrent)
 
   return (
-    <Pressable
-      ref={stopRef}
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-selected={isCurrent}
-      aria-current={isCurrent && 'page'}
-      style={function pickRowLook({ pressed }) {
-        return [
-          styles.row,
-          look,
-          hasOwnMark && styles.currentRow,
-          pressed && styles.pressed,
-          style,
-        ]
-      }}
-      onPress={onPress}
-    >
-      {hasOwnMark && <View style={styles.rowMark} />}
-      {children}
-    </Pressable>
+    <RowButton
+      {...row}
+      look={[styles.row, look]}
+      currentStyle={styles.currentRow}
+      markStyle={styles.rowMark}
+      pressedStyle={styles.pressed}
+    />
   )
 }
 
@@ -447,32 +179,16 @@ interface SidebarTriggerProps {
 
 export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('sidebar', englishWords)
-  const { isMobile, open, openMobile, toggleSidebar } = useSidebar()
-  let isShown = open
-
-  if (isMobile) {
-    isShown = openMobile
-  }
 
   return (
-    <Pressable
-      accessibilityLabel={words.toggleSidebar}
-      accessibilityRole="button"
-      aria-expanded={isShown}
-      style={function pickTriggerLook({ pressed }) {
-        return [
-          styles.trigger,
-          children == null && styles.signTrigger,
-          pressed && styles.pressed,
-          style,
-        ]
-      }}
-      onPress={toggleSidebar}
+    <ToggleButton
+      look={[styles.trigger, children == null && styles.signTrigger]}
+      pressedStyle={styles.pressed}
+      style={style}
     >
       <MenuIcon width={16} />
       <RowWords isCurrent>{children}</RowWords>
-    </Pressable>
+    </ToggleButton>
   )
 }
 
@@ -483,17 +199,8 @@ interface SidebarStyleProps {
 // The edge of the column itself folds it. An app may have no other button for it.
 export function SidebarRail({ style }: SidebarStyleProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('sidebar', englishWords)
-  const { toggleSidebar } = useSidebar()
 
-  return (
-    <Pressable
-      accessibilityLabel={words.toggleSidebar}
-      accessibilityRole="button"
-      style={[styles.edge, style]}
-      onPress={toggleSidebar}
-    />
-  )
+  return <ColumnEdge style={[styles.edge, style]} />
 }
 
 interface SidebarPartProps {
@@ -588,21 +295,14 @@ export function SidebarGroupAction({
   const styles = useStyles(createStyles)
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      hitSlop={SMALL_BUTTON_ROOM}
-      style={function pickActionLook({ pressed }) {
-        return [
-          styles.action,
-          styles.groupAction,
-          pressed && styles.pressed,
-          style,
-        ]
-      }}
+    <SmallButton
+      look={[styles.action, styles.groupAction]}
+      pressedStyle={styles.pressed}
+      style={style}
       onPress={onPress}
     >
       <RowWords isCurrent>{children}</RowWords>
-    </Pressable>
+    </SmallButton>
   )
 }
 
@@ -614,98 +314,19 @@ export function SidebarMenu({ children, style }: SidebarPartProps) {
   return <View style={style}>{children}</View>
 }
 
-// How deep a row lies: 0 for a page, 1 for a page inside it.
-const SharedDepth = createContext(0)
-
-// How much of the end of a row lies under its badge and buttons. The words of
-// the row stop before it.
-const SharedCoveredEnd = createContext(0)
-
 export function SidebarMenuItem({ children, style }: SidebarPartProps) {
   const styles = useStyles(createStyles)
-  const isFolded = useContext(SharedIsFolded)
-  const [rowEndsWidth, setRowEndsWidth] = useState(0)
-
-  const parts = Children.toArray(children)
-  const rowEnds = parts.filter(isRowEnd)
-  const rows = parts.filter(function isRow(part) {
-    return isRowEnd(part) == false
-  })
-  const isOverRow = rowEnds.some(takesItsOwnPlace) == false
-  let coveredEnd = 0
-
-  if (rowEnds.length > 0 && isOverRow) {
-    coveredEnd = rowEndsWidth
-  }
 
   return (
-    <SharedCoveredEnd value={coveredEnd}>
-      <View style={[styles.item, style]}>
-        {rows}
-
-        {/* A folded column has room for the sign of the row alone. */}
-        {rowEnds.length > 0 && isFolded == false && (
-          <RowEnds isOverRow={isOverRow} onMeasure={setRowEndsWidth}>
-            {rowEnds}
-          </RowEnds>
-        )}
-      </View>
-    </SharedCoveredEnd>
-  )
-}
-
-function isRowEnd(part: ReactNode): boolean {
-  if (isValidElement(part) == false) {
-    return false
-  }
-
-  return part.type == SidebarMenuBadge || part.type == SidebarMenuAction
-}
-
-function takesItsOwnPlace(part: ReactNode): boolean {
-  return (
-    isValidElement<SidebarMenuActionProps>(part) && part.props.inRow == true
-  )
-}
-
-interface RowEndsProps {
-  children: ReactNode
-  isOverRow: boolean
-  onMeasure: (width: number) => void
-}
-
-// The badge and the buttons of a row stand side by side and never cover another.
-function RowEnds({ children, isOverRow, onMeasure }: RowEndsProps) {
-  const styles = useStyles(createStyles)
-  const endsRef = useRef<ViewInstance | null>(null)
-
-  // Before the first picture, or a long name would jump back from its badge.
-  useLayoutEffect(
-    function measureRowEnds() {
-      const place = endsRef.current?.getBoundingClientRect()
-
-      if (place != null) {
-        onMeasure(place.width)
-      }
-    },
-    [onMeasure],
-  )
-
-  return (
-    <View
-      ref={endsRef}
-      pointerEvents="box-none"
-      style={[
-        styles.rowEnds,
-        isOverRow == false && styles.rowEndsBesideRow,
-        isOverRow && styles.rowEndsOverRow,
-      ]}
-      onLayout={function rememberWidth(event) {
-        onMeasure(event.nativeEvent.layout.width)
-      }}
+    <MenuItemRow
+      style={[styles.item, style]}
+      endTypes={[SidebarMenuBadge, SidebarMenuAction]}
+      endsStyle={styles.rowEnds}
+      endsBesideRowStyle={styles.rowEndsBesideRow}
+      endsOverRowStyle={styles.rowEndsOverRow}
     >
       {children}
-    </View>
+    </MenuItemRow>
   )
 }
 
@@ -729,9 +350,7 @@ export function SidebarMenuButton({
   style,
 }: SidebarMenuButtonProps) {
   const styles = useStyles(createStyles)
-  const depth = useContext(SharedDepth)
-  const coveredEnd = useContext(SharedCoveredEnd)
-  const isFolded = useContext(SharedIsFolded)
+  const { depth, coveredEnd, isFolded } = useRowPlace()
 
   return (
     <SidebarRow
@@ -770,16 +389,14 @@ export function SidebarMenuAction({
   const styles = useStyles(createStyles)
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      hitSlop={SMALL_BUTTON_ROOM}
-      style={function pickActionLook({ pressed }) {
-        return [styles.action, styles.rowEnd, pressed && styles.pressed, style]
-      }}
+    <SmallButton
+      look={[styles.action, styles.rowEnd]}
+      pressedStyle={styles.pressed}
+      style={style}
       onPress={onPress}
     >
       <RowWords isCurrent>{children}</RowWords>
-    </Pressable>
+    </SmallButton>
   )
 }
 
@@ -815,13 +432,7 @@ export function SidebarMenuSkeleton({
 }
 
 export function SidebarMenuSub({ children, style }: SidebarPartProps) {
-  const depth = useContext(SharedDepth)
-
-  return (
-    <SharedDepth value={depth + 1}>
-      <View style={style}>{children}</View>
-    </SharedDepth>
-  )
+  return <DeeperRows style={style}>{children}</DeeperRows>
 }
 
 export function SidebarMenuSubItem({ children, style }: SidebarPartProps) {
@@ -840,7 +451,6 @@ export function SidebarMenuSubButton(button: SidebarMenuSubButtonProps) {
   return <SidebarMenuButton {...button} />
 }
 
-const PHONE_WIDTH = 768
 const COLUMN_WIDTH = 256
 const FOLDED_WIDTH = 48
 const RAIL_WIDTH = 64
@@ -851,7 +461,6 @@ const DEPTH_STEP = 16
 // Twice this is the room between the last part and the edge of the column.
 const ROW_END_GAP = 8
 const SMALL_BUTTON = 24
-const SMALL_BUTTON_ROOM = { top: 8, bottom: 8, left: 8, right: 8 }
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

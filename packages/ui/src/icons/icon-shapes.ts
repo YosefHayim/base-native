@@ -1,7 +1,24 @@
+import type { ColorToken } from '../design/design'
+
+// What every icon takes, however it is imported.
+export interface DrawnIconProps {
+  color?: ColorToken | string
+  height?: number
+  strokeWidth?: number
+  width?: number
+}
+
 interface PathShape {
   d: string
   id: string
   kind: 'path'
+}
+
+export type Corner = readonly [x: number, y: number]
+
+// A path of straight lines only. A phone can draw it without react-native-svg.
+export interface StraightShape extends PathShape {
+  lines: readonly (readonly Corner[])[]
 }
 
 interface CircleShape {
@@ -42,6 +59,22 @@ export const ICON_STROKE_WIDTH = 1.5
 
 export function line(d: string): IconShape {
   return { d, id: `line ${d}`, kind: 'path' }
+}
+
+// Each line goes from corner to corner. To close a shape, end on its first one.
+export function straightLines(
+  ...lines: readonly (readonly Corner[])[]
+): StraightShape {
+  const writtenLines = lines.map(function writeLine(corners) {
+    const points = corners.map(function writePoint([x, y]) {
+      return `${x} ${y}`
+    })
+
+    return `M${points.join('L')}`
+  })
+  const d = writtenLines.join('')
+
+  return { d, id: `line ${d}`, kind: 'path', lines }
 }
 
 export function box(measures: BoxMeasures): IconShape {

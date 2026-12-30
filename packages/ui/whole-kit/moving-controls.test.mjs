@@ -86,6 +86,6 @@ test('every control that moves asks whether the person wants less motion', funct
   })
 
   expect(movingControls.map(readFileName)).toContain('entrance.tsx')
-  expect(movingControls.map(readFileName)).toContain('spinner.tsx')
+  expect(movingControls.map(readFileName)).toContain('spinner-parts.tsx')
   expect(controlsThatNeverAsk.map(readFileName)).toEqual([])
 })

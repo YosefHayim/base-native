@@ -1,31 +1,8 @@
-import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { ReorderListItem } from './reorder-list-rules'
-
 export interface ReorderMove {
   step: 'resting' | 'lifted' | 'moved' | 'placed' | 'returned'
   label: string
   position: number
   count: number
-}
-
-interface ItemWordsProps {
-  item: ReorderListItem
-}
-
-export function ItemWords({ item }: ItemWordsProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View style={styles.words}>
-      <Text style={styles.label}>{item.label}</Text>
-      {item.description != null && (
-        <Text style={styles.description}>{item.description}</Text>
-      )}
-    </View>
-  )
 }
 
 export const englishReorderListWords = {
@@ -62,26 +39,3 @@ declare module '../design/language' {
     reorderList: typeof englishReorderListWords
   }
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    words: {
-      gap: 2,
-    },
-    label: {
-      color: design.foreground,
-      fontSize: design.bodySize,
-      fontWeight: '500',
-      letterSpacing: -0.2,
-    },
-    description: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-      lineHeight: design.labelSize + 6,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

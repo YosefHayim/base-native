@@ -187,6 +187,10 @@
         "answer": "The command installs the touchmade package, and react-native-svg when a component draws with it. There is no Tailwind, no Babel plugin and no setup file."
       },
       {
+        "question": "Does it make my app bigger?",
+        "answer": "Only by what you use. When Expo builds your app for the store, it leaves out every component you don’t show. You don’t have to set anything up or delete anything."
+      },
+      {
         "question": "Who is it for?",
         "answer": "Developers, vibe coders and startups that need a solid UI library to build on. It is built by developers, for developers."
       },

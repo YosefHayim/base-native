@@ -13,7 +13,7 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import { createMind, type Mind, moveMind, type Place } from './listener-mind'
 import {
   BODY_SHARE,

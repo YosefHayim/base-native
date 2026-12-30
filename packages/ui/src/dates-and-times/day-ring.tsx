@@ -17,14 +17,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { SomeWords } from '../design/language'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
+} from '../design/touchmade'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'

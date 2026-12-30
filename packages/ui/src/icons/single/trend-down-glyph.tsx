@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const trendDownShapes = [
-  line('M3.5 7L9 12.5 12.5 9l8 8M15.5 17h5v-5'),
+  straightLines([[3.5, 7], [9, 12.5], [12.5, 9], [20.5, 17]], [[15.5, 17], [20.5, 17], [20.5, 12]]),
 ]
 
 export function TrendDownIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={trendDownShapes} />
+  return <LineIcon {...props} shapes={trendDownShapes} />
 }

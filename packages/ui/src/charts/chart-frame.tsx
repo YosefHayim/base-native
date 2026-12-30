@@ -26,6 +26,7 @@ import {
   TickRow,
   UprightLines,
 } from './chart-axis'
+import type { ChartDrawingLook } from './chart-parts'
 import {
   ChartReadingMark,
   type FormatValue,
@@ -58,6 +59,7 @@ interface ChartFrameProps {
   gap: ViewStyle['gap']
   // Some charts stay this small in a wider box.
   widest: number | undefined
+  drawingLook: ChartDrawingLook
 }
 
 interface ReadingStep {
@@ -78,6 +80,7 @@ export function ChartFrame({
   formatTick = writeTick,
   gap,
   widest,
+  drawingLook,
 }: ChartFrameProps) {
   const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
@@ -173,7 +176,9 @@ export function ChartFrame({
         <CrossFade milliseconds={CHANGE_MILLISECONDS} name={shapeName}>
           <ChartShape
             amounts={amounts}
+            areaFillStrength={drawingLook.areaFillStrength}
             axis={axis}
+            lineWidth={drawingLook.lineWidth}
             colors={listColors(series)}
             drawsIn={shapeName == firstShapeName}
             isMirrored={isRightToLeft}
@@ -232,7 +237,11 @@ export function ChartFrame({
             <TickColumn scale={scale} size={size} writeAmount={formatTick} />
 
             <View style={styles.plot}>
-              <LevelLines scale={scale} size={size} />
+              <LevelLines
+                lineStyle={drawingLook.gridLineStyle}
+                scale={scale}
+                size={size}
+              />
               {plot}
             </View>
           </View>
@@ -253,7 +262,11 @@ export function ChartFrame({
             <SideLabels labels={labels} />
 
             <View style={styles.plot}>
-              <UprightLines scale={scale} size={size} />
+              <UprightLines
+                lineStyle={drawingLook.gridLineStyle}
+                scale={scale}
+                size={size}
+              />
               {plot}
             </View>
           </View>

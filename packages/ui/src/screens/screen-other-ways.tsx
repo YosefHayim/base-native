@@ -1,18 +1,14 @@
-import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+// The ways to sign in, each with its words and its logo. How they look is in
+// other-ways-to-sign-in.tsx. A new way gets one line in each of the two lists.
+import type { StyleProp, ViewStyle } from 'react-native'
+
+import { useDesign } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
 import { BrandIcon } from '../icons/brand-icon'
+import type { BrandIconName } from '../icons/brand-icon-registry'
 import { FingerprintIcon } from '../icons/single/fingerprint-glyph'
-import { Text } from '../words-and-labels/text'
-import { ScreenButton } from './screen-button'
-
-export interface OtherWaysWords {
-  or: string
-  apple: string
-  google: string
-  passkey: string
-}
+import { MailIcon } from '../icons/single/mail-glyph'
+import { PhoneIcon } from '../icons/single/phone-glyph'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -26,122 +22,86 @@ const englishWords = {
   apple: 'Continue with Apple',
   google: 'Continue with Google',
   passkey: 'Use a passkey',
+  'email-link': 'Email me a link',
+  phone: 'Text me a code',
+  github: 'Continue with GitHub',
+  gitlab: 'Continue with GitLab',
+  microsoft: 'Continue with Microsoft',
+  facebook: 'Continue with Facebook',
+  linkedin: 'Continue with LinkedIn',
+  discord: 'Continue with Discord',
+  slack: 'Continue with Slack',
+  spotify: 'Continue with Spotify',
+  twitch: 'Continue with Twitch',
+  tiktok: 'Continue with TikTok',
+  x: 'Continue with X',
 }
 
-interface OtherWaysProps {
+export type WayToSignIn = Exclude<keyof typeof englishWords, 'or'>
+
+export interface OtherWaysWords extends Record<WayToSignIn, string> {
+  or: string
+}
+
+const LOGOS: Record<
+  WayToSignIn,
+  BrandIconName | 'fingerprint' | 'mail' | 'telephone'
+> = {
+  apple: 'apple',
+  google: 'google',
+  passkey: 'fingerprint',
+  'email-link': 'mail',
+  phone: 'telephone',
+  github: 'github',
+  gitlab: 'gitlab',
+  microsoft: 'microsoft',
+  facebook: 'facebook',
+  linkedin: 'linkedin',
+  discord: 'discord',
+  slack: 'slack',
+  spotify: 'spotify',
+  twitch: 'twitch',
+  tiktok: 'tiktok',
+  // The logo kept under the old name is the X.
+  x: 'twitter',
+}
+
+export interface OtherWaysProps {
+  // Shown in this order. An iPhone app that offers another company's login must
+  // also offer an equal one that keeps the email private, such as Apple:
+  // App Store guideline 4.8.
+  ways?: readonly WayToSignIn[] | undefined
+  onSignInWith?: ((way: WayToSignIn) => void) | undefined
   // The words the screen was given. They win over the app's.
   words?: Partial<OtherWaysWords> | undefined
   disabled?: boolean
-  onApple?: (() => void) | undefined
-  onGoogle?: (() => void) | undefined
-  onPasskey?: (() => void) | undefined
+  style?: StyleProp<ViewStyle>
 }
 
-// Apple asks to stand no lower and no quieter than the others, and both
-// companies allow only their own words, such as "Continue with Apple".
-export function OtherWays({
-  words: passedWords,
-  disabled = false,
-  onApple,
-  onGoogle,
-  onPasskey,
-}: OtherWaysProps) {
-  const words = useWords('screenOtherWays', englishWords, passedWords)
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-  const hasNoWay = onApple == null && onGoogle == null && onPasskey == null
+export function useOtherWaysWords(passedWords: OtherWaysProps['words']) {
+  return useWords('screenOtherWays', englishWords, passedWords)
+}
 
-  if (hasNoWay) {
-    return null
+export function WayLogo({ way }: { way: WayToSignIn }) {
+  const design = useDesign()
+  const logo = LOGOS[way]
+
+  if (logo == 'fingerprint') {
+    return <FingerprintIcon color={design.foreground} height={20} width={20} />
   }
 
-  return (
-    <View style={styles.whole}>
-      <View style={styles.divider}>
-        <View style={styles.line} />
-        <Text style={styles.or}>{words.or}</Text>
-        <View style={styles.line} />
-      </View>
+  if (logo == 'mail') {
+    return <MailIcon color={design.foreground} height={20} width={20} />
+  }
 
-      {onApple != null && (
-        <ScreenButton
-          disabled={disabled}
-          label={words.apple}
-          sign={
-            <View style={styles.sign}>
-              <BrandIcon height={20} name="apple" width={20} />
-            </View>
-          }
-          variant="outline"
-          onPress={onApple}
-        />
-      )}
+  if (logo == 'telephone') {
+    return <PhoneIcon color={design.foreground} height={20} width={20} />
+  }
 
-      {onGoogle != null && (
-        <ScreenButton
-          disabled={disabled}
-          label={words.google}
-          sign={
-            <View style={styles.sign}>
-              <BrandIcon height={18} name="google" width={18} />
-            </View>
-          }
-          variant="outline"
-          onPress={onGoogle}
-        />
-      )}
+  // Google's G fills its box, so it is drawn a little smaller.
+  if (logo == 'google') {
+    return <BrandIcon height={18} name={logo} width={18} />
+  }
 
-      {onPasskey != null && (
-        <ScreenButton
-          disabled={disabled}
-          label={words.passkey}
-          sign={
-            <View style={styles.sign}>
-              <FingerprintIcon
-                color={design.foreground}
-                height={20}
-                width={20}
-              />
-            </View>
-          }
-          variant="outline"
-          onPress={onPasskey}
-        />
-      )}
-    </View>
-  )
+  return <BrandIcon height={20} name={logo} width={20} />
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    whole: {
-      gap: 12,
-    },
-    divider: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 12,
-      marginBottom: 4,
-    },
-    line: {
-      flex: 1,
-      height: StyleSheet.hairlineWidth,
-      backgroundColor: design.border,
-    },
-    or: {
-      color: design.mutedForeground,
-      fontSize: 14,
-    },
-    // The same box for every sign, so all three stand as far from their words.
-    sign: {
-      width: 20,
-      height: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

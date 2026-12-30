@@ -10,11 +10,10 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  StyleSheet,
   type ViewProps,
+  type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { useDesign } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 
@@ -36,6 +35,9 @@ interface DropToAddRowProps {
   onUnfolded: () => void
   onSizeChange: (event: LayoutChangeEvent) => void
   touches: ViewProps | null
+  cardStyle: ViewStyle
+  // The plus while it grows into the new row.
+  grownPlusStyle: ViewStyle
 }
 
 export const PLUS_SIZE = 52
@@ -48,9 +50,10 @@ export function DropToAddRow({
   onUnfolded,
   onSizeChange,
   touches,
+  cardStyle,
+  grownPlusStyle,
 }: DropToAddRowProps) {
   const design = useDesign()
-  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const shownPlaceKey = useRef(placeKey)
   const isUnfolding = unfoldsFrom != null
@@ -127,12 +130,12 @@ export function DropToAddRow({
       style={{ transform: [{ translateY: move }] }}
       {...touches}
     >
-      <Animated.View style={[styles.card, wordsLook]}>{children}</Animated.View>
+      <Animated.View style={[cardStyle, wordsLook]}>{children}</Animated.View>
 
       {isUnfolding && (
         <Animated.View
           style={[
-            styles.grownPlus,
+            grownPlusStyle,
             {
               start: unfold.interpolate({
                 inputRange: [0, 0.6, 1],
@@ -163,30 +166,3 @@ export function DropToAddRow({
 }
 
 const UNFOLD_MILLISECONDS = 560
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    card: {
-      minHeight: PLUS_SIZE,
-      justifyContent: 'center',
-      paddingVertical: 12,
-      paddingHorizontal: 16,
-      borderWidth: 1,
-      borderColor: design.border,
-      borderRadius: design.radiusExtraLarge,
-      borderCurve: 'continuous',
-      backgroundColor: design.background,
-    },
-    grownPlus: {
-      position: 'absolute',
-      top: 0,
-      bottom: 0,
-      pointerEvents: 'none',
-      backgroundColor: design.primary,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

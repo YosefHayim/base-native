@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const chartShapes = [
-  line('M5.5 20v-7M12 20V4.5M18.5 20V10'),
+  straightLines([[5.5, 20], [5.5, 13]], [[12, 20], [12, 4.5]], [[18.5, 20], [18.5, 10]]),
 ]
 
 export function ChartIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={chartShapes} />
+  return <LineIcon {...props} shapes={chartShapes} />
 }

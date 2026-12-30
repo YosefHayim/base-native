@@ -11,13 +11,15 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
+  type StyleProp,
   StyleSheet,
   View,
   type ViewProps,
+  type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
@@ -30,7 +32,26 @@ export interface ReorderRowActions {
   followFinger: (top: number) => void
 }
 
+// How a row looks. It comes from reorder-list.tsx.
+export interface ReorderRowStyles {
+  card: StyleProp<ViewStyle>
+  liftedCard: StyleProp<ViewStyle>
+  liftedWholeRow: StyleProp<ViewStyle>
+  content: StyleProp<ViewStyle>
+  handle: StyleProp<ViewStyle>
+  shadow: ViewStyle
+  gap: StyleProp<ViewStyle>
+}
+
+export interface ReorderRowInks {
+  handle: string
+  liftedHandle: string
+  fixedMark: string
+}
+
 interface ReorderRowProps {
+  rowStyles: ReorderRowStyles
+  inks: ReorderRowInks
   children: ReactNode
   ref: Ref<ReorderRowActions>
   top: number
@@ -47,6 +68,7 @@ interface ReorderRowProps {
 interface GapProps {
   top: number
   height: number
+  style?: StyleProp<ViewStyle>
 }
 
 interface PlaceMove {
@@ -67,8 +89,9 @@ export function ReorderRow({
   followsFinger,
   fixed,
   onHeightChange,
+  rowStyles,
+  inks,
 }: ReorderRowProps) {
-  const design = useDesign()
   const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -142,10 +165,10 @@ export function ReorderRow({
     outputRange: [1, LIFTED_SCALE],
   })
 
-  let handleInk = design.mutedForeground
+  let handleInk = inks.handle
 
   if (lifted) {
-    handleInk = design.primaryInk
+    handleInk = inks.liftedHandle
   }
 
   return (
@@ -159,22 +182,22 @@ export function ReorderRow({
         isOnTop && styles.onTop,
       ]}
     >
-      <Animated.View style={[styles.shadow, { opacity: lift }]} />
+      <Animated.View style={[rowStyles.shadow, { opacity: lift }]} />
 
       <View
         style={[
-          styles.card,
+          rowStyles.card,
           layout == 'row' && grip != null && styles.wholeGrip,
-          lifted && styles.liftedCard,
-          lifted && layout == 'row' && styles.liftedWholeRow,
+          lifted && rowStyles.liftedCard,
+          lifted && layout == 'row' && rowStyles.liftedWholeRow,
         ]}
         {...(layout == 'row' && grip)}
       >
-        <View style={styles.content}>{children}</View>
+        <View style={rowStyles.content}>{children}</View>
 
         {layout == 'handle' && fixed == false && (
           <View
-            style={[styles.handle, grip != null && styles.handleGrip]}
+            style={[rowStyles.handle, grip != null && styles.handleGrip]}
             {...grip}
           >
             <HandleDots ink={handleInk} />
@@ -182,8 +205,8 @@ export function ReorderRow({
         )}
 
         {fixed && (
-          <View style={styles.handle}>
-            <FixedMark ink={design.mutedForeground} />
+          <View style={rowStyles.handle}>
+            <FixedMark ink={inks.fixedMark} />
           </View>
         )}
       </View>
@@ -192,7 +215,7 @@ export function ReorderRow({
 }
 
 // The gap the others leave: it shows where the row will land.
-export function ReorderGap({ top, height }: GapProps) {
+export function ReorderGap({ top, height, style }: GapProps) {
   const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const place = useAnimatedValue(top)
@@ -206,7 +229,11 @@ export function ReorderGap({ top, height }: GapProps) {
 
   return (
     <Animated.View
-      style={[styles.gap, { height, transform: [{ translateY: place }] }]}
+      style={[
+        styles.gap,
+        style,
+        { height, transform: [{ translateY: place }] },
+      ]}
     />
   )
 }
@@ -277,50 +304,10 @@ function createStyles(design: Design) {
     onTop: {
       zIndex: 2,
     },
-    shadow: {
-      position: 'absolute',
-      top: 0,
-      bottom: 0,
-      start: 0,
-      end: 0,
-      borderRadius: design.radiusExtraLarge,
-      borderCurve: 'continuous',
-      boxShadow:
-        '0 20px 28px -14px rgba(0, 0, 0, 0.3), 0 4px 10px -2px rgba(0, 0, 0, 0.12)',
-    },
-    card: {
-      minHeight: design.controlHeightLarge + 16,
-      flexDirection: 'row',
-      alignItems: 'center',
-      borderWidth: 1,
-      borderColor: design.border,
-      borderRadius: design.radiusExtraLarge,
-      borderCurve: 'continuous',
-      backgroundColor: design.background,
-    },
-    liftedCard: {
-      borderColor: design.switchTrack,
-    },
-    // No dots change their color here, so the border shows which row waits.
-    liftedWholeRow: {
-      borderColor: design.primaryInk,
-    },
     wholeGrip: {
       cursor: 'pointer',
       ...scrollsUpAndDown,
       userSelect: 'none',
-    },
-    content: {
-      flex: 1,
-      minWidth: 0,
-      paddingVertical: 12,
-      paddingHorizontal: 16,
-    },
-    handle: {
-      width: design.controlHeightLarge + 8,
-      alignSelf: 'stretch',
-      alignItems: 'center',
-      justifyContent: 'center',
     },
     // The mark of the keyboard stays inside the row.
     handleGrip: {

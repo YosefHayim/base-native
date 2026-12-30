@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -6,13 +5,15 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+
 import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { useRowHeight } from '../hooks/use-row-height'
-import { useWords } from '../hooks/use-words'
 import { CloseIcon } from '../icons/single/close-glyph'
 import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -28,96 +29,21 @@ import {
 } from '../overlays/dropdown-menu'
 import { Text } from '../words-and-labels/text'
 import {
-  chooseOption,
-  type Filter,
-  type FilterChoices,
-  type FilterPhrase,
-  joinLabels,
-  listFiltersToAdd,
-  listPhrases,
-  removeFilter,
-  removeOptionalFilters,
-} from './filter-bar-rules'
+  type FilterBarProps,
+  useFilterPhrase,
+  useFilterSentence,
+} from './filter-bar-parts'
+import type { Filter, FilterPhrase } from './filter-bar-rules'
 
 export type { Filter, FilterChoices, FilterOption } from './filter-bar-rules'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    filterBar: FilterBarWords
-  }
-}
-
-interface FilterBarWords {
-  addFilter: string
-  remove: string
-  clear: string
-  or: (earlier: string, last: string) => string
-}
-
-const englishWords = {
-  addFilter: 'Add a filter',
-  remove: 'Remove',
-  clear: 'Clear',
-  // Between the last two choices, such as "Travel or Food".
-  or(earlier: string, last: string) {
-    return `${earlier} or ${last}`
-  },
-}
-
-interface FilterBarProps {
-  // What the sentence is about, such as "Expenses".
-  subject: string
-  filters: readonly Filter[]
-  value?: FilterChoices
-  defaultValue?: FilterChoices
-  onValueChange?: (choices: FilterChoices) => void
-  // What is left, such as "3 expenses". A screen reader says every change.
-  summary?: string
-  words?: SomeWords<FilterBarWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
 // The filters are one sentence, and every choice in it is a word to press.
-export function FilterBar({
-  subject,
-  filters,
-  value,
-  defaultValue = NOTHING_CHOSEN,
-  onValueChange,
-  summary,
-  words: passedWords,
-  style,
-  entrance,
-}: FilterBarProps) {
+export function FilterBar(props: FilterBarProps) {
+  const { subject, summary, style, entrance } = props
   const styles = useStyles(createStyles)
   const rowHeight = useRowHeight()
-  const words = useWords('filterBar', englishWords, passedWords)
-  const [choices, changeChoices] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
-  const [changedFilterId, setChangedFilterId] = useState('')
-
-  const phrases = listPhrases(filters, choices)
-  const filtersToAdd = listFiltersToAdd(filters, choices)
-
-  const removablePhrases = phrases.filter(function isRemovable(phrase) {
-    return phrase.filter.required != true
-  })
-  // One phrase is removed in its own list.
-  const canClear = removablePhrases.length > 1
-
-  function choose(filter: Filter, pressedValue: string) {
-    setChangedFilterId(filter.id)
-    changeChoices(chooseOption(choices, filter, pressedValue))
-  }
-
-  function clearFilters() {
-    changeChoices(removeOptionalFilters(filters, choices))
-  }
+  const sentence = useFilterSentence(props)
+  const { words, phrases, filtersToAdd, canClear } = sentence
 
   return (
     <Entrance preset={entrance} style={[styles.bar, style]}>
@@ -137,18 +63,18 @@ export function FilterBar({
 
           {phrases.map(function showPhrase(phrase) {
             function removePhrase() {
-              changeChoices(removeFilter(choices, phrase.filter.id))
+              sentence.remove(phrase.filter.id)
             }
 
             return (
               <Phrase
-                chosenValues={choices[phrase.filter.id] ?? []}
+                chosenValues={sentence.choices[phrase.filter.id] ?? []}
                 key={phrase.filter.id}
-                onChoose={choose}
+                onChoose={sentence.choose}
                 onRemove={removePhrase}
                 phrase={phrase}
                 removeLabel={words.remove}
-                wasChanged={phrase.filter.id == changedFilterId}
+                wasChanged={phrase.filter.id == sentence.changedFilterId}
                 writeOr={words.or}
               />
             )
@@ -160,7 +86,7 @@ export function FilterBar({
             filters={filtersToAdd}
             isLabelShown={phrases.length == 0}
             label={words.addFilter}
-            onChoose={choose}
+            onChoose={sentence.choose}
           />
         )}
       </View>
@@ -174,7 +100,7 @@ export function FilterBar({
           )}
 
           {canClear && (
-            <ClearButton label={words.clear} onPress={clearFilters} />
+            <ClearButton label={words.clear} onPress={sentence.clear} />
           )}
         </View>
       )}
@@ -214,17 +140,8 @@ function Phrase({
 }: PhraseProps) {
   const styles = useStyles(createStyles)
   const rowHeight = useRowHeight()
-  const [isOpen, setIsOpen] = useState(false)
-  const { filter, chosenLabels } = phrase
-  const chosenWords = joinLabels(chosenLabels, writeOr)
-
-  function chooseValue(pressedValue: string) {
-    onChoose(filter, pressedValue)
-
-    if (filter.multiple != true) {
-      setIsOpen(false)
-    }
-  }
+  const { isOpen, setIsOpen, filter, chosenWords, chooseValue } =
+    useFilterPhrase({ phrase, writeOr, onChoose })
 
   return (
     <View
@@ -417,7 +334,6 @@ export function FilterClause({
   )
 }
 
-const NOTHING_CHOSEN: FilterChoices = {}
 const LINE_WIDTH = 1.5
 const ADD_MARK_SIZE = 24
 // The lines of a sentence belong together, closer than rows for a finger.

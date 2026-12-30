@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const boltShapes = [
-  line('M13.25 3.5l-8 10h6l-1 7 8.25-10h-6z'),
+  straightLines([[13.25, 3.5], [5.25, 13.5], [11.25, 13.5], [10.25, 20.5], [18.5, 10.5], [12.5, 10.5], [13.25, 3.5]]),
 ]
 
 export function BoltIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={boltShapes} />
+  return <LineIcon {...props} shapes={boltShapes} />
 }

@@ -1,4 +1,9 @@
-import { type ReactNode, useState } from 'react'
+import {
+  type ComponentType,
+  type ReactElement,
+  type ReactNode,
+  useState,
+} from 'react'
 import {
   Animated,
   Modal,
@@ -9,14 +14,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { useDesign } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { ToastFloor } from '../feedback/toast-window'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { CloseIcon } from '../icons/single/close-glyph'
 import { useModalRoom } from './modal-room'
 import { SheetHandle, SheetHandleBar } from './sheet-handle'
 import { useSheetMovement } from './sheet-movement'
@@ -36,7 +39,7 @@ import { WindowTop } from './window-top'
 
 type SheetSize = 'md' | 'sm'
 
-interface SheetContentProps {
+export interface SheetContentProps {
   children: ReactNode
   side?: SheetSide
   size?: SheetSize
@@ -52,14 +55,36 @@ interface SheetContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SheetCloseProps {
+export interface SheetCloseProps {
   children?: ReactNode
   label?: string
   style?: StyleProp<ViewStyle>
 }
 
-interface SheetOverlayProps {
+export interface SheetOverlayProps {
   style?: StyleProp<ViewStyle>
+}
+
+interface SheetWindowProps extends SheetContentProps {
+  overlay: ReactElement
+  CloseButton: ComponentType<SheetCloseProps>
+  cardStyle: StyleProp<ViewStyle>
+  sideStyles: Record<SheetSide, StyleProp<ViewStyle>>
+  narrowSideStyle: StyleProp<ViewStyle>
+  handleRowStyle: StyleProp<ViewStyle>
+  handleRoom: number
+  closeCornerStyle: StyleProp<ViewStyle>
+}
+
+interface SheetCloserProps {
+  children?: ReactNode
+  label?: string
+  crossIcon: ReactElement
+  wordsStyle: StyleProp<ViewStyle>
+  crossStyle: StyleProp<ViewStyle>
+  crossPressedStyle: StyleProp<ViewStyle>
+  // The look the app gives, which wins over the others.
+  ownStyle: StyleProp<ViewStyle>
 }
 
 interface WebDragLook extends ViewStyle {
@@ -67,7 +92,7 @@ interface WebDragLook extends ViewStyle {
   userSelect: 'none'
 }
 
-export function SheetContent({
+export function SheetWindow({
   children,
   side = 'bottom',
   size = 'md',
@@ -81,10 +106,17 @@ export function SheetContent({
   topInset = 0,
   bottomInset = 0,
   style,
-}: SheetContentProps) {
+  overlay,
+  CloseButton,
+  cardStyle,
+  sideStyles,
+  narrowSideStyle,
+  handleRowStyle,
+  handleRoom,
+  closeCornerStyle,
+}: SheetWindowProps) {
   const words = useWords('sheet', englishSheetWords, passedWords)
   const design = useDesign()
-  const styles = useStyles(createStyles)
   const { isOpen, changeOpen, panelStyle } = useSheet()
   const isRightToLeft = useRightToLeft()
   const [titleWords, setTitleWords] = useState<string | null>(null)
@@ -209,7 +241,7 @@ export function SheetContent({
     let paddingBottom = design.dialogPadding + shownInset
 
     if (isAtBottom) {
-      paddingTop = HANDLE_ROOM
+      paddingTop = handleRoom
     }
 
     if (side == 'top') {
@@ -260,7 +292,7 @@ export function SheetContent({
       onRequestClose={goBack}
     >
       <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]}>
-        <SheetOverlay />
+        {overlay}
       </Animated.View>
 
       <View
@@ -271,9 +303,9 @@ export function SheetContent({
         <Animated.View
           accessibilityViewIsModal
           style={[
-            styles.card,
-            pickSideLook(side, styles),
-            size == 'sm' && isAlongSide(side) && styles.narrowSide,
+            cardStyle,
+            sideStyles[side],
+            size == 'sm' && isAlongSide(side) && narrowSideStyle,
             roomLook,
             readPlaceLook(),
             panelStyle,
@@ -283,7 +315,7 @@ export function SheetContent({
           onLayout={movement.measureCard}
         >
           {isAtBottom && (
-            <View {...dragHandlers} style={[styles.handleRow, WEB_DRAG_LOOK]}>
+            <View {...dragHandlers} style={[handleRowStyle, WEB_DRAG_LOOK]}>
               {usedStops == null && <SheetHandleBar />}
               {usedStops != null && (
                 <SheetHandle
@@ -311,9 +343,9 @@ export function SheetContent({
           </SharedSheetPanelContext>
 
           {showCloseButton && (
-            <SheetClose
+            <CloseButton
               label={words.close}
-              style={[styles.closeCorner, { top: roomLook.paddingTop }]}
+              style={[closeCornerStyle, { top: roomLook.paddingTop }]}
             />
           )}
         </Animated.View>
@@ -322,9 +354,16 @@ export function SheetContent({
   )
 }
 
-export function SheetClose({ children, label, style }: SheetCloseProps) {
+export function SheetCloser({
+  children,
+  label,
+  crossIcon,
+  wordsStyle,
+  crossStyle,
+  crossPressedStyle,
+  ownStyle,
+}: SheetCloserProps) {
   const words = useWords('sheet', englishSheetWords, { close: label })
-  const styles = useStyles(createStyles)
   const design = useDesign()
   const { changeOpen } = useSheet()
 
@@ -336,7 +375,7 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
     return (
       <Pressable
         accessibilityRole="button"
-        style={[styles.closeWords, style]}
+        style={[wordsStyle, ownStyle]}
         onPress={closeSheet}
       >
         {children}
@@ -345,7 +384,7 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
   }
 
   function pickCrossLook({ pressed }: PressableStateCallbackType) {
-    return [styles.cross, pressed && styles.crossPressed, style]
+    return [crossStyle, pressed && crossPressedStyle, ownStyle]
   }
 
   return (
@@ -356,20 +395,20 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
       style={pickCrossLook}
       onPress={closeSheet}
     >
-      <CloseIcon color={design.secondaryForeground} width={16} />
+      {crossIcon}
     </Pressable>
   )
 }
 
-export function SheetOverlay({ style }: SheetOverlayProps) {
-  const styles = useStyles(createStyles)
+// A press on the dim area closes the sheet.
+export function SheetDimArea({ style }: SheetOverlayProps) {
   const { changeOpen } = useSheet()
 
   function closeSheet() {
     changeOpen(false)
   }
 
-  return <WindowBackdrop style={[styles.overlay, style]} onPress={closeSheet} />
+  return <WindowBackdrop style={style} onPress={closeSheet} />
 }
 
 function isAlongSide(side: SheetSide): boolean {
@@ -381,7 +420,6 @@ function writePercent(share: number): `${number}%` {
 }
 
 const TOUCH_SIDE = 44
-const HANDLE_ROOM = 32
 // The dim area needs a way to fade before the size of the sheet is known.
 const SMALLEST_SHARE = 0.01
 
@@ -392,126 +430,15 @@ export const WEB_DRAG_LOOK: WebDragLook = {
   userSelect: 'none',
 }
 
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    screen: {
-      flex: 1,
-      overflow: 'hidden',
-    },
-    backdrop: {
-      ...StyleSheet.absoluteFill,
-    },
-    overlay: {
-      ...StyleSheet.absoluteFill,
-      backgroundColor: design.scrim,
-    },
-    card: {
-      position: 'absolute',
-      gap: design.dialogGap,
-      overflow: 'hidden',
-      paddingHorizontal: design.dialogPadding,
-      borderColor: design.border,
-      borderCurve: 'continuous',
-      backgroundColor: design.background,
-      boxShadow: design.sheetShadow,
-    },
-    unseen: {
-      opacity: 0,
-    },
-    topCard: {
-      top: 0,
-      start: 0,
-      end: 0,
-      maxWidth: 560,
-      marginHorizontal: 'auto',
-      borderBottomWidth: 1,
-      borderStartWidth: 1,
-      borderEndWidth: 1,
-      borderBottomStartRadius: design.radiusExtraLarge,
-      borderBottomEndRadius: design.radiusExtraLarge,
-    },
-    bottomCard: {
-      start: 0,
-      end: 0,
-      bottom: 0,
-      maxWidth: 560,
-      marginHorizontal: 'auto',
-      borderTopWidth: 1,
-      borderStartWidth: 1,
-      borderEndWidth: 1,
-      borderTopStartRadius: design.radiusExtraLarge,
-      borderTopEndRadius: design.radiusExtraLarge,
-    },
-    leftCard: {
-      top: 0,
-      bottom: 0,
-      start: 0,
-      width: '75%',
-      maxWidth: 384,
-      borderEndWidth: 1,
-    },
-    rightCard: {
-      top: 0,
-      bottom: 0,
-      end: 0,
-      width: '75%',
-      maxWidth: 384,
-      borderStartWidth: 1,
-    },
-    narrowSide: {
-      width: '60%',
-      maxWidth: 280,
-    },
-    handleRow: {
-      position: 'absolute',
-      top: 2,
-      start: 0,
-      end: 0,
-      height: design.controlHeightExtraSmall,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    closeWords: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: design.controlHeight,
-    },
-    cross: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: design.controlHeightSmall,
-      height: design.controlHeightSmall,
-      borderRadius: design.radiusMedium,
-      backgroundColor: design.secondary,
-    },
-    crossPressed: {
-      backgroundColor: design.secondaryPressed,
-    },
-    closeCorner: {
-      position: 'absolute',
-      end: design.dialogPadding,
-    },
-  })
-
-  return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function pickSideLook(side: SheetSide, styles: Styles) {
-  switch (side) {
-    case 'top':
-      return styles.topCard
-
-    case 'right':
-      return styles.rightCard
-
-    case 'bottom':
-      return styles.bottomCard
-
-    case 'left':
-      return styles.leftCard
-  }
-}
-
-prepareStyles(createStyles)
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    overflow: 'hidden',
+  },
+  backdrop: {
+    ...StyleSheet.absoluteFill,
+  },
+  unseen: {
+    opacity: 0,
+  },
+})

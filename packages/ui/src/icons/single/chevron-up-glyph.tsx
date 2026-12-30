@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const chevronUpShapes = [
-  line('M6.25 14.75L12 9l5.75 5.75'),
+  straightLines([[6.25, 14.75], [12, 9], [17.75, 14.75]]),
 ]
 
 export function ChevronUpIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={chevronUpShapes} />
+  return <LineIcon {...props} shapes={chevronUpShapes} />
 }

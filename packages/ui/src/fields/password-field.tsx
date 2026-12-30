@@ -1,407 +1,69 @@
-import { useEffect, useId, useState } from 'react'
+import { StyleSheet } from 'react-native'
+
+import { drawFocusRing } from '../design/design'
 import {
-  Animated,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  type TextInputKeyPressEvent,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import Svg, { Circle, Path } from 'react-native-svg'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text, TextInput } from '../words-and-labels/text'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import {
-  type PasswordRule,
-  readStrength,
-  STRENGTH_PARTS,
-} from './password-field-strength'
+  PasswordBox,
+  PasswordCapsLockNote,
+  PasswordCaption,
+  PasswordEye,
+  type PasswordFieldProps,
+  PasswordInput,
+  PasswordRules,
+  PasswordShell,
+  PasswordStrength,
+} from './password-field-parts'
 
-export type { PasswordRule }
+export type { PasswordRule } from './password-field-parts'
 
-interface PasswordFieldWords {
-  password: string
-  weak: string
-  fair: string
-  good: string
-  strong: string
-  capsLockOn: string
-  strength: string
-  showPassword: string
-  hidePassword: string
-  ruleMet: string
-  ruleNotMet: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    passwordField: PasswordFieldWords
-  }
-}
-
-const englishWords = {
-  password: 'Password',
-  weak: 'Weak',
-  fair: 'Fair',
-  good: 'Good',
-  strong: 'Strong',
-  capsLockOn: 'Caps Lock is on',
-  // Only heard, with a screen reader.
-  strength: 'Strength',
-  showPassword: 'Show password',
-  hidePassword: 'Hide password',
-  ruleMet: 'done',
-  ruleNotMet: 'not yet',
-}
-
-const NO_RULES: readonly PasswordRule[] = []
-const PART_NUMBERS = [1, 2, 3, 4] as const
-
-interface PasswordFieldProps {
-  label?: string
-  value?: string
-  defaultValue?: string
-  onValueChange?: (typedPassword: string) => void
-  placeholder?: string
-  // 'new' adds the strength line and the rules, for making a password.
-  purpose?: 'new' | 'current'
-  rules?: readonly PasswordRule[]
-  strength?: number
-  words?: SomeWords<PasswordFieldWords>
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-export function PasswordField({
-  label,
-  value,
-  defaultValue = '',
-  onValueChange,
-  placeholder,
-  purpose = 'current',
-  rules = NO_RULES,
-  strength,
-  words: passedWords,
-  disabled = false,
-  style,
-}: PasswordFieldProps) {
-  const words = useWords('passwordField', englishWords, {
-    ...passedWords,
-    password: label ?? passedWords?.password,
-  })
-  const strengthWords = [words.weak, words.fair, words.good, words.strong]
+export function PasswordField(settings: PasswordFieldProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const labelId = useId()
-  const [typedPassword, handleType] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
-  const [isShown, setIsShown] = useState(false)
-  const [isFocused, setIsFocused] = useState(false)
-  const [isEyeFocused, setIsEyeFocused] = useState(false)
-  const [wasVisited, setWasVisited] = useState(false)
-  const [isCapsLockOn, setIsCapsLockOn] = useState(false)
-
-  let autoComplete: 'new-password' | 'current-password' = 'current-password'
-
-  if (purpose == 'new') {
-    autoComplete = 'new-password'
-  }
-
-  let toggleLabel = words.showPassword
-
-  if (isShown) {
-    toggleLabel = words.hidePassword
-  }
-
-  let filledParts = readStrength({ typedPassword, rules })
-
-  if (strength != null && typedPassword.length > 0) {
-    filledParts = Math.min(STRENGTH_PARTS, Math.max(0, Math.round(strength)))
-  }
-
-  const strengthWord = strengthWords[filledParts - 1]
-
-  // Someone at the eye button is still busy with the password.
-  const isLeft = wasVisited && !isFocused && !isEyeFocused
-  const showsMissedRules = isLeft && typedPassword.length > 0
-
-  function handleFocus() {
-    setIsFocused(true)
-    setWasVisited(true)
-  }
-
-  function handleBlur() {
-    setIsFocused(false)
-    setIsCapsLockOn(false)
-  }
-
-  function handleEyeFocus() {
-    setIsEyeFocused(true)
-  }
-
-  function handleEyeBlur() {
-    setIsEyeFocused(false)
-  }
-
-  // Only a browser can tell whether Caps Lock is on.
-  function handleKeyPress(event: TextInputKeyPressEvent) {
-    const keyEvent = event.nativeEvent
-
-    if (
-      'getModifierState' in keyEvent &&
-      typeof keyEvent.getModifierState == 'function'
-    ) {
-      setIsCapsLockOn(keyEvent.getModifierState('CapsLock') == true)
-    }
-  }
-
-  function toggleShown() {
-    setIsShown(!isShown)
-  }
-
-  // Keeps the cursor in the field while the eye is pressed.
-  function keepCursor(event: { preventDefault: () => void }) {
-    if (isFocused) {
-      event.preventDefault()
-    }
-  }
 
   return (
-    <View style={[disabled && styles.disabled, style]}>
-      <Text nativeID={labelId} style={styles.caption}>
-        {words.password}
-      </Text>
-
-      <View style={[styles.shell, isFocused && styles.shellFocused]}>
-        <TextInput
-          accessibilityLabel={words.password}
-          accessibilityLabelledBy={labelId}
-          aria-disabled={disabled}
-          autoCapitalize="none"
-          autoComplete={autoComplete}
-          autoCorrect={false}
-          editable={!disabled}
-          placeholder={placeholder}
-          placeholderTextColor={design.mutedForeground}
-          secureTextEntry={!isShown}
-          spellCheck={false}
-          style={styles.field}
-          value={typedPassword}
-          onBlur={handleBlur}
-          onChangeText={handleType}
-          onFocus={handleFocus}
-          onKeyPress={handleKeyPress}
-        />
-        <View onPointerDown={keepCursor}>
-          <Pressable
-            accessibilityLabel={toggleLabel}
-            accessibilityRole="button"
-            disabled={disabled}
-            style={styles.toggle}
-            onBlur={handleEyeBlur}
-            onFocus={handleEyeFocus}
-            onPress={toggleShown}
-          >
-            <Eye isShown={isShown} />
-          </Pressable>
-        </View>
-      </View>
-
-      <View aria-live="polite">
-        {isCapsLockOn && <Text style={styles.note}>{words.capsLockOn}</Text>}
-      </View>
-
-      {purpose == 'new' && (
-        <View
-          accessibilityLabel={words.strength}
-          accessibilityRole="progressbar"
-          accessible
-          aria-valuemax={STRENGTH_PARTS}
-          aria-valuemin={0}
-          aria-valuenow={filledParts}
-          aria-valuetext={strengthWord}
-          style={styles.strength}
-        >
-          {PART_NUMBERS.map(function drawPart(partNumber) {
-            return (
-              <Part key={partNumber} isFilled={partNumber <= filledParts} />
-            )
-          })}
-          <View style={styles.strengthPlace}>
-            <Text style={styles.strengthWord}>{strengthWord}</Text>
-          </View>
-        </View>
-      )}
-
-      {rules.length > 0 && (
-        <View style={styles.rules}>
-          {rules.map(function drawRule(rule) {
-            const isMet = rule.check(typedPassword)
-            let spokenState = words.ruleNotMet
-
-            if (isMet) {
-              spokenState = words.ruleMet
-            }
-
-            return (
-              <Rule
-                isMet={isMet}
-                isMissed={!isMet && showsMissedRules}
-                key={rule.id}
-                label={rule.label}
-                spokenLabel={`${rule.label}, ${spokenState}`}
-              />
-            )
-          })}
-        </View>
-      )}
-    </View>
-  )
-}
-
-// Moves from 0 to 1 when something becomes true, and back.
-function useProgress(isOn: boolean) {
-  const timeScale = useTimeScale()
-  const progress = useAnimatedValue(Number(isOn))
-
-  useEffect(
-    function moveProgress() {
-      const movement = Animated.timing(progress, {
-        toValue: Number(isOn),
-        duration: 240 * timeScale,
-        useNativeDriver: false,
-      })
-
-      movement.start()
-
-      return function stopMovement() {
-        movement.stop()
-      }
-    },
-    [isOn, progress, timeScale],
-  )
-
-  return progress
-}
-
-function Eye({ isShown }: { isShown: boolean }) {
-  const design = useDesign()
-  const progress = useProgress(isShown)
-  const styles = useStyles(createStyles)
-  const slashWidth = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, 20],
-  })
-
-  return (
-    <View>
-      <Svg fill="none" height={20} viewBox="0 0 24 24" width={20}>
-        <Path
-          d="M2.5 12C4.6 7.8 8 5.5 12 5.5s7.4 2.3 9.5 6.5c-2.1 4.2-5.5 6.5-9.5 6.5S4.6 16.2 2.5 12Z"
-          stroke={design.mutedForeground}
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-        />
-        <Circle
-          cx={12}
-          cy={12}
-          r={3}
-          stroke={design.mutedForeground}
-          strokeWidth={1.5}
-        />
-      </Svg>
-      <Animated.View style={[styles.slash, { width: slashWidth }]}>
-        <Svg fill="none" height={20} viewBox="0 0 24 24" width={20}>
-          <Path
-            d="M4 4l16 16"
-            stroke={design.mutedForeground}
-            strokeLinecap="round"
-            strokeWidth={1.5}
-          />
-        </Svg>
-      </Animated.View>
-    </View>
-  )
-}
-
-function Part({ isFilled }: { isFilled: boolean }) {
-  const styles = useStyles(createStyles)
-  const progress = useProgress(isFilled)
-  const width = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0%', '100%'],
-  })
-
-  return (
-    <View style={styles.part}>
-      <Animated.View style={[styles.partFill, { width }]} />
-    </View>
-  )
-}
-
-interface RuleProps {
-  label: string
-  spokenLabel: string
-  isMet: boolean
-  isMissed: boolean
-}
-
-function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const progress = useProgress(isMet)
-  const drawnWidth = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, 16],
-  })
-
-  let ringColor = design.input
-
-  if (isMissed) {
-    ringColor = design.destructive
-  }
-
-  return (
-    <View
-      accessibilityLabel={spokenLabel}
-      accessibilityRole="text"
-      accessible
-      style={styles.rule}
+    <PasswordBox
+      settings={settings}
+      style={[settings.disabled && styles.disabled, settings.style]}
     >
-      <View style={[styles.mark, { borderColor: ringColor }]}>
-        <Animated.View style={[styles.markFill, { opacity: progress }]} />
-        <Animated.View style={[styles.pen, { width: drawnWidth }]}>
-          <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
-            <Path
-              d="M4.5 8.3l2.4 2.4 4.6-5"
-              stroke={design.primaryForeground}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.6}
-            />
-          </Svg>
-        </Animated.View>
-      </View>
-      <Text
-        style={[
-          styles.ruleWords,
-          isMet && styles.ruleWordsMet,
-          isMissed && styles.ruleWordsMissed,
-        ]}
-      >
-        {label}
-      </Text>
-    </View>
+      <PasswordCaption style={styles.caption} />
+
+      <PasswordShell style={styles.shell} focusedStyle={styles.shellFocused}>
+        <PasswordInput style={styles.field} />
+        <PasswordEye
+          style={styles.eye}
+          slashStyle={styles.slash}
+          color={design.mutedForeground}
+        />
+      </PasswordShell>
+
+      <PasswordCapsLockNote style={styles.note} />
+
+      <PasswordStrength
+        style={styles.strength}
+        partStyle={styles.part}
+        partFillStyle={styles.partFill}
+        wordPlaceStyle={styles.strengthPlace}
+        wordStyle={styles.strengthWord}
+      />
+
+      <PasswordRules
+        style={styles.rules}
+        ruleStyle={styles.rule}
+        markStyle={styles.mark}
+        missedMarkStyle={styles.markMissed}
+        markFillStyle={styles.markFill}
+        penStyle={styles.pen}
+        checkColor={design.primaryForeground}
+        wordsStyle={styles.ruleWords}
+        metWordsStyle={styles.ruleWordsMet}
+        missedWordsStyle={styles.ruleWordsMissed}
+      />
+    </PasswordBox>
   )
 }
 
@@ -439,12 +101,20 @@ function createStyles(design: Design) {
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
-    toggle: {
+    eye: {
       width: 44,
       height: design.controlHeight - 2,
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: design.radiusMedium,
+    },
+    // The line through the eye while the password is shown.
+    slash: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+      height: 20,
+      overflow: 'hidden',
     },
     note: {
       marginTop: design.captionGap,
@@ -493,6 +163,10 @@ function createStyles(design: Design) {
       height: 18,
       borderRadius: 9,
       borderWidth: 1,
+      borderColor: design.input,
+    },
+    markMissed: {
+      borderColor: design.destructive,
     },
     markFill: {
       position: 'absolute',
@@ -505,13 +179,6 @@ function createStyles(design: Design) {
     },
     pen: {
       height: 16,
-      overflow: 'hidden',
-    },
-    slash: {
-      position: 'absolute',
-      top: 0,
-      start: 0,
-      height: 20,
       overflow: 'hidden',
     },
     ruleWords: {

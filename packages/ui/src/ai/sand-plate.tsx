@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import { createSand, moveSand } from './sand-plate-grains'
 import { drawSand, SHEET_SIDE } from './sand-plate-picture'
 import { useLivingPicture } from './use-living-picture'

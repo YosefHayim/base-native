@@ -5,12 +5,15 @@
 `npx touchmade add button` now writes one file, `components/ui/button.tsx` (`src/components/ui/button.tsx` in an app with a `src` folder). Its other imports come from the `touchmade` package.
 
 - The command installs `touchmade`, and `react-native-svg` only when the component draws with it. `--no-install` skips that. `react-native-svg` is now an optional peer dependency.
+- That one file holds the look: colors, sizes, texts and the order of the parts. Touch, keyboard, animation and what a screen reader says come from the package. All copied files together are 44% shorter than before.
 - The shared parts are updated through npm. Only the copied file is your app's own.
+- Arrows, checks, crosses and other icons of straight lines are plain views. 98 of the 371 components work without `react-native-svg`, up from 69.
 - If your app has its own copy of a button, other components you add use that copy. A part that stays in the package keeps the button of the package.
 - When your app has an older `touchmade`, `add` installs the one that the new component needs.
 - `npx touchmade init` writes `touchmade.json` and `components/ui/app-design.tsx`, with your app's design.
 - A kit copies only what was picked.
 - New names: `useStyles`, `createStyles` and `prepareStyles` replace `useLooks`, `createLooks` and `prepareLooks`.
+- The theme button has no border or background any more, and draws a new, larger sun and moon. Its effects and scenes keep working by name, but the website shows only `circle`, `soft-circle` and `fade`.
 
 ### Coming from version 4
 
@@ -34,6 +37,19 @@ A button with a label, an icon, a look, a size and `onPress` or `disabled` needs
 | The words `button.yes` and `button.no`                                               | `confirmButton.yes` and `confirmButton.no`                               |
 
 A button can't count and show a status at the same time any more.
+
+### Screens are made of areas
+
+A screen is now a short list of its areas, such as the form, the other ways to sign in and the link to sign up. Delete a line to take an area out, or add one area to a screen of your own: `npx touchmade add other-ways-to-sign-in`.
+
+The sign in and sign up screens take one list of ways, and one function for all of them:
+
+| In version 4                                               | Now                                                                   |
+| ---------------------------------------------------------- | --------------------------------------------------------------------- |
+| `<SignInScreen onApple={withApple} onGoogle={withGoogle}>` | `<SignInScreen ways={['apple', 'google']} onSignInWith={signInWith}>` |
+| `<SignInScreen onPasskey={withPasskey}>`                   | `<SignInScreen ways={['passkey']} onSignInWith={signInWith}>`         |
+
+Your editor suggests all 16 ways, such as `'github'`, `'microsoft'`, `'phone'` and `'email-link'`.
 
 ### New
 

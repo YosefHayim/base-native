@@ -6,8 +6,10 @@ export interface Point {
 }
 
 export interface LineSignProps {
-  // The line goes from corner to corner, on a square of 16 by 16.
+  // The line goes from corner to corner, on a square of 16 by 16, unless
+  // squareSide says another side.
   corners: readonly Point[]
+  squareSide?: number
   // Measured on the same square, so it grows with the size.
   thickness: number
   size: number
@@ -42,7 +44,7 @@ export function listStrokes(sign: LineSignProps): Stroke[] {
 // The view lies flat with its middle halfway between the two corners, and is
 // then turned around its middle.
 function placeStroke(start: Point, end: Point, sign: LineSignProps) {
-  const scale = sign.size / SQUARE_SIDE
+  const scale = sign.size / (sign.squareSide ?? SQUARE_SIDE)
   const thickness = sign.thickness * scale
 
   const width = (end.x - start.x) * scale

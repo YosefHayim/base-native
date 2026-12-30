@@ -1,312 +1,132 @@
-import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
 import {
-  type LayoutChangeEvent,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
-  describeBarScale,
-  describeLineScale,
-  describeSharedScale,
-  type LineAmount,
-  matchLineToBars,
-  placeMissingAtZero,
-  readAmounts,
-} from './bars-with-line-places'
-import { BarsWithLinePlot, type PlotDrawing } from './bars-with-line-plot'
-import { MISSING_AMOUNT } from './chart-amounts'
+  BarsWithLineField,
+  BarsWithLineLabels,
+  type BarsWithLineProps,
+  BarsWithLineReader,
+  type BarsWithLineState,
+  useBarsWithLine,
+  useBarsWithLineWords,
+} from './bars-with-line-parts'
 import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
-import { ChartAmount, countMostLetters } from './chart-details'
-import type { FormatValue } from './chart-reading'
-import { type ChartSeries, listLabels } from './chart-scale'
+import { ChartAmount } from './chart-details'
 import { ChartSwatch } from './chart-swatch'
-import { describeWindowView } from './chart-window'
-import { ChartWindowLabels } from './chart-window-labels'
-import { useChartReader } from './use-chart-reader'
 
-// "own" is for two different units: the line gets a field of its own above the
-// bars, so nothing seems to cross. "shared" is for one unit, such as sales and
-// their target, and draws the line over the bars.
-export type BarsWithLineScale = 'own' | 'shared'
-
-export interface BarsWithLineWords {
-  empty: string
-  // Only heard, with a screen reader.
-  noNumber: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    barsWithLine: BarsWithLineWords
-  }
-}
-
-interface BarsWithLineProps {
-  label: string
-  bars: ChartSeries
-  // Its numbers belong to the bars with the same label. Labels may repeat, such
-  // as "T" for two days, when both lists have the same order.
-  line: ChartSeries
-  scale?: BarsWithLineScale
-  formatBars?: FormatValue
-  formatLine?: FormatValue
-  words?: Partial<BarsWithLineWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface BarsWithLineFrameProps {
-  label: string
-  bars: ChartSeries
-  line: ChartSeries
-  scale: BarsWithLineScale
-  formatBars: FormatValue
-  formatLine: FormatValue
-  words: BarsWithLineWords
-}
-
-interface SeriesNumberProps {
-  name: string
-  written: string
-  color: string
-  isLine: boolean
-  room: number
-  mostLetters: number
-}
+export type { BarsWithLineScale } from './bars-with-line-parts'
+export type { BarsWithLineWords } from './bars-with-line-words'
 
 const BARS_HEIGHT = 128
 const LINE_HEIGHT = 72
 const SHARED_HEIGHT = 176
 
-const englishWords = {
-  empty: 'No numbers yet',
-  // Only heard, with a screen reader.
-  noNumber: 'no number',
-}
-
-export function BarsWithLine({
-  label,
-  bars,
-  line,
-  scale = 'own',
-  formatBars = String,
-  formatLine = String,
-  words,
-  style,
-  entrance,
-}: BarsWithLineProps) {
+export function BarsWithLine(settings: BarsWithLineProps) {
+  const { label, bars, style, entrance } = settings
   const styles = useStyles(createStyles)
-  const shownWords = useWords('barsWithLine', englishWords, words)
+  const words = useBarsWithLineWords(settings.words)
 
   return (
     <Entrance preset={entrance} style={[styles.outside, style]}>
       {bars.readings.length == 0 && (
         <View accessibilityLabel={label} role="group" style={styles.empty}>
-          <Text style={styles.place}>{shownWords.empty}</Text>
+          <Text style={styles.place}>{words.empty}</Text>
         </View>
       )}
 
-      {bars.readings.length > 0 && (
-        <BarsWithLineFrame
-          bars={bars}
-          formatBars={formatBars}
-          formatLine={formatLine}
-          label={label}
-          line={line}
-          scale={scale}
-          words={shownWords}
-        />
-      )}
+      {bars.readings.length > 0 && <BarsWithLineFrame {...settings} />}
     </Entrance>
   )
 }
 
-function BarsWithLineFrame({
-  label,
-  bars,
-  line,
-  scale,
-  formatBars,
-  formatLine,
-  words,
-}: BarsWithLineFrameProps) {
+function BarsWithLineFrame(settings: BarsWithLineProps) {
   const styles = useStyles(createStyles)
-  const design = useDesign()
-  const isRightToLeft = useRightToLeft()
-  const [width, setWidth] = useState(0)
-
-  const labels = listLabels([bars])
-  const barAmounts = readAmounts(bars.readings)
-  const drawnBars = placeMissingAtZero(barAmounts)
-  const lineAmounts = matchLineToBars(bars.readings, line.readings)
-  const slotCount = labels.length
-  const plotWidth = width - SIDE_COLUMN_WIDTH
-
-  const { slot, setSlot, readerProps } = useChartReader({
-    slotCount,
-    isRightToLeft,
-    label,
-    writeSlot,
-  })
-
-  function writeSlot(spokenSlot: number) {
-    const barAmount = barAmounts[spokenSlot] ?? null
-    const lineAmount = lineAmounts[spokenSlot] ?? null
-    let writtenBar = words.noNumber
-    let writtenLine = words.noNumber
-
-    if (barAmount != null) {
-      writtenBar = formatBars(barAmount)
-    }
-
-    if (lineAmount != null) {
-      writtenLine = formatLine(lineAmount)
-    }
-
-    return `${labels[spokenSlot]}: ${bars.name} ${writtenBar}, ${line.name} ${writtenLine}`
-  }
-
-  function writeAmount(amount: LineAmount, formatValue: FormatValue) {
-    if (amount == null) {
-      return MISSING_AMOUNT
-    }
-
-    return formatValue(amount)
-  }
-
-  function measureWidth(event: LayoutChangeEvent) {
-    setWidth(event.nativeEvent.layout.width)
-  }
-
-  const shownSlot = slot ?? slotCount - 1
-  const barColor = bars.color ?? design.primaryInk
-  const lineColor = line.color ?? design.foreground
-  const drawing: PlotDrawing = {
-    bars: drawnBars,
-    line: lineAmounts,
-    barColor,
-    lineColor,
-  }
-  const reading = { slot, slotCount, isRightToLeft, onSlotChange: setSlot }
-
-  const writtenBar = writeAmount(barAmounts[shownSlot] ?? null, formatBars)
-  const writtenLine = writeAmount(lineAmounts[shownSlot] ?? null, formatLine)
-  let roomForNumber = width
-
-  // Both numbers stand beside each other.
-  if (scale == 'shared') {
-    roomForNumber = (width - design.dialogGap * 2) / 2
-  }
-
-  const numberPlace = {
-    room: roomForNumber,
-    mostLetters: countMostLetters([writtenBar, writtenLine]),
-  }
-
-  const lineNumber = (
-    <SeriesNumber
-      color={lineColor}
-      isLine={true}
-      name={line.name}
-      written={writtenLine}
-      {...numberPlace}
-    />
-  )
-
-  const barNumber = (
-    <SeriesNumber
-      color={barColor}
-      isLine={false}
-      name={bars.name}
-      written={writtenBar}
-      {...numberPlace}
-    />
-  )
+  const chart = useBarsWithLine(settings)
 
   return (
-    <View {...readerProps} onLayout={measureWidth} style={styles.frame}>
+    <BarsWithLineReader chart={chart} style={styles.frame}>
       <Text numberOfLines={1} style={styles.place}>
-        {labels[shownSlot]}
+        {chart.shownLabel}
       </Text>
 
-      {scale == 'own' && (
+      {chart.scale == 'own' && (
         <>
           <View style={styles.field}>
-            {lineNumber}
-            <BarsWithLinePlot
-              drawing={{ ...drawing, bars: [] }}
+            <SeriesNumber chart={chart} isLine={true} />
+            <BarsWithLineField
+              chart={chart}
               height={LINE_HEIGHT}
-              plotWidth={plotWidth}
-              reading={reading}
-              targetScale={describeLineScale(lineAmounts)}
+              shows="line"
+              sideColumnWidth={SIDE_COLUMN_WIDTH}
             />
           </View>
 
           <View style={styles.field}>
-            {barNumber}
-            <BarsWithLinePlot
-              drawing={{ ...drawing, line: [] }}
+            <SeriesNumber chart={chart} isLine={false} />
+            <BarsWithLineField
+              chart={chart}
               height={BARS_HEIGHT}
-              plotWidth={plotWidth}
-              reading={reading}
-              targetScale={describeBarScale(drawnBars)}
+              shows="bars"
+              sideColumnWidth={SIDE_COLUMN_WIDTH}
             />
           </View>
         </>
       )}
 
-      {scale == 'shared' && (
+      {chart.scale == 'shared' && (
         <View style={styles.field}>
           <View style={styles.numbers}>
-            {barNumber}
-            {lineNumber}
+            <SeriesNumber chart={chart} isLine={false} />
+            <SeriesNumber chart={chart} isLine={true} />
           </View>
-          <BarsWithLinePlot
-            drawing={drawing}
+          <BarsWithLineField
+            chart={chart}
             height={SHARED_HEIGHT}
-            plotWidth={plotWidth}
-            reading={reading}
-            targetScale={describeSharedScale(drawnBars, lineAmounts)}
+            shows="both"
+            sideColumnWidth={SIDE_COLUMN_WIDTH}
           />
         </View>
       )}
 
       <View style={styles.labels}>
-        {plotWidth > 0 && (
-          <ChartWindowLabels
-            labels={labels}
-            plotWidth={plotWidth}
-            view={describeWindowView({
-              shownWindow: { first: 0, count: slotCount },
-              labels,
-              plotWidth,
-            })}
-          />
-        )}
+        <BarsWithLineLabels chart={chart} sideColumnWidth={SIDE_COLUMN_WIDTH} />
       </View>
-    </View>
+    </BarsWithLineReader>
   )
 }
 
 // The name, the sign and the number of a series stand right above its drawing.
 function SeriesNumber({
-  name,
-  written,
-  color,
+  chart,
   isLine,
-  room,
-  mostLetters,
-}: SeriesNumberProps) {
+}: {
+  chart: BarsWithLineState
+  isLine: boolean
+}) {
   const styles = useStyles(createStyles)
+  const design = useDesign()
+  let name = chart.barName
+  let color = chart.barColor
+  let written = chart.writtenBar
+  let room = chart.width
+
+  if (isLine) {
+    name = chart.lineName
+    color = chart.lineColor
+    written = chart.writtenLine
+  }
+
+  // Both numbers stand beside each other.
+  if (chart.scale == 'shared') {
+    room = (chart.width - design.dialogGap * 2) / 2
+  }
 
   return (
     <View style={styles.number}>
@@ -316,7 +136,11 @@ function SeriesNumber({
           {name}
         </Text>
       </View>
-      <ChartAmount mostLetters={mostLetters} room={room} style={styles.written}>
+      <ChartAmount
+        mostLetters={chart.mostLetters}
+        room={room}
+        style={styles.written}
+      >
         {written}
       </ChartAmount>
     </View>

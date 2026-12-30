@@ -3,7 +3,6 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   Pressable,
-  type PressableStateCallbackType,
   ScrollView,
   type ScrollViewInstance,
   type StyleProp,
@@ -11,43 +10,31 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Skeleton } from '../feedback/skeleton'
 import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { ClockIcon } from '../icons/single/clock-glyph'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
 import { Text } from '../words-and-labels/text'
-import { markFoundWords } from './help-search'
+import { NoResults } from './no-results'
+import { RecentSearches } from './recent-searches'
 import { ScreenButton } from './screen-button'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
-import { ScreenRow, ScreenRowGroup } from './screen-row'
+import { SearchResults } from './search-results'
 import {
   SearchScreenField,
   SearchScreenFilters,
   useIsWaitingLong,
 } from './search-screen-field'
-import { SearchResults } from './search-screen-results'
 import {
   type CheckedWay,
   countResults,
-  forgetSearch,
   pressFilter,
   rememberSearch,
   type SearchFilter,
 } from './search-screen-rules'
-import {
-  englishSearchScreenWords,
-  type SearchWords,
-} from './search-screen-words'
-import {
-  type SearchCall,
-  useSearchAnswers,
-  useWaysOn,
-} from './use-search-answers'
+import { type SearchWords, useSearchWords } from './search-screen-words'
+import { type SearchCall, useSearchAnswers } from './use-search-answers'
 
 export type {
   SearchAnswer,
@@ -84,7 +71,6 @@ interface SearchScreenProps {
   onAsk?: ((text: string) => void) | undefined
   onBack?: (() => void) | undefined
 }
-const MOST_COMPLETIONS = 3
 
 export function SearchScreen({
   onSearch,
@@ -105,7 +91,7 @@ export function SearchScreen({
   onAsk,
   onBack,
 }: SearchScreenProps) {
-  const words = useWords('searchScreen', englishSearchScreenWords, passedWords)
+  const words = useSearchWords(passedWords)
   const styles = useStyles(createStyles)
   const [typed, setTyped] = useState(defaultSearch)
   const [recent, keepRecent] = useOwnValue(
@@ -172,13 +158,14 @@ export function SearchScreen({
     askNow(way.question)
   }
 
+  // Each area below shows at its own moment. To take one out, delete it.
   function showBody() {
     if (isAsking == false) {
       return (
-        <StartPage
+        <RecentSearches
           ideas={ideas}
           recent={recent}
-          words={words}
+          words={passedWords}
           onRecentChange={keepRecent}
           onSearch={searchFor}
         />
@@ -209,33 +196,24 @@ export function SearchScreen({
       return <WaitingRows isShown={isWaitingLong} />
     }
 
-    const resultCount = countResults(answered.answer)
-
     return (
       <View style={[styles.answer, isWaitingLong && styles.olderAnswer]}>
-        {showsCompletions && isAnswered && (
-          <Completions
-            completions={answered.answer.completions ?? []}
-            text={question.text}
-            onSearch={searchFor}
-          />
-        )}
+        <SearchResults
+          answer={answered.answer}
+          withCompletions={showsCompletions && isAnswered}
+          text={answered.question.text}
+          typed={question.text}
+          words={passedWords}
+          onOpen={open}
+          onSearch={searchFor}
+        />
 
-        {resultCount > 0 && (
-          <SearchResults
-            answer={answered.answer}
-            showAllLabel={words.showAll}
-            text={answered.question.text}
-            onOpen={open}
-          />
-        )}
-
-        {resultCount == 0 && (
+        {countResults(answered.answer) == 0 && (
           <NoResults
             answered={answered}
             filters={filters}
             mostExtraSearches={mostExtraSearches}
-            words={words}
+            words={passedWords}
             onAsk={onAsk}
             onSearch={onSearch}
             onTakeWay={takeWay}
@@ -322,353 +300,6 @@ export function SearchScreen({
   )
 }
 
-interface StartPageProps {
-  recent: readonly string[]
-  ideas: readonly string[]
-  words: SearchWords
-  onSearch: (text: string) => void
-  onRecentChange: (recent: string[]) => void
-}
-
-function StartPage({
-  recent,
-  ideas,
-  words,
-  onSearch,
-  onRecentChange,
-}: StartPageProps) {
-  const styles = useStyles(createStyles)
-  // The list before the last removal, to bring it back.
-  const [removedFrom, setRemovedFrom] = useState<readonly string[] | null>(null)
-
-  function changeRecent(nextRecent: string[]) {
-    setRemovedFrom(recent)
-    onRecentChange(nextRecent)
-  }
-
-  function undoRemoval() {
-    if (removedFrom != null) {
-      onRecentChange([...removedFrom])
-      setRemovedFrom(null)
-    }
-  }
-
-  if (recent.length == 0 && ideas.length == 0 && removedFrom == null) {
-    return <Notice line={words.startLine} title={words.startTitle} />
-  }
-
-  return (
-    <View style={styles.start}>
-      {(recent.length > 0 || removedFrom != null) && (
-        <View>
-          <View style={styles.heading}>
-            <Text accessibilityRole="header" style={styles.headingWords}>
-              {words.recent}
-            </Text>
-
-            {removedFrom == null && (
-              <QuietButton
-                label={words.clearRecent}
-                onPress={function clearRecent() {
-                  changeRecent([])
-                }}
-              />
-            )}
-
-            {removedFrom != null && (
-              <View accessibilityLiveRegion="polite" style={styles.removed}>
-                <Text style={styles.headingWords}>{words.forgotten}</Text>
-                <QuietButton label={words.undo} onPress={undoRemoval} />
-              </View>
-            )}
-          </View>
-
-          <View style={styles.rows}>
-            {recent.map(function showRecent(text) {
-              return (
-                <RecentRow
-                  forgetLabel={words.forget(text)}
-                  key={text}
-                  text={text}
-                  onForget={function forgetThis() {
-                    changeRecent(forgetSearch(recent, text))
-                  }}
-                  onSearch={onSearch}
-                />
-              )
-            })}
-          </View>
-        </View>
-      )}
-
-      {ideas.length > 0 && (
-        <View>
-          <Text
-            accessibilityRole="header"
-            style={[styles.headingWords, styles.ideasHeading]}
-          >
-            {words.ideas}
-          </Text>
-          <View style={styles.ideas}>
-            {ideas.map(function showIdea(idea) {
-              return <Idea key={idea} text={idea} onSearch={onSearch} />
-            })}
-          </View>
-        </View>
-      )}
-    </View>
-  )
-}
-
-interface QuietButtonProps {
-  label: string
-  onPress: () => void
-}
-
-function QuietButton({ label, onPress }: QuietButtonProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      style={styles.quietButton}
-      onPress={onPress}
-    >
-      <Text style={styles.quietWords}>{label}</Text>
-    </Pressable>
-  )
-}
-
-interface RecentRowProps {
-  text: string
-  forgetLabel: string
-  onSearch: (text: string) => void
-  onForget: () => void
-}
-
-function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-
-  function pickSearchLook({ pressed }: PressableStateCallbackType) {
-    return [styles.recentSearch, pressed && styles.pressed]
-  }
-
-  return (
-    <View style={styles.recentRow}>
-      <Pressable
-        accessibilityLabel={text}
-        accessibilityRole="button"
-        style={pickSearchLook}
-        onPress={function searchAgain() {
-          onSearch(text)
-        }}
-      >
-        <ClockIcon color={design.mutedForeground} height={20} width={20} />
-        <Text numberOfLines={1} style={styles.recentWords}>
-          {text}
-        </Text>
-      </Pressable>
-
-      <Pressable
-        accessibilityLabel={forgetLabel}
-        accessibilityRole="button"
-        style={styles.forget}
-        onPress={onForget}
-      >
-        <CloseIcon color={design.mutedForeground} height={18} width={18} />
-      </Pressable>
-    </View>
-  )
-}
-
-interface IdeaProps {
-  text: string
-  onSearch: (text: string) => void
-}
-
-function Idea({ text, onSearch }: IdeaProps) {
-  const styles = useStyles(createStyles)
-
-  function pickIdeaLook({ pressed }: PressableStateCallbackType) {
-    return [styles.idea, pressed && styles.pressed]
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={text}
-      accessibilityRole="button"
-      style={pickIdeaLook}
-      onPress={function tryIdea() {
-        onSearch(text)
-      }}
-    >
-      <Text style={styles.ideaWords}>{text}</Text>
-    </Pressable>
-  )
-}
-
-interface CompletionsProps {
-  completions: readonly string[]
-  text: string
-  onSearch: (text: string) => void
-}
-
-// What is typed steps back, and the words that come next stand out.
-function Completions({ completions, text, onSearch }: CompletionsProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-
-  if (completions.length == 0) {
-    return null
-  }
-
-  function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [styles.completion, pressed && styles.pressed]
-  }
-
-  return (
-    <View style={styles.completions}>
-      {completions
-        .slice(0, MOST_COMPLETIONS)
-        .map(function showCompletion(completion) {
-          return (
-            <Pressable
-              accessibilityLabel={completion}
-              accessibilityRole="button"
-              key={completion}
-              style={pickRowLook}
-              onPress={function chooseCompletion() {
-                onSearch(completion)
-              }}
-            >
-              <SearchIcon
-                color={design.mutedForeground}
-                height={20}
-                width={20}
-              />
-              <Text numberOfLines={1} style={styles.completionWords}>
-                {markFoundWords(completion, text).map(function showPart(part) {
-                  return (
-                    <Text
-                      key={part.start}
-                      style={part.isFound && styles.typedPart}
-                    >
-                      {part.text}
-                    </Text>
-                  )
-                })}
-              </Text>
-            </Pressable>
-          )
-        })}
-    </View>
-  )
-}
-
-interface NoResultsProps {
-  answered: NonNullable<ReturnType<typeof useSearchAnswers>['answered']>
-  filters: readonly SearchFilter[]
-  words: SearchWords
-  mostExtraSearches: number
-  onSearch: SearchCall
-  onTakeWay: (way: CheckedWay) => void
-  onAsk: ((text: string) => void) | undefined
-}
-
-// Every way on was tried before it is offered, so none leads to nothing again.
-function NoResults({
-  answered,
-  filters,
-  words,
-  mostExtraSearches,
-  onSearch,
-  onTakeWay,
-  onAsk,
-}: NoResultsProps) {
-  const styles = useStyles(createStyles)
-  const { question, answer } = answered
-  const ways = useWaysOn({ question, answer, mostExtraSearches, onSearch })
-
-  function writeWay(way: CheckedWay) {
-    if (way.change == 'all-filters') {
-      return words.withoutFilters
-    }
-
-    const filter = filters.find(function isLeftOut({ id }) {
-      return id == way.filterId
-    })
-
-    if (filter != null) {
-      return words.withoutFilter(filter.label)
-    }
-
-    if (way.change == 'word') {
-      return words.onlyWords(way.question.text)
-    }
-
-    return `“${way.question.text}”`
-  }
-
-  // The ways are a list from the top, no ways is a moment in the middle. The
-  // title waits until it knows its place, so it never jumps. A screen reader says
-  // it at once.
-  if (ways == null) {
-    return <WaitingWays label={words.noResults(question.text)} />
-  }
-
-  let askButton: ReactNode = null
-
-  if (onAsk != null) {
-    askButton = (
-      <ScreenButton
-        label={words.ask}
-        variant="outline"
-        onPress={function askTheApp() {
-          onAsk(question.text)
-        }}
-      />
-    )
-  }
-
-  if (ways.length == 0) {
-    return (
-      <ScreenMoment
-        footer={askButton}
-        line={words.noWays}
-        size="small"
-        title={words.noResults(question.text)}
-      />
-    )
-  }
-
-  return (
-    <View style={styles.noResults}>
-      <Text accessibilityRole="header" style={styles.noResultsTitle}>
-        {words.noResults(question.text)}
-      </Text>
-
-      <ScreenRowGroup style={styles.ways} title={words.waysOn}>
-        {ways.map(function showWay(way) {
-          return (
-            <ScreenRow
-              key={`${way.question.text} ${way.question.filterIds.join(' ')}`}
-              title={writeWay(way)}
-              value={words.results(way.resultCount)}
-              onPress={function takeThisWay() {
-                onTakeWay(way)
-              }}
-            />
-          )
-        })}
-      </ScreenRowGroup>
-
-      {askButton != null && <View style={styles.ask}>{askButton}</View>}
-    </View>
-  )
-}
-
 interface NoticeProps {
   title: string
   line: string
@@ -685,12 +316,8 @@ function Notice({ title, line, children }: NoticeProps) {
   )
 }
 
-interface WaitingRowsProps {
-  isShown: boolean
-}
-
 // As high as real rows, so nothing jumps when they come.
-function WaitingRows({ isShown }: WaitingRowsProps) {
+function WaitingRows({ isShown }: { isShown: boolean }) {
   const styles = useStyles(createStyles)
 
   if (isShown == false) {
@@ -713,27 +340,6 @@ function WaitingRows({ isShown }: WaitingRowsProps) {
           </View>
         )
       })}
-    </View>
-  )
-}
-
-interface WaitingWaysProps {
-  label: string
-}
-
-function WaitingWays({ label }: WaitingWaysProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View
-      accessible={true}
-      aria-busy={true}
-      aria-label={label}
-      role="status"
-      style={styles.waitingWays}
-    >
-      <Skeleton entrance="fade" style={styles.waitingLine} />
-      <Skeleton entrance="fade" style={styles.waitingWay} />
     </View>
   )
 }
@@ -805,127 +411,6 @@ function createStyles(design: Design) {
     olderAnswer: {
       opacity: 0.45,
     },
-    start: {
-      gap: 32,
-    },
-    heading: {
-      minHeight: TOUCH_SIDE,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: 12,
-      marginTop: -12,
-    },
-    headingWords: {
-      color: design.mutedForeground,
-      fontSize: 14,
-      fontWeight: '500',
-      lineHeight: 20,
-    },
-    removed: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 14,
-    },
-    quietButton: {
-      minWidth: TOUCH_SIDE,
-      minHeight: TOUCH_SIDE,
-      alignItems: 'flex-end',
-      justifyContent: 'center',
-    },
-    quietWords: {
-      color: design.foreground,
-      fontSize: 14,
-      fontWeight: '600',
-      lineHeight: 20,
-    },
-    rows: {
-      overflow: 'hidden',
-    },
-    recentRow: {
-      minHeight: 52,
-      flexDirection: 'row',
-      alignItems: 'stretch',
-    },
-    recentSearch: {
-      flex: 1,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 14,
-    },
-    recentWords: {
-      flex: 1,
-      color: design.foreground,
-      fontSize: 16,
-      lineHeight: 22,
-    },
-    forget: {
-      width: TOUCH_SIDE,
-      alignItems: 'flex-end',
-      justifyContent: 'center',
-    },
-    pressed: {
-      opacity: 0.55,
-    },
-    ideasHeading: {
-      marginBottom: 12,
-    },
-    ideas: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      gap: 8,
-    },
-    idea: {
-      minHeight: TOUCH_SIDE,
-      maxWidth: '100%',
-      justifyContent: 'center',
-      paddingVertical: 8,
-      paddingHorizontal: 16,
-      borderRadius: TOUCH_SIDE / 2,
-      backgroundColor: design.secondary,
-    },
-    ideaWords: {
-      color: design.secondaryForeground,
-      fontSize: 15,
-      fontWeight: '500',
-      lineHeight: 21,
-    },
-    completions: {
-      marginTop: -8,
-    },
-    completion: {
-      minHeight: 48,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 14,
-    },
-    completionWords: {
-      flex: 1,
-      color: design.foreground,
-      fontSize: 16,
-      fontWeight: '600',
-      lineHeight: 22,
-    },
-    typedPart: {
-      color: design.mutedForeground,
-      fontWeight: '400',
-    },
-    noResults: {
-      paddingTop: 12,
-    },
-    noResultsTitle: {
-      color: design.foreground,
-      fontSize: 20,
-      fontWeight: '600',
-      letterSpacing: -0.3,
-      lineHeight: 27,
-    },
-    ways: {
-      marginTop: 20,
-    },
-    ask: {
-      marginTop: 24,
-    },
     notice: {
       flexGrow: 1,
     },
@@ -953,13 +438,6 @@ function createStyles(design: Design) {
     waitingLine: {
       width: 92,
       height: 12,
-    },
-    waitingWays: {
-      gap: 14,
-      paddingTop: 22,
-    },
-    waitingWay: {
-      height: 20,
     },
   })
 

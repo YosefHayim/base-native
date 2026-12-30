@@ -1,12 +1,7 @@
 import { useMemo, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import {
-  prepareStyles,
-  useDesign,
-  useLanguage,
-  useStyles,
-} from '../design/design-provider'
+import { useDesign, useLanguage } from '../design/design-provider'
 import type { WeekStart } from '../design/language'
 import { useLocale } from '../design/locale'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
@@ -23,6 +18,7 @@ import {
   type MonthCell,
   readCalendarDayFlags,
 } from './calendar-days'
+import { useCalendarLooks } from './calendar-looks'
 import {
   type CalendarLimits,
   isPeriodAllowed,
@@ -74,7 +70,7 @@ interface DayOnMarkProps {
   today: boolean
 }
 
-const WEEK_GAP = 2
+export const WEEK_GAP = 2
 
 export function readDayGridSize(weekCount: number, design: Design) {
   const rowCount = weekCount + 1
@@ -97,7 +93,7 @@ export function CalendarDayGrid({
   createKeyboard,
   onDayPress,
 }: CalendarDayGridProps) {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
   const design = useDesign()
   const { weekStartsOn } = useLanguage()
   const isLiquid = useSelectionMotion() == 'liquid'
@@ -129,7 +125,7 @@ export function CalendarDayGrid({
     const dayKey = writePeriodKey('days', day)
 
     if (cell.kind == 'empty') {
-      return <View key={dayKey} style={styles.emptyDay} />
+      return <View key={dayKey} style={looks.emptyDay} />
     }
 
     const flags = readCalendarDayFlags({ day, mode, selectedDay, selectedSpan })
@@ -161,9 +157,9 @@ export function CalendarDayGrid({
   return (
     <TravellingMarkRoom
       inFront={true}
-      markStyle={styles.chosenDay}
+      markStyle={looks.chosenDay}
       radius={design.radiusMedium}
-      style={styles.grid}
+      style={looks.grid}
     >
       {hasBand && (
         <CalendarRangeBand
@@ -180,7 +176,7 @@ export function CalendarDayGrid({
 
       {weeks.map(function showWeek(week) {
         return (
-          <View key={String(week[0]?.day)} style={styles.week}>
+          <View key={String(week[0]?.day)} style={looks.week}>
             {week.map(showCell)}
           </View>
         )
@@ -242,20 +238,20 @@ function useRangeNumber(stretch: RangeStretch | null): number {
 
 // The number of a day once more, as it looks where the mark lies over it.
 function DayOnMark({ day, today }: DayOnMarkProps) {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
 
   return (
-    <View style={styles.day}>
-      <Text style={[styles.dayLabel, styles.chosenDayLabel]}>
+    <View style={looks.day}>
+      <Text style={[looks.dayLabel, looks.chosenDayLabel]}>
         {String(day.getDate())}
       </Text>
-      {today && <View style={[styles.todayMark, styles.chosenTodayMark]} />}
+      {today && <View style={[looks.todayMark, looks.chosenTodayMark]} />}
     </View>
   )
 }
 
 export function CalendarWeekdays() {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
   const { weekStartsOn } = useLanguage()
   const locale = useLocale()
   const weekdays = useMemo(
@@ -266,11 +262,11 @@ export function CalendarWeekdays() {
   )
 
   return (
-    <View style={styles.week}>
+    <View style={looks.week}>
       {weekdays.map(function showWeekday(weekday) {
         return (
-          <View key={weekday.id} style={styles.weekday}>
-            <Text style={styles.weekdayLabel}>{weekday.label}</Text>
+          <View key={weekday.id} style={looks.weekday}>
+            <Text style={looks.weekdayLabel}>{weekday.label}</Text>
           </View>
         )
       })}
@@ -292,7 +288,7 @@ export function CalendarDay({
   onPress,
   style,
 }: CalendarDayProps) {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
   const locale = useLocale()
   const isChosen = selected || rangeStart || rangeEnd
   const { stopRef, hasOwnMark } = useMarkStop(
@@ -314,26 +310,26 @@ export function CalendarDay({
       keyboard={keyboard}
       label={writeSpokenDay(day, locale)}
       style={[
-        styles.day,
-        rangeMiddle && growing == false && styles.middleDay,
-        isFilled && styles.chosenDay,
-        disabled && styles.disabledDay,
+        looks.day,
+        rangeMiddle && growing == false && looks.middleDay,
+        isFilled && looks.chosenDay,
+        disabled && looks.disabledDay,
         style,
       ]}
       onPress={press}
     >
       <Text
         style={[
-          styles.dayLabel,
-          outside && rangeMiddle == false && styles.quietDayLabel,
-          disabled && styles.quietDayLabel,
-          isFilled && styles.chosenDayLabel,
+          looks.dayLabel,
+          outside && rangeMiddle == false && looks.quietDayLabel,
+          disabled && looks.quietDayLabel,
+          isFilled && looks.chosenDayLabel,
         ]}
       >
         {String(day.getDate())}
       </Text>
       {today && (
-        <View style={[styles.todayMark, isFilled && styles.chosenTodayMark]} />
+        <View style={[looks.todayMark, isFilled && looks.chosenTodayMark]} />
       )}
     </CalendarCell>
   )
@@ -397,72 +393,3 @@ const rangeCorners = StyleSheet.create({
     borderStartStartRadius: 0,
   },
 })
-
-function createStyles(design: Design) {
-  const cellSide = design.controlHeight
-
-  const styles = StyleSheet.create({
-    grid: {
-      gap: WEEK_GAP,
-    },
-    week: {
-      flexDirection: 'row',
-    },
-    weekday: {
-      alignItems: 'center',
-      height: cellSide,
-      justifyContent: 'center',
-      overflow: 'hidden',
-      width: cellSide,
-    },
-    weekdayLabel: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-    },
-    emptyDay: {
-      height: cellSide,
-      width: cellSide,
-    },
-    day: {
-      alignItems: 'center',
-      borderRadius: design.radiusMedium,
-      height: cellSide,
-      justifyContent: 'center',
-      width: cellSide,
-    },
-    middleDay: {
-      backgroundColor: design.secondary,
-    },
-    chosenDay: {
-      backgroundColor: design.primary,
-    },
-    disabledDay: {
-      opacity: design.disabledOpacity,
-    },
-    dayLabel: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-    },
-    quietDayLabel: {
-      color: design.mutedForeground,
-    },
-    chosenDayLabel: {
-      color: design.primaryForeground,
-    },
-    todayMark: {
-      backgroundColor: design.primaryInk,
-      borderRadius: 2,
-      bottom: 5,
-      height: 4,
-      position: 'absolute',
-      width: 4,
-    },
-    chosenTodayMark: {
-      backgroundColor: design.primaryForeground,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

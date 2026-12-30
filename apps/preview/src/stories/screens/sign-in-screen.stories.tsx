@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { Card, CardContent } from 'touchmade/card'
+import { SignInForm } from 'touchmade/sign-in-form'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 
 import copy from '@/copy/sign-in-screen.json'
@@ -13,9 +15,8 @@ const meta = {
     onSignIn: fn(),
     onForgotPassword: fn(),
     onSignUp: fn(),
-    onApple: fn(),
-    onGoogle: fn(),
-    onPasskey: fn(),
+    ways: ['apple', 'google', 'passkey'],
+    onSignInWith: fn(),
   },
 } satisfies Meta<typeof SignInScreen>
 
@@ -27,6 +28,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const NO_CONNECTION = "That didn't work. Check your connection"
 const NARROW_PHONE = { width: 360, height: 800 }
+const NARROW_CARD = { width: 320, padding: 8 }
 
 async function signInWithReturn({ canvas, userEvent, args }: PlayStep) {
   await userEvent.type(canvas.getByLabelText('Email'), `${copy.email} {Enter}`)
@@ -173,6 +175,79 @@ export const NoConnection: Story = {
     }),
   },
   play: loseTheConnection,
+}
+
+export const FormAloneInACard: Story = {
+  render: function showFormOnOwnPage({ onSignIn, onForgotPassword }) {
+    return (
+      <View style={NARROW_CARD}>
+        <Card>
+          <CardContent>
+            <SignInForm
+              onForgotPassword={onForgotPassword}
+              onSignIn={onSignIn}
+            />
+          </CardContent>
+        </Card>
+      </View>
+    )
+  },
+  play: signInWithReturn,
+}
+
+const EVERY_WAY = [
+  'apple',
+  'google',
+  'passkey',
+  'email-link',
+  'phone',
+  'github',
+  'gitlab',
+  'microsoft',
+  'facebook',
+  'linkedin',
+  'discord',
+  'slack',
+  'spotify',
+  'twitch',
+  'tiktok',
+  'x',
+] as const
+
+async function pressOneWay({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Continue with GitHub' }),
+  )
+  await expect(args.onSignInWith).toHaveBeenCalledExactlyOnceWith('github')
+}
+
+export const EveryWay: Story = {
+  args: { ways: EVERY_WAY },
+  play: pressOneWay,
+}
+
+async function seeThePasskeyFirst({ canvas }: PlayStep) {
+  const passkey = canvas.getByRole('button', { name: 'Use a passkey' })
+  const apple = canvas.getByRole('button', { name: 'Continue with Apple' })
+
+  const passkeyTop = passkey.getBoundingClientRect().top
+  const appleTop = apple.getBoundingClientRect().top
+
+  await expect(passkeyTop).toBeLessThan(appleTop)
+}
+
+export const OrderOfTheList: Story = {
+  args: { ways: ['passkey', 'apple'] },
+  play: seeThePasskeyFirst,
+}
+
+async function seeNoOtherWay({ canvas }: PlayStep) {
+  await expect(canvas.queryByText('or')).toBeNull()
+}
+
+export const NoWays: Story = {
+  args: { ways: [] },
+  play: seeNoOtherWay,
 }
 
 export const EmailOnly: Story = {

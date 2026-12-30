@@ -1,185 +1,56 @@
-import { createContext, type ReactNode, useContext, useRef } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import {
-  prepareStyles,
-  useDesign,
-  useStyles,
-  useVibration,
-} from '../design/design-provider'
-import { useArrowKeys } from '../hooks/use-arrow-keys'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
-import { Text } from '../words-and-labels/text'
+  RadioChoice,
+  RadioDot,
+  RadioGroupBox,
+  type RadioGroupItemProps,
+  type RadioGroupOrientation,
+  type RadioGroupProps,
+  RadioWords,
+} from './radio-group-parts'
 
-export type RadioGroupOrientation = 'vertical' | 'horizontal'
-
-interface RadioGroupSelection {
-  isGroupDisabled: boolean
-  pickChoice: (choice: string) => void
-  selectedChoice: string | null
-}
-
-type RadioGroupDirection = Styles['column'] | Styles['row']
-
-interface ChoiceDotProps {
-  isSelected: boolean
-}
-
-interface ChoiceWordsProps {
-  children: ReactNode
-}
-
-interface RadioGroupProps {
-  // What a screen reader says for the whole group. Nothing is shown.
-  label?: string
-  value?: string
-  defaultValue?: string
-  onValueChange?: (selected: string) => void
-  disabled?: boolean
-  orientation?: RadioGroupOrientation
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface RadioGroupItemProps {
-  value: string
-  disabled?: boolean
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-function ChoiceDot({ isSelected }: ChoiceDotProps) {
-  const styles = useStyles(createStyles)
-  const { stopRef, hasOwnMark } = useMarkStop(isSelected)
-
-  // The place of the dot is always there, so the dot of the group finds it.
-  return (
-    <View ref={stopRef} style={[styles.dot, hasOwnMark && styles.shownDot]} />
-  )
-}
-
-function ChoiceWords({ children }: ChoiceWordsProps) {
-  const styles = useStyles(createStyles)
-
-  if (typeof children == 'string') {
-    return <Text style={styles.words}>{children}</Text>
-  }
-
-  return children
-}
+export {
+  isRadioSelected,
+  type RadioGroupOrientation,
+} from './radio-group-parts'
 
 export function RadioGroup({
-  label,
-  value,
-  defaultValue,
-  onValueChange,
-  disabled = false,
   orientation = 'vertical',
-  children,
   style,
-  entrance,
+  ...settings
 }: RadioGroupProps) {
   const styles = useStyles(createStyles)
-  const design = useDesign()
-  const vibrate = useVibration()
-  const [selectedChoice, changeChoice] = useOwnValue(
-    value,
-    defaultValue ?? null,
-    onValueChange,
-  )
-  const groupRef = useRef<ViewInstance | null>(null)
-
-  useArrowKeys({ groupRef, stopRole: 'radio', axis: 'both' })
-
-  function pickChoice(choice: string) {
-    if (choice != selectedChoice) {
-      vibrate('tick')
-    }
-
-    changeChoice(choice)
-  }
-
-  const selection: RadioGroupSelection = {
-    isGroupDisabled: disabled,
-    pickChoice,
-    selectedChoice,
-  }
-
-  const chosenGroupLook = pickGroupDirection(orientation, styles)
+  const directionStyle = pickGroupDirection(orientation, styles)
 
   return (
-    <Entrance preset={entrance}>
-      <RadioGroupSelectionSlot value={selection}>
-        <TravellingMarkRoom
-          accessibilityLabel={label}
-          accessibilityRole="radiogroup"
-          // Side by side the dot jumps over the words between two circles.
-          hopHeight={design.switchThumb}
-          inFront={true}
-          markStyle={styles.travellingDot}
-          radius={design.switchThumb / 4}
-          ref={groupRef}
-          style={[styles.group, chosenGroupLook, style]}
-        >
-          {children}
-        </TravellingMarkRoom>
-      </RadioGroupSelectionSlot>
-    </Entrance>
+    <RadioGroupBox
+      {...settings}
+      travellingDotStyle={styles.travellingDot}
+      style={[styles.group, directionStyle, style]}
+    />
   )
 }
 
-export function RadioGroupItem({
-  value: choice,
-  disabled = false,
-  children,
-  style,
-}: RadioGroupItemProps) {
+export function RadioGroupItem({ children, ...settings }: RadioGroupItemProps) {
   const styles = useStyles(createStyles)
-  const sharedSelection = useContext(RadioGroupSelectionSlot)
-  const selection = sharedSelection ?? missingRadioGroup()
-
-  const isSelected = isRadioSelected(selection.selectedChoice, choice)
-  const isChoiceBlocked = readIsChoiceBlocked(
-    selection.isGroupDisabled,
-    disabled,
-  )
-
-  function handleChoicePress() {
-    if (isChoiceBlocked) {
-      return
-    }
-
-    selection.pickChoice(choice)
-  }
 
   return (
-    <Pressable
-      accessibilityRole="radio"
-      aria-disabled={isChoiceBlocked}
-      aria-checked={isSelected}
-      disabled={isChoiceBlocked}
-      style={[styles.choice, isChoiceBlocked && styles.blocked, style]}
-      onPress={handleChoicePress}
+    <RadioChoice
+      {...settings}
+      choiceStyle={styles.choice}
+      blockedStyle={styles.blocked}
     >
       <View style={styles.circle}>
-        <ChoiceDot isSelected={isSelected} />
+        <RadioDot style={styles.dot} shownStyle={styles.shownDot} />
       </View>
-      <ChoiceWords>{children}</ChoiceWords>
-    </Pressable>
+      <RadioWords style={styles.words}>{children}</RadioWords>
+    </RadioChoice>
   )
 }
 
-const circleBorderWidth = 1.5
+const CIRCLE_BORDER_WIDTH = 1.5
 
 function createStyles(design: Design) {
   // The selected mark is half the ring, matching the shadcn size-2 dot.
@@ -209,7 +80,7 @@ function createStyles(design: Design) {
       flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: circleBorderWidth,
+      borderWidth: CIRCLE_BORDER_WIDTH,
       borderColor: design.emptyControl,
       borderRadius: circleRadius,
       backgroundColor: design.transparent,
@@ -241,21 +112,10 @@ function createStyles(design: Design) {
 
 type Styles = ReturnType<typeof createStyles>
 
-export function isRadioSelected(
-  groupValue: string | null,
-  itemValue: string,
-): boolean {
-  if (groupValue == null) {
-    return false
-  }
-
-  return groupValue == itemValue
-}
-
 function pickGroupDirection(
   orientation: RadioGroupOrientation,
   styles: Styles,
-): RadioGroupDirection {
+) {
   switch (orientation) {
     case 'vertical':
       return styles.column
@@ -264,22 +124,5 @@ function pickGroupDirection(
       return styles.row
   }
 }
-
-function missingRadioGroup(): never {
-  throw new Error('RadioGroupItem must sit inside RadioGroup')
-}
-
-function readIsChoiceBlocked(
-  isGroupDisabled: boolean,
-  isChoiceDisabled: boolean,
-) {
-  if (isGroupDisabled) {
-    return true
-  }
-
-  return isChoiceDisabled
-}
-
-const RadioGroupSelectionSlot = createContext<RadioGroupSelection | null>(null)
 
 prepareStyles(createStyles)

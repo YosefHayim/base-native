@@ -10,6 +10,18 @@ import { listIconNames, readIconDefinition } from './icon-registry'
 function writeShape(shape) {
   switch (shape.kind) {
     case 'path':
+      if (shape.lines) {
+        const writtenLines = shape.lines.map(function writeCorners(corners) {
+          const points = corners.map(function writePoint([x, y]) {
+            return `[${x}, ${y}]`
+          })
+
+          return `[${points.join(', ')}]`
+        })
+
+        return `straightLines(${writtenLines.join(', ')})`
+      }
+
       return `line('${shape.d}')`
 
     case 'box':
@@ -57,17 +69,28 @@ function writeIconFile(name) {
     props.push('turnsInRightToLeft={true}')
   }
 
+  const hasStraightLinesOnly = shapes.every(function isStraight(shape) {
+    return shape.lines != null
+  })
+  let drawer = 'DrawnIcon'
+  let drawerFile = '../drawn-icon'
+
+  if (hasStraightLinesOnly) {
+    drawer = 'LineIcon'
+    drawerFile = '../line-icon'
+  }
+
   return [
     '// Written from the drawings by single-icons.test.mjs. Do not change it here.',
-    "import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'",
-    `import { ${helpers.join(', ')} } from '../icon-shapes'`,
+    `import { type DrawnIconProps, ${helpers.join(', ')} } from '../icon-shapes'`,
+    `import { ${drawer} } from '${drawerFile}'`,
     '',
     `export const ${camelName}Shapes = [`,
     ...writtenShapes,
     ']',
     '',
     `export function ${componentName}(props: DrawnIconProps) {`,
-    `  return <DrawnIcon ${props.join(' ')} />`,
+    `  return <${drawer} ${props.join(' ')} />`,
     '}',
     '',
   ].join('\n')

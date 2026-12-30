@@ -1,285 +1,91 @@
-import { type ComponentRef, useRef, useState } from 'react'
-import {
-  type LayoutChangeEvent,
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import Svg, { Path } from 'react-native-svg'
+import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native'
+
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import type { SharedWords } from '../design/language'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
-import { useGlide } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { NAME_PADDING, type PlacedPart } from './treemap-areas'
 import {
-  type AreaBox,
-  describeOpenView,
-  findOpenParts,
-  fitName,
-  hasPartsInside,
-  listDrawnTiles,
-  mixViews,
-  NAME_PADDING,
-  PHONE_MAP_WIDTH,
-  type PlacedPart,
-  placeParts,
-  readPartAmount,
-  type TreemapPart,
-  type TreemapView,
-  writeTilePath,
-} from './treemap-areas'
+  listTiles,
+  readNameFit,
+  TreemapPartPress,
+  type TreemapProps,
+  type TreemapState,
+  TreemapTiles,
+  useTreemap,
+  writeShare,
+} from './treemap-parts'
 
 export type { TreemapPart } from './treemap-areas'
-
-export interface TreemapWords extends Pick<SharedWords, 'back'> {
-  tooSmall: string
-  empty: string
-  // Only heard, with a screen reader.
-  partsInside: (count: number) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    treemap: TreemapWords
-  }
-}
-
-interface TreemapProps {
-  // The name of the whole, such as "Spending in March".
-  label: string
-  parts: readonly TreemapPart[]
-  // The names on the way to the open level. An empty list shows everything.
-  path?: readonly string[]
-  defaultPath?: readonly string[]
-  onPathChange?: (nextPath: string[]) => void
-  formatValue?: (amount: number) => string
-  words?: Partial<TreemapWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface MapProps {
-  parts: readonly TreemapPart[]
-  placedParts: readonly PlacedPart[]
-  view: TreemapView
-  room: AreaBox
-  chosenName: string | null
-  isMoving: boolean
-  words: TreemapWords
-  formatValue: (amount: number) => string
-  onChoose: (name: string | null) => void
-  onPartPress: (part: TreemapPart) => void
-}
-
-interface PartButtonProps
-  extends Pick<
-    MapProps,
-    'words' | 'formatValue' | 'onChoose' | 'onPartPress' | 'isMoving'
-  > {
-  placedPart: PlacedPart
-  roomWidth: number
-  color: string
-  isChosen: boolean
-}
-
-type SmallPartProps = Pick<
-  PartButtonProps,
-  'placedPart' | 'formatValue' | 'onPartPress'
->
+export type { TreemapWords } from './treemap-words'
 
 const MAP_HEIGHT = 264
+// How strong the colour of an area is, plain and chosen.
 const COLOR_STRENGTH = 0.3
 const CHOSEN_COLOR_STRENGTH = 0.52
 const ACCENT_STRENGTH = 0.1
 const CHOSEN_ACCENT_STRENGTH = 0.22
+const INNER_LINE_STRENGTH = 0.7
+const BACK_ICON_SIZE = 18
 
-const englishWords = {
-  tooSmall: 'Too small for a name',
-  empty: 'Nothing to show yet',
-  // Only heard, with a screen reader.
-  partsInside(count: number) {
-    return `${count} parts inside`
-  },
-}
-
-export function Treemap({
-  label,
-  parts,
-  path,
-  defaultPath = [],
-  onPathChange,
-  formatValue = String,
-  words,
-  style,
-  entrance,
-}: TreemapProps) {
+export function Treemap(settings: TreemapProps) {
   const styles = useStyles(createStyles)
-  const shownWords = useWords('treemap', englishWords, words)
-  const heading = useRef<ComponentRef<typeof View>>(null)
-  const [width, setWidth] = useState(0)
-  const [currentPath, setCurrentPath] = useOwnValue(
-    path,
-    defaultPath,
-    onPathChange,
-  )
-  const [chosenName, setChosenName] = useState<string | null>(null)
-
-  const openParts = findOpenParts(parts, currentPath)
-  const openPart = openParts.at(-1)
-  const levelParts = openPart?.parts ?? parts
-  const isMeasured = width > 0
-  const room = { left: 0, top: 0, width, height: MAP_HEIGHT }
-
-  // Before the width is known the map is drawn as on a phone and stretched to its
-  // place, so nothing has to appear or push the page down later.
-  if (isMeasured == false) {
-    room.width = PHONE_MAP_WIDTH
-  }
-
-  const placedParts = placeParts(levelParts, room)
-
-  const targetView = describeOpenView(parts, openParts, room)
-  const view = useGlide({
-    start: targetView,
-    target: targetView,
-    mix: mixViews,
-    ready: isMeasured,
-  })
-  let shownView = view
-
-  // Another width is no way to travel.
-  if (view.depth == targetView.depth) {
-    shownView = targetView
-  }
-
-  const wholeAmount = readPartAmount({ name: label, parts: levelParts })
-  const chosenPart = placedParts.find(function isChosen({ part }) {
-    return part.name == chosenName
-  })
-
-  function changePath(nextParts: readonly TreemapPart[]) {
-    const nextPath = nextParts.map(function readName({ name }) {
-      return name
-    })
-
-    setChosenName(null)
-    setCurrentPath(nextPath)
-
-    // The button that was pressed is gone, so the keyboard goes on from here.
-    if (Platform.OS == 'web') {
-      heading.current?.focus()
-    }
-  }
-
-  function pressPart(part: TreemapPart) {
-    if (hasPartsInside(part)) {
-      changePath([...openParts, part])
-      return
-    }
-
-    setChosenName(part.name)
-  }
-
-  function goBack() {
-    changePath(openParts.slice(0, -1))
-  }
-
-  function measureWidth(event: LayoutChangeEvent) {
-    setWidth(event.nativeEvent.layout.width)
-  }
-
-  const smallParts = placedParts.filter(function hasNoName(placedPart) {
-    return (
-      readNameFit(placedPart, formatValue) == 'none' && placedPart.amount > 0
-    )
-  })
-  const openName = openPart?.name ?? label
-  const partButtons = {
-    formatValue,
-    isMoving: shownView != targetView,
-    onChoose: setChosenName,
-    onPartPress: pressPart,
-    words: shownWords,
-  }
-  let headingName = openName
-  let headingAmount = formatValue(wholeAmount)
-
-  if (chosenPart != null) {
-    headingName = chosenPart.part.name
-    headingAmount = `${formatValue(chosenPart.amount)}, ${writeShare(chosenPart.share)}`
-  }
+  const { heading, map } = useTreemap(settings, MAP_HEIGHT)
 
   return (
-    <Entrance preset={entrance} style={[styles.outside, style]}>
+    <Entrance
+      preset={settings.entrance}
+      style={[styles.outside, settings.style]}
+    >
       <View style={styles.header}>
         <View ref={heading} style={styles.heading} tabIndex={-1}>
           <Text numberOfLines={1} style={styles.headingName}>
-            {headingName}
+            {map.headingName}
           </Text>
           <Text numberOfLines={1} style={styles.headingAmount}>
-            {headingAmount}
+            {map.headingAmount}
           </Text>
         </View>
 
-        {openParts.length > 0 && (
-          <BackButton
-            label={shownWords.back}
-            onPress={goBack}
-            toName={openParts.at(-2)?.name ?? label}
-          />
-        )}
+        {map.isOpened && <BackButton map={map} />}
       </View>
 
-      <Announcement words={pickOpenedWords(openParts, formatValue)} />
+      <Announcement words={map.openedWords} />
 
       <View
-        accessibilityLabel={openName}
-        onLayout={measureWidth}
+        accessibilityLabel={map.openName}
+        onLayout={map.measureWidth}
         role="group"
         style={styles.map}
       >
-        {placedParts.length == 0 && (
-          <Text style={styles.quiet}>{shownWords.empty}</Text>
+        {map.placedParts.length == 0 && (
+          <Text style={styles.quiet}>{map.words.empty}</Text>
         )}
 
-        {placedParts.length > 0 && (
-          <TreemapMap
-            chosenName={chosenName}
-            parts={parts}
-            placedParts={placedParts}
-            room={room}
-            view={shownView}
-            {...partButtons}
-          />
-        )}
+        {map.placedParts.length > 0 && <Areas map={map} />}
       </View>
 
-      <CrossFade name={openName}>
-        {smallParts.length > 0 && (
+      <CrossFade name={map.openName}>
+        {map.smallParts.length > 0 && (
           <View style={styles.small}>
-            <Text style={styles.quiet}>{shownWords.tooSmall}</Text>
+            <Text style={styles.quiet}>{map.words.tooSmall}</Text>
 
             <View style={styles.smallNames}>
-              {smallParts.map(function showSmallPart(placedPart) {
+              {map.smallParts.map(function showSmallPart(placedPart) {
                 return (
                   <SmallPart
                     key={placedPart.part.name}
-                    formatValue={formatValue}
-                    onPartPress={pressPart}
+                    map={map}
                     placedPart={placedPart}
                   />
                 )
@@ -292,26 +98,19 @@ export function Treemap({
   )
 }
 
-interface BackButtonProps {
-  label: string
-  toName: string
-  onPress: () => void
-}
+function BackButton({ map }: { map: TreemapState }) {
+  let arrow = <ChevronLeftIcon height={BACK_ICON_SIZE} width={BACK_ICON_SIZE} />
 
-function BackButton({ label, toName, onPress }: BackButtonProps) {
-  const isRightToLeft = useRightToLeft()
-  let arrow = <ChevronLeftIcon height={18} width={18} />
-
-  if (isRightToLeft) {
-    arrow = <ChevronRightIcon height={18} width={18} />
+  if (map.isRightToLeft) {
+    arrow = <ChevronRightIcon height={BACK_ICON_SIZE} width={BACK_ICON_SIZE} />
   }
 
   return (
     <Button
       entrance="none"
       icon={arrow}
-      label={`${label}, ${toName}`}
-      onPress={onPress}
+      label={`${map.words.back}, ${map.backName}`}
+      onPress={map.goBack}
       size="icon"
       style={BACK_BUTTON}
       variant="secondary"
@@ -321,228 +120,103 @@ function BackButton({ label, toName, onPress }: BackButtonProps) {
 
 const BACK_BUTTON: ViewStyle = { width: 44, height: 44 }
 
-function pickOpenedWords(
-  openParts: readonly TreemapPart[],
-  formatValue: (amount: number) => string,
-): string {
-  const openPart = openParts.at(-1)
-
-  if (openPart == null) {
-    return ''
-  }
-
-  return `${openPart.name}, ${formatValue(readPartAmount(openPart))}`
-}
-
-function writeShare(share: number): string {
-  const percent = share * 100
-
-  if (percent < 1) {
-    return `${percent.toFixed(1)}%`
-  }
-
-  return `${Math.round(percent)}%`
-}
-
-function readNameFit(
-  { part, amount, box }: PlacedPart,
-  formatValue: (amount: number) => string,
-) {
-  return fitName({ name: part.name, amount: formatValue(amount), box })
-}
-
-function TreemapMap({
-  parts,
-  placedParts,
-  view,
-  room,
-  chosenName,
-  ...partButtons
-}: MapProps) {
+// The drawn areas, with a named button over each.
+function Areas({ map }: { map: TreemapState }) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const isRightToLeft = useRightToLeft()
-  const tiles = listDrawnTiles({
-    parts,
-    room,
-    view,
-    accent: design.primaryInk,
-  })
+  const tiles = listTiles(map, design.primaryInk)
+
+  function pickStrength(color: string, isChosen: boolean) {
+    const isAccent = color == design.primaryInk
+
+    if (isAccent && isChosen) {
+      return CHOSEN_ACCENT_STRENGTH
+    }
+
+    if (isAccent) {
+      return ACCENT_STRENGTH
+    }
+
+    if (isChosen) {
+      return CHOSEN_COLOR_STRENGTH
+    }
+
+    return COLOR_STRENGTH
+  }
 
   return (
     <>
-      <View aria-hidden={true} style={isRightToLeft && styles.mirrored}>
-        <Svg
-          height={room.height}
-          preserveAspectRatio="none"
-          viewBox={`0 0 ${room.width} ${room.height}`}
-          width="100%"
-        >
-          {tiles.map(function drawTile(tile) {
-            const isChosen = tile.depthBelowView == 1 && tile.name == chosenName
-            const isInside = tile.depthBelowView > 1
+      <TreemapTiles
+        lineColor={design.background}
+        lineStrength={INNER_LINE_STRENGTH}
+        map={map}
+        mirroredStyle={styles.mirrored}
+        pickStrength={pickStrength}
+        tiles={tiles}
+      />
 
-            return (
-              <Path
-                d={writeTilePath(tile.box)}
-                fill={tile.color}
-                fillOpacity={
-                  tile.strength *
-                  pickWash({
-                    isAccent: tile.color == design.primaryInk,
-                    isChosen,
-                  })
-                }
-                key={tile.path.join(' / ')}
-                stroke={design.background}
-                strokeOpacity={Number(isInside) * INNER_LINE_STRENGTH}
-                strokeWidth={1}
-              />
-            )
-          })}
-        </Svg>
-      </View>
-
-      {placedParts.map(function showPart(placedPart) {
-        const { name } = placedPart.part
+      {map.placedParts.map(function showPart(placedPart) {
+        const { part, amount } = placedPart
         const ownTile = tiles.find(function isItsTile(tile) {
-          return tile.depthBelowView == 1 && tile.name == name
+          return tile.depthBelowView == 1 && tile.name == part.name
         })
+        const color = ownTile?.color ?? design.primaryInk
+        const fit = readNameFit(placedPart, map.formatValue)
+        const wash = {
+          backgroundColor: color,
+          opacity: pickStrength(color, part.name == map.chosenName),
+        }
 
         return (
-          <PartButton
-            color={ownTile?.color ?? design.primaryInk}
-            isChosen={name == chosenName}
-            key={name}
+          <TreemapPartPress
+            key={part.name}
+            map={map}
+            movingStyle={styles.unseen}
             placedPart={placedPart}
-            roomWidth={room.width}
-            {...partButtons}
-          />
+            style={styles.part}
+          >
+            {fit != 'none' && (
+              <View style={styles.nameCover}>
+                <View style={[StyleSheet.absoluteFill, wash]} />
+                <Text numberOfLines={1} style={styles.partName}>
+                  {part.name}
+                </Text>
+                {fit == 'nameAndAmount' && (
+                  <Text numberOfLines={1} style={styles.partAmount}>
+                    {map.formatValue(amount)}
+                  </Text>
+                )}
+              </View>
+            )}
+          </TreemapPartPress>
         )
       })}
     </>
   )
 }
 
-const INNER_LINE_STRENGTH = 0.7
-
-interface Wash {
-  isAccent: boolean
-  isChosen: boolean
-}
-
-function pickWash({ isAccent, isChosen }: Wash): number {
-  if (isAccent && isChosen) {
-    return CHOSEN_ACCENT_STRENGTH
-  }
-
-  if (isAccent) {
-    return ACCENT_STRENGTH
-  }
-
-  if (isChosen) {
-    return CHOSEN_COLOR_STRENGTH
-  }
-
-  return COLOR_STRENGTH
-}
-
-function PartButton({
-  placedPart,
-  roomWidth,
-  color,
-  isChosen,
-  isMoving,
-  words,
-  formatValue,
-  onChoose,
-  onPartPress,
-}: PartButtonProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const { part, amount, box } = placedPart
-  const fit = readNameFit(placedPart, formatValue)
-  const wash = {
-    backgroundColor: color,
-    opacity: pickWash({ isAccent: color == design.primaryInk, isChosen }),
-  }
-
-  function handlePress() {
-    onPartPress(part)
-  }
-
-  function handleHover() {
-    onChoose(part.name)
-  }
-
-  function handleLeave() {
-    onChoose(null)
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={writeSpokenPart(placedPart, formatValue, words)}
-      disabled={isMoving}
-      onHoverIn={handleHover}
-      onHoverOut={handleLeave}
-      onPress={handlePress}
-      role="button"
-      style={[
-        styles.part,
-        {
-          start: `${(box.left / roomWidth) * 100}%`,
-          top: box.top,
-          width: `${(box.width / roomWidth) * 100}%`,
-          height: box.height,
-        },
-        isMoving && styles.unseen,
-      ]}
-    >
-      {fit != 'none' && (
-        <View style={styles.nameCover}>
-          <View style={[StyleSheet.absoluteFill, wash]} />
-          <Text numberOfLines={1} style={styles.partName}>
-            {part.name}
-          </Text>
-          {fit == 'nameAndAmount' && (
-            <Text numberOfLines={1} style={styles.partAmount}>
-              {formatValue(amount)}
-            </Text>
-          )}
-        </View>
-      )}
-    </Pressable>
-  )
-}
-
-function writeSpokenPart(
-  { part, amount, share }: PlacedPart,
-  formatValue: (amount: number) => string,
-  words: TreemapWords,
-): string {
-  const spokenWords = [part.name, formatValue(amount), writeShare(share)]
-
-  if (hasPartsInside(part)) {
-    spokenWords.push(words.partsInside(part.parts?.length ?? 0))
-  }
-
-  return spokenWords.join(', ')
-}
-
 // The same as its area, but large enough to be read and pressed.
-function SmallPart({ placedPart, formatValue, onPartPress }: SmallPartProps) {
+function SmallPart({
+  map,
+  placedPart,
+}: {
+  map: TreemapState
+  placedPart: PlacedPart
+}) {
   const styles = useStyles(createStyles)
   const { part, amount, share } = placedPart
 
-  function handlePress() {
-    onPartPress(part)
-  }
-
   return (
-    <Pressable onPress={handlePress} role="button" style={styles.smallPart}>
+    <Pressable
+      onPress={function openPart() {
+        map.pressPart(part)
+      }}
+      role="button"
+      style={styles.smallPart}
+    >
       <Text style={styles.partName}>{part.name}</Text>
       <Text style={styles.partAmount}>
-        {`${formatValue(amount)}, ${writeShare(share)}`}
+        {`${map.formatValue(amount)}, ${writeShare(share)}`}
       </Text>
     </Pressable>
   )

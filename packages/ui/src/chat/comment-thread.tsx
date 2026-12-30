@@ -1,41 +1,27 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import {
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
+
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { CheckCircleIcon } from '../icons/single/check-circle-glyph'
 import { CheckIcon } from '../icons/single/check-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
-import { CommentFace, CommentRow, QuietButton } from './comment-thread-comment'
+import { CommentFace, QuietButton } from './comment-thread-comment'
 import { CommentField } from './comment-thread-field'
 import {
-  type CommentAuthor,
-  type CommentChange,
-  countComments,
-  createCommentId,
-  deleteComment,
-  editComment,
-  foldThread,
-  hasWords,
-  type ThreadComment,
-} from './comment-thread-rules'
-import {
-  type CommentThreadWords,
-  englishCommentWords,
-} from './comment-thread-words'
+  CommentThreadBox,
+  type CommentThreadProps,
+  type CommentThreadState,
+  ResolvedPress,
+  ResolvePress,
+  ThreadAbout,
+  useCommentThread,
+} from './comment-thread-parts'
 
 export { CommentMark } from './comment-thread-mark'
 export type {
@@ -45,302 +31,54 @@ export type {
 } from './comment-thread-rules'
 export type { CommentThreadWords } from './comment-thread-words'
 
-interface CommentThreadProps {
-  // Oldest first. The first one is the question, the others are its answers.
-  comments?: readonly ThreadComment[]
-  defaultComments?: readonly ThreadComment[]
-  onCommentsChange?: (
-    comments: readonly ThreadComment[],
-    change: CommentChange,
-  ) => void
-  // Who is reading. Without somebody the thread can only be read.
-  user?: CommentAuthor
-  resolved?: boolean
-  defaultResolved?: boolean
-  onResolvedChange?: (isResolved: boolean) => void
-  resolvedNote?: string
-  // The number of its mark, and the words or the thing it is about.
-  number?: number
-  quote?: string
-  onQuotePress?: () => void
-  onRetry?: (commentId: string) => void
-  words?: SomeWords<CommentThreadWords>
-  style?: StyleProp<ViewStyle>
-}
-
-const NO_COMMENTS: readonly ThreadComment[] = []
-
-export function CommentThread({
-  comments: passedComments,
-  defaultComments = NO_COMMENTS,
-  onCommentsChange,
-  user,
-  resolved,
-  defaultResolved = false,
-  onResolvedChange,
-  resolvedNote,
-  number,
-  quote,
-  onQuotePress,
-  onRetry,
-  words: passedWords,
-  style,
-}: CommentThreadProps) {
+export function CommentThread({ style, ...settings }: CommentThreadProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('commentThread', englishCommentWords, passedWords)
-
-  const [comments, setComments] = useOwnValue(passedComments, defaultComments)
-  const [isResolved, setIsResolved] = useOwnValue(
-    resolved,
-    defaultResolved,
-    onResolvedChange,
-  )
-  const [isUnfolded, setIsUnfolded] = useState(false)
-  // Kept while the thread is resolved, so half a sentence is never lost.
-  const [draft, setDraft] = useState('')
-  // Deleted, with time left to undo. Kept here and not in the rows, because a
-  // row can go away before its time is over.
-  const [leavingComments, setLeavingComments] = useState(NO_COMMENTS)
-  const deletedIds = useRef(new Set<string>())
-
-  const { opening, hiddenCount, answers } = foldThread(comments, isUnfolded)
-
-  const commentIds = comments.map(function readId({ id }) {
-    return id
-  })
-  const { areRowsStill, pressParts } = useMovedRowGuard(commentIds.join(' '))
-
-  const unseenDeletions = leavingComments.filter(function isUnseen({ id }) {
-    const isAnswerSeen = answers.some(function hasId(answer) {
-      return answer.id == id
-    })
-
-    return isResolved || (opening?.id != id && isAnswerSeen == false)
-  })
-  const unseenIds = unseenDeletions
-    .map(function readId({ id }) {
-      return id
-    })
-    .join(' ')
-
-  function changeComments(
-    nextComments: readonly ThreadComment[],
-    change: CommentChange,
-  ) {
-    setComments(nextComments)
-    onCommentsChange?.(nextComments, change)
-  }
-
-  function changeResolved(isNowResolved: boolean) {
-    setIsUnfolded(false)
-    setIsResolved(isNowResolved)
-  }
-
-  function sendDraft() {
-    if (user == null || hasWords(draft) == false) {
-      return
-    }
-
-    const comment: ThreadComment = {
-      id: createCommentId(user),
-      author: user,
-      text: draft.trim(),
-      timeLabel: words.now,
-    }
-
-    changeComments([...comments, comment], { type: 'add', comment })
-    setDraft('')
-  }
-
-  function sendAndResolve() {
-    sendDraft()
-    changeResolved(true)
-  }
-
-  // The field moves up too when a comment above it goes away.
-  function pressSend() {
-    if (areRowsStill()) {
-      sendDraft()
-    }
-  }
-
-  function pressSendAndResolve() {
-    if (areRowsStill()) {
-      sendAndResolve()
-    }
-  }
-
-  function saveComment(comment: ThreadComment) {
-    const nextComments = editComment(comments, comment)
-
-    changeComments(nextComments, { type: 'edit', comment })
-  }
-
-  function changeLeaving(comment: ThreadComment, isLeaving: boolean) {
-    setLeavingComments(function writeLeaving(leavingBefore) {
-      const otherComments = leavingBefore.filter(function isOther({ id }) {
-        return id != comment.id
-      })
-
-      if (isLeaving) {
-        return [...otherComments, comment]
-      }
-
-      return otherComments
-    })
-
-    if (isLeaving) {
-      deletedIds.current.delete(comment.id)
-    }
-  }
-
-  // A row that is fading away may still ask for it a second time.
-  function deleteForGood(deletions: readonly ThreadComment[]) {
-    let commentsLeft = comments
-
-    for (const comment of deletions) {
-      if (deletedIds.current.has(comment.id) == false) {
-        deletedIds.current.add(comment.id)
-        commentsLeft = deleteComment(commentsLeft, comment.id)
-        changeComments(commentsLeft, { type: 'delete', comment })
-      }
-
-      changeLeaving(comment, false)
-    }
-  }
-
-  function removeComment(comment: ThreadComment) {
-    deleteForGood([comment])
-  }
-
-  const deleteUnseen = useEffectEvent(function deleteUnseen() {
-    deleteForGood(unseenDeletions)
-  })
-
-  const deleteWhatWaits = useEffectEvent(function deleteWhatWaits() {
-    deleteForGood(leavingComments)
-  })
-
-  // Resolved, folded or filtered away: nobody can undo it there any more.
-  useEffect(
-    function finishUnseenDeletions() {
-      if (unseenIds == '') {
-        return
-      }
-
-      const soon = setTimeout(function deleteSoon() {
-        deleteUnseen()
-      }, 0)
-
-      return function stopWaiting() {
-        clearTimeout(soon)
-      }
-    },
-    [unseenIds],
-  )
-
-  useEffect(function finishWhenLeaving() {
-    return function leave() {
-      deleteWhatWaits()
-    }
-  }, [])
-
-  function resolve() {
-    changeResolved(true)
-  }
-
-  function reopen() {
-    changeResolved(false)
-  }
-
-  function unfold() {
-    setIsUnfolded(true)
-  }
-
-  function turnFold() {
-    setIsUnfolded(isUnfolded == false)
-  }
-
-  function renderComment(comment: ThreadComment, hasNext: boolean) {
-    const isOwn = comment.author.id == user?.id
-    const isLeaving = leavingComments.some(function hasId({ id }) {
-      return id == comment.id
-    })
-
-    return (
-      <CommentRow
-        areRowsStill={areRowsStill}
-        canChange={isOwn && isResolved == false}
-        comment={comment}
-        hasNext={hasNext}
-        isLeaving={isLeaving}
-        key={comment.id}
-        words={words}
-        onDelete={removeComment}
-        onEdit={saveComment}
-        onLeavingChange={changeLeaving}
-        onRetry={onRetry}
-      />
-    )
-  }
-
+  const thread = useCommentThread(settings)
   let view = 'open'
-  let spokenState = ''
 
-  if (isResolved) {
+  if (thread.isResolved) {
     view = 'resolved'
-    spokenState = words.resolved
-  }
-
-  const canAnswer = user != null
-  let fieldLabel = words.reply
-
-  if (opening == null) {
-    fieldLabel = words.firstComment
   }
 
   return (
-    <View {...pressParts} style={[styles.thread, style]}>
-      <Announcement words={spokenState} />
-
+    <CommentThreadBox style={[styles.thread, style]} thread={thread}>
       <CrossFade name={view}>
-        {isResolved && (
+        {thread.isResolved && (
           <View>
             <ResolvedLine
-              commentCount={words.formatCount(countComments(comments))}
-              isUnfolded={isUnfolded}
-              words={words}
-              note={resolvedNote ?? quote}
-              onPress={turnFold}
-              onReopen={canAnswer && reopen}
+              note={settings.resolvedNote ?? settings.quote}
+              thread={thread}
             />
 
-            {isUnfolded && (
+            {thread.isUnfolded && (
               <View style={[styles.comments, styles.resolvedComments]}>
-                {comments.map(function showComment(comment, position) {
-                  return renderComment(comment, position < comments.length - 1)
+                {thread.comments.map(function showComment(comment, position) {
+                  const isLast = position == thread.comments.length - 1
+
+                  return thread.renderComment(comment, isLast == false)
                 })}
               </View>
             )}
           </View>
         )}
 
-        {isResolved == false && (
+        {thread.isResolved == false && (
           <View>
             <ThreadHeading
-              canResolve={canAnswer && opening != null}
-              words={words}
-              number={number}
-              onQuotePress={onQuotePress}
-              onResolve={resolve}
-              quote={quote}
+              number={settings.number}
+              onQuotePress={settings.onQuotePress}
+              quote={settings.quote}
+              thread={thread}
             />
 
             <View style={styles.comments}>
-              {opening != null &&
-                renderComment(opening, answers.length > 0 || canAnswer)}
+              {thread.opening != null &&
+                thread.renderComment(
+                  thread.opening,
+                  thread.answers.length > 0 || thread.canAnswer,
+                )}
 
-              {hiddenCount > 0 && (
+              {thread.hiddenCount > 0 && (
                 <View style={styles.fold}>
                   <View style={styles.foldDots}>
                     <View style={styles.foldDot} />
@@ -348,46 +86,49 @@ export function CommentThread({
                     <View style={styles.foldDot} />
                   </View>
                   <QuietButton
-                    label={words.formatEarlier(hiddenCount)}
-                    onPress={unfold}
+                    label={thread.words.formatEarlier(thread.hiddenCount)}
+                    onPress={thread.unfold}
                   />
                 </View>
               )}
 
-              {answers.map(function showAnswer(answer, position) {
-                const isLast = position == answers.length - 1
+              {thread.answers.map(function showAnswer(answer, position) {
+                const isLast = position == thread.answers.length - 1
 
-                return renderComment(answer, isLast == false || canAnswer)
+                return thread.renderComment(
+                  answer,
+                  isLast == false || thread.canAnswer,
+                )
               })}
 
-              {user != null && (
+              {settings.user != null && (
                 <View style={styles.reply}>
                   <View style={styles.replyFace}>
-                    <CommentFace author={user} />
+                    <CommentFace author={settings.user} />
                   </View>
 
                   <View style={styles.replyField}>
                     <CommentField
-                      label={fieldLabel}
-                      onSend={sendDraft}
-                      onTextChange={setDraft}
-                      text={draft}
+                      label={thread.fieldLabel}
+                      onSend={thread.sendDraft}
+                      onTextChange={thread.setDraft}
+                      text={thread.draft}
                     >
-                      {hasWords(draft) && (
+                      {thread.hasDraft && (
                         <View style={styles.sendButtons}>
-                          {opening != null && (
+                          {thread.opening != null && (
                             <Button
                               entrance="none"
-                              label={words.sendAndResolve}
-                              onPress={pressSendAndResolve}
+                              label={thread.words.sendAndResolve}
+                              onPress={thread.pressSendAndResolve}
                               size="sm"
                               variant="ghost"
                             />
                           )}
                           <Button
                             entrance="none"
-                            label={words.send}
-                            onPress={pressSend}
+                            label={thread.words.send}
+                            onPress={thread.pressSend}
                             size="sm"
                           />
                         </View>
@@ -400,7 +141,7 @@ export function CommentThread({
           </View>
         )}
       </CrossFade>
-    </View>
+    </CommentThreadBox>
   )
 }
 
@@ -408,99 +149,68 @@ interface ThreadHeadingProps {
   number: number | undefined
   quote: string | undefined
   onQuotePress: (() => void) | undefined
-  canResolve: boolean
-  onResolve: () => void
-  words: CommentThreadWords
+  thread: CommentThreadState
 }
 
+// What the thread is about, and the button that resolves it.
 function ThreadHeading({
   number,
   quote,
   onQuotePress,
-  canResolve,
-  onResolve,
-  words,
+  thread,
 }: ThreadHeadingProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
+  const canResolve = thread.canAnswer && thread.opening != null
 
   if (quote == null && number == null && canResolve == false) {
     return null
   }
 
-  function pickResolveLook({ pressed }: PressableStateCallbackType) {
-    return [styles.resolve, pressed && styles.resolvePressed]
-  }
-
   return (
     <View style={styles.heading}>
-      <Pressable
-        accessibilityRole="button"
-        disabled={onQuotePress == null}
-        onPress={onQuotePress}
-        style={styles.about}
-      >
-        {number != null && <ThreadNumber number={number} />}
+      <ThreadAbout onPress={onQuotePress} style={styles.about}>
+        {number != null && (
+          <View style={styles.numberPlate}>
+            <Text style={styles.number}>{number}</Text>
+          </View>
+        )}
         <Text numberOfLines={2} style={styles.quote}>
           {quote}
         </Text>
-      </Pressable>
+      </ThreadAbout>
 
       {canResolve && (
-        <Pressable
-          accessibilityLabel={words.resolve}
-          accessibilityRole="button"
-          onPress={onResolve}
-          style={pickResolveLook}
+        <ResolvePress
+          label={thread.words.resolve}
+          onPress={thread.resolve}
+          pressedStyle={styles.resolvePressed}
+          style={styles.resolve}
         >
           <CheckCircleIcon color={design.foreground} height={20} width={20} />
-        </Pressable>
+        </ResolvePress>
       )}
-    </View>
-  )
-}
-
-interface ThreadNumberProps {
-  number: number
-}
-
-function ThreadNumber({ number }: ThreadNumberProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View style={styles.numberPlate}>
-      <Text style={styles.number}>{number}</Text>
     </View>
   )
 }
 
 interface ResolvedLineProps {
   note: string | undefined
-  commentCount: string
-  isUnfolded: boolean
-  // Shows or hides the comments, without opening the thread again.
-  onPress: () => void
-  onReopen: (() => void) | false
-  words: CommentThreadWords
+  thread: CommentThreadState
 }
 
-function ResolvedLine({
-  note,
-  commentCount,
-  isUnfolded,
-  onPress,
-  onReopen,
-  words,
-}: ResolvedLineProps) {
+// All that is left of a resolved thread. A press shows its comments again,
+// without opening the thread.
+function ResolvedLine({ note, thread }: ResolvedLineProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
+  const commentCount = thread.words.formatCount(thread.commentCount)
 
   return (
     <View style={styles.resolvedLine}>
-      <Pressable
-        accessibilityRole="button"
-        aria-expanded={isUnfolded}
-        onPress={onPress}
+      <ResolvedPress
+        isUnfolded={thread.isUnfolded}
+        onPress={thread.turnFold}
         style={styles.resolvedPress}
       >
         <View style={styles.resolvedCheck}>
@@ -514,7 +224,7 @@ function ResolvedLine({
 
         <View style={styles.resolvedWords}>
           <Text style={styles.resolvedTitle}>
-            {words.resolved}
+            {thread.words.resolved}
             <Text style={styles.resolvedCount}>{`  ${commentCount}`}</Text>
           </Text>
           {note != null && (
@@ -523,13 +233,13 @@ function ResolvedLine({
             </Text>
           )}
         </View>
-      </Pressable>
+      </ResolvedPress>
 
-      {onReopen && (
+      {thread.canAnswer && (
         <Button
           entrance="none"
-          label={words.reopen}
-          onPress={onReopen}
+          label={thread.words.reopen}
+          onPress={thread.reopen}
           size="sm"
           variant="outline"
         />

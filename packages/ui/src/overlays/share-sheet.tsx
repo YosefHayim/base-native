@@ -1,120 +1,42 @@
-import { type ReactNode, useRef, useState } from 'react'
 import {
   ActivityIndicator,
-  type LayoutChangeEvent,
-  Platform,
-  Pressable,
-  type PressableStateCallbackType,
   ScrollView,
-  type StyleProp,
   StyleSheet,
   useWindowDimensions,
   View,
-  type ViewStyle,
 } from 'react-native'
+
 import { CopyButton } from '../buttons/copy-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import type { SharedWords, SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon } from '../icons/icon'
 import { CheckIcon } from '../icons/single/check-glyph'
-import { type DrawnPerson, PersonDrawing } from '../people/person-drawing'
+import { PersonDrawing } from '../people/person-drawing'
 import { Text } from '../words-and-labels/text'
-import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
+import {
+  type SendState,
+  ShareButton,
+  type SharePanelProps,
+  type SharePerson,
+  ShareRowButton,
+  type ShareSheetProps,
+  ShareTileRow,
+  useShareSending,
+} from './share-sheet-parts'
+import { readInitials, TILE_WIDTH } from './share-sheet-rules'
 import { Sheet, SheetContent } from './sheet'
 
-export interface SharePerson {
-  id: string
-  name: string
-  picture?: ReactNode
-  // Draws their face, as in Avatar, in place of the initials.
-  person?: Partial<DrawnPerson> | undefined
-  onPress?: () => unknown
-}
-
-export interface ShareTarget {
-  id: string
-  label: string
-  icon: IconName
-  onPress?: () => unknown
-}
-
-export interface ShareAction {
-  id: string
-  label: string
-  icon: IconName
-  variant?: 'default' | 'destructive'
-  onPress?: () => unknown
-}
-
-interface ShareSheetWords
-  extends Pick<SharedWords, 'copy' | 'copied' | 'tryAgain'> {
-  sending: string
-  sent: string
-  finished: string
-  sentTo: (name: string) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    shareSheet: ShareSheetWords
-  }
-}
-
-const englishWords = {
-  sending: 'Sending',
-  sent: 'Sent',
-  finished: 'Done',
-  // Only heard, with a screen reader.
-  sentTo(name: string) {
-    return `Sent to ${name}`
-  },
-}
-
-interface SharePanelProps {
-  title: string
-  url?: string
-  description?: string
-  picture?: ReactNode
-  people?: readonly SharePerson[]
-  targets?: readonly ShareTarget[]
-  actions?: readonly ShareAction[]
-  words?: SomeWords<ShareSheetWords>
-  style?: StyleProp<ViewStyle>
-}
-
-interface ShareSheetProps extends SharePanelProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-}
-
-type SendState = 'sending' | 'sent' | 'failed'
-
-interface Sending {
-  key: string
-  name: string
-  send: (() => unknown) | undefined
-}
-
-interface TileProps {
-  name: string
-  state: SendState | undefined
-  stateWords: string
-  width: number
-  picture: ReactNode
-  onPress: () => void
-}
-
-interface TileRowProps {
-  tileCount: number
-  children: (tileWidth: number) => ReactNode
-}
+export type {
+  ShareAction,
+  SharePerson,
+  ShareTarget,
+} from './share-sheet-parts'
 
 export function ShareSheet({
   open,
@@ -160,55 +82,10 @@ function PanelBody({
   words: passedWords,
   style,
 }: SharePanelProps) {
-  const words = useWords('shareSheet', englishWords, passedWords)
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const [sendStates, setSendStates] = useState<Record<string, SendState>>({})
-  const [spokenWords, setSpokenWords] = useState('')
-  const startedKeys = useRef(new Set<string>())
-
-  function rememberState(key: string, state: SendState) {
-    setSendStates(function addState(states) {
-      return { ...states, [key]: state }
-    })
-  }
-
-  async function sendOnce({ key, name, send }: Sending) {
-    if (startedKeys.current.has(key)) {
-      return
-    }
-
-    startedKeys.current.add(key)
-    rememberState(key, 'sending')
-
-    try {
-      await send?.()
-    } catch {
-      startedKeys.current.delete(key)
-      rememberState(key, 'failed')
-      setSpokenWords(`${name}: ${words.tryAgain}`)
-      return
-    }
-
-    rememberState(key, 'sent')
-    setSpokenWords(words.sentTo(name))
-  }
-
-  function readWords(state: SendState | undefined, finishedLabel: string) {
-    switch (state) {
-      case 'sending':
-        return words.sending
-
-      case 'sent':
-        return finishedLabel
-
-      case 'failed':
-        return words.tryAgain
-
-      case undefined:
-        return ''
-    }
-  }
+  const sharing = useShareSending(passedWords)
+  const { words, sendStates, sendOnce, readWords } = sharing
 
   function showPeople(tileWidth: number) {
     return people.map(function toTile(person) {
@@ -218,30 +95,14 @@ function PanelBody({
         sendOnce({ key, name: person.name, send: person.onPress })
       }
 
-      let face = person.picture
-
-      if (face == null) {
-        face = <Text style={styles.initials}>{readInitials(person.name)}</Text>
-      }
-
-      if (person.picture == null && person.person != null) {
-        face = (
-          <PersonDrawing
-            name={person.name}
-            person={person.person}
-            size={FACE_SIDE}
-          />
-        )
-      }
-
       return (
         <Tile
           key={person.id}
           name={person.name}
           onPress={handlePress}
-          picture={face}
+          picture={<Face person={person} />}
           state={sendStates[key]}
-          stateWords={readWords(sendStates[key], words.sent)}
+          stateWords={readWords(key, words.sent)}
           width={tileWidth}
         />
       )
@@ -270,7 +131,7 @@ function PanelBody({
             />
           }
           state={sendStates[key]}
-          stateWords={readWords(sendStates[key], words.sent)}
+          stateWords={readWords(key, words.sent)}
           width={tileWidth}
         />
       )
@@ -279,7 +140,6 @@ function PanelBody({
 
   const actionRows = actions.map(function toRow(action, position) {
     const key = `action ${action.id}`
-    const stateWords = readWords(sendStates[key], words.finished)
     let iconInk = design.foreground
 
     // Only the icon is red: small red words are hard to read on a dark row.
@@ -291,24 +151,20 @@ function PanelBody({
       sendOnce({ key, name: action.label, send: action.onPress })
     }
 
-    function pickRowLook({ pressed }: PressableStateCallbackType) {
-      return [styles.action, pressed && styles.pressed]
-    }
-
     return (
-      <Pressable
-        accessibilityRole="button"
+      <ShareRowButton
         key={action.id}
         onPress={handlePress}
-        style={pickRowLook}
+        style={styles.action}
+        pressedStyle={styles.pressed}
       >
         {position > 0 && <View style={styles.actionLine} />}
         <Text numberOfLines={1} style={styles.actionLabel}>
           {action.label}
         </Text>
-        <Text style={styles.quiet}>{stateWords}</Text>
+        <Text style={styles.quiet}>{readWords(key, words.finished)}</Text>
         <Icon color={iconInk} height={18} name={action.icon} width={18} />
-      </Pressable>
+      </ShareRowButton>
     )
   })
 
@@ -350,45 +206,62 @@ function PanelBody({
       )}
 
       {people.length > 0 && (
-        <TileRow tileCount={people.length}>{showPeople}</TileRow>
+        <ShareTileRow
+          tileCount={people.length}
+          linesStyle={styles.lines}
+          rowStyle={styles.row}
+          tilesStyle={styles.tiles}
+        >
+          {showPeople}
+        </ShareTileRow>
       )}
 
       {targets.length > 0 && (
-        <TileRow tileCount={targets.length}>{showTargets}</TileRow>
+        <ShareTileRow
+          tileCount={targets.length}
+          linesStyle={styles.lines}
+          rowStyle={styles.row}
+          tilesStyle={styles.tiles}
+        >
+          {showTargets}
+        </ShareTileRow>
       )}
 
       {actions.length > 0 && <View style={styles.actions}>{actionRows}</View>}
 
-      <Announcement words={spokenWords} />
+      {sharing.announcement}
     </View>
   )
 }
 
-function TileRow({ tileCount, children }: TileRowProps) {
+// Their picture, else their drawn face, else their initials.
+function Face({ person }: { person: SharePerson }) {
   const styles = useStyles(createStyles)
-  const [rowWidth, setRowWidth] = useState(0)
-  const tileWidth = pickTileWidth({ rowWidth, tileCount })
 
-  function rememberWidth(event: LayoutChangeEvent) {
-    setRowWidth(event.nativeEvent.layout.width)
+  if (person.picture != null) {
+    return person.picture
   }
 
-  // A mouse can't swipe a row, so on the web the tiles go on in a second line.
-  if (Platform.OS == 'web') {
-    return <View style={styles.lines}>{children(TILE_WIDTH)}</View>
+  if (person.person != null) {
+    return (
+      <PersonDrawing
+        name={person.name}
+        person={person.person}
+        size={FACE_SIDE}
+      />
+    )
   }
 
-  return (
-    <ScrollView
-      contentContainerStyle={styles.tiles}
-      horizontal
-      onLayout={rememberWidth}
-      showsHorizontalScrollIndicator={false}
-      style={styles.row}
-    >
-      {children(tileWidth)}
-    </ScrollView>
-  )
+  return <Text style={styles.initials}>{readInitials(person.name)}</Text>
+}
+
+interface TileProps {
+  name: string
+  state: SendState | undefined
+  stateWords: string
+  width: number
+  picture: React.ReactNode
+  onPress: () => void
 }
 
 function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
@@ -405,24 +278,15 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
     face = <CheckIcon color={design.primaryForeground} height={24} width={24} />
   }
 
-  function pickTileLook({ pressed }: PressableStateCallbackType) {
-    return [styles.tile, { width }, pressed && styles.pressedTile]
-  }
-
-  let spokenName = name
-
-  if (stateWords != '') {
-    spokenName = `${name}, ${stateWords}`
-  }
-
   return (
-    <Pressable
-      accessibilityLabel={spokenName}
-      accessibilityRole="button"
-      aria-busy={state == 'sending'}
-      aria-disabled={isSent}
+    <ShareButton
+      name={name}
+      state={state}
+      stateWords={stateWords}
+      width={width}
       onPress={onPress}
-      style={pickTileLook}
+      style={styles.tile}
+      pressedStyle={styles.pressedTile}
     >
       <View style={[styles.face, isSent && styles.sentFace]}>{face}</View>
       <Text numberOfLines={1} style={styles.name}>
@@ -431,7 +295,7 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
       <Text numberOfLines={1} style={styles.state}>
         {stateWords}
       </Text>
-    </Pressable>
+    </ShareButton>
   )
 }
 

@@ -1,412 +1,65 @@
-import { type RefObject, useEffect, useRef, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import { drawFocusRing } from '../design/design'
 import {
-  ActivityIndicator,
-  Animated,
-  Easing,
-  type LayoutChangeEvent,
-  Platform,
-  Pressable,
-  type PressableInstance,
-  type StyleProp,
-  StyleSheet,
-  type TextInputInstance,
-  type TextInputKeyPressEvent,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text, TextInput } from '../words-and-labels/text'
-import { splitFieldLook } from './android-field-look'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import {
+  type SearchBarProps,
+  SearchBox,
+  SearchCancelButton,
+  SearchClearButton,
+  SearchInput,
+  SearchMark,
+} from './search-bar-parts'
 
-export type SearchBarSize = 'sm' | 'md' | 'lg'
+export { isCancelKey, type SearchBarSize } from './search-bar-parts'
 
-const englishWords = {
-  // Only heard, with a screen reader.
-  searching: 'Searching',
-}
-
-interface SearchBarWords
-  extends Pick<SharedWords, 'search' | 'cancel' | 'clearSearch'> {
-  searching: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    searchBar: SearchBarWords
-  }
-}
-
-type SearchBarPart = 'field' | 'clear' | 'cancel'
-
-interface SearchBarProps {
-  value: string
-  onChangeText: (nextValue: string) => void
-  placeholder?: string
-  label?: string
-  onSubmit?: (value: string) => void
-  onCancel?: () => void
-  showCancel?: boolean
-  // For a search that somebody just opened, so they can type at once.
-  autoFocus?: boolean
-  words?: SomeWords<SearchBarWords>
-  busy?: boolean
-  disabled?: boolean
-  size?: SearchBarSize
-  entrance?: EntrancePreset
-  style?: StyleProp<ViewStyle>
-}
-
-interface PressedKey {
-  key: string
-  isComposing?: boolean
-  keyCode?: number
-}
-
-interface SearchBarMarkProps {
-  busy: boolean
-  busyLabel: string
-}
-
-interface ClearButtonProps {
-  isShown: boolean
-  label: string
-  onBlur: () => void
-  onFocus: () => void
-  onPress: () => void
-}
-
-interface CancelButtonProps {
-  buttonRef: RefObject<PressableInstance | null>
-  isMounted: boolean
-  label: string
-  onBlur: () => void
-  onFocus: () => void
-  onLayout: (event: LayoutChangeEvent) => void
-  onPress: () => void
-}
-
-const CANCEL_MILLISECONDS = 200
-const CANCEL_WAIT_MILLISECONDS = 80
-
-export function SearchBar({
-  value,
-  onChangeText,
-  placeholder,
-  label,
-  onSubmit,
-  onCancel,
-  showCancel = true,
-  autoFocus = false,
-  words: passedWords,
-  busy = false,
-  disabled = false,
-  size = 'md',
-  entrance,
-  style,
-}: SearchBarProps) {
-  const words = useWords('searchBar', englishWords, {
-    ...passedWords,
-    search: placeholder ?? passedWords?.search,
-  })
-  const spokenLabel = label ?? words.search
-  const design = useDesign()
+export function SearchBar(settings: SearchBarProps) {
   const styles = useStyles(createStyles)
-  const timeScale = useTimeScale()
-
-  const fieldRef = useRef<TextInputInstance | null>(null)
-  const cancelRef = useRef<PressableInstance | null>(null)
-
-  const [focusedPart, setFocusedPart] = useState<SearchBarPart | null>(null)
-  const [isCancelMounted, setIsCancelMounted] = useState(false)
-  const [cancelWidth, setCancelWidth] = useState(0)
-  const cancelShare = useAnimatedValue(0)
-
-  // The clear and cancel buttons count too: on the web a press on them takes the
-  // focus away from the field.
-  const isCancelShown = showCancel && focusedPart != null
-
-  if (isCancelShown && isCancelMounted == false) {
-    setIsCancelMounted(true)
-  }
-
-  useEffect(
-    function slideCancel() {
-      function unmountHiddenCancel({ finished }: { finished: boolean }) {
-        if (finished && isCancelShown == false) {
-          setIsCancelMounted(false)
-        }
-      }
-
-      Animated.timing(cancelShare, {
-        toValue: Number(isCancelShown),
-        delay: pickCancelDelay(isCancelShown),
-        duration: CANCEL_MILLISECONDS * timeScale,
-        easing: Easing.out(Easing.cubic),
-        // The field gets narrower, and the native driver cannot change a width.
-        useNativeDriver: false,
-      }).start(unmountHiddenCancel)
-    },
-    [cancelShare, isCancelShown, timeScale],
-  )
-
-  function followField() {
-    setFocusedPart('field')
-  }
-
-  function followClear() {
-    setFocusedPart('clear')
-  }
-
-  function followCancel() {
-    setFocusedPart('cancel')
-  }
-
-  function forgetFocus() {
-    setFocusedPart(null)
-  }
-
-  function clearSearch() {
-    onChangeText('')
-    fieldRef.current?.focus()
-  }
-
-  function cancelSearch() {
-    onChangeText('')
-    fieldRef.current?.blur()
-    cancelRef.current?.blur()
-    onCancel?.()
-  }
-
-  function submitSearch() {
-    onSubmit?.(value)
-  }
-
-  function handleKeyPress(event: TextInputKeyPressEvent) {
-    if (isCancelKey(event.nativeEvent)) {
-      cancelSearch()
-    }
-  }
-
-  function measureCancel(event: LayoutChangeEvent) {
-    setCancelWidth(event.nativeEvent.layout.width)
-  }
-
-  function showField(fieldLook: StyleProp<TextStyle>) {
-    return (
-      <TextInput
-        accessibilityLabel={spokenLabel}
-        aria-busy={busy}
-        aria-disabled={disabled}
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoFocus={autoFocus}
-        editable={disabled == false}
-        placeholder={words.search}
-        placeholderTextColor={design.mutedForeground}
-        ref={fieldRef}
-        returnKeyType="search"
-        role="searchbox"
-        style={fieldLook}
-        value={value}
-        onBlur={forgetFocus}
-        onChangeText={onChangeText}
-        onFocus={followField}
-        onKeyPress={handleKeyPress}
-        onSubmitEditing={submitSearch}
-      />
-    )
-  }
-
-  const wholeLook = [
-    styles.field,
-    pickSizeLook(size, styles),
-    focusedPart == 'field' && styles.fieldFocused,
-  ]
-  let field = showField(wholeLook)
-
-  if (Platform.OS == 'android') {
-    const { frameLook, wordsLook } = splitFieldLook(wholeLook)
-
-    field = <View style={frameLook}>{showField(wordsLook)}</View>
-  }
-
-  const cancelSlotLook = {
-    opacity: cancelShare,
-    width: cancelShare.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0, cancelWidth],
-    }),
+  const design = useDesign()
+  const sizeStyles = {
+    sm: styles.fieldSmall,
+    md: styles.fieldMedium,
+    lg: styles.fieldLarge,
   }
 
   return (
-    <Entrance
-      preset={entrance}
-      style={[styles.bar, disabled && styles.disabled, style]}
+    <SearchBox
+      settings={settings}
+      style={[styles.bar, settings.disabled && styles.disabled, settings.style]}
     >
       <View style={styles.fieldSlot}>
-        {field}
-
-        <SearchBarMark busy={busy} busyLabel={words.searching} />
-
-        <ClearButton
-          isShown={value != '' && disabled == false}
-          label={words.clearSearch}
-          onBlur={forgetFocus}
-          onFocus={followClear}
-          onPress={clearSearch}
+        <SearchInput
+          style={[styles.field, sizeStyles[settings.size ?? 'md']]}
+          focusedStyle={styles.fieldFocused}
         />
-      </View>
-
-      <Animated.View style={[styles.cancelSlot, cancelSlotLook]}>
-        <CancelButton
-          buttonRef={cancelRef}
-          isMounted={isCancelMounted}
-          label={words.cancel}
-          onBlur={forgetFocus}
-          onFocus={followCancel}
-          onLayout={measureCancel}
-          onPress={cancelSearch}
-        />
-      </Animated.View>
-    </Entrance>
-  )
-}
-
-// While a Japanese or Chinese word is composed, Escape only closes the suggested
-// words. Safari doesn't say that it is composing, but still sends this code.
-const COMPOSING_KEY_CODE = 229
-
-export function isCancelKey({
-  key,
-  isComposing = false,
-  keyCode,
-}: PressedKey): boolean {
-  if (isComposing || keyCode == COMPOSING_KEY_CODE) {
-    return false
-  }
-
-  return key == 'Escape'
-}
-
-// Tab or a press on Cancel leaves the field first. The short wait keeps the
-// button in place until the focus arrives.
-function pickCancelDelay(isCancelShown: boolean): number {
-  if (isCancelShown) {
-    return 0
-  }
-
-  return CANCEL_WAIT_MILLISECONDS
-}
-
-function CancelButton({
-  buttonRef,
-  isMounted,
-  label,
-  onBlur,
-  onFocus,
-  onLayout,
-  onPress,
-}: CancelButtonProps) {
-  const styles = useStyles(createStyles)
-
-  if (isMounted == false) {
-    return null
-  }
-
-  return (
-    <View style={styles.cancelLane}>
-      <View style={styles.cancelRoom} onLayout={onLayout}>
-        <Pressable
-          accessibilityRole="button"
-          ref={buttonRef}
-          style={styles.cancel}
-          onBlur={onBlur}
-          onFocus={onFocus}
-          onPress={onPress}
-        >
-          <Text numberOfLines={1} style={styles.cancelLabel}>
-            {label}
-          </Text>
-        </Pressable>
-      </View>
-    </View>
-  )
-}
-
-function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-  const isMotionReduced = useReducedMotion()
-
-  if (busy) {
-    return (
-      <View pointerEvents="none" style={styles.mark}>
-        <ActivityIndicator
-          accessibilityLabel={busyLabel}
-          animating={isMotionReduced == false}
+        <SearchMark
+          style={styles.mark}
           color={design.mutedForeground}
-          hidesWhenStopped={false}
           size={MARK_SIZE}
         />
-      </View>
-    )
-  }
-
-  return (
-    <View aria-hidden pointerEvents="none" style={styles.mark}>
-      <SearchIcon color={design.mutedForeground} width={MARK_SIZE} />
-    </View>
-  )
-}
-
-function ClearButton({
-  isShown,
-  label,
-  onBlur,
-  onFocus,
-  onPress,
-}: ClearButtonProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-
-  if (isShown == false) {
-    return null
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      hitSlop={design.actionGap}
-      style={styles.clear}
-      onBlur={onBlur}
-      onFocus={onFocus}
-      onPress={onPress}
-    >
-      <View style={styles.clearPlate}>
-        <CloseIcon
-          color="background"
-          strokeWidth={CLEAR_MARK_STROKE_WIDTH}
-          width={CLEAR_MARK_SIZE}
+        <SearchClearButton
+          style={styles.clear}
+          plateStyle={styles.clearPlate}
         />
       </View>
-    </Pressable>
+
+      <SearchCancelButton
+        slotStyle={styles.cancelSlot}
+        laneStyle={styles.cancelLane}
+        roomStyle={styles.cancelRoom}
+        style={styles.cancel}
+        wordsStyle={styles.cancelLabel}
+      />
+    </SearchBox>
   )
 }
 
 const MARK_SIZE = 16
-const CLEAR_MARK_SIZE = 10
-const CLEAR_MARK_STROKE_WIDTH = 2.5
 const CLEAR_PLATE_SIZE = 18
 const CANCEL_LANE_WIDTH = 240
 const FOCUS_OUTLINE_ROOM = 4
@@ -513,21 +166,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function pickSizeLook(size: SearchBarSize, styles: Styles) {
-  switch (size) {
-    case 'sm':
-      return styles.fieldSmall
-
-    case 'md':
-      return styles.fieldMedium
-
-    case 'lg':
-      return styles.fieldLarge
-  }
 }
 
 prepareStyles(createStyles)

@@ -7,10 +7,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { type CopyForApp, canCopyText, copyText } from '../device/copy-text'
+import type { CopyForApp } from '../device/copy-text'
 import { PhoneField } from '../fields/phone-field'
-import { useBackButton } from '../hooks/use-back-button'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { Icon, type IconName } from '../icons/icon'
 import { doneScene } from '../illustrations/illustration-done'
 import { Text } from '../words-and-labels/text'
@@ -25,7 +23,7 @@ import { ScreenOfflineNote } from './screen-offline-note'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { ScreenSendAgain } from './screen-send-again'
 import { mayBeTheClock, type TwoFactorWay } from './two-factor-rules'
-import { KeyPlate, KeySquare, RecoveryCodes } from './two-factor-screen-key'
+import { KeyPlate, KeySquare } from './two-factor-screen-key'
 import type { TwoFactorWords } from './two-factor-screen-words'
 import { useResendWait } from './use-resend-wait'
 
@@ -35,10 +33,6 @@ export interface TwoFactorKey {
   // The same key as letters, to copy or to type.
   key: string
 }
-
-export type SaveRecoveryCodes = (
-  codes: readonly string[],
-) => ScreenAnswer | Promise<ScreenAnswer>
 
 interface PageProps {
   words: TwoFactorWords
@@ -429,143 +423,6 @@ function SendAgain({ words, onOtherPhone, onResend }: SendAgainProps) {
   )
 }
 
-interface RecoveryPageProps {
-  words: TwoFactorWords
-  insets: ScreenInsets | undefined
-  codes: readonly string[]
-  onCopy: CopyForApp | undefined
-  onSave: SaveRecoveryCodes | undefined
-  onNext: () => void
-}
-
-interface KeepSignProps {
-  icon: IconName
-  isKept: boolean
-}
-
-function KeepSign({ icon, isKept }: KeepSignProps) {
-  const design = useDesign()
-  let shownIcon = icon
-
-  if (isKept) {
-    shownIcon = 'check'
-  }
-
-  return (
-    <Icon color={design.foreground} height={18} name={shownIcon} width={18} />
-  )
-}
-
-// It knows whether the codes were copied or saved, so it only asks somebody who
-// is about to lose them.
-export function RecoveryPage({
-  words,
-  insets,
-  codes,
-  onCopy,
-  onSave,
-  onNext,
-}: RecoveryPageProps) {
-  const styles = useStyles(createStyles)
-  const [isCopied, setIsCopied] = useState(false)
-  const [isSaved, setIsSaved] = useState(false)
-  const [isWarned, setIsWarned] = useState(false)
-  const { isSending, problem, setProblem, clearProblem, send } = useScreenSend(
-    words.failed,
-  )
-  const isKept = isCopied || isSaved
-  const needsWarning = isWarned && isKept == false
-  let nextLabel = words.goOn
-  let copyLabel = words.copyCodes
-
-  if (needsWarning) {
-    nextLabel = words.wroteDown
-  }
-
-  if (isCopied) {
-    copyLabel = words.copied
-  }
-
-  // The codes are only shown once, so going back must not lose them.
-  useBackButton(isKept == false, function warnBeforeLeaving() {
-    setIsWarned(true)
-  })
-
-  async function copyCodes() {
-    const didCopy = await copyText(codes.join('\n'), onCopy)
-
-    if (didCopy == false) {
-      setProblem({ message: words.failed })
-      return
-    }
-
-    clearProblem()
-    setIsCopied(true)
-  }
-
-  function saveCodes() {
-    send(async function giveToApp() {
-      const foundProblem = await onSave?.(codes)
-
-      if (foundProblem == null) {
-        setIsSaved(true)
-      }
-
-      return foundProblem
-    })
-  }
-
-  function goOn() {
-    if (isKept || isWarned) {
-      onNext()
-      return
-    }
-
-    setIsWarned(true)
-  }
-
-  return (
-    <ScreenFrame
-      footer={
-        <>
-          <View accessibilityLiveRegion="polite">
-            {needsWarning && (
-              <Text style={styles.warning}>{words.notKept}</Text>
-            )}
-          </View>
-          <ScreenButton label={nextLabel} onPress={goOn} />
-        </>
-      }
-      insets={insets}
-      line={words.recoveryLine}
-      title={words.recoveryTitle}
-    >
-      <RecoveryCodes codes={codes} label={words.recoveryCodes} />
-
-      <View style={styles.keepWays}>
-        {canCopyText(onCopy) && (
-          <ScreenButton
-            label={copyLabel}
-            sign={<KeepSign icon="copy" isKept={isCopied} />}
-            variant="outline"
-            onPress={copyCodes}
-          />
-        )}
-        {onSave != null && (
-          <ScreenButton
-            isWaiting={isSending}
-            label={words.saveCodes}
-            sign={<KeepSign icon="download" isKept={isSaved} />}
-            variant="outline"
-            onPress={saveCodes}
-          />
-        )}
-        <Problem message={problem?.message} />
-      </View>
-    </ScreenFrame>
-  )
-}
-
 interface DonePageProps {
   words: TwoFactorWords
   insets: ScreenInsets | undefined
@@ -620,15 +477,6 @@ function createStyles(design: Design) {
       color: design.foreground,
       fontSize: 15,
       lineHeight: 21,
-    },
-    keepWays: {
-      gap: 10,
-    },
-    warning: {
-      color: design.foreground,
-      fontSize: 15,
-      lineHeight: 21,
-      textAlign: 'center',
     },
   })
 

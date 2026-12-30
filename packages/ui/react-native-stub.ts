@@ -2,6 +2,10 @@ function createStyles<Styles extends object>(styles: Styles): Styles {
   return styles
 }
 
+function flattenStyles(styles: unknown): object {
+  return Object.assign({}, ...[styles].flat(Infinity))
+}
+
 function Host() {
   return null
 }
@@ -39,6 +43,7 @@ export const StyleSheet = {
   absoluteFill: {},
   hairlineWidth: 1,
   create: createStyles,
+  flatten: flattenStyles,
 }
 
 function createAnimatedHost() {

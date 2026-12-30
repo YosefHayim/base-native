@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { box, line } from '../icon-shapes'
+import { type DrawnIconProps, box, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const calendarShapes = [
   box({ x: 4, y: 5.5, width: 16, height: 14.5, corner: 3.5 }),

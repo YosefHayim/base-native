@@ -12,14 +12,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { watchHeldClicks } from '../buttons/thumb-menu-page'
-import type { Design } from '../design/design'
+import type { SomeWords } from '../design/language'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
+} from '../design/touchmade'
 import { keepFinger } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'

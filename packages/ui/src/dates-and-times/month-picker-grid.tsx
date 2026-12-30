@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { View } from 'react-native'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
@@ -16,6 +14,7 @@ import {
   writePeriodKey,
 } from './calendar-periods'
 import { writeMonthAndYear, writeShortMonth, writeYear } from './calendar-words'
+import { useMonthPickerLooks } from './month-picker-looks'
 import {
   isHalfChosen,
   isInReach,
@@ -59,7 +58,7 @@ export function MonthPickerGrid({
   createKeyboard,
   onChoose,
 }: MonthPickerGridProps) {
-  const styles = useStyles(createStyles)
+  const styles = useMonthPickerLooks()
   const locale = useLocale()
   const [pointedMonth, setPointedMonth] = useState<Date | null>(null)
   const { view } = page
@@ -116,7 +115,7 @@ export function MonthPickerGrid({
         onFocus={pointHere}
         onPointerEnter={pointHere}
         onPointerLeave={pointAway}
-        style={styles.place}
+        style={styles.choicePlace}
       >
         {isSpanShown && (
           <MonthBand
@@ -143,12 +142,14 @@ export function MonthPickerGrid({
         >
           <Text
             numberOfLines={1}
-            style={[styles.label, isChosen && styles.chosenLabel]}
+            style={[styles.choiceLabel, isChosen && styles.chosenLabel]}
           >
             {label}
           </Text>
           {isPeriodSame(view, date, today) && (
-            <View style={[styles.today, isChosen && styles.chosenToday]} />
+            <View
+              style={[styles.todayMark, isChosen && styles.chosenTodayMark]}
+            />
           )}
         </CalendarCell>
       </View>
@@ -161,7 +162,7 @@ export function MonthPickerGrid({
 // One quiet band runs through the span. It starts and ends in the middle of its
 // first and last month, and is round where a row ends.
 function MonthBand({ place, column, isPointed }: MonthBandProps) {
-  const styles = useStyles(createStyles)
+  const styles = useMonthPickerLooks()
 
   if (place == 'outside' || place == 'alone') {
     return null
@@ -180,81 +181,3 @@ function MonthBand({ place, column, isPointed }: MonthBandProps) {
     />
   )
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    grid: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-    },
-    place: {
-      width: '33.333%',
-      height: CHOICE_HEIGHT,
-      paddingVertical: 2,
-    },
-    band: {
-      position: 'absolute',
-      top: 2,
-      bottom: 2,
-      start: 0,
-      end: 0,
-      backgroundColor: design.secondary,
-    },
-    pointedBand: {
-      opacity: 0.6,
-    },
-    bandFromMiddle: {
-      start: '50%',
-    },
-    bandToMiddle: {
-      end: '50%',
-    },
-    bandStartsRow: {
-      borderTopStartRadius: design.radiusLarge,
-      borderBottomStartRadius: design.radiusLarge,
-    },
-    bandEndsRow: {
-      borderTopEndRadius: design.radiusLarge,
-      borderBottomEndRadius: design.radiusLarge,
-    },
-    choice: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: design.radiusLarge,
-      borderCurve: 'continuous',
-    },
-    pointedChoice: {
-      backgroundColor: design.secondaryPressed,
-    },
-    chosenChoice: {
-      backgroundColor: design.primary,
-    },
-    disabledChoice: {
-      opacity: 0.4,
-    },
-    label: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    chosenLabel: {
-      color: design.primaryForeground,
-    },
-    today: {
-      position: 'absolute',
-      bottom: 6,
-      width: 4,
-      height: 4,
-      borderRadius: 2,
-      backgroundColor: design.primaryInk,
-    },
-    chosenToday: {
-      backgroundColor: design.primaryForeground,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

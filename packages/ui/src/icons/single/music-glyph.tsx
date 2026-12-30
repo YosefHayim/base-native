@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { circle, line } from '../icon-shapes'
+import { type DrawnIconProps, circle, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const musicShapes = [
   circle(6.75, 17.25, 2.75),

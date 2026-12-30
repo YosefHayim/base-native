@@ -1,37 +1,20 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { CopyButton } from '../buttons/copy-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
+
+import { prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import type { CopyForApp } from '../device/copy-text'
-import { useWords } from '../hooks/use-words'
 import { Illustration } from '../illustrations/illustration'
-import { Text } from '../words-and-labels/text'
-import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'
+import { SuccessButtons } from './success-buttons'
+import { type SuccessFact, SuccessFacts } from './success-facts'
+import { useNewsAfterArriving } from './success-screen-parts'
+import type { SuccessWords } from './success-screen-words'
 import { useScreenHeight } from './use-screen-height'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    successScreen: SuccessWords
-  }
-}
-
-export interface SuccessFact {
-  label: string
-  value: string
-  // For a number that people need later. Shows a button that copies it.
-  copyable?: boolean
-}
-
-export interface SuccessWords extends Pick<SharedWords, 'done' | 'copied'> {
-  more: string
-  copyValue: (label: string) => string
-}
+export type { SuccessFact } from './success-facts'
+export type { SuccessWords } from './success-screen-words'
 
 interface SuccessScreenProps {
   // What worked, such as "Your table is booked".
@@ -50,82 +33,27 @@ interface SuccessScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords = {
-  more: 'See the details',
-  // Only heard, with a screen reader.
-  copyValue(label: string) {
-    return `Copy: ${label}`
-  },
-}
-
-const NO_FACTS: readonly SuccessFact[] = []
-
 export function SuccessScreen({
   title,
   line,
-  facts = NO_FACTS,
+  facts = [],
   onDone,
   onMore,
   onCopy,
-  words: passedWords,
+  words,
   picture,
   insets,
   style,
 }: SuccessScreenProps) {
-  const words = useWords('successScreen', englishWords, passedWords)
   const styles = useStyles(createStyles)
-  const spokenWords = useWordsAfterArriving(joinSentences(title, line))
+  const spokenWords = useNewsAfterArriving(title, line)
   // The large drawing would push the news out of sight there.
   const { screen, isLow, measure } = useScreenHeight()
 
-  return (
-    <View ref={screen} style={[styles.screen, style]} onLayout={measure}>
-      <ScreenFrame
-        footer={
-          <View style={styles.ways}>
-            <ScreenButton label={words.done} onPress={onDone} />
+  let drawing = <Illustration entrance="none" subject="done" />
 
-            {onMore != null && (
-              <ScreenButton
-                label={words.more}
-                variant="quiet"
-                onPress={onMore}
-              />
-            )}
-          </View>
-        }
-        insets={insets}
-        line={line}
-        picture={picture ?? <DoneDrawing isSmall={isLow} />}
-        placement="middle"
-        title={title}
-      >
-        {facts.length > 0 && (
-          <View style={styles.facts}>
-            {facts.map(function showFact(fact) {
-              return (
-                <Fact
-                  key={fact.label}
-                  fact={fact}
-                  words={words}
-                  onCopy={onCopy}
-                />
-              )
-            })}
-          </View>
-        )}
-
-        <Announcement words={spokenWords} />
-      </ScreenFrame>
-    </View>
-  )
-}
-
-function DoneDrawing({ isSmall }: { isSmall: boolean }) {
-  const styles = useStyles(createStyles)
-
-  if (isSmall) {
-    return (
+  if (isLow) {
+    drawing = (
       <Illustration
         entrance="none"
         size="sm"
@@ -135,76 +63,30 @@ function DoneDrawing({ isSmall }: { isSmall: boolean }) {
     )
   }
 
-  return <Illustration entrance="none" subject="done" />
-}
-
-interface FactProps {
-  fact: SuccessFact
-  words: SuccessWords
-  onCopy: CopyForApp | undefined
-}
-
-function Fact({ fact, words, onCopy }: FactProps) {
-  const styles = useStyles(createStyles)
-
+  // Each area below is its own element. To take one out, delete it.
   return (
-    <View style={styles.fact}>
-      <View style={styles.factWords}>
-        <Text style={styles.label}>{fact.label}</Text>
-        <Text selectable={fact.copyable} style={styles.value}>
-          {fact.value}
-        </Text>
-      </View>
+    <View ref={screen} style={[styles.screen, style]} onLayout={measure}>
+      <ScreenFrame
+        footer={
+          <SuccessButtons words={words} onDone={onDone} onMore={onMore} />
+        }
+        insets={insets}
+        line={line}
+        picture={picture ?? drawing}
+        placement="middle"
+        title={title}
+      >
+        {facts.length > 0 && (
+          <SuccessFacts facts={facts} words={words} onCopy={onCopy} />
+        )}
 
-      {fact.copyable && (
-        <CopyButton
-          words={{ copied: words.copied }}
-          entrance="none"
-          label={words.copyValue(fact.label)}
-          size="sm"
-          style={styles.copyButton}
-          text={fact.value}
-          variant="icon"
-          {...(onCopy != null && { onCopy })}
-        />
-      )}
+        <Announcement words={spokenWords} />
+      </ScreenFrame>
     </View>
   )
 }
 
-// A phone still reads the new screen when it opens and drops words that come
-// at the same moment.
-const ARRIVING_MILLISECONDS = 600
-
-function useWordsAfterArriving(words: string) {
-  const [hasArrived, setHasArrived] = useState(false)
-
-  useEffect(function waitUntilArrived() {
-    const timer = setTimeout(function arrive() {
-      setHasArrived(true)
-    }, ARRIVING_MILLISECONDS)
-
-    return function leaveEarly() {
-      clearTimeout(timer)
-    }
-  }, [])
-
-  if (hasArrived == false) {
-    return ''
-  }
-
-  return words
-}
-
-function joinSentences(title: string, line: string | undefined) {
-  if (line == null) {
-    return title
-  }
-
-  return `${title}. ${line}`
-}
-
-function createStyles(design: Design) {
+function createStyles() {
   const styles = StyleSheet.create({
     // The drawing has empty room above and below it, which a low screen lacks.
     smallDrawing: {
@@ -213,49 +95,6 @@ function createStyles(design: Design) {
     },
     screen: {
       flex: 1,
-    },
-    ways: {
-      gap: 4,
-    },
-    facts: {
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: design.border,
-    },
-    fact: {
-      minHeight: 52,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      paddingVertical: 12,
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: design.border,
-    },
-    // The button has empty room at its side. Without it, the sign ends where
-    // the line ends.
-    copyButton: {
-      marginEnd: -8,
-    },
-    // A long value goes below its label instead of being cut off.
-    factWords: {
-      flex: 1,
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      justifyContent: 'space-between',
-      columnGap: 16,
-      rowGap: 2,
-    },
-    label: {
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 23,
-    },
-    value: {
-      maxWidth: '100%',
-      color: design.foreground,
-      fontSize: 16,
-      fontVariant: ['tabular-nums'],
-      fontWeight: '600',
-      lineHeight: 23,
     },
   })
 

@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
 import { writeLabelId } from '../design/spoken-name'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 

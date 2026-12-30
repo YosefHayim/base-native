@@ -1,56 +1,28 @@
-import { type ReactNode, useContext } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { ReactNode } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
-import { SharedChart } from './chart-config'
-import { ChartFrame, WIDEST_CHART } from './chart-frame'
-import type { FormatValue } from './chart-reading'
+import { WIDEST_CHART } from './chart-frame'
 import {
-  type ChartAxis,
-  type ChartSeries,
-  type ChartType,
-  listLabels,
-} from './chart-scale'
+  type ChartBarsProps,
+  type ChartContainerProps,
+  ChartContainerRoot,
+  type ChartDrawingLook,
+  type ChartLineProps,
+  type ChartProps,
+  ChartRoot,
+  type ChartWordsProps,
+  readBoxSpan,
+  readConfigColor,
+  useChartConfig,
+} from './chart-parts'
 import { ChartSwatch } from './chart-swatch'
 
+export { type ChartConfig, readBoxSpan, readConfigColor } from './chart-parts'
 export type { ChartReading, ChartSeries, ChartType } from './chart-scale'
 
-interface ChartSeriesLabel {
-  label: string
-  // Instead of the color of the design, in the drawing and in the legend.
-  color?: string
-}
-
-export type ChartConfig = Record<string, ChartSeriesLabel>
-
 type ChartIndicator = 'line' | 'dot' | 'dashed'
-
-type IndicatorLook = Styles['mark'] | Styles['line']
-
-interface TooltipWordsProps {
-  copy: string | undefined
-  wordLook: StyleProp<TextStyle>
-}
-
-interface ChartLegendNameProps {
-  name: string
-  seriesIndex: number
-}
-
-interface ChartContainerProps {
-  config: ChartConfig
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
 
 interface ChartTooltipProps {
   children: ReactNode
@@ -74,99 +46,71 @@ interface ChartLegendContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface ChartProps {
-  series: readonly ChartSeries[]
-  type?: ChartType
-  formatValue?: FormatValue
-  // How the axis writes its numbers, such as €11k. Keep it short.
-  formatTick?: FormatValue | undefined
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset | undefined
+const CHART_HEIGHT = 200
+const LINE_WIDTH = 2
+const AREA_FILL_STRENGTH = 0.26
+const MARK_SIZE = 8
+const INDICATOR_LINE_WIDTH = 2
+
+// Lines, areas or bars, as the type says.
+export function Chart(settings: ChartProps) {
+  const styles = useStyles(createStyles)
+  const boxSpan = readBoxSpan(StyleSheet.flatten(settings.style), WIDEST_CHART)
+
+  return (
+    <ChartRoot
+      {...settings}
+      boxStyle={[styles.chart, boxSpan, settings.style]}
+      drawingLook={readDrawingLook(styles.gridLine)}
+      emptyStyle={styles.emptyChart}
+    />
+  )
 }
 
-interface ChartBoxProps
-  extends Required<Omit<ChartProps, 'style' | 'formatTick' | 'entrance'>> {
-  formatTick?: FormatValue | undefined
-  entrance?: EntrancePreset | undefined
-  axis?: ChartAxis
-  widest?: number
-  style: StyleProp<ViewStyle>
+export function ChartLine(settings: ChartLineProps) {
+  const styles = useStyles(createStyles)
+  const boxSpan = readBoxSpan(StyleSheet.flatten(settings.style), WIDEST_CHART)
+
+  return (
+    <ChartRoot
+      {...settings}
+      boxStyle={[styles.chart, boxSpan, settings.style]}
+      drawingLook={readDrawingLook(styles.gridLine)}
+      emptyStyle={styles.emptyChart}
+      type="line"
+      widest={WIDEST_CHART}
+    />
+  )
 }
 
-interface ChartLineProps {
-  series: readonly ChartSeries[]
-  formatValue?: FormatValue
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+export function ChartBars(settings: ChartBarsProps) {
+  const styles = useStyles(createStyles)
+  const boxSpan = readBoxSpan(StyleSheet.flatten(settings.style), WIDEST_CHART)
+
+  return (
+    <ChartRoot
+      {...settings}
+      boxStyle={[styles.chart, boxSpan, settings.style]}
+      drawingLook={readDrawingLook(styles.gridLine)}
+      emptyStyle={styles.emptyChart}
+      type="bars"
+      widest={WIDEST_CHART}
+    />
+  )
 }
 
-interface ChartBarsProps {
-  series: readonly ChartSeries[]
-  axis?: ChartAxis
-  formatValue?: FormatValue
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+export function ChartContainer(settings: ChartContainerProps) {
+  const styles = useStyles(createStyles)
+
+  return <ChartContainerRoot {...settings} columnStyle={styles.column} />
 }
 
-function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
-  if (copy == null) {
-    return null
+export function ChartTooltip({ children, style }: ChartTooltipProps) {
+  if (style == null) {
+    return children
   }
 
-  return <Text style={wordLook}>{copy}</Text>
-}
-
-function ChartLegendName({ name, seriesIndex }: ChartLegendNameProps) {
-  const styles = useStyles(createStyles)
-  const config = useContext(SharedChart)
-
-  return (
-    <View style={styles.nameGroup}>
-      <ChartSwatch
-        color={readConfigColor(config, name)}
-        seriesIndex={seriesIndex}
-      />
-      <Text style={styles.name}>{name}</Text>
-    </View>
-  )
-}
-
-function showLegendName(name: string, seriesIndex: number) {
-  return <ChartLegendName key={name} name={name} seriesIndex={seriesIndex} />
-}
-
-// A series is found by its name in the config, or by the label it has there.
-export function readConfigColor(
-  config: ChartConfig | null,
-  name: string,
-): string | undefined {
-  const entries = Object.entries(config ?? {})
-  const ownEntry = entries.find(function isNamed([key, { label }]) {
-    return key == name || label == name
-  })
-
-  return ownEntry?.[1].color
-}
-
-export function ChartContainer({
-  config,
-  children,
-  style,
-  entrance,
-}: ChartContainerProps) {
-  const styles = useStyles(createStyles)
-  const seriesLabels = joinSeriesLabels(config)
-  const columnStyle = [styles.column, style]
-
-  return (
-    <Entrance preset={entrance} style={columnStyle}>
-      <SharedChart value={config}>
-        <View accessibilityLabel={seriesLabels} style={styles.column}>
-          {children}
-        </View>
-      </SharedChart>
-    </Entrance>
-  )
+  return <View style={style}>{children}</View>
 }
 
 export function ChartTooltipContent({
@@ -177,155 +121,93 @@ export function ChartTooltipContent({
 }: ChartTooltipContentProps) {
   const styles = useStyles(createStyles)
 
-  if (isBothMissing(label, value)) {
+  if (label == null && value == null) {
     return null
   }
 
-  const indicatorLook = pickIndicatorLook(indicator, styles)
-
   return (
     <View style={[styles.tooltip, style]}>
-      <View style={indicatorLook} />
+      <View
+        style={[
+          indicator == 'dot' && styles.dotMark,
+          indicator != 'dot' && styles.lineMark,
+        ]}
+      />
       <TooltipWords copy={label} wordLook={styles.label} />
       <TooltipWords copy={value} wordLook={styles.amount} />
     </View>
   )
 }
 
+function TooltipWords({ copy, wordLook }: ChartWordsProps) {
+  if (copy == null) {
+    return null
+  }
+
+  return <Text style={wordLook}>{copy}</Text>
+}
+
+export function ChartLegend({ children, style }: ChartLegendProps) {
+  if (style == null) {
+    return children
+  }
+
+  return <View style={style}>{children}</View>
+}
+
 export function ChartLegendContent({ names, style }: ChartLegendContentProps) {
   const styles = useStyles(createStyles)
+  const config = useChartConfig()
 
   if (names.length == 0) {
     return null
   }
 
-  return <View style={[styles.legend, style]}>{names.map(showLegendName)}</View>
-}
-
-export function Chart({
-  series,
-  type = 'line',
-  formatValue = String,
-  formatTick,
-  style,
-  entrance,
-}: ChartProps) {
   return (
-    <ChartBox
-      entrance={entrance}
-      formatTick={formatTick}
-      formatValue={formatValue}
-      series={series}
-      style={style}
-      type={type}
-    />
+    <View style={[styles.legend, style]}>
+      {names.map(function showName(name, seriesIndex) {
+        return (
+          <View key={name} style={styles.nameGroup}>
+            <ChartSwatch
+              color={readConfigColor(config, name)}
+              seriesIndex={seriesIndex}
+            />
+            <Text style={styles.name}>{name}</Text>
+          </View>
+        )
+      })}
+    </View>
   )
 }
 
-export function ChartLine({
-  series,
-  formatValue = String,
-  style,
-  entrance,
-}: ChartLineProps) {
-  return (
-    <ChartBox
-      entrance={entrance}
-      formatValue={formatValue}
-      series={series}
-      style={style}
-      type="line"
-      widest={WIDEST_CHART}
-    />
-  )
+export function ChartStyle(): null {
+  return null
 }
 
-export function ChartBars({
-  series,
-  axis = 'vertical',
-  formatValue = String,
-  style,
-  entrance,
-}: ChartBarsProps) {
-  return (
-    <ChartBox
-      axis={axis}
-      entrance={entrance}
-      formatValue={formatValue}
-      series={series}
-      style={style}
-      type="bars"
-      widest={WIDEST_CHART}
-    />
-  )
-}
-
-function ChartBox({
-  series,
-  type,
-  axis = 'vertical',
-  formatValue,
-  formatTick,
-  widest,
-  style,
-  entrance,
-}: ChartBoxProps) {
-  const styles = useStyles(createStyles)
-  const config = useContext(SharedChart)
-  const callerLook = StyleSheet.flatten(style)
-
-  const coloredSeries = series.map(function addConfigColor(oneSeries) {
-    const color = oneSeries.color ?? readConfigColor(config, oneSeries.name)
-
-    return { ...oneSeries, color }
-  })
-
-  const boxSpan = readBoxSpan(callerLook, WIDEST_CHART)
-  const hasNoReading = listLabels(series).length == 0
-
-  return (
-    <Entrance preset={entrance} style={[styles.chart, boxSpan, style]}>
-      {hasNoReading && <View style={styles.emptyChart} />}
-
-      {hasNoReading == false && (
-        <ChartFrame
-          axis={axis}
-          formatTick={formatTick}
-          formatValue={formatValue}
-          gap={callerLook?.gap}
-          key={axis}
-          series={coloredSeries}
-          type={type}
-          widest={widest}
-        />
-      )}
-    </Entrance>
-  )
-}
-
-// A width from the user replaces the cap, so the frame is the box they see.
-export function readBoxSpan(
-  callerLook: ViewStyle | null | undefined,
-  widest: number,
-) {
-  if (callerLook?.width != null) {
-    return null
+function readDrawingLook(gridLineStyle: ViewStyle): ChartDrawingLook {
+  return {
+    lineWidth: LINE_WIDTH,
+    areaFillStrength: AREA_FILL_STRENGTH,
+    gridLineStyle,
   }
-
-  return { maxWidth: widest }
 }
-
-const MARK_SIZE = 8
-
-const chartHeight = 200
-const indicatorLineWidth = 2
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
+    chart: {
+      width: '100%',
+    },
+    emptyChart: {
+      width: '100%',
+      flexGrow: 1,
+    },
+    gridLine: {
+      backgroundColor: design.border,
+    },
     column: {
       flexDirection: 'column',
       width: '100%',
-      height: chartHeight,
+      height: CHART_HEIGHT,
     },
     tooltip: {
       flexDirection: 'row',
@@ -338,13 +220,13 @@ function createStyles(design: Design) {
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,
     },
-    mark: {
+    dotMark: {
       width: MARK_SIZE,
       height: MARK_SIZE,
       backgroundColor: design.primaryInk,
     },
-    line: {
-      width: indicatorLineWidth,
+    lineMark: {
+      width: INDICATOR_LINE_WIDTH,
       height: MARK_SIZE,
       backgroundColor: design.primaryInk,
     },
@@ -371,72 +253,9 @@ function createStyles(design: Design) {
       color: design.foreground,
       fontSize: design.labelSize,
     },
-    chart: {
-      width: '100%',
-    },
-    emptyChart: {
-      width: '100%',
-      flexGrow: 1,
-    },
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function readSeriesLabel(series: ChartSeriesLabel) {
-  return series.label
-}
-
-function joinSeriesLabels(series: ChartConfig) {
-  const seriesLabels = Object.values(series).map(readSeriesLabel)
-
-  return seriesLabels.join(', ')
-}
-
-function pickIndicatorLook(
-  indicator: ChartIndicator,
-  styles: Styles,
-): IndicatorLook {
-  switch (indicator) {
-    case 'dot':
-      return styles.mark
-
-    case 'line':
-      return styles.line
-
-    case 'dashed':
-      return styles.line
-  }
-}
-
-function isBothMissing(label: string | undefined, amount: string | undefined) {
-  if (label != null) {
-    return false
-  }
-
-  return amount == null
-}
-
-export function ChartTooltip({ children, style }: ChartTooltipProps) {
-  if (style == null) {
-    return children
-  }
-
-  return <View style={style}>{children}</View>
-}
-
-export function ChartLegend({ children, style }: ChartLegendProps) {
-  if (style == null) {
-    return children
-  }
-
-  return <View style={style}>{children}</View>
-}
-
-export function ChartStyle(): null {
-  return null
 }
 
 prepareStyles(createStyles)

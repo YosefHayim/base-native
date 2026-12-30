@@ -1,113 +1,28 @@
-import { useId, useState } from 'react'
+import { StyleSheet } from 'react-native'
+
+import { drawFocusRing } from '../design/design'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import {
-  type KeyboardTypeOptions,
-  Platform,
-  type StyleProp,
-  StyleSheet,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text, TextInput } from '../words-and-labels/text'
-import { splitFieldLook } from './android-field-look'
+  TextFieldBox,
+  TextFieldCaption,
+  TextFieldInput,
+  type TextFieldProps,
+} from './text-field-parts'
 
-export type FieldKind =
-  'text' | 'email' | 'password' | 'number' | 'telephone' | 'url'
+export type { FieldKind } from './text-field-parts'
 
-interface TextFieldProps {
-  label: string
-  value: string
-  placeholder: string
-  onChangeText: (typedText: string) => void
-  kind?: FieldKind
-  disabled?: boolean
-  invalid?: boolean
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset | undefined
-}
-
-export function TextField({
-  label,
-  value,
-  placeholder,
-  onChangeText,
-  kind = 'text',
-  disabled: isDisabled = false,
-  invalid: isInvalid = false,
-  style,
-  entrance,
-}: TextFieldProps) {
+export function TextField(settings: TextFieldProps) {
   const styles = useStyles(createStyles)
-  const design = useDesign()
-  const [isFocused, setIsFocused] = useState(false)
-  const labelId = useId()
-  const keyboardType = readKeyboardType(kind)
-  const autoCapitalize = readCapitalize(kind)
-
-  function handleFocus() {
-    setIsFocused(true)
-  }
-
-  function handleBlur() {
-    setIsFocused(false)
-  }
-
-  function handleType(nextTypedText: string) {
-    onChangeText(nextTypedText)
-  }
-
-  function showField(fieldLook: StyleProp<TextStyle>) {
-    return (
-      <TextInput
-        accessibilityLabel={label}
-        accessibilityLabelledBy={labelId}
-        aria-disabled={isDisabled}
-        aria-invalid={isInvalid}
-        autoCapitalize={autoCapitalize}
-        editable={isDisabled == false}
-        keyboardType={keyboardType}
-        placeholder={placeholder}
-        placeholderTextColor={design.mutedForeground}
-        secureTextEntry={kind == 'password'}
-        style={fieldLook}
-        value={value}
-        onBlur={handleBlur}
-        onChangeText={handleType}
-        onFocus={handleFocus}
-      />
-    )
-  }
-
-  const wholeLook = [
-    styles.field,
-    isFocused && styles.fieldFocused,
-    isInvalid && styles.fieldInvalid,
-  ]
-  let field = showField(wholeLook)
-
-  if (Platform.OS == 'android') {
-    const { frameLook, wordsLook } = splitFieldLook(wholeLook)
-
-    // Android's own padding would push the words up.
-    field = (
-      <View style={frameLook}>
-        {showField([wordsLook, { paddingVertical: 0 }])}
-      </View>
-    )
-  }
 
   return (
-    <Entrance preset={entrance} style={style}>
-      <View style={isDisabled && styles.disabled}>
-        <Text nativeID={labelId} style={styles.caption}>
-          {label}
-        </Text>
-        {field}
-      </View>
-    </Entrance>
+    <TextFieldBox {...settings} dimmedStyle={styles.disabled}>
+      <TextFieldCaption style={styles.caption} />
+      <TextFieldInput
+        style={styles.field}
+        focusedStyle={styles.fieldFocused}
+        invalidStyle={styles.fieldInvalid}
+      />
+    </TextFieldBox>
   )
 }
 
@@ -145,36 +60,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-function readKeyboardType(fieldKind: FieldKind): KeyboardTypeOptions {
-  switch (fieldKind) {
-    case 'email':
-      return 'email-address'
-
-    case 'number':
-      return 'numeric'
-
-    case 'telephone':
-      return 'phone-pad'
-
-    case 'url':
-      return 'url'
-
-    case 'password':
-      return 'default'
-
-    case 'text':
-      return 'default'
-  }
-}
-
-function readCapitalize(fieldKind: FieldKind) {
-  if (fieldKind == 'text') {
-    return 'sentences' as const
-  }
-
-  return 'none' as const
 }
 
 prepareStyles(createStyles)
