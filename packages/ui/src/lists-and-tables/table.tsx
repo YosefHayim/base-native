@@ -1,284 +1,105 @@
-import {
-  Children,
-  createContext,
-  isValidElement,
-  type ReactNode,
-  useContext,
-  useState,
-} from 'react'
-import {
-  type LayoutChangeEvent,
-  ScrollView,
-  type StyleProp,
-  StyleSheet,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { ReactNode } from 'react'
+import { type StyleProp, StyleSheet, type TextStyle, View } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
-import { placeCells, TableColumns, useTableColumn } from './table-columns'
+import {
+  CellFrame,
+  TableBodyRows,
+  type TableCellProps,
+  TableFrame,
+  type TablePartProps,
+  type TableProps,
+  TableRowFrame,
+  TableRowGroup,
+  type TableRowProps,
+  useIsSmallTable,
+  useIsTableFooter,
+} from './table-parts'
 
-type TableSize = 'md' | 'sm'
-type TableVariant = 'default' | 'divided' | 'striped'
-type TablePart = 'header' | 'body' | 'footer'
+export { pickRowLooks } from './table-parts'
 
-interface TableSettings {
-  size: TableSize
-  variant: TableVariant
-}
-
-interface RowPlace {
-  index: number
-  isLast: boolean
-}
-
-const SharedSettings = createContext<TableSettings>({
-  size: 'md',
-  variant: 'default',
-})
-const SharedPart = createContext<TablePart>('body')
-const SharedRowPlace = createContext<RowPlace | null>(null)
-
-interface TableProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  size?: TableSize
-  variant?: TableVariant
-  entrance?: EntrancePreset
-}
-
-export function Table({
-  children,
-  style,
-  size = 'md',
-  variant = 'default',
-  entrance,
-}: TableProps) {
+export function Table({ style, ...settings }: TableProps) {
   const styles = useStyles(createStyles)
-  const parts = Children.toArray(children)
-  const captions = parts.filter(isCaption)
-  const rows = parts.filter(function isPartOfRows(part) {
-    return isCaption(part) == false
-  })
 
   return (
-    <SharedSettings value={{ size, variant }}>
-      <Entrance preset={entrance} style={[styles.table, style]}>
-        <TableScroller>{rows}</TableScroller>
-        {captions}
-      </Entrance>
-    </SharedSettings>
+    <TableFrame
+      {...settings}
+      captionKind={TableCaption}
+      style={[styles.table, style]}
+      scrollerStyle={styles.scroller}
+      scrolledStyle={styles.scrolled}
+      rowsStyle={styles.rows}
+    />
   )
-}
-
-// Columns that need more room scroll sideways.
-function TableScroller({ children }: { children: ReactNode }) {
-  const styles = useStyles(createStyles)
-  const [tableWidth, setTableWidth] = useState(0)
-
-  function rememberWidth(event: LayoutChangeEvent) {
-    setTableWidth(event.nativeEvent.layout.width)
-  }
-
-  return (
-    <ScrollView
-      contentContainerStyle={styles.scrolled}
-      horizontal={true}
-      showsHorizontalScrollIndicator={false}
-      style={styles.scroller}
-      onLayout={rememberWidth}
-    >
-      <TableColumns tableWidth={tableWidth}>
-        <View role="table" style={styles.rows}>
-          {children}
-        </View>
-      </TableColumns>
-    </ScrollView>
-  )
-}
-
-interface TablePartProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
 }
 
 export function TableHeader({ children, style }: TablePartProps) {
   const styles = useStyles(createStyles)
 
   return (
-    <SharedPart value="header">
-      <View role="rowgroup" style={[styles.header, style]}>
-        {children}
-      </View>
-    </SharedPart>
+    <TableRowGroup section="header" style={[styles.header, style]}>
+      {children}
+    </TableRowGroup>
   )
 }
 
-export function TableBody({ children, style }: TablePartProps) {
-  const rows = Children.toArray(children)
-
-  return (
-    <SharedPart value="body">
-      <View role="rowgroup" style={style}>
-        {rows.map(function placeRow(row, index) {
-          const isLast = index == rows.length - 1
-
-          return (
-            <SharedRowPlace
-              key={readRowKey(row, index)}
-              value={{ index, isLast }}
-            >
-              {row}
-            </SharedRowPlace>
-          )
-        })}
-      </View>
-    </SharedPart>
-  )
+export function TableBody(settings: TablePartProps) {
+  return <TableBodyRows {...settings} />
 }
 
 export function TableFooter({ children, style }: TablePartProps) {
   const styles = useStyles(createStyles)
 
   return (
-    <SharedPart value="footer">
-      <View role="rowgroup" style={[styles.footer, style]}>
-        {children}
-        <View style={styles.closingLine} />
-      </View>
-    </SharedPart>
-  )
-}
-
-interface TableRowProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  selected?: boolean
-  index?: number
-  last?: boolean
-}
-
-export function TableRow({
-  children,
-  style,
-  selected = false,
-  index,
-  last,
-}: TableRowProps) {
-  const styles = useStyles(createStyles)
-  const { variant } = useContext(SharedSettings)
-  const part = useContext(SharedPart)
-  const place = useContext(SharedRowPlace)
-  const rowLooks = pickRowLooks(
-    {
-      look: variant,
-      isFooter: part == 'footer',
-      isSelected: selected,
-      place: index ?? place?.index,
-      isLast: last ?? place?.isLast ?? false,
-    },
-    styles,
-  )
-
-  return (
-    <View
-      aria-selected={selected}
-      role="row"
-      style={[styles.row, rowLooks, style]}
-    >
-      {placeCells(children)}
-      {selected && <View style={styles.selectedMark} />}
-    </View>
-  )
-}
-
-interface RowState {
-  look: TableVariant
-  isFooter: boolean
-  isSelected: boolean
-  // Counted from 0. Rows of the header and the footer have none.
-  place: number | undefined
-  isLast: boolean
-}
-
-export function pickRowLooks(
-  { look, isFooter, isSelected, place, isLast }: RowState,
-  styles: Styles,
-): ViewStyle[] {
-  const rowLooks: ViewStyle[] = []
-  const isBodyRow = isFooter == false && place != null
-
-  if (isBodyRow && look == 'divided' && isLast == false) {
-    rowLooks.push(styles.dividedRow)
-  }
-
-  if (isBodyRow && look == 'striped' && place % 2 == 1) {
-    rowLooks.push(styles.stripe)
-  }
-
-  if (isSelected) {
-    rowLooks.push(styles.selectedRow)
-  }
-
-  return rowLooks
-}
-
-interface TableCellProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function TableHead({ children, style }: TableCellProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <CellFrame role="columnheader" style={style}>
-      {showCellWords(children, styles.headWords)}
-    </CellFrame>
-  )
-}
-
-export function TableCell({ children, style }: TableCellProps) {
-  const styles = useStyles(createStyles)
-  const part = useContext(SharedPart)
-
-  return (
-    <CellFrame role="cell" style={style}>
-      {showCellWords(children, [
-        styles.words,
-        part == 'footer' && styles.totalWords,
-      ])}
-    </CellFrame>
-  )
-}
-
-interface CellFrameProps extends TableCellProps {
-  role: 'cell' | 'columnheader'
-}
-
-function CellFrame({ role, children, style }: CellFrameProps) {
-  const styles = useStyles(createStyles)
-  const { size } = useContext(SharedSettings)
-  const { columnLook, measureCell } = useTableColumn(style)
-  const { width } = StyleSheet.flatten(style) ?? {}
-
-  return (
-    <View
-      role={role}
-      style={[
-        styles.cell,
-        size == 'sm' && styles.smallCell,
-        width != null && styles.cellWithOwnWidth,
-        style,
-        columnLook,
-      ]}
-      onLayout={measureCell}
-    >
+    <TableRowGroup section="footer" style={[styles.footer, style]}>
       {children}
-    </View>
+      <View style={styles.closingLine} />
+    </TableRowGroup>
+  )
+}
+
+export function TableRow(settings: TableRowProps) {
+  const styles = useStyles(createStyles)
+
+  return (
+    <TableRowFrame
+      {...settings}
+      rowStyle={styles.row}
+      looks={styles}
+      selectedMark={<View style={styles.selectedMark} />}
+    />
+  )
+}
+
+export function TableHead(settings: TableCellProps) {
+  const styles = useStyles(createStyles)
+  const isSmall = useIsSmallTable()
+
+  return (
+    <CellFrame
+      {...settings}
+      role="columnheader"
+      cellStyle={[styles.cell, isSmall && styles.smallCell]}
+      ownWidthStyle={styles.cellWithOwnWidth}
+      wordsStyle={styles.headWords}
+    />
+  )
+}
+
+export function TableCell(settings: TableCellProps) {
+  const styles = useStyles(createStyles)
+  const isSmall = useIsSmallTable()
+  const isTotal = useIsTableFooter()
+
+  return (
+    <CellFrame
+      {...settings}
+      role="cell"
+      cellStyle={[styles.cell, isSmall && styles.smallCell]}
+      ownWidthStyle={styles.cellWithOwnWidth}
+      wordsStyle={[styles.words, isTotal && styles.totalWords]}
+    />
   )
 }
 
@@ -289,45 +110,15 @@ interface TableCaptionProps {
 
 export function TableCaption({ children, style }: TableCaptionProps) {
   const styles = useStyles(createStyles)
-  const { size } = useContext(SharedSettings)
+  const isSmall = useIsSmallTable()
 
   return (
     <Text
-      style={[
-        styles.caption,
-        size == 'sm' && styles.captionOfSmallTable,
-        style,
-      ]}
+      style={[styles.caption, isSmall && styles.captionOfSmallTable, style]}
     >
       {children}
     </Text>
   )
-}
-
-function isCaption(part: ReactNode): boolean {
-  return isValidElement(part) && part.type == TableCaption
-}
-
-function readRowKey(row: ReactNode, index: number) {
-  if (isValidElement(row) && row.key != null) {
-    return row.key
-  }
-
-  return index
-}
-
-// A phone only draws words inside a Text.
-function showCellWords(children: ReactNode, wordsLook: StyleProp<TextStyle>) {
-  const parts = Children.toArray(children)
-  const hasOnlyWords = parts.every(function isWord(part) {
-    return typeof part == 'string' || typeof part == 'number'
-  })
-
-  if (hasOnlyWords) {
-    return <Text style={wordsLook}>{children}</Text>
-  }
-
-  return children
 }
 
 const OPENING_LINE = 1.5
@@ -438,7 +229,5 @@ export function createStyles(design: Design) {
 
   return styles
 }
-
-type Styles = ReturnType<typeof createStyles>
 
 prepareStyles(createStyles)
