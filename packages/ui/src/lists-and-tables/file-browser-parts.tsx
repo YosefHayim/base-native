@@ -1,10 +1,11 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   type LayoutChangeEvent,
   type StyleProp,
   View,
   type ViewStyle,
 } from 'react-native'
+import type { SelectionBarAction } from '../buttons/selection-bar'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -82,7 +83,7 @@ export interface OpenBrowser {
   canChoose: boolean
   columnCount: number
   answers: EntryAnswers
-  barActions: readonly FileAction[]
+  barActions: readonly SelectionBarAction[]
   changeFolder: (folderId: string | null) => void
   changeLayout: (layout: FileLayout) => void
   changeOrder: (order: FileOrder) => void
@@ -146,7 +147,8 @@ export function FileBrowserFrame({
   const [leftFolderId, setLeftFolderId] = useState<string | null>(null)
   const [mostShown, setMostShown] = useState(ENTRIES_AT_ONCE)
   const [columnCount, setColumnCount] = useState(3)
-  const lastChosenId = useRef<string | null>(null)
+  // Where a range starts when Shift is held.
+  const [lastChosenId, setLastChosenId] = useState<string | null>(null)
 
   const path = readPath(entries, askedFolderId)
   // A folder that was deleted meanwhile leads back to the top.
@@ -193,7 +195,7 @@ export function FileBrowserFrame({
   }
 
   function stopChoosing() {
-    lastChosenId.current = null
+    setLastChosenId(null)
     setChosenIds([])
     setIsChoosing(false)
   }
@@ -210,9 +212,9 @@ export function FileBrowserFrame({
   }
 
   function chooseEntry(entry: BrowserEntry, pressKind: PressKind) {
-    const rangeStart = lastChosenId.current
+    const rangeStart = lastChosenId
 
-    lastChosenId.current = entry.id
+    setLastChosenId(entry.id)
     setIsChoosing(true)
 
     if (pressKind == 'range') {
