@@ -1,140 +1,49 @@
-import { useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
+import { StyleSheet, View } from 'react-native'
+
+import { drawInsideRing } from '../design/inside-ring'
 import {
+  type Design,
   prepareStyles,
+  useDesign,
   useStyles,
-  useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
+} from '../design/touchmade'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-import { type ChipSize, useRefusalPulse } from './chip-group-chip'
 import { ChipLane, ChipRows } from './chip-group-layouts'
-import { type ChipGroupChip, pressOneOfSeveral } from './chip-group-rules'
-import { type ChipGroupWords, englishChipGroupWords } from './chip-group-words'
+import {
+  type ChipGroupProps,
+  ChipLimit,
+  useChipGroup,
+} from './chip-group-parts'
 
-export type { ChipGroupChip }
-
-interface ChipGroupSharedProps {
-  label: string
-  // Without it the label is only heard, with a screen reader.
-  showLabel?: boolean
-  chips: readonly ChipGroupChip[]
-  // A row that scrolls stays one line high.
-  layout?: 'wrap' | 'scroll'
-  size?: ChipSize
-  // The rest waits behind "3 more". Only for chips that wrap.
-  visibleCount?: number
-  // The color behind a row that scrolls. Only phones need it.
-  fadeColor?: string
-  disabled?: boolean
-  words?: SomeWords<ChipGroupWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface ChipGroupSingleProps extends ChipGroupSharedProps {
-  type: 'single'
-  value?: string
-  defaultValue?: string
-  onValueChange?: (value: string) => void
-  limit?: never
-}
-
-interface ChipGroupMultipleProps extends ChipGroupSharedProps {
-  type: 'multiple'
-  value?: readonly string[]
-  defaultValue?: readonly string[]
-  onValueChange?: (values: string[]) => void
-  // How many can be chosen at most.
-  limit?: number
-}
-
-export type ChipGroupProps = ChipGroupSingleProps | ChipGroupMultipleProps
+export type { ChipGroupChip, ChipGroupProps } from './chip-group-parts'
 
 export function ChipGroup(groupProps: ChipGroupProps) {
   const {
-    type,
     label,
     showLabel = true,
-    chips,
     layout = 'wrap',
-    size = 'md',
     visibleCount = Number.POSITIVE_INFINITY,
     fadeColor,
-    disabled = false,
-    words: passedWords,
     style,
     entrance,
   } = groupProps
   const styles = useStyles(createStyles)
-  const words = useWords('chipGroup', englishChipGroupWords, passedWords)
-  const vibrate = useVibration()
-  const { pulse, playPulse } = useRefusalPulse()
-  const [currentValues, setCurrentValues] = useOwnValue(
-    groupProps.value,
-    function readStart() {
-      return listValues(groupProps.defaultValue)
-    },
-  )
-  const [isRefused, setIsRefused] = useState(false)
+  const design = useDesign()
+  const group = useChipGroup(groupProps)
 
-  const chosenValues = listValues(currentValues)
-  const limit = readLimit(groupProps)
-
-  function chooseOne(value: string) {
-    if (groupProps.type != 'single' || chosenValues.includes(value)) {
-      return
-    }
-
-    vibrate('tick')
-    setCurrentValues([value])
-    groupProps.onValueChange?.(value)
-  }
-
-  function pressChip(pressedValue: string) {
-    if (groupProps.type == 'single') {
-      chooseOne(pressedValue)
-      return
-    }
-
-    const nextValues = pressOneOfSeveral({ chosenValues, pressedValue, limit })
-
-    // The chosen ones answer, because one of them has to go.
-    if (nextValues == null) {
-      vibrate('warning')
-      setIsRefused(true)
-      playPulse()
-      return
-    }
-
-    vibrate('tick')
-    setIsRefused(false)
-    setCurrentValues(nextValues)
-    groupProps.onValueChange?.(nextValues)
-  }
-
-  const layoutProps = {
-    type,
-    label,
-    chips,
-    chosenValues,
-    isFull: limit != null && chosenValues.length >= limit,
-    isGroupDisabled: disabled,
-    size,
-    pulse,
-    onPress: pressChip,
+  const looks = {
+    ...styles,
+    plateHeights: PLATE_HEIGHTS,
+    touchHeights: TOUCH_HEIGHTS,
+    iconSize: ICON_SIZE,
+    markerCorner: design.radiusExtraLarge,
   }
 
   return (
     <Entrance preset={entrance} style={[styles.group, style]}>
       <View style={styles.group}>
-        {(showLabel || limit != null) && (
+        {(showLabel || group.limit != null) && (
           <View style={styles.heading}>
             {showLabel && (
               <Text numberOfLines={1} style={styles.label}>
@@ -142,26 +51,28 @@ export function ChipGroup(groupProps: ChipGroupProps) {
               </Text>
             )}
 
-            {limit != null && (
-              <LimitLine
-                chosenCount={chosenValues.length}
-                isRefused={isRefused}
-                limit={limit}
-                words={words}
-              />
-            )}
+            <ChipLimit
+              group={group}
+              style={styles.limit}
+              refusalStyle={styles.refusal}
+            />
           </View>
         )}
 
         {layout == 'scroll' && (
-          <ChipLane {...layoutProps} fadeColor={fadeColor} />
+          <ChipLane
+            {...group.layoutProps}
+            fadeColor={fadeColor}
+            looks={looks}
+          />
         )}
 
         {layout == 'wrap' && (
           <ChipRows
-            {...layoutProps}
+            {...group.layoutProps}
             visibleCount={visibleCount}
-            words={words}
+            words={group.words}
+            looks={looks}
           />
         )}
       </View>
@@ -169,59 +80,15 @@ export function ChipGroup(groupProps: ChipGroupProps) {
   )
 }
 
-interface LimitLineProps {
-  chosenCount: number
-  limit: number
-  isRefused: boolean
-  words: ChipGroupWords
-}
+const PLATE_HEIGHTS = { sm: 30, md: 36, lg: 42 }
 
-function LimitLine({ chosenCount, limit, isRefused, words }: LimitLineProps) {
-  const styles = useStyles(createStyles)
-  const countWords = words.chosenCount(chosenCount, limit)
+// How far a finger reaches, taller than the chip that is seen.
+const TOUCH_HEIGHTS = { sm: 44, md: 44, lg: 50 }
 
-  if (isRefused) {
-    const refusal = words.limitReached(limit)
+// Between the chip and the edge of its touch area stands the ring of the keys.
+const RING_ROOM = 4
 
-    return (
-      <>
-        <Text style={[styles.limit, styles.refusal]}>{refusal}</Text>
-        <Announcement words={refusal} />
-      </>
-    )
-  }
-
-  return (
-    <>
-      <MovingNumber style={styles.limit} usualEffect="roll">
-        {countWords}
-      </MovingNumber>
-      <Announcement words={countWords} />
-    </>
-  )
-}
-
-function listValues(
-  value: string | readonly string[] | undefined,
-): readonly string[] {
-  if (value == null) {
-    return []
-  }
-
-  if (typeof value == 'string') {
-    return [value]
-  }
-
-  return value
-}
-
-function readLimit(groupProps: ChipGroupProps): number | null {
-  if (groupProps.type == 'single') {
-    return null
-  }
-
-  return groupProps.limit ?? null
-}
+const ICON_SIZE = 16
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -249,6 +116,99 @@ function createStyles(design: Design) {
     refusal: {
       color: design.foreground,
       fontWeight: '500',
+    },
+    // The chips on several lines.
+    rows: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      columnGap: design.actionGap,
+    },
+    // The chips on one line that scrolls.
+    line: {
+      flexDirection: 'row',
+      gap: design.actionGap,
+    },
+    // Travels to the chosen chip of that line.
+    marker: {
+      backgroundColor: design.primary,
+    },
+    place: {
+      maxWidth: '100%',
+      minWidth: 44,
+    },
+    touchArea: {
+      justifyContent: 'center',
+      marginHorizontal: -RING_ROOM,
+      paddingHorizontal: RING_ROOM,
+      ...drawInsideRing(design.radiusExtraLarge + RING_ROOM, 2),
+    },
+    disabled: {
+      opacity: 0.4,
+    },
+    plate: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: design.captionGap,
+      paddingHorizontal: 13,
+      borderWidth: 1,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
+    },
+    // The limit is reached, so this one can't be added.
+    plateMuted: {
+      borderStyle: 'dashed',
+    },
+    platePressed: {
+      backgroundColor: design.secondary,
+    },
+    plateMarked: {
+      borderColor: design.transparent,
+    },
+    // The chip that opens the rest.
+    foldPlate: {
+      borderColor: design.transparent,
+      backgroundColor: design.secondary,
+    },
+    // Fills a chosen chip.
+    fill: {
+      position: 'absolute',
+      top: -1,
+      bottom: -1,
+      start: -1,
+      end: -1,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.primary,
+    },
+    words: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+    },
+    wordsMuted: {
+      flexShrink: 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+    },
+    wordsChosen: {
+      flexShrink: 1,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+    },
+    smallWords: {
+      fontSize: 13,
+    },
+    count: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    countChosen: {
+      color: design.primaryForeground,
+      opacity: 0.7,
     },
   })
 
