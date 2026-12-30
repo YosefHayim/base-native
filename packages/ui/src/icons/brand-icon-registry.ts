@@ -8,6 +8,7 @@ const BRAND_ICON_NAMES = [
   'bun',
   'chatgpt',
   'claude',
+  'cline',
   'copilot',
   'cursor',
   'deepseek',
@@ -134,6 +135,14 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     svg: BRAND_ICON_SVGS.claude.svg,
     monoSvg: BRAND_ICON_SVGS.claude.monoSvg,
     title: 'Claude',
+  },
+  cline: {
+    color: '#1c1c24',
+    license: BRAND_USAGE,
+    source: 'https://cline.bot/assets/branding/logos/cline-icon-dark.svg',
+    svg: BRAND_ICON_SVGS.cline.svg,
+    monoSvg: BRAND_ICON_SVGS.cline.monoSvg,
+    title: 'Cline',
   },
   copilot: {
     color: '#0588f7',

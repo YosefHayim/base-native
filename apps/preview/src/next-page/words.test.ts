@@ -23,8 +23,9 @@ test('every price of somebody else has its own page and the day it was read', fu
   expect(otherPrices.checkedOn).not.toBe('')
   expect(words.access.elsewhere.line).toContain('{date}')
 
-  for (const { link } of otherPrices.products) {
+  for (const { link, logoSource } of otherPrices.products) {
     expect(link.startsWith('https://')).toBe(true)
+    expect(logoSource.startsWith('https://')).toBe(true)
   }
 })
 

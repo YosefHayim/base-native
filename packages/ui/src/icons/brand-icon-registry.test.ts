@@ -12,6 +12,7 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   bolt: ['boltPlatePath', 'boltLetterPath'],
   chatgpt: ['chatgptPath'],
   claude: ['claudePath'],
+  cline: ['clinePath'],
   copilot: [
     'copilotUpperPath',
     'copilotUpperPath',
@@ -116,6 +117,7 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   bolt: '0 0 16 16',
   chatgpt: '0 0 24 24',
   claude: '0 0 24 24',
+  cline: '0 0 112 112',
   copilot: '0 0 24 24',
   cursor: '0 0 24 24',
   deepseek: '0 0 24 24',
@@ -169,6 +171,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   bolt: ['#000000', '#FFFFFF'],
   chatgpt: [null],
   claude: ['#D97757'],
+  cline: [null],
   copilot: [
     'url(#brand-shade-upper)',
     'url(#brand-shade-upper-light)',
@@ -230,7 +233,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   zoom: ['#0B5CFF', '#FFFFFF'],
 }
 
-const PATH_DIGEST = 'dcf08b2b'
+const PATH_DIGEST = 'f9cc62ef'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null

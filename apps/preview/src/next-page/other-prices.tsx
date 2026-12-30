@@ -1,26 +1,60 @@
+import { useWindowDimensions } from 'react-native'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from 'touchmade/table'
+
 import { legalFacts } from '@/legal/facts'
 
 import otherPrices from './other-prices.json'
 import words from './words.json'
 
 const { elsewhere } = words.access
-const { checkedOn, products } = otherPrices
+const { columns } = elsewhere
+const { checkedOn, products, ours } = otherPrices
 
-const OUR_DOLLARS = Number(legalFacts.launchPrice.slice(1))
+// Below this width six columns don't fit, so the facts stand under each other.
+const NARROWEST_FULL_TABLE = 1100
+const NAMES_WIDTH = 124
+const SIDE_ROOM = 56
+const WIDEST_PAGE = 1040
 
-// Other people's prices as lengths, ours last. Nothing shows while the list is
+interface PriceRow {
+  name: string
+  logo: string
+  link: string
+  price: string
+  pays: string
+  holds: string
+  later: string
+  openSource: string
+  isOurs: boolean
+}
+
+// Other people's prices beside ours, ours last. Nothing shows while the list is
 // empty.
 export function OtherPrices() {
+  const { width } = useWindowDimensions()
+
   if (products.length == 0) {
     return null
   }
 
-  const highestDollars = Math.max(
-    ...products.map(function readDollars({ dollars }) {
-      return dollars
-    }),
-  )
-  const ourLength = `${(OUR_DOLLARS / highestDollars) * 100}%`
+  const otherRows = products.map(function readRow(product) {
+    return { ...product, price: `$${product.dollars}`, isOurs: false }
+  })
+  const ourRow = {
+    ...ours,
+    name: elsewhere.ours,
+    link: '/pricing',
+    price: legalFacts.launchPrice,
+    isOurs: true,
+  }
+  const rows = [...otherRows, ourRow]
   const checkedLine = elsewhere.line.replace('{date}', checkedOn)
 
   return (
@@ -28,32 +62,119 @@ export function OtherPrices() {
       <h3>{elsewhere.title}</h3>
       <p>{checkedLine}</p>
 
-      <ul>
-        {products.map(function showProduct({ name, dollars, link }) {
-          const length = `${(dollars / highestDollars) * 100}%`
-          const price = `$${dollars}`
-
-          return (
-            <li key={name}>
-              <a href={link} rel="noreferrer" target="_blank">
-                {name}
-              </a>
-              <span aria-hidden="true">
-                <i style={{ width: length }} />
-              </span>
-              <b>{price}</b>
-            </li>
-          )
-        })}
-
-        <li data-ours="true">
-          <a href="/pricing">{elsewhere.ours}</a>
-          <span aria-hidden="true">
-            <i style={{ width: ourLength }} />
-          </span>
-          <b>{legalFacts.launchPrice}</b>
-        </li>
-      </ul>
+      <div id="next-price-table">
+        {width >= NARROWEST_FULL_TABLE && <FullTable rows={rows} />}
+        {width < NARROWEST_FULL_TABLE && (
+          <NarrowTable
+            factsWidth={Math.min(width, WIDEST_PAGE) - SIDE_ROOM - NAMES_WIDTH}
+            rows={rows}
+          />
+        )}
+      </div>
     </div>
   )
+}
+
+function FullTable({ rows }: { rows: PriceRow[] }) {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead style={widths.name}>{columns.name}</TableHead>
+          <TableHead style={widths.price}>{columns.price}</TableHead>
+          <TableHead style={widths.pays}>{columns.pays}</TableHead>
+          <TableHead style={widths.holds}>{columns.holds}</TableHead>
+          <TableHead style={widths.later}>{columns.later}</TableHead>
+          <TableHead style={widths.openSource}>{columns.openSource}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map(function showRow(row) {
+          return (
+            <TableRow key={row.name} selected={row.isOurs}>
+              <TableCell style={widths.name}>
+                <Brand row={row} />
+              </TableCell>
+              <TableCell style={widths.price}>
+                <b>{row.price}</b>
+              </TableCell>
+              <TableCell style={widths.pays}>{row.pays}</TableCell>
+              <TableCell style={widths.holds}>{row.holds}</TableCell>
+              <TableCell style={widths.later}>{row.later}</TableCell>
+              <TableCell style={widths.openSource}>{row.openSource}</TableCell>
+            </TableRow>
+          )
+        })}
+      </TableBody>
+    </Table>
+  )
+}
+
+function NarrowTable({
+  rows,
+  factsWidth,
+}: {
+  rows: PriceRow[]
+  factsWidth: number
+}) {
+  const facts = { width: factsWidth }
+
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead style={widths.narrowName}>{columns.name}</TableHead>
+          <TableHead style={facts}>{columns.holds}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map(function showRow(row) {
+          return (
+            <TableRow key={row.name} selected={row.isOurs}>
+              <TableCell style={widths.narrowName}>
+                <div className="next-price-name">
+                  <Brand row={row} />
+                  <b>{row.price}</b>
+                </div>
+              </TableCell>
+              <TableCell style={facts}>
+                <dl className="next-price-facts">
+                  <dd>{row.holds}</dd>
+                  <dt>{columns.pays}</dt>
+                  <dd>{row.pays}</dd>
+                  <dt>{columns.later}</dt>
+                  <dd>{row.later}</dd>
+                  <dt>{columns.openSource}</dt>
+                  <dd>{row.openSource}</dd>
+                </dl>
+              </TableCell>
+            </TableRow>
+          )
+        })}
+      </TableBody>
+    </Table>
+  )
+}
+
+function Brand({ row }: { row: PriceRow }) {
+  return (
+    <a
+      className="next-price-brand"
+      href={row.link}
+      {...(row.isOurs == false && { rel: 'noreferrer', target: '_blank' })}
+    >
+      <img alt="" height={28} src={row.logo} width={28} />
+      <span>{row.name}</span>
+    </a>
+  )
+}
+
+const widths = {
+  name: { width: 230 },
+  price: { width: 100 },
+  pays: { width: 180 },
+  holds: { width: 220 },
+  later: { width: 180 },
+  openSource: { width: 130 },
+  narrowName: { width: NAMES_WIDTH },
 }

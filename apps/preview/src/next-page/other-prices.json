@@ -3,23 +3,54 @@
   "products": [
     {
       "name": "HeroUI Pro, Mobile",
+      "logo": "/media/price-logos/heroui.png",
+      "logoSource": "https://www.heroui.pro/favicon-96x96.png",
       "dollars": 299,
+      "pays": "Once. Updates renew at $99 a year",
+      "holds": "Pro mobile components",
+      "later": "While the updates licence runs",
+      "openSource": "Yes, Apache 2.0",
       "link": "https://www.heroui.pro/pricing"
     },
     {
       "name": "NativewindUI, Lifetime",
+      "logo": "/media/price-logos/nativewindui.png",
+      "logoSource": "https://nativewindui.com/favicon.svg",
       "dollars": 299,
+      "pays": "Once, plus local taxes",
+      "holds": "All components and templates, 1 seat",
+      "later": "Lifetime updates",
+      "openSource": "Yes, MIT",
       "link": "https://nativewindui.com/pricing"
     },
     {
       "name": "gluestack UI Kit",
+      "logo": "/media/price-logos/gluestack.png",
+      "logoSource": "https://gluestack.io/apple-icon.png",
       "dollars": 199,
+      "pays": "Once",
+      "holds": "Expo template with 50+ screens",
+      "later": "Not updated with their patterns library",
+      "openSource": "Yes, MIT",
       "link": "https://gluestack.io/pricing"
     },
     {
-      "name": "Dopebase, one food delivery app",
+      "name": "Dopebase, one app",
+      "logo": "/media/price-logos/dopebase.png",
+      "logoSource": "https://dopebase.com/img/favicon.ico",
       "dollars": 129,
+      "pays": "Not stated",
+      "holds": "A food delivery app",
+      "later": "Not stated",
+      "openSource": "Not stated",
       "link": "https://dopebase.com/templates"
     }
-  ]
+  ],
+  "ours": {
+    "logo": "/favicon.png",
+    "pays": "Once",
+    "holds": "Every paid template and component",
+    "later": "Included",
+    "openSource": "Yes, MIT"
+  }
 }
