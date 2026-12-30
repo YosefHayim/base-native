@@ -3,16 +3,9 @@ import {
   type KeyDownEvent,
   type LayoutChangeEvent,
   Pressable,
-  StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import {
-  prepareStyles,
-  useDesign,
-  useStyles,
-  useVibration,
-} from '../design/design-provider'
+import { useVibration } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
@@ -40,6 +33,7 @@ import {
 } from './calendar-periods'
 import { writePageTitle } from './calendar-words'
 import { GRID_HEIGHT, MonthPickerGrid } from './month-picker-grid'
+import { useMonthPickerLooks } from './month-picker-looks'
 import { countMonths, readFirstDay } from './month-picker-rules'
 import {
   type MonthPickerMode,
@@ -84,8 +78,7 @@ export function MonthPickerPages({
   words,
   onChoose,
 }: MonthPickerPagesProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
+  const styles = useMonthPickerLooks()
   const locale = useLocale()
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
@@ -233,7 +226,7 @@ export function MonthPickerPages({
     <View
       onKeyDown={closeYears}
       onLayout={measureWidth}
-      style={[styles.room, isYearUnknown && styles.unseen]}
+      style={[styles.pagesRoom, isYearUnknown && styles.unseen]}
     >
       <View style={styles.header}>
         <TurnButton
@@ -260,10 +253,10 @@ export function MonthPickerPages({
           >
             <Text style={styles.titleWords}>{title}</Text>
             {isInYears && (
-              <ChevronUpIcon color={design.mutedForeground} width={14} />
+              <ChevronUpIcon color={styles.titleSign.color} width={14} />
             )}
             {isInYears == false && (
-              <ChevronDownIcon color={design.mutedForeground} width={14} />
+              <ChevronDownIcon color={styles.titleSign.color} width={14} />
             )}
           </Pressable>
         )}
@@ -301,7 +294,7 @@ function SpanLine({
   span: CalendarSpan | null
   words: MonthPickerWords
 }) {
-  const styles = useStyles(createStyles)
+  const styles = useMonthPickerLooks()
   const locale = useLocale()
   let line = words.chooseMonths
   let count = ''
@@ -317,17 +310,16 @@ function SpanLine({
 
   return (
     <View accessibilityLiveRegion="polite" style={styles.spanLine}>
-      <Text style={[styles.span, span?.from == null && styles.quietSpan]}>
+      <Text style={[styles.spanWords, span?.from == null && styles.quietSpan]}>
         {line}
       </Text>
-      <Text style={styles.count}>{count}</Text>
+      <Text style={styles.spanCount}>{count}</Text>
     </View>
   )
 }
 
 function TurnButton({ label, step, isDisabled, onTurn }: TurnButtonProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
+  const styles = useMonthPickerLooks()
   // Later months lie at the end side, which is the left from right to left.
   const pointsLeft = (step == -1) != useRightToLeft()
 
@@ -342,9 +334,11 @@ function TurnButton({ label, step, isDisabled, onTurn }: TurnButtonProps) {
       }}
       style={[styles.turnButton, isDisabled && styles.disabledTurnButton]}
     >
-      {pointsLeft && <ChevronLeftIcon color={design.foreground} width={16} />}
+      {pointsLeft && (
+        <ChevronLeftIcon color={styles.turnSign.color} width={16} />
+      )}
       {pointsLeft == false && (
-        <ChevronRightIcon color={design.foreground} width={16} />
+        <ChevronRightIcon color={styles.turnSign.color} width={16} />
       )}
     </Pressable>
   )
@@ -369,79 +363,3 @@ function createLeavingKeyboard(): CellKeyboard {
     onFocusTaken: ignore,
   }
 }
-
-const TOUCH_SIDE = 44
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    room: {
-      gap: design.captionGap,
-    },
-    unseen: {
-      opacity: 0,
-    },
-    header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-    },
-    title: {
-      minHeight: TOUCH_SIDE,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.captionGap,
-      paddingHorizontal: design.buttonPaddingSmall,
-      borderRadius: design.radiusMedium,
-    },
-    pressedTitle: {
-      backgroundColor: design.accent,
-    },
-    titleWords: {
-      color: design.foreground,
-      fontSize: design.bodySize,
-      fontWeight: '600',
-      fontVariant: ['tabular-nums'],
-    },
-    turnButton: {
-      width: TOUCH_SIDE,
-      height: TOUCH_SIDE,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: design.radiusMedium,
-    },
-    disabledTurnButton: {
-      opacity: 0.3,
-    },
-    spanLine: {
-      minHeight: 40,
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      columnGap: design.actionGap,
-      marginTop: design.captionGap,
-      paddingTop: design.actionGap,
-      borderTopWidth: 1,
-      borderTopColor: design.border,
-    },
-    span: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-      lineHeight: 20,
-    },
-    quietSpan: {
-      color: design.mutedForeground,
-      fontWeight: '400',
-    },
-    count: {
-      color: design.mutedForeground,
-      fontSize: 13,
-      lineHeight: 20,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

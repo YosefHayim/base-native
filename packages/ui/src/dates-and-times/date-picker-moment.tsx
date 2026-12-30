@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react'
-import { StyleSheet, View, type ViewInstance } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { View, type ViewInstance } from 'react-native'
 import { useWords } from '../hooks/use-words'
 import { Calendar } from './calendar'
 import { DayField } from './date-picker-day-field'
 import { FloatingCalendar } from './date-picker-floating-calendar'
+import { useDatePickerLooks } from './date-picker-looks'
 import {
   type DateLimits,
   joinDayAndTime,
@@ -33,10 +32,6 @@ interface MomentFieldsProps {
 
 type OpenPart = 'calendar' | 'wheels' | 'none'
 
-// "September 29, 2027" and its leaf.
-const NARROWEST_DAY = 200
-const NARROWEST_TIME = 116
-
 // The day and the time stand side by side. The moment is ready once both are
 // there; until then the first one waits here.
 export function MomentFields({
@@ -48,7 +43,7 @@ export function MomentFields({
   minuteStep,
   clock,
 }: MomentFieldsProps) {
-  const styles = useStyles(createStyles)
+  const styles = useDatePickerLooks()
   const format = useTimeFormat(clock)
   const fields = useRef<ViewInstance>(null)
   const [waitingDay, setWaitingDay] = useState<Date | null>(null)
@@ -108,8 +103,8 @@ export function MomentFields({
   }
 
   return (
-    <View style={styles.column}>
-      <View ref={fields} collapsable={false} style={styles.fields}>
+    <View style={styles.momentColumn}>
+      <View ref={fields} collapsable={false} style={styles.momentFields}>
         {mode == 'date-time' && (
           <View style={styles.dayField}>
             <DayField
@@ -181,37 +176,3 @@ function pickNextPart(openPart: OpenPart, pressedPart: OpenPart): OpenPart {
 
   return pressedPart
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    column: {
-      alignSelf: 'stretch',
-      gap: design.dialogGap,
-      width: '100%',
-      maxWidth: design.dialogMaxWidth,
-    },
-    fields: {
-      flexDirection: 'row',
-      // In a narrow place the time goes below the day, so both can be read.
-      flexWrap: 'wrap',
-      alignItems: 'flex-start',
-      gap: design.actionGap,
-    },
-    dayField: {
-      flexGrow: 3,
-      flexShrink: 1,
-      flexBasis: 0,
-      minWidth: NARROWEST_DAY,
-    },
-    timeField: {
-      flexGrow: 2,
-      flexShrink: 1,
-      flexBasis: 0,
-      minWidth: NARROWEST_TIME,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

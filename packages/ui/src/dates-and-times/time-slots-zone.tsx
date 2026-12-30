@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
-import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { Pressable, View, type ViewInstance } from 'react-native'
+import { useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { GlobeIcon } from '../icons/single/globe-glyph'
@@ -10,6 +9,7 @@ import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
 import { Text } from '../words-and-labels/text'
 import { type TimeFormat, writeTime } from './time-picker-words'
+import { useTimeSlotsLooks } from './time-slots-looks'
 import { placeSlots, type TimeSlot } from './time-slots-rules'
 import type { TimeSlotsWords } from './time-slots-words'
 
@@ -39,9 +39,8 @@ export function TimeSlotsZone({
   words,
   onChoose,
 }: TimeSlotsZoneProps) {
-  const styles = useStyles(createStyles)
+  const styles = useTimeSlotsLooks()
   const panel = useStyles(describePanelLooks)
-  const design = useDesign()
   const button = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
   const line = words.timesIn.replace('{place}', shownZone.name)
@@ -71,25 +70,25 @@ export function TimeSlotsZone({
         role="menuitemradio"
       >
         <View style={panel.markSlot}>{isChosen && <CheckMark />}</View>
-        <Text numberOfLines={1} style={[panel.words, styles.name]}>
+        <Text numberOfLines={1} style={[panel.words, styles.zoneName]}>
           {zone.name}
         </Text>
-        <Text style={[panel.endNote, styles.time]}>{time}</Text>
+        <Text style={[panel.endNote, styles.zoneTime]}>{time}</Text>
       </PanelRow>
     )
   }
 
   if (timeZones.length < 2) {
     return (
-      <View style={styles.line}>
-        <GlobeIcon color="mutedForeground" height={16} width={16} />
-        <Text style={styles.words}>{line}</Text>
+      <View style={styles.zoneLine}>
+        <GlobeIcon color={styles.zoneSign.color} height={16} width={16} />
+        <Text style={styles.zoneWords}>{line}</Text>
       </View>
     )
   }
 
   return (
-    <View style={styles.place}>
+    <View style={styles.zonePlace}>
       <Pressable
         accessibilityRole="button"
         aria-expanded={isOpen}
@@ -97,11 +96,11 @@ export function TimeSlotsZone({
           setIsOpen(isOpen == false)
         }}
         ref={button}
-        style={styles.line}
+        style={styles.zoneLine}
       >
-        <GlobeIcon color="mutedForeground" height={16} width={16} />
-        <Text style={styles.words}>{line}</Text>
-        <ChevronDownIcon color={design.mutedForeground} width={14} />
+        <GlobeIcon color={styles.zoneSign.color} height={16} width={16} />
+        <Text style={styles.zoneWords}>{line}</Text>
+        <ChevronDownIcon color={styles.zoneSign.color} width={14} />
       </Pressable>
 
       <FloatingPanel
@@ -122,34 +121,3 @@ export function TimeSlotsZone({
 }
 
 const ZONE_LIST_WIDTH = 220
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    place: {
-      alignItems: 'flex-start',
-    },
-    line: {
-      minHeight: 44,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.actionGap,
-      borderRadius: design.radiusMedium,
-    },
-    words: {
-      flexShrink: 1,
-      color: design.mutedForeground,
-      fontSize: 13,
-      lineHeight: 18,
-    },
-    name: {
-      flex: 1,
-    },
-    time: {
-      fontVariant: ['tabular-nums'],
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
