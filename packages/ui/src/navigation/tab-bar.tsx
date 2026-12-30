@@ -34,7 +34,7 @@ import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane, MovingMarker } from '../motion/moving-marker'
 import { Text } from '../words-and-labels/text'
-import { type TabDrop, useShownDrop } from './tab-drop'
+import { type TabDrop, useIsDropShown } from './tab-drop'
 
 const INDICATOR_WIDTH = 56
 
@@ -106,7 +106,7 @@ export function TabBar({
   words: passedWords,
   style,
   entrance,
-  drop,
+  drop: Drop,
 }: TabBarProps) {
   const styles = useStyles(createStyles)
   const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
@@ -131,14 +131,14 @@ export function TabBar({
 
   const activeName = readActiveTabName(tabs, requestedName)
   const activeFrame = findTabBarFrame(frames, activeName)
-  const Drop = useShownDrop(drop)
+  const isDropShown = useIsDropShown(Drop)
   const [row, setRow] = useState({ width: 0, height: 0 })
   // A marker that a finger can carry, the liquid one or the drop.
-  const isDraggable = selectionMotion == 'liquid' || Drop != null
+  const isDraggable = selectionMotion == 'liquid' || isDropShown
   let markerWidth: number | undefined = INDICATOR_WIDTH
 
   // The drop is as wide as its whole tab.
-  if (Drop != null) {
+  if (isDropShown) {
     markerWidth = undefined
   }
 
@@ -190,7 +190,7 @@ export function TabBar({
         <MarkerLane style={styles.markerLane}>
           {isDraggable == false && <TabBarIndicatorSlot frame={activeFrame} />}
 
-          {isDraggable && Drop == null && marker.goal != null && (
+          {isDraggable && isDropShown == false && marker.goal != null && (
             <MovingMarker
               goal={marker.goal}
               radius={design.controlHeightSmall}
@@ -204,27 +204,30 @@ export function TabBar({
 
         {tabs.map(showTab)}
 
-        {Drop != null && marker.goal != null && row.width > 0 && (
-          <Drop
-            goal={marker.goal}
-            row={row}
-            rowStyle={styles.bar}
-            surface={design.background}
-            onMove={marker.followMarker}
-          >
-            {tabs.map(function showTabAgain(tab) {
-              return (
-                <View key={tab.name} style={styles.tab}>
-                  <TabBarTabFace
-                    isLast={tab == tabs.at(-1)}
-                    isShownActive={tab.name == shownName}
-                    tab={tab}
-                  />
-                </View>
-              )
-            })}
-          </Drop>
-        )}
+        {isDropShown &&
+          Drop != null &&
+          marker.goal != null &&
+          row.width > 0 && (
+            <Drop
+              goal={marker.goal}
+              row={row}
+              rowStyle={styles.bar}
+              surface={design.background}
+              onMove={marker.followMarker}
+            >
+              {tabs.map(function showTabAgain(tab) {
+                return (
+                  <View key={tab.name} style={styles.tab}>
+                    <TabBarTabFace
+                      isLast={tab == tabs.at(-1)}
+                      isShownActive={tab.name == shownName}
+                      tab={tab}
+                    />
+                  </View>
+                )
+              })}
+            </Drop>
+          )}
       </View>
     </Entrance>
   )

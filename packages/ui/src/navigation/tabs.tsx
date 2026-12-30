@@ -44,7 +44,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane } from '../motion/moving-marker'
 import type { MarkerFrame } from '../motion/moving-marker-shape'
 import { Text } from '../words-and-labels/text'
-import { type TabDrop, useShownDrop } from './tab-drop'
+import { type TabDrop, useIsDropShown } from './tab-drop'
 import { TabsLane } from './tabs-lane'
 import { pickLaneLook, pickTabsLook } from './tabs-list-look'
 import {
@@ -250,11 +250,11 @@ export function TabsList({
   children,
   style,
   variant = 'default',
-  drop,
+  drop: Drop,
 }: TabsListProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const shownDrop = useShownDrop(drop)
+  const canShowDrop = useIsDropShown(Drop)
   const isRightToLeft = useRightToLeft()
   const listRef = useRef<ViewInstance>(null)
   const [list, setList] = useState<TabListSize | null>(null)
@@ -262,11 +262,7 @@ export function TabsList({
     useTabs()
 
   const isInColumn = orientation == 'vertical'
-  let Drop: TabDrop | null = null
-
-  if (isInColumn == false) {
-    Drop = shownDrop
-  }
+  const isDropShown = canShowDrop && isInColumn == false
 
   const pageSide = pickPageSide(isInColumn, isRightToLeft)
   const marker = useMarkerChoices({
@@ -310,7 +306,7 @@ export function TabsList({
       aria-orientation={orientation}
       style={listStyle}
       onLayout={rememberSize}
-      {...(Drop != null && marker.touches)}
+      {...(isDropShown && marker.touches)}
     >
       {variant == 'line' && (
         <View
@@ -329,7 +325,7 @@ export function TabsList({
         />
       )}
 
-      {Drop == null && marker.goal != null && list != null && (
+      {isDropShown == false && marker.goal != null && list != null && (
         <MarkerLane style={styles.markerLane}>
           {swipedFrames == null && (
             <TabsMarker
@@ -357,7 +353,7 @@ export function TabsList({
 
       {children}
 
-      {Drop != null && marker.goal != null && list != null && (
+      {isDropShown && Drop != null && marker.goal != null && list != null && (
         <Drop
           goal={marker.goal}
           row={list}

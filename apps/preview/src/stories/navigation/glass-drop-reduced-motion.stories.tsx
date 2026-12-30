@@ -5,6 +5,8 @@ import { EntranceGroup } from 'touchmade/entrance-group'
 import { GlassDrop } from 'touchmade/glass-drop'
 import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
+import { wait } from '@/stories/steps/wait'
+
 const HOME: TabBarTab = {
   name: 'home',
   label: 'Home',
@@ -43,6 +45,9 @@ type Story = StoryObj<typeof meta>
 export const UsualMarkAndEverythingThere: Story = {
   async play({ canvas }) {
     // Without the drop there is no second copy of the words.
+    // Long enough for the bar to be measured, which is when a drop is drawn.
+    await wait(300)
+
     await waitFor(async function dropIsGone() {
       await expect(canvas.getAllByText('Home')).toHaveLength(1)
     })

@@ -22,13 +22,11 @@ export interface TabDropProps {
 export type TabDrop = ComponentType<TabDropProps>
 
 // With less motion or less transparency the usual mark stays.
-export function useShownDrop(drop: TabDrop | undefined): TabDrop | null {
+export function useIsDropShown(drop: TabDrop | undefined): boolean {
   const isMotionReduced = useReducedMotion()
   const isTransparencyReduced = useReducedTransparency()
 
-  if (drop == null || isMotionReduced || isTransparencyReduced) {
-    return null
-  }
-
-  return drop
+  return (
+    drop != null && isMotionReduced == false && isTransparencyReduced == false
+  )
 }
