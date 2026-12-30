@@ -58,7 +58,7 @@ function writeIconFile(name) {
   }
 
   return [
-    '// Written from the drawings by single-icons.test.ts. Do not change it here.',
+    '// Written from the drawings by single-icons.test.mjs. Do not change it here.',
     "import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'",
     `import { ${helpers.join(', ')} } from '../icon-shapes'`,
     '',
