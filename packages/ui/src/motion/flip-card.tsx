@@ -1,163 +1,27 @@
-import { type ReactNode, useEffect } from 'react'
+import { StyleSheet } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import {
-  Animated,
-  Easing,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+  FlipCardPressArea,
+  type FlipCardProps,
+  FlipCardRoot,
+  FlipCardSides,
+} from './flip-card-parts'
 
-export type FlipDirection = 'horizontal' | 'vertical'
+export type { FlipDirection } from './flip-card-parts'
 
-// React Native's View types omit inert. React Native Web gives it to the element,
-// where it keeps the keyboard and the screen reader out.
-declare module 'react-native' {
-  interface ViewProps {
-    inert?: boolean
-  }
-}
-
-interface FlipCardProps {
-  front: ReactNode
-  back: ReactNode
-  flipped?: boolean
-  defaultFlipped?: boolean
-  onFlippedChange?: (isFlipped: boolean) => void
-  direction?: FlipDirection
-  pressable?: boolean
-  words?: SomeWords<FlipCardWords>
-  style?: StyleProp<ViewStyle>
-}
-
-interface CardSideProps {
-  children: ReactNode
-  isHidden: boolean
-}
-
-interface SideTurn {
-  turn: Animated.Value
-  direction: FlipDirection
-}
-
-interface PressLabels {
-  isFlipped: boolean
-  turnLabel: string
-  turnBackLabel: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    flipCard: FlipCardWords
-  }
-}
-
-interface FlipCardWords {
-  showBack: string
-  showFront: string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  showBack: 'Show the back',
-  showFront: 'Show the front',
-}
-
-export function FlipCard({
-  front,
-  back,
-  flipped,
-  defaultFlipped = false,
-  onFlippedChange,
-  direction = 'horizontal',
-  pressable: isPressable = true,
-  words: passedWords,
-  style,
-}: FlipCardProps) {
-  const styles = useStyles(createStyles)
-  const timeScale = useTimeScale()
-  const words = useWords('flipCard', englishWords, passedWords)
-  const [isFlipped, changeFlipped] = useOwnValue(
-    flipped,
-    defaultFlipped,
-    onFlippedChange,
-  )
-  const turn = useAnimatedValue(Number(isFlipped))
-
-  useEffect(
-    function turnCard() {
-      const turning = Animated.timing(turn, {
-        toValue: Number(isFlipped),
-        duration: TURN_MILLISECONDS * timeScale,
-        easing: Easing.inOut(Easing.cubic),
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      turning.start()
-    },
-    [isFlipped, turn, timeScale],
-  )
-
-  function handlePress() {
-    changeFlipped(isFlipped == false)
-  }
-
-  return (
-    <View style={[styles.frame, style]}>
-      <View accessibilityLiveRegion="polite" style={styles.sides}>
-        <Animated.View
-          pointerEvents="box-none"
-          style={[styles.sidePlace, describeFrontTurn({ turn, direction })]}
-        >
-          <CardSide isHidden={isFlipped}>{front}</CardSide>
-        </Animated.View>
-
-        <Animated.View
-          pointerEvents="box-none"
-          style={[styles.sidePlace, describeBackTurn({ turn, direction })]}
-        >
-          <CardSide isHidden={isFlipped == false}>{back}</CardSide>
-        </Animated.View>
-      </View>
-
-      {isPressable && (
-        <Pressable
-          accessibilityLabel={pickPressLabel({
-            isFlipped,
-            turnLabel: words.showBack,
-            turnBackLabel: words.showFront,
-          })}
-          accessibilityRole="button"
-          onPress={handlePress}
-          style={styles.pressArea}
-        />
-      )}
-    </View>
-  )
-}
-
-function CardSide({ children, isHidden }: CardSideProps) {
+export function FlipCard(settings: FlipCardProps) {
   const styles = useStyles(createStyles)
 
   return (
-    <View
-      aria-hidden={isHidden}
-      inert={isHidden}
-      pointerEvents={pickPointerEvents(isHidden)}
-      style={styles.side}
+    <FlipCardRoot
+      {...settings}
+      frameStyle={styles.frame}
+      turnMilliseconds={TURN_MILLISECONDS}
     >
-      {children}
-    </View>
+      <FlipCardSides eyeDistance={EYE_DISTANCE} sideStyle={styles.side} />
+      <FlipCardPressArea style={styles.pressArea} />
+    </FlipCardRoot>
   )
 }
 
@@ -168,16 +32,6 @@ function createStyles(design: Design) {
   const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
-    },
-    sides: {
-      flexDirection: 'row',
-      flexGrow: 1,
-    },
-    // The back lies on the front, so the card is as high as its higher side.
-    sidePlace: {
-      width: '100%',
-      flexShrink: 0,
-      marginEnd: '-100%',
     },
     side: {
       flexGrow: 1,
@@ -202,68 +56,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-// Each side goes out of sight at the moment the card stands on its edge.
-function describeFrontTurn({ turn, direction }: SideTurn) {
-  const opacity = turn.interpolate({
-    inputRange: [0, 0.5, 0.5001, 1],
-    outputRange: [1, 1, 0, 0],
-  })
-
-  const degrees = turn.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '180deg'],
-  })
-
-  return { opacity, transform: describeRotation(direction, degrees) }
-}
-
-function describeBackTurn({ turn, direction }: SideTurn) {
-  const opacity = turn.interpolate({
-    inputRange: [0, 0.5, 0.5001, 1],
-    outputRange: [0, 0, 1, 1],
-  })
-
-  const degrees = turn.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['-180deg', '0deg'],
-  })
-
-  return { opacity, transform: describeRotation(direction, degrees) }
-}
-
-function describeRotation(
-  direction: FlipDirection,
-  degrees: Animated.AnimatedInterpolation<string>,
-) {
-  switch (direction) {
-    case 'horizontal':
-      return [{ perspective: EYE_DISTANCE }, { rotateY: degrees }]
-
-    case 'vertical':
-      return [{ perspective: EYE_DISTANCE }, { rotateX: degrees }]
-  }
-}
-
-function pickPointerEvents(isHidden: boolean): 'none' | 'auto' {
-  if (isHidden) {
-    return 'none'
-  }
-
-  return 'auto'
-}
-
-function pickPressLabel({
-  isFlipped,
-  turnLabel,
-  turnBackLabel,
-}: PressLabels): string {
-  if (isFlipped) {
-    return turnBackLabel
-  }
-
-  return turnLabel
 }
 
 prepareStyles(createStyles)
