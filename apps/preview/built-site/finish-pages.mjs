@@ -32,9 +32,9 @@ function writeMovedPage(to) {
 `
 }
 
-// The room for the pictures, the page behind the link in an email and the page
-// for a wrong address. robots.txt must not block them, or no search engine
-// would ever read the tag.
+// The room for the pictures, the page behind the link in an email, the page
+// after a purchase and the page for a wrong address. robots.txt must not block
+// them, or no search engine would ever read the tag.
 async function keepWindowsOutOfSearch() {
   const builtPages = await listBuiltPages()
 
@@ -42,6 +42,7 @@ async function keepWindowsOutOfSearch() {
     return (
       address == '/link-picture' ||
       address == '/waiting-list' ||
+      address == '/thank-you' ||
       address == '/+not-found'
     )
   })

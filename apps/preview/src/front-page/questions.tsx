@@ -8,10 +8,13 @@ import {
 import { design } from 'touchmade/design'
 
 import { writeFacts } from '@/legal/facts'
+import { isOnSale } from '@/sale/checkout-link'
+import { readFrontQuestions } from '@/sale/words'
 
 import words from './words.json'
 
 const { questions } = words
+const shownQuestions = readFrontQuestions(isOnSale)
 
 // Answered by the kit's own accordion.
 export function Questions() {
@@ -21,11 +24,11 @@ export function Questions() {
 
       <Accordion
         collapsible
-        defaultValue={questions.list[0]?.question ?? ''}
+        defaultValue={shownQuestions[0]?.question ?? ''}
         entrance="none"
         type="single"
       >
-        {questions.list.map(function showQuestion({ question, answer }) {
+        {shownQuestions.map(function showQuestion({ question, answer }) {
           return (
             <AccordionItem key={question} value={question}>
               <AccordionTrigger style={styles.trigger}>

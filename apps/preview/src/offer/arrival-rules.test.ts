@@ -74,3 +74,16 @@ describe('who has seen the offer', () => {
     expect(placeOn(readFor(400), onTheList)).toBe('tab')
   })
 })
+
+test('whoever just bought is not shown the offer', function leavesBuyersAlone() {
+  const visit = {
+    ...startVisit('/thank-you'),
+    pagesOpened: 5,
+    secondsOnPage: 60,
+  }
+  const memory = { closedAt: null, savedEmail: null }
+
+  expect(chooseOfferPlace({ memory, visit, now: 0, isPageBusy: false })).toBe(
+    'nowhere',
+  )
+})

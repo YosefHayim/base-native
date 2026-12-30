@@ -8,10 +8,13 @@ import {
 import { design } from 'touchmade/design'
 
 import words from '@/copy/pricing.json'
+import { isOnSale } from '@/sale/checkout-link'
+import { readPricingQuestions } from '@/sale/words'
 
 import { pickPlace } from './pick-place'
 
-const firstQuestion = pickPlace(words.questions, 0)
+const questions = readPricingQuestions(isOnSale)
+const firstQuestion = pickPlace(questions, 0)
 
 export function Questions() {
   return (
@@ -19,7 +22,7 @@ export function Questions() {
       <h2>{words.questionsTitle}</h2>
       <div>
         <Accordion defaultValue={firstQuestion.question} type="single">
-          {words.questions.map(function showQuestion({ question, answer }) {
+          {questions.map(function showQuestion({ question, answer }) {
             return (
               <AccordionItem key={question} value={question}>
                 <AccordionTrigger>
