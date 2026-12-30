@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import {
@@ -43,7 +43,7 @@ export function TreeView({
   const design = useDesign()
   const branchSizes = { sm: styles.smallBranch, md: styles.mediumBranch }
   let nestStyle: StyleProp<ViewStyle> = styles.plainNest
-  let connector = null
+  let connector: ReactNode = null
 
   if (showConnectors) {
     nestStyle = styles.connectedNest
