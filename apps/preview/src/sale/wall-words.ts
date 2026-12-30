@@ -3,7 +3,8 @@ import { LETTERS, MARKS, MARKS_BELOW } from './wall-letters'
 export const LONGEST_THANKED_NAME = 24
 // Two rows for an accent, seven for the letter and one below it.
 const ROWS_OF_LINE = 10
-const COLUMNS_OF_LETTER = 6
+const COLUMNS_BETWEEN_LETTERS = 1
+const COLUMNS_OF_SPACE = 3
 
 export interface Wall {
   columns: number
@@ -81,8 +82,33 @@ export function orderForWall(glyphs: Glyph[]) {
   return ordered
 }
 
+// A narrow letter takes only the columns it lights, so the gaps stay even.
+function measureLetter(letter: string) {
+  const patterns = (LETTERS[letter] ?? '').split(' ')
+  const litColumns = [0, 1, 2, 3, 4].filter(function isLit(column) {
+    return patterns.some(function hasDot(pattern) {
+      return pattern[column] == '#'
+    })
+  })
+  const firstLit = litColumns[0]
+  const lastLit = litColumns.at(-1)
+
+  if (firstLit == null || lastLit == null) {
+    return { patterns, blankColumns: 0, width: COLUMNS_OF_SPACE }
+  }
+
+  return { patterns, blankColumns: firstLit, width: lastLit - firstLit + 1 }
+}
+
 function countColumns(line: string) {
-  return line.length * COLUMNS_OF_LETTER - 1
+  let columns = -COLUMNS_BETWEEN_LETTERS
+
+  for (const glyph of readGlyphs(line)) {
+    const { width } = measureLetter(glyph.letter)
+    columns += width + COLUMNS_BETWEEN_LETTERS
+  }
+
+  return columns
 }
 
 // A line that is too wide breaks at the space nearest to its middle.
@@ -143,11 +169,13 @@ export function composeWall({ name, columns, rows }: WallWish): Wall {
   for (const [lineNumber, line] of lines.entries()) {
     const glyphs = orderForWall(readGlyphs(line))
     const lineTop = firstRow + lineNumber * ROWS_OF_LINE
-    const firstColumn = Math.floor((wallColumns - countColumns(line)) / 2)
+    let nextColumn = Math.floor((wallColumns - countColumns(line)) / 2)
 
-    for (const [place, glyph] of glyphs.entries()) {
-      const column = firstColumn + place * COLUMNS_OF_LETTER
-      const patterns = (LETTERS[glyph.letter] ?? '').split(' ')
+    for (const glyph of glyphs) {
+      const { patterns, blankColumns, width } = measureLetter(glyph.letter)
+      // Where the five columns of the drawing start, its mark's too.
+      const column = nextColumn - blankColumns
+      nextColumn += width + COLUMNS_BETWEEN_LETTERS
 
       for (const [step, pattern] of patterns.entries()) {
         light(column, lineTop + 2 + step, pattern)

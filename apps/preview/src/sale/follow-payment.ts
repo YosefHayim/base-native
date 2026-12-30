@@ -3,8 +3,6 @@ import { BACKEND_ADDRESS } from '@/backend-address'
 // Growing pauses first, then a long one for as long as the page stays open.
 const FIRST_PAUSES_SECONDS = [1, 2, 3, 4, 5, 8, 10, 15]
 const LONG_PAUSE_SECONDS = 30
-// A message from Polar can be late, so "none" is not believed at once.
-const GRACE_SECONDS = 10
 const SECONDS_UNTIL_SLOW = 60
 const LONGEST_ANSWER_MILLISECONDS = 8000
 
@@ -83,16 +81,11 @@ export async function followPayment({
 }: PaymentQuestions): Promise<PaymentEnd> {
   let asked = 0
   let waitedSeconds = 0
-  let secondsOfNone = 0
 
   while (true) {
     const answer = await ask()
 
-    if (answer.status == 'paid') {
-      return answer
-    }
-
-    if (answer.status == 'none' && secondsOfNone >= GRACE_SECONDS) {
+    if (answer.status == 'paid' || answer.status == 'none') {
       return answer
     }
 
@@ -105,12 +98,6 @@ export async function followPayment({
     }
 
     const pauseSeconds = FIRST_PAUSES_SECONDS[asked] ?? LONG_PAUSE_SECONDS
-
-    if (answer.status == 'none') {
-      secondsOfNone += pauseSeconds
-    } else {
-      secondsOfNone = 0
-    }
 
     asked += 1
     waitedSeconds += pauseSeconds

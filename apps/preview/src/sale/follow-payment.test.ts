@@ -55,16 +55,16 @@ async function followAnswers(...answers: CheckoutAnswer[]) {
 }
 
 test('a confirmation that arrives late turns waiting into thanks', async function thanksLate() {
-  const { end } = await followAnswers(NONE, CONFIRMING, PAID)
+  const { end } = await followAnswers(CONFIRMING, CONFIRMING, PAID)
 
   expect(end).toEqual(PAID)
 })
 
-test('somebody who did not pay is sent on after about ten seconds', async function sendsAway() {
+test('a checkout that Polar closed without a payment is left at once', async function leavesAtOnce() {
   const { end, waitedSeconds } = await followAnswers(NONE)
 
   expect(end).toEqual(NONE)
-  expect(waitedSeconds).toBe(10)
+  expect(waitedSeconds).toBe(0)
 })
 
 test('a payment being confirmed is never given up, and after a minute it says so', async function staysConfirming() {
