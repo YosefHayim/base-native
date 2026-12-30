@@ -9,6 +9,7 @@ const BRANDS_WITHOUT_ACCOUNTS: readonly string[] = [
   'bun',
   'chatgpt',
   'claude',
+  'cline',
   'copilot',
   'cursor',
   'deepseek',
