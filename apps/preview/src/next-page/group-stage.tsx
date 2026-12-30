@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 
 import { componentGroups } from '@/docs/catalogue/component-groups'
 
+import { EndlessWall, measureCopy } from './endless-wall'
 import { WallRules } from './wall-rules'
-import { WallTile } from './wall-tile'
 import { WhenInReach } from './when-in-reach'
 import words from './words.json'
 
@@ -25,14 +25,24 @@ export function GroupStage() {
       return
     }
 
-    let step = shownWall.clientWidth * 0.8
+    let forward = 1
 
     // A right to left page counts its scroll the other way.
     if (getComputedStyle(shownWall).direction == 'rtl') {
-      step = -step
+      forward = -1
     }
 
-    shownWall.scrollBy({ left: step * direction, behavior: 'smooth' })
+    const step = shownWall.clientWidth * 0.8
+
+    // Going back from the start begins at the same picture one copy further.
+    if (direction < 0 && Math.abs(shownWall.scrollLeft) < step) {
+      shownWall.scrollLeft += measureCopy(shownWall) * forward
+    }
+
+    shownWall.scrollBy({
+      left: step * direction * forward,
+      behavior: 'smooth',
+    })
   }
 
   return (
@@ -60,11 +70,9 @@ export function GroupStage() {
       </div>
 
       <WhenInReach height={WALL_HEIGHT} key={groupId}>
-        <div id="next-wall" ref={wall}>
-          {openGroup?.components.map(function showPart({ name, href }) {
-            return <WallTile href={href} key={href} name={name} wall={wall} />
-          })}
-        </div>
+        {openGroup != null && (
+          <EndlessWall components={openGroup.components} wall={wall} />
+        )}
       </WhenInReach>
 
       <div id="next-wall-moves">

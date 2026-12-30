@@ -3,12 +3,7 @@ import { Button } from 'touchmade/button'
 import { ConfirmSlider } from 'touchmade/confirm-slider'
 import type { Corners } from 'touchmade/design'
 import { Dial } from 'touchmade/dial'
-import type { PressMovement } from 'touchmade/parts/press-movement'
-import { Ink } from 'touchmade/press-movements/ink'
-import { Jelly } from 'touchmade/press-movements/jelly'
-import { Key } from 'touchmade/press-movements/key'
 import { Liquid } from 'touchmade/press-movements/liquid'
-import { Magnet } from 'touchmade/press-movements/magnet'
 import { SuccessScreen } from 'touchmade/success-screen'
 import { Switch } from 'touchmade/switch'
 import type { ThemeMode } from 'touchmade/theme-toggle'
@@ -17,6 +12,7 @@ import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 import { PhoneStage } from '@/docs/stages/phone-stage'
 
 import { writeHueColor } from './brand-hue'
+import { FeelKeyRules, feelKeys } from './feel-keys'
 import { SignInTry } from './sign-in-try'
 import { useFirstSweep } from './use-first-sweep'
 import { usePulse } from './use-pulse'
@@ -29,14 +25,6 @@ const CallTry = lazy(async function loadCall() {
 
   return { default: part.CallTry }
 })
-
-const feels: readonly { name: string; movement: PressMovement }[] = [
-  { name: 'Liquid', movement: Liquid },
-  { name: 'Jelly', movement: Jelly },
-  { name: 'Magnet', movement: Magnet },
-  { name: 'Key', movement: Key },
-  { name: 'Ink', movement: Ink },
-]
 
 // How far the phone turns towards the pointer, in degrees from side to side.
 const TILT_DEGREES = 10
@@ -68,7 +56,7 @@ export function Bench({ look, onLookChange }: BenchProps) {
     onHueChange: wearHue,
   })
 
-  const chosenFeel = feels.find(function isChosen({ name }) {
+  const chosenFeel = feelKeys.find(function isChosen({ name }) {
     return name == feelName
   })
   const movement = chosenFeel?.movement ?? Liquid
@@ -168,9 +156,10 @@ export function Bench({ look, onLookChange }: BenchProps) {
 
       <div className="next-side" id="next-feel">
         <div className="next-group" id="next-feels">
+          <FeelKeyRules />
           <p>{bench.feel}</p>
 
-          {feels.map(function showFeel(feel) {
+          {feelKeys.map(function showFeel(feel) {
             let variant: 'primary' | 'secondary' = 'secondary'
 
             if (feel.name == feelName) {
@@ -178,17 +167,18 @@ export function Bench({ look, onLookChange }: BenchProps) {
             }
 
             return (
-              <Button
-                key={feel.name}
-                label={feel.name}
-                movement={feel.movement}
-                onPress={function chooseFeel() {
-                  setFeelName(feel.name)
-                  sendPulse()
-                }}
-                size="lg"
-                variant={variant}
-              />
+              <div className="next-key" data-feel={feel.name} key={feel.name}>
+                <Button
+                  label={feel.name}
+                  movement={feel.large}
+                  onPress={function chooseFeel() {
+                    setFeelName(feel.name)
+                    sendPulse()
+                  }}
+                  size="lg"
+                  variant={variant}
+                />
+              </div>
             )
           })}
         </div>
@@ -214,7 +204,7 @@ export function Bench({ look, onLookChange }: BenchProps) {
             device="iphone"
             hasLightSigns={screen == 'call' && isPaid == false}
             isFull={screen == 'call' && isPaid == false}
-            width={250}
+            width={240}
           >
             {isPaid == false && screen == 'signIn' && (
               <SignInTry movement={movement} />
@@ -233,22 +223,6 @@ export function Bench({ look, onLookChange }: BenchProps) {
             )}
           </PhoneStage>
         </div>
-
-        <ToggleGroup
-          label={call.screens}
-          onValueChange={handleScreen}
-          type="single"
-          value={screen}
-          variant="outline"
-        >
-          {call.tabs.map(function showTab({ name, value }) {
-            return (
-              <ToggleGroupItem key={value} label={name} value={value}>
-                {name}
-              </ToggleGroupItem>
-            )
-          })}
-        </ToggleGroup>
       </div>
 
       <div className="next-side" id="next-look">
@@ -310,6 +284,24 @@ export function Bench({ look, onLookChange }: BenchProps) {
               onCheckedChange={handleDarkScreen}
             />
           </div>
+        </div>
+
+        <div id="next-screens">
+          <ToggleGroup
+            label={call.screens}
+            onValueChange={handleScreen}
+            type="single"
+            value={screen}
+            variant="outline"
+          >
+            {call.tabs.map(function showTab({ name, value }) {
+              return (
+                <ToggleGroupItem key={value} label={name} value={value}>
+                  {name}
+                </ToggleGroupItem>
+              )
+            })}
+          </ToggleGroup>
         </div>
       </div>
     </div>

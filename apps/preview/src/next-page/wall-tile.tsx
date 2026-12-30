@@ -2,11 +2,11 @@ import {
   type ComponentType,
   createElement,
   lazy,
+  memo,
   type RefObject,
   Suspense,
   useEffect,
   useRef,
-  useState,
 } from 'react'
 
 import { sampleLoaders } from '@/docs/catalogue/card-picture-loaders'
@@ -26,6 +26,25 @@ const NAME_AND_EDGES = 76
 
 // Their showcases open over the whole page as soon as they are drawn.
 const OPEN_BY_THEMSELVES: readonly string[] = ['/components/hint']
+
+// A part with one of these in its name is dragged sideways by a finger.
+const DRAGGED_PARTS = [
+  'slider',
+  'carousel',
+  'swipe',
+  'confirm',
+  'wheel',
+  'dial',
+  'knob',
+  'sortable',
+  'scratch',
+  'signature',
+  'deck',
+  'crop',
+  'draw',
+  'joystick',
+  'ruler',
+]
 
 // A lazy part costs nothing until it is drawn, so all of them are named here.
 const wallParts = new Map<CatalogueHref, ComponentType>(
@@ -49,16 +68,31 @@ const wallParts = new Map<CatalogueHref, ComponentType>(
 interface WallTileProps {
   href: CatalogueHref
   name: string
+  // The wall holds every part twice, so that its end runs into its start.
+  copy: number
+  // Drawn when either copy is close, and as tall in both, so the step from one
+  // copy to the other cannot be seen.
+  isDrawn: boolean
+  rows: number | undefined
+  onClose: (copy: number, href: CatalogueHref, isClose: boolean) => void
+  onRows: (href: CatalogueHref, rows: number) => void
   wall: RefObject<HTMLDivElement | null>
 }
 
 // One component of the wall: live while it is close, an empty room of the same
 // size when it is not.
-export function WallTile({ href, name, wall }: WallTileProps) {
+export const WallTile = memo(function WallTile({
+  href,
+  name,
+  copy,
+  isDrawn,
+  rows = FIRST_ROWS,
+  onClose,
+  onRows,
+  wall,
+}: WallTileProps) {
   const tile = useRef<HTMLDivElement>(null)
   const part = useRef<HTMLDivElement>(null)
-  const [isClose, setIsClose] = useState(false)
-  const [rows, setRows] = useState(FIRST_ROWS)
   const isScreenPicture =
     showcaseLoaders[href] == null && href.endsWith('-screen')
 
@@ -70,7 +104,7 @@ export function WallTile({ href, name, wall }: WallTileProps) {
 
       const observer = new IntersectionObserver(
         function noticeDistance(entries) {
-          setIsClose(entries.at(-1)?.isIntersecting == true)
+          onClose(copy, href, entries.at(-1)?.isIntersecting == true)
         },
         { root: wall.current, rootMargin: '0px 400px' },
       )
@@ -81,14 +115,14 @@ export function WallTile({ href, name, wall }: WallTileProps) {
         observer.disconnect()
       }
     },
-    [wall],
+    [wall, copy, href, onClose],
   )
 
   useEffect(
     function takeTheRoomItNeeds() {
       const shownPart = part.current
 
-      if (shownPart == null || isClose == false) {
+      if (shownPart == null || isDrawn == false) {
         return
       }
 
@@ -109,7 +143,7 @@ export function WallTile({ href, name, wall }: WallTileProps) {
         }
 
         const neededRows = Math.ceil((height + NAME_AND_EDGES) / ROW_STEP)
-        setRows(Math.min(neededRows, MOST_ROWS))
+        onRows(href, Math.min(neededRows, MOST_ROWS))
       })
 
       observer.observe(shownPart)
@@ -118,20 +152,24 @@ export function WallTile({ href, name, wall }: WallTileProps) {
         observer.disconnect()
       }
     },
-    [isClose, isScreenPicture],
+    [isDrawn, isScreenPicture, href, onRows],
   )
 
   const Part = wallParts.get(href)
+  const isDragged = DRAGGED_PARTS.some(function isInName(word) {
+    return href.includes(word)
+  })
 
   return (
     <div
       className="next-tile"
+      data-dragged={isDragged}
       data-screen-picture={isScreenPicture}
       ref={tile}
       style={{ gridRowEnd: `span ${rows}` }}
     >
       <div className="next-tile-room">
-        {isClose && Part != null && (
+        {isDrawn && Part != null && (
           <div ref={part}>
             <Suspense fallback={null}>{createElement(Part)}</Suspense>
           </div>
@@ -143,4 +181,4 @@ export function WallTile({ href, name, wall }: WallTileProps) {
       </HoverLink>
     </div>
   )
-}
+})
