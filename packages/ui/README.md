@@ -5,7 +5,7 @@
   </picture>
 </a></p>
 
-Touchmade is a library of 371 components for React Native and Expo, and 36 of them are whole app screens. Use it when your app works and you now want it to feel good too. The buttons give way under a thumb, a payment asks to be slid across, and a ticket tears along its dots.
+Touchmade is a library of 371 components for React Native and Expo, and 36 of them are whole app screens. It is for developers who can build an app and would rather not design every button themselves. The buttons give way under a thumb, a payment asks to be slid across, and a ticket tears along its dots.
 
 You can [press every component in your browser](https://touchmade.dev/components) before you install anything. When one belongs in your app, run these two commands in your Expo project:
 
@@ -110,8 +110,6 @@ export function App() {
 ```
 
 The shared parts are updated through npm, with `npm install touchmade@latest`. A copied file is yours: the same `add` command keeps it when it differs from the new one, `--diff` shows you the lines, and `--overwrite` takes the new file. If your app has its own copy of a button, other components you add use that copy. [Getting started](https://touchmade.dev/getting-started) goes through every step.
-
-An app from version 4, with components in folders, keeps working and keeps getting whole folders. To change over, save your own changes, delete the folder and add the components again. The [list of changes](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what to do when you come from version 3.
 
 ### All commands
 
