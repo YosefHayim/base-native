@@ -21,7 +21,9 @@ export function NamedFacts({ facts }: NamedFactsProps) {
 function showFact({ id, name, line }: NamedFact) {
   return (
     <View key={id} style={looks.fact}>
-      <Text style={looks.name}>{name}</Text>
+      <Text style={looks.name} testID="guide-fact">
+        {name}
+      </Text>
       <GuideText lines={[line]} />
     </View>
   )

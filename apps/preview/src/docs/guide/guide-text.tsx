@@ -88,7 +88,9 @@ export function GuideFile({ name, code }: GuideFileProps) {
     <View style={looks.file}>
       <View style={looks.fileName}>
         <Icon color="mutedForeground" height={15} name="file" width={15} />
-        <Text style={looks.fileWords}>{name}</Text>
+        <Text style={looks.fileWords} testID="guide-file">
+          {name}
+        </Text>
       </View>
       <GuideCode sample={code} />
     </View>
@@ -131,7 +133,7 @@ interface GuidePromptProps {
 export function GuidePrompt({ words }: GuidePromptProps) {
   return (
     <View style={looks.codeBox}>
-      <Text selectable style={looks.prompt}>
+      <Text selectable style={looks.prompt} testID="guide-output">
         {words}
       </Text>
       <CopyCodeButton

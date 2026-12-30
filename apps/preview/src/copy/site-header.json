@@ -5,7 +5,7 @@
   "allComponents": "All {count} components",
   "design": {
     "everySetting": "Every setting",
-    "tryTitle": "Your design, on real controls",
+    "tryTitle": "Preview",
     "book": "Book now",
     "reminder": "Remind me",
     "guests": "Guests",
@@ -13,22 +13,22 @@
       "clay": {
         "color": "Clay",
         "title": "Clay and round",
-        "line": "Warm and friendly"
+        "line": "Round corners, normal spacing"
       },
       "green": {
         "color": "Green",
         "title": "Green and square",
-        "line": "Sharp and calm"
+        "line": "Square corners, normal spacing"
       },
       "violet": {
         "color": "Violet",
         "title": "Violet and roomy",
-        "line": "More air around things"
+        "line": "Soft corners, more spacing"
       },
       "ink": {
         "color": "Ink",
         "title": "Ink and compact",
-        "line": "More on every screen"
+        "line": "Less spacing, no shadows"
       }
     }
   },
@@ -36,7 +36,7 @@
     "sets": {
       "icons": {
         "title": "Icons",
-        "line": "One line, for every screen"
+        "line": "Line icons for your app"
       },
       "brands": {
         "title": "Brand marks",
@@ -48,7 +48,7 @@
       },
       "files": {
         "title": "File icons",
-        "line": "A sign for every kind of file"
+        "line": "One for each file type"
       },
       "scenes": {
         "title": "Illustrations",
@@ -60,31 +60,31 @@
     "steps": {
       "why": {
         "title": "Why Touchmade",
-        "line": "The reason, and when not to use it"
+        "line": "Design, dependencies and customizing"
       },
       "install": {
         "title": "Getting started",
-        "line": "From an empty app to a button"
+        "line": "Install it and add a button"
       },
       "firstScreen": {
         "title": "Your first screen",
-        "line": "A whole sign up, step by step"
+        "line": "Build a sign up, step by step"
       },
       "withAi": {
         "title": "With an AI assistant",
-        "line": "What to say to it, and what came out"
+        "line": "Prompts you can copy"
       },
       "yourCode": {
         "title": "Your code and updates",
-        "line": "Change it, update it, take it out"
+        "line": "Edit, update or remove the files"
       },
       "github": {
         "title": "GitHub",
-        "line": "Read the source, ask, report"
+        "line": "Source code and issues"
       },
       "npm": {
         "title": "npm",
-        "line": "The package behind the command"
+        "line": "The touchmade package"
       }
     },
     "commandTitle": "Your first component",
@@ -92,10 +92,10 @@
     "command": "npx touchmade add button"
   },
   "assistants": {
-    "title": "Ask an assistant",
-    "search": "Search assistants",
+    "title": "Ask an AI assistant",
+    "search": "Search AI assistants",
     "clear": "Clear the search",
-    "nothingFound": "No assistant called “{name}”",
+    "nothingFound": "No AI assistant called “{name}”",
     "opensWithQuestion": "Opens with your question",
     "copiesToo": "Opens, and copies the question too",
     "copiesFirst": "Copies the question, then opens",

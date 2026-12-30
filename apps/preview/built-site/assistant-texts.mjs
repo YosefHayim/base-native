@@ -3,8 +3,10 @@ import { writeFile } from 'node:fs/promises'
 
 import { githubUrl, siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.mjs'
+import { readGuide, writeGuideText } from './guide-texts.mjs'
 import { builtFolder } from './open-built-site.mjs'
 import { loadOnlyThePage } from './read-pages.mjs'
+import { writeCode } from './written-code.mjs'
 
 // So many pages are read at the same time.
 const PAGE_COUNT = 4
@@ -107,10 +109,6 @@ function readComponent() {
       }
     }),
   }
-}
-
-function writeCode(code, language) {
-  return `\`\`\`${language}\n${code}\n\`\`\``
 }
 
 function writeSetting(setting) {
@@ -274,8 +272,8 @@ async function saveTextsOnOnePage(context, address, waitingComponents) {
   }
 }
 
-function writePageLine({ title, address, description }) {
-  return `- [${title}](${siteUrl}${address}): ${description}`
+function writePageLine({ title, textAddress, description }) {
+  return `- [${title}](${siteUrl}${textAddress}): ${description}`
 }
 
 // Runs in the browser.
@@ -286,7 +284,8 @@ function readSearchWords() {
   }
 }
 
-// The guides, the prices and the legal pages. The list itself already says what
+// The guides, the prices and the legal pages. Only the guides also get a text
+// of their own, because people read them with an AI assistant. The list itself already says what
 // the front page and the page of all components say.
 async function readOtherPages(page, siteAddress) {
   const pagesForSearch = await listPagesForSearch()
@@ -303,7 +302,20 @@ async function readOtherPages(page, siteAddress) {
     const { title, description } = await page.evaluate(readSearchWords)
     const shortTitle = title.replace(` | ${en.productName}`, '')
 
-    otherPages.push({ title: shortTitle, address, description })
+    const guide = await page.evaluate(readGuide)
+
+    if (guide == null) {
+      otherPages.push({ title: shortTitle, textAddress: address, description })
+      continue
+    }
+
+    const textAddress = `${address}.md`
+
+    await writeFile(
+      `${builtFolder}${textAddress}`,
+      writeGuideText(guide, address),
+    )
+    otherPages.push({ title: shortTitle, textAddress, description })
   }
 
   return otherPages

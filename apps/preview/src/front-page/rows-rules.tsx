@@ -70,6 +70,20 @@ const sceneWords = [
   '@media (width < 860px){#rows-words{grid-template-columns:minmax(0,1fr);padding:14px 20px 10px;gap:10px}#rows-title{font-size:41px;line-height:43px;letter-spacing:-1.6px}#rows-introduction{gap:14px}}',
 ]
 
+const EDGE = 'transparent,#000 48px,#000 calc(100% - 48px),transparent'
+
+const agents = [
+  '#rows-agents{display:flex;align-items:center;gap:20px;padding:0 0 22px 48px}',
+  '#rows-agents-words{flex:none;margin:0;color:var(--tm-mutedForeground);font:15px/24px var(--site-font)}',
+  `#rows-agents-room{flex:1;min-width:0;overflow:clip;-webkit-mask:linear-gradient(90deg,${EDGE});mask:linear-gradient(90deg,${EDGE})}`,
+  '#rows-agents .rows-line{min-width:200%;animation-duration:70s}',
+  '#rows-agents:hover .rows-line,#rows-agents:active .rows-line{animation-play-state:paused}',
+  '.rows-agents{display:flex;flex:1 0 auto;justify-content:space-around;gap:36px;margin:0;padding:0 36px 0 0;list-style:none}',
+  '.rows-agents li{color:var(--tm-foreground);font:500 18px/32px var(--site-font);letter-spacing:-.3px;white-space:nowrap}',
+  '@media (width < 860px){#rows-agents{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0 14px}#rows-agents-words{padding-inline:20px}.rows-agents{gap:26px;padding-right:26px}.rows-agents li{font-size:16px;line-height:28px}}',
+  '@media (prefers-reduced-motion:reduce){#rows-agents .rows-line{min-width:0}#rows-agents-room{-webkit-mask:none;mask:none}.rows-agents+.rows-agents{display:none}}',
+]
+
 const control = [
   '#rows-control{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:6px;height:84px}',
   '#rows-hint{position:absolute;inset-inline-start:48px;margin:0;color:var(--tm-mutedForeground);font:15px/22px var(--site-font)}',
@@ -168,6 +182,8 @@ const rules = [
   ...rows,
   ...control,
   ...names,
+  // After the names, whose line they share.
+  ...agents,
   ...partLooks,
   ...forward,
   ...change,

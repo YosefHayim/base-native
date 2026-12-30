@@ -14,6 +14,23 @@ const componentNames = catalogueEntries.map(function readName({ href }) {
   return href.replace('/components/', '')
 })
 
+const guides = [
+  '/why',
+  '/getting-started',
+  '/first-screen',
+  '/with-ai',
+  '/your-code',
+]
+
+// A guide has a text of its own, so there the list leads to that text.
+function writeListedAddress(path) {
+  if (guides.includes(path)) {
+    return `${siteUrl}${path}.md`
+  }
+
+  return `${siteUrl}${path}`
+}
+
 let site
 
 async function openSite() {
@@ -76,11 +93,61 @@ function describePicturesAndTexts() {
     }
   })
 
+  test('every guide has a text with all its sections, its links and its code', async function hasEveryGuide() {
+    const list = readBuiltFile('/llms.txt')
+    const page = await site.browser.newPage()
+
+    for (const guide of guides) {
+      const text = readBuiltFile(`${guide}.md`)
+
+      await page.goto(`${site.address}${guide}`)
+
+      const titles = await page
+        .locator('[data-testid="guide-section"] > h2')
+        .allTextContents()
+
+      expect(titles.length, guide).toBeGreaterThan(2)
+
+      for (const title of titles) {
+        expect(text, guide).toContain(
+          `\n## ${title.replace(/^(\d+)\s+/, '$1. ')}\n`,
+        )
+      }
+
+      const samples = await page
+        .locator('#guide-sections [data-testid="code"]')
+        .allTextContents()
+
+      for (const sample of samples) {
+        expect(text, guide).toContain(`\n${sample}\n\`\`\``)
+      }
+
+      expect(text, guide).toContain(`\nThe page: ${siteUrl}${guide}\n`)
+      expect(text, guide).toMatch(/\]\(https:/)
+      expect(text, guide).not.toContain('undefined')
+      expect(text, guide).not.toContain('](/')
+      expect(list, guide).toContain(`](${siteUrl}${guide}.md): `)
+    }
+  })
+
+  test('the text of a guide holds every choice, not only the one that is open', function holdsEveryChoice() {
+    const text = readBuiltFile('/your-code.md')
+
+    expect(text).toContain('\n### One place\n')
+    expect(text).toContain('\n### Every button\n')
+    expect(text).toContain('\n### --overwrite\n')
+    expect(text).toContain('+       height: design.controlHeight,')
+  })
+
   test('the list for assistants has one line with a link to every component', function listsEveryComponent() {
     const list = readBuiltFile('/llms.txt')
     const [title, , summary] = list.split('\n')
     const listedTexts = list.split('\n').filter(function isComponent(line) {
-      return line.startsWith('- [') && line.includes('.md): ')
+      return (
+        line.startsWith(`- [`) &&
+        line.includes(`${siteUrl}/components/`) &&
+        line.includes('.md): ')
+      )
     })
 
     expect(title.startsWith('# ')).toBe(true)
@@ -116,7 +183,7 @@ function describePicturesAndTexts() {
     expect(otherPages.length).toBeGreaterThan(0)
 
     for (const { path, description } of otherPages) {
-      expect(list).toContain(`](${siteUrl}${path}): ${description}`)
+      expect(list).toContain(`](${writeListedAddress(path)}): ${description}`)
     }
   })
 }

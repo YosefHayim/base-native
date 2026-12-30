@@ -16,13 +16,13 @@
     "join": "Tell me when it is ready",
     "emailLabel": "Your email",
     "emailExample": "you@company.com",
-    "listLine": "We are still making it. You get three emails: one to confirm, one when you are on the list, and one the day you can buy it.",
+    "listLine": "We are still making it. You get three emails: one to confirm your address, one when you are on the list, and one the day you can buy it.",
     "sending": "Sending",
     "tryAgain": "Try again",
     "problems": {
       "wrong-email": "This address isn’t complete",
       "too-many": "Too many tries. Wait a minute and press again.",
-      "full-today": "The list takes no more people today. Try again tomorrow.",
+      "full-today": "The list is full for today. Try again tomorrow.",
       "failed": "That didn’t work. Your address is still here, try again."
     },
     "inboxTitle": "Check your inbox",
@@ -30,13 +30,13 @@
     "otherEmail": "Use another address"
   },
   "claim": "A booking app in {count} screens",
-  "claimLine": "We are still making it, try the screens",
+  "claimLine": "We are still making it, but you can try the screens",
   "claimPrice": "{firstPrice} for the first {firstBuyers} buyers",
   "rowLabel": "The {count} screens of the app. Arrow keys move along, Enter opens one.",
   "clientSide": "What clients see",
-  "clientSideLine": "{count} screens, from the first welcome to a visit they move themselves",
+  "clientSideLine": "{count} screens, from sign up to moving a visit",
   "ownerSide": "What the owner sees",
-  "ownerSideLine": "{count} screens, from today’s diary to what came in",
+  "ownerSideLine": "{count} screens, from today’s diary to the takings",
   "nameLabel": "Name of the business",
   "nameHint": "Your client’s name",
   "colorsLabel": "Color of the business",
@@ -364,17 +364,17 @@
       {
         "icon": "mobile",
         "title": "{count} screens you don’t have to build",
-        "line": "One app for clients and one for the owner. You start with your client’s name and color"
+        "line": "One app for clients and one for the owner, with your client’s name and color"
       },
       {
         "icon": "cloud",
-        "title": "A server that will keep the diary right",
-        "line": "It won’t let two clients book the same time, and it will run deposits and reminders by itself"
+        "title": "A server that stops double bookings",
+        "line": "It will also handle deposits and reminders by itself"
       },
       {
         "icon": "code",
-        "title": "All of the code is yours to change",
-        "line": "TypeScript in a private GitHub repository and as a zip"
+        "title": "All of the source code",
+        "line": "TypeScript that you can change, in a private GitHub repository and as a zip"
       },
       {
         "icon": "building",
@@ -384,19 +384,19 @@
       {
         "icon": "undo",
         "title": "Your money back in the first {refundDays} days",
-        "line": "Write to us, you don’t have to explain"
+        "line": "You don’t have to give a reason"
       }
     ]
   },
-  "questionsTitle": "Before you decide",
+  "questionsTitle": "Questions",
   "questions": [
     {
       "question": "Are these the real screens?",
-      "answer": "Yes, they run in your browser and are made of the same free components as the app. Here they work without a server. The app you can buy later will have one."
+      "answer": "Yes, they run in your browser and use the same free components as the app. Here they work without a server. The app you can buy later will have one."
     },
     {
       "question": "When can I buy it?",
-      "answer": "When it is finished. There is no date yet. Leave your email and we write that day."
+      "answer": "There is no date yet. Leave your email and we write to you the day it is ready."
     },
     {
       "question": "Can I put it in the stores as it is?",

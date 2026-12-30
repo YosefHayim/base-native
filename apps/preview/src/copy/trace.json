@@ -1,6 +1,6 @@
 {
   "title": "Trace",
-  "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an assistant did.",
+  "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an AI assistant did.",
   "runningTitle": "Reading the page",
   "stepMark": "•",
   "foldedTitle": "Checked the link",

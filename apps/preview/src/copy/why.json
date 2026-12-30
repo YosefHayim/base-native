@@ -1,131 +1,12 @@
 {
   "title": "Why Touchmade",
-  "searchTitle": "React Native UI components for apps built with AI",
-  "searchDescription": "Claude wrote three React Native screens for this page. See them live, what was wrong with them, and what changes when it starts from finished parts.",
-  "lead": "Ask your assistant for a sign up screen and you have one in under two minutes, and it works. Touchmade is for what comes after that, when the app has thirty screens and every one of them brought its own button.",
-  "drafts": {
-    "title": "Three requests in three chats",
-    "before": [
-      "Take an empty Expo app and ask for a birthday field. Open a new chat and ask for a sign up with a code by email, then another one for a paywall. That's what was done for this page on December 28, 2026, with Claude Sonnet and one or two sentences each time.",
-      "Each one was there in less than two minutes and the types were right. The sign up even filters the spaces out of a code you paste. Now put the three in one app."
-    ],
-    "chooseVersion": "Who made the parts",
-    "versions": {
-      "drafts": "The first drafts",
-      "touchmade": "From Touchmade"
-    },
-    "chooseTime": "Day or night",
-    "times": {
-      "day": "Day",
-      "night": "Night"
-    },
-    "captions": {
-      "drafts": "The main part of each draft, in its own sizes and colors",
-      "draftsAtNight": "At night the drafts stay as they are, that's how they came up",
-      "touchmade": "The same three from finished parts, in one design"
-    },
-    "birthday": "Birthday",
-    "openCalendar": "Choose your birthday",
-    "pickDay": "Pick a day",
-    "emailLine": "Enter your email and we'll send you a 6-digit code.",
-    "email": "Email",
-    "emailExample": "name@example.com",
-    "sendCode": "Send code",
-    "sent": "We sent a code to {email}.",
-    "badEmail": "Enter a full email address, like name@example.com.",
-    "plan": "Plan",
-    "yearly": "Yearly",
-    "yearlySaving": "Save 50%",
-    "yearlyPrice": "$59.99 / year",
-    "monthly": "Monthly",
-    "monthlyPrice": "$9.99 / month",
-    "subscribe": "Subscribe for {price}",
-    "bought": "You're Premium"
-  },
-  "found": {
-    "title": "What was wrong with them",
-    "intro": "Then they got the same look our own components get: in the dark, from the right, with the keyboard, with real mistakes typed in.",
-    "faults": [
-      {
-        "id": "corners",
-        "name": "Three kinds of corners",
-        "line": "8 on the birthday field, 12 on the sign up, 14 on the paywall. The sign up and the paywall took the blue that comes with Expo Router, and the birthday field brought another one."
-      },
-      {
-        "id": "dark",
-        "name": "White at night",
-        "line": "With dark mode on, all three stayed light in the browser. Two of them had code for the dark, and they still came up white."
-      },
-      {
-        "id": "contrast",
-        "name": "White words on a light blue",
-        "line": "The contrast is 4.0, and for words of this size it should be 4.5. You notice it outside, in the sun."
-      },
-      {
-        "id": "typo",
-        "name": "The email that never arrives",
-        "line": "noa@gmial.com went through without a question, so the code would go to an address nobody reads."
-      },
-      {
-        "id": "field",
-        "name": "One field, three times",
-        "line": "The birthday is a wheel on the iPhone, a dialog on Android and the browser's own field on the web. Whatever you change, you change it in three places."
-      },
-      {
-        "id": "restore",
-        "name": "No way back to a purchase",
-        "line": "The paywall has no Restore purchase button, and Apple asks for one. The assistant said so itself at the end. I had told it not to start the app, so it never ran on a device."
-      }
-    ],
-    "after": [
-      "None of this is bad work, and each of them is one more message to fix. But first you have to notice it, and with thirty screens nobody opens all of them in the dark."
-    ]
-  },
-  "parts": {
-    "title": "The same sign up from finished parts",
-    "lines": [
-      "The same new app, the same assistant and the same request, only this time it was told to take the screens from Touchmade. It runs a command and the screens land in your project as normal files. What it still has to write is the part between them."
-    ],
-    "from": {
-      "nothing": "From nothing",
-      "parts": "From finished parts"
-    },
-    "rows": [
-      {
-        "id": "lines",
-        "name": "Written by the assistant",
-        "nothing": "362 lines, 7 files",
-        "parts": "118 lines, 5 files"
-      },
-      {
-        "id": "time",
-        "name": "Time",
-        "nothing": "87 seconds",
-        "parts": "58 seconds"
-      },
-      {
-        "id": "tokens",
-        "name": "Tokens in the chat at the end",
-        "nothing": "51,000",
-        "parts": "79,000"
-      },
-      {
-        "id": "screens",
-        "name": "What was there after it",
-        "nothing": "Email, code, home",
-        "parts": "Name, email, password, code, done"
-      }
-    ],
-    "method": "One run each on December 28, 2026: Claude Sonnet in a new Expo 58 app. Lines are all lines in the files it wrote or rewrote. Tokens are how big the chat was at the last answer, and about 33,000 of them were in each one before it started. Yours will come out different.",
-    "after": [
-      "With our parts it read more, because it had to look into the files it was connecting. So I won't tell you the first screen gets cheaper. What gets smaller is the part you have to read before you can trust it, about a third here. The other 80 files were copied, and the tests for those are in our repository."
-    ],
-    "link": "The exact prompt, and where it got stuck"
-  },
+  "searchTitle": "React Native UI library for Expo",
+  "searchDescription": "A free React Native UI library with one professional design, almost no dependencies and code you can customize. Works with any AI assistant.",
+  "lead": "A free UI library for React Native, with a professional design and a premium user experience. It has almost no dependencies, and you can customize every component.",
   "finished": {
-    "title": "What I call finished",
+    "title": "The details are built in",
     "lines": [
-      "A calendar is a good example, because every assistant can draw one. Then somebody opens it in Hebrew, where the week starts on Sunday and everything runs from the right, and somebody else opens it at night."
+      "Open the calendar in London and in Tel Aviv. The week starts on the right day, Hebrew runs from right to left, and dark mode works."
     ],
     "chooseVisitor": "Who opens the calendar",
     "visitors": {
@@ -133,17 +14,13 @@
       "telAviv": "In Tel Aviv",
       "atNight": "At night"
     },
-    "caption": "The same calendar each time, the app only says who's looking",
-    "after": [
-      "That work is done once for each part, and you and your assistant start after it."
-    ],
+    "caption": "The app only sets the language, the direction and the color mode",
     "link": "See all {count} components"
   },
   "looks": {
-    "title": "Thirty screens, one app",
+    "title": "One design for your whole app",
     "lines": [
-      "The sign up and a paywall were also made from Touchmade in two chats that never saw each other, and they came out looking like one app. The button and the colors are the same files in both, so there was nothing to agree on.",
-      "It shouldn't look like my app either. Press a color here: it's the same card and the same files each time, only the design around them changes."
+      "Every component uses the same colors, corners and spacing. Change the design once and the whole app changes. Press a color to try it."
     ],
     "pick": "Pick a design",
     "dinner": "Dinner on Friday",
@@ -151,9 +28,9 @@
     "guests": "Guests",
     "remind": "Remind me",
     "book": "Book the table",
-    "caption": "Make your own colors on the design page",
+    "caption": "Choose your own colors on the design page",
     "more": [
-      "Some parts are here only because the usual one is boring. In most fitness apps you type your height into a number field, and here you pull a tape measure. A ticket is something you tear, so it tears."
+      "Some components are more fun than a plain field. Pull a tape measure to set your height, or tear a ticket."
     ],
     "height": "Your height",
     "heightUnit": "cm",
@@ -161,25 +38,30 @@
     "ticketCaption": "Tear the ticket"
   },
   "yours": {
-    "title": "The file sits next to yours",
+    "title": "Customize it how you want",
     "lines": [
-      "When a kit sits in `node_modules` and its button is almost right, you and your assistant can only build something around it. Here `button.tsx` is in your project. It can read it, and when you want it different you say so and look at the change like at any other.",
-      "It's written with `StyleSheet` and `Animated`, so there's no Tailwind and no style compiler to set up first. {alone} of the {count} components need only React Native, and the rest draw their icons and charts with `react-native-svg`.",
-      "And you're not tied to me. Remove `touchmade` from the project and the app still builds, because everything the screen needs was copied with it."
+      "One command copies the component into your project. You and your AI assistant can edit the file like any other file you have.",
+      "{alone} of the {count} components need only React Native. The others also use `react-native-svg`. There is no Tailwind and no Babel plugin to set up."
     ],
-    "link": "What is copied, and what an update does"
+    "link": "How files and updates work"
+  },
+  "assistant": {
+    "title": "Your AI assistant can use it",
+    "lines": [
+      "Tell your AI assistant which screen you need. It adds the components with one command and connects them to your code. Every component also has a page in plain text that AI assistants can read."
+    ],
+    "link": "Copy a prompt"
   },
   "alone": {
-    "title": "When your assistant is enough",
+    "title": "When you don't need Touchmade",
     "lines": [
-      "Let it write on its own when the screen exists only in your app: your map, your game, the way your orders are sorted. Connecting the server, moving data around and rules like \"no booking after six\" are things it does well, and no kit can know them.",
-      "An app with two screens doesn't need us, and neither does a tool that three people in your office use. And if your app already has a button and colors you like, tell your assistant to use those."
+      "You don't need a library for an app with two screens, or if you already have a design system you like. A screen that only your app has, like a map or a game, is better built from scratch."
     ]
   },
   "others": {
-    "title": "When another kit fits better",
+    "title": "Other libraries to look at",
     "lines": [
-      "Touchmade is young and I build it alone, with an assistant next to me. It works with Expo 58 and 59 and nothing older, and it doesn't have years of other people's apps behind it. If one of these sounds like you, go there, they're good."
+      "Touchmade is new, and it works only with Expo 58 and 59. One of these may fit you better."
     ],
     "kits": [
       {
@@ -217,10 +99,10 @@
     "report": "Open an issue"
   },
   "cost": {
-    "title": "What it costs you",
+    "title": "What it costs",
     "lines": [
-      "No money. The license is MIT, so you can use it in an app you sell and in work for a client.",
-      "What it does cost is that the code is now yours to look after. If I fix something in the calendar next month, it doesn't arrive by itself, you go and take it. I prefer it like that. An app people already use shouldn't change because I published something on a Tuesday."
+      "It's free, with an MIT license. You can use it in apps you sell and in work for clients.",
+      "Your app never changes by itself. When we fix something, you get the fix by running the command again."
     ]
   }
 }

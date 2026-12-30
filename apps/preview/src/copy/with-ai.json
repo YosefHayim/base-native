@@ -1,74 +1,65 @@
 {
   "title": "With an AI assistant",
   "searchTitle": "Use Claude or Cursor to build React Native UI",
-  "searchDescription": "Prompts that were tried in a new Expo app, how many lines the assistant wrote, and what to say so it copies tested React Native components.",
-  "lead": "You can let Claude, Cursor or another assistant do all of it. The two long prompts were tried in new Expo 58 apps with Claude Sonnet on December 28, 2026, and here is also where it got stuck.",
+  "searchDescription": "Prompts for adding React Native components and screens with Claude, Cursor or another AI assistant, and rules to add to your own prompt.",
+  "lead": "Add the skill or copy a prompt, and your AI assistant puts the screens in your project. It works with Claude, Cursor and any other AI assistant that can run a command.",
   "skill": {
-    "title": "Teach it Touchmade once",
-    "line": "Run this next to the `package.json` of your app:",
+    "title": "Add the Touchmade skill to your AI assistant",
+    "line": "Run this next to the `package.json` of your app. Claude Code, Cursor, Codex and others can read the skill.",
     "command": "npx skills add touchmade/touchmade",
     "after": [
-      "It asks which assistant you use and puts a skill into your project, a few pages the assistant reads by itself when it has a screen to build. They say how to find a component, which folder the files belong in, how to put a screen together and what usually goes wrong. Claude Code, Cursor, Codex and others can read it.",
-      "Then say what you need in your own words, like this:"
+      "It asks which AI assistant you use and adds a few pages to your project. Your AI assistant reads them when it builds a screen, so it knows how to find a component, where the files belong and what usually goes wrong.",
+      "Then say what you need in your own words:"
     ],
     "prompt": "Build a screen where a customer books a haircut. They choose a person, a day and a free time, and then they pay.",
-    "link": "Read what it learns"
+    "link": "Read the skill"
   },
   "known": {
-    "title": "When you know which screens you want",
-    "line": "Say where they come from and where they land, and that only the connection is missing. This is the one I tried, and the sign up from it worked:",
+    "title": "Ask for screens by name",
+    "line": "This prompt adds a full sign up. Change the names to get other screens.",
     "prompt": "Add a sign up with a code by email to my Expo app. There's no server yet, so pretend: the right code is 204060. Take the screens from Touchmade: go into src and run npx touchmade add sign-up-screen, then the same for email-code-screen and success-screen, and npx expo install react-native-svg. They land in src/components/ui. Read the props in those files, don't change the files, and write only what connects them.",
-    "aroundLine": "It was a test, so this stood around the request. I only left out the address of a folder and of a file on my computer. For your own app you don't need any of it.",
-    "around": "DISPATCHED TASK. Work only in the Expo app at [folder]. Don't read any other folder on this computer. It is a throwaway app: no issue, no git, no PR, no kickoff, no questions, and the house code style of this computer doesn't matter here. Work as you would for a stranger who opened you in their own project.\n\nThe request, word for word: [the one above]\n\nBefore npx commands set `export NPM_CONFIG_USERCONFIG=[an empty file]`. Don't start servers or a browser. Finish in one go, the way you normally would. In the end say in at most 6 lines: which files you wrote yourself, which packages you added, what you checked, and what cost you a second try.",
-    "after": [
-      "It was done after 58 seconds. The assistant ran the commands, read the props in the copied files and wrote 118 lines: the layout, three short pages and a pretend server. The type check found one mistake, and it was in our own `email-code-field.tsx`. It's repaired in our repository.",
-      "Then the sign up was pressed through in the browser with a mistake in the email, a wrong code and the right one, and all of it answered as it should."
-    ],
-    "link": "The same sign up, written by hand"
+    "link": "Build the same sign up by hand"
   },
   "unknown": {
-    "title": "When you only know what you need",
-    "line": "All of Touchmade is there as plain text too, a list of everything and a page for each component. Give it the address of the list and let it choose:",
+    "title": "Let your AI assistant choose",
+    "line": "This prompt gives it the list of all components, and it picks the ones that fit.",
     "prompt": "Read https://touchmade.dev/llms.txt first. Then add a paywall screen to my Expo app, with a monthly and a yearly plan, and a birthday field on the first screen. Payments come later, so pretend the purchase works. Copy the components with npx touchmade add and don't write your own. Before you use a component, read its page, such as https://touchmade.dev/components/button.md",
-    "after": [
-      "It picked the date picker, the button, the paywall and the success screen by itself and wrote 157 lines. This way is slower, almost three minutes, because it reads our pages before it starts. The chat had about 109,000 tokens at the end, and about 33,000 of them were there when it started. If you know the names, use the first prompt."
-    ],
-    "link": "Open the list for assistants"
+    "link": "Open llms.txt"
   },
   "stuck": {
-    "title": "What to say so it doesn't get stuck",
-    "line": "These came up in the runs above, so put them in the prompt, or in the file your assistant always reads, like `CLAUDE.md` or `AGENTS.md`.",
+    "title": "Rules for your AI assistant",
+    "line": "Add these to your prompt, or to the file your AI assistant always reads, like `CLAUDE.md` or `AGENTS.md`.",
     "tips": [
       {
         "id": "one",
-        "name": "Name them all in one command",
-        "line": "`npx touchmade@latest add button switch` copies both, and a wrong name stops it before anything is written. It needs the `@latest`, because version 3 copied only the button and didn't tell you about the other one."
+        "name": "Add all components in one command",
+        "line": "`npx touchmade@latest add button switch` adds both. If one name is wrong, it writes nothing and tells you."
       },
       {
         "id": "folder",
         "name": "Run it inside src",
-        "line": "Both runs that got only the address put the files next to `src`, and then every import started with `../../components`."
+        "line": "In a new Expo app your code is in `src`, so the components belong there too."
       },
       {
         "id": "props",
         "name": "Read the props in the copied file",
-        "line": "The site can be a little ahead of your copy. One run used a button setting that its copy didn't have yet, and the type check found it."
+        "line": "The website can be newer than the version in your project."
       },
       {
-        "id": "keep",
-        "name": "Don't change the copied files",
-        "line": "One run repaired a type inside a copied file. It was right, but at the next update you no longer know which line is yours."
+        "id": "design",
+        "name": "Change colors in the design",
+        "line": "Colors, corners and spacing are set in one place. Edit a component only when it should work differently."
       },
       {
         "id": "run",
-        "name": "Ask what it didn't check",
-        "line": "I had told it not to start the app, so it never ran on a device, and every answer said so when I asked what was checked. The last look is yours: open it once in the dark and type something wrong."
+        "name": "Ask what it didn't test",
+        "line": "Then open the app, turn on dark mode and type something wrong."
       }
     ]
   },
   "page": {
-    "title": "From a component page",
-    "line": "On every component page there's a Copy page button, and a menu that opens Claude, ChatGPT and others with the question already written. Every page is there as text too, if you put `.md` after its address.",
+    "title": "Copy a page for your AI assistant",
+    "line": "Every guide and every component page has a Copy page button, and a menu that opens Claude, ChatGPT and others with the question filled in. To get a page as plain text, add `.md` to its address.",
     "link": "See all {count} components"
   }
 }
