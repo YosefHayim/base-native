@@ -549,7 +549,7 @@
     },
     "npx touchmade add edit-profile-screen": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "screens/edit-profile-screen.tsx"
     },
@@ -795,7 +795,7 @@
     },
     "npx touchmade add header-navigation": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 12,
       "needsSvg": true,
       "sourceFile": "navigation/header-navigation.tsx"
     },
@@ -891,7 +891,7 @@
     },
     "npx touchmade add index-bar": {
       "files": 1,
-      "kilobytes": 15,
+      "kilobytes": 6,
       "needsSvg": false,
       "sourceFile": "navigation/index-bar.tsx"
     },
@@ -1089,7 +1089,7 @@
     },
     "npx touchmade add menu-button": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 2,
       "needsSvg": true,
       "sourceFile": "navigation/menu-button.tsx"
     },
@@ -1227,7 +1227,7 @@
     },
     "npx touchmade add notifications-screen": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "screens/notifications-screen.tsx"
     },
@@ -1275,13 +1275,13 @@
     },
     "npx touchmade add page-header": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "navigation/page-header.tsx"
     },
     "npx touchmade add pagination": {
       "files": 1,
-      "kilobytes": 28,
+      "kilobytes": 20,
       "needsSvg": true,
       "sourceFile": "navigation/pagination.tsx"
     },
@@ -1407,7 +1407,7 @@
     },
     "npx touchmade add privacy-choices-screen": {
       "files": 1,
-      "kilobytes": 14,
+      "kilobytes": 11,
       "needsSvg": true,
       "sourceFile": "screens/privacy-choices-screen.tsx"
     },
@@ -1431,7 +1431,7 @@
     },
     "npx touchmade add profile-screen": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "screens/profile-screen.tsx"
     },
@@ -1443,7 +1443,7 @@
     },
     "npx touchmade add progress-steps": {
       "files": 1,
-      "kilobytes": 15,
+      "kilobytes": 11,
       "needsSvg": false,
       "sourceFile": "navigation/progress-steps.tsx"
     },
@@ -1635,7 +1635,7 @@
     },
     "npx touchmade add scroll-progress": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "navigation/scroll-progress.tsx"
     },
@@ -1695,7 +1695,7 @@
     },
     "npx touchmade add settings-screen": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "screens/settings-screen.tsx"
     },
@@ -1821,7 +1821,7 @@
     },
     "npx touchmade add spinner": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "feedback/spinner.tsx"
     },
@@ -1851,7 +1851,7 @@
     },
     "npx touchmade add stepper": {
       "files": 1,
-      "kilobytes": 15,
+      "kilobytes": 4,
       "needsSvg": false,
       "sourceFile": "navigation/stepper.tsx"
     },
@@ -1923,7 +1923,7 @@
     },
     "npx touchmade add tabs": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 8,
       "needsSvg": false,
       "sourceFile": "navigation/tabs.tsx"
     },

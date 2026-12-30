@@ -2630,7 +2630,8 @@ export const language = createLanguage({
       offline: 'Offline',
     },
     priceRange: {
-
+      lowestPrice: 'Lowest price',
+      highestPrice: 'Highest price',
     },
     priceTug: {
       yourOffer: 'You offer',
