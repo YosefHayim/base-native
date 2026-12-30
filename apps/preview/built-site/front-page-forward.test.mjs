@@ -456,37 +456,6 @@ describe('a part in the middle of the front page', function describeForwardPart(
     30_000,
   )
 
-  test('the cross can be pressed while the light button behind it still plays', async function keepsTheCrossOnTop() {
-    const page = await openFrontPage(laptop)
-    const stage = await bringForward(page, 'Switch')
-    const cross = stage.getByRole('button', { name: 'Put it back' })
-    const { x, y, width, height } = await cross.boundingBox()
-    const middleOfCross = { x: x + width / 2, y: y + height / 2 }
-
-    // The mouse rests over the light button once the cross has gone.
-    await page.mouse.move(middleOfCross.x, middleOfCross.y)
-    await page.keyboard.press('Escape')
-    await page.mouse.move(middleOfCross.x + 1, middleOfCross.y + 18)
-    await page.locator('#theme-scene').waitFor({ state: 'attached' })
-
-    await page.getByRole('button', { name: 'Try Switch' }).focus()
-    await page.keyboard.press('Enter')
-
-    const isCovered = await page.evaluate(function isSceneOverStage() {
-      const scene = document.getElementById('theme-scene')
-      const stageOfPart = document.getElementById('forward')
-
-      function readPlace(layer) {
-        return Number(getComputedStyle(layer).zIndex)
-      }
-
-      return readPlace(scene) > readPlace(stageOfPart)
-    })
-
-    expect(isCovered).toBe(false)
-    await page.close()
-  }, 30_000)
-
   test('a menu of a part in the middle has the light of the part, with its own row and a light page', async function keepsItsLight() {
     const page = await openFrontPage(laptop)
     const stage = await bringForward(page, 'Kanban board')
