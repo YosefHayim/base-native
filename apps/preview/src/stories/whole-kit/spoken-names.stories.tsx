@@ -185,6 +185,8 @@ function LabelledSettings() {
   )
 }
 
+function ignoreSwitching() {}
+
 function LabelledByItsField() {
   return (
     <View style={styles.column}>
@@ -196,6 +198,11 @@ function LabelledByItsField() {
       <Field>
         <FieldLabel>{WORDS.days}</FieldLabel>
         <Checkbox label={WORDS.monday} />
+      </Field>
+
+      <Field orientation="horizontal">
+        <FieldLabel>{WORDS.news}</FieldLabel>
+        <Switch checked={false} onCheckedChange={ignoreSwitching} />
       </Field>
     </View>
   )
@@ -279,6 +286,10 @@ async function findEachByItsField({ canvas }: PlayStep) {
 
   await expect(terms).toBeInTheDocument()
   await expect(monday).toBeInTheDocument()
+
+  const news = canvas.getByRole('switch', { name: WORDS.news })
+
+  await expect(news).toBeInTheDocument()
 }
 
 export const AFieldNamesItsCheckboxWithoutAnId: Story = {

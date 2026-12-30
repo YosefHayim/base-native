@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import {
   type AccessibilityActionEvent,
-  type ColorValue,
   Platform,
   Pressable,
+  StyleSheet,
   type TextInputKeyPressEvent,
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Circle, Path } from 'react-native-svg'
 import { Announcement } from '../device/announcement'
+import type { Corner } from '../icons/icon-shapes'
+import { StraightLines } from '../icons/straight-lines'
 import { Text, TextInput } from '../words-and-labels/text'
 import type { createTimePickerStyles } from './time-picker'
 import {
@@ -51,7 +52,7 @@ interface FieldState {
 
 interface ClockDrawingProps {
   time: number | null
-  color: ColorValue
+  color: string
 }
 
 interface TimeInputProps extends TimeFieldProps {
@@ -299,18 +300,38 @@ function ClockDrawing({ time, color }: ClockDrawingProps) {
   const minuteTip = placeHandTip(drawnTime / 60, MINUTE_HAND_LENGTH)
 
   return (
-    <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
-      <Circle cx={8} cy={8} r={6.25} stroke={color} strokeWidth={1.5} />
-      <Path
-        d={`M${hourTip} L8 8 L${minuteTip}`}
-        stroke={color}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.25}
+    <View style={clockStyles.square}>
+      <View style={[clockStyles.ring, { borderColor: color }]} />
+      <StraightLines
+        color={color}
+        height={CLOCK_SIDE}
+        lines={[[hourTip, CLOCK_CENTER, minuteTip]]}
+        squareSide={CLOCK_SIDE}
+        thickness={1.25}
+        width={CLOCK_SIDE}
       />
-    </Svg>
+    </View>
   )
 }
+
+const CLOCK_SIDE = 16
+const CLOCK_CENTER = [8, 8] as const
+
+const clockStyles = StyleSheet.create({
+  square: {
+    width: CLOCK_SIDE,
+    height: CLOCK_SIDE,
+  },
+  ring: {
+    position: 'absolute',
+    top: 1,
+    left: 1,
+    width: 14,
+    height: 14,
+    borderWidth: 1.5,
+    borderRadius: 7,
+  },
+})
 
 const EXAMPLE_TIME = 14 * 60 + 30
 const EMPTY_CLOCK_TIME = 9 * 60
@@ -323,12 +344,14 @@ const ADJUST_ACTIONS = [
   { name: 'decrement' },
 ]
 
-function placeHandTip(turns: number, length: number): string {
+function placeHandTip(turns: number, length: number): Corner {
   const angle = turns * Math.PI * 2
-  const across = 8 + Math.sin(angle) * length
-  const down = 8 - Math.cos(angle) * length
+  const [centerAcross, centerDown] = CLOCK_CENTER
 
-  return `${across.toFixed(2)} ${down.toFixed(2)}`
+  return [
+    centerAcross + Math.sin(angle) * length,
+    centerDown - Math.cos(angle) * length,
+  ]
 }
 
 function stepFrom(
