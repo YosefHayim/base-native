@@ -1,135 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
-import {
-  AccessibilityInfo,
-  Animated,
-  Easing,
-  type LayoutChangeEvent,
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
 import { BeadFace, OutboxLine } from './offline-outbox-line'
 import {
-  type OutboxItem,
-  type OutboxOverview,
-  readOverview,
-  readShownState,
-} from './offline-outbox-state'
+  type OfflineOutboxProps,
+  OutboxBeadSlot,
+  OutboxFold,
+  OutboxHeadline,
+  OutboxList,
+  OutboxPress,
+  OutboxRow,
+  useOutbox,
+} from './offline-outbox-parts'
 
 export type { OutboxItem, OutboxState } from './offline-outbox-state'
 
-interface OutboxWords extends Pick<SharedWords, 'tryAgain'> {
-  offline: string
-  sending: string
-  waiting: string
-  sent: string
-  notSent: string
-  nothingToSend: string
-  waitingCount: (count: number) => string
-  notSentCount: (count: number) => string
-  allSent: (count: number) => string
-  remove: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    offlineOutbox: OutboxWords
-  }
-}
-
-const englishWords = {
-  offline: 'Offline',
-  sending: 'Sending',
-  waiting: 'Waiting',
-  sent: 'Sent',
-  notSent: 'Not sent',
-  nothingToSend: 'Nothing to send',
-  waitingCount: function countWaiting(count: number) {
-    return `${count} waiting`
-  },
-  notSentCount: function countFailed(count: number) {
-    return `${count} not sent`
-  },
-  allSent: function countSent(count: number) {
-    return `All ${count} sent`
-  },
-  // Only heard, with a screen reader.
-  remove: 'Remove',
-}
-
-interface OfflineOutboxProps {
-  words?: SomeWords<OutboxWords>
-  items: OutboxItem[]
-  online: boolean
-  layout?: 'list' | 'bar'
-  onRetry?: (id: string) => void
-  onRemove?: (id: string) => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function OfflineOutbox({
-  items,
-  online,
-  layout = 'list',
-  onRetry,
-  onRemove,
-  style,
-  words: passedWords,
-}: OfflineOutboxProps) {
+export function OfflineOutbox(settings: OfflineOutboxProps) {
+  const { items, online, layout = 'list', style } = settings
   const styles = useStyles(createStyles)
-  const words = useWords('offlineOutbox', englishWords, passedWords)
-  const overview = readOverview(items, online)
-  const headline = pickHeadline(overview, words)
-  const detail = pickDetail(overview, words)
-  const [retriedItems, setRetriedItems] = useState<OutboxItem[]>([])
+  const outbox = useOutbox(settings)
 
-  useSpokenOnIos(headline)
-
-  // An item is asked for once. The app's next change to it is a new object,
-  // which offers the retry again.
-  const retryableItems = items.filter(function canRetry(item) {
-    return item.state == 'failed' && retriedItems.includes(item) == false
-  })
-
-  // A busy phone can hand over two presses before the first one is drawn, while
-  // the button is still there.
-  const hasAsked = useRef(false)
-
-  useEffect(function acceptTheNextRetry() {
-    hasAsked.current = false
-  })
-
-  function retry(askedItems: OutboxItem[]) {
-    if (onRetry == null || hasAsked.current) {
-      return
-    }
-
-    hasAsked.current = true
-    setRetriedItems([...retriedItems, ...askedItems])
-
-    for (const item of askedItems) {
-      onRetry(item.id)
-    }
-  }
-
-  const headlineText = (
+  const headline = (
     <View style={styles.heading}>
-      <Text accessibilityLiveRegion="polite" style={styles.headline}>
-        {headline}
-      </Text>
-      {detail != '' && <Text style={styles.detail}>{detail}</Text>}
+      <OutboxHeadline style={styles.headline}>{outbox.headline}</OutboxHeadline>
+      {outbox.detail != '' && (
+        <Text style={styles.detail}>{outbox.detail}</Text>
+      )}
     </View>
   )
 
@@ -139,13 +42,11 @@ export function OfflineOutbox({
         <View style={styles.barLine}>
           <OutboxLine items={items} online={online} />
         </View>
-        {headlineText}
-        {onRetry != null && retryableItems.length > 0 && (
+        {headline}
+        {outbox.canRetryAll && (
           <Action
-            label={words.tryAgain}
-            onPress={function retryAllFailed() {
-              retry(retryableItems)
-            }}
+            label={outbox.tryAgainLabel}
+            onPress={outbox.retryAllFailed}
           />
         )}
       </View>
@@ -154,80 +55,63 @@ export function OfflineOutbox({
 
   return (
     <View style={[styles.frame, styles.list, style]}>
-      {headlineText}
+      {headline}
       <OutboxLine items={items} online={online} />
 
-      <Fold folded={overview.status == 'sent' || overview.status == 'empty'}>
-        <View role="list" style={styles.rows}>
-          {items.map(function drawRow(item) {
-            const state = readShownState(item, online)
-            const stateWords = {
-              waiting: words.waiting,
-              sending: words.sending,
-              sent: words.sent,
-              failed: words.notSent,
-            }
-            const canRemove = state == 'waiting' || state == 'failed'
-
+      <OutboxFold folded={outbox.isDone}>
+        <OutboxList style={styles.rows}>
+          {outbox.rows.map(function drawRow(row) {
             return (
-              <View key={item.id} role="listitem" style={styles.row}>
-                <View
-                  accessible
-                  accessibilityLabel={stateWords[state]}
-                  role="img"
+              <OutboxRow key={row.id} style={styles.row}>
+                <OutboxBeadSlot
+                  spokenLabel={row.stateWords}
                   style={styles.rowBead}
                 >
-                  <BeadFace state={state} />
-                </View>
+                  <BeadFace state={row.state} />
+                </OutboxBeadSlot>
 
                 <View style={styles.rowWords}>
-                  <Text style={styles.title}>{item.title}</Text>
+                  <Text style={styles.title}>{row.title}</Text>
                   <View style={styles.secondLine}>
-                    {state == 'failed' && (
+                    {row.state == 'failed' && (
                       <Text style={[styles.state, styles.failed]}>
-                        {stateWords[state]}
+                        {row.stateWords}
                       </Text>
                     )}
 
-                    {onRetry != null && retryableItems.includes(item) && (
+                    {row.canRetry && (
                       <Action
-                        label={words.tryAgain}
-                        spokenLabel={`${words.tryAgain}, ${item.title}`}
-                        onPress={function retryOne() {
-                          retry([item])
-                        }}
+                        label={outbox.tryAgainLabel}
+                        spokenLabel={row.spokenRetry}
+                        onPress={row.retry}
                       />
                     )}
 
-                    {item.description != null && state != 'failed' && (
-                      <Text style={styles.description}>{item.description}</Text>
+                    {row.description != null && row.state != 'failed' && (
+                      <Text style={styles.description}>{row.description}</Text>
                     )}
 
-                    {item.description == null && state != 'failed' && (
-                      <Text style={styles.description}>
-                        {stateWords[state]}
-                      </Text>
+                    {row.description == null && row.state != 'failed' && (
+                      <Text style={styles.description}>{row.stateWords}</Text>
                     )}
                   </View>
                 </View>
 
-                {onRemove != null && (
+                {outbox.hasRemove && (
                   <View style={styles.removeSlot}>
-                    {canRemove && (
+                    {row.canRemove && (
                       <RemoveCross
-                        spokenLabel={`${words.remove}, ${item.title}`}
-                        onPress={function removeOne() {
-                          onRemove(item.id)
-                        }}
+                        spokenLabel={row.spokenRemove}
+                        onPress={row.remove}
                       />
                     )}
                   </View>
                 )}
-              </View>
+              </OutboxRow>
             )
           })}
-        </View>
-      </Fold>
+        </OutboxList>
+      </OutboxFold>
     </View>
   )
 }
@@ -243,16 +127,15 @@ function Action({ label, spokenLabel = label, onPress }: ActionProps) {
   const styles = useStyles(createStyles)
 
   return (
-    <Pressable
-      accessibilityLabel={spokenLabel}
-      accessibilityRole="button"
+    <OutboxPress
+      spokenLabel={spokenLabel}
       onPress={onPress}
       style={styles.actionArea}
     >
       <View style={styles.action}>
         <Text style={styles.actionWords}>{label}</Text>
       </View>
-    </Pressable>
+    </OutboxPress>
   )
 }
 
@@ -266,9 +149,8 @@ function RemoveCross({ spokenLabel, onPress }: RemoveCrossProps) {
   const design = useDesign()
 
   return (
-    <Pressable
-      accessibilityLabel={spokenLabel}
-      accessibilityRole="button"
+    <OutboxPress
+      spokenLabel={spokenLabel}
       onPress={onPress}
       style={styles.removeSlot}
     >
@@ -280,135 +162,8 @@ function RemoveCross({ spokenLabel, onPress }: RemoveCrossProps) {
           strokeWidth={1.5}
         />
       </Svg>
-    </Pressable>
+    </OutboxPress>
   )
-}
-
-interface FoldProps {
-  folded: boolean
-  children: React.ReactNode
-}
-
-const FOLD_MILLISECONDS = 420
-const LANDING_MILLISECONDS = 800
-
-// Waits for the last bead to land, then closes. Once closed, nothing is left
-// for the keyboard or a screen reader.
-function Fold({ folded, children }: FoldProps) {
-  const styles = useStyles(createStyles)
-  const timeScale = useTimeScale()
-  const [isGone, setIsGone] = useState(folded)
-  const [height, setHeight] = useState(0)
-  const openness = useAnimatedValue(Number(folded == false))
-
-  if (folded == false && isGone) {
-    setIsGone(false)
-  }
-
-  useEffect(
-    function foldRows() {
-      let landingMilliseconds = 0
-
-      if (folded) {
-        landingMilliseconds = LANDING_MILLISECONDS * timeScale
-      }
-
-      const folding = Animated.timing(openness, {
-        toValue: Number(folded == false),
-        delay: landingMilliseconds,
-        duration: FOLD_MILLISECONDS * timeScale,
-        easing: Easing.inOut(Easing.cubic),
-        useNativeDriver: false,
-      })
-
-      folding.start(function forgetFoldedRows({ finished }) {
-        if (finished && folded) {
-          setIsGone(true)
-        }
-      })
-
-      return function stopFolding() {
-        folding.stop()
-      }
-    },
-    [folded, openness, timeScale],
-  )
-
-  if (isGone) {
-    return null
-  }
-
-  function measureRows(event: LayoutChangeEvent) {
-    setHeight(event.nativeEvent.layout.height)
-  }
-
-  const foldingHeight = openness.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, height],
-  })
-
-  return (
-    <Animated.View
-      style={[
-        styles.fold,
-        { opacity: openness },
-        height > 0 && { height: foldingHeight },
-      ]}
-    >
-      <View onLayout={measureRows}>{children}</View>
-    </Animated.View>
-  )
-}
-
-// Android and the web read the live region. iPhone has to be told.
-function useSpokenOnIos(headline: string) {
-  const spokenHeadline = useRef(headline)
-
-  useEffect(
-    function speakNewHeadline() {
-      if (Platform.OS != 'ios' || spokenHeadline.current == headline) {
-        return
-      }
-
-      spokenHeadline.current = headline
-      AccessibilityInfo.announceForAccessibility(headline)
-    },
-    [headline],
-  )
-}
-
-function pickHeadline(overview: OutboxOverview, words: OutboxWords) {
-  switch (overview.status) {
-    case 'empty':
-      return words.nothingToSend
-
-    case 'offline':
-      return words.offline
-
-    case 'sending':
-      return words.sending
-
-    case 'failed':
-      return words.notSentCount(overview.failedCount)
-
-    case 'sent':
-      return words.allSent(overview.totalCount)
-  }
-}
-
-function pickDetail(overview: OutboxOverview, words: OutboxWords) {
-  const isStillGoing =
-    overview.status == 'offline' || overview.status == 'sending'
-
-  if (isStillGoing && overview.pendingCount > 0) {
-    return words.waitingCount(overview.pendingCount)
-  }
-
-  if (isStillGoing) {
-    return words.notSentCount(overview.failedCount)
-  }
-
-  return ''
 }
 
 function createStyles(design: Design) {
@@ -456,9 +211,6 @@ function createStyles(design: Design) {
       color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
-    },
-    fold: {
-      overflow: 'hidden',
     },
     rows: {
       paddingTop: 4,
