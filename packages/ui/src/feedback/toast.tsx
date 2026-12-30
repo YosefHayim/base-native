@@ -262,9 +262,15 @@ function PlacedToaster({
 
   const paddingUnderToasts =
     design.dialogGap + Math.max(bottomInset, floor.height)
+  let wantedEdge = readEdge(position)
+
+  if (floor.keepsToastsAtBottom) {
+    wantedEdge = 'bottom'
+  }
+
   let toastsReach = 0
 
-  if (isNewest && ownToasts.length > 0 && readEdge(position) == 'bottom') {
+  if (isNewest && ownToasts.length > 0 && wantedEdge == 'bottom') {
     // The sheet's own gap parts this room from what is above it.
     toastsReach = paddingUnderToasts + toastsHeight
   }
@@ -292,8 +298,6 @@ function PlacedToaster({
   }
 
   function pickPlace() {
-    const wantedEdge = readEdge(position)
-
     if (dialog == null) {
       let paddingTop = design.dialogGap
 

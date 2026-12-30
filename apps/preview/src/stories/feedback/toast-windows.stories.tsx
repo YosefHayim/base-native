@@ -21,17 +21,29 @@ function saveForAWhile() {
   toast.success(TOAST_WORDS, { id: 'saved', duration: STAY_MILLISECONDS })
 }
 
-function ToastInSheet() {
+interface SheetWithToastProps {
+  position: 'top-center' | 'bottom-center'
+}
+
+function SheetWithToast({ position }: SheetWithToastProps) {
   return (
     <Sheet open onOpenChange={keepOpen}>
       <SheetContent>
         <SheetTitle>{SHEET_TITLE}</SheetTitle>
         <Button label="Save" onPress={saveForGood} />
         <Button label="Last button" onPress={keepOpen} />
-        <Toaster />
+        <Toaster position={position} />
       </SheetContent>
     </Sheet>
   )
+}
+
+function ToastInSheet() {
+  return <SheetWithToast position="bottom-center" />
+}
+
+function TopToastInSheet() {
+  return <SheetWithToast position="top-center" />
 }
 
 function ToastInSheetWithFooter() {
@@ -135,6 +147,29 @@ export const LastButtonOfASheet: Story = {
       await expect(shownToast).toBeVisible()
       await expect(toastPlace.top).toBeGreaterThanOrEqual(buttonPlace.bottom)
       await expect(toastPlace.bottom).toBeLessThanOrEqual(window.innerHeight)
+    })
+
+    toast.dismiss()
+  },
+}
+
+export const TitleOfASheet: Story = {
+  render: TopToastInSheet,
+  play: async function leavesTheTitleFree() {
+    await pressButton('Save')
+
+    const title = screen.getByText(SHEET_TITLE)
+    const lastButton = screen.getByRole('button', { name: 'Last button' })
+
+    await waitFor(async function coversNeither() {
+      const shownToast = screen.getByRole('alert')
+      const toastPlace = shownToast.getBoundingClientRect()
+      const titlePlace = title.getBoundingClientRect()
+      const buttonPlace = lastButton.getBoundingClientRect()
+
+      await expect(shownToast).toBeVisible()
+      await expect(toastPlace.top).toBeGreaterThanOrEqual(titlePlace.bottom)
+      await expect(toastPlace.top).toBeGreaterThanOrEqual(buttonPlace.bottom)
     })
 
     toast.dismiss()

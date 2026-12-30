@@ -45,6 +45,8 @@ interface ToastFloorPlace {
   height: number
   // A sheet from the bottom ends below the status bar.
   isUnderStatusBar: boolean
+  // Its title and close button stand at the top, and only the bottom makes room.
+  keepsToastsAtBottom: boolean
   // How far up from the bottom of the sheet the toasts at the bottom reach.
   tellToastsReach: (reach: number) => void
 }
@@ -64,6 +66,7 @@ function ignoreToastsReach() {}
 const PAGE_FLOOR: ToastFloorPlace = {
   height: 0,
   isUnderStatusBar: true,
+  keepsToastsAtBottom: false,
   tellToastsReach: ignoreToastsReach,
 }
 
@@ -263,6 +266,7 @@ export function ToastFloor({
             value={{
               height,
               isUnderStatusBar,
+              keepsToastsAtBottom: true,
               tellToastsReach: setToastsReach,
             }}
           >

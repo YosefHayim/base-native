@@ -50,7 +50,7 @@ A button can't count and show a status at the same time any more.
 - **Checkbox:** the check is drawn line by line.
 - **Slider:** it gives way a little past its end, and springs back.
 - **Swipe action:** it takes any content, answers a quick flick, and can press one action with a full pull.
-- **Toast:** it no longer covers the buttons of an open sheet, and it keeps its time when a dialog opens.
+- **Toast:** in a sheet it always stands at the bottom, where it covers neither the title nor the buttons, and it keeps its time when a dialog opens.
 
 ## 4.1.0
 
