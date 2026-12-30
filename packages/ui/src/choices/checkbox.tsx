@@ -8,9 +8,9 @@ import {
 
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { writeLabelId } from '../design/spoken-name'
@@ -46,7 +46,7 @@ export function Checkbox({
   entrance,
 }: CheckboxProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
 
   const isFilled = checked != false
@@ -64,7 +64,7 @@ export function Checkbox({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.root, style]}>
+    <Entrance preset={entrance} style={[styles.root, style]}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="checkbox"
@@ -75,9 +75,9 @@ export function Checkbox({
         hitSlop={fingerMargin}
         nativeID={id}
         style={[
-          looks.box,
-          isFilled && looks.boxFilled,
-          disabled && looks.disabled,
+          styles.box,
+          isFilled && styles.boxFilled,
+          disabled && styles.disabled,
         ]}
         onPress={handlePress}
       >
@@ -95,7 +95,7 @@ interface CheckboxSignProps {
 
 function CheckboxSign({ checked, children }: CheckboxSignProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (checked == false) {
     return null
@@ -103,7 +103,7 @@ function CheckboxSign({ checked, children }: CheckboxSignProps) {
 
   if (typeof children == 'string') {
     return (
-      <Text accessible={false} style={looks.writtenSign}>
+      <Text accessible={false} style={styles.writtenSign}>
         {children}
       </Text>
     )
@@ -138,10 +138,10 @@ const BOX_LINE_WIDTH = 1.5
 // Any rounder, and it looks like a radio button.
 const ROUNDEST_CORNER = 5
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const boxSize = design.switchThumb
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     root: {
       width: boxSize,
       height: boxSize,
@@ -171,7 +171,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

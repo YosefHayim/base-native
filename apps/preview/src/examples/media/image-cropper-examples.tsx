@@ -53,7 +53,7 @@ function CoverWithPreview() {
   const [crop, setCrop] = useState(copy.coverCrop)
 
   return (
-    <View style={looks.pair}>
+    <View style={styles.pair}>
       <ImageCropper
         onValueChange={setCrop}
         photoRatio={RIDGE_PHOTO_RATIO}
@@ -61,25 +61,25 @@ function CoverWithPreview() {
         tools={false}
         value={crop}
       />
-      <View style={looks.sizes}>
+      <View style={styles.sizes}>
         <CroppedImage
           label={copy.coverLarge}
           photoRatio={RIDGE_PHOTO_RATIO}
           picture={<RidgePhoto />}
-          style={looks.large}
+          style={styles.large}
           value={crop}
         />
         <CroppedImage
           photoRatio={RIDGE_PHOTO_RATIO}
           picture={<RidgePhoto />}
-          style={looks.medium}
+          style={styles.medium}
           value={crop}
         />
         <CroppedImage
           photoRatio={RIDGE_PHOTO_RATIO}
           picture={<RidgePhoto />}
           shape="circle"
-          style={looks.small}
+          style={styles.small}
           value={crop}
         />
       </View>
@@ -87,7 +87,7 @@ function CoverWithPreview() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     width: '100%',
     gap: 16,

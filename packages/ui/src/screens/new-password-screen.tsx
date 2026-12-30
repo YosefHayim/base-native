@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import type { PasswordRule } from '../fields/password-field-strength'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -63,7 +63,7 @@ export function NewPasswordScreen({
     englishNewPasswordScreenWords,
     passedWords,
   )
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const passwordField = useRef<TextInputInstance>(null)
 
   const [password, setPassword] = useState('')
@@ -156,7 +156,7 @@ export function NewPasswordScreen({
         <View>
           <View accessibilityLiveRegion="polite">
             {screenProblem != null && (
-              <Text style={looks.problem}>{screenProblem}</Text>
+              <Text style={styles.problem}>{screenProblem}</Text>
             )}
           </View>
 
@@ -191,10 +191,10 @@ export function NewPasswordScreen({
 
 function SavedSign() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.savedSign}>
+    <View style={styles.savedSign}>
       <Icon
         color={design.primaryForeground}
         height={28}
@@ -208,8 +208,8 @@ function SavedSign() {
 
 const SIGN_SIDE = 56
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     problem: {
       paddingBottom: 12,
       color: design.destructiveInk,
@@ -226,7 +226,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

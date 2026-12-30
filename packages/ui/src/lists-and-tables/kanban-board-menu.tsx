@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import {
   ActionSheet,
@@ -33,7 +33,7 @@ interface KanbanMoveSheetProps {
 
 // For everyone who can't or doesn't want to drag.
 export function KanbanMoveButton({ label, onPress }: KanbanMoveButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -41,7 +41,7 @@ export function KanbanMoveButton({ label, onPress }: KanbanMoveButtonProps) {
       accessibilityLabel={label}
       accessibilityRole="button"
       onPress={onPress}
-      style={looks.button}
+      style={styles.button}
     >
       <Icon
         color={design.mutedForeground}
@@ -84,8 +84,8 @@ export function KanbanMoveSheet({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       position: 'absolute',
       top: 0,
@@ -98,7 +98,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

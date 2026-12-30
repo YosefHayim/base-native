@@ -60,10 +60,10 @@ function writeOrderLines(items: readonly BoughtItem[]) {
 }
 
 function showSmallPicture(itemId: string) {
-  return <View style={looks.smallPicture}>{showPicture(itemId)}</View>
+  return <View style={styles.smallPicture}>{showPicture(itemId)}</View>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   smallPicture: {
     width: 44,
     height: 44,

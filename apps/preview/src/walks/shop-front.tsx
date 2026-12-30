@@ -5,7 +5,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { useDesign, useLooks } from 'touchmade/design-provider'
+import { useDesign, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
 import { ScreenFrame } from 'touchmade/screen-frame'
 import type { ScreenInsets } from 'touchmade/screen-insets'
@@ -44,7 +44,7 @@ export function ShopFront({
   onOpenCart,
   onSearch,
 }: ShopFrontProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const ordersOnTheirWay = shop.orders.filter(function isNew({ arrivedOn }) {
     return arrivedOn == null
   })
@@ -67,7 +67,7 @@ export function ShopFront({
         <OrderRows orders={ordersOnTheirWay} onOpenOrder={onOpenOrder} />
       )}
 
-      <View style={looks.shelf}>
+      <View style={styles.shelf}>
         {products.map(function showProduct(product) {
           return (
             <ProductTile
@@ -119,10 +119,10 @@ function OrderRows({ title, orders, onOpenOrder }: OrderRowsProps) {
 
 function SearchButton({ onPress }: { onPress: () => void }) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.search, pressed && looks.pressed]
+    return [styles.search, pressed && styles.pressed]
   }
 
   return (
@@ -138,7 +138,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
         name="search"
         width={20}
       />
-      <Text style={looks.searchWords}>{shopWords.search}</Text>
+      <Text style={styles.searchWords}>{shopWords.search}</Text>
     </Pressable>
   )
 }
@@ -150,13 +150,13 @@ interface ProductTileProps {
 }
 
 function ProductTile({ product, stock, onPress }: ProductTileProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownVariant = pickShownVariant(product, stock)
   const isSoldOut = stock[shownVariant.id] == 0
   const priceLine = describePrice(product, shownVariant.price)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.tile, pressed && looks.pressed]
+    return [styles.tile, pressed && styles.pressed]
   }
 
   return (
@@ -166,14 +166,14 @@ function ProductTile({ product, stock, onPress }: ProductTileProps) {
       style={pickLook}
       onPress={onPress}
     >
-      <View style={[looks.photo, isSoldOut && looks.faded]}>
+      <View style={[styles.photo, isSoldOut && styles.faded]}>
         {showPhoto(product.id, shownVariant.valueId)}
       </View>
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.title}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.title}>
           {product.title}
         </Text>
-        <Text style={looks.price}>
+        <Text style={styles.price}>
           {isSoldOut && shopWords.soldOut}
           {isSoldOut == false && priceLine}
         </Text>
@@ -223,8 +223,8 @@ function describeOrder({
   return `${stops[stopPlace]?.title}, ${arrivals[stopPlace]?.title}`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     search: {
       height: 48,
       flexDirection: 'row',
@@ -281,5 +281,5 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }

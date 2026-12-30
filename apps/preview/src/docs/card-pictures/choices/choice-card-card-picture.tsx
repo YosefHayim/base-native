@@ -14,12 +14,12 @@ export function ChoiceCardCardPicture() {
       choices={sampleChoices}
       defaultValue="everyday"
       label={copy.planLabel}
-      style={looks.group}
+      style={styles.group}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   group: {
     width: 200,
   },

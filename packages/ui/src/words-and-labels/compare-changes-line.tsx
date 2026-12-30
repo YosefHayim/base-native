@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import type { CompareChangesWords } from './compare-changes-words'
 import { Text } from './text'
@@ -16,11 +16,11 @@ interface ChangedLineProps {
 // A sign, a line through the words and a line under them say what happened.
 // The color only makes it faster to find.
 export function ChangedLine({ line, lineNumber, words }: ChangedLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (line == null) {
-    return <View aria-hidden style={[looks.line, looks.emptyPlace]} />
+    return <View aria-hidden style={[styles.line, styles.emptyPlace]} />
   }
 
   const isRemoved = line.kind == 'removed'
@@ -31,14 +31,14 @@ export function ChangedLine({ line, lineNumber, words }: ChangedLineProps) {
       accessibilityLabel={describeLine(line, words)}
       accessible
       role="listitem"
-      style={looks.line}
+      style={styles.line}
     >
-      {isRemoved && <View style={[looks.wash, looks.washRemoved]} />}
-      {isAdded && <View style={[looks.wash, looks.washAdded]} />}
+      {isRemoved && <View style={[styles.wash, styles.washRemoved]} />}
+      {isAdded && <View style={[styles.wash, styles.washAdded]} />}
 
-      <Text style={looks.number}>{lineNumber}</Text>
+      <Text style={styles.number}>{lineNumber}</Text>
 
-      <View style={looks.sign}>
+      <View style={styles.sign}>
         {isRemoved && (
           <Icon
             color={design.destructiveInk}
@@ -59,7 +59,7 @@ export function ChangedLine({ line, lineNumber, words }: ChangedLineProps) {
         )}
       </View>
 
-      <Text style={[looks.words, isRemoved && looks.wordsRemoved]}>
+      <Text style={[styles.words, isRemoved && styles.wordsRemoved]}>
         {line.pieces.map(function drawPiece({ text, isChanged }, pieceNumber) {
           return (
             <Text
@@ -67,8 +67,8 @@ export function ChangedLine({ line, lineNumber, words }: ChangedLineProps) {
               // biome-ignore lint/suspicious/noArrayIndexKey: a piece has no other name
               key={pieceNumber}
               style={[
-                isChanged && isRemoved && looks.pieceRemoved,
-                isChanged && isAdded && looks.pieceAdded,
+                isChanged && isRemoved && styles.pieceRemoved,
+                isChanged && isAdded && styles.pieceAdded,
               ]}
             >
               {text}
@@ -96,10 +96,10 @@ function describeLine(line: ComparedLine, words: CompareChangesWords): string {
   return text
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const lineHeight = Math.round(design.labelSize * 1.55)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     line: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -159,7 +159,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

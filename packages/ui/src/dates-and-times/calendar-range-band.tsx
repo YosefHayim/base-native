@@ -1,7 +1,7 @@
 import { type ReactNode, useLayoutEffect } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import {
   createRestingRange,
@@ -31,7 +31,7 @@ export function CalendarRangeBand({
   onGrowingChange,
   showDayOnMark,
 }: CalendarRangeBandProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const daySide = design.controlHeight
 
@@ -69,9 +69,9 @@ export function CalendarRangeBand({
     }
 
     return [
-      looks.piece,
-      piece.hasStart && stretch.start == start && looks.roundStart,
-      piece.hasEnd && stretch.end == end && looks.roundEnd,
+      styles.piece,
+      piece.hasStart && stretch.start == start && styles.roundStart,
+      piece.hasEnd && stretch.end == end && styles.roundEnd,
       place,
     ]
   }
@@ -83,7 +83,7 @@ export function CalendarRangeBand({
       return (
         <View
           key={piece.week}
-          style={[looks.days, pickPieceLook(piece, wholeRange)]}
+          style={[styles.days, pickPieceLook(piece, wholeRange)]}
         />
       )
     })
@@ -95,13 +95,13 @@ export function CalendarRangeBand({
       return (
         <View
           key={piece.week}
-          style={[looks.lastDay, pickPieceLook(piece, stretch)]}
+          style={[styles.lastDay, pickPieceLook(piece, stretch)]}
         >
           {listTouchedDays(piece).map(function showDay({ place, start: left }) {
             return (
               <View
                 key={place}
-                style={[looks.piece, { start: left * daySide }]}
+                style={[styles.piece, { start: left * daySide }]}
               >
                 {showDayOnMark(place)}
               </View>
@@ -114,24 +114,24 @@ export function CalendarRangeBand({
 
   return (
     <>
-      <View aria-hidden={true} pointerEvents="none" style={looks.band}>
+      <View aria-hidden={true} pointerEvents="none" style={styles.band}>
         {showBand()}
       </View>
 
       <View
         aria-hidden={true}
         pointerEvents="none"
-        style={[looks.band, looks.aboveTheDays]}
+        style={[styles.band, styles.aboveTheDays]}
       >
-        <View style={looks.band}>{showEnd({ start, end: start + 1 })}</View>
-        <View style={looks.band}>{showEnd({ start: end - 1, end })}</View>
+        <View style={styles.band}>{showEnd({ start, end: start + 1 })}</View>
+        <View style={styles.band}>{showEnd({ start: end - 1, end })}</View>
       </View>
     </>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     band: {
       ...StyleSheet.absoluteFill,
     },
@@ -158,7 +158,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

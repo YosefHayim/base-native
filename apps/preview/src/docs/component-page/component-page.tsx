@@ -108,7 +108,7 @@ export function ComponentPage(props: ComponentPageProps) {
   }
 
   return (
-    <View id="component-page" style={looks.page}>
+    <View id="component-page" style={styles.page}>
       <PageTitle title={writeSearchTitle(title, pathname)} />
       <ComponentStructuredData path={pathname} title={title} />
 
@@ -165,7 +165,7 @@ function listTriableNames(playground: Playground | null) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: '100%',
   },

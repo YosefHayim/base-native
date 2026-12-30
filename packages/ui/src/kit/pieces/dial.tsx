@@ -9,13 +9,13 @@ export function DialPiece() {
       max={30}
       min={5}
       step={0.5}
-      style={looks.dial}
+      style={styles.dial}
       unit="°"
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   dial: {
     alignSelf: 'center',
   },

@@ -55,8 +55,8 @@ export function ChoiceCardShowcase() {
         onValueChange={setPlanId}
       />
 
-      <View style={looks.extras}>
-        <Text style={looks.line}>{copy.extrasLabel}</Text>
+      <View style={styles.extras}>
+        <Text style={styles.line}>{copy.extrasLabel}</Text>
         <ChoiceCardGroup
           choices={extraChoices}
           label={copy.extrasLabel}
@@ -66,9 +66,9 @@ export function ChoiceCardShowcase() {
         />
       </View>
 
-      <View style={looks.total}>
-        <Text style={looks.line}>{copy.total}</Text>
-        <Text aria-live="polite" style={looks.sum}>
+      <View style={styles.total}>
+        <Text style={styles.line}>{copy.total}</Text>
+        <Text aria-live="polite" style={styles.sum}>
           {`€${total}`}
         </Text>
       </View>
@@ -76,7 +76,7 @@ export function ChoiceCardShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   extras: {
     gap: 8,
   },

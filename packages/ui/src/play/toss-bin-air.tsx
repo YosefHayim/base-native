@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -93,7 +93,7 @@ export function useAirThing(onLanded: (thing: AirThing) => void) {
 
 // The flat thing shrinks and pales while the ball of paper appears in its place.
 export function AirThingPicture({ air, pose, children }: AirThingPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const { width, height } = air.size
 
@@ -105,10 +105,10 @@ export function AirThingPicture({ air, pose, children }: AirThingPictureProps) {
   const ballScale = mix(BALL_START_SCALE, 1, pose.crumple)
 
   return (
-    <View pointerEvents="none" style={[looks.wholeControl, keepsLeftOnLeft()]}>
+    <View pointerEvents="none" style={[styles.wholeControl, keepsLeftOnLeft()]}>
       <View
         style={[
-          looks.thing,
+          styles.thing,
           pickReadingDirection(isRightToLeft),
           {
             width,
@@ -129,7 +129,7 @@ export function AirThingPicture({ air, pose, children }: AirThingPictureProps) {
 
       <View
         style={[
-          looks.ball,
+          styles.ball,
           {
             left: pose.x - BALL_SIDE / 2,
             top: pose.y - BALL_SIDE / 2,
@@ -167,8 +167,8 @@ function readShareBetween(amount: number, start: number, end: number): number {
   return keepBetween(share, 0, 1)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     wholeControl: {
       position: 'absolute',
       top: 0,
@@ -188,7 +188,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

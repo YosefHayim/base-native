@@ -3,9 +3,9 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Switch } from '../choices/switch'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useLanguage,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords, WeekStart } from '../design/language'
@@ -91,7 +91,7 @@ export function RepeatPicker({
   const [ruleBefore, setRuleBefore] = useState<RepeatRule | null>(null)
   const [news, setNews] = useState('')
 
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const language = useLanguage()
   const locale = useLocale()
   const words = useWords('repeatPicker', englishRepeatPickerWords, passedWords)
@@ -124,14 +124,14 @@ export function RepeatPicker({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.picker, style]}>
-      <View style={looks.top}>
-        <View style={looks.titles}>
-          <Text style={[looks.title, disabled && looks.disabled]}>
+    <Entrance preset={entrance} style={[styles.picker, style]}>
+      <View style={styles.top}>
+        <View style={styles.titles}>
+          <Text style={[styles.title, disabled && styles.disabled]}>
             {words.repeats}
           </Text>
 
-          <Text style={[looks.sentence, disabled && looks.disabled]}>
+          <Text style={[styles.sentence, disabled && styles.disabled]}>
             {writeSentence(rule)}
           </Text>
         </View>
@@ -180,7 +180,7 @@ function RepeatFields({
   disabled,
   onRuleChange,
 }: RepeatFieldsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const vibrate = useVibration()
   const [memory, setMemory] = useState(function rememberFirstRule() {
@@ -237,7 +237,7 @@ function RepeatFields({
   })
 
   return (
-    <View style={looks.fields}>
+    <View style={styles.fields}>
       <RepeatLine label={words.every}>
         <Stepper
           disabled={disabled}
@@ -282,13 +282,13 @@ function RepeatFields({
       </CrossFade>
 
       {keepsDay && (
-        <Text aria-live="polite" style={looks.note}>
+        <Text aria-live="polite" style={styles.note}>
           {words.keepsOneDay}
         </Text>
       )}
 
       {startsLater && (
-        <Text style={looks.note}>
+        <Text style={styles.note}>
           {words.startsOn(writeFirstDay(firstDay, locale))}
         </Text>
       )}
@@ -302,7 +302,7 @@ function RepeatFields({
       />
 
       {isTooEarly && (
-        <Text aria-live="polite" style={[looks.note, looks.problem]}>
+        <Text aria-live="polite" style={[styles.note, styles.problem]}>
           {words.endsTooEarly}
         </Text>
       )}
@@ -326,7 +326,7 @@ function MonthFields({
   disabled,
   onRuleChange,
 }: MonthFieldsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const { on, unit } = rule
 
@@ -343,7 +343,7 @@ function MonthFields({
   }
 
   return (
-    <View style={looks.monthFields}>
+    <View style={styles.monthFields}>
       <RepeatLine label={words.on}>
         <RepeatChoice
           choices={placeChoices}
@@ -357,7 +357,7 @@ function MonthFields({
       <RepeatPeriods disabled={disabled} rule={rule} startDate={startDate} />
 
       {skipsSome && (
-        <Text style={looks.note}>
+        <Text style={styles.note}>
           {unit == 'month' && words.skipsMonths}
           {unit == 'year' && words.skipsYears}
         </Text>
@@ -368,8 +368,8 @@ function MonthFields({
 
 const MOST_INTERVAL = 99
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picker: {
       width: '100%',
     },
@@ -412,7 +412,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

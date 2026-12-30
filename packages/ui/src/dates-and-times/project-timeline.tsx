@@ -20,9 +20,9 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useLanguage,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords, WeekStart } from '../design/language'
@@ -146,7 +146,7 @@ export function ProjectTimeline({
   style,
   entrance,
 }: ProjectTimelineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const language = useLanguage()
   const locale = useLocale()
   const vibrate = useVibration()
@@ -588,9 +588,9 @@ export function ProjectTimeline({
   )
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <View onLayout={rememberWidth} style={disabled && looks.disabled}>
-        <View style={looks.bar}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <View onLayout={rememberWidth} style={disabled && styles.disabled}>
+        <View style={styles.bar}>
           <Tabs entrance="none" onValueChange={chooseZoom} value={shownZoom}>
             <TabsList>
               <TabsTrigger value="days">{allLabels.days}</TabsTrigger>
@@ -610,10 +610,10 @@ export function ProjectTimeline({
           )}
         </View>
 
-        <View style={looks.body}>
+        <View style={styles.body}>
           {isNarrow == false && names}
 
-          <View onLayout={rememberWindow} ref={windowRef} style={looks.window}>
+          <View onLayout={rememberWindow} ref={windowRef} style={styles.window}>
             <ScrollView
               dir="ltr"
               horizontal
@@ -647,7 +647,7 @@ export function ProjectTimeline({
                       <View
                         key={id}
                         pointerEvents="none"
-                        style={[looks.rowLine, { top }]}
+                        style={[styles.rowLine, { top }]}
                       />
                     )
                   })}
@@ -671,7 +671,7 @@ export function ProjectTimeline({
                         key={task.id}
                         pointerEvents="none"
                         style={[
-                          looks.pushed,
+                          styles.pushed,
                           readPlace(task, findRowTop(task.id)),
                         ]}
                       />
@@ -713,7 +713,7 @@ export function ProjectTimeline({
         )}
 
         {Platform.OS == 'web' && (
-          <Text aria-hidden id={hintId} style={looks.unseen}>
+          <Text aria-hidden id={hintId} style={styles.unseen}>
             {allLabels.keyboardHint}
           </Text>
         )}
@@ -730,7 +730,7 @@ interface TodayLineProps {
 }
 
 function TodayLine({ now, scale, isRightToLeft }: TodayLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (now == null) {
     return null
@@ -746,9 +746,9 @@ function TodayLine({ now, scale, isRightToLeft }: TodayLineProps) {
   const left = mirror(scale, { start, width: 0 }, isRightToLeft)
 
   return (
-    <View aria-hidden pointerEvents="none" style={[looks.today, { left }]}>
-      <View style={looks.todayLine} />
-      <View style={looks.todayDot} />
+    <View aria-hidden pointerEvents="none" style={[styles.today, { left }]}>
+      <View style={styles.todayLine} />
+      <View style={styles.todayDot} />
     </View>
   )
 }
@@ -802,8 +802,8 @@ function listRowTops(rows: readonly TimelineRow[], taskHeight: number) {
   return rowTops
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -872,7 +872,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -82,9 +82,9 @@ export function DayAgendaShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {`${clients.length} ${copy.showcaseClients} · ${writeBookedHours(clients)} ${copy.showcaseBooked}`}
         </Text>
       </View>
@@ -100,8 +100,8 @@ export function DayAgendaShowcase() {
         toHour={15}
       />
 
-      <View style={looks.footer}>
-        <Text style={[looks.line, looks.news]}>{line}</Text>
+      <View style={styles.footer}>
+        <Text style={[styles.line, styles.news]}>{line}</Text>
 
         {days.length > 1 && (
           <Button
@@ -144,7 +144,7 @@ function writeBookedHours(clients: readonly AgendaEvent[]) {
   return `${hours} ${minutes}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

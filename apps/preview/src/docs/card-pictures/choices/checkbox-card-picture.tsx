@@ -7,16 +7,16 @@ import copy from '@/copy/checkbox.json'
 
 export function CheckboxCardPicture() {
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       <Checkbox entrance="none" label={copy.acceptLabel}>
         <CheckMark color={design.primaryForeground} />
       </Checkbox>
-      <Text style={looks.label}>{copy.acceptLabel}</Text>
+      <Text style={styles.label}>{copy.acceptLabel}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     alignSelf: 'stretch',
     flexDirection: 'row',

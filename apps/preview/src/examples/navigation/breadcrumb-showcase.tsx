@@ -29,7 +29,7 @@ export function BreadcrumbShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.files}>
+      <View style={styles.files}>
         <Breadcrumb
           crumbs={openFolders}
           entrance="none"
@@ -50,7 +50,7 @@ export function BreadcrumbShowcase() {
           })}
         </CrossFade>
 
-        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        <Text style={styles.hint}>{copy.showcaseHint}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -66,26 +66,26 @@ interface FileRowProps {
 function FileRow({ label, detail, isFolder, onOpen }: FileRowProps) {
   if (isFolder) {
     return (
-      <Pressable accessibilityRole="button" onPress={onOpen} style={looks.row}>
+      <Pressable accessibilityRole="button" onPress={onOpen} style={styles.row}>
         <Icon color={design.foreground} height={18} name="folder" width={18} />
-        <Text style={[looks.name, looks.folderName]}>{label}</Text>
-        <Text style={looks.detail}>{detail}</Text>
+        <Text style={[styles.name, styles.folderName]}>{label}</Text>
+        <Text style={styles.detail}>{detail}</Text>
       </Pressable>
     )
   }
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <Icon color={design.mutedForeground} height={18} name="file" width={18} />
-      <Text numberOfLines={1} style={looks.name}>
+      <Text numberOfLines={1} style={styles.name}>
         {label}
       </Text>
-      <Text style={looks.detail}>{detail}</Text>
+      <Text style={styles.detail}>{detail}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   files: {
     gap: 6,
   },

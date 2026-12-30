@@ -29,7 +29,7 @@ const meta = {
   decorators: [
     function inARoom(ShowStory) {
       return (
-        <View style={looks.room}>
+        <View style={styles.room}>
           <ShowStory />
         </View>
       )
@@ -329,7 +329,7 @@ export const RightToLeft: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     width: 360,
     height: 720,

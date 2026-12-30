@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -107,7 +107,7 @@ export function Envelope({
   })
   const label = words.open
   const closeLabel = words.putBack
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
   const [stage, setStage] = useState<StageSize>({ width: 0, height: 0 })
@@ -160,8 +160,8 @@ export function Envelope({
   }
 
   const envelopePlace = [
-    looks.envelope,
-    pickPlaceBeforeMeasuring(stage, isOpen) == 'middle' && looks.inTheMiddle,
+    styles.envelope,
+    pickPlaceBeforeMeasuring(stage, isOpen) == 'middle' && styles.inTheMiddle,
   ]
 
   const envelopeMovement = {
@@ -172,9 +172,9 @@ export function Envelope({
   }
 
   return (
-    <View onLayout={measureStage} style={[looks.stage, style]}>
+    <View onLayout={measureStage} style={[styles.stage, style]}>
       <View pointerEvents="box-none" style={envelopePlace}>
-        <Animated.View style={[looks.envelopeBody, envelopeMovement]}>
+        <Animated.View style={[styles.envelopeBody, envelopeMovement]}>
           <EnvelopeUnderLetter
             openingTime={openingTime}
             sealLetter={sealLetter}
@@ -187,26 +187,26 @@ export function Envelope({
             onPress={handlePress}
             onPressIn={pressIn}
             onPressOut={letGo}
-            style={[looks.pressArea, isOpen && looks.pressAreaUnderLetter]}
+            style={[styles.pressArea, isOpen && styles.pressAreaUnderLetter]}
           />
 
           <Animated.View
             aria-hidden
             pointerEvents="none"
             style={[
-              looks.closeWords,
+              styles.closeWords,
               { opacity: followMoment(openingTime, 'wordsAppear') },
             ]}
           >
-            <Text numberOfLines={1} style={looks.closeLabel}>
+            <Text numberOfLines={1} style={styles.closeLabel}>
               {closeLabel}
             </Text>
           </Animated.View>
         </Animated.View>
       </View>
 
-      <View pointerEvents="box-none" style={looks.letterRow}>
-        <View pointerEvents="none" style={looks.leastLetterHeight} />
+      <View pointerEvents="box-none" style={styles.letterRow}>
+        <View pointerEvents="none" style={styles.leastLetterHeight} />
         <PlacedLetter
           isOpen={isOpen}
           openingTime={openingTime}
@@ -217,10 +217,10 @@ export function Envelope({
         </PlacedLetter>
       </View>
 
-      <View pointerEvents="none" style={looks.visiblePocket} />
+      <View pointerEvents="none" style={styles.visiblePocket} />
 
       <View aria-hidden pointerEvents="none" style={envelopePlace}>
-        <Animated.View style={[looks.envelopeBody, envelopeMovement]}>
+        <Animated.View style={[styles.envelopeBody, envelopeMovement]}>
           <EnvelopeOverLetter
             openingTime={openingTime}
             sealLetter={sealLetter}
@@ -232,7 +232,7 @@ export function Envelope({
 }
 
 function EnvelopeUnderLetter({ openingTime, sealLetter }: EnvelopePartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const flapTurn = followMoment(openingTime, 'flapOpens')
 
   const flapInSight = flapTurn.interpolate({
@@ -246,18 +246,18 @@ function EnvelopeUnderLetter({ openingTime, sealLetter }: EnvelopePartProps) {
   })
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.layer}>
-      <View style={looks.envelopeShadow} />
+    <View aria-hidden pointerEvents="none" style={styles.layer}>
+      <View style={styles.envelopeShadow} />
 
-      <View collapsable={false} style={looks.layer}>
+      <View collapsable={false} style={styles.layer}>
         <Animated.View
           style={[
-            looks.turningFlap,
+            styles.turningFlap,
             { opacity: flapInSight, transform: describeFlapTurn(flapTurn) },
           ]}
         >
           <OpenFlapDrawing />
-          <Animated.View style={[looks.layer, { opacity: flapShade }]}>
+          <Animated.View style={[styles.layer, { opacity: flapShade }]}>
             <FlapShadeDrawing />
           </Animated.View>
         </Animated.View>
@@ -272,7 +272,7 @@ function EnvelopeUnderLetter({ openingTime, sealLetter }: EnvelopePartProps) {
 // The pocket is drawn a second time over the letter and goes away the moment
 // the letter has left it. That puts the letter in front without a jump.
 function EnvelopeOverLetter({ openingTime, sealLetter }: EnvelopePartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const flapTurn = followMoment(openingTime, 'flapOpens')
   const sealBreak = followMoment(openingTime, 'sealBreaks')
 
@@ -299,29 +299,29 @@ function EnvelopeOverLetter({ openingTime, sealLetter }: EnvelopePartProps) {
   return (
     <>
       <Animated.View
-        style={[looks.layer, { opacity: describePocketInFront(openingTime) }]}
+        style={[styles.layer, { opacity: describePocketInFront(openingTime) }]}
       >
         <Pocket openingTime={openingTime} sealLetter={sealLetter} />
       </Animated.View>
 
-      <Animated.View style={[looks.layer, { opacity: flapShadow }]}>
+      <Animated.View style={[styles.layer, { opacity: flapShadow }]}>
         <FlapShadowDrawing />
       </Animated.View>
 
-      <View collapsable={false} style={looks.layer}>
+      <View collapsable={false} style={styles.layer}>
         <Animated.View
           style={[
-            looks.turningFlap,
+            styles.turningFlap,
             { opacity: flapInSight, transform: describeFlapTurn(flapTurn) },
           ]}
         >
           <ClosedFlapDrawing />
-          <Animated.View style={[looks.layer, { opacity: flapShade }]}>
+          <Animated.View style={[styles.layer, { opacity: flapShade }]}>
             <FlapShadeDrawing />
           </Animated.View>
           <Animated.View
             style={[
-              looks.layer,
+              styles.layer,
               { transform: describeSealHalf(sealBreak, 'upperHalf') },
             ]}
           >
@@ -330,7 +330,7 @@ function EnvelopeOverLetter({ openingTime, sealLetter }: EnvelopePartProps) {
         </Animated.View>
       </View>
 
-      <Animated.View style={[looks.layer, { opacity: wholeSeal }]}>
+      <Animated.View style={[styles.layer, { opacity: wholeSeal }]}>
         <SealDrawing letter={sealLetter} part="whole" />
       </Animated.View>
     </>
@@ -338,15 +338,15 @@ function EnvelopeOverLetter({ openingTime, sealLetter }: EnvelopePartProps) {
 }
 
 function Pocket({ openingTime, sealLetter }: EnvelopePartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const sealBreak = followMoment(openingTime, 'sealBreaks')
 
   return (
-    <View style={looks.layer}>
+    <View style={styles.layer}>
       <PocketDrawing />
       <Animated.View
         style={[
-          looks.layer,
+          styles.layer,
           { transform: describeSealHalf(sealBreak, 'lowerHalf') },
         ]}
       >
@@ -363,7 +363,7 @@ function PlacedLetter({
   sealLetter,
   stage,
 }: PlacedLetterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMeasured = stage.height > 0
   const isHidden = isOpen == false
   const letterPath = measureLetterPath(stage)
@@ -438,29 +438,29 @@ function PlacedLetter({
       inert={isHidden}
       pointerEvents={pickPointerEvents(isHidden)}
       style={[
-        looks.letter,
+        styles.letter,
         isMeasured && letterMovement,
-        isMeasured == false && isHidden && looks.notDrawnYet,
+        isMeasured == false && isHidden && styles.notDrawnYet,
       ]}
     >
       <Animated.View
         style={[
-          looks.letterShadow,
+          styles.letterShadow,
           { opacity: forward, transform: [{ scaleY: shadowLength }] },
         ]}
       />
 
       <Animated.View
         style={[
-          looks.letterWindow,
+          styles.letterWindow,
           { transform: [{ translateY: windowShift }] },
         ]}
       >
         <Animated.View
-          style={[looks.paper, { transform: [{ translateY: hiddenHalf }] }]}
+          style={[styles.paper, { transform: [{ translateY: hiddenHalf }] }]}
         >
-          <View style={looks.paperLight} />
-          <View style={looks.crease} />
+          <View style={styles.paperLight} />
+          <View style={styles.crease} />
           {children}
         </Animated.View>
       </Animated.View>
@@ -469,11 +469,11 @@ function PlacedLetter({
         aria-hidden
         collapsable={false}
         pointerEvents="none"
-        style={looks.layer}
+        style={styles.layer}
       >
         <Animated.View
           style={[
-            looks.lowerHalf,
+            styles.lowerHalf,
             {
               opacity: wordsCover,
               transform: [
@@ -483,14 +483,14 @@ function PlacedLetter({
             },
           ]}
         >
-          <View style={looks.paperLight} />
+          <View style={styles.paperLight} />
           <Animated.View
-            style={[looks.monogramPlace, { opacity: monogramInSight }]}
+            style={[styles.monogramPlace, { opacity: monogramInSight }]}
           >
-            <Text style={looks.monogram}>{sealLetter}</Text>
+            <Text style={styles.monogram}>{sealLetter}</Text>
           </Animated.View>
           <Animated.View
-            style={[looks.paperShade, { opacity: lowerHalfShade }]}
+            style={[styles.paperShade, { opacity: lowerHalfShade }]}
           />
         </Animated.View>
       </View>
@@ -508,10 +508,10 @@ const WIDEST_ENVELOPE = 380
 const PAPER_LIGHT = 'rgba(255, 255, 255, 0.18)'
 const PAPER_SHADE = '#000000'
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const paperCorner = design.radiusMedium / 3
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     stage: {
       width: '100%',
       maxWidth: WIDEST_ENVELOPE,
@@ -687,7 +687,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function followMoment(
@@ -815,4 +815,4 @@ function pickPressLabel({ isOpen, label, closeLabel }: PressLabels): string {
   return label
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -23,8 +23,8 @@ export function LargeSwitch() {
   const [isOn, setIsOn] = useState(true)
 
   return (
-    <View style={looks.plate}>
-      <View style={looks.switch} testID="rows-inverse">
+    <View style={styles.plate}>
+      <View style={styles.switch} testID="rows-inverse">
         <Switch
           checked={isOn}
           entrance="none"
@@ -38,8 +38,8 @@ export function LargeSwitch() {
 
 export function LargeSlider() {
   return (
-    <View style={looks.widePlate}>
-      <View style={looks.slider} testID="rows-inverse">
+    <View style={styles.widePlate}>
+      <View style={styles.slider} testID="rows-inverse">
         <Slider
           defaultValue={[28, 72]}
           entrance="none"
@@ -52,10 +52,10 @@ export function LargeSlider() {
 
 export function People() {
   return (
-    <View style={looks.people}>
+    <View style={styles.people}>
       {small.people.map(function showPerson(person) {
         return (
-          <View key={person} style={looks.person}>
+          <View key={person} style={styles.person}>
             <Avatar blinks={true} entrance="none" name={person} size="xl" />
           </View>
         )
@@ -68,7 +68,7 @@ export function Stars() {
   const [stars, setStars] = useState(4)
 
   return (
-    <View style={looks.stars}>
+    <View style={styles.stars}>
       <RatingStars entrance="none" value={stars} onValueChange={setStars} />
     </View>
   )
@@ -133,7 +133,7 @@ export function SixDigits() {
 
 const PLATE_CORNER = 40
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     height: 250,
     alignItems: 'center',

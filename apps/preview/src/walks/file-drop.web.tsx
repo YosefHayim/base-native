@@ -78,28 +78,30 @@ export function FileDrop({ hint, onFiles, children }: FileDropProps) {
   }, [])
 
   return (
-    <View ref={place} style={looks.place}>
+    <View ref={place} style={styles.place}>
       {children}
 
       {isOver && (
         <View
           pointerEvents="none"
           style={[
-            looks.over,
+            styles.over,
             {
               borderColor: design.foreground,
               backgroundColor: design.background,
             },
           ]}
         >
-          <Text style={[looks.hint, { color: design.foreground }]}>{hint}</Text>
+          <Text style={[styles.hint, { color: design.foreground }]}>
+            {hint}
+          </Text>
         </View>
       )}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     flex: 1,
     minHeight: 0,

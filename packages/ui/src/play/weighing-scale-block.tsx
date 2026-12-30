@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepFinger } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -69,7 +69,7 @@ export function WeightBlock({
   onMove,
   onAirChange,
 }: WeightBlockProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [heldAt, setHeldAt] = useState<BlockGoal | null>(null)
   const finger = useRef<FingerStart>({ pageX: 0, pageY: 0 })
@@ -174,7 +174,7 @@ export function WeightBlock({
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponderCapture={rememberFinger}
       pointerEvents={pickPointerEvents(isHeld)}
-      style={[looks.place, place]}
+      style={[styles.place, place]}
     >
       <Pressable
         accessibilityLabel={spokenName}
@@ -183,19 +183,19 @@ export function WeightBlock({
         onKeyDown={handleKeyDown}
         onPress={moveToOtherSide}
         style={[
-          looks.block,
-          disabled && looks.stillBlock,
-          isInAir && looks.liftedBlock,
-          isAmountLong && looks.blockWithLongAmount,
+          styles.block,
+          disabled && styles.stillBlock,
+          isInAir && styles.liftedBlock,
+          isAmountLong && styles.blockWithLongAmount,
         ]}
       >
         <Text
           numberOfLines={countLabelLines(isAmountLong)}
-          style={[looks.label, isAmountLong && looks.labelOverAmount]}
+          style={[styles.label, isAmountLong && styles.labelOverAmount]}
         >
           {label}
         </Text>
-        <Text numberOfLines={1} style={looks.amount}>
+        <Text numberOfLines={1} style={styles.amount}>
           {amount}
         </Text>
       </Pressable>
@@ -347,8 +347,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       width: '46%',
@@ -399,7 +399,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Every block is iron: light lies on its upper edge and shade on its lower one.
@@ -407,4 +407,4 @@ const LIGHT_FROM_ABOVE =
   'inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(128, 128, 128, 0.35)'
 const SHADE_BELOW = 'inset 0 -3px 0 rgba(0, 0, 0, 0.22)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

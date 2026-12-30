@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { ColumnSide, TableBlock } from './markdown-blocks'
 import { type ColumnWidth, measureColumns } from './markdown-columns'
 import { MarkdownPhrases } from './markdown-phrases'
@@ -20,7 +20,7 @@ interface TableRowProps {
 }
 
 export function MarkdownTable({ table, isStillWriting }: MarkdownTableProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const letterSize = useLetterSize()
   const columns = measureColumns([table.header, ...table.rows], letterSize)
   const leastWidth = columns.reduce(function addColumn(width, column) {
@@ -29,13 +29,13 @@ export function MarkdownTable({ table, isStillWriting }: MarkdownTableProps) {
 
   // Long cells wrap first. Only a table that is still too wide scrolls.
   return (
-    <View style={looks.box}>
+    <View style={styles.box}>
       <ScrollView
-        contentContainerStyle={[looks.wide, { minWidth: leastWidth }]}
+        contentContainerStyle={[styles.wide, { minWidth: leastWidth }]}
         horizontal
         showsHorizontalScrollIndicator={false}
       >
-        <View role="table" style={looks.table}>
+        <View role="table" style={styles.table}>
           <TableRow
             cells={table.header}
             columns={columns}
@@ -71,10 +71,10 @@ function TableRow({
   isHeader = false,
   isStillWriting = false,
 }: TableRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View role="row" style={[looks.row, isHeader == false && looks.laterRow]}>
+    <View role="row" style={[styles.row, isHeader == false && styles.laterRow]}>
       {cells.map(function showCell(words, column) {
         const widthLook = {
           flexBasis: columns[column]?.wished,
@@ -86,13 +86,13 @@ function TableRow({
           <View
             key={cellKey}
             role={pickCellRole(isHeader)}
-            style={[looks.cell, widthLook]}
+            style={[styles.cell, widthLook]}
           >
             <MarkdownPhrases
               isStillWriting={isStillWriting}
               style={[
-                pickSideLook(sides[column], looks),
-                isHeader && looks.headerWords,
+                pickSideLook(sides[column], styles),
+                isHeader && styles.headerWords,
               ]}
               words={words}
             />
@@ -111,8 +111,8 @@ function pickCellRole(isHeader: boolean): 'columnheader' | 'cell' {
   return 'cell'
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     box: {
       overflow: 'hidden',
       borderWidth: 1,
@@ -157,22 +157,22 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickSideLook(side: ColumnSide | undefined, looks: Looks) {
+function pickSideLook(side: ColumnSide | undefined, styles: Styles) {
   switch (side) {
     case 'center':
-      return looks.center
+      return styles.center
 
     case 'end':
-      return looks.end
+      return styles.end
 
     default:
-      return looks.start
+      return styles.start
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

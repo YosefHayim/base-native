@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -58,7 +58,7 @@ export function Poll({
   words: passedWords,
   style,
 }: PollProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('poll', englishPollWords, passedWords)
   const [answer, changeAnswer] = useOwnValue(value, defaultValue, onValueChange)
 
@@ -163,23 +163,23 @@ export function Poll({
   }
 
   return (
-    <View style={[looks.frame, disabled && looks.disabled, style]}>
-      <View style={looks.heading}>
-        <Text style={looks.question}>{label}</Text>
-        {description != null && <Text style={looks.quiet}>{description}</Text>}
+    <View style={[styles.frame, disabled && styles.disabled, style]}>
+      <View style={styles.heading}>
+        <Text style={styles.question}>{label}</Text>
+        {description != null && <Text style={styles.quiet}>{description}</Text>}
       </View>
 
-      <View aria-label={label} role={groupRole} style={looks.options}>
+      <View aria-label={label} role={groupRole} style={styles.options}>
         {options.map(drawOption)}
       </View>
 
-      <View style={looks.footer}>
-        <View style={looks.facts}>
-          <MovingNumber usualEffect="count" style={looks.quiet}>
+      <View style={styles.footer}>
+        <View style={styles.facts}>
+          <MovingNumber usualEffect="count" style={styles.quiet}>
             {words.votes(sumVotes(counts))}
           </MovingNumber>
-          {timeWords != '' && <View style={looks.point} />}
-          {timeWords != '' && <Text style={looks.quiet}>{timeWords}</Text>}
+          {timeWords != '' && <View style={styles.point} />}
+          {timeWords != '' && <Text style={styles.quiet}>{timeWords}</Text>}
         </View>
 
         {isCollecting && (
@@ -207,8 +207,8 @@ export function Poll({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 16,
@@ -256,7 +256,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

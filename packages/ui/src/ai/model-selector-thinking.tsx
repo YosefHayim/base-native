@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRadioKeys } from '../hooks/use-radio-keys'
@@ -22,19 +22,19 @@ interface ThinkingBarsProps {
 
 // The thinking time as four rising bars, where a word has no room.
 export function ThinkingBars({ level }: ThinkingBarsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const levelPlace = LEVELS_BY_LENGTH.indexOf(level)
 
   return (
-    <View style={looks.bars}>
+    <View style={styles.bars}>
       {LEVELS_BY_LENGTH.map(function drawBar(barLevel, place) {
         return (
           <View
             key={barLevel}
             style={[
-              looks.bar,
+              styles.bar,
               { height: LOWEST_BAR + place * BAR_STEP },
-              place <= levelPlace && looks.filledBar,
+              place <= levelPlace && styles.filledBar,
             ]}
           />
         )
@@ -61,23 +61,23 @@ export function ThinkingChoice({
   words,
   onChoose,
 }: ThinkingChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { thinking = [] } = model
 
   return (
-    <View style={looks.section}>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{words.thinking}</Text>
+    <View style={styles.section}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{words.thinking}</Text>
         {chosenThinking?.note != null && (
-          <MovingNumber style={looks.note} usualEffect="roll">
+          <MovingNumber style={styles.note} usualEffect="roll">
             {chosenThinking.note}
           </MovingNumber>
         )}
       </View>
 
       {chosenThinking == null && (
-        <View style={looks.nothingToChoose}>
-          <Text style={looks.note}>
+        <View style={styles.nothingToChoose}>
+          <Text style={styles.note}>
             {words.answersAtOnce.replace('{model}', model.name)}
           </Text>
         </View>
@@ -110,7 +110,7 @@ function LevelTrack({
   onChoose,
 }: LevelTrackProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   function chooseLevel(pressedLevel: string) {
@@ -137,9 +137,9 @@ function LevelTrack({
       accessibilityLabel={words.thinking}
       key={String(isRightToLeft)}
       role="radiogroup"
-      style={looks.track}
+      style={styles.track}
     >
-      <View style={looks.levels} {...marker.touches}>
+      <View style={styles.levels} {...marker.touches}>
         {marker.goal != null && (
           <MovingMarker
             goal={marker.goal}
@@ -161,14 +161,14 @@ function LevelTrack({
               aria-checked={level == chosenLevel}
               hitSlop={TRACK_PADDING + 2}
               key={level}
-              style={looks.level}
+              style={styles.level}
               onLayout={onLayout}
             >
               <Text
                 numberOfLines={1}
                 style={[
-                  looks.levelName,
-                  level == marker.shownValue && looks.chosenLevelName,
+                  styles.levelName,
+                  level == marker.shownValue && styles.chosenLevelName,
                 ]}
               >
                 {words[level]}
@@ -184,8 +184,8 @@ function LevelTrack({
 const TRACK_PADDING = 3
 const TRACK_HEIGHT = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bars: {
       flexDirection: 'row',
       alignItems: 'flex-end',
@@ -259,7 +259,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

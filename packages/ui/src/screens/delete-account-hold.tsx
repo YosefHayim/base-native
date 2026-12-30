@@ -10,9 +10,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
@@ -45,7 +45,7 @@ export function DeleteHoldButton({
   onHeld,
 }: DeleteHoldButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
@@ -147,30 +147,33 @@ export function DeleteHoldButton({
         aria-disabled={isWaiting}
         delayLongPress={HOLD_MILLISECONDS}
         disabled={isWaiting}
-        style={looks.button}
+        style={styles.button}
         onLayout={rememberWidth}
         onLongPress={finishHolding}
         onPress={pressShortly}
         onPressIn={startHolding}
         onPressOut={letGo}
       >
-        <Text numberOfLines={1} style={looks.label}>
+        <Text numberOfLines={1} style={styles.label}>
           {label}
         </Text>
 
         {width > 0 && (
           <Animated.View
             aria-hidden={true}
-            style={[looks.plate, { transform: [{ translateX: plateShift }] }]}
+            style={[styles.plate, { transform: [{ translateX: plateShift }] }]}
           >
             <Animated.View
-              style={[looks.words, { transform: [{ translateX: wordShift }] }]}
+              style={[styles.words, { transform: [{ translateX: wordShift }] }]}
             >
               {isWaiting && (
                 <ActivityIndicator color={design.destructiveForeground} />
               )}
               {isWaiting == false && (
-                <Text numberOfLines={1} style={[looks.label, looks.plateLabel]}>
+                <Text
+                  numberOfLines={1}
+                  style={[styles.label, styles.plateLabel]}
+                >
                   {label}
                 </Text>
               )}
@@ -187,8 +190,8 @@ export function DeleteHoldButton({
 // Long enough to read the numbers going down, and to change your mind.
 const HOLD_MILLISECONDS = 2400
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       height: 52,
       overflow: 'hidden',
@@ -224,7 +227,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

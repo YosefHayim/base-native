@@ -2,7 +2,11 @@ import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { mixAmounts, useGlide } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -63,7 +67,7 @@ export function Flashcards({
   style,
   entrance,
 }: FlashcardsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords('flashcards', englishFlashcardsWords, passedWords)
   const [answers, changeAnswers] = useOwnValue(
@@ -133,10 +137,10 @@ export function Flashcards({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <View style={looks.heading}>
-        <View style={looks.progress}>
-          <MovingNumber effect={numberEffect} style={looks.count}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <View style={styles.heading}>
+        <View style={styles.progress}>
+          <MovingNumber effect={numberEffect} style={styles.count}>
             {words.known(progress.known, progress.total)}
           </MovingNumber>
           <KnownBar progress={progress} />
@@ -189,7 +193,7 @@ interface KnownBarProps {
 
 // The full part is known. The pale part was seen and comes back.
 function KnownBar({ progress }: KnownBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { known, comingBack, total } = progress
   const amounts = [known, comingBack, total - known - comingBack]
   const shownAmounts = useGlide({
@@ -200,9 +204,9 @@ function KnownBar({ progress }: KnownBarProps) {
   const [shownKnown = 0, shownComingBack = 0, shownRest = 0] = shownAmounts
 
   return (
-    <View aria-hidden={true} style={looks.track}>
-      <View style={[looks.known, { flexGrow: shownKnown }]} />
-      <View style={[looks.comingBack, { flexGrow: shownComingBack }]} />
+    <View aria-hidden={true} style={styles.track}>
+      <View style={[styles.known, { flexGrow: shownKnown }]} />
+      <View style={[styles.comingBack, { flexGrow: shownComingBack }]} />
       <View style={{ flexGrow: shownRest }} />
     </View>
   )
@@ -218,8 +222,8 @@ function nameView(isFinished: boolean) {
 
 const NO_ANSWERS: readonly FlashcardAnswer[] = []
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: 12,
@@ -255,7 +259,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

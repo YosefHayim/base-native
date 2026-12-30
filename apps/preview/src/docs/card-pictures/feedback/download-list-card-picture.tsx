@@ -10,7 +10,7 @@ export function DownloadListCardPicture() {
     <DownloadList
       downloads={CARD_PICTURE_DOWNLOADS}
       entrance="none"
-      style={looks.card}
+      style={styles.card}
       onPause={doNothing}
     />
   )
@@ -19,7 +19,7 @@ export function DownloadListCardPicture() {
 // The whole card of the list leads to the page of the component.
 function doNothing() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 270,
     alignSelf: 'center',

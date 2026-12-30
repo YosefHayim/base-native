@@ -19,12 +19,12 @@ export function PillPackCardPicture() {
       defaultValue={['mon', 'tue']}
       doses={doses}
       label={copy.sampleLabel}
-      style={looks.pack}
+      style={styles.pack}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pack: {
     width: 200,
     alignSelf: 'center',

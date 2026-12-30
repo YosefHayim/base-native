@@ -25,11 +25,11 @@ export function FlyingProgressShowcase() {
 
   return (
     <ShowcaseSheet>
-      <FlyingProgress jobs={jobs} onRetry={retry} style={looks.room}>
-        <View style={looks.heading}>
-          <View style={looks.words}>
-            <Text style={looks.title}>{copy.showcaseTitle}</Text>
-            <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <FlyingProgress jobs={jobs} onRetry={retry} style={styles.room}>
+        <View style={styles.heading}>
+          <View style={styles.words}>
+            <Text style={styles.title}>{copy.showcaseTitle}</Text>
+            <Text style={styles.line}>{copy.showcaseLine}</Text>
           </View>
 
           <FlyingProgressTarget
@@ -59,16 +59,16 @@ export function FlyingProgressShowcase() {
             }
 
             return (
-              <View key={file.id} style={looks.file}>
-                <View style={looks.sign}>
+              <View key={file.id} style={styles.file}>
+                <View style={styles.sign}>
                   <Icon height={20} name={file.icon} width={20} />
                 </View>
 
-                <View style={looks.words}>
-                  <Text numberOfLines={1} style={looks.name}>
+                <View style={styles.words}>
+                  <Text numberOfLines={1} style={styles.name}>
                     {name}
                   </Text>
-                  <Text style={looks.line}>{size}</Text>
+                  <Text style={styles.line}>{size}</Text>
                 </View>
 
                 <FlyingProgressStart id={file.id}>
@@ -91,7 +91,7 @@ export function FlyingProgressShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     gap: 20,
   },

@@ -6,7 +6,7 @@ import { trophyScene } from 'touchmade/illustration-trophy'
 
 export function IllustrationCardPicture() {
   return (
-    <View style={looks.scenes}>
+    <View style={styles.scenes}>
       <Illustration animated={false} entrance="none" size="sm" subject="box" />
       <Illustration
         animated={false}
@@ -30,7 +30,7 @@ export function IllustrationCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scenes: {
     width: 208,
     flexDirection: 'row',

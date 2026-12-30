@@ -19,10 +19,10 @@ export function ItemCardPicture() {
       cardPictureHeight={itemCardPictureHeight}
       cardPictureWidth={itemCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <Item entrance="none" variant="outline">
           <ItemMedia variant="icon">
-            <Text style={looks.words}>{copy.mediaMark}</Text>
+            <Text style={styles.words}>{copy.mediaMark}</Text>
           </ItemMedia>
 
           <ItemContent>
@@ -31,7 +31,7 @@ export function ItemCardPicture() {
           </ItemContent>
 
           <ItemActions>
-            <Text style={looks.words}>{copy.actionLabel}</Text>
+            <Text style={styles.words}>{copy.actionLabel}</Text>
           </ItemActions>
         </Item>
       </View>
@@ -43,7 +43,7 @@ const shortDescription = 'Updated today.'
 const itemCardPictureWidth = 280
 const itemCardPictureHeight = 120
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

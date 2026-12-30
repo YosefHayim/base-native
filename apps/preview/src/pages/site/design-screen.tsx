@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useSyncExternalStore } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import {
   type AppKit,
@@ -15,7 +15,7 @@ import { DesignEditor } from '@/design-editor/editor'
 import { PageTitle } from '@/docs/shell/page-title'
 
 export function DesignScreen() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const router = useRouter()
   const address: KitAddress = useLocalSearchParams()
   const isAddressKnown = useIsAddressKnown()
@@ -26,19 +26,19 @@ export function DesignScreen() {
   }
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <PageTitle title={copy.searchTitle} />
 
-      <View style={looks.heading}>
-        <Text aria-level={1} role="heading" style={looks.title}>
+      <View style={styles.heading}>
+        <Text aria-level={1} role="heading" style={styles.title}>
           {copy.title}
         </Text>
-        <Text style={looks.line}>{copy.description}</Text>
+        <Text style={styles.line}>{copy.description}</Text>
       </View>
 
-      <View style={looks.editor}>
+      <View style={styles.editor}>
         {isAddressKnown && problem != null && (
-          <Text role="alert" style={looks.problem}>
+          <Text role="alert" style={styles.problem}>
             {problem}
           </Text>
         )}
@@ -68,8 +68,8 @@ function isKnownInBuild() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       width: '100%',
       maxWidth: 1480,
@@ -104,7 +104,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

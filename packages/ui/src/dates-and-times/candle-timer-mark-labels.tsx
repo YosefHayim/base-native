@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import {
   type CandleMark,
@@ -32,7 +32,7 @@ export function CandleMarkLabels({
   scale,
   counterweight: isCounterweight = false,
 }: CandleMarkLabelsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const namedMarks = marks.filter(function hasLabel(mark) {
     return mark.label != null && mark.label != ''
@@ -65,7 +65,11 @@ export function CandleMarkLabels({
   return (
     <View
       aria-hidden={isCounterweight}
-      style={[looks.column, columnSize, isCounterweight && looks.counterweight]}
+      style={[
+        styles.column,
+        columnSize,
+        isCounterweight && styles.counterweight,
+      ]}
     >
       {marksFromTop.map(function showLabel(mark, index) {
         const isPassed =
@@ -78,12 +82,12 @@ export function CandleMarkLabels({
         return (
           <View
             key={`${mark.secondsLeft}-${mark.label}`}
-            style={[looks.row, place]}
+            style={[styles.row, place]}
           >
-            <View style={[looks.line, isPassed && looks.linePassed]} />
+            <View style={[styles.line, isPassed && styles.linePassed]} />
             <Text
               numberOfLines={1}
-              style={[looks.label, isPassed && looks.labelPassed]}
+              style={[styles.label, isPassed && styles.labelPassed]}
             >
               {mark.label}
             </Text>
@@ -97,8 +101,8 @@ export function CandleMarkLabels({
 const LABEL_HEIGHT = 20
 const GAP_TO_WAX = 6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       flexShrink: 1,
     },
@@ -134,7 +138,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

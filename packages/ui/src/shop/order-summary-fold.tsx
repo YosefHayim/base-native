@@ -67,9 +67,9 @@ export function OrderSummaryFold({ isOpen, children }: OrderSummaryFoldProps) {
       style={[
         // Always there: a value that no style uses stops moving.
         { opacity: openness },
-        isMoving && looks.moving,
+        isMoving && styles.moving,
         isMoving && { height },
-        isAway && looks.away,
+        isAway && styles.away,
       ]}
     >
       <View onLayout={measureContent}>{children}</View>
@@ -79,7 +79,7 @@ export function OrderSummaryFold({ isOpen, children }: OrderSummaryFoldProps) {
 
 const FOLD_MILLISECONDS = 200
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   moving: {
     overflow: 'hidden',
     pointerEvents: 'none',

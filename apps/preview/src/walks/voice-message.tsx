@@ -23,7 +23,7 @@ export function VoiceMessage({ file }: VoiceMessageProps) {
       playing={sound.isPlaying}
       position={sound.position - startsAt}
       seconds={seconds}
-      style={looks.note}
+      style={styles.note}
       onPlayingChange={sound.setIsPlaying}
       onSeek={function moveInNote(place) {
         sound.setPosition(startsAt + place)
@@ -32,7 +32,7 @@ export function VoiceMessage({ file }: VoiceMessageProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   note: {
     width: 256,
     maxWidth: '100%',

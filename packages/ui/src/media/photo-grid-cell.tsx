@@ -14,7 +14,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -55,7 +55,7 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
   onFocus,
 }: PhotoCellProps<Photo>) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const cellRef = useRef<ComponentRef<typeof View>>(null)
   const choice = useAnimatedValue(Number(isChosen))
@@ -72,11 +72,11 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
           accessibilityIgnoresInvertColors
           alt=""
           source={{ uri: photo.address ?? '' }}
-          style={looks.image}
+          style={styles.image}
         />
       )
     },
-    [photo, renderPhoto, looks],
+    [photo, renderPhoto, styles],
   )
 
   const isSmall = side < SMALL_SIDE
@@ -164,28 +164,28 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
       onPress={press}
       ref={cellRef}
       style={[
-        looks.cell,
-        isChosen && looks.chosenCell,
+        styles.cell,
+        isChosen && styles.chosenCell,
         { start: left, top, width: side, height: side },
       ]}
       tabIndex={pickTabIndex()}
     >
       <Animated.View
         style={[
-          looks.photo,
-          isChosen && looks.chosenPhoto,
+          styles.photo,
+          isChosen && styles.chosenPhoto,
           { transform: [{ scale: shrink }] },
         ]}
       >
         {picture}
       </Animated.View>
 
-      {isSelecting && isSmall == false && <View style={looks.emptyBadge} />}
+      {isSelecting && isSmall == false && <View style={styles.emptyBadge} />}
 
       <Animated.View
         style={[
-          looks.badge,
-          isSmall && looks.smallBadge,
+          styles.badge,
+          isSmall && styles.smallBadge,
           { width: badgeSide, height: badgeSide },
           { opacity: choice, transform: [{ scale: choice }] },
         ]}
@@ -219,8 +219,8 @@ const LONG_PRESS_MILLISECONDS = 320
 const EMPTY_RING = 'rgba(255, 255, 255, 0.9)'
 const EMPTY_SHADE = 'rgba(0, 0, 0, 0.18)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     cell: {
       position: 'absolute',
       backgroundColor: design.secondary,
@@ -278,7 +278,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -26,7 +26,7 @@ export function IndexBarExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.groupsNote} title={copy.groupsTitle}>
         <ExampleCase api={copy.leadingApi} name={copy.leadingName} span="half">
-          <IndexBar entrance="none" groups={sampleGroups} style={looks.bar} />
+          <IndexBar entrance="none" groups={sampleGroups} style={styles.bar} />
         </ExampleCase>
 
         <ExampleCase api={copy.movedApi} name={copy.movedName} span="half">
@@ -34,7 +34,7 @@ export function IndexBarExamples() {
             entrance="none"
             groups={sampleGroups}
             value={copy.letterC}
-            style={looks.bar}
+            style={styles.bar}
           />
         </ExampleCase>
 
@@ -54,10 +54,10 @@ function RailBesideOwnContent() {
   })
 
   return (
-    <View style={looks.ownContent}>
-      <View style={looks.words}>
-        <Text style={looks.names}>{chosenGroup?.names.join('\n')}</Text>
-        <Text style={looks.hint}>{copy.railWords}</Text>
+    <View style={styles.ownContent}>
+      <View style={styles.words}>
+        <Text style={styles.names}>{chosenGroup?.names.join('\n')}</Text>
+        <Text style={styles.hint}>{copy.railWords}</Text>
       </View>
 
       <IndexBar
@@ -72,7 +72,7 @@ function RailBesideOwnContent() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bar: {
     alignSelf: 'stretch',
     width: '100%',

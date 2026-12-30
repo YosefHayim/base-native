@@ -9,11 +9,11 @@ import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 export function PollShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.group}>
+      <View style={styles.group}>
         <Avatar entrance="none" name={copy.showcaseAskedBy} size="lg" />
-        <View style={looks.groupWords}>
-          <Text style={looks.name}>{copy.showcaseGroup}</Text>
-          <Text style={looks.quiet}>{copy.showcaseGroupNote}</Text>
+        <View style={styles.groupWords}>
+          <Text style={styles.name}>{copy.showcaseGroup}</Text>
+          <Text style={styles.quiet}>{copy.showcaseGroupNote}</Text>
         </View>
       </View>
 
@@ -23,12 +23,12 @@ export function PollShowcase() {
         secondsLeft={copy.showcaseSeconds}
       />
 
-      <Text style={looks.quiet}>{copy.showcaseHint}</Text>
+      <Text style={styles.quiet}>{copy.showcaseHint}</Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   group: {
     flexDirection: 'row',
     alignItems: 'center',

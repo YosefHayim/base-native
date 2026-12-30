@@ -20,7 +20,7 @@ import {
 function showScrollerLine(line: string) {
   return (
     <MessageScrollerItem key={line}>
-      <Text style={looks.line}>{line}</Text>
+      <Text style={styles.line}>{line}</Text>
     </MessageScrollerItem>
   )
 }
@@ -31,9 +31,9 @@ export function MessageScrollerExamples() {
       <ExampleGroup note={copy.columnNote} title={copy.columnTitle}>
         <ExampleCase api={copy.columnApi} name={copy.columnName} span="half">
           <MessageScrollerProvider>
-            <MessageScroller entrance="none" style={looks.frame}>
+            <MessageScroller entrance="none" style={styles.frame}>
               <MessageScrollerViewport>
-                <MessageScrollerContent style={looks.lines}>
+                <MessageScrollerContent style={styles.lines}>
                   {copy.lines.map(showScrollerLine)}
                 </MessageScrollerContent>
               </MessageScrollerViewport>
@@ -47,12 +47,12 @@ export function MessageScrollerExamples() {
       <ExampleGroup note={copy.listNote} title={copy.listTitle}>
         <ExampleCase api={copy.listApi} name={copy.listName} span="half">
           <MessageScrollerProvider>
-            <MessageScroller entrance="none" style={looks.frame}>
+            <MessageScroller entrance="none" style={styles.frame}>
               <MessageScrollerList
-                itemStyle={looks.message}
+                itemStyle={styles.message}
                 messages={manyMessages}
                 renderMessage={showMessage}
-                style={looks.list}
+                style={styles.list}
               />
 
               <MessageScrollerButton />
@@ -79,14 +79,14 @@ const manyMessages = Array.from(
 )
 
 function showMessage({ text }: NumberedMessage) {
-  return <Text style={looks.line}>{text}</Text>
+  return <Text style={styles.line}>{text}</Text>
 }
 
 const previewHeight = 176
 const previewWidth = 280
 const frameBorderWidth = 1
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     height: previewHeight,
     width: previewWidth,

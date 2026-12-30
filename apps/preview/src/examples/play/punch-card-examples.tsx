@@ -53,7 +53,7 @@ export function PunchCardExamples() {
 
       <ExampleGroup note={copy.wordsNote} title={copy.wordsTitle}>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.cardWidth}>
+          <View style={styles.cardWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <PunchCard
                 defaultValue={3}
@@ -92,7 +92,7 @@ function CardFromTheTill() {
   }
 
   return (
-    <View style={looks.till}>
+    <View style={styles.till}>
       <PunchCard
         reward={copy.scanReward}
         title={copy.scanCard}
@@ -100,7 +100,7 @@ function CardFromTheTill() {
         value={punches}
       />
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           disabled={punches >= 9}
           label={copy.scanBuy}
@@ -130,7 +130,7 @@ const hebrewWords = {
   howToPunch: 'מנקב את החור הבא',
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   till: {
     width: '100%',
     maxWidth: 380,

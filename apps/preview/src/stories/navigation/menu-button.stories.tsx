@@ -51,7 +51,7 @@ interface MenuOfAppProps {
 
 function ShortMenu() {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <Text>{copy.brand}</Text>
 
       <MenuButton entrance="none" label={copy.menu}>
@@ -65,7 +65,7 @@ function ShortMenu() {
 
 function showLinkMenu() {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <MenuButton entrance="none" label={copy.menu}>
         <MenuButtonItem
           href={BOOK_ADDRESS}
@@ -95,14 +95,14 @@ function RowThatGrows() {
   return (
     <View testID="growing">
       <Text>{copy.team}</Text>
-      {hasNote && <View style={looks.lateNote} />}
+      {hasNote && <View style={styles.lateNote} />}
     </View>
   )
 }
 
 function showGrowingRowMenu() {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <MenuButton entrance="none" label={copy.menu}>
         <RowThatGrows />
         <MenuButtonItem label={copy.findUs} note={copy.findUsNote} />
@@ -124,7 +124,7 @@ function MenuBesideField() {
   }
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <TextInput accessibilityLabel={copy.brand} ref={fieldRef} />
 
       <MenuButton entrance="none" label={copy.menu}>
@@ -177,7 +177,7 @@ function MenuOfApp({ answer }: MenuOfAppProps) {
   }
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <Button entrance="none" label={copy.team} onPress={openFromApp} />
 
       {isOnPage && (
@@ -317,7 +317,7 @@ async function expectForgottenRow({ userEvent }: PlayStep) {
 
 function showLongMenuAtBottom() {
   return (
-    <View style={looks.bottom}>
+    <View style={styles.bottom}>
       <LongMenu />
     </View>
   )
@@ -325,7 +325,7 @@ function showLongMenuAtBottom() {
 
 function LongMenu() {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <Text>{copy.brand}</Text>
 
       <MenuButton entrance="none" label={copy.menu}>
@@ -345,7 +345,7 @@ function GrowingMenu() {
   }
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <MenuButton entrance="none" label={copy.menu}>
         <Button entrance="none" label={copy.team} onPress={addNewRow} />
         <MenuButtonItem label={copy.findUs} note={copy.findUsNote} />
@@ -897,7 +897,7 @@ const findUsWords = `${copy.findUs} ${copy.findUsNote}`
 const [firstCity = ''] = copy.cities
 const LATE_NOTE_HEIGHT = 80
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   lateNote: {
     height: LATE_NOTE_HEIGHT,
   },

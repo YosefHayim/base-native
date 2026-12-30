@@ -17,7 +17,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
@@ -138,7 +138,7 @@ export function CameraCapture({
   entrance,
 }: CameraCaptureProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [currentMode, changeMode] = useOwnValue(mode, defaultMode, onModeChange)
   const [isRecording, setIsRecording] = useOwnValue(
     recording,
@@ -218,23 +218,23 @@ export function CameraCapture({
   }
 
   function pickCornerLook({ pressed }: PressState) {
-    return [looks.corner, pressed && looks.cornerPressed]
+    return [styles.corner, pressed && styles.cornerPressed]
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <View style={looks.picture}>
-        <View style={looks.fill}>{children}</View>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <View style={styles.picture}>
+        <View style={styles.fill}>{children}</View>
 
         {isGridShown && <GridLines />}
 
         <Blink count={pictureCount} />
 
-        <View pointerEvents="box-none" style={looks.top}>
+        <View pointerEvents="box-none" style={styles.top}>
           {isRecording && (
-            <View style={looks.clock}>
-              <View style={looks.clockDot} />
-              <Text style={looks.clockWords}>
+            <View style={styles.clock}>
+              <View style={styles.clockDot} />
+              <Text style={styles.clockWords}>
                 {formatFilmedTime(filmedSeconds)}
               </Text>
             </View>
@@ -245,14 +245,14 @@ export function CameraCapture({
             accessibilityRole="switch"
             aria-checked={isGridShown}
             onPress={switchGrid}
-            style={[looks.gridButton, isGridShown && looks.gridButtonOn]}
+            style={[styles.gridButton, isGridShown && styles.gridButtonOn]}
           >
             <GridMark isOn={isGridShown} />
           </Pressable>
         </View>
 
         {zoomSteps.length > 1 && (
-          <View pointerEvents="box-none" style={looks.zoom}>
+          <View pointerEvents="box-none" style={styles.zoom}>
             <CameraZoomBar
               disabled={disabled}
               label={words.zoom}
@@ -264,7 +264,7 @@ export function CameraCapture({
         )}
       </View>
 
-      <View style={looks.panel}>
+      <View style={styles.panel}>
         <ModeRow
           chosenId={chosenMode?.id}
           disabled={disabled || isRecording}
@@ -274,17 +274,17 @@ export function CameraCapture({
           onChoose={changeMode}
         />
 
-        <View style={looks.buttons}>
-          <View style={looks.side}>
+        <View style={styles.buttons}>
+          <View style={styles.side}>
             {lastPicture != null && lastPicture != false && (
               <Pressable
                 accessibilityLabel={words.lastPicture}
                 accessibilityRole="button"
                 disabled={onLastPicturePress == null}
                 onPress={onLastPicturePress}
-                style={looks.last}
+                style={styles.last}
               >
-                <Entrance key={pictureCount} preset="pop" style={looks.fill}>
+                <Entrance key={pictureCount} preset="pop" style={styles.fill}>
                   {lastPicture}
                 </Entrance>
               </Pressable>
@@ -306,7 +306,7 @@ export function CameraCapture({
             zoomStepCount={zoomSteps.length}
           />
 
-          <View style={looks.side}>
+          <View style={styles.side}>
             {onFlip != null && isRecording == false && (
               <Pressable
                 accessibilityLabel={words.flip}
@@ -366,14 +366,14 @@ function useFilmedSeconds(isRecording: boolean): number {
 }
 
 function GridLines() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View pointerEvents="none" style={looks.fill}>
-      <View style={[looks.standingLine, looks.firstAcross]} />
-      <View style={[looks.standingLine, looks.secondAcross]} />
-      <View style={[looks.lyingLine, looks.firstDown]} />
-      <View style={[looks.lyingLine, looks.secondDown]} />
+    <View pointerEvents="none" style={styles.fill}>
+      <View style={[styles.standingLine, styles.firstAcross]} />
+      <View style={[styles.standingLine, styles.secondAcross]} />
+      <View style={[styles.lyingLine, styles.firstDown]} />
+      <View style={[styles.lyingLine, styles.secondDown]} />
     </View>
   )
 }
@@ -409,7 +409,7 @@ interface BlinkProps {
 
 // The picture goes dark for a blink, so the hand knows it was taken.
 function Blink({ count }: BlinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const darkness = useAnimatedValue(0)
@@ -442,7 +442,7 @@ function Blink({ count }: BlinkProps) {
   return (
     <Animated.View
       pointerEvents="none"
-      style={[looks.fill, looks.dark, { opacity: darkness }]}
+      style={[styles.fill, styles.dark, { opacity: darkness }]}
     />
   )
 }
@@ -465,7 +465,7 @@ function ModeRow({
   hidden,
   onChoose,
 }: ModeRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [lineWidth, setLineWidth] = useState(0)
   const [middles, setMiddles] = useState<ReadonlyMap<string, number>>(new Map())
@@ -532,9 +532,9 @@ function ModeRow({
         key={possibleMode.id}
         onLayout={rememberMiddle}
         onPress={chooseMode}
-        style={looks.mode}
+        style={styles.mode}
       >
-        <Text style={[looks.modeWords, isChosen && looks.chosenModeWords]}>
+        <Text style={[styles.modeWords, isChosen && styles.chosenModeWords]}>
           {possibleMode.label}
         </Text>
       </Pressable>
@@ -548,11 +548,11 @@ function ModeRow({
       aria-label={label}
       importantForAccessibility={pickImportance(hidden)}
       role="radiogroup"
-      style={[looks.modes, hidden && looks.hidden]}
+      style={[styles.modes, hidden && styles.hidden]}
     >
       <Animated.View
         onLayout={rememberLineWidth}
-        style={[looks.modeLine, { transform: [{ translateX: shift }] }]}
+        style={[styles.modeLine, { transform: [{ translateX: shift }] }]}
       >
         {modes.map(renderMode)}
       </Animated.View>
@@ -560,8 +560,8 @@ function ModeRow({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       overflow: 'hidden',
@@ -733,7 +733,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

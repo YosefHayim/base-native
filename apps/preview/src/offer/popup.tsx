@@ -283,7 +283,7 @@ function EmailStub({ offer, stage, words }: EmailStubProps) {
           kind="email"
           label={words.emailLabel}
           placeholder={words.emailExample}
-          style={looks.email}
+          style={styles.email}
           value={email}
           onChangeText={offer.changeEmail}
         />
@@ -346,7 +346,7 @@ function StubMessage({ offer, stage, words }: EmailStubProps) {
   return <p className="offer-message">{words.emailUse}</p>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   email: {
     flexGrow: 1,
     flexShrink: 1,

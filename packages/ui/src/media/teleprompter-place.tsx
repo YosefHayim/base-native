@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -32,7 +32,7 @@ export function PlaceLine({
   onHoldChange,
   onChange,
 }: PlaceLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   // Where the line begins on the screen, known once a finger is down.
@@ -135,13 +135,13 @@ export function PlaceLine({
       onResponderTerminate={letGo}
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponder={takeTouch}
-      style={looks.touchArea}
+      style={styles.touchArea}
       tabIndex={0}
     >
-      <View style={looks.line}>
-        <View style={[looks.spokenLine, filledPart]} />
+      <View style={styles.line}>
+        <View style={[styles.spokenLine, filledPart]} />
       </View>
-      <View style={[looks.knob, knobPlace]} />
+      <View style={[styles.knob, knobPlace]} />
     </View>
   )
 }
@@ -158,8 +158,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     touchArea: {
       flex: 1,
       height: 44,
@@ -192,7 +192,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

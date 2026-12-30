@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -67,7 +67,7 @@ export function StepTrayCard({
   dragHandlers,
 }: StepTrayCardProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const step = steps[stepIndex]
 
@@ -76,13 +76,13 @@ export function StepTrayCard({
   }
 
   function pickRoundLook({ pressed }: PressableStateCallbackType) {
-    return [looks.round, pressed && looks.roundPressed]
+    return [styles.round, pressed && styles.roundPressed]
   }
 
   return (
-    <View style={looks.card}>
-      <View {...dragHandlers} style={looks.top}>
-        <View style={looks.corner}>
+    <View style={styles.card}>
+      <View {...dragHandlers} style={styles.top}>
+        <View style={styles.corner}>
           {stepIndex > 0 && (
             <Pressable
               accessibilityLabel={backLabel}
@@ -105,7 +105,7 @@ export function StepTrayCard({
           accessibilityLabel={spokenPlace}
           accessibilityRole="image"
           accessible
-          style={looks.marks}
+          style={styles.marks}
         >
           {steps.length > 1 &&
             steps.map(function drawMark(markedStep, markIndex) {
@@ -119,7 +119,7 @@ export function StepTrayCard({
             })}
         </View>
 
-        <View style={looks.corner}>
+        <View style={styles.corner}>
           {onClose != null && (
             <Pressable
               accessibilityLabel={closeLabel}
@@ -136,22 +136,22 @@ export function StepTrayCard({
 
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        style={[looks.window, { maxHeight: highestContent }]}
+        style={[styles.window, { maxHeight: highestContent }]}
       >
         <CrossFade milliseconds={STEP_MILLISECONDS} name={step.id}>
           <SlidingStep slidesFrom={slidesFrom}>
             <Text
               accessibilityLiveRegion="polite"
               role="heading"
-              style={looks.title}
+              style={styles.title}
             >
               {step.title}
             </Text>
             {step.description != null && (
-              <Text style={looks.description}>{step.description}</Text>
+              <Text style={styles.description}>{step.description}</Text>
             )}
             {step.content != null && (
-              <View style={looks.content}>{step.content}</View>
+              <View style={styles.content}>{step.content}</View>
             )}
           </SlidingStep>
         </CrossFade>
@@ -174,7 +174,7 @@ export function StepTrayCard({
 
 // A new step comes a little from the side. The one before only fades.
 function SlidingStep({ children, slidesFrom }: SlidingStepProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [arrival] = useState(function createArrival() {
     return new Animated.Value(Number(slidesFrom == 0))
@@ -201,7 +201,7 @@ function SlidingStep({ children, slidesFrom }: SlidingStepProps) {
   })
 
   return (
-    <Animated.View style={[looks.words, { transform: [{ translateX }] }]}>
+    <Animated.View style={[styles.words, { transform: [{ translateX }] }]}>
       {children}
     </Animated.View>
   )
@@ -213,7 +213,7 @@ interface StepMarkProps {
 }
 
 function StepMark({ isCurrent, isPassed }: StepMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [length] = useState(function createLength() {
     return new Animated.Value(Number(isCurrent))
@@ -251,8 +251,8 @@ function StepMark({ isCurrent, isPassed }: StepMarkProps) {
   return (
     <Animated.View
       style={[
-        looks.mark,
-        (isPassed || isCurrent) && looks.passedMark,
+        styles.mark,
+        (isPassed || isCurrent) && styles.passedMark,
         { width },
       ]}
     />
@@ -274,8 +274,8 @@ const ROUND_HIT_SLOP = (44 - ROUND_SIZE) / 2
 const MARK_SIZE = 6
 const MARK_LENGTH = 20
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       gap: design.dialogGap,
       padding: 20,
@@ -346,7 +346,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

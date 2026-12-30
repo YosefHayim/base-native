@@ -7,7 +7,7 @@ import {
   type TextStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -52,7 +52,7 @@ export function TextLink({
   words: passedWords,
   style,
 }: TextLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('textLink', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [isPressed, setIsPressed] = useState(false)
@@ -97,12 +97,12 @@ export function TextLink({
       {...describeWebLink(href, isOutside)}
       accessibilityLabel={spokenWords}
       accessibilityRole="link"
-      style={[looks.link, isPressed && looks.pressed, style]}
+      style={[styles.link, isPressed && styles.pressed, style]}
       onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
     >
-      <Text style={looks.words}>{children}</Text>
+      <Text style={styles.words}>{children}</Text>
       {isOutside && writeArrow(isRightToLeft)}
     </Text>
   )
@@ -150,8 +150,8 @@ function describeWebLink(href: string, isOutside: boolean): object {
   return { href }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     link: {
       color: design.primaryInk,
     },
@@ -163,7 +163,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -41,7 +41,7 @@ export function ValueRows({
   chosenId,
   onChoose,
 }: ValueRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(WIDTH_BEFORE_MEASURED)
 
@@ -66,7 +66,7 @@ export function ValueRows({
     <View
       accessibilityLabel={label}
       role="radiogroup"
-      style={looks.rows}
+      style={styles.rows}
       onLayout={rememberWidth}
     >
       {rows.map(function drawRow(rowValues) {
@@ -135,7 +135,7 @@ function ValueRow({
   readRadioParts,
 }: ValueRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isSwatch = layout == 'swatches'
 
   const isChosenHere = values.some(function isChosen(value) {
@@ -168,7 +168,7 @@ function ValueRow({
   const emptyPlaces = Array.from({ length: rowLength - values.length }).keys()
 
   return (
-    <View style={[looks.row, isSwatch && looks.swatchRow]}>
+    <View style={[styles.row, isSwatch && styles.swatchRow]}>
       {values.map(function drawValue(value) {
         const isChosen = value.id == chosenId
         const { onPress, onPressIn, onPressOut, onLayout } =
@@ -180,7 +180,7 @@ function ValueRow({
             accessibilityLabel={value.spokenLabel}
             aria-checked={isChosen}
             key={value.id}
-            style={[looks.place, isSwatch && looks.swatchPlace]}
+            style={[styles.place, isSwatch && styles.swatchPlace]}
             onLayout={onLayout}
             onPress={onPress}
             onPressIn={onPressIn}
@@ -192,8 +192,8 @@ function ValueRow({
             {isChosen && marker.goal == null && (
               <View
                 style={[
-                  looks.firstOutline,
-                  isSwatch && looks.firstRing,
+                  styles.firstOutline,
+                  isSwatch && styles.firstRing,
                   { borderRadius: markerRadius },
                 ]}
               />
@@ -204,7 +204,7 @@ function ValueRow({
 
       {isSwatch == false &&
         [...emptyPlaces].map(function keepColumn(place) {
-          return <View key={`empty-${place}`} style={looks.place} />
+          return <View key={`empty-${place}`} style={styles.place} />
         })}
 
       {marker.goal != null && (
@@ -212,7 +212,7 @@ function ValueRow({
           goal={marker.goal}
           radius={markerRadius}
           raised={false}
-          style={looks.outline}
+          style={styles.outline}
           thickness={markerThickness}
         />
       )}
@@ -226,14 +226,14 @@ interface ValueProps {
 
 function Swatch({ value }: ValueProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isGone = value.state != 'available'
 
   return (
     <View
       style={[
-        looks.swatch,
-        isGone && looks.goneSwatch,
+        styles.swatch,
+        isGone && styles.goneSwatch,
         { backgroundColor: value.swatch },
       ]}
     >
@@ -267,11 +267,11 @@ interface ChipProps extends ValueProps {
 
 function Chip({ value, isChosen }: ChipProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isGone = value.state != 'available'
 
   return (
-    <View style={[looks.chip, isGone && looks.goneChip]}>
+    <View style={[styles.chip, isGone && styles.goneChip]}>
       {isGone && (
         <Svg height="100%" style={StyleSheet.absoluteFill} width="100%">
           <Line
@@ -288,9 +288,9 @@ function Chip({ value, isChosen }: ChipProps) {
       <Text
         numberOfLines={1}
         style={[
-          looks.chipLabel,
-          isGone && looks.goneLabel,
-          isChosen && looks.chosenLabel,
+          styles.chipLabel,
+          isGone && styles.goneLabel,
+          isChosen && styles.chosenLabel,
         ]}
       >
         {value.label}
@@ -302,8 +302,8 @@ function Chip({ value, isChosen }: ChipProps) {
 const SWATCH_SIZE = 32
 const RING_SIZE = 42
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rows: {
       gap: CHIP_GAP,
     },
@@ -396,9 +396,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const SWATCH_EDGE = 'rgba(128, 128, 128, 0.35)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

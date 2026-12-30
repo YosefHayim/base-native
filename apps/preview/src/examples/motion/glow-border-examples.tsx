@@ -18,7 +18,7 @@ export function GlowBorderExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.whenNote} title={copy.whenTitle}>
         <ExampleCase api={copy.alwaysApi} name={copy.alwaysName} span="third">
-          <GlowBorder style={looks.wide}>
+          <GlowBorder style={styles.wide}>
             <Card entrance="none">
               <CardTitle>{copy.alwaysTitle}</CardTitle>
               <CardDescription>{copy.alwaysLine}</CardDescription>
@@ -47,7 +47,7 @@ export function GlowBorderExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.colorApi} name={copy.colorName} span="third">
-          <GlowBorder color="#0f8a5f" style={looks.wide}>
+          <GlowBorder color="#0f8a5f" style={styles.wide}>
             <Card entrance="none">
               <CardTitle>{copy.colorTitle}</CardTitle>
               <CardDescription>{copy.colorLine}</CardDescription>
@@ -74,7 +74,7 @@ function PhotoCopy() {
   }
 
   return (
-    <GlowBorder active={isCopying} style={looks.wide}>
+    <GlowBorder active={isCopying} style={styles.wide}>
       <Card entrance="none">
         <CardTitle>{copy.workingTitle}</CardTitle>
         <CardDescription>{line}</CardDescription>
@@ -111,7 +111,7 @@ function DeliveryAddress() {
   }
 
   return (
-    <GlowBorder active={isNew} onFinish={forgetChange} once style={looks.wide}>
+    <GlowBorder active={isNew} onFinish={forgetChange} once style={styles.wide}>
       <Card entrance="none">
         <CardTitle>{copy.onceTitle}</CardTitle>
         <CardDescription>{address}</CardDescription>
@@ -137,7 +137,7 @@ function CallButton() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

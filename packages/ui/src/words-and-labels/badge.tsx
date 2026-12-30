@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from './text'
 
@@ -16,13 +16,13 @@ interface BadgeColors {
 }
 
 interface BadgeLook {
-  plate: Looks['defaultPlate']
-  label: Looks['defaultLabel']
+  plate: Styles['defaultPlate']
+  label: Styles['defaultLabel']
 }
 
 interface BadgeChildProps {
   children: ReactNode
-  labelLook: Looks['defaultLabel']
+  labelLook: Styles['defaultLabel']
 }
 
 interface BadgeProps {
@@ -33,11 +33,11 @@ interface BadgeProps {
 }
 
 function BadgeChild({ children, labelLook }: BadgeChildProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
     return (
-      <Text numberOfLines={1} style={[looks.label, labelLook]}>
+      <Text numberOfLines={1} style={[styles.label, labelLook]}>
         {children}
       </Text>
     )
@@ -52,19 +52,19 @@ export function Badge({
   variant = 'primary',
   entrance,
 }: BadgeProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickBadgeLook(variant, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickBadgeLook(variant, styles)
 
   return (
     <Entrance preset={entrance}>
-      <View style={[looks.plate, chosenLook.plate, style]}>
+      <View style={[styles.plate, chosenLook.plate, style]}>
         <BadgeChild labelLook={chosenLook.label}>{children}</BadgeChild>
       </View>
     </Entrance>
   )
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const defaultColors = pickBadgeColors('primary', design)
   const secondaryColors = pickBadgeColors('secondary', design)
   const destructiveColors = pickBadgeColors('destructive', design)
@@ -72,7 +72,7 @@ function describeLooks(design: Design) {
   const ghostColors = pickBadgeColors('ghost', design)
   const linkColors = pickBadgeColors('link', design)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     plate: {
       alignSelf: 'flex-start',
       flexDirection: 'row',
@@ -142,10 +142,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 export function pickBadgeColors(
   variant: BadgeVariant,
@@ -202,44 +202,44 @@ export function pickBadgeColors(
   }
 }
 
-function pickBadgeLook(variant: BadgeVariant, looks: Looks): BadgeLook {
+function pickBadgeLook(variant: BadgeVariant, styles: Styles): BadgeLook {
   switch (variant) {
     case 'primary':
       return {
-        plate: looks.defaultPlate,
-        label: looks.defaultLabel,
+        plate: styles.defaultPlate,
+        label: styles.defaultLabel,
       }
 
     case 'secondary':
       return {
-        plate: looks.secondaryPlate,
-        label: looks.secondaryLabel,
+        plate: styles.secondaryPlate,
+        label: styles.secondaryLabel,
       }
 
     case 'destructive':
       return {
-        plate: looks.destructivePlate,
-        label: looks.destructiveLabel,
+        plate: styles.destructivePlate,
+        label: styles.destructiveLabel,
       }
 
     case 'outline':
       return {
-        plate: looks.outlinePlate,
-        label: looks.outlineLabel,
+        plate: styles.outlinePlate,
+        label: styles.outlineLabel,
       }
 
     case 'ghost':
       return {
-        plate: looks.ghostPlate,
-        label: looks.ghostLabel,
+        plate: styles.ghostPlate,
+        label: styles.ghostLabel,
       }
 
     case 'link':
       return {
-        plate: looks.linkPlate,
-        label: looks.linkLabel,
+        plate: styles.linkPlate,
+        label: styles.linkLabel,
       }
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

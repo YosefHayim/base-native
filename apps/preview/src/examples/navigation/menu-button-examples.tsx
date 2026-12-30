@@ -26,8 +26,8 @@ interface VisitMenuProps {
 
 function ExampleBar({ startsWithButton = false, children }: ExampleBarProps) {
   return (
-    <View style={[looks.bar, startsWithButton && looks.barFromStart]}>
-      <Text style={looks.brand}>{copy.brand}</Text>
+    <View style={[styles.bar, startsWithButton && styles.barFromStart]}>
+      <Text style={styles.brand}>{copy.brand}</Text>
       {children}
     </View>
   )
@@ -60,13 +60,13 @@ function EndExample() {
   const [openedRow, setOpenedRow] = useState<string | null>(null)
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <ExampleBar>
         <VisitMenu onChoose={setOpenedRow} />
       </ExampleBar>
 
       {openedRow != null && (
-        <Text style={looks.opened}>{copy.opened + openedRow}</Text>
+        <Text style={styles.opened}>{copy.opened + openedRow}</Text>
       )}
     </View>
   )
@@ -79,7 +79,7 @@ function LongExample() {
         {copy.cities.map(function showCity(city) {
           return <MenuButtonItem key={city} label={city} />
         })}
-        <View style={looks.line} />
+        <View style={styles.line} />
         <Button entrance="none" label={copy.signIn} />
       </MenuButton>
     </ExampleBar>
@@ -145,7 +145,7 @@ const visitRows: readonly VisitRow[] = [
   { label: copy.findUs, note: copy.findUsNote },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: '100%',
     gap: design.captionGap,

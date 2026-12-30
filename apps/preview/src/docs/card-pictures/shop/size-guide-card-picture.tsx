@@ -8,7 +8,7 @@ const chestOnly = shirtMeasures.slice(0, 1)
 
 export function SizeGuideCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <SizeGuide
         defaultMeasurements={{ chest: 100 }}
         entrance="none"
@@ -20,7 +20,7 @@ export function SizeGuideCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: 300,
   },

@@ -7,7 +7,7 @@ export function TextFieldCardPicture() {
   function handleFieldType() {}
 
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <TextField
         entrance="none"
         label={en.textFieldLabel}
@@ -19,7 +19,7 @@ export function TextFieldCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

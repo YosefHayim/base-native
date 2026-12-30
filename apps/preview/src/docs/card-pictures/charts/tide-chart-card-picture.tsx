@@ -6,7 +6,7 @@ import { saintMaloTides } from '@/examples/charts/tide-chart-showcase'
 
 export function TideChartCardPicture() {
   return (
-    <View style={looks.window}>
+    <View style={styles.window}>
       <TideChart
         defaultValue={440}
         label={copy.showcaseLabel}
@@ -19,7 +19,7 @@ export function TideChartCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The card of the list has room for the sea alone.
   window: {
     width: 212,

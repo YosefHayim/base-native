@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
+import {
+  prepareStyles,
+  useLanguage,
+  useStyles,
+} from '../design/design-provider'
 import type { SomeWords, WeekStart } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -71,7 +75,7 @@ export function WeeklyHours({
   const [expandedDay, setExpandedDay] = useState<WeekDay | null>(null)
   const [news, setNews] = useState('')
 
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const language = useLanguage()
   const format = useTimeFormat(clock)
   const words = useWords('weeklyHours', englishWeeklyHoursWords, passedWords)
@@ -154,7 +158,7 @@ export function WeeklyHours({
 
   if (readOnly) {
     return (
-      <Entrance preset={entrance} style={[looks.week, style]}>
+      <Entrance preset={entrance} style={[styles.week, style]}>
         <WeeklyHoursReading
           days={days}
           format={format}
@@ -167,7 +171,7 @@ export function WeeklyHours({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.week, style]}>
+    <Entrance preset={entrance} style={[styles.week, style]}>
       <View aria-label={words.week} role="group">
         {days.map(showDay)}
       </View>
@@ -177,14 +181,14 @@ export function WeeklyHours({
   )
 }
 
-function describeLooks(_design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(_design: Design) {
+  const styles = StyleSheet.create({
     week: {
       width: '100%',
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { TimeFormat } from './time-picker-words'
 import { WeeklyHoursRibbon } from './weekly-hours-ribbon'
@@ -43,11 +43,11 @@ export function WeeklyHoursReading({
   format,
   words,
 }: WeeklyHoursReadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.reading}>
-      <View style={looks.statusPlace}>
+    <View style={styles.reading}>
+      <View style={styles.statusPlace}>
         {now != null && (
           <OpenLine
             format={format}
@@ -69,25 +69,25 @@ export function WeeklyHoursReading({
           }
 
           return (
-            <View key={day} role="listitem" style={looks.day}>
-              <View style={looks.line}>
+            <View key={day} role="listitem" style={styles.day}>
+              <View style={styles.line}>
                 <Text
                   numberOfLines={1}
-                  style={[looks.dayName, isToday && looks.today]}
+                  style={[styles.dayName, isToday && styles.today]}
                 >
                   {writeDayName(day, format.locale)}
                 </Text>
 
-                <View style={looks.hours}>
+                <View style={styles.hours}>
                   {dayHours.length == 0 && (
-                    <Text style={looks.closed}>{words.closed}</Text>
+                    <Text style={styles.closed}>{words.closed}</Text>
                   )}
 
                   {dayHours.map(function showHours(hours) {
                     return (
                       <Text
                         key={`${hours.opens}-${hours.closes}`}
-                        style={[looks.hoursWords, isToday && looks.today]}
+                        style={[styles.hoursWords, isToday && styles.today]}
                       >
                         {writeHours(hours, format, words)}
                       </Text>
@@ -110,14 +110,14 @@ export function WeeklyHoursReading({
 }
 
 function OpenLine({ weekHours, now, format, words }: OpenLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const status = readOpenStatus(weekHours, now)
   const isOpen = status.kind == 'open' || status.kind == 'always-open'
 
   return (
     <>
-      <View style={[looks.sign, isOpen && looks.openSign]} />
-      <Text style={looks.status}>{writeStatus(status, format, words)}</Text>
+      <View style={[styles.sign, isOpen && styles.openSign]} />
+      <Text style={styles.status}>{writeStatus(status, format, words)}</Text>
     </>
   )
 }
@@ -125,8 +125,8 @@ function OpenLine({ weekHours, now, format, words }: OpenLineProps) {
 const SIGN_SIDE = 10
 const STATUS_HEIGHT = 28
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     reading: {
       gap: design.actionGap,
     },
@@ -188,7 +188,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

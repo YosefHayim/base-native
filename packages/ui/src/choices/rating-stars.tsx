@@ -88,7 +88,7 @@ export function RatingStars({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View style={looks.row}>
+      <View style={styles.row}>
         {STAR_INDEXES.map(function showStar(starIndex) {
           return (
             <RatingStar
@@ -105,7 +105,7 @@ export function RatingStars({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: 2,

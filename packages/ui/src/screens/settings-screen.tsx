@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -94,7 +94,7 @@ export function SettingsScreen({
   onBack,
 }: SettingsScreenProps) {
   const words = useWords('settingsScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [searched, setSearched] = useState('')
 
   const needsSearch = countSettings(groups) >= ROWS_THAT_NEED_SEARCH
@@ -140,7 +140,7 @@ export function SettingsScreen({
 
       <View
         accessibilityLiveRegion="polite"
-        style={isNothingFound && looks.wholeRoom}
+        style={isNothingFound && styles.wholeRoom}
       >
         {isNothingFound && (
           <ScreenMoment
@@ -153,7 +153,7 @@ export function SettingsScreen({
       {version != null && isSearching == false && (
         <Text
           selectable={true}
-          style={[looks.version, { paddingBottom: insets?.bottom }]}
+          style={[styles.version, { paddingBottom: insets?.bottom }]}
         >
           {version}
         </Text>
@@ -170,7 +170,7 @@ interface SettingsSearchProps {
 
 function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const { isFocused, enterField, leaveField } = useFieldFocus()
 
@@ -179,7 +179,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
   }
 
   return (
-    <View style={[looks.search, isFocused && looks.searchFocused]}>
+    <View style={[styles.search, isFocused && styles.searchFocused]}>
       <Icon
         color={design.mutedForeground}
         height={20}
@@ -194,7 +194,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
         placeholder={words.searchSettings}
         placeholderTextColor={design.mutedForeground}
         returnKeyType="search"
-        style={[looks.searchInput, isRightToLeft && looks.searchFromTheRight]}
+        style={[styles.searchInput, isRightToLeft && styles.searchFromTheRight]}
         value={searched}
         onBlur={leaveField}
         onChangeText={onChange}
@@ -204,7 +204,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
         <Pressable
           accessibilityLabel={words.clearSearch}
           accessibilityRole="button"
-          style={looks.clear}
+          style={styles.clear}
           onPress={clearSearch}
         >
           <Icon
@@ -226,7 +226,7 @@ interface PersonRowProps {
 const PICTURE_SIDE = 56
 
 function PersonRow({ person }: PersonRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const inside = (
     <>
@@ -240,21 +240,21 @@ function PersonRow({ person }: PersonRowProps) {
           />
         </FlyingPicture>
       </View>
-      <View style={looks.personWords}>
-        <Text style={looks.personName}>{person.name}</Text>
+      <View style={styles.personWords}>
+        <Text style={styles.personName}>{person.name}</Text>
         {person.line != null && (
-          <Text style={looks.quietWords}>{person.line}</Text>
+          <Text style={styles.quietWords}>{person.line}</Text>
         )}
       </View>
     </>
   )
 
   if (person.onPress == null) {
-    return <View style={looks.person}>{inside}</View>
+    return <View style={styles.person}>{inside}</View>
   }
 
   function pickPersonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.person, pressed && looks.pressed]
+    return [styles.person, pressed && styles.pressed]
   }
 
   return (
@@ -270,8 +270,8 @@ function PersonRow({ person }: PersonRowProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     search: {
       minHeight: 48,
       flexDirection: 'row',
@@ -341,7 +341,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

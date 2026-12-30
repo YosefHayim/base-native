@@ -39,7 +39,7 @@ interface TwoAppsProps {
   style: StyleProp<ViewStyle>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   apps: {
     alignItems: 'flex-start',
     paddingTop: 40,
@@ -106,11 +106,11 @@ function Panel({ kind, style }: TwoAppsProps) {
 
 function TwoApps({ kind, style }: TwoAppsProps) {
   return (
-    <View style={looks.apps}>
+    <View style={styles.apps}>
       {MOTIONS.map(function showApp(motion) {
         return (
           <AppWithMotion key={motion} selection={motion}>
-            <View style={looks.app}>
+            <View style={styles.app}>
               <Panel kind={kind} style={style} />
             </View>
           </AppWithMotion>
@@ -123,7 +123,7 @@ function TwoApps({ kind, style }: TwoAppsProps) {
 const meta = {
   title: 'Panel style',
   component: TwoApps,
-  args: { kind: 'menu', style: looks.pushed },
+  args: { kind: 'menu', style: styles.pushed },
 } satisfies Meta<typeof TwoApps>
 
 export default meta
@@ -211,16 +211,16 @@ export const ListWithMargin: Story = {
 }
 
 export const MenuWithItsOwnPlace: Story = {
-  args: { style: looks.atTheTop },
+  args: { style: styles.atTheTop },
   play: expectSamePlaceInWindow,
 }
 
 export const MenuWithTransform: Story = {
-  args: { style: looks.moved },
+  args: { style: styles.moved },
   play: expectSamePlaceBelowOpener,
 }
 
 export const MenuHalfAsWideAsTheWindow: Story = {
-  args: { style: looks.half },
+  args: { style: styles.half },
   play: expectSamePlaceBelowOpener,
 }

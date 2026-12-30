@@ -86,10 +86,10 @@ export function MorphButtonShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <View style={looks.titles}>
+      <View style={styles.heading}>
+        <View style={styles.titles}>
           <ShowcaseTitle>{words.title}</ShowcaseTitle>
-          <Text aria-live="polite" style={looks.quiet}>
+          <Text aria-live="polite" style={styles.quiet}>
             {`${words.line} · ${packedCount}/${things.length} ${words.packed}`}
           </Text>
         </View>
@@ -107,7 +107,7 @@ export function MorphButtonShowcase() {
         />
       </View>
 
-      <View accessibilityLabel={words.list} role="list" style={looks.list}>
+      <View accessibilityLabel={words.list} role="list" style={styles.list}>
         {things.map(function showThing(thing) {
           return (
             <ThingRow key={thing.id} onToggle={toggleThing} thing={thing} />
@@ -115,8 +115,8 @@ export function MorphButtonShowcase() {
         })}
 
         {things.length == 0 && (
-          <View style={looks.empty}>
-            <Text style={looks.quiet}>{words.empty}</Text>
+          <View style={styles.empty}>
+            <Text style={styles.quiet}>{words.empty}</Text>
             <Button
               entrance="none"
               label={words.again}
@@ -128,7 +128,7 @@ export function MorphButtonShowcase() {
         )}
       </View>
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <MorphButton
           confirmDisabled={typedName == ''}
           confirmLabel={words.addConfirm}
@@ -174,7 +174,7 @@ function ThingRow({ thing, onToggle }: ThingRowProps) {
   }
 
   return (
-    <View role="listitem" style={looks.row}>
+    <View role="listitem" style={styles.row}>
       <Checkbox
         checked={thing.isPacked}
         entrance="none"
@@ -184,7 +184,7 @@ function ThingRow({ thing, onToggle }: ThingRowProps) {
       <Text
         aria-hidden={true}
         onPress={toggle}
-        style={[looks.thing, thing.isPacked && looks.packedThing]}
+        style={[styles.thing, thing.isPacked && styles.packedThing]}
       >
         {thing.name}
       </Text>
@@ -196,7 +196,7 @@ function isPacked(thing: Thing) {
   return thing.isPacked
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',

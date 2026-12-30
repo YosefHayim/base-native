@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { readDayGridSize } from './calendar-day-grid'
 import { BINDING_HEIGHT } from './date-picker-leaf'
 
@@ -12,21 +12,21 @@ interface MonthCardProps {
 // The whole sheet that the leaves are torn from, with the same strip on top.
 // In a narrow place its margins give way first, and then the month scrolls.
 export function MonthCard({ children }: MonthCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.card}>
-      <View style={looks.binding} />
+    <View style={styles.card}>
+      <View style={styles.binding} />
 
       <ScrollView
         horizontal={true}
         alwaysBounceHorizontal={false}
-        contentContainerStyle={looks.month}
+        contentContainerStyle={styles.month}
         showsHorizontalScrollIndicator={false}
       >
-        <View style={looks.margin} />
+        <View style={styles.margin} />
         {children}
-        <View style={looks.margin} />
+        <View style={styles.margin} />
       </ScrollView>
     </View>
   )
@@ -40,8 +40,8 @@ export function readMonthCardWidth(design: Design) {
   return monthWidth + design.dialogGap * 2 + CARD_LINE * 2
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       alignSelf: 'flex-start',
       width: readMonthCardWidth(design),
@@ -67,7 +67,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

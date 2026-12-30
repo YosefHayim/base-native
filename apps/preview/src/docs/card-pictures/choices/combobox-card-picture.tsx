@@ -5,7 +5,7 @@ import copy from '@/copy/combobox.json'
 
 export function ComboboxCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Combobox entrance="none">
         <ComboboxTrigger>
           <ComboboxValue>{copy.placeholder}</ComboboxValue>
@@ -15,7 +15,7 @@ export function ComboboxCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

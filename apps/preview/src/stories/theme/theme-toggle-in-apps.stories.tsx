@@ -140,7 +140,7 @@ function RightToLeftToggles() {
   const [colorMode, setColorMode] = useState<ThemeMode>('light')
 
   return (
-    <DirectionProvider direction="rtl" entrance="none" style={looks.toggles}>
+    <DirectionProvider direction="rtl" entrance="none" style={styles.toggles}>
       <ThemeToggle
         colorMode={colorMode}
         duration={slowMilliseconds}
@@ -359,7 +359,7 @@ export const WithoutASpreadItChangesAtOnce: Story = {
   play: changeAtOnce,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   toggles: {
     flexDirection: 'row',
     gap: 12,

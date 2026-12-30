@@ -137,7 +137,7 @@ function BlueControls() {
   return (
     <GuideScene caption={copy.ownLink} href="/design" id="start-colors">
       <DesignProvider colorMode={pageTheme} design={blueDesign}>
-        <View style={looks.controls}>
+        <View style={styles.controls}>
           <Switch
             checked={isOn}
             entrance="none"
@@ -161,8 +161,8 @@ interface InstallError {
 
 function showError({ id, message, meaning, command }: InstallError) {
   return (
-    <View key={id} style={looks.error}>
-      <Text selectable style={looks.message} testID="guide-output">
+    <View key={id} style={styles.error}>
+      <Text selectable style={styles.message} testID="guide-output">
         {message}
       </Text>
       <GuideText lines={[meaning]} />
@@ -171,7 +171,7 @@ function showError({ id, message, meaning, command }: InstallError) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   controls: {
     flexDirection: 'row',
     alignItems: 'center',

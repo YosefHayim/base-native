@@ -50,7 +50,7 @@ export function RankedListExamples() {
           name={copy.rightToLeftName}
           span="half"
         >
-          <View style={looks.fullWidth}>
+          <View style={styles.fullWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <RankedList
                 formatValue={writeDollars}
@@ -74,7 +74,7 @@ export function RankedListExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fullWidth: {
     width: '100%',
   },

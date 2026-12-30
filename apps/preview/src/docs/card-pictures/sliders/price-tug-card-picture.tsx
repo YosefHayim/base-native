@@ -8,14 +8,14 @@ export function PriceTugCardPicture() {
     <PriceTug
       currency="€"
       label={copy.offerLabel}
-      style={looks.rope}
+      style={styles.rope}
       theirPrice={420}
       yourPrice={340}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   rope: {
     width: 220,
     alignSelf: 'center',

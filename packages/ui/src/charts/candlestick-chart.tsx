@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -140,14 +140,14 @@ export function CandlestickChart({
   style,
   entrance,
 }: CandlestickChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownWords = useWords('candlestickChart', englishWords, words)
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       {days.length == 0 && (
-        <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.place}>{shownWords.empty}</Text>
+        <View accessibilityLabel={label} role="group" style={styles.empty}>
+          <Text style={styles.place}>{shownWords.empty}</Text>
         </View>
       )}
 
@@ -188,7 +188,7 @@ function CandlestickFrame({
   fallingColor,
   words,
 }: CandlestickFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
@@ -284,7 +284,7 @@ function CandlestickFrame({
   const isInPairs = hasVolume && hasRoomForRow == false
 
   return (
-    <View {...readerProps} onLayout={measureWidth} style={looks.frame}>
+    <View {...readerProps} onLayout={measureWidth} style={styles.frame}>
       {shownDay != null && (
         <DayReading
           changeShare={readChangeShare(candles, firstCandle + shownSlot)}
@@ -297,12 +297,12 @@ function CandlestickFrame({
         />
       )}
 
-      <View style={looks.plotRow}>
+      <View style={styles.plotRow}>
         <View>
           <TickColumn scale={scale} size={size} writeAmount={writeTick} />
         </View>
 
-        <View style={[looks.plot, { height: PRICE_HEIGHT + volumeHeight }]}>
+        <View style={[styles.plot, { height: PRICE_HEIGHT + volumeHeight }]}>
           <LevelLines scale={scale} size={size} />
 
           {isMeasured && (
@@ -344,7 +344,7 @@ function CandlestickFrame({
         </View>
       </View>
 
-      {isJoined && <Text style={looks.joined}>{joinedWords}</Text>}
+      {isJoined && <Text style={styles.joined}>{joinedWords}</Text>}
     </View>
   )
 }
@@ -360,7 +360,7 @@ function DayReading({
   formatValue,
   formatVolume,
 }: DayReadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const amounts = [
     { name: words.open, written: formatValue(day.open) },
     { name: words.high, written: formatValue(day.high) },
@@ -372,24 +372,24 @@ function DayReading({
   }
 
   return (
-    <View style={looks.reading}>
-      <Text numberOfLines={1} style={[looks.place, looks.day]}>
+    <View style={styles.reading}>
+      <Text numberOfLines={1} style={[styles.place, styles.day]}>
         {day.label}
       </Text>
 
-      <View style={looks.closeRow}>
-        <Text style={looks.close}>{formatValue(day.close)}</Text>
+      <View style={styles.closeRow}>
+        <Text style={styles.close}>{formatValue(day.close)}</Text>
         <Change changeShare={changeShare} />
       </View>
 
-      <View style={looks.amounts}>
+      <View style={styles.amounts}>
         {amounts.map(function showAmount({ name, written }) {
           return (
-            <View key={name} style={[looks.amount, isInPairs && looks.half]}>
-              <Text numberOfLines={1} style={looks.name}>
+            <View key={name} style={[styles.amount, isInPairs && styles.half]}>
+              <Text numberOfLines={1} style={styles.name}>
                 {name}
               </Text>
-              <Text numberOfLines={1} style={looks.written}>
+              <Text numberOfLines={1} style={styles.written}>
                 {written}
               </Text>
             </View>
@@ -405,7 +405,7 @@ interface ChangeProps {
 }
 
 function Change({ changeShare }: ChangeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let arrow: IconName | null = null
 
@@ -418,11 +418,11 @@ function Change({ changeShare }: ChangeProps) {
   }
 
   return (
-    <View style={looks.change}>
+    <View style={styles.change}>
       {arrow != null && (
         <Icon color={design.foreground} height={14} name={arrow} width={14} />
       )}
-      <Text style={looks.changeWords}>{writeChange(changeShare)}</Text>
+      <Text style={styles.changeWords}>{writeChange(changeShare)}</Text>
     </View>
   )
 }
@@ -436,7 +436,7 @@ function Candles({
   risingColor,
   fallingColor,
 }: CandlesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const labels = candles.map(function readLabel({ firstLabel }) {
     return firstLabel
@@ -471,7 +471,7 @@ function Candles({
 
   return (
     <View aria-hidden={true}>
-      <View style={isRightToLeft && looks.mirrored}>
+      <View style={isRightToLeft && styles.mirrored}>
         <Svg height={size.height} width={size.width}>
           <Path d={paths.falling} fill={fallingColor} />
           <Path d={paths.rising} fill={risingColor} />
@@ -479,7 +479,7 @@ function Candles({
         </Svg>
 
         {volumeHeight > 0 && (
-          <View style={looks.volume}>
+          <View style={styles.volume}>
             <Svg height={volumeHeight} width={size.width}>
               <Path d={paths.fallingVolume} fill={fallingColor} />
               <Path d={paths.risingVolume} fill={risingColor} />
@@ -489,7 +489,7 @@ function Candles({
         )}
       </View>
 
-      <View style={looks.labels}>
+      <View style={styles.labels}>
         <ChartWindowLabels labels={labels} plotWidth={size.width} view={view} />
       </View>
     </View>
@@ -503,7 +503,7 @@ function ReadingLine({
   size,
   volumeHeight,
 }: ReadingLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const center = readSlotCenter({ slot, slotCount, room: size.width })
   const upright = {
     start: Math.floor(center),
@@ -512,15 +512,15 @@ function ReadingLine({
   const level = { top: readAmountY(day.close, size) }
 
   return (
-    <View aria-hidden={true} style={[StyleSheet.absoluteFill, looks.lines]}>
-      <View style={[looks.upright, upright]} />
-      <View style={[looks.level, level]} />
+    <View aria-hidden={true} style={[StyleSheet.absoluteFill, styles.lines]}>
+      <View style={[styles.upright, upright]} />
+      <View style={[styles.level, level]} />
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -634,7 +634,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

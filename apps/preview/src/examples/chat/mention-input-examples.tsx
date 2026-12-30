@@ -29,7 +29,7 @@ export function MentionInputExamples() {
         <ExampleCase api={copy.sentApi} name={copy.sentName} span="half">
           <Bubble align="end" entrance="none">
             <BubbleContent>
-              <MentionText message={copy.filled} style={looks.sentWords} />
+              <MentionText message={copy.filled} style={styles.sentWords} />
             </BubbleContent>
           </Bubble>
         </ExampleCase>
@@ -65,7 +65,7 @@ export function MentionInputExamples() {
 
 function ignoreMessage() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sentWords: {
     color: design.primaryForeground,
   },

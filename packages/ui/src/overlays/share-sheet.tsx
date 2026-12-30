@@ -14,7 +14,7 @@ import {
 } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -122,7 +122,7 @@ export function ShareSheet({
   style,
   ...panel
 }: ShareSheetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const window = useWindowDimensions()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -134,9 +134,9 @@ export function ShareSheet({
 
   return (
     <Sheet entrance="none" onOpenChange={changeOpen} open={isOpen}>
-      <SheetContent label={panel.title} side="bottom" style={looks.sheet}>
-        <ScrollView style={[looks.scroll, roomLook]}>
-          <SharePanel {...panel} style={[looks.inSheet, style]} />
+      <SheetContent label={panel.title} side="bottom" style={styles.sheet}>
+        <ScrollView style={[styles.scroll, roomLook]}>
+          <SharePanel {...panel} style={[styles.inSheet, style]} />
         </ScrollView>
       </SheetContent>
     </Sheet>
@@ -161,7 +161,7 @@ function PanelBody({
 }: SharePanelProps) {
   const words = useWords('shareSheet', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [sendStates, setSendStates] = useState<Record<string, SendState>>({})
   const [spokenWords, setSpokenWords] = useState('')
   const startedKeys = useRef(new Set<string>())
@@ -220,7 +220,7 @@ function PanelBody({
       let face = person.picture
 
       if (face == null) {
-        face = <Text style={looks.initials}>{readInitials(person.name)}</Text>
+        face = <Text style={styles.initials}>{readInitials(person.name)}</Text>
       }
 
       if (person.picture == null && person.person != null) {
@@ -291,7 +291,7 @@ function PanelBody({
     }
 
     function pickRowLook({ pressed }: PressableStateCallbackType) {
-      return [looks.action, pressed && looks.pressed]
+      return [styles.action, pressed && styles.pressed]
     }
 
     return (
@@ -301,32 +301,32 @@ function PanelBody({
         onPress={handlePress}
         style={pickRowLook}
       >
-        {position > 0 && <View style={looks.actionLine} />}
-        <Text numberOfLines={1} style={looks.actionLabel}>
+        {position > 0 && <View style={styles.actionLine} />}
+        <Text numberOfLines={1} style={styles.actionLabel}>
           {action.label}
         </Text>
-        <Text style={looks.quiet}>{stateWords}</Text>
+        <Text style={styles.quiet}>{stateWords}</Text>
         <Icon color={iconInk} height={18} name={action.icon} width={18} />
       </Pressable>
     )
   })
 
   return (
-    <View style={[looks.panel, style]}>
-      <View style={looks.header}>
-        {picture != null && <View style={looks.picture}>{picture}</View>}
+    <View style={[styles.panel, style]}>
+      <View style={styles.header}>
+        {picture != null && <View style={styles.picture}>{picture}</View>}
 
-        <View style={looks.titles}>
+        <View style={styles.titles}>
           <Text
             accessibilityRole="header"
             numberOfLines={2}
-            style={looks.title}
+            style={styles.title}
           >
             {title}
           </Text>
 
           {description != null && (
-            <Text numberOfLines={1} style={looks.quiet}>
+            <Text numberOfLines={1} style={styles.quiet}>
               {description}
             </Text>
           )}
@@ -334,8 +334,8 @@ function PanelBody({
       </View>
 
       {url != null && (
-        <View style={looks.address}>
-          <Text numberOfLines={1} style={looks.url}>
+        <View style={styles.address}>
+          <Text numberOfLines={1} style={styles.url}>
             {url.split('://').pop()}
           </Text>
           <CopyButton
@@ -356,7 +356,7 @@ function PanelBody({
         <TileRow tileCount={targets.length}>{showTargets}</TileRow>
       )}
 
-      {actions.length > 0 && <View style={looks.actions}>{actionRows}</View>}
+      {actions.length > 0 && <View style={styles.actions}>{actionRows}</View>}
 
       <Announcement words={spokenWords} />
     </View>
@@ -364,7 +364,7 @@ function PanelBody({
 }
 
 function TileRow({ tileCount, children }: TileRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [rowWidth, setRowWidth] = useState(0)
   const tileWidth = pickTileWidth({ rowWidth, tileCount })
 
@@ -374,16 +374,16 @@ function TileRow({ tileCount, children }: TileRowProps) {
 
   // A mouse can't swipe a row, so on the web the tiles go on in a second line.
   if (Platform.OS == 'web') {
-    return <View style={looks.lines}>{children(TILE_WIDTH)}</View>
+    return <View style={styles.lines}>{children(TILE_WIDTH)}</View>
   }
 
   return (
     <ScrollView
-      contentContainerStyle={looks.tiles}
+      contentContainerStyle={styles.tiles}
       horizontal
       onLayout={rememberWidth}
       showsHorizontalScrollIndicator={false}
-      style={looks.row}
+      style={styles.row}
     >
       {children(tileWidth)}
     </ScrollView>
@@ -392,7 +392,7 @@ function TileRow({ tileCount, children }: TileRowProps) {
 
 function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isSent = state == 'sent'
   let face = picture
 
@@ -412,7 +412,7 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
   }
 
   function pickTileLook({ pressed }: PressableStateCallbackType) {
-    return [looks.tile, { width }, pressed && looks.pressedTile]
+    return [styles.tile, { width }, pressed && styles.pressedTile]
   }
 
   let spokenName = name
@@ -430,11 +430,11 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
       onPress={onPress}
       style={pickTileLook}
     >
-      <View style={[looks.face, isSent && looks.sentFace]}>{face}</View>
-      <Text numberOfLines={1} style={looks.name}>
+      <View style={[styles.face, isSent && styles.sentFace]}>{face}</View>
+      <Text numberOfLines={1} style={styles.name}>
         {name}
       </Text>
-      <Text numberOfLines={1} style={looks.state}>
+      <Text numberOfLines={1} style={styles.state}>
         {stateWords}
       </Text>
     </Pressable>
@@ -446,8 +446,8 @@ const FACE_SIDE = 52
 // The room beside a face, so that the first face starts where the words do.
 const TILE_SIDE_ROOM = (TILE_WIDTH - FACE_SIDE) / 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     sheet: {
       paddingStart: 0,
       paddingEnd: 0,
@@ -594,7 +594,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -18,21 +18,21 @@ export function ScrollFadeShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.head}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+      <View style={styles.head}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
-      <View style={looks.order}>
+      <View style={styles.order}>
         <ScrollFade
-          contentStyle={looks.kinds}
+          contentStyle={styles.kinds}
           entrance="none"
           orientation="horizontal"
         >
           <View
             accessibilityLabel={copy.kindsLabel}
             accessibilityRole="radiogroup"
-            style={looks.kinds}
+            style={styles.kinds}
           >
             {allKinds.map(function showKind(kind) {
               return (
@@ -53,13 +53,13 @@ export function ScrollFadeShowcase() {
           // Another kind begins at its top.
           key={chosenKind}
           label={copy.breadsLabel}
-          style={looks.breads}
+          style={styles.breads}
         >
           {shownBreads.map(function showBread({ name, price }) {
             return (
-              <View key={name} style={looks.bread}>
-                <Text style={looks.breadName}>{name}</Text>
-                <Text style={looks.price}>{price}</Text>
+              <View key={name} style={styles.bread}>
+                <Text style={styles.breadName}>{name}</Text>
+                <Text style={styles.price}>{price}</Text>
               </View>
             )
           })}
@@ -80,13 +80,13 @@ function Kind({ kind, isChosen, onChoose }: KindProps) {
     <Pressable
       accessibilityRole="radio"
       aria-checked={isChosen}
-      style={looks.kind}
+      style={styles.kind}
       onPress={function choose() {
         onChoose(kind)
       }}
     >
-      <View style={[looks.pill, isChosen && looks.chosenPill]}>
-        <Text style={[looks.pillWords, isChosen && looks.chosenPillWords]}>
+      <View style={[styles.pill, isChosen && styles.chosenPill]}>
+        <Text style={[styles.pillWords, isChosen && styles.chosenPillWords]}>
           {kind}
         </Text>
       </View>
@@ -94,7 +94,7 @@ function Kind({ kind, isChosen, onChoose }: KindProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   head: {
     gap: 2,
   },

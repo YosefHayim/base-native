@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -31,7 +31,7 @@ export function NotificationWeek({
   notifications,
   style,
 }: NotificationWeekProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [arrivedCount, setArrivedCount] = useState(0)
 
@@ -65,21 +65,21 @@ export function NotificationWeek({
   }
 
   return (
-    <View style={[looks.week, style]}>
-      <Text style={looks.caption}>{caption}</Text>
+    <View style={[styles.week, style]}>
+      <Text style={styles.caption}>{caption}</Text>
 
       {shownNotifications.map(function showNotification(notification) {
         return (
           <Entrance key={notification.at} preset="drop">
-            <View accessible={true} style={looks.notification}>
+            <View accessible={true} style={styles.notification}>
               {appSign}
 
-              <View style={looks.words}>
-                <View style={looks.top}>
-                  <Text style={looks.title}>{notification.title}</Text>
-                  <Text style={looks.at}>{notification.at}</Text>
+              <View style={styles.words}>
+                <View style={styles.top}>
+                  <Text style={styles.title}>{notification.title}</Text>
+                  <Text style={styles.at}>{notification.at}</Text>
                 </View>
-                <Text style={looks.message}>{notification.message}</Text>
+                <Text style={styles.message}>{notification.message}</Text>
               </View>
             </View>
           </Entrance>
@@ -89,8 +89,8 @@ export function NotificationWeek({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     week: {
       gap: 8,
     },
@@ -139,7 +139,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

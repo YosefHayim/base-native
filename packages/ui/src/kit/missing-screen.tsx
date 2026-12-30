@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import type { ScreenInsets } from 'touchmade/screen-insets'
 import { Text } from 'touchmade/text'
 
@@ -17,15 +17,15 @@ export function MissingScreen({
   insets,
   onBack,
 }: MissingScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const screenRoom = { paddingTop: insets.top, paddingBottom: insets.bottom }
 
   return (
-    <View style={[looks.page, screenRoom]}>
-      <Text aria-level={1} role="heading" style={looks.title}>
+    <View style={[styles.page, screenRoom]}>
+      <Text aria-level={1} role="heading" style={styles.title}>
         This screen is not picked yet
       </Text>
-      <Text style={looks.line}>
+      <Text style={styles.line}>
         {`Add it with "npx touchmade add ${screenName}", or build your own.`}
       </Text>
       <Button label="Go back" variant="outline" onPress={onBack} />
@@ -33,8 +33,8 @@ export function MissingScreen({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       flex: 1,
       alignItems: 'center',
@@ -57,7 +57,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

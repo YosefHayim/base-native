@@ -26,7 +26,7 @@ function DialNote({ note }: DialNoteProps) {
     return null
   }
 
-  return <Text style={looks.ranNote}>{note}</Text>
+  return <Text style={styles.ranNote}>{note}</Text>
 }
 
 function DialExample({ startsOpen }: DialExampleProps) {
@@ -71,7 +71,7 @@ function DialExample({ startsOpen }: DialExampleProps) {
   ]
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <SpeedDial
         buttons={buttons}
         entrance="none"
@@ -104,7 +104,7 @@ export function SpeedDialExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: '100%',
     gap: design.captionGap,

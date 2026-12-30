@@ -40,9 +40,9 @@ export function MonthPickerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseAddress}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseAddress}</Text>
       </View>
 
       <MonthPicker
@@ -54,22 +54,22 @@ export function MonthPickerShowcase() {
         value={span}
       />
 
-      <View style={looks.sum}>
+      <View style={styles.sum}>
         {span.to != null && (
           <>
-            <Text style={looks.line}>{copy.showcaseReceived}</Text>
-            <Text style={looks.amount}>{euros.format(received)}</Text>
+            <Text style={styles.line}>{copy.showcaseReceived}</Text>
+            <Text style={styles.amount}>{euros.format(received)}</Text>
           </>
         )}
         {span.to == null && (
-          <Text style={looks.line}>{copy.showcaseEmpty}</Text>
+          <Text style={styles.line}>{copy.showcaseEmpty}</Text>
         )}
       </View>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

@@ -16,7 +16,7 @@ export function HeaderNavigationCardPicture() {
       cardPictureHeight={headerCardPictureHeight}
       cardPictureWidth={headerCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <HeaderNavigation
           closeMenuLabel={copy.closeMenu}
           currentCaption={copy.currentCaption}
@@ -36,7 +36,7 @@ export function HeaderNavigationCardPicture() {
 const headerCardPictureWidth = 340
 const headerCardPictureHeight = 168
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

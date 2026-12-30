@@ -15,17 +15,17 @@ export function ScrollProgressShowcase() {
   return (
     <ShowcaseSheet>
       <ScrollProgressGroup>
-        <View style={looks.head}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <View style={styles.head}>
+          <Text style={styles.title}>{copy.showcaseTitle}</Text>
           <ScrollProgress entrance="none" variant="ring" />
         </View>
 
-        <ScrollProgress entrance="none" style={looks.line} />
+        <ScrollProgress entrance="none" style={styles.line} />
 
         <ScrollProgressView
-          contentStyle={looks.text}
+          contentStyle={styles.text}
           label={copy.showcaseLabel}
-          style={looks.window}
+          style={styles.window}
         >
           <Recipe />
         </ScrollProgressView>
@@ -34,7 +34,7 @@ export function ScrollProgressShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   head: {
     flexDirection: 'row',
     alignItems: 'center',

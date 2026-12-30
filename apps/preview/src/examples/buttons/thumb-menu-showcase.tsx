@@ -150,7 +150,7 @@ export function ThumbMenuShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View style={looks.grid}>
+      <View style={styles.grid}>
         {pictures.map(function showPicture(picture) {
           return (
             <ThumbMenu
@@ -160,7 +160,7 @@ export function ThumbMenuShowcase() {
               onAction={function runOnPicture(action) {
                 runAction(picture, action)
               }}
-              style={looks.cell}
+              style={styles.cell}
             >
               <Picture
                 isKept={keptPictures.includes(picture)}
@@ -171,15 +171,15 @@ export function ThumbMenuShowcase() {
         })}
 
         {pictures.length == 0 && (
-          <Text style={looks.news}>{copy.showcaseEmpty}</Text>
+          <Text style={styles.news}>{copy.showcaseEmpty}</Text>
         )}
       </View>
 
-      <Text accessibilityLiveRegion="polite" style={looks.news}>
+      <Text accessibilityLiveRegion="polite" style={styles.news}>
         {news}
       </Text>
 
-      <View style={looks.restore}>
+      <View style={styles.restore}>
         {(pictures != ALL_PICTURES || keptPictures.length > 0) && (
           <Button
             entrance="none"
@@ -203,7 +203,7 @@ function Picture({ picture, isKept }: PictureProps) {
   const scene = SCENES[picture]
 
   return (
-    <View style={looks.picture}>
+    <View style={styles.picture}>
       <Svg height="100%" viewBox="0 0 100 100" width="100%">
         <Rect fill={scene.sky} height={100} width={100} />
 
@@ -223,7 +223,7 @@ function Picture({ picture, isKept }: PictureProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

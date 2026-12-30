@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Announcement } from '../device/announcement'
 import { useBackButton } from '../hooks/use-back-button'
@@ -118,7 +118,7 @@ export function CallScreen({
   insets = NO_INSETS,
   style,
 }: CallScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('callScreen', englishCallScreenWords, passedWords)
 
   const [isSmall, changeSmall] = useOwnValue(passedSmall, false, onSmallChange)
@@ -210,7 +210,7 @@ export function CallScreen({
   return (
     <View
       pointerEvents="box-none"
-      style={[looks.place, style]}
+      style={[styles.place, style]}
       onLayout={measureRoom}
     >
       <Announcement words={news} />
@@ -218,20 +218,20 @@ export function CallScreen({
       <ShrinkingRoom corner={corner} isSmall={isSmall} place={smallPlace}>
         <View
           style={[
-            looks.screen,
-            hasBigVideo && looks.screenWithVideo,
+            styles.screen,
+            hasBigVideo && styles.screenWithVideo,
             { paddingTop: insets.top, paddingBottom: insets.bottom + 20 },
           ]}
         >
           {hasBigVideo && (
-            <View style={looks.bigVideo}>
+            <View style={styles.bigVideo}>
               {bigVideo}
               <CallShade edge="top" />
               <CallShade edge="bottom" />
             </View>
           )}
 
-          <View style={looks.bar}>
+          <View style={styles.bar}>
             {isOver == false && (
               <MakeSmallButton
                 isOnPicture={hasBigVideo}
@@ -243,14 +243,14 @@ export function CallScreen({
             )}
           </View>
 
-          <View style={looks.heading}>
+          <View style={styles.heading}>
             <Text
               accessibilityRole="header"
               numberOfLines={2}
               style={[
-                looks.name,
-                hasBigVideo && looks.nameOnPicture,
-                hasBigVideo && looks.onPicture,
+                styles.name,
+                hasBigVideo && styles.nameOnPicture,
+                hasBigVideo && styles.onPicture,
               ]}
             >
               {onOpenPerson == null && person.name}
@@ -258,8 +258,8 @@ export function CallScreen({
                 <Text
                   accessibilityRole="button"
                   style={[
-                    looks.nameToPress,
-                    hasBigVideo && looks.ringOnPicture,
+                    styles.nameToPress,
+                    hasBigVideo && styles.ringOnPicture,
                   ]}
                   onPress={onOpenPerson}
                 >
@@ -267,15 +267,15 @@ export function CallScreen({
                 </Text>
               )}
             </Text>
-            <Text style={[looks.line, hasBigVideo && looks.onPicture]}>
+            <Text style={[styles.line, hasBigVideo && styles.onPicture]}>
               {line}
             </Text>
             {isOver && seconds != null && (
-              <Text style={looks.line}>{words.lasted(time)}</Text>
+              <Text style={styles.line}>{words.lasted(time)}</Text>
             )}
           </View>
 
-          <View style={looks.middle}>
+          <View style={styles.middle}>
             {hasBigVideo == false && (
               <SpeakingFace
                 flyingPictureId={flyingPictureId}
@@ -285,12 +285,14 @@ export function CallScreen({
               />
             )}
             {hasBigVideo == false && hasYourPicture && (
-              <Text style={looks.line}>{words.theirVideoOff(person.name)}</Text>
+              <Text style={styles.line}>
+                {words.theirVideoOff(person.name)}
+              </Text>
             )}
           </View>
 
           {isOver == false && (
-            <View style={looks.warningPlace}>
+            <View style={styles.warningPlace}>
               {warning != null && (
                 <WarningBar
                   isFilming={isFilming}
@@ -305,7 +307,7 @@ export function CallScreen({
           )}
 
           {isOver == false && (
-            <View style={looks.buttons}>
+            <View style={styles.buttons}>
               {onMutedChange != null && (
                 <CallButton
                   icon="microphone"
@@ -346,7 +348,7 @@ export function CallScreen({
           )}
 
           {isOver && (
-            <View style={looks.afterwards}>
+            <View style={styles.afterwards}>
               {onCallAgain != null && (
                 <ScreenButton label={words.callAgain} onPress={onCallAgain} />
               )}
@@ -466,7 +468,7 @@ function MakeSmallButton({
   isOnPicture,
   onPress,
 }: MakeSmallButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let ink = design.foreground
 
@@ -478,7 +480,7 @@ function MakeSmallButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={[looks.makeSmall, { outlineColor: ink }]}
+      style={[styles.makeSmall, { outlineColor: ink }]}
       onPress={onPress}
     >
       <Icon color={ink} height={26} name="chevron-down" width={26} />
@@ -512,8 +514,8 @@ const ROOM_UNDER_YOUR_PICTURE = 144
 const WARNING_HEIGHT = 64
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       ...StyleSheet.absoluteFill,
       overflow: 'hidden',
@@ -609,7 +611,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

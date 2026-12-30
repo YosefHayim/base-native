@@ -1,6 +1,6 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -63,8 +63,8 @@ function hasTimelineConnector(
   return true
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       maxWidth: design.dialogMaxWidth,
@@ -160,54 +160,54 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickPointLook(status: TimelineStatus, looks: Looks) {
+function pickPointLook(status: TimelineStatus, styles: Styles) {
   if (status == 'upcoming') {
-    return looks.pointUpcoming
+    return styles.pointUpcoming
   }
 
-  return looks.pointFilled
+  return styles.pointFilled
 }
 
-function pickTitleLook(status: TimelineStatus, looks: Looks) {
+function pickTitleLook(status: TimelineStatus, styles: Styles) {
   switch (status) {
     case 'done':
-      return looks.titleDone
+      return styles.titleDone
 
     case 'current':
-      return looks.titleCurrent
+      return styles.titleCurrent
 
     case 'upcoming':
-      return looks.titleUpcoming
+      return styles.titleUpcoming
   }
 }
 
-function pickWordsLook(isConnectorShown: boolean, looks: Looks) {
+function pickWordsLook(isConnectorShown: boolean, styles: Styles) {
   if (isConnectorShown) {
-    return looks.words
+    return styles.words
   }
 
-  return looks.wordsLast
+  return styles.wordsLast
 }
 
 function TimelinePoint({ status }: TimelinePointProps) {
-  const looks = useLooks(describeLooks)
-  const pointLook = pickPointLook(status, looks)
+  const styles = useStyles(createStyles)
+  const pointLook = pickPointLook(status, styles)
 
   if (status == 'current') {
     return (
-      <View style={[looks.pointSlot, looks.pointSlotCurrent]}>
+      <View style={[styles.pointSlot, styles.pointSlotCurrent]}>
         <View style={pointLook} />
       </View>
     )
   }
 
   return (
-    <View style={looks.pointSlot}>
+    <View style={styles.pointSlot}>
       <View style={pointLook} />
     </View>
   )
@@ -217,30 +217,30 @@ function TimelineConnector({
   isConnectorShown,
   status,
 }: TimelineConnectorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isConnectorShown == false) {
     return null
   }
 
   if (isTimelineConnectorFilled(status)) {
-    return <View style={[looks.connector, looks.connectorFilled]} />
+    return <View style={[styles.connector, styles.connectorFilled]} />
   }
 
-  return <View style={[looks.connector, looks.connectorQuiet]} />
+  return <View style={[styles.connector, styles.connectorQuiet]} />
 }
 
 function TimelineMomentFace({
   isConnectorShown,
   moment,
 }: TimelineMomentFaceProps) {
-  const looks = useLooks(describeLooks)
-  const titleLook = pickTitleLook(moment.status, looks)
-  const wordsLook = pickWordsLook(isConnectorShown, looks)
+  const styles = useStyles(createStyles)
+  const titleLook = pickTitleLook(moment.status, styles)
+  const wordsLook = pickWordsLook(isConnectorShown, styles)
 
   return (
-    <View style={looks.moment}>
-      <View style={looks.rail}>
+    <View style={styles.moment}>
+      <View style={styles.rail}>
         <TimelineConnector
           isConnectorShown={isConnectorShown}
           status={moment.status}
@@ -249,19 +249,19 @@ function TimelineMomentFace({
       </View>
 
       <View style={wordsLook}>
-        <View style={looks.heading}>
-          <Text style={[looks.title, titleLook]}>{moment.title}</Text>
-          <Text style={looks.whenLabel}>{moment.whenLabel}</Text>
+        <View style={styles.heading}>
+          <Text style={[styles.title, titleLook]}>{moment.title}</Text>
+          <Text style={styles.whenLabel}>{moment.whenLabel}</Text>
         </View>
 
-        <Text style={looks.detail}>{moment.detail}</Text>
+        <Text style={styles.detail}>{moment.detail}</Text>
       </View>
     </View>
   )
 }
 
 export function Timeline({ moments, style, entrance }: TimelineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const momentCount = moments.length
 
   function showTimelineMoment(moment: TimelineMoment, momentIndex: number) {
@@ -275,10 +275,10 @@ export function Timeline({ moments, style, entrance }: TimelineProps) {
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <View style={looks.frame}>{moments.map(showTimelineMoment)}</View>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <View style={styles.frame}>{moments.map(showTimelineMoment)}</View>
     </Entrance>
   )
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

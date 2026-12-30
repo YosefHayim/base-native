@@ -22,7 +22,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function showRooms() {
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <DeepCarousel entrance="none" label={copy.showcaseLabel}>
         {drawRooms()}
       </DeepCarousel>
@@ -88,7 +88,7 @@ export const RightToLeft: Story = {
   render: function showRightToLeft() {
     return (
       <DirectionProvider direction="rtl">
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <DeepCarousel
             defaultValue={1}
             entrance="none"
@@ -109,7 +109,7 @@ export const RightToLeft: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 342,
   },

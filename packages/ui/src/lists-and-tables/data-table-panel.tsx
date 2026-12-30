@@ -1,6 +1,6 @@
 import type { ReactNode, RefObject } from 'react'
 import { Pressable, type PressableInstance } from 'react-native'
-import { useLooks } from '../design/design-provider'
+import { useStyles } from '../design/design-provider'
 import { useRowHeight } from '../hooks/use-row-height'
 import { Icon, type IconName } from '../icons/icon'
 import { FloatingPanel } from '../overlays/floating-panel'
@@ -29,7 +29,7 @@ export function TablePanel({
   children,
   onClose,
 }: TablePanelProps) {
-  const { label, rows } = useLooks(describePanelLooks)
+  const { label, rows } = useStyles(describePanelLooks)
 
   return (
     <FloatingPanel
@@ -56,7 +56,7 @@ export function PanelLine({
   onPress,
   disabled = false,
 }: PanelLineProps) {
-  const { words } = useLooks(describePanelLooks)
+  const { words } = useStyles(describePanelLooks)
   const pickLineLook = useLineLook(disabled)
 
   return (
@@ -83,7 +83,7 @@ interface LineFace {
 
 // The look of a row in every panel, for lines that a person walks to with Tab.
 export function useLineLook(isDisabled: boolean) {
-  const { row, rowDisabled, rowPointed } = useLooks(describePanelLooks)
+  const { row, rowDisabled, rowPointed } = useStyles(describePanelLooks)
   const minHeight = useRowHeight()
 
   return function pickLineLook({ pressed, hovered = false }: LineFace) {

@@ -30,7 +30,7 @@ export function PermissionPreviewShowcase() {
   if (answer != null) {
     return (
       <ShowcaseSheet view="answer">
-        <Text accessibilityLiveRegion="polite" style={looks.answer}>
+        <Text accessibilityLiveRegion="polite" style={styles.answer}>
           {answer}
         </Text>
         <Button
@@ -72,7 +72,7 @@ export function PermissionPreviewShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   answer: {
     color: design.foreground,
     fontSize: 16,

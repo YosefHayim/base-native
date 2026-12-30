@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon, type IconName } from '../icons/icon'
@@ -29,17 +29,17 @@ export function ScreenRowGroup({
   children,
   style,
 }: ScreenRowGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.group, style]}>
+    <View style={[styles.group, style]}>
       {title != null && (
-        <Text accessibilityRole="header" style={looks.groupTitle}>
+        <Text accessibilityRole="header" style={styles.groupTitle}>
           {title}
         </Text>
       )}
-      <View style={looks.rows}>{children}</View>
-      {note != null && <Text style={looks.note}>{note}</Text>}
+      <View style={styles.rows}>{children}</View>
+      {note != null && <Text style={styles.note}>{note}</Text>}
     </View>
   )
 }
@@ -82,24 +82,27 @@ export function ScreenRow({
   onPress,
   style,
 }: ScreenRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const inside = (
     <>
-      {sign != null && <View style={looks.sign}>{sign}</View>}
+      {sign != null && <View style={styles.sign}>{sign}</View>}
 
-      <View style={looks.middle}>
-        <View style={looks.words}>
+      <View style={styles.middle}>
+        <View style={styles.words}>
           <Text
-            style={[looks.title, variant == 'destructive' && looks.titleDanger]}
+            style={[
+              styles.title,
+              variant == 'destructive' && styles.titleDanger,
+            ]}
           >
             {title}
           </Text>
-          {line != null && <Text style={looks.line}>{line}</Text>}
+          {line != null && <Text style={styles.line}>{line}</Text>}
         </View>
 
         {value != null && (
-          <Text numberOfLines={1} style={looks.value}>
+          <Text numberOfLines={1} style={styles.value}>
             {value}
           </Text>
         )}
@@ -116,15 +119,15 @@ export function ScreenRow({
   )
 
   if (onPress == null) {
-    return <View style={[looks.row, style]}>{inside}</View>
+    return <View style={[styles.row, style]}>{inside}</View>
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.row,
+      styles.row,
       style,
-      pressed && looks.pressed,
-      disabled && looks.closed,
+      pressed && styles.pressed,
+      disabled && styles.closed,
     ]
   }
 
@@ -175,7 +178,7 @@ interface RowEndProps {
 
 function RowEnd({ end, checked, selected, open, hasArrow }: RowEndProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (end != null) {
     return end
@@ -188,7 +191,7 @@ function RowEnd({ end, checked, selected, open, hasArrow }: RowEndProps) {
   if (selected != null) {
     // The empty place stays, so the words never move when the choice does.
     return (
-      <View style={looks.chosen}>
+      <View style={styles.chosen}>
         {selected && (
           <Icon
             color={design.foreground}
@@ -216,7 +219,7 @@ interface ScreenRowArrowProps {
 
 // Points to where the next screen comes from, or up and down when the row opens in place.
 export function ScreenRowArrow({ open, style }: ScreenRowArrowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
 
@@ -235,7 +238,7 @@ export function ScreenRowArrow({ open, style }: ScreenRowArrowProps) {
   }
 
   return (
-    <View style={[looks.arrow, style]}>
+    <View style={[styles.arrow, style]}>
       <Icon
         color={design.mutedForeground}
         height={18}
@@ -250,8 +253,8 @@ const ROW_HEIGHT = 56
 
 const RING_ROOM = 12
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       gap: 6,
     },
@@ -337,7 +340,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

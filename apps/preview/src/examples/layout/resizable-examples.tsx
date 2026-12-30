@@ -57,10 +57,10 @@ const frameWidth = 320
 function pickPanelLook(tone: PanelTone): ViewStyle {
   switch (tone) {
     case PLAIN_PANEL:
-      return looks.panelPlain
+      return styles.panelPlain
 
     case MUTED_PANEL:
-      return looks.panelMuted
+      return styles.panelMuted
   }
 }
 
@@ -73,9 +73,9 @@ function showResizablePart(part: ResizablePart): ReactElement {
         <ResizablePanel
           key={part.id}
           defaultSize={halfPercent}
-          style={[looks.panel, pickPanelLook(part.tone)]}
+          style={[styles.panel, pickPanelLook(part.tone)]}
         >
-          <Text style={looks.label}>{part.label}</Text>
+          <Text style={styles.label}>{part.label}</Text>
         </ResizablePanel>
       )
     }
@@ -93,7 +93,7 @@ export function ResizableExamples() {
           <ResizablePanelGroup
             entrance="none"
             orientation="horizontal"
-            style={looks.frame}
+            style={styles.frame}
           >
             {RESIZABLE_PARTS.map(showResizablePart)}
           </ResizablePanelGroup>
@@ -103,7 +103,7 @@ export function ResizableExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: '100%',
     maxWidth: frameWidth,

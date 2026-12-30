@@ -33,24 +33,24 @@ export function PeekShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.account}>
-        <Text style={looks.quietLine}>{copy.showcaseAccount}</Text>
+      <View style={styles.account}>
+        <Text style={styles.quietLine}>{copy.showcaseAccount}</Text>
 
         <Peek
           label={copy.showcaseBalanceLabel}
           onOpenChange={setIsBalanceShown}
           open={isBalanceShown}
-          textStyle={looks.balance}
+          textStyle={styles.balance}
         >
           {copy.showcaseBalance}
         </Peek>
       </View>
 
-      <View style={looks.card}>
+      <View style={styles.card}>
         <CardLight />
 
-        <View style={looks.cardRow}>
-          <Text style={looks.bank}>{copy.showcaseBank}</Text>
+        <View style={styles.cardRow}>
+          <Text style={styles.bank}>{copy.showcaseBank}</Text>
           <ContactlessMark />
         </View>
 
@@ -58,27 +58,27 @@ export function PeekShowcase() {
           label={copy.showcaseNumberLabel}
           onOpenChange={setIsNumberShown}
           open={isNumberShown}
-          style={looks.cardNumberPlace}
-          textStyle={looks.cardNumber}
+          style={styles.cardNumberPlace}
+          textStyle={styles.cardNumber}
         >
           {copy.showcaseNumber}
         </Peek>
 
-        <View style={looks.cardRow}>
+        <View style={styles.cardRow}>
           <View>
-            <Text style={looks.cardLabel}>
+            <Text style={styles.cardLabel}>
               {`${copy.showcaseExpiryLabel} ${copy.showcaseExpiry}`}
             </Text>
-            <Text style={looks.cardWords}>{copy.showcaseOwner}</Text>
+            <Text style={styles.cardWords}>{copy.showcaseOwner}</Text>
           </View>
 
           <View>
-            <Text style={looks.cardLabel}>{copy.showcaseCodeLabel}</Text>
+            <Text style={styles.cardLabel}>{copy.showcaseCodeLabel}</Text>
             <Peek
               label={copy.showcaseCodeLabel}
               onOpenChange={setIsCodeShown}
               open={isCodeShown}
-              textStyle={looks.cardWords}
+              textStyle={styles.cardWords}
             >
               {copy.showcaseCode}
             </Peek>
@@ -86,14 +86,14 @@ export function PeekShowcase() {
         </View>
       </View>
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           label={pickButtonLabel()}
           onPress={changeEverything}
           variant="outline"
         />
-        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        <Text style={styles.hint}>{copy.showcaseHint}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -101,7 +101,7 @@ export function PeekShowcase() {
 
 function CardLight() {
   return (
-    <View style={looks.cardLight}>
+    <View style={styles.cardLight}>
       <Svg height="100%" width="100%">
         <Defs>
           <RadialGradient cx="18%" cy="0%" id="peek-card-light" r="95%">
@@ -141,7 +141,7 @@ function ContactlessMark() {
 // The size of a real bank card, width over height.
 const CARD_SHAPE = 85.6 / 53.98
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   account: {
     gap: 4,
     zIndex: 1,

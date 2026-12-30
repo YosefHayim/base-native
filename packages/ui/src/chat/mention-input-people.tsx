@@ -11,7 +11,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
@@ -42,8 +42,8 @@ export function PeopleList({
   onChoose,
   onClose,
 }: PeopleListProps) {
-  const looks = useLooks(describeLooks)
-  const { rows } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { rows } = useStyles(describePanelLooks)
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ScrollViewInstance>(null)
 
@@ -77,7 +77,7 @@ export function PeopleList({
         contentContainerStyle={rows}
         keyboardShouldPersistTaps="handled"
         ref={scroller}
-        style={looks.scroller}
+        style={styles.scroller}
       >
         {people.map(function showPerson(person, place) {
           return (
@@ -103,8 +103,8 @@ interface PersonRowProps {
 }
 
 function PersonRow({ id, person, isActive, onChoose }: PersonRowProps) {
-  const looks = useLooks(describeLooks)
-  const panel = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const panel = useStyles(describePanelLooks)
 
   function handlePress() {
     onChoose(person)
@@ -113,7 +113,7 @@ function PersonRow({ id, person, isActive, onChoose }: PersonRowProps) {
   function pickRowLook({ pressed }: PressableStateCallbackType) {
     return [
       panel.row,
-      looks.personRow,
+      styles.personRow,
       (isActive || pressed) && panel.rowPointed,
       isActive && panel.rowMarked,
     ]
@@ -144,12 +144,12 @@ function PersonRow({ id, person, isActive, onChoose }: PersonRowProps) {
       </View>
       <Text
         numberOfLines={1}
-        style={[panel.words, panel.wordsChosen, looks.name]}
+        style={[panel.words, panel.wordsChosen, styles.name]}
       >
         {person.name}
       </Text>
       {person.note != null && (
-        <Text numberOfLines={1} style={looks.note}>
+        <Text numberOfLines={1} style={styles.note}>
           {person.note}
         </Text>
       )}
@@ -173,8 +173,8 @@ const ROWS_ABOVE_ACTIVE = 2
 // Four people and half of the next, so it is clear that there are more.
 const MOST_ROWS = 4.5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     scroller: {
       maxHeight: ROW_HEIGHT * MOST_ROWS + design.captionGap,
     },
@@ -193,7 +193,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -24,11 +24,11 @@ function NewsWithPlaces() {
   }
 
   return (
-    <View style={looks.whole}>
+    <View style={styles.whole}>
       <ExampleNews onOpenPlace={setOpenPlace} />
 
       {openPlace != null && (
-        <View style={looks.place}>
+        <View style={styles.place}>
           <ScreenFrame
             footer={
               <ScreenButton label={copy.backToNews} onPress={closePlace} />
@@ -43,7 +43,7 @@ function NewsWithPlaces() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     flex: 1,
   },

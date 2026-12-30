@@ -13,7 +13,7 @@ const frameWidth = 240
 
 function showScrollLine(line: string) {
   return (
-    <Text key={line} style={looks.line}>
+    <Text key={line} style={styles.line}>
       {line}
     </Text>
   )
@@ -24,8 +24,8 @@ export function ScrollAreaExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.frameNote} title={copy.frameTitle}>
         <ExampleCase api={copy.frameApi} name={copy.frameName} span="half">
-          <ScrollArea entrance="none" style={looks.frame}>
-            <View style={looks.lines}>{copy.lines.map(showScrollLine)}</View>
+          <ScrollArea entrance="none" style={styles.frame}>
+            <View style={styles.lines}>{copy.lines.map(showScrollLine)}</View>
           </ScrollArea>
         </ExampleCase>
       </ExampleGroup>
@@ -33,7 +33,7 @@ export function ScrollAreaExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     height: frameHeight,
     width: frameWidth,

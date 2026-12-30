@@ -23,7 +23,7 @@ export function CardShowcase() {
   }
 
   return (
-    <Card entrance="none" style={looks.card}>
+    <Card entrance="none" style={styles.card}>
       <CardHeader>
         <CardTitle>{copy.showcaseTitle}</CardTitle>
         <CardDescription>{copy.showcaseClient}</CardDescription>
@@ -32,9 +32,9 @@ export function CardShowcase() {
         </CardAction>
       </CardHeader>
 
-      <CardContent style={looks.lines}>
-        <Text style={looks.total}>{copy.showcaseTotal}</Text>
-        <Text style={looks.due}>{copy.showcaseDue}</Text>
+      <CardContent style={styles.lines}>
+        <Text style={styles.total}>{copy.showcaseTotal}</Text>
+        <Text style={styles.due}>{copy.showcaseDue}</Text>
       </CardContent>
 
       <CardFooter>
@@ -68,7 +68,7 @@ function PaidButton({
   return <Button label={copy.showcasePay} onPress={onPress} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     alignSelf: 'center',
     maxWidth: 340,

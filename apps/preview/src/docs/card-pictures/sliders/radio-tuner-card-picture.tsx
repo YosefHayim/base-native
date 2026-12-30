@@ -12,13 +12,13 @@ export function RadioTunerCardPicture() {
       min={86}
       options={copy.showcaseStations}
       step={0.1}
-      style={looks.tuner}
+      style={styles.tuner}
       unitLabel={copy.showcaseUnit}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tuner: {
     width: 220,
     alignSelf: 'center',

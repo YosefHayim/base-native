@@ -11,13 +11,13 @@ export interface ScenePictureProps {
 // Only a browser can show both themes in a small box, so a phone shows a moon.
 export function ScenePicture(_props: ScenePictureProps) {
   return (
-    <View style={looks.middle}>
+    <View style={styles.middle}>
       <Icon name="moon" width={40} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     flex: 1,
     alignItems: 'center',

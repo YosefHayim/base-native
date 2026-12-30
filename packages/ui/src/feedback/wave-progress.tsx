@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -88,7 +88,7 @@ export function WaveProgress({
     ...passedWords,
     progress: label ?? passedWords?.progress,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const frame = useRef<ViewInstance>(null)
@@ -122,7 +122,7 @@ export function WaveProgress({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         accessibilityLabel={words.progress}
         accessibilityRole="progressbar"
@@ -132,9 +132,9 @@ export function WaveProgress({
         dir="ltr"
         onLayout={rememberWidth}
         ref={frame}
-        style={[{ height }, PHONE_DIRECTION, isRightToLeft && looks.mirrored]}
+        style={[{ height }, PHONE_DIRECTION, isRightToLeft && styles.mirrored]}
       >
-        {isKnown && <View style={[looks.track, trackPlace]} />}
+        {isKnown && <View style={[styles.track, trackPlace]} />}
 
         {doneWidth > 0 && (
           <WaveLine
@@ -182,7 +182,7 @@ function WaveLine({
   isMoving,
   measures,
 }: WaveLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const travel = useTravel(isMoving)
   const { thickness, waveLength } = measures
@@ -199,7 +199,7 @@ function WaveLine({
     <>
       <View
         style={[
-          looks.window,
+          styles.window,
           { left: thickness / 2, width: lineLength, height },
         ]}
       >
@@ -239,7 +239,7 @@ function WaveLine({
 
 // The window cuts the line straight. A dot that rides on it makes a round end.
 function WaveEnd({ distance, travel, waveHeight, measures }: WaveEndProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { thickness, waveLength } = measures
 
   const ride = travel.interpolate({
@@ -260,7 +260,7 @@ function WaveEnd({ distance, travel, waveHeight, measures }: WaveEndProps) {
     transform: [{ translateY: ride }],
   }
 
-  return <Animated.View style={[looks.end, dot]} />
+  return <Animated.View style={[styles.end, dot]} />
 }
 
 function useTravel(isMoving: boolean): Animated.Value {
@@ -321,8 +321,8 @@ const MEASURES: Readonly<Record<WaveProgressSize, WaveMeasures>> = {
   lg: { thickness: 7, waveHeight: 5.5, waveLength: 48 },
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
     },
@@ -344,7 +344,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

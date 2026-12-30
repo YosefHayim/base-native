@@ -27,15 +27,15 @@ export function PlayButtonShowcase() {
         }
 
         return (
-          <View key={phrase.spoken} style={looks.phrase}>
+          <View key={phrase.spoken} style={styles.phrase}>
             <PlayButton
               entrance="none"
               mark={readMark(isPlaying)}
               onPress={handlePress}
             />
-            <View style={looks.words}>
-              <Text style={looks.spoken}>{phrase.spoken}</Text>
-              <Text style={looks.meaning}>{phrase.meaning}</Text>
+            <View style={styles.words}>
+              <Text style={styles.spoken}>{phrase.spoken}</Text>
+              <Text style={styles.meaning}>{phrase.meaning}</Text>
             </View>
           </View>
         )
@@ -52,7 +52,7 @@ function readMark(isPlaying: boolean): PlayMarkKind {
   return 'play'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phrase: {
     flexDirection: 'row',
     alignItems: 'center',

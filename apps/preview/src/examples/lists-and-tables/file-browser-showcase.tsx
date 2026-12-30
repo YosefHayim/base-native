@@ -105,17 +105,17 @@ export function FileBrowserShowcase() {
         entries={files}
         onUpload={uploadPhoto}
         onUploadCancel={dropUpload}
-        style={looks.browser}
+        style={styles.browser}
       />
 
-      <View style={looks.foot}>
+      <View style={styles.foot}>
         {deletedFiles.length == 0 && (
-          <Text style={looks.line}>{copy.showcaseHint}</Text>
+          <Text style={styles.line}>{copy.showcaseHint}</Text>
         )}
 
         {deletedFiles.length > 0 && (
           <>
-            <Text style={looks.line}>
+            <Text style={styles.line}>
               {`${deletedFiles.length} ${copy.showcaseDeleted}`}
             </Text>
             <Button
@@ -148,7 +148,7 @@ function moveUpload(file: BrowserEntry): BrowserEntry {
   return arrivedFile
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   browser: {
     minHeight: 384,
   },

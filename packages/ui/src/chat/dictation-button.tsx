@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -80,7 +80,7 @@ export function DictationButton({
   style,
   entrance,
 }: DictationButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('dictationButton', englishWords, {
     ...passedWords,
     dictate: label ?? passedWords?.dictate,
@@ -280,12 +280,12 @@ export function DictationButton({
   })
 
   const microphone = (
-    <View style={looks.outside}>
+    <View style={styles.outside}>
       <Animated.View
         aria-hidden={true}
         pointerEvents="none"
         style={[
-          looks.waves,
+          styles.waves,
           {
             opacity: Animated.multiply(glow, WAVES_OPACITY),
             transform: [{ scale: wavesScale }],
@@ -303,11 +303,11 @@ export function DictationButton({
         onPress={handlePress}
         onPressIn={startPress}
         onPressOut={endPress}
-        style={[looks.button, disabled && looks.disabled]}
+        style={[styles.button, disabled && styles.disabled]}
       >
-        <Animated.View style={[looks.lit, { opacity: glow }]} />
+        <Animated.View style={[styles.lit, { opacity: glow }]} />
 
-        <View pointerEvents="none" style={looks.microphone}>
+        <View pointerEvents="none" style={styles.microphone}>
           <Svg
             fill="none"
             height={ICON_SIZE}
@@ -322,10 +322,10 @@ export function DictationButton({
             />
           </Svg>
 
-          <View style={[looks.capsule, { borderColor: ink }]}>
+          <View style={[styles.capsule, { borderColor: ink }]}>
             <Animated.View
               style={[
-                looks.voice,
+                styles.voice,
                 { backgroundColor: ink, transform: [{ translateY: rise }] },
               ]}
             />
@@ -339,7 +339,7 @@ export function DictationButton({
 
   if (hidesWhileTyping == false) {
     return (
-      <Entrance preset={entrance} style={[looks.outside, style]}>
+      <Entrance preset={entrance} style={[styles.outside, style]}>
         {microphone}
       </Entrance>
     )
@@ -355,7 +355,11 @@ export function DictationButton({
       <Animated.View
         aria-hidden={isAway}
         inert={isAway}
-        style={[looks.snug, isAway && looks.away, { width, opacity: presence }]}
+        style={[
+          styles.snug,
+          isAway && styles.away,
+          { width, opacity: presence },
+        ]}
       >
         {microphone}
       </Animated.View>
@@ -386,11 +390,11 @@ function readSnugWidth(design: Design): number {
   return readTouchArea(design) - SNUG_RIM * 2
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const touchArea = readTouchArea(design)
   const circleInset = (touchArea - design.controlHeight) / 2
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     outside: {
       width: touchArea,
       height: touchArea,
@@ -451,7 +455,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

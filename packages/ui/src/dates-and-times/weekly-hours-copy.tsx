@@ -3,7 +3,7 @@ import { StyleSheet, View, type ViewInstance } from 'react-native'
 import { Button } from '../buttons/button'
 import { ChipGroup } from '../choices/chip-group'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { WEEK_DAYS, type WeekDay } from './weekly-hours-rules'
@@ -27,7 +27,7 @@ export function WeeklyHoursCopy({
 }: WeeklyHoursCopyProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [chosenDays, setChosenDays] = useState<readonly string[]>([])
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const opener = useRef<ViewInstance>(null)
 
   function handleOpen() {
@@ -74,7 +74,7 @@ export function WeeklyHoursCopy({
         mostWidth={PANEL_WIDTH}
         onClose={handleClose}
       >
-        <View style={looks.panel}>
+        <View style={styles.panel}>
           <ChipGroup
             chips={dayChips}
             entrance="none"
@@ -106,8 +106,8 @@ export function WeeklyHoursCopy({
 
 const PANEL_WIDTH = 280
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     panel: {
       width: PANEL_WIDTH,
       gap: design.dialogGap,
@@ -115,7 +115,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

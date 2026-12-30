@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -67,7 +67,7 @@ export function MultiSelect({
   style,
   entrance,
 }: MultiSelectProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const field = useRef<ViewInstance>(null)
@@ -129,15 +129,15 @@ export function MultiSelect({
 
   // The button lies under the chips, so that each chip can have its own.
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <Text aria-hidden={true} style={looks.caption}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <Text aria-hidden={true} style={styles.caption}>
         {label}
       </Text>
 
       <View
         ref={frame}
         collapsable={false}
-        style={pickFieldLook(fieldState, looks)}
+        style={pickFieldLook(fieldState, styles)}
       >
         <Pressable
           ref={field}
@@ -149,13 +149,13 @@ export function MultiSelect({
           disabled={disabled}
           onKeyDown={handleKeyDown}
           onPress={toggleList}
-          style={looks.button}
+          style={styles.button}
         />
 
         {chosenOptions.length == 0 && (
           // On Android only a View lets a press through to the button below.
-          <View pointerEvents="none" style={looks.hintPlace}>
-            <Text numberOfLines={1} style={looks.hint}>
+          <View pointerEvents="none" style={styles.hintPlace}>
+            <Text numberOfLines={1} style={styles.hint}>
               {placeholder}
             </Text>
           </View>
@@ -235,8 +235,8 @@ function listChosenOptions(
 const FIELD_INSET = 4
 const LEAST_LIST_WIDTH = 220
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: design.captionGap,
@@ -284,30 +284,30 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickFieldLook(
   { isDisabled, isInvalid, isOpen }: FieldState,
-  looks: Looks,
+  styles: Styles,
 ) {
-  const fieldLook: ViewStyle[] = [looks.field]
+  const fieldLook: ViewStyle[] = [styles.field]
 
   if (isOpen) {
-    fieldLook.push(looks.fieldOpen)
+    fieldLook.push(styles.fieldOpen)
   }
 
   if (isInvalid) {
-    fieldLook.push(looks.fieldInvalid)
+    fieldLook.push(styles.fieldInvalid)
   }
 
   if (isDisabled) {
-    fieldLook.push(looks.fieldDisabled)
+    fieldLook.push(styles.fieldDisabled)
   }
 
   return fieldLook
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

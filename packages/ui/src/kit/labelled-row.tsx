@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Text } from 'touchmade/text'
 
 interface LabelledRowProps {
@@ -11,18 +11,18 @@ interface LabelledRowProps {
 
 // Words at the start of a line and a control at its end.
 export function LabelledRow({ label, children }: LabelledRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.row}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.row}>
+      <Text style={styles.label}>{label}</Text>
       {children}
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       minHeight: design.controlHeight,
       flexDirection: 'row',
@@ -38,7 +38,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

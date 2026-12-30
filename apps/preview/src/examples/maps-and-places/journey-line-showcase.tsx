@@ -63,9 +63,9 @@ export function JourneyLineShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.date}>{copy.showcaseDate}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.date}>{copy.showcaseDate}</Text>
       </View>
 
       <JourneyLine label={copy.showcaseTitle} now={now} stops={stops} />
@@ -80,8 +80,8 @@ export function JourneyLineShowcase() {
         )}
 
         {stopsAhead.length > 0 && (
-          <View style={looks.buttons}>
-            <View style={looks.button}>
+          <View style={styles.buttons}>
+            <View style={styles.button}>
               <Button
                 entrance="none"
                 label={copy.showcaseDelay}
@@ -89,7 +89,7 @@ export function JourneyLineShowcase() {
                 variant="outline"
               />
             </View>
-            <View style={looks.button}>
+            <View style={styles.button}>
               <Button
                 entrance="none"
                 label={copy.showcaseNext}
@@ -103,7 +103,7 @@ export function JourneyLineShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

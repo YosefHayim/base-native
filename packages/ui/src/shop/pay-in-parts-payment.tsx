@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { Button, type ButtonStatus } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
@@ -32,7 +32,7 @@ export function PaymentRow({
   payStatus,
   onPay,
 }: PaymentRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { payment, place, stage } = placedPayment
   const hasTrouble = stage.kind == 'late' || stage.kind == 'failed'
   const isPaid = stage.kind == 'paid'
@@ -40,22 +40,22 @@ export function PaymentRow({
   const isQuiet = isPaid || isRefunded
 
   return (
-    <View role="listitem" style={looks.row}>
-      <View aria-hidden style={looks.rail}>
+    <View role="listitem" style={styles.row}>
+      <View aria-hidden style={styles.rail}>
         <PaymentMark place={place} stage={stage} />
         {isLast == false && (
-          <View style={[looks.railLine, isPaid && looks.railLinePaid]} />
+          <View style={[styles.railLine, isPaid && styles.railLinePaid]} />
         )}
       </View>
 
-      <View style={[looks.details, isLast && looks.lastDetails]}>
-        <View style={looks.heading}>
-          <Text style={[looks.day, isQuiet && looks.quiet]}>{day}</Text>
+      <View style={[styles.details, isLast && styles.lastDetails]}>
+        <View style={styles.heading}>
+          <Text style={[styles.day, isQuiet && styles.quiet]}>{day}</Text>
           <Text
             style={[
-              looks.amount,
-              isQuiet && looks.quiet,
-              isRefunded && looks.crossedOut,
+              styles.amount,
+              isQuiet && styles.quiet,
+              isRefunded && styles.crossedOut,
             ]}
           >
             {amount}
@@ -63,12 +63,16 @@ export function PaymentRow({
         </View>
 
         {line != null && (
-          <Text style={[looks.line, hasTrouble && looks.trouble]}>{line}</Text>
+          <Text style={[styles.line, hasTrouble && styles.trouble]}>
+            {line}
+          </Text>
         )}
 
-        {feeLine != null && <Text style={looks.line}>{feeLine}</Text>}
+        {feeLine != null && <Text style={styles.line}>{feeLine}</Text>}
 
-        {payment.note != null && <Text style={looks.line}>{payment.note}</Text>}
+        {payment.note != null && (
+          <Text style={styles.line}>{payment.note}</Text>
+        )}
 
         {payLabel != null && (
           <Button
@@ -76,7 +80,7 @@ export function PaymentRow({
             label={payLabel}
             size="sm"
             status={payStatus}
-            style={looks.button}
+            style={styles.button}
             onPress={onPay}
           />
         )}
@@ -93,13 +97,13 @@ interface PaymentMarkProps {
 // Paid, waiting, on its way and in trouble have their own signs, so nobody has
 // to tell colors apart.
 function PaymentMark({ place, stage }: PaymentMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   switch (stage.kind) {
     case 'paid':
       return (
-        <View style={[looks.mark, looks.markPaid]}>
+        <View style={[styles.mark, styles.markPaid]}>
           <CheckMark color={design.primaryForeground} />
         </View>
       )
@@ -107,10 +111,10 @@ function PaymentMark({ place, stage }: PaymentMarkProps) {
     case 'late':
     case 'failed':
       return (
-        <View style={[looks.mark, looks.markTrouble]}>
+        <View style={[styles.mark, styles.markTrouble]}>
           <Text
             maxFontSizeMultiplier={1}
-            style={[looks.markWords, looks.markWordsTrouble]}
+            style={[styles.markWords, styles.markWordsTrouble]}
           >
             !
           </Text>
@@ -119,7 +123,7 @@ function PaymentMark({ place, stage }: PaymentMarkProps) {
 
     case 'processing':
       return (
-        <View style={looks.mark}>
+        <View style={styles.mark}>
           <Icon
             color="mutedForeground"
             height={CLOCK_SIDE}
@@ -131,7 +135,7 @@ function PaymentMark({ place, stage }: PaymentMarkProps) {
 
     case 'refunded':
       return (
-        <View style={looks.mark}>
+        <View style={styles.mark}>
           <Icon
             color="mutedForeground"
             height={CLOCK_SIDE}
@@ -144,12 +148,12 @@ function PaymentMark({ place, stage }: PaymentMarkProps) {
     case 'next':
     case 'later':
       return (
-        <View style={[looks.mark, stage.kind == 'next' && looks.markNext]}>
+        <View style={[styles.mark, stage.kind == 'next' && styles.markNext]}>
           <Text
             maxFontSizeMultiplier={1}
             style={[
-              looks.markWords,
-              stage.kind == 'next' && looks.markWordsNext,
+              styles.markWords,
+              stage.kind == 'next' && styles.markWordsNext,
             ]}
           >
             {place}
@@ -162,8 +166,8 @@ function PaymentMark({ place, stage }: PaymentMarkProps) {
 const MARK_SIDE = 26
 const CLOCK_SIDE = 15
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       gap: 12,
@@ -266,7 +270,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords, WordsOfControls } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -89,7 +89,7 @@ export function PromptSuggestions({
     ...passedWords,
     suggestionList: label ?? passedWords?.suggestionList,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [pickedId, setPickedId] = useState<string | null>(null)
 
   useEffect(
@@ -135,11 +135,11 @@ export function PromptSuggestions({
   })
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      {title != null && <Text style={looks.title}>{title}</Text>}
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      {title != null && <Text style={styles.title}>{title}</Text>}
 
       <View aria-label={words.suggestionList} role="list">
-        {layout == 'wrap' && <View style={looks.wrap}>{buttons}</View>}
+        {layout == 'wrap' && <View style={styles.wrap}>{buttons}</View>}
 
         {layout == 'row' && (
           <SuggestionRow inset={inset}>{buttons}</SuggestionRow>
@@ -150,7 +150,7 @@ export function PromptSuggestions({
 }
 
 function SuggestionRow({ children, inset }: SuggestionRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useDirection() == 'rtl'
   const scroller = useRef<ScrollViewInstance>(null)
@@ -217,7 +217,7 @@ function SuggestionRow({ children, inset }: SuggestionRowProps) {
       style={runLook}
     >
       <ScrollView
-        contentContainerStyle={[looks.row, contentLook]}
+        contentContainerStyle={[styles.row, contentLook]}
         horizontal
         keyboardShouldPersistTaps="handled"
         onContentSizeChange={setContentWidth}
@@ -265,7 +265,7 @@ interface MoreButtonProps {
 // Only for a mouse, which can't throw a row sideways. The keyboard reaches
 // every question by itself, so it skips this button.
 function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const ink = useAnimatedValue(0)
@@ -295,15 +295,15 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
     <Animated.View
       aria-hidden
       pointerEvents={pickPointerEvents(isShown)}
-      style={[looks.more, { opacity: ink }]}
+      style={[styles.more, { opacity: ink }]}
     >
       <Pressable
         focusable={false}
         onPress={onPress}
-        style={looks.moreButton}
+        style={styles.moreButton}
         tabIndex={-1}
       >
-        <View style={[looks.moreMark, isRightToLeft && looks.moreMarkLeft]}>
+        <View style={[styles.moreMark, isRightToLeft && styles.moreMarkLeft]}>
           <ChevronDownMark color={design.foreground} size={14} />
         </View>
       </Pressable>
@@ -336,8 +336,8 @@ const CLEARED_LEFT = {
 // The scrolling row cuts off what is outside, so a focus ring needs room.
 const FOCUS_RING_ROOM = 5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: 10,
@@ -382,7 +382,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

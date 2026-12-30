@@ -8,7 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -90,7 +94,7 @@ export function IntervalTimer({
   style,
   entrance,
 }: IntervalTimerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const words = useWords(
@@ -211,12 +215,12 @@ export function IntervalTimer({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         aria-label={words.timer}
         onLayout={rememberWidth}
         role="group"
-        style={looks.column}
+        style={styles.column}
       >
         {/* With wet hands the whole disc is the button. Everybody else has the
             one below, so this one is not heard or reached twice. */}
@@ -225,7 +229,7 @@ export function IntervalTimer({
           disabled={disabled}
           focusable={false}
           onPress={mainButton.press}
-          style={[looks.face, disabled && looks.faded]}
+          style={[styles.face, disabled && styles.faded]}
           tabIndex={-1}
         >
           <IntervalTimerFace
@@ -239,21 +243,21 @@ export function IntervalTimer({
           />
         </Pressable>
 
-        <View style={looks.whole}>
-          <View style={looks.words}>
+        <View style={styles.whole}>
+          <View style={styles.words}>
             {nextStep != null && (
               <Text
                 numberOfLines={1}
-                style={[looks.next, isNextNear && looks.nearNext]}
+                style={[styles.next, isNextNear && styles.nearNext]}
               >
                 {`${words.next}: ${nameStep(nextStep)}, ${formatClockTime(nextStep.seconds)}`}
               </Text>
             )}
             {nextStep == null && place.isFinished == false && (
-              <Text style={looks.next}>{words.lastOne}</Text>
+              <Text style={styles.next}>{words.lastOne}</Text>
             )}
             {place.isFinished == false && (
-              <Text style={looks.left}>
+              <Text style={styles.left}>
                 {words.timeLeft(formatClockTime(total - passedSeconds))}
               </Text>
             )}
@@ -262,7 +266,7 @@ export function IntervalTimer({
           <IntervalTimerBar place={place} steps={steps} />
         </View>
 
-        <View style={looks.buttons}>
+        <View style={styles.buttons}>
           <RoundButton
             disabled={disabled || passedSeconds == 0}
             iconName={backIcon}
@@ -311,7 +315,7 @@ function RoundButton({
   disabled,
   onPress,
 }: RoundButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -322,15 +326,15 @@ function RoundButton({
       onPress={onPress}
       style={function pickStyle({ pressed }) {
         return [
-          looks.button,
-          isMain && looks.mainButton,
-          pressed && looks.pressed,
-          disabled && looks.faded,
+          styles.button,
+          isMain && styles.mainButton,
+          pressed && styles.pressed,
+          disabled && styles.faded,
         ]
       }}
     >
       {isMain && (
-        <View style={iconName == 'play' && looks.playSign}>
+        <View style={iconName == 'play' && styles.playSign}>
           <Icon
             color="primaryForeground"
             height={30}
@@ -362,8 +366,8 @@ function readSide(size: IntervalTimerSize): number {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -437,7 +441,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

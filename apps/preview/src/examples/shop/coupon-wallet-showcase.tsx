@@ -27,10 +27,10 @@ export function CouponWalletShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.order}>
+      <View style={styles.order}>
         <View>
-          <Text style={looks.label}>{copy.orderLabel}</Text>
-          <MovingNumber style={looks.amount}>
+          <Text style={styles.label}>{copy.orderLabel}</Text>
+          <MovingNumber style={styles.amount}>
             {writeMoney({
               cents: orderTotal,
               currency: 'USD',
@@ -62,7 +62,7 @@ export function CouponWalletShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   order: {
     flexDirection: 'row',
     alignItems: 'center',

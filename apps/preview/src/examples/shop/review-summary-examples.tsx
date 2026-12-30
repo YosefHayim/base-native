@@ -64,7 +64,7 @@ export function ReviewSummaryExamples() {
           <ReviewSummary counts={copy.noCounts} locale={copy.locale} />
         </ExampleCase>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="full">
-          <View style={looks.hebrew}>
+          <View style={styles.hebrew}>
             <DirectionProvider direction="rtl">
               <ReviewSummary
                 counts={copy.counts}
@@ -81,7 +81,7 @@ export function ReviewSummaryExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   hebrew: {
     width: '100%',
   },

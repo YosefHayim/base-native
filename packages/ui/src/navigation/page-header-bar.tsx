@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
@@ -84,7 +84,7 @@ export function PageHeaderBar({
   height,
   topInset,
 }: PageHeaderBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const {
     picture: pictureBox,
@@ -181,15 +181,15 @@ export function PageHeaderBar({
       <View
         pointerEvents="box-none"
         style={[
-          looks.bar,
+          styles.bar,
           { height, paddingTop: topInset },
-          pageAbove != null && looks.filledBar,
+          pageAbove != null && styles.filledBar,
         ]}
       >
         <Seat
           leavesAt={titleLeavesAt}
           scrolledDown={scrolledDown}
-          style={looks.plate}
+          style={styles.plate}
         />
 
         {pageAbove != null && (
@@ -213,11 +213,11 @@ export function PageHeaderBar({
           rises
           scrolledDown={scrolledDown}
           style={[
-            looks.titleSeat,
+            styles.titleSeat,
             { top: topInset, start: titleStart, end: titleEndGap },
           ]}
         >
-          <Text numberOfLines={2} style={looks.title}>
+          <Text numberOfLines={2} style={styles.title}>
             {title}
           </Text>
         </Seat>
@@ -227,7 +227,7 @@ export function PageHeaderBar({
             leavesAt={actionLeavesAt}
             rises
             scrolledDown={scrolledDown}
-            style={[looks.actionSeat, { top: topInset }]}
+            style={[styles.actionSeat, { top: topInset }]}
           >
             <View onLayout={rememberActionWidth}>
               <Button
@@ -252,7 +252,7 @@ interface PageAboveProps {
 }
 
 function PageAbove({ crumb, onPress }: PageAboveProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function goToPage() {
     onPress(crumb.id)
@@ -262,7 +262,7 @@ function PageAbove({ crumb, onPress }: PageAboveProps) {
     <Pressable accessibilityRole="link" onPress={goToPage}>
       {function showName({ pressed }) {
         return (
-          <Text style={[looks.name, pressed && looks.namePressed]}>
+          <Text style={[styles.name, pressed && styles.namePressed]}>
             {crumb.label}
           </Text>
         )
@@ -358,8 +358,8 @@ const EARLIER_PAGES_START = 14
 const SEAT_GAP = 10
 const RISE = 10
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       position: 'absolute',
       top: 0,
@@ -413,7 +413,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

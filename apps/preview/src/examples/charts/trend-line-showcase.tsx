@@ -27,9 +27,9 @@ export function TrendLineShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {`${days[dayIndex]}. ${copy.showcaseLine}`}
         </Text>
       </View>
@@ -39,10 +39,10 @@ export function TrendLineShowcase() {
           const amounts = row.amounts.slice(0, DAYS_BEFORE + dayIndex)
 
           return (
-            <View key={row.name} style={looks.row}>
-              <View style={looks.words}>
-                <Text style={looks.name}>{row.name}</Text>
-                <Text style={looks.amount}>{amounts.at(-1)}</Text>
+            <View key={row.name} style={styles.row}>
+              <View style={styles.words}>
+                <Text style={styles.name}>{row.name}</Text>
+                <Text style={styles.amount}>{amounts.at(-1)}</Text>
               </View>
 
               <TrendLine
@@ -50,7 +50,7 @@ export function TrendLineShowcase() {
                 entrance="none"
                 goodDirection={readGoodDirection(row.goodDirection)}
                 label={row.name}
-                style={looks.trend}
+                style={styles.trend}
               />
             </View>
           )
@@ -81,7 +81,7 @@ function readGoodDirection(goodDirection: string) {
   return 'up'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

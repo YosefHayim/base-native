@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
 
 import { docsColors } from '@/docs/theme/docs-colors'
@@ -27,7 +27,7 @@ export function PickChips({
   isShort,
   onToggle,
 }: PickChipsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { foreground, mutedForeground } = useDesign()
 
   const chips = choices.map(function showChip(choice) {
@@ -47,11 +47,11 @@ export function PickChips({
         accessibilityRole="button"
         aria-pressed={isPicked}
         key={choice.name}
-        style={[looks.chip, isPicked && looks.pickedChip]}
+        style={[styles.chip, isPicked && styles.pickedChip]}
         onPress={handlePress}
       >
         {sign}
-        <Text style={[looks.name, isPicked && looks.pickedName]}>
+        <Text style={[styles.name, isPicked && styles.pickedName]}>
           {choice.title}
         </Text>
       </Pressable>
@@ -59,21 +59,21 @@ export function PickChips({
   })
 
   return (
-    <View aria-label={title} role="group" style={looks.group}>
-      <Text style={looks.title}>{title}</Text>
+    <View aria-label={title} role="group" style={styles.group}>
+      <Text style={styles.title}>{title}</Text>
 
       {isShort && (
         <ScrollView
-          contentContainerStyle={looks.shortLine}
+          contentContainerStyle={styles.shortLine}
           horizontal
           showsHorizontalScrollIndicator={false}
-          style={looks.shortLineRoom}
+          style={styles.shortLineRoom}
         >
           {chips}
         </ScrollView>
       )}
 
-      {isShort == false && <View style={looks.chips}>{chips}</View>}
+      {isShort == false && <View style={styles.chips}>{chips}</View>}
     </View>
   )
 }
@@ -81,8 +81,8 @@ export function PickChips({
 // The line reaches both edges of a phone, so it looks cut off and not finished.
 const PHONE_PAGE_SIDE = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       gap: 8,
     },
@@ -130,7 +130,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

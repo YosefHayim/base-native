@@ -142,7 +142,7 @@ export function createCartItem(variantId: string): CartItem | null {
 }
 
 export function SmallPhoto({ children }: { children: ReactNode }) {
-  return <View style={looks.smallPhoto}>{children}</View>
+  return <View style={styles.smallPhoto}>{children}</View>
 }
 
 // The same things as an order lists them, each with its photo.
@@ -155,7 +155,7 @@ export function writePhotoLines(items: readonly CartItem[]): OrderLine[] {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   smallPhoto: {
     width: 44,
     height: 44,

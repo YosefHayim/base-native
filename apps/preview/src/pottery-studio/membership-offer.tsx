@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { Card } from 'touchmade/card'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
 import { Text } from 'touchmade/text'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
@@ -11,7 +11,7 @@ import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 import copy from '@/copy/pottery-studio.json'
 
 export function MembershipOffer() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [payment, setPayment] = useState('monthly')
 
   function handlePaymentChange(chosenPayment: string) {
@@ -22,13 +22,13 @@ export function MembershipOffer() {
   }
 
   return (
-    <Card entrance="none" style={looks.card}>
+    <Card entrance="none" style={styles.card}>
       <View>
-        <Text style={looks.title}>{copy.memberTitle}</Text>
-        <Text style={looks.line}>{copy.memberLine}</Text>
+        <Text style={styles.title}>{copy.memberTitle}</Text>
+        <Text style={styles.line}>{copy.memberLine}</Text>
       </View>
 
-      <View style={looks.panel}>
+      <View style={styles.panel}>
         <ToggleGroup
           entrance="none"
           size="sm"
@@ -41,7 +41,7 @@ export function MembershipOffer() {
         </ToggleGroup>
       </View>
 
-      <View style={looks.price}>
+      <View style={styles.price}>
         {payment == 'monthly' && (
           <Price amount={copy.monthlyPrice} note={copy.monthlyNote} />
         )}
@@ -50,17 +50,17 @@ export function MembershipOffer() {
         )}
       </View>
 
-      <View style={looks.parts}>
+      <View style={styles.parts}>
         {copy.memberParts.map(function showPart(part) {
           return (
-            <View key={part} style={looks.part}>
+            <View key={part} style={styles.part}>
               <Icon
                 color="primaryForeground"
                 height={16}
                 name="check"
                 width={16}
               />
-              <Text style={looks.partName}>{part}</Text>
+              <Text style={styles.partName}>{part}</Text>
             </View>
           )
         })}
@@ -69,7 +69,7 @@ export function MembershipOffer() {
       <Button
         entrance="none"
         label={copy.memberJoin}
-        style={looks.join}
+        style={styles.join}
         variant="secondary"
       />
     </Card>
@@ -77,18 +77,18 @@ export function MembershipOffer() {
 }
 
 function Price({ amount, note }: { amount: string; note: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
-      <Text style={looks.amount}>{amount}</Text>
-      <Text style={looks.line}>{note}</Text>
+      <Text style={styles.amount}>{amount}</Text>
+      <Text style={styles.line}>{note}</Text>
     </>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       borderColor: design.primary,
       backgroundColor: design.primary,
@@ -136,7 +136,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { ChoiceCardGroup } from '../choices/choice-card'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
 import { Problem } from './return-items-questions'
@@ -38,7 +38,7 @@ export function RefundPart({
   writeAmount,
   onRefundChange,
 }: RefundPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const chosenRefund = findById(refunds, request.refundId)
 
   const choices = refunds.map(function toChoice(refund) {
@@ -54,8 +54,8 @@ export function RefundPart({
   })
 
   return (
-    <View style={looks.part}>
-      <Text style={looks.title}>{words.refund}</Text>
+    <View style={styles.part}>
+      <Text style={styles.title}>{words.refund}</Text>
 
       <ChoiceCardGroup
         choices={choices}
@@ -85,11 +85,11 @@ interface RefundTableProps {
 }
 
 function RefundTable({ sums, words, writeAmount }: RefundTableProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hasParts = sums.bonus != 0 || sums.fee != 0
 
   return (
-    <View style={looks.table}>
+    <View style={styles.table}>
       {hasParts && (
         <SumRow label={words.itemsTotal} amount={writeAmount(sums.items)} />
       )}
@@ -100,9 +100,9 @@ function RefundTable({ sums, words, writeAmount }: RefundTableProps) {
         <SumRow label={words.fee} amount={writeAmount(-sums.fee)} />
       )}
 
-      <View style={looks.sum}>
-        <Text style={looks.total}>{words.total}</Text>
-        <MovingNumber style={looks.totalAmount}>
+      <View style={styles.sum}>
+        <Text style={styles.total}>{words.total}</Text>
+        <MovingNumber style={styles.totalAmount}>
           {writeAmount(sums.total)}
         </MovingNumber>
       </View>
@@ -116,18 +116,18 @@ interface SumRowProps {
 }
 
 function SumRow({ label, amount }: SumRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.sum}>
-      <Text style={looks.sumLabel}>{label}</Text>
-      <Text style={looks.sumAmount}>{amount}</Text>
+    <View style={styles.sum}>
+      <Text style={styles.sumLabel}>{label}</Text>
+      <Text style={styles.sumAmount}>{amount}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     part: {
       gap: 10,
     },
@@ -177,7 +177,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

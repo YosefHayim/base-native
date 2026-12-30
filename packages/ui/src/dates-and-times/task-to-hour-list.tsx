@@ -7,7 +7,7 @@ import {
 } from 'react'
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
@@ -65,7 +65,7 @@ export function TaskList({
   onCancel,
   onGapPress,
 }: TaskListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const rowRef = useRef<ComponentRef<typeof ScrollView>>(null)
@@ -105,10 +105,10 @@ export function TaskList({
       <View
         key={task.id}
         ref={pickRef(isGap || isChosen, gapRef)}
-        style={[looks.place, isBeside && looks.widePlace]}
+        style={[styles.place, isBeside && styles.widePlace]}
       >
         {task.from == null && (
-          <View style={isGap && looks.taken}>
+          <View style={isGap && styles.taken}>
             <TaskSlip
               isChosen={isChosen}
               isFocused={task.id == focusedId}
@@ -123,16 +123,16 @@ export function TaskList({
           </View>
         )}
 
-        {isGap && task.from == null && <View style={looks.gap} />}
+        {isGap && task.from == null && <View style={styles.gap} />}
 
         {isGap && task.from != null && (
           <Pressable
             accessibilityRole="button"
             disabled={chosenTask == null}
             onPress={onGapPress}
-            style={looks.gap}
+            style={styles.gap}
           >
-            <Text maxFontSizeMultiplier={1.1} style={looks.gapWords}>
+            <Text maxFontSizeMultiplier={1.1} style={styles.gapWords}>
               {words.backToList}
             </Text>
           </Pressable>
@@ -159,36 +159,36 @@ export function TaskList({
   return (
     <View
       style={[
-        looks.column,
-        isBeside && looks.columnBeside,
-        isDisabled && looks.disabled,
+        styles.column,
+        isBeside && styles.columnBeside,
+        isDisabled && styles.disabled,
       ]}
     >
-      <View style={[looks.heading, isBeside && looks.headingBeside]}>
-        <View style={looks.titleLine}>
-          <Text accessibilityRole="header" style={looks.title}>
+      <View style={[styles.heading, isBeside && styles.headingBeside]}>
+        <View style={styles.titleLine}>
+          <Text accessibilityRole="header" style={styles.title}>
             {words.openTasks}
           </Text>
-          <Text style={looks.count}>{openCount}</Text>
+          <Text style={styles.count}>{openCount}</Text>
         </View>
 
         <Text
           maxFontSizeMultiplier={1.1}
           numberOfLines={pickHintLines(isBeside)}
-          style={looks.hint}
+          style={styles.hint}
         >
           {chosenTask == null && words.howToPlace}
           {chosenTask != null && words.chooseHour(chosenTask.title)}
         </Text>
       </View>
 
-      <View ref={listRef} style={[looks.tray, isBeside && looks.trayBeside]}>
-        <View ref={trayRef} style={looks.fill} {...trayTouches}>
-          {isBeside && <View style={looks.slipColumn}>{slips}</View>}
+      <View ref={listRef} style={[styles.tray, isBeside && styles.trayBeside]}>
+        <View ref={trayRef} style={styles.fill} {...trayTouches}>
+          {isBeside && <View style={styles.slipColumn}>{slips}</View>}
 
           {isBeside == false && (
             <ScrollView
-              contentContainerStyle={looks.slipRow}
+              contentContainerStyle={styles.slipRow}
               horizontal
               ref={rowRef}
               showsHorizontalScrollIndicator={false}
@@ -198,8 +198,8 @@ export function TaskList({
           )}
 
           {tasks.length == 0 && (
-            <View style={looks.empty}>
-              <Text style={looks.emptyWords}>{words.noOpenTasks}</Text>
+            <View style={styles.empty}>
+              <Text style={styles.emptyWords}>{words.noOpenTasks}</Text>
             </View>
           )}
         </View>
@@ -233,10 +233,10 @@ function pickHintLines(isBeside: boolean) {
   return 1
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const slipRadius = Math.min(design.radiusMedium, 8)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     column: {
       gap: 10,
     },
@@ -340,7 +340,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

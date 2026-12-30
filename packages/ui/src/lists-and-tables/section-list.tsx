@@ -23,7 +23,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Spinner } from '../feedback/spinner'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -134,7 +134,7 @@ export function SectionList<Row extends ListRow = ListRow>({
   style,
   entrance,
 }: SectionListProps<Row>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('sectionList', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const { fontScale } = useWindowDimensions()
@@ -304,7 +304,7 @@ export function SectionList<Row extends ListRow = ListRow>({
         {header}
 
         {isWeb && refreshing && (
-          <View style={looks.refreshing}>
+          <View style={styles.refreshing}>
             <Spinner entrance="none" label={words.refreshing} />
           </View>
         )}
@@ -319,7 +319,7 @@ export function SectionList<Row extends ListRow = ListRow>({
     isWeb && sectionIndex != null && currentSection != null
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <FlatList
         ref={list}
         data={places.entries}
@@ -336,7 +336,7 @@ export function SectionList<Row extends ListRow = ListRow>({
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={indexLetters == null}
         stickyHeaderIndices={pickStickyIndices(isWeb, places.headerIndices)}
-        style={looks.list}
+        style={styles.list}
         onContentSizeChange={onContentSizeChange}
         onLayout={onLayout}
         onRefresh={onRefresh}
@@ -344,7 +344,7 @@ export function SectionList<Row extends ListRow = ListRow>({
       />
 
       {hasStandingHeader && (
-        <View aria-hidden={true} style={looks.standingHeader}>
+        <View aria-hidden={true} style={styles.standingHeader}>
           <Animated.View style={{ transform: [{ translateY: push }] }}>
             <SectionHeader height={headerHeight} title={currentSection.title} />
           </Animated.View>
@@ -356,7 +356,7 @@ export function SectionList<Row extends ListRow = ListRow>({
           label={words.letters}
           letter={jumpedLetter ?? readLetterOfSection(currentSection)}
           letters={indexLetters}
-          style={looks.rail}
+          style={styles.rail}
           usedLetters={shownSections.map(readSectionLetter)}
           onSelectLetter={scrollToLetter}
         />
@@ -366,11 +366,11 @@ export function SectionList<Row extends ListRow = ListRow>({
 }
 
 function SectionHeader({ title, height }: SectionHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.header, { height }]}>
-      <Text accessibilityRole="header" numberOfLines={1} style={looks.title}>
+    <View style={[styles.header, { height }]}>
+      <Text accessibilityRole="header" numberOfLines={1} style={styles.title}>
         {title}
       </Text>
     </View>
@@ -384,13 +384,13 @@ function RowFrame({
   roomForLetters,
   onPress,
 }: RowFrameProps) {
-  const looks = useLooks(describeLooks)
-  const line = <View style={[looks.rowLine, { end: roomForLetters }]} />
+  const styles = useStyles(createStyles)
+  const line = <View style={[styles.rowLine, { end: roomForLetters }]} />
   const content = <View style={{ marginEnd: roomForLetters }}>{children}</View>
 
   if (onPress == null) {
     return (
-      <View style={[looks.row, { height }]}>
+      <View style={[styles.row, { height }]}>
         {content}
         {hasLineBelow && line}
       </View>
@@ -398,7 +398,7 @@ function RowFrame({
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, { height }, pressed && looks.rowPressed]
+    return [styles.row, { height }, pressed && styles.rowPressed]
   }
 
   return (
@@ -410,16 +410,16 @@ function RowFrame({
 }
 
 function RowWords({ row }: RowWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
-      <Text numberOfLines={1} style={looks.rowTitle}>
+      <Text numberOfLines={1} style={styles.rowTitle}>
         {row.title}
       </Text>
 
       {row.description != null && (
-        <Text numberOfLines={1} style={looks.rowDescription}>
+        <Text numberOfLines={1} style={styles.rowDescription}>
           {row.description}
         </Text>
       )}
@@ -460,8 +460,8 @@ function pickStickyIndices(
 
 const ENTRIES_AT_FIRST = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       flexGrow: 1,
       flexShrink: 1,
@@ -527,7 +527,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

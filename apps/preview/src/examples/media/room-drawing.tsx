@@ -9,7 +9,7 @@ export function RoomDrawing({ wall }: RoomDrawingProps) {
   const wallColor = pickWallColor(wall)
 
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       <Svg height="100%" viewBox="0 0 400 250" width="100%">
         <Rect fill={wallColor} height={190} width={400} />
         {wall == 'bare' && <PlasterPatches />}
@@ -107,7 +107,7 @@ function pickWallColor(wall: RoomDrawingProps['wall']) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: '100%',
     aspectRatio: 1.6,

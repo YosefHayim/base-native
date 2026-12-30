@@ -60,7 +60,7 @@ export function PersonDrawing({
   const isBlinking = blinks && size >= SMALLEST_WHO_BLINKS
 
   return (
-    <View aria-hidden pointerEvents="none" style={[looks.whole, style]}>
+    <View aria-hidden pointerEvents="none" style={[styles.whole, style]}>
       <Drawing blinks={isBlinking} person={described} />
     </View>
   )
@@ -107,7 +107,7 @@ export function PersonOnCall({
     <View
       aria-hidden
       pointerEvents="none"
-      style={[looks.whole, style]}
+      style={[styles.whole, style]}
       onLayout={followWidth}
     >
       {room}
@@ -126,7 +126,7 @@ function usePeopleLook(passedLook: PeopleLook | undefined): PeopleLook {
   return passedLook ?? design.people ?? defaultPeople
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     width: '100%',
     height: '100%',

@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -55,7 +55,7 @@ export function UnreadCount({
   style,
   dotStyle,
 }: UnreadCountProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const mark = pickUnreadMark(count, hasDot)
   const isVisible = mark != 'plain'
@@ -107,8 +107,8 @@ export function UnreadCount({
       <Animated.View
         aria-hidden={true}
         style={[
-          looks.dot,
-          pickPlateColor(variant, looks),
+          styles.dot,
+          pickPlateColor(variant, styles),
           style,
           dotStyle,
           motion,
@@ -123,9 +123,9 @@ export function UnreadCount({
     <Animated.View
       aria-hidden={true}
       style={[
-        looks.plate,
-        countText.length > 1 && looks.longPlate,
-        pickPlateColor(variant, looks),
+        styles.plate,
+        countText.length > 1 && styles.longPlate,
+        pickPlateColor(variant, styles),
         style,
         motion,
       ]}
@@ -137,7 +137,7 @@ export function UnreadCount({
 
 // A higher number comes up from below, a lower one comes down from above.
 function MovingCount({ count, variant }: MovingCountProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const [change, setChange] = useState<CountChange>({
@@ -177,7 +177,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
     [countBefore, progress, timeScale],
   )
 
-  const labelLook = [looks.label, pickLabelColor(variant, looks)]
+  const labelLook = [styles.label, pickLabelColor(variant, styles)]
 
   // 120 and 121 are both written 99+, so nothing has to move.
   if (countBefore == null || writeUnreadCount(countBefore) == text) {
@@ -216,7 +216,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
         numberOfLines={1}
         style={[
           labelLook,
-          looks.leavingLabel,
+          styles.leavingLabel,
           { transform: [{ translateY: leaving }] },
         ]}
       >
@@ -237,8 +237,8 @@ function readScale(isVisible: boolean): number {
 const RESIZE_MILLISECONDS = 240
 const MOVE_MILLISECONDS = 260
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       alignItems: 'center',
       borderRadius: design.switchHeight,
@@ -286,25 +286,25 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickPlateColor(variant: UnreadCountVariant, looks: Looks) {
+function pickPlateColor(variant: UnreadCountVariant, styles: Styles) {
   if (variant == 'quiet') {
-    return looks.quietPlate
+    return styles.quietPlate
   }
 
-  return looks.alertPlate
+  return styles.alertPlate
 }
 
-function pickLabelColor(variant: UnreadCountVariant, looks: Looks) {
+function pickLabelColor(variant: UnreadCountVariant, styles: Styles) {
   if (variant == 'quiet') {
-    return looks.quietLabel
+    return styles.quietLabel
   }
 
-  return looks.alertLabel
+  return styles.alertLabel
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

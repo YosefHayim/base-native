@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
@@ -67,17 +67,17 @@ export function Marquee({
   edgeColor,
   style,
 }: MarqueeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const shownGap = gap ?? design.dialogGap
 
   if (isMotionReduced) {
     return (
-      <View aria-label={label} role="group" style={[looks.box, style]}>
+      <View aria-label={label} role="group" style={[styles.box, style]}>
         <ScrollView
           contentContainerStyle={[
-            looks.row,
+            styles.row,
             { gap: shownGap, paddingHorizontal: shownGap },
           ]}
           horizontal
@@ -90,7 +90,7 @@ export function Marquee({
   }
 
   return (
-    <View aria-label={label} role="group" style={[looks.box, style]}>
+    <View aria-label={label} role="group" style={[styles.box, style]}>
       <MovingRow
         direction={direction}
         edgeColor={edgeColor ?? design.background}
@@ -112,7 +112,7 @@ function MovingRow({
   isPausedOnHover,
   edgeColor,
 }: MovingRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const frameRef = useRef<ComponentRef<typeof View>>(null)
   const [frameWidth, setFrameWidth] = useState(0)
   const [rowWidth, setRowWidth] = useState(0)
@@ -208,8 +208,8 @@ function MovingRow({
     setIsTouched(false)
   }
 
-  const rowLook = [looks.row, { gap, paddingEnd: gap }]
-  const lapLook = [looks.row, pickLapWidth(rowWidth)]
+  const rowLook = [styles.row, { gap, paddingEnd: gap }]
+  const lapLook = [styles.row, pickLapWidth(rowWidth)]
 
   return (
     <>
@@ -223,12 +223,12 @@ function MovingRow({
         onTouchEnd={releaseWithFinger}
         onTouchStart={holdWithFinger}
         ref={frameRef}
-        style={[looks.frame, { overflow: pickFrameOverflow() }]}
+        style={[styles.frame, { overflow: pickFrameOverflow() }]}
       >
         <EndlessMove
           isPaused={isHeldByMouse || isTouched}
           stops={stops}
-          style={looks.row}
+          style={styles.row}
         >
           <View onLayout={placeFirstRow} style={lapLook}>
             <View onLayout={measureRow} style={rowLook}>
@@ -257,11 +257,11 @@ function MovingRow({
 
 // Both ends are the same, so the drawing also fits a right-to-left app.
 function SoftEdges({ color }: SoftEdgesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const paintId = `marquee-edges-${useId()}`
 
   return (
-    <View aria-hidden pointerEvents="none" style={looks.edges}>
+    <View aria-hidden pointerEvents="none" style={styles.edges}>
       <Svg height="100%" width="100%">
         <Defs>
           <LinearGradient id={paintId} x1="0" x2="1" y1="0" y2="0">
@@ -279,8 +279,8 @@ function SoftEdges({ color }: SoftEdgesProps) {
 
 const FOCUS_RING_ROOM = 5
 
-function describeLooks() {
-  const looks = StyleSheet.create({
+function createStyles() {
+  const styles = StyleSheet.create({
     box: {
       alignSelf: 'stretch',
     },
@@ -304,7 +304,7 @@ function describeLooks() {
     },
   })
 
-  return looks
+  return styles
 }
 
 // On a phone, only 'scroll' lets a row be wider than its frame when it is
@@ -372,4 +372,4 @@ function isWebElement(element: unknown): element is WebElement {
   )
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

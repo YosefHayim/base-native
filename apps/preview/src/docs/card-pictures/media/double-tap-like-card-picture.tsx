@@ -11,11 +11,11 @@ export function DoubleTapLikeCardPicture() {
       defaultLiked
       entrance="none"
       label={copy.sampleLabel}
-      style={looks.card}
+      style={styles.card}
     >
-      <View style={looks.picture}>
+      <View style={styles.picture}>
         <MadeiraPicture place="peaks" />
-        <View style={looks.heart}>
+        <View style={styles.heart}>
           <HeartPicture color="#e5484d" side={72} />
         </View>
       </View>
@@ -23,7 +23,7 @@ export function DoubleTapLikeCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 200,
     alignSelf: 'center',

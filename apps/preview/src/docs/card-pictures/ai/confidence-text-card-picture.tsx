@@ -17,12 +17,12 @@ export function ConfidenceTextCardPicture() {
       filter={false}
       parts={answer}
       size="lg"
-      style={looks.answer}
+      style={styles.answer}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   answer: {
     width: 210,
     alignSelf: 'center',

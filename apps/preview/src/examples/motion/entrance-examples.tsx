@@ -24,17 +24,17 @@ export function EntranceExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.usesNote} title={copy.usesTitle}>
         <ExampleCase api={copy.dropApi} name={copy.dropName} span="half">
-          <PlayedAgain preset="drop" style={looks.sheet}>
-            <Text style={looks.title}>{copy.dropTitle}</Text>
-            <Text style={looks.line}>{copy.dropLine}</Text>
+          <PlayedAgain preset="drop" style={styles.sheet}>
+            <Text style={styles.title}>{copy.dropTitle}</Text>
+            <Text style={styles.line}>{copy.dropLine}</Text>
           </PlayedAgain>
         </ExampleCase>
 
         <ExampleCase api={copy.unfoldApi} name={copy.unfoldName} span="half">
-          <PlayedAgain preset="unfold" style={looks.sheet}>
+          <PlayedAgain preset="unfold" style={styles.sheet}>
             {copy.unfoldChoices.map(function showChoice(choice) {
               return (
-                <Text key={choice} style={looks.choice}>
+                <Text key={choice} style={styles.choice}>
                   {choice}
                 </Text>
               )
@@ -44,19 +44,19 @@ export function EntranceExamples() {
 
         <ExampleCase api={copy.stampApi} name={copy.stampName} span="half">
           <PlayedAgain
-            alreadyThere={<Text style={looks.line}>{copy.stampLine}</Text>}
+            alreadyThere={<Text style={styles.line}>{copy.stampLine}</Text>}
             preset="stamp"
-            style={looks.stamp}
+            style={styles.stamp}
           >
-            <Text style={looks.stampWord}>{copy.stampWord}</Text>
+            <Text style={styles.stampWord}>{copy.stampWord}</Text>
           </PlayedAgain>
         </ExampleCase>
 
         <ExampleCase api={copy.readingApi} name={copy.readingName} span="half">
           <DirectionProvider direction="rtl" entrance="none">
-            <PlayedAgain preset="slide-start" style={looks.sheet}>
-              <Text style={looks.title}>{copy.readingSender}</Text>
-              <Text style={looks.line}>{copy.readingWords}</Text>
+            <PlayedAgain preset="slide-start" style={styles.sheet}>
+              <Text style={styles.title}>{copy.readingSender}</Text>
+              <Text style={styles.line}>{copy.readingWords}</Text>
             </PlayedAgain>
           </DirectionProvider>
         </ExampleCase>
@@ -85,8 +85,8 @@ function PlayedAgain({
   }
 
   return (
-    <View style={looks.example}>
-      <View style={looks.place}>
+    <View style={styles.example}>
+      <View style={styles.place}>
         {alreadyThere}
         <Entrance key={playCount} preset={preset} style={style}>
           {children}
@@ -103,7 +103,7 @@ function PlayedAgain({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   example: {
     alignItems: 'center',
     gap: 14,

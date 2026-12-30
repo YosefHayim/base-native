@@ -97,7 +97,7 @@ export function SquaresEffect({
     return (
       <Animated.View
         key={group}
-        style={[looks.layer, { opacity: followClock(clock, measureStrength) }]}
+        style={[styles.layer, { opacity: followClock(clock, measureStrength) }]}
       >
         <Svg height={height} width={width}>
           {groupSquares.map(showSquare)}
@@ -108,7 +108,7 @@ export function SquaresEffect({
 
   return (
     <PlateSurface paint={paint} radius={radius}>
-      <View style={looks.layer}>
+      <View style={styles.layer}>
         <Svg height={height} width={width}>
           {squares.map(showEmptySquare)}
         </Svg>
@@ -184,7 +184,7 @@ function measureQuietness({ across, down, plate }: SquarePlace): number {
   return easeShare(measurePassed({ share: distance, from: 1, to: fadeLength }))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     ...StyleSheet.absoluteFill,
   },

@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { type GlideChange, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -135,17 +135,17 @@ export function ScatterChart({
   style,
   entrance,
 }: ScatterChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownWords = useWords('scatterChart', englishWords, words)
   const hasPoints = groups.some(function hasAny({ points }) {
     return points.length > 0
   })
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       {hasPoints == false && (
-        <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.quiet}>{shownWords.empty}</Text>
+        <View accessibilityLabel={label} role="group" style={styles.empty}>
+          <Text style={styles.quiet}>{shownWords.empty}</Text>
         </View>
       )}
 
@@ -177,7 +177,7 @@ function ScatterFrame({
   formatSize,
   words,
 }: ScatterFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [pressedName, setPressedName] = useState<string | null>(null)
@@ -321,30 +321,32 @@ function ScatterFrame({
   const chosenGroup = groups[chosenMark?.groupIndex ?? 0]
 
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       <Legend
         focusedName={focusedName}
         groups={groups}
         onNamePress={focusGroup}
       />
 
-      <View style={looks.upLabelRow}>
-        <Text style={looks.quiet}>{upLabel}</Text>
+      <View style={styles.upLabelRow}>
+        <Text style={styles.quiet}>{upLabel}</Text>
 
         {hasTrend && (
-          <View style={looks.trendName}>
-            <View style={looks.trendSwatch}>
-              <View style={looks.trendDash} />
-              <View style={looks.trendDash} />
+          <View style={styles.trendName}>
+            <View style={styles.trendSwatch}>
+              <View style={styles.trendDash} />
+              <View style={styles.trendDash} />
             </View>
-            <Text style={looks.quiet}>{words.trend}</Text>
+            <Text style={styles.quiet}>{words.trend}</Text>
           </View>
         )}
       </View>
 
-      <View {...readerProps} onLayout={measureWidth} style={looks.reader}>
-        <View style={looks.plotRow}>
-          <View style={[looks.ticks, chosenMark != null && looks.steppedBack]}>
+      <View {...readerProps} onLayout={measureWidth} style={styles.reader}>
+        <View style={styles.plotRow}>
+          <View
+            style={[styles.ticks, chosenMark != null && styles.steppedBack]}
+          >
             <TickColumn
               scale={scales.up}
               size={upSize}
@@ -352,7 +354,7 @@ function ScatterFrame({
             />
           </View>
 
-          <View style={looks.plot}>
+          <View style={styles.plot}>
             <LevelLines scale={scales.up} size={upSize} />
             <UprightLines scale={scales.across} size={acrossSize} />
 
@@ -383,8 +385,8 @@ function ScatterFrame({
             <View
               style={[
                 StyleSheet.absoluteFill,
-                looks.chosen,
-                chosenMark != null && looks.steppedBack,
+                styles.chosen,
+                chosenMark != null && styles.steppedBack,
               ]}
             >
               <AcrossTicks
@@ -407,7 +409,7 @@ function ScatterFrame({
           </View>
         </View>
 
-        <Text style={[looks.quiet, looks.acrossLabel]}>{acrossLabel}</Text>
+        <Text style={[styles.quiet, styles.acrossLabel]}>{acrossLabel}</Text>
       </View>
     </View>
   )
@@ -427,10 +429,10 @@ function mixScatterScales({
 // A pressed name brings its group and its own trend forward. With one group
 // there is nothing to choose, so the name is only a name.
 function Legend({ groups, focusedName, onNamePress }: LegendProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.legend}>
+    <View style={styles.legend}>
       {groups.map(function showName(group, groupIndex) {
         const isQuiet = focusedName != null && focusedName != group.name
 
@@ -441,7 +443,7 @@ function Legend({ groups, focusedName, onNamePress }: LegendProps) {
         const nameAndMark = (
           <>
             <GroupSwatch color={group.color} groupIndex={groupIndex} />
-            <Text style={[looks.name, isQuiet && looks.quietName]}>
+            <Text style={[styles.name, isQuiet && styles.quietName]}>
               {group.name}
             </Text>
           </>
@@ -449,7 +451,7 @@ function Legend({ groups, focusedName, onNamePress }: LegendProps) {
 
         if (groups.length == 1) {
           return (
-            <View key={group.name} style={looks.legendName}>
+            <View key={group.name} style={styles.legendName}>
               {nameAndMark}
             </View>
           )
@@ -462,7 +464,7 @@ function Legend({ groups, focusedName, onNamePress }: LegendProps) {
             key={group.name}
             onPress={handlePress}
             role="button"
-            style={looks.legendName}
+            style={styles.legendName}
           >
             {nameAndMark}
           </Pressable>
@@ -473,10 +475,10 @@ function Legend({ groups, focusedName, onNamePress }: LegendProps) {
 }
 
 function AcrossTicks({ scale, size, writeAmount }: AcrossTicksProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden={true} style={looks.acrossTicks}>
+    <View aria-hidden={true} style={styles.acrossTicks}>
       {scale.ticks.map(function showTick({ amount, strength }) {
         const share = readShare(amount, size)
         const place: ViewStyle = {
@@ -488,7 +490,7 @@ function AcrossTicks({ scale, size, writeAmount }: AcrossTicksProps) {
           <Text
             key={amount}
             numberOfLines={1}
-            style={[looks.quiet, looks.acrossTick, place]}
+            style={[styles.quiet, styles.acrossTick, place]}
           >
             {writeAmount(amount)}
           </Text>
@@ -508,7 +510,7 @@ function ChosenPoint({
   upWords,
   sizeWords,
 }: ChosenPointProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [labelSize, setLabelSize] = useState({ width: 0, height: 0 })
   const { x, y, radius } = mark
   const { name } = mark.point
@@ -534,34 +536,36 @@ function ChosenPoint({
   }
 
   return (
-    <View aria-hidden={true} style={[StyleSheet.absoluteFill, looks.chosen]}>
-      <View style={[looks.levelGuide, { top: y, width: x - radius - 5 }]} />
-      <View style={[looks.uprightGuide, { start: x, top: y + radius + 5 }]} />
+    <View aria-hidden={true} style={[StyleSheet.absoluteFill, styles.chosen]}>
+      <View style={[styles.levelGuide, { top: y, width: x - radius - 5 }]} />
+      <View style={[styles.uprightGuide, { start: x, top: y + radius + 5 }]} />
 
-      <View style={[looks.plate, looks.upPlate, { top: y - PLATE_HEIGHT / 2 }]}>
-        <Text numberOfLines={1} style={looks.plateWords}>
+      <View
+        style={[styles.plate, styles.upPlate, { top: y - PLATE_HEIGHT / 2 }]}
+      >
+        <Text numberOfLines={1} style={styles.plateWords}>
           {upWords}
         </Text>
       </View>
 
-      <View style={[looks.acrossPlatePlace, { start: x - TICK_WIDTH }]}>
-        <View style={looks.plate}>
-          <Text numberOfLines={1} style={looks.plateWords}>
+      <View style={[styles.acrossPlatePlace, { start: x - TICK_WIDTH }]}>
+        <View style={styles.plate}>
+          <Text numberOfLines={1} style={styles.plateWords}>
             {acrossWords}
           </Text>
         </View>
       </View>
 
-      <View onLayout={measureLabel} style={[looks.label, labelPlace]}>
-        <View style={looks.labelRow}>
+      <View onLayout={measureLabel} style={[styles.label, labelPlace]}>
+        <View style={styles.labelRow}>
           <GroupSwatch color={group.color} groupIndex={mark.groupIndex} />
-          <Text numberOfLines={1} style={looks.labelName}>
+          <Text numberOfLines={1} style={styles.labelName}>
             {name ?? group.name}
           </Text>
         </View>
 
         {sizeWords != null && (
-          <Text numberOfLines={1} style={looks.quiet}>
+          <Text numberOfLines={1} style={styles.quiet}>
             {sizeWords}
           </Text>
         )}
@@ -570,8 +574,8 @@ function ChosenPoint({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -737,7 +741,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

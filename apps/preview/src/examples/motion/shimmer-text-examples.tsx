@@ -70,7 +70,7 @@ function PhotoUpload() {
 
   if (isUploading) {
     return (
-      <View style={looks.sample}>
+      <View style={styles.sample}>
         <ShimmerText>{copy.stateWorking}</ShimmerText>
         <Button
           entrance="none"
@@ -84,7 +84,7 @@ function PhotoUpload() {
   }
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <ShimmerText active={false}>{copy.stateDone}</ShimmerText>
       <Button
         entrance="none"
@@ -97,7 +97,7 @@ function PhotoUpload() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     alignItems: 'flex-start',
     gap: 16,

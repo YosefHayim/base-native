@@ -45,7 +45,7 @@ export function PlacesMapGround({
     <Svg
       height={height}
       pointerEvents="none"
-      style={[looks.ground, { left: -margin, top: -margin }]}
+      style={[styles.ground, { left: -margin, top: -margin }]}
       width={width}
     >
       <Path
@@ -138,7 +138,7 @@ const DASH = 0.05
 // Antarctica would be a wide bar that ends where the world is cut.
 const SOUTHERN_EDGE = projectPoint({ latitude: -60, longitude: 0 }).y
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ground: {
     position: 'absolute',
   },

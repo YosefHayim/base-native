@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -146,7 +146,7 @@ interface RingOnItsWayProps {
 }
 
 function RingOnItsWay({ ends, job, icon, onLand }: RingOnItsWayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const rise = useAnimatedValue(0)
   const share = useAnimatedValue(0)
@@ -214,8 +214,8 @@ function RingOnItsWay({ ends, job, icon, onLand }: RingOnItsWayProps) {
     <Animated.View
       aria-hidden={true}
       style={[
-        looks.flying,
-        looks.measuredFromLeft,
+        styles.flying,
+        styles.measuredFromLeft,
         {
           opacity: rise.interpolate({
             inputRange: [0, 0.35, 1],
@@ -236,7 +236,7 @@ function RingOnItsWay({ ends, job, icon, onLand }: RingOnItsWayProps) {
       ]}
       testID="flying-ring"
     >
-      <Animated.View style={[looks.coin, { opacity: coinOpacity }]}>
+      <Animated.View style={[styles.coin, { opacity: coinOpacity }]}>
         <Icon height={18} name={icon} width={18} />
       </Animated.View>
 
@@ -261,8 +261,8 @@ const FLIGHT_MILLISECONDS = 760
 // Slow out of the button, and still with some speed when it is caught.
 const FLIGHT_CURVE = Easing.bezier(0.5, 0, 0.45, 0.94)
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     flying: {
       position: 'absolute',
       top: 0,
@@ -287,7 +287,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

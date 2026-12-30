@@ -17,7 +17,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
@@ -69,7 +69,7 @@ export function ReorderRow({
   onHeightChange,
 }: ReorderRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const hasFirstPlace = useRef(false)
@@ -153,28 +153,28 @@ export function ReorderRow({
       onLayout={measureHeight}
       role="listitem"
       style={[
-        hasPlaces && looks.placed,
+        hasPlaces && styles.placed,
         hasPlaces && { transform: [{ translateY: place }, { scale }] },
-        hasPlaces && measured == false && looks.unseen,
-        isOnTop && looks.onTop,
+        hasPlaces && measured == false && styles.unseen,
+        isOnTop && styles.onTop,
       ]}
     >
-      <Animated.View style={[looks.shadow, { opacity: lift }]} />
+      <Animated.View style={[styles.shadow, { opacity: lift }]} />
 
       <View
         style={[
-          looks.card,
-          layout == 'row' && grip != null && looks.wholeGrip,
-          lifted && looks.liftedCard,
-          lifted && layout == 'row' && looks.liftedWholeRow,
+          styles.card,
+          layout == 'row' && grip != null && styles.wholeGrip,
+          lifted && styles.liftedCard,
+          lifted && layout == 'row' && styles.liftedWholeRow,
         ]}
         {...(layout == 'row' && grip)}
       >
-        <View style={looks.content}>{children}</View>
+        <View style={styles.content}>{children}</View>
 
         {layout == 'handle' && fixed == false && (
           <View
-            style={[looks.handle, grip != null && looks.handleGrip]}
+            style={[styles.handle, grip != null && styles.handleGrip]}
             {...grip}
           >
             <HandleDots ink={handleInk} />
@@ -182,7 +182,7 @@ export function ReorderRow({
         )}
 
         {fixed && (
-          <View style={looks.handle}>
+          <View style={styles.handle}>
             <FixedMark ink={design.mutedForeground} />
           </View>
         )}
@@ -193,7 +193,7 @@ export function ReorderRow({
 
 // The gap the others leave: it shows where the row will land.
 export function ReorderGap({ top, height }: GapProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const place = useAnimatedValue(top)
 
@@ -206,7 +206,7 @@ export function ReorderGap({ top, height }: GapProps) {
 
   return (
     <Animated.View
-      style={[looks.gap, { height, transform: [{ translateY: place }] }]}
+      style={[styles.gap, { height, transform: [{ translateY: place }] }]}
     />
   )
 }
@@ -263,8 +263,8 @@ function createMove({ place, top, isMotionReduced }: PlaceMove) {
   })
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     placed: {
       position: 'absolute',
       top: 0,
@@ -341,7 +341,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

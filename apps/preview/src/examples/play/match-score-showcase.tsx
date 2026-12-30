@@ -60,7 +60,7 @@ export function MatchScoreShowcase() {
       )}
 
       {isOver == false && (
-        <View style={looks.buttons}>
+        <View style={styles.buttons}>
           <Button
             entrance="none"
             label={copy.homeGoal}
@@ -99,7 +99,7 @@ export function MatchScoreShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   buttons: {
     flexDirection: 'row',
     flexWrap: 'wrap',

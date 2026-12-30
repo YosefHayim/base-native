@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Stepper } from '../navigation/stepper'
 import { Text } from '../words-and-labels/text'
 
@@ -53,15 +53,15 @@ export function GuestRow({
 
 // The name at the start and its control at the end, so all of them line up.
 export function GuestLine({ name, note, disabled, children }: GuestLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.line}>
-      <View style={[looks.words, disabled && looks.disabled]}>
-        <Text style={[looks.name, note == null && looks.quietName]}>
+    <View style={styles.line}>
+      <View style={[styles.words, disabled && styles.disabled]}>
+        <Text style={[styles.name, note == null && styles.quietName]}>
           {name}
         </Text>
-        {note != null && <Text style={looks.note}>{note}</Text>}
+        {note != null && <Text style={styles.note}>{note}</Text>}
       </View>
 
       {children}
@@ -69,8 +69,8 @@ export function GuestLine({ name, note, disabled, children }: GuestLineProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -99,7 +99,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

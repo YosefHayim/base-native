@@ -1,7 +1,7 @@
 import { createElement, useEffect, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type {
   SeekDirection,
   VideoClock,
@@ -72,7 +72,7 @@ export function VideoSurface({
   videoUrl,
   volume,
 }: VideoSurfaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const callsRef = useRef<SurfaceCalls | null>(null)
   const clipRef = useRef<PlayableClip | null>(null)
@@ -324,7 +324,7 @@ export function VideoSurface({
   }, [])
 
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       {createElement('video', {
         ref: clipRef,
         playsInline: true,
@@ -353,15 +353,15 @@ export function VideoSurface({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       flex: 1,
       backgroundColor: design.foreground,
     },
   })
 
-  return looks
+  return styles
 }
 
 // A film that is paused while it still loads gives up its start. No problem.
@@ -375,4 +375,4 @@ function readClip(holder: {
   return holder.current
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

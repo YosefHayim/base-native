@@ -9,10 +9,10 @@ export function SheetCardPicture() {
   const [nearestCafe, nextCafe] = copy.showcase.places
 
   return (
-    <View style={looks.screen}>
-      <View style={looks.sheet}>
-        <View style={looks.handle} />
-        <View style={looks.words}>
+    <View style={styles.screen}>
+      <View style={styles.sheet}>
+        <View style={styles.handle} />
+        <View style={styles.words}>
           <StillTitle>{copy.showcase.sheetTitle}</StillTitle>
           <StillRow isHighlighted label={nearestCafe?.name ?? ''} />
           <StillRow label={nextCafe?.name ?? ''} />
@@ -24,7 +24,7 @@ export function SheetCardPicture() {
 
 const HANDLE_HEIGHT = 4
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     alignSelf: 'stretch',
     height: 168,

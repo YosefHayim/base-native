@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { type TabsListVariant, UNDERLINE_WIDTH } from './tabs-marker'
 import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
 
@@ -13,7 +13,7 @@ interface StillMarkerProps {
 // The first picture, before the tabs are measured. A page that was built ahead
 // of time shows it until its code runs.
 export function StillMarker({ variant, isInColumn }: StillMarkerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   switch (variant) {
     case 'minimal':
@@ -23,39 +23,41 @@ export function StillMarker({ variant, isInColumn }: StillMarkerProps) {
     case 'underline':
       return (
         <View
-          style={[looks.underline, isInColumn && looks.underlineBesidePage]}
+          style={[styles.underline, isInColumn && styles.underlineBesidePage]}
         />
       )
 
     case 'gray':
-      return <View style={looks.plate} />
+      return <View style={styles.plate} />
 
     case 'brand':
-      return <View style={[looks.plate, looks.brandPlate]} />
+      return <View style={[styles.plate, styles.brandPlate]} />
 
     case 'default':
       return (
-        <View style={[looks.openTab, isInColumn && looks.openTabBesidePage]} />
+        <View
+          style={[styles.openTab, isInColumn && styles.openTabBesidePage]}
+        />
       )
 
     case 'border':
       return (
         <View
           style={[
-            looks.openTab,
-            looks.outline,
-            isInColumn && looks.openTabBesidePage,
-            isInColumn && looks.outlineBesidePage,
+            styles.openTab,
+            styles.outline,
+            isInColumn && styles.openTabBesidePage,
+            isInColumn && styles.outlineBesidePage,
           ]}
         />
       )
   }
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const tabCorner = readTabCorner(design)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     underline: {
       position: 'absolute',
       start: 0,
@@ -110,7 +112,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

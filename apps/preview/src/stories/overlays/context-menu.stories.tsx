@@ -28,7 +28,7 @@ const MENU_CHOICES = [copy.smallChoice, copy.largeChoice] as const
 
 const rowBorderWidth = 1
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     width: '100%',
     justifyContent: 'center',
@@ -67,8 +67,8 @@ function ContextMenuVariants() {
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger style={looks.row}>
-        <Text style={looks.rowLabel}>{copy.rowLabel}</Text>
+      <ContextMenuTrigger style={styles.row}>
+        <Text style={styles.rowLabel}>{copy.rowLabel}</Text>
       </ContextMenuTrigger>
 
       <ContextMenuContent>

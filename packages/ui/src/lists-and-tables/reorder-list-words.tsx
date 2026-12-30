@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { ReorderListItem } from './reorder-list-rules'
 
@@ -16,13 +16,13 @@ interface ItemWordsProps {
 }
 
 export function ItemWords({ item }: ItemWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.words}>
-      <Text style={looks.label}>{item.label}</Text>
+    <View style={styles.words}>
+      <Text style={styles.label}>{item.label}</Text>
       {item.description != null && (
-        <Text style={looks.description}>{item.description}</Text>
+        <Text style={styles.description}>{item.description}</Text>
       )}
     </View>
   )
@@ -63,8 +63,8 @@ declare module '../design/language' {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     words: {
       gap: 2,
     },
@@ -81,7 +81,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

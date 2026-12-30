@@ -20,14 +20,14 @@ export default function RootLayout() {
 
   return (
     <DesignProvider colorMode={docsColorMode} language={docsLanguage}>
-      <SafeAreaProvider style={looks.provider}>
+      <SafeAreaProvider style={styles.provider}>
         <Slot />
       </SafeAreaProvider>
     </DesignProvider>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   provider: {
     flex: 1,
     backgroundColor: design.background,

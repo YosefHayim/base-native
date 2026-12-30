@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { Text } from '../words-and-labels/text'
@@ -20,7 +20,7 @@ interface SpaceProps {
 // Every file is one block, as wide as it is large, and fills as it arrives. The
 // blocks are a picture: the line below says the numbers.
 export function DownloadSpaceBar({ downloads, freeBytes, words }: SpaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const space = readDownloadSpace(downloads, freeBytes)
   const blocks = listSpaceBlocks(downloads)
@@ -50,34 +50,34 @@ export function DownloadSpaceBar({ downloads, freeBytes, words }: SpaceProps) {
   }
 
   return (
-    <View style={looks.space}>
+    <View style={styles.space}>
       {hasBar && (
-        <View aria-hidden style={looks.bar}>
+        <View aria-hidden style={styles.bar}>
           {blocks.map(function drawBlock(block) {
             const blockWidth = { flexGrow: block.width }
             const filledWidth = { width: `${block.filled * 100}%` } as const
 
             return (
-              <View key={block.id} style={[looks.block, blockWidth]}>
-                <View style={[looks.filled, filledWidth]} />
+              <View key={block.id} style={[styles.block, blockWidth]}>
+                <View style={[styles.filled, filledWidth]} />
               </View>
             )
           })}
         </View>
       )}
 
-      <View style={looks.amounts}>
-        <Text style={looks.amount}>
+      <View style={styles.amounts}>
+        <Text style={styles.amount}>
           {words.used(writeSize(space.usedBytes))}
         </Text>
-        {comingWords != '' && <Text style={looks.amount}>{comingWords}</Text>}
+        {comingWords != '' && <Text style={styles.amount}>{comingWords}</Text>}
         {freeBytes != null && (
-          <Text style={looks.amount}>{words.free(writeSize(freeBytes))}</Text>
+          <Text style={styles.amount}>{words.free(writeSize(freeBytes))}</Text>
         )}
       </View>
 
       {space.shortBytes > 0 && (
-        <Text style={looks.short}>
+        <Text style={styles.short}>
           {words.tooLittleSpace(writeSize(space.shortBytes))}
         </Text>
       )}
@@ -86,8 +86,8 @@ export function DownloadSpaceBar({ downloads, freeBytes, words }: SpaceProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     space: {
       gap: 8,
     },
@@ -130,7 +130,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

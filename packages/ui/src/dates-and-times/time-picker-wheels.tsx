@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { FloatingPanel } from '../overlays/floating-panel'
 import {
   type WheelChoice,
@@ -54,7 +54,7 @@ export function TimeWheels({
   format,
   words,
 }: TimeWheelsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const allowedTimes = listAllowedTimes(limits)
   const startingTime = findClosestTime(time ?? readTimeNow(), allowedTimes)
 
@@ -87,7 +87,7 @@ export function TimeWheels({
       <View dir="ltr" style={pickPhoneDirection()}>
         <WheelPicker
           // The panel around it already has the surface.
-          style={looks.wheels}
+          style={styles.wheels}
           columns={columns}
           defaultValue={placeWheels(columns, startingTime, format)}
           entrance="none"
@@ -105,18 +105,18 @@ export function TimeWheels({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     wheels: {
       backgroundColor: design.transparent,
       borderWidth: 0,
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)
 
 const LEAST_WHEELS_WIDTH = 280
 const MOST_WHEELS_WIDTH = 360

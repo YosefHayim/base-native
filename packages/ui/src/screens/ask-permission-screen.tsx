@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
@@ -115,7 +115,7 @@ export function AskPermissionScreen({
   backSign = 'back',
 }: AskPermissionScreenProps) {
   const words = useWords('askPermissionScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isSending, problem, send } = useScreenSend(words.failed)
   const canBeLeft = permission == 'notifications'
   let goBack: (() => void) | undefined
@@ -146,12 +146,12 @@ export function AskPermissionScreen({
         <View>
           <View accessibilityLiveRegion="polite">
             {problem != null && (
-              <Text style={looks.problem}>{problem.message}</Text>
+              <Text style={styles.problem}>{problem.message}</Text>
             )}
           </View>
 
           {blocked == false && problem == null && (
-            <Text style={looks.next}>{words.next}</Text>
+            <Text style={styles.next}>{words.next}</Text>
           )}
 
           {blocked == false && (
@@ -199,17 +199,17 @@ export function AskPermissionScreen({
 }
 
 function SettingsSteps({ title, steps }: SettingsStepsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.steps}>
-      <Text style={looks.stepsTitle}>{title}</Text>
+    <View style={styles.steps}>
+      <Text style={styles.stepsTitle}>{title}</Text>
 
       {[...steps.entries()].map(function showStep([position, step]) {
         return (
-          <View accessible={true} key={step} style={looks.step}>
-            <Text style={looks.stepNumber}>{position + 1}</Text>
-            <Text style={looks.stepWords}>{step}</Text>
+          <View accessible={true} key={step} style={styles.step}>
+            <Text style={styles.stepNumber}>{position + 1}</Text>
+            <Text style={styles.stepWords}>{step}</Text>
           </View>
         )
       })}
@@ -217,8 +217,8 @@ function SettingsSteps({ title, steps }: SettingsStepsProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     problem: {
       paddingBottom: 12,
       color: design.destructiveInk,
@@ -264,7 +264,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

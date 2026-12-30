@@ -210,7 +210,7 @@ const wallColumns: WallColumn[] = [
 
 export function ComponentWall() {
   return (
-    <WindowBox id="front-wall" style={looks.wall} windowLooks={wallLooks}>
+    <WindowBox id="front-wall" style={styles.wall} windowLooks={wallLooks}>
       {wallColumns.map(showColumn)}
     </WindowBox>
   )
@@ -221,7 +221,7 @@ function showColumn({ name, pieces, isLower, windowLooks }: WallColumn) {
     <WindowBox
       key={name}
       id={`front-wall-${name}`}
-      style={[looks.column, isLower && looks.lowerColumn]}
+      style={[styles.column, isLower && styles.lowerColumn]}
       windowLooks={windowLooks}
     >
       {pieces.map(showPiece)}
@@ -252,7 +252,7 @@ function PieceWithName({ piece }: { piece: WallPiece }) {
       <Piece />
 
       <View
-        style={looks.namePlace}
+        style={styles.namePlace}
         onBlur={function hideName() {
           setIsNameFocused(false)
         }}
@@ -263,16 +263,16 @@ function PieceWithName({ piece }: { piece: WallPiece }) {
         <HoverLink
           href={piece.href}
           hoveredStyle={null}
-          style={[looks.nameLink, isNameShown && looks.shownNameLink]}
+          style={[styles.nameLink, isNameShown && styles.shownNameLink]}
         >
-          <Text style={looks.name}>{piece.name}</Text>
+          <Text style={styles.name}>{piece.name}</Text>
         </HoverLink>
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wall: {
     width: sevenColumns,
     maxHeight: wallHeight,

@@ -85,11 +85,11 @@ export function CandlePicture({
 
   return (
     <View aria-hidden pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Animated.View style={[looks.layer, haloPlace, light]}>
+      <Animated.View style={[styles.layer, haloPlace, light]}>
         <CandleHalo />
       </Animated.View>
 
-      <Animated.View style={[looks.layer, groundPlace, light]}>
+      <Animated.View style={[styles.layer, groundPlace, light]}>
         <GroundLight />
       </Animated.View>
 
@@ -107,15 +107,15 @@ export function CandlePicture({
         <WaxGlow shareLeft={shareLeft} />
       </Animated.View>
 
-      <Animated.View style={[looks.layer, smokePlace, describeSmoke(motion)]}>
+      <Animated.View style={[styles.layer, smokePlace, describeSmoke(motion)]}>
         <CandleSmoke />
       </Animated.View>
 
-      <Animated.View style={[looks.layer, flamePlace, describeFlame(motion)]}>
+      <Animated.View style={[styles.layer, flamePlace, describeFlame(motion)]}>
         <View style={StyleSheet.absoluteFill}>
           <CandleFlame part="body" />
         </View>
-        <Animated.View style={[looks.flameHeart, describeHeart(motion)]}>
+        <Animated.View style={[styles.flameHeart, describeHeart(motion)]}>
           <CandleFlame part="heart" />
         </Animated.View>
       </Animated.View>
@@ -374,7 +374,7 @@ function describeSmoke({ smoke }: FlameMotion) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     transformOrigin: '50% 100%',

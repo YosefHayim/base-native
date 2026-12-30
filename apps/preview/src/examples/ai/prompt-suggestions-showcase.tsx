@@ -57,10 +57,10 @@ export function PromptSuggestionsShowcase() {
   if (question == null) {
     return (
       <ShowcaseSheet>
-        <View style={looks.start}>
+        <View style={styles.start}>
           <View>
-            <Text style={looks.title}>{copy.showcaseTitle}</Text>
-            <Text style={looks.line}>{copy.showcaseLine}</Text>
+            <Text style={styles.title}>{copy.showcaseTitle}</Text>
+            <Text style={styles.line}>{copy.showcaseLine}</Text>
           </View>
 
           <PromptSuggestions
@@ -76,7 +76,7 @@ export function PromptSuggestionsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.talk}>
+      <View style={styles.talk}>
         <Bubble align="end" key={question.id} variant="secondary">
           <BubbleContent>{writeQuestion(question)}</BubbleContent>
         </Bubble>
@@ -88,7 +88,7 @@ export function PromptSuggestionsShowcase() {
         />
 
         {isAnswered && (
-          <View style={looks.next}>
+          <View style={styles.next}>
             <PromptSuggestions
               inset={SHEET_EDGE}
               onSuggestionPress={setPicked}
@@ -148,7 +148,7 @@ function writeQuestion({ title, description }: PromptSuggestion): string {
   return `${title} ${description}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   start: {
     minHeight: 270,
     justifyContent: 'space-between',

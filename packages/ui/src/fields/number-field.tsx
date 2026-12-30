@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -108,7 +108,7 @@ export function NumberField({
   entrance,
 }: NumberFieldProps) {
   const words = useWords('numberField', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const design = useDesign()
   const noteId = useId()
@@ -304,7 +304,7 @@ export function NumberField({
         placeholderTextColor={design.mutedForeground}
         returnKeyType="done"
         selection={caretPlace}
-        style={looks.input}
+        style={styles.input}
         textAlign={numberAlign}
         underlineColorAndroid={design.transparent}
         value={shownText}
@@ -318,8 +318,8 @@ export function NumberField({
       />
 
       {unit != null && (
-        <View style={looks.unitSlot}>
-          <Text style={looks.unit}>{unit}</Text>
+        <View style={styles.unitSlot}>
+          <Text style={styles.unit}>{unit}</Text>
         </View>
       )}
 
@@ -351,7 +351,7 @@ function StepButton({
   onStep,
   onHold,
 }: StepButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isBlocked = isDisabled || isAtLimit
 
@@ -368,7 +368,7 @@ function StepButton({
   }
 
   function pickPlate({ pressed }: { pressed: boolean }) {
-    return [looks.step, pressed && isBlocked == false && looks.stepPressed]
+    return [styles.step, pressed && isBlocked == false && styles.stepPressed]
   }
 
   // Keeps the caret in the field, and the keyboard open, while this is pressed.
@@ -377,7 +377,7 @@ function StepButton({
   }
 
   return (
-    <View onPointerDown={keepCaret} style={looks.stepSlot}>
+    <View onPointerDown={keepCaret} style={styles.stepSlot}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
@@ -390,7 +390,7 @@ function StepButton({
         onPress={step}
         onPressOut={stopHolding}
       >
-        <View style={isAtLimit && looks.markAtLimit}>
+        <View style={isAtLimit && styles.markAtLimit}>
           <Icon
             color={design.foreground}
             height={STEP_MARK_SIZE}
@@ -405,8 +405,8 @@ function StepButton({
 
 const STEP_MARK_SIZE = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     input: {
       flex: 1,
       minWidth: 0,
@@ -447,7 +447,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickStepIcon(direction: StepDirection) {
@@ -513,4 +513,4 @@ function describeSpinner(
   return { ...spinner, 'aria-valuenow': value, 'aria-valuemax': max }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

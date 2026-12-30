@@ -76,7 +76,7 @@ function InvitationAtOnce({ direction, theme }: SupportStoryProps) {
     <DirectionProvider direction={direction}>
       <div dir={direction}>
         <Pressable role="button" onPress={openAgain}>
-          <Text style={looks.words}>Play it again</Text>
+          <Text style={styles.words}>Play it again</Text>
         </Pressable>
         <div aria-live="polite" className="support">
           {isOpen && (
@@ -200,7 +200,7 @@ export const ComesAfterCopyingAndTheCookieAnswer: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     color: design.foreground,
     fontSize: 14,

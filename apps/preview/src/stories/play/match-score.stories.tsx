@@ -90,10 +90,10 @@ function showPreview() {
 
 function showOnANarrowPhone() {
   return (
-    <View style={looks.narrowPhone}>
+    <View style={styles.narrowPhone}>
       {matches.map(function drawBothWays(match) {
         return (
-          <View key={match.id} style={looks.bothWays}>
+          <View key={match.id} style={styles.bothWays}>
             <MatchScore entrance="none" match={match} />
             <MatchScore entrance="none" layout="row" match={match} />
           </View>
@@ -130,7 +130,7 @@ export const EveryState: Story = {
   play: saysEveryState,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrowPhone: {
     width: 288,
     gap: 12,

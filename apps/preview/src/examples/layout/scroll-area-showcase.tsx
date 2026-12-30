@@ -30,22 +30,22 @@ export function ScrollAreaShowcase() {
         onPress={chooseDeparture}
         style={pickRowLook(isChosen)}
       >
-        <Text style={looks.time}>{departure.time}</Text>
-        <Text style={looks.place}>{departure.place}</Text>
+        <Text style={styles.time}>{departure.time}</Text>
+        <Text style={styles.place}>{departure.place}</Text>
       </Pressable>
     )
   }
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {copy.showcaseChosen} {chosenTime}
         </Text>
       </View>
 
-      <ScrollArea entrance="none" style={looks.area}>
+      <ScrollArea entrance="none" style={styles.area}>
         {copy.showcaseDepartures.map(showDeparture)}
       </ScrollArea>
     </ShowcaseSheet>
@@ -54,13 +54,13 @@ export function ScrollAreaShowcase() {
 
 function pickRowLook(isChosen: boolean) {
   if (isChosen) {
-    return [looks.row, looks.chosenRow]
+    return [styles.row, styles.chosenRow]
   }
 
-  return looks.row
+  return styles.row
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

@@ -21,11 +21,11 @@ export function ReplyActionsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.talk}>
+      <View style={styles.talk}>
         <Question words={copy.olderQuestion} />
 
         <ReplyActions entrance="none" quiet text={copy.olderAnswer}>
-          <Markdown size="sm" style={looks.words} text={copy.olderAnswer} />
+          <Markdown size="sm" style={styles.words} text={copy.olderAnswer} />
         </ReplyActions>
 
         <Question words={copy.showcaseQuestion} />
@@ -69,12 +69,12 @@ function NewestAnswer({ text, isFirst, onRetry }: NewestAnswerProps) {
   }
 
   return (
-    <View style={looks.newest}>
+    <View style={styles.newest}>
       <StreamingText
         onFinish={rememberEnd}
         renderText={showMarkdown}
         status={answer.status}
-        style={looks.words}
+        style={styles.words}
         text={answer.text}
       />
 
@@ -112,7 +112,7 @@ function pickFirstStatus(isFirst: boolean): 'done' | 'streaming' {
   return 'streaming'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   talk: {
     gap: 16,
   },

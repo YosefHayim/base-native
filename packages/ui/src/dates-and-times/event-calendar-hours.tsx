@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { Text } from '../words-and-labels/text'
 import { EventBars, LANE_HEIGHT } from './event-calendar-bars'
@@ -84,7 +84,7 @@ export function EventHours({
   onDayPress,
   onEmptyPress,
 }: EventHoursProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { writer, words, now } = tools
   const [width, setWidth] = useState(0)
   const [isRowOpen, setIsRowOpen] = useState(false)
@@ -338,11 +338,11 @@ export function EventHours({
   }
 
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       {(hasHeads || laneCount > 0) && (
-        <View style={looks.top}>
+        <View style={styles.top}>
           {hasHeads && (
-            <View style={looks.heads}>
+            <View style={styles.heads}>
               <View style={gutter} />
               {days.map(function drawHead(day) {
                 function openDay() {
@@ -351,7 +351,7 @@ export function EventHours({
 
                 if (hasSmallHeads) {
                   return (
-                    <Text key={day.getTime()} style={looks.smallHead}>
+                    <Text key={day.getTime()} style={styles.smallHead}>
                       {writer.weekday(day)} {day.getDate()}
                     </Text>
                   )
@@ -363,9 +363,9 @@ export function EventHours({
                     accessibilityRole="button"
                     key={day.getTime()}
                     onPress={openDay}
-                    style={looks.head}
+                    style={styles.head}
                   >
-                    <Text aria-hidden style={looks.weekday}>
+                    <Text aria-hidden style={styles.weekday}>
                       {writer.weekday(day)}
                     </Text>
                     <DayNumber day={day} now={now} />
@@ -376,13 +376,13 @@ export function EventHours({
           )}
 
           {laneCount > 0 && (
-            <View style={looks.allDay}>
-              <View style={[gutter, looks.allDayName]}>
-                <Text numberOfLines={2} style={looks.hourLabel}>
+            <View style={styles.allDay}>
+              <View style={[gutter, styles.allDayName]}>
+                <Text numberOfLines={2} style={styles.hourLabel}>
                   {words.allDay}
                 </Text>
               </View>
-              <View style={[looks.allDayBars, { height: rowHeight }]}>
+              <View style={[styles.allDayBars, { height: rowHeight }]}>
                 <EventBars
                   events={dayLongEvents}
                   laneLimit={shownLanes}
@@ -398,7 +398,7 @@ export function EventHours({
         </View>
       )}
 
-      <View onLayout={rememberWindow} ref={windowRef} style={looks.window}>
+      <View onLayout={rememberWindow} ref={windowRef} style={styles.window}>
         <ScrollView
           contentOffset={{ x: 0, y: startOffset }}
           onScroll={rememberOffset}
@@ -406,9 +406,9 @@ export function EventHours({
           scrollEnabled={carry == null}
           scrollEventThrottle={16}
           showsVerticalScrollIndicator={false}
-          style={looks.scroll}
+          style={styles.scroll}
         >
-          <View ref={areaRef} style={looks.grid} {...areaTouches}>
+          <View ref={areaRef} style={styles.grid} {...areaTouches}>
             {HOURS.map(function drawHour(hour) {
               const isCovered = marks.some(function isNear({ minute }) {
                 return (
@@ -420,20 +420,20 @@ export function EventHours({
                 <View
                   key={hour}
                   pointerEvents="none"
-                  style={[looks.hour, { top: hour * 60 * MINUTE_HEIGHT }]}
+                  style={[styles.hour, { top: hour * 60 * MINUTE_HEIGHT }]}
                 >
                   <View style={gutter}>
                     {hour > 0 && isCovered == false && (
                       <Text
                         allowFontScaling={false}
                         numberOfLines={1}
-                        style={looks.hourLabel}
+                        style={styles.hourLabel}
                       >
                         {hourLabels[hour]}
                       </Text>
                     )}
                   </View>
-                  <View style={looks.hourLine} />
+                  <View style={styles.hourLine} />
                 </View>
               )
             })}
@@ -444,13 +444,13 @@ export function EventHours({
                   aria-hidden
                   key={look}
                   pointerEvents="none"
-                  style={[looks.hour, { top: minute * MINUTE_HEIGHT }]}
+                  style={[styles.hour, { top: minute * MINUTE_HEIGHT }]}
                 >
                   <View style={gutter}>
                     <Text
                       allowFontScaling={false}
                       numberOfLines={1}
-                      style={[looks.mark, look == 'held' && looks.heldMark]}
+                      style={[styles.mark, look == 'held' && styles.heldMark]}
                     >
                       {writer.shortTime(readTimeOnDay(midnight, minute))}
                     </Text>
@@ -462,13 +462,13 @@ export function EventHours({
             <View
               onLayout={rememberWidth}
               pointerEvents="box-none"
-              style={[looks.columns, { start: gutter.width }]}
+              style={[styles.columns, { start: gutter.width }]}
             >
               {onEmptyPress != null && (
                 <View
                   onResponderRelease={addAtPress}
                   onStartShouldSetResponder={takeTouch}
-                  style={looks.emptyTime}
+                  style={styles.emptyTime}
                 />
               )}
 
@@ -478,7 +478,7 @@ export function EventHours({
                     key={day.getTime()}
                     pointerEvents="none"
                     style={[
-                      looks.columnLine,
+                      styles.columnLine,
                       { start: toPercent(column / days.length) },
                     ]}
                   />
@@ -506,14 +506,14 @@ interface DayNumberProps {
 }
 
 export function DayNumber({ day, now }: DayNumberProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isToday = now != null && countDaysBetween(day, now) == 0
 
   return (
-    <View aria-hidden style={[looks.number, isToday && looks.todayNumber]}>
+    <View aria-hidden style={[styles.number, isToday && styles.todayNumber]}>
       <Text
         allowFontScaling={false}
-        style={[looks.numberWords, isToday && looks.todayWords]}
+        style={[styles.numberWords, isToday && styles.todayWords]}
       >
         {day.getDate()}
       </Text>
@@ -528,7 +528,7 @@ interface NowLineProps {
 
 // Strong in the column of today, thin across the others.
 function NowLine({ days, now }: NowLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (now == null) {
     return null
@@ -550,10 +550,10 @@ function NowLine({ days, now }: NowLineProps) {
   }
 
   return (
-    <View aria-hidden pointerEvents="none" style={[looks.now, { top }]}>
-      <View style={looks.thinNowLine} />
-      <View style={[looks.nowLine, place]}>
-        <View style={looks.nowDot} />
+    <View aria-hidden pointerEvents="none" style={[styles.now, { top }]}>
+      <View style={styles.thinNowLine} />
+      <View style={[styles.nowLine, place]}>
+        <View style={styles.nowDot} />
       </View>
     </View>
   )
@@ -596,8 +596,8 @@ function takeTouch() {
   return true
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       flex: 1,
       minHeight: 0,
@@ -760,7 +760,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

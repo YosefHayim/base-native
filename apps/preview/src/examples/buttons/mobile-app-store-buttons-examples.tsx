@@ -34,7 +34,7 @@ function StorePair({ storeCase, variant }: StorePairProps) {
   }
 
   return (
-    <View style={looks.pair}>
+    <View style={styles.pair}>
       <MobileAppStoreButton
         entrance="none"
         eyebrow={storeCase.eyebrow}
@@ -87,7 +87,7 @@ function showOutlinedStore(storeCase: StoreCase) {
 // A drawn button is fine inside an app. Elsewhere the stores want their own picture.
 function OfficialBadges() {
   return (
-    <Text style={looks.official}>
+    <Text style={styles.official}>
       {`${copy.officialBefore} `}
       {OFFICIAL_BADGES.map(function showLink({ name, address }, position) {
         return (
@@ -137,7 +137,7 @@ export function MobileAppStoreButtonsExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     alignItems: 'center',
     maxWidth: '100%',

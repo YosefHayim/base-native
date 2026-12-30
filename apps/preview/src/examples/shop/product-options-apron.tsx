@@ -22,7 +22,7 @@ export function ApronPicture({ name, cloth, strap }: ApronPictureProps) {
   const wallId = `apron-wall-${name}`
 
   return (
-    <View style={looks.picture}>
+    <View style={styles.picture}>
       <Svg height="100%" viewBox="0 0 300 216" width="100%">
         <Defs>
           <LinearGradient id={wallId} x1="0" x2="1" y1="0" y2="1">
@@ -91,7 +91,7 @@ const stitch = {
   strokeWidth: 0.9,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     width: '100%',
     aspectRatio: 300 / 216,

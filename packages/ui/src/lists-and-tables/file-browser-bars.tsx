@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -41,7 +41,7 @@ export function PathBar({
   onFolderChange,
   onUpload,
 }: PathBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -63,21 +63,21 @@ export function PathBar({
   }
 
   return (
-    <View style={looks.pathBar}>
+    <View style={styles.pathBar}>
       {path.length > 0 && (
         <BarButton icon={backArrow} label={words.back} onPress={goBack} />
       )}
 
       <ScrollView
         contentContainerStyle={[
-          looks.pathContent,
-          path.length > 0 && looks.pathAfterArrow,
+          styles.pathContent,
+          path.length > 0 && styles.pathAfterArrow,
         ]}
         horizontal={true}
         onContentSizeChange={showLastFolder}
         ref={scrollRef}
         showsHorizontalScrollIndicator={false}
-        style={looks.pathScroll}
+        style={styles.pathScroll}
       >
         <PathStep
           folderId={null}
@@ -88,8 +88,8 @@ export function PathBar({
 
         {path.map(function showStep(folder, position) {
           return (
-            <View key={folder.id} style={looks.pathPart}>
-              <Text aria-hidden={true} style={looks.slash}>
+            <View key={folder.id} style={styles.pathPart}>
+              <Text aria-hidden={true} style={styles.slash}>
                 /
               </Text>
               <PathStep
@@ -108,9 +108,9 @@ export function PathBar({
           accessibilityLabel={words.upload}
           accessibilityRole="button"
           onPress={onUpload}
-          style={looks.barButton}
+          style={styles.barButton}
         >
-          <View style={looks.uploadPlate}>
+          <View style={styles.uploadPlate}>
             <Icon
               color={design.primaryForeground}
               height={18}
@@ -133,12 +133,12 @@ interface PathStepProps {
 }
 
 function PathStep({ folderId, name, isLast, onPress }: PathStepProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isLast) {
     return (
-      <View style={looks.pathStep}>
-        <Text accessibilityRole="header" style={looks.openFolder}>
+      <View style={styles.pathStep}>
+        <Text accessibilityRole="header" style={styles.openFolder}>
           {name}
         </Text>
       </View>
@@ -150,12 +150,12 @@ function PathStep({ folderId, name, isLast, onPress }: PathStepProps) {
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.pathStep, pressed && looks.quietPressed]
+    return [styles.pathStep, pressed && styles.quietPressed]
   }
 
   return (
     <Pressable accessibilityRole="button" onPress={openFolder} style={pickLook}>
-      <Text style={looks.otherFolder}>{name}</Text>
+      <Text style={styles.otherFolder}>{name}</Text>
     </Pressable>
   )
 }
@@ -180,7 +180,7 @@ export function OrderBar({
   choosing,
   words,
 }: OrderBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [room, setRoom] = useState(0)
   const [ordersWidth, setOrdersWidth] = useState(0)
   const fits = room == 0 || ordersWidth <= room
@@ -225,10 +225,10 @@ export function OrderBar({
   }
 
   return (
-    <View style={looks.orderBar}>
-      <View onLayout={measureRoom} style={looks.orders}>
+    <View style={styles.orderBar}>
+      <View onLayout={measureRoom} style={styles.orders}>
         {fits && (
-          <View onLayout={measureOrders} style={looks.orderRow}>
+          <View onLayout={measureOrders} style={styles.orderRow}>
             {orderChoices.map(function showOrder(choice) {
               return (
                 <OrderButton
@@ -294,7 +294,7 @@ interface OrderMenuProps {
 
 // One button with the order of now, where there is no room for all three.
 function OrderMenu({ choices, order, onOrderChange, label }: OrderMenuProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpen, setIsOpen] = useState(false)
   const chosenChoice = choices.find(function isChosen(choice) {
     return isChosenOrder(choice, order)
@@ -317,11 +317,11 @@ function OrderMenu({ choices, order, onOrderChange, label }: OrderMenuProps) {
       entrance="none"
       onOpenChange={setIsOpen}
       open={isOpen}
-      style={looks.orderMenu}
+      style={styles.orderMenu}
     >
       <DropdownMenuTrigger>
-        <View style={looks.orderButton}>
-          <Text style={[looks.orderLabel, looks.orderLabelOn]}>
+        <View style={styles.orderButton}>
+          <Text style={[styles.orderLabel, styles.orderLabelOn]}>
             {chosenChoice?.label}
           </Text>
           <OrderArrow choice={chosenChoice} order={order} />
@@ -380,7 +380,7 @@ interface OrderButtonProps {
 }
 
 function OrderButton({ choice, order, onPress }: OrderButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isOn = isChosenOrder(choice, order)
 
   function changeOrder() {
@@ -388,7 +388,7 @@ function OrderButton({ choice, order, onPress }: OrderButtonProps) {
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.orderButton, pressed && looks.quietPressed]
+    return [styles.orderButton, pressed && styles.quietPressed]
   }
 
   return (
@@ -399,7 +399,7 @@ function OrderButton({ choice, order, onPress }: OrderButtonProps) {
       onPress={changeOrder}
       style={pickLook}
     >
-      <Text style={[looks.orderLabel, isOn && looks.orderLabelOn]}>
+      <Text style={[styles.orderLabel, isOn && styles.orderLabelOn]}>
         {choice.label}
       </Text>
       {isOn && <OrderArrow choice={choice} order={order} />}
@@ -415,14 +415,14 @@ interface BarButtonProps {
 }
 
 function BarButton({ icon, label, isOn = false, onPress }: BarButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.barButton,
-      isOn && looks.barButtonOn,
-      pressed && looks.quietPressed,
+      styles.barButton,
+      isOn && styles.barButtonOn,
+      pressed && styles.quietPressed,
     ]
   }
 
@@ -441,8 +441,8 @@ function BarButton({ icon, label, isOn = false, onPress }: BarButtonProps) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     pathBar: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -545,7 +545,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

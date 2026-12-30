@@ -127,7 +127,7 @@ export function PictureLayer({
 
   return (
     <Animated.View
-      style={[looks.layer, { opacity: arrival, transform: [{ scale }] }]}
+      style={[styles.layer, { opacity: arrival, transform: [{ scale }] }]}
     >
       <AnyImage
         fit={look.fit}
@@ -166,7 +166,7 @@ export function PreviewLayer({ source, look }: PreviewLayerProps) {
   // A blur fades out at its edges. The same picture below it fills them.
   return (
     <>
-      <View style={looks.layer}>
+      <View style={styles.layer}>
         <Image
           accessible={false}
           resizeMode={look.fit}
@@ -174,7 +174,7 @@ export function PreviewLayer({ source, look }: PreviewLayerProps) {
           style={place}
         />
       </View>
-      <View style={[looks.layer, looks.preview]}>
+      <View style={[styles.layer, styles.preview]}>
         <Image
           accessible={false}
           blurRadius={PREVIEW_BLUR}
@@ -237,7 +237,7 @@ function describePlace(look: PictureLook, fileSize: PictureSize | null) {
   const { box } = look
 
   if (hasSize(box) == false || hasSize(fileSize) == false) {
-    return looks.whole
+    return styles.whole
   }
 
   const place = placePicture({ ...look, box, picture: fileSize })
@@ -251,7 +251,7 @@ function describePlace(look: PictureLook, fileSize: PictureSize | null) {
   } as const
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     position: 'absolute',
     top: 0,

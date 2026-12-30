@@ -20,7 +20,7 @@ export function DashboardScreenShowcase() {
   }
 
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <View accessibilityLabel={copy.leads} role="group">
         <ToggleGroup
           entrance="none"
@@ -43,7 +43,7 @@ export function DashboardScreenShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     width: '100%',
     flex: 1,

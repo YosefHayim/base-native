@@ -6,7 +6,7 @@ import {
   StyleSheet,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -32,7 +32,7 @@ export function FlyingLine({
   isPaused,
   onTraffic,
 }: FlyingLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const travelled = useAnimatedValue(0)
@@ -118,8 +118,8 @@ export function FlyingLine({
     <Animated.View
       onLayout={measureWidth}
       style={[
-        looks.line,
-        isOwn && looks.ownLine,
+        styles.line,
+        isOwn && styles.ownLine,
         {
           top: EDGE_ROOM + lane * LANE_HEIGHT,
           start: frameWidth + lead,
@@ -130,12 +130,12 @@ export function FlyingLine({
       {name != null && (
         <Text
           numberOfLines={1}
-          style={[looks.name, isOwn && looks.ownQuietWords]}
+          style={[styles.name, isOwn && styles.ownQuietWords]}
         >
           {name}
         </Text>
       )}
-      <Text numberOfLines={1} style={[looks.words, isOwn && looks.ownWords]}>
+      <Text numberOfLines={1} style={[styles.words, isOwn && styles.ownWords]}>
         {text}
       </Text>
     </Animated.View>
@@ -161,8 +161,8 @@ export function countFittingLanes(
   return Math.max(1, Math.min(wantedLanes, fittingLanes))
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       position: 'absolute',
       height: LINE_HEIGHT,
@@ -199,7 +199,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

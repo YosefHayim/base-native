@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -49,7 +49,7 @@ export function SavingsJar({
   size = 'md',
   style,
 }: SavingsJarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const numberEffect = useNumberEffect(passedNumberEffect, 'roll')
   const writeInLanguage = useNumberWriter()
   const format = passedFormat ?? writeInLanguage
@@ -93,42 +93,42 @@ export function SavingsJar({
       aria-valuenow={filledShare * max}
       aria-valuetext={`${format(value)} / ${format(max)}`}
       accessible
-      style={[looks.frame, style]}
+      style={[styles.frame, style]}
     >
       <View style={jarSize}>
-        <View style={[looks.sheet, sheetPlace]}>
+        <View style={[styles.sheet, sheetPlace]}>
           <JarBack />
-          <Animated.View style={[looks.layer, { opacity: liquid.level }]}>
+          <Animated.View style={[styles.layer, { opacity: liquid.level }]}>
             <JarGlow />
           </Animated.View>
           <JarLiquid liquid={liquid} />
-          <View style={looks.layer}>
+          <View style={styles.layer}>
             <JarFront
               markAmounts={listMarkAmounts(markEvery, max)}
               max={max}
               value={value}
             />
           </View>
-          <Animated.View style={[looks.layer, lidLook]}>
+          <Animated.View style={[styles.layer, lidLook]}>
             <JarLid />
           </Animated.View>
         </View>
 
-        <Text numberOfLines={1} style={[looks.goal, goalPlace]}>
+        <Text numberOfLines={1} style={[styles.goal, goalPlace]}>
           {format(max)}
         </Text>
       </View>
 
       {isCaptionShown && (
-        <View style={looks.caption}>
+        <View style={styles.caption}>
           <NumberTicker
             format={format}
             numberEffect={numberEffect}
             size={pickAmountSize(size)}
-            style={looks.amount}
+            style={styles.amount}
             value={value}
           />
-          <Text style={looks.label}>{label}</Text>
+          <Text style={styles.label}>{label}</Text>
         </View>
       )}
     </View>
@@ -172,8 +172,8 @@ function useLidMotion(isFull: boolean) {
   return lid
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'center',
       alignItems: 'center',
@@ -214,7 +214,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function pickScale(size: SavingsJarSize): number {
@@ -238,4 +238,4 @@ function pickAmountSize(size: SavingsJarSize): 'sm' | 'md' {
   return 'md'
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

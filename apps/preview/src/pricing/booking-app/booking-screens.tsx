@@ -47,24 +47,24 @@ export function ChooseService({
   onNext,
 }: AppScreenProps) {
   return (
-    <View style={looks.home}>
-      <View style={looks.cover}>
+    <View style={styles.home}>
+      <View style={styles.cover}>
         <IconPattern />
-        <Text style={looks.hello}>{writeStory(copy.hello, story)}</Text>
-        <Text numberOfLines={2} style={looks.coverName}>
+        <Text style={styles.hello}>{writeStory(copy.hello, story)}</Text>
+        <Text numberOfLines={2} style={styles.coverName}>
           {business.name}
         </Text>
       </View>
 
-      <View style={looks.services}>
-        <Text style={looks.question}>{copy.chooseService}</Text>
+      <View style={styles.services}>
+        <Text style={styles.question}>{copy.chooseService}</Text>
 
         {story.services.map(function showService(service, place) {
           return (
             <Pressable
               key={service.name}
               accessibilityRole="button"
-              style={looks.service}
+              style={styles.service}
               onPress={function chooseService() {
                 onStep({ kind: 'service chosen', place })
                 onNext()
@@ -75,14 +75,14 @@ export function ChooseService({
                 service={service}
                 {...SERVICE_PICTURE}
               />
-              <View style={looks.serviceWords}>
-                <Text numberOfLines={2} style={looks.serviceName}>
+              <View style={styles.serviceWords}>
+                <Text numberOfLines={2} style={styles.serviceName}>
                   {service.name}
                 </Text>
-                <Text style={looks.serviceLine}>
+                <Text style={styles.serviceLine}>
                   {copy.minutes.replace('{minutes}', String(service.minutes))}
                 </Text>
-                <Text style={looks.servicePrice}>
+                <Text style={styles.servicePrice}>
                   {writePrice(service.price)}
                 </Text>
               </View>
@@ -278,7 +278,7 @@ export function AddToCalendar({ story, onNext, onBack }: AppScreenProps) {
 const WHITE = '#ffffff'
 const OWN_COLOR = 'var(--yours)'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   home: {
     flex: 1,
   },

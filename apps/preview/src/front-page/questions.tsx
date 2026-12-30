@@ -28,11 +28,11 @@ export function Questions() {
         {questions.list.map(function showQuestion({ question, answer }) {
           return (
             <AccordionItem key={question} value={question}>
-              <AccordionTrigger style={looks.trigger}>
-                <Text style={looks.question}>{question}</Text>
+              <AccordionTrigger style={styles.trigger}>
+                <Text style={styles.question}>{question}</Text>
               </AccordionTrigger>
               <AccordionContent>
-                <Text style={looks.answer}>{writeFacts(answer)}</Text>
+                <Text style={styles.answer}>{writeFacts(answer)}</Text>
               </AccordionContent>
             </AccordionItem>
           )
@@ -42,7 +42,7 @@ export function Questions() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     paddingVertical: 20,
   },

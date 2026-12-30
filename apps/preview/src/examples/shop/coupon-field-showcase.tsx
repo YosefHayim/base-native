@@ -26,12 +26,12 @@ export function CouponFieldShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
-      <View style={looks.field}>
+      <View style={styles.field}>
         <CouponField
           currency="USD"
           defaultOpen
@@ -41,12 +41,12 @@ export function CouponFieldShowcase() {
           onCheck={checkPotteryCode}
           onValueChange={setCoupon}
         />
-        <Text style={looks.hint}>{`${copy.showcaseTry}: ${codesToTry}`}</Text>
+        <Text style={styles.hint}>{`${copy.showcaseTry}: ${codesToTry}`}</Text>
       </View>
 
-      <View style={looks.total}>
-        <Text style={looks.note}>{copy.showcaseTotal}</Text>
-        <MovingNumber effect="roll" style={looks.amount}>
+      <View style={styles.total}>
+        <Text style={styles.note}>{copy.showcaseTotal}</Text>
+        <MovingNumber effect="roll" style={styles.amount}>
           {writeMoney({ cents, currency: 'USD', locale: copy.locale })}
         </MovingNumber>
       </View>
@@ -54,7 +54,7 @@ export function CouponFieldShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

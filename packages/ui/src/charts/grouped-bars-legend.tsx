@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { SIDE_COLUMN_WIDTH } from './chart-axis'
 import type { FormatValue } from './chart-reading'
@@ -21,16 +21,16 @@ export function GroupedBarsLegend({
   slot,
   formatValue,
 }: GroupedBarsLegendProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [firstSeries] = series
 
   return (
-    <View style={looks.legend}>
-      <Text numberOfLines={1} style={looks.place}>
+    <View style={styles.legend}>
+      <Text numberOfLines={1} style={styles.place}>
         {firstSeries?.readings[slot]?.label}
       </Text>
 
-      <View style={looks.names}>
+      <View style={styles.names}>
         {series.map(function showSeries(
           { name, color, readings },
           seriesIndex,
@@ -38,14 +38,14 @@ export function GroupedBarsLegend({
           const reading = readings[slot]
 
           return (
-            <View key={name} style={looks.oneName}>
+            <View key={name} style={styles.oneName}>
               <ChartSwatch color={color} seriesIndex={seriesIndex} />
-              <Text numberOfLines={1} style={looks.name}>
+              <Text numberOfLines={1} style={styles.name}>
                 {name}
               </Text>
 
               {reading != null && (
-                <Text numberOfLines={1} style={looks.amount}>
+                <Text numberOfLines={1} style={styles.amount}>
                   {formatValue(reading.amount)}
                 </Text>
               )}
@@ -57,8 +57,8 @@ export function GroupedBarsLegend({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     legend: {
       gap: 2,
       marginStart: SIDE_COLUMN_WIDTH,
@@ -93,7 +93,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

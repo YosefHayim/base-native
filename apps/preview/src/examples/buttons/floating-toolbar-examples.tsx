@@ -66,7 +66,7 @@ export function FloatingToolbarExamples() {
 
 function Stage({ isTall = false, children }: StageProps) {
   return (
-    <View style={[looks.stage, isTall && looks.tallStage]}>{children}</View>
+    <View style={[styles.stage, isTall && styles.tallStage]}>{children}</View>
   )
 }
 
@@ -113,7 +113,7 @@ const MORE_TOOLS: FloatingTool[] = [
   { id: 'share', label: copy.share, icon: 'share', onPress: actNowhere },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     height: 84,

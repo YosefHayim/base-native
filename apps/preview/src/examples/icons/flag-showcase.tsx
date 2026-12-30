@@ -25,12 +25,12 @@ export function FlagShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.amount}>
-        <Text style={looks.caption}>{copy.showcaseSending}</Text>
-        <Text style={looks.total}>{chosenCurrency.received}</Text>
+      <View style={styles.amount}>
+        <Text style={styles.caption}>{copy.showcaseSending}</Text>
+        <Text style={styles.total}>{chosenCurrency.received}</Text>
       </View>
 
-      <View style={looks.list}>
+      <View style={styles.list}>
         {copy.showcaseCurrencies.map(function showCurrency(currency) {
           return (
             <CurrencyRow
@@ -53,10 +53,10 @@ function CurrencyRow({ currency, isChosen, onChoose }: CurrencyRowProps) {
 
   function pickRowLook() {
     if (isChosen) {
-      return [looks.row, looks.chosen]
+      return [styles.row, styles.chosen]
     }
 
-    return looks.row
+    return styles.row
   }
 
   return (
@@ -67,12 +67,12 @@ function CurrencyRow({ currency, isChosen, onChoose }: CurrencyRowProps) {
       onPress={handlePress}
     >
       <Flag code={currency.code} entrance="none" shape="circle" size="lg" />
-      <Text style={looks.name}>{currency.title}</Text>
+      <Text style={styles.name}>{currency.title}</Text>
     </Pressable>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   amount: {
     gap: 4,
   },

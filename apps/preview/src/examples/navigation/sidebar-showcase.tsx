@@ -47,12 +47,12 @@ export function SidebarShowcase() {
   }
 
   return (
-    <View style={looks.window}>
-      <SidebarProvider style={looks.frame}>
+    <View style={styles.window}>
+      <SidebarProvider style={styles.frame}>
         <Sidebar entrance="none">
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel style={looks.groupLabel}>
+              <SidebarGroupLabel style={styles.groupLabel}>
                 {copy.showcaseGroup}
               </SidebarGroupLabel>
               <SidebarMenu>
@@ -62,11 +62,11 @@ export function SidebarShowcase() {
           </SidebarContent>
         </Sidebar>
 
-        <SidebarInset style={looks.page}>
-          <SidebarTrigger style={looks.trigger}>
+        <SidebarInset style={styles.page}>
+          <SidebarTrigger style={styles.trigger}>
             {copy.showcaseToggle}
           </SidebarTrigger>
-          <Text style={looks.title}>{chosenName}</Text>
+          <Text style={styles.title}>{chosenName}</Text>
           {chosenFolder?.notes.map(showNote)}
         </SidebarInset>
       </SidebarProvider>
@@ -95,13 +95,13 @@ function showNote(note: string, position: number) {
   const hasLineAbove = position > 0
 
   return (
-    <Text key={note} style={[looks.note, hasLineAbove && looks.lineAbove]}>
+    <Text key={note} style={[styles.note, hasLineAbove && styles.lineAbove]}>
       {note}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     width: '100%',
     maxWidth: 640,

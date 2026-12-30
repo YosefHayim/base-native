@@ -5,7 +5,7 @@ import copy from '@/copy/timeline.json'
 
 export function TimelineCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Timeline entrance="none" moments={orderMoments} />
     </View>
   )
@@ -13,7 +13,7 @@ export function TimelineCardPicture() {
 
 const timelineCardPictureWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: timelineCardPictureWidth,
   },

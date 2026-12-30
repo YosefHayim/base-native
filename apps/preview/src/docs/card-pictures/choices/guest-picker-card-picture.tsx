@@ -5,13 +5,13 @@ import { couple } from '@/examples/choices/guest-picker-example'
 
 export function GuestPickerCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <GuestPicker defaultValue={couple} entrance="none" />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: 280,
   },

@@ -9,16 +9,16 @@ import copy from '@/copy/floating-toolbar.json'
 
 export function FloatingToolbarCardPicture() {
   return (
-    <View style={looks.page}>
-      <View style={looks.line} />
-      <View style={looks.markedLine} />
-      <View style={[looks.line, looks.shortLine]} />
+    <View style={styles.page}>
+      <View style={styles.line} />
+      <View style={styles.markedLine} />
+      <View style={[styles.line, styles.shortLine]} />
 
       <FloatingToolbar
         defaultValue="pencil"
         entrance="none"
         groups={GROUPS}
-        style={looks.toolbar}
+        style={styles.toolbar}
       />
     </View>
   )
@@ -40,7 +40,7 @@ const GROUPS: FloatingToolGroup[] = [
   },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: 216,
     height: 150,

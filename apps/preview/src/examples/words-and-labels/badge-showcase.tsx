@@ -66,17 +66,17 @@ function OrderRow({ order }: { order: Order }) {
   }
 
   return (
-    <View style={looks.order}>
-      <View style={looks.heading}>
-        <Text style={looks.name}>{order.name}</Text>
+    <View style={styles.order}>
+      <View style={styles.heading}>
+        <Text style={styles.name}>{order.name}</Text>
         <Badge entrance="none" variant={stage.variant}>
           {stage.label}
         </Badge>
       </View>
 
-      <Text style={looks.line}>{order.line}</Text>
+      <Text style={styles.line}>{order.line}</Text>
 
-      <View style={looks.action}>
+      <View style={styles.action}>
         <Button
           entrance="none"
           label={stage.nextStep}
@@ -89,7 +89,7 @@ function OrderRow({ order }: { order: Order }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   order: {
     gap: 6,
   },

@@ -6,9 +6,9 @@ import copy from '@/copy/tooltip.json'
 
 export function TooltipCardPicture() {
   return (
-    <View style={looks.stack}>
-      <View style={looks.bubble}>
-        <Text style={looks.bubbleLabel}>{hint}</Text>
+    <View style={styles.stack}>
+      <View style={styles.bubble}>
+        <Text style={styles.bubbleLabel}>{hint}</Text>
       </View>
       <Button entrance="none" label={copy.trigger} variant="outline" />
     </View>
@@ -17,7 +17,7 @@ export function TooltipCardPicture() {
 
 const hint = 'Add to your library'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     alignItems: 'center',
     gap: design.captionGap,

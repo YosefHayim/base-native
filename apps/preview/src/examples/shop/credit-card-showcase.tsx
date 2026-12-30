@@ -65,13 +65,13 @@ export function CreditCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.choices}>
+      <View style={styles.choices}>
         {copy.showcaseCards.map(showCardChoice)}
       </View>
 
       <View
         onLayout={measureCard}
-        style={[looks.card, isFrozen && looks.frozenCard]}
+        style={[styles.card, isFrozen && styles.frozenCard]}
       >
         <CrossFade name={chosenCard.company}>
           <CreditCard
@@ -85,10 +85,10 @@ export function CreditCardShowcase() {
         </CrossFade>
       </View>
 
-      <View style={looks.setting}>
-        <View style={looks.words}>
-          <Text style={looks.label}>{copy.showcaseFreeze}</Text>
-          <Text style={looks.line}>{pickStatusLine(isFrozen)}</Text>
+      <View style={styles.setting}>
+        <View style={styles.words}>
+          <Text style={styles.label}>{copy.showcaseFreeze}</Text>
+          <Text style={styles.line}>{pickStatusLine(isFrozen)}</Text>
         </View>
         <Switch
           entrance="none"
@@ -117,7 +117,7 @@ function pickStatusLine(isFrozen: boolean) {
   return copy.showcaseActiveLine
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   choices: {
     flexDirection: 'row',
     justifyContent: 'center',

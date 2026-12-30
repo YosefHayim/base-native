@@ -5,18 +5,18 @@ import copy from '@/copy/source-peek.json'
 
 export function SourcePeekCardPicture() {
   return (
-    <View style={looks.scene}>
-      <View style={looks.line}>
-        <Text style={looks.words}>{copy.sampleBefore}</Text>
-        <View style={looks.chip}>
-          <Text style={looks.number}>1</Text>
+    <View style={styles.scene}>
+      <View style={styles.line}>
+        <Text style={styles.words}>{copy.sampleBefore}</Text>
+        <View style={styles.chip}>
+          <Text style={styles.number}>1</Text>
         </View>
       </View>
 
-      <View style={looks.card}>
-        <Text style={looks.quote}>
+      <View style={styles.card}>
+        <Text style={styles.quote}>
           {copy.sampleQuoteStart}
-          <Text style={looks.marked}>{copy.sampleQuoteMarked}</Text>
+          <Text style={styles.marked}>{copy.sampleQuoteMarked}</Text>
           {copy.sampleQuoteEnd}
         </Text>
       </View>
@@ -26,7 +26,7 @@ export function SourcePeekCardPicture() {
 
 const markerYellow = 'rgba(255, 210, 30, 0.42)'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scene: {
     width: 210,
     alignSelf: 'center',

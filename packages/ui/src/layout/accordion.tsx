@@ -14,7 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -122,7 +122,7 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 }
 
 export function Accordion(accordionProps: AccordionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function readStartingKeys() {
     return readInitialOpenKeys(accordionProps)
@@ -148,7 +148,7 @@ export function Accordion(accordionProps: AccordionProps) {
 
   return (
     <SharedAccordionOpen value={accordionOpen}>
-      <Entrance preset={entrance} style={looks.root}>
+      <Entrance preset={entrance} style={styles.root}>
         <View style={accordionProps.style}>{accordionProps.children}</View>
       </Entrance>
     </SharedAccordionOpen>
@@ -161,7 +161,7 @@ export function AccordionItem({
   style,
   value: sectionKey,
 }: AccordionItemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const section: AccordionSection = {
     isSectionDisabled: disabled,
     sectionKey,
@@ -169,13 +169,13 @@ export function AccordionItem({
 
   return (
     <SharedAccordionSection value={section}>
-      <View style={[looks.section, style]}>{children}</View>
+      <View style={[styles.section, style]}>{children}</View>
     </SharedAccordionSection>
   )
 }
 
 export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const accordionOpen = useAccordionOpen()
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
@@ -199,11 +199,11 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
     accordionOpen.applyOpenKeys(nextOpenKeys)
   }
 
-  const restingLook = pickTriggerLook(isBlocked, style, looks)
+  const restingLook = pickTriggerLook(isBlocked, style, styles)
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [restingLook, looks.pressed]
+      return [restingLook, styles.pressed]
     }
 
     return restingLook
@@ -218,24 +218,24 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
       style={pickPressedLook}
       onPress={handleTriggerPress}
     >
-      <Text style={looks.triggerLabel}>{children}</Text>
+      <Text style={styles.triggerLabel}>{children}</Text>
       <AccordionChevron isOpen={isOpen} />
     </Pressable>
   )
 }
 
 function AccordionPanelBody({ children }: AccordionContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.panelText}>{children}</Text>
+    return <Text style={styles.panelText}>{children}</Text>
   }
 
   return children
 }
 
 export function AccordionContent({ children, style }: AccordionContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const accordionOpen = useAccordionOpen()
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
@@ -278,7 +278,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
     [fadeScale, isOpen, opacity],
   )
 
-  const panelChrome = pickPanelChrome(isOpen, isCollapsed, looks)
+  const panelChrome = pickPanelChrome(isOpen, isCollapsed, styles)
 
   return (
     <Animated.View style={[panelChrome, style, { opacity }]}>
@@ -290,8 +290,8 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
 const PRESSED_OPACITY = 0.6
 const PANEL_LINE_HEIGHT = 21
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
     },
@@ -335,10 +335,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickNextSingleOpenKey(
   current: readonly string[],
@@ -383,18 +383,22 @@ export function pickChevronTurn(isOpen: boolean): number {
   return 0
 }
 
-function pickPanelChrome(isOpen: boolean, isCollapsed: boolean, looks: Looks) {
+function pickPanelChrome(
+  isOpen: boolean,
+  isCollapsed: boolean,
+  styles: Styles,
+) {
   if (isOpen) {
-    return looks.panel
+    return styles.panel
   }
 
   const isStillClosing = isCollapsed == false
 
   if (isStillClosing) {
-    return looks.panel
+    return styles.panel
   }
 
-  return looks.closed
+  return styles.closed
 }
 
 export function pickNextAccordionValue(
@@ -559,13 +563,13 @@ function isTriggerBlocked(
 function pickTriggerLook(
   isBlocked: boolean,
   style: StyleProp<ViewStyle> | undefined,
-  looks: Looks,
+  styles: Styles,
 ) {
   if (isBlocked) {
-    return [looks.trigger, looks.disabled, style]
+    return [styles.trigger, styles.disabled, style]
   }
 
-  return [looks.trigger, style]
+  return [styles.trigger, style]
 }
 
 const CHEVRON_TURN_MILLISECONDS = 200
@@ -573,4 +577,4 @@ const CHEVRON_TURN_MILLISECONDS = 200
 const SharedAccordionOpen = createContext<AccordionOpen | null>(null)
 const SharedAccordionSection = createContext<AccordionSection | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

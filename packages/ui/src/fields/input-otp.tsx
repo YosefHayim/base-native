@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
@@ -84,14 +84,14 @@ export function InputOTP({
   style,
   entrance,
 }: InputOTPProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [shownCode, changeCode] = useOwnValue(value, '', onChangeText)
   const [isFocused, setIsFocused] = useState(false)
 
   const isFieldDisabled = disabled
   const isFieldRequired = required
-  const disabledLook = isFieldDisabled && looks.disabled
+  const disabledLook = isFieldDisabled && styles.disabled
 
   function handleFocusEvent() {
     setIsFocused(true)
@@ -114,10 +114,10 @@ export function InputOTP({
     isInvalid: invalid,
     isSuccess: success,
   }
-  const fieldStyle = [looks.field, disabledLook, style]
+  const fieldStyle = [styles.field, disabledLook, style]
 
   return (
-    <Entrance preset={entrance} style={looks.field}>
+    <Entrance preset={entrance} style={styles.field}>
       <SharedCodeField value={shared}>
         <View style={fieldStyle}>
           <TextInput
@@ -132,7 +132,7 @@ export function InputOTP({
             maxLength={maxLength}
             selectionColor={design.transparent}
             spellCheck={false}
-            style={looks.hiddenField}
+            style={styles.hiddenField}
             textContentType="oneTimeCode"
             underlineColorAndroid={design.transparent}
             value={shownCode}
@@ -142,7 +142,7 @@ export function InputOTP({
           />
 
           {/* Slots ignore taps so the hidden field behind them can take the code. */}
-          <View accessible={false} pointerEvents="none" style={looks.slots}>
+          <View accessible={false} pointerEvents="none" style={styles.slots}>
             {children}
           </View>
         </View>
@@ -152,37 +152,37 @@ export function InputOTP({
 }
 
 export function InputOTPGroup({ children, style }: InputOTPGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 function SlotCharacter({ character }: SlotCharacterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (character == null) {
     return null
   }
 
-  return <Text style={looks.character}>{character}</Text>
+  return <Text style={styles.character}>{character}</Text>
 }
 
 function SlotCaret({ isShown }: SlotCaretProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isShown == false) {
     return null
   }
 
   return (
-    <View style={looks.caretFrame}>
-      <View style={looks.caret} />
+    <View style={styles.caretFrame}>
+      <View style={styles.caret} />
     </View>
   )
 }
 
 export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useContext(SharedCodeField) ?? throwMissingCodeField()
   const character = readSlotCharacter(shared.code, index)
 
@@ -198,11 +198,11 @@ export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
       isInvalid: shared.isInvalid,
       isSuccess: shared.isSuccess,
     },
-    looks,
+    styles,
   )
 
   return (
-    <View style={[looks.slot, borderLook, style]}>
+    <View style={[styles.slot, borderLook, style]}>
       <SlotCharacter character={character} />
       <SlotCaret isShown={isCaretSlot && character == null} />
     </View>
@@ -210,9 +210,9 @@ export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
 }
 
 export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View accessible={false} style={[looks.separator, style]} />
+  return <View accessible={false} style={[styles.separator, style]} />
 }
 
 const caretHeight = 16
@@ -220,8 +220,8 @@ const separatorWidth = 8
 const slotGap = 4
 const successBorderColor = '#16a34a'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     field: {
       position: 'relative',
       alignSelf: 'flex-start',
@@ -302,10 +302,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function clipTypedCode(typed: string, maxLength: number): string {
   if (typed.length > maxLength) {
@@ -341,11 +341,11 @@ function readSlotCharacter(code: string, index: number): string | null {
   return code.slice(index, index + 1)
 }
 
-function pickSlotBorder(check: SlotBorderCheck, looks: Looks) {
+function pickSlotBorder(check: SlotBorderCheck, styles: Styles) {
   return [
-    check.isCaretSlot && looks.slotActive,
-    check.isSuccess && looks.slotSuccess,
-    check.isInvalid && looks.slotInvalid,
+    check.isCaretSlot && styles.slotActive,
+    check.isSuccess && styles.slotSuccess,
+    check.isInvalid && styles.slotInvalid,
   ]
 }
 
@@ -355,4 +355,4 @@ function throwMissingCodeField(): never {
 
 const SharedCodeField = createContext<CodeFieldShared | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

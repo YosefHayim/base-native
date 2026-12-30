@@ -28,15 +28,15 @@ export function StepperShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.shop}>{copy.showcaseShop}</Text>
-        <Text style={looks.line}>{copy.showcasePickup}</Text>
+      <View style={styles.words}>
+        <Text style={styles.shop}>{copy.showcaseShop}</Text>
+        <Text style={styles.line}>{copy.showcasePickup}</Text>
       </View>
 
-      <View style={looks.order}>
-        <View style={looks.words}>
-          <Text style={looks.name}>{copy.showcaseBread}</Text>
-          <Text style={looks.line}>{copy.showcaseBreadPrice}</Text>
+      <View style={styles.order}>
+        <View style={styles.words}>
+          <Text style={styles.name}>{copy.showcaseBread}</Text>
+          <Text style={styles.line}>{copy.showcaseBreadPrice}</Text>
         </View>
         <Stepper
           value={loafCount}
@@ -46,10 +46,10 @@ export function StepperShowcase() {
         />
       </View>
 
-      <View style={looks.order}>
-        <View style={looks.words}>
-          <Text style={looks.name}>{copy.showcaseBun}</Text>
-          <Text style={looks.line}>{copy.showcaseBunPrice}</Text>
+      <View style={styles.order}>
+        <View style={styles.words}>
+          <Text style={styles.name}>{copy.showcaseBun}</Text>
+          <Text style={styles.line}>{copy.showcaseBunPrice}</Text>
         </View>
         <Stepper
           value={bunCount}
@@ -59,9 +59,9 @@ export function StepperShowcase() {
         />
       </View>
 
-      <View style={looks.total}>
-        <Text style={looks.shop}>{copy.showcaseTotal}</Text>
-        <Text style={looks.shop}>{totalLabel}</Text>
+      <View style={styles.total}>
+        <Text style={styles.shop}>{copy.showcaseTotal}</Text>
+        <Text style={styles.shop}>{totalLabel}</Text>
       </View>
 
       <Button
@@ -74,7 +74,7 @@ export function StepperShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     flexShrink: 1,
     gap: 4,

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import { docsColors } from '@/docs/theme/docs-colors'
 
@@ -24,10 +24,10 @@ export function ChoiceTiles<Id extends string>({
   chosenId,
   onChoose,
 }: ChoiceTilesProps<Id>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-label={title} role="group" style={looks.tiles}>
+    <View aria-label={title} role="group" style={styles.tiles}>
       {choices.map(function showTile(choice) {
         const isChosen = choice.id == chosenId
 
@@ -40,13 +40,13 @@ export function ChoiceTiles<Id extends string>({
             accessibilityRole="button"
             aria-pressed={isChosen}
             key={choice.id}
-            style={[looks.tile, isChosen && looks.chosenTile]}
+            style={[styles.tile, isChosen && styles.chosenTile]}
             onPress={handlePress}
           >
             {choice.glyph}
             <Text
               numberOfLines={1}
-              style={[looks.name, isChosen && looks.chosenName]}
+              style={[styles.name, isChosen && styles.chosenName]}
             >
               {choice.name}
             </Text>
@@ -57,8 +57,8 @@ export function ChoiceTiles<Id extends string>({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     tiles: {
       flexDirection: 'row',
       gap: 8,
@@ -87,7 +87,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

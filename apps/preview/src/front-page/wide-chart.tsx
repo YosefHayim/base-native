@@ -26,10 +26,10 @@ export function WideChart() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.head}>
+      <View style={styles.head}>
         <View>
-          <Text style={looks.label}>{year.title}</Text>
-          <Text style={looks.total}>{year.total}</Text>
+          <Text style={styles.label}>{year.title}</Text>
+          <Text style={styles.total}>{year.total}</Text>
         </View>
 
         <Tabs entrance="none" value={typeName} onValueChange={setTypeName}>
@@ -48,14 +48,14 @@ export function WideChart() {
       <Chart
         entrance="none"
         series={year.series}
-        style={looks.chart}
+        style={styles.chart}
         type={shownType?.type ?? 'area'}
       />
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   head: {
     flexDirection: 'row',
     alignItems: 'flex-start',

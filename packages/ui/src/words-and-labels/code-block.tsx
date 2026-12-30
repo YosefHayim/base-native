@@ -17,7 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { copyText } from '../device/copy-text'
 import { CheckMark } from '../icons/check-mark'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -150,14 +150,14 @@ function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
 }
 
 function NumberedLine({ children, lineNumber }: NumberedLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const reading = useContext(SharedCodeBlockReading)
-  const metrics = pickCodeMetrics(reading.size, looks)
+  const metrics = pickCodeMetrics(reading.size, styles)
   const isWrapped = reading.wrap
 
-  const numberedLook = pickNumberedLineLook(isWrapped, looks)
-  const slotLook = pickCodeSlotLook(isWrapped, looks)
-  const numberLook = [looks.lineNumber, metrics.sizeLook]
+  const numberedLook = pickNumberedLineLook(isWrapped, styles)
+  const slotLook = pickCodeSlotLook(isWrapped, styles)
+  const numberLook = [styles.lineNumber, metrics.sizeLook]
 
   return (
     <View dir="ltr" style={numberedLook}>
@@ -236,10 +236,10 @@ function CodeBlockLines({
 }
 
 function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isWrapped = wrap
   const scrollsSideways = isWrapped == false
-  const columnLook = pickColumnLook(isWrapped, looks)
+  const columnLook = pickColumnLook(isWrapped, styles)
 
   return (
     <ScrollView
@@ -254,18 +254,18 @@ function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
 }
 
 function CopyFace({ label, isCopied }: CopyFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isCopied) {
     return (
-      <View style={looks.copiedFace}>
+      <View style={styles.copiedFace}>
         <CheckMark />
-        <Text style={looks.copyLabel}>{label}</Text>
+        <Text style={styles.copyLabel}>{label}</Text>
       </View>
     )
   }
 
-  return <Text style={looks.copyLabel}>{label}</Text>
+  return <Text style={styles.copyLabel}>{label}</Text>
 }
 
 export function CodeBlock({
@@ -275,14 +275,14 @@ export function CodeBlock({
   style,
   entrance,
 }: CodeBlockProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const reading = useContext(SharedCodeBlockReading)
-  const borderLook = pickCodeBlockBorder(variant, looks)
-  const blockLook = [looks.block, borderLook]
+  const borderLook = pickCodeBlockBorder(variant, styles)
+  const blockLook = [styles.block, borderLook]
   const nextReading = { size, wrap: reading.wrap }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <SharedCodeBlockReading value={nextReading}>
         <View style={blockLook}>{children}</View>
       </SharedCodeBlockReading>
@@ -291,15 +291,15 @@ export function CodeBlock({
 }
 
 export function CodeBlockHeader({ children, style }: CodeBlockHeaderProps) {
-  const looks = useLooks(describeLooks)
-  const headerLook = [looks.header, style]
+  const styles = useStyles(createStyles)
+  const headerLook = [styles.header, style]
 
   return <View style={headerLook}>{children}</View>
 }
 
 export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
-  const looks = useLooks(describeLooks)
-  const titleLook = [looks.title, style]
+  const styles = useStyles(createStyles)
+  const titleLook = [styles.title, style]
 
   return (
     <Text numberOfLines={1} style={titleLook}>
@@ -309,8 +309,8 @@ export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
 }
 
 export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
-  const looks = useLooks(describeLooks)
-  const actionsLook = [looks.actions, style]
+  const styles = useStyles(createStyles)
+  const actionsLook = [styles.actions, style]
 
   return <View style={actionsLook}>{children}</View>
 }
@@ -322,7 +322,7 @@ export function CodeBlockCopyButton({
   onCopy,
   style,
 }: CodeBlockCopyButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isCopied, setIsCopied] = useState(false)
 
   useEffect(
@@ -356,7 +356,7 @@ export function CodeBlockCopyButton({
     }
   }
 
-  const copyLook = [looks.copyButton, style]
+  const copyLook = [styles.copyButton, style]
   const shownLabel = pickShownCopyLabel(isCopied, label, copiedLabel)
 
   return (
@@ -398,17 +398,17 @@ export function CodeBlockLine({
   variant = 'default',
   style,
 }: CodeBlockLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const reading = useContext(SharedCodeBlockReading)
-  const metrics = pickCodeMetrics(reading.size, looks)
-  const lineLook = pickLineLook(variant, looks)
+  const metrics = pickCodeMetrics(reading.size, styles)
+  const lineLook = pickLineLook(variant, styles)
   const isEmpty = isLineEmpty(children)
 
   const shownLine = pickShownLine(children, isEmpty)
   const isWrapped = reading.wrap
   const lineShape = { isWrapped, metrics, lineLook }
-  const chosenLineFrame = pickLineFrame(lineShape, looks)
-  const chosenFace = pickCodeFace(lineShape, looks)
+  const chosenLineFrame = pickLineFrame(lineShape, styles)
+  const chosenFace = pickCodeFace(lineShape, styles)
 
   return (
     <View dir="ltr" style={[chosenLineFrame, style]}>
@@ -420,8 +420,8 @@ export function CodeBlockLine({
 }
 
 export function CodeBlockFooter({ children, style }: CodeBlockFooterProps) {
-  const looks = useLooks(describeLooks)
-  const footerLook = [looks.footer, style]
+  const styles = useStyles(createStyles)
+  const footerLook = [styles.footer, style]
 
   return <View style={footerLook}>{children}</View>
 }
@@ -439,8 +439,8 @@ const nowrapWidthCap = 100000
 // On web a one-line text drops the spaces that indent the code.
 const webIndentLook = { fontFamily: CODE_FONT_FAMILY, whiteSpace: 'pre' }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -591,109 +591,109 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickCodeMetrics(size: CodeBlockSize, looks: Looks): CodeMetrics {
+function pickCodeMetrics(size: CodeBlockSize, styles: Styles): CodeMetrics {
   switch (size) {
     case 'sm':
-      return { sizeLook: looks.codeSizeSmall, frame: looks.lineFrameSmall }
+      return { sizeLook: styles.codeSizeSmall, frame: styles.lineFrameSmall }
 
     case 'md':
-      return { sizeLook: looks.codeSize, frame: looks.lineFrame }
+      return { sizeLook: styles.codeSize, frame: styles.lineFrame }
   }
 }
 
-function pickLineLook(variant: CodeBlockLineVariant, looks: Looks): LineLook {
+function pickLineLook(variant: CodeBlockLineVariant, styles: Styles): LineLook {
   switch (variant) {
     case 'added':
-      return { fill: looks.lineAdded, face: looks.codeFace }
+      return { fill: styles.lineAdded, face: styles.codeFace }
 
     case 'removed':
-      return { fill: looks.lineRemoved, face: looks.removedFace }
+      return { fill: styles.lineRemoved, face: styles.removedFace }
 
     case 'highlighted':
-      return { fill: looks.lineHighlighted, face: looks.codeFace }
+      return { fill: styles.lineHighlighted, face: styles.codeFace }
 
     case 'default':
-      return { fill: looks.linePlain, face: looks.codeFace }
+      return { fill: styles.linePlain, face: styles.codeFace }
   }
 }
 
 function pickCodeBlockBorder(
   variant: CodeBlockVariant,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (variant) {
     case 'destructive':
-      return looks.borderDestructive
+      return styles.borderDestructive
 
     case 'default':
-      return looks.borderDefault
+      return styles.borderDefault
   }
 }
 
 function pickColumnLook(
   isWrapped: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isWrapped == false) {
-    return [looks.column, looks.columnStart]
+    return [styles.column, styles.columnStart]
   }
 
-  return [looks.column, looks.columnStretch]
+  return [styles.column, styles.columnStretch]
 }
 
 function pickNumberedLineLook(
   isWrapped: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isWrapped == false) {
-    return looks.numberedLine
+    return styles.numberedLine
   }
 
-  return [looks.numberedLine, looks.numberedLineWrap]
+  return [styles.numberedLine, styles.numberedLineWrap]
 }
 
 function pickCodeSlotLook(
   isWrapped: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isWrapped == false) {
-    return looks.codeSlot
+    return styles.codeSlot
   }
 
-  return [looks.codeSlot, looks.codeSlotWrap]
+  return [styles.codeSlot, styles.codeSlotWrap]
 }
 
 function pickLineFrame(
   { isWrapped, metrics, lineLook }: LineShape,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isWrapped == false) {
-    return [looks.line, metrics.frame, lineLook.fill]
+    return [styles.line, metrics.frame, lineLook.fill]
   }
 
-  return [looks.line, looks.lineWrap, metrics.frame, lineLook.fill]
+  return [styles.line, styles.lineWrap, metrics.frame, lineLook.fill]
 }
 
 function pickCodeFace(
   { isWrapped, metrics, lineLook }: LineShape,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<TextStyle> {
   if (isWrapped == false) {
     return [
-      looks.codeFace,
-      looks.nowrapFace,
+      styles.codeFace,
+      styles.nowrapFace,
       Platform.OS == 'web' && webIndentLook,
       metrics.sizeLook,
       lineLook.face,
     ]
   }
 
-  return [looks.codeFace, metrics.sizeLook, lineLook.face]
+  return [styles.codeFace, metrics.sizeLook, lineLook.face]
 }
 
 function listCodeLines(code: string): string[] {
@@ -764,4 +764,4 @@ const SharedCodeBlockReading = createContext<CodeBlockReading>({
   wrap: false,
 })
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

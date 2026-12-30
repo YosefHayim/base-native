@@ -54,7 +54,7 @@ export function MoneyFlowExamples() {
           name={copy.rightToLeftName}
           span="half"
         >
-          <View style={looks.fullWidth}>
+          <View style={styles.fullWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <MoneyFlow
                 formatValue={writeDollars}
@@ -84,7 +84,7 @@ export function MoneyFlowExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fullWidth: {
     width: '100%',
   },

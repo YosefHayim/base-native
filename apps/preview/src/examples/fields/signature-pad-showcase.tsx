@@ -40,15 +40,15 @@ export function SignaturePadShowcase() {
   if (isDelivered) {
     return (
       <ShowcaseSheet>
-        <View style={looks.heading}>
+        <View style={styles.heading}>
           <ShowcaseTitle>{copy.showcase.deliveredTitle}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcase.deliveredDetail}</Text>
+          <Text style={styles.line}>{copy.showcase.deliveredDetail}</Text>
         </View>
 
         <View
           accessibilityLabel={copy.showcase.pictureLabel}
           accessibilityRole="image"
-          style={looks.receipt}
+          style={styles.receipt}
         >
           <SvgXml width="100%" xml={writeSignatureSvg(strokes)} />
         </View>
@@ -65,17 +65,17 @@ export function SignaturePadShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcase.detail}</Text>
+        <Text style={styles.line}>{copy.showcase.detail}</Text>
       </View>
 
-      <View style={looks.recipient}>
-        <Text style={looks.line}>{copy.showcase.recipientLabel}</Text>
-        <Text style={looks.name}>{copy.showcase.recipient}</Text>
+      <View style={styles.recipient}>
+        <Text style={styles.line}>{copy.showcase.recipientLabel}</Text>
+        <Text style={styles.name}>{copy.showcase.recipient}</Text>
       </View>
 
-      <View style={looks.signing}>
+      <View style={styles.signing}>
         <SignaturePad
           entrance="none"
           invalid={isMissing}
@@ -85,7 +85,7 @@ export function SignaturePadShowcase() {
         />
 
         {isMissing && (
-          <Text accessibilityLiveRegion="polite" style={looks.missing}>
+          <Text accessibilityLiveRegion="polite" style={styles.missing}>
             {copy.showcase.missing}
           </Text>
         )}
@@ -100,7 +100,7 @@ export function SignaturePadShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

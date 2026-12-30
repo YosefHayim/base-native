@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { type KeyDownEvent, Platform, StyleSheet, View } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text, TextInput } from '../words-and-labels/text'
 
 interface CommentFieldProps {
@@ -24,7 +24,7 @@ export function CommentField({
   autoFocus = false,
   children,
 }: CommentFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isFocused, setIsFocused] = useState(false)
 
@@ -53,11 +53,11 @@ export function CommentField({
   return (
     <View
       onKeyDown={handleKeyDown}
-      style={[looks.frame, isFocused && looks.focused]}
+      style={[styles.frame, isFocused && styles.focused]}
     >
-      <View style={looks.words}>
+      <View style={styles.words}>
         {isWeb && (
-          <Text aria-hidden={true} style={[looks.typed, looks.unseen]}>
+          <Text aria-hidden={true} style={[styles.typed, styles.unseen]}>
             {`${text}${ZERO_WIDTH_SPACE}`}
           </Text>
         )}
@@ -71,7 +71,7 @@ export function CommentField({
           onFocus={handleFocus}
           placeholder={label}
           placeholderTextColor={design.mutedForeground}
-          style={[looks.typed, looks.input, isWeb && looks.overUnseen]}
+          style={[styles.typed, styles.input, isWeb && styles.overUnseen]}
           submitBehavior="newline"
           value={text}
         />
@@ -92,8 +92,8 @@ const LINE_HEIGHT = 20
 const FIELD_HEIGHT = 44
 const BORDER_WIDTH = 1
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       borderWidth: BORDER_WIDTH,
       borderColor: design.input,
@@ -135,7 +135,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

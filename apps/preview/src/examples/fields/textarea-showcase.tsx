@@ -27,7 +27,7 @@ export function TextareaShowcase() {
     return (
       <ShowcaseSheet view="posted">
         <ShowcaseTitle>{copy.showcasePosted}</ShowcaseTitle>
-        <Text style={looks.words}>{reply}</Text>
+        <Text style={styles.words}>{reply}</Text>
         <Button
           entrance="none"
           label={copy.showcaseEdit}
@@ -41,19 +41,19 @@ export function TextareaShowcase() {
   return (
     <ShowcaseSheet view="form">
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-      <Text style={looks.review}>{copy.showcaseReview}</Text>
+      <Text style={styles.review}>{copy.showcaseReview}</Text>
 
       <Textarea
         entrance="none"
         invalid={isTooLong}
         label={copy.showcaseTitle}
         placeholder={copy.showcasePlaceholder}
-        style={looks.reply}
+        style={styles.reply}
         value={reply}
         onChangeText={setReply}
       />
 
-      <Text style={[looks.count, isTooLong && looks.countOver]}>
+      <Text style={[styles.count, isTooLong && styles.countOver]}>
         {reply.length} {copy.showcaseLimit}
       </Text>
 
@@ -67,7 +67,7 @@ export function TextareaShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   review: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

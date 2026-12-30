@@ -22,13 +22,13 @@ export function DayAgendaCardPicture() {
       fromHour={9}
       now={607}
       size="sm"
-      style={looks.agenda}
+      style={styles.agenda}
       toHour={12}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   agenda: {
     width: 216,
     alignSelf: 'center',

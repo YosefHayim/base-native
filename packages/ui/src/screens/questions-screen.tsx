@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -96,7 +96,7 @@ export function QuestionsScreen({
     englishQuestionsScreenWords,
     passedWords,
   )
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [answers, setAnswers] = useState(defaultAnswers)
   const [place, setPlace] = useState<Place>(findStart)
   const typedField = useRef<TextInputInstance>(null)
@@ -306,12 +306,12 @@ export function QuestionsScreen({
       <Pressable
         accessibilityLabel={words.skip}
         accessibilityRole="button"
-        style={looks.skip}
+        style={styles.skip}
         onPress={function skip() {
           goOn(question, null)
         }}
       >
-        <Text style={looks.skipWords}>{words.skip}</Text>
+        <Text style={styles.skipWords}>{words.skip}</Text>
       </Pressable>
     )
   }
@@ -323,7 +323,7 @@ export function QuestionsScreen({
       <View>
         <View accessibilityLiveRegion="polite">
           {problem != null && (
-            <Text style={looks.problem}>{problem.message}</Text>
+            <Text style={styles.problem}>{problem.message}</Text>
           )}
         </View>
 
@@ -343,7 +343,7 @@ export function QuestionsScreen({
   }
 
   return (
-    <View style={looks.whole} onLayout={rememberScreenHeight}>
+    <View style={styles.whole} onLayout={rememberScreenHeight}>
       <ScreenFrame
         action={skipButton}
         words={{ back: words.back }}
@@ -351,7 +351,7 @@ export function QuestionsScreen({
         insets={insets}
         pageId={question?.id ?? 'ready'}
         picture={
-          <View style={looks.top}>
+          <View style={styles.top}>
             <Progress
               label={words.progress}
               now={placeNumber}
@@ -374,16 +374,16 @@ export function QuestionsScreen({
           <Entrance
             key={question?.id ?? 'ready'}
             preset={place.movement}
-            style={looks.heading}
+            style={styles.heading}
           >
-            <Text accessibilityRole="header" style={looks.title}>
+            <Text accessibilityRole="header" style={styles.title}>
               {title}
             </Text>
             {question == null && (
-              <Text style={looks.line}>{words.readyLine}</Text>
+              <Text style={styles.line}>{words.readyLine}</Text>
             )}
             {question?.line != null && (
-              <Text style={looks.line}>{question.line}</Text>
+              <Text style={styles.line}>{question.line}</Text>
             )}
           </Entrance>
         </View>
@@ -566,7 +566,7 @@ interface ProgressProps {
 
 // One piece for every question, so a person sees one come or go.
 function Progress({ questions, now, label }: ProgressProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownNumber = Math.min(now + 1, questions.length)
   const spokenLabel = label
     .split('{now}')
@@ -582,13 +582,13 @@ function Progress({ questions, now, label }: ProgressProps) {
       aria-valuemax={questions.length}
       aria-valuenow={shownNumber}
       accessible
-      style={looks.progress}
+      style={styles.progress}
     >
       {questions.map(function showPiece({ id }, place) {
         return (
           <View
             key={id}
-            style={[looks.progressPiece, place <= now && looks.reachedPiece]}
+            style={[styles.progressPiece, place <= now && styles.reachedPiece]}
           />
         )
       })}
@@ -603,7 +603,7 @@ interface PreviewRoomProps {
 
 // Gives way when the keyboard opens, and takes the screen at the end.
 function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const height = useAnimatedValue(fullHeight)
@@ -632,7 +632,7 @@ function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
       aria-hidden
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
-      style={[looks.preview, { height }]}
+      style={[styles.preview, { height }]}
     >
       {children}
     </Animated.View>
@@ -642,8 +642,8 @@ function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
 const CHOICE_IN_SIGHT_MILLISECONDS = 420
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       flex: 1,
     },
@@ -699,7 +699,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

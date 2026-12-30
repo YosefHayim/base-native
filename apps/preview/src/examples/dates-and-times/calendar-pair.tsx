@@ -37,7 +37,7 @@ export function CalendarPair() {
   }
 
   return (
-    <View style={looks.pair}>
+    <View style={styles.pair}>
       <Calendar
         entrance="none"
         mode="range"
@@ -60,7 +60,7 @@ export function CalendarPair() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     flexDirection: 'row',
     flexWrap: 'wrap',

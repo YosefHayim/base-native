@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { G, Line, Path, Text as SliceLabel } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import {
   type GlideChange,
   mixAmounts,
@@ -172,15 +172,15 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
 }
 
 function PieChartLegendRow({ slice }: PieChartLegendRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const dotLook = { backgroundColor: design.primary, opacity: slice.strength }
 
   return (
-    <View style={looks.legendRow}>
-      <View style={[looks.dot, dotLook]} />
-      <Text style={looks.legendName}>{slice.name}</Text>
-      <Text style={looks.legendAmount}>{slice.amount}</Text>
+    <View style={styles.legendRow}>
+      <View style={[styles.dot, dotLook]} />
+      <Text style={styles.legendName}>{slice.name}</Text>
+      <Text style={styles.legendAmount}>{slice.amount}</Text>
     </View>
   )
 }
@@ -194,14 +194,14 @@ function showLegendRow(slice: DrawnSlice | null) {
 }
 
 function PieChartLegend({ isVisible, slices }: PieChartLegendProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isVisible == false) {
     return null
   }
 
   return (
-    <View style={[looks.legend, looks.legendWidth]}>
+    <View style={[styles.legend, styles.legendWidth]}>
       {slices.map(showLegendRow)}
     </View>
   )
@@ -213,7 +213,7 @@ export function PieChart({
   style,
   entrance,
 }: PieChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const widestSide = readChartSide(layout)
   const [side, setSide] = useState(0)
@@ -279,15 +279,15 @@ export function PieChart({
   const drawnSlices = turns.map(drawSlice)
 
   return (
-    <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
+    <Entrance preset={entrance} style={[styles.chart, boxSpan, style]}>
       <View
         accessibilityLabel={chartLabel}
         accessible={true}
-        style={[looks.drawing, callerRows]}
+        style={[styles.drawing, callerRows]}
       >
         <View
           onLayout={measureSide}
-          style={[looks.square, { maxWidth: widestSide }]}
+          style={[styles.square, { maxWidth: widestSide }]}
         >
           {isMeasured && (
             <Svg height={side} width={side}>
@@ -308,8 +308,8 @@ export function PieChart({
 const legendDotRadius = 4
 const legendDotSide = legendDotRadius + legendDotRadius
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     chart: {
       width: '100%',
     },
@@ -350,7 +350,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function readSvgNumber(coordinate: number): string {
@@ -716,4 +716,4 @@ export function readSliceAngles(amounts: readonly number[]): SliceTurn[] {
   return walked.turns
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -120,13 +120,13 @@ const LONG_WARNING =
 
 const onAPhone: Decorator = function showOnAPhone(ShowStory) {
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <ShowStory />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 844,

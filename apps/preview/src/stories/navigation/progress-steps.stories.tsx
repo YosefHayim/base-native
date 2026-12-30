@@ -139,16 +139,16 @@ export const VerticalMinimal: Story = {
 
 function ProgressStepsInARow() {
   return (
-    <View style={looks.row} testID="row">
+    <View style={styles.row} testID="row">
       <ProgressSteps
         currentLead={copy.currentLead}
         entrance="none"
         layout="vertical"
         defaultValue={copy.startingId}
         steps={sampleSteps}
-        style={looks.sharing}
+        style={styles.sharing}
       />
-      <View style={looks.neighbour} />
+      <View style={styles.neighbour} />
     </View>
   )
 }
@@ -175,7 +175,7 @@ export const StyleShapesTheRoot: Story = {
   play: takeTheRoomTheStyleAsksFor,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     width: 600,
     flexDirection: 'row',

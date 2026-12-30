@@ -34,23 +34,23 @@ export function GuidePage({
   children,
 }: GuidePageProps) {
   return (
-    <View style={looks.page} testID="guide">
+    <View style={styles.page} testID="guide">
       <PageTitle title={searchTitle} />
 
-      <View style={looks.column}>
-        <View style={looks.heading}>
+      <View style={styles.column}>
+        <View style={styles.heading}>
           <WindowText
             aria-level={1}
             id="guide-title"
             role="heading"
-            style={looks.title}
+            style={styles.title}
             windowLooks={titleLooks}
           >
             {title}
           </WindowText>
           <WindowText
             id="guide-lead"
-            style={looks.lead}
+            style={styles.lead}
             windowLooks={leadLooks}
           >
             {lead}
@@ -60,7 +60,7 @@ export function GuidePage({
 
         <WindowBox
           id="guide-sections"
-          style={looks.sections}
+          style={styles.sections}
           windowLooks={sectionsLooks}
         >
           {children}
@@ -83,7 +83,7 @@ function GuideActions() {
   }
 
   return (
-    <View style={looks.actions}>
+    <View style={styles.actions}>
       <CopyPage menuAlign="start" path={pathname} question={en.guideQuestion} />
     </View>
   )
@@ -95,20 +95,20 @@ function GuideSteps() {
   const { previous, next } = pickComponentNeighbors(guideSteps, pathname)
 
   return (
-    <View style={looks.steps} testID="guide-steps">
-      <View style={looks.side}>
+    <View style={styles.steps} testID="guide-steps">
+      <View style={styles.side}>
         {previous != null && (
           <NeighborLink direction="previous" neighbor={previous} />
         )}
       </View>
-      <View style={[looks.side, looks.nextSide]}>
+      <View style={[styles.side, styles.nextSide]}>
         {next != null && <NeighborLink direction="next" neighbor={next} />}
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: '100%',
     flexDirection: 'row',

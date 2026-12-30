@@ -28,14 +28,14 @@ export function MessageShowcase() {
 
   return (
     <ShowcaseSheet>
-      <MessageGroup style={looks.thread}>
+      <MessageGroup style={styles.thread}>
         <Message entrance="none">
           <MessageAvatar>{copy.showcaseInitials}</MessageAvatar>
 
           <MessageContent>
             <MessageHeader>{copy.showcaseSender}</MessageHeader>
-            <Text style={looks.note}>{copy.showcaseNote}</Text>
-            <View style={looks.reactions}>
+            <Text style={styles.note}>{copy.showcaseNote}</Text>
+            <View style={styles.reactions}>
               <MessageReaction count={1} label={copy.showcaseReaction} />
             </View>
           </MessageContent>
@@ -68,7 +68,7 @@ function SentReply({ reply, onUnsend }: SentReplyProps) {
 
   return (
     <Message align="end" entrance="fade">
-      <MessageContent style={looks.mine}>
+      <MessageContent style={styles.mine}>
         <Bubble align="end" entrance="none">
           <BubbleContent>{reply}</BubbleContent>
         </Bubble>
@@ -84,7 +84,7 @@ function SentReply({ reply, onUnsend }: SentReplyProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   thread: {
     gap: 16,
   },

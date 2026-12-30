@@ -50,14 +50,14 @@ export function PageWait({
   // The status is always there, also when it is empty: a screen reader only
   // announces words that appear inside one it already knows.
   return (
-    <WindowBox id="page-wait" style={looks.middle} windowLooks={middleLooks}>
-      <View aria-live="polite" role="status" style={looks.spokenWords}>
+    <WindowBox id="page-wait" style={styles.middle} windowLooks={middleLooks}>
+      <View aria-live="polite" role="status" style={styles.spokenWords}>
         {isPageLoading && isWaitLong && <Text>{en.pageLoading}</Text>}
       </View>
 
       {isPageLost && (
-        <View role="alert" style={looks.lost}>
-          <Text style={looks.lostWords}>{en.pageLost}</Text>
+        <View role="alert" style={styles.lost}>
+          <Text style={styles.lostWords}>{en.pageLost}</Text>
           <Button label={en.pageTryAgain} size="sm" onPress={onTryAgain} />
         </View>
       )}
@@ -69,7 +69,7 @@ const middleLooks: WindowLook[] = [
   { below: narrowestWindowWithList, look: { paddingInline: 16 } },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     flex: 1,
     alignItems: 'center',

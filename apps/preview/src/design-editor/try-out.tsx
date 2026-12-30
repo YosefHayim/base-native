@@ -4,7 +4,7 @@ import { Button } from 'touchmade/button'
 import { Calendar } from 'touchmade/calendar'
 import { CopyButton } from 'touchmade/copy-button'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Metric } from 'touchmade/metric'
 import { Switch } from 'touchmade/switch'
 import { Text } from 'touchmade/text'
@@ -27,7 +27,7 @@ const CLASS_PRICE = 85
 // Five controls that show every setting in one look: one to press, one to
 // switch, a number that changes, and two that speak a language.
 export function TryOut({ felt }: TryOutProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [paidToday, setPaidToday] = useState(FIRST_AMOUNT)
   const [isReminding, setIsReminding] = useState(true)
   const [chosenDay, setChosenDay] = useState<Date | null>(null)
@@ -37,8 +37,8 @@ export function TryOut({ felt }: TryOutProps) {
   }
 
   return (
-    <View aria-label={copy.tryOut} role="group" style={looks.card}>
-      <View style={looks.column}>
+    <View aria-label={copy.tryOut} role="group" style={styles.card}>
+      <View style={styles.column}>
         <Metric
           change={null}
           figure={`$${paidToday.toLocaleString('en-US')}`}
@@ -50,8 +50,8 @@ export function TryOut({ felt }: TryOutProps) {
 
         <Button label={copy.takePayment} onPress={takePayment} />
 
-        <View style={looks.row}>
-          <Text style={looks.label}>{copy.reminders}</Text>
+        <View style={styles.row}>
+          <Text style={styles.label}>{copy.reminders}</Text>
           <Switch
             checked={isReminding}
             label={copy.reminders}
@@ -59,13 +59,13 @@ export function TryOut({ felt }: TryOutProps) {
           />
         </View>
 
-        <View style={looks.row}>
-          <Text style={looks.label}>{copy.bookingLine}</Text>
+        <View style={styles.row}>
+          <Text style={styles.label}>{copy.bookingLine}</Text>
           <CopyButton size="sm" text={copy.bookingNumber} />
         </View>
 
         {felt != null && (
-          <Text accessibilityLiveRegion="polite" style={looks.felt}>
+          <Text accessibilityLiveRegion="polite" style={styles.felt}>
             {copy.felt
               .replace('{feeling}', felt.feeling)
               .replace('{count}', String(felt.count))}
@@ -73,15 +73,15 @@ export function TryOut({ felt }: TryOutProps) {
         )}
       </View>
 
-      <View style={looks.panel}>
+      <View style={styles.panel}>
         <Calendar showToday value={chosenDay} onValueChange={setChosenDay} />
       </View>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -123,7 +123,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

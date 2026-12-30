@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -37,7 +37,7 @@ export function CommentMark({
   onPress,
   style,
 }: CommentMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -93,10 +93,10 @@ export function CommentMark({
 
   function pickTip() {
     if (isRightToLeft) {
-      return looks.tipAtEnd
+      return styles.tipAtEnd
     }
 
-    return looks.tipAtStart
+    return styles.tipAtStart
   }
 
   return (
@@ -106,13 +106,13 @@ export function CommentMark({
       aria-selected={selected}
       aria-pressed={selected}
       onPress={onPress}
-      style={[looks.touchArea, pickPlace(), selected && looks.above, style]}
+      style={[styles.touchArea, pickPlace(), selected && styles.above, style]}
     >
       <Animated.View
         style={[
-          looks.pin,
+          styles.pin,
           pickTip(),
-          resolved && looks.resolvedPin,
+          resolved && styles.resolvedPin,
           { transform: [{ scale: growth }] },
         ]}
       >
@@ -125,7 +125,7 @@ export function CommentMark({
             width={14}
           />
         )}
-        {resolved == false && <Text style={looks.number}>{number}</Text>}
+        {resolved == false && <Text style={styles.number}>{number}</Text>}
       </Animated.View>
     </Pressable>
   )
@@ -143,8 +143,8 @@ function pickSize(isSelected: boolean): number {
   return 1
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     touchArea: {
       width: TOUCH_SIDE,
       height: TOUCH_SIDE,
@@ -184,7 +184,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

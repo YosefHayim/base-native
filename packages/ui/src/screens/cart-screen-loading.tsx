@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Skeleton } from '../feedback/skeleton'
 
 const WAITING_ROWS = ['first', 'second', 'third']
@@ -11,18 +11,18 @@ interface LoadingCartRowsProps {
 
 // The shape of what comes, so nothing jumps when it is here.
 export function LoadingCartRows({ label }: LoadingCartRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View accessibilityLabel={label} accessible role="status">
       {WAITING_ROWS.map(function showWaitingRow(row) {
         return (
-          <View key={row} style={looks.row}>
-            <Skeleton entrance="none" style={looks.picture} />
-            <View style={looks.words}>
-              <Skeleton entrance="none" style={looks.title} />
-              <Skeleton entrance="none" style={looks.line} />
-              <Skeleton entrance="none" style={looks.amount} />
+          <View key={row} style={styles.row}>
+            <Skeleton entrance="none" style={styles.picture} />
+            <View style={styles.words}>
+              <Skeleton entrance="none" style={styles.title} />
+              <Skeleton entrance="none" style={styles.line} />
+              <Skeleton entrance="none" style={styles.amount} />
             </View>
           </View>
         )
@@ -31,8 +31,8 @@ export function LoadingCartRows({ label }: LoadingCartRowsProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       gap: 14,
@@ -64,7 +64,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

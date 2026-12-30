@@ -15,7 +15,7 @@ export function TextEditorsCardPicture() {
       cardPictureHeight={editorCardPictureHeight}
       cardPictureWidth={editorCardPictureWidth}
     >
-      <View style={looks.editor}>
+      <View style={styles.editor}>
         <TextEditor defaultValue={copy.smallText} entrance="none" size="sm">
           <TextEditorToolbar />
           <TextEditorSurface />
@@ -29,7 +29,7 @@ export function TextEditorsCardPicture() {
 const editorCardPictureWidth = 420
 const editorCardPictureHeight = 156
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   editor: {
     width: editorCardPictureWidth,
   },

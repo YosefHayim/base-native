@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { G, Line } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -119,14 +119,14 @@ export function WaterfallChart({
   style,
   entrance,
 }: WaterfallChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownWords = useWords('waterfallChart', englishWords, words)
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       {steps.length == 0 && (
-        <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.emptyWords}>{shownWords.empty}</Text>
+        <View accessibilityLabel={label} role="group" style={styles.empty}>
+          <Text style={styles.emptyWords}>{shownWords.empty}</Text>
         </View>
       )}
 
@@ -154,7 +154,7 @@ function WaterfallFrame({
   fallingColor,
   words,
 }: WaterfallFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [barsWidth, setBarsWidth] = useState(0)
@@ -238,27 +238,30 @@ function WaterfallFrame({
   }
 
   return (
-    <View {...readerProps} style={looks.frame}>
+    <View {...readerProps} style={styles.frame}>
       <ChartHeading
         figures={[figure]}
         mainFigure={balance}
         place={shownRow?.name ?? ''}
       />
 
-      <View onLayout={measureWidth} style={looks.rows}>
+      <View onLayout={measureWidth} style={styles.rows}>
         {slot != null && (
-          <View style={[looks.plate, { top: slot * ROW_HEIGHT }]} />
+          <View style={[styles.plate, { top: slot * ROW_HEIGHT }]} />
         )}
 
-        <View style={looks.names}>
+        <View style={styles.names}>
           {rows.map(function showName(row, index) {
             const rowName = `name-${index}`
 
             return (
-              <View key={rowName} style={looks.row}>
+              <View key={rowName} style={styles.row}>
                 <Text
                   numberOfLines={2}
-                  style={[looks.name, row.kind == 'total' && looks.totalWords]}
+                  style={[
+                    styles.name,
+                    row.kind == 'total' && styles.totalWords,
+                  ]}
                 >
                   {row.name}
                 </Text>
@@ -267,9 +270,9 @@ function WaterfallFrame({
           })}
         </View>
 
-        <View aria-hidden={true} onLayout={measureBars} style={looks.bars}>
+        <View aria-hidden={true} onLayout={measureBars} style={styles.bars}>
           {barsWidth > 0 && (
-            <View style={isRightToLeft && looks.mirrored}>
+            <View style={isRightToLeft && styles.mirrored}>
               <WaterfallBars
                 fallingColor={fallingColor}
                 risingColor={risingColor}
@@ -280,18 +283,18 @@ function WaterfallFrame({
           )}
         </View>
 
-        <View style={looks.amounts}>
+        <View style={styles.amounts}>
           {rows.map(function showAmount(row, index) {
             const amountName = `amount-${index}`
 
             return (
-              <View key={amountName} style={[looks.row, looks.amountRow]}>
+              <View key={amountName} style={[styles.row, styles.amountRow]}>
                 <ChartAmount
                   mostLetters={mostLetters}
                   room={width * WIDEST_AMOUNTS}
                   style={[
-                    looks.amount,
-                    row.kind == 'total' && looks.totalWords,
+                    styles.amount,
+                    row.kind == 'total' && styles.totalWords,
                   ]}
                 >
                   {writeRowAmount(row)}
@@ -391,8 +394,8 @@ function WaterfallBars({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -462,7 +465,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

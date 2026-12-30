@@ -9,7 +9,7 @@ interface CallShadeProps {
 export function CallShade({ edge }: CallShadeProps) {
   if (edge == 'top') {
     return (
-      <View style={[looks.shade, looks.top]}>
+      <View style={[styles.shade, styles.top]}>
         <Svg height="100%" width="100%">
           <Defs>
             <LinearGradient id="call-shade-top" x1="0" x2="0" y1="0" y2="1">
@@ -24,7 +24,7 @@ export function CallShade({ edge }: CallShadeProps) {
   }
 
   return (
-    <View style={[looks.shade, looks.bottom]}>
+    <View style={[styles.shade, styles.bottom]}>
       <Svg height="100%" width="100%">
         <Defs>
           <LinearGradient id="call-shade-bottom" x1="0" x2="0" y1="0" y2="1">
@@ -40,7 +40,7 @@ export function CallShade({ edge }: CallShadeProps) {
 
 const SHADE_COLOR = '#000000'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shade: {
     position: 'absolute',
     start: 0,

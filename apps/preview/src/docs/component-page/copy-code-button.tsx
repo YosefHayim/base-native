@@ -261,20 +261,20 @@ export function CopyCodeButton({
       accessibilityLabel={buttonLabel}
       accessibilityRole="button"
       onPress={handleCopyPress}
-      style={looks.copyButton}
+      style={styles.copyButton}
     >
-      <Animated.View style={[looks.copyIcon, copyIconLook]}>
+      <Animated.View style={[styles.copyIcon, copyIconLook]}>
         <CopyGlyph />
       </Animated.View>
 
-      <Animated.View style={[looks.copyIcon, markIconLook]}>
+      <Animated.View style={[styles.copyIcon, markIconLook]}>
         <CheckGlyph />
       </Animated.View>
     </Pressable>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   copyButton: {
     width: COPY_BUTTON_SIDE,
     height: COPY_BUTTON_SIDE,

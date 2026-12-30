@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { type Animated, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useMarkerStrength } from '../hooks/use-selection-motion'
 import { useMarkerPose } from '../motion/moving-marker'
 import {
@@ -51,7 +51,7 @@ export function TabsMarker({
   pageSide,
   onMove,
 }: TabsMarkerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const strength = useMarkerStrength()
   const pose = useMarkerPose(goal)
   const center = (pose.left.at + pose.right.at) / 2
@@ -87,7 +87,7 @@ export function TabsMarker({
       return (
         <View
           style={[
-            looks.underline,
+            styles.underline,
             placeInList(
               { ...place, depth: listDepth - box.height },
               list,
@@ -102,8 +102,8 @@ export function TabsMarker({
       return (
         <View
           style={[
-            looks.plate,
-            variant == 'brand' && looks.brandPlate,
+            styles.plate,
+            variant == 'brand' && styles.brandPlate,
             placeInList(
               { ...place, depth: (listDepth - box.height) / 2 },
               list,
@@ -167,8 +167,8 @@ function pickThickness(variant: TabsListVariant, listDepth: number): number {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     underline: {
       position: 'absolute',
       backgroundColor: design.foreground,
@@ -183,7 +183,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

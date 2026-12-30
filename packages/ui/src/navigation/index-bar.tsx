@@ -13,7 +13,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -106,7 +110,7 @@ export function IndexBar({
   style,
   entrance,
 }: IndexBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('indexBar', englishWords, {
     ...passedWords,
     letters: label ?? passedWords?.letters,
@@ -263,7 +267,7 @@ export function IndexBar({
 
   if (layout == 'rail') {
     return (
-      <Entrance preset={entrance} style={[looks.railAlone, style]}>
+      <Entrance preset={entrance} style={[styles.railAlone, style]}>
         <IndexBarRail
           label={words.letters}
           letter={shownLetter}
@@ -278,16 +282,16 @@ export function IndexBar({
   const listMotion = {
     opacity: listOpacity,
   }
-  const rootLook = pickRootLook(style, looks)
+  const rootLook = pickRootLook(style, styles)
 
   return (
-    <Entrance preset={entrance} style={looks.entrance}>
+    <Entrance preset={entrance} style={styles.entrance}>
       <View style={rootLook}>
-        <Animated.View style={[looks.list, listMotion]}>
+        <Animated.View style={[styles.list, listMotion]}>
           {orderedGroups.map(showGroup)}
         </Animated.View>
 
-        <View style={looks.railFrame}>
+        <View style={styles.railFrame}>
           <IndexRail
             handlers={readRailHandlers(railPan)}
             letters={letters}
@@ -302,18 +306,18 @@ export function IndexBar({
 }
 
 function IndexGroupBlock({ group, isLast, isMarked }: IndexGroupBlockProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function showName(name: string, place: number) {
     return (
-      <Text key={`${place}-${name}`} style={looks.name}>
+      <Text key={`${place}-${name}`} style={styles.name}>
         {name}
       </Text>
     )
   }
 
-  const groupLook = isLast == false && looks.groupDivider
-  const headingLook = pickHeadingLook(isMarked, looks)
+  const groupLook = isLast == false && styles.groupDivider
+  const headingLook = pickHeadingLook(isMarked, styles)
 
   return (
     <View style={groupLook}>
@@ -330,7 +334,7 @@ function IndexRail({
   onPressLetter,
   onRailLayout,
 }: IndexRailProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function showRailLetter(letter: string, place: number) {
     return (
@@ -360,7 +364,7 @@ function IndexRail({
       onStartShouldSetResponderCapture={
         handlers.onStartShouldSetResponderCapture
       }
-      style={looks.rail}
+      style={styles.rail}
     >
       {letters.map(showRailLetter)}
     </View>
@@ -372,7 +376,7 @@ function IndexRailLetter({
   isMarked,
   onPressLetter,
 }: IndexRailLetterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handleLetterPress() {
     onPressLetter(letter)
@@ -380,14 +384,14 @@ function IndexRailLetter({
 
   function pickHitLook({ pressed: isPressed }: LetterFaceProps) {
     if (isPressed) {
-      return [looks.letterHit, looks.letterHitPressed]
+      return [styles.letterHit, styles.letterHitPressed]
     }
 
-    return looks.letterHit
+    return styles.letterHit
   }
 
-  const plateLook = pickLetterPlate(isMarked, looks)
-  const labelLook = pickLetterLabel(isMarked, looks)
+  const plateLook = pickLetterPlate(isMarked, styles)
+  const labelLook = pickLetterLabel(isMarked, styles)
 
   return (
     <Pressable
@@ -406,8 +410,8 @@ function IndexRailLetter({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     entrance: {
       width: '100%',
     },
@@ -488,10 +492,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 // The chosen group leads. Groups that followed it stay next, then earlier ones.
 export function placeLetterGroupFirst(
@@ -573,46 +577,46 @@ function readLetterAtDown(
 
 function pickRootLook(
   style: StyleProp<ViewStyle> | undefined,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (style == null) {
-    return looks.root
+    return styles.root
   }
 
-  return [looks.root, style]
+  return [styles.root, style]
 }
 
 function pickHeadingLook(
   isMarked: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<TextStyle> {
   if (isMarked) {
-    return [looks.heading, looks.headingMarked]
+    return [styles.heading, styles.headingMarked]
   }
 
-  return looks.heading
+  return styles.heading
 }
 
 function pickLetterPlate(
   isMarked: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isMarked) {
-    return [looks.letterPlate, looks.letterPlateMarked]
+    return [styles.letterPlate, styles.letterPlateMarked]
   }
 
-  return looks.letterPlate
+  return styles.letterPlate
 }
 
 function pickLetterLabel(
   isMarked: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<TextStyle> {
   if (isMarked) {
-    return [looks.letterLabel, looks.letterLabelMarked]
+    return [styles.letterLabel, styles.letterLabelMarked]
   }
 
-  return looks.letterLabel
+  return styles.letterLabel
 }
 
 function readRailHandlers(
@@ -625,4 +629,4 @@ function readRailHandlers(
   return pan.panHandlers
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

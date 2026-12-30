@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
@@ -96,7 +96,7 @@ export function PaywallScreen({
     passedWords,
   )
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const { height } = useWindowDimensions()
   // There, a button that always shows would cover the plans. It follows them.
@@ -177,7 +177,7 @@ export function PaywallScreen({
     <View>
       <View accessibilityLiveRegion="polite">
         {problem != null && (
-          <Text style={looks.problem}>{problem.message}</Text>
+          <Text style={styles.problem}>{problem.message}</Text>
         )}
       </View>
 
@@ -188,9 +188,9 @@ export function PaywallScreen({
         onPress={subscribe}
       />
 
-      <Text style={looks.renewal}>{renewalWithPrice}</Text>
+      <Text style={styles.renewal}>{renewalWithPrice}</Text>
 
-      <View style={looks.links}>
+      <View style={styles.links}>
         <SmallLink
           disabled={isSending}
           label={restoreLabel}
@@ -203,7 +203,7 @@ export function PaywallScreen({
   )
 
   return (
-    <View ref={screen} style={[looks.screen, style]} onLayout={measure}>
+    <View ref={screen} style={[styles.screen, style]} onLayout={measure}>
       <ScreenFrame
         words={{ back: words.close }}
         backSign="close"
@@ -214,12 +214,12 @@ export function PaywallScreen({
         {...(line != null && { line })}
         {...(isLow == false && { footer })}
       >
-        <View style={[looks.parts, isShortPhone && looks.shortParts]}>
-          <View style={[looks.benefits, isShortPhone && looks.shortBenefits]}>
+        <View style={[styles.parts, isShortPhone && styles.shortParts]}>
+          <View style={[styles.benefits, isShortPhone && styles.shortBenefits]}>
             {benefits.map(function showBenefit(benefit) {
               return (
-                <View key={benefit} style={looks.benefit}>
-                  <View style={looks.benefitSign}>
+                <View key={benefit} style={styles.benefit}>
+                  <View style={styles.benefitSign}>
                     <Icon
                       color={design.foreground}
                       height={18}
@@ -227,7 +227,7 @@ export function PaywallScreen({
                       width={18}
                     />
                   </View>
-                  <Text style={looks.benefitWords}>{benefit}</Text>
+                  <Text style={styles.benefitWords}>{benefit}</Text>
                 </View>
               )
             })}
@@ -235,7 +235,7 @@ export function PaywallScreen({
 
           <View
             accessibilityRole="radiogroup"
-            style={[looks.plans, isShortPhone && looks.shortPlans]}
+            style={[styles.plans, isShortPhone && styles.shortPlans]}
           >
             {plans.map(function showPlan(plan) {
               return (
@@ -279,7 +279,7 @@ export function PaywallScreen({
 }
 
 function SmallLink({ label, disabled, onPress }: SmallLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -287,18 +287,18 @@ function SmallLink({ label, disabled, onPress }: SmallLinkProps) {
       accessibilityRole="button"
       aria-disabled={disabled}
       disabled={disabled}
-      style={looks.link}
+      style={styles.link}
       onPress={onPress}
     >
-      <Text style={looks.linkWords}>{label}</Text>
+      <Text style={styles.linkWords}>{label}</Text>
     </Pressable>
   )
 }
 
 const TALL_PHONE_FROM = 700
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
     },
@@ -370,7 +370,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

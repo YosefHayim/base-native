@@ -20,24 +20,24 @@ interface StillRowProps {
 }
 
 export function StillCard({ children }: StillPartProps) {
-  return <View style={looks.card}>{children}</View>
+  return <View style={styles.card}>{children}</View>
 }
 
 export function StillMenu({ children }: StillPartProps) {
-  return <View style={looks.menu}>{children}</View>
+  return <View style={styles.menu}>{children}</View>
 }
 
 // The surface of a command list that stays on the page, not of one that opens.
 export function StillList({ children }: StillPartProps) {
-  return <View style={looks.list}>{children}</View>
+  return <View style={styles.list}>{children}</View>
 }
 
 export function StillDialogCard({ children }: StillPartProps) {
-  return <View style={[looks.card, looks.dialogCard]}>{children}</View>
+  return <View style={[styles.card, styles.dialogCard]}>{children}</View>
 }
 
 export function StillAlertCard({ children }: StillPartProps) {
-  return <View style={[looks.card, looks.alertCard]}>{children}</View>
+  return <View style={[styles.card, styles.alertCard]}>{children}</View>
 }
 
 export function StillRow({
@@ -45,15 +45,15 @@ export function StillRow({
   isHighlighted,
   isDestructive,
 }: StillRowProps) {
-  const rowLooks: StyleProp<ViewStyle>[] = [looks.row]
-  const labelLooks: StyleProp<TextStyle>[] = [looks.rowLabel]
+  const rowLooks: StyleProp<ViewStyle>[] = [styles.row]
+  const labelLooks: StyleProp<TextStyle>[] = [styles.rowLabel]
 
   if (isHighlighted) {
-    rowLooks.push(looks.highlightedRow)
+    rowLooks.push(styles.highlightedRow)
   }
 
   if (isDestructive) {
-    labelLooks.push(looks.destructiveLabel)
+    labelLooks.push(styles.destructiveLabel)
   }
 
   return (
@@ -64,14 +64,14 @@ export function StillRow({
 }
 
 export function StillTitle({ children }: StillPartProps) {
-  return <Text style={looks.title}>{children}</Text>
+  return <Text style={styles.title}>{children}</Text>
 }
 
 export function StillNote({ children }: StillPartProps) {
-  return <Text style={looks.note}>{children}</Text>
+  return <Text style={styles.note}>{children}</Text>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     alignSelf: 'stretch',
     gap: design.dialogGap,

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { RatingStars } from '../choices/rating-stars'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { HighlightText } from '../words-and-labels/highlight-text'
 import { ShowMore } from '../words-and-labels/show-more'
 import { Text } from '../words-and-labels/text'
@@ -44,7 +44,7 @@ export function HelpfulReview({
   writeDate,
 }: HelpfulReviewProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const facts = [review.author]
 
   if (review.date != null) {
@@ -56,9 +56,9 @@ export function HelpfulReview({
   }
 
   return (
-    <View style={looks.card}>
-      <View style={looks.top}>
-        <Text style={looks.heading}>{heading}</Text>
+    <View style={styles.card}>
+      <View style={styles.top}>
+        <Text style={styles.heading}>{heading}</Text>
         <View accessibilityLabel={spokenStars} accessible={true} role="img">
           <RatingStars
             color={color}
@@ -69,11 +69,11 @@ export function HelpfulReview({
         </View>
       </View>
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         {review.title != null && (
           <HighlightText
             search={search}
-            style={looks.title}
+            style={styles.title}
             text={review.title}
           />
         )}
@@ -85,22 +85,22 @@ export function HelpfulReview({
         >
           <HighlightText
             search={search}
-            style={looks.text}
+            style={styles.text}
             text={review.text}
           />
         </ShowMore>
       </View>
 
-      <View style={looks.facts}>
-        <Text style={looks.fact}>{facts.join(' · ')}</Text>
-        {helpfulLine != null && <Text style={looks.fact}>{helpfulLine}</Text>}
+      <View style={styles.facts}>
+        <Text style={styles.fact}>{facts.join(' · ')}</Text>
+        {helpfulLine != null && <Text style={styles.fact}>{helpfulLine}</Text>}
       </View>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Side by side where there is room. Praise and criticism get the same.
     card: {
       flexGrow: 1,
@@ -152,7 +152,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

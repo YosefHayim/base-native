@@ -208,7 +208,7 @@ function NumberedStory({ isFramed }: NumberedStoryProps) {
       pageLabels={numberedPageLabels}
       previousLabel={copy.previous}
       showBreak={true}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -225,7 +225,7 @@ function PageMinimalCenterStory() {
       framed={false}
       nextLabel={copy.next}
       previousLabel={copy.previous}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -242,7 +242,7 @@ function CardMinimal({ align }: AlignedProps) {
       framed={true}
       nextLabel={copy.next}
       previousLabel={copy.previous}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -267,7 +267,7 @@ function ButtonGroupStory({ align }: AlignedProps) {
       nextLabel={copy.next}
       pageLabels={groupPageLabels}
       previousLabel={copy.previous}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -294,7 +294,7 @@ function CardAdvancedStory() {
       pageLabels={numberedPageLabels}
       previousLabel={copy.previous}
       showBreak={true}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -309,7 +309,7 @@ function CardAdvancedCenterStory() {
       pageLabels={numberedPageLabels}
       previousLabel={copy.previous}
       showBreak={true}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -326,7 +326,7 @@ function DotsPages() {
       currentLabel={currentPage}
       onPageChange={pickPage}
       pages={dotPages}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -347,7 +347,7 @@ function LinePages() {
       currentLabel={currentPage}
       onPageChange={pickPage}
       pageLabels={groupPageLabels}
-      style={looks.frame}
+      style={styles.frame}
     />
   )
 }
@@ -414,7 +414,7 @@ function PhonePages({
 
 function PagesOnAPhone() {
   return (
-    <View style={looks.phonePages} testID="phone">
+    <View style={styles.phonePages} testID="phone">
       <PhonePages
         currentLabel={copy.pageOne}
         nextLabel={copy.next}
@@ -492,7 +492,7 @@ const longPageLabels = ['1', '10438', '10439']
 
 function PagesWithLongNumbers() {
   return (
-    <View style={looks.middle} testID="place">
+    <View style={styles.middle} testID="place">
       <PaginationNumbered
         currentLabel="10438"
         framed={false}
@@ -532,7 +532,7 @@ async function showsEveryDigit({ canvas }: PlayStep) {
 function PagesAtTheStart() {
   return (
     <View testID="place">
-      <Pagination entrance="none" style={looks.fromTheStart}>
+      <Pagination entrance="none" style={styles.fromTheStart}>
         <PaginationContent>
           <PaginationItem>
             <PaginationLink active>{copy.pageOne}</PaginationLink>
@@ -621,7 +621,7 @@ export const Line: Story = {
   render: showLinePages,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: design.dialogMaxWidth,
   },

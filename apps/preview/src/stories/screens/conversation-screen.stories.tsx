@@ -30,7 +30,7 @@ const meta = {
   decorators: [
     function inARoom(ShowStory) {
       return (
-        <View style={looks.room}>
+        <View style={styles.room}>
           <ShowStory />
         </View>
       )
@@ -857,7 +857,7 @@ function ConversationBehindAButton() {
 
   if (isOpen) {
     return (
-      <View style={looks.lowRoom}>
+      <View style={styles.lowRoom}>
         <ConversationScreen
           conversationId="noa"
           firstUnreadId="thursday"
@@ -1097,7 +1097,7 @@ export const FoundMessage: Story = {
   },
   render: function showInALowRoom(args) {
     return (
-      <View style={looks.lowRoom} testID="room">
+      <View style={styles.lowRoom} testID="room">
         <ConversationScreen {...args} />
       </View>
     )
@@ -1138,7 +1138,7 @@ export const RightToLeft: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     width: 360,
     height: 720,

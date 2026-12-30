@@ -11,7 +11,7 @@ export function SectionFooterCardPicture() {
       cardPictureHeight={footerCardPictureHeight}
       cardPictureWidth={footerCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <SectionFooter
           changes={priceChanges}
           entrance="none"
@@ -37,7 +37,7 @@ const priceChanges = [
   },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

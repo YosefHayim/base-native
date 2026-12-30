@@ -12,9 +12,9 @@ export function FloatingButtonCardPicture() {
       cardPictureHeight={screenHeight}
       cardPictureWidth={screenWidth}
     >
-      <View style={looks.screen}>
-        <Text style={looks.heading}>Your order</Text>
-        <Text style={looks.summary}>2 items, ready today</Text>
+      <View style={styles.screen}>
+        <Text style={styles.heading}>Your order</Text>
+        <Text style={styles.summary}>2 items, ready today</Text>
         <FloatingButton
           entrance="none"
           label={copy.continueLabel}
@@ -29,7 +29,7 @@ export function FloatingButtonCardPicture() {
 const screenWidth = 280
 const screenHeight = 168
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: screenWidth,
     height: screenHeight,

@@ -15,7 +15,7 @@ export function TextLinkShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <KitText style={looks.words}>
+      <KitText style={styles.words}>
         {copy.showcaseRulesBefore}
         <TextLink href="/terms" onOpenInApp={setOpenedPage}>
           {copy.showcaseRulesLink}
@@ -23,7 +23,7 @@ export function TextLinkShowcase() {
         {copy.showcaseRulesAfter}
       </KitText>
 
-      <KitText style={looks.words}>
+      <KitText style={styles.words}>
         {copy.showcaseWayBefore}
         <TextLink href="https://example.com/route">
           {copy.showcaseWayLink}
@@ -35,14 +35,14 @@ export function TextLinkShowcase() {
         {copy.showcaseMailAfter}
       </KitText>
 
-      <Text aria-live="polite" style={looks.news}>
+      <Text aria-live="polite" style={styles.news}>
         {openedPage != '' && `${copy.openedPage}${openedPage}`}
       </Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     color: design.mutedForeground,
     fontSize: 16,

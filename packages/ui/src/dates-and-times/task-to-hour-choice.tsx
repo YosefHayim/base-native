@@ -121,7 +121,7 @@ export function HourChoice({
       onResponderRelease={handlePress}
       onStartShouldSetResponder={takeTouch}
       ref={choiceRef}
-      style={looks.layer}
+      style={styles.layer}
       tabIndex={0}
     />
   )
@@ -144,7 +144,7 @@ function describeHour(minute: number, day: AgendaTimes, words: string) {
   return { 'aria-valuetext': words }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     ...StyleSheet.absoluteFill,
     zIndex: 3,

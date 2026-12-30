@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
 import { BrandIcon } from '../icons/brand-icon'
 import { Icon } from '../icons/icon'
@@ -48,7 +48,7 @@ export function OtherWays({
 }: OtherWaysProps) {
   const words = useWords('screenOtherWays', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hasNoWay = onApple == null && onGoogle == null && onPasskey == null
 
   if (hasNoWay) {
@@ -56,11 +56,11 @@ export function OtherWays({
   }
 
   return (
-    <View style={looks.whole}>
-      <View style={looks.divider}>
-        <View style={looks.line} />
-        <Text style={looks.or}>{words.or}</Text>
-        <View style={looks.line} />
+    <View style={styles.whole}>
+      <View style={styles.divider}>
+        <View style={styles.line} />
+        <Text style={styles.or}>{words.or}</Text>
+        <View style={styles.line} />
       </View>
 
       {onApple != null && (
@@ -68,7 +68,7 @@ export function OtherWays({
           disabled={disabled}
           label={words.apple}
           sign={
-            <View style={looks.sign}>
+            <View style={styles.sign}>
               <BrandIcon height={20} name="apple" width={20} />
             </View>
           }
@@ -82,7 +82,7 @@ export function OtherWays({
           disabled={disabled}
           label={words.google}
           sign={
-            <View style={looks.sign}>
+            <View style={styles.sign}>
               <BrandIcon height={18} name="google" width={18} />
             </View>
           }
@@ -96,7 +96,7 @@ export function OtherWays({
           disabled={disabled}
           label={words.passkey}
           sign={
-            <View style={looks.sign}>
+            <View style={styles.sign}>
               <Icon
                 color={design.foreground}
                 height={20}
@@ -113,8 +113,8 @@ export function OtherWays({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       gap: 12,
     },
@@ -142,7 +142,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

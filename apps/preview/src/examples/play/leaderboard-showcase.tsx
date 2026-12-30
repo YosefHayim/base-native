@@ -37,9 +37,9 @@ export function LeaderboardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
       <Leaderboard
@@ -69,7 +69,7 @@ export function LeaderboardShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

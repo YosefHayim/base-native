@@ -39,12 +39,12 @@ export function CommentThreadShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <View style={looks.words}>
+      <View style={styles.heading}>
+        <View style={styles.words}>
           <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcaseLine}</Text>
+          <Text style={styles.line}>{copy.showcaseLine}</Text>
         </View>
-        <Text style={looks.line}>{line}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
 
       <Poster>
@@ -75,7 +75,7 @@ export function CommentThreadShowcase() {
 
           // Every thread stays, so half a sentence waits in it.
           return (
-            <View key={id} style={id != shownId && looks.hidden}>
+            <View key={id} style={id != shownId && styles.hidden}>
               <CommentThread
                 defaultComments={comments}
                 number={number}
@@ -92,7 +92,7 @@ export function CommentThreadShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'flex-end',

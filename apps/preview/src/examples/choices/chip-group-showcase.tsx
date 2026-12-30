@@ -16,9 +16,9 @@ export function ChipGroupShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <ChipGroup
@@ -66,7 +66,7 @@ function writePlaces(placeCount: number): string {
   return copy.showMany.replace('{count}', String(placeCount))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

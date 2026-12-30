@@ -15,9 +15,9 @@ interface Review {
 export function ShowMoreShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseRating}</Text>
+        <Text style={styles.line}>{copy.showcaseRating}</Text>
       </View>
 
       {copy.showcaseReviews.map(showReview)}
@@ -27,10 +27,10 @@ export function ShowMoreShowcase() {
 
 function showReview(review: Review) {
   return (
-    <View key={review.guest} style={looks.review}>
-      <View style={looks.heading}>
-        <Text style={looks.guest}>{review.guest}</Text>
-        <Text style={looks.line}>{review.stay}</Text>
+    <View key={review.guest} style={styles.review}>
+      <View style={styles.heading}>
+        <Text style={styles.guest}>{review.guest}</Text>
+        <Text style={styles.line}>{review.stay}</Text>
       </View>
 
       <ShowMore entrance="none" lines={4}>
@@ -40,7 +40,7 @@ function showReview(review: Review) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

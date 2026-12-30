@@ -97,8 +97,8 @@ export function ToastExamples() {
 
 function KindsExample() {
   return (
-    <View style={looks.stage}>
-      <View style={looks.calls}>
+    <View style={styles.stage}>
+      <View style={styles.calls}>
         {TOAST_CALLS.map(function showCall({ label, message, variant }) {
           function callToast() {
             toast(message, { variant, toasterId: KINDS_TOASTER })
@@ -158,7 +158,7 @@ export function WaitingExample() {
   }
 
   return (
-    <View style={looks.lowStage}>
+    <View style={styles.lowStage}>
       <Button entrance="none" label={copy.waitingTrigger} onPress={callToast} />
       <Toaster words={{ close: copy.closeLabel }} toasterId={WAITING_TOASTER} />
     </View>
@@ -172,14 +172,14 @@ export function IconToastPlate({
   onClose,
 }: IconToastPlateProps) {
   const content = (
-    <View style={looks.withIcon}>
+    <View style={styles.withIcon}>
       <ToastIcon />
 
-      <View style={looks.lines}>
+      <View style={styles.lines}>
         <ToastTitle>{title}</ToastTitle>
         <ToastDescription>{description}</ToastDescription>
 
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           <ToastAction onPress={ignorePress}>{copy.action}</ToastAction>
           <ToastAction onPress={ignorePress}>{copy.secondAction}</ToastAction>
         </View>
@@ -202,10 +202,10 @@ export function IconToastPlate({
 export function ProgressToastPlate({ portion }: ProgressToastPlateProps) {
   return (
     <Toast progressLabel={copy.uploadedLine} progressPortion={portion}>
-      <View style={looks.withIcon}>
+      <View style={styles.withIcon}>
         <ToastIcon />
 
-        <View style={looks.lines}>
+        <View style={styles.lines}>
           <ToastTitle>{copy.progressTitle}</ToastTitle>
           <ToastDescription>{copy.progressDescription}</ToastDescription>
         </View>
@@ -217,14 +217,14 @@ export function ProgressToastPlate({ portion }: ProgressToastPlateProps) {
 export function ImageToastPlate() {
   return (
     <Toast>
-      <View style={looks.withPicture}>
+      <View style={styles.withPicture}>
         <Image
           accessibilityLabel={copy.imageLabel}
           source={{ uri: copy.sampleImageAddress }}
-          style={looks.thumbnail}
+          style={styles.thumbnail}
         />
 
-        <View style={looks.lines}>
+        <View style={styles.lines}>
           <ToastTitle>{copy.imageTitle}</ToastTitle>
           <ToastDescription>{copy.imageDescription}</ToastDescription>
         </View>
@@ -236,15 +236,15 @@ export function ImageToastPlate() {
 export function AvatarToastPlate() {
   return (
     <Toast>
-      <View style={looks.withPicture}>
+      <View style={styles.withPicture}>
         <Avatar entrance="none" size="lg">
           <AvatarFallback>{copy.personInitials}</AvatarFallback>
         </Avatar>
 
-        <View style={looks.lines}>
-          <View style={looks.nameLine}>
+        <View style={styles.lines}>
+          <View style={styles.nameLine}>
             <ToastTitle>{copy.personName}</ToastTitle>
-            <Text style={looks.time}>{copy.sentTime}</Text>
+            <Text style={styles.time}>{copy.sentTime}</Text>
           </View>
 
           <ToastDescription>{copy.avatarMessage}</ToastDescription>
@@ -256,7 +256,7 @@ export function AvatarToastPlate() {
 
 function ignorePress() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     alignSelf: 'stretch',
     height: 360,

@@ -38,14 +38,14 @@ export function ShapeLoaderShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.waiting}>
+      <View style={styles.waiting}>
         <ShapeLoader done={isReady} entrance="none" size="lg" />
 
-        <View style={looks.words}>
-          <Text accessibilityLiveRegion="polite" style={looks.title}>
+        <View style={styles.words}>
+          <Text accessibilityLiveRegion="polite" style={styles.title}>
             {shownStep ?? copy.showcaseReady}
           </Text>
-          <Text style={looks.line}>{pickLine(isReady)}</Text>
+          <Text style={styles.line}>{pickLine(isReady)}</Text>
         </View>
       </View>
 
@@ -68,7 +68,7 @@ function pickLine(isReady: boolean): string {
   return copy.showcaseTitle
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   waiting: {
     alignItems: 'center',
     gap: 28,

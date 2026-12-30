@@ -21,13 +21,13 @@ export function StreamingTextExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.paceNote} title={copy.paceTitle}>
         <ExampleCase api={copy.rawApi} name={copy.rawName} span="half">
-          <View style={looks.answer}>
-            <Text style={looks.raw}>{answer.text}</Text>
+          <View style={styles.answer}>
+            <Text style={styles.raw}>{answer.text}</Text>
           </View>
         </ExampleCase>
 
         <ExampleCase api={copy.evenApi} name={copy.evenName} span="half">
-          <View style={looks.answer}>
+          <View style={styles.answer}>
             <StreamingText status={answer.status} text={answer.text} />
             <SendAgainButton onPress={answer.askAgain} />
           </View>
@@ -40,7 +40,7 @@ export function StreamingTextExamples() {
           name={copy.togetherName}
           span="full"
         >
-          <View style={[looks.answer, looks.formatted]}>
+          <View style={[styles.answer, styles.formatted]}>
             <StreamingText
               renderText={showMarkdown}
               status={listAnswer.status}
@@ -74,7 +74,7 @@ interface SendAgainButtonProps {
 
 function SendAgainButton({ onPress }: SendAgainButtonProps) {
   return (
-    <View style={looks.again}>
+    <View style={styles.again}>
       <Button
         entrance="none"
         label={copy.paceAgain}
@@ -86,7 +86,7 @@ function SendAgainButton({ onPress }: SendAgainButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   answer: {
     alignSelf: 'stretch',
     minHeight: 262,

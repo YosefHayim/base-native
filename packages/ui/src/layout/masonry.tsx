@@ -17,7 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
@@ -65,7 +65,7 @@ export function Masonry<Item extends MasonryItem>({
   label,
   style,
 }: MasonryProps<Item>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [width, setWidth] = useState(defaultWidth)
   const [isWidthKnown, setIsWidthKnown] = useState(false)
   const [hasAppeared, setHasAppeared] = useState(false)
@@ -146,8 +146,8 @@ export function Masonry<Item extends MasonryItem>({
     }
 
     return (
-      <View style={looks.plainCard}>
-        <Text style={looks.plainTitle}>{item.title}</Text>
+      <View style={styles.plainCard}>
+        <Text style={styles.plainTitle}>{item.title}</Text>
       </View>
     )
   }
@@ -336,8 +336,8 @@ function Cell({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plainCard: {
       flex: 1,
       minHeight: 56,
@@ -353,7 +353,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const fixedLooks = StyleSheet.create({
@@ -365,4 +365,4 @@ const fixedLooks = StyleSheet.create({
   },
 })
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

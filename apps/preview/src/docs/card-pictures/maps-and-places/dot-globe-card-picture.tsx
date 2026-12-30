@@ -9,12 +9,12 @@ export function DotGlobeCardPicture() {
       arcs={copy.parcels}
       entrance="none"
       places={copy.cities}
-      style={looks.globe}
+      style={styles.globe}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   globe: {
     width: 230,
     height: 250,

@@ -7,8 +7,8 @@ import { TiltLayer } from 'touchmade/tilt-card'
 // front.
 export function NightHarbour() {
   return (
-    <View style={looks.sky}>
-      <TiltLayer depth={-110} style={looks.wholeLayer}>
+    <View style={styles.sky}>
+      <TiltLayer depth={-110} style={styles.wholeLayer}>
         <Svg height="100%" viewBox="0 0 260 290" width="100%">
           <Circle cx={186} cy={84} fill="#f6e3b4" r={24} />
           {STARS.map(function drawStar({ x, y, size }) {
@@ -26,7 +26,7 @@ export function NightHarbour() {
         </Svg>
       </TiltLayer>
 
-      <TiltLayer depth={-50} style={looks.wholeLayer}>
+      <TiltLayer depth={-50} style={styles.wholeLayer}>
         <Svg height="100%" viewBox="0 0 260 290" width="100%">
           <Path d={HOUSES} fill="#1b2a49" />
           {WINDOWS.map(function drawWindow({ x, y }) {
@@ -45,7 +45,7 @@ export function NightHarbour() {
         </Svg>
       </TiltLayer>
 
-      <TiltLayer depth={10} style={looks.wholeLayer}>
+      <TiltLayer depth={10} style={styles.wholeLayer}>
         <Svg height="100%" viewBox="0 0 260 290" width="100%">
           <Path d={WATER} fill="#0a1226" />
         </Svg>
@@ -58,7 +58,7 @@ export function RecordGrooves() {
   const design = useDesign()
 
   return (
-    <TiltLayer depth={-40} style={looks.wholeLayer}>
+    <TiltLayer depth={-40} style={styles.wholeLayer}>
       <Svg height="100%" viewBox="0 0 260 290" width="100%">
         <Circle cx={130} cy={112} fill={design.foreground} r={78} />
         {GROOVES.map(function drawGroove(size) {
@@ -113,7 +113,7 @@ const WINDOWS = [
 
 const WATER = 'M0 204Q32 198 65 204T130 204T195 204T260 204V290H0Z'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sky: {
     ...StyleSheet.absoluteFill,
     backgroundColor: nightSky,

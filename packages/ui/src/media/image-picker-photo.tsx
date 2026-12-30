@@ -39,14 +39,14 @@ export function AdjustedPhoto({
       accessibilityRole="image"
       accessible={label != null}
       aria-hidden={label == null}
-      style={[looks.photo, style]}
+      style={[styles.photo, style]}
     >
       <Image
         accessible={false}
         onError={onError}
         resizeMode="cover"
         source={source}
-        style={looks.image}
+        style={styles.image}
       />
       {canMixColors && listMixLayers(amounts).map(showLayer)}
     </View>
@@ -59,7 +59,7 @@ function showLayer({ mode, color, opacity }: MixLayer) {
       key={`${mode} ${color}`}
       pointerEvents="none"
       style={[
-        looks.layer,
+        styles.layer,
         { mixBlendMode: mode, backgroundColor: color, opacity },
       ]}
     />
@@ -72,7 +72,7 @@ const ANDROID_10 = 29
 const canMixColors =
   Platform.OS != 'android' || Number(Platform.Version) >= ANDROID_10
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   photo: {
     overflow: 'hidden',
     isolation: 'isolate',

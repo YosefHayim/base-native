@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon, type IconName } from '../icons/icon'
 import { CrossFade } from '../motion/cross-fade'
 import { MovingNumber } from '../motion/moving-number'
@@ -47,11 +47,11 @@ export function CartRow({ isRemoved, ...rowProps }: CartRowProps) {
 type ThingProps = Omit<CartRowProps, 'isRemoved'>
 
 function RemovedThing({ item, words, onUndo }: ThingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.row, looks.removedRow]}>
-      <Text numberOfLines={2} style={looks.removedWords}>
+    <View style={[styles.row, styles.removedRow]}>
+      <Text numberOfLines={2} style={styles.removedWords}>
         {words.removed.replace('{title}', item.title)}
       </Text>
       <WordButton
@@ -75,7 +75,7 @@ function Thing({
   onSavedChange,
   onOpenItem,
 }: ThingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { id, title, description, price, picture } = item
   const isGone = isSoldOut(item)
   const isSaved = item.savedForLater == true
@@ -88,7 +88,7 @@ function Thing({
   }
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       {picture != null && (
         <PictureButton
           label={title}
@@ -99,27 +99,31 @@ function Thing({
             }
           }
         >
-          <View style={[looks.picture, isGone && looks.faded]}>{picture}</View>
+          <View style={[styles.picture, isGone && styles.faded]}>
+            {picture}
+          </View>
         </PictureButton>
       )}
 
-      <View style={looks.words}>
-        <View style={looks.heading}>
-          <Text style={[looks.title, isGone && looks.quietTitle]}>{title}</Text>
+      <View style={styles.words}>
+        <View style={styles.heading}>
+          <Text style={[styles.title, isGone && styles.quietTitle]}>
+            {title}
+          </Text>
 
-          {isGone && <Text style={looks.soldOut}>{words.soldOut}</Text>}
+          {isGone && <Text style={styles.soldOut}>{words.soldOut}</Text>}
           {isGone == false && (
-            <MovingNumber style={looks.price}>{shownPrice}</MovingNumber>
+            <MovingNumber style={styles.price}>{shownPrice}</MovingNumber>
           )}
         </View>
 
         {description != null && (
-          <Text style={looks.description}>{description}</Text>
+          <Text style={styles.description}>{description}</Text>
         )}
 
         <ThingNote item={item} words={words} writeAmount={writeAmount} />
 
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           {hasAmount && (
             <AmountControl
               item={item}
@@ -174,7 +178,7 @@ interface ThingNoteProps {
 // What the shop changed since somebody put it in. Quiet when nothing did.
 function ThingNote({ item, words, writeAmount }: ThingNoteProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const note = writeNote({ item, words, writeAmount })
 
   if (note == null) {
@@ -182,7 +186,7 @@ function ThingNote({ item, words, writeAmount }: ThingNoteProps) {
   }
 
   return (
-    <View style={looks.note}>
+    <View style={styles.note}>
       <Icon
         color={design.foreground}
         height={15}
@@ -190,7 +194,7 @@ function ThingNote({ item, words, writeAmount }: ThingNoteProps) {
         strokeWidth={1.8}
         width={15}
       />
-      <Text style={looks.noteWords}>{note.line}</Text>
+      <Text style={styles.noteWords}>{note.line}</Text>
     </View>
   )
 }
@@ -261,7 +265,7 @@ function AmountControl({
   onQuantityChange,
   onRemove,
 }: AmountControlProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { title, inStock } = item
   const isLastOne = quantity == 1
   const hasNoMore = inStock != null && quantity >= inStock
@@ -287,13 +291,13 @@ function AmountControl({
   }
 
   return (
-    <View style={looks.amount}>
+    <View style={styles.amount}>
       <AmountButton
         label={lessLabel.replace('{title}', title)}
         sign={lessSign}
         onPress={takeOne}
       />
-      <MovingNumber style={looks.quantity}>{String(quantity)}</MovingNumber>
+      <MovingNumber style={styles.quantity}>{String(quantity)}</MovingNumber>
       <AmountButton
         disabled={hasNoMore}
         label={words.more.replace('{title}', title)}
@@ -318,13 +322,13 @@ function AmountButton({
   onPress,
 }: AmountButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.amountButton,
-      pressed && looks.pressed,
-      disabled && looks.closed,
+      styles.amountButton,
+      pressed && styles.pressed,
+      disabled && styles.closed,
     ]
   }
 
@@ -362,13 +366,13 @@ function WordButton({
   endsAtEdge = false,
   onPress,
 }: WordButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.wordButton,
-      endsAtEdge && looks.wordsAtEdge,
-      pressed && looks.pressed,
+      styles.wordButton,
+      endsAtEdge && styles.wordsAtEdge,
+      pressed && styles.pressed,
     ]
   }
 
@@ -379,7 +383,7 @@ function WordButton({
       style={pickLook}
       onPress={onPress}
     >
-      <Text style={looks.wordButtonWords}>{label}</Text>
+      <Text style={styles.wordButtonWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -409,8 +413,8 @@ function PictureButton({ label, children, onPress }: PictureButtonProps) {
 const PICTURE_SIDE = 84
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       gap: 14,
@@ -542,7 +546,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

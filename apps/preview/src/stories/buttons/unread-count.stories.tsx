@@ -22,8 +22,8 @@ const tabs: readonly TabBarTab[] = [
 function NarrowScreen({ direction }: NarrowScreenProps) {
   return (
     <DirectionProvider direction={direction} entrance="none">
-      <View style={looks.screen}>
-        <View style={looks.header}>
+      <View style={styles.screen}>
+        <View style={styles.header}>
           <Button
             count={128}
             entrance="none"
@@ -83,7 +83,7 @@ export const LongCountsStayOnScreenRightToLeft: Story = {
   play: keepEveryCountOnScreen,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     // Every story has room around it, and this one needs the real edges.
     marginHorizontal: -24,

@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -23,13 +23,13 @@ interface ActionIconProps {
 }
 
 export function ActionIcon({ action, color }: ActionIconProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (action.icon == null) {
     // Split into whole characters, so an emoji isn't cut in half.
     const [firstLetter] = Array.from(action.label)
 
-    return <Text style={[looks.letter, { color }]}>{firstLetter}</Text>
+    return <Text style={[styles.letter, { color }]}>{firstLetter}</Text>
   }
 
   return (
@@ -58,7 +58,7 @@ interface FanDiscProps {
 
 export function FanDisc(props: FanDiscProps) {
   const { action, from, to, left, highlighted, onHighlight, onPick } = props
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
 
@@ -158,14 +158,14 @@ export function FanDisc(props: FanDiscProps) {
     // pointer that moves means to pick one.
     <Animated.View
       onPointerMove={highlight}
-      style={[looks.slot, place, movement]}
+      style={[styles.slot, place, movement]}
     >
       <Pressable
         accessibilityLabel={action.label}
         accessibilityRole="menuitem"
         onFocus={highlight}
         onPress={pick}
-        style={[looks.disc, { backgroundColor: discColor }]}
+        style={[styles.disc, { backgroundColor: discColor }]}
       >
         <ActionIcon action={action} color={iconColor} />
       </Pressable>
@@ -173,8 +173,8 @@ export function FanDisc(props: FanDiscProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     slot: {
       position: 'absolute',
     },
@@ -194,7 +194,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

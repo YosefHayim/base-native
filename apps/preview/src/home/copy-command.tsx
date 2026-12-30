@@ -33,11 +33,11 @@ export function CopyCommand({ command }: CopyCommandProps) {
     <Pressable
       accessibilityLabel={writeLabel(command, isCopied)}
       accessibilityRole="button"
-      style={looks.command}
+      style={styles.command}
       onHoverOut={forgetCopy}
       onPress={copyToClipboard}
     >
-      <Text style={looks.letters}>{command}</Text>
+      <Text style={styles.letters}>{command}</Text>
       {isCopied && <Icon height={16} name="check" width={16} />}
       {isCopied == false && <Icon height={16} name="copy" width={16} />}
     </Pressable>
@@ -52,7 +52,7 @@ function writeLabel(command: string, isCopied: boolean) {
   return copy.copyCommand.replace('{command}', command)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   command: {
     height: 44,
     maxWidth: '100%',

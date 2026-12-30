@@ -93,13 +93,13 @@ function BubbleOverBar() {
         label={buttonLabel}
         onPress={toggleBar}
         size="sm"
-        style={looks.barButton}
+        style={styles.barButton}
         variant="outline"
       />
 
       {isBarShown && (
-        <View style={looks.bar}>
-          <Text style={looks.barWords}>{copy.barWords}</Text>
+        <View style={styles.bar}>
+          <Text style={styles.barWords}>{copy.barWords}</Text>
         </View>
       )}
 
@@ -115,12 +115,12 @@ function BubbleOverBar() {
 }
 
 function Stage({ children }: StageProps) {
-  return <View style={looks.stage}>{children}</View>
+  return <View style={styles.stage}>{children}</View>
 }
 
 const BAR_HEIGHT = 56
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     height: 180,

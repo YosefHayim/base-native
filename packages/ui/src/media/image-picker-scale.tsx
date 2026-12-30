@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { MovingMarker } from '../motion/moving-marker'
 import { readRestingGoal } from '../motion/moving-marker-shape'
 import { Text } from '../words-and-labels/text'
@@ -25,16 +25,16 @@ export function PhotoScale({
   photoWidth,
   isRightToLeft,
 }: PhotoScaleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const bandAmounts = listBandsFromTheLeft(isRightToLeft)
 
   return (
     <View
       aria-hidden={true}
       pointerEvents="none"
-      style={[looks.scale, amount == null && looks.waitingScale]}
+      style={[styles.scale, amount == null && styles.waitingScale]}
     >
-      <View style={looks.ticks}>
+      <View style={styles.ticks}>
         <Svg height={TICKS_HEIGHT} width="100%">
           {TICK_AMOUNTS.map(function showTick(tickAmount) {
             return <Tick amount={tickAmount} key={tickAmount} />
@@ -50,14 +50,17 @@ export function PhotoScale({
         )}
       </View>
 
-      <View style={looks.amounts}>
+      <View style={styles.amounts}>
         {bandAmounts.map(function showAmount(bandAmount) {
           return (
             <Text
               key={bandAmount}
               maxFontSizeMultiplier={1.3}
               numberOfLines={1}
-              style={[looks.amount, bandAmount == amount && looks.chosenAmount]}
+              style={[
+                styles.amount,
+                bandAmount == amount && styles.chosenAmount,
+              ]}
             >
               {writeAmount(bandAmount)}
             </Text>
@@ -75,7 +78,7 @@ interface PointerProps {
 }
 
 function Pointer({ amount, photoWidth, isRightToLeft }: PointerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let shareFromTheLeft = readShare(amount)
 
   if (isRightToLeft) {
@@ -90,7 +93,7 @@ function Pointer({ amount, photoWidth, isRightToLeft }: PointerProps) {
       goal={goal}
       radius={POINTER_WIDTH}
       raised={false}
-      style={looks.pointer}
+      style={styles.pointer}
       thickness={TICKS_HEIGHT}
     />
   )
@@ -142,8 +145,8 @@ function listTickAmounts() {
   return amounts
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     scale: {
       gap: 4,
     },
@@ -173,7 +176,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

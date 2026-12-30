@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { Skeleton } from '../feedback/skeleton'
@@ -70,7 +70,7 @@ export function LinkPreview({
   style,
   entrance,
 }: LinkPreviewProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('linkPreview', englishWords, passedWords)
   const design = useDesign()
   const [failedPicture, setFailedPicture] = useState<ReactNode>(null)
@@ -114,30 +114,30 @@ export function LinkPreview({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.card, style]}>
+    <Entrance preset={entrance} style={[styles.card, style]}>
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="link"
         aria-busy={busy}
         disabled={isPressable == false}
-        style={looks.pressArea}
+        style={styles.pressArea}
         {...(isPressable && press)}
       >
         {isWide && (
-          <View style={looks.underTheRing}>
+          <View style={styles.underTheRing}>
             <Fold open={hasPicture}>
-              <View style={looks.widePicture}>
+              <View style={styles.widePicture}>
                 <PreviewPicture onFail={forgetPicture} picture={picture} />
               </View>
             </Fold>
           </View>
         )}
 
-        <View style={looks.row}>
-          <View style={looks.words}>
-            <View style={looks.site}>
+        <View style={styles.row}>
+          <View style={styles.words}>
+            <View style={styles.site}>
               <Icon color={design.mutedForeground} name="link" width={14} />
-              <Text numberOfLines={1} style={looks.siteName}>
+              <Text numberOfLines={1} style={styles.siteName}>
                 {siteName}
               </Text>
             </View>
@@ -145,26 +145,26 @@ export function LinkPreview({
             {busy && <LoadingLines />}
 
             {busy == false && title != null && (
-              <Text numberOfLines={2} style={looks.title}>
+              <Text numberOfLines={2} style={styles.title}>
                 {title}
               </Text>
             )}
 
             {busy == false && description != null && (
-              <Text numberOfLines={pickMostLines(isWide)} style={looks.line}>
+              <Text numberOfLines={pickMostLines(isWide)} style={styles.line}>
                 {description}
               </Text>
             )}
           </View>
 
           {isWide == false && hasPicture && (
-            <View style={looks.smallPicture}>
+            <View style={styles.smallPicture}>
               <PreviewPicture onFail={forgetPicture} picture={picture} />
             </View>
           )}
 
           {onRemove != null && isCrossOnPicture == false && (
-            <View style={looks.removeRoom} />
+            <View style={styles.removeRoom} />
           )}
         </View>
       </Pressable>
@@ -174,9 +174,9 @@ export function LinkPreview({
           accessibilityLabel={words.removePreview}
           accessibilityRole="button"
           onPress={onRemove}
-          style={looks.remove}
+          style={styles.remove}
         >
-          <View style={looks.removeCircle}>
+          <View style={styles.removeCircle}>
             <CloseMark color={design.foreground} />
           </View>
         </Pressable>
@@ -187,15 +187,15 @@ export function LinkPreview({
 
 // As high as the title and the line that take its place.
 function LoadingLines() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
-      <View style={looks.loadingTitle}>
-        <Skeleton entrance="none" style={looks.loadingLong} />
+      <View style={styles.loadingTitle}>
+        <Skeleton entrance="none" style={styles.loadingLong} />
       </View>
-      <View style={looks.loadingLine}>
-        <Skeleton entrance="none" style={looks.loadingShort} />
+      <View style={styles.loadingLine}>
+        <Skeleton entrance="none" style={styles.loadingShort} />
       </View>
     </>
   )
@@ -207,7 +207,7 @@ interface PreviewPictureProps {
 }
 
 function PreviewPicture({ picture, onFail }: PreviewPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof picture != 'string') {
     return picture
@@ -219,7 +219,7 @@ function PreviewPicture({ picture, onFail }: PreviewPictureProps) {
       onError={onFail}
       resizeMode="cover"
       source={{ uri: picture }}
-      style={looks.photo}
+      style={styles.photo}
     />
   )
 }
@@ -237,8 +237,8 @@ const SMALL_PICTURE_SIZE = 64
 const TITLE_LINE = 20
 const DESCRIPTION_LINE = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       width: '100%',
       overflow: 'hidden',
@@ -353,7 +353,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

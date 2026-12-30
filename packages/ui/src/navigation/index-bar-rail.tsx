@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { Text } from '../words-and-labels/text'
@@ -47,7 +47,7 @@ export function IndexBarRail({
   onSelectLetter,
   style,
 }: IndexBarRailProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const upperEdge = useRef(0)
   const touchedLetter = useRef<string | null>(null)
   const [height, setHeight] = useState(0)
@@ -165,14 +165,14 @@ export function IndexBarRail({
       onResponderTerminate={stopSliding}
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponder={takeTouch}
-      style={[looks.rail, { maxHeight: tallest }, webTouchLook, style]}
+      style={[styles.rail, { maxHeight: tallest }, webTouchLook, style]}
       tabIndex={0}
     >
       {shownLetters.map(showLetter)}
 
       {bubbleTop != null && letter != null && (
-        <View style={[looks.bubble, { top: bubbleTop - BUBBLE_SIDE / 2 }]}>
-          <Text style={looks.bubbleLetter}>{letter}</Text>
+        <View style={[styles.bubble, { top: bubbleTop - BUBBLE_SIDE / 2 }]}>
+          <Text style={styles.bubbleLetter}>{letter}</Text>
         </View>
       )}
     </View>
@@ -180,16 +180,16 @@ export function IndexBarRail({
 }
 
 function RailLetter({ letter, isUsed, isMarked }: RailLetterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View pointerEvents="none" style={looks.place}>
+    <View pointerEvents="none" style={styles.place}>
       <Text
         allowFontScaling={false}
         style={[
-          looks.letter,
-          isUsed == false && looks.letterWithoutSection,
-          isMarked && looks.letterMarked,
+          styles.letter,
+          isUsed == false && styles.letterWithoutSection,
+          isMarked && styles.letterMarked,
         ]}
       >
         {letter}
@@ -219,8 +219,8 @@ interface WebTouchLook extends ViewStyle {
 // Without it a browser scrolls the page under the sliding finger.
 const webTouchLook: WebTouchLook = { touchAction: 'none', userSelect: 'none' }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rail: {
       width: RAIL_WIDTH,
       height: '100%',
@@ -267,7 +267,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

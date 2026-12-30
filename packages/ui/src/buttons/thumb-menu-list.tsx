@@ -7,7 +7,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { ActionIcon, type ThumbMenuAction } from './thumb-menu-disc'
 
@@ -23,7 +23,7 @@ interface ActionListProps {
 
 // The plain menu for a keyboard or a screen reader.
 export function ActionList({ actions, label, onPick }: ActionListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const rows = useRef(new Map<string, ViewInstance>())
   const focusedIndex = useRef(0)
@@ -73,7 +73,7 @@ export function ActionList({ actions, label, onPick }: ActionListProps) {
       accessibilityLabel={label}
       accessibilityRole="menu"
       onKeyDown={walk}
-      style={looks.card}
+      style={styles.card}
     >
       {actions.map(function showRow(action, index) {
         let color = design.foreground
@@ -98,11 +98,11 @@ export function ActionList({ actions, label, onPick }: ActionListProps) {
                 rows.current.set(action.id, row)
               }
             }}
-            style={[looks.row, action.id == focusedId && looks.focusedRow]}
+            style={[styles.row, action.id == focusedId && styles.focusedRow]}
           >
             <ActionIcon action={action} color={color} />
 
-            <Text numberOfLines={1} style={[looks.words, { color }]}>
+            <Text numberOfLines={1} style={[styles.words, { color }]}>
               {action.label}
             </Text>
           </Pressable>
@@ -112,8 +112,8 @@ export function ActionList({ actions, label, onPick }: ActionListProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       width: LIST_WIDTH,
       padding: LIST_PADDING,
@@ -141,7 +141,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

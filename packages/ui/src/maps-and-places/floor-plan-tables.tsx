@@ -25,7 +25,7 @@ interface TableColors {
 export function PlanTables({ plan, items, chosenId }: PlanTablesProps) {
   return (
     <Svg
-      style={looks.layer}
+      style={styles.layer}
       viewBox={`${plan.left} ${plan.top} ${plan.width} ${plan.height}`}
     >
       {items.map(function drawTable(item) {
@@ -139,7 +139,7 @@ function placeRoundChairs(item: FloorItem, seats: number): FloorPoint[] {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   layer: {
     width: '100%',
     height: '100%',

@@ -8,7 +8,7 @@ import {
 import { Button } from '../buttons/button'
 import { UndoButton } from '../buttons/undo-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { focusFirstButton } from '../device/undo-focus'
 import { useUndoHold, useUndoSeconds } from '../hooks/use-undo-hold'
 import { Icon } from '../icons/icon'
@@ -51,7 +51,7 @@ export function CommentRow({
   onDelete,
   onRetry,
 }: CommentRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState('')
 
@@ -107,25 +107,25 @@ export function CommentRow({
   const isWaiting = comment.status != null
 
   return (
-    <View style={looks.row}>
-      <View style={looks.side}>
+    <View style={styles.row}>
+      <View style={styles.side}>
         <CommentFace author={comment.author} isDeleted={isDeleted} />
-        {hasNext && <View style={looks.thread} />}
+        {hasNext && <View style={styles.thread} />}
       </View>
 
-      <View style={[looks.words, hasNext && looks.wordsBeforeNext]}>
-        <View style={looks.heading}>
-          <Text numberOfLines={1} style={looks.name}>
+      <View style={[styles.words, hasNext && styles.wordsBeforeNext]}>
+        <View style={styles.heading}>
+          <Text numberOfLines={1} style={styles.name}>
             {comment.author.name}
           </Text>
 
-          <Text style={looks.time}>
+          <Text style={styles.time}>
             {comment.timeLabel}
             {comment.edited && isDeleted == false && ` · ${words.edited}`}
           </Text>
         </View>
 
-        {isDeleted && <Text style={looks.deleted}>{words.deleted}</Text>}
+        {isDeleted && <Text style={styles.deleted}>{words.deleted}</Text>}
 
         {isLeaving && (
           <LeavingComment
@@ -136,7 +136,7 @@ export function CommentRow({
         )}
 
         {isEditing && (
-          <View style={looks.editor}>
+          <View style={styles.editor}>
             <CommentField
               autoFocus={true}
               label={words.edit}
@@ -146,7 +146,7 @@ export function CommentRow({
               text={draft}
             />
 
-            <View style={looks.editorButtons}>
+            <View style={styles.editorButtons}>
               <Button
                 entrance="none"
                 label={words.cancel}
@@ -168,18 +168,18 @@ export function CommentRow({
         {isPlainlyThere && (
           <Text
             selectable={true}
-            style={[looks.text, isWaiting && looks.waitingText]}
+            style={[styles.text, isWaiting && styles.waitingText]}
           >
             {comment.text}
           </Text>
         )}
 
         {isPlainlyThere && comment.status == 'sending' && (
-          <Text style={looks.status}>{words.sending}</Text>
+          <Text style={styles.status}>{words.sending}</Text>
         )}
 
         {isPlainlyThere && comment.status == 'failed' && (
-          <View style={looks.actions}>
+          <View style={styles.actions}>
             <Failure words={words.failed} />
             {onRetry != null && (
               <QuietButton label={words.tryAgain} onPress={sendAgain} />
@@ -188,7 +188,7 @@ export function CommentRow({
         )}
 
         {isPlainlyThere && canChange && isWaiting == false && (
-          <View style={looks.actions}>
+          <View style={styles.actions}>
             <QuietButton label={words.edit} onPress={startEditing} />
             <QuietButton label={words.delete} onPress={startLeaving} />
           </View>
@@ -209,7 +209,7 @@ function LeavingComment({
   onCommit,
   onCountingChange,
 }: LeavingCommentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const place = useRef<ComponentRef<typeof View>>(null)
   const { isHeld, holdParts } = useUndoHold()
   const seconds = useUndoSeconds(UNDO_SECONDS)
@@ -220,8 +220,8 @@ function LeavingComment({
   }, [])
 
   return (
-    <View {...holdParts} ref={place} style={looks.leaving}>
-      <Text style={looks.leavingWords}>{words.deleted}</Text>
+    <View {...holdParts} ref={place} style={styles.leaving}>
+      <Text style={styles.leavingWords}>{words.deleted}</Text>
       <UndoButton
         counting={true}
         label={words.delete}
@@ -243,7 +243,7 @@ interface CommentFaceProps {
 }
 
 export function CommentFace({ author, isDeleted = false }: CommentFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Avatar
@@ -251,7 +251,7 @@ export function CommentFace({ author, isDeleted = false }: CommentFaceProps) {
       entrance="none"
       name={author.name}
       person={author.person}
-      style={isDeleted && looks.fadedFace}
+      style={isDeleted && styles.fadedFace}
     >
       {author.picture != null && <AvatarImage src={author.picture} />}
     </Avatar>
@@ -263,18 +263,18 @@ interface FailureProps {
 }
 
 function Failure({ words }: FailureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View style={looks.failure}>
+    <View style={styles.failure}>
       <Icon
         color={design.destructiveInk}
         height={14}
         name="warning"
         width={14}
       />
-      <Text style={looks.failureWords}>{words}</Text>
+      <Text style={styles.failureWords}>{words}</Text>
     </View>
   )
 }
@@ -285,15 +285,15 @@ interface QuietButtonProps {
 }
 
 export function QuietButton({ label, onPress }: QuietButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.quietButton, pressed && looks.pressed]
+    return [styles.quietButton, pressed && styles.pressed]
   }
 
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={pickLook}>
-      <Text style={looks.quietLabel}>{label}</Text>
+      <Text style={styles.quietLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -304,8 +304,8 @@ const LINE_HEIGHT = 18
 // The button is as high as a finger, but takes only a little room.
 const BUTTON_OVERLAP = -10
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       gap: 10,
@@ -426,7 +426,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

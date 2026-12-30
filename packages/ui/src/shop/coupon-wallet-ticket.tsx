@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -45,7 +45,7 @@ export function CouponWalletTicket({
   isUsable,
   onPress,
 }: CouponWalletTicketProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const tear = useAnimatedValue(Number(isInUse))
@@ -99,21 +99,21 @@ export function CouponWalletTicket({
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.button,
-      isInUse && looks.buttonInUse,
-      pressed && looks.buttonPressed,
+      styles.button,
+      isInUse && styles.buttonInUse,
+      pressed && styles.buttonPressed,
     ]
   }
 
   return (
-    <View style={looks.ticket}>
-      <Animated.View style={[looks.stub, tornLook]}>
+    <View style={styles.ticket}>
+      <Animated.View style={[styles.stub, tornLook]}>
         {savings != null && (
           <Text
             style={[
-              looks.savings,
+              styles.savings,
               { fontSize: pickSavingsSize(savings) },
-              isUsable == false && looks.quiet,
+              isUsable == false && styles.quiet,
             ]}
           >
             {savings}
@@ -131,14 +131,14 @@ export function CouponWalletTicket({
 
       <TicketSeam />
 
-      <View style={looks.body}>
-        <View style={looks.words}>
-          <Text style={[looks.title, isUsable == false && looks.quiet]}>
+      <View style={styles.body}>
+        <View style={styles.words}>
+          <Text style={[styles.title, isUsable == false && styles.quiet]}>
             {title}
           </Text>
-          <Text style={looks.line}>{line}</Text>
+          <Text style={styles.line}>{line}</Text>
           {replacesLine != null && (
-            <Text style={looks.line}>{replacesLine}</Text>
+            <Text style={styles.line}>{replacesLine}</Text>
           )}
         </View>
 
@@ -153,7 +153,7 @@ export function CouponWalletTicket({
             {isInUse && (
               <Icon color="foreground" height={14} name="check" width={14} />
             )}
-            <Text style={[looks.label, isInUse && looks.labelInUse]}>
+            <Text style={[styles.label, isInUse && styles.labelInUse]}>
               {shownLabel}
             </Text>
           </Pressable>
@@ -182,8 +182,8 @@ function pickSavingsSize(savings: string): number {
   return 14
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     ticket: {
       minHeight: 72,
       flexDirection: 'row',
@@ -278,7 +278,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

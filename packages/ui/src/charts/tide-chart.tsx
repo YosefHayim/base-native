@@ -8,7 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useGlidingMinute } from '../hooks/use-gliding-minute'
@@ -118,7 +122,7 @@ export function TideChart({
   formatHeight: passedFormatHeight,
   style,
 }: TideChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale()
   const isRightToLeft = useRightToLeft()
@@ -250,23 +254,23 @@ export function TideChart({
 
   if (hasTides == false) {
     return (
-      <View style={[looks.root, style]}>
-        <View style={[looks.nothing, { height: sceneSize.height }]}>
-          <Text style={looks.nothingWords}>{words.noTides}</Text>
+      <View style={[styles.root, style]}>
+        <View style={[styles.nothing, { height: sceneSize.height }]}>
+          <Text style={styles.nothingWords}>{words.noTides}</Text>
         </View>
-        <View style={looks.moment}>
-          <Text style={looks.height}>–</Text>
+        <View style={styles.moment}>
+          <Text style={styles.height}>–</Text>
         </View>
       </View>
     )
   }
 
   return (
-    <View style={[looks.root, style]} {...frameTouches}>
+    <View style={[styles.root, style]} {...frameTouches}>
       <View
         accessible
         onLayout={rememberWidth}
-        style={[looks.sky, { height: sceneSize.height }]}
+        style={[styles.sky, { height: sceneSize.height }]}
         {...sliderSettings}
       >
         <TideScene
@@ -281,10 +285,10 @@ export function TideChart({
           writeMark={writeMark}
         />
 
-        <View style={looks.times}>
+        <View style={styles.times}>
           <View
             style={[
-              looks.time,
+              styles.time,
               {
                 start: `${(shownMinute / MINUTES_IN_DAY) * 100}%`,
                 marginStart: placeTimeMargin(shownMinute),
@@ -294,7 +298,7 @@ export function TideChart({
             <Text
               numberOfLines={1}
               style={[
-                looks.timeWords,
+                styles.timeWords,
                 { color: pickInk(shownMinute, sunrise, sunset) },
               ]}
             >
@@ -304,16 +308,16 @@ export function TideChart({
         </View>
       </View>
 
-      <View aria-hidden style={looks.moment}>
-        <Text style={looks.height}>
+      <View aria-hidden style={styles.moment}>
+        <Text style={styles.height}>
           {height == null && '–'}
           {height != null && formatHeight(height)}
         </Text>
-        <Text style={looks.status}>{statusWords}</Text>
+        <Text style={styles.status}>{statusWords}</Text>
       </View>
 
       {turns.length > 0 && (
-        <View style={looks.turns}>
+        <View style={styles.turns}>
           {turns.map(function drawTurn(turn) {
             return (
               <TurnButton
@@ -341,7 +345,7 @@ function TurnButton({
   height,
   onChoose,
 }: TurnButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handlePress() {
     onChoose(turn.minute)
@@ -353,11 +357,11 @@ function TurnButton({
       accessibilityRole="button"
       aria-pressed={isChosen}
       onPress={handlePress}
-      style={[looks.turn, isChosen && looks.chosenTurn]}
+      style={[styles.turn, isChosen && styles.chosenTurn]}
     >
-      <Text style={looks.turnName}>{name}</Text>
-      <Text style={looks.turnTime}>{time}</Text>
-      <Text style={looks.turnName}>{height}</Text>
+      <Text style={styles.turnName}>{name}</Text>
+      <Text style={styles.turnTime}>{time}</Text>
+      <Text style={styles.turnName}>{height}</Text>
     </Pressable>
   )
 }
@@ -398,8 +402,8 @@ function placeTimeMargin(minute: number): number {
   return -TIME_WIDTH / 2 + roomForHalf * (nearEdge - nearEnd)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
       gap: 12,
@@ -496,7 +500,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

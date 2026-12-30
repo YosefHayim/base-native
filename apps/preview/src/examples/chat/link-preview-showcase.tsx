@@ -69,12 +69,12 @@ export function LinkPreviewShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.members}>{copy.showcaseMembers}</Text>
+        <Text style={styles.members}>{copy.showcaseMembers}</Text>
       </View>
 
-      <View style={looks.thread}>
+      <View style={styles.thread}>
         <Bubble entrance="none" variant="muted">
           <BubbleContent>{copy.showcaseFirst}</BubbleContent>
         </Bubble>
@@ -85,7 +85,7 @@ export function LinkPreviewShowcase() {
           <Text
             accessibilityRole="button"
             onPress={startOver}
-            style={looks.again}
+            style={styles.again}
           >
             {copy.showcaseAgain}
           </Text>
@@ -114,7 +114,7 @@ interface SentLinkProps {
 function SentLink({ sent }: SentLinkProps) {
   if (sent.hasPreview) {
     return (
-      <Bubble align="end" style={looks.sentPreview} variant="ghost">
+      <Bubble align="end" style={styles.sentPreview} variant="ghost">
         <WalkPreview busy={false} />
       </Bubble>
     )
@@ -151,7 +151,7 @@ function WalkPreview({ busy, onRemove }: WalkPreviewProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

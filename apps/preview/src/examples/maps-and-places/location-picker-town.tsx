@@ -189,13 +189,13 @@ export function TownMap({
       onResponderTerminate={letGo}
       onResponderTerminationRequest={keepFinger}
       onStartShouldSetResponder={takeFinger}
-      style={[looks.map, DRAG_LOOK]}
+      style={[styles.map, DRAG_LOOK]}
     >
       <Animated.View
-        style={[looks.middle, { transform: shift.getTranslateTransform() }]}
+        style={[styles.middle, { transform: shift.getTranslateTransform() }]}
       >
         {/* A map is never mirrored, and neither is the lettering on it. */}
-        <View dir="ltr" style={looks.drawing}>
+        <View dir="ltr" style={styles.drawing}>
           <TownDrawing />
         </View>
         {myPlace != null && <PlaceInTown place={myPlace} />}
@@ -224,8 +224,8 @@ function PlaceInTown({ place }: PlaceInTownProps) {
   }
 
   return (
-    <View dir="ltr" style={[looks.ring, ringPlace]}>
-      <View style={looks.ringColor} />
+    <View dir="ltr" style={[styles.ring, ringPlace]}>
+      <View style={styles.ringColor} />
       <PlaceDot />
     </View>
   )
@@ -418,7 +418,7 @@ interface WebDragLook extends ViewStyle {
 // A browser must be told that a finger on the map drags it and doesn't scroll.
 const DRAG_LOOK: WebDragLook = { touchAction: 'none', cursor: 'pointer' }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   map: {
     flex: 1,
     alignItems: 'center',

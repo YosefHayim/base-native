@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { canUseNativeDriver } from 'touchmade/native-driver'
 import { useAnimatedValue } from 'touchmade/use-animated-value'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
@@ -26,7 +26,7 @@ export function OwnSwitch({
   trackWidth,
   onCheckedChange,
 }: OwnSwitchProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const onProgress = useAnimatedValue(Number(isOn))
 
@@ -54,21 +54,21 @@ export function OwnSwitch({
       accessibilityRole="switch"
       aria-checked={isOn}
       hitSlop={TOUCH_MARGIN}
-      style={[looks.track, { width: trackWidth }]}
+      style={[styles.track, { width: trackWidth }]}
       onPress={function toggle() {
         onCheckedChange(isOn == false)
       }}
     >
-      <Animated.View style={[looks.onTrack, { opacity: onProgress }]} />
+      <Animated.View style={[styles.onTrack, { opacity: onProgress }]} />
       <Animated.View
-        style={[looks.thumb, { transform: [{ translateX: thumbSlide }] }]}
+        style={[styles.thumb, { transform: [{ translateX: thumbSlide }] }]}
       />
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     track: {
       height: TRACK_HEIGHT,
       justifyContent: 'center',
@@ -89,7 +89,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

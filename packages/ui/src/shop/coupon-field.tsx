@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import { Button, type ButtonStatus } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -93,7 +93,7 @@ export function CouponField({
   style,
   entrance,
 }: CouponFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const words = useWords('couponField', englishWords, passedWords)
 
@@ -208,7 +208,7 @@ export function CouponField({
                 label={words.apply}
                 words={{ loading: words.checking }}
                 status={pickButtonStatus(isChecking)}
-                style={looks.apply}
+                style={styles.apply}
                 onPress={checkCode}
               />
             }
@@ -246,7 +246,7 @@ export function CouponField({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
       <CrossFade name={view}>{showView()}</CrossFade>
       <Announcement words={spokenWords} />
       <Announcement words={ticketProblem} />
@@ -295,10 +295,10 @@ function pickButtonStatus(isChecking: boolean): ButtonStatus {
 }
 
 function AddLine({ label, onPress }: AddLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLineLook({ pressed }: PressableStateCallbackType) {
-    return [looks.add, pressed && looks.pressed]
+    return [styles.add, pressed && styles.pressed]
   }
 
   return (
@@ -309,14 +309,14 @@ function AddLine({ label, onPress }: AddLineProps) {
       onPress={onPress}
     >
       <Icon color="mutedForeground" height={18} name="tag" width={18} />
-      <Text style={looks.addWords}>{label}</Text>
+      <Text style={styles.addWords}>{label}</Text>
       <Icon color="mutedForeground" height={16} name="plus" width={16} />
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -346,7 +346,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -84,7 +84,7 @@ export function HomeScreen({
         kind: 'own',
         id: 'board',
         children: (
-          <View style={looks.board}>
+          <View style={styles.board}>
             <TeamBoard
               answers={{ ...answers, people: teamNames.length }}
               names={teamNames}
@@ -107,7 +107,7 @@ export function HomeScreen({
         <Pressable
           accessibilityLabel={copy.home.settings}
           accessibilityRole="button"
-          style={looks.person}
+          style={styles.person}
           onPress={onSettings}
         >
           <Avatar entrance="none" name={account.name} size="lg" />
@@ -186,7 +186,7 @@ export function NotificationsScreen({
       example={
         <NotificationWeek
           appSign={
-            <View style={looks.appSign}>
+            <View style={styles.appSign}>
               <Icon
                 color="primaryForeground"
                 height={22}
@@ -401,7 +401,7 @@ export function LegalSheet({ text, insets, onBack }: LegalSheetProps) {
   return <LegalScreen {...legal[text]} insets={insets} onBack={onBack} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     height: 210,
   },

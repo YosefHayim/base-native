@@ -154,13 +154,13 @@ export function FloatingToolbarShowcase() {
     <ShowcaseSheet>
       <WindowBox
         id="toolbar-screen"
-        style={looks.screen}
+        style={styles.screen}
         windowLooks={screenLooks}
       >
-        <ScrollView contentContainerStyle={looks.page} {...fold.page}>
-          <View style={looks.heading}>
-            <Text style={looks.title}>{words.heading}</Text>
-            <Text style={looks.quiet}>{words.line}</Text>
+        <ScrollView contentContainerStyle={styles.page} {...fold.page}>
+          <View style={styles.heading}>
+            <Text style={styles.title}>{words.heading}</Text>
+            <Text style={styles.quiet}>{words.line}</Text>
           </View>
 
           {words.paragraphs.map(function showParagraph(sentences) {
@@ -168,7 +168,7 @@ export function FloatingToolbarShowcase() {
               <Text
                 key={sentences[0]?.id}
                 style={[
-                  looks.paragraph,
+                  styles.paragraph,
                   { fontSize, lineHeight: fontSize * 1.65 },
                 ]}
               >
@@ -198,7 +198,7 @@ export function FloatingToolbarShowcase() {
         />
       </WindowBox>
 
-      <Text style={looks.quiet}>{words.hint}</Text>
+      <Text style={styles.quiet}>{words.hint}</Text>
     </ShowcaseSheet>
   )
 }
@@ -213,7 +213,7 @@ function MarkedSentence({ sentence, mark, onPress }: MarkedSentenceProps) {
       aria-checked={mark != null}
       onPress={press}
       role="checkbox"
-      style={[looks.sentence, pickMarkLook(mark)]}
+      style={[styles.sentence, pickMarkLook(mark)]}
     >
       {`${sentence.words} `}
     </Text>
@@ -238,7 +238,7 @@ const screenLooks: WindowLook[] = [
   { below: narrowestTablet, look: { marginInline: -18 } },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     height: 440,
     marginTop: -8,

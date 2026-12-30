@@ -13,8 +13,8 @@ interface CodeBoxProps {
 
 export function CodeBox({ sample }: CodeBoxProps) {
   return (
-    <View style={looks.box}>
-      <View style={looks.body}>
+    <View style={styles.box}>
+      <View style={styles.body}>
         <CodeText sample={sample} />
       </View>
 
@@ -31,7 +31,7 @@ export function CodeText({ sample }: CodeBoxProps) {
   const pieces = readCodePieces(sample)
 
   return (
-    <Text selectable style={looks.code} testID="code">
+    <Text selectable style={styles.code} testID="code">
       {pieces.map(showPiece)}
     </Text>
   )
@@ -45,7 +45,7 @@ function showPiece(piece: CodePiece) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   box: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -90,18 +90,18 @@ const looks = StyleSheet.create({
 function pickPieceLook(tone: CodeTone): TextStyle {
   switch (tone) {
     case 'plain':
-      return looks.codePlain
+      return styles.codePlain
 
     case 'keyword':
-      return looks.codeKeyword
+      return styles.codeKeyword
 
     case 'string':
-      return looks.codeString
+      return styles.codeString
 
     case 'component':
-      return looks.codeComponent
+      return styles.codeComponent
 
     case 'name':
-      return looks.codeName
+      return styles.codeName
   }
 }

@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
   useMarkerStrength,
@@ -179,7 +179,7 @@ export function Slider({
   style,
   entrance,
 }: SliderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const layoutRef = useRef<TrackLayout | null>(null)
   const draggedThumbIndex = useRef<number | null>(null)
@@ -333,7 +333,7 @@ export function Slider({
   )
 
   function showThumb(spot: ThumbSpot, thumbPlace: number) {
-    const thumbEdge = pickThumbEdge(orientation, looks)
+    const thumbEdge = pickThumbEdge(orientation, styles)
     const thumbAlong = placeThumbAlong(spot.percent, orientation)
 
     function changeThumb(nextThumb: number) {
@@ -397,7 +397,7 @@ export function Slider({
       onKeyDown: handleKeyDown,
       pointerEvents: 'none',
       tabIndex: pickTabIndex(disabled),
-      style: [looks.thumb, thumbEdge, thumbAlong],
+      style: [styles.thumb, thumbEdge, thumbAlong],
     } satisfies ViewProps
 
     if (trackLength == null) {
@@ -430,9 +430,9 @@ export function Slider({
     }
   }
 
-  const chosenRootLook = pickRootLook(orientation, disabled, looks)
-  const chosenTrackLook = pickTrackLook(orientation, looks)
-  const chosenRangeDirection = pickRangeDirection(orientation, looks)
+  const chosenRootLook = pickRootLook(orientation, disabled, styles)
+  const chosenTrackLook = pickTrackLook(orientation, styles)
+  const chosenRangeDirection = pickRangeDirection(orientation, styles)
 
   const rangeStart = readRangeStartPercent(shownThumbs, min, max)
   const rangeEnd = readRangeEndPercent(shownThumbs, min, max)
@@ -442,7 +442,7 @@ export function Slider({
   const dragHandlers = readPanHandlers(pan)
 
   const rootLook = [chosenRootLook, style]
-  const entranceLook = [looks.root, pickOrientationRoot(orientation, looks)]
+  const entranceLook = [styles.root, pickOrientationRoot(orientation, styles)]
 
   // Children ignore touches so the location stays on this root.
   return (
@@ -453,9 +453,9 @@ export function Slider({
         onLayout={rememberLayout}
         style={rootLook}
       >
-        <View pointerEvents="none" style={[looks.track, chosenTrackLook]}>
+        <View pointerEvents="none" style={[styles.track, chosenTrackLook]}>
           {trackLength == null && (
-            <View style={[looks.range, chosenRangeDirection, rangePlace]} />
+            <View style={[styles.range, chosenRangeDirection, rangePlace]} />
           )}
 
           {trackLength != null && (
@@ -465,7 +465,7 @@ export function Slider({
               key={trackLength}
               orientation={orientation}
               startPercent={rangeStart}
-              style={[looks.range, chosenRangeDirection]}
+              style={[styles.range, chosenRangeDirection]}
               trackLength={trackLength}
             />
           )}
@@ -541,10 +541,10 @@ const FULL_STRETCH = '100%' as const
 
 const trackCornerRadius = TRACK_THICKNESS / 2
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const thumbHalf = design.switchThumb / 2
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     root: {
       position: 'relative',
     },
@@ -607,10 +607,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 export function readSliderThumbs(
   value: readonly number[] | null,
@@ -1133,67 +1133,67 @@ function publishThumbs(
 
 function pickOrientationRoot(
   orientation: SliderOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (orientation) {
     case 'horizontal':
-      return looks.rootHorizontal
+      return styles.rootHorizontal
 
     case 'vertical':
-      return looks.rootVertical
+      return styles.rootVertical
   }
 }
 
 function pickRootLook(
   orientation: SliderOrientation,
   isDisabled: boolean,
-  looks: Looks,
+  styles: Styles,
 ) {
-  const orientationLook = pickOrientationRoot(orientation, looks)
+  const orientationLook = pickOrientationRoot(orientation, styles)
 
   if (isDisabled) {
-    return [looks.root, orientationLook, looks.disabled]
+    return [styles.root, orientationLook, styles.disabled]
   }
 
-  return [looks.root, orientationLook]
+  return [styles.root, orientationLook]
 }
 
 function pickTrackLook(
   orientation: SliderOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (orientation) {
     case 'horizontal':
-      return looks.trackHorizontal
+      return styles.trackHorizontal
 
     case 'vertical':
-      return looks.trackVertical
+      return styles.trackVertical
   }
 }
 
 function pickRangeDirection(
   orientation: SliderOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (orientation) {
     case 'horizontal':
-      return looks.rangeHorizontal
+      return styles.rangeHorizontal
 
     case 'vertical':
-      return looks.rangeVertical
+      return styles.rangeVertical
   }
 }
 
 function pickThumbEdge(
   orientation: SliderOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (orientation) {
     case 'horizontal':
-      return looks.thumbHorizontal
+      return styles.thumbHorizontal
 
     case 'vertical':
-      return looks.thumbVertical
+      return styles.thumbVertical
   }
 }
 
@@ -1232,4 +1232,4 @@ function placeRangeLook(
 const RANGE_START_PERCENT = 0
 const RANGE_END_PERCENT = 100
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

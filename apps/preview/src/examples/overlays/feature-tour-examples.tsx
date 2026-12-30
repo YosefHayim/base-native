@@ -45,7 +45,7 @@ function OneStepTour() {
   }
 
   return (
-    <View style={looks.example}>
+    <View style={styles.example}>
       <TourPart name={copy.plainButton} partRef={exportPart} />
 
       <Button
@@ -90,8 +90,8 @@ function LaterStepTour() {
   }
 
   return (
-    <View style={looks.example}>
-      <View style={looks.parts}>
+    <View style={styles.example}>
+      <View style={styles.parts}>
         <TourPart name={clientsName} partRef={clientsPart} />
         <TourPart name={projectsName} partRef={projectsPart} />
         <TourPart name={hoursName} partRef={hoursPart} />
@@ -136,8 +136,8 @@ function GermanTour() {
   }
 
   return (
-    <View style={looks.example}>
-      <View style={looks.parts}>
+    <View style={styles.example}>
+      <View style={styles.parts}>
         <TourPart name={searchName} partRef={searchPart} />
         <TourPart name={accountName} partRef={accountPart} />
       </View>
@@ -171,8 +171,8 @@ function GermanTour() {
 
 function TourPart({ name, partRef }: TourPartProps) {
   return (
-    <View collapsable={false} ref={partRef} style={looks.part}>
-      <Text style={looks.partName}>{name}</Text>
+    <View collapsable={false} ref={partRef} style={styles.part}>
+      <Text style={styles.partName}>{name}</Text>
     </View>
   )
 }
@@ -181,7 +181,7 @@ function writeGermanProgress(stepNumber: number, stepCount: number) {
   return `${copy.german.progressWord} ${stepNumber}/${stepCount}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   example: {
     alignItems: 'center',
     gap: 20,

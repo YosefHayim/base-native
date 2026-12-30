@@ -8,13 +8,13 @@ interface SunsetProps {
 
 export function Sunset({ height }: SunsetProps) {
   return (
-    <View style={[looks.picture, { height }]}>
+    <View style={[styles.picture, { height }]}>
       <ScenePicture light="golden" mirrored={false} scene="lake" />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     width: '100%',
     overflow: 'hidden',

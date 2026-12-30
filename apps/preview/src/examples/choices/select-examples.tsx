@@ -155,7 +155,7 @@ function showSelectCase(selectCase: SelectCase) {
         position={selectCase.position}
       />
 
-      <Text style={looks.openLine}>{selectCase.openLine}</Text>
+      <Text style={styles.openLine}>{selectCase.openLine}</Text>
     </ExampleCase>
   )
 }
@@ -170,7 +170,7 @@ export function SelectExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   openLine: {
     marginTop: design.actionGap,
     color: design.mutedForeground,

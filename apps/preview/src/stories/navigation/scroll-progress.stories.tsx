@@ -95,7 +95,7 @@ function showBar() {
         variant="bar"
         onSectionChange={onSectionChange}
       />
-      <ScrollProgressView label={copy.showcaseLabel} style={looks.window}>
+      <ScrollProgressView label={copy.showcaseLabel} style={styles.window}>
         <Recipe />
       </ScrollProgressView>
     </ScrollProgressGroup>
@@ -131,7 +131,7 @@ function OwnList() {
         data={rows}
         keyExtractor={String}
         renderItem={showRow}
-        style={looks.window}
+        style={styles.window}
         testID="own-list"
       />
     </View>
@@ -139,7 +139,7 @@ function OwnList() {
 }
 
 function showRow() {
-  return <View style={looks.row} />
+  return <View style={styles.row} />
 }
 
 function showOwnList() {
@@ -195,7 +195,7 @@ async function fillsFromTheRight({ canvas }: PlayStep) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: { height: 300 },
   row: { height: 40 },
 })

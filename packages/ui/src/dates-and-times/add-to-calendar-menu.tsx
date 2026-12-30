@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { BrandIcon } from '../icons/brand-icon'
 import { Icon } from '../icons/icon'
 import { FloatingPanel } from '../overlays/floating-panel'
@@ -27,8 +27,8 @@ export function CalendarMenu({
   onClose,
   onChoose,
 }: CalendarMenuProps) {
-  const panel = useLooks(describePanelLooks)
-  const looks = useLooks(describeLooks)
+  const panel = useStyles(describePanelLooks)
+  const styles = useStyles(createStyles)
 
   function showCalendar(calendar: ShownCalendar) {
     function handlePress() {
@@ -40,9 +40,9 @@ export function CalendarMenu({
       <PanelRow key={calendar.choice} role="menuitem" onPress={handlePress}>
         <Logo logo={calendar.logo} />
 
-        <View style={looks.words}>
+        <View style={styles.words}>
           <Text style={[panel.words, panel.wordsChosen]}>{calendar.name}</Text>
-          <Text style={looks.note}>{calendar.note}</Text>
+          <Text style={styles.note}>{calendar.note}</Text>
         </View>
       </PanelRow>
     )
@@ -79,8 +79,8 @@ function Logo({ logo }: { logo: CalendarLogo }) {
 const LOGO_SIDE = 20
 const MENU_WIDTH = 240
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     words: {
       flex: 1,
       alignItems: 'flex-start',
@@ -92,7 +92,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

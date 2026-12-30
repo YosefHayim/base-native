@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 import { listLines, readAddress } from './text-editors-changes'
@@ -68,11 +68,11 @@ export function TextEditorReading({
   canShowPicture,
   style,
 }: TextEditorReadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lines = listLines(text.replaceAll('\r\n', '\n'))
 
   return (
-    <View style={[looks.page, style]}>
+    <View style={[styles.page, style]}>
       {lines.map(function showLine(line) {
         return (
           <ReadingLine
@@ -87,11 +87,11 @@ export function TextEditorReading({
 }
 
 function ReadingLine({ line, canShowPicture }: ReadingLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lineWords = <LineWords canShowPicture={canShowPicture} line={line} />
 
   if (line.words.trim() == '' && line.format == null) {
-    return <View style={looks.emptyLine} />
+    return <View style={styles.emptyLine} />
   }
 
   switch (line.format) {
@@ -102,15 +102,15 @@ function ReadingLine({ line, canShowPicture }: ReadingLineProps) {
       const paddingStart = indentLength * INDENT_PER_SPACE
 
       return (
-        <View style={[looks.listLine, { paddingStart }]}>
+        <View style={[styles.listLine, { paddingStart }]}>
           <ListSign line={line} />
-          <View style={looks.listWords}>{lineWords}</View>
+          <View style={styles.listWords}>{lineWords}</View>
         </View>
       )
     }
 
     case 'quote':
-      return <View style={looks.quote}>{lineWords}</View>
+      return <View style={styles.quote}>{lineWords}</View>
 
     default:
       return lineWords
@@ -118,12 +118,12 @@ function ReadingLine({ line, canShowPicture }: ReadingLineProps) {
 }
 
 function ListSign({ line }: ListSignProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (line.format == 'orderedList') {
     return (
-      <View style={looks.countBox}>
-        <Text style={[looks.words, looks.count]}>{line.sign.trim()}</Text>
+      <View style={styles.countBox}>
+        <Text style={[styles.words, styles.count]}>{line.sign.trim()}</Text>
       </View>
     )
   }
@@ -134,7 +134,7 @@ function ListSign({ line }: ListSignProps) {
         accessibilityRole="checkbox"
         aria-checked={line.isTaskDone}
         aria-disabled={true}
-        style={[looks.task, line.isTaskDone && looks.taskDone]}
+        style={[styles.task, line.isTaskDone && styles.taskDone]}
       >
         {line.isTaskDone && (
           <Icon
@@ -150,14 +150,14 @@ function ListSign({ line }: ListSignProps) {
   }
 
   return (
-    <View style={looks.bulletBox}>
-      <View style={looks.bullet} />
+    <View style={styles.bulletBox}>
+      <View style={styles.bullet} />
     </View>
   )
 }
 
 function LineWords({ line, canShowPicture }: ReadingLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isHeading = line.format == 'heading'
 
   return (
@@ -179,10 +179,10 @@ function LineWords({ line, canShowPicture }: ReadingLineProps) {
             {...(isHeading && HEADING_ROLE)}
             selectable={true}
             style={[
-              looks.words,
-              isHeading && looks.heading,
-              isHeading && line.count == 1 && looks.title,
-              isHeading && line.count > 2 && looks.smallHeading,
+              styles.words,
+              isHeading && styles.heading,
+              isHeading && line.count == 1 && styles.title,
+              isHeading && line.count > 2 && styles.smallHeading,
             ]}
           >
             {part.phrases.map(function showPhrase(phrase) {
@@ -196,13 +196,13 @@ function LineWords({ line, canShowPicture }: ReadingLineProps) {
 }
 
 function PhraseWords({ phrase }: PhraseProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { marks, words } = phrase
   const wordsLook: StyleProp<TextStyle> = [
-    marks.includes('bold') && looks.bold,
-    marks.includes('italic') && looks.italic,
-    marks.includes('strike') && looks.strike,
-    marks.includes('code') && looks.code,
+    marks.includes('bold') && styles.bold,
+    marks.includes('italic') && styles.italic,
+    marks.includes('strike') && styles.strike,
+    marks.includes('code') && styles.code,
   ]
   const address = readLinkAddress(phrase.link)
 
@@ -213,7 +213,7 @@ function PhraseWords({ phrase }: PhraseProps) {
   return (
     <Text
       accessibilityRole="link"
-      style={[wordsLook, looks.link]}
+      style={[wordsLook, styles.link]}
       onPress={function openLink() {
         Linking.openURL(address)
       }}
@@ -224,11 +224,11 @@ function PhraseWords({ phrase }: PhraseProps) {
 }
 
 function Picture({ picture, canShowPicture }: PictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const address = readPictureAddress(picture, canShowPicture)
 
   if (address == null) {
-    return <Text style={looks.words}>{picture.description}</Text>
+    return <Text style={styles.words}>{picture.description}</Text>
   }
 
   return (
@@ -237,7 +237,7 @@ function Picture({ picture, canShowPicture }: PictureProps) {
       accessibilityRole="image"
       resizeMode="cover"
       source={{ uri: address }}
-      style={looks.picture}
+      style={styles.picture}
     />
   )
 }
@@ -304,10 +304,10 @@ const CODE_FONT = Platform.select({
   default: 'monospace',
 })
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const lineHeight = Math.round(design.bodySize * 1.5)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     page: {
       width: '100%',
     },
@@ -410,7 +410,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

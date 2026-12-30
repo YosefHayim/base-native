@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 import { ScreenField } from './screen-field'
@@ -45,7 +45,7 @@ export function ScreenUserNameField({
   onChangeUserName,
   onSubmit,
 }: ScreenUserNameFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let shownProblem = problem
   let freeMessage: string | null = null
 
@@ -88,12 +88,12 @@ export function ScreenUserNameField({
       />
 
       <View accessibilityLiveRegion="polite">
-        {freeMessage != null && <Text style={looks.free}>{freeMessage}</Text>}
+        {freeMessage != null && <Text style={styles.free}>{freeMessage}</Text>}
       </View>
 
       {state == 'taken' && ideas.length > 0 && (
-        <View style={looks.ideas}>
-          <Text style={looks.ideasWords}>{words.freeIdeas}</Text>
+        <View style={styles.ideas}>
+          <Text style={styles.ideasWords}>{words.freeIdeas}</Text>
           {ideas.map(function drawIdea(idea) {
             return (
               <IdeaButton idea={idea} key={idea} onPress={onChangeUserName} />
@@ -111,11 +111,11 @@ interface CheckSignProps {
 
 function CheckSign({ state }: CheckSignProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (state == 'checking') {
     return (
-      <View style={looks.sign}>
+      <View style={styles.sign}>
         <ActivityIndicator color={design.mutedForeground} size="small" />
       </View>
     )
@@ -123,7 +123,7 @@ function CheckSign({ state }: CheckSignProps) {
 
   if (state == 'free') {
     return (
-      <View style={looks.sign}>
+      <View style={styles.sign}>
         <Icon
           color={design.foreground}
           height={20}
@@ -144,10 +144,10 @@ interface IdeaButtonProps {
 }
 
 function IdeaButton({ idea, onPress }: IdeaButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickIdeaLook({ pressed }: PressableStateCallbackType) {
-    return [looks.idea, pressed && looks.pressed]
+    return [styles.idea, pressed && styles.pressed]
   }
 
   return (
@@ -159,13 +159,13 @@ function IdeaButton({ idea, onPress }: IdeaButtonProps) {
         onPress(idea)
       }}
     >
-      <Text style={looks.ideaWords}>{idea}</Text>
+      <Text style={styles.ideaWords}>{idea}</Text>
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     sign: {
       width: 50,
       height: 50,
@@ -204,7 +204,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

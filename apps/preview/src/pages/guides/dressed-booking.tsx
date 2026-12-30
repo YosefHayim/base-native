@@ -47,13 +47,13 @@ export function DressedBooking() {
         colorMode={pageTheme}
         design={createDesignFromSettings(chosenLook.settings)}
       >
-        <View style={looks.card}>
+        <View style={styles.card}>
           <View>
-            <Text style={looks.title}>{words.dinner}</Text>
-            <Text style={looks.line}>{words.place}</Text>
+            <Text style={styles.title}>{words.dinner}</Text>
+            <Text style={styles.line}>{words.place}</Text>
           </View>
-          <View style={looks.row}>
-            <Text style={looks.label}>{words.guests}</Text>
+          <View style={styles.row}>
+            <Text style={styles.label}>{words.guests}</Text>
             <Stepper
               entrance="none"
               max={8}
@@ -62,8 +62,8 @@ export function DressedBooking() {
               onValueChange={setGuests}
             />
           </View>
-          <View style={looks.row}>
-            <Text style={looks.label}>{words.remind}</Text>
+          <View style={styles.row}>
+            <Text style={styles.label}>{words.remind}</Text>
             <Switch
               checked={isReminderOn}
               entrance="none"
@@ -87,7 +87,9 @@ export function DressedBooking() {
             return {
               name: color,
               label: color,
-              sign: <View style={[looks.dot, { backgroundColor: dotColor }]} />,
+              sign: (
+                <View style={[styles.dot, { backgroundColor: dotColor }]} />
+              ),
             }
           })}
           onChoose={handleChoose}
@@ -97,7 +99,7 @@ export function DressedBooking() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   dot: {
     width: 12,
     height: 12,

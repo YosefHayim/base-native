@@ -22,13 +22,13 @@ function PressedActivity() {
   const [pressedItemId, setPressedItemId] = useState<string | null>(null)
 
   return (
-    <View style={looks.pressed}>
+    <View style={styles.pressed}>
       <ActivityFeed
         entrance="none"
         items={copy.items}
         onItemPress={setPressedItemId}
       />
-      <Text aria-live="polite" style={looks.answer}>
+      <Text aria-live="polite" style={styles.answer}>
         {writeAnswer(pressedItemId)}
       </Text>
     </View>
@@ -57,9 +57,9 @@ function ActivityWithFile() {
   }
 
   return (
-    <View style={looks.pressed}>
+    <View style={styles.pressed}>
       <ActivityFeed entrance="none" items={[quoteWithFile]} />
-      <Text aria-live="polite" style={looks.answer}>
+      <Text aria-live="polite" style={styles.answer}>
         {answer}
       </Text>
     </View>
@@ -104,7 +104,7 @@ function writeAnswer(pressedItemId: string | null) {
   return copy.goAnswer.replace('{title}', pressedItem.title)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pressed: {
     width: '100%',
     gap: 24,

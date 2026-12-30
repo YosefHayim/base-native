@@ -5,7 +5,7 @@ import copy from '@/copy/category-tree.json'
 
 export function CategoryTreeCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <CategoryTree
         categories={copy.categories}
         defaultOpen={['clothing']}
@@ -17,7 +17,7 @@ export function CategoryTreeCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: 230,
   },

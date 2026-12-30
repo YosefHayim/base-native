@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 interface TextTab<Name> {
   name: Name
@@ -18,10 +18,10 @@ export function TextTabs<Name extends string>({
   chosenName,
   onChoose,
 }: TextTabsProps<Name>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityRole="tablist" style={looks.tabs}>
+    <View accessibilityRole="tablist" style={styles.tabs}>
       {tabs.map(function showTab(tab) {
         const isChosen = tab.name == chosenName
 
@@ -34,10 +34,10 @@ export function TextTabs<Name extends string>({
             accessibilityRole="tab"
             aria-selected={isChosen}
             key={tab.name}
-            style={[looks.tab, isChosen && looks.chosenTab]}
+            style={[styles.tab, isChosen && styles.chosenTab]}
             onPress={handlePress}
           >
-            <Text style={[looks.title, isChosen && looks.chosenTitle]}>
+            <Text style={[styles.title, isChosen && styles.chosenTitle]}>
               {tab.title}
             </Text>
           </Pressable>
@@ -47,8 +47,8 @@ export function TextTabs<Name extends string>({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     tabs: {
       flexDirection: 'row',
       gap: 2,
@@ -73,7 +73,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

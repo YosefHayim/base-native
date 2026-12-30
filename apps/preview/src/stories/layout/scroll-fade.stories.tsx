@@ -66,14 +66,14 @@ async function fadesOnlyWhereThereIsMore({ canvas, userEvent }: PlayStep) {
 
 function showRowsBothWays() {
   return (
-    <View style={looks.narrow}>
+    <View style={styles.narrow}>
       <DirectionProvider direction="rtl">
         <ScrollFade
           entrance="none"
           label={copy.sidewaysLabel}
           orientation="horizontal"
         >
-          <View style={looks.wide} />
+          <View style={styles.wide} />
         </ScrollFade>
       </DirectionProvider>
     </View>
@@ -96,7 +96,7 @@ async function beginsAtTheRight({ canvas }: PlayStep) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrow: { width: 200 },
   wide: { width: 600, height: 40 },
 })

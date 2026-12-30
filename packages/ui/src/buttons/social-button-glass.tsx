@@ -51,7 +51,7 @@ export function GlassEffect({
     }
 
     return (
-      <Animated.View style={[looks.band, bandLook]}>
+      <Animated.View style={[styles.band, bandLook]}>
         <LightBand
           color={paint.ink}
           height={height}
@@ -65,15 +65,15 @@ export function GlassEffect({
   return (
     <View
       style={[
-        looks.plate,
+        styles.plate,
         { borderRadius: radius, backgroundColor: paint.plate },
       ]}
     >
-      <View style={[looks.restingRim, { backgroundColor: paint.ink }]} />
+      <View style={[styles.restingRim, { backgroundColor: paint.ink }]} />
       {showBand(placeLight, RIM_LIGHT)}
       <PlateCover color={paint.plate} inset={1} radius={radius} />
 
-      <View style={[looks.inside, { borderRadius: Math.max(0, radius - 1) }]}>
+      <View style={[styles.inside, { borderRadius: Math.max(0, radius - 1) }]}>
         {showBand(placeReturningLight, FAINT_LIGHT)}
         {showBand(placeInnerLight, INNER_LIGHT)}
       </View>
@@ -113,7 +113,7 @@ const FAINT_LIGHT: readonly LightStop[] = [
   { at: 1, strength: 0 },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     ...StyleSheet.absoluteFill,
     overflow: 'hidden',

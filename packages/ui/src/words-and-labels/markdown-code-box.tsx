@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { type CodeTone, readCodePieces } from './markdown-code'
 import { CODE_FONT, SharedReading } from './markdown-reading'
 import { Text } from './text'
@@ -18,14 +18,14 @@ interface CodeLineProps {
 }
 
 export function MarkdownCode({ code, language }: MarkdownCodeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { copyLabel, copiedLabel, copying } = useContext(SharedReading)
   const lines = code.split('\n')
 
   return (
-    <View dir="ltr" style={looks.box}>
-      <View style={looks.heading}>
-        <Text numberOfLines={1} style={looks.language}>
+    <View dir="ltr" style={styles.box}>
+      <View style={styles.heading}>
+        <Text numberOfLines={1} style={styles.language}>
           {language}
         </Text>
 
@@ -41,7 +41,7 @@ export function MarkdownCode({ code, language }: MarkdownCodeProps) {
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.lines}
+        contentContainerStyle={styles.lines}
         horizontal
         showsHorizontalScrollIndicator={false}
       >
@@ -58,16 +58,16 @@ export function MarkdownCode({ code, language }: MarkdownCodeProps) {
 }
 
 function CodeLine({ line, language }: CodeLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const pieces = readCodePieces(line, language)
 
   return (
-    <Text style={looks.line}>
+    <Text style={styles.line}>
       {pieces.map(function showPiece(piece, place) {
         const pieceKey = String(place)
 
         return (
-          <Text key={pieceKey} style={pickToneLook(piece.tone, looks)}>
+          <Text key={pieceKey} style={pickToneLook(piece.tone, styles)}>
             {piece.letters}
           </Text>
         )
@@ -80,8 +80,8 @@ function CodeLine({ line, language }: CodeLineProps) {
 // Without a letter the line would have no height on a phone.
 const EMPTY_LINE = ' '
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     box: {
       overflow: 'hidden',
       borderWidth: 1,
@@ -136,31 +136,31 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickToneLook(tone: CodeTone, looks: Looks) {
+function pickToneLook(tone: CodeTone, styles: Styles) {
   switch (tone) {
     case 'plain':
-      return looks.plain
+      return styles.plain
 
     case 'keyword':
-      return looks.keyword
+      return styles.keyword
 
     case 'string':
-      return looks.string
+      return styles.string
 
     case 'component':
-      return looks.component
+      return styles.component
 
     case 'name':
-      return looks.name
+      return styles.name
 
     case 'comment':
-      return looks.comment
+      return styles.comment
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

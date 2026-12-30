@@ -45,9 +45,9 @@ export function NativeSelectShowcase() {
         onChoose={setMilkName}
       />
 
-      <View style={[looks.row, looks.totalRow]}>
-        <Text style={looks.label}>{copy.showcaseTotal}</Text>
-        <Text accessibilityLiveRegion="polite" style={looks.total}>
+      <View style={[styles.row, styles.totalRow]}>
+        <Text style={styles.label}>{copy.showcaseTotal}</Text>
+        <Text accessibilityLiveRegion="polite" style={styles.total}>
           €{totalEuros}
         </Text>
       </View>
@@ -62,12 +62,12 @@ function CoffeeField({
   onChoose,
 }: CoffeeFieldProps) {
   return (
-    <View style={looks.row}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.row}>
+      <Text style={styles.label}>{label}</Text>
 
       <NativeSelect
         entrance="none"
-        style={looks.trigger}
+        style={styles.trigger}
         value={chosenName}
         onValueChange={onChoose}
       >
@@ -95,7 +95,7 @@ function readCents(choices: readonly CoffeeChoice[], chosenName: string) {
   return chosen.cents
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

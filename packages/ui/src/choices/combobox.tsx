@@ -25,7 +25,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { nameWithChoice } from '../design/spoken-name'
 import { useBackButton } from '../hooks/use-back-button'
@@ -229,7 +229,7 @@ function ComboboxMarkButton({
   mark,
   onPress,
 }: ComboboxMarkButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isShown == false) {
     return null
@@ -241,7 +241,7 @@ function ComboboxMarkButton({
       accessibilityRole="button"
       aria-disabled={isBlocked}
       disabled={isBlocked}
-      style={looks.markButton}
+      style={styles.markButton}
       onPress={onPress}
     >
       {mark}
@@ -250,7 +250,7 @@ function ComboboxMarkButton({
 }
 
 export function Combobox(props: ComboboxProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const anchorRef = useRef<ViewInstance | null>(null)
   const inputRef = useRef<TextInputInstance | null>(null)
   const listTouchedAt = useRef(0)
@@ -434,10 +434,10 @@ export function Combobox(props: ComboboxProps) {
   return (
     <Entrance
       preset={entrance}
-      style={[isOpen && looks.aboveNextField, props.style]}
+      style={[isOpen && styles.aboveNextField, props.style]}
     >
       <SharedCombobox value={shared}>
-        <View collapsable={false} ref={anchorRef} style={looks.anchor}>
+        <View collapsable={false} ref={anchorRef} style={styles.anchor}>
           {props.children}
         </View>
       </SharedCombobox>
@@ -455,7 +455,7 @@ export function ComboboxInput({
   placeholder,
   style,
 }: ComboboxInputProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { inputRef, ...shared } = useComboboxShared()
   const isBlocked = readIsBlocked(shared.isParentDisabled, disabled)
@@ -499,10 +499,10 @@ export function ComboboxInput({
   return (
     <View
       style={[
-        looks.field,
-        (showTrigger || showClear) && looks.fieldEndingInButton,
-        pickFocusLook(shared, looks),
-        isBlocked && looks.disabled,
+        styles.field,
+        (showTrigger || showClear) && styles.fieldEndingInButton,
+        pickFocusLook(shared, styles),
+        isBlocked && styles.disabled,
         style,
       ]}
     >
@@ -514,7 +514,7 @@ export function ComboboxInput({
         placeholder={hint}
         placeholderTextColor={design.mutedForeground}
         selectionColor={design.foreground}
-        style={looks.query}
+        style={styles.query}
         underlineColorAndroid={design.transparent}
         value={shared.untouchedLabel ?? shared.typedWords}
         {...pickListField(shared.isOpen)}
@@ -554,10 +554,10 @@ function pickFocusLook(
     isFieldFocused,
     isRowMarked,
   }: Pick<ComboboxShared, 'isFieldFocused' | 'isRowMarked'>,
-  looks: Looks,
+  styles: Styles,
 ) {
   if (isFieldFocused && isRowMarked == false) {
-    return looks.fieldFocused
+    return styles.fieldFocused
   }
 
   return null
@@ -565,12 +565,12 @@ function pickFocusLook(
 
 // A field with chips has no arrow, so while a row has the mark its line is
 // darker.
-function pickChipsLook(shared: ComboboxShared, looks: Looks) {
+function pickChipsLook(shared: ComboboxShared, styles: Styles) {
   if (shared.isFieldFocused && shared.isRowMarked) {
-    return looks.chipsOpen
+    return styles.chipsOpen
   }
 
-  return pickFocusLook(shared, looks)
+  return pickFocusLook(shared, styles)
 }
 
 function pickArrowColor(isOpen: boolean, design: Design) {
@@ -598,7 +598,7 @@ export function ComboboxContent({
   alignOffset = 0,
   style,
 }: ComboboxContentProps) {
-  const { rows } = useLooks(describePanelLooks)
+  const { rows } = useStyles(describePanelLooks)
   const shared = useComboboxShared()
 
   if (Platform.OS == 'android') {
@@ -639,8 +639,8 @@ interface ListUnderFieldProps {
 // Android cuts a floating list at the edges of the card or sheet around it, and
 // a window of its own would close the keyboard. So the list takes its own room.
 function ListUnderField({ children, style }: ListUnderFieldProps) {
-  const looks = useLooks(describeLooks)
-  const { surface, rows } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { surface, rows } = useStyles(describePanelLooks)
   const { changeOpen, isOpen, rememberListTouch } = useComboboxShared()
   const { width, height } = useWindowDimensions()
 
@@ -665,18 +665,18 @@ function ListUnderField({ children, style }: ListUnderFieldProps) {
     <>
       <Pressable
         accessible={false}
-        style={[looks.besideList, everythingAround]}
+        style={[styles.besideList, everythingAround]}
         onPress={closeList}
       />
 
       <View
-        style={[surface, looks.listUnderField, style]}
+        style={[surface, styles.listUnderField, style]}
         onTouchEnd={rememberListTouch}
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
           nestedScrollEnabled
-          style={looks.asTallAsItsRows}
+          style={styles.asTallAsItsRows}
         >
           <View style={rows}>{children}</View>
         </ScrollView>
@@ -698,7 +698,7 @@ export function ComboboxItem({
   children,
   style,
 }: ComboboxItemProps) {
-  const { markSlot, wordsChosen } = useLooks(describePanelLooks)
+  const { markSlot, wordsChosen } = useStyles(describePanelLooks)
   const shared = useComboboxShared()
   const label = readChoiceLabel(children, choice)
   const isPicked = shared.pickedChoice == choice
@@ -748,10 +748,10 @@ export function ComboboxGroup({ children, style }: ComboboxGroupProps) {
 }
 
 export function ComboboxLabel({ children, style }: ComboboxLabelProps) {
-  const { label } = useLooks(describePanelLooks)
-  const looks = useLooks(describeLooks)
+  const { label } = useStyles(describePanelLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[label, looks.groupLabel, style]}>{children}</Text>
+  return <Text style={[label, styles.groupLabel, style]}>{children}</Text>
 }
 
 export function ComboboxCollection({
@@ -766,28 +766,28 @@ export function ComboboxCollection({
 }
 
 export function ComboboxEmpty({ children, style }: ComboboxEmptyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useComboboxShared()
 
   if (shared.isListEmpty == false) {
     return null
   }
 
-  return <Text style={[looks.empty, style]}>{children}</Text>
+  return <Text style={[styles.empty, style]}>{children}</Text>
 }
 
 export function ComboboxSeparator({ style }: ComboboxSeparatorProps) {
-  const { separator } = useLooks(describePanelLooks)
+  const { separator } = useStyles(describePanelLooks)
 
   return <View style={[separator, style]} />
 }
 
 export function ComboboxChips({ children, style }: ComboboxChipsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useComboboxShared()
 
   return (
-    <View style={[looks.chips, pickChipsLook(shared, looks), style]}>
+    <View style={[styles.chips, pickChipsLook(shared, styles), style]}>
       {children}
     </View>
   )
@@ -800,7 +800,7 @@ export function ComboboxChip({
   style,
 }: ComboboxChipProps) {
   const words = useWords('combobox', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shared = useComboboxShared()
   const chipWords = readPlainWords(children)
@@ -810,8 +810,8 @@ export function ComboboxChip({
   }
 
   return (
-    <View style={[looks.chip, style]}>
-      <SlotWords style={looks.chipWords}>{children}</SlotWords>
+    <View style={[styles.chip, style]}>
+      <SlotWords style={styles.chipWords}>{children}</SlotWords>
 
       <ComboboxMarkButton
         isBlocked={shared.isParentDisabled}
@@ -831,7 +831,7 @@ export function ComboboxChipsInput({
   placeholder,
   style,
 }: ComboboxChipsInputProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { inputRef, ...shared } = useComboboxShared()
   const hint = readHint(placeholder)
@@ -863,7 +863,7 @@ export function ComboboxChipsInput({
       placeholder={hint}
       placeholderTextColor={design.mutedForeground}
       selectionColor={design.foreground}
-      style={[looks.chipsQuery, style]}
+      style={[styles.chipsQuery, style]}
       underlineColorAndroid={design.transparent}
       value={shared.typedWords}
       {...pickListField(shared.isOpen)}
@@ -882,7 +882,7 @@ export function ComboboxTrigger({
   label,
   style,
 }: ComboboxTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shared = useComboboxShared()
 
@@ -897,7 +897,7 @@ export function ComboboxTrigger({
       aria-disabled={shared.isParentDisabled}
       aria-expanded={shared.isOpen}
       disabled={shared.isParentDisabled}
-      style={[looks.field, shared.isParentDisabled && looks.disabled, style]}
+      style={[styles.field, shared.isParentDisabled && styles.disabled, style]}
       onPress={handleTriggerPressEvent}
     >
       {children}
@@ -907,21 +907,21 @@ export function ComboboxTrigger({
 }
 
 export function ComboboxValue({ children, style }: ComboboxValueProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useComboboxShared()
 
   if (shared.pickedLabel == null) {
-    return <Text style={[looks.hintWords, style]}>{children}</Text>
+    return <Text style={[styles.hintWords, style]}>{children}</Text>
   }
 
-  return <Text style={[looks.pickedWords, style]}>{shared.pickedLabel}</Text>
+  return <Text style={[styles.pickedWords, style]}>{shared.pickedLabel}</Text>
 }
 const CHEVRON_SIZE = 16
 const TALLEST_LIST_UNDER_FIELD = 240
 const BLUR_AFTER_TOUCH_MILLISECONDS = 500
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     anchor: {
       alignSelf: 'stretch',
       gap: design.captionGap,
@@ -1047,10 +1047,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function readPickedChoice(
   isControlled: boolean,
@@ -1211,4 +1211,4 @@ export function useComboboxAnchor() {
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const SharedCombobox = createContext<ComboboxShared | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

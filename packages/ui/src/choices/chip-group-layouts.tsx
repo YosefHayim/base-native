@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -49,7 +49,7 @@ interface ChipFrame {
 
 // Chips on as many lines as they need. The rest waits behind "3 more".
 export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const readChipRole = useChipRoles(group)
   const [isOpen, setIsOpen] = useState(false)
   // A chip that was let go stays where it is until the group folds again.
@@ -84,7 +84,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
     <View
       accessibilityLabel={group.label}
       role={pickGroupRole(group.type)}
-      style={looks.rows}
+      style={styles.rows}
     >
       {shownChips.map(function showChip(chip) {
         const isChosen = group.chosenValues.includes(chip.value)
@@ -97,7 +97,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
         }
 
         return (
-          <Entrance key={chip.value} preset={arrival} style={looks.place}>
+          <Entrance key={chip.value} preset={arrival} style={styles.place}>
             <Chip
               {...readChipRole(chip.value)}
               chip={chip}
@@ -131,7 +131,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
 // One line that scrolls. The pressed chip comes to the middle, so its
 // neighbors on both sides are always in reach.
 export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -183,25 +183,25 @@ export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
       track={track}
     >
       <ScrollView
-        contentContainerStyle={looks.laneWords}
+        contentContainerStyle={styles.laneWords}
         horizontal={true}
         ref={scroller}
         showsHorizontalScrollIndicator={false}
-        style={looks.lane}
+        style={styles.lane}
         {...track.listProps}
       >
         <View
           accessibilityLabel={group.label}
           role={pickGroupRole(group.type)}
-          style={looks.line}
+          style={styles.line}
         >
           {marker.goal != null && (
-            <View style={[looks.markerRoom, { height: plateHeight }]}>
+            <View style={[styles.markerRoom, { height: plateHeight }]}>
               <MovingMarker
                 goal={marker.goal}
                 raised={false}
                 radius={design.radiusExtraLarge}
-                style={looks.marker}
+                style={styles.marker}
                 thickness={plateHeight}
                 onMove={marker.followMarker}
               />
@@ -296,8 +296,8 @@ function readMarkedValue({ type, chosenValues }: ChipLayoutProps) {
   return chosenValues[0] ?? null
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rows: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -332,7 +332,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

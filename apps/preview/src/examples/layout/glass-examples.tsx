@@ -45,13 +45,13 @@ export function GlassExamples() {
           name={copy.contrastName}
           span="half"
         >
-          <View style={looks.picture}>
-            <View style={looks.halves}>
-              <View style={looks.blackHalf} />
-              <View style={looks.whiteHalf} />
+          <View style={styles.picture}>
+            <View style={styles.halves}>
+              <View style={styles.blackHalf} />
+              <View style={styles.whiteHalf} />
             </View>
-            <Glass style={looks.card}>
-              <Text style={looks.title}>{copy.contrastWords}</Text>
+            <Glass style={styles.card}>
+              <Text style={styles.title}>{copy.contrastWords}</Text>
             </Glass>
           </View>
         </ExampleCase>
@@ -60,18 +60,18 @@ export function GlassExamples() {
       <ExampleGroup note={copy.layoutNote} title={copy.layoutTitle}>
         <ExampleCase api={copy.barsApi} name={copy.barsName} span="half">
           <OnPicture place="headland">
-            <Glass layout="top-bar" style={[looks.bar, looks.topBar]}>
-              <Text style={looks.title}>{copy.barsTop}</Text>
+            <Glass layout="top-bar" style={[styles.bar, styles.topBar]}>
+              <Text style={styles.title}>{copy.barsTop}</Text>
             </Glass>
-            <Glass layout="bottom-bar" style={[looks.bar, looks.bottomBar]}>
-              <Text style={looks.line}>{copy.barsBottom}</Text>
+            <Glass layout="bottom-bar" style={[styles.bar, styles.bottomBar]}>
+              <Text style={styles.line}>{copy.barsBottom}</Text>
             </Glass>
           </OnPicture>
         </ExampleCase>
         <ExampleCase api={copy.pillApi} name={copy.pillName} span="half">
           <OnPicture place="waterfall">
-            <Glass layout="pill" style={looks.pill}>
-              <Text style={looks.line}>{copy.pillWords}</Text>
+            <Glass layout="pill" style={styles.pill}>
+              <Text style={styles.line}>{copy.pillWords}</Text>
             </Glass>
           </OnPicture>
         </ExampleCase>
@@ -82,8 +82,8 @@ export function GlassExamples() {
 
 function OnPicture({ children, place }: OnPictureProps) {
   return (
-    <View style={looks.picture}>
-      <View style={looks.behind}>
+    <View style={styles.picture}>
+      <View style={styles.behind}>
         <MadeiraPicture place={place} />
       </View>
       {children}
@@ -94,15 +94,15 @@ function OnPicture({ children, place }: OnPictureProps) {
 function SummitCard({ variant }: SummitCardProps) {
   return (
     <OnPicture place="peaks">
-      <Glass style={looks.card} variant={variant}>
-        <Text style={looks.title}>{copy.sampleTitle}</Text>
-        <Text style={looks.line}>{copy.sampleLine}</Text>
+      <Glass style={styles.card} variant={variant}>
+        <Text style={styles.title}>{copy.sampleTitle}</Text>
+        <Text style={styles.line}>{copy.sampleLine}</Text>
       </Glass>
     </OnPicture>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picture: {
     width: '100%',
     height: 200,

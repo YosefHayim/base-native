@@ -12,13 +12,13 @@ export interface EffectPictureProps {
 // Only a browser can show both themes at once, so a phone shows the still sign.
 export function EffectPicture({ spread }: EffectPictureProps) {
   return (
-    <View style={looks.middle}>
+    <View style={styles.middle}>
       <ThemeSpreadSign size={40} spread={spread} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     flex: 1,
     alignItems: 'center',

@@ -19,9 +19,9 @@ export function EnvelopeShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.sender}>{copy.showcaseSender}</Text>
-        <Text style={looks.line}>{copy.showcaseDelivered}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.sender}>{copy.showcaseSender}</Text>
+        <Text style={styles.line}>{copy.showcaseDelivered}</Text>
       </View>
 
       <Envelope
@@ -29,17 +29,20 @@ export function EnvelopeShowcase() {
         label={copy.showcaseOpen}
         sealLetter={copy.showcaseSealLetter}
       >
-        <View style={looks.letter}>
-          <Text style={looks.line}>{copy.showcaseGreeting}</Text>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
-          <Text style={looks.date}>{copy.showcaseDate}</Text>
-          <Text style={looks.place}>{copy.showcasePlace}</Text>
+        <View style={styles.letter}>
+          <Text style={styles.line}>{copy.showcaseGreeting}</Text>
+          <Text style={styles.title}>{copy.showcaseTitle}</Text>
+          <Text style={styles.date}>{copy.showcaseDate}</Text>
+          <Text style={styles.place}>{copy.showcasePlace}</Text>
 
           <AnswerButtons answer={answer} onAnswer={setAnswer} />
         </View>
       </Envelope>
 
-      <Text accessibilityLiveRegion="polite" style={[looks.line, looks.status]}>
+      <Text
+        accessibilityLiveRegion="polite"
+        style={[styles.line, styles.status]}
+      >
         {pickStatus(answer)}
       </Text>
     </ShowcaseSheet>
@@ -61,7 +64,7 @@ function AnswerButtons({ answer, onAnswer }: AnswerProps) {
 
   if (answer == null) {
     return (
-      <View style={looks.answers}>
+      <View style={styles.answers}>
         <Button
           entrance="none"
           label={copy.showcaseYes}
@@ -80,8 +83,8 @@ function AnswerButtons({ answer, onAnswer }: AnswerProps) {
   }
 
   return (
-    <View style={looks.answers}>
-      <Text style={looks.chosen}>{pickAnswerWords(answer)}</Text>
+    <View style={styles.answers}>
+      <Text style={styles.chosen}>{pickAnswerWords(answer)}</Text>
       <Button
         entrance="none"
         label={copy.showcaseChange}
@@ -116,7 +119,7 @@ function pickStatus(answer: Answer | null): string {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

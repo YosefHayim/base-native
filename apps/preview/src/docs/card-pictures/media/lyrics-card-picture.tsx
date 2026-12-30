@@ -10,12 +10,12 @@ export function LyricsCardPicture() {
       lines={copy.exampleLines}
       position={26.7}
       size="sm"
-      style={looks.sample}
+      style={styles.sample}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 200,
     height: 150,

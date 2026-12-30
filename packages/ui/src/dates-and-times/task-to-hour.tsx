@@ -17,7 +17,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { useBackButton } from '../hooks/use-back-button'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -131,7 +135,7 @@ export function TaskToHour({
   onLiftedChange,
   style,
 }: TaskToHourProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('taskToHour', englishTaskToHourWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
@@ -791,9 +795,9 @@ export function TaskToHour({
       onLayout={rememberFrameWidth}
       ref={frameRef}
       style={[
-        looks.frame,
-        isBeside && looks.frameBeside,
-        frameWidth == 0 && looks.unmeasured,
+        styles.frame,
+        isBeside && styles.frameBeside,
+        frameWidth == 0 && styles.unmeasured,
         style,
       ]}
     >
@@ -818,7 +822,7 @@ export function TaskToHour({
         words={words}
       />
 
-      <View ref={dayRef} style={looks.day}>
+      <View ref={dayRef} style={styles.day}>
         {dayHeight == null && agenda}
 
         {dayHeight != null && (
@@ -837,11 +841,11 @@ export function TaskToHour({
       </View>
 
       {isFlying && heldTask != null && (
-        <View pointerEvents="none" style={[looks.sky, MEASURED_FROM_LEFT]}>
+        <View pointerEvents="none" style={[styles.sky, MEASURED_FROM_LEFT]}>
           <Animated.View
-            style={[looks.flying, isCarried && looks.lifted, flightStyle]}
+            style={[styles.flying, isCarried && styles.lifted, flightStyle]}
           >
-            <View style={[looks.face, pickReadingLook(isRightToLeft)]}>
+            <View style={[styles.face, pickReadingLook(isRightToLeft)]}>
               <SlipFace
                 isHour={hand.from != null}
                 task={heldTask}
@@ -915,8 +919,8 @@ function readBox(view: ComponentRef<typeof View> | null): ScreenBox {
   return { left, top, width, height }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: 16,
@@ -949,7 +953,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

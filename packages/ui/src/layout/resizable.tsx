@@ -22,7 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -224,11 +224,11 @@ function showPlacement(placement: ChildPlacement): ReactNode {
 }
 
 function ResizableGrip({ orientation }: ResizableGripProps) {
-  const looks = useLooks(describeLooks)
-  const gripLook = pickGripLook(orientation, looks)
+  const styles = useStyles(createStyles)
+  const gripLook = pickGripLook(orientation, styles)
 
   return (
-    <View pointerEvents="none" style={looks.gripAnchor}>
+    <View pointerEvents="none" style={styles.gripAnchor}>
       <View style={gripLook}>
         <GripMark />
       </View>
@@ -253,7 +253,7 @@ export function ResizablePanelGroup({
   style,
   entrance,
 }: ResizablePanelGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const placements = listChildPlacements(children)
   const handleCount = countHandles(placements)
 
@@ -305,7 +305,7 @@ export function ResizablePanelGroup({
   }
 
   const freeLength = readFreeLength(groupMeasure, orientation, handleCount)
-  const groupLook = pickGroupLook(orientation, looks)
+  const groupLook = pickGroupLook(orientation, styles)
 
   const shared: ResizableShare = {
     orientation,
@@ -315,9 +315,9 @@ export function ResizablePanelGroup({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.group, style]}>
+    <Entrance preset={entrance} style={[styles.group, style]}>
       <SharedResizable value={shared}>
-        <View onLayout={rememberGroupLayout} style={[looks.fill, groupLook]}>
+        <View onLayout={rememberGroupLayout} style={[styles.fill, groupLook]}>
           {placements.map(showPlacement)}
         </View>
       </SharedResizable>
@@ -326,13 +326,13 @@ export function ResizablePanelGroup({
 }
 
 export function ResizablePanel({ children, style }: ResizablePanelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shared = useResizableShare()
   const place = usePanelPlace()
   const panelSize = readIndexedPanelSize(shared.panelSizes, place.panelIndex)
   const sizeLook = placePanelSize(panelSize.percent)
 
-  return <View style={[looks.panel, sizeLook, style]}>{children}</View>
+  return <View style={[styles.panel, sizeLook, style]}>{children}</View>
 }
 
 export function ResizableHandle({
@@ -345,7 +345,7 @@ export function ResizableHandle({
     ...passedWords,
     panelSize: label ?? passedWords?.panelSize,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const shared = useResizableShare()
   const place = useHandlePlace()
@@ -525,7 +525,7 @@ export function ResizableHandle({
     }
   })
 
-  const handleLook = pickHandleLook(shared.orientation, looks)
+  const handleLook = pickHandleLook(shared.orientation, styles)
 
   return (
     <View
@@ -539,14 +539,14 @@ export function ResizableHandle({
       hitSlop={design.buttonPaddingHorizontal}
       onAccessibilityAction={moveByScreenReader}
       onKeyDown={moveByKey}
-      style={[looks.handle, handleLook, style]}
+      style={[styles.handle, handleLook, style]}
       tabIndex={0}
       {...describeSplitterRole(shared.orientation)}
       {...describeSplitSize(reach, Platform.OS)}
       {...readPanHandlers(pan)}
     >
       {/* A 1px line is too thin to grab, and web ignores hitSlop. */}
-      <View style={pickGrabZoneLook(shared.orientation, looks)} />
+      <View style={pickGrabZoneLook(shared.orientation, styles)} />
       <ResizableHandleGrip
         orientation={shared.orientation}
         withHandle={withHandle}
@@ -585,8 +585,8 @@ const SMALLEST_MOVE = 4
 
 const GRAB_REACH = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       width: '100%',
       overflow: 'hidden',
@@ -659,10 +659,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function placePanelSize(percent: number): ViewStyle {
   return {
@@ -674,53 +674,53 @@ function placePanelSize(percent: number): ViewStyle {
 
 function pickGroupLook(
   orientation: ResizableOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (orientation) {
     case 'horizontal':
-      return looks.groupAcross
+      return styles.groupAcross
 
     case 'vertical':
-      return looks.groupDown
+      return styles.groupDown
   }
 }
 
 function pickGrabZoneLook(
   orientation: ResizableOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (orientation) {
     case 'horizontal':
-      return looks.grabAcross
+      return styles.grabAcross
 
     case 'vertical':
-      return looks.grabDown
+      return styles.grabDown
   }
 }
 
 function pickHandleLook(
   orientation: ResizableOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (orientation) {
     case 'horizontal':
-      return looks.handleAcross
+      return styles.handleAcross
 
     case 'vertical':
-      return looks.handleDown
+      return styles.handleDown
   }
 }
 
 function pickGripLook(
   orientation: ResizableOrientation,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   switch (orientation) {
     case 'horizontal':
-      return looks.gripPlate
+      return styles.gripPlate
 
     case 'vertical':
-      return [looks.gripPlate, looks.gripTurned]
+      return [styles.gripPlate, styles.gripTurned]
   }
 }
 
@@ -1335,4 +1335,4 @@ const SharedHandlePlace = createContext<HandlePlace | null>(null)
 
 const defaultMinSize = 10
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

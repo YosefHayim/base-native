@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 
 interface PickerButtonProps {
   // Said by a screen reader. Only the icon shows.
@@ -26,10 +26,10 @@ export function PickerButton({
   onPress,
   children,
 }: PickerButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.button, (pressed || disabled) && looks.quietButton]
+    return [styles.button, (pressed || disabled) && styles.quietButton]
   }
 
   return (
@@ -43,7 +43,7 @@ export function PickerButton({
       onPress={onPress}
       style={pickLook}
     >
-      <View style={[looks.plate, on == true && looks.filledPlate]}>
+      <View style={[styles.plate, on == true && styles.filledPlate]}>
         {children}
       </View>
     </Pressable>
@@ -57,8 +57,8 @@ const PLATE_SIDE = 36
 // such a button is this much wider, so the plate ends where the row's content does.
 export const ROOM_AROUND_PLATE = (BUTTON_SIDE - PLATE_SIDE) / 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       width: BUTTON_SIDE,
       height: BUTTON_SIDE,
@@ -81,7 +81,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

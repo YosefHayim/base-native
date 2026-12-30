@@ -12,9 +12,9 @@ import {
 import Svg, { Circle } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -141,7 +141,7 @@ export function GradientPicker({
   style,
   entrance,
 }: GradientPickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('gradientPicker', englishWords, passedWords)
   const vibrate = useVibration()
@@ -349,14 +349,14 @@ export function GradientPicker({
   const pulled = readPulledBead()
 
   return (
-    <Entrance preset={entrance} style={[looks.picker, style]}>
+    <Entrance preset={entrance} style={[styles.picker, style]}>
       <View
         dir="ltr"
         onLayout={rememberBox}
         style={[
           { aspectRatio: ratio },
           isPhone && FROM_THE_LEFT,
-          disabled && looks.disabled,
+          disabled && styles.disabled,
         ]}
       >
         <Pressable
@@ -365,9 +365,9 @@ export function GradientPicker({
           aria-disabled={disabled}
           disabled={disabled}
           onPress={addUnderFinger}
-          style={looks.plate}
+          style={styles.plate}
         >
-          <View pointerEvents="none" style={looks.plateFill}>
+          <View pointerEvents="none" style={styles.plateFill}>
             <GradientDrawing thread={thread} value={readShownGradient()} />
           </View>
         </Pressable>
@@ -407,7 +407,7 @@ export function GradientPicker({
         })}
       </View>
 
-      <View accessibilityRole="radiogroup" style={looks.colors}>
+      <View accessibilityRole="radiogroup" style={styles.colors}>
         {colors.map(function showColor(color) {
           return (
             <ColorChoice
@@ -421,8 +421,8 @@ export function GradientPicker({
         })}
       </View>
 
-      <View style={looks.footer}>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <View style={styles.footer}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {readLine()}
         </Text>
 
@@ -456,7 +456,7 @@ function ColorChoice({
   disabled,
   onChoose,
 }: ColorChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function chooseThis() {
     onChoose(color.value)
@@ -470,10 +470,10 @@ function ColorChoice({
       aria-checked={isChosen}
       disabled={disabled}
       onPress={chooseThis}
-      style={looks.colorTouch}
+      style={styles.colorTouch}
     >
-      <View style={[looks.colorRing, isChosen && looks.chosenColorRing]}>
-        <View style={[looks.color, { backgroundColor: color.value }]} />
+      <View style={[styles.colorRing, isChosen && styles.chosenColorRing]}>
+        <View style={[styles.color, { backgroundColor: color.value }]} />
       </View>
     </Pressable>
   )
@@ -536,8 +536,8 @@ const isPhone = Platform.OS != 'web'
 // Keeps white and black apart from the page, in light and dark.
 const COLOR_EDGE = 'rgba(128, 128, 128, 0.3)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picker: {
       width: '100%',
       maxWidth: 480,
@@ -601,7 +601,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

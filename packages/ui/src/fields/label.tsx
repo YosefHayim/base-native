@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { writeLabelId } from '../design/spoken-name'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -15,19 +15,19 @@ interface LabelProps {
 }
 
 export function Label({ children, style, htmlFor, entrance }: LabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Entrance preset={entrance}>
-      <Text nativeID={writeLabelId(htmlFor)} style={[looks.label, style]}>
+      <Text nativeID={writeLabelId(htmlFor)} style={[styles.label, style]}>
         {children}
       </Text>
     </Entrance>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     label: {
       color: design.foreground,
       fontSize: design.labelSize,
@@ -35,7 +35,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

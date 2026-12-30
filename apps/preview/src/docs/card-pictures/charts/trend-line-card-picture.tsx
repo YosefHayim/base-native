@@ -9,12 +9,12 @@ export function TrendLineCardPicture() {
       amounts={copy.sampleAmounts}
       label={copy.sampleLabel}
       size="lg"
-      style={looks.middle}
+      style={styles.middle}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     alignSelf: 'center',
   },

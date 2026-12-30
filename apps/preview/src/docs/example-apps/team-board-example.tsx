@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { Avatar } from 'touchmade/avatar'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Entrance } from 'touchmade/entrance'
 import { Icon } from 'touchmade/icon'
 import type { Question, QuestionAnswers } from 'touchmade/questions-screen'
@@ -112,7 +112,7 @@ export function TeamBoard({
   words = copy.english,
   names = copy.people,
 }: TeamBoardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { use, people, team, columns, experience } = answers
 
   // The latest choices, so every press changes the board.
@@ -134,14 +134,14 @@ export function TeamBoard({
   }
 
   return (
-    <View style={looks.board}>
-      <View style={looks.top}>
+    <View style={styles.board}>
+      <View style={styles.top}>
         <BoardName team={team} use={use} words={words} />
 
-        <View style={looks.people}>
+        <View style={styles.people}>
           {shownPeople.map(function showPerson(name, place) {
             return (
-              <View key={name} style={place > 0 && looks.laterPerson}>
+              <View key={name} style={place > 0 && styles.laterPerson}>
                 <Avatar
                   entrance="pop"
                   name={name}
@@ -152,23 +152,23 @@ export function TeamBoard({
             )
           })}
           {hiddenCount > 0 && (
-            <Text style={looks.morePeople}>+{hiddenCount}</Text>
+            <Text style={styles.morePeople}>+{hiddenCount}</Text>
           )}
         </View>
       </View>
 
       {rows.map(function showRow(name, place) {
         return (
-          <View key={name ?? place} style={looks.row}>
-            <View style={looks.nameCell}>
+          <View key={name ?? place} style={styles.row}>
+            <View style={styles.nameCell}>
               {name == null && (
                 <View
-                  style={[looks.emptyLine, { width: emptyWidths[place] }]}
+                  style={[styles.emptyLine, { width: emptyWidths[place] }]}
                 />
               )}
               {name != null && (
                 <Entrance preset="rise">
-                  <Text numberOfLines={1} style={looks.name}>
+                  <Text numberOfLines={1} style={styles.name}>
                     {name}
                   </Text>
                 </Entrance>
@@ -177,7 +177,7 @@ export function TeamBoard({
 
             {shownColumns.map(function showCell(column) {
               return (
-                <Entrance key={column} preset="grow" style={looks.cell}>
+                <Entrance key={column} preset="grow" style={styles.cell}>
                   <BoardCell
                     column={column}
                     names={names}
@@ -188,14 +188,14 @@ export function TeamBoard({
               )
             })}
 
-            {shownColumns.length == 0 && <View style={looks.emptyCell} />}
+            {shownColumns.length == 0 && <View style={styles.emptyCell} />}
           </View>
         )
       })}
 
       {isNewHere && (
-        <Entrance preset="pop" style={looks.tip}>
-          <Text style={looks.tipWords}>{words.tip}</Text>
+        <Entrance preset="pop" style={styles.tip}>
+          <Text style={styles.tipWords}>{words.tip}</Text>
         </Entrance>
       )}
     </View>
@@ -209,11 +209,11 @@ interface BoardNameProps {
 }
 
 function BoardName({ team, use, words }: BoardNameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof team == 'string' && team != '') {
     return (
-      <Text numberOfLines={1} style={looks.boardName}>
+      <Text numberOfLines={1} style={styles.boardName}>
         {team}
       </Text>
     )
@@ -221,15 +221,15 @@ function BoardName({ team, use, words }: BoardNameProps) {
 
   if (isBoardUse(use)) {
     return (
-      <Entrance preset="rise" style={looks.nameRoom}>
-        <Text numberOfLines={1} style={looks.boardName}>
+      <Entrance preset="rise" style={styles.nameRoom}>
+        <Text numberOfLines={1} style={styles.boardName}>
           {words.uses[use].label}
         </Text>
       </Entrance>
     )
   }
 
-  return <View style={[looks.emptyLine, looks.emptyName]} />
+  return <View style={[styles.emptyLine, styles.emptyName]} />
 }
 
 interface BoardCellProps {
@@ -240,7 +240,7 @@ interface BoardCellProps {
 }
 
 function BoardCell({ column, row, words, names }: BoardCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { statuses, dueDates, prices, places } = words
   const person = names[row % names.length] ?? ''
   const statusPlace = row % statuses.length
@@ -261,21 +261,21 @@ function BoardCell({ column, row, words, names }: BoardCellProps) {
 
     case 'status':
       return (
-        <View style={[looks.status, isDone && looks.doneStatus]}>
-          <Text style={[looks.statusWords, isDone && looks.doneWords]}>
+        <View style={[styles.status, isDone && styles.doneStatus]}>
+          <Text style={[styles.statusWords, isDone && styles.doneWords]}>
             {status}
           </Text>
         </View>
       )
 
     case 'due':
-      return <Text style={looks.cellWords}>{dueDates[row]}</Text>
+      return <Text style={styles.cellWords}>{dueDates[row]}</Text>
 
     case 'price':
-      return <Text style={looks.cellWords}>{prices[row]}</Text>
+      return <Text style={styles.cellWords}>{prices[row]}</Text>
 
     case 'place':
-      return <Text style={looks.cellWords}>{places[row]}</Text>
+      return <Text style={styles.cellWords}>{places[row]}</Text>
 
     case 'files':
       return <Icon height={16} name="attach" width={16} />
@@ -292,8 +292,8 @@ const DONE_PLACE = 1
 const MOST_COLUMNS = 3
 const emptyWidths = [132, 96, 148, 112]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     board: {
       height: '100%',
       overflow: 'hidden',
@@ -411,7 +411,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

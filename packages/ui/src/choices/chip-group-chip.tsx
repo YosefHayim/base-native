@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -57,24 +57,24 @@ export function Chip({
   onPress,
   ...events
 }: ChipProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const [isPressed, setIsPressed] = useState(false)
   const { onLayout, onPressIn, onPressOut, ...otherEvents } = events
   const shownCount = chip.count?.toLocaleString(locale)
   let spokenWords = chip.label
-  let wordsLook = looks.words
+  let wordsLook = styles.words
 
   if (shownCount != null) {
     spokenWords = `${chip.label}, ${shownCount}`
   }
 
   if (isMuted) {
-    wordsLook = looks.wordsMuted
+    wordsLook = styles.wordsMuted
   }
 
   if (isMarked) {
-    wordsLook = looks.wordsChosen
+    wordsLook = styles.wordsChosen
   }
 
   function sinkIn(event: Parameters<NonNullable<typeof onPressIn>>[0]) {
@@ -88,7 +88,7 @@ export function Chip({
   }
 
   return (
-    <View style={looks.place} onLayout={onLayout}>
+    <View style={styles.place} onLayout={onLayout}>
       <Pressable
         accessibilityLabel={spokenWords}
         accessibilityRole={role}
@@ -99,20 +99,20 @@ export function Chip({
         onPressIn={sinkIn}
         onPressOut={comeBack}
         style={[
-          looks.touchArea,
+          styles.touchArea,
           { minHeight: TOUCH_HEIGHTS[size] },
-          isDisabled && looks.disabled,
+          isDisabled && styles.disabled,
         ]}
         {...otherEvents}
       >
         <Animated.View
           style={[
-            looks.plate,
+            styles.plate,
             { height: PLATE_HEIGHTS[size] },
             isChosen && { transform: [{ scale: readPulseScale(pulse) }] },
-            isMuted && looks.plateMuted,
-            isPressed && isMarked == false && looks.platePressed,
-            isMarked && looks.plateMarked,
+            isMuted && styles.plateMuted,
+            isPressed && isMarked == false && styles.platePressed,
+            isMarked && styles.plateMarked,
           ]}
         >
           {hasOwnFill && <ChipFill isVisible={isChosen} />}
@@ -130,7 +130,7 @@ export function Chip({
 
           <Text
             numberOfLines={1}
-            style={[wordsLook, size == 'sm' && looks.smallWords]}
+            style={[wordsLook, size == 'sm' && styles.smallWords]}
           >
             {chip.label}
           </Text>
@@ -138,9 +138,9 @@ export function Chip({
           {shownCount != null && (
             <Text
               style={[
-                looks.count,
-                size == 'sm' && looks.smallWords,
-                isMarked && looks.countChosen,
+                styles.count,
+                size == 'sm' && styles.smallWords,
+                isMarked && styles.countChosen,
               ]}
             >
               {shownCount}
@@ -161,7 +161,7 @@ interface FoldChipProps {
 
 // Opens the rest of the chips, and folds them again.
 export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let arrow: 'chevron-down' | 'chevron-up' = 'chevron-down'
 
   if (isOpen) {
@@ -169,21 +169,21 @@ export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
   }
 
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <Pressable
         accessibilityRole="button"
         aria-expanded={isOpen}
         onPress={onPress}
-        style={[looks.touchArea, { minHeight: TOUCH_HEIGHTS[size] }]}
+        style={[styles.touchArea, { minHeight: TOUCH_HEIGHTS[size] }]}
       >
         <View
           style={[
-            looks.plate,
-            looks.foldPlate,
+            styles.plate,
+            styles.foldPlate,
             { height: PLATE_HEIGHTS[size] },
           ]}
         >
-          <Text style={[looks.words, size == 'sm' && looks.smallWords]}>
+          <Text style={[styles.words, size == 'sm' && styles.smallWords]}>
             {label}
           </Text>
           <Icon
@@ -199,7 +199,7 @@ export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
 }
 
 function ChipFill({ isVisible }: { isVisible: boolean }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fadeScale = useFadeScale()
   const strength = useAnimatedValue(Number(isVisible))
 
@@ -221,7 +221,7 @@ function ChipFill({ isVisible }: { isVisible: boolean }) {
     [fadeScale, isVisible, strength],
   )
 
-  return <Animated.View style={[looks.fill, { opacity: strength }]} />
+  return <Animated.View style={[styles.fill, { opacity: strength }]} />
 }
 
 // The chosen chips swell once, all of them together.
@@ -266,8 +266,8 @@ const ICON_SIZE = 16
 const FILL_MILLISECONDS = 140
 const PULSE_MILLISECONDS = 380
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       maxWidth: '100%',
       minWidth: 44,
@@ -345,7 +345,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

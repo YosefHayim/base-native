@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -35,7 +35,7 @@ export function FolderPicture({
   width,
   lifted = false,
 }: FolderPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const lift = useAnimatedValue(0)
 
@@ -85,8 +85,8 @@ export function FolderPicture({
 
   return (
     <View style={{ width, height }}>
-      <View style={[looks.back, tabSize]} />
-      <View style={[looks.back, looks.wide, backSize]} />
+      <View style={[styles.back, tabSize]} />
+      <View style={[styles.back, styles.wide, backSize]} />
 
       {papers.map(function showPaper(paper, position) {
         const place = readPaperPlace(position, papers.length)
@@ -102,7 +102,7 @@ export function FolderPicture({
           <Animated.View
             key={paper.id}
             style={[
-              looks.paper,
+              styles.paper,
               paperSize,
               {
                 transform: [{ translateY: risen }, { rotate: place.turn }],
@@ -115,7 +115,7 @@ export function FolderPicture({
         )
       })}
 
-      <View style={[looks.front, looks.wide, frontSize]} />
+      <View style={[styles.front, styles.wide, frontSize]} />
     </View>
   )
 }
@@ -125,7 +125,7 @@ interface PaperLinesProps {
 }
 
 function PaperLines({ width }: PaperLinesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lineHeight = Math.max(width * 0.025, 1)
   const paperPadding = {
     gap: width * 0.035,
@@ -134,9 +134,9 @@ function PaperLines({ width }: PaperLinesProps) {
 
   return (
     <View style={paperPadding}>
-      <View style={[looks.line, looks.shortLine, { height: lineHeight }]} />
-      <View style={[looks.line, { height: lineHeight }]} />
-      <View style={[looks.line, { height: lineHeight }]} />
+      <View style={[styles.line, styles.shortLine, { height: lineHeight }]} />
+      <View style={[styles.line, { height: lineHeight }]} />
+      <View style={[styles.line, { height: lineHeight }]} />
     </View>
   )
 }
@@ -148,14 +148,14 @@ interface FilePictureProps {
 
 // The photo itself where the app has one, or a sheet with its kind.
 export function FilePicture({ file, width }: FilePictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const height = width * FOLDER_RATIO
 
   if (file.picture == null) {
     const iconSide = Math.min(width, 56)
 
     return (
-      <View style={[looks.iconPlace, { width, height }]}>
+      <View style={[styles.iconPlace, { width, height }]}>
         <FileIcon
           entrance="none"
           height={iconSide}
@@ -172,7 +172,7 @@ export function FilePicture({ file, width }: FilePictureProps) {
     borderRadius: Math.max(width * 0.08, 4),
   }
 
-  return <View style={[looks.photo, frameSize]}>{file.picture}</View>
+  return <View style={[styles.photo, frameSize]}>{file.picture}</View>
 }
 
 function pickKnownKind(file: BrowserEntry): string {
@@ -203,8 +203,8 @@ function readPaperPlace(position: number, paperCount: number): PaperPlace {
 const PAPER = '#ffffff'
 const PAPER_LINE = '#d6d6db'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     wide: {
       start: 0,
       end: 0,
@@ -244,7 +244,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

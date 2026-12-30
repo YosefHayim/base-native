@@ -18,7 +18,7 @@
   "files": "src/components/ui/buttons/button.tsx\nsrc/components/ui/design/design.ts\nsrc/components/ui/design/design-provider.tsx",
   "useTitle": "Use it on a screen",
   "useLine": "Import it like any other file in your project.",
-  "useCode": "import { StyleSheet, View } from 'react-native'\nimport { Button } from '@/components/ui/buttons/button'\nimport { useDesign } from '@/components/ui/design/design-provider'\n\nexport default function Home() {\n  const { background } = useDesign()\n\n  function saveOrder() {\n    console.log('saved')\n  }\n\n  return (\n    <View style={[looks.page, { backgroundColor: background }]}>\n      <Button label=\"Save changes\" onPress={saveOrder} />\n    </View>\n  )\n}\n\nconst looks = StyleSheet.create({\n  page: { flex: 1, alignItems: 'center', justifyContent: 'center' },\n})",
+  "useCode": "import { StyleSheet, View } from 'react-native'\nimport { Button } from '@/components/ui/buttons/button'\nimport { useDesign } from '@/components/ui/design/design-provider'\n\nexport default function Home() {\n  const { background } = useDesign()\n\n  function saveOrder() {\n    console.log('saved')\n  }\n\n  return (\n    <View style={[styles.page, { backgroundColor: background }]}>\n      <Button label=\"Save changes\" onPress={saveOrder} />\n    </View>\n  )\n}\n\nconst styles = StyleSheet.create({\n  page: { flex: 1, alignItems: 'center', justifyContent: 'center' },\n})",
   "useFile": "src/app/index.tsx",
   "useLabel": "Save changes",
   "useCaption": "This is the button from the code above",

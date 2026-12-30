@@ -40,7 +40,7 @@ const meta: Meta<typeof NotificationsScreen> = {
   decorators: [
     function standOnAPhone(Story) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <Story />
         </View>
       )
@@ -48,7 +48,7 @@ const meta: Meta<typeof NotificationsScreen> = {
   ],
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 360,
     height: 720,
@@ -218,7 +218,7 @@ export const RemoveWithoutPulling: Story = { play: removeWithTheThreeDots }
 export const RightToLeft: Story = {
   render: function showRightToLeft(props) {
     return (
-      <DirectionProvider direction="rtl" style={looks.phone}>
+      <DirectionProvider direction="rtl" style={styles.phone}>
         <NotificationsScreen {...props} />
       </DirectionProvider>
     )

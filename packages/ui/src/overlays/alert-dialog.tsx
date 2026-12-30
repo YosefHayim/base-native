@@ -22,7 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import {
   readCardPlaces,
   ToastWindow,
@@ -140,14 +140,14 @@ function AlertDialogBody({
   layout,
   children,
 }: AlertDialogBodyProps): ReactNode {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   switch (layout) {
     case 'horizontal':
       return (
         <>
-          <View style={looks.plate} />
-          <View style={looks.side}>{children}</View>
+          <View style={styles.plate} />
+          <View style={styles.side}>{children}</View>
         </>
       )
 
@@ -192,7 +192,7 @@ export function AlertDialogTrigger({
   label,
   style,
 }: AlertDialogTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const openFlags = useAlertDialogOpen()
 
   function handleTriggerPress() {
@@ -205,7 +205,7 @@ export function AlertDialogTrigger({
       accessibilityRole="button"
       aria-expanded={openFlags.isOpen}
       onPress={handleTriggerPress}
-      style={[looks.trigger, style]}
+      style={[styles.trigger, style]}
     >
       {children}
     </Pressable>
@@ -213,9 +213,9 @@ export function AlertDialogTrigger({
 }
 
 export function AlertDialogOverlay({ style }: AlertDialogOverlayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.overlay, style]} />
+  return <View style={[styles.overlay, style]} />
 }
 
 export function AlertDialogContent({
@@ -224,14 +224,14 @@ export function AlertDialogContent({
   layout = 'stacked',
   style,
 }: AlertDialogContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const openFlags = useAlertDialogOpen()
   const { isOpen, titleId, questionRef } = openFlags
   const room = useModalRoom()
   const goBack = useWindowBackButton(openFlags.isOpen, keepAsking)
-  const widthLook = pickContentWidth(size, looks)
-  const arrangement = pickContentArrangement(layout, looks)
+  const widthLook = pickContentWidth(size, styles)
+  const arrangement = pickContentArrangement(layout, styles)
   const [cardPlaces, setCardPlaces] = useState(UNKNOWN_CARD)
 
   function measureCard(event: LayoutChangeEvent) {
@@ -274,13 +274,13 @@ export function AlertDialogContent({
       visible={openFlags.isOpen}
       onRequestClose={goBack}
     >
-      <View style={looks.stage}>
+      <View style={styles.stage}>
         <AlertDialogOverlay />
 
         <View
           pointerEvents="box-none"
           style={[
-            looks.center,
+            styles.center,
             {
               paddingTop: design.dialogGap + room.top,
               paddingBottom: design.dialogGap + room.bottom + room.keyboard,
@@ -294,7 +294,7 @@ export function AlertDialogContent({
               aria-modal
               ref={questionRef}
               role="alertdialog"
-              style={[looks.content, arrangement, widthLook, style]}
+              style={[styles.content, arrangement, widthLook, style]}
               tabIndex={-1}
               onLayout={measureCard}
             >
@@ -310,26 +310,26 @@ export function AlertDialogContent({
 }
 
 export function AlertDialogHeader({ children, style }: AlertDialogHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.header, style]}>{children}</View>
+  return <View style={[styles.header, style]}>{children}</View>
 }
 
 export function AlertDialogFooter({ children, style }: AlertDialogFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.footer, style]}>{children}</View>
+  return <View style={[styles.footer, style]}>{children}</View>
 }
 
 export function AlertDialogTitle({ children, style }: AlertDialogTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { titleId } = useAlertDialogOpen()
 
   return (
     <Text
       accessibilityRole="header"
       nativeID={titleId}
-      style={[looks.title, style]}
+      style={[styles.title, style]}
     >
       {children}
     </Text>
@@ -340,7 +340,7 @@ export function AlertDialogDescription({
   children,
   style,
 }: AlertDialogDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { questionRef } = useAlertDialogOpen()
   const descriptionId = useId()
   const descriptionRef = useRef<TextInstance | null>(null)
@@ -356,7 +356,7 @@ export function AlertDialogDescription({
     <Text
       nativeID={descriptionId}
       ref={descriptionRef}
-      style={[looks.description, style]}
+      style={[styles.description, style]}
     >
       {children}
     </Text>
@@ -364,9 +364,9 @@ export function AlertDialogDescription({
 }
 
 export function AlertDialogMedia({ children, style }: AlertDialogMediaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.media, style]}>{children}</View>
+  return <View style={[styles.media, style]}>{children}</View>
 }
 
 function ChoiceLabel({ children, labelLook }: ChoiceLabelProps) {
@@ -384,15 +384,15 @@ function ClosingPressable({
   size,
   style,
 }: ClosingPressableProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const openFlags = useAlertDialogOpen()
-  const plate = pickChoicePlate(variant, looks)
-  const tone = pickChoiceLabel(variant, looks)
-  const height = pickChoiceHeight(size, looks)
+  const plate = pickChoicePlate(variant, styles)
+  const tone = pickChoiceLabel(variant, styles)
+  const height = pickChoiceHeight(size, styles)
 
-  const labelLook = [looks.choiceLabel, tone]
+  const labelLook = [styles.choiceLabel, tone]
   const extraLook = style ?? null
-  const choiceLook = [looks.choice, height, plate, extraLook]
+  const choiceLook = [styles.choice, height, plate, extraLook]
 
   function handleChoicePress() {
     if (onPress != null) {
@@ -456,8 +456,8 @@ const smallContentMaxWidth = 320
 const horizontalPlateWidth = 160
 const DESCRIPTION_LINE_HEIGHT = 21
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       flex: 1,
     },
@@ -595,31 +595,31 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickContentWidth(
   size: AlertDialogContentSize,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (size) {
     case 'md':
-      return looks.contentDefault
+      return styles.contentDefault
 
     case 'sm':
-      return looks.contentSmall
+      return styles.contentSmall
   }
 }
 
 function pickContentArrangement(
   layout: AlertDialogContentLayout,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle | null {
   switch (layout) {
     case 'horizontal':
-      return looks.contentHorizontal
+      return styles.contentHorizontal
 
     case 'stacked':
       return null
@@ -628,67 +628,67 @@ function pickContentArrangement(
 
 function pickChoicePlate(
   variant: AlertDialogChoiceVariant,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (variant) {
     case 'primary':
-      return looks.choiceDefault
+      return styles.choiceDefault
 
     case 'destructive':
-      return looks.choiceDestructive
+      return styles.choiceDestructive
 
     case 'outline':
-      return looks.choiceOutline
+      return styles.choiceOutline
 
     case 'secondary':
-      return looks.choiceSecondary
+      return styles.choiceSecondary
 
     case 'ghost':
-      return looks.choiceGhost
+      return styles.choiceGhost
 
     case 'link':
-      return looks.choiceLink
+      return styles.choiceLink
   }
 }
 
 function pickChoiceLabel(
   variant: AlertDialogChoiceVariant,
-  looks: Looks,
+  styles: Styles,
 ): TextStyle {
   switch (variant) {
     case 'primary':
-      return looks.labelDefault
+      return styles.labelDefault
 
     case 'destructive':
-      return looks.labelDestructive
+      return styles.labelDestructive
 
     case 'outline':
-      return looks.labelOutline
+      return styles.labelOutline
 
     case 'secondary':
-      return looks.labelSecondary
+      return styles.labelSecondary
 
     case 'ghost':
-      return looks.labelGhost
+      return styles.labelGhost
 
     case 'link':
-      return looks.labelLink
+      return styles.labelLink
   }
 }
 
 function pickChoiceHeight(
   size: AlertDialogChoiceSize,
-  looks: Looks,
+  styles: Styles,
 ): ViewStyle {
   switch (size) {
     case 'md':
-      return looks.sizeDefault
+      return styles.sizeDefault
 
     case 'sm':
-      return looks.sizeSmall
+      return styles.sizeSmall
 
     case 'lg':
-      return looks.sizeLarge
+      return styles.sizeLarge
   }
 }
 
@@ -710,4 +710,4 @@ function keepAsking() {
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const SharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

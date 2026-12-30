@@ -33,7 +33,7 @@ export function ImageViewerShowcase() {
         onPress={handleThumbPress}
         style={frameLook}
       >
-        <Image resizeMode="cover" source={address} style={looks.picture} />
+        <Image resizeMode="cover" source={address} style={styles.picture} />
       </Pressable>
     )
   }
@@ -50,24 +50,24 @@ export function ImageViewerShowcase() {
         accessibilityLabel={shownPicture.label}
         accessibilityRole="button"
         onPress={handleCoverPress}
-        style={looks.cover}
+        style={styles.cover}
       >
         <CrossFade name={shownPicture.label}>
           <Image
             resizeMode="cover"
             source={shownAddress}
-            style={looks.coverPicture}
+            style={styles.coverPicture}
           />
         </CrossFade>
       </Pressable>
 
-      <View style={looks.thumbs}>
+      <View style={styles.thumbs}>
         {copy.showcase.pictures.map(showThumbnail)}
       </View>
 
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
-        <Text style={looks.line}>{copy.showcase.price}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcase.title}</Text>
+        <Text style={styles.line}>{copy.showcase.price}</Text>
       </View>
 
       <ImageViewer
@@ -85,13 +85,13 @@ export function ImageViewerShowcase() {
 
 function pickThumbLook(isCurrent: boolean) {
   if (isCurrent) {
-    return [looks.thumb, looks.thumbCurrent]
+    return [styles.thumb, styles.thumbCurrent]
   }
 
-  return looks.thumb
+  return styles.thumb
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   cover: {
     width: '100%',
     height: 220,

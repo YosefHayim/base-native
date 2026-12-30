@@ -65,7 +65,7 @@ function VoucherEnvelope() {
   }
 
   return (
-    <View style={looks.voucher}>
+    <View style={styles.voucher}>
       <Envelope
         onOpenChange={setIsOpen}
         open={isOpen}
@@ -91,10 +91,10 @@ function VoucherEnvelope() {
 
 function Letter({ title, text, sender }: LetterProps) {
   return (
-    <View style={looks.letter}>
-      <Text style={looks.title}>{title}</Text>
-      <Text style={looks.text}>{text}</Text>
-      {sender != null && <Text style={looks.sender}>{sender}</Text>}
+    <View style={styles.letter}>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.text}>{text}</Text>
+      {sender != null && <Text style={styles.sender}>{sender}</Text>}
     </View>
   )
 }
@@ -107,7 +107,7 @@ function pickVoucherLabel(isOpen: boolean): string {
   return copy.appOpen
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   voucher: {
     width: '100%',
     alignItems: 'center',

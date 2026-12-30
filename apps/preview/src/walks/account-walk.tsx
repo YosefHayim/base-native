@@ -718,7 +718,7 @@ export function AccountWalk({
   }
 
   return (
-    <View style={looks.app}>
+    <View style={styles.app}>
       <ScreenStack
         insets={insets}
         isCovered={question != null}
@@ -741,7 +741,7 @@ function writeKeyAddress(email: string) {
   return `otpauth://totp/${label}?secret=${key}&issuer=${copy.appName}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     flex: 1,
     minHeight: 0,

@@ -32,13 +32,13 @@ export function WaitingScreen({
   }
 
   return (
-    <View style={[looks.page, { backgroundColor: background }]}>
+    <View style={[styles.page, { backgroundColor: background }]}>
       <Spinner />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     alignItems: 'center',

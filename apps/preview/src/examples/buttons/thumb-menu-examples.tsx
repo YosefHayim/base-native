@@ -98,25 +98,25 @@ function Held({ words, detail, actions, disabled = false }: HeldProps) {
   }
 
   return (
-    <View style={looks.held}>
+    <View style={styles.held}>
       <ThumbMenu
         actions={actions}
         disabled={disabled}
         label={words}
         onAction={showPicked}
       >
-        <View style={[looks.card, disabled && looks.off]}>
-          <Text style={looks.words}>{words}</Text>
-          <Text style={looks.detail}>{detail}</Text>
+        <View style={[styles.card, disabled && styles.off]}>
+          <Text style={styles.words}>{words}</Text>
+          <Text style={styles.detail}>{detail}</Text>
         </View>
       </ThumbMenu>
 
-      {disabled == false && <Text style={looks.detail}>{pickedWords}</Text>}
+      {disabled == false && <Text style={styles.detail}>{pickedWords}</Text>}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   held: {
     width: '100%',
     maxWidth: 240,

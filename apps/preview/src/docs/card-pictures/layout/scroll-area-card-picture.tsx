@@ -12,8 +12,8 @@ export function ScrollAreaCardPicture() {
       cardPictureHeight={scrollCardPictureHeight}
       cardPictureWidth={scrollCardPictureWidth}
     >
-      <ScrollArea entrance="none" style={looks.frame}>
-        <View style={looks.lines}>{copy.lines.map(showScrollLine)}</View>
+      <ScrollArea entrance="none" style={styles.frame}>
+        <View style={styles.lines}>{copy.lines.map(showScrollLine)}</View>
       </ScrollArea>
     </FittedCardPicture>
   )
@@ -23,7 +23,7 @@ export function ScrollAreaCardPicture() {
 const scrollCardPictureWidth = 240
 const scrollCardPictureHeight = 176
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: scrollCardPictureWidth,
     height: scrollCardPictureHeight,
@@ -44,7 +44,7 @@ const looks = StyleSheet.create({
 
 function showScrollLine(line: string) {
   return (
-    <Text key={line} style={looks.line}>
+    <Text key={line} style={styles.line}>
       {line}
     </Text>
   )

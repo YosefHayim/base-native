@@ -12,19 +12,19 @@ interface LegalSectionProps {
 
 export function LegalSection({ title, line, children }: LegalSectionProps) {
   return (
-    <View style={looks.section}>
-      <View style={looks.heading}>
-        <Text aria-level={2} role="heading" style={looks.title}>
+    <View style={styles.section}>
+      <View style={styles.heading}>
+        <Text aria-level={2} role="heading" style={styles.title}>
           {writeFacts(title)}
         </Text>
-        <Text style={looks.line}>{writeFacts(line)}</Text>
+        <Text style={styles.line}>{writeFacts(line)}</Text>
       </View>
       {children}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   section: {
     gap: 16,
   },

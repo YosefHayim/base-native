@@ -24,8 +24,8 @@ export function PopoverExamples() {
         <ExampleCase api={copy.cardApi} name={copy.cardName} span="half">
           <Popover entrance="none">
             <PopoverAnchor>
-              <PopoverTrigger style={looks.trigger}>
-                <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+              <PopoverTrigger style={styles.trigger}>
+                <Text style={styles.triggerLabel}>{copy.trigger}</Text>
               </PopoverTrigger>
             </PopoverAnchor>
 
@@ -44,7 +44,7 @@ export function PopoverExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     backgroundColor: design.background,
     borderColor: design.border,

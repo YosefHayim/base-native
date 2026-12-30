@@ -29,12 +29,12 @@ interface WalkDetailsProps {
 export function ExpandingCardShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.walks}>
+      <View style={styles.walks}>
         <WalkCard layout="column" place="waterfall" />
         <WalkCard layout="row" place="peaks" />
         <WalkCard layout="row" place="headland" />
@@ -70,13 +70,13 @@ function WalkCard({ layout, place }: WalkCardProps) {
 
 function WalkDetails({ isPlanned, onPlanChange, walk }: WalkDetailsProps) {
   return (
-    <View style={looks.details}>
-      <View style={looks.facts}>
+    <View style={styles.details}>
+      <View style={styles.facts}>
         {walk.facts.map(function showFact(fact) {
           return (
-            <View key={fact.label} style={looks.fact}>
-              <Text style={looks.factAmount}>{fact.amount}</Text>
-              <Text style={looks.line}>{fact.label}</Text>
+            <View key={fact.label} style={styles.fact}>
+              <Text style={styles.factAmount}>{fact.amount}</Text>
+              <Text style={styles.line}>{fact.label}</Text>
             </View>
           )
         })}
@@ -84,13 +84,13 @@ function WalkDetails({ isPlanned, onPlanChange, walk }: WalkDetailsProps) {
 
       <PlanButton isPlanned={isPlanned} onPress={onPlanChange} />
 
-      <Text style={looks.lead}>{walk.lead}</Text>
+      <Text style={styles.lead}>{walk.lead}</Text>
 
       {walk.parts.map(function showPart(part) {
         return (
-          <View key={part.title} style={looks.part}>
-            <Text style={looks.partTitle}>{part.title}</Text>
-            <Text style={looks.words}>{part.words}</Text>
+          <View key={part.title} style={styles.part}>
+            <Text style={styles.partTitle}>{part.title}</Text>
+            <Text style={styles.words}>{part.words}</Text>
           </View>
         )
       })}
@@ -126,7 +126,7 @@ function describeWalk(walk: Walk, isPlanned: boolean) {
   return walk.description
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

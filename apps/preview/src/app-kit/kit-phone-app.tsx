@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { KitApp } from 'touchmade/kit/kit-app'
 import { Text } from 'touchmade/text'
 
@@ -35,18 +35,18 @@ export function KitPhoneApp({ picks, firstScreen }: KitPhoneAppProps) {
 }
 
 function EmptyPhone() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.glass}>
-      <Text style={looks.title}>{copy.emptyPhoneTitle}</Text>
-      <Text style={looks.line}>{copy.emptyPhoneLine}</Text>
+    <View style={styles.glass}>
+      <Text style={styles.title}>{copy.emptyPhoneTitle}</Text>
+      <Text style={styles.line}>{copy.emptyPhoneLine}</Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     glass: {
       flex: 1,
       alignItems: 'center',
@@ -69,7 +69,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

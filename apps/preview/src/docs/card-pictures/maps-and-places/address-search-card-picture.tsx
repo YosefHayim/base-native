@@ -8,25 +8,25 @@ import copy from '@/copy/address-search.json'
 // The control only shows results while somebody types, so they are drawn here.
 export function AddressSearchCardPicture() {
   return (
-    <View style={looks.whole}>
-      <View style={looks.field}>
-        <Text style={looks.typed}>{copy.sampleTyped}</Text>
-        <View style={looks.caret} />
+    <View style={styles.whole}>
+      <View style={styles.field}>
+        <Text style={styles.typed}>{copy.sampleTyped}</Text>
+        <View style={styles.caret} />
       </View>
 
-      <View style={looks.results}>
+      <View style={styles.results}>
         {copy.addresses.slice(0, 2).map(function showResult(suggestion) {
           return (
-            <View key={suggestion.id} style={looks.row}>
+            <View key={suggestion.id} style={styles.row}>
               <Icon color="mutedForeground" name="place" width={16} />
               <View>
                 <HighlightText
                   search={copy.sampleTyped}
-                  style={looks.title}
+                  style={styles.title}
                   text={suggestion.title}
                   variant="quiet"
                 />
-                <Text style={looks.place}>{suggestion.description}</Text>
+                <Text style={styles.place}>{suggestion.description}</Text>
               </View>
             </View>
           )
@@ -36,7 +36,7 @@ export function AddressSearchCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     width: 216,
     gap: 8,

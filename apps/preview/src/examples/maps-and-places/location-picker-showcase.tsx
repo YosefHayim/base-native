@@ -35,10 +35,10 @@ export function LocationPickerShowcase() {
   if (chosen != null) {
     return (
       <ShowcaseSheet view="chosen">
-        <View style={looks.words}>
-          <Text style={looks.line}>{copy.showcaseDone}</Text>
+        <View style={styles.words}>
+          <Text style={styles.line}>{copy.showcaseDone}</Text>
           <ShowcaseTitle>{chosen.address?.title}</ShowcaseTitle>
-          <Text style={looks.line}>{chosen.address?.description}</Text>
+          <Text style={styles.line}>{chosen.address?.description}</Text>
         </View>
         <Button
           entrance="none"
@@ -98,7 +98,7 @@ function PickerInTown({ place, onConfirm }: PickerInTownProps) {
       onFindAddress={town.findAddress}
       onFindMyPlace={findMyPlace}
       onValueChange={setPoint}
-      style={looks.picker}
+      style={styles.picker}
       value={point}
     >
       {town.renderMap}
@@ -106,7 +106,7 @@ function PickerInTown({ place, onConfirm }: PickerInTownProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

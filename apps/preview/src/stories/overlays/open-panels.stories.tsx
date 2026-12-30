@@ -94,7 +94,7 @@ const WORDS = {
   close: 'Close',
 } as const
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     alignItems: 'flex-start',
     gap: 16,
@@ -111,7 +111,7 @@ interface StoryRoomProps {
 }
 
 function StoryRoom({ children }: StoryRoomProps) {
-  return <View style={looks.room}>{children}</View>
+  return <View style={styles.room}>{children}</View>
 }
 
 const meta = {
@@ -147,7 +147,7 @@ async function expectClosed(role: 'menu' | 'listbox' | 'tooltip') {
 
 function CitySelect() {
   return (
-    <View style={looks.field}>
+    <View style={styles.field}>
       <Select>
         <SelectTrigger label={WORDS.city}>
           <SelectValue placeholder={WORDS.city} />
@@ -229,7 +229,7 @@ const CHOSEN_HOUR = 'Hour 30'
 function HourSelect() {
   return (
     <StoryRoom>
-      <View style={looks.field}>
+      <View style={styles.field}>
         <Select defaultValue={CHOSEN_HOUR}>
           <SelectTrigger label={WORDS.open}>
             <SelectValue />
@@ -307,7 +307,7 @@ export const SelectInADialog: Story = {
 
 function CityCombobox() {
   return (
-    <View style={looks.field}>
+    <View style={styles.field}>
       <Combobox>
         <ComboboxInput label={WORDS.city} />
         <ComboboxContent>

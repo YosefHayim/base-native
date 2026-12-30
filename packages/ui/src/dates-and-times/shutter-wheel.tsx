@@ -12,7 +12,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
@@ -125,7 +129,7 @@ export function ShutterWheel({
   disabled = false,
   style,
 }: ShutterWheelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords('shutterWheel', englishWords, {
     start: startLabel,
@@ -331,8 +335,8 @@ export function ShutterWheel({
   }
 
   return (
-    <View style={[looks.outside, style]}>
-      <View style={[roundShape, disabled && looks.disabled]}>
+    <View style={[styles.outside, style]}>
+      <View style={[roundShape, disabled && styles.disabled]}>
         <View
           accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={label}
@@ -348,10 +352,14 @@ export function ShutterWheel({
           onResponderTerminate={letGo}
           onResponderTerminationRequest={keepTouch}
           onStartShouldSetResponder={canTakeTouch}
-          style={[looks.wheel, roundShape, isWheelLocked && looks.lockedWheel]}
+          style={[
+            styles.wheel,
+            roundShape,
+            isWheelLocked && styles.lockedWheel,
+          ]}
           tabIndex={pickTabIndex(isWheelLocked)}
         >
-          <View style={looks.layer}>
+          <View style={styles.layer}>
             <ShutterWheelDrawing
               percent={pickShownPercent(isRunning, shownPercent)}
               side={side}
@@ -361,9 +369,9 @@ export function ShutterWheel({
 
           <View
             style={[
-              looks.layer,
+              styles.layer,
               keepsLeftOnLeft(),
-              isRunning && looks.lockedMarks,
+              isRunning && styles.lockedMarks,
             ]}
           >
             {listWheelMarks(turn, scale).map(function showMark(mark) {
@@ -379,7 +387,7 @@ export function ShutterWheel({
           </View>
         </View>
 
-        <View pointerEvents="box-none" style={looks.middle}>
+        <View pointerEvents="box-none" style={styles.middle}>
           <ShutterButton
             disabled={disabled}
             iconName={pickButtonIcon(isRunning)}
@@ -402,7 +410,7 @@ interface EngravedMarkProps {
 }
 
 function EngravedMark({ mark, text, wheelSide }: EngravedMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const radians = (mark.angle * Math.PI) / 180
   const radius = wheelSide * MARK_SHARE
   const fontSize = wheelSide * MARK_FONT_SHARE
@@ -418,11 +426,11 @@ function EngravedMark({ mark, text, wheelSide }: EngravedMarkProps) {
   const isChosen = Math.abs(mark.angle) < CHOSEN_WITHIN_DEGREES
 
   return (
-    <View style={[looks.mark, place]}>
+    <View style={[styles.mark, place]}>
       <Text
         allowFontScaling={false}
         numberOfLines={1}
-        style={[looks.markText, { fontSize }, isChosen && looks.chosenMark]}
+        style={[styles.markText, { fontSize }, isChosen && styles.chosenMark]}
       >
         {text}
       </Text>
@@ -449,7 +457,7 @@ function ShutterButton({
   disabled,
   onPress,
 }: ShutterButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const depth = useAnimatedValue(0)
 
@@ -500,25 +508,25 @@ function ShutterButton({
       style={roundShape}
     >
       <Animated.View
-        style={[looks.button, roundShape, { transform: [{ scale }] }]}
+        style={[styles.button, roundShape, { transform: [{ scale }] }]}
       >
-        <View style={looks.layer}>
+        <View style={styles.layer}>
           <ShutterButtonDrawing side={side} />
         </View>
 
         <Text
           allowFontScaling={false}
           numberOfLines={1}
-          style={[looks.number, { fontSize, lineHeight: fontSize * 1.15 }]}
+          style={[styles.number, { fontSize, lineHeight: fontSize * 1.15 }]}
         >
           {text}
         </Text>
         {unit != '' && (
-          <Text allowFontScaling={false} numberOfLines={1} style={looks.unit}>
+          <Text allowFontScaling={false} numberOfLines={1} style={styles.unit}>
             {unit}
           </Text>
         )}
-        <View style={looks.icon}>
+        <View style={styles.icon}>
           <Icon
             color="primaryForeground"
             height={side * ICON_SHARE}
@@ -529,7 +537,7 @@ function ShutterButton({
 
         <Animated.View
           pointerEvents="none"
-          style={[looks.pressedShade, roundShape, { opacity: shade }]}
+          style={[styles.pressedShade, roundShape, { opacity: shade }]}
         />
       </Animated.View>
     </Pressable>
@@ -604,8 +612,8 @@ function roundForPage(amount: number): number {
   return Math.round(amount * 100) / 100
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignItems: 'center',
     },
@@ -687,7 +695,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -17,8 +17,8 @@ export function FeatureTourCardPicture() {
       cardPictureHeight={cardPictureHeight}
       cardPictureWidth={cardPictureWidth}
     >
-      <View style={looks.tour}>
-        <View style={looks.part}>
+      <View style={styles.tour}>
+        <View style={styles.part}>
           <Button entrance="none" label={copy.showcase.create} size="sm" />
         </View>
 
@@ -34,7 +34,7 @@ export function FeatureTourCardPicture() {
 const cardPictureWidth = 280
 const cardPictureHeight = 190
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tour: {
     alignItems: 'center',
     gap: 14,

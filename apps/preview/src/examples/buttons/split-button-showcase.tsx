@@ -36,12 +36,12 @@ export function SplitButtonShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.bottom}>
+      <View style={styles.bottom}>
         <SplitButton
           actions={actions}
           entrance="none"
@@ -49,9 +49,9 @@ export function SplitButtonShowcase() {
           words={{ moreOptions: copy.menuLabel }}
           onPress={publish}
           size="lg"
-          style={looks.button}
+          style={styles.button}
         />
-        <Text accessibilityLiveRegion="polite" style={looks.status}>
+        <Text accessibilityLiveRegion="polite" style={styles.status}>
           {status}
         </Text>
       </View>
@@ -59,7 +59,7 @@ export function SplitButtonShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

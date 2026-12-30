@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
 import { mixAmounts, useGlide } from '../hooks/use-glide'
@@ -130,7 +130,7 @@ export function MoneyFlow({
   style,
   entrance,
 }: MoneyFlowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('moneyFlow', englishWords, passedWords)
   const locale = useLocale()
@@ -150,7 +150,7 @@ export function MoneyFlow({
 
   if (total == 0 || shownEntry == null) {
     return (
-      <Entrance preset={entrance} style={[looks.frame, style]}>
+      <Entrance preset={entrance} style={[styles.frame, style]}>
         <View accessibilityLabel={label} role="group">
           <ChartEmpty>{words.empty}</ChartEmpty>
         </View>
@@ -240,18 +240,18 @@ export function MoneyFlow({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <View style={looks.totals}>
-        <View style={looks.total}>
-          <Text style={looks.totalLabel}>{words.moneyIn}</Text>
-          <ChartAmount style={looks.totalAmount} {...totalPlace}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <View style={styles.totals}>
+        <View style={styles.total}>
+          <Text style={styles.totalLabel}>{words.moneyIn}</Text>
+          <ChartAmount style={styles.totalAmount} {...totalPlace}>
             {writtenIn}
           </ChartAmount>
         </View>
 
-        <View style={[looks.total, looks.totalOut]}>
-          <Text style={looks.totalLabel}>{words.moneyOut}</Text>
-          <ChartAmount style={looks.totalAmount} {...totalPlace}>
+        <View style={[styles.total, styles.totalOut]}>
+          <Text style={styles.totalLabel}>{words.moneyOut}</Text>
+          <ChartAmount style={styles.totalAmount} {...totalPlace}>
             {writtenOut}
           </ChartAmount>
         </View>
@@ -266,7 +266,7 @@ export function MoneyFlow({
         {width > 0 && (
           <View
             aria-hidden={true}
-            style={[looks.drawing, isRightToLeft && looks.mirrored]}
+            style={[styles.drawing, isRightToLeft && styles.mirrored]}
           >
             <Svg height={height} width={width}>
               <FlowBands
@@ -395,7 +395,7 @@ function FlowNames({
   writeMeaning,
   onChoose,
 }: FlowNamesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isOut = side == 'out'
 
@@ -436,30 +436,30 @@ function FlowNames({
         key={entry.key}
         onPress={chooseEntry}
         style={[
-          looks.slot,
-          isOut && looks.slotOut,
+          styles.slot,
+          isOut && styles.slotOut,
           { top: slotTop, height: slotHeight },
         ]}
       >
         <View
-          style={[looks.words, isOut && looks.wordsOut, { width: nameWidth }]}
+          style={[styles.words, isOut && styles.wordsOut, { width: nameWidth }]}
         >
           <Text
             numberOfLines={1}
-            style={[looks.name, isChosen && looks.chosenName]}
+            style={[styles.name, isChosen && styles.chosenName]}
           >
             {entry.name}
           </Text>
           <ChartAmount
             mostLetters={mostLetters}
             room={nameWidth - NAME_GAP}
-            style={looks.amount}
+            style={styles.amount}
           >
             {amount}
           </ChartAmount>
         </View>
 
-        {isKnown && <View style={[looks.edge, edgeLook]} />}
+        {isKnown && <View style={[styles.edge, edgeLook]} />}
       </Pressable>
     )
   })
@@ -489,8 +489,8 @@ const BALANCE_STRENGTH = 0.06
 const CHOSEN_EXTRA_STRENGTH = 0.28
 const BAND_LINE_STRENGTH = 0.9
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 16,
@@ -576,7 +576,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

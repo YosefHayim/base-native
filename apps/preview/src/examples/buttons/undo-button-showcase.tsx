@@ -16,28 +16,28 @@ export function UndoButtonShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.client}>{copy.showcase.client}</Text>
-        <Text style={looks.quiet}>{copy.showcase.number}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.client}>{copy.showcase.client}</Text>
+        <Text style={styles.quiet}>{copy.showcase.number}</Text>
       </View>
 
-      <View style={looks.invoice}>
+      <View style={styles.invoice}>
         {copy.showcase.rows.map(function showRow(row) {
           return (
-            <View key={row.name} style={looks.row}>
-              <Text style={looks.work}>{row.name}</Text>
-              <Text style={looks.price}>{row.price}</Text>
+            <View key={row.name} style={styles.row}>
+              <Text style={styles.work}>{row.name}</Text>
+              <Text style={styles.price}>{row.price}</Text>
             </View>
           )
         })}
 
-        <View style={[looks.row, looks.totalRow]}>
-          <Text style={looks.quiet}>{copy.showcase.total}</Text>
-          <Text style={looks.total}>{copy.showcase.totalPrice}</Text>
+        <View style={[styles.row, styles.totalRow]}>
+          <Text style={styles.quiet}>{copy.showcase.total}</Text>
+          <Text style={styles.total}>{copy.showcase.totalPrice}</Text>
         </View>
       </View>
 
-      <View style={looks.sending}>
+      <View style={styles.sending}>
         <UndoButton
           words={{ jobDone: copy.showcase.sent, undo: copy.undo }}
           label={pickButtonLabel(isSent)}
@@ -46,7 +46,7 @@ export function UndoButtonShowcase() {
           size="lg"
         />
 
-        <Text style={[looks.quiet, looks.status]}>
+        <Text style={[styles.quiet, styles.status]}>
           {pickStatusLine(isSending, isSent)}
         </Text>
       </View>
@@ -74,7 +74,7 @@ function pickStatusLine(isSending: boolean, isSent: boolean) {
   return copy.showcase.draftLine
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

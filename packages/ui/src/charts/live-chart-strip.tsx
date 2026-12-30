@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { PlotSize } from './chart-scale'
 import {
@@ -72,7 +72,7 @@ export function LiveStrip({
   gapLabel,
   isMirrored,
 }: LiveStripProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const tiles = listTiles(startTime, endTime, ruler)
   const firstTile = tiles.at(0)
   const lastTile = tiles.at(-1)
@@ -110,11 +110,11 @@ export function LiveStrip({
         const width = readStripPlace(gap.endTime, originTile, ruler) - left
 
         return (
-          <View key={gap.startTime} style={[looks.gap, { left, width }]}>
+          <View key={gap.startTime} style={[styles.gap, { left, width }]}>
             {width >= NARROWEST_GAP_WITH_LABEL && (
               <Text
                 numberOfLines={1}
-                style={[looks.gapLabel, isMirrored && looks.turnedBack]}
+                style={[styles.gapLabel, isMirrored && styles.turnedBack]}
               >
                 {gapLabel}
               </Text>
@@ -125,7 +125,7 @@ export function LiveStrip({
 
       {/* All areas together are one pale layer, so where two of them meet
           nothing is seen. */}
-      <View style={looks.areas}>
+      <View style={styles.areas}>
         {drawings.map(function drawArea(drawing) {
           return <TileArea key={drawing.tile.tileIndex} {...drawing} />
         })}
@@ -146,11 +146,11 @@ const TileArea = memo(function TileArea({
   color,
   left,
 }: TileDrawingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { area } = writeTilePaths({ points, tile, ruler, size })
 
   return (
-    <View style={[looks.tile, looks.areaTile, { left, height: size.height }]}>
+    <View style={[styles.tile, styles.areaTile, { left, height: size.height }]}>
       <Svg height={size.height} width={TILE_WIDTH + AREA_OVERLAP}>
         <Path d={area} fill={color} />
       </Svg>
@@ -167,11 +167,11 @@ const TileLine = memo(function TileLine({
   left,
   lineWidth,
 }: TileDrawingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { line } = writeTilePaths({ points, tile, ruler, size })
 
   return (
-    <View style={[looks.tile, { left, height: size.height }]}>
+    <View style={[styles.tile, { left, height: size.height }]}>
       <Svg height={size.height} width={TILE_WIDTH}>
         <Path
           d={line}
@@ -202,8 +202,8 @@ function isSameTile(before: TileDrawingProps, now: TileDrawingProps): boolean {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     tile: {
       position: 'absolute',
       top: 0,
@@ -237,7 +237,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

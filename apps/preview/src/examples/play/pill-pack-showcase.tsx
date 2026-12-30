@@ -39,25 +39,25 @@ export function PillPackShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseSchedule}</Text>
+        <Text style={styles.line}>{copy.showcaseSchedule}</Text>
       </View>
 
       <PillPack
         doses={doses}
         label={copy.showcasePack}
         onValueChange={setTakenIds}
-        style={looks.pack}
+        style={styles.pack}
         value={takenIds}
       />
 
-      <View style={looks.summary}>
-        <View style={looks.heading}>
-          <Text style={looks.count}>
+      <View style={styles.summary}>
+        <View style={styles.heading}>
+          <Text style={styles.count}>
             {`${takenIds.length} ${copy.showcaseOf} ${PACK_DAYS} ${copy.showcaseTaken}`}
           </Text>
-          <Text style={looks.line}>
+          <Text style={styles.line}>
             {`${copy.showcaseRefill} ${FIRST_DATE + firstDayWithout} ${copy.showcaseMonth}`}
           </Text>
         </View>
@@ -119,7 +119,7 @@ function nameDay(dayIndex: number): string {
   return `${weekday?.name} ${FIRST_DATE + dayIndex} ${copy.showcaseMonth}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexShrink: 1,
     gap: 4,

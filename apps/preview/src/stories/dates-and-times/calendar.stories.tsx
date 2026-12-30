@@ -92,7 +92,7 @@ function ChosenSpanLine({ span }: ChosenSpanLineProps) {
     return null
   }
 
-  return <Text style={looks.chosenLine}>{copy.bothEndsChosen}</Text>
+  return <Text style={styles.chosenLine}>{copy.bothEndsChosen}</Text>
 }
 
 function RangeCalendar() {
@@ -103,7 +103,7 @@ function RangeCalendar() {
   }
 
   return (
-    <View style={looks.story}>
+    <View style={styles.story}>
       <Calendar
         mode="range"
         onValueChange={handleSpanSelect}
@@ -137,7 +137,7 @@ function ChosenTodayLine({ day }: ChosenTodayLineProps) {
     return null
   }
 
-  return <Text style={looks.chosenLine}>{copy.todayChosen}</Text>
+  return <Text style={styles.chosenLine}>{copy.todayChosen}</Text>
 }
 
 function TodayCalendar() {
@@ -148,7 +148,7 @@ function TodayCalendar() {
   }
 
   return (
-    <View style={looks.story}>
+    <View style={styles.story}>
       <Calendar onValueChange={handleDaySelect} value={selectedDay} showToday />
       <ChosenTodayLine day={selectedDay} />
     </View>
@@ -208,7 +208,7 @@ export const Today: Story = {
   play: chooseToday,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   story: {
     gap: design.dialogGap,
   },

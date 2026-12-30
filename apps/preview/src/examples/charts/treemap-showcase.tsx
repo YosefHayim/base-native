@@ -15,7 +15,7 @@ export function TreemapShowcase() {
         parts={copy.spending}
       />
 
-      <Text style={looks.note}>{copy.showcaseSubtitle}</Text>
+      <Text style={styles.note}>{copy.showcaseSubtitle}</Text>
     </ShowcaseSheet>
   )
 }
@@ -24,7 +24,7 @@ export function writeEuros(amount: number) {
   return copy.money.replace('{amount}', amount.toLocaleString('en-GB'))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   note: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

@@ -40,7 +40,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Button } from '@/components/ui/buttons/button'
 import type { Design } from '@/components/ui/design/design'
-import { useLooks } from '@/components/ui/design/design-provider'
+import { useStyles } from '@/components/ui/design/design-provider'
 import { TextField } from '@/components/ui/fields/text-field'
 import { Text } from '@/components/ui/words-and-labels/text'
 
@@ -50,7 +50,7 @@ interface NamePageProps {
 
 export function NamePage({ onSave }: NamePageProps) {
   const insets = useSafeAreaInsets()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [name, setName] = useState('')
 
   function saveName() {
@@ -60,13 +60,13 @@ export function NamePage({ onSave }: NamePageProps) {
   return (
     <KeyboardAvoidingView
       behavior="padding"
-      style={[looks.page, { paddingTop: insets.top }]}
+      style={[styles.page, { paddingTop: insets.top }]}
     >
       <ScrollView
-        contentContainerStyle={looks.content}
+        contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <Text role="heading" style={looks.title}>
+        <Text role="heading" style={styles.title}>
           Your name
         </Text>
         <TextField
@@ -77,12 +77,12 @@ export function NamePage({ onSave }: NamePageProps) {
         />
       </ScrollView>
 
-      <View style={[looks.footer, { paddingBottom: insets.bottom + 16 }]}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
         <Button
           disabled={name == ''}
           label="Save"
           size="lg"
-          style={looks.mainButton}
+          style={styles.mainButton}
           onPress={saveName}
         />
       </View>
@@ -90,7 +90,7 @@ export function NamePage({ onSave }: NamePageProps) {
   )
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   return StyleSheet.create({
     page: {
       flex: 1,
@@ -123,7 +123,7 @@ function describeLooks(design: Design) {
 }
 ```
 
-`describeLooks` stands outside the component, because its styles are kept per design.
+`createStyles` stands outside the component, because its styles are kept per design.
 
 A `section-list`, a chat and every other component that scrolls by itself stands beside a `ScrollView`, never inside it, and gets `style={{ flex: 1 }}`.
 

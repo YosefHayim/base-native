@@ -44,7 +44,7 @@ export function GuestAge({
         value={writeAge(age)}
         onValueChange={handleValueChange}
       >
-        <SelectTrigger label={name} style={looks.trigger}>
+        <SelectTrigger label={name} style={styles.trigger}>
           <SelectValue placeholder={words.chooseAge} />
         </SelectTrigger>
 
@@ -73,7 +73,7 @@ function writeAge(age: number | null): string {
 
 const TRIGGER_WIDTH = 120
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     width: TRIGGER_WIDTH,
   },

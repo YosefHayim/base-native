@@ -7,21 +7,21 @@ import copy from '@/copy/waiting-shutter.json'
 // A made-up feed of short videos, for behind the waiting shutter.
 export function LoopsFeed() {
   return (
-    <View style={looks.feed}>
+    <View style={styles.feed}>
       {copy.showcase.posts.map(function showPost({ id, title, views }, place) {
         return (
           <View
             key={id}
-            style={[looks.post, { backgroundColor: POST_COLORS[place] }]}
+            style={[styles.post, { backgroundColor: POST_COLORS[place] }]}
           >
             <Svg height={16} viewBox="0 0 13 16" width={13}>
               <Path d="M0 0l13 8-13 8z" fill={design.viewerInk} />
             </Svg>
             <View>
-              <Text numberOfLines={2} style={looks.title}>
+              <Text numberOfLines={2} style={styles.title}>
                 {title}
               </Text>
-              <Text style={looks.views}>{views}</Text>
+              <Text style={styles.views}>{views}</Text>
             </View>
           </View>
         )
@@ -32,7 +32,7 @@ export function LoopsFeed() {
 
 const POST_COLORS = ['#b4532a', '#2f6f73', '#5b4b8a', '#8a2f4f']
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   feed: {
     flexGrow: 1,
     flexDirection: 'row',

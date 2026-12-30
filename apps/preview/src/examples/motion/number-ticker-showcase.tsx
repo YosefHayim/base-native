@@ -20,30 +20,30 @@ export function NumberTickerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcasePlace}</Text>
+        <Text style={styles.line}>{copy.showcasePlace}</Text>
       </View>
 
-      <View style={looks.amount}>
+      <View style={styles.amount}>
         <NumberTicker format={writeDollars} size="lg" value={raisedDollars} />
         <Progress
           entrance="none"
           value={(raisedDollars / GOAL_DOLLARS) * 100}
         />
 
-        <View style={looks.underBar}>
-          <Text style={looks.line}>{copy.showcaseRaised}</Text>
+        <View style={styles.underBar}>
+          <Text style={styles.line}>{copy.showcaseRaised}</Text>
 
-          <View style={looks.givers}>
+          <View style={styles.givers}>
             <NumberTicker size="sm" value={giverCount} />
-            <Text style={looks.line}>{copy.showcaseGiversLabel}</Text>
+            <Text style={styles.line}>{copy.showcaseGiversLabel}</Text>
           </View>
         </View>
       </View>
 
-      <View style={looks.gifts}>
-        <Text style={looks.giveLabel}>{copy.showcaseGive}</Text>
+      <View style={styles.gifts}>
+        <Text style={styles.giveLabel}>{copy.showcaseGive}</Text>
 
         {copy.showcaseGifts.map(function showGift(gift) {
           function giveNow() {
@@ -52,7 +52,7 @@ export function NumberTickerShowcase() {
           }
 
           return (
-            <View key={gift.label} style={looks.gift}>
+            <View key={gift.label} style={styles.gift}>
               <Button
                 entrance="none"
                 label={gift.label}
@@ -83,7 +83,7 @@ const FIRST_RAISED = 48250
 const FIRST_GIVERS = 398
 const GOAL_DOLLARS = 60000
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

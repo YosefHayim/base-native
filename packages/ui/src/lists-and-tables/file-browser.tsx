@@ -9,7 +9,7 @@ import {
 import { Button } from '../buttons/button'
 import { SelectionBar } from '../buttons/selection-bar'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
@@ -102,7 +102,7 @@ export function FileBrowser({
   words: passedWords,
   style,
 }: FileBrowserProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const kitWords = useWords('fileBrowser', englishFileBrowserWords, passedWords)
   const formatBytes = passedWords?.formatBytes ?? readByteLabel
   const words = { ...kitWords, formatBytes }
@@ -291,7 +291,7 @@ export function FileBrowser({
   }
 
   return (
-    <View style={[looks.browser, style]}>
+    <View style={[styles.browser, style]}>
       <Announcement words={spokenFolder} />
 
       <PathBar
@@ -346,7 +346,7 @@ export function FileBrowser({
           {status == 'ready' && inFolder.length > 0 && (
             <View
               accessibilityRole="list"
-              style={[looks.entries, layout == 'grid' && looks.grid]}
+              style={[styles.entries, layout == 'grid' && styles.grid]}
             >
               {shownEntries.map(function showEntry(entry) {
                 return (
@@ -372,7 +372,7 @@ export function FileBrowser({
           )}
 
           {status == 'ready' && orderedEntries.length > mostShown && (
-            <View style={looks.more}>
+            <View style={styles.more}>
               <Button
                 entrance="none"
                 label={words.more}
@@ -391,7 +391,7 @@ export function FileBrowser({
           count={keptIds.length}
           words={{ selected: words.formatChosen }}
           onClear={stopChoosing}
-          style={looks.selectionBar}
+          style={styles.selectionBar}
         />
       )}
     </View>
@@ -405,14 +405,14 @@ interface FolderNoteProps {
 }
 
 function FolderNote({ title, note, children }: FolderNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.note}>
+    <View style={styles.note}>
       <FolderPicture papers={[]} width={72} />
-      <View style={looks.noteWords}>
-        <Text style={looks.noteTitle}>{title}</Text>
-        {note != null && <Text style={looks.noteLine}>{note}</Text>}
+      <View style={styles.noteWords}>
+        <Text style={styles.noteTitle}>{title}</Text>
+        {note != null && <Text style={styles.noteLine}>{note}</Text>}
       </View>
       {children}
     </View>
@@ -424,20 +424,20 @@ interface LoadingRowsProps {
 }
 
 function LoadingRows({ label }: LoadingRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={label} role="status" style={looks.entries}>
+    <View accessibilityLabel={label} role="status" style={styles.entries}>
       {LOADING_ROWS.map(function showRow(nameWidth) {
         return (
-          <View key={nameWidth} style={looks.loadingRow}>
-            <Skeleton entrance="none" style={looks.loadingPicture} />
-            <View style={looks.loadingWords}>
+          <View key={nameWidth} style={styles.loadingRow}>
+            <Skeleton entrance="none" style={styles.loadingPicture} />
+            <View style={styles.loadingWords}>
               <Skeleton
                 entrance="none"
-                style={[looks.loadingName, { width: nameWidth }]}
+                style={[styles.loadingName, { width: nameWidth }]}
               />
-              <Skeleton entrance="none" style={looks.loadingFacts} />
+              <Skeleton entrance="none" style={styles.loadingFacts} />
             </View>
           </View>
         )
@@ -450,8 +450,8 @@ const ENTRIES_AT_ONCE = 60
 const LEAST_TILE_WIDTH = 92
 const LOADING_ROWS = [148, 112, 170, 96] as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     browser: {
       width: '100%',
       overflow: 'hidden',
@@ -527,7 +527,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

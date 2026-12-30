@@ -23,9 +23,9 @@ export function MoonDialShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{words.title}</Text>
-        <Text style={looks.line}>{words.line}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{words.title}</Text>
+        <Text style={styles.line}>{words.line}</Text>
       </View>
 
       <MoonDial
@@ -34,8 +34,8 @@ export function MoonDialShowcase() {
         value={night}
       />
 
-      <View style={looks.earth}>
-        <Text style={looks.line}>{words.earth}</Text>
+      <View style={styles.earth}>
+        <Text style={styles.line}>{words.earth}</Text>
         <ToggleGroup
           entrance="none"
           label={words.earth}
@@ -52,7 +52,7 @@ export function MoonDialShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

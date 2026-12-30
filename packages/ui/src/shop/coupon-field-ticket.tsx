@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 
@@ -29,16 +29,16 @@ export function CouponTicket({
   removeLabel,
   onRemove,
 }: CouponTicketProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isValid = problem == null
 
   function pickRemoveLook({ pressed }: PressableStateCallbackType) {
-    return [looks.remove, pressed && looks.pressed]
+    return [styles.remove, pressed && styles.pressed]
   }
 
   return (
-    <View style={looks.ticket}>
-      <View style={looks.stub}>
+    <View style={styles.ticket}>
+      <View style={styles.stub}>
         {isValid && (
           <Icon color="foreground" height={20} name="percent" width={20} />
         )}
@@ -49,14 +49,14 @@ export function CouponTicket({
 
       <TicketSeam />
 
-      <View style={looks.body}>
-        <View style={looks.words}>
-          <Text style={looks.code}>{code}</Text>
-          {isValid && <Text style={looks.savings}>{savings}</Text>}
+      <View style={styles.body}>
+        <View style={styles.words}>
+          <Text style={styles.code}>{code}</Text>
+          {isValid && <Text style={styles.savings}>{savings}</Text>}
           {isValid && description != null && (
-            <Text style={looks.description}>{description}</Text>
+            <Text style={styles.description}>{description}</Text>
           )}
-          {isValid == false && <Text style={looks.problem}>{problem}</Text>}
+          {isValid == false && <Text style={styles.problem}>{problem}</Text>}
         </View>
 
         <Pressable
@@ -76,10 +76,10 @@ export function CouponTicket({
 // other pieces of the ticket can grow with large letters, so this one can too.
 export function TicketSeam() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-hidden style={looks.seam}>
+    <View aria-hidden style={styles.seam}>
       <Svg height={BITE_RADIUS} width={SEAM_WIDTH}>
         <Path
           d={`M0 0 A${BITE_RADIUS} ${BITE_RADIUS} 0 0 0 ${SEAM_WIDTH} 0 V${BITE_RADIUS} H0 Z`}
@@ -87,9 +87,9 @@ export function TicketSeam() {
         />
       </Svg>
 
-      <View style={looks.holes}>
+      <View style={styles.holes}>
         {HOLES.map(function showHole(hole) {
-          return <View key={hole} style={looks.hole} />
+          return <View key={hole} style={styles.hole} />
         })}
       </View>
 
@@ -108,8 +108,8 @@ const SEAM_WIDTH = BITE_RADIUS * 2
 const HOLES = [1, 2, 3, 4, 5, 6]
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     ticket: {
       flexDirection: 'row',
       alignItems: 'stretch',
@@ -188,7 +188,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

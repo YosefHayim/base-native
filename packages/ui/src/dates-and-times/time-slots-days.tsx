@@ -12,7 +12,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
@@ -61,7 +61,7 @@ export function TimeSlotsDays({
   words,
   onDayPress,
 }: TimeSlotsDaysProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const locale = useLocale()
   const isRightToLeft = useRightToLeft()
@@ -238,15 +238,15 @@ export function TimeSlotsDays({
             onDayPress(dayKey)
           }}
           style={[
-            looks.cell,
-            isShown && isMarkerShown == false && looks.shownCell,
-            dayKey == chosenKey && isShown == false && looks.chosenCell,
+            styles.cell,
+            isShown && isMarkerShown == false && styles.shownCell,
+            dayKey == chosenKey && isShown == false && styles.chosenCell,
           ]}
         >
-          <Text numberOfLines={1} style={looks.weekday}>
+          <Text numberOfLines={1} style={styles.weekday}>
             {weekdayName.format(day)}
           </Text>
-          <Text style={[looks.number, isQuiet && looks.quietNumber]}>
+          <Text style={[styles.number, isQuiet && styles.quietNumber]}>
             {dayNumber.format(day)}
           </Text>
           <DayRoomMarks rooms={rooms} />
@@ -269,18 +269,18 @@ export function TimeSlotsDays({
   }
 
   return (
-    <View id={ids.frameId} style={looks.frame}>
+    <View id={ids.frameId} style={styles.frame}>
       {needsRules && (
         <FirstFrameRules rules={writeDayStepRules(ids, days.length)} />
       )}
 
-      <View style={looks.header}>
-        <Text accessibilityRole="header" numberOfLines={1} style={looks.month}>
+      <View style={styles.header}>
+        <Text accessibilityRole="header" numberOfLines={1} style={styles.month}>
           {captionDay != null && monthName.format(captionDay)}
         </Text>
 
         {(needsRules || lastOffset > 0) && (
-          <View id={ids.arrowsId} style={looks.arrows}>
+          <View id={ids.arrowsId} style={styles.arrows}>
             <Pressable
               accessibilityLabel={words.previousDays}
               accessibilityRole="button"
@@ -289,7 +289,7 @@ export function TimeSlotsDays({
               onPress={function goBack() {
                 showDays(-1)
               }}
-              style={[looks.arrow, canGoBack == false && looks.restingArrow]}
+              style={[styles.arrow, canGoBack == false && styles.restingArrow]}
             >
               <SideMark color={backColor} isLeft={isRightToLeft == false} />
             </Pressable>
@@ -301,7 +301,7 @@ export function TimeSlotsDays({
               onPress={function goOn() {
                 showDays(1)
               }}
-              style={[looks.arrow, canGoOn == false && looks.restingArrow]}
+              style={[styles.arrow, canGoOn == false && styles.restingArrow]}
             >
               <SideMark color={onColor} isLeft={isRightToLeft} />
             </Pressable>
@@ -320,7 +320,7 @@ export function TimeSlotsDays({
         ref={scroller}
         scrollEventThrottle={32}
         showsHorizontalScrollIndicator={false}
-        style={[looks.scroller, pickPhoneDirection('ltr')]}
+        style={[styles.scroller, pickPhoneDirection('ltr')]}
       >
         <View
           accessibilityLabel={words.days}
@@ -330,7 +330,7 @@ export function TimeSlotsDays({
           onLayout={measureDays}
           role="group"
           style={[
-            looks.row,
+            styles.row,
             { width: contentWidth },
             pickPhoneDirection(pickDirection(isRightToLeft)),
           ]}
@@ -343,7 +343,7 @@ export function TimeSlotsDays({
               )}
               radius={design.radiusLarge}
               raised={false}
-              style={looks.marker}
+              style={styles.marker}
               thickness={dayHeight}
             />
           )}
@@ -357,18 +357,18 @@ export function TimeSlotsDays({
 // Three short lines for the morning, the afternoon and the evening. Ink means
 // there is room, a pale line means it is taken, and no line means no times.
 export function DayRoomMarks({ rooms }: { rooms: readonly DayRoom[] }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.marks}>
+    <View style={styles.marks}>
       {rooms.map(function showMark({ part, room }) {
         return (
           <View
             key={part}
             style={[
-              looks.mark,
-              room == 'free' && looks.freeMark,
-              room == 'full' && looks.fullMark,
+              styles.mark,
+              room == 'free' && styles.freeMark,
+              room == 'full' && styles.fullMark,
             ]}
           />
         )
@@ -431,8 +431,8 @@ function pickPhoneDirection(direction: Direction) {
   return { direction }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       gap: design.captionGap,
     },
@@ -525,7 +525,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

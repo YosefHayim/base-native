@@ -6,7 +6,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
 import {
@@ -73,7 +73,7 @@ export function DepartureBoard({
   size = 'md',
   style,
 }: DepartureBoardProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
   const fullWidth = { width: measureBoard(columns, size) }
   const hasTitles = columns.some(function hasTitle(column) {
     return column.title != null
@@ -83,7 +83,7 @@ export function DepartureBoard({
     <View
       aria-label={label}
       role="list"
-      style={[looks.board, fullWidth, style]}
+      style={[styles.board, fullWidth, style]}
     >
       {hasTitles && <Titles columns={columns} size={size} />}
 
@@ -103,23 +103,23 @@ export function DepartureBoard({
 }
 
 function Titles({ columns, size }: TitlesProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
 
   return (
-    <View aria-hidden style={looks.row}>
+    <View aria-hidden style={styles.row}>
       {[...columns.entries()].map(function showTitle([position, column]) {
         return (
           <View key={position} style={describeWidth(column)}>
             <View
               style={[
-                looks.titlePlace,
-                column.align == 'end' && looks.titlePlaceAtEnd,
+                styles.titlePlace,
+                column.align == 'end' && styles.titlePlaceAtEnd,
               ]}
             >
               <Text
                 allowFontScaling={false}
                 numberOfLines={1}
-                style={looks.title}
+                style={styles.title}
               >
                 {column.title}
               </Text>
@@ -132,11 +132,11 @@ function Titles({ columns, size }: TitlesProps) {
 }
 
 function BoardRow({ columns, texts, position, size }: BoardRowProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
 
   return (
     <View role="listitem">
-      <View aria-hidden style={looks.row}>
+      <View aria-hidden style={styles.row}>
         {[...columns.entries()].map(function showWord([
           columnPosition,
           column,
@@ -156,7 +156,7 @@ function BoardRow({ columns, texts, position, size }: BoardRowProps) {
       <Text
         accessibilityLiveRegion="polite"
         numberOfLines={1}
-        style={looks.spokenText}
+        style={styles.spokenText}
       >
         {describeRow(columns, texts)}
       </Text>
@@ -165,7 +165,7 @@ function BoardRow({ columns, texts, position, size }: BoardRowProps) {
 }
 
 function BoardWord({ column, text, rowPosition, size }: BoardWordProps) {
-  const looks = useLooks(describeLooks)[size]
+  const styles = useStyles(createStyles)[size]
   const isBoardRightToLeft = useRightToLeft()
   const isTextRightToLeft = readsRightToLeft(text)
 
@@ -182,7 +182,7 @@ function BoardWord({ column, text, rowPosition, size }: BoardWordProps) {
     <View
       dir={pickWebDirection(isTextRightToLeft)}
       style={[
-        looks.word,
+        styles.word,
         describeWidth(column),
         pickPhoneDirection(isTextRightToLeft),
       ]}
@@ -276,7 +276,7 @@ function pickPhoneDirection(isRightToLeft: boolean): ViewStyle | null {
   return { direction: pickWebDirection(isRightToLeft) }
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   return {
     sm: describeSizeLooks(design, boardSizes.sm),
     md: describeSizeLooks(design, boardSizes.md),
@@ -285,7 +285,7 @@ function describeLooks(design: Design) {
 }
 
 function describeSizeLooks(design: Design, boardSize: BoardSize) {
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     board: {
       maxWidth: '100%',
       gap: boardSize.rowGap,
@@ -334,7 +334,7 @@ function describeSizeLooks(design: Design, boardSize: BoardSize) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

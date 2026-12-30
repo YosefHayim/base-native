@@ -25,7 +25,7 @@ const TRACE_SAMPLES = [
   { id: 'pending', status: 'pending', title: copy.pendingTitle },
 ] as const
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trace: {
     alignSelf: 'stretch',
     maxWidth: design.dialogMaxWidth,
@@ -52,7 +52,7 @@ function showTraceSample(sample: (typeof TRACE_SAMPLES)[number]) {
 
 function TraceStory() {
   return (
-    <Trace style={looks.trace}>
+    <Trace style={styles.trace}>
       {TRACE_SAMPLES.map(showTraceSample)}
 
       <TraceCollapsible>
@@ -84,8 +84,8 @@ export const Steps: Story = {}
 
 function PlacedTraceStory() {
   return (
-    <View style={looks.frame} testID="trace-frame">
-      <Trace style={looks.placed}>
+    <View style={styles.frame} testID="trace-frame">
+      <Trace style={styles.placed}>
         <TraceTitle>{copy.runningTitle}</TraceTitle>
         <TraceTitle>{copy.errorTitle}</TraceTitle>
       </Trace>

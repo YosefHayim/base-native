@@ -37,12 +37,12 @@ export function DepartureBoardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <View style={looks.place}>
+      <View style={styles.heading}>
+        <View style={styles.place}>
           <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcaseDay}</Text>
+          <Text style={styles.line}>{copy.showcaseDay}</Text>
         </View>
-        <Text style={looks.clock}>{shownUpdate.clock}</Text>
+        <Text style={styles.clock}>{shownUpdate.clock}</Text>
       </View>
 
       <DepartureBoard
@@ -50,11 +50,11 @@ export function DepartureBoardShowcase() {
         label={copy.showcaseBoardLabel}
         rows={shownUpdate.rows}
         size="sm"
-        style={looks.board}
+        style={styles.board}
       />
 
-      <View style={looks.update}>
-        <Text style={looks.news}>{shownUpdate.news}</Text>
+      <View style={styles.update}>
+        <Text style={styles.news}>{shownUpdate.news}</Text>
         <Button
           entrance="none"
           label={pickButtonLabel(isLastUpdate)}
@@ -73,7 +73,7 @@ function pickButtonLabel(isLastUpdate: boolean) {
   return copy.showcaseNext
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

@@ -56,7 +56,7 @@ export function FormShowcase() {
     return (
       <ShowcaseSheet>
         <ShowcaseTitle>{copy.showcaseFiled}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {merchant}, {copy.showcaseCurrency}
           {amount}
         </Text>
@@ -114,7 +114,7 @@ export function FormShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

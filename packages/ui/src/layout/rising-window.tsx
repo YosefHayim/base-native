@@ -48,19 +48,19 @@ export function RisingWindow({
       aria-hidden={isOpen == false}
       inert={isOpen == false}
       style={[
-        isAtRest == false && looks.moving,
+        isAtRest == false && styles.moving,
         isAtRest == false && { height },
-        followsContent && looks.fromBelow,
+        followsContent && styles.fromBelow,
       ]}
     >
-      <View onLayout={rememberHeight} style={looks.content}>
+      <View onLayout={rememberHeight} style={styles.content}>
         {children}
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   moving: {
     overflow: 'hidden',
   },

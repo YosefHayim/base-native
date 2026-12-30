@@ -20,7 +20,7 @@ export function AlertDialogCardPicture() {
       <StillAlertCard>
         <StillTitle>{copy.dialogTitle}</StillTitle>
         <StillNote>{copy.dialogDescription}</StillNote>
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           <Button
             entrance="none"
             label={copy.cancel}
@@ -42,7 +42,7 @@ export function AlertDialogCardPicture() {
 const cardPictureWidth = 280
 const cardPictureHeight = 184
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',

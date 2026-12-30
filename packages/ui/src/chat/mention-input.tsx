@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -94,7 +94,7 @@ export function MentionInput({
     messageField: label ?? passedWords?.messageField,
     writeMessage: placeholder ?? passedWords?.writeMessage,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const listId = useId()
   const frameRef = useRef<ViewInstance | null>(null)
@@ -246,13 +246,13 @@ export function MentionInput({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         ref={frameRef}
         style={[
-          looks.panel,
-          isFocused && activePerson == null && looks.ringed,
-          disabled && looks.disabled,
+          styles.panel,
+          isFocused && activePerson == null && styles.ringed,
+          disabled && styles.disabled,
         ]}
       >
         <MentionField
@@ -278,9 +278,9 @@ export function MentionInput({
             aria-disabled={canSend == false}
             disabled={canSend == false}
             onPress={sendMessage}
-            style={looks.touchArea}
+            style={styles.touchArea}
           >
-            <View style={[looks.send, canSend == false && looks.sendEmpty]}>
+            <View style={[styles.send, canSend == false && styles.sendEmpty]}>
               <ArrowUpMark color={pickSendInk(canSend, design)} size={18} />
             </View>
           </Pressable>
@@ -317,10 +317,10 @@ export function MentionText({
   onPersonPress,
   style,
 }: MentionTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Text style={[looks.sentWords, style]}>
+    <Text style={[styles.sentWords, style]}>
       {listPieces(message).map(function showPiece({ start, text, personId }) {
         if (personId == null) {
           return text
@@ -328,7 +328,7 @@ export function MentionText({
 
         if (onPersonPress == null) {
           return (
-            <Text key={start} style={looks.sentName}>
+            <Text key={start} style={styles.sentName}>
               {text}
             </Text>
           )
@@ -341,7 +341,7 @@ export function MentionText({
             onPress={function openPerson() {
               onPersonPress(personId)
             }}
-            style={looks.sentName}
+            style={styles.sentName}
           >
             {text}
           </Text>
@@ -381,8 +381,8 @@ function pickSendInk(canSend: boolean, design: Design): string {
   return design.mutedForeground
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       zIndex: 1,
@@ -432,7 +432,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

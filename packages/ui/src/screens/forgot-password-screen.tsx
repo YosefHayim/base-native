@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -95,7 +95,7 @@ export function ForgotPasswordScreen({
   autoFocus = true,
   style,
 }: ForgotPasswordScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownWords = useWords('forgotPasswordScreen', englishWords, words)
   const [email, setEmail] = useState(defaultEmail)
   const [sentCount, setSentCount] = useState(0)
@@ -189,12 +189,12 @@ export function ForgotPasswordScreen({
 
           <View accessibilityLiveRegion="polite">
             {isSentAgain && (
-              <Text style={[looks.quietWords, looks.centeredWords]}>
+              <Text style={[styles.quietWords, styles.centeredWords]}>
                 {shownWords.sentAgain}
               </Text>
             )}
             {problem != null && (
-              <Text style={[looks.problemWords, looks.centeredWords]}>
+              <Text style={[styles.problemWords, styles.centeredWords]}>
                 {problem.message}
               </Text>
             )}
@@ -246,12 +246,12 @@ export function ForgotPasswordScreen({
           {suggestedEmail != null && (
             <Pressable
               accessibilityRole="button"
-              style={looks.suggestion}
+              style={styles.suggestion}
               onPress={takeSuggestion}
             >
-              <Text style={looks.quietWords}>
+              <Text style={styles.quietWords}>
                 {shownWords.didYouMean}{' '}
-                <Text style={looks.suggestedEmail}>{suggestedEmail}</Text>
+                <Text style={styles.suggestedEmail}>{suggestedEmail}</Text>
               </Text>
             </Pressable>
           )}
@@ -277,8 +277,8 @@ function looksLikeEmail(email: string) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     centeredWords: {
       textAlign: 'center',
     },
@@ -304,7 +304,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

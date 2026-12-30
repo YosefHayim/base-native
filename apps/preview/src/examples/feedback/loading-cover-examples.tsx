@@ -43,12 +43,16 @@ function SalesCard({ answerMilliseconds }: SalesCardProps) {
   }
 
   return (
-    <LoadingCover busy={isCounting} label={copy.sampleLabel} style={looks.wide}>
-      <View style={looks.card}>
-        <View style={looks.words}>
-          <Text style={looks.line}>{copy.sampleTitle}</Text>
-          <Text style={looks.amount}>{amount}</Text>
-          <Text style={looks.line}>{copy.sampleLine}</Text>
+    <LoadingCover
+      busy={isCounting}
+      label={copy.sampleLabel}
+      style={styles.wide}
+    >
+      <View style={styles.card}>
+        <View style={styles.words}>
+          <Text style={styles.line}>{copy.sampleTitle}</Text>
+          <Text style={styles.amount}>{amount}</Text>
+          <Text style={styles.line}>{copy.sampleLine}</Text>
         </View>
 
         <Button
@@ -86,16 +90,16 @@ export function LoadingCoverExamples() {
 
       <ExampleGroup note={copy.placeNote} title={copy.placeTitle}>
         <ExampleCase api={copy.rowApi} name={copy.rowName} span="half">
-          <LoadingCover busy={true} label={copy.rowLabel} style={looks.wide}>
-            <View style={looks.row}>
-              <Text style={looks.rowWords}>{copy.rowWords}</Text>
+          <LoadingCover busy={true} label={copy.rowLabel} style={styles.wide}>
+            <View style={styles.row}>
+              <Text style={styles.rowWords}>{copy.rowWords}</Text>
             </View>
           </LoadingCover>
         </ExampleCase>
 
         <ExampleCase api={copy.roundApi} name={copy.roundName} span="half">
           <LoadingCover busy={true} label={copy.roundLabel}>
-            <View style={looks.picture}>
+            <View style={styles.picture}>
               <Avatar entrance="none" name={copy.roundPerson} size="xl" />
             </View>
           </LoadingCover>
@@ -105,7 +109,7 @@ export function LoadingCoverExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     width: '100%',
     maxWidth: 300,

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
@@ -44,7 +44,7 @@ export function ActivityPile({
   hasHistory,
   lineTops,
 }: ActivityPileProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [firstChangeIds] = useState(function rememberFirstChanges() {
     return changes.map(function readId({ id }) {
@@ -72,7 +72,7 @@ export function ActivityPile({
   }
 
   return (
-    <View aria-hidden={true} style={looks.rail}>
+    <View aria-hidden={true} style={styles.rail}>
       {drawnPlaces.map(function showPerson(place) {
         return (
           <Person
@@ -89,7 +89,7 @@ export function ActivityPile({
 }
 
 function Person({ place, lineTop, pileTop, isNewcomer }: PersonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { change, depth, isSeenInPile } = place
 
@@ -129,7 +129,7 @@ function Person({ place, lineTop, pileTop, isNewcomer }: PersonProps) {
   return (
     <Animated.View
       style={[
-        looks.person,
+        styles.person,
         { zIndex: MOST_PEOPLE_IN_PILE - depth },
         {
           opacity: movingOpacity,
@@ -141,7 +141,7 @@ function Person({ place, lineTop, pileTop, isNewcomer }: PersonProps) {
         {change.photo != null && <AvatarImage src={change.photo} />}
       </Avatar>
 
-      <Animated.View style={[looks.cover, { opacity: movingCover }]} />
+      <Animated.View style={[styles.cover, { opacity: movingCover }]} />
     </Animated.View>
   )
 }
@@ -201,8 +201,8 @@ const NEWCOMER_DROP = 14
 // Keeps two faces apart where one covers the other.
 const GAP_AROUND_FACE = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rail: {
       width: pickAvatarSize('md', design),
     },
@@ -225,7 +225,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -15,7 +15,7 @@ const chosenStart = new Date('2027-03-16T10:00:00Z')
 
 export function TimeSlotsCardPicture() {
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       <TimeSlots
         clock={24}
         slots={slots}
@@ -26,7 +26,7 @@ export function TimeSlotsCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 240,
     alignSelf: 'center',

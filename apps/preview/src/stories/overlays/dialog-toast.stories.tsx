@@ -121,7 +121,7 @@ async function neverCoverTheButtons({ userEvent }: PlayStep) {
 
 const WINDOW_TITLE = 'Your order'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   roomForTheRing: {
     padding: 8,
   },
@@ -151,7 +151,7 @@ function ToastFromCommandDialog() {
         title={WINDOW_TITLE}
         onOpenChange={keepOpen}
       >
-        <View style={looks.roomForTheRing}>
+        <View style={styles.roomForTheRing}>
           <Button label={copy.save} onPress={saveName} />
         </View>
       </CommandDialog>

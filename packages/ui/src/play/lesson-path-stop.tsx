@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -46,7 +46,7 @@ export function LessonPathStop({
   spokenLabel,
   onPress,
 }: LessonPathStopProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { x, y } = placeStop(index, width)
   const isLocked = state == 'locked'
   const isAtStart = isOnStartSide(index)
@@ -63,7 +63,7 @@ export function LessonPathStop({
   }
 
   return (
-    <View role="listitem" style={[looks.place, place]}>
+    <View role="listitem" style={[styles.place, place]}>
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="button"
@@ -73,13 +73,13 @@ export function LessonPathStop({
         onPress={onPress}
         style={function pickStopLook({ pressed }) {
           return [
-            looks.stop,
-            isAtStart == false && looks.mirroredStop,
-            pressed && looks.pressed,
+            styles.stop,
+            isAtStart == false && styles.mirroredStop,
+            pressed && styles.pressed,
           ]
         }}
       >
-        <View style={looks.markerBox}>
+        <View style={styles.markerBox}>
           {state == 'current' && <BreathingLight />}
           <Marker state={state} step={step} />
         </View>
@@ -91,27 +91,27 @@ export function LessonPathStop({
 }
 
 function StepWords({ step, state, startLabel }: StepWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isCurrent = state == 'current'
 
   return (
-    <View style={[looks.words, isCurrent && looks.currentWords]}>
+    <View style={[styles.words, isCurrent && styles.currentWords]}>
       <Text
         numberOfLines={2}
-        style={[looks.label, state == 'locked' && looks.lockedLabel]}
+        style={[styles.label, state == 'locked' && styles.lockedLabel]}
       >
         {step.label}
       </Text>
 
       {step.description != null && (
-        <Text numberOfLines={1} style={looks.description}>
+        <Text numberOfLines={1} style={styles.description}>
           {step.description}
         </Text>
       )}
 
       {isCurrent && startLabel != '' && (
-        <View style={looks.start}>
-          <Text style={looks.startLabel}>{startLabel}</Text>
+        <View style={styles.start}>
+          <Text style={styles.startLabel}>{startLabel}</Text>
           <Icon
             color="primaryInk"
             height={14}
@@ -128,7 +128,7 @@ function StepWords({ step, state, startLabel }: StepWordsProps) {
 // A lesson is a round stone, a test stands on its corner, a reward is a box. So
 // what waits ahead is told by its shape, also while it is locked.
 function Marker({ step, state }: MarkerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const kind = step.kind ?? 'lesson'
   const isLocked = state == 'locked'
   const iconName = pickIcon(step, state)
@@ -142,15 +142,15 @@ function Marker({ step, state }: MarkerProps) {
   return (
     <View
       style={[
-        looks.marker,
-        kind == 'lesson' && looks.lesson,
-        kind == 'test' && looks.test,
-        kind == 'reward' && looks.reward,
-        isLocked && looks.locked,
+        styles.marker,
+        kind == 'lesson' && styles.lesson,
+        kind == 'test' && styles.test,
+        kind == 'reward' && styles.reward,
+        isLocked && styles.locked,
       ]}
     >
       {iconName != null && (
-        <View style={kind == 'test' && looks.upright}>
+        <View style={kind == 'test' && styles.upright}>
           <Icon
             color={ink}
             height={16}
@@ -162,7 +162,7 @@ function Marker({ step, state }: MarkerProps) {
       )}
 
       {iconName == null && (
-        <View style={[looks.core, isLocked && looks.lockedCore]} />
+        <View style={[styles.core, isLocked && styles.lockedCore]} />
       )}
     </View>
   )
@@ -187,7 +187,7 @@ function pickIcon(step: LessonStep, state: LessonStepState): IconName | null {
 
 // Two soft rings that open and fade, at the pace of a calm breath.
 function BreathingLight() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const breath = useAnimatedValue(0)
 
@@ -235,16 +235,16 @@ function BreathingLight() {
   })
 
   return (
-    <View pointerEvents="none" style={looks.lightPlace}>
+    <View pointerEvents="none" style={styles.lightPlace}>
       <Animated.View
         style={[
-          looks.light,
-          looks.farLight,
+          styles.light,
+          styles.farLight,
           { transform: [{ scale: farScale }] },
         ]}
       />
       <Animated.View
-        style={[looks.light, { transform: [{ scale: nearScale }] }]}
+        style={[styles.light, { transform: [{ scale: nearScale }] }]}
       />
     </View>
   )
@@ -253,8 +253,8 @@ function BreathingLight() {
 const MARKER_BOX = 60
 const BREATH_MILLISECONDS = 1900
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       height: STEP_HEIGHT,
@@ -386,7 +386,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

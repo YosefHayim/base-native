@@ -1,7 +1,7 @@
 import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -27,7 +27,7 @@ export function EventCalendarPage({
   isRightToLeft,
   children,
 }: EventCalendarPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const shift = useAnimatedValue(0)
   const opacity = useAnimatedValue(1)
@@ -80,7 +80,7 @@ export function EventCalendarPage({
 
   return (
     <Animated.View
-      style={[looks.page, { opacity, transform: [{ translateX: shift }] }]}
+      style={[styles.page, { opacity, transform: [{ translateX: shift }] }]}
     >
       {children}
     </Animated.View>
@@ -105,14 +105,14 @@ export function EventDayStrip({
   tools,
   onDayPress,
 }: EventDayStripProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { writer, words, now } = tools
   const shownColumns = shownDays.map(function readDay(day) {
     return day.getTime()
   })
 
   return (
-    <View style={looks.strip}>
+    <View style={styles.strip}>
       {weekDays.map(function drawDay(day) {
         const eventCount = listEventsOfDay(events, day).length
         const isChosen = countDaysBetween(day, date) == 0
@@ -132,17 +132,17 @@ export function EventDayStrip({
             key={day.getTime()}
             onPress={pressDay}
             style={[
-              looks.stripDay,
-              position != -1 && looks.shownDay,
-              isFirst && looks.firstShownDay,
-              isLast && position != -1 && looks.lastShownDay,
+              styles.stripDay,
+              position != -1 && styles.shownDay,
+              isFirst && styles.firstShownDay,
+              isLast && position != -1 && styles.lastShownDay,
             ]}
           >
-            <Text aria-hidden style={looks.stripWeekday}>
+            <Text aria-hidden style={styles.stripWeekday}>
               {writer.narrowWeekday(day)}
             </Text>
             <DayNumber day={day} now={now} />
-            <View style={[looks.dot, eventCount == 0 && looks.noDot]} />
+            <View style={[styles.dot, eventCount == 0 && styles.noDot]} />
           </Pressable>
         )
       })}
@@ -150,8 +150,8 @@ export function EventDayStrip({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       flex: 1,
       minHeight: 0,
@@ -195,7 +195,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

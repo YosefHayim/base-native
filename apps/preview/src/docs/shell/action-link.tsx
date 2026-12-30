@@ -17,15 +17,15 @@ export function ActionLink({ href, label, size }: ActionLinkProps) {
   return (
     <HoverLink
       href={href}
-      hoveredStyle={looks.hovered}
-      style={[looks.link, isSmall && looks.smallLink]}
+      hoveredStyle={styles.hovered}
+      style={[styles.link, isSmall && styles.smallLink]}
     >
-      <Text style={[looks.label, isSmall && looks.smallLabel]}>{label}</Text>
+      <Text style={[styles.label, isSmall && styles.smallLabel]}>{label}</Text>
     </HoverLink>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   link: {
     height: 44,
     alignItems: 'center',

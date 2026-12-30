@@ -92,14 +92,14 @@ async function useTheKeyboard({ canvas, userEvent }: PlayStep) {
 
 function LongPage() {
   return (
-    <ScrollView accessibilityLabel={LONG_PAGE} style={looks.page}>
-      <TextInput accessibilityLabel={QUESTION_FIELD} style={looks.field} />
+    <ScrollView accessibilityLabel={LONG_PAGE} style={styles.page}>
+      <TextInput accessibilityLabel={QUESTION_FIELD} style={styles.field} />
       <Button entrance="none" label={SHARE} />
-      <Text style={looks.words}>
+      <Text style={styles.words}>
         {copy.oneSentence}
         <SourcePeek label="1" sources={copy.sources.slice(0, 1)} />
       </Text>
-      <View style={looks.longText} />
+      <View style={styles.longText} />
     </ScrollView>
   )
 }
@@ -184,12 +184,12 @@ function waitLongerThanTheCardWould() {
 
 function TwoLines() {
   return (
-    <View style={looks.lines}>
+    <View style={styles.lines}>
       <View accessibilityLabel={PLAIN_LINE}>
-        <Text style={looks.words}>{copy.oneSentence}</Text>
+        <Text style={styles.words}>{copy.oneSentence}</Text>
       </View>
       <View accessibilityLabel={NUMBERED_LINE}>
-        <Text style={looks.words}>
+        <Text style={styles.words}>
           {copy.oneSentence}
           <SourcePeek label="1" sources={copy.sources} />
         </Text>
@@ -205,7 +205,7 @@ async function measureLines({ canvas }: PlayStep) {
   await expect(numbered.height).toBe(plain.height)
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     height: 400,
   },

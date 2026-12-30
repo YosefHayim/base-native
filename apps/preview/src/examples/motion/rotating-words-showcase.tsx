@@ -36,11 +36,11 @@ export function RotatingWordsShowcase() {
       />
 
       <CrossFade name={word}>
-        <View style={looks.places}>
+        <View style={styles.places}>
           {choice?.places.map(function showPlace(place) {
             return (
-              <View key={place} style={looks.place}>
-                <Text style={looks.placeName}>{place}</Text>
+              <View key={place} style={styles.place}>
+                <Text style={styles.placeName}>{place}</Text>
               </View>
             )
           })}
@@ -57,7 +57,7 @@ export function RotatingWordsShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   places: {
     gap: 8,
   },

@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TextInput } from '../words-and-labels/text'
 import { splitFieldLook } from './android-field-look'
@@ -41,7 +41,7 @@ export function Textarea({
   style,
   entrance,
 }: TextareaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isFocused, setIsFocused] = useState(false)
   const isFieldDisabled = disabled
@@ -77,10 +77,10 @@ export function Textarea({
   }
 
   const wholeLook = [
-    looks.field,
-    isFocused && looks.focused,
-    invalid && looks.invalid,
-    isFieldDisabled && looks.disabled,
+    styles.field,
+    isFocused && styles.focused,
+    invalid && styles.invalid,
+    isFieldDisabled && styles.disabled,
     style,
   ]
 
@@ -88,14 +88,14 @@ export function Textarea({
     const { frameLook, wordsLook } = splitFieldLook(wholeLook)
 
     return (
-      <Entrance preset={entrance} style={looks.fill}>
+      <Entrance preset={entrance} style={styles.fill}>
         <View style={frameLook}>{showField(wordsLook)}</View>
       </Entrance>
     )
   }
 
   return (
-    <Entrance preset={entrance} style={looks.fill}>
+    <Entrance preset={entrance} style={styles.fill}>
       {showField(wholeLook)}
     </Entrance>
   )
@@ -104,8 +104,8 @@ export function Textarea({
 const textareaMinHeight = 64
 const textareaLineHeight = 20
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       width: '100%',
     },
@@ -139,7 +139,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Leave a missing string off the field so TextInput stays uncontrolled.
@@ -199,4 +199,4 @@ function includePlaceholder(
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

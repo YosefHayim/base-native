@@ -13,12 +13,12 @@ export function OfflineOutboxCardPicture() {
     <OfflineOutbox
       items={CARD_PICTURE_CHANGES}
       online={false}
-      style={looks.card}
+      style={styles.card}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 200,
     alignSelf: 'center',

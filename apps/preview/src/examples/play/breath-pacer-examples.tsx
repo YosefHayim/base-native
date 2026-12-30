@@ -94,7 +94,7 @@ function OneCalmBreath() {
   }
 
   return (
-    <View style={looks.pacerAndButton}>
+    <View style={styles.pacerAndButton}>
       <BreathPacer
         onRunningChange={setIsRunning}
         pattern={evenPattern}
@@ -115,7 +115,7 @@ function OneCalmBreath() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pacerAndButton: {
     alignItems: 'center',
     gap: 18,

@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -147,7 +147,7 @@ function DayPicker({
   words,
   onDayChange,
 }: DayPickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fieldRef = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
 
@@ -184,7 +184,7 @@ function DayPicker({
   }
 
   return (
-    <View ref={fieldRef} collapsable={false} style={looks.field}>
+    <View ref={fieldRef} collapsable={false} style={styles.field}>
       <DayField
         day={day}
         isOpen={isOpen}
@@ -203,15 +203,15 @@ function DayPicker({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     field: {
       width: '100%',
       maxWidth: design.dialogMaxWidth,
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

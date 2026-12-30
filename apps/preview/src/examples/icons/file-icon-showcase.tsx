@@ -32,7 +32,7 @@ export function FileIconShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.list}>
+      <View style={styles.list}>
         {copy.showcaseFiles.map(function showFile(file) {
           return (
             <FileRow
@@ -55,10 +55,10 @@ function FileRow({ file, isChosen, onChoose }: FileRowProps) {
 
   function pickRowLook() {
     if (isChosen) {
-      return [looks.row, looks.chosen]
+      return [styles.row, styles.chosen]
     }
 
-    return looks.row
+    return styles.row
   }
 
   return (
@@ -69,17 +69,17 @@ function FileRow({ file, isChosen, onChoose }: FileRowProps) {
       onPress={handlePress}
     >
       <FileIcon entrance="none" kind={file.kind} />
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.name}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.name}>
           {file.title}
         </Text>
-        <Text style={looks.size}>{file.size}</Text>
+        <Text style={styles.size}>{file.size}</Text>
       </View>
     </Pressable>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     gap: 4,
   },

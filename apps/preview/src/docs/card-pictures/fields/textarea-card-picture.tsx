@@ -5,13 +5,13 @@ import copy from '@/copy/textarea.json'
 
 export function TextareaCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Textarea entrance="none" placeholder={copy.placeholder} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

@@ -8,7 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -88,7 +92,7 @@ export function AddressBook({
   style,
   entrance,
 }: AddressBookProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords('addressBook', englishWords, passedWords)
   const title = label ?? words.sendTo
@@ -280,24 +284,24 @@ export function AddressBook({
   }
 
   function pickAddLook({ pressed }: PressableStateCallbackType) {
-    return [looks.add, pressed && looks.pressed]
+    return [styles.add, pressed && styles.pressed]
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
-      <Text style={looks.title}>{title}</Text>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
+      <Text style={styles.title}>{title}</Text>
 
-      <View {...pressParts} style={looks.list}>
+      <View {...pressParts} style={styles.list}>
         <View accessibilityLabel={title} role="radiogroup">
           {shownAddresses.map(function showAddress(address, place) {
             return (
-              <View key={address.id} style={place > 0 && looks.ruled}>
+              <View key={address.id} style={place > 0 && styles.ruled}>
                 <CrossFade name={removals[address.id] ?? 'address'}>
                   {showRow(address)}
                 </CrossFade>
 
                 {address.id == removal.failedId && (
-                  <Text style={looks.failed}>{words.notRemoved}</Text>
+                  <Text style={styles.failed}>{words.notRemoved}</Text>
                 )}
               </View>
             )
@@ -305,11 +309,11 @@ export function AddressBook({
         </View>
 
         {shownAddresses.length == 0 && (
-          <Text style={looks.empty}>{words.empty}</Text>
+          <Text style={styles.empty}>{words.empty}</Text>
         )}
 
         {onAddPress != null && (
-          <View style={looks.ruled}>
+          <View style={styles.ruled}>
             <Pressable
               accessibilityLabel={words.add}
               accessibilityRole="button"
@@ -317,7 +321,7 @@ export function AddressBook({
               onPress={onAddPress}
             >
               <Icon color="foreground" height={20} name="plus" width={20} />
-              <Text style={looks.addLabel}>{words.add}</Text>
+              <Text style={styles.addLabel}>{words.add}</Text>
             </Pressable>
           </View>
         )}
@@ -373,8 +377,8 @@ function pickHandler(
   return undefined
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -430,7 +434,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

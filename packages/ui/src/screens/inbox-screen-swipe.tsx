@@ -11,9 +11,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
@@ -61,7 +61,7 @@ export function InboxSwipe({
   onOpenChange,
   onPulledChange,
 }: InboxSwipeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
@@ -263,7 +263,7 @@ export function InboxSwipe({
   }
 
   return (
-    <View style={looks.row} onLayout={measureRow} {...touches}>
+    <View style={styles.row} onLayout={measureRow} {...touches}>
       {showsActions && startAction != null && (
         <StartMark action={startAction} isReady={isReadyToStart} pull={pull} />
       )}
@@ -282,7 +282,7 @@ export function InboxSwipe({
 
       <Animated.View
         style={[
-          looks.face,
+          styles.face,
           { transform: [{ translateX: Animated.multiply(pull, direction) }] },
         ]}
       >
@@ -300,7 +300,7 @@ interface StartMarkProps {
 
 // Turns to the accent once letting go does something.
 function StartMark({ action, isReady, pull }: StartMarkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let ink = design.secondaryForeground
 
@@ -317,11 +317,11 @@ function StartMark({ action, isReady, pull }: StartMarkProps) {
   return (
     <Animated.View
       aria-hidden={true}
-      style={[looks.startSide, isReady && looks.mainButton, { opacity }]}
+      style={[styles.startSide, isReady && styles.mainButton, { opacity }]}
     >
-      <View style={looks.button}>
+      <View style={styles.button}>
         <Icon color={ink} height={22} name={action.icon} width={22} />
-        <Text numberOfLines={1} style={[looks.buttonLabel, { color: ink }]}>
+        <Text numberOfLines={1} style={[styles.buttonLabel, { color: ink }]}>
           {action.label}
         </Text>
       </View>
@@ -342,7 +342,7 @@ function EndButtons({
   pull,
   onAct,
 }: EndButtonsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lastAction = actions.at(-1)
   // The ground goes on in the color of the button beside it.
   const hasMainGround = isPulledAllTheWay || actions.length == 1
@@ -355,7 +355,7 @@ function EndButtons({
 
   return (
     <Animated.View
-      style={[looks.endSide, hasMainGround && looks.mainButton, { opacity }]}
+      style={[styles.endSide, hasMainGround && styles.mainButton, { opacity }]}
     >
       {actions.map(function showAction(action) {
         const isLast = action == lastAction
@@ -382,7 +382,7 @@ interface EndButtonProps {
 }
 
 function EndButton({ action, isMain, isHidden, onAct }: EndButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   let ink = design.secondaryForeground
 
@@ -397,10 +397,10 @@ function EndButton({ action, isMain, isHidden, onAct }: EndButtonProps) {
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.button,
-      isMain && looks.mainButton,
-      isHidden && looks.hidden,
-      pressed && looks.pressed,
+      styles.button,
+      isMain && styles.mainButton,
+      isHidden && styles.hidden,
+      pressed && styles.pressed,
     ]
   }
 
@@ -412,7 +412,7 @@ function EndButton({ action, isMain, isHidden, onAct }: EndButtonProps) {
       onPress={act}
     >
       <Icon color={ink} height={22} name={action.icon} width={22} />
-      <Text numberOfLines={1} style={[looks.buttonLabel, { color: ink }]}>
+      <Text numberOfLines={1} style={[styles.buttonLabel, { color: ink }]}>
         {action.label}
       </Text>
     </Pressable>
@@ -450,8 +450,8 @@ const DRAG_SLOP = 8
 const SETTLE_MILLISECONDS = 220
 const WAY_BACK_MILLISECONDS = 400
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       overflow: 'hidden',
       ...scrollsUpAndDown,
@@ -493,7 +493,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

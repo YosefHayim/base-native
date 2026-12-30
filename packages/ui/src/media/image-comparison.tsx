@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { type Direction, useDirection } from '../design/direction'
 import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -68,7 +68,7 @@ export function ImageComparison({
   style,
   entrance,
 }: ImageComparisonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const direction = useDirection()
   const [currentPercent, setCurrentPercent] = useOwnValue(
     value,
@@ -191,7 +191,7 @@ export function ImageComparison({
   // The pictures ignore touches, so a tap is measured from the edge of the
   // control and a browser does not start to drag the picture itself.
   return (
-    <Entrance preset={entrance} style={[looks.root, style]}>
+    <Entrance preset={entrance} style={[styles.root, style]}>
       <View {...frameTouches}>
         <View
           accessibilityActions={ADJUST_ACTIONS}
@@ -206,24 +206,24 @@ export function ImageComparison({
           onAccessibilityAction={handleAccessibilityAction}
           onKeyDown={handleKeyDown}
           onLayout={rememberWidth}
-          style={[looks.frame, disabled && looks.frameDisabled]}
+          style={[styles.frame, disabled && styles.frameDisabled]}
           tabIndex={pickTabIndex(disabled)}
           {...pictureTouches}
         >
-          <View style={looks.still}>
+          <View style={styles.still}>
             {after}
             <CornerLabel corner="end" label={afterLabel} />
           </View>
 
-          <View style={[looks.uncovered, { width: `${percent}%` }]}>
-            <View style={[looks.fullWidth, { width: readFullWidth(percent) }]}>
+          <View style={[styles.uncovered, { width: `${percent}%` }]}>
+            <View style={[styles.fullWidth, { width: readFullWidth(percent) }]}>
               {before}
               <CornerLabel corner="start" label={beforeLabel} />
             </View>
           </View>
 
-          <View style={[looks.divider, { start: `${percent}%` }]}>
-            <View style={looks.handle}>
+          <View style={[styles.divider, { start: `${percent}%` }]}>
+            <View style={styles.handle}>
               <HandleArrows />
             </View>
           </View>
@@ -234,15 +234,15 @@ export function ImageComparison({
 }
 
 function CornerLabel({ label, corner }: CornerLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (label == null) {
     return null
   }
 
   return (
-    <View style={[looks.label, pickCornerLook(corner, looks)]}>
-      <Text numberOfLines={1} style={looks.labelWords}>
+    <View style={[styles.label, pickCornerLook(corner, styles)]}>
+      <Text numberOfLines={1} style={styles.labelWords}>
         {label}
       </Text>
     </View>
@@ -272,8 +272,8 @@ const SHORTEST_DRAG = 4
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
     },
@@ -349,18 +349,18 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickCornerLook(corner: 'start' | 'end', looks: Looks) {
+function pickCornerLook(corner: 'start' | 'end', styles: Styles) {
   switch (corner) {
     case 'start':
-      return looks.labelAtStart
+      return styles.labelAtStart
 
     case 'end':
-      return looks.labelAtEnd
+      return styles.labelAtEnd
   }
 }
 
@@ -483,4 +483,4 @@ function pickForwardKey(direction: Direction) {
   return 'ArrowRight'
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

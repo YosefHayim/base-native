@@ -62,12 +62,12 @@ export function ProfileHeaderShowcase() {
         value={orderState}
       />
 
-      <View style={looks.lines}>
+      <View style={styles.lines}>
         {copy.orderLines.map(function toLine(line) {
           return (
-            <View key={line.name} style={looks.line}>
-              <Text style={looks.name}>{line.name}</Text>
-              <Text style={looks.price}>{line.price}</Text>
+            <View key={line.name} style={styles.line}>
+              <Text style={styles.name}>{line.name}</Text>
+              <Text style={styles.price}>{line.price}</Text>
             </View>
           )
         })}
@@ -75,14 +75,14 @@ export function ProfileHeaderShowcase() {
 
       <View accessibilityLiveRegion="polite">
         <CrossFade name={note}>
-          <Text style={looks.note}>{note}</Text>
+          <Text style={styles.note}>{note}</Text>
         </CrossFade>
       </View>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   lines: {
     borderTopWidth: 1,
     borderTopColor: design.border,

@@ -19,9 +19,9 @@ export function NewsLetter() {
       sealLetter={letter.seal}
       words={{ putBack: letter.putBack }}
     >
-      <View style={looks.letter}>
-        <Text style={looks.sender}>{letter.sender}</Text>
-        <Text style={looks.title}>{letter.title}</Text>
+      <View style={styles.letter}>
+        <Text style={styles.sender}>{letter.sender}</Text>
+        <Text style={styles.title}>{letter.title}</Text>
         {newsMessages.filter(hasStarted).map(function showNews({
           id,
           text,
@@ -29,14 +29,14 @@ export function NewsLetter() {
           href,
         }) {
           return (
-            <View key={id} style={looks.news}>
-              <Text style={looks.text}>{text}</Text>
+            <View key={id} style={styles.news}>
+              <Text style={styles.text}>{text}</Text>
               <HoverLink
                 href={href}
-                hoveredStyle={looks.hoveredLink}
-                style={looks.link}
+                hoveredStyle={styles.hoveredLink}
+                style={styles.link}
               >
-                <Text style={looks.linkWords}>{linkLabel}</Text>
+                <Text style={styles.linkWords}>{linkLabel}</Text>
               </HoverLink>
             </View>
           )
@@ -50,7 +50,7 @@ function hasStarted({ from }: NewsMessage) {
   return new Date(from) <= new Date()
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   letter: {
     alignItems: 'stretch',
   },

@@ -1,7 +1,7 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -24,23 +24,23 @@ export function CreditCard({
   style,
   entrance,
 }: CreditCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const defaultCardWidth = 280
   // The ISO ID-1 size of a bank card, height over width.
   const cardHeightRatio = 53.98 / 85.6
   const drawnWidth = width ?? defaultCardWidth
   const drawnHeight = drawnWidth * cardHeightRatio
   const cardSize = { width: drawnWidth, height: drawnHeight }
-  const cardStyle = [looks.card, cardSize]
+  const cardStyle = [styles.card, cardSize]
 
   return (
     <Entrance preset={entrance} style={[cardSize, style]}>
       <View style={cardStyle}>
-        <View style={looks.largeGlow} />
-        <View style={looks.smallGlow} />
+        <View style={styles.largeGlow} />
+        <View style={styles.smallGlow} />
 
-        <View style={looks.header}>
-          <Text numberOfLines={1} style={looks.company}>
+        <View style={styles.header}>
+          <Text numberOfLines={1} style={styles.company}>
             {company}
           </Text>
           <ContactlessMark />
@@ -48,16 +48,16 @@ export function CreditCard({
 
         <CardChip />
 
-        <View style={looks.footer}>
-          <Text numberOfLines={1} style={looks.digits}>
+        <View style={styles.footer}>
+          <Text numberOfLines={1} style={styles.digits}>
             {lastDigits}
           </Text>
 
-          <View style={looks.ownerRow}>
-            <Text numberOfLines={1} style={looks.holder}>
+          <View style={styles.ownerRow}>
+            <Text numberOfLines={1} style={styles.holder}>
               {holder}
             </Text>
-            <Text style={looks.expiry}>{expiry}</Text>
+            <Text style={styles.expiry}>{expiry}</Text>
           </View>
         </View>
       </View>
@@ -102,8 +102,8 @@ const GLOW_OPACITY = 0.07
 const LARGE_GLOW_SIZE = 240
 const SMALL_GLOW_SIZE = 160
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       overflow: 'hidden',
       justifyContent: 'space-between',
@@ -179,7 +179,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

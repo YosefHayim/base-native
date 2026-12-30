@@ -43,10 +43,10 @@ export function MenubarShowcase() {
 
   function pickBodyLook() {
     if (textSize == 'large') {
-      return [looks.body, looks.bodyLarge]
+      return [styles.body, styles.bodyLarge]
     }
 
-    return looks.body
+    return styles.body
   }
 
   function showAttendance() {
@@ -54,13 +54,13 @@ export function MenubarShowcase() {
       return null
     }
 
-    return <Text style={looks.note}>{copy.showcasePresent}</Text>
+    return <Text style={styles.note}>{copy.showcasePresent}</Text>
   }
 
   return (
-    <View style={looks.above}>
+    <View style={styles.above}>
       <ShowcaseSheet>
-        <Menubar entrance="none" style={looks.bar}>
+        <Menubar entrance="none" style={styles.bar}>
           <MenubarMenu>
             <MenubarTrigger>{copy.showcaseFile}</MenubarTrigger>
             <MenubarContent>
@@ -90,8 +90,8 @@ export function MenubarShowcase() {
           </MenubarMenu>
         </Menubar>
 
-        <View style={looks.page}>
-          <Text style={looks.note}>{readStatus()}</Text>
+        <View style={styles.page}>
+          <Text style={styles.note}>{readStatus()}</Text>
           <ShowcaseTitle>{copy.showcaseHeading}</ShowcaseTitle>
           <Text style={pickBodyLook()}>{copy.showcaseBody}</Text>
           {showAttendance()}
@@ -101,7 +101,7 @@ export function MenubarShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The open panel may pass the sheet's edge, so nothing after it covers it.
   above: {
     width: '100%',

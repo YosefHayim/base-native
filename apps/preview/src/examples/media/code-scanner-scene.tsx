@@ -64,7 +64,7 @@ export function CodeScannerScene({
 
   // What a camera sees is never mirrored.
   return (
-    <View dir="ltr" style={looks.scene}>
+    <View dir="ltr" style={styles.scene}>
       <Svg
         height="100%"
         viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
@@ -122,7 +122,7 @@ export function CodeScannerScene({
 
       {ticket != null && <SlidingTicket key={ticket} name={ticket} />}
 
-      {lit == false && <View style={[looks.fill, looks.evening]} />}
+      {lit == false && <View style={[styles.fill, styles.evening]} />}
     </View>
   )
 }
@@ -168,7 +168,7 @@ function SlidingTicket({ name }: TicketProps) {
   return (
     <Animated.View
       onLayout={rememberHeight}
-      style={[looks.fill, { transform: [{ translateY }] }]}
+      style={[styles.fill, { transform: [{ translateY }] }]}
     >
       {isMeasured && <TicketPaper name={name} />}
     </Animated.View>
@@ -297,7 +297,7 @@ function pickSlideMilliseconds(isMotionReduced: boolean) {
   return SLIDE_MILLISECONDS
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scene: {
     flex: 1,
     overflow: 'hidden',

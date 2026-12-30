@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { AnimatedText } from '../words-and-labels/text'
 import { POCKET_HEIGHT } from './card-wallet-layout'
 
@@ -23,7 +23,7 @@ export function CardWalletPocket({
   openness,
 }: CardWalletPocketProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shadeId = useId()
   const colors = pickColors(variant, design)
 
@@ -38,11 +38,11 @@ export function CardWalletPocket({
   })
 
   return (
-    <View aria-hidden={true} pointerEvents="none" style={looks.place}>
-      <View style={looks.shadowWindow}>
+    <View aria-hidden={true} pointerEvents="none" style={styles.place}>
+      <View style={styles.shadowWindow}>
         <Svg
           height={SHADOW_WINDOW_HEIGHT}
-          style={looks.drawing}
+          style={styles.drawing}
           width={DRAWN_WIDTH}
         >
           {SHADOW_WIDTHS.map(function drawShadow(shadowWidth) {
@@ -60,8 +60,8 @@ export function CardWalletPocket({
         </Svg>
       </View>
 
-      <View style={looks.pocket}>
-        <Svg height={POCKET_HEIGHT} style={looks.drawing} width={DRAWN_WIDTH}>
+      <View style={styles.pocket}>
+        <Svg height={POCKET_HEIGHT} style={styles.drawing} width={DRAWN_WIDTH}>
           <Defs>
             <LinearGradient id={shadeId} x1="0" x2="0" y1="0" y2="1">
               <Stop offset="0" stopColor={SHADOW_COLOR} stopOpacity={0} />
@@ -79,19 +79,19 @@ export function CardWalletPocket({
           />
         </Svg>
 
-        <Animated.View style={[looks.words, { opacity: closedOpacity }]}>
+        <Animated.View style={[styles.words, { opacity: closedOpacity }]}>
           <AnimatedText
             numberOfLines={1}
-            style={[looks.label, { color: colors.ink }]}
+            style={[styles.label, { color: colors.ink }]}
           >
             {label}
           </AnimatedText>
         </Animated.View>
 
-        <Animated.View style={[looks.words, { opacity: openOpacity }]}>
+        <Animated.View style={[styles.words, { opacity: openOpacity }]}>
           <AnimatedText
             numberOfLines={1}
-            style={[looks.label, { color: colors.ink }]}
+            style={[styles.label, { color: colors.ink }]}
           >
             {putBackLabel}
           </AnimatedText>
@@ -141,8 +141,8 @@ function pickColors(variant: CardWalletVariant, design: Design) {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       bottom: 0,
@@ -190,7 +190,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

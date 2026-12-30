@@ -18,7 +18,7 @@ export function PhotoGridCardPicture() {
       label={copy.sampleLabel}
       photos={FIRST_PHOTOS}
       renderPhoto={drawAlbumPhoto}
-      style={looks.grid}
+      style={styles.grid}
       tools={false}
     />
   )
@@ -27,7 +27,7 @@ export function PhotoGridCardPicture() {
 const CHOSEN_IDS = ['0-1', '0-2', '0-3']
 const FIRST_PHOTOS = HOLIDAY_ALBUM.slice(0, 6)
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   grid: {
     width: 200,
     alignSelf: 'center',

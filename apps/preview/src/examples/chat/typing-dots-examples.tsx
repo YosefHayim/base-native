@@ -24,18 +24,18 @@ export function TypingDotsExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.layoutNote} title={copy.layoutTitle}>
         <ExampleCase api={copy.oneApi} name={copy.oneName} span="half">
-          <TypingDots people={ONE_WRITER} style={looks.hugging} />
+          <TypingDots people={ONE_WRITER} style={styles.hugging} />
         </ExampleCase>
 
         <ExampleCase api={copy.severalApi} name={copy.severalName} span="half">
-          <TypingDots people={THREE_WRITERS} style={looks.hugging} />
+          <TypingDots people={THREE_WRITERS} style={styles.hugging} />
         </ExampleCase>
 
         <ExampleCase api={copy.lineApi} name={copy.lineName} span="half">
           <TypingDots
             layout="line"
             people={TWO_WRITERS}
-            style={looks.hugging}
+            style={styles.hugging}
           />
         </ExampleCase>
 
@@ -48,7 +48,7 @@ export function TypingDotsExamples() {
             avatars={false}
             layout="line"
             people={ONE_WRITER}
-            style={looks.hugging}
+            style={styles.hugging}
             words={{ oneIsWriting: describeCourier }}
           />
         </ExampleCase>
@@ -77,15 +77,15 @@ function ComingAndGoing() {
   }
 
   return (
-    <View style={looks.chat}>
-      <View style={looks.lines}>
+    <View style={styles.chat}>
+      <View style={styles.lines}>
         <Bubble align="end" entrance="none">
           <BubbleContent>{copy.foldMessage}</BubbleContent>
         </Bubble>
         <TypingDots people={writers} />
       </View>
 
-      <View style={looks.toggles}>
+      <View style={styles.toggles}>
         <Toggle
           entrance="none"
           onPressedChange={setIsNoaWriting}
@@ -111,7 +111,7 @@ function describeCourier() {
   return copy.courierWords
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   hugging: {
     alignSelf: 'center',
   },

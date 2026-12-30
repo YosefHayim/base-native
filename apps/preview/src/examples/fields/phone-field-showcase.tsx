@@ -25,9 +25,9 @@ export function PhoneFieldShowcase() {
   if (isSent) {
     return (
       <ShowcaseSheet view="sent">
-        <View style={looks.heading}>
+        <View style={styles.heading}>
           <ShowcaseTitle>{copy.showcaseSentTitle}</ShowcaseTitle>
-          <Text style={looks.note}>
+          <Text style={styles.note}>
             {`${copy.showcaseSentTo} ${mobileNumber}`}
           </Text>
         </View>
@@ -43,9 +43,9 @@ export function PhoneFieldShowcase() {
 
   return (
     <ShowcaseSheet view="typing">
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
       <PhoneField
         entrance="none"
@@ -63,7 +63,7 @@ export function PhoneFieldShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 6,
   },

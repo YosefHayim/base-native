@@ -8,7 +8,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -54,7 +54,7 @@ export function ReactionRow({
   onHighlight,
   onPick,
 }: ReactionRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const direction = useDirection()
   const appearing = useSpring({ toValue: 1, startValue: 0 })
@@ -92,12 +92,12 @@ export function ReactionRow({
       dir={direction}
       role="toolbar"
       style={[
-        looks.row,
+        styles.row,
         { left, top: place.top, width: place.width },
         { opacity: appearing, transform: [{ translateY }, { scale }] },
       ]}
     >
-      <View ref={focusUnseenPlace} style={looks.unseenPlace} tabIndex={-1} />
+      <View ref={focusUnseenPlace} style={styles.unseenPlace} tabIndex={-1} />
 
       {choices.map(function showChoice(choice, slot) {
         return (
@@ -108,7 +108,7 @@ export function ReactionRow({
             slot={slot}
             {...slotProps}
           >
-            <Text style={looks.emoji}>{choice.emoji}</Text>
+            <Text style={styles.emoji}>{choice.emoji}</Text>
           </ReactionSlot>
         )
       })}
@@ -119,7 +119,7 @@ export function ReactionRow({
         slot={choices.length}
         {...slotProps}
       >
-        <View style={looks.more}>
+        <View style={styles.more}>
           <PlusMark color={design.foreground} size={18} />
         </View>
       </ReactionSlot>
@@ -148,7 +148,7 @@ function ReactionSlot({
   onHighlight,
   onPick,
 }: ReactionSlotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isHighlighted = highlightedSlot == slot
   const size = useSpring({
     toValue: pickSlotSize({ slot, highlightedSlot }),
@@ -190,17 +190,17 @@ function ReactionSlot({
       onHoverOut={leave}
       onPress={pick}
       ref={focusFirst}
-      style={looks.slot}
+      style={styles.slot}
     >
-      {isMine && <View style={looks.mine} />}
+      {isMine && <View style={styles.mine} />}
 
       <Animated.View style={{ transform: [{ translateY }, { scale: size }] }}>
         {children}
       </Animated.View>
 
       {isHighlighted && (
-        <View pointerEvents="none" style={looks.namePlace}>
-          <Text numberOfLines={1} style={looks.name}>
+        <View pointerEvents="none" style={styles.namePlace}>
+          <Text numberOfLines={1} style={styles.name}>
             {label}
           </Text>
         </View>
@@ -225,7 +225,7 @@ export function FlyingReaction({
   readLeft,
   onLand,
 }: FlyingReactionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const progress = useAnimatedValue(0)
 
@@ -270,7 +270,7 @@ export function FlyingReaction({
       aria-hidden={true}
       pointerEvents="none"
       style={[
-        looks.flying,
+        styles.flying,
         {
           left: readLeft(to.x - SLOT_SIZE / 2, SLOT_SIZE),
           top: to.y - SLOT_SIZE / 2,
@@ -278,7 +278,7 @@ export function FlyingReaction({
         { transform: [{ translateX }, { translateY }, { scale }] },
       ]}
     >
-      <Text style={looks.emoji}>{emoji}</Text>
+      <Text style={styles.emoji}>{emoji}</Text>
     </Animated.View>
   )
 }
@@ -343,8 +343,8 @@ function pickSlotSize({ slot, highlightedSlot }: SlotMoment): number {
   return 0.86
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       position: 'absolute',
       height: ROW_HEIGHT,
@@ -413,7 +413,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

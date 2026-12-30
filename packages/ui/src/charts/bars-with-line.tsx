@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -104,14 +104,14 @@ export function BarsWithLine({
   style,
   entrance,
 }: BarsWithLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownWords = useWords('barsWithLine', englishWords, words)
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       {bars.readings.length == 0 && (
-        <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.place}>{shownWords.empty}</Text>
+        <View accessibilityLabel={label} role="group" style={styles.empty}>
+          <Text style={styles.place}>{shownWords.empty}</Text>
         </View>
       )}
 
@@ -139,7 +139,7 @@ function BarsWithLineFrame({
   formatLine,
   words,
 }: BarsWithLineFrameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
@@ -233,14 +233,14 @@ function BarsWithLineFrame({
   )
 
   return (
-    <View {...readerProps} onLayout={measureWidth} style={looks.frame}>
-      <Text numberOfLines={1} style={looks.place}>
+    <View {...readerProps} onLayout={measureWidth} style={styles.frame}>
+      <Text numberOfLines={1} style={styles.place}>
         {labels[shownSlot]}
       </Text>
 
       {scale == 'own' && (
         <>
-          <View style={looks.field}>
+          <View style={styles.field}>
             {lineNumber}
             <BarsWithLinePlot
               drawing={{ ...drawing, bars: [] }}
@@ -251,7 +251,7 @@ function BarsWithLineFrame({
             />
           </View>
 
-          <View style={looks.field}>
+          <View style={styles.field}>
             {barNumber}
             <BarsWithLinePlot
               drawing={{ ...drawing, line: [] }}
@@ -265,8 +265,8 @@ function BarsWithLineFrame({
       )}
 
       {scale == 'shared' && (
-        <View style={looks.field}>
-          <View style={looks.numbers}>
+        <View style={styles.field}>
+          <View style={styles.numbers}>
             {barNumber}
             {lineNumber}
           </View>
@@ -280,7 +280,7 @@ function BarsWithLineFrame({
         </View>
       )}
 
-      <View style={looks.labels}>
+      <View style={styles.labels}>
         {plotWidth > 0 && (
           <ChartWindowLabels
             labels={labels}
@@ -306,25 +306,25 @@ function SeriesNumber({
   room,
   mostLetters,
 }: SeriesNumberProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.number}>
-      <View style={looks.nameRow}>
+    <View style={styles.number}>
+      <View style={styles.nameRow}>
         <ChartSwatch color={color} isLine={isLine} seriesIndex={0} />
-        <Text numberOfLines={1} style={looks.name}>
+        <Text numberOfLines={1} style={styles.name}>
           {name}
         </Text>
       </View>
-      <ChartAmount mostLetters={mostLetters} room={room} style={looks.written}>
+      <ChartAmount mostLetters={mostLetters} room={room} style={styles.written}>
         {written}
       </ChartAmount>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -382,7 +382,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

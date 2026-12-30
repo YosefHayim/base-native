@@ -26,9 +26,9 @@ export function GaugeShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
       <Gauge
@@ -59,7 +59,7 @@ export function writeWhole(amount: number) {
   return amount.toLocaleString('en-GB')
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

@@ -17,10 +17,10 @@ export function SectionListShowcase() {
   const [chosenSinger, setChosenSinger] = useState<ListRow | null>(null)
 
   return (
-    <View style={looks.sheet}>
-      <View style={looks.heading}>
+    <View style={styles.sheet}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {writeChosenSinger(chosenSinger)}
         </Text>
       </View>
@@ -29,7 +29,7 @@ export function SectionListShowcase() {
         entrance="none"
         indexLetters={ALPHABET}
         sections={singersByLetter}
-        style={looks.list}
+        style={styles.list}
         onRowPress={setChosenSinger}
       />
     </View>
@@ -54,7 +54,7 @@ function describeLetterSection(letter: string): ListSection {
 
 export const singersByLetter = ALPHABET.map(describeLetterSection)
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: 340,

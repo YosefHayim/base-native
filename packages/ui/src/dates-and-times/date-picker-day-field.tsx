@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { nameWithChoice } from '../design/spoken-name'
 import { Text } from '../words-and-labels/text'
@@ -29,7 +29,7 @@ export function DayField({
   disabled = false,
   onPress,
 }: DayFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
 
   let shownDay = words.placeholder
@@ -48,13 +48,13 @@ export function DayField({
       aria-expanded={isOpen}
       disabled={disabled}
       style={function pickFieldLook({ pressed }) {
-        return [looks.field, pressed && looks.pressedField]
+        return [styles.field, pressed && styles.pressedField]
       }}
       onPress={onPress}
     >
       <Text
         numberOfLines={1}
-        style={[looks.day, day == null && looks.placeholder]}
+        style={[styles.day, day == null && styles.placeholder]}
       >
         {shownDay}
       </Text>
@@ -66,8 +66,8 @@ export function DayField({
 
 const LEAF_EDGE = 4
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     field: {
       width: '100%',
       flexDirection: 'row',
@@ -96,7 +96,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

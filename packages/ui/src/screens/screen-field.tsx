@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { Text, TextInput } from '../words-and-labels/text'
 
@@ -41,7 +41,7 @@ export function ScreenField({
   ...inputProps
 }: ScreenFieldProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { fontScale } = useWindowDimensions()
   const [isFocused, setIsFocused] = useState(false)
   const isWrong = problem != null
@@ -68,15 +68,15 @@ export function ScreenField({
   )
 
   return (
-    <View style={looks.whole}>
-      <Text style={looks.label}>{label}</Text>
+    <View style={styles.whole}>
+      <Text style={styles.label}>{label}</Text>
 
       <View
         style={[
-          looks.box,
-          isFocused && looks.boxFocused,
-          isWrong && looks.boxWrong,
-          editable == false && looks.boxClosed,
+          styles.box,
+          isFocused && styles.boxFocused,
+          isWrong && styles.boxWrong,
+          editable == false && styles.boxClosed,
         ]}
       >
         <TextInput
@@ -86,7 +86,7 @@ export function ScreenField({
           editable={editable}
           placeholderTextColor={design.mutedForeground}
           ref={ref}
-          style={looks.input}
+          style={styles.input}
           onBlur={function leave(event) {
             setIsFocused(false)
             onBlur?.(event)
@@ -104,14 +104,14 @@ export function ScreenField({
         style={keepsRoomForProblem && roomForProblem}
       >
         {shownProblem != null && (
-          <View style={looks.problem}>
+          <View style={styles.problem}>
             <Icon
               color={design.destructiveInk}
               height={16}
               name="warning"
               width={16}
             />
-            <Text style={looks.problemWords}>{shownProblem}</Text>
+            <Text style={styles.problemWords}>{shownProblem}</Text>
           </View>
         )}
       </View>
@@ -122,8 +122,8 @@ export function ScreenField({
 const SPEAKING_PAUSE = 600
 const PROBLEM_LINE_HEIGHT = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       gap: 8,
     },
@@ -175,7 +175,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

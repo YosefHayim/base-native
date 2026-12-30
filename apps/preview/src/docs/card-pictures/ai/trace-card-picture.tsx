@@ -14,7 +14,7 @@ import copy from '@/copy/trace.json'
 
 export function TraceCardPicture() {
   return (
-    <Trace entrance="none" style={looks.trace}>
+    <Trace entrance="none" style={styles.trace}>
       <TraceLine status="running">
         <TraceIcon>{copy.stepMark}</TraceIcon>
         <TraceTitle>{copy.runningTitle}</TraceTitle>
@@ -36,7 +36,7 @@ export function TraceCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trace: {
     alignSelf: 'stretch',
   },

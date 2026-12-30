@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
 import { useHeldFinger } from '../hooks/use-held-finger'
@@ -114,7 +114,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
   const { children, actions, onAction, label, style } = props
   const { words: passedWords, disabled = false } = props
   const words = useWords('thumbMenu', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const screen = useModalSize()
 
@@ -437,12 +437,12 @@ export function ThumbMenu(props: ThumbMenuProps) {
         transparent
         visible={true}
       >
-        <Pressable accessible={false} onPress={close} style={looks.dim} />
+        <Pressable accessible={false} onPress={close} style={styles.dim} />
 
         <View
           aria-hidden={true}
           pointerEvents="none"
-          style={[looks.lifted, lifted]}
+          style={[styles.lifted, lifted]}
         >
           {children}
         </View>
@@ -467,7 +467,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
       const left = readLeft(listLeft, LIST_WIDTH)
 
       return (
-        <View style={[looks.floating, { left, top }]}>
+        <View style={[styles.floating, { left, top }]}>
           <ActionList actions={actions} label={label} onPick={pick} />
         </View>
       )
@@ -496,7 +496,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
         style={StyleSheet.absoluteFill}
         tabIndex={-1}
       >
-        <View pointerEvents="none" style={[looks.middle, middlePlace]} />
+        <View pointerEvents="none" style={[styles.middle, middlePlace]} />
 
         {actions.map(function showDisc(action, index) {
           const discPlace = shown.arc.places[index]
@@ -520,8 +520,8 @@ export function ThumbMenu(props: ThumbMenuProps) {
         })}
 
         {highlighted != null && (
-          <View pointerEvents="none" style={[looks.nameRow, namePlace]}>
-            <Text numberOfLines={1} style={looks.name}>
+          <View pointerEvents="none" style={[styles.nameRow, namePlace]}>
+            <Text numberOfLines={1} style={styles.name}>
               {highlighted.label}
             </Text>
           </View>
@@ -542,7 +542,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
         }}
         onStartShouldSetResponderCapture={startHold}
         ref={frame}
-        style={looks.held}
+        style={styles.held}
         {...(Platform.OS == 'web' && webEvents)}
       >
         {holdBackPresses(children, openedByThisPress)}
@@ -561,9 +561,9 @@ export function ThumbMenu(props: ThumbMenuProps) {
           setIsButtonFocused(true)
         }}
         onPress={openList}
-        style={[looks.button, isButtonFocused && looks.buttonShown]}
+        style={[styles.button, isButtonFocused && styles.buttonShown]}
       >
-        <Text style={[looks.dots, { color: design.foreground }]}>•••</Text>
+        <Text style={[styles.dots, { color: design.foreground }]}>•••</Text>
       </Pressable>
 
       {showOpenMenu()}
@@ -571,8 +571,8 @@ export function ThumbMenu(props: ThumbMenuProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     held: {
       cursor: 'auto',
       userSelect: 'none',
@@ -643,7 +643,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

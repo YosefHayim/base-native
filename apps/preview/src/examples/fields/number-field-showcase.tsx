@@ -21,9 +21,9 @@ export function NumberFieldShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
       <NumberField
@@ -47,9 +47,9 @@ export function NumberFieldShowcase() {
         onValueChange={setNights}
       />
 
-      <View style={looks.total}>
-        <Text style={looks.note}>{copy.showcaseTotal}</Text>
-        <MovingNumber effect="roll" style={looks.amount}>
+      <View style={styles.total}>
+        <Text style={styles.note}>{copy.showcaseTotal}</Text>
+        <MovingNumber effect="roll" style={styles.amount}>
           {totalText}
         </MovingNumber>
       </View>
@@ -57,7 +57,7 @@ export function NumberFieldShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

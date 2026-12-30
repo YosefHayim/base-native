@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -72,7 +72,7 @@ export function NavBarLargeTitle({
   largeTitle,
   style,
 }: NavBarLargeTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const { scrolledDown, height, hasShrunk } = largeTitle
@@ -93,7 +93,7 @@ export function NavBarLargeTitle({
   })
 
   return (
-    <View style={[looks.place, style]} onLayout={handleLayout}>
+    <View style={[styles.place, style]} onLayout={handleLayout}>
       <AnimatedText
         accessibilityElementsHidden={hasShrunk}
         accessibilityRole="header"
@@ -101,7 +101,7 @@ export function NavBarLargeTitle({
         importantForAccessibility={pickImportance(hasShrunk)}
         numberOfLines={2}
         style={[
-          looks.title,
+          styles.title,
           pickOrigin(isRightToLeft),
           { opacity },
           isMotionReduced == false && { transform: [{ scale }] },
@@ -164,8 +164,8 @@ const originLooks = StyleSheet.create({
   },
 })
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       alignSelf: 'stretch',
       paddingHorizontal: design.dialogGap,
@@ -181,7 +181,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

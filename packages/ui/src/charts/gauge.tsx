@@ -6,7 +6,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { listZeros, mixAmounts, useGlide } from '../hooks/use-glide'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
@@ -128,7 +128,7 @@ export function Gauge({
   style,
   entrance,
 }: GaugeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { width, thickness, hasNumbers } = SIZES[size]
   const range = { min, max }
@@ -229,17 +229,17 @@ export function Gauge({
   const reading = (
     <View
       style={[
-        looks.reading,
-        isBelow == false && looks.readingInside,
+        styles.reading,
+        isBelow == false && styles.readingInside,
         isBelow == false && placeReading(box, layout, variant),
-        isBelow && looks.readingBelow,
+        isBelow && styles.readingBelow,
       ]}
     >
       <MovingNumber
         effect={numberEffect}
         numberOfLines={1}
         style={[
-          looks.value,
+          styles.value,
           {
             fontSize: valueSize,
             letterSpacing: valueSize * -0.028,
@@ -252,7 +252,7 @@ export function Gauge({
       </MovingNumber>
 
       {size != 'sm' && caption != null && (
-        <Text style={looks.caption}>{caption}</Text>
+        <Text style={styles.caption}>{caption}</Text>
       )}
     </View>
   )
@@ -260,7 +260,7 @@ export function Gauge({
   return (
     <Entrance
       preset={entrance}
-      style={[looks.outside, { maxWidth: width }, style]}
+      style={[styles.outside, { maxWidth: width }, style]}
     >
       <View
         accessibilityLabel={label}
@@ -268,13 +268,13 @@ export function Gauge({
         aria-valuetext={spokenWords}
         accessible={true}
         role="meter"
-        style={looks.frame}
+        style={styles.frame}
       >
         {/* A dial runs with the clock in every language. */}
         <View
           dir="ltr"
           style={[
-            looks.dial,
+            styles.dial,
             Platform.OS != 'web' && FROM_THE_LEFT,
             { aspectRatio: DRAWING_WIDTH / box.height },
           ]}
@@ -392,7 +392,7 @@ function DialNumber({
   capRoom,
   formatTick,
 }: DialNumberProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isEnd = number == min || number == max
   const point = readDialPoint({
     center: box.center,
@@ -418,7 +418,7 @@ function DialNumber({
     <Text
       numberOfLines={1}
       style={[
-        looks.number,
+        styles.number,
         {
           left: writePercent(place.x / DRAWING_WIDTH),
           top: writePercent(place.y / box.height),
@@ -436,7 +436,7 @@ function writePercent(share: number): `${number}%` {
 
 // The names in the order of the dial. The one with the value is written darker.
 function AreaNames({ areas, activeArea, mark, formatValue }: AreaNamesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (areas.length == 0 && mark == null) {
@@ -444,7 +444,7 @@ function AreaNames({ areas, activeArea, mark, formatValue }: AreaNamesProps) {
   }
 
   return (
-    <View style={looks.names}>
+    <View style={styles.names}>
       {areas.map(function showName(area, areaIndex) {
         const swatchColor = {
           backgroundColor: readAreaColor(area, design),
@@ -452,9 +452,11 @@ function AreaNames({ areas, activeArea, mark, formatValue }: AreaNamesProps) {
         }
 
         return (
-          <View key={area.name} style={looks.nameGroup}>
-            <View style={[looks.swatch, swatchColor]} />
-            <Text style={[looks.name, area == activeArea && looks.activeName]}>
+          <View key={area.name} style={styles.nameGroup}>
+            <View style={[styles.swatch, swatchColor]} />
+            <Text
+              style={[styles.name, area == activeArea && styles.activeName]}
+            >
               {area.name}
             </Text>
           </View>
@@ -462,9 +464,9 @@ function AreaNames({ areas, activeArea, mark, formatValue }: AreaNamesProps) {
       })}
 
       {mark != null && (
-        <View style={looks.nameGroup}>
-          <View style={looks.markSwatch} />
-          <Text style={looks.name}>
+        <View style={styles.nameGroup}>
+          <View style={styles.markSwatch} />
+          <Text style={styles.name}>
             {`${mark.name} ${formatValue(mark.value)}`}
           </Text>
         </View>
@@ -497,8 +499,8 @@ function writeSpokenWords({
   return words.join(', ')
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -576,7 +578,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

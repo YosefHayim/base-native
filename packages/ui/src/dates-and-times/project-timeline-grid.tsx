@@ -1,7 +1,7 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { BAR_HEIGHT, type BarPlace } from './project-timeline-bar'
 import {
@@ -35,7 +35,7 @@ export function TimelineHead({
   windowWidth,
   isRightToLeft,
 }: TimelineHeadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isInMonths = scale.zoom == 'months'
 
   function writePeriod(day: Date) {
@@ -55,7 +55,7 @@ export function TimelineHead({
   }
 
   return (
-    <View aria-hidden style={looks.head}>
+    <View aria-hidden style={styles.head}>
       {listPeriods(scale).map(function drawPeriod(cell) {
         const words = writePeriod(cell.day)
         const wordsWidth = words.length * 7.4 + 12
@@ -84,11 +84,14 @@ export function TimelineHead({
         })
 
         return (
-          <View key={cell.day.getTime()} style={[looks.period, place]}>
+          <View key={cell.day.getTime()} style={[styles.period, place]}>
             <Animated.View style={{ transform: [{ translateX: pinned }] }}>
               <Text
                 numberOfLines={1}
-                style={[looks.periodWords, isRightToLeft && looks.wordsAtRight]}
+                style={[
+                  styles.periodWords,
+                  isRightToLeft && styles.wordsAtRight,
+                ]}
               >
                 {words}
               </Text>
@@ -109,9 +112,9 @@ export function TimelineHead({
             key={cell.day.getTime()}
             numberOfLines={1}
             style={[
-              looks.tick,
-              scale.zoom == 'days' && looks.dayTick,
-              isRightToLeft && scale.zoom != 'days' && looks.wordsAtRight,
+              styles.tick,
+              scale.zoom == 'days' && styles.dayTick,
+              isRightToLeft && scale.zoom != 'days' && styles.wordsAtRight,
               place,
             ]}
           >
@@ -129,7 +132,7 @@ interface TimelineBackProps {
 }
 
 export function TimelineBack({ scale, isRightToLeft }: TimelineBackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const weekendDays = listDayCells(scale).filter(function isFree({ day }) {
     return scale.zoom != 'months' && isWeekend(day)
   })
@@ -142,7 +145,7 @@ export function TimelineBack({ scale, isRightToLeft }: TimelineBackProps) {
           width: cell.width,
         }
 
-        return <View key={cell.day.getTime()} style={[looks.weekend, place]} />
+        return <View key={cell.day.getTime()} style={[styles.weekend, place]} />
       })}
 
       {listTicks(scale).map(function drawLine(cell) {
@@ -156,7 +159,7 @@ export function TimelineBack({ scale, isRightToLeft }: TimelineBackProps) {
           return null
         }
 
-        return <View key={cell.day.getTime()} style={[looks.line, { left }]} />
+        return <View key={cell.day.getTime()} style={[styles.line, { left }]} />
       })}
     </View>
   )
@@ -319,8 +322,8 @@ function listTicks(scale: TimelineScale) {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     head: {
       height: HEAD_HEIGHT,
       borderBottomWidth: 1,
@@ -373,7 +376,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

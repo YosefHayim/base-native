@@ -53,10 +53,10 @@ export function EmptyShowcase() {
       )}
 
       {hasExpense && (
-        <View style={looks.expense}>
+        <View style={styles.expense}>
           <View>
-            <Text style={looks.label}>{copy.showcaseExpense}</Text>
-            <Text style={looks.line}>{copy.showcaseExpenseLine}</Text>
+            <Text style={styles.label}>{copy.showcaseExpense}</Text>
+            <Text style={styles.line}>{copy.showcaseExpenseLine}</Text>
           </View>
 
           <Button
@@ -72,7 +72,7 @@ export function EmptyShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   expense: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -65,7 +65,7 @@ function showTrigger(tabCopy: TabCopy) {
 function showPanel(tabCopy: TabCopy) {
   return (
     <TabsContent key={tabCopy.tab} value={tabCopy.tab}>
-      <Text style={looks.panelWords}>{tabCopy.panel}</Text>
+      <Text style={styles.panelWords}>{tabCopy.panel}</Text>
     </TabsContent>
   )
 }
@@ -77,7 +77,7 @@ function ExampleCaption({ caption, isCaptionShown }: ExampleCaptionProps) {
     return null
   }
 
-  return <Text style={looks.caption}>{caption}</Text>
+  return <Text style={styles.caption}>{caption}</Text>
 }
 
 export function TabsExample({
@@ -93,13 +93,13 @@ export function TabsExample({
   }
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <ExampleCaption caption={caption} isCaptionShown={isCaptionShown} />
 
       <Tabs
         entrance="none"
         orientation={orientation}
-        style={looks.tabs}
+        style={styles.tabs}
         value={selectedTab}
         onValueChange={handleTabChange}
       >
@@ -154,10 +154,10 @@ export function SwipedMailboxes() {
     <Tabs
       defaultValue="inbox"
       entrance="none"
-      style={looks.mailboxes}
+      style={styles.mailboxes}
       swipeable={true}
     >
-      <TabsList style={looks.wideList}>
+      <TabsList style={styles.wideList}>
         {copy.mailboxes.map(showMailboxTrigger)}
       </TabsList>
 
@@ -182,7 +182,7 @@ function showMailboxTrigger(mailbox: Mailbox) {
 function showMailbox(mailbox: Mailbox) {
   return (
     <TabsContent key={mailbox.name} value={mailbox.name}>
-      <ScrollView nestedScrollEnabled={true} style={looks.letters}>
+      <ScrollView nestedScrollEnabled={true} style={styles.letters}>
         {mailbox.lines.map(showLine)}
       </ScrollView>
     </TabsContent>
@@ -191,11 +191,11 @@ function showMailbox(mailbox: Mailbox) {
 
 function SwipedRecipe() {
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <Tabs
         defaultValue="method"
         entrance="none"
-        style={looks.recipe}
+        style={styles.recipe}
         swipeable={true}
       >
         <TabsList variant="underline">
@@ -205,7 +205,7 @@ function SwipedRecipe() {
         {copy.showcaseParts.map(showPart)}
       </Tabs>
 
-      <Text style={looks.caption}>{copy.showcaseSummary}</Text>
+      <Text style={styles.caption}>{copy.showcaseSummary}</Text>
     </View>
   )
 }
@@ -228,7 +228,7 @@ function showPart(part: RecipePart) {
 
 function showLine(line: string) {
   return (
-    <Text key={line} numberOfLines={1} style={looks.line}>
+    <Text key={line} numberOfLines={1} style={styles.line}>
       {line}
     </Text>
   )
@@ -236,7 +236,7 @@ function showLine(line: string) {
 
 const tabsWidth = 320
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: '100%',
     alignItems: 'flex-start',

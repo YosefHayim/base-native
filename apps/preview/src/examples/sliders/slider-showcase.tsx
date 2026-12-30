@@ -21,13 +21,13 @@ export function SliderShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.line}>{copy.showcaseGoal}</Text>
-        <Text style={looks.amount}>
+        <Text style={styles.line}>{copy.showcaseGoal}</Text>
+        <Text style={styles.amount}>
           €{monthlyEuros} {copy.showcaseEachMonth}
         </Text>
       </View>
 
-      <View style={looks.track}>
+      <View style={styles.track}>
         <Slider
           describeValue={function sayEuros(euros) {
             return `€ ${euros}`
@@ -41,20 +41,20 @@ export function SliderShowcase() {
           onValueChange={setSavings}
         />
 
-        <View style={looks.ends}>
-          <Text style={looks.line}>€{SMALLEST_SAVING}</Text>
-          <Text style={looks.line}>€{LARGEST_SAVING}</Text>
+        <View style={styles.ends}>
+          <Text style={styles.line}>€{SMALLEST_SAVING}</Text>
+          <Text style={styles.line}>€{LARGEST_SAVING}</Text>
         </View>
       </View>
 
-      <Text accessibilityLiveRegion="polite" style={looks.ready}>
+      <Text accessibilityLiveRegion="polite" style={styles.ready}>
         {copy.showcaseReady} {readyMonth} 2027
       </Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

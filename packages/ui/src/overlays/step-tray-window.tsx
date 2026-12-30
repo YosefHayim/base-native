@@ -14,7 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useWindowBackButton } from '../hooks/use-back-button'
@@ -54,7 +54,7 @@ export function StepTrayWindow({
   card,
   style,
 }: StepTrayWindowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const appWindow = useWindowDimensions()
   const room = useModalRoom()
   const keyboardTop = useKeyboardTop()
@@ -223,17 +223,17 @@ export function StepTrayWindow({
       transparent
       visible
     >
-      <Animated.View style={[looks.cover, { opacity: share }]}>
-        <WindowBackdrop onPress={onClose} style={looks.scrim} />
+      <Animated.View style={[styles.cover, { opacity: share }]}>
+        <WindowBackdrop onPress={onClose} style={styles.scrim} />
       </Animated.View>
 
-      <View pointerEvents="box-none" style={looks.screen}>
+      <View pointerEvents="box-none" style={styles.screen}>
         <Animated.View
           accessibilityViewIsModal
           onAccessibilityEscape={onClose}
           onLayout={rememberHeight}
           style={[
-            looks.place,
+            styles.place,
             {
               marginBottom: bottom,
               opacity: share,
@@ -287,8 +287,8 @@ const MARGIN = 12
 const AROUND_THE_CONTENT = 260
 const SMALLEST_CONTENT = 120
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     cover: {
       ...StyleSheet.absoluteFill,
     },
@@ -309,7 +309,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

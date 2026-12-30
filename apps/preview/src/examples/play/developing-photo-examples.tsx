@@ -34,7 +34,7 @@ export function DevelopingPhotoExamples() {
 
       <ExampleGroup note={copy.stateNote} title={copy.stateTitle}>
         <ExampleCase api={copy.loadingApi} name={copy.loadingName} span="half">
-          <View style={looks.example}>
+          <View style={styles.example}>
             <DevelopingPhoto
               caption={copy.loadingCaption}
               label={copy.pictureLabel}
@@ -59,7 +59,7 @@ function PrintOnItsOwnTime() {
   }
 
   return (
-    <View style={looks.example}>
+    <View style={styles.example}>
       <DevelopingPhoto
         caption={copy.ownCaption}
         key={printNumber}
@@ -84,7 +84,7 @@ function PrintWithSlider() {
   const [percent = 0] = thumbs
 
   return (
-    <View style={looks.example}>
+    <View style={styles.example}>
       <DevelopingPhoto
         caption={copy.progressCaption}
         label={copy.pictureLabel}
@@ -93,7 +93,7 @@ function PrintWithSlider() {
       >
         <LighthousePicture />
       </DevelopingPhoto>
-      <View style={looks.slider}>
+      <View style={styles.slider}>
         <Slider
           entrance="none"
           label={copy.progressSlider}
@@ -113,7 +113,7 @@ function PrintThatFailed() {
   }
 
   return (
-    <View style={looks.example}>
+    <View style={styles.example}>
       <DevelopingPhoto
         caption={copy.failedCaption}
         label={copy.pictureLabel}
@@ -126,7 +126,7 @@ function PrintThatFailed() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   example: {
     width: '100%',
     alignItems: 'center',

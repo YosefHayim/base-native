@@ -25,9 +25,9 @@ export function PriceRangeShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <PriceRange
@@ -47,7 +47,7 @@ export function PriceRangeShowcase() {
         value={prices}
       />
 
-      <View style={looks.answers}>
+      <View style={styles.answers}>
         <Button
           entrance="none"
           label={copy.showcaseReset}
@@ -58,7 +58,7 @@ export function PriceRangeShowcase() {
           disabled={stayCount == 0}
           entrance="none"
           label={`${copy.showcaseShow} ${stayCount} ${copy.showcaseStays}`}
-          style={looks.show}
+          style={styles.show}
         />
       </View>
     </ShowcaseSheet>
@@ -69,7 +69,7 @@ export function writePrice(price: number) {
   return `${copy.currency}${price.toLocaleString('en')}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

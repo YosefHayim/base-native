@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
@@ -70,7 +70,7 @@ export function EditableText({
   style,
   entrance,
 }: EditableTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const field = useRef<TextInputInstance>(null)
   const isGoingBack = useRef(false)
@@ -83,7 +83,7 @@ export function EditableText({
   const words = useWords('editableText', englishWords, passedWords)
   const shownText = typedText ?? savedText
   const isSaving = saveState == 'saving'
-  const lettersLook = [looks.letters, textStyle]
+  const lettersLook = [styles.letters, textStyle]
 
   useEffect(
     function hideSavedMark() {
@@ -173,20 +173,20 @@ export function EditableText({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         style={[
-          looks.frame,
-          isEditing && looks.frameEditing,
-          saveState == 'refused' && looks.frameRefused,
-          disabled && looks.disabled,
+          styles.frame,
+          isEditing && styles.frameEditing,
+          saveState == 'refused' && styles.frameRefused,
+          disabled && styles.disabled,
         ]}
       >
-        <View style={looks.textSpace}>
+        <View style={styles.textSpace}>
           <Text
             aria-hidden={true}
             importantForAccessibility="no-hide-descendants"
-            style={[lettersLook, looks.unseen]}
+            style={[lettersLook, styles.unseen]}
           >
             {fillLastLine(shownText, placeholder)}
           </Text>
@@ -205,7 +205,7 @@ export function EditableText({
             returnKeyType={pickReturnKey(multiline)}
             scrollEnabled={false}
             selectionColor={design.primaryInk}
-            style={[lettersLook, looks.field, isSaving && looks.fieldSaving]}
+            style={[lettersLook, styles.field, isSaving && styles.fieldSaving]}
             submitBehavior={pickSubmitBehavior(multiline)}
             value={shownText}
             onBlur={handleBlur}
@@ -215,7 +215,7 @@ export function EditableText({
           />
         </View>
 
-        <View pointerEvents="none" style={looks.mark}>
+        <View pointerEvents="none" style={styles.mark}>
           <StateMark
             isDisabled={disabled}
             isEditing={isEditing}
@@ -225,7 +225,7 @@ export function EditableText({
       </View>
 
       {saveState == 'refused' && (
-        <Text aria-hidden={true} style={looks.reason}>
+        <Text aria-hidden={true} style={styles.reason}>
           {reason}
         </Text>
       )}
@@ -338,8 +338,8 @@ function pickSubmitBehavior(multiline: boolean) {
   return 'blurAndSubmit'
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -407,7 +407,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

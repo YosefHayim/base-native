@@ -11,20 +11,20 @@ import Svg, {
 } from 'react-native-svg'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 
 // The metal slats, from the box at the top down to the bar with the grip.
 export function ShutterSlats() {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // A paint address breaks on the colons that useId puts in.
   const ownId = useId().replaceAll(':', '')
   const slatId = `waiting-shutter-slat-${ownId}`
   const roundId = `waiting-shutter-round-${ownId}`
 
   return (
-    <View style={looks.shutter}>
-      <View style={looks.slats}>
+    <View style={styles.shutter}>
+      <View style={styles.slats}>
         <Svg height="100%" width="100%">
           <Defs>
             <LinearGradient id={roundId} x1="0" x2="0" y1="0" y2="1">
@@ -64,8 +64,8 @@ export function ShutterSlats() {
         </Svg>
       </View>
 
-      <View style={looks.bar}>
-        <View style={looks.grip}>
+      <View style={styles.bar}>
+        <View style={styles.grip}>
           <Svg height={6} viewBox="0 0 14 6" width={14}>
             <Path
               d="M2 1.250l5 3.500 5-3.500"
@@ -124,8 +124,8 @@ const LIGHT = '#ffffff'
 const SHADE = '#000000'
 const BAR_EDGE = 'rgba(0, 0, 0, 0.3)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     shutter: {
       flexGrow: 1,
       boxShadow: '0 6px 16px rgba(0, 0, 0, 0.28)',
@@ -155,7 +155,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

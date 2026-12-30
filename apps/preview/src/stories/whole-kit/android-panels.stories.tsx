@@ -15,9 +15,9 @@ const CITIES = ['Haifa', 'Jaffa', 'Eilat']
 // The card cuts what runs over its edge, as many cards do.
 function CityInCard() {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <Text>Where do you live?</Text>
-      <View style={looks.card}>
+      <View style={styles.card}>
         <Combobox entrance="none">
           <ComboboxInput label="City" placeholder="Search a city" />
           <ComboboxContent>
@@ -38,7 +38,7 @@ function CityInCard() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     gap: 16,
     padding: 24,

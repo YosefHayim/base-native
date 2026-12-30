@@ -17,7 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -86,7 +86,7 @@ export function Tooltip({
   style,
   entrance,
 }: TooltipProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const triggerRef = useRef<ViewInstance | null>(null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -95,7 +95,7 @@ export function Tooltip({
   )
 
   return (
-    <Entrance preset={entrance} style={looks.root}>
+    <Entrance preset={entrance} style={styles.root}>
       <SharedTooltip
         value={{ bubbleStyle: style, isOpen, changeOpen, triggerRef }}
       >
@@ -110,7 +110,7 @@ export function TooltipTrigger({
   label,
   style,
 }: TooltipTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const delay = useContext(SharedDelay)
   const { isOpen, changeOpen, triggerRef } = useTooltip()
   const [isWaiting, setIsWaiting] = useState(false)
@@ -171,9 +171,9 @@ export function TooltipTrigger({
       onPressIn={openSoon}
       onPressOut={closeHint}
       ref={triggerRef}
-      style={[looks.root, style]}
+      style={[styles.root, style]}
     >
-      <TooltipWords style={looks.triggerWords}>{children}</TooltipWords>
+      <TooltipWords style={styles.triggerWords}>{children}</TooltipWords>
     </Pressable>
   )
 }
@@ -184,7 +184,7 @@ export function TooltipContent({
   sideOffset = PANEL_GAP,
   style,
 }: TooltipContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { bubbleStyle, isOpen, changeOpen, triggerRef } = useTooltip()
 
   return (
@@ -200,15 +200,15 @@ export function TooltipContent({
       }}
       role="tooltip"
       side={side}
-      style={[looks.card, bubbleStyle, style]}
+      style={[styles.card, bubbleStyle, style]}
     >
-      <TooltipWords style={looks.tip}>{children}</TooltipWords>
+      <TooltipWords style={styles.tip}>{children}</TooltipWords>
     </FloatingPanel>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       alignSelf: 'flex-start',
     },
@@ -229,7 +229,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function useTooltip(): TooltipShared {
@@ -247,4 +247,4 @@ const SharedDelay = createContext(0)
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const SharedTooltip = createContext<TooltipShared | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

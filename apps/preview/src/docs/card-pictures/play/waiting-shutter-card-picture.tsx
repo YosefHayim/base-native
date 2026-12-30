@@ -6,13 +6,17 @@ import { LoopsFeed } from '@/examples/media/loops-feed'
 
 export function WaitingShutterCardPicture() {
   return (
-    <WaitingShutter name={copy.showcase.name} seconds={8} style={looks.shutter}>
+    <WaitingShutter
+      name={copy.showcase.name}
+      seconds={8}
+      style={styles.shutter}
+    >
       <LoopsFeed />
     </WaitingShutter>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shutter: {
     width: 260,
     alignSelf: 'center',

@@ -10,10 +10,10 @@ export function ScratchCardCardPicture() {
       defaultScratch={HALF_SCRATCHED}
       label={copy.scratchLabel}
       words={{ reveal: copy.revealLabel }}
-      style={looks.card}
+      style={styles.card}
     >
-      <Text style={looks.big}>{copy.sampleBig}</Text>
-      <Text style={looks.small}>{copy.sampleSmall}</Text>
+      <Text style={styles.big}>{copy.sampleBig}</Text>
+      <Text style={styles.small}>{copy.sampleSmall}</Text>
     </ScratchCard>
   )
 }
@@ -28,7 +28,7 @@ const HALF_SCRATCHED = [
   { x: 0.56, y: 0.7 },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: 200,
     minHeight: 132,

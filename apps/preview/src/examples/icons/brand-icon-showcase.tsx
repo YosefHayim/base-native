@@ -16,7 +16,7 @@ interface ServiceProps {
 export function BrandIconShowcase() {
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
       <Service
         brand="slack"
@@ -45,9 +45,9 @@ function Service({ brand, title, startsConnected }: ServiceProps) {
   }
 
   return (
-    <View style={looks.service}>
+    <View style={styles.service}>
       <BrandIcon name={brand} width={24} />
-      <Text style={looks.name}>{title}</Text>
+      <Text style={styles.name}>{title}</Text>
       <ConnectButton isConnected={isConnected} onPress={handlePress} />
     </View>
   )
@@ -72,7 +72,7 @@ function ConnectButton({ isConnected, onPress }: ConnectButtonProps) {
   return <Button label={label} size="sm" variant="outline" onPress={onPress} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 20,

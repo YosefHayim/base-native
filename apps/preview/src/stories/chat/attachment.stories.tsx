@@ -59,7 +59,7 @@ function showAttachmentSample(sample: (typeof ATTACHMENT_SAMPLES)[number]) {
 
 function AttachmentStory() {
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       {ATTACHMENT_SAMPLES.map(showAttachmentSample)}
     </View>
   )
@@ -76,7 +76,7 @@ type Story = StoryObj<typeof meta>
 
 export const Composed: Story = {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     alignSelf: 'flex-start',
     gap: design.dialogGap,

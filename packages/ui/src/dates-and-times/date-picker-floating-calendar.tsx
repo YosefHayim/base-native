@@ -1,7 +1,7 @@
 import type { ReactNode, RefObject } from 'react'
 import { StyleSheet, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { readDayGridSize } from './calendar-day-grid'
 
@@ -18,7 +18,7 @@ export function FloatingCalendar({
   onClose,
   children,
 }: FloatingCalendarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { width: monthWidth } = readDayGridSize(0, useDesign())
   const panelWidth = monthWidth + ROOM_BESIDE_MONTH
 
@@ -30,7 +30,7 @@ export function FloatingCalendar({
       leastWidth={panelWidth}
       mostWidth={panelWidth}
       onClose={onClose}
-      style={looks.card}
+      style={styles.card}
     >
       {children}
     </FloatingPanel>
@@ -39,15 +39,15 @@ export function FloatingCalendar({
 
 const ROOM_BESIDE_MONTH = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       alignItems: 'center',
       paddingVertical: design.buttonPaddingSmall,
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

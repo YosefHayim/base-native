@@ -34,7 +34,7 @@ interface RightToLeftRowProps {
 function RightToLeftRow({ defaultRest }: RightToLeftRowProps) {
   return (
     <DirectionProvider direction="rtl" entrance="none">
-      <View style={looks.row} testID="row">
+      <View style={styles.row} testID="row">
         <SwipeAction
           defaultRest={defaultRest}
           description={copy.shutDetail}
@@ -214,6 +214,6 @@ export const OpenedWithASwipe: Story = {
   play: swipeOpen,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: { width: ROW_WIDTH },
 })

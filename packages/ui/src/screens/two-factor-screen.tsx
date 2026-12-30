@@ -353,8 +353,8 @@ export function TwoFactorScreen({
   }
 
   return (
-    <View style={[looks.whole, style]}>
-      <Entrance key={step} preset={movement} style={looks.whole}>
+    <View style={[styles.whole, style]}>
+      <Entrance key={step} preset={movement} style={styles.whole}>
         {pickPage()}
       </Entrance>
 
@@ -364,7 +364,7 @@ export function TwoFactorScreen({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     flex: 1,
   },

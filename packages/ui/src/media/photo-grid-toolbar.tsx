@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
@@ -44,7 +44,7 @@ export function PhotoGridToolbar({
   onStep,
   onSelectingPress,
 }: PhotoGridToolbarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function goCloser() {
     onStep('closer')
@@ -72,23 +72,23 @@ export function PhotoGridToolbar({
   }
 
   return (
-    <View style={looks.bar}>
+    <View style={styles.bar}>
       <Text
         accessibilityLiveRegion={pickLiveRegion()}
         numberOfLines={1}
-        style={looks.words}
+        style={styles.words}
       >
         {words}
       </Text>
 
-      <View style={looks.steps}>
+      <View style={styles.steps}>
         <StepButton
           disabled={canGoFurther == false}
           icon="minus"
           label={smallerLabel}
           onPress={goFurther}
         />
-        <View style={looks.stepLine} />
+        <View style={styles.stepLine} />
         <StepButton
           disabled={canGoCloser == false}
           icon="plus"
@@ -110,13 +110,13 @@ export function PhotoGridToolbar({
 
 function StepButton({ icon, label, disabled, onPress }: StepButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.step,
-      pressed && looks.pressedStep,
-      disabled && looks.disabledStep,
+      styles.step,
+      pressed && styles.pressedStep,
+      disabled && styles.disabledStep,
     ]
   }
 
@@ -133,8 +133,8 @@ function StepButton({ icon, label, disabled, onPress }: StepButtonProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -177,7 +177,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

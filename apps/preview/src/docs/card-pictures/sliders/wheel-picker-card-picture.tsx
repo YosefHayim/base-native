@@ -15,7 +15,7 @@ export function WheelPickerCardPicture() {
       cardPictureHeight={pickerCardPictureHeight}
       cardPictureWidth={pickerCardPictureWidth}
     >
-      <View style={looks.picker}>
+      <View style={styles.picker}>
         <WheelPicker
           columns={timeColumns}
           defaultValue={chosenTime}
@@ -31,7 +31,7 @@ export function WheelPickerCardPicture() {
 const pickerCardPictureWidth = 320
 const pickerCardPictureHeight = 255
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picker: {
     width: pickerCardPictureWidth,
   },

@@ -108,7 +108,7 @@ function LateMatches() {
   }
 
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <TournamentBracket entrance="none" label="Late" rounds={rounds} />
       <Button label="Load" onPress={load} />
     </View>
@@ -155,7 +155,7 @@ async function namesTheOnesWithoutAGame({ canvas }: PlayStep) {
 
 function showOnAPhone() {
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <TournamentBracketShowcase />
     </View>
   )
@@ -164,7 +164,7 @@ function showOnAPhone() {
 function showFromTheRight() {
   return (
     <DirectionProvider direction="rtl">
-      <View style={looks.phone}>
+      <View style={styles.phone}>
         <TournamentBracketShowcase />
       </View>
     </DirectionProvider>
@@ -200,7 +200,7 @@ export const EveryState: Story = {
   play: namesTheOnesWithoutAGame,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 375,
   },

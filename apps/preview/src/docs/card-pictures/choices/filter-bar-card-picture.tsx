@@ -5,7 +5,7 @@ import copy from '@/copy/filter-bar.json'
 
 export function FilterBarCardPicture() {
   return (
-    <View style={looks.sentence}>
+    <View style={styles.sentence}>
       <FilterBar
         entrance="none"
         filters={copy.showcaseFilters}
@@ -16,7 +16,7 @@ export function FilterBarCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sentence: {
     width: 210,
   },

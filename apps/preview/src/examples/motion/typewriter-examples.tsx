@@ -29,7 +29,7 @@ export function TypewriterExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.loopApi} name={copy.loopName} span="half">
-          <View style={looks.searchField}>
+          <View style={styles.searchField}>
             <Typewriter loop lines={copy.loopLines} variant="muted" />
           </View>
         </ExampleCase>
@@ -64,7 +64,7 @@ function TypedAgain(typing: TypedAgainProps) {
   }
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <Typewriter key={timesTyped} {...typing} />
 
       <Button
@@ -78,7 +78,7 @@ function TypedAgain(typing: TypedAgainProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     alignSelf: 'stretch',
     alignItems: 'flex-start',

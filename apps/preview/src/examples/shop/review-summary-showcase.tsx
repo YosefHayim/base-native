@@ -20,10 +20,10 @@ export function ReviewSummaryShowcase() {
   const isFiltering = filter.stars != null || filter.topicId != null
 
   return (
-    <WindowBox id="reviews" style={looks.sheet} windowLooks={sheetLooks}>
-      <View style={looks.heading}>
+    <WindowBox id="reviews" style={styles.sheet} windowLooks={sheetLooks}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
       <ReviewSummary
@@ -60,18 +60,18 @@ function NewestReviews({ filter }: NewestReviewsProps) {
   })
 
   if (fittingReviews.length == 0) {
-    return <Text style={looks.note}>{copy.showcaseNone}</Text>
+    return <Text style={styles.note}>{copy.showcaseNone}</Text>
   }
 
   return (
     <View>
-      <Text style={looks.newestTitle}>{copy.showcaseMore}</Text>
+      <Text style={styles.newestTitle}>{copy.showcaseMore}</Text>
 
       {fittingReviews.map(function showReview(review) {
         return (
-          <View key={review.id} style={looks.review}>
-            <View style={looks.author}>
-              <Text style={looks.name}>{review.author}</Text>
+          <View key={review.id} style={styles.review}>
+            <View style={styles.author}>
+              <Text style={styles.name}>{review.author}</Text>
               <RatingStars
                 color={STAR_COLOR}
                 entrance="none"
@@ -79,7 +79,7 @@ function NewestReviews({ filter }: NewestReviewsProps) {
                 value={review.stars}
               />
             </View>
-            <Text style={looks.words}>{review.text}</Text>
+            <Text style={styles.words}>{review.text}</Text>
           </View>
         )
       })}
@@ -93,7 +93,7 @@ const sheetLooks = [
   { below: narrowestTablet, look: { paddingInline: 18, paddingBlock: 20 } },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: 640,

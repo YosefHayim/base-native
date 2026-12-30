@@ -34,7 +34,7 @@ function CropWithNumbers() {
   }
 
   return (
-    <View style={looks.narrow}>
+    <View style={styles.narrow}>
       <ImageCropper
         onValueChange={setCrop}
         photoRatio={RIDGE_PHOTO_RATIO}
@@ -144,7 +144,7 @@ function CropOfWrongShape() {
   const [crop, setCrop] = useState({ ...START, height: 0.9 })
 
   return (
-    <View style={looks.narrow}>
+    <View style={styles.narrow}>
       <ImageCropper
         onValueChange={setCrop}
         photoRatio={RIDGE_PHOTO_RATIO}
@@ -166,7 +166,7 @@ async function hearTheCropThatIsShown({ canvas }: PlayStep) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   narrow: {
     width: 300,
   },

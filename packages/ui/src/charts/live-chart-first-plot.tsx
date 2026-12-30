@@ -56,7 +56,7 @@ export function LiveFirstPlot({
       style={[
         StyleSheet.absoluteFill,
         Platform.OS != 'web' && FROM_THE_LEFT,
-        isMirrored && looks.mirrored,
+        isMirrored && styles.mirrored,
       ]}
     >
       <Svg
@@ -80,7 +80,7 @@ export function LiveFirstPlot({
       {lastValue != null && (
         <View
           style={[
-            looks.dot,
+            styles.dot,
             {
               top: readAmountY(lastValue, size) - dotSize / 2,
               right: -dotSize / 2,
@@ -99,7 +99,7 @@ export function LiveFirstPlot({
 // Only for phones. The web reads the direction from dir, and refuses this style.
 const FROM_THE_LEFT: ViewStyle = { direction: 'ltr' }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   mirrored: {
     transform: [{ scaleX: -1 }],
   },

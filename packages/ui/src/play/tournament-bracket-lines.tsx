@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { Down } from './tournament-bracket-match'
 
 export const COLUMN_GAP = 24
@@ -22,7 +22,7 @@ export function LevelLine({
   matchWidth,
   isFollowed,
 }: LevelLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let start = matchWidth
 
   if (end == 'to-match') {
@@ -32,8 +32,8 @@ export function LevelLine({
   return (
     <Animated.View
       style={[
-        looks.levelLine,
-        isFollowed && looks.followedLine,
+        styles.levelLine,
+        isFollowed && styles.followedLine,
         { start, transform: [{ translateY: down }] },
       ]}
     />
@@ -56,13 +56,13 @@ export function UprightLine({
   rowHeight,
   isFollowed,
 }: UprightLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Animated.View
       style={[
-        looks.uprightLine,
-        isFollowed && looks.followedLine,
+        styles.uprightLine,
+        isFollowed && styles.followedLine,
         {
           height: rowHeight,
           top: -rowHeight / 2,
@@ -88,8 +88,8 @@ export function BracketLines({ children }: { children: ReactNode }) {
 
 const LINE_WIDTH = 1.5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     levelLine: {
       position: 'absolute',
       top: -LINE_WIDTH / 2,
@@ -109,7 +109,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

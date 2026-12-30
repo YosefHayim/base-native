@@ -18,12 +18,12 @@ import {
 
 function CardHeaderExample() {
   return (
-    <Card entrance="none" style={looks.card}>
+    <Card entrance="none" style={styles.card}>
       <CardHeader>
         <CardTitle>{copy.cardTitle}</CardTitle>
         <CardDescription>{copy.cardDescription}</CardDescription>
         <CardAction>
-          <Text style={looks.action}>{copy.cardAction}</Text>
+          <Text style={styles.action}>{copy.cardAction}</Text>
         </CardAction>
       </CardHeader>
     </Card>
@@ -32,21 +32,21 @@ function CardHeaderExample() {
 
 function FullCard() {
   return (
-    <Card entrance="none" style={looks.card}>
+    <Card entrance="none" style={styles.card}>
       <CardHeader>
         <CardTitle>{copy.cardTitle}</CardTitle>
         <CardDescription>{copy.cardDescription}</CardDescription>
         <CardAction>
-          <Text style={looks.action}>{copy.cardAction}</Text>
+          <Text style={styles.action}>{copy.cardAction}</Text>
         </CardAction>
       </CardHeader>
 
       <CardContent>
-        <Text style={looks.message}>{copy.cardMessage}</Text>
+        <Text style={styles.message}>{copy.cardMessage}</Text>
       </CardContent>
 
       <CardFooter>
-        <Text style={looks.footer}>{copy.cardFooter}</Text>
+        <Text style={styles.footer}>{copy.cardFooter}</Text>
       </CardFooter>
     </Card>
   )
@@ -68,7 +68,7 @@ export function CardExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

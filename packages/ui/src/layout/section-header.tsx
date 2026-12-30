@@ -14,7 +14,7 @@ import {
 } from 'react-native'
 import { Button, readButtonHeight } from '../buttons/button'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { FirstFrameRules } from '../device/first-frame-rules'
@@ -121,7 +121,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const words = useWords('sectionHeader', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const { isOpen: isHeldOpen, changeOpen } = useControlledOpen(
     searchOpen,
@@ -258,7 +258,7 @@ export function SectionHeader({
   }
 
   function describeTitleStep() {
-    const titleSize = looks.title.fontSize
+    const titleSize = styles.title.fontSize
     const titleCenter = (row.height - wordsHeight + titleHeight) / 2
     const centerAboveField = (row.height - fieldHeight - LABEL_GAP) / 2
 
@@ -299,21 +299,21 @@ export function SectionHeader({
 
   function pickLensLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.lens,
+      styles.lens,
       { width: fieldHeight, height: fieldHeight },
-      pressed && looks.lensPressed,
-      isMoving && looks.unseen,
+      pressed && styles.lensPressed,
+      isMoving && styles.unseen,
     ]
   }
 
   return (
-    <Entrance pointerEvents="box-none" preset={entrance} style={looks.fill}>
-      <View pointerEvents="box-none" style={[looks.header, style]}>
+    <Entrance pointerEvents="box-none" preset={entrance} style={styles.fill}>
+      <View pointerEvents="box-none" style={[styles.header, style]}>
         {(folded == true || plateShare > 0) && (
-          <View pointerEvents="none" style={looks.plateWindow}>
+          <View pointerEvents="none" style={styles.plateWindow}>
             <View
               style={[
-                looks.plate,
+                styles.plate,
                 {
                   transform: [
                     { translateY: (foldedHeight - row.height) * foldShare },
@@ -321,7 +321,7 @@ export function SectionHeader({
                 },
               ]}
             >
-              <View style={[looks.plateEdge, { opacity: plateShare }]} />
+              <View style={[styles.plateEdge, { opacity: plateShare }]} />
             </View>
           </View>
         )}
@@ -330,25 +330,25 @@ export function SectionHeader({
           id={rowId}
           onLayout={rememberRow}
           pointerEvents="box-none"
-          style={[looks.row, { minHeight: fieldHeight + LABEL_ROOM }]}
+          style={[styles.row, { minHeight: fieldHeight + LABEL_ROOM }]}
         >
           <View
             onLayout={rememberWords}
             pointerEvents="none"
-            style={looks.words}
+            style={styles.words}
           >
-            <View onLayout={rememberTitle} style={looks.titlePlace}>
-              <View style={[looks.titleLine, describeTitleStep()]}>
+            <View onLayout={rememberTitle} style={styles.titlePlace}>
+              <View style={[styles.titleLine, describeTitleStep()]}>
                 <Text
                   accessibilityRole="header"
                   numberOfLines={1}
-                  style={looks.title}
+                  style={styles.title}
                 >
                   {title}
                 </Text>
 
                 {countWords != null && (
-                  <MovingNumber style={looks.count} usualEffect="slide">
+                  <MovingNumber style={styles.count} usualEffect="slide">
                     {countWords}
                   </MovingNumber>
                 )}
@@ -356,7 +356,7 @@ export function SectionHeader({
             </View>
 
             {description != null && (
-              <Text style={[looks.description, { opacity: quietOpacity }]}>
+              <Text style={[styles.description, { opacity: quietOpacity }]}>
                 {description}
               </Text>
             )}
@@ -398,7 +398,7 @@ export function SectionHeader({
             <View
               pointerEvents="none"
               style={[
-                looks.fieldPlate,
+                styles.fieldPlate,
                 {
                   top: mix(
                     (row.height - fieldHeight) / 2,
@@ -504,7 +504,7 @@ function SearchField({
 }: SearchFieldProps) {
   const words = useWords('sectionHeader', englishWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const inputRef = useRef<TextInputInstance | null>(null)
   const { isFocused, enterField, leaveField } = useFieldFocus()
@@ -537,14 +537,14 @@ function SearchField({
   return (
     <View
       style={[
-        looks.field,
+        styles.field,
         {
           top: place.top,
           height: fieldHeight,
           opacity,
           ...describeSides({ ...place, rowWidth, isRightToLeft }),
         },
-        isFocused && looks.fieldFocused,
+        isFocused && styles.fieldFocused,
       ]}
     >
       <Icon
@@ -567,7 +567,7 @@ function SearchField({
         ref={inputRef}
         returnKeyType="search"
         role="searchbox"
-        style={[looks.input, isRightToLeft && looks.fromTheRight]}
+        style={[styles.input, isRightToLeft && styles.fromTheRight]}
         value={text}
       />
 
@@ -576,7 +576,7 @@ function SearchField({
         accessibilityRole="button"
         hitSlop={TOUCH_MARGIN}
         onPress={onClose}
-        style={[looks.close, { width: fieldHeight, height: fieldHeight }]}
+        style={[styles.close, { width: fieldHeight, height: fieldHeight }]}
       >
         <Icon color="mutedForeground" height={16} name="close" width={16} />
       </Pressable>
@@ -596,10 +596,10 @@ const FOLDED_TITLE_SIZE = 17
 const FOLDED_ROOM = 12
 const LEAST_ROOM_FOR_WORDS = 380
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const titleSize = design.titleSize + 4
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     fill: {
       width: '100%',
     },
@@ -722,7 +722,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 interface FieldSides {
@@ -749,4 +749,4 @@ function pickOrigin(isRightToLeft: boolean) {
   return 'left center'
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

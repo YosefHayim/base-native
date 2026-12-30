@@ -14,8 +14,8 @@ interface FittedCardPictureProps {
 
 export function CardPictureFrame({ children }: CardPictureFrameProps) {
   return (
-    <View pointerEvents="none" style={looks.frame}>
-      <View style={looks.slot}>{children}</View>
+    <View pointerEvents="none" style={styles.frame}>
+      <View style={styles.slot}>{children}</View>
     </View>
   )
 }
@@ -41,7 +41,7 @@ const slotHeight = 168
 const frameHeight = 200
 const fullScale = 1
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: '100%',
     height: frameHeight,

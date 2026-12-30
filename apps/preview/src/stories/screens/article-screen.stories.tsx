@@ -29,7 +29,7 @@ const meta = {
   decorators: [
     function PhoneHigh(Story) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <Story />
         </View>
       )
@@ -103,7 +103,7 @@ export const ComingBack: Story = {
   play: comeBack,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 740,

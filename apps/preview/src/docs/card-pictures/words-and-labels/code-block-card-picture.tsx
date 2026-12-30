@@ -45,14 +45,14 @@ export function CodeBlockCardPicture() {
         </CodeBlockContent>
 
         <CodeBlockFooter>
-          <Text style={looks.footer}>{copy.footer}</Text>
+          <Text style={styles.footer}>{copy.footer}</Text>
         </CodeBlockFooter>
       </CodeBlock>
     </FittedCardPicture>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   footer: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

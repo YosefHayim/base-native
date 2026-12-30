@@ -1,7 +1,11 @@
 import { useMemo } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
@@ -67,7 +71,7 @@ export function LanguagePicker({
   style,
   entrance,
 }: LanguagePickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'languagePicker',
     englishLanguagePickerWords,
@@ -120,7 +124,7 @@ export function LanguagePicker({
 
   if (layout == 'list') {
     return (
-      <Entrance preset={entrance} style={[looks.list, style]}>
+      <Entrance preset={entrance} style={[styles.list, style]}>
         {list}
       </Entrance>
     )
@@ -162,7 +166,7 @@ function ContinueFooter({
   words,
   onContinue,
 }: ContinueFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let buttonLabel = words.goOn
   let sideWords = words.leftToRight
 
@@ -181,15 +185,15 @@ function ContinueFooter({
   }
 
   return (
-    <View style={looks.footer}>
+    <View style={styles.footer}>
       {language != null && (
-        <View accessibilityLiveRegion="polite" style={looks.preview}>
+        <View accessibilityLiveRegion="polite" style={styles.preview}>
           <LanguagePage isRightToLeft={language.isRightToLeft} />
-          <View style={looks.previewWords}>
-            <Text numberOfLines={1} style={looks.previewName}>
+          <View style={styles.previewWords}>
+            <Text numberOfLines={1} style={styles.previewName}>
               {language.ownName}
             </Text>
-            <Text style={looks.previewLine}>{sideWords}</Text>
+            <Text style={styles.previewLine}>{sideWords}</Text>
           </View>
         </View>
       )}
@@ -218,8 +222,8 @@ function usePhoneLocale(passedPhoneLanguage: string | undefined): string {
   return new Intl.DateTimeFormat().resolvedOptions().locale
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     list: {
       alignSelf: 'stretch',
     },
@@ -248,7 +252,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

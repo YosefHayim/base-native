@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -92,7 +92,7 @@ export function VoiceDrawingFrame({
   style,
 }: VoiceDrawingFrameProps) {
   const words = useWords('voiceDrawing', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const area = useRef<ComponentRef<typeof View>>(null)
   const [shownState, changeState] = useOwnValue(
@@ -148,7 +148,7 @@ export function VoiceDrawingFrame({
   useSpokenStateOnIphone(pickStateLabel())
 
   return (
-    <View style={[looks.frame, disabled && looks.disabled, style]}>
+    <View style={[styles.frame, disabled && styles.disabled, style]}>
       <Pressable
         accessibilityLabel={pickPressLabel()}
         accessibilityRole="button"
@@ -160,13 +160,13 @@ export function VoiceDrawingFrame({
         onPressOut={growBack}
         ref={area}
         style={[
-          looks.pressArea,
-          shape == 'square' && looks.squarePressArea,
+          styles.pressArea,
+          shape == 'square' && styles.squarePressArea,
           { width: side, height: side },
         ]}
       >
         <Animated.View
-          style={[looks.layer, { transform: [{ scale: pressSize }] }]}
+          style={[styles.layer, { transform: [{ scale: pressSize }] }]}
         >
           <Drawing area={area} level={level} size={size} state={shownState} />
         </Animated.View>
@@ -174,7 +174,7 @@ export function VoiceDrawingFrame({
 
       <Text
         accessibilityLiveRegion="polite"
-        style={[looks.label, showLabel == false && looks.labelForReader]}
+        style={[styles.label, showLabel == false && styles.labelForReader]}
       >
         {pickStateLabel()}
       </Text>
@@ -218,8 +218,8 @@ function springTo(pressSize: Animated.Value, toValue: number) {
   spring.start()
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignItems: 'center',
       gap: design.actionGap,
@@ -252,7 +252,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

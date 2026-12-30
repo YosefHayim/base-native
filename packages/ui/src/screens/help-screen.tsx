@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
@@ -62,7 +62,7 @@ export function HelpScreen({
   onBack,
 }: HelpScreenProps) {
   const words = useWords('helpScreen', englishHelpScreenWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [typed, setTyped] = useState(defaultSearch)
   // The last search that led to an answer. It stays when the field is cleared.
   const [usedSearch, setUsedSearch] = useState('')
@@ -156,13 +156,13 @@ export function HelpScreen({
       <SearchField words={words} typed={typed} onType={setTyped} />
 
       {isSearching && (
-        <View style={isNothingFound && looks.wholeRoom}>
+        <View style={isNothingFound && styles.wholeRoom}>
           <View
             accessibilityLiveRegion="polite"
-            style={isNothingFound && looks.wholeRoom}
+            style={isNothingFound && styles.wholeRoom}
           >
             {isNothingFound == false && (
-              <Text style={looks.topic}>
+              <Text style={styles.topic}>
                 {words.answers(foundQuestions.length)}
               </Text>
             )}
@@ -185,7 +185,7 @@ export function HelpScreen({
           return (
             <View key={topic.name}>
               {topic.name != null && (
-                <Text accessibilityRole="header" style={looks.topic}>
+                <Text accessibilityRole="header" style={styles.topic}>
                   {topic.name}
                 </Text>
               )}
@@ -206,12 +206,12 @@ interface SearchFieldProps {
 // As high as the fields and buttons of the other screens.
 function SearchField({ typed, words, onType }: SearchFieldProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const field = useRef<TextInputInstance>(null)
   const [isFocused, setIsFocused] = useState(false)
 
   return (
-    <View style={[looks.search, isFocused && looks.searchFocused]}>
+    <View style={[styles.search, isFocused && styles.searchFocused]}>
       <TextInput
         accessibilityLabel={words.search}
         autoCapitalize="none"
@@ -221,7 +221,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
         ref={field}
         returnKeyType="search"
         role="searchbox"
-        style={looks.searchInput}
+        style={styles.searchInput}
         value={typed}
         onBlur={function leave() {
           setIsFocused(false)
@@ -233,7 +233,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
       />
 
       {/* Lies over the field, so a press on it still opens the keyboard. */}
-      <View style={looks.searchSign}>
+      <View style={styles.searchSign}>
         <Icon
           color={design.mutedForeground}
           height={20}
@@ -246,7 +246,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
         <Pressable
           accessibilityLabel={words.clearSearch}
           accessibilityRole="button"
-          style={looks.clear}
+          style={styles.clear}
           onPress={function clearSearch() {
             onType('')
             field.current?.focus()
@@ -286,7 +286,7 @@ function Question({
   onRate,
 }: QuestionProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const foundSentence = findSentence(question, search)
   const isRated = isHelpful || isUnhelpful
   let searchInQuestion = search
@@ -310,11 +310,11 @@ function Question({
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, pressed && looks.pressed]
+    return [styles.row, pressed && styles.pressed]
   }
 
   return (
-    <View style={looks.question}>
+    <View style={styles.question}>
       <Pressable
         accessibilityLabel={spokenQuestion}
         accessibilityRole="button"
@@ -324,7 +324,7 @@ function Question({
           onPress(question.id)
         }}
       >
-        <View style={looks.rowWords}>
+        <View style={styles.rowWords}>
           <FoundText
             isStrong={isOpen}
             search={searchInQuestion}
@@ -345,15 +345,15 @@ function Question({
       </Pressable>
 
       {isOpen && (
-        <Entrance preset="fade" style={looks.opened}>
-          <Text selectable={true} style={looks.answer}>
+        <Entrance preset="fade" style={styles.opened}>
+          <Text selectable={true} style={styles.answer}>
             {question.answer}
           </Text>
 
-          <View accessibilityLiveRegion="polite" style={looks.rating}>
+          <View accessibilityLiveRegion="polite" style={styles.rating}>
             {isRated == false && (
               <>
-                <Text style={looks.ratingWords}>{words.didItHelp}</Text>
+                <Text style={styles.ratingWords}>{words.didItHelp}</Text>
                 <RateButton
                   label={words.yes}
                   onPress={function sayYes() {
@@ -369,9 +369,11 @@ function Question({
               </>
             )}
 
-            {isHelpful && <Text style={looks.ratingWords}>{words.helped}</Text>}
+            {isHelpful && (
+              <Text style={styles.ratingWords}>{words.helped}</Text>
+            )}
             {isUnhelpful && (
-              <Text style={looks.ratingWords}>{words.didNotHelp}</Text>
+              <Text style={styles.ratingWords}>{words.didNotHelp}</Text>
             )}
           </View>
         </Entrance>
@@ -394,7 +396,7 @@ function FoundText({
   isStrong = false,
   isQuiet = false,
 }: FoundTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const parts = markFoundWords(text, search)
 
   const hasFoundWords = parts.some(function isFound(part) {
@@ -404,15 +406,15 @@ function FoundText({
   return (
     <Text
       style={[
-        looks.questionWords,
-        isStrong && looks.questionOpen,
-        isQuiet && looks.sentence,
-        hasFoundWords && looks.stepsBack,
+        styles.questionWords,
+        isStrong && styles.questionOpen,
+        isQuiet && styles.sentence,
+        hasFoundWords && styles.stepsBack,
       ]}
     >
       {parts.map(function showPart(part) {
         return (
-          <Text key={part.start} style={part.isFound && looks.found}>
+          <Text key={part.start} style={part.isFound && styles.found}>
             {part.text}
           </Text>
         )
@@ -427,10 +429,10 @@ interface RateButtonProps {
 }
 
 function RateButton({ label, onPress }: RateButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickRateLook({ pressed }: PressableStateCallbackType) {
-    return [looks.rate, pressed && looks.pressed]
+    return [styles.rate, pressed && styles.pressed]
   }
 
   return (
@@ -440,7 +442,7 @@ function RateButton({ label, onPress }: RateButtonProps) {
       style={pickRateLook}
       onPress={onPress}
     >
-      <Text style={looks.rateWords}>{label}</Text>
+      <Text style={styles.rateWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -460,7 +462,7 @@ function ContactFooter({
   words,
   onPress,
 }: ContactFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let passedOn: string | null = null
   let variant: 'main' | 'outline' = 'outline'
 
@@ -478,7 +480,7 @@ function ContactFooter({
 
   return (
     <>
-      {passedOn != null && <Text style={looks.passedOn}>{passedOn}</Text>}
+      {passedOn != null && <Text style={styles.passedOn}>{passedOn}</Text>}
       <ScreenButton label={words.contact} variant={variant} onPress={onPress} />
     </>
   )
@@ -486,8 +488,8 @@ function ContactFooter({
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     search: {
       height: 52,
       borderWidth: 1,
@@ -612,7 +614,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

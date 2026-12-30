@@ -15,7 +15,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -222,19 +222,19 @@ export function ButtonLiquid({
         onLayout={followWidth}
         pointerEvents="none"
         ref={place}
-        style={looks.whole}
+        style={styles.whole}
       >
         {isBodyShown && width == 0 && (
           <View
             style={[
-              looks.whole,
+              styles.whole,
               {
                 top: springs.flat.at,
                 backgroundColor: unmeasuredColor,
                 borderRadius: box.corner,
               },
               paint.border != null && [
-                looks.lined,
+                styles.lined,
                 { borderColor: paint.border },
               ],
             ]}
@@ -254,17 +254,17 @@ export function ButtonLiquid({
 
       {unreadCount}
 
-      <View style={[looks.label, labelLook]}>{children}</View>
+      <View style={[styles.label, labelLook]}>{children}</View>
 
       {isBodyShown && (
         <View
           aria-hidden={true}
           pointerEvents="none"
-          style={[looks.whole, { transform: [{ translateX: shift }] }]}
+          style={[styles.whole, { transform: [{ translateX: shift }] }]}
         >
           {isDrawnIn && (
             <View
-              style={[looks.middle, { opacity: keepShare(springs.ring.at) }]}
+              style={[styles.middle, { opacity: keepShare(springs.ring.at) }]}
             >
               <WorkingRing color={ink.label} side={RING_SIDE * readSize(box)} />
             </View>
@@ -314,7 +314,7 @@ interface StatusFaceProps extends FaceProps {
 // The sign stands in the middle of the round body and moves aside as it opens.
 // A button too narrow for the word shows the sign alone.
 function StatusFace({ status, pose, box, ink, word }: StatusFaceProps) {
-  const themedLooks = useLooks(describeLooks)
+  const themedLooks = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const wordNode = useRef<ViewInstance>(null)
   const [wordWidth, setWordWidth] = useState(0)
@@ -348,7 +348,7 @@ function StatusFace({ status, pose, box, ink, word }: StatusFaceProps) {
   }
 
   return (
-    <View style={[looks.middle, { gap, opacity: keepShare(shown) }]}>
+    <View style={[styles.middle, { gap, opacity: keepShare(shown) }]}>
       <View style={{ transform: [{ translateX: wayFromMiddle }] }}>
         {status == 'done' && (
           <CheckSign color={ink} drawnShare={springs.line.at} side={side} />
@@ -359,7 +359,7 @@ function StatusFace({ status, pose, box, ink, word }: StatusFaceProps) {
       <View
         ref={wordNode}
         style={[
-          hasWord == false && looks.unseenWord,
+          hasWord == false && styles.unseenWord,
           hasWord && { opacity: readFade(openShare, 0.55, 0.95) },
         ]}
       >
@@ -390,7 +390,7 @@ function Choices({
   split,
   onSplit,
 }: ChoicesProps) {
-  const themedLooks = useLooks(describeLooks)
+  const themedLooks = useStyles(createStyles)
   const { width: screenWidth } = useWindowDimensions()
   const isRightToLeft = useRightToLeft()
   const firstNode = useRef<ViewInstance>(null)
@@ -462,11 +462,11 @@ function Choices({
     <View
       aria-hidden={true}
       pointerEvents="none"
-      style={[looks.whole, isMeasured == false && looks.roomToMeasure]}
+      style={[styles.whole, isMeasured == false && styles.roomToMeasure]}
     >
       <View
         ref={firstNode}
-        style={[looks.choice, row, firstPlace, { opacity: firstOpacity }]}
+        style={[styles.choice, row, firstPlace, { opacity: firstOpacity }]}
       >
         {icon}
         <Text
@@ -479,7 +479,7 @@ function Choices({
 
       <View
         ref={secondNode}
-        style={[looks.choice, row, secondPlace, { opacity: secondOpacity }]}
+        style={[styles.choice, row, secondPlace, { opacity: secondOpacity }]}
       >
         {icon != null && (
           <KeepSign color={ink.secondChoice} side={readSignSide(box)} />
@@ -611,7 +611,7 @@ const CHOICE_PADDING = 12
 const SMALLEST_CHOICE = 44
 const SCREEN_MARGIN = 8
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     position: 'absolute',
     top: 0,
@@ -656,7 +656,7 @@ const looks = StyleSheet.create({
   },
 })
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const themedLooks = StyleSheet.create({
     words: {
       fontSize: design.labelSize,
@@ -667,4 +667,4 @@ function describeLooks(design: Design) {
   return themedLooks
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -92,9 +92,9 @@ export function VoiceConversation({ copy, Drawing }: VoiceConversationProps) {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.time}>{copy.showcaseTime}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.time}>{copy.showcaseTime}</Text>
       </View>
 
       <Drawing
@@ -111,13 +111,13 @@ export function VoiceConversation({ copy, Drawing }: VoiceConversationProps) {
         }}
       />
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         {momentIndex == 0 && (
-          <Text style={looks.hint}>{copy.showcaseHint}</Text>
+          <Text style={styles.hint}>{copy.showcaseHint}</Text>
         )}
 
-        <Text style={looks.question}>{moment.question}</Text>
-        <Text style={looks.answer}>{moment.answer}</Text>
+        <Text style={styles.question}>{moment.question}</Text>
+        <Text style={styles.answer}>{moment.answer}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -183,7 +183,7 @@ function joinWords(spokenWords: readonly SpokenWord[]): string {
   return words.join(' ')
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

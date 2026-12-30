@@ -1,6 +1,10 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -87,7 +91,7 @@ export function SizeGuide({
   style,
   entrance,
 }: SizeGuideProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('sizeGuide', englishSizeGuideWords, passedWords)
   const locale = useLocale(passedLocale)
   const vibrate = useVibration()
@@ -164,9 +168,9 @@ export function SizeGuide({
 
   if (sizes.length == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.guide, style]}>
-        <Text style={looks.label}>{label}</Text>
-        <Text style={looks.emptyLine}>{words.noSizes}</Text>
+      <Entrance preset={entrance} style={[styles.guide, style]}>
+        <Text style={styles.label}>{label}</Text>
+        <Text style={styles.emptyLine}>{words.noSizes}</Text>
       </Entrance>
     )
   }
@@ -174,9 +178,9 @@ export function SizeGuide({
   const spokenAdvice = pickSpokenAdvice(advice.kind, `${title}. ${line}`)
 
   return (
-    <Entrance preset={entrance} style={[looks.guide, style]}>
-      <View style={looks.heading}>
-        <Text style={looks.label}>{label}</Text>
+    <Entrance preset={entrance} style={[styles.guide, style]}>
+      <View style={styles.heading}>
+        <Text style={styles.label}>{label}</Text>
 
         {measures.length > 0 && (
           <View accessibilityLabel={words.unit} role="group">
@@ -192,12 +196,12 @@ export function SizeGuide({
 
       {measures.length > 0 && (
         <>
-          <View style={looks.fields}>
+          <View style={styles.fields}>
             {measures.map(function askForMeasure(measure) {
               const longest = readShownAmount(LONGEST_CENTIMETERS, unit)
 
               return (
-                <View key={measure.id} style={looks.field}>
+                <View key={measure.id} style={styles.field}>
                   <NumberField
                     decimals={1}
                     {...(measure.how != null && { description: measure.how })}
@@ -269,8 +273,8 @@ function pickSpokenAdvice(kind: string, sentence: string): string {
   return sentence
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     guide: {
       width: '100%',
       gap: 16,
@@ -304,7 +308,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

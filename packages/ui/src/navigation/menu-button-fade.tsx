@@ -15,17 +15,17 @@ export function MenuFade({ side, strength }: MenuFadeProps) {
   const design = useDesign()
   const fadeId = `menu-fade-${useId().replaceAll(':', '')}`
   let opacityAtTop = 1
-  let corners: ViewStyle = looks.topCorners
+  let corners: ViewStyle = styles.topCorners
 
   if (side == 'bottom') {
     opacityAtTop = 0
-    corners = looks.bottomCorners
+    corners = styles.bottomCorners
   }
 
   return (
     <View
       pointerEvents="none"
-      style={[looks.fade, corners, { [side]: EDGE_ROOM, opacity: strength }]}
+      style={[styles.fade, corners, { [side]: EDGE_ROOM, opacity: strength }]}
     >
       {/* Android keeps the first size of a rect in percent, and the menu grows. */}
       <Svg
@@ -59,7 +59,7 @@ export const EDGE_ROOM = 2
 const FADE_HEIGHT = 56
 const FADE_CORNER = MENU_CORNER - EDGE_ROOM
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fade: {
     position: 'absolute',
     left: EDGE_ROOM,

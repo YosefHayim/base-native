@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
@@ -112,7 +112,7 @@ export function PriceTug({
     ...passedWords,
     price: label ?? passedWords?.price,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const direction = useRopeDirection()
   const isRightToLeft = direction == 'rtl'
@@ -290,8 +290,8 @@ export function PriceTug({
   }
 
   return (
-    <View style={[looks.root, disabled && looks.disabled, style]}>
-      <View style={looks.captions}>
+    <View style={[styles.root, disabled && styles.disabled, style]}>
+      <View style={styles.captions}>
         <Caption
           label={words.yourOffer}
           price={formatPrice(yourPrice)}
@@ -327,11 +327,11 @@ export function PriceTug({
           onAccessibilityAction={handleAccessibilityAction}
           onKeyDown={handleKeyDown}
           onLayout={rememberWidth}
-          style={[looks.stage, disabled && looks.stageDisabled]}
+          style={[styles.stage, disabled && styles.stageDisabled]}
           tabIndex={pickTabIndex(disabled)}
           {...pictureTouches}
         >
-          <View style={[looks.drawing, isRightToLeft && looks.mirrored]}>
+          <View style={[styles.drawing, isRightToLeft && styles.mirrored]}>
             <RopeDrawing
               dyedPart={readDyedPart()}
               height={STAGE_HEIGHT}
@@ -353,7 +353,7 @@ export function PriceTug({
             ropeShare={1 - knotShare}
           />
 
-          <View style={[looks.hanging, underKnot]}>
+          <View style={[styles.hanging, underKnot]}>
             <PriceTag
               isFilled={isLikely || hasLikelyPart == false}
               numberEffect={numberEffect}
@@ -367,15 +367,15 @@ export function PriceTug({
 }
 
 function Caption({ label, price, side }: CaptionProps) {
-  const looks = useLooks(describeLooks)
-  const sideLook = pickCaptionLook(side, looks)
+  const styles = useStyles(createStyles)
+  const sideLook = pickCaptionLook(side, styles)
 
   return (
-    <View style={[looks.caption, sideLook]}>
-      <Text numberOfLines={1} style={looks.captionLabel}>
+    <View style={[styles.caption, sideLook]}>
+      <Text numberOfLines={1} style={styles.captionLabel}>
         {label}
       </Text>
-      <Text numberOfLines={1} style={looks.captionPrice}>
+      <Text numberOfLines={1} style={styles.captionPrice}>
         {price}
       </Text>
     </View>
@@ -384,7 +384,7 @@ function Caption({ label, price, side }: CaptionProps) {
 
 // On a short piece of rope the words move up, clear of the peg.
 function GapLabel({ gap, ropeShare, middleShare, middleDown }: GapLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const roomOnRope = (ropeShare - 0.2) / 0.15
   const keptRoom = Math.min(1, Math.max(0, roomOnRope))
   const downOverPeg = PEG_DOWN - 32
@@ -392,8 +392,8 @@ function GapLabel({ gap, ropeShare, middleShare, middleDown }: GapLabelProps) {
   const down = downOverPeg + (downOverRope - downOverPeg) * keptRoom
 
   return (
-    <View style={[looks.gap, { start: `${middleShare * 100}%`, top: down }]}>
-      <Text numberOfLines={1} style={looks.gapWords}>
+    <View style={[styles.gap, { start: `${middleShare * 100}%`, top: down }]}>
+      <Text numberOfLines={1} style={styles.gapWords}>
         {gap}
       </Text>
     </View>
@@ -402,21 +402,21 @@ function GapLabel({ gap, ropeShare, middleShare, middleDown }: GapLabelProps) {
 
 function PriceTag({ price, numberEffect, isFilled }: PriceTagProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.tagWithString}>
-      <View style={[looks.tag, isFilled && looks.tagFilled]}>
+    <View style={styles.tagWithString}>
+      <View style={[styles.tag, isFilled && styles.tagFilled]}>
         <MovingNumber
           effect={numberEffect}
           numberOfLines={1}
-          style={[looks.tagPrice, isFilled && looks.tagPriceFilled]}
+          style={[styles.tagPrice, isFilled && styles.tagPriceFilled]}
         >
           {price}
         </MovingNumber>
       </View>
 
-      <View style={looks.string}>
+      <View style={styles.string}>
         <Svg height={32} viewBox="0 0 16 32" width={16}>
           <Circle
             cx={8}
@@ -446,8 +446,8 @@ const GAP_WIDTH = 96
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       width: '100%',
     },
@@ -570,21 +570,21 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickCaptionLook(side: CaptionSide, looks: Looks) {
+function pickCaptionLook(side: CaptionSide, styles: Styles) {
   switch (side) {
     case 'start':
-      return looks.atStart
+      return styles.atStart
 
     case 'middle':
-      return looks.inMiddle
+      return styles.inMiddle
 
     case 'end':
-      return looks.atEnd
+      return styles.atEnd
   }
 }
 
@@ -606,4 +606,4 @@ function useRopeDirection(): Direction {
   return 'ltr'
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

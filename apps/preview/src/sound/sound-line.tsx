@@ -15,20 +15,20 @@ interface SoundLineProps {
 export function SoundLine({ line, problem }: SoundLineProps) {
   if (problem == null) {
     return (
-      <Text numberOfLines={1} style={looks.line}>
+      <Text numberOfLines={1} style={styles.line}>
         {line}
       </Text>
     )
   }
 
   return (
-    <Text numberOfLines={1} role="alert" style={looks.line}>
+    <Text numberOfLines={1} role="alert" style={styles.line}>
       {copy[problem]}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

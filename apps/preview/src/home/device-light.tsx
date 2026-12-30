@@ -32,7 +32,7 @@ export function Metal({ width, height, radius, stops }: MetalProps) {
   const paintId = useId()
 
   return (
-    <Svg aria-hidden height={height} style={looks.fill} width={width}>
+    <Svg aria-hidden height={height} style={styles.fill} width={width}>
       <Defs>
         <LinearGradient id={paintId} x1="0" x2="0" y1="0" y2="1">
           {stops.map(function showStop(stop) {
@@ -63,7 +63,7 @@ export function Glass({ width, height }: GlassProps) {
       aria-hidden
       height={height}
       pointerEvents="none"
-      style={looks.glass}
+      style={styles.glass}
       width={width}
     >
       <Defs>
@@ -95,7 +95,7 @@ export function GroundShadow() {
       height={GROUND_HEIGHT}
       pointerEvents="none"
       preserveAspectRatio="none"
-      style={looks.ground}
+      style={styles.ground}
       viewBox="0 0 100 10"
       width="92%"
     >
@@ -121,7 +121,7 @@ export function StageGlow() {
       aria-hidden
       height="100%"
       pointerEvents="none"
-      style={looks.fill}
+      style={styles.fill}
       width="100%"
     >
       <Defs>
@@ -138,7 +138,7 @@ export function StageGlow() {
 const SHADOW = '#0a0c14'
 const GROUND_HEIGHT = 60
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fill: {
     position: 'absolute',
     top: 0,

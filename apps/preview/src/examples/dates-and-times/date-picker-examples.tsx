@@ -15,13 +15,13 @@ export function DatePickerExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.casesNote} title={copy.casesTitle}>
         <ExampleCase api={copy.singleApi} name={copy.singleName} span="half">
-          <View style={looks.frame}>
+          <View style={styles.frame}>
             <DatePicker entrance="none" layout="single" />
           </View>
         </ExampleCase>
 
         <ExampleCase api={copy.timeApi} name={copy.timeName} span="half">
-          <View style={looks.frame}>
+          <View style={styles.frame}>
             <DatePicker entrance="none" mode="time" />
           </View>
         </ExampleCase>
@@ -31,13 +31,13 @@ export function DatePickerExamples() {
           name={copy.dateTimeName}
           span="half"
         >
-          <View style={looks.frame}>
+          <View style={styles.frame}>
             <DatePicker defaultValue={VISIT} entrance="none" mode="date-time" />
           </View>
         </ExampleCase>
 
         <ExampleCase api={copy.rangeApi} name={copy.rangeName} span="half">
-          <View style={looks.frame}>
+          <View style={styles.frame}>
             <DatePicker entrance="none" layout="range" />
           </View>
         </ExampleCase>
@@ -46,7 +46,7 @@ export function DatePickerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
     width: '100%',

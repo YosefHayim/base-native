@@ -14,9 +14,9 @@ import {
 import { watchHeldClicks } from '../buttons/thumb-menu-page'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -77,7 +77,7 @@ export function SwipeReply({
   disabled = false,
   style,
 }: SwipeReplyProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
@@ -204,21 +204,21 @@ export function SwipeReply({
       ref={place}
       accessibilityActions={[{ name: 'reply', label }]}
       onAccessibilityAction={onReply}
-      style={[looks.outside, style]}
+      style={[styles.outside, style]}
       {...pullTouches}
       {...(Platform.OS == 'web' && mouseWatchers)}
     >
       <Animated.View
         aria-hidden={true}
         pointerEvents="none"
-        style={[looks.markPlace, describeMark(pull, direction)]}
+        style={[styles.markPlace, describeMark(pull, direction)]}
       >
-        <View style={looks.mark}>
+        <View style={styles.mark}>
           <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
         </View>
 
         <Animated.View
-          style={[looks.mark, looks.readyMark, describeTick(tick)]}
+          style={[styles.mark, styles.readyMark, describeTick(tick)]}
         >
           <Icon
             color={design.primaryForeground}
@@ -245,10 +245,10 @@ export function SwipeReply({
           onFocus={showButton}
           onPress={onReply}
           style={[
-            looks.button,
-            align == 'start' && looks.buttonAtEnd,
-            align == 'end' && looks.buttonAtStart,
-            isButtonShown && disabled == false && looks.buttonShown,
+            styles.button,
+            align == 'start' && styles.buttonAtEnd,
+            align == 'end' && styles.buttonAtStart,
+            isButtonShown && disabled == false && styles.buttonShown,
           ]}
         >
           <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
@@ -283,7 +283,7 @@ export function ReplyQuote({
   words: passedWords,
   style,
 }: ReplyQuoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('swipeReply', englishWords, passedWords)
 
@@ -300,27 +300,29 @@ export function ReplyQuote({
   return (
     <Fold open={message != null}>
       {shownMessage != null && (
-        <View style={[looks.quote, isOnPrimary && looks.quoteOnPrimary, style]}>
+        <View
+          style={[styles.quote, isOnPrimary && styles.quoteOnPrimary, style]}
+        >
           <Pressable
             accessibilityRole={pickQuoteRole(onPress)}
             disabled={onPress == null}
             onPress={onPress}
-            style={looks.quoted}
+            style={styles.quoted}
           >
             <View
-              style={[looks.quoteLine, isOnPrimary && looks.lineOnPrimary]}
+              style={[styles.quoteLine, isOnPrimary && styles.lineOnPrimary]}
             />
 
-            <View style={looks.quoteWords}>
+            <View style={styles.quoteWords}>
               <Text
                 numberOfLines={1}
-                style={[looks.quoteName, isOnPrimary && looks.wordsOnPrimary]}
+                style={[styles.quoteName, isOnPrimary && styles.wordsOnPrimary]}
               >
                 {shownMessage.name}
               </Text>
               <Text
                 numberOfLines={1}
-                style={[looks.quoteText, isOnPrimary && looks.textOnPrimary]}
+                style={[styles.quoteText, isOnPrimary && styles.textOnPrimary]}
               >
                 {shownMessage.text}
               </Text>
@@ -334,7 +336,7 @@ export function ReplyQuote({
               accessibilityLabel={words.stopReplying}
               accessibilityRole="button"
               onPress={onRemove}
-              style={looks.close}
+              style={styles.close}
             >
               <CloseMark color={design.mutedForeground} />
             </Pressable>
@@ -413,8 +415,8 @@ function describeTick(tick: Animated.Value) {
   return { opacity: tick, transform: [{ scale }] }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
       justifyContent: 'center',
@@ -523,7 +525,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

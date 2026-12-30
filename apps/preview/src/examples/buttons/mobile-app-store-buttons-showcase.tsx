@@ -41,12 +41,12 @@ export function MobileAppStoreButtonsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.badges}>
+      <View style={styles.badges}>
         <MobileAppStoreButton
           entrance="none"
           eyebrow={copy.appleStoreEyebrow}
@@ -66,7 +66,7 @@ export function MobileAppStoreButtonsShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

@@ -67,7 +67,7 @@ export function ChangePlaces() {
   const way = words.ways[place]
 
   return (
-    <View id="change-places" style={looks.places} testID="guide-choices">
+    <View id="change-places" style={styles.places} testID="guide-choices">
       <Segments
         chosen={place}
         hasLabels={true}
@@ -79,9 +79,9 @@ export function ChangePlaces() {
       <GuideText lines={[way.line]} />
       <GuideScene id="change-place">
         <DesignProvider colorMode={pageTheme} design={pickAppDesign(place)}>
-          <View style={looks.card}>
-            <View style={looks.row}>
-              <Text style={looks.label}>{words.remind}</Text>
+          <View style={styles.card}>
+            <View style={styles.row}>
+              <Text style={styles.label}>{words.remind}</Text>
               <Switch
                 checked={wantsReceipt}
                 entrance="none"
@@ -93,11 +93,11 @@ export function ChangePlaces() {
               colorMode={pageTheme}
               design={pickButtonDesign(place)}
             >
-              <View style={looks.buttons}>
+              <View style={styles.buttons}>
                 <Button
                   entrance="none"
                   label={words.save}
-                  {...(place == 'place' && { style: looks.wide })}
+                  {...(place == 'place' && { style: styles.wide })}
                 />
                 <Button
                   entrance="none"
@@ -114,7 +114,7 @@ export function ChangePlaces() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   places: {
     alignItems: 'stretch',
     gap: 20,

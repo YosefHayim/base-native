@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -62,7 +62,7 @@ export function Leaderboard({
   formatPoints: passedFormatPoints,
   style,
 }: LeaderboardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('leaderboard', englishWords, passedWords)
   const locale = useLocale()
   const scrolled = useAnimatedValue(0)
@@ -129,7 +129,7 @@ export function Leaderboard({
   }
 
   return (
-    <View aria-label={label} role="list" style={[looks.frame, style]}>
+    <View aria-label={label} role="list" style={[styles.frame, style]}>
       {layout == 'podium' && (
         <LeaderboardPodium
           describe={describePlayer}
@@ -142,8 +142,8 @@ export function Leaderboard({
       )}
 
       {listPlayers.length > 0 && (
-        <View style={looks.ground}>
-          <View style={[looks.window, { height: windowHeight }]}>
+        <View style={styles.ground}>
+          <View style={[styles.window, { height: windowHeight }]}>
             <Animated.ScrollView
               nestedScrollEnabled
               onScroll={Animated.event(
@@ -190,7 +190,7 @@ function OwnRow({
   spokenText,
   onPress,
 }: OwnRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const place = useGlidingPlace(top)
   const lowestTop = Math.max(windowHeight - ROW_HEIGHT, 1)
 
@@ -221,9 +221,9 @@ function OwnRow({
     <Animated.View
       pointerEvents={pointerEvents}
       role="listitem"
-      style={[looks.ownRow, { transform: [{ translateY: shownTop }] }]}
+      style={[styles.ownRow, { transform: [{ translateY: shownTop }] }]}
     >
-      <Animated.View style={[looks.ownShadow, { opacity: lifted }]} />
+      <Animated.View style={[styles.ownShadow, { opacity: lifted }]} />
       <PlayerLine
         onPress={onPress}
         own
@@ -297,8 +297,8 @@ const englishWords = {
   },
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -335,7 +335,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

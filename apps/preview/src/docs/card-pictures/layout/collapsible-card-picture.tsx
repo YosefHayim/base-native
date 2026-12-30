@@ -11,18 +11,18 @@ import copy from '@/copy/collapsible.json'
 export function CollapsibleCardPicture() {
   return (
     <Collapsible entrance="none">
-      <CollapsibleTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+      <CollapsibleTrigger style={styles.trigger}>
+        <Text style={styles.triggerLabel}>{copy.trigger}</Text>
       </CollapsibleTrigger>
 
       <CollapsibleContent>
-        <Text style={looks.line}>{copy.line}</Text>
+        <Text style={styles.line}>{copy.line}</Text>
       </CollapsibleContent>
     </Collapsible>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     backgroundColor: design.background,
     borderColor: design.border,

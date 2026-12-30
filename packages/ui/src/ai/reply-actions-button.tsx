@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, Pressable, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -30,7 +30,7 @@ export function ActionButton({
   move = 'none',
   chosen,
 }: ActionButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [pressCount, setPressCount] = useState(0)
@@ -68,9 +68,9 @@ export function ActionButton({
 
   function pickPlateLook({ pressed, hovered = false }: HoverState) {
     return [
-      looks.plate,
-      hovered && looks.plateTouched,
-      pressed && looks.platePressed,
+      styles.plate,
+      hovered && styles.plateTouched,
+      pressed && styles.platePressed,
     ]
   }
 
@@ -123,8 +123,8 @@ function describeMove(move: ActionMove, progress: Animated.Value) {
 const MOVE_MILLISECONDS = 560
 const TOUCH_ROOM = { top: 8, bottom: 8 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       width: design.controlHeight,
       height: design.controlHeightSmall,
@@ -142,7 +142,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

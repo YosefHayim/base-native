@@ -44,7 +44,7 @@ export function HundredSquaresExamples() {
           name={copy.rightToLeftName}
           span="half"
         >
-          <View style={looks.fullWidth}>
+          <View style={styles.fullWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <HundredSquares
                 label={copy.rightToLeftLabel}
@@ -67,7 +67,7 @@ export function HundredSquaresExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fullWidth: {
     width: '100%',
   },

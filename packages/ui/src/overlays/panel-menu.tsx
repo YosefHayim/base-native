@@ -5,7 +5,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useDesign, useLooks } from '../design/design-provider'
+import { useDesign, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { CheckMark } from '../icons/check-mark'
@@ -98,20 +98,20 @@ interface MenuSubContentProps {
 
 // The rows of the dropdown menu, the context menu and the menubar are the same.
 export function MenuGroup({ children, style }: MenuGroupProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
 
   return (
-    <View role="group" style={[looks.group, style]}>
+    <View role="group" style={[styles.group, style]}>
       {children}
     </View>
   )
 }
 
 export function MenuLabel({ children, inset = false, style }: MenuLabelProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
 
   return (
-    <Text style={[looks.label, inset && looks.inset, style]}>{children}</Text>
+    <Text style={[styles.label, inset && styles.inset, style]}>{children}</Text>
   )
 }
 
@@ -123,7 +123,7 @@ export function MenuItem({
   onPress,
   style,
 }: MenuItemProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
   const closeMenu = useCloseMenu()
 
   function chooseItem() {
@@ -139,7 +139,7 @@ export function MenuItem({
       role="menuitem"
       style={style}
     >
-      <PanelWords style={variant == 'destructive' && looks.wordsDestructive}>
+      <PanelWords style={variant == 'destructive' && styles.wordsDestructive}>
         {children}
       </PanelWords>
     </PanelRow>
@@ -153,7 +153,7 @@ export function MenuCheckboxItem({
   disabled = false,
   style,
 }: MenuCheckboxItemProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
 
   function toggleItem() {
     onCheckedChange?.(checked != true)
@@ -167,7 +167,7 @@ export function MenuCheckboxItem({
       role="menuitemcheckbox"
       style={style}
     >
-      <View style={looks.markSlot}>{checked != false && <CheckMark />}</View>
+      <View style={styles.markSlot}>{checked != false && <CheckMark />}</View>
       <PanelWords>{children}</PanelWords>
     </PanelRow>
   )
@@ -202,7 +202,7 @@ export function MenuRadioItem({
   disabled = false,
   style,
 }: MenuRadioItemProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
   const choice = useContext(SharedChoice)
 
   if (choice == null) {
@@ -221,28 +221,28 @@ export function MenuRadioItem({
       role="menuitemradio"
       style={style}
     >
-      <View style={looks.markSlot}>{isChosen && <DotMark />}</View>
+      <View style={styles.markSlot}>{isChosen && <DotMark />}</View>
       <PanelWords>{children}</PanelWords>
     </PanelRow>
   )
 }
 
 export function MenuSeparator({ style }: MenuSeparatorProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
 
   return (
     <View
       accessible={false}
       role="separator"
-      style={[looks.separator, style]}
+      style={[styles.separator, style]}
     />
   )
 }
 
 export function MenuShortcut({ children, style }: MenuShortcutProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
 
-  return <Text style={[looks.endNote, style]}>{children}</Text>
+  return <Text style={[styles.endNote, style]}>{children}</Text>
 }
 
 export function MenuSub({
@@ -252,12 +252,12 @@ export function MenuSub({
   children,
   style,
 }: MenuSubProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
   const submenu = useControlledOpen(open, defaultOpen, onOpenChange)
 
   return (
     <SharedSubmenu value={submenu}>
-      <View style={[looks.group, style]}>{children}</View>
+      <View style={[styles.group, style]}>{children}</View>
     </SharedSubmenu>
   )
 }
@@ -267,7 +267,7 @@ export function MenuSubTrigger({
   inset = false,
   style,
 }: MenuSubTriggerProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
   const design = useDesign()
   const submenu = useSubmenu()
 
@@ -282,7 +282,7 @@ export function MenuSubTrigger({
       style={style}
     >
       <PanelWords>{children}</PanelWords>
-      <View style={[looks.endMark, submenu.isOpen && looks.endMarkOpen]}>
+      <View style={[styles.endMark, submenu.isOpen && styles.endMarkOpen]}>
         <ChevronRightMark color={design.mutedForeground} />
       </View>
     </PanelRow>
@@ -290,7 +290,7 @@ export function MenuSubTrigger({
 }
 
 export function MenuSubContent({ children, style }: MenuSubContentProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
   const submenu = useSubmenu()
 
   if (submenu.isOpen == false) {
@@ -298,7 +298,7 @@ export function MenuSubContent({ children, style }: MenuSubContentProps) {
   }
 
   return (
-    <View accessibilityRole="menu" style={[looks.submenu, style]}>
+    <View accessibilityRole="menu" style={[styles.submenu, style]}>
       {children}
     </View>
   )

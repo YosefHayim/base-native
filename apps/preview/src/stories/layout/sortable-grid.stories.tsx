@@ -40,7 +40,7 @@ function RoomPhotos() {
   })
 
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <SortableGrid
         entrance="none"
         items={rooms}
@@ -160,7 +160,7 @@ const openPhoto = fn()
 
 function showRoomsThatOpen() {
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <SortableGrid
         entrance="none"
         items={FIRST_ROOMS}
@@ -216,7 +216,7 @@ export const RightToLeftByKeyboard: Story = {
   play: moveBackRightToLeft,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   column: {
     width: 300,
     gap: 12,

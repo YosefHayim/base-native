@@ -5,7 +5,7 @@ import { kitFiles } from './kit-files.mjs'
 const PANEL_LOOKS = 'describePanelLooks'
 
 function listSheetNames(source) {
-  const calls = source.split('useLooks(').slice(1)
+  const calls = source.split('useStyles(').slice(1)
 
   return calls.map(function readSheetName(call) {
     const [sheetName = ''] = call.split(')')
@@ -23,7 +23,7 @@ function leavesOutAStyle({ source }) {
   )
 
   return sheetNames.some(function isLeftOut(sheetName) {
-    return source.includes(`prepareLooks(${sheetName})`) == false
+    return source.includes(`prepareStyles(${sheetName})`) == false
   })
 }
 
@@ -41,5 +41,5 @@ test('a page that is built ahead of time has the styles of every control', funct
   })
 
   expect(controlsWithoutStyles).toEqual([])
-  expect(panelLooks.source).toContain(`prepareLooks(${PANEL_LOOKS})`)
+  expect(panelLooks.source).toContain(`prepareStyles(${PANEL_LOOKS})`)
 })

@@ -17,14 +17,14 @@ export function CodeScannerCardPicture() {
       words={{ found: copy.sampleFound }}
       label={copy.sampleLabel}
       status="found"
-      style={looks.scanner}
+      style={styles.scanner}
     >
       <CodeScannerScene lit ticket={copy.showcaseGuest} />
     </CodeScanner>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scanner: {
     width: CARD_PICTURE_WIDTH,
     alignSelf: 'center',

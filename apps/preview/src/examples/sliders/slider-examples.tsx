@@ -30,8 +30,8 @@ export function SliderExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.trackNote} title={copy.trackTitle}>
         <ExampleCase api={copy.defaultApi} name={copy.defaultName} span="half">
-          <View style={looks.sample}>
-            <Text style={looks.caption}>{copy.caption}</Text>
+          <View style={styles.sample}>
+            <Text style={styles.caption}>{copy.caption}</Text>
             <Slider
               entrance="none"
               label={copy.volumeName}
@@ -42,7 +42,7 @@ export function SliderExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.rangeApi} name={copy.rangeName} span="half">
-          <View style={looks.sample}>
+          <View style={styles.sample}>
             <Slider
               defaultValue={[20, 70]}
               describeValue={sayEuros}
@@ -57,7 +57,7 @@ export function SliderExamples() {
           name={copy.disabledName}
           span="half"
         >
-          <View style={looks.sample}>
+          <View style={styles.sample}>
             <Slider
               defaultValue={[60]}
               disabled
@@ -71,7 +71,7 @@ export function SliderExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: '100%',
     gap: design.captionGap,

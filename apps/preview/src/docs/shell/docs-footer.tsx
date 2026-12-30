@@ -84,22 +84,22 @@ export function DocsFooter({ isBesideList }: DocsFooterProps) {
     <WindowBox
       id="docs-footer"
       role="contentinfo"
-      style={[looks.footer, isBesideList == false && looks.footerAlone]}
+      style={[styles.footer, isBesideList == false && styles.footerAlone]}
       windowLooks={pageSideLooks}
     >
       <WindowBox
         id="docs-footer-columns"
-        style={[looks.columns, isBesideList == false && looks.columnsAlone]}
+        style={[styles.columns, isBesideList == false && styles.columnsAlone]}
         windowLooks={columnsLooks}
       >
         <WindowBox
           id="docs-footer-brand"
-          style={looks.brand}
+          style={styles.brand}
           windowLooks={brandLooks}
         >
           <BrandWord label={en.productName} />
-          <Text style={looks.line}>{en.footerLine}</Text>
-          <View style={looks.signs}>
+          <Text style={styles.line}>{en.footerLine}</Text>
+          <View style={styles.signs}>
             <WebsiteSigns />
           </View>
         </WindowBox>
@@ -116,16 +116,16 @@ function showGroup(group: FooterGroup) {
       key={group.title}
       accessibilityLabel={group.title}
       role="navigation"
-      style={looks.group}
+      style={styles.group}
     >
-      <Text style={looks.groupTitle}>{group.title}</Text>
+      <Text style={styles.groupTitle}>{group.title}</Text>
       {group.links.map(showLink)}
       {group.title == en.footerProject && <SupportLink />}
       {group.title == en.footerLegal && (
         <CookieSettingsLink
-          hoveredStyle={looks.hoveredLink}
-          labelStyle={looks.linkLabel}
-          style={looks.link}
+          hoveredStyle={styles.hoveredLink}
+          labelStyle={styles.linkLabel}
+          style={styles.link}
         />
       )}
     </View>
@@ -148,15 +148,15 @@ function showLink(link: FooterLink) {
     <HoverLink
       key={link.label}
       href={link.href}
-      hoveredStyle={looks.hoveredLink}
-      style={looks.link}
+      hoveredStyle={styles.hoveredLink}
+      style={styles.link}
     >
-      <Text style={looks.linkLabel}>{link.label}</Text>
+      <Text style={styles.linkLabel}>{link.label}</Text>
     </HoverLink>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   footer: {
     marginTop: 'auto',
     paddingStart: pageStart,

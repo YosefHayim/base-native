@@ -55,7 +55,7 @@ function TwoToggles({ onThemeChange }: TwoTogglesProps) {
   }
 
   return (
-    <View style={looks.toggles}>
+    <View style={styles.toggles}>
       <Text>{colorMode}</Text>
       <ThemeToggle
         colorMode={colorMode}
@@ -225,7 +225,7 @@ export const ShowcaseChangesTheWholePage: Story = {
   play: changeThePage,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   toggles: {
     flexDirection: 'row',
     gap: 12,

@@ -10,14 +10,14 @@ export function CalendarShowcase() {
   const [stay, setStay] = useState(firstStay)
 
   return (
-    <View style={looks.showcase}>
+    <View style={styles.showcase}>
       <StayScreen stay={stay} onStayChange={setStay} />
-      <Text style={looks.hint}>{copy.showcaseHint}</Text>
+      <Text style={styles.hint}>{copy.showcaseHint}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   showcase: {
     alignItems: 'center',
     gap: 16,

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 
 export type FeaturedIconSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -25,20 +25,20 @@ export function FeaturedIcon({
   style,
   entrance,
 }: FeaturedIconProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Entrance
       preset={entrance}
       style={[
-        looks.plate,
-        size == 'sm' && looks.small,
-        size == 'md' && looks.medium,
-        size == 'lg' && looks.large,
-        size == 'xl' && looks.extraLarge,
-        variant == 'light' && looks.light,
-        variant == 'dark' && looks.dark,
-        variant == 'outline' && looks.outline,
+        styles.plate,
+        size == 'sm' && styles.small,
+        size == 'md' && styles.medium,
+        size == 'lg' && styles.large,
+        size == 'xl' && styles.extraLarge,
+        variant == 'light' && styles.light,
+        variant == 'dark' && styles.dark,
+        variant == 'outline' && styles.outline,
         style,
       ]}
     >
@@ -47,8 +47,8 @@ export function FeaturedIcon({
   )
 }
 
-export function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+export function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       flexShrink: 0,
       alignItems: 'center',
@@ -86,11 +86,11 @@ export function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function describeCorners(roundness: number) {
   return { borderRadius: roundness, borderBottomStartRadius: 0 }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

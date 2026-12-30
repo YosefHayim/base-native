@@ -160,7 +160,7 @@ function SwappingPiece({
         </Text>
       </Animated.View>
 
-      <Animated.View style={[looks.leaving, leaving]}>
+      <Animated.View style={[styles.leaving, leaving]}>
         <Text allowFontScaling={false} style={letters.look}>
           {swap.from}
         </Text>
@@ -175,7 +175,7 @@ const HURRIED_MILLISECONDS = 180
 // Longer than the longest effect, so nothing is cut off.
 export const SETTLE_MILLISECONDS = 620
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   leaving: {
     position: 'absolute',
     top: 0,

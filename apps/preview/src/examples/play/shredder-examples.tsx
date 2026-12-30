@@ -15,7 +15,7 @@ export function ShredderExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.papersNote} title={copy.papersTitle}>
         <ExampleCase api={copy.letterApi} name={copy.letterName} span="half">
-          <Shredder label={copy.showcase.paperTitle} style={looks.shredder}>
+          <Shredder label={copy.showcase.paperTitle} style={styles.shredder}>
             <Letter />
           </Shredder>
         </ExampleCase>
@@ -24,7 +24,7 @@ export function ShredderExamples() {
           <Shredder
             hint={copy.noteHint}
             label={copy.noteLabel}
-            style={looks.shredder}
+            style={styles.shredder}
           >
             <Note text={copy.noteText} title={copy.noteTitle} />
           </Shredder>
@@ -40,7 +40,7 @@ export function ShredderExamples() {
           <Shredder
             defaultShredded
             label={copy.sample.title}
-            style={looks.shredder}
+            style={styles.shredder}
           >
             <Note text={copy.sample.text} title={copy.sample.title} />
           </Shredder>
@@ -51,13 +51,13 @@ export function ShredderExamples() {
           name={copy.disabledName}
           span="half"
         >
-          <Shredder disabled label={copy.sample.title} style={looks.shredder}>
+          <Shredder disabled label={copy.sample.title} style={styles.shredder}>
             <Note text={copy.sample.text} title={copy.sample.title} />
           </Shredder>
         </ExampleCase>
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
-          <View style={looks.shredder}>
+          <View style={styles.shredder}>
             <DirectionProvider direction="rtl" entrance="none">
               <Shredder
                 hint={copy.rtlHint}
@@ -76,7 +76,7 @@ export function ShredderExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shredder: {
     width: '100%',
     maxWidth: 300,

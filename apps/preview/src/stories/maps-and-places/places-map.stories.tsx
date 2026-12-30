@@ -516,14 +516,14 @@ export const DragTellsTheAppToHoldItsPage: Story = {
   play: tellTheApp,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shortPage: {
     height: 300,
   },
 })
 
 function showOnScrollingPage(args: MapProps) {
-  return <ScrollView style={looks.shortPage}>{showStillMap(args)}</ScrollView>
+  return <ScrollView style={styles.shortPage}>{showStillMap(args)}</ScrollView>
 }
 
 async function scrollWithOneFinger(step: PlayStep) {

@@ -23,7 +23,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -143,7 +143,7 @@ export function DocumentViewer({
   words: passedWords,
   style,
 }: DocumentViewerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   // Pages stretched too far also glide back with less motion, so never 0.
   const settleScale = useFadeScale()
@@ -695,7 +695,7 @@ export function DocumentViewer({
   }
 
   return (
-    <View onLayout={measureFrame} style={[looks.frame, style]}>
+    <View onLayout={measureFrame} style={[styles.frame, style]}>
       <TitleBar description={description} title={title}>
         {onSearchChange != null && isReady && (
           <ViewerButton
@@ -721,7 +721,7 @@ export function DocumentViewer({
         />
       )}
 
-      <View style={looks.middle}>
+      <View style={styles.middle}>
         {smallPages && isWide && renderSmallPages('vertical')}
 
         <View
@@ -732,7 +732,7 @@ export function DocumentViewer({
           onTouchStartCapture={rememberDeskCorner}
           ref={deskRef}
           role="group"
-          style={looks.desk}
+          style={styles.desk}
           tabIndex={0}
           {...pinchHandlers}
         >
@@ -743,7 +743,7 @@ export function DocumentViewer({
               ref={downRef}
               scrollEventThrottle={16}
               showsVerticalScrollIndicator={false}
-              style={looks.pages}
+              style={styles.pages}
             >
               <ScrollView
                 horizontal={true}
@@ -773,7 +773,7 @@ export function DocumentViewer({
                         )}
                         key={placedPage.page.id}
                         role="group"
-                        style={[looks.placedPage, { top, start }]}
+                        style={[styles.placedPage, { top, start }]}
                       >
                         <PageSheet
                           drawnPage={{
@@ -819,7 +819,7 @@ export function DocumentViewer({
           )}
 
           {status == 'loading' && (
-            <View style={looks.note}>
+            <View style={styles.note}>
               <Spinner
                 entrance="none"
                 label={words.openingDocument}
@@ -829,8 +829,8 @@ export function DocumentViewer({
           )}
 
           {status == 'failed' && (
-            <View style={looks.note}>
-              <Text style={looks.noteTitle}>{words.failed}</Text>
+            <View style={styles.note}>
+              <Text style={styles.noteTitle}>{words.failed}</Text>
               {onRetry != null && (
                 <Button
                   entrance="none"
@@ -945,8 +945,8 @@ const KEY_STEP = 64
 const SETTLE_MILLISECONDS = 200
 const WHEEL_REST_MILLISECONDS = 140
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       height: 520,
@@ -993,7 +993,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

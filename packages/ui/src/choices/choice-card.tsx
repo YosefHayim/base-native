@@ -11,9 +11,9 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { useDirection } from '../design/direction'
@@ -65,7 +65,7 @@ type CardElement = ComponentRef<typeof Pressable>
 
 export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
   const { choices, label, layout = 'rows', disabled = false, style } = props
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const cards = useRef(new Map<string, CardElement>())
   const [choice, setChoice] = useOwnValue(props.value, props.defaultValue)
@@ -134,7 +134,7 @@ export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
     <View
       accessibilityLabel={label}
       role={groupRole}
-      style={[looks.group, layout == 'grid' && looks.grid, style]}
+      style={[styles.group, layout == 'grid' && styles.grid, style]}
     >
       {choices.map(function drawCard(choice) {
         return (
@@ -191,7 +191,7 @@ function ChoiceCard({
   onKeep,
   onMove,
 }: ChoiceCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
@@ -300,7 +300,7 @@ function ChoiceCard({
   const scaled = { transform: [{ scale: pressedScale }] }
 
   return (
-    <Animated.View style={[isGrid && looks.gridPlace, scaled]}>
+    <Animated.View style={[isGrid && styles.gridPlace, scaled]}>
       <Pressable
         accessibilityLabel={spokenParts.filter(Boolean).join(', ')}
         accessibilityRole={role}
@@ -308,7 +308,7 @@ function ChoiceCard({
         aria-checked={isChosen}
         disabled={isDisabled}
         ref={keep}
-        style={[looks.card, isGrid && looks.gridCard]}
+        style={[styles.card, isGrid && styles.gridCard]}
         tabIndex={tabIndex}
         onKeyDown={handleKeyDown}
         onPress={handlePress}
@@ -318,26 +318,26 @@ function ChoiceCard({
         {/* Lies over the edge, so choosing moves nothing. */}
         <Animated.View
           pointerEvents="none"
-          style={[looks.chosenEdge, { opacity: progress }]}
+          style={[styles.chosenEdge, { opacity: progress }]}
         />
 
         <View
           style={[
-            looks.mark,
-            isSingle && looks.roundMark,
-            isGrid && looks.gridMark,
-            isDisabled && looks.faded,
+            styles.mark,
+            isSingle && styles.roundMark,
+            isGrid && styles.gridMark,
+            isDisabled && styles.faded,
           ]}
         >
           <Animated.View
             style={[
-              looks.markFill,
-              isSingle && looks.roundMark,
+              styles.markFill,
+              isSingle && styles.roundMark,
               { opacity: progress },
             ]}
           />
           {/* Widens from the start, so the check is drawn like a pen. */}
-          <Animated.View style={[looks.pen, { width: drawnWidth }]}>
+          <Animated.View style={[styles.pen, { width: drawnWidth }]}>
             <Svg fill="none" height={20} viewBox="0 0 20 20" width={20}>
               <Path
                 d="M5.5 10.4l3 3 6-6.4"
@@ -351,28 +351,28 @@ function ChoiceCard({
         </View>
 
         {choice.media != null && (
-          <View style={isDisabled && looks.faded}>{choice.media}</View>
+          <View style={isDisabled && styles.faded}>{choice.media}</View>
         )}
 
-        <View style={[looks.words, isGrid && looks.gridWords]}>
-          <Text style={[looks.title, isDisabled && looks.quiet]}>
+        <View style={[styles.words, isGrid && styles.gridWords]}>
+          <Text style={[styles.title, isDisabled && styles.quiet]}>
             {choice.title}
           </Text>
           {choice.description != null && (
-            <Text style={looks.description}>{choice.description}</Text>
+            <Text style={styles.description}>{choice.description}</Text>
           )}
           {isDisabled && choice.disabledReason != null && (
-            <Text style={looks.reason}>{choice.disabledReason}</Text>
+            <Text style={styles.reason}>{choice.disabledReason}</Text>
           )}
         </View>
 
         {choice.detail != null && (
-          <View style={[looks.end, isGrid && looks.gridEnd]}>
-            <Text style={[looks.detail, isDisabled && looks.quiet]}>
+          <View style={[styles.end, isGrid && styles.gridEnd]}>
+            <Text style={[styles.detail, isDisabled && styles.quiet]}>
               {choice.detail}
             </Text>
             {choice.detailNote != null && (
-              <Text style={looks.description}>{choice.detailNote}</Text>
+              <Text style={styles.description}>{choice.detailNote}</Text>
             )}
           </View>
         )}
@@ -381,8 +381,8 @@ function ChoiceCard({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       gap: 10,
     },
@@ -498,7 +498,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

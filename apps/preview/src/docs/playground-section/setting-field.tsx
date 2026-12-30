@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { entrancePresets } from 'touchmade/entrance'
 import {
   Select,
@@ -277,15 +277,15 @@ function ChoiceField({
 }
 
 function EntranceField({ name, shownValue, onChange }: EntranceFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const chosenPreset = entrancePresets.find(function isShown(preset) {
     return preset == shownValue
   })
 
   return (
-    <View style={looks.choiceField}>
-      <Text style={looks.name}>{name}</Text>
+    <View style={styles.choiceField}>
+      <Text style={styles.name}>{name}</Text>
       <EntranceTiles
         chosenPreset={chosenPreset}
         label={name}
@@ -302,7 +302,7 @@ function NumberField({
   shownValue,
   onChange,
 }: FieldProps<NumberKind>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { least, most, step } = kind
   const stepCount = (most - least) / step
   const amount = Number(shownValue ?? least)
@@ -327,10 +327,10 @@ function NumberField({
   }
 
   return (
-    <View accessibilityLabel={name} role="group" style={looks.slideField}>
-      <View style={looks.nameAndAmount}>
-        <Text style={looks.name}>{name}</Text>
-        <Text style={looks.amount}>{amount}</Text>
+    <View accessibilityLabel={name} role="group" style={styles.slideField}>
+      <View style={styles.nameAndAmount}>
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.amount}>{amount}</Text>
       </View>
       <Slider
         entrance="none"
@@ -346,34 +346,34 @@ function NumberField({
 }
 
 function StackedField({ name, children, onLayout }: StackedFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       accessibilityLabel={name}
       role="group"
-      style={looks.choiceField}
+      style={styles.choiceField}
       onLayout={onLayout}
     >
-      <Text style={looks.name}>{name}</Text>
+      <Text style={styles.name}>{name}</Text>
       {children}
     </View>
   )
 }
 
 function FieldRow({ name, children }: FieldRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={name} role="group" style={looks.fieldRow}>
-      <Text style={looks.name}>{name}</Text>
+    <View accessibilityLabel={name} role="group" style={styles.fieldRow}>
+      <Text style={styles.name}>{name}</Text>
       {children}
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     choiceField: {
       alignItems: 'flex-start',
       gap: design.captionGap,
@@ -405,7 +405,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

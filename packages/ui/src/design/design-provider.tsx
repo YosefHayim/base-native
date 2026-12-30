@@ -27,7 +27,7 @@ interface DesignProviderProps {
   vibrate?: Vibrate
 }
 
-type DescribeLooks<Looks> = (design: Design) => Looks
+type CreateStyles<Styles> = (design: Design) => Styles
 
 const SharedAppDesign = createContext<AppDesign>(defaultDesign)
 const SharedDesign = createContext<Design>(defaultDesign.page)
@@ -189,49 +189,49 @@ export function useDesign(): Design {
   return useContext(SharedDesign)
 }
 
-export function useLooks<Looks>(describeLooks: DescribeLooks<Looks>): Looks {
+export function useStyles<Styles>(createStyles: CreateStyles<Styles>): Styles {
   const design = useDesign()
 
-  return readLooks(describeLooks, design)
+  return readStyles(createStyles, design)
 }
 
-const keptLooks = new WeakMap<Design, Map<unknown, unknown>>()
+const keptStyles = new WeakMap<Design, Map<unknown, unknown>>()
 
 // The styles are kept, so a hundred buttons share one set and only a new design
 // makes a new one.
-function readLooks<Looks>(
-  describeLooks: DescribeLooks<Looks>,
+function readStyles<Styles>(
+  createStyles: CreateStyles<Styles>,
   design: Design,
-): Looks {
-  let looksOfDesign = keptLooks.get(design)
+): Styles {
+  let stylesOfDesign = keptStyles.get(design)
 
-  if (looksOfDesign == null) {
-    looksOfDesign = new Map()
-    keptLooks.set(design, looksOfDesign)
+  if (stylesOfDesign == null) {
+    stylesOfDesign = new Map()
+    keptStyles.set(design, stylesOfDesign)
   }
 
-  if (looksOfDesign.has(describeLooks) == false) {
-    looksOfDesign.set(describeLooks, describeLooks(design))
+  if (stylesOfDesign.has(createStyles) == false) {
+    stylesOfDesign.set(createStyles, createStyles(design))
   }
 
   // The map holds, for each function, exactly what that function returned.
-  return looksOfDesign.get(describeLooks) as Looks
+  return stylesOfDesign.get(createStyles) as Styles
 }
 
-const preparedLooks = new Set<DescribeLooks<unknown>>()
+const preparedStyles = new Set<CreateStyles<unknown>>()
 const preparedDesigns = new Set<Design>([defaultDesign.page])
 
 // A page that is built ahead of time collects its styles before anything is
 // drawn. So each control hands them over when its file is loaded.
-export function prepareLooks(describeLooks: DescribeLooks<unknown>) {
+export function prepareStyles(createStyles: CreateStyles<unknown>) {
   if (Platform.OS != 'web') {
     return
   }
 
-  preparedLooks.add(describeLooks)
+  preparedStyles.add(createStyles)
 
   for (const design of preparedDesigns) {
-    readLooks(describeLooks, design)
+    readStyles(createStyles, design)
   }
 }
 
@@ -245,8 +245,8 @@ export function prepareDesign(design: AppDesign) {
   for (const shownDesign of [design.page, design.light, design.dark]) {
     preparedDesigns.add(shownDesign)
 
-    for (const describeLooks of preparedLooks) {
-      readLooks(describeLooks, shownDesign)
+    for (const createStyles of preparedStyles) {
+      readStyles(createStyles, shownDesign)
     }
   }
 }

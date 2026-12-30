@@ -22,7 +22,7 @@ export function EventCalendarExamples() {
         <ExampleCase api={copy.monthApi} name={copy.monthName} span="full">
           <WindowBox
             id="wide-month"
-            style={looks.month}
+            style={styles.month}
             windowLooks={monthLooks}
           >
             <EventCalendar
@@ -43,7 +43,7 @@ export function EventCalendarExamples() {
             defaultView="day"
             entrance="none"
             now={studioNow}
-            style={looks.day}
+            style={styles.day}
             weekStartsOn="monday"
           />
         </ExampleCase>
@@ -53,7 +53,7 @@ export function EventCalendarExamples() {
             defaultEvents={familyEvents}
             entrance="none"
             now={studioNow}
-            style={looks.day}
+            style={styles.day}
             weekStartsOn="sunday"
           />
         </ExampleCase>
@@ -64,7 +64,7 @@ export function EventCalendarExamples() {
 
 // The calendar is taller as soon as it knows that it is wide. Its room is there
 // from the start, so nothing below it moves.
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   month: {
     minHeight: 660,
   },

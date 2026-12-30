@@ -36,12 +36,12 @@ export function IllustrationsGallery() {
       })}
 
       {foundGroups.length == 0 && (
-        <View aria-live="polite" style={looks.nothingFound}>
+        <View aria-live="polite" style={styles.nothingFound}>
           <Illustration entrance="none" subject="search" />
-          <Text style={looks.nothingFoundTitle}>
+          <Text style={styles.nothingFoundTitle}>
             {`${copy.nothingFoundTitle} “${typedText.trim()}”`}
           </Text>
-          <Text style={looks.nothingFoundLine}>{copy.nothingFoundLine}</Text>
+          <Text style={styles.nothingFoundLine}>{copy.nothingFoundLine}</Text>
         </View>
       )}
     </>
@@ -81,7 +81,7 @@ function SceneCase({ scene }: SceneCaseProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   nothingFound: {
     alignItems: 'center',
     gap: 4,

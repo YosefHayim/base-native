@@ -12,15 +12,15 @@ export function UsesTable() {
   return (
     <View accessibilityLabel={uses.title} role="table">
       <View role="rowgroup">
-        <View role="row" style={looks.row}>
-          <View role="columnheader" style={looks.useColumn}>
-            <Text style={looks.columnName}>{uses.useColumn}</Text>
+        <View role="row" style={styles.row}>
+          <View role="columnheader" style={styles.useColumn}>
+            <Text style={styles.columnName}>{uses.useColumn}</Text>
           </View>
-          <View role="columnheader" style={looks.answerColumn}>
-            <Text style={looks.columnName}>{uses.componentsColumn}</Text>
+          <View role="columnheader" style={styles.answerColumn}>
+            <Text style={styles.columnName}>{uses.componentsColumn}</Text>
           </View>
-          <View role="columnheader" style={looks.answerColumn}>
-            <Text style={looks.columnName}>{uses.bookingColumn}</Text>
+          <View role="columnheader" style={styles.answerColumn}>
+            <Text style={styles.columnName}>{uses.bookingColumn}</Text>
           </View>
         </View>
       </View>
@@ -28,9 +28,9 @@ export function UsesTable() {
       <View role="rowgroup">
         {uses.rows.map(function showUse({ use, withBooking }) {
           return (
-            <View key={use} role="row" style={looks.row}>
-              <View role="rowheader" style={looks.useColumn}>
-                <Text style={looks.use}>{use}</Text>
+            <View key={use} role="row" style={styles.row}>
+              <View role="rowheader" style={styles.useColumn}>
+                <Text style={styles.use}>{use}</Text>
               </View>
               <Answer isAllowed />
               <Answer isAllowed={withBooking} />
@@ -44,18 +44,18 @@ export function UsesTable() {
 
 function Answer({ isAllowed }: { isAllowed: boolean }) {
   return (
-    <View role="cell" style={looks.answerColumn}>
-      <View style={looks.signAndWord}>
+    <View role="cell" style={styles.answerColumn}>
+      <View style={styles.signAndWord}>
         {isAllowed && (
           <>
             <Icon color="foreground" height={16} name="check" width={16} />
-            <Text style={looks.yes}>{uses.yes}</Text>
+            <Text style={styles.yes}>{uses.yes}</Text>
           </>
         )}
         {isAllowed == false && (
           <>
             <Icon color="mutedForeground" height={16} name="close" width={16} />
-            <Text style={looks.no}>{uses.no}</Text>
+            <Text style={styles.no}>{uses.no}</Text>
           </>
         )}
       </View>
@@ -63,7 +63,7 @@ function Answer({ isAllowed }: { isAllowed: boolean }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     columnGap: 12,

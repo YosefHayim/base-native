@@ -26,9 +26,9 @@ export function ScratchCardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.place}>{copy.showcasePlace}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.place}>{copy.showcasePlace}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <Stamps />
@@ -38,13 +38,13 @@ export function ScratchCardShowcase() {
         label={copy.scratchLabel}
         onReveal={showGift}
         words={{ reveal: copy.revealLabel }}
-        style={looks.card}
+        style={styles.card}
       >
-        <Text style={looks.gift}>{gift?.name}</Text>
-        <Text style={looks.until}>{gift?.until}</Text>
+        <Text style={styles.gift}>{gift?.name}</Text>
+        <Text style={styles.until}>{gift?.until}</Text>
       </ScratchCard>
 
-      <View style={looks.footer}>
+      <View style={styles.footer}>
         {isRevealed && (
           <Button
             entrance="none"
@@ -56,7 +56,7 @@ export function ScratchCardShowcase() {
         )}
 
         {isRevealed == false && (
-          <Text style={looks.line}>{copy.showcaseCovered}</Text>
+          <Text style={styles.line}>{copy.showcaseCovered}</Text>
         )}
       </View>
     </ShowcaseSheet>
@@ -69,7 +69,7 @@ function Stamps() {
       accessibilityLabel={copy.showcaseStampsLabel}
       accessibilityRole="image"
       accessible
-      style={looks.stamps}
+      style={styles.stamps}
     >
       {STAMP_TURNS.map(function renderStamp(turn) {
         return <Stamp key={turn} turn={turn} />
@@ -108,7 +108,7 @@ function Stamp({ turn }: StampProps) {
 // Stamped by hand, so none of them stands quite straight.
 const STAMP_TURNS = [-8, 5, 12, -4, 9, -13, 3, -6]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -67,7 +67,7 @@ export function Sheet({
 }
 
 export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { changeOpen, isOpen, triggerEntrance } = useSheet()
 
   function openSheet() {
@@ -80,7 +80,7 @@ export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
         accessibilityLabel={label}
         accessibilityRole="button"
         aria-expanded={isOpen}
-        style={[looks.trigger, style]}
+        style={[styles.trigger, style]}
         onPress={openSheet}
       >
         {children}
@@ -90,15 +90,15 @@ export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
 }
 
 export function SheetHeader({ children, style }: SheetPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { dragHandlers, hasCloseButton } = useSheetPanel()
 
   return (
     <View
       {...dragHandlers}
       style={[
-        looks.header,
-        hasCloseButton && looks.headerBesideCross,
+        styles.header,
+        hasCloseButton && styles.headerBesideCross,
         WEB_DRAG_LOOK,
         style,
       ]}
@@ -109,7 +109,7 @@ export function SheetHeader({ children, style }: SheetPartProps) {
 }
 
 export function SheetFooter({ children, style }: SheetPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { hasBody, tellHasFooter, tellFooterHeight } = useSheetPanel()
 
   useLayoutEffect(
@@ -129,7 +129,7 @@ export function SheetFooter({ children, style }: SheetPartProps) {
 
   return (
     <View
-      style={[looks.footer, hasBody && looks.footerUnderBody, style]}
+      style={[styles.footer, hasBody && styles.footerUnderBody, style]}
       onLayout={measureFooter}
     >
       {children}
@@ -138,7 +138,7 @@ export function SheetFooter({ children, style }: SheetPartProps) {
 }
 
 export function SheetTitle({ children, style }: SheetWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { nameSheet } = useSheetPanel()
 
   useEffect(
@@ -160,7 +160,7 @@ export function SheetTitle({ children, style }: SheetWordsProps) {
     <Text
       accessibilityRole="header"
       numberOfLines={MOST_TITLE_LINES}
-      style={[looks.title, style]}
+      style={[styles.title, style]}
     >
       {children}
     </Text>
@@ -168,17 +168,17 @@ export function SheetTitle({ children, style }: SheetWordsProps) {
 }
 
 export function SheetDescription({ children, style }: SheetWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 const TITLE_LINE_HEIGHT = 24
 // A long title never pushes the fields away. A screen reader still says it all.
 const MOST_TITLE_LINES = 2
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     trigger: {
       justifyContent: 'center',
       minHeight: design.controlHeight,
@@ -222,7 +222,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

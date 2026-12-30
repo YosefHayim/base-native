@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { SearchMark } from '../icons/marks'
 import { TextInput } from '../words-and-labels/text'
@@ -24,7 +24,7 @@ export function SearchLine({
   ...fieldProps
 }: SearchLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isFocused, enterField, leaveField } = useFieldFocus()
   let lensColor = design.mutedForeground
 
@@ -35,9 +35,9 @@ export function SearchLine({
   return (
     <View
       style={[
-        looks.line,
-        isFocused && looks.lineInUse,
-        editable == false && looks.disabled,
+        styles.line,
+        isFocused && styles.lineInUse,
+        editable == false && styles.disabled,
       ]}
     >
       <SearchMark color={lensColor} />
@@ -57,7 +57,7 @@ export function SearchLine({
           enterField()
           onFocus?.(event)
         }}
-        style={[looks.words, style]}
+        style={[styles.words, style]}
       />
 
       {children}
@@ -65,8 +65,8 @@ export function SearchLine({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -96,7 +96,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

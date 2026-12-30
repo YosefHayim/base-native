@@ -25,10 +25,10 @@ export function FunnelChartShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <View style={looks.words}>
+      <View style={styles.heading}>
+        <View style={styles.words}>
           <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcaseLine}</Text>
+          <Text style={styles.line}>{copy.showcaseLine}</Text>
         </View>
 
         <ToggleGroup
@@ -63,7 +63,7 @@ export function writeAmount(amount: number) {
   return amount.toLocaleString('en')
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 14,
   },

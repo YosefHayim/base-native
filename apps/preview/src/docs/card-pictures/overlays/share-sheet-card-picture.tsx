@@ -8,7 +8,7 @@ import { giveFace } from '@/docs/example-apps/example-people'
 
 export function ShareSheetCardPicture() {
   return (
-    <View aria-hidden={true} inert={true} style={looks.sample}>
+    <View aria-hidden={true} inert={true} style={styles.sample}>
       <SharePanel
         people={[
           giveFace({ id: 'noa', name: copy.noa }),
@@ -21,7 +21,7 @@ export function ShareSheetCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 230,
     paddingTop: 14,

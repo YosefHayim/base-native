@@ -9,12 +9,12 @@ export function EditableTextCardPicture() {
       defaultValue={copy.titleText}
       entrance="none"
       label={copy.titleLabel}
-      textStyle={looks.title}
+      textStyle={styles.title}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     fontSize: 17,
     fontWeight: '600',

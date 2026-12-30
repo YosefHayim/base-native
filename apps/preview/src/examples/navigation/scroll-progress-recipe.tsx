@@ -9,17 +9,17 @@ import copy from '@/copy/scroll-progress.json'
 export function Recipe() {
   return (
     <>
-      <Text style={looks.intro}>{copy.showcaseIntro}</Text>
+      <Text style={styles.intro}>{copy.showcaseIntro}</Text>
 
       {copy.sections.map(function showSection({ title, paragraphs }) {
         return (
-          <ScrollSection key={title} style={looks.section} title={title}>
-            <Text accessibilityRole="header" style={looks.heading}>
+          <ScrollSection key={title} style={styles.section} title={title}>
+            <Text accessibilityRole="header" style={styles.heading}>
               {title}
             </Text>
             {paragraphs.map(function showParagraph(paragraph) {
               return (
-                <Text key={paragraph} style={looks.paragraph}>
+                <Text key={paragraph} style={styles.paragraph}>
                   {paragraph}
                 </Text>
               )
@@ -28,12 +28,12 @@ export function Recipe() {
         )
       })}
 
-      <View style={looks.comments}>
-        <Text style={looks.commentsTitle}>{copy.afterTitle}</Text>
+      <View style={styles.comments}>
+        <Text style={styles.commentsTitle}>{copy.afterTitle}</Text>
         {copy.comments.map(function showComment({ name, words }) {
           return (
-            <Text key={name} style={looks.comment}>
-              <Text style={looks.commentName}>{name}</Text>
+            <Text key={name} style={styles.comment}>
+              <Text style={styles.commentName}>{name}</Text>
               {`  ${words}`}
             </Text>
           )
@@ -43,7 +43,7 @@ export function Recipe() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   intro: {
     color: design.mutedForeground,
     fontSize: 16,

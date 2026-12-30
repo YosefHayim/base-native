@@ -12,14 +12,14 @@ import { WALK_PREVIEW } from '@/examples/media/picture-previews'
 // The same photo twice: while it loads, and when it is there.
 export function PictureCardPicture() {
   return (
-    <View style={looks.pair}>
+    <View style={styles.pair}>
       <Picture
         entrance="none"
         label={copy.walkLabel}
         preview={WALK_PREVIEW}
         renderImage={drawWaitingPhoto}
         source={WALK_PHOTO}
-        style={looks.picture}
+        style={styles.picture}
         focus={copy.walkFocus}
       />
       <Picture
@@ -28,13 +28,13 @@ export function PictureCardPicture() {
         label={copy.walkLabel}
         renderImage={drawStillPhoto}
         source={WALK_PHOTO}
-        style={looks.picture}
+        style={styles.picture}
       />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     width: 192,
     flexDirection: 'row',

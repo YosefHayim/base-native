@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -42,7 +42,7 @@ export function FilmLine({
   onScrubbingChange,
   onSeek,
 }: FilmLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [scrubShare, setScrubShare] = useState(progress)
   const scrubStart = useRef({ pageX: 0, share: 0 })
@@ -169,7 +169,7 @@ export function FilmLine({
   const line = (
     <Animated.View
       style={[
-        looks.line,
+        styles.line,
         {
           transform: [
             {
@@ -184,7 +184,7 @@ export function FilmLine({
     >
       <Animated.View
         style={[
-          looks.filled,
+          styles.filled,
           {
             transform: [
               {
@@ -202,7 +202,7 @@ export function FilmLine({
 
   if (onSeek == null) {
     return (
-      <View aria-hidden={true} style={[looks.touch, looks.quiet]}>
+      <View aria-hidden={true} style={[styles.touch, styles.quiet]}>
         {line}
       </View>
     )
@@ -212,9 +212,9 @@ export function FilmLine({
     <>
       <Animated.View
         aria-hidden={true}
-        style={[looks.clock, { opacity: growth }]}
+        style={[styles.clock, { opacity: growth }]}
       >
-        <Text style={looks.clockWords}>{writePlace()}</Text>
+        <Text style={styles.clockWords}>{writePlace()}</Text>
       </Animated.View>
 
       <View
@@ -234,7 +234,7 @@ export function FilmLine({
         onResponderTerminate={endScrub}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={takeTouch}
-        style={looks.touch}
+        style={styles.touch}
         tabIndex={0}
       >
         {line}
@@ -257,8 +257,8 @@ const LARGEST_GLIDE = 0.12
 const GLIDE_MILLISECONDS = 260
 const KEY_STEP = 0.05
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     touch: {
       outlineColor: design.viewerInk,
       position: 'absolute',
@@ -304,10 +304,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Seen on every film.
 const LINE_SHADE = 'rgba(255, 255, 255, 0.32)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

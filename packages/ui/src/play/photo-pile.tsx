@@ -15,7 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
@@ -81,7 +81,7 @@ export function PhotoPile({
   words: passedWords,
   style,
 }: PhotoPileProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('photoPile', englishWords, passedWords)
   const timeScale = useTimeScale()
   const [chosenId, choose] = useOwnValue(value, defaultValue, onValueChange)
@@ -309,7 +309,7 @@ export function PhotoPile({
   return (
     <View
       onAccessibilityEscape={handleBackGesture}
-      style={[looks.outside, style]}
+      style={[styles.outside, style]}
     >
       <View
         aria-label={label}
@@ -319,16 +319,16 @@ export function PhotoPile({
         onPointerLeave={leaveWithPointer}
         role="group"
         style={[
-          looks.stage,
+          styles.stage,
           { height: measures.stageHeight },
-          isOneOpen && looks.stageWhileOpen,
+          isOneOpen && styles.stageWhileOpen,
         ]}
         {...dragging.panHandlers}
       >
         <Pressable
           aria-hidden={true}
           onPress={foldPile}
-          style={looks.backdrop}
+          style={styles.backdrop}
           tabIndex={-1}
         />
 
@@ -406,11 +406,11 @@ export function PhotoPile({
         })}
       </View>
 
-      <View accessibilityLiveRegion="polite" style={looks.caption}>
-        <Text numberOfLines={1} style={looks.title}>
+      <View accessibilityLiveRegion="polite" style={styles.caption}>
+        <Text numberOfLines={1} style={styles.title}>
           {caption.label}
         </Text>
-        <Text numberOfLines={1} style={looks.description}>
+        <Text numberOfLines={1} style={styles.description}>
           {caption.description}
         </Text>
       </View>
@@ -527,8 +527,8 @@ const DRAG_START = 8
 const PULL_GIVE = 0.15
 const MOST_PULL = 12
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
       gap: design.captionGap,
@@ -565,7 +565,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

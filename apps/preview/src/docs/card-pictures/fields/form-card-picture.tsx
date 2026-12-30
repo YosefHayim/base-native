@@ -13,7 +13,7 @@ import copy from '@/copy/form.json'
 
 export function FormCardPicture() {
   return (
-    <Form entrance="none" style={looks.form}>
+    <Form entrance="none" style={styles.form}>
       <FormField error={copy.fieldError} name={copy.fieldName}>
         <FormItem>
           <FormLabel>{copy.fieldLabel}</FormLabel>
@@ -24,7 +24,7 @@ export function FormCardPicture() {
               defaultValue={copy.typedText}
               placeholder={copy.placeholder}
               placeholderTextColor={design.mutedForeground}
-              style={looks.email}
+              style={styles.email}
             />
           </FormControl>
 
@@ -35,7 +35,7 @@ export function FormCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   form: {
     width: '100%',
   },

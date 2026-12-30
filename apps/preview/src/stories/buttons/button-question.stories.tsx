@@ -18,7 +18,7 @@ const DELETE_QUESTION = {
   no: copy.deleteNo,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     gap: 80,
     alignItems: 'flex-start',
@@ -159,7 +159,7 @@ function RecycledRow() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Button
         confirm={question}
         disabled={change == 'disabled'}
@@ -216,7 +216,7 @@ export const QuestionEndsWhenTheButtonDoesSomethingElse: Story = {
 
 function AskBesideOtherThings() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Button
         confirm={DELETE_QUESTION}
         label={copy.deleteLabel}

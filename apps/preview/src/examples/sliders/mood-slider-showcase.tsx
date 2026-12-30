@@ -21,9 +21,9 @@ export function MoodSliderShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.question}>
-        <Text style={looks.trip}>{copy.showcaseTrip}</Text>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <View style={styles.question}>
+        <Text style={styles.trip}>{copy.showcaseTrip}</Text>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
       </View>
 
       <MoodSlider
@@ -32,7 +32,7 @@ export function MoodSliderShowcase() {
         value={mood}
       />
 
-      <Text accessibilityLiveRegion="polite" style={looks.reply}>
+      <Text accessibilityLiveRegion="polite" style={styles.reply}>
         {replies[replyIndex]}
       </Text>
 
@@ -54,7 +54,7 @@ function pickSendLabel(isSent: boolean) {
   return copy.showcaseSend
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   question: {
     gap: 4,
   },

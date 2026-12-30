@@ -65,18 +65,18 @@ export function StartPanel() {
 function FirstCommand() {
   return (
     <MenuLive title={words.commandTitle}>
-      <View style={looks.first}>
+      <View style={styles.first}>
         <Button entrance="none" label={en.buttonPrimary} />
-        <View style={looks.command}>
+        <View style={styles.command}>
           <CommandLine command={words.command} />
-          <Text style={looks.line}>{words.commandLine}</Text>
+          <Text style={styles.line}>{words.commandLine}</Text>
         </View>
       </View>
     </MenuLive>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   first: {
     width: 264,
     alignItems: 'center',

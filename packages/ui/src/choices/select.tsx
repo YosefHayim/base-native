@@ -28,7 +28,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -277,14 +277,14 @@ export function SelectGroup({ children, style }: SelectGroupProps) {
 }
 
 export function SelectValue({ placeholder, style }: SelectValueProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { selectedLabel } = useSelect()
 
   if (selectedLabel == null) {
     return (
       <Text
         numberOfLines={1}
-        style={[looks.selectedWords, looks.placeholderWords, style]}
+        style={[styles.selectedWords, styles.placeholderWords, style]}
       >
         {placeholder}
       </Text>
@@ -292,7 +292,7 @@ export function SelectValue({ placeholder, style }: SelectValueProps) {
   }
 
   return (
-    <Text numberOfLines={1} style={[looks.selectedWords, style]}>
+    <Text numberOfLines={1} style={[styles.selectedWords, style]}>
       {selectedLabel}
     </Text>
   )
@@ -305,7 +305,7 @@ export function SelectTrigger({
   disabled = false,
   style,
 }: SelectTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { isOpen, isSelectDisabled, changeOpen, triggerRef, ...select } =
     useSelect()
@@ -329,7 +329,7 @@ export function SelectTrigger({
   }
 
   return (
-    <View collapsable={false} ref={triggerRef} style={looks.anchor}>
+    <View collapsable={false} ref={triggerRef} style={styles.anchor}>
       <Pressable
         accessibilityLabel={nameWithChoice(label, select.selectedLabel)}
         accessibilityRole={pickTriggerRole(label)}
@@ -342,9 +342,9 @@ export function SelectTrigger({
           changeOpen(isOpen == false)
         }}
         style={[
-          looks.trigger,
-          size == 'sm' && looks.triggerSmall,
-          isBlocked && looks.disabled,
+          styles.trigger,
+          size == 'sm' && styles.triggerSmall,
+          isBlocked && styles.disabled,
           style,
         ]}
       >
@@ -378,8 +378,8 @@ export function SelectContent({
   align = 'start',
   style,
 }: SelectContentProps) {
-  const looks = useLooks(describeLooks)
-  const { rows } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { rows } = useStyles(describePanelLooks)
   const isMotionReduced = useReducedMotion()
   const { isOpen, changeOpen, label, listNode, scrollToChosenRow, triggerRef } =
     useSelect()
@@ -473,7 +473,7 @@ export function SelectContent({
         }}
         ref={listNode}
         scrollEventThrottle={16}
-        style={looks.scroller}
+        style={styles.scroller}
       >
         <SharedScrolling value={{ claimEdge }}>{children}</SharedScrolling>
       </ScrollView>
@@ -492,7 +492,7 @@ export function SelectContent({
 
 // The keys scroll the list on their own, so these are only for the mouse.
 function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -501,7 +501,7 @@ function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
       aria-hidden
       focusable={false}
       onPress={onPress}
-      style={looks.scrollButton}
+      style={styles.scrollButton}
     >
       {edge == 'up' && <ChevronUpMark color={design.mutedForeground} />}
       {edge == 'down' && <ChevronDownMark color={design.mutedForeground} />}
@@ -510,10 +510,10 @@ function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
 }
 
 export function SelectLabel({ children, style }: SelectLabelProps) {
-  const { label } = useLooks(describePanelLooks)
-  const looks = useLooks(describeLooks)
+  const { label } = useStyles(describePanelLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[label, looks.groupLabel, style]}>{children}</Text>
+  return <Text style={[label, styles.groupLabel, style]}>{children}</Text>
 }
 
 export function SelectItem({
@@ -522,7 +522,7 @@ export function SelectItem({
   disabled = false,
   style,
 }: SelectItemProps) {
-  const { markSlot, wordsChosen } = useLooks(describePanelLooks)
+  const { markSlot, wordsChosen } = useStyles(describePanelLooks)
   const select = useSelect()
   const rowRef = useRef<ViewInstance | null>(null)
   const isChosen = select.selectedChoice == choice
@@ -598,7 +598,7 @@ function isMeasured(content: unknown): content is ViewInstance {
 }
 
 export function SelectSeparator({ style }: SelectSeparatorProps) {
-  const { separator } = useLooks(describePanelLooks)
+  const { separator } = useStyles(describePanelLooks)
 
   return <View style={[separator, style]} />
 }
@@ -637,8 +637,8 @@ const LIST_SCROLL_STEP = 40
 // A ScrollView only scrolls when its height is bounded.
 const SHOWN_ROWS = 7.5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     anchor: {
       alignSelf: 'flex-start',
     },
@@ -684,7 +684,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // The rows are not mounted until the list opens, so a value that was set
@@ -726,4 +726,4 @@ function useSelect(): SelectShared {
 const SharedSelect = createContext<SelectShared | null>(null)
 const SharedScrolling = createContext<SelectScrolling | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

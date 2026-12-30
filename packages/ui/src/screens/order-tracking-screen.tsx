@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import type { CopyForApp } from '../device/copy-text'
 import { Skeleton } from '../feedback/skeleton'
@@ -158,7 +158,7 @@ export function OrderTrackingScreen({
     englishOrderTrackingScreenWords,
     passedWords,
   )
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isSending, problem, send } = useScreenSend(words.refreshFailed)
   const frame = { backLabel: words.back, insets, onBack, style }
 
@@ -233,11 +233,11 @@ export function OrderTrackingScreen({
       {attention != null && <Attention attention={attention} />}
 
       {currentPlace == null && (
-        <Text style={looks.nowTitle}>{words.placeUnknown}</Text>
+        <Text style={styles.nowTitle}>{words.placeUnknown}</Text>
       )}
 
       {currentStop != null && currentPlace != null && (
-        <View style={looks.way}>
+        <View style={styles.way}>
           <OrderRoad
             isDelivered={wasDelivered}
             label={words.place
@@ -250,9 +250,9 @@ export function OrderTrackingScreen({
           />
 
           <CrossFade name={currentStop.id}>
-            <View style={looks.now}>
-              <Text style={looks.nowTitle}>{currentStop.title}</Text>
-              <Text style={looks.quiet}>
+            <View style={styles.now}>
+              <Text style={styles.nowTitle}>{currentStop.title}</Text>
+              <Text style={styles.quiet}>
                 {words.stopCount
                   .replace('{number}', String(currentPlace + 1))
                   .replace('{count}', String(stops.length))}
@@ -263,13 +263,13 @@ export function OrderTrackingScreen({
       )}
 
       {proof != null && (
-        <View style={looks.proof}>
-          <View style={looks.proofPicture}>{proof.picture}</View>
-          <Text style={looks.quiet}>{proof.line}</Text>
+        <View style={styles.proof}>
+          <View style={styles.proofPicture}>{proof.picture}</View>
+          <Text style={styles.quiet}>{proof.line}</Text>
         </View>
       )}
 
-      {map != null && map != false && <View style={looks.map}>{map}</View>}
+      {map != null && map != false && <View style={styles.map}>{map}</View>}
 
       {courier != null && (
         <Courier
@@ -281,21 +281,21 @@ export function OrderTrackingScreen({
       )}
 
       {currentPlace != null && (
-        <View style={looks.part}>
-          <Text accessibilityRole="header" style={looks.partTitle}>
+        <View style={styles.part}>
+          <Text accessibilityRole="header" style={styles.partTitle}>
             {words.history}
           </Text>
           <Timeline
             entrance="none"
             moments={listTrackingMoments(trackedStops)}
-            style={looks.history}
+            style={styles.history}
           />
         </View>
       )}
 
-      <View style={looks.part}>
-        <View style={looks.orderLine}>
-          <Text accessibilityRole="header" style={looks.partTitle}>
+      <View style={styles.part}>
+        <View style={styles.orderLine}>
+          <Text accessibilityRole="header" style={styles.partTitle}>
             {words.order.replace('{number}', orderNumber)}
           </Text>
           <CopyButton
@@ -303,7 +303,7 @@ export function OrderTrackingScreen({
             entrance="none"
             label={words.copyOrderNumber}
             size="sm"
-            style={looks.copy}
+            style={styles.copy}
             text={orderNumber}
             variant="icon"
             {...(onCopy != null && { onCopy })}
@@ -357,17 +357,17 @@ interface ArrivalProps {
 // visible, so nobody has to remember what was promised.
 function Arrival({ arrival, arrivesWord, words }: ArrivalProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { title, line, before, reason } = arrival
 
   return (
-    <View style={looks.arrival}>
-      <View style={looks.arrivesLine}>
-        <Text style={looks.arrivesWord}>{arrivesWord}</Text>
+    <View style={styles.arrival}>
+      <View style={styles.arrivesLine}>
+        <Text style={styles.arrivesWord}>{arrivesWord}</Text>
         {before != null && (
           <Text
             accessibilityLabel={words.before.replace('{date}', before)}
-            style={looks.before}
+            style={styles.before}
           >
             {before}
           </Text>
@@ -375,17 +375,17 @@ function Arrival({ arrival, arrivesWord, words }: ArrivalProps) {
       </View>
 
       <CrossFade name={title}>
-        <Text accessibilityRole="header" style={looks.title}>
+        <Text accessibilityRole="header" style={styles.title}>
           {title}
         </Text>
       </CrossFade>
 
-      {line != null && <Text style={looks.arrivalLine}>{line}</Text>}
+      {line != null && <Text style={styles.arrivalLine}>{line}</Text>}
 
       {reason != null && (
-        <View style={looks.reason}>
+        <View style={styles.reason}>
           <Icon color={design.foreground} height={16} name="info" width={16} />
-          <Text style={looks.reasonWords}>{reason}</Text>
+          <Text style={styles.reasonWords}>{reason}</Text>
         </View>
       )}
     </View>
@@ -408,7 +408,7 @@ function FreshLine({
   onRefresh,
 }: FreshLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let freshWords = ''
 
   if (updatedAt != null) {
@@ -424,12 +424,12 @@ function FreshLine({
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.refresh, (pressed || isRefreshing) && looks.pressed]
+    return [styles.refresh, (pressed || isRefreshing) && styles.pressed]
   }
 
   return (
-    <View style={[looks.fresh, isOffline && looks.freshAlone]}>
-      <Text style={looks.freshWords}>{freshWords}</Text>
+    <View style={[styles.fresh, isOffline && styles.freshAlone]}>
+      <Text style={styles.freshWords}>{freshWords}</Text>
       {onRefresh != null && isOffline == false && (
         <Pressable
           accessibilityLabel={words.refresh}
@@ -451,14 +451,14 @@ function FreshLine({
 }
 
 function Attention({ attention }: { attention: OrderAttention }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { title, line, actionLabel, onPress } = attention
 
   return (
-    <View role="alert" style={looks.attention}>
-      <View style={looks.attentionWords}>
-        <Text style={looks.nowTitle}>{title}</Text>
-        {line != null && <Text style={looks.quiet}>{line}</Text>}
+    <View role="alert" style={styles.attention}>
+      <View style={styles.attentionWords}>
+        <Text style={styles.nowTitle}>{title}</Text>
+        {line != null && <Text style={styles.quiet}>{line}</Text>}
       </View>
       <ScreenButton label={actionLabel} onPress={onPress} />
     </View>
@@ -473,18 +473,18 @@ interface CourierProps {
 }
 
 function Courier({ courier, words, onCall, onMessage }: CourierProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { name, line, picture, person } = courier
 
   return (
-    <View style={looks.courier}>
+    <View style={styles.courier}>
       {picture ?? (
         <Avatar entrance="none" name={name} person={person} size="lg" />
       )}
 
-      <View style={looks.courierWords}>
-        <Text style={looks.nowTitle}>{name}</Text>
-        {line != null && <Text style={looks.quiet}>{line}</Text>}
+      <View style={styles.courierWords}>
+        <Text style={styles.nowTitle}>{name}</Text>
+        {line != null && <Text style={styles.quiet}>{line}</Text>}
       </View>
 
       {onMessage != null && (
@@ -513,10 +513,10 @@ interface RoundButtonProps {
 
 function RoundButton({ label, sign, onPress }: RoundButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.round, pressed && looks.roundPressed]
+    return [styles.round, pressed && styles.roundPressed]
   }
 
   return (
@@ -537,43 +537,43 @@ function RoundButton({ label, sign, onPress }: RoundButtonProps) {
 }
 
 function Thing({ thing }: { thing: TrackedThing }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.thing}>
+    <View style={styles.thing}>
       {thing.picture != null && (
-        <View style={looks.thingPicture}>{thing.picture}</View>
+        <View style={styles.thingPicture}>{thing.picture}</View>
       )}
-      <View style={looks.courierWords}>
-        <Text style={looks.thingTitle}>{thing.title}</Text>
-        {thing.line != null && <Text style={looks.quiet}>{thing.line}</Text>}
+      <View style={styles.courierWords}>
+        <Text style={styles.thingTitle}>{thing.title}</Text>
+        {thing.line != null && <Text style={styles.quiet}>{thing.line}</Text>}
       </View>
     </View>
   )
 }
 
 function LoadingOrder({ label }: { label: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       accessibilityLabel={label}
       accessible
       role="status"
-      style={looks.waiting}
+      style={styles.waiting}
     >
-      <Skeleton entrance="none" style={looks.waitingWord} />
-      <Skeleton entrance="none" style={looks.waitingTitle} />
-      <Skeleton entrance="none" style={looks.waitingRoad} />
-      <Skeleton entrance="none" style={looks.waitingCourier} />
+      <Skeleton entrance="none" style={styles.waitingWord} />
+      <Skeleton entrance="none" style={styles.waitingTitle} />
+      <Skeleton entrance="none" style={styles.waitingRoad} />
+      <Skeleton entrance="none" style={styles.waitingCourier} />
     </View>
   )
 }
 
 const ROUND_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     arrival: {
       gap: 4,
     },
@@ -783,7 +783,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

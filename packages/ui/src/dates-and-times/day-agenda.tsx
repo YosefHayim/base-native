@@ -11,7 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useWords } from '../hooks/use-words'
@@ -131,7 +131,7 @@ export function DayAgenda({
   onEventCarry,
   style,
 }: DayAgendaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const hintId = useId()
   const [ownEvents, setOwnEvents] = useState(defaultEvents)
   const [slot, setSlot] = useState({ minute: fromHour * 60, isShown: false })
@@ -302,7 +302,7 @@ export function DayAgenda({
   }
 
   return (
-    <View style={[looks.frame, disabled && looks.disabled, style]}>
+    <View style={[styles.frame, disabled && styles.disabled, style]}>
       <View ref={gridRef} style={gridHeight} {...gridTouches}>
         {hours.map(function drawHour(minute, place) {
           const isCovered = marks.some(function isNear(mark) {
@@ -315,18 +315,18 @@ export function DayAgenda({
             <View
               key={minute}
               pointerEvents="none"
-              style={[looks.hour, { top: readTop(minute) }]}
+              style={[styles.hour, { top: readTop(minute) }]}
             >
               <View style={gutter}>
                 <Text
                   allowFontScaling={false}
                   numberOfLines={1}
-                  style={[looks.hourLabel, isCovered && looks.coveredLabel]}
+                  style={[styles.hourLabel, isCovered && styles.coveredLabel]}
                 >
                   {hourLabels[place]}
                 </Text>
               </View>
-              <View style={looks.hourLine} />
+              <View style={styles.hourLine} />
             </View>
           )
         })}
@@ -337,25 +337,25 @@ export function DayAgenda({
               aria-hidden
               key={look}
               pointerEvents="none"
-              style={[looks.hour, { top: readTop(minute) }]}
+              style={[styles.hour, { top: readTop(minute) }]}
             >
               <View style={gutter}>
                 <Text
                   allowFontScaling={false}
                   numberOfLines={1}
-                  style={[looks.mark, look == 'held' && looks.heldMark]}
+                  style={[styles.mark, look == 'held' && styles.heldMark]}
                 >
                   {formatTime(minute)}
                 </Text>
               </View>
-              {look == 'now' && <View style={looks.nowLine} />}
+              {look == 'now' && <View style={styles.nowLine} />}
             </View>
           )
         })}
 
         <View
           pointerEvents="box-none"
-          style={[looks.lanes, { start: gutter.width }]}
+          style={[styles.lanes, { start: gutter.width }]}
         >
           {onEmptyPress != null && disabled == false && (
             <EmptyTime
@@ -408,7 +408,7 @@ export function DayAgenda({
       </View>
 
       {Platform.OS == 'web' && (
-        <Text aria-hidden id={hintId} style={looks.unseen}>
+        <Text aria-hidden id={hintId} style={styles.unseen}>
           {allLabels.keyboardHint}
         </Text>
       )}
@@ -430,7 +430,7 @@ function EmptyTime({
   onSlotChange,
   onPress,
 }: EmptyTimeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const slotPlace = {
     top: (slot.minute - day.from) * minuteHeight,
     height: (slotEnd - slot.minute) * minuteHeight - 2,
@@ -507,7 +507,7 @@ function EmptyTime({
         onPointerMove={followMouse}
         onResponderRelease={handlePress}
         onStartShouldSetResponder={takeTouch}
-        style={looks.emptyTime}
+        style={styles.emptyTime}
       />
 
       <View
@@ -521,11 +521,11 @@ function EmptyTime({
         onFocus={showSlot}
         onKeyDown={handleKeyDown}
         pointerEvents="none"
-        style={[looks.slot, slotPlace, slot.isShown && looks.shownSlot]}
+        style={[styles.slot, slotPlace, slot.isShown && styles.shownSlot]}
         tabIndex={0}
       >
         {slot.isShown && (
-          <Text allowFontScaling={false} style={looks.slotWords}>
+          <Text allowFontScaling={false} style={styles.slotWords}>
             {addLabel}
           </Text>
         )}
@@ -573,8 +573,8 @@ function pickHeldGrip(drag: EventDrag | null, id: string) {
   return drag.grip
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -666,7 +666,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

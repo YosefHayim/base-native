@@ -17,7 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -137,10 +137,10 @@ export function Button({
   style,
   entrance,
 }: ButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
-  const chosenSize = pickButtonSize(size, looks)
-  const chosenLook = pickButtonLook(variant, looks)
+  const chosenSize = pickButtonSize(size, styles)
+  const chosenLook = pickButtonLook(variant, styles)
   const joint = useContext(SharedButtonJoint)
   const isMotionReduced = useReducedMotion()
   const selectionMotion = useSelectionMotion()
@@ -458,10 +458,10 @@ export function Button({
     }
 
     return [
-      looks.plate,
+      styles.plate,
       chosenSize,
       bodilessLook,
-      isDisabled && isIconOnly && looks.disabled,
+      isDisabled && isIconOnly && styles.disabled,
     ]
   }
 
@@ -497,40 +497,40 @@ export function Button({
 
     if (isDisabled) {
       return joinWithGroup([
-        looks.plate,
+        styles.plate,
         chosenSize,
         chosenLook.plate,
-        looks.disabled,
+        styles.disabled,
       ])
     }
 
     if (pressed && isPressBlocked == false) {
       return joinWithGroup([
-        looks.plate,
+        styles.plate,
         chosenSize,
         chosenLook.plate,
         chosenLook.pressed,
-        looks.pressed,
+        styles.pressed,
       ])
     }
 
-    return joinWithGroup([looks.plate, chosenSize, chosenLook.plate])
+    return joinWithGroup([styles.plate, chosenSize, chosenLook.plate])
   }
 
   function pickLabelLook({ pressed }: ButtonFaceProps) {
     if (isLiquid && moment == 'disabled') {
-      return [looks.label, chosenLook.label, looks.drainedLabel]
+      return [styles.label, chosenLook.label, styles.drainedLabel]
     }
 
     if (pressed == false) {
-      return [looks.label, chosenLook.label]
+      return [styles.label, chosenLook.label]
     }
 
     if (variant != 'link') {
-      return [looks.label, chosenLook.label]
+      return [styles.label, chosenLook.label]
     }
 
-    return [looks.label, chosenLook.label, looks.linkLabelPressed]
+    return [styles.label, chosenLook.label, styles.linkLabelPressed]
   }
 
   function showLabelAndIcon({ pressed }: ButtonFaceProps) {
@@ -550,7 +550,7 @@ export function Button({
     }
 
     return (
-      <View style={looks.iconAndLabel}>
+      <View style={styles.iconAndLabel}>
         {showIcon()}
         {words}
       </View>
@@ -570,8 +570,8 @@ export function Button({
     if (isLocked || (isDrained && hasColoredPlate)) {
       return (
         <View>
-          <View style={looks.hiddenIcon}>{icon}</View>
-          <View style={looks.lock}>
+          <View style={styles.hiddenIcon}>{icon}</View>
+          <View style={styles.lock}>
             <LockSign
               color={lockColor}
               side={readLockSide(chosenSize.height)}
@@ -582,7 +582,7 @@ export function Button({
     }
 
     if (isDrained) {
-      return <View style={looks.disabled}>{icon}</View>
+      return <View style={styles.disabled}>{icon}</View>
     }
 
     return icon
@@ -748,7 +748,7 @@ export function Button({
   return (
     <Entrance
       preset={entrance}
-      style={[style, isAboveItsNeighbors && looks.aboveNeighbors]}
+      style={[style, isAboveItsNeighbors && styles.aboveNeighbors]}
     >
       <Pressable
         accessibilityHint={pickHint(isLocked, disabledReason)}
@@ -773,7 +773,7 @@ export function Button({
           <View
             aria-hidden={true}
             style={[
-              looks.secondChoice,
+              styles.secondChoice,
               {
                 start: split.firstEnd,
                 width: split.secondStart - split.firstEnd,
@@ -790,7 +790,7 @@ export function Button({
             onPress={keepAsItWas}
             ref={safeAnswerNode}
             style={[
-              looks.secondChoice,
+              styles.secondChoice,
               {
                 start: split.secondStart,
                 width: split.end - split.secondStart,
@@ -952,8 +952,8 @@ function readTouchMargin(buttonHeight: number) {
   return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
@@ -1091,83 +1091,83 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickButtonSize(size: ButtonSize, looks: Looks) {
+function pickButtonSize(size: ButtonSize, styles: Styles) {
   switch (size) {
     case 'xs':
-      return looks.sizeExtraSmall
+      return styles.sizeExtraSmall
 
     case 'sm':
-      return looks.sizeSmall
+      return styles.sizeSmall
 
     case 'md':
-      return looks.sizeMedium
+      return styles.sizeMedium
 
     case 'lg':
-      return looks.sizeLarge
+      return styles.sizeLarge
 
     case 'icon':
-      return looks.sizeIcon
+      return styles.sizeIcon
 
     case 'icon-xs':
-      return looks.sizeIconExtraSmall
+      return styles.sizeIconExtraSmall
 
     case 'icon-sm':
-      return looks.sizeIconSmall
+      return styles.sizeIconSmall
 
     case 'icon-lg':
-      return looks.sizeIconLarge
+      return styles.sizeIconLarge
   }
 }
 
-function pickButtonLook(variant: ButtonVariant, looks: Looks) {
+function pickButtonLook(variant: ButtonVariant, styles: Styles) {
   switch (variant) {
     case 'destructive':
       return {
-        plate: looks.destructivePlate,
-        pressed: looks.destructivePressed,
-        label: looks.destructiveLabel,
+        plate: styles.destructivePlate,
+        pressed: styles.destructivePressed,
+        label: styles.destructiveLabel,
       }
 
     case 'outline':
       return {
-        plate: looks.outlinePlate,
-        pressed: looks.outlinePressed,
-        label: looks.outlineLabel,
+        plate: styles.outlinePlate,
+        pressed: styles.outlinePressed,
+        label: styles.outlineLabel,
       }
 
     case 'secondary':
       return {
-        plate: looks.secondaryPlate,
-        pressed: looks.secondaryPressed,
-        label: looks.secondaryLabel,
+        plate: styles.secondaryPlate,
+        pressed: styles.secondaryPressed,
+        label: styles.secondaryLabel,
       }
 
     case 'ghost':
       return {
-        plate: looks.ghostPlate,
-        pressed: looks.ghostPressed,
-        label: looks.ghostLabel,
+        plate: styles.ghostPlate,
+        pressed: styles.ghostPressed,
+        label: styles.ghostLabel,
       }
 
     case 'link':
       return {
-        plate: looks.linkPlate,
-        pressed: looks.linkPressed,
-        label: looks.linkLabel,
+        plate: styles.linkPlate,
+        pressed: styles.linkPressed,
+        label: styles.linkLabel,
       }
 
     case 'primary':
       return {
-        plate: looks.primaryPlate,
-        pressed: looks.primaryPressed,
-        label: looks.primaryLabel,
+        plate: styles.primaryPlate,
+        pressed: styles.primaryPressed,
+        label: styles.primaryLabel,
       }
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

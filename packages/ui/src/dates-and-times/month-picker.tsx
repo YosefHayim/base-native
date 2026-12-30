@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { useWords } from '../hooks/use-words'
@@ -74,7 +74,7 @@ interface MonthFieldProps extends MonthPickerBaseProps {
 
 export function MonthPicker(props: MonthPickerProps) {
   const { layout = 'inline', minDate, maxDate, style } = props
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const words = useWords('monthPicker', englishMonthPickerWords, props.words)
   const mode = props.mode ?? 'month'
@@ -104,7 +104,7 @@ export function MonthPicker(props: MonthPickerProps) {
 
   if (layout == 'inline') {
     return (
-      <Entrance preset={props.entrance} style={[looks.inline, style]}>
+      <Entrance preset={props.entrance} style={[styles.inline, style]}>
         {pages}
       </Entrance>
     )
@@ -208,7 +208,7 @@ function MonthField({
   entrance,
   children,
 }: MonthFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const field = useRef<ViewInstance>(null)
   const hint = placeholder ?? pickHint(mode, words)
   const spokenWords = shownWords || hint
@@ -222,8 +222,8 @@ function MonthField({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.column, style]}>
-      {label != null && <Text style={looks.label}>{label}</Text>}
+    <Entrance preset={entrance} style={[styles.column, style]}>
+      {label != null && <Text style={styles.label}>{label}</Text>}
 
       <Pressable
         accessibilityLabel={[label, spokenWords].filter(Boolean).join(', ')}
@@ -235,15 +235,15 @@ function MonthField({
         onPress={toggle}
         ref={field}
         style={[
-          looks.field,
-          isOpen && looks.openField,
-          invalid && looks.invalidField,
-          disabled && looks.disabledField,
+          styles.field,
+          isOpen && styles.openField,
+          invalid && styles.invalidField,
+          disabled && styles.disabledField,
         ]}
       >
         <Text
           numberOfLines={1}
-          style={[looks.fieldWords, shownWords == '' && looks.placeholder]}
+          style={[styles.fieldWords, shownWords == '' && styles.placeholder]}
         >
           {spokenWords}
         </Text>
@@ -258,7 +258,7 @@ function MonthField({
         leastWidth={PANEL_WIDTH}
         mostWidth={PANEL_WIDTH}
         onClose={close}
-        style={looks.panel}
+        style={styles.panel}
       >
         {children}
       </FloatingPanel>
@@ -282,8 +282,8 @@ function pickHint(mode: MonthPickerMode, words: MonthPickerWords): string {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     inline: {
       width: 300,
       maxWidth: '100%',
@@ -331,7 +331,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

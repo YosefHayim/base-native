@@ -19,9 +19,9 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -147,7 +147,7 @@ export function DayRing({
   disabled = false,
   style,
 }: DayRingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const design = useDesign()
   const [appRange, changeRange] = useOwnValue(
@@ -356,7 +356,7 @@ export function DayRing({
   const lengthSize = { fontSize: Math.round(side * LENGTH_SHARE) }
 
   return (
-    <View style={[looks.outside, style]}>
+    <View style={[styles.outside, style]}>
       <View
         ref={ringRef}
         onResponderGrant={startDrag}
@@ -365,21 +365,21 @@ export function DayRing({
         onResponderTerminate={letGo}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={canTakeTouch}
-        style={[looks.ring, square, disabled && looks.disabled]}
+        style={[styles.ring, square, disabled && styles.disabled]}
       >
-        <View style={looks.layer}>
+        <View style={styles.layer}>
           <DayRingDrawing range={range} side={side} />
         </View>
 
-        <View style={looks.layer}>
+        <View style={styles.layer}>
           <MovingNumber
             allowFontScaling={false}
             effect={numberEffect}
-            style={[looks.length, lengthSize]}
+            style={[styles.length, lengthSize]}
           >
             {lengthWords}
           </MovingNumber>
-          <Text allowFontScaling={false} style={looks.times}>
+          <Text allowFontScaling={false} style={styles.times}>
             {`${startWords} – ${endWords}`}
           </Text>
         </View>
@@ -425,7 +425,7 @@ function Handle({
   onMove,
   step,
 }: HandleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const angle = readAngleOfTime(shownAt)
   const radius = readBandRadius(side)
   const place = readRingPlace({ angle, radius, middle: 0 })
@@ -471,7 +471,7 @@ function Handle({
   }
 
   return (
-    <View style={looks.layer}>
+    <View style={styles.layer}>
       <View
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
@@ -481,7 +481,7 @@ function Handle({
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
-        style={[looks.handle, shift, isHeld && looks.heldHandle]}
+        style={[styles.handle, shift, isHeld && styles.heldHandle]}
         tabIndex={pickTabIndex(disabled)}
       >
         {sign}
@@ -561,8 +561,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignItems: 'center',
     },
@@ -610,7 +610,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
 import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -57,15 +57,15 @@ interface PaginationProps {
 
 // Pages stand on a line, and the ink on it runs as far as the person has come.
 export function Pagination({ children, style, entrance }: PaginationProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('pagination', englishWords)
 
   return (
-    <Entrance preset={entrance} style={looks.fullWidth}>
+    <Entrance preset={entrance} style={styles.fullWidth}>
       <View
         accessibilityLabel={words.pagination}
         role="navigation"
-        style={[looks.pagination, style]}
+        style={[styles.pagination, style]}
       >
         {children}
       </View>
@@ -79,13 +79,13 @@ interface PaginationPartProps {
 }
 
 export function PaginationContent({ children, style }: PaginationPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <TravellingMarkRoom
-      markStyle={looks.plate}
+      markStyle={styles.plate}
       radius={0}
-      style={[looks.pages, style]}
+      style={[styles.pages, style]}
     >
       {children}
     </TravellingMarkRoom>
@@ -93,9 +93,9 @@ export function PaginationContent({ children, style }: PaginationPartProps) {
 }
 
 export function PaginationItem({ children, style }: PaginationPartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.item, style]}>{children}</View>
+  return <View style={[styles.item, style]}>{children}</View>
 }
 
 interface PaginationStepProps {
@@ -119,13 +119,13 @@ export function PaginationLink({
   size = 'icon',
   style,
 }: PaginationLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <PaginationControl
       isSelected={active}
       size={size}
-      style={[size == 'icon' && looks.numberRoom, style]}
+      style={[size == 'icon' && styles.numberRoom, style]}
       onPress={onPress}
     >
       <PageWords isCurrent={active}>{children}</PageWords>
@@ -196,7 +196,7 @@ export function PaginationEllipsis({
   passed = false,
   style,
 }: PaginationEllipsisProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('pagination', englishWords)
   const barrierRef = useMarkBarrier()
 
@@ -205,7 +205,7 @@ export function PaginationEllipsis({
       ref={barrierRef}
       accessibilityLabel={words.morePages}
       role="img"
-      style={[looks.control, looks.square, style]}
+      style={[styles.control, styles.square, style]}
     >
       <EllipsisMark />
       <PageLine isInk={passed} />
@@ -230,7 +230,7 @@ function PaginationControl({
   style,
   accessibilityLabel,
 }: PaginationControlProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { stopRef, hasOwnMark } = useMarkStop(isSelected)
 
   return (
@@ -242,10 +242,10 @@ function PaginationControl({
       aria-current={isSelected && 'page'}
       style={function pickControlLook({ pressed }) {
         return [
-          looks.control,
-          size == 'icon' && looks.square,
-          hasOwnMark && looks.plate,
-          pressed && looks.pressed,
+          styles.control,
+          size == 'icon' && styles.square,
+          hasOwnMark && styles.plate,
+          pressed && styles.pressed,
           style,
         ]
       }}
@@ -262,7 +262,7 @@ interface PageWordsProps {
 }
 
 function PageWords({ children, isCurrent }: PageWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children != 'string' && typeof children != 'number') {
     return children
@@ -271,7 +271,7 @@ function PageWords({ children, isCurrent }: PageWordsProps) {
   return (
     <Text
       numberOfLines={1}
-      style={[looks.words, isCurrent == false && looks.quietWords]}
+      style={[styles.words, isCurrent == false && styles.quietWords]}
     >
       {children}
     </Text>
@@ -285,9 +285,9 @@ interface PageLineProps {
 // Each page draws its own piece. Pages stand close together, so the pieces are
 // one line in the first picture already, before anything is measured.
 function PageLine({ isInk }: PageLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.line, isInk && looks.ink]} />
+  return <View style={[styles.line, isInk && styles.ink]} />
 }
 
 interface StepWordsProps {
@@ -297,14 +297,14 @@ interface StepWordsProps {
 }
 
 function StepWords({ children, usualWords, size }: StepWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (size == 'icon') {
     return null
   }
 
   return (
-    <Text numberOfLines={1} style={looks.words}>
+    <Text numberOfLines={1} style={styles.words}>
       {children ?? usualWords}
     </Text>
   )
@@ -350,7 +350,7 @@ interface PageRowProps {
 }
 
 function PageRow({ children, justify, isFramed, style }: PageRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('pagination', englishWords)
 
   return (
@@ -358,9 +358,9 @@ function PageRow({ children, justify, isFramed, style }: PageRowProps) {
       accessibilityLabel={words.pagination}
       role="navigation"
       style={[
-        looks.row,
-        pickJustifyLook(justify, looks),
-        isFramed && looks.framedRow,
+        styles.row,
+        pickJustifyLook(justify, styles),
+        isFramed && styles.framedRow,
         style,
       ]}
     >
@@ -379,7 +379,7 @@ function NumberedPages({
   pageLabels,
   showsBreak,
 }: NumberedPagesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const leadingLabels = readLeadingLabels({
     currentLabel,
     pageLabels,
@@ -407,9 +407,9 @@ function NumberedPages({
 
   return (
     <TravellingMarkRoom
-      markStyle={looks.plate}
+      markStyle={styles.plate}
       radius={0}
-      style={looks.numberedPages}
+      style={styles.numberedPages}
     >
       {leadingLabels.map(showPage)}
 
@@ -441,7 +441,7 @@ export function PaginationNumbered({
   showBreak,
   style,
 }: PaginationNumberedProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const stepSize = useStepSizeBesidePages()
   const picking = {
     currentLabel,
@@ -454,7 +454,7 @@ export function PaginationNumbered({
     <PageRow
       isFramed={framed}
       justify="between"
-      style={[looks.stepsBesidePages, style]}
+      style={[styles.stepsBesidePages, style]}
     >
       <PaginationPrevious
         size={stepSize}
@@ -505,7 +505,7 @@ export function PaginationMinimal({
   previousLabel,
   style,
 }: PaginationMinimalProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <PageRow isFramed={framed} justify={align} style={style}>
@@ -513,8 +513,8 @@ export function PaginationMinimal({
         {previousLabel}
       </PaginationPrevious>
 
-      <View style={looks.captionOnLine}>
-        <Text style={looks.words}>{caption}</Text>
+      <View style={styles.captionOnLine}>
+        <Text style={styles.words}>{caption}</Text>
         <PageLine isInk />
       </View>
 
@@ -542,7 +542,7 @@ export function PaginationButtonGroup({
   previousLabel,
   style,
 }: PaginationButtonGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const currentPlace = pageLabels.indexOf(currentLabel)
   const picking = {
     currentLabel,
@@ -553,7 +553,7 @@ export function PaginationButtonGroup({
 
   return (
     <PageRow isFramed={false} justify={align} style={style}>
-      <View style={looks.group}>
+      <View style={styles.group}>
         <GroupStep
           direction="previous"
           label={previousLabel}
@@ -565,9 +565,9 @@ export function PaginationButtonGroup({
         <TravellingMarkRoom
           inFront
           joined
-          markStyle={looks.plate}
+          markStyle={styles.plate}
           radius={0}
-          style={looks.groupPages}
+          style={styles.groupPages}
         >
           {pageLabels.map(function showPage(pageLabel, place) {
             return (
@@ -604,7 +604,7 @@ interface GroupPageProps {
 }
 
 function GroupPage({ isCurrent, isPassed, label, onPress }: GroupPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { stopRef, hasOwnMark } = useMarkStop(
     isCurrent,
     <GroupPageFace isCurrent isInk label={label} />,
@@ -619,9 +619,9 @@ function GroupPage({ isCurrent, isPassed, label, onPress }: GroupPageProps) {
       aria-current={isCurrent && 'page'}
       style={function pickPageLook({ pressed }) {
         return [
-          looks.groupPage,
-          hasOwnMark && looks.plate,
-          pressed && looks.pressed,
+          styles.groupPage,
+          hasOwnMark && styles.plate,
+          pressed && styles.pressed,
         ]
       }}
       onPress={onPress}
@@ -642,10 +642,10 @@ interface GroupPageFaceProps {
 }
 
 function GroupPageFace({ isCurrent, isInk, label }: GroupPageFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.groupPageFace}>
+    <View style={styles.groupPageFace}>
       <PageWords isCurrent={isCurrent}>{label}</PageWords>
       <PageLine isInk={isInk} />
     </View>
@@ -659,7 +659,7 @@ interface GroupStepProps {
 }
 
 function GroupStep({ direction, label, onPress }: GroupStepProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('pagination', englishWords)
   const isNarrow = useIsNarrowWindow()
   const isPrevious = direction == 'previous'
@@ -681,18 +681,18 @@ function GroupStep({ direction, label, onPress }: GroupStepProps) {
       accessibilityRole="button"
       style={function pickStepLook({ pressed }) {
         return [
-          looks.control,
-          looks.groupStep,
-          isPrevious && looks.groupStepBefore,
-          isPrevious == false && looks.groupStepAfter,
-          pressed && looks.pressed,
+          styles.control,
+          styles.groupStep,
+          isPrevious && styles.groupStepBefore,
+          isPrevious == false && styles.groupStepAfter,
+          pressed && styles.pressed,
         ]
       }}
       onPress={onPress}
     >
       {isPrevious && hasArrow && <ChevronLeftMark />}
       {label != '' && (
-        <Text numberOfLines={1} style={looks.words}>
+        <Text numberOfLines={1} style={styles.words}>
           {label}
         </Text>
       )}
@@ -725,7 +725,7 @@ export function PaginationAdvanced({
   showBreak,
   style,
 }: PaginationAdvancedProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const stepSize = useStepSizeBesidePages()
   const picking = {
     currentLabel,
@@ -741,9 +741,9 @@ export function PaginationAdvanced({
 
   return (
     <PageRow isFramed justify={justify} style={style}>
-      <Text style={[looks.words, looks.quietWords]}>{caption}</Text>
+      <Text style={[styles.words, styles.quietWords]}>{caption}</Text>
 
-      <View style={looks.pagesWithSteps}>
+      <View style={styles.pagesWithSteps}>
         <PaginationPrevious
           size={stepSize}
           onPress={function pickPreviousPage() {
@@ -791,26 +791,26 @@ export function PaginationDots({
   pages,
   style,
 }: PaginationDotsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const currentPlace = pages.findIndex(function isCurrent(page) {
     return page.label == currentLabel
   })
   const currentPage = pages[currentPlace]
 
   return (
-    <View style={[looks.dotPages, style]}>
-      <View style={looks.dots}>
+    <View style={[styles.dotPages, style]}>
+      <View style={styles.dots}>
         {pages.map(function showDot({ label }, place) {
           return (
             <PageStroke
               key={label}
               isCurrent={place == currentPlace}
               label={label}
-              style={looks.dotRoom}
+              style={styles.dotRoom}
               strokeStyle={[
-                looks.dot,
-                place <= currentPlace && looks.ink,
-                place == currentPlace && looks.currentDot,
+                styles.dot,
+                place <= currentPlace && styles.ink,
+                place == currentPlace && styles.currentDot,
               ]}
               onPickPage={onPageChange}
             />
@@ -819,7 +819,7 @@ export function PaginationDots({
       </View>
 
       {currentPage != null && (
-        <Text style={[looks.words, looks.quietWords]}>
+        <Text style={[styles.words, styles.quietWords]}>
           {currentPage.caption}
         </Text>
       )}
@@ -840,19 +840,19 @@ export function PaginationLine({
   pageLabels,
   style,
 }: PaginationLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const currentPlace = pageLabels.indexOf(currentLabel)
 
   return (
-    <View style={[looks.segments, style]}>
+    <View style={[styles.segments, style]}>
       {pageLabels.map(function showSegment(label, place) {
         return (
           <PageStroke
             key={label}
             isCurrent={place == currentPlace}
             label={label}
-            style={looks.segmentRoom}
-            strokeStyle={[looks.segment, place <= currentPlace && looks.ink]}
+            style={styles.segmentRoom}
+            strokeStyle={[styles.segment, place <= currentPlace && styles.ink]}
             onPickPage={onPageChange}
           />
         )
@@ -989,19 +989,19 @@ function readNeighborLabel(
   return pageLabels[currentPlace + step] ?? null
 }
 
-function pickJustifyLook(justify: PageRowProps['justify'], looks: Looks) {
+function pickJustifyLook(justify: PageRowProps['justify'], styles: Styles) {
   switch (justify) {
     case 'start':
-      return looks.fromStart
+      return styles.fromStart
 
     case 'center':
-      return looks.inTheMiddle
+      return styles.inTheMiddle
 
     case 'end':
-      return looks.toTheEnd
+      return styles.toTheEnd
 
     case 'between':
-      return looks.spreadApart
+      return styles.spreadApart
   }
 }
 
@@ -1011,8 +1011,8 @@ const DOT_SIZE = 8
 const CURRENT_DOT_WIDTH = 24
 const SEGMENT_HEIGHT = 4
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // In a parent that puts everything in its middle too.
     fullWidth: {
       width: '100%',
@@ -1201,9 +1201,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

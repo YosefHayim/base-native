@@ -10,7 +10,7 @@ export function HeaderMenu() {
   const pathname = usePathname()
 
   return (
-    <View style={looks.menu}>
+    <View style={styles.menu}>
       {menus.map(function showWord(menu) {
         return (
           <MenuWord
@@ -25,7 +25,7 @@ export function HeaderMenu() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   menu: {
     flexDirection: 'row',
   },

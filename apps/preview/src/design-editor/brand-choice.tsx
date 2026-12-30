@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/design-editor.json'
@@ -29,7 +29,7 @@ interface UnfinishedBrand {
 }
 
 export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [unfinished, setUnfinished] = useState<UnfinishedBrand | null>(null)
 
   const fieldText = readFieldText(brand, unfinished)
@@ -54,8 +54,8 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
   }
 
   return (
-    <View style={[looks.choice, isShort && looks.shortChoice]}>
-      <View aria-label={copy.colorTitle} role="group" style={looks.swatches}>
+    <View style={[styles.choice, isShort && styles.shortChoice]}>
+      <View aria-label={copy.colorTitle} role="group" style={styles.swatches}>
         <Swatch
           color={null}
           isChosen={brand == null}
@@ -76,7 +76,7 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
         })}
       </View>
 
-      <View style={[looks.field, isShort && looks.shortField]}>
+      <View style={[styles.field, isShort && styles.shortField]}>
         <TextField
           entrance="none"
           invalid={isUnreadable}
@@ -87,7 +87,7 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
         />
 
         {isUnreadable && (
-          <Text accessibilityLiveRegion="polite" style={looks.problem}>
+          <Text accessibilityLiveRegion="polite" style={styles.problem}>
             {copy.ownColorProblem}
           </Text>
         )}
@@ -97,7 +97,7 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
 }
 
 function Swatch({ name, color, isChosen, onChoose }: SwatchProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handlePress() {
     onChoose(color)
@@ -108,11 +108,11 @@ function Swatch({ name, color, isChosen, onChoose }: SwatchProps) {
       accessibilityLabel={name}
       accessibilityRole="button"
       aria-pressed={isChosen}
-      style={[looks.swatch, isChosen && looks.chosenSwatch]}
+      style={[styles.swatch, isChosen && styles.chosenSwatch]}
       onPress={handlePress}
     >
       <View
-        style={[looks.paint, color != null && { backgroundColor: color }]}
+        style={[styles.paint, color != null && { backgroundColor: color }]}
       />
     </Pressable>
   )
@@ -145,8 +145,8 @@ const SWATCH_SIDE = 28
 const PAINT_SIDE = 20
 const SWATCHES_WIDTH = 208
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     choice: {
       gap: 14,
     },
@@ -197,7 +197,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

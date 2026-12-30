@@ -39,13 +39,13 @@ export function TimeSlotsExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.statesNote} title={copy.statesTitle}>
         <ExampleCase api={copy.fewApi} name={copy.fewName} span="half">
-          <View style={looks.sheet}>
+          <View style={styles.sheet}>
             <TimeSlots slots={classSlots} timeZone={LISBON} />
           </View>
         </ExampleCase>
 
         <ExampleCase api={copy.fullApi} name={copy.fullName} span="half">
-          <View style={looks.sheet}>
+          <View style={styles.sheet}>
             <TimeSlots
               defaultDay={firstDay}
               slots={lessonSlots}
@@ -55,7 +55,7 @@ export function TimeSlotsExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.loadingApi} name={copy.loadingName} span="half">
-          <View style={looks.sheet}>
+          <View style={styles.sheet}>
             <TimeSlots
               busy
               maxDate={lastDay}
@@ -67,7 +67,7 @@ export function TimeSlotsExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.failedApi} name={copy.failedName} span="half">
-          <View style={looks.sheet}>
+          <View style={styles.sheet}>
             <TimeSlots
               failed={hasFailed}
               maxDate={lastDay}
@@ -83,7 +83,7 @@ export function TimeSlotsExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: 320,

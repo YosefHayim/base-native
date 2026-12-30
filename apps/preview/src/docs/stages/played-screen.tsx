@@ -16,13 +16,13 @@ export interface PlayedScreenProps {
 // The docs stand on the web, where the steps are played. A phone shows the start.
 export function PlayedScreen({ children }: PlayedScreenProps) {
   return (
-    <View pointerEvents="none" style={looks.screen}>
+    <View pointerEvents="none" style={styles.screen}>
       {children}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     flex: 1,
   },

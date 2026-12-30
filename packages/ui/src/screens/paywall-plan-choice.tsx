@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 
@@ -28,7 +28,7 @@ export function PaywallPlanChoice({
   onChoose,
 }: PaywallPlanChoiceProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -39,13 +39,13 @@ export function PaywallPlanChoice({
       aria-checked={isChosen}
       disabled={disabled}
       style={[
-        looks.plan,
-        isShortPhone && looks.shortPlan,
-        isChosen && looks.chosenPlan,
+        styles.plan,
+        isShortPhone && styles.shortPlan,
+        isChosen && styles.chosenPlan,
       ]}
       onPress={onChoose}
     >
-      <View style={[looks.mark, isChosen && looks.chosenMark]}>
+      <View style={[styles.mark, isChosen && styles.chosenMark]}>
         {isChosen && (
           <Icon
             color={design.primaryForeground}
@@ -57,14 +57,14 @@ export function PaywallPlanChoice({
         )}
       </View>
 
-      <View style={looks.words}>
-        <Text style={looks.name}>{name}</Text>
-        {line != null && <Text style={looks.small}>{line}</Text>}
+      <View style={styles.words}>
+        <Text style={styles.name}>{name}</Text>
+        {line != null && <Text style={styles.small}>{line}</Text>}
       </View>
 
-      <View style={[looks.cost, isShortPhone && looks.shortCost]}>
-        <Text style={looks.price}>{price}</Text>
-        <Text style={looks.small}>{period}</Text>
+      <View style={[styles.cost, isShortPhone && styles.shortCost]}>
+        <Text style={styles.price}>{price}</Text>
+        <Text style={styles.small}>{period}</Text>
       </View>
     </Pressable>
   )
@@ -72,8 +72,8 @@ export function PaywallPlanChoice({
 
 const MARK_SIDE = 22
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plan: {
       minHeight: 68,
       flexDirection: 'row',
@@ -141,7 +141,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

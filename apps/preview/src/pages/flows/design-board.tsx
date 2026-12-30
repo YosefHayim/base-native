@@ -10,8 +10,8 @@ import {
 } from 'touchmade/design'
 import {
   DesignProvider,
-  prepareLooks,
-  useLooks,
+  prepareStyles,
+  useStyles,
 } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-board.json'
@@ -85,10 +85,10 @@ export function DesignBoard() {
 }
 
 function BoardPage({ children }: { children: React.ReactNode }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <ScrollView contentContainerStyle={looks.column} style={looks.page}>
+    <ScrollView contentContainerStyle={styles.column} style={styles.page}>
       {children}
     </ScrollView>
   )
@@ -100,11 +100,11 @@ function ChoiceRow<Id extends string>({
   chosenId,
   onChoose,
 }: ChoiceRowProps<Id>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.row}>
-      <Text style={looks.rowTitle}>{title}</Text>
+    <View style={styles.row}>
+      <Text style={styles.rowTitle}>{title}</Text>
 
       {choices.map(function showChoice(choice) {
         function handlePress() {
@@ -159,8 +159,8 @@ const COLOR_MODES: readonly Choice<ColorMode>[] = [
   { id: 'dark', name: copy.darkMode },
 ]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       flex: 1,
       width: '100%',
@@ -187,7 +187,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

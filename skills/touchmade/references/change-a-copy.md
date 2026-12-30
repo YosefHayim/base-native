@@ -9,7 +9,7 @@ The commands here run next to `package.json`, and the paths are the ones of an a
 - Many components share files, such as `words-and-labels/text.tsx`, `icons/icon.tsx` and `design/design.ts`. A change there changes them all. Colors, sizes and corners of the whole app belong in `createDesign`, not in `design.ts`.
 - For something new around a component, write your own file outside `components/ui/` that uses it.
 - For another look, add a new `variant` next to the ones that are there. Keep the old ones, the prop names and the exports.
-- Colors come from `design`, inside `describeLooks`, as in the rest of the file.
+- Colors come from `design`, inside `createStyles`, as in the rest of the file.
 
 ## See what the app changed
 

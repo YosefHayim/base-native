@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { ToastFloor } from '../feedback/toast-window'
 import { useWindowBackButton } from '../hooks/use-back-button'
@@ -84,7 +84,7 @@ export function SheetContent({
 }: SheetContentProps) {
   const words = useWords('sheet', englishSheetWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, changeOpen, panelStyle } = useSheet()
   const isRightToLeft = useRightToLeft()
   const [titleWords, setTitleWords] = useState<string | null>(null)
@@ -182,7 +182,7 @@ export function SheetContent({
   // Its size is only known once it is drawn, so the first drawing is unseen.
   function readSlideLook() {
     if (isWaitingForSize) {
-      return looks.unseen
+      return styles.unseen
     }
 
     let hiddenAt = cardLength
@@ -256,21 +256,21 @@ export function SheetContent({
       visible
       onRequestClose={goBack}
     >
-      <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
+      <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]}>
         <SheetOverlay />
       </Animated.View>
 
       <View
         pointerEvents="box-none"
-        style={[looks.screen, { marginTop: roomTop }]}
+        style={[styles.screen, { marginTop: roomTop }]}
         onLayout={movement.measureScreen}
       >
         <Animated.View
           accessibilityViewIsModal
           style={[
-            looks.card,
-            pickSideLook(side, looks),
-            size == 'sm' && isAlongSide(side) && looks.narrowSide,
+            styles.card,
+            pickSideLook(side, styles),
+            size == 'sm' && isAlongSide(side) && styles.narrowSide,
             roomLook,
             readPlaceLook(),
             panelStyle,
@@ -280,7 +280,7 @@ export function SheetContent({
           onLayout={movement.measureCard}
         >
           {isAtBottom && (
-            <View {...dragHandlers} style={[looks.handleRow, WEB_DRAG_LOOK]}>
+            <View {...dragHandlers} style={[styles.handleRow, WEB_DRAG_LOOK]}>
               {usedStops == null && <SheetHandleBar />}
               {usedStops != null && (
                 <SheetHandle
@@ -308,7 +308,7 @@ export function SheetContent({
           {showCloseButton && (
             <SheetClose
               label={words.close}
-              style={[looks.closeCorner, { top: roomLook.paddingTop }]}
+              style={[styles.closeCorner, { top: roomLook.paddingTop }]}
             />
           )}
         </Animated.View>
@@ -319,7 +319,7 @@ export function SheetContent({
 
 export function SheetClose({ children, label, style }: SheetCloseProps) {
   const words = useWords('sheet', englishSheetWords, { close: label })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { changeOpen } = useSheet()
 
@@ -331,7 +331,7 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
     return (
       <Pressable
         accessibilityRole="button"
-        style={[looks.closeWords, style]}
+        style={[styles.closeWords, style]}
         onPress={closeSheet}
       >
         {children}
@@ -340,7 +340,7 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
   }
 
   function pickCrossLook({ pressed }: PressableStateCallbackType) {
-    return [looks.cross, pressed && looks.crossPressed, style]
+    return [styles.cross, pressed && styles.crossPressed, style]
   }
 
   return (
@@ -357,14 +357,14 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
 }
 
 export function SheetOverlay({ style }: SheetOverlayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { changeOpen } = useSheet()
 
   function closeSheet() {
     changeOpen(false)
   }
 
-  return <WindowBackdrop style={[looks.overlay, style]} onPress={closeSheet} />
+  return <WindowBackdrop style={[styles.overlay, style]} onPress={closeSheet} />
 }
 
 function isAlongSide(side: SheetSide): boolean {
@@ -387,8 +387,8 @@ export const WEB_DRAG_LOOK: WebDragLook = {
   userSelect: 'none',
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       overflow: 'hidden',
@@ -488,25 +488,25 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickSideLook(side: SheetSide, looks: Looks) {
+function pickSideLook(side: SheetSide, styles: Styles) {
   switch (side) {
     case 'top':
-      return looks.topCard
+      return styles.topCard
 
     case 'right':
-      return looks.rightCard
+      return styles.rightCard
 
     case 'bottom':
-      return looks.bottomCard
+      return styles.bottomCard
 
     case 'left':
-      return looks.leftCard
+      return styles.leftCard
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

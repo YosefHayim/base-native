@@ -23,13 +23,13 @@ function showSkeletonLine(line: SkeletonLine) {
 
 function SkeletonCard() {
   return (
-    <View style={looks.card}>
-      <View style={looks.avatarLine}>
-        <Skeleton entrance="none" style={looks.circle} />
-        <View style={looks.lines}>{SKELETON_LINES.map(showSkeletonLine)}</View>
+    <View style={styles.card}>
+      <View style={styles.avatarLine}>
+        <Skeleton entrance="none" style={styles.circle} />
+        <View style={styles.lines}>{SKELETON_LINES.map(showSkeletonLine)}</View>
       </View>
 
-      <Skeleton entrance="none" style={looks.block} />
+      <Skeleton entrance="none" style={styles.block} />
     </View>
   )
 }
@@ -50,7 +50,7 @@ const narrowLineWidth = 200
 const blockHeight = 80
 const circleRadius = 999
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     alignItems: 'flex-start',
     backgroundColor: design.background,
@@ -87,6 +87,6 @@ const looks = StyleSheet.create({
 })
 
 const SKELETON_LINES: readonly SkeletonLine[] = [
-  { label: 'wide', plate: looks.wideLine },
-  { label: 'narrow', plate: looks.narrowLine },
+  { label: 'wide', plate: styles.wideLine },
+  { label: 'narrow', plate: styles.narrowLine },
 ]

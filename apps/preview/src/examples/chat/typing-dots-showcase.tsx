@@ -91,16 +91,16 @@ export function TypingDotsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.members}>{copy.showcaseMembers}</Text>
+        <Text style={styles.members}>{copy.showcaseMembers}</Text>
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.lines}
+        contentContainerStyle={styles.lines}
         onContentSizeChange={scrollToLatest}
         ref={thread}
-        style={looks.thread}
+        style={styles.thread}
       >
         {lines.map(showLine)}
         <TypingDots people={writers} />
@@ -127,7 +127,7 @@ function showLine(line: ChatLine) {
   }
 
   return (
-    <View key={line.text} style={looks.theirs}>
+    <View key={line.text} style={styles.theirs}>
       <Avatar
         blinks={false}
         entrance="none"
@@ -135,8 +135,8 @@ function showLine(line: ChatLine) {
         person={facesByName[line.name]}
         size="sm"
       />
-      <View style={looks.theirWords}>
-        <Bubble entrance="fade" style={looks.theirBubble} variant="muted">
+      <View style={styles.theirWords}>
+        <Bubble entrance="fade" style={styles.theirBubble} variant="muted">
           <BubbleContent>{line.text}</BubbleContent>
         </Bubble>
       </View>
@@ -164,7 +164,7 @@ function planAnswers(answers: readonly ChatLine[]): ChatMoment[] {
   ]
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

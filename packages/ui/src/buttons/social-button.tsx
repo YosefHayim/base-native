@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useWords } from '../hooks/use-words'
@@ -111,7 +111,7 @@ export function SocialButton({
   style,
   entrance,
 }: SocialButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const phoneDirection = usePhoneDirection()
   const shownStatus = useShownStatus(status)
@@ -163,7 +163,7 @@ export function SocialButton({
 
   function pickPlateLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.plate,
+      styles.plate,
       phoneDirection,
       {
         height: side,
@@ -171,13 +171,13 @@ export function SocialButton({
         backgroundColor: colors.plate,
       },
       plateSize,
-      pressed && canPressAgain(status) && looks.pressed,
-      disabled && looks.disabled,
+      pressed && canPressAgain(status) && styles.pressed,
+      disabled && styles.disabled,
     ]
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.place, style]}>
+    <Entrance preset={entrance} style={[styles.place, style]}>
       <Pressable
         accessibilityLabel={nameButton(name, statusWords)}
         accessibilityRole="button"
@@ -205,9 +205,9 @@ export function SocialButton({
         <FailureShake hasFailed={shownStatus == 'failed'}>
           <View
             style={[
-              looks.logoSquare,
+              styles.logoSquare,
               { width: side - LINE_WIDTH * 2, height: side - LINE_WIDTH * 2 },
-              hasWords && looks.logoColumn,
+              hasWords && styles.logoColumn,
             ]}
           >
             <Logo
@@ -318,8 +318,8 @@ const UNMEASURED_WIDTHS: WordsWidths = {
   failed: 0,
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       maxWidth: '100%',
     },
@@ -348,7 +348,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -9,12 +9,12 @@ export function JourneyLineCardPicture() {
       layout="horizontal"
       now={780}
       stops={copy.parcelStops}
-      style={looks.sample}
+      style={styles.sample}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 200,
     alignSelf: 'center',

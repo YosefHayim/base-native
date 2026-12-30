@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { type LiftedAnswer, useLiftedChange } from '../hooks/use-lifted-change'
@@ -89,7 +89,7 @@ export function DotGlobeStage({
   onPress,
   onLiftedChange,
 }: DotGlobeStageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [turn, setTurn] = useState(startTurn)
   const [travelShare, setTravelShare] = useState(0)
@@ -356,11 +356,11 @@ export function DotGlobeStage({
         onLayout={handleLayout}
         ref={area}
         role="application"
-        style={[looks.stage, scrollsUpAndDown]}
+        style={[styles.stage, scrollsUpAndDown]}
         tabIndex={0}
         {...pictureTouches}
       >
-        <View style={looks.picture}>
+        <View style={styles.picture}>
           <DotGlobePicture
             arcs={arcs}
             chosenId={chosenPlace?.id ?? null}
@@ -389,8 +389,8 @@ function limitSpeed(degreesInSecond: number): number {
   return keepBetween(degreesInSecond, -FASTEST_THROW, FASTEST_THROW)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       ...StyleSheet.absoluteFill,
       borderRadius: design.radiusExtraLarge,
@@ -402,7 +402,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

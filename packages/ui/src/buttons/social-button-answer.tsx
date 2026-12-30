@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -33,7 +33,7 @@ interface FailureShakeProps {
 // The light of the waiting gathers where the logo was, spreads once, and leaves a
 // check behind. A button without light shows only the check.
 export function DoneCheck({ ink, isShown, hasLight }: DoneCheckProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isPresent, opacity } = useFade(isShown)
 
   if (isPresent == false) {
@@ -41,14 +41,14 @@ export function DoneCheck({ ink, isShown, hasLight }: DoneCheckProps) {
   }
 
   return (
-    <Animated.View aria-hidden style={[looks.done, { opacity }]}>
+    <Animated.View aria-hidden style={[styles.done, { opacity }]}>
       <GrowingCheck hasLight={hasLight} ink={ink} />
     </Animated.View>
   )
 }
 
 function GrowingCheck({ ink, hasLight }: GrowingCheckProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const progress = useAnimatedValue(0)
@@ -117,16 +117,16 @@ function GrowingCheck({ ink, hasLight }: GrowingCheckProps) {
   }
 
   return (
-    <View style={looks.check}>
+    <View style={styles.check}>
       {hasLight && (
-        <Animated.View style={[looks.spread, spreadLook]}>
+        <Animated.View style={[styles.spread, spreadLook]}>
           <SoftSpot color={ink} radius={SPREAD_RADIUS} />
         </Animated.View>
       )}
 
-      <Animated.View style={[looks.window, windowLook]}>
+      <Animated.View style={[styles.window, windowLook]}>
         <Animated.View style={checkLook}>
-          <View style={looks.largerCheck}>
+          <View style={styles.largerCheck}>
             <CheckMark color={ink} />
           </View>
         </Animated.View>
@@ -136,7 +136,7 @@ function GrowingCheck({ ink, hasLight }: GrowingCheckProps) {
 }
 
 export function FailureRing({ isShown, radius }: FailureRingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isPresent, opacity } = useFade(isShown, LIGHT_LEAVES_MILLISECONDS)
 
   if (isPresent == false) {
@@ -146,7 +146,7 @@ export function FailureRing({ isShown, radius }: FailureRingProps) {
   return (
     <Animated.View
       style={[
-        looks.failure,
+        styles.failure,
         { borderRadius: radius + FAILURE_DISTANCE, opacity },
       ]}
     />
@@ -155,7 +155,7 @@ export function FailureRing({ isShown, radius }: FailureRingProps) {
 
 // A small calm no, like a slowly shaken head.
 export function FailureShake({ children, hasFailed }: FailureShakeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const shake = useAnimatedValue(0)
@@ -191,7 +191,7 @@ export function FailureShake({ children, hasFailed }: FailureShakeProps) {
   })
 
   return (
-    <Animated.View style={[looks.content, { transform: [{ translateX }] }]}>
+    <Animated.View style={[styles.content, { transform: [{ translateX }] }]}>
       {children}
     </Animated.View>
   )
@@ -201,8 +201,8 @@ const CHECK_SIDE = 20
 const SPREAD_RADIUS = 24
 const FAILURE_DISTANCE = 3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     done: {
       ...StyleSheet.absoluteFill,
       alignItems: 'center',
@@ -249,7 +249,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -1,6 +1,10 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -55,7 +59,7 @@ export function StackedMeter({
   style,
   entrance,
 }: StackedMeterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownWords = useWords('stackedMeter', englishStackedMeterWords, words)
   const vibrate = useVibration()
   const locale = useLocale()
@@ -115,23 +119,23 @@ export function StackedMeter({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.meter, style]}>
-      <View accessibilityLabel={label} role="group" style={looks.meter}>
+    <Entrance preset={entrance} style={[styles.meter, style]}>
+      <View accessibilityLabel={label} role="group" style={styles.meter}>
         <View>
-          <Text numberOfLines={1} style={looks.top}>
+          <Text numberOfLines={1} style={styles.top}>
             {topWords}
           </Text>
 
           <MovingNumber
             style={[
-              looks.big,
-              isTooFull && chosenPart == null && looks.tooFull,
+              styles.big,
+              isTooFull && chosenPart == null && styles.tooFull,
             ]}
             usualEffect="roll"
           >
             {bigWords}
           </MovingNumber>
-          <Text numberOfLines={1} style={looks.side}>
+          <Text numberOfLines={1} style={styles.side}>
             {sideWords}
           </Text>
         </View>
@@ -165,8 +169,8 @@ export function StackedMeter({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     meter: {
       width: '100%',
       gap: design.captionGap,
@@ -194,7 +198,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

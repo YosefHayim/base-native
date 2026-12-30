@@ -71,7 +71,7 @@ function ClosableToastStory() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       {isShown && (
         <IconToastPlate
           description={copy.successDescription}
@@ -93,7 +93,7 @@ function CalledToast({
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Button entrance="none" label="Show" onPress={callToast} />
       <Toaster duration={duration} showCloseButton={showCloseButton} />
     </View>
@@ -123,7 +123,7 @@ function StayInDialog() {
 
 function StayOfTheAppInDialog() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Toaster />
       <RotaDialog>
         <Button entrance="none" label="Show" onPress={callFromDialog} />
@@ -140,8 +140,8 @@ function StayOfAButtonBehindTheDialog() {
   }
 
   return (
-    <View style={looks.stage}>
-      <View ref={pageButton} testID="page button" style={looks.pageButton} />
+    <View style={styles.stage}>
+      <View ref={pageButton} testID="page button" style={styles.pageButton} />
       <Toaster />
       <RotaDialog>
         <Button entrance="none" label="Show" onPress={callFromPageButton} />
@@ -176,7 +176,7 @@ function StayWithUndo() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Button entrance="none" label="Show" onPress={callToast} />
       <Toaster />
     </View>
@@ -189,7 +189,7 @@ function StayWithoutButton() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Button entrance="none" label="Show" onPress={callToast} />
       <Toaster />
     </View>
@@ -205,7 +205,7 @@ function StayOfGoneButton() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       {isDeleted == false && (
         <Button entrance="none" label="Show" onPress={deleteRota} />
       )}
@@ -233,7 +233,7 @@ function SwipeableAndFixedToast() {
 
 function EveryPlace() {
   return (
-    <View style={looks.wideStage} testID="wide-stage">
+    <View style={styles.wideStage} testID="wide-stage">
       {POSITIONS.map(function showToaster(position) {
         return (
           <Toaster key={position} position={position} toasterId={position} />
@@ -252,7 +252,7 @@ function DrawnByTheApp() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Text>{`Called: ${toasts.length}`}</Text>
 
       <ToastViewport position="top-left">
@@ -266,7 +266,7 @@ function DrawnByTheApp() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: 360,
     height: 300,

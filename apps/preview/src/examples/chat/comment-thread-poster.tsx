@@ -21,12 +21,12 @@ interface PosterProps {
 // A printed poster keeps its own colors in light and in dark.
 export function Poster({ children }: PosterProps) {
   return (
-    <View style={looks.poster}>
+    <View style={styles.poster}>
       <View
         accessibilityLabel={copy.poster.label}
         accessibilityRole="image"
         dir="ltr"
-        style={looks.drawing}
+        style={styles.drawing}
       >
         <Svg height="100%" viewBox="0 0 290 300" width="100%">
           <Defs>
@@ -144,7 +144,7 @@ export function Poster({ children }: PosterProps) {
 
 const POSTER_FONT = 'Helvetica Neue, Helvetica, Arial, sans-serif'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   poster: {
     width: '100%',
     aspectRatio: 290 / 300,

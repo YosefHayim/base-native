@@ -13,7 +13,7 @@ const THREAD = [
 // The open menu, standing still.
 export function MenuButtonCardPicture() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Svg height={156} viewBox="0 0 240 156" width={240}>
         <Path
           d={THREAD}
@@ -25,17 +25,17 @@ export function MenuButtonCardPicture() {
         />
       </Svg>
 
-      <Text style={looks.brand}>{copy.brand}</Text>
+      <Text style={styles.brand}>{copy.brand}</Text>
 
-      <View style={looks.rows}>
-        <Text style={looks.row}>{copy.treatments}</Text>
-        <Text style={looks.row}>{copy.team}</Text>
+      <View style={styles.rows}>
+        <Text style={styles.row}>{copy.treatments}</Text>
+        <Text style={styles.row}>{copy.team}</Text>
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: 240,
     alignSelf: 'center',

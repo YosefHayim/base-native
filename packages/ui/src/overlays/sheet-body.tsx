@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { pickFieldScroll } from './sheet-rules'
 import { useSheetPanel } from './sheet-shared'
 
@@ -33,7 +33,7 @@ export function SheetBody({
   style,
 }: SheetBodyProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { bodyInset, isKeyboardUp, tellHasBody } = useSheetPanel()
 
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
@@ -86,7 +86,7 @@ export function SheetBody({
 
   if (scrollable == false) {
     return (
-      <View style={[looks.body, { paddingBottom: bodyInset }, style]}>
+      <View style={[styles.body, { paddingBottom: bodyInset }, style]}>
         {children}
       </View>
     )
@@ -96,12 +96,12 @@ export function SheetBody({
     <ScrollView
       ref={scrollRef}
       contentContainerStyle={[
-        looks.scrolledContent,
+        styles.scrolledContent,
         { paddingBottom: design.dialogGap + bodyInset },
       ]}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
-      style={[looks.body, style]}
+      style={[styles.body, style]}
       onLayout={keepFieldInView}
       onScroll={rememberScroll}
     >
@@ -110,8 +110,8 @@ export function SheetBody({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // As wide as the sheet, so a list runs from edge to edge.
     body: {
       flexGrow: 1,
@@ -123,7 +123,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

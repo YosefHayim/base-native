@@ -540,7 +540,7 @@ export function MessagesWalk({
   return (
     <FlyingPictureRoom
       milliseconds={pickPace(movesLike, 'push', false).milliseconds}
-      style={looks.app}
+      style={styles.app}
     >
       <ScreenStack
         insets={insets}
@@ -574,7 +574,7 @@ export function MessagesWalk({
         >
           <FlyingPictureScreen
             inFront={calling.isCovering}
-            style={looks.overTheApp}
+            style={styles.overTheApp}
           >
             {showCall()}
           </FlyingPictureScreen>
@@ -714,7 +714,7 @@ function NewMessageScreen({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     flex: 1,
     minHeight: 0,

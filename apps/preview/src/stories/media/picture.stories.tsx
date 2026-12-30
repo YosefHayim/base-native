@@ -43,7 +43,7 @@ function PhotoOfWalk() {
   }
 
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <Picture
         label={copy.walkLabel}
         onError={countFailure}
@@ -80,7 +80,7 @@ export const Showcase: Story = {}
 
 export const LoadsAgain: Story = { render: showPhoto, play: loadItAgain }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   column: {
     width: 300,
     gap: 12,

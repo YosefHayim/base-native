@@ -30,7 +30,7 @@ export function RecordButton({ onTap, onHeldChange }: RecordButtonProps) {
       accessibilityLabel={messagesWords.record}
       accessibilityRole="button"
       delayLongPress={HOLD_MILLISECONDS}
-      style={looks.button}
+      style={styles.button}
       onLongPress={function startHolding() {
         isHeld.current = true
         onHeldChange(true)
@@ -59,7 +59,7 @@ export function RecordButton({ onTap, onHeldChange }: RecordButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   button: {
     width: 44,
     height: 44,

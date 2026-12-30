@@ -6,7 +6,7 @@ import copy from '@/copy/notice-bar.json'
 
 export function NoticeBarCardPicture() {
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <NoticeBar
         entrance="none"
         icon="check"
@@ -25,7 +25,7 @@ export function NoticeBarCardPicture() {
 
 const noticeCardPictureWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     width: noticeCardPictureWidth,
     gap: design.actionGap,

@@ -22,7 +22,7 @@ const water: Gradient = { shape: 'straight', ...copy.water }
 
 function showWater() {
   return (
-    <View style={looks.picker}>
+    <View style={styles.picker}>
       <GradientPicker
         colors={copy.colors}
         defaultValue={water}
@@ -82,7 +82,7 @@ export const TwoBeads: Story = {
   play: addAndPaintWithTheKeyboard,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picker: {
     width: 320,
   },

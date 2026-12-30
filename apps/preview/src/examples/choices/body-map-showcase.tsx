@@ -18,9 +18,9 @@ export function BodyMapShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <BodyMap
@@ -29,8 +29,8 @@ export function BodyMapShowcase() {
         value={pain}
       />
 
-      <View style={looks.answer}>
-        <Text accessibilityLiveRegion="polite" style={looks.sentence}>
+      <View style={styles.answer}>
+        <Text accessibilityLiveRegion="polite" style={styles.sentence}>
           {writePain(pain)}
         </Text>
 
@@ -72,7 +72,7 @@ function writePain(pain: BodyMapValue): string {
   return `${sentence.slice(0, 1).toUpperCase()}${sentence.slice(1)}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -34,7 +34,7 @@ interface BeadProps {
 
 // The wire with its gap. It is a picture only: the words beside it say it all.
 export function OutboxLine({ items, online }: OutboxLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [lineWidth, setLineWidth] = useState(0)
   const closing = useMovingValue(Number(online), canUseNativeDriver())
 
@@ -43,13 +43,13 @@ export function OutboxLine({ items, online }: OutboxLineProps) {
   }
 
   return (
-    <View aria-hidden onLayout={measureLine} style={looks.line}>
-      <View style={[looks.wire, looks.wireBefore]} />
-      <View style={[looks.wire, looks.wireAfter]} />
-      <View style={[looks.post, looks.postStart]} />
-      <View style={[looks.post, looks.postEnd]} />
+    <View aria-hidden onLayout={measureLine} style={styles.line}>
+      <View style={[styles.wire, styles.wireBefore]} />
+      <View style={[styles.wire, styles.wireAfter]} />
+      <View style={[styles.post, styles.postStart]} />
+      <View style={[styles.post, styles.postEnd]} />
       <Animated.View
-        style={[looks.bridge, { transform: [{ scaleX: closing }] }]}
+        style={[styles.bridge, { transform: [{ scaleX: closing }] }]}
       />
 
       {lineWidth > 0 &&
@@ -69,13 +69,13 @@ export function OutboxLine({ items, online }: OutboxLineProps) {
 }
 
 export function Bead({ state, offset }: BeadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // Moved by `start`, not a transform, so right-to-left mirrors it by itself.
   const travel = useMovingValue(offset, false)
   const travelledPlace = { start: travel }
 
   return (
-    <Animated.View style={[looks.beadPlace, travelledPlace]}>
+    <Animated.View style={[styles.beadPlace, travelledPlace]}>
       <BeadFace state={state} />
     </Animated.View>
   )
@@ -84,14 +84,14 @@ export function Bead({ state, offset }: BeadProps) {
 const PULSE_MILLISECONDS = 500
 
 function SendingDot() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
 
   if (isMotionReduced) {
-    return <View style={looks.core} />
+    return <View style={styles.core} />
   }
 
-  return <EndlessMove stops={pulse} style={looks.core} />
+  return <EndlessMove stops={pulse} style={styles.core} />
 }
 
 const pulse: MoveStop[] = [
@@ -101,18 +101,18 @@ const pulse: MoveStop[] = [
 ]
 
 export function BeadFace({ state }: { state: OutboxState }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   const stateLooks = {
-    waiting: looks.waiting,
-    sending: looks.sending,
-    sent: looks.sent,
-    failed: looks.failed,
+    waiting: styles.waiting,
+    sending: styles.sending,
+    sent: styles.sent,
+    failed: styles.failed,
   }
 
   return (
-    <View style={[looks.bead, stateLooks[state]]}>
+    <View style={[styles.bead, stateLooks[state]]}>
       {state == 'sending' && <SendingDot />}
 
       {state == 'sent' && (
@@ -165,8 +165,8 @@ function useMovingValue(target: number, useNativeDriver: boolean) {
   return movingValue
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       height: 24,
       justifyContent: 'center',
@@ -250,7 +250,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

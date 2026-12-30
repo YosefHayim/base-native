@@ -16,7 +16,7 @@ import {
   type UnreadCountWords,
 } from '../buttons/unread-count-words'
 import type { ColorToken, Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -98,7 +98,7 @@ export function TabBar({
   style,
   entrance,
 }: TabBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
@@ -153,14 +153,14 @@ export function TabBar({
   // The other direction puts every tab in a new place, and a browser only
   // reports a new size. Drawn anew, they are all measured again.
   return (
-    <Entrance preset={entrance} style={[looks.entrance, style]}>
+    <Entrance preset={entrance} style={[styles.entrance, style]}>
       <View
         accessibilityRole="tablist"
         key={String(isRightToLeft)}
-        style={[looks.bar, isLiquid && looks.draggable]}
+        style={[styles.bar, isLiquid && styles.draggable]}
         {...(isLiquid && marker.touches)}
       >
-        <MarkerLane style={looks.markerLane}>
+        <MarkerLane style={styles.markerLane}>
           {isLiquid == false && <TabBarIndicatorSlot frame={activeFrame} />}
 
           {isLiquid && marker.goal != null && (
@@ -168,7 +168,7 @@ export function TabBar({
               goal={marker.goal}
               radius={design.controlHeightSmall}
               raised={false}
-              style={looks.marker}
+              style={styles.marker}
               thickness={design.controlHeightSmall}
               onMove={marker.followMarker}
             />
@@ -202,7 +202,7 @@ function TabBarTabButton({
   onMeasure,
   tab,
 }: TabBarTabButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const markerEvents = marker?.readChoiceEvents(tab.name)
 
@@ -233,14 +233,14 @@ function TabBarTabButton({
 
   function pickTabLook({ pressed }: TabBarPress) {
     if (pressed) {
-      return [looks.tab, looks.tabPressed]
+      return [styles.tab, styles.tabPressed]
     }
 
-    return looks.tab
+    return styles.tab
   }
 
   const iconColor = pickIconColor(isShownActive)
-  const labelLook = pickLabelLook(isShownActive, looks)
+  const labelLook = pickLabelLook(isShownActive, styles)
   const { count, hasDot, label } = tab
   const unreadLabel = readUnreadLabel({ label, count, hasDot, describeUnread })
 
@@ -258,8 +258,8 @@ function TabBarTabButton({
       }
       style={pickTabLook}
     >
-      <View style={looks.iconSeat}>
-        <View style={looks.iconGlyph}>
+      <View style={styles.iconSeat}>
+        <View style={styles.iconGlyph}>
           <Icon
             color={iconColor}
             height={design.controlHeightExtraSmall}
@@ -268,9 +268,9 @@ function TabBarTabButton({
           />
           <UnreadCount
             count={count}
-            dotStyle={looks.dotPlace}
+            dotStyle={styles.dotPlace}
             hasDot={hasDot}
-            style={[looks.countPlace, isLast && looks.lastCountPlace]}
+            style={[styles.countPlace, isLast && styles.lastCountPlace]}
           />
         </View>
       </View>
@@ -290,7 +290,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 }
 
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const shift = useAnimatedValue(readIndicatorShift(frame))
   const hasPlaced = useRef(false)
@@ -312,7 +312,10 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   const motionLook = readIndicatorMotion(shift)
 
   return (
-    <Animated.View pointerEvents="none" style={[looks.indicator, motionLook]} />
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.indicator, motionLook]}
+    />
   )
 }
 
@@ -407,12 +410,12 @@ function pickIconColor(isActive: boolean): ColorToken {
   return 'mutedForeground'
 }
 
-function pickLabelLook(isActive: boolean, looks: Looks) {
+function pickLabelLook(isActive: boolean, styles: Styles) {
   if (isActive) {
-    return looks.labelActive
+    return styles.labelActive
   }
 
-  return looks.labelQuiet
+  return styles.labelQuiet
 }
 
 function readIndicatorShift(frame: TabBarFrame): number {
@@ -442,8 +445,8 @@ function playIndicatorSlide(
   slide.start()
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     entrance: {
       alignSelf: 'stretch',
       width: '100%',
@@ -540,11 +543,11 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 const SLIDE_MILLISECONDS = 200
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

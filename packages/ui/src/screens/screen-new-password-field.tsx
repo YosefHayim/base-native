@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import {
   type PasswordRule,
@@ -103,7 +103,7 @@ export function ScreenNewPasswordField({
     englishNewPasswordFieldWords,
     passedWords,
   )
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isShown, setIsShown] = useState(false)
 
   function toggleShown() {
@@ -111,7 +111,7 @@ export function ScreenNewPasswordField({
   }
 
   return (
-    <View style={looks.whole}>
+    <View style={styles.whole}>
       <ScreenField
         autoCapitalize="none"
         autoComplete="new-password"
@@ -135,8 +135,8 @@ export function ScreenNewPasswordField({
         onSubmitEditing={onSubmit}
       />
 
-      <View style={looks.under}>
-        <View style={looks.rules}>
+      <View style={styles.under}>
+        <View style={styles.rules}>
           {rules.map(function drawRule(rule) {
             const isMet = rule.check(password)
 
@@ -166,7 +166,7 @@ interface EyeButtonProps {
 
 function EyeButton({ isShown, words, onPress }: EyeButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let label = words.showPassword
   let iconName: 'eye' | 'eye-off' = 'eye'
 
@@ -185,7 +185,7 @@ function EyeButton({ isShown, words, onPress }: EyeButtonProps) {
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        style={looks.eye}
+        style={styles.eye}
         onPress={onPress}
       >
         <Icon
@@ -208,7 +208,7 @@ interface RuleProps {
 
 function Rule({ label, isMet, isMissed, words }: RuleProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const progress = useProgress(isMet)
   let spokenState = words.ruleNotMet
 
@@ -221,12 +221,12 @@ function Rule({ label, isMet, isMissed, words }: RuleProps) {
       accessibilityLabel={`${label}, ${spokenState}`}
       accessibilityRole="text"
       accessible={true}
-      style={looks.rule}
+      style={styles.rule}
     >
-      <View style={[looks.ring, isMissed && looks.ringMissed]}>
+      <View style={[styles.ring, isMissed && styles.ringMissed]}>
         <Animated.View
           style={[
-            looks.tick,
+            styles.tick,
             { opacity: progress, transform: [{ scale: progress }] },
           ]}
         >
@@ -241,7 +241,10 @@ function Rule({ label, isMet, isMissed, words }: RuleProps) {
       </View>
 
       <Text
-        style={[looks.ruleWords, (isMet || isMissed) && looks.ruleWordsNoticed]}
+        style={[
+          styles.ruleWords,
+          (isMet || isMissed) && styles.ruleWordsNoticed,
+        ]}
       >
         {label}
       </Text>
@@ -256,7 +259,7 @@ interface StrengthProps {
 }
 
 function Strength({ password, rules, words }: StrengthProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const filledParts = readStrength({ typedPassword: password, rules })
   const strengthWord = words.strengths[filledParts - 1]
 
@@ -269,10 +272,10 @@ function Strength({ password, rules, words }: StrengthProps) {
       aria-valuemin={0}
       aria-valuenow={filledParts}
       aria-valuetext={strengthWord}
-      style={looks.strength}
+      style={styles.strength}
     >
-      <Text style={looks.strengthWord}>{strengthWord}</Text>
-      <View style={looks.parts}>
+      <Text style={styles.strengthWord}>{strengthWord}</Text>
+      <View style={styles.parts}>
         {PART_NUMBERS.map(function drawPart(partNumber) {
           return <Part isFilled={partNumber <= filledParts} key={partNumber} />
         })}
@@ -282,7 +285,7 @@ function Strength({ password, rules, words }: StrengthProps) {
 }
 
 function Part({ isFilled }: { isFilled: boolean }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const progress = useProgress(isFilled)
   const width = progress.interpolate({
     inputRange: [0, 1],
@@ -290,8 +293,8 @@ function Part({ isFilled }: { isFilled: boolean }) {
   })
 
   return (
-    <View style={looks.part}>
-      <Animated.View style={[looks.partFill, { width }]} />
+    <View style={styles.part}>
+      <Animated.View style={[styles.partFill, { width }]} />
     </View>
   )
 }
@@ -323,8 +326,8 @@ function useProgress(isOn: boolean) {
 
 const RING_SIDE = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // The line that stays free for a problem already parts the rules from the field.
     whole: {
       gap: 6,
@@ -407,7 +410,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

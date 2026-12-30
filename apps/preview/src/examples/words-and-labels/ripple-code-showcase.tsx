@@ -8,12 +8,12 @@ import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 export function RippleCodeShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.row}>
-        <Text style={looks.title}>{copy.showcase.heading}</Text>
-        <Text style={looks.quiet}>{copy.showcase.place}</Text>
+      <View style={styles.row}>
+        <Text style={styles.title}>{copy.showcase.heading}</Text>
+        <Text style={styles.quiet}>{copy.showcase.place}</Text>
       </View>
 
-      <View style={looks.code}>
+      <View style={styles.code}>
         <RippleCode
           entrance="none"
           label={copy.showcase.label}
@@ -22,20 +22,20 @@ export function RippleCodeShowcase() {
         />
       </View>
 
-      <View style={looks.words}>
-        <Text style={looks.guest}>{copy.showcase.guest}</Text>
-        <View style={looks.row}>
-          <Text style={looks.quiet}>{copy.showcase.visit}</Text>
-          <Text style={looks.time}>{copy.showcase.time}</Text>
+      <View style={styles.words}>
+        <Text style={styles.guest}>{copy.showcase.guest}</Text>
+        <View style={styles.row}>
+          <Text style={styles.quiet}>{copy.showcase.visit}</Text>
+          <Text style={styles.time}>{copy.showcase.time}</Text>
         </View>
       </View>
 
-      <Text style={looks.hint}>{copy.showcase.hint}</Text>
+      <Text style={styles.hint}>{copy.showcase.hint}</Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'baseline',

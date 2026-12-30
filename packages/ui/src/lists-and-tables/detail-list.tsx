@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -88,12 +88,12 @@ export function DetailList({
   style,
   entrance,
 }: DetailListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('detailList', englishWords, passedWords)
 
   function showDetail(detail: Detail) {
     return (
-      <View key={detail.label} role="listitem" style={looks.line}>
+      <View key={detail.label} role="listitem" style={styles.line}>
         <DetailRow
           copiedLabel={words.copied}
           copyLabel={words.copy}
@@ -108,8 +108,8 @@ export function DetailList({
   if (columns == 'one') {
     return (
       <Entrance preset={entrance} style={style}>
-        <View role="list" style={looks.clip}>
-          <View style={looks.lines}>{details.map(showDetail)}</View>
+        <View role="list" style={styles.clip}>
+          <View style={styles.lines}>{details.map(showDetail)}</View>
         </View>
       </Entrance>
     )
@@ -119,12 +119,12 @@ export function DetailList({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View role="list" style={looks.clip}>
-        <View style={[looks.lines, looks.columns]}>
-          <View role="presentation" style={looks.column}>
+      <View role="list" style={styles.clip}>
+        <View style={[styles.lines, styles.columns]}>
+          <View role="presentation" style={styles.column}>
             {firstColumn.map(showDetail)}
           </View>
-          <View role="presentation" style={looks.column}>
+          <View role="presentation" style={styles.column}>
             {secondColumn.map(showDetail)}
           </View>
         </View>
@@ -140,7 +140,7 @@ function DetailRow({
   copiedLabel,
   onCopy,
 }: DetailRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [copyCount, setCopyCount] = useState(0)
   const [isCopied, setIsCopied] = useState(false)
 
@@ -166,7 +166,7 @@ function DetailRow({
 
   if (detail.copyable != true || isEmpty) {
     return (
-      <View style={[looks.row, detail.content != null && looks.contentRow]}>
+      <View style={[styles.row, detail.content != null && styles.contentRow]}>
         <DetailWords
           detail={detail}
           emptyLabel={emptyLabel}
@@ -188,7 +188,7 @@ function DetailRow({
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, looks.copyRow, pressed && looks.pressed]
+    return [styles.row, styles.copyRow, pressed && styles.pressed]
   }
 
   let shownLabel = label
@@ -228,25 +228,25 @@ function DetailWords({
   emptyLabel,
   children,
 }: DetailWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { value, content } = detail
   const isEmpty = value == null || value == ''
 
   return (
     <>
-      <Text style={looks.label}>{shownLabel}</Text>
+      <Text style={styles.label}>{shownLabel}</Text>
 
-      <View style={looks.valueAndGlyph}>
+      <View style={styles.valueAndGlyph}>
         {content != null && content}
 
         {content == null && isEmpty && (
-          <Text style={[looks.value, looks.emptyValue]}>{emptyLabel}</Text>
+          <Text style={[styles.value, styles.emptyValue]}>{emptyLabel}</Text>
         )}
 
         {content == null && isEmpty == false && (
           <Text
             style={[
-              looks.value,
+              styles.value,
               { writingDirection: readTextDirection(value) },
             ]}
           >
@@ -261,19 +261,19 @@ function DetailWords({
 }
 
 function CopyGlyph({ isCopied }: CopyGlyphProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (isCopied) {
     return (
-      <View style={looks.glyph}>
+      <View style={styles.glyph}>
         <CheckMark color={design.foreground} />
       </View>
     )
   }
 
   return (
-    <View style={looks.glyph}>
+    <View style={styles.glyph}>
       <Svg fill="none" height={14} viewBox="0 0 16 16" width={14}>
         <Rect
           height="8.5"
@@ -301,8 +301,8 @@ const ROW_ROOM = 8
 // Two columns stand side by side as soon as each has this much room.
 const COLUMN_WIDTH = 260
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Hides the line above the first row, in one column and in two.
     clip: {
       marginHorizontal: -ROW_ROOM,
@@ -384,7 +384,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

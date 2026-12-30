@@ -8,14 +8,14 @@ const SEEN = [0.16, 0.72, 1, 0.72, 0.16]
 
 export function ScrollFadeCardPicture() {
   return (
-    <View aria-hidden style={looks.frame}>
+    <View aria-hidden style={styles.frame}>
       {copy.sampleRows.map(function drawRow(bread, place) {
         return (
-          <View key={bread} style={[looks.row, { opacity: SEEN[place] ?? 1 }]}>
-            <Text numberOfLines={1} style={looks.words}>
+          <View key={bread} style={[styles.row, { opacity: SEEN[place] ?? 1 }]}>
+            <Text numberOfLines={1} style={styles.words}>
               {bread}
             </Text>
-            <View style={looks.dot} />
+            <View style={styles.dot} />
           </View>
         )
       })}
@@ -23,7 +23,7 @@ export function ScrollFadeCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 184,
   },

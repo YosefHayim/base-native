@@ -33,7 +33,7 @@ export function FilterBarExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="full">
-          <View style={looks.fill}>
+          <View style={styles.fill}>
             <DirectionProvider direction="rtl" entrance="none">
               <FilterBar
                 defaultValue={copy.hebrewChoices}
@@ -99,7 +99,7 @@ export function ClausesExample() {
   }
 
   return (
-    <View style={looks.clauses}>
+    <View style={styles.clauses}>
       {clauses.map(function showClause(clause) {
         function removeClause() {
           setClauses(
@@ -134,7 +134,7 @@ export function ClausesExample() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fill: {
     width: '100%',
   },

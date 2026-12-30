@@ -41,7 +41,7 @@ export const Preview: Story = {}
 export const Pause: Story = {
   render: function showPausedOnPhone() {
     return (
-      <View style={looks.phone}>
+      <View style={styles.phone}>
         <FlyingComments
           comments={copy.comments}
           defaultPaused
@@ -108,7 +108,7 @@ export const RightToLeft: Story = {
   render: function showRightToLeft() {
     return (
       <DirectionProvider direction="rtl">
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <FlyingComments comments={hebrewComments} entrance="none">
             <Sunset height={190} />
           </FlyingComments>
@@ -133,7 +133,7 @@ export const RightToLeft: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 340,
   },

@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import {
   type ScreenAnswer,
   type ScreenProblem,
@@ -72,7 +72,7 @@ export function SignUpScreen({
   onGoogle,
 }: SignUpScreenProps) {
   const words = useWords('signUpScreen', englishSignUpScreenWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const nameField = useRef<TextInputInstance>(null)
   const emailField = useRef<TextInputInstance>(null)
   const passwordField = useRef<TextInputInstance>(null)
@@ -202,17 +202,17 @@ export function SignUpScreen({
         <Pressable
           accessibilityRole="button"
           disabled={isSending}
-          style={looks.signIn}
+          style={styles.signIn}
           onPress={onSignIn}
         >
-          <Text style={looks.signInWords}>
+          <Text style={styles.signInWords}>
             {words.haveAccount}{' '}
-            <Text style={looks.signInLink}>{words.signIn}</Text>
+            <Text style={styles.signInLink}>{words.signIn}</Text>
           </Text>
         </Pressable>
       )}
 
-      <View style={looks.fields}>
+      <View style={styles.fields}>
         <ScreenField
           autoCapitalize="words"
           autoComplete="name"
@@ -231,7 +231,7 @@ export function SignUpScreen({
           }}
         />
 
-        <View style={looks.email}>
+        <View style={styles.email}>
           <ScreenField
             autoCapitalize="none"
             autoComplete="email"
@@ -261,14 +261,14 @@ export function SignUpScreen({
             {meantEmail != null && (
               <Pressable
                 accessibilityRole="button"
-                style={looks.meantEmail}
+                style={styles.meantEmail}
                 onPress={function takeMeantEmail() {
                   typeEmail(meantEmail)
                 }}
               >
-                <Text numberOfLines={1} style={looks.quietWords}>
+                <Text numberOfLines={1} style={styles.quietWords}>
                   {words.didYouMean}{' '}
-                  <Text style={looks.link}>{meantEmail}</Text>
+                  <Text style={styles.link}>{meantEmail}</Text>
                 </Text>
               </Pressable>
             )}
@@ -296,8 +296,8 @@ export function SignUpScreen({
         />
 
         {(onTerms != null || onPrivacy != null) && (
-          <View style={looks.agreement}>
-            <Text style={[looks.quietWords, looks.agree]}>{words.agree}</Text>
+          <View style={styles.agreement}>
+            <Text style={[styles.quietWords, styles.agree]}>{words.agree}</Text>
             {onTerms != null && (
               <AgreementLink label={words.terms} onPress={onTerms} />
             )}
@@ -326,23 +326,23 @@ interface AgreementLinkProps {
 }
 
 function AgreementLink({ label, onPress }: AgreementLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityRole="link"
-      style={looks.agreementLink}
+      style={styles.agreementLink}
       onPress={onPress}
     >
-      <Text style={looks.link}>{label}</Text>
+      <Text style={styles.link}>{label}</Text>
     </Pressable>
   )
 }
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Belongs to the title, so it stands closer than the parts of the form.
     signIn: {
       minHeight: TOUCH_SIDE,
@@ -410,7 +410,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

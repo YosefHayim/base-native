@@ -9,12 +9,12 @@ export function PollCardPicture() {
       defaultValue={['lisbon']}
       label={copy.sampleQuestion}
       options={copy.sampleOptions}
-      style={looks.poll}
+      style={styles.poll}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   poll: {
     width: 200,
     alignSelf: 'center',

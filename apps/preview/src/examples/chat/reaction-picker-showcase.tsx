@@ -12,12 +12,12 @@ type ChatLine = (typeof copy.showcaseLines)[number]
 export function ReactionPickerShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        <Text style={styles.hint}>{copy.showcaseHint}</Text>
       </View>
 
-      <View style={looks.lines}>
+      <View style={styles.lines}>
         {copy.showcaseLines.map(function showLine(line) {
           return <ChatBubble key={line.id} line={line} />
         })}
@@ -44,8 +44,8 @@ function ChatBubble({ line }: ChatBubbleProps) {
   }
 
   return (
-    <View style={looks.theirs}>
-      <Text style={looks.name}>{line.name}</Text>
+    <View style={styles.theirs}>
+      <Text style={styles.name}>{line.name}</Text>
       <ReactionPicker defaultValue={line.counts} label={label}>
         <Bubble entrance="none" variant="muted">
           <BubbleContent>{line.text}</BubbleContent>
@@ -55,7 +55,7 @@ function ChatBubble({ line }: ChatBubbleProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

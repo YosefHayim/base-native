@@ -5,7 +5,7 @@ import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { Card } from 'touchmade/card'
 import { ChatInput } from 'touchmade/chat-input'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
@@ -16,7 +16,7 @@ interface SentReply {
 }
 
 export function MemberChat() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [sentReplies, setSentReplies] = useState<readonly SentReply[]>([])
 
   function addReply(words: string) {
@@ -27,18 +27,18 @@ export function MemberChat() {
 
   return (
     <Card entrance="none">
-      <View style={looks.member}>
+      <View style={styles.member}>
         <Avatar entrance="none">
           <AvatarFallback>{copy.chatInitials}</AvatarFallback>
           <AvatarBadge />
         </Avatar>
         <View>
-          <Text style={looks.name}>{copy.chatName}</Text>
-          <Text style={looks.line}>{copy.chatLine}</Text>
+          <Text style={styles.name}>{copy.chatName}</Text>
+          <Text style={styles.line}>{copy.chatLine}</Text>
         </View>
       </View>
 
-      <View style={looks.messages}>
+      <View style={styles.messages}>
         <Bubble align="start" entrance="none" variant="secondary">
           <BubbleContent>{copy.chatQuestion}</BubbleContent>
         </Bubble>
@@ -69,8 +69,8 @@ export function MemberChat() {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     member: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -90,7 +90,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

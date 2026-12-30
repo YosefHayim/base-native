@@ -43,9 +43,9 @@ export function TimeZoneRibbonShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.date}>{copy.showcaseDate}</Text>
+        <Text style={styles.date}>{copy.showcaseDate}</Text>
       </View>
 
       <TimeZoneRibbon
@@ -57,11 +57,11 @@ export function TimeZoneRibbonShowcase() {
         value={minutes}
       />
 
-      <View style={looks.footer}>
+      <View style={styles.footer}>
         <View accessibilityLiveRegion="polite">
           <CrossFade name={String(isSent)}>
-            <View style={looks.answerPlace}>
-              <Text style={[looks.answer, suitsEveryone && looks.goodAnswer]}>
+            <View style={styles.answerPlace}>
+              <Text style={[styles.answer, suitsEveryone && styles.goodAnswer]}>
                 {describeAnswer()}
               </Text>
             </View>
@@ -101,7 +101,7 @@ function writeClockTime(minutes: number) {
   return `${hour}:${minute}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

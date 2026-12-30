@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -52,7 +52,7 @@ export const HANDLE_WIDTH = 16
 const LONGEST_GLIDE_SECONDS = 0.6
 
 export function FilmHandle({ handle, held, ...movable }: TrimHandleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const spokenProps = useSpokenSlider(movable)
   const share = readShare(movable.seconds, movable.duration)
@@ -87,14 +87,14 @@ export function FilmHandle({ handle, held, ...movable }: TrimHandleProps) {
     <View
       {...spokenProps}
       style={[
-        looks.handle,
-        handle == 'start' && looks.startHandle,
-        handle == 'end' && looks.endHandle,
+        styles.handle,
+        handle == 'start' && styles.startHandle,
+        handle == 'end' && styles.endHandle,
         place,
       ]}
     >
       <Animated.View
-        style={[looks.grip, { transform: [{ scaleY: gripHeight }] }]}
+        style={[styles.grip, { transform: [{ scaleY: gripHeight }] }]}
       />
     </View>
   )
@@ -106,7 +106,7 @@ export function Playhead({
   hidden,
   ...movable
 }: PlayheadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const spokenProps = useSpokenSlider(movable)
   const { seconds, duration } = movable
@@ -156,7 +156,7 @@ export function Playhead({
   return (
     <Animated.View
       {...spokenProps}
-      style={[looks.playhead, hidden && looks.hidden, describePlace()]}
+      style={[styles.playhead, hidden && styles.hidden, describePlace()]}
     />
   )
 }
@@ -264,8 +264,8 @@ function readKeyStep(key: string, oneFrame: number): number {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     handle: {
       position: 'absolute',
       top: 0,
@@ -308,11 +308,11 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Has to stand out on every picture, light or dark, so it brings its own edge.
 const PLAYHEAD_INK = '#ffffff'
 const PLAYHEAD_EDGE = 'rgba(0, 0, 0, 0.55)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

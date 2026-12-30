@@ -32,9 +32,9 @@ export function ShownPiece({
       direction={direction}
       entrance="none"
       style={[
-        looks.piece,
-        playground?.isWide == true && looks.widePiece,
-        playground?.isScreen == true && looks.screen,
+        styles.piece,
+        playground?.isWide == true && styles.widePiece,
+        playground?.isScreen == true && styles.screen,
       ]}
     >
       {playground == null && showcase}
@@ -52,7 +52,7 @@ export function ShownPiece({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The most a showcase gets, however large the window is.
   piece: {
     width: '100%',

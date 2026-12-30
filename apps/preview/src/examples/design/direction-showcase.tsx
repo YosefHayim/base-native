@@ -25,13 +25,13 @@ export function DirectionShowcase() {
   return (
     <ShowcaseSheet>
       <DirectionProvider direction={direction} entrance="none">
-        <View style={looks.message}>
-          <View style={looks.heading}>
-            <Text style={looks.sender}>{message.sender}</Text>
-            <Text style={looks.time}>{message.time}</Text>
+        <View style={styles.message}>
+          <View style={styles.heading}>
+            <Text style={styles.sender}>{message.sender}</Text>
+            <Text style={styles.time}>{message.time}</Text>
           </View>
 
-          <Text style={looks.words}>{message.words}</Text>
+          <Text style={styles.words}>{message.words}</Text>
         </View>
       </DirectionProvider>
 
@@ -60,7 +60,7 @@ function pickOtherDirection(direction: Direction): Direction {
   return 'ltr'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   message: {
     gap: 8,
   },

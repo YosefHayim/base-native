@@ -14,9 +14,9 @@ import copy from '@/copy/item.json'
 
 function ItemStory() {
   return (
-    <Item style={looks.row} variant="outline">
+    <Item style={styles.row} variant="outline">
       <ItemMedia variant="icon">
-        <Text style={looks.label}>{copy.mediaMark}</Text>
+        <Text style={styles.label}>{copy.mediaMark}</Text>
       </ItemMedia>
 
       <ItemContent>
@@ -25,7 +25,7 @@ function ItemStory() {
       </ItemContent>
 
       <ItemActions>
-        <Text style={looks.label}>{copy.actionLabel}</Text>
+        <Text style={styles.label}>{copy.actionLabel}</Text>
       </ItemActions>
     </Item>
   )
@@ -42,7 +42,7 @@ type Story = StoryObj<typeof meta>
 
 export const Composed: Story = {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

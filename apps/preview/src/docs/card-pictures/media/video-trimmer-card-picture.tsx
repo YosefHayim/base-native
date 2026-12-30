@@ -10,7 +10,7 @@ import {
 // Without the buttons below the film, which would be too small to read here.
 export function VideoTrimmerCardPicture() {
   return (
-    <View style={looks.window}>
+    <View style={styles.window}>
       <VideoTrimmer
         defaultValue={CARD_PICTURE_PART}
         duration={FILM_SECONDS}
@@ -25,7 +25,7 @@ export function VideoTrimmerCardPicture() {
 
 const CARD_PICTURE_PART = { start: 6, end: 17 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     width: 208,
     height: 102,

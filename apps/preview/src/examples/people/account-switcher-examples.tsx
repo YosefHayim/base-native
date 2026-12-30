@@ -134,7 +134,7 @@ export function AccountSwitcherExamples() {
           />
         </ExampleCase>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl">
               <AccountSwitcher
                 accounts={[hebrewPersonal, hebrewStudio]}
@@ -151,7 +151,7 @@ export function AccountSwitcherExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

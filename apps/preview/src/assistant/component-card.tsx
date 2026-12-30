@@ -22,23 +22,23 @@ export function ComponentCard({ name, installCommand }: ComponentCardProps) {
   }
 
   return (
-    <View style={looks.card}>
+    <View style={styles.card}>
       <HoverLink
         accessibilityLabel={entry.name}
         href={entry.href}
-        hoveredStyle={looks.hoveredHead}
-        style={looks.head}
+        hoveredStyle={styles.hoveredHead}
+        style={styles.head}
       >
         <View inert={true}>
           <GalleryCardPicture href={entry.href} />
         </View>
-        <View style={looks.name}>
-          <Text style={looks.nameWords}>{entry.name}</Text>
+        <View style={styles.name}>
+          <Text style={styles.nameWords}>{entry.name}</Text>
           <Icon height={16} name="arrow-right" width={16} />
         </View>
       </HoverLink>
 
-      <View style={looks.commands}>
+      <View style={styles.commands}>
         {installCommand.split('\n').map(function showCommand(command) {
           return <CommandLine isPlain command={command} key={command} />
         })}
@@ -47,7 +47,7 @@ export function ComponentCard({ name, installCommand }: ComponentCardProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     overflow: 'hidden',
     borderWidth: 1,

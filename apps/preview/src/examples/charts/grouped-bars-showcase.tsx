@@ -33,17 +33,17 @@ export function GroupedBarsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
       <Tabs entrance="none" onValueChange={setRoute} value={route}>
-        <TabsList style={looks.choices}>
-          <TabsTrigger style={looks.choice} value="island">
+        <TabsList style={styles.choices}>
+          <TabsTrigger style={styles.choice} value="island">
             {copy.showcaseIsland}
           </TabsTrigger>
-          <TabsTrigger style={looks.choice} value="city">
+          <TabsTrigger style={styles.choice} value="city">
             {copy.showcaseCity}
           </TabsTrigger>
         </TabsList>
@@ -58,11 +58,11 @@ export function GroupedBarsShowcase() {
       />
 
       <Tabs entrance="none" onValueChange={chooseLayout} value={layout}>
-        <TabsList style={looks.choices}>
-          <TabsTrigger style={looks.choice} value="grouped">
+        <TabsList style={styles.choices}>
+          <TabsTrigger style={styles.choice} value="grouped">
             {copy.showcaseBeside}
           </TabsTrigger>
-          <TabsTrigger style={looks.choice} value="stacked">
+          <TabsTrigger style={styles.choice} value="stacked">
             {copy.showcaseStacked}
           </TabsTrigger>
         </TabsList>
@@ -71,7 +71,7 @@ export function GroupedBarsShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

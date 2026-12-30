@@ -2,21 +2,21 @@ import { StyleSheet, View } from 'react-native'
 import { Card, CardTitle } from 'touchmade/card'
 import { ChartBars } from 'touchmade/chart'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 
 export function SeatsWeek() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Card entrance="none">
       <CardTitle>{copy.seatsTitle}</CardTitle>
 
-      <View style={looks.total}>
-        <Text style={looks.amount}>{copy.seatsAmount}</Text>
-        <Text style={looks.change}>{copy.seatsChange}</Text>
+      <View style={styles.total}>
+        <Text style={styles.amount}>{copy.seatsAmount}</Text>
+        <Text style={styles.change}>{copy.seatsChange}</Text>
       </View>
 
       <ChartBars entrance="none" series={copy.seatsWeeks} />
@@ -24,8 +24,8 @@ export function SeatsWeek() {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     total: {
       flexDirection: 'row',
       alignItems: 'baseline',
@@ -44,7 +44,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

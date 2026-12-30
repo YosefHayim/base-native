@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -82,7 +82,7 @@ export function SplitButton({
   style,
   entrance,
 }: SplitButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('splitButton', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
@@ -141,7 +141,7 @@ export function SplitButton({
   }
 
   // The focus ring lies on the plate, so it has the color of the words there.
-  const halfLook = [looks.half, { outlineColor: paints.ink }]
+  const halfLook = [styles.half, { outlineColor: paints.ink }]
 
   function paintHalf({ pressed }: PressableStateCallbackType) {
     if (pressed) {
@@ -152,7 +152,7 @@ export function SplitButton({
   }
 
   function paintMainHalf(state: PressableStateCallbackType) {
-    return [paintHalf(state), looks.main, { paddingHorizontal: padding }]
+    return [paintHalf(state), styles.main, { paddingHorizontal: padding }]
   }
 
   function paintMenuHalf(state: PressableStateCallbackType) {
@@ -162,16 +162,16 @@ export function SplitButton({
   const touchMargin = Math.max((COMFORTABLE_TOUCH_HEIGHT - height) / 2, 0)
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <Animated.View
         style={[
-          looks.body,
+          styles.body,
           bodyPaint,
-          disabled && looks.disabled,
+          disabled && styles.disabled,
           describeLean(lean),
         ]}
       >
-        <View collapsable={false} ref={buttonRef} style={looks.halves}>
+        <View collapsable={false} ref={buttonRef} style={styles.halves}>
           <Pressable
             accessibilityRole="button"
             aria-disabled={disabled}
@@ -184,13 +184,13 @@ export function SplitButton({
           >
             <Text
               numberOfLines={1}
-              style={[looks.label, { color: paints.ink }]}
+              style={[styles.label, { color: paints.ink }]}
             >
               {label}
             </Text>
           </Pressable>
 
-          <View style={[looks.seam, { backgroundColor: paints.seam }]} />
+          <View style={[styles.seam, { backgroundColor: paints.seam }]} />
 
           <Pressable
             accessibilityLabel={words.moreOptions}
@@ -229,10 +229,10 @@ interface ArrowProps {
 }
 
 function Arrow({ color, isOpen }: ArrowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={isOpen && looks.arrowUp}>
+    <View style={isOpen && styles.arrowUp}>
       <Icon color={color} height={16} name="chevron-down" width={16} />
     </View>
   )
@@ -317,8 +317,8 @@ function pickPaints(variant: SplitButtonVariant, design: Design): Paints {
 
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'flex-start',
       maxWidth: '100%',
@@ -361,7 +361,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -19,7 +19,7 @@ export function TaskToHourExamples() {
             defaultTasks={copy.showcaseTasks}
             fromHour={9}
             now={552}
-            style={looks.wide}
+            style={styles.wide}
             toHour={15}
           />
         </ExampleCase>
@@ -28,7 +28,7 @@ export function TaskToHourExamples() {
           <TaskToHour
             dayHeight={300}
             defaultTasks={copy.showcaseTasks}
-            style={looks.phone}
+            style={styles.phone}
           />
         </ExampleCase>
 
@@ -39,7 +39,7 @@ export function TaskToHourExamples() {
 
       <ExampleGroup note={copy.wordsNote} title={copy.wordsTitle}>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.phone}>
+          <View style={styles.phone}>
             <DirectionProvider direction="rtl" entrance="none">
               <TaskToHour
                 defaultTasks={copy.hebrewTasks}
@@ -56,7 +56,7 @@ export function TaskToHourExamples() {
             defaultTasks={copy.longTasks}
             disabled
             fromHour={9}
-            style={looks.phone}
+            style={styles.phone}
             toHour={13}
           />
         </ExampleCase>
@@ -84,7 +84,7 @@ function FullDay() {
     <TaskToHour
       fromHour={9}
       onTaskChange={saveTask}
-      style={looks.phone}
+      style={styles.phone}
       tasks={tasks}
       toHour={13}
     />
@@ -107,7 +107,7 @@ const hebrewWords = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     width: '100%',
     maxWidth: 640,

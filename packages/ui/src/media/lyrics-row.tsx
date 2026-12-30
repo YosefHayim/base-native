@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -52,7 +52,7 @@ export const LyricsRowView = memo(function LyricsRowView({
   onMeasure,
   onPress,
 }: LyricsRowViewProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const glow = useAnimatedValue(light)
@@ -100,18 +100,18 @@ export const LyricsRowView = memo(function LyricsRowView({
   function pickSizeLook() {
     switch (size) {
       case 'sm':
-        return looks.smallLine
+        return styles.smallLine
 
       case 'md':
-        return looks.mediumLine
+        return styles.mediumLine
 
       case 'lg':
-        return looks.largeLine
+        return styles.largeLine
     }
   }
 
   function pickPressLook({ pressed }: PressState) {
-    return [looks.press, pressed && looks.pressed]
+    return [styles.press, pressed && styles.pressed]
   }
 
   const scale = growth.interpolate({
@@ -144,8 +144,8 @@ export const LyricsRowView = memo(function LyricsRowView({
       >
         <Animated.View
           style={[
-            looks.row,
-            isRightToLeft && looks.rightToLeftRow,
+            styles.row,
+            isRightToLeft && styles.rightToLeftRow,
             { opacity: rowLight, transform: [{ scale }] },
           ]}
         >
@@ -153,7 +153,7 @@ export const LyricsRowView = memo(function LyricsRowView({
             <LineWords
               position={position}
               row={row}
-              textLook={[looks.line, pickSizeLook()]}
+              textLook={[styles.line, pickSizeLook()]}
             />
           )}
           {row.kind == 'break' && <BreakDots position={position} row={row} />}
@@ -240,7 +240,7 @@ interface BreakDotsProps {
 
 // Three dots fill one after the other until the singing goes on.
 function BreakDots({ row, position }: BreakDotsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let share = 0
 
   if (position != null) {
@@ -248,7 +248,7 @@ function BreakDots({ row, position }: BreakDotsProps) {
   }
 
   return (
-    <View style={looks.dots}>
+    <View style={styles.dots}>
       {DOTS.map(function drawDot(dot) {
         const filled = Math.min(Math.max(share * DOTS.length - dot, 0), 1)
         const dotLook = {
@@ -256,7 +256,7 @@ function BreakDots({ row, position }: BreakDotsProps) {
           transform: [{ scale: 0.8 + filled * 0.2 }],
         }
 
-        return <View key={dot} style={[looks.dot, dotLook]} />
+        return <View key={dot} style={[styles.dot, dotLook]} />
       })}
     </View>
   )
@@ -267,8 +267,8 @@ const RESTING_SCALE = 0.95
 const FADE_MILLISECONDS = 420
 const GROW_MILLISECONDS = 420
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     press: {
       borderRadius: design.radiusLarge,
       userSelect: 'none',
@@ -314,7 +314,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

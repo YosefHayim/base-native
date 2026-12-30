@@ -29,7 +29,7 @@ export function PictureExamples() {
             label={copy.walkLabel}
             renderImage={drawStillPhoto}
             source={WALK_PHOTO}
-            style={looks.tall}
+            style={styles.tall}
           />
         </ExampleCase>
 
@@ -49,7 +49,7 @@ export function PictureExamples() {
             label={copy.walkLabel}
             renderImage={drawStillPhoto}
             source={WALK_PHOTO}
-            style={looks.square}
+            style={styles.square}
             zoom={2.2}
           />
         </ExampleCase>
@@ -93,24 +93,24 @@ export function PictureExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.smallApi} name={copy.smallName} span="half">
-          <View style={looks.row}>
+          <View style={styles.row}>
             <Picture
               label={copy.lakeLabel}
               renderImage={drawStillPhoto}
               source={LAKE_PHOTO}
-              style={looks.small}
+              style={styles.small}
             />
             <Picture
               label={copy.starsLabel}
               renderImage={drawMissingPhoto}
               source={STARS_PHOTO}
-              style={looks.small}
+              style={styles.small}
             />
             <Picture
               label={copy.hutLabel}
               renderImage={drawStillPhoto}
               source={HUT_PHOTO}
-              style={looks.small}
+              style={styles.small}
             />
           </View>
         </ExampleCase>
@@ -119,7 +119,7 @@ export function PictureExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tall: {
     width: 132,
     height: 200,

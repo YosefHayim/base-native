@@ -19,7 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { useOwnValue } from '../hooks/use-own-value'
 import { ChevronDownMark } from '../icons/marks'
@@ -39,7 +39,7 @@ interface NativeSelectShare {
   closeList: () => void
 }
 
-type NativeSelectSizeLook = Looks['sizeSmall'] | Looks['sizeDefault']
+type NativeSelectSizeLook = Styles['sizeSmall'] | Styles['sizeDefault']
 
 interface PlainWordsProps {
   children: ReactNode
@@ -91,7 +91,7 @@ export function NativeSelectOption({
   disabled = false,
   style,
 }: NativeSelectOptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useNativeSelectShare()
   const isSelected = share.selectedChoice == choice
   const isOptionBlocked = readIsOptionBlocked(share.isSelectDisabled, disabled)
@@ -107,9 +107,9 @@ export function NativeSelectOption({
       isChosen={isSelected}
       onPress={handleOptionPress}
       role="option"
-      style={[isSelected && looks.rowSelected, style]}
+      style={[isSelected && styles.rowSelected, style]}
     >
-      <PlainWords style={looks.optionWords}>{children}</PlainWords>
+      <PlainWords style={styles.optionWords}>{children}</PlainWords>
     </PanelRow>
   )
 }
@@ -119,11 +119,11 @@ export function NativeSelectOptGroup({
   children,
   style,
 }: NativeSelectOptGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={[looks.group, style]}>
-      <Text style={looks.groupLabel}>{label}</Text>
+    <View style={[styles.group, style]}>
+      <Text style={styles.groupLabel}>{label}</Text>
       {children}
     </View>
   )
@@ -141,7 +141,7 @@ export function NativeSelect({
   style,
   entrance,
 }: NativeSelectProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const anchorNode = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)
@@ -152,7 +152,7 @@ export function NativeSelect({
   )
   const chosenLabel = readChosenLabel(children, selectedChoice)
   const spokenLabel = readPlainWords(chosenLabel)
-  const sizeLook = pickSizeLook(size, looks)
+  const sizeLook = pickSizeLook(size, styles)
 
   function closeList() {
     setIsListOpen(false)
@@ -185,7 +185,7 @@ export function NativeSelect({
   return (
     <Entrance preset={entrance}>
       <SharedNativeSelect value={share}>
-        <View ref={anchorNode} collapsable={false} style={looks.anchor}>
+        <View ref={anchorNode} collapsable={false} style={styles.anchor}>
           <Pressable
             accessibilityLabel={nameWithChoice(label, spokenLabel)}
             accessibilityRole="combobox"
@@ -193,16 +193,16 @@ export function NativeSelect({
             aria-expanded={isListOpen}
             disabled={disabled}
             style={[
-              looks.trigger,
+              styles.trigger,
               sizeLook,
-              invalid && looks.invalidBorder,
-              disabled && looks.blocked,
+              invalid && styles.invalidBorder,
+              disabled && styles.blocked,
               style,
             ]}
             onKeyDown={openWithKeys}
             onPress={handleTriggerPress}
           >
-            <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
+            <PlainWords style={styles.chosen}>{chosenLabel}</PlainWords>
             <ChevronDownMark color={design.mutedForeground} />
           </Pressable>
         </View>
@@ -225,8 +225,8 @@ export function NativeSelect({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     anchor: {
       alignSelf: 'flex-start',
     },
@@ -276,21 +276,21 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickSizeLook(
   size: NativeSelectSize,
-  looks: Looks,
+  styles: Styles,
 ): NativeSelectSizeLook {
   switch (size) {
     case 'sm':
-      return looks.sizeSmall
+      return styles.sizeSmall
 
     case 'md':
-      return looks.sizeDefault
+      return styles.sizeDefault
   }
 }
 
@@ -398,4 +398,4 @@ function readChosenLabel(
 
 const SharedNativeSelect = createContext<NativeSelectShare | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

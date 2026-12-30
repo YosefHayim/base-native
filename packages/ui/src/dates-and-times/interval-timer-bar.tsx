@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { IntervalPlace, IntervalStep } from './interval-timer-plan'
 
 interface IntervalTimerBarProps {
@@ -12,7 +12,7 @@ interface IntervalTimerBarProps {
 // The whole workout in one line: a high part for work, a low one for rest, each
 // as wide as it is long.
 export function IntervalTimerBar({ steps, place }: IntervalTimerBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function readDoneShare(step: IntervalStep, index: number) {
     if (index < place.index) {
@@ -27,7 +27,7 @@ export function IntervalTimerBar({ steps, place }: IntervalTimerBarProps) {
   }
 
   return (
-    <View aria-hidden={true} style={looks.bar}>
+    <View aria-hidden={true} style={styles.bar}>
       {steps.map(function drawStep(step, index) {
         const doneShare = readDoneShare(step, index)
         const isWork = step.kind == 'work'
@@ -38,15 +38,15 @@ export function IntervalTimerBar({ steps, place }: IntervalTimerBarProps) {
             // biome-ignore lint/suspicious/noArrayIndexKey: see above
             key={index}
             style={[
-              looks.step,
-              isWork && looks.workStep,
+              styles.step,
+              isWork && styles.workStep,
               { flexGrow: step.seconds },
             ]}
           >
             <View
               style={[
-                looks.done,
-                isWork == false && looks.doneRest,
+                styles.done,
+                isWork == false && styles.doneRest,
                 { width: `${doneShare * 100}%` },
               ]}
             />
@@ -57,8 +57,8 @@ export function IntervalTimerBar({ steps, place }: IntervalTimerBarProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       height: 10,
       flexDirection: 'row',
@@ -84,7 +84,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

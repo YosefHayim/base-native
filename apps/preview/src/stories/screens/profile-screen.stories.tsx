@@ -73,14 +73,14 @@ export const LargePhoto: Story = {
     return (
       <ProfileScreen
         person={copy.newPerson}
-        picture={<View style={looks.largePhoto} testID="large-photo" />}
+        picture={<View style={styles.largePhoto} testID="large-photo" />}
       />
     )
   },
   play: lookAtTheLargePhoto,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   largePhoto: {
     width: 300,
     height: 200,

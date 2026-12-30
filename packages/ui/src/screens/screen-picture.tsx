@@ -29,13 +29,13 @@ export function ScreenPicture({
   const round = { width: side, height: side, borderRadius: side / 2 }
 
   if (picture != null) {
-    return <View style={[looks.place, looks.cut, round]}>{picture}</View>
+    return <View style={[styles.place, styles.cut, round]}>{picture}</View>
   }
 
   const scale = side / pickAvatarSize('xl', design)
 
   return (
-    <View style={[looks.place, round]}>
+    <View style={[styles.place, round]}>
       <Avatar
         drawing={drawing}
         entrance="none"
@@ -48,7 +48,7 @@ export function ScreenPicture({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     alignItems: 'center',
     justifyContent: 'center',

@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Animated, Image, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { pickImportance } from '../device/screen-reader-reach'
 import { AvatarDrawing } from '../people/avatar-drawing'
 import { Text } from '../words-and-labels/text'
@@ -63,7 +63,7 @@ export function StoryFace({
   wordsOpacity,
   onReady,
 }: StoryFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isNeighbor = progress == null
   const turnLook = describeTurn(turn, place)
   const darkness = turn.position.interpolate({
@@ -76,15 +76,18 @@ export function StoryFace({
     <Animated.View
       aria-hidden={isNeighbor}
       importantForAccessibility={pickImportance(isNeighbor)}
-      style={[looks.face, turnLook]}
+      style={[styles.face, turnLook]}
     >
       <SlidePicture onReady={onReady} slide={slide} />
 
       <Animated.View
         pointerEvents="box-none"
-        style={[looks.words, wordsOpacity != null && { opacity: wordsOpacity }]}
+        style={[
+          styles.words,
+          wordsOpacity != null && { opacity: wordsOpacity },
+        ]}
       >
-        <View style={looks.top}>
+        <View style={styles.top}>
           <Shade edge="top" />
 
           <StoryLines
@@ -94,32 +97,32 @@ export function StoryFace({
             story={story}
           />
 
-          <View style={looks.heading}>
-            <View style={looks.avatar}>
+          <View style={styles.heading}>
+            <View style={styles.avatar}>
               <StoryAvatar story={story} />
             </View>
 
-            <Text numberOfLines={1} style={looks.name}>
+            <Text numberOfLines={1} style={styles.name}>
               {story.name}
             </Text>
 
-            <Text numberOfLines={1} style={looks.note}>
+            <Text numberOfLines={1} style={styles.note}>
               {story.note}
             </Text>
           </View>
         </View>
 
         {slide.caption != null && (
-          <View pointerEvents="none" style={looks.bottom}>
+          <View pointerEvents="none" style={styles.bottom}>
             <Shade edge="bottom" />
-            <Text style={looks.caption}>{slide.caption}</Text>
+            <Text style={styles.caption}>{slide.caption}</Text>
           </View>
         )}
       </Animated.View>
 
       <Animated.View
         pointerEvents="none"
-        style={[looks.darkness, { opacity: darkness }]}
+        style={[styles.darkness, { opacity: darkness }]}
       />
     </Animated.View>
   )
@@ -150,11 +153,11 @@ function StoryLines({
   progress,
   isRightToLeft,
 }: StoryLinesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownPlace = story.slides.indexOf(slide)
 
   return (
-    <View pointerEvents="none" style={looks.lines}>
+    <View pointerEvents="none" style={styles.lines}>
       {story.slides.map(function showLine(lineSlide, linePlace) {
         return (
           <SlideLine
@@ -176,17 +179,17 @@ function SlideLine({
   progress,
   isRightToLeft,
 }: SlideLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.line}>
-      {isBefore && <View style={looks.lineInk} />}
+    <View style={styles.line}>
+      {isBefore && <View style={styles.lineInk} />}
 
       {isShown && progress != null && (
         <Animated.View
           style={[
-            looks.lineInk,
-            isRightToLeft && looks.lineInkFromRight,
+            styles.lineInk,
+            isRightToLeft && styles.lineInkFromRight,
             { transform: [{ scaleX: progress }] },
           ]}
         />
@@ -196,7 +199,7 @@ function SlideLine({
 }
 
 function SlidePicture({ slide, onReady }: SlidePictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (slide.source != null) {
     return (
@@ -206,26 +209,26 @@ function SlidePicture({ slide, onReady }: SlidePictureProps) {
         onLoad={onReady}
         resizeMode="cover"
         source={slide.source}
-        style={looks.picture}
+        style={styles.picture}
       />
     )
   }
 
-  return <View style={looks.picture}>{slide.content}</View>
+  return <View style={styles.picture}>{slide.content}</View>
 }
 
 // Words stay readable on a bright picture.
 function Shade({ edge }: ShadeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const gradientId = useId()
 
   return (
     <View
       style={[
-        looks.shade,
-        edge == 'top' && looks.shadeAtTop,
-        edge == 'bottom' && looks.shadeAtBottom,
+        styles.shade,
+        edge == 'top' && styles.shadeAtTop,
+        edge == 'bottom' && styles.shadeAtBottom,
       ]}
     >
       <Svg height="100%" preserveAspectRatio="none" width="100%">
@@ -321,8 +324,8 @@ const LINES_DISTANCE = 6
 export const PRESS_AREA = 44
 export const HEADING_TOP = EDGE_DISTANCE + LINE_HEIGHT + LINES_DISTANCE
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     face: {
       ...StyleSheet.absoluteFill,
       overflow: 'hidden',
@@ -419,7 +422,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

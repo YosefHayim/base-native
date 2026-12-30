@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -44,7 +44,7 @@ export function Breadcrumb({
   style,
   entrance,
 }: BreadcrumbProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('breadcrumb', englishBreadcrumbWords, passedWords)
   const [roomWidth, setRoomWidth] = useState(0)
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({})
@@ -82,13 +82,13 @@ export function Breadcrumb({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.trail, style]}>
+    <Entrance preset={entrance} style={[styles.trail, style]}>
       <View
         accessibilityLabel={words.breadcrumb}
         aria-label={words.breadcrumb}
         onLayout={rememberRoom}
         role="navigation"
-        style={looks.line}
+        style={styles.line}
       >
         <EarlierPages
           crumbs={crumbs}
@@ -115,7 +115,7 @@ export function Breadcrumb({
         aria-hidden
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
-        style={looks.ruler}
+        style={styles.ruler}
       >
         {crumbs.map(function measureCrumb(crumb, position) {
           const crumbKey = writeCrumbKey(crumb, position)
@@ -126,7 +126,7 @@ export function Breadcrumb({
               onLayout={function rememberCrumb(event: LayoutChangeEvent) {
                 rememberWidth(crumbKey, event.nativeEvent.layout.width)
               }}
-              style={looks.crumb}
+              style={styles.crumb}
             >
               {position > 0 && <NextMark />}
               <CrumbWords
@@ -162,7 +162,7 @@ function CrumbOnLine({
   isThisPage,
   onPress,
 }: CrumbOnLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function goToPage() {
     onPress(crumb.id)
@@ -172,7 +172,7 @@ function CrumbOnLine({
     return (
       <View
         aria-current="page"
-        style={[looks.crumb, looks.thisCrumb, isAtEdge && looks.atEdge]}
+        style={[styles.crumb, styles.thisCrumb, isAtEdge && styles.atEdge]}
       >
         {hasArrow && <NextMark />}
         <CrumbWords isThisPage label={crumb.label} />
@@ -181,7 +181,7 @@ function CrumbOnLine({
   }
 
   return (
-    <View style={[looks.crumb, isAtEdge && looks.atEdge]}>
+    <View style={[styles.crumb, isAtEdge && styles.atEdge]}>
       {hasArrow && <NextMark />}
       <Pressable accessibilityRole="link" onPress={goToPage}>
         {function showWords({ pressed }) {
@@ -205,15 +205,15 @@ interface CrumbWordsProps {
 }
 
 function CrumbWords({ label, isThisPage, isPressed = false }: CrumbWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Text
       numberOfLines={1}
       style={[
-        looks.words,
-        isThisPage && looks.wordsHere,
-        isPressed && looks.wordsPressed,
+        styles.words,
+        isThisPage && styles.wordsHere,
+        isPressed && styles.wordsPressed,
       ]}
     >
       {label}
@@ -234,8 +234,8 @@ function NextMark() {
 
 const LINE_HEIGHT = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     trail: {
       alignSelf: 'stretch',
       minWidth: 0,
@@ -284,7 +284,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

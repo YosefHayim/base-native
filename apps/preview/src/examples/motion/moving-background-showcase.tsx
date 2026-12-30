@@ -21,13 +21,13 @@ export function MovingBackgroundShowcase() {
       <MovingBackground
         color={DUSK}
         paused={isRunning == false}
-        style={looks.screen}
+        style={styles.screen}
       >
-        <Text style={looks.time}>{copy.showcaseTime}</Text>
+        <Text style={styles.time}>{copy.showcaseTime}</Text>
 
-        <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
-          <Text style={looks.line}>{pickLine(isRunning)}</Text>
+        <View style={styles.words}>
+          <Text style={styles.title}>{copy.showcaseTitle}</Text>
+          <Text style={styles.line}>{pickLine(isRunning)}</Text>
         </View>
 
         <Button
@@ -57,7 +57,7 @@ function pickButtonLabel(isRunning: boolean): string {
   return copy.showcaseBegin
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     height: 420,
     justifyContent: 'space-between',

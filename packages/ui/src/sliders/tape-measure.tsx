@@ -14,9 +14,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
@@ -113,7 +113,7 @@ export function TapeMeasure({
   style,
 }: TapeMeasureProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords('tapeMeasure', englishWords, {
     ...passedWords,
@@ -426,30 +426,30 @@ export function TapeMeasure({
   return (
     <View
       style={[
-        looks.bench,
-        isVertical && looks.uprightBench,
-        disabled && looks.disabled,
+        styles.bench,
+        isVertical && styles.uprightBench,
+        disabled && styles.disabled,
         style,
       ]}
     >
       <View
         aria-hidden={true}
         style={[
-          looks.readout,
+          styles.readout,
           isVertical == false && readoutPlace,
-          isVertical && looks.sideReadout,
+          isVertical && styles.sideReadout,
         ]}
       >
         <View>
           <MovingNumber
             effect={numberEffect}
             numberOfLines={1}
-            style={looks.figure}
+            style={styles.figure}
           >
             {writtenValue}
           </MovingNumber>
           {unitLabel != '' && (
-            <Text numberOfLines={1} style={looks.unit}>
+            <Text numberOfLines={1} style={styles.unit}>
               {unitLabel}
             </Text>
           )}
@@ -468,10 +468,10 @@ export function TapeMeasure({
           onKeyDown={handleKeyDown}
           onLayout={rememberWidth}
           role="slider"
-          style={[looks.stage, isVertical && looks.uprightStage]}
+          style={[styles.stage, isVertical && styles.uprightStage]}
           tabIndex={0}
         >
-          <View aria-hidden={true} style={looks.drawing}>
+          <View aria-hidden={true} style={styles.drawing}>
             <TapeDrawing
               accent={design.primary}
               formatTick={formatTick}
@@ -506,8 +506,8 @@ function glide({ tape, target, timeScale, whenThere }: Glide) {
   })
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bench: {
       alignSelf: 'stretch',
       overflow: 'hidden',
@@ -578,7 +578,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

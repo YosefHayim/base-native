@@ -32,7 +32,7 @@ function ConfettiTile({ label, ...shower }: ConfettiTileProps) {
   }
 
   return (
-    <View style={looks.tile}>
+    <View style={styles.tile}>
       <Button
         entrance="none"
         label={label}
@@ -96,7 +96,7 @@ const TILE_COUNT = 40
 const EMOJI_COUNT = 16
 const BOTTOM_MIDDLE: ConfettiOrigin = { across: 0.5, down: 1 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Covers the padding of the tile, so no piece is cut off inside it.
   tile: {
     alignSelf: 'stretch',

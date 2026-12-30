@@ -4,15 +4,15 @@ import { StyleSheet, View } from 'react-native'
 // in component-page-rules.ts, because React Native styles have no gradients.
 export function StageLight() {
   return (
-    <View aria-hidden id="stage-light" style={looks.light}>
-      <View id="stage-beam" style={looks.beam} />
-      <View id="stage-floor" style={looks.floor} />
-      <View id="stage-end" style={looks.end} />
+    <View aria-hidden id="stage-light" style={styles.light}>
+      <View id="stage-beam" style={styles.beam} />
+      <View id="stage-floor" style={styles.floor} />
+      <View id="stage-end" style={styles.end} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   light: {
     position: 'absolute',
     top: 0,

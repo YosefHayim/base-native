@@ -25,7 +25,7 @@ function showBrand(name: BrandIconName) {
 
   return (
     <ExampleCase key={name} api={api} name={name} span="quarter">
-      <View style={looks.iconWell}>
+      <View style={styles.iconWell}>
         <BrandIcon height={32} name={name} width={32} />
       </View>
     </ExampleCase>
@@ -37,7 +37,7 @@ function showOverride(item: BrandCase) {
 
   return (
     <ExampleCase key={item.id} api={item.api} name={item.name} span="half">
-      <View style={looks.iconWell}>
+      <View style={styles.iconWell}>
         <BrandIcon height={40} name={item.target} width={40} {...markColor} />
       </View>
     </ExampleCase>
@@ -47,7 +47,7 @@ function showOverride(item: BrandCase) {
 function showVendoredSource(item: BrandCase) {
   return (
     <ExampleCase key={item.id} api={item.api} name={item.name} span="half">
-      <View style={looks.iconWell}>
+      <View style={styles.iconWell}>
         <BrandIcon height={40} name={item.target} width={40} />
       </View>
     </ExampleCase>
@@ -72,7 +72,7 @@ export function BrandIconExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   iconWell: {
     width: '100%',
     minHeight: design.controlHeightLarge,

@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
@@ -35,13 +35,13 @@ export function SearchResults({
   showAllLabel,
   onOpen,
 }: SearchResultsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const filledGroups = answer.groups.filter(function hasResults(group) {
     return group.results.length > 0
   })
 
   return (
-    <View style={looks.groups}>
+    <View style={styles.groups}>
       {filledGroups.map(function showGroup(group) {
         return (
           <ResultGroup
@@ -74,7 +74,7 @@ function ResultGroup({
   showAllLabel,
   onOpen,
 }: ResultGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isWhole, setIsWhole] = useState(false)
   const resultCount = group.results.length
   let shownResults = group.results
@@ -89,14 +89,14 @@ function ResultGroup({
 
   return (
     <View>
-      <View style={looks.groupHeading}>
-        <Text accessibilityRole="header" style={looks.groupTitle}>
+      <View style={styles.groupHeading}>
+        <Text accessibilityRole="header" style={styles.groupTitle}>
           {group.title}
         </Text>
-        <Text style={looks.groupCount}>{resultCount}</Text>
+        <Text style={styles.groupCount}>{resultCount}</Text>
       </View>
 
-      <View style={looks.rows}>
+      <View style={styles.rows}>
         {shownResults.map(function showResult(result) {
           return (
             <ResultRow
@@ -119,9 +119,9 @@ function ResultGroup({
               setIsWhole(true)
             }}
           >
-            <View style={looks.pictureRoom} />
-            <View style={looks.showAll}>
-              <Text style={looks.showAllWords}>
+            <View style={styles.pictureRoom} />
+            <View style={styles.showAll}>
+              <Text style={styles.showAllWords}>
                 {showAllLabel(resultCount)}
               </Text>
               <ScreenRowArrow open={false} />
@@ -133,7 +133,7 @@ function ResultGroup({
   )
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, looks.shortRow, pressed && looks.pressed]
+    return [styles.row, styles.shortRow, pressed && styles.pressed]
   }
 }
 
@@ -145,7 +145,7 @@ interface ResultRowProps {
 
 function ResultRow({ result, text, onPress }: ResultRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { title, line, value, picture, icon = 'search' } = result
 
   // Said as one sentence, because the found words cut the title into pieces.
@@ -154,7 +154,7 @@ function ResultRow({ result, text, onPress }: ResultRowProps) {
   })
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, pressed && looks.pressed]
+    return [styles.row, pressed && styles.pressed]
   }
 
   return (
@@ -164,10 +164,10 @@ function ResultRow({ result, text, onPress }: ResultRowProps) {
       style={pickRowLook}
       onPress={onPress}
     >
-      <View style={looks.pictureRoom}>
-        {picture != null && <View style={looks.picture}>{picture}</View>}
+      <View style={styles.pictureRoom}>
+        {picture != null && <View style={styles.picture}>{picture}</View>}
         {picture == null && (
-          <View style={[looks.picture, looks.iconPlate]}>
+          <View style={[styles.picture, styles.iconPlate]}>
             <Icon
               color={design.mutedForeground}
               height={20}
@@ -178,16 +178,16 @@ function ResultRow({ result, text, onPress }: ResultRowProps) {
         )}
       </View>
 
-      <View style={looks.middle}>
-        <View style={looks.words}>
+      <View style={styles.middle}>
+        <View style={styles.words}>
           <FoundTitle text={text} title={title} />
           {line != null && (
-            <Text numberOfLines={1} style={looks.line}>
+            <Text numberOfLines={1} style={styles.line}>
               {line}
             </Text>
           )}
         </View>
-        {value != null && <Text style={looks.value}>{value}</Text>}
+        {value != null && <Text style={styles.value}>{value}</Text>}
       </View>
     </Pressable>
   )
@@ -200,13 +200,13 @@ interface FoundTitleProps {
 
 // The found words are strong, so the eye sees at once why this is here.
 function FoundTitle({ title, text }: FoundTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Text numberOfLines={2} style={looks.title}>
+    <Text numberOfLines={2} style={styles.title}>
       {markFoundWords(title, text).map(function showPart(part) {
         return (
-          <Text key={part.start} style={part.isFound && looks.found}>
+          <Text key={part.start} style={part.isFound && styles.found}>
             {part.text}
           </Text>
         )
@@ -220,8 +220,8 @@ const TOUCH_SIDE = 44
 
 const RING_ROOM = 12
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     groups: {
       gap: 28,
     },
@@ -334,7 +334,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

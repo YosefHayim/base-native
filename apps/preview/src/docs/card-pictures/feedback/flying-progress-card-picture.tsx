@@ -24,8 +24,8 @@ export function FlyingProgressCardPicture() {
   }
 
   return (
-    <FlyingProgress icon="video" jobs={jobs} style={looks.screen}>
-      <View style={looks.top}>
+    <FlyingProgress icon="video" jobs={jobs} style={styles.screen}>
+      <View style={styles.top}>
         <FlyingProgressTarget
           icon="folder"
           label={copy.tabs.exports}
@@ -33,7 +33,7 @@ export function FlyingProgressCardPicture() {
         />
       </View>
 
-      <View style={looks.bottom}>
+      <View style={styles.bottom}>
         <FlyingProgressStart id="export">
           <Button
             entrance="none"
@@ -46,7 +46,7 @@ export function FlyingProgressCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: 216,
     height: 140,

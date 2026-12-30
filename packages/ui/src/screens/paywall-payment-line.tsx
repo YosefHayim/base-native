@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
@@ -43,7 +43,7 @@ export function PaywallPaymentLine({
   isShortPhone,
 }: PaywallPaymentLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isInBuiltPage = useIsInBuiltPage()
   const hasTrial = trialDays > 0
 
@@ -96,23 +96,23 @@ export function PaywallPaymentLine({
       accessible={true}
       accessibilityLabel={spokenDays.join('. ')}
       accessibilityLiveRegion="polite"
-      style={[looks.whole, isShortPhone && looks.shortWhole]}
+      style={[styles.whole, isShortPhone && styles.shortWhole]}
     >
       <View
-        style={[looks.reminderPlace, { paddingEnd: `${shareAfterReminder}%` }]}
+        style={[styles.reminderPlace, { paddingEnd: `${shareAfterReminder}%` }]}
       >
-        <Text style={looks.reminder}>{reminder}</Text>
+        <Text style={styles.reminder}>{reminder}</Text>
       </View>
 
-      <View style={looks.track}>
-        <View style={looks.line} />
+      <View style={styles.track}>
+        <View style={styles.line} />
         {hasTrial && <TrialDayDots trialDays={trialDays} />}
 
-        <View style={looks.todayDot} />
-        <View style={looks.paymentRing} />
+        <View style={styles.todayDot} />
+        <View style={styles.paymentRing} />
 
         {reminderOn != null && (
-          <View style={[looks.bellPlace, { end: `${shareAfterReminder}%` }]}>
+          <View style={[styles.bellPlace, { end: `${shareAfterReminder}%` }]}>
             <Entrance preset="swing">
               <Icon
                 color={design.foreground}
@@ -125,15 +125,15 @@ export function PaywallPaymentLine({
         )}
       </View>
 
-      <View style={looks.ends}>
+      <View style={styles.ends}>
         <View>
-          <Text style={looks.day}>{words.today}</Text>
-          <Text style={looks.price}>{priceToday}</Text>
+          <Text style={styles.day}>{words.today}</Text>
+          <Text style={styles.price}>{priceToday}</Text>
         </View>
 
-        <View style={looks.lastEnd}>
-          <Text style={looks.day}>{nextPaymentDay}</Text>
-          <Text style={looks.price}>{price}</Text>
+        <View style={styles.lastEnd}>
+          <Text style={styles.day}>{nextPaymentDay}</Text>
+          <Text style={styles.price}>{price}</Text>
         </View>
       </View>
     </View>
@@ -141,13 +141,13 @@ export function PaywallPaymentLine({
 }
 
 function TrialDayDots({ trialDays }: TrialDayDotsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const dayNumbers = Array.from({ length: trialDays + 1 }).keys()
 
   return (
-    <View style={looks.dayDots}>
+    <View style={styles.dayDots}>
       {[...dayNumbers].map(function drawDay(dayNumber) {
-        return <View key={dayNumber} style={looks.dayDot} />
+        return <View key={dayNumber} style={styles.dayDot} />
       })}
     </View>
   )
@@ -174,8 +174,8 @@ const DAY_SIDE = 4
 const BELL_SIDE = 28
 const BELL_SIGN_SIDE = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Belongs to the plans, so it stands closer than the other parts.
     whole: {
       marginTop: -10,
@@ -266,7 +266,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

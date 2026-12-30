@@ -37,7 +37,7 @@ function sendRota() {
 
 function CalmToasts() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <Button entrance="none" label="Save" onPress={saveRota} />
       <Button entrance="none" label="Send" onPress={sendRota} />
       <Toaster />
@@ -45,7 +45,7 @@ function CalmToasts() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: 360,
     height: 360,

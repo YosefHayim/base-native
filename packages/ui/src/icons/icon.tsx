@@ -118,7 +118,7 @@ export function Icon({
       <Svg
         fill="none"
         height={iconHeight}
-        style={isTurned && looks.turned}
+        style={isTurned && styles.turned}
         viewBox={definition.viewBox}
         width={size}
       >
@@ -133,7 +133,7 @@ export function Icon({
       fill="none"
       height={iconHeight}
       importantForAccessibility="no-hide-descendants"
-      style={isTurned && looks.turned}
+      style={isTurned && styles.turned}
       viewBox={definition.viewBox}
       width={size}
     >
@@ -142,7 +142,7 @@ export function Icon({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   turned: {
     transform: [{ scaleX: -1 }],
   },

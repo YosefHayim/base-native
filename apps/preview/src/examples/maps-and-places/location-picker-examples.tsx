@@ -41,7 +41,7 @@ export function LocationPickerExamples() {
           <LocationPicker
             defaultValue={SOUTH_OF_THE_RIVER}
             onFindAddress={findTownAddress}
-            style={looks.picker}
+            style={styles.picker}
           >
             {renderTown}
           </LocationPicker>
@@ -51,7 +51,7 @@ export function LocationPickerExamples() {
           <LocationPicker
             defaultValue={START_POINT}
             onFindAddress={failToFindAddress}
-            style={looks.picker}
+            style={styles.picker}
           >
             {renderTown}
           </LocationPicker>
@@ -61,7 +61,7 @@ export function LocationPickerExamples() {
           <LocationPicker
             defaultValue={START_POINT}
             onFindAddress={findNoAddress}
-            style={looks.picker}
+            style={styles.picker}
           >
             {renderTown}
           </LocationPicker>
@@ -71,7 +71,7 @@ export function LocationPickerExamples() {
           <LocationPicker
             defaultValue={START_POINT}
             onFindAddress={lookForever}
-            style={looks.picker}
+            style={styles.picker}
           >
             {renderTown}
           </LocationPicker>
@@ -81,7 +81,7 @@ export function LocationPickerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picker: {
     height: 380,
   },

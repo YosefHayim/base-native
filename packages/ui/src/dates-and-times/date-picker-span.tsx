@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { nameWithChoice } from '../design/spoken-name'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
@@ -45,7 +45,7 @@ export function SpanPicker({
   startingSpan,
   onSpanChange,
 }: SpanPickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [span, changeSpan] = useOwnValue(passedSpan, startingSpan, onSpanChange)
   const [followedSpan, setFollowedSpan] = useState(span)
   const [turnedMonth, setTurnedMonth] = useState<Date | null>(null)
@@ -86,12 +86,12 @@ export function SpanPicker({
   }
 
   return (
-    <View style={looks.column}>
-      <View style={looks.span}>
-        <View style={looks.end}>
-          <View style={looks.leafWithLine}>
+    <View style={styles.column}>
+      <View style={styles.span}>
+        <View style={styles.end}>
+          <View style={styles.leafWithLine}>
             <DayLeaf day={firstDay} />
-            <View style={[looks.line, isWhole && looks.wholeLine]} />
+            <View style={[styles.line, isWhole && styles.wholeLine]} />
           </View>
 
           <SpanDay
@@ -101,8 +101,8 @@ export function SpanPicker({
           />
         </View>
 
-        <View style={looks.end}>
-          <View style={looks.leafWithLine}>
+        <View style={styles.end}>
+          <View style={styles.leafWithLine}>
             <DayLeaf day={lastDay} />
           </View>
 
@@ -146,19 +146,19 @@ interface SpanDayProps {
 }
 
 function SpanDay({ caption, day, emptyDay }: SpanDayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
 
   return (
     <View>
-      <Text style={looks.caption}>{caption}</Text>
+      <Text style={styles.caption}>{caption}</Text>
 
       {day == null && (
-        <Text style={[looks.day, looks.emptyDay]}>{emptyDay}</Text>
+        <Text style={[styles.day, styles.emptyDay]}>{emptyDay}</Text>
       )}
 
       {day != null && (
-        <Text style={looks.day}>{writeLongDay(day, locale)}</Text>
+        <Text style={styles.day}>{writeLongDay(day, locale)}</Text>
       )}
     </View>
   )
@@ -172,7 +172,7 @@ interface PresetsProps {
 }
 
 function Presets({ chosenPreset, limits, words, onPresetPress }: PresetsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isInBuiltPage = useIsInBuiltPage()
   const hasLimits = limits.minDate != null || limits.maxDate != null
   const presetName = chosenPreset ?? words.noPreset
@@ -197,7 +197,7 @@ function Presets({ chosenPreset, limits, words, onPresetPress }: PresetsProps) {
   }
 
   return (
-    <View style={looks.presets}>
+    <View style={styles.presets}>
       {presets.map(function showPreset({ label, dayCount }) {
         const isChosen = label == chosenPreset
         const isDisabled = isPresetAllowed(dayCount) == false
@@ -211,19 +211,19 @@ function Presets({ chosenPreset, limits, words, onPresetPress }: PresetsProps) {
             disabled={isDisabled}
             style={function pickPresetLook({ pressed }) {
               return [
-                looks.preset,
-                pressed && looks.pressedPreset,
-                isDisabled && looks.disabledPreset,
+                styles.preset,
+                pressed && styles.pressedPreset,
+                isDisabled && styles.disabledPreset,
               ]
             }}
             onPress={function choosePreset() {
               onPresetPress(label, dayCount)
             }}
           >
-            {isChosen && <View style={looks.presetBinding} />}
+            {isChosen && <View style={styles.presetBinding} />}
 
             <Text
-              style={[looks.presetLabel, isChosen && looks.chosenPresetLabel]}
+              style={[styles.presetLabel, isChosen && styles.chosenPresetLabel]}
             >
               {label}
             </Text>
@@ -234,7 +234,7 @@ function Presets({ chosenPreset, limits, words, onPresetPress }: PresetsProps) {
       <Text
         accessibilityLabel={nameWithChoice(words.presetCaption, presetName)}
         aria-live="polite"
-        style={looks.heardOnly}
+        style={styles.heardOnly}
       >
         {presetName}
       </Text>
@@ -245,8 +245,8 @@ function Presets({ chosenPreset, limits, words, onPresetPress }: PresetsProps) {
 const LINE_WIDTH = 2
 const LEAST_LINE = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       gap: design.dialogGap,
       width: '100%',
@@ -333,7 +333,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

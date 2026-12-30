@@ -31,10 +31,10 @@ export function GuestPickerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.titles}>
+      <View style={styles.titles}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
-        <Text style={looks.line}>{summary}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{summary}</Text>
       </View>
 
       <GuestPicker
@@ -57,7 +57,7 @@ export function GuestPickerShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   titles: {
     gap: 2,
   },

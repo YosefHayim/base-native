@@ -89,7 +89,7 @@ export function ConfirmSliderExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
-          <View style={looks.sample}>
+          <View style={styles.sample}>
             <DirectionProvider direction="rtl" entrance="none">
               <RepeatableSlider
                 againLabel={copy.againRightToLeft}
@@ -151,8 +151,8 @@ function RepeatableSlider({
   }
 
   return (
-    <View style={looks.sample}>
-      <Text style={looks.title}>{title}</Text>
+    <View style={styles.sample}>
+      <Text style={styles.title}>{title}</Text>
 
       <ConfirmSlider
         variant={color}
@@ -164,7 +164,7 @@ function RepeatableSlider({
         gesture={variant}
       />
 
-      <View style={looks.below}>
+      <View style={styles.below}>
         {isConfirmed && (
           <Button
             entrance="none"
@@ -175,7 +175,7 @@ function RepeatableSlider({
           />
         )}
 
-        {isConfirmed == false && <Text style={looks.quiet}>{detail}</Text>}
+        {isConfirmed == false && <Text style={styles.quiet}>{detail}</Text>}
       </View>
     </View>
   )
@@ -218,8 +218,8 @@ function BookingExample() {
   }
 
   return (
-    <View style={looks.sample}>
-      <Text style={looks.title}>{copy.errorTitle}</Text>
+    <View style={styles.sample}>
+      <Text style={styles.title}>{copy.errorTitle}</Text>
 
       <ConfirmSlider
         busy={bookingStatus == 'sending'}
@@ -231,7 +231,7 @@ function BookingExample() {
         onConfirm={book}
       />
 
-      <View style={looks.below}>
+      <View style={styles.below}>
         {bookingStatus == 'booked' && (
           <Button
             entrance="none"
@@ -243,13 +243,13 @@ function BookingExample() {
         )}
 
         {bookingStatus == 'failed' && (
-          <Text role="alert" style={[looks.quiet, looks.failed]}>
+          <Text role="alert" style={[styles.quiet, styles.failed]}>
             {copy.errorFailed}
           </Text>
         )}
 
         {bookingStatus == 'ready' && (
-          <Text style={looks.quiet}>{copy.errorReady}</Text>
+          <Text style={styles.quiet}>{copy.errorReady}</Text>
         )}
       </View>
     </View>
@@ -260,7 +260,7 @@ function doNothing() {}
 
 const HOTEL_MILLISECONDS = 1400
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: '100%',
     gap: 12,

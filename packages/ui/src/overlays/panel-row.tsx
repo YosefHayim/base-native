@@ -17,7 +17,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { useLooks } from '../design/design-provider'
+import { useStyles } from '../design/design-provider'
 import { useRowHeight } from '../hooks/use-row-height'
 import { areOnlyWords } from '../words-and-labels/plain-words'
 import { Text } from '../words-and-labels/text'
@@ -61,7 +61,7 @@ export function PanelRow({
   rowRef,
   style,
 }: PanelRowProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
   const rowHeight = useRowHeight()
   const ownRef = useRef<ViewInstance | null>(null)
   const node = rowRef ?? ownRef
@@ -80,12 +80,12 @@ export function PanelRow({
     const isPointed = (pressed || isFocused || isMarked) && disabled == false
 
     return [
-      looks.row,
+      styles.row,
       { minHeight: rowHeight },
-      isInset && looks.inset,
-      isPointed && looks.rowPointed,
-      isMarked && looks.rowMarked,
-      disabled && looks.rowDisabled,
+      isInset && styles.inset,
+      isPointed && styles.rowPointed,
+      isMarked && styles.rowMarked,
+      disabled && styles.rowDisabled,
       style,
     ]
   }
@@ -118,16 +118,16 @@ export function PanelRow({
 
 // Plain words get the row's look. What the app drew itself stays as it is.
 export function PanelWords({ children, style }: PanelWordsProps) {
-  const looks = useLooks(describePanelLooks)
+  const styles = useStyles(describePanelLooks)
 
   // `Pack of {size}` is one label, so it stays one text.
   if (areOnlyWords(children)) {
-    return <Text style={[looks.words, style]}>{children}</Text>
+    return <Text style={[styles.words, style]}>{children}</Text>
   }
 
   return Children.map(children, function showWord(child) {
     if (typeof child == 'number') {
-      return <Text style={[looks.words, style]}>{child}</Text>
+      return <Text style={[styles.words, style]}>{child}</Text>
     }
 
     if (typeof child != 'string') {
@@ -138,7 +138,7 @@ export function PanelWords({ children, style }: PanelWordsProps) {
       return null
     }
 
-    return <Text style={[looks.words, style]}>{child}</Text>
+    return <Text style={[styles.words, style]}>{child}</Text>
   })
 }
 

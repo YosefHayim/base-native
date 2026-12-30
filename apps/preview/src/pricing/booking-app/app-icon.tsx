@@ -26,9 +26,9 @@ export function AppIcon({ name, color, side }: AppIconProps) {
   const letterSize = { fontSize: side * LETTER_SHARE, lineHeight: side }
 
   return (
-    <View style={[looks.icon, iconSize]}>
+    <View style={[styles.icon, iconSize]}>
       <IconPattern />
-      <Text style={[looks.letter, letterSize]}>{letter}</Text>
+      <Text style={[styles.letter, letterSize]}>{letter}</Text>
     </View>
   )
 }
@@ -39,7 +39,7 @@ export function IconPattern() {
     <Svg
       height="100%"
       preserveAspectRatio="xMidYMid slice"
-      style={looks.pattern}
+      style={styles.pattern}
       viewBox="0 0 100 100"
       width="100%"
     >
@@ -52,7 +52,7 @@ export function IconPattern() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   icon: {
     overflow: 'hidden',
     borderCurve: 'continuous',

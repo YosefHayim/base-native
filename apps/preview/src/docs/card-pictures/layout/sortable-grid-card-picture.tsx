@@ -15,14 +15,14 @@ export function SortableGridCardPicture() {
       gap={6}
       label={copy.sampleLabel}
       renderItem={drawCabinPhoto}
-      style={looks.grid}
+      style={styles.grid}
     />
   )
 }
 
 const SIX_PHOTOS = CABIN_PHOTOS.slice(0, 6)
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   grid: {
     width: 184,
     alignSelf: 'center',

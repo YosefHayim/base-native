@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -69,7 +69,7 @@ export function FlyingComments({
   style,
   entrance,
 }: FlyingCommentsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'flyingComments',
     englishFlyingCommentsWords,
@@ -101,8 +101,8 @@ export function FlyingComments({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.group, style]}>
-      <View onLayout={measureFrame} style={looks.frame}>
+    <Entrance preset={entrance} style={[styles.group, style]}>
+      <View onLayout={measureFrame} style={styles.frame}>
         {children}
 
         {frame != null && frame.width > 0 && isList == false && (
@@ -118,7 +118,7 @@ export function FlyingComments({
       </View>
 
       {isMotionReduced == false && (
-        <View style={looks.controls}>
+        <View style={styles.controls}>
           {isList == false && isPaused && (
             <Button
               entrance="none"
@@ -186,7 +186,7 @@ function FlyingLayer({
   speed,
   waitingLimit,
 }: FlyingLayerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [traffic, sendTraffic] = useReducer(
     followTraffic,
     waitingLimit,
@@ -214,7 +214,7 @@ function FlyingLayer({
       aria-hidden
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
-      style={looks.layer}
+      style={styles.layer}
     >
       {traffic.flights.map(function drawFlight(flight) {
         return (
@@ -240,13 +240,13 @@ interface CommentListProps {
 // The newest stands first, so nobody has to scroll for it, and nothing moves by
 // itself. New comments are not read out.
 function CommentList({ comments, words }: CommentListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const newestComments = comments.slice(-MOST_LISTED).reverse()
 
   if (newestComments.length == 0) {
     return (
-      <View style={looks.list}>
-        <Text style={looks.quietWords}>{words.noComments}</Text>
+      <View style={styles.list}>
+        <Text style={styles.quietWords}>{words.noComments}</Text>
       </View>
     )
   }
@@ -254,16 +254,16 @@ function CommentList({ comments, words }: CommentListProps) {
   return (
     <ScrollView
       aria-label={words.comments}
-      contentContainerStyle={looks.listContent}
+      contentContainerStyle={styles.listContent}
       role="list"
-      style={looks.list}
+      style={styles.list}
       tabIndex={0}
     >
       {newestComments.map(function drawComment({ id, name, text }) {
         return (
           <View key={id} role="listitem">
-            {name != null && <Text style={looks.quietWords}>{name}</Text>}
-            <Text style={looks.words}>{text}</Text>
+            {name != null && <Text style={styles.quietWords}>{name}</Text>}
+            <Text style={styles.words}>{text}</Text>
           </View>
         )
       })}
@@ -273,8 +273,8 @@ function CommentList({ comments, words }: CommentListProps) {
 
 const MOST_LISTED = 100
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       width: '100%',
       gap: design.dialogGap,
@@ -321,7 +321,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

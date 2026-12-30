@@ -20,32 +20,32 @@ export function TiltCardExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.layersNote} title={copy.layersTitle}>
         <ExampleCase api={copy.posterApi} name={copy.posterName} span="third">
-          <TiltCard style={looks.poster}>
+          <TiltCard style={styles.poster}>
             <NightHarbour />
-            <TiltLayer depth={60} style={looks.posterWords}>
-              <Text style={looks.posterTitle}>{copy.posterTitle}</Text>
-              <Text style={looks.posterLine}>{copy.posterLine}</Text>
+            <TiltLayer depth={60} style={styles.posterWords}>
+              <Text style={styles.posterTitle}>{copy.posterTitle}</Text>
+              <Text style={styles.posterLine}>{copy.posterLine}</Text>
             </TiltLayer>
           </TiltCard>
         </ExampleCase>
 
         <ExampleCase api={copy.strongApi} name={copy.strongName} span="third">
-          <TiltCard degrees={16} style={looks.poster}>
+          <TiltCard degrees={16} style={styles.poster}>
             <RecordGrooves />
-            <TiltLayer depth={40} style={looks.posterWords}>
-              <Text style={looks.cardTitle}>{copy.strongTitle}</Text>
-              <Text style={looks.cardLine}>{copy.strongLine}</Text>
+            <TiltLayer depth={40} style={styles.posterWords}>
+              <Text style={styles.cardTitle}>{copy.strongTitle}</Text>
+              <Text style={styles.cardLine}>{copy.strongLine}</Text>
             </TiltLayer>
           </TiltCard>
         </ExampleCase>
 
         <ExampleCase api={copy.quietApi} name={copy.quietName} span="third">
-          <TiltCard degrees={4} light={false} style={looks.poster}>
-            <View style={looks.quietCard}>
-              <Text style={looks.cardLine}>{copy.quietHotel}</Text>
+          <TiltCard degrees={4} light={false} style={styles.poster}>
+            <View style={styles.quietCard}>
+              <Text style={styles.cardLine}>{copy.quietHotel}</Text>
               <View>
-                <Text style={looks.roomNumber}>{copy.quietTitle}</Text>
-                <Text style={looks.cardLine}>{copy.quietLine}</Text>
+                <Text style={styles.roomNumber}>{copy.quietTitle}</Text>
+                <Text style={styles.cardLine}>{copy.quietLine}</Text>
               </View>
             </View>
           </TiltCard>
@@ -69,14 +69,14 @@ function CardInHand() {
   }
 
   return (
-    <View style={looks.hand}>
-      <TiltCard listenToPhone={sensor.listen} style={looks.giftCard}>
-        <View style={looks.gift}>
+    <View style={styles.hand}>
+      <TiltCard listenToPhone={sensor.listen} style={styles.giftCard}>
+        <View style={styles.gift}>
           <TiltLayer depth={50}>
-            <Text style={looks.giftTitle}>{copy.phoneCardTitle}</Text>
+            <Text style={styles.giftTitle}>{copy.phoneCardTitle}</Text>
           </TiltLayer>
           <TiltLayer depth={25}>
-            <Text style={looks.giftLine}>{copy.phoneCardLine}</Text>
+            <Text style={styles.giftLine}>{copy.phoneCardLine}</Text>
           </TiltLayer>
         </View>
       </TiltCard>
@@ -90,7 +90,7 @@ function CardInHand() {
         min={-30}
         onValueChange={turnPhone}
       />
-      <Text style={looks.cardLine}>{copy.phoneStand}</Text>
+      <Text style={styles.cardLine}>{copy.phoneStand}</Text>
     </View>
   )
 }
@@ -120,7 +120,7 @@ function createSensor() {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   poster: {
     width: '100%',
     maxWidth: 220,

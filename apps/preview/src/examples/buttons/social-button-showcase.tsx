@@ -72,9 +72,9 @@ export function SocialButtonShowcase() {
   if (isSignedIn && chosen != null) {
     return (
       <ShowcaseSheet view="welcome">
-        <View style={looks.words}>
+        <View style={styles.words}>
           <ShowcaseTitle>{copy.showcaseWelcome}</ShowcaseTitle>
-          <Text style={looks.line}>
+          <Text style={styles.line}>
             {`${copy.showcaseSignedIn} ${copy[chosen]}.`}
           </Text>
         </View>
@@ -92,12 +92,12 @@ export function SocialButtonShowcase() {
 
   return (
     <ShowcaseSheet view="sign-in">
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <View style={looks.choices}>{SIGN_IN_CHOICES.map(showChoice)}</View>
+      <View style={styles.choices}>{SIGN_IN_CHOICES.map(showChoice)}</View>
     </ShowcaseSheet>
   )
 }
@@ -142,7 +142,7 @@ const SIGN_IN_CHOICES: readonly SignInChoice[] = [
   },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

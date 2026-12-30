@@ -5,7 +5,7 @@ import { Button } from 'touchmade/button'
 import { CheckMark } from 'touchmade/check-mark'
 import { Checkbox } from 'touchmade/checkbox'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
 import { Dialog } from 'touchmade/dialog'
 import { Slider } from 'touchmade/slider'
 import { Switch } from 'touchmade/switch'
@@ -14,7 +14,7 @@ import { TextField } from 'touchmade/text-field'
 import copy from '@/copy/design-board.json'
 
 export function DeliveryForm() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [driver, setDriver] = useState('')
   const [crates, setCrates] = useState<readonly number[]>([12])
@@ -31,13 +31,13 @@ export function DeliveryForm() {
   }
 
   return (
-    <View style={looks.card}>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.formTitle}</Text>
+    <View style={styles.card}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.formTitle}</Text>
         <Badge entrance="none">{copy.early}</Badge>
       </View>
 
-      <Text style={looks.line}>{copy.formLine}</Text>
+      <Text style={styles.line}>{copy.formLine}</Text>
 
       <TextField
         entrance="none"
@@ -47,9 +47,9 @@ export function DeliveryForm() {
         onChangeText={setDriver}
       />
 
-      <View style={looks.choice}>
-        <Text style={looks.words}>{copy.crates}</Text>
-        <Text style={looks.words}>{crates[0]}</Text>
+      <View style={styles.choice}>
+        <Text style={styles.words}>{copy.crates}</Text>
+        <Text style={styles.words}>{crates[0]}</Text>
       </View>
 
       <Slider
@@ -61,8 +61,8 @@ export function DeliveryForm() {
         onValueChange={setCrates}
       />
 
-      <View style={looks.choice}>
-        <Text style={looks.words}>{copy.doorLabel}</Text>
+      <View style={styles.choice}>
+        <Text style={styles.words}>{copy.doorLabel}</Text>
         <Switch
           entrance="none"
           label={copy.doorLabel}
@@ -71,8 +71,8 @@ export function DeliveryForm() {
         />
       </View>
 
-      <View style={looks.choice}>
-        <Text style={looks.words}>{copy.invoiceLabel}</Text>
+      <View style={styles.choice}>
+        <Text style={styles.words}>{copy.invoiceLabel}</Text>
         <Checkbox
           checked={isInvoiceSent}
           entrance="none"
@@ -83,7 +83,7 @@ export function DeliveryForm() {
         </Checkbox>
       </View>
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           label={copy.delete}
@@ -110,8 +110,8 @@ export function DeliveryForm() {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       gap: design.dialogGap,
       padding: design.dialogPadding,
@@ -150,7 +150,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

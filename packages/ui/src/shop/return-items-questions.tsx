@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { ChipGroup } from '../choices/chip-group'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { NumberField } from '../fields/number-field'
 import { Textarea } from '../fields/textarea'
 import { FileUpload } from '../media/file-upload'
@@ -49,7 +49,7 @@ export function ItemQuestions({
   onRemovePhoto,
   onRetryPhoto,
 }: ItemQuestionsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const reason = findById(reasons, line.reasonId)
 
   const chips = reasons.map(function toChip({ id, label }) {
@@ -83,7 +83,7 @@ export function ItemQuestions({
   return (
     <>
       {most > 1 && (
-        <View style={looks.question}>
+        <View style={styles.question}>
           <NumberField
             disabled={isDisabled}
             entrance="none"
@@ -97,7 +97,7 @@ export function ItemQuestions({
         </View>
       )}
 
-      <View style={looks.question}>
+      <View style={styles.question}>
         <ChipGroup
           chips={chips}
           disabled={isDisabled}
@@ -112,8 +112,8 @@ export function ItemQuestions({
       </View>
 
       {reason?.needsNote && (
-        <View style={looks.question}>
-          <Text style={looks.label}>{words.note}</Text>
+        <View style={styles.question}>
+          <Text style={styles.label}>{words.note}</Text>
           <Textarea
             disabled={isDisabled}
             entrance="none"
@@ -127,7 +127,7 @@ export function ItemQuestions({
       )}
 
       {reason?.needsPhoto && onAddPhoto != null && (
-        <View style={looks.question}>
+        <View style={styles.question}>
           <FileUpload
             disabled={isDisabled}
             entrance="none"
@@ -152,13 +152,13 @@ interface ProblemProps {
 }
 
 export function Problem({ line }: ProblemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={looks.problem}>{line}</Text>
+  return <Text style={styles.problem}>{line}</Text>
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     question: {
       gap: 8,
     },
@@ -175,7 +175,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

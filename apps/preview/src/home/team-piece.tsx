@@ -18,7 +18,7 @@ export function TeamPiece() {
         return (
           <View key={person.name} style={rowLooks.row}>
             <Avatar entrance="none" name={person.name} />
-            <View style={looks.person}>
+            <View style={styles.person}>
               <Text style={rowLooks.name}>{person.name}</Text>
               <Text style={rowLooks.line}>{person.role}</Text>
             </View>
@@ -34,7 +34,7 @@ export function TeamPiece() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   person: {
     flex: 1,
   },

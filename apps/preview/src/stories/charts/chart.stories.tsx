@@ -149,13 +149,13 @@ function RightToLeftStory() {
 function WideBoxStory() {
   return (
     <View>
-      <ChartLine entrance="none" series={oneSeries} style={looks.wideBox} />
-      <Chart entrance="none" series={oneSeries} style={looks.wideBox} />
+      <ChartLine entrance="none" series={oneSeries} style={styles.wideBox} />
+      <Chart entrance="none" series={oneSeries} style={styles.wideBox} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wideBox: {
     width: 500,
   },

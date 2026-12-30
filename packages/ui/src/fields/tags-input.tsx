@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -111,7 +111,7 @@ export function TagsInput({
   style,
   entrance,
 }: TagsInputProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('tagsInput', englishWords, passedWords)
   const labelId = useId()
@@ -230,8 +230,8 @@ export function TagsInput({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <Text nativeID={labelId} style={looks.caption}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <Text nativeID={labelId} style={styles.caption}>
         {label}
       </Text>
 
@@ -241,7 +241,7 @@ export function TagsInput({
         onPress={focusField}
         style={pickFieldLook(
           { isDisabled: disabled, isFocused, isInvalid: invalid },
-          looks,
+          styles,
         )}
         tabIndex={-1}
       >
@@ -270,7 +270,7 @@ export function TagsInput({
           placeholderTextColor={design.mutedForeground}
           returnKeyType="done"
           style={[
-            looks.words,
+            styles.words,
             { flexBasis: readWordsWidth(typedText, design) },
           ]}
           submitBehavior="submit"
@@ -284,7 +284,7 @@ export function TagsInput({
       </Pressable>
 
       {message != '' && (
-        <Text aria-hidden={true} style={looks.message}>
+        <Text aria-hidden={true} style={styles.message}>
           {message}
         </Text>
       )}
@@ -307,15 +307,15 @@ function ChosenTag({
   isMarked,
   onRemove,
 }: ChosenTagProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
-  const tagLook: ViewStyle[] = [looks.tag]
-  const wordsLook: TextStyle[] = [looks.tagWords]
+  const tagLook: ViewStyle[] = [styles.tag]
+  const wordsLook: TextStyle[] = [styles.tagWords]
   let crossColor = design.mutedForeground
 
   if (isMarked) {
-    tagLook.push(looks.markedTag)
-    wordsLook.push(looks.markedTagWords)
+    tagLook.push(styles.markedTag)
+    wordsLook.push(styles.markedTagWords)
     crossColor = design.primaryForeground
   }
 
@@ -325,10 +325,10 @@ function ChosenTag({
 
   function pickRemoveLook({ pressed }: PressableStateCallbackType) {
     if (pressed) {
-      return [looks.remove, looks.removePressed, { outlineColor: crossColor }]
+      return [styles.remove, styles.removePressed, { outlineColor: crossColor }]
     }
 
-    return [looks.remove, { outlineColor: crossColor }]
+    return [styles.remove, { outlineColor: crossColor }]
   }
 
   return (
@@ -474,11 +474,11 @@ const HELD_KEY_MILLISECONDS = 300
 const EMPTY_WORDS_WIDTH = 32
 const LETTER_SHARE = 0.6
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const tagHeight = design.controlHeight - (FIELD_INSET + BORDER_WIDTH) * 2
   const tagCorner = Math.max(design.radiusMedium - FIELD_INSET, 0)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -562,30 +562,30 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickFieldLook(
   { isDisabled, isFocused, isInvalid }: FieldState,
-  looks: Looks,
+  styles: Styles,
 ) {
-  const fieldLook: ViewStyle[] = [looks.field]
+  const fieldLook: ViewStyle[] = [styles.field]
 
   if (isDisabled) {
-    fieldLook.push(looks.fieldDisabled)
+    fieldLook.push(styles.fieldDisabled)
   }
 
   if (isFocused) {
-    fieldLook.push(looks.fieldFocused)
+    fieldLook.push(styles.fieldFocused)
   }
 
   if (isInvalid) {
-    fieldLook.push(looks.fieldInvalid)
+    fieldLook.push(styles.fieldInvalid)
   }
 
   return fieldLook
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

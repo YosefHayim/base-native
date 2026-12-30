@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -52,14 +52,14 @@ const SPREAD_MILLISECONDS = 460
 // The way to find the right print in a darkroom: one photo in five strengths
 // side by side, and you point at the one that looks right.
 export function PhotoStrip(strip: PhotoStripProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const bands = listBandsFromTheLeft(strip.isRightToLeft)
 
   return (
     <View
       accessibilityRole="radiogroup"
       aria-hidden={strip.isOpen == false}
-      style={looks.strip}
+      style={styles.strip}
     >
       {bands.map(function showBand(bandAmount, place) {
         return (
@@ -86,7 +86,7 @@ function StripBand({
   place,
   bandAmount,
 }: StripBandProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isChosen = amounts[tool] == bandAmount
   const bandAmounts = { ...amounts, [tool]: bandAmount }
 
@@ -105,11 +105,11 @@ function StripBand({
       <>
         <AdjustedPhoto
           source={source}
-          style={[looks.bandPhoto, photoPlace]}
+          style={[styles.bandPhoto, photoPlace]}
           value={bandAmounts}
         />
-        {place > 0 && <View style={looks.bandEdge} />}
-        {pressed && <View style={looks.pressedBand} />}
+        {place > 0 && <View style={styles.bandEdge} />}
+        {pressed && <View style={styles.pressedBand} />}
       </>
     )
   }
@@ -122,7 +122,7 @@ function StripBand({
       aria-checked={isChosen}
       disabled={disabled || isOpen == false}
       onPress={pickThis}
-      style={looks.band}
+      style={styles.band}
     >
       {showFace}
     </Pressable>
@@ -138,7 +138,7 @@ export function SpreadingBand({
   isSpread,
   children,
 }: SpreadingBandProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
 
   const spread = useAnimatedValue(readSpread(isSpread))
@@ -183,10 +183,10 @@ export function SpreadingBand({
   return (
     <Animated.View
       pointerEvents="none"
-      style={[looks.window, { opacity }, moveFrom(bandLeft)]}
+      style={[styles.window, { opacity }, moveFrom(bandLeft)]}
     >
-      <Animated.View style={[looks.window, moveFrom(bandWidth - photoWidth)]}>
-        <Animated.View style={[looks.window, moveFrom(leftToRightOfBand)]}>
+      <Animated.View style={[styles.window, moveFrom(bandWidth - photoWidth)]}>
+        <Animated.View style={[styles.window, moveFrom(leftToRightOfBand)]}>
           {children}
         </Animated.View>
       </Animated.View>
@@ -212,7 +212,7 @@ function readSpread(isSpread: boolean) {
 
 const BAND_EDGE = 1.5
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const wholePlace = {
     position: 'absolute',
     top: 0,
@@ -221,7 +221,7 @@ function describeLooks(design: Design) {
     right: 0,
   } as const
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     strip: {
       ...wholePlace,
       flexDirection: 'row',
@@ -254,7 +254,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

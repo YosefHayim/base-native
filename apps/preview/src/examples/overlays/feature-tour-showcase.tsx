@@ -57,9 +57,9 @@ export function FeatureTourShowcase() {
   const invitation = pickInvitation(hasSeenTour)
 
   return (
-    <View style={looks.stage}>
-      <View style={looks.invitation}>
-        <Text style={looks.welcome}>{invitation.words}</Text>
+    <View style={styles.stage}>
+      <View style={styles.invitation}>
+        <Text style={styles.welcome}>{invitation.words}</Text>
         <Button
           entrance="none"
           label={invitation.action}
@@ -69,8 +69,8 @@ export function FeatureTourShowcase() {
         />
       </View>
 
-      <View style={looks.screen}>
-        <View style={looks.top}>
+      <View style={styles.screen}>
+        <View style={styles.top}>
           <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
           <View collapsable={false} ref={createButton}>
             <Button
@@ -83,21 +83,21 @@ export function FeatureTourShowcase() {
           </View>
         </View>
 
-        <View collapsable={false} ref={totals} style={looks.totals}>
+        <View collapsable={false} ref={totals} style={styles.totals}>
           {copy.showcase.totals.map(function showTotal(total) {
             return (
-              <View key={total.name} style={looks.total}>
-                <Text style={looks.detail}>{total.name}</Text>
-                <Text style={looks.totalAmount}>{total.amount}</Text>
+              <View key={total.name} style={styles.total}>
+                <Text style={styles.detail}>{total.name}</Text>
+                <Text style={styles.totalAmount}>{total.amount}</Text>
               </View>
             )
           })}
         </View>
 
         <View>
-          <View collapsable={false} ref={overdueInvoice} style={looks.overdue}>
+          <View collapsable={false} ref={overdueInvoice} style={styles.overdue}>
             <InvoiceRow invoice={copy.showcase.overdue} />
-            <View collapsable={false} ref={remindButton} style={looks.remind}>
+            <View collapsable={false} ref={remindButton} style={styles.remind}>
               <Button
                 entrance="none"
                 disabled={isReminded}
@@ -130,12 +130,12 @@ export function FeatureTourShowcase() {
 
 function InvoiceRow({ invoice }: InvoiceRowProps) {
   return (
-    <View style={looks.invoice}>
-      <View style={looks.words}>
-        <Text style={looks.client}>{invoice.client}</Text>
-        <Text style={looks.detail}>{invoice.detail}</Text>
+    <View style={styles.invoice}>
+      <View style={styles.words}>
+        <Text style={styles.client}>{invoice.client}</Text>
+        <Text style={styles.detail}>{invoice.detail}</Text>
       </View>
-      <Text style={looks.amount}>{invoice.amount}</Text>
+      <Text style={styles.amount}>{invoice.amount}</Text>
     </View>
   )
 }
@@ -156,7 +156,7 @@ function pickRemindLabel(isReminded: boolean) {
   return copy.showcase.remind
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     maxWidth: 480,

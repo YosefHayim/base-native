@@ -31,14 +31,14 @@ export function HintShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcase.title}</Text>
         <CrossFade name={status}>
-          <Text style={looks.line}>{status}</Text>
+          <Text style={styles.line}>{status}</Text>
         </CrossFade>
       </View>
 
-      <View style={looks.anchor}>
+      <View style={styles.anchor}>
         <Hint
           entrance="none"
           message={copy.showcase.tip}
@@ -64,7 +64,7 @@ export function HintShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

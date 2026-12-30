@@ -7,13 +7,13 @@ export function HighlightTextCardPicture() {
   return (
     <HighlightText
       search={copy.sampleSearch}
-      style={looks.words}
+      style={styles.words}
       text={copy.sampleText}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     fontSize: 17,
     lineHeight: 26,

@@ -10,7 +10,7 @@ export function LineSign(sign: LineSignProps) {
   return (
     <View
       aria-hidden={true}
-      style={[looks.neverMirrored, { width: sign.size, height: sign.size }]}
+      style={[styles.neverMirrored, { width: sign.size, height: sign.size }]}
     >
       {strokes.map(function drawStroke({ key, look }) {
         return <View key={key} style={look} />
@@ -19,7 +19,7 @@ export function LineSign(sign: LineSignProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Right to left would move the lines and not turn them.
   neverMirrored: {
     direction: 'ltr',

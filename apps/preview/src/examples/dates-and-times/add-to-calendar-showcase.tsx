@@ -11,9 +11,9 @@ import { dinner } from './add-to-calendar-example'
 export function AddToCalendarShowcase() {
   return (
     <ShowcaseSheet>
-      <View style={looks.titles}>
+      <View style={styles.titles}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <AddToCalendar entrance="none" event={dinner} />
@@ -21,7 +21,7 @@ export function AddToCalendarShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   titles: {
     gap: 2,
   },

@@ -56,20 +56,20 @@ export function SpeedDialShowcase() {
   ]
 
   return (
-    <View style={looks.screen}>
-      <View style={looks.list}>
+    <View style={styles.screen}>
+      <View style={styles.list}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
         {groceries.map(function showGrocery(grocery) {
           return (
-            <Text key={grocery} style={looks.grocery}>
+            <Text key={grocery} style={styles.grocery}>
               {grocery}
             </Text>
           )
         })}
       </View>
 
-      <View style={looks.dial}>
+      <View style={styles.dial}>
         <SpeedDial
           buttons={buttons}
           entrance="none"
@@ -81,7 +81,7 @@ export function SpeedDialShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     maxWidth: 340,

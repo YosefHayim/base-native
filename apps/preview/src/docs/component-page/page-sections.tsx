@@ -50,12 +50,12 @@ export function PageSections({
   return (
     <WindowBox
       id="component-content"
-      style={looks.content}
+      style={styles.content}
       windowLooks={pageSideLooks}
     >
       <WindowBox
         id="install-and-use"
-        style={looks.installAndUse}
+        style={styles.installAndUse}
         windowLooks={installAndUseLooks}
       >
         <PageSectionBlock id="installation" title={en.referenceInstall}>
@@ -109,8 +109,8 @@ interface PageSectionBlockProps {
 
 function PageSectionBlock({ id, title, children }: PageSectionBlockProps) {
   return (
-    <View id={id} style={looks.section}>
-      <Text aria-level={2} role="heading" style={looks.sectionTitle}>
+    <View id={id} style={styles.section}>
+      <Text aria-level={2} role="heading" style={styles.sectionTitle}>
         {title}
       </Text>
       {children}
@@ -124,16 +124,16 @@ interface UsageSampleProps {
 
 function UsageSample({ sample }: UsageSampleProps) {
   return (
-    <View style={looks.usage}>
+    <View style={styles.usage}>
       <ScrollView
-        contentContainerStyle={looks.usageCode}
-        style={looks.usagePlace}
+        contentContainerStyle={styles.usageCode}
+        style={styles.usagePlace}
         tabIndex={0}
         testID="code-scroll"
       >
         <CodeText sample={sample} />
       </ScrollView>
-      <View style={looks.usageCopy}>
+      <View style={styles.usageCopy}>
         <CopyCodeButton
           copiedLabel={en.copiedCode}
           label={en.copyCode}
@@ -144,7 +144,7 @@ function UsageSample({ sample }: UsageSampleProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   content: {
     width: '100%',
     maxWidth: 1120 + pageStart + pageSide,

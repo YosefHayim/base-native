@@ -125,11 +125,11 @@ export function MenuRows({
     <View
       aria-hidden={isOpen == false}
       pointerEvents={touches}
-      style={[looks.opening, opening]}
+      style={[styles.opening, opening]}
     >
       <ScrollView
         alwaysBounceVertical={false}
-        contentContainerStyle={looks.rows}
+        contentContainerStyle={styles.rows}
         dir={direction}
         onScroll={rememberScroll}
         scrollEventThrottle={16}
@@ -186,7 +186,7 @@ function MenuRow({
     <View
       style={[
         // A row that grows on the way doesn't cover the next one.
-        isMoving && looks.movingRow,
+        isMoving && styles.movingRow,
         {
           height,
           opacity: light,
@@ -237,7 +237,7 @@ const NARROWEST_LIST = 0.85
 const ROW_RISE = 14
 const ROWS_INSET = 20
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   opening: {
     position: 'absolute',
     overflow: 'hidden',

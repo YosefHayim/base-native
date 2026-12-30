@@ -18,7 +18,7 @@ export function CardCardPicture() {
       cardPictureHeight={cardCardPictureHeight}
       cardPictureWidth={cardCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <Card entrance="none">
           <CardHeader>
             <CardTitle>{copy.cardTitle}</CardTitle>
@@ -26,7 +26,7 @@ export function CardCardPicture() {
           </CardHeader>
 
           <CardContent>
-            <Text style={looks.message}>Notes are ready to share.</Text>
+            <Text style={styles.message}>Notes are ready to share.</Text>
           </CardContent>
         </Card>
       </View>
@@ -38,7 +38,7 @@ const shortDescription = 'Since last check-in.'
 const cardCardPictureWidth = 260
 const cardCardPictureHeight = 168
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

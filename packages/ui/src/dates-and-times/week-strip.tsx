@@ -20,9 +20,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { useDirection } from '../design/direction'
@@ -140,7 +140,7 @@ export function WeekStrip({
 }: WeekStripProps) {
   const words = useWords('weekStrip', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale(passedLocale)
   const weekStartsOn = useWeekStart(passedWeekStart)
@@ -517,7 +517,7 @@ export function WeekStrip({
         aria-hidden={isOnScreen == false}
         importantForAccessibility={pickImportance(isOnScreen == false)}
         key={readDayKey(pageStart)}
-        style={[looks.page, pickPageSize(width)]}
+        style={[styles.page, pickPageSize(width)]}
       >
         {days.map(function drawPageDay(day) {
           return drawDay(day, false, isOnScreen)
@@ -544,13 +544,13 @@ export function WeekStrip({
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
         style={[
-          looks.pill,
+          styles.pill,
           { width: cellWidth, transform: [{ translateX: pillShift }] },
         ]}
       >
         <Animated.View
           style={[
-            looks.page,
+            styles.page,
             { width, transform: [{ translateX: counterShift }] },
           ]}
         >
@@ -577,15 +577,15 @@ export function WeekStrip({
   }
 
   return (
-    <View style={[looks.frame, anchorDay == null && looks.unseen, style]}>
-      <View style={looks.header}>
+    <View style={[styles.frame, anchorDay == null && styles.unseen, style]}>
+      <View style={styles.header}>
         <Text
           accessibilityLiveRegion="polite"
           accessibilityRole="header"
-          style={looks.month}
+          style={styles.month}
         >
           {monthName.format(captionDay)}
-          <Text style={looks.year}>{` ${captionDay.getFullYear()}`}</Text>
+          <Text style={styles.year}>{` ${captionDay.getFullYear()}`}</Text>
         </Text>
 
         <Pressable
@@ -596,7 +596,7 @@ export function WeekStrip({
           onPress={function goBack() {
             turnToWeek(-1)
           }}
-          style={[looks.arrow, !canGoBack && looks.faded]}
+          style={[styles.arrow, !canGoBack && styles.faded]}
         >
           {drawArrow(isRightToLeft, design.foreground)}
         </Pressable>
@@ -609,7 +609,7 @@ export function WeekStrip({
           onPress={function goOn() {
             turnToWeek(1)
           }}
-          style={[looks.arrow, !canGoOn && looks.faded]}
+          style={[styles.arrow, !canGoOn && styles.faded]}
         >
           {drawArrow(!isRightToLeft, design.foreground)}
         </Pressable>
@@ -618,11 +618,11 @@ export function WeekStrip({
       <View
         {...swipeHandlers}
         onLayout={rememberWidth}
-        style={[looks.window, webTouches]}
+        style={[styles.window, webTouches]}
       >
         <Animated.View
           style={[
-            looks.pages,
+            styles.pages,
             { marginStart: pagePlace, transform: [{ translateX: pageShift }] },
           ]}
         >
@@ -630,7 +630,7 @@ export function WeekStrip({
 
           <View
             pointerEvents="box-none"
-            style={[looks.pillTrack, { start: width }]}
+            style={[styles.pillTrack, { start: width }]}
           >
             {drawPill()}
           </View>
@@ -654,7 +654,7 @@ function DayCell({
   onKeyDown,
   onReady,
 }: DayCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const dotCount = Math.min(markCount, MOST_DOTS)
   const dots = ['first', 'second', 'third'].slice(0, dotCount)
   let tabIndex: 0 | -1 = -1
@@ -689,22 +689,22 @@ function DayCell({
         }
       }}
       style={[
-        looks.day,
-        isToday && looks.today,
-        isInked && looks.inkedDay,
-        hasOwnPill && looks.chosenDay,
-        !isAllowed && looks.faded,
+        styles.day,
+        isToday && styles.today,
+        isInked && styles.inkedDay,
+        hasOwnPill && styles.chosenDay,
+        !isAllowed && styles.faded,
       ]}
       tabIndex={tabIndex}
     >
-      <Text numberOfLines={1} style={[looks.weekday, isOnPill && looks.ink]}>
+      <Text numberOfLines={1} style={[styles.weekday, isOnPill && styles.ink]}>
         {words.weekday}
       </Text>
-      <Text style={[looks.date, isOnPill && looks.ink]}>{day.getDate()}</Text>
-      <View style={looks.dots}>
+      <Text style={[styles.date, isOnPill && styles.ink]}>{day.getDate()}</Text>
+      <View style={styles.dots}>
         {dots.map(function drawDot(dot) {
           return (
-            <View key={dot} style={[looks.dot, isOnPill && looks.inkDot]} />
+            <View key={dot} style={[styles.dot, isOnPill && styles.inkDot]} />
           )
         })}
       </View>
@@ -752,8 +752,8 @@ const webTouches: ViewStyle = Platform.select({
 const DAY_HEIGHT = 76
 const WINDOW_ROOM = 5
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: design.dialogGap,
@@ -864,7 +864,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

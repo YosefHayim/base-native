@@ -31,9 +31,9 @@ export function WeighingScaleShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{words.question}</Text>
-        <Text style={looks.line}>{words.line}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{words.question}</Text>
+        <Text style={styles.line}>{words.line}</Text>
       </View>
 
       <WeighingScale
@@ -67,7 +67,7 @@ export function WeighingScaleShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

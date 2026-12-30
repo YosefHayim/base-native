@@ -41,15 +41,15 @@ export function SceneBox({ name, scene, startTime }: SceneBoxProps) {
   })
 
   return (
-    <View style={looks.box}>
+    <View style={styles.box}>
       <Pressable
         accessibilityLabel={`${copy.showcaseWay} ${name}`}
         accessibilityRole="button"
-        style={looks.picture}
+        style={styles.picture}
         onPress={changeTheme}
       >
         {scene != null && <ScenePicture scene={scene} startTime={startTime} />}
-        <View ref={buttonRef} style={looks.buttonOfScene} />
+        <View ref={buttonRef} style={styles.buttonOfScene} />
       </Pressable>
 
       <EffectName name={name} />
@@ -77,12 +77,12 @@ export function EffectBox({ spread, startTime }: EffectPictureProps) {
   }
 
   return (
-    <View style={looks.box}>
+    <View style={styles.box}>
       <Pressable
         accessibilityLabel={`${copy.showcaseWay} ${spread}`}
         accessibilityRole="button"
         ref={buttonRef}
-        style={[looks.picture, isHovered && looks.hoveredPicture]}
+        style={[styles.picture, isHovered && styles.hoveredPicture]}
         onHoverIn={handleHoverIn}
         onHoverOut={handleHoverOut}
         onPress={changeTheme}
@@ -114,12 +114,12 @@ function EffectName({ name }: EffectNameProps) {
     <Pressable
       accessibilityLabel={writeCopyLabel(name, isCopied)}
       accessibilityRole="button"
-      style={looks.name}
+      style={styles.name}
       onBlur={forgetCopy}
       onHoverOut={forgetCopy}
       onPress={copyName}
     >
-      <Text numberOfLines={1} style={looks.nameWords}>
+      <Text numberOfLines={1} style={styles.nameWords}>
         {name}
       </Text>
       {isCopied && <Icon name="check" width={14} />}
@@ -138,7 +138,7 @@ function writeCopyLabel(name: string, isCopied: boolean) {
   return `${copy.showcaseCopy} ${name}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // For the phone app. In a browser the wall is a grid and gives the width.
   box: {
     flexGrow: 1,

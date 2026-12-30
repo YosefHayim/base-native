@@ -17,7 +17,7 @@ export function SeparatorExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.jumpNote} title={copy.jumpTitle}>
         <ExampleCase api={copy.stickyApi} name={copy.stickyName} span="half">
-          <View style={looks.list}>
+          <View style={styles.list}>
             <MonthList />
           </View>
         </ExampleCase>
@@ -33,18 +33,18 @@ export function SeparatorExamples() {
           name={copy.horizontal}
           span="half"
         >
-          <View style={looks.above}>
-            <Text style={looks.words}>{copy.aboveLine}</Text>
+          <View style={styles.above}>
+            <Text style={styles.words}>{copy.aboveLine}</Text>
             <Separator entrance="none" />
-            <Text style={looks.words}>{copy.belowLine}</Text>
+            <Text style={styles.words}>{copy.belowLine}</Text>
           </View>
         </ExampleCase>
 
         <ExampleCase api={copy.verticalApi} name={copy.vertical} span="half">
-          <View style={looks.beside}>
-            <Text style={looks.words}>{copy.leftWords}</Text>
+          <View style={styles.beside}>
+            <Text style={styles.words}>{copy.leftWords}</Text>
             <Separator entrance="none" orientation="vertical" />
-            <Text style={looks.words}>{copy.rightWords}</Text>
+            <Text style={styles.words}>{copy.rightWords}</Text>
           </View>
         </ExampleCase>
       </ExampleGroup>
@@ -64,7 +64,7 @@ function MenuPart() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: '100%',
     height: 260,

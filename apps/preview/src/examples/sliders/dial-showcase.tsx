@@ -19,12 +19,12 @@ export function DialShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseNow}</Text>
+        <Text style={styles.line}>{copy.showcaseNow}</Text>
       </View>
 
-      <View style={looks.setting}>
+      <View style={styles.setting}>
         <Dial
           label={copy.showcaseLabel}
           max={30}
@@ -36,10 +36,10 @@ export function DialShowcase() {
           value={degrees}
         />
 
-        <Text style={looks.promise}>{describeHeating(degrees)}</Text>
+        <Text style={styles.promise}>{describeHeating(degrees)}</Text>
       </View>
 
-      <View style={looks.presets}>
+      <View style={styles.presets}>
         {copy.showcasePresets.map(function showPreset(preset) {
           return (
             <PresetButton
@@ -61,7 +61,7 @@ function PresetButton({ name, degrees, onPick }: PresetButtonProps) {
   }
 
   return (
-    <View style={looks.preset}>
+    <View style={styles.preset}>
       <Button
         entrance="none"
         label={name}
@@ -96,7 +96,7 @@ function writeClock(minutesOfDay: number): string {
   return `${hours}:${minutes.padStart(2, '0')}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

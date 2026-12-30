@@ -69,9 +69,9 @@ export function CandleTimerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseBook}</Text>
+        <Text style={styles.line}>{copy.showcaseBook}</Text>
       </View>
 
       <CandleTimer
@@ -84,11 +84,11 @@ export function CandleTimerShowcase() {
         secondsLeft={secondsLeft}
       />
 
-      <Text style={[looks.line, looks.state]}>
+      <Text style={[styles.line, styles.state]}>
         {pickStateLine({ isBurnedDown, isRunning, secondsLeft })}
       </Text>
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           label={pickLightLabel(isBurnedDown, isRunning)}
@@ -147,7 +147,7 @@ function pickSpeedLabel(isBurningFast: boolean): string {
   return copy.showcaseFaster
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

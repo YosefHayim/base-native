@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Avatar, AvatarFallback, AvatarGroup } from 'touchmade/avatar'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -18,20 +18,20 @@ import { Text } from 'touchmade/text'
 import copy from '@/copy/pottery-studio.json'
 
 export function StudioBar() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isPaused, setIsPaused] = useState(false)
 
   return (
-    <View style={looks.bar}>
-      <View style={looks.words}>
-        <Text style={looks.name}>{copy.name}</Text>
-        <Text style={looks.day}>{copy.today}</Text>
+    <View style={styles.bar}>
+      <View style={styles.words}>
+        <Text style={styles.name}>{copy.name}</Text>
+        <Text style={styles.day}>{copy.today}</Text>
       </View>
 
       <DropdownMenu entrance="none">
-        <DropdownMenuTrigger style={looks.newButton}>
+        <DropdownMenuTrigger style={styles.newButton}>
           <Icon color="primaryForeground" height={14} name="plus" width={14} />
-          <Text style={looks.newLabel}>{copy.newLabel}</Text>
+          <Text style={styles.newLabel}>{copy.newLabel}</Text>
         </DropdownMenuTrigger>
 
         <DropdownMenuContent>
@@ -65,8 +65,8 @@ export function StudioBar() {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -102,7 +102,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

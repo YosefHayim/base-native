@@ -9,19 +9,19 @@ export function FlashcardsCardPicture() {
   const [card] = copy.showcaseCards
 
   return (
-    <View style={looks.deck}>
-      <View style={[looks.card, looks.third]} />
-      <View style={[looks.card, looks.second]} />
+    <View style={styles.deck}>
+      <View style={[styles.card, styles.third]} />
+      <View style={[styles.card, styles.second]} />
 
-      <View style={[looks.card, looks.top]}>
-        <Text style={looks.question}>{card?.front}</Text>
-        <Text style={looks.answer}>{card?.back}</Text>
+      <View style={[styles.card, styles.top]}>
+        <Text style={styles.question}>{card?.front}</Text>
+        <Text style={styles.answer}>{card?.back}</Text>
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   deck: {
     width: 200,
     height: 146,

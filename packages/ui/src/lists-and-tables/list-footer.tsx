@@ -1,7 +1,7 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
@@ -76,7 +76,7 @@ export function ListFooter({
   style,
   entrance,
 }: ListFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('listFooter', englishWords, passedWords)
   const spokenWords = pickSpokenWords({
     status,
@@ -86,7 +86,7 @@ export function ListFooter({
   })
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       {status == 'idle' && automatic == false && (
         <Button
           entrance="none"
@@ -117,14 +117,14 @@ export function ListFooter({
 }
 
 function LoadFailure({ message, retryLabel, onRetry }: LoadFailureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View style={looks.failure}>
-      <View style={looks.failureWords}>
+    <View style={styles.failure}>
+      <View style={styles.failureWords}>
         <WarningMark color={design.destructiveInk} />
-        <Text style={looks.failureMessage}>{message}</Text>
+        <Text style={styles.failureMessage}>{message}</Text>
       </View>
 
       <Button
@@ -139,13 +139,13 @@ function LoadFailure({ message, retryLabel, onRetry }: LoadFailureProps) {
 }
 
 function ListEnd({ message }: ListEndProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.end}>
-      <View style={looks.line} />
-      <Text style={looks.endMessage}>{message}</Text>
-      <View style={looks.line} />
+    <View style={styles.end}>
+      <View style={styles.line} />
+      <Text style={styles.endMessage}>{message}</Text>
+      <View style={styles.line} />
     </View>
   )
 }
@@ -181,8 +181,8 @@ function pickSpokenWords({
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // One height for every status, so the list never jumps at its end.
     frame: {
       width: '100%',
@@ -230,7 +230,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

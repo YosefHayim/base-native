@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { SharedDirection } from '../design/shared-direction'
@@ -114,7 +114,7 @@ export function ConfidenceText({
   words: passedWords,
   style,
 }: ConfidenceTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('confidenceText', englishWords, passedWords)
   const [lines, setLines] = useState<readonly TextLine[]>([])
   const [openPartIndex, changeOpenPart] = useOwnValue(
@@ -132,7 +132,7 @@ export function ConfidenceText({
   const shownPart = findMarkedPart(parts, openPartIndex)
   const wholeText = parts.map(readText).join('')
   const direction = readTextDirection(wholeText)
-  const textLook = [looks.text, pickTextSize(size, looks)]
+  const textLook = [styles.text, pickTextSize(size, styles)]
 
   const sureOpacity = dimming.interpolate({
     inputRange: [0, 1],
@@ -213,7 +213,7 @@ export function ConfidenceText({
     <SharedDirection value={direction}>
       <View
         dir={direction}
-        style={[looks.frame, pickPhoneDirection(direction), style]}
+        style={[styles.frame, pickPhoneDirection(direction), style]}
       >
         <View>
           <ThreadLayer
@@ -250,7 +250,7 @@ export function ConfidenceText({
 }
 
 function Note({ part, levelLabel, checkLabel, onCheck }: NoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isOpen = part != null
   const [fullHeight, setFullHeight] = useState(0)
   const opacity = useMovingNumber(Number(isOpen), OPEN_MILLISECONDS)
@@ -280,21 +280,21 @@ function Note({ part, levelLabel, checkLabel, onCheck }: NoteProps) {
     <Animated.View
       aria-hidden={isOpen == false}
       inert={isOpen == false}
-      style={[looks.noteWindow, { height, opacity }]}
+      style={[styles.noteWindow, { height, opacity }]}
     >
-      <View onLayout={rememberHeight} style={looks.notePlace}>
-        <View style={looks.noteThread}>
+      <View onLayout={rememberHeight} style={styles.notePlace}>
+        <View style={styles.noteThread}>
           <Thread confidence={confidence} direction="vertical" />
         </View>
 
-        <View style={looks.note}>
-          <Text style={looks.level}>{lastNote.levelLabel}</Text>
+        <View style={styles.note}>
+          <Text style={styles.level}>{lastNote.levelLabel}</Text>
 
-          {reason != null && <Text style={looks.reason}>{reason}</Text>}
+          {reason != null && <Text style={styles.reason}>{reason}</Text>}
 
           {howToCheck != null && (
-            <View style={looks.check}>
-              <Text style={looks.howToCheck}>{howToCheck}</Text>
+            <View style={styles.check}>
+              <Text style={styles.howToCheck}>{howToCheck}</Text>
 
               {onCheck != null && (
                 <Button
@@ -314,7 +314,7 @@ function Note({ part, levelLabel, checkLabel, onCheck }: NoteProps) {
 }
 
 function FilterSwitch({ label, isOn, onPress }: FilterSwitchProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const sliding = useMovingNumber(Number(isOn), DIM_MILLISECONDS)
 
   const thumbStart = sliding.interpolate({
@@ -328,14 +328,14 @@ function FilterSwitch({ label, isOn, onPress }: FilterSwitchProps) {
       accessibilityRole="switch"
       aria-checked={isOn}
       onPress={onPress}
-      style={looks.filter}
+      style={styles.filter}
     >
-      <View style={looks.switchTrack}>
-        <Animated.View style={[looks.switchOn, { opacity: sliding }]} />
-        <Animated.View style={[looks.switchThumb, { start: thumbStart }]} />
+      <View style={styles.switchTrack}>
+        <Animated.View style={[styles.switchOn, { opacity: sliding }]} />
+        <Animated.View style={[styles.switchThumb, { start: thumbStart }]} />
       </View>
 
-      <Text style={looks.filterLabel}>{label}</Text>
+      <Text style={styles.filterLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -353,8 +353,8 @@ const LINE_SPACING = 1.7
 const NOTE_LINE_SPACING = 1.5
 const NOTE_TOP = 14
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -445,25 +445,25 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function describeTextSize(fontSize: number) {
   return { fontSize, lineHeight: Math.round(fontSize * LINE_SPACING) }
 }
 
-function pickTextSize(size: ConfidenceTextSize, looks: Looks) {
+function pickTextSize(size: ConfidenceTextSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.textSmall
+      return styles.textSmall
 
     case 'md':
-      return looks.textMedium
+      return styles.textMedium
 
     case 'lg':
-      return looks.textLarge
+      return styles.textLarge
   }
 }
 
@@ -519,4 +519,4 @@ function pickNoteHeight(isOpen: boolean, fullHeight: number): number {
   return 0
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

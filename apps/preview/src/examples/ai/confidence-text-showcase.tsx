@@ -34,9 +34,9 @@ export function ConfidenceTextShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.quiet}>{copy.showcaseTitle}</Text>
-        <Text style={looks.question}>{copy.showcaseQuestion}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.quiet}>{copy.showcaseTitle}</Text>
+        <Text style={styles.question}>{copy.showcaseQuestion}</Text>
       </View>
 
       <ConfidenceText
@@ -46,8 +46,8 @@ export function ConfidenceTextShowcase() {
         parts={answer}
       />
 
-      <View style={looks.footer}>
-        <Text style={[looks.quiet, looks.source]}>{copy.showcaseSource}</Text>
+      <View style={styles.footer}>
+        <Text style={[styles.quiet, styles.source]}>{copy.showcaseSource}</Text>
 
         {answer != firstAnswer && (
           <Button
@@ -55,7 +55,7 @@ export function ConfidenceTextShowcase() {
             label={copy.showcaseRestart}
             onPress={startAgain}
             size="xs"
-            style={looks.restart}
+            style={styles.restart}
             variant="ghost"
           />
         )}
@@ -72,7 +72,7 @@ function pickCheckedPart(partIndex: number): ConfidencePart {
   return { ...copy.showcasePaintingChecked, confidence: 'likely' }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

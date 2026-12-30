@@ -138,7 +138,7 @@ function PrintThatIsMadeSoon() {
   }, [])
 
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <DevelopingPhoto label={copy.pictureLabel} progress={progress}>
         <LighthousePicture />
       </DevelopingPhoto>
@@ -165,7 +165,7 @@ function PrintThatFailsSoon() {
   }
 
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <DevelopingPhoto
         label={copy.pictureLabel}
         onRetry={tryAgain}
@@ -203,7 +203,7 @@ export const NeverFurtherThanTheApp: Story = {
   beforeEach: forgetCalls,
   render: function renderFortyPercent() {
     return (
-      <View style={looks.place}>
+      <View style={styles.place}>
         <DevelopingPhoto
           label={copy.pictureLabel}
           onDeveloped={tellDeveloped}
@@ -220,7 +220,7 @@ export const NeverFurtherThanTheApp: Story = {
 export const ShakingCannotOutrunTheApp: Story = {
   render: function renderWaitingPrint() {
     return (
-      <View style={looks.place}>
+      <View style={styles.place}>
         <DevelopingPhoto label={copy.pictureLabel} progress={0.4}>
           <LighthousePicture />
         </DevelopingPhoto>
@@ -234,7 +234,7 @@ export const LoadedPhotoDevelopsOnce: Story = {
   beforeEach: forgetCalls,
   render: function renderPhoto() {
     return (
-      <View style={looks.place}>
+      <View style={styles.place}>
         <DevelopingPhoto
           label={copy.pictureLabel}
           onDeveloped={tellDeveloped}
@@ -264,7 +264,7 @@ export const BrokenPhotoOffersAnotherTry: Story = {
   beforeEach: forgetCalls,
   render: function renderBrokenPhoto() {
     return (
-      <View style={looks.place}>
+      <View style={styles.place}>
         <DevelopingPhoto
           label={copy.pictureLabel}
           onDeveloped={tellDeveloped}
@@ -284,7 +284,7 @@ export const FailedPictureComesBack: Story = {
   play: bringBackFailedPicture,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     width: 320,
     padding: 32,

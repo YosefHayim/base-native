@@ -20,24 +20,24 @@ interface GuideSceneProps {
 // A place inside the text for something that really works.
 export function GuideScene({ id, caption, href, children }: GuideSceneProps) {
   return (
-    <View style={looks.scene} testID="guide-scene">
-      <WindowBox id={id} style={looks.stage} windowLooks={stageLooks}>
+    <View style={styles.scene} testID="guide-scene">
+      <WindowBox id={id} style={styles.stage} windowLooks={stageLooks}>
         {children}
       </WindowBox>
 
       {caption != null && href == null && (
-        <View style={looks.foot}>
-          <Text style={looks.caption}>{caption}</Text>
+        <View style={styles.foot}>
+          <Text style={styles.caption}>{caption}</Text>
         </View>
       )}
 
       {caption != null && href != null && (
         <HoverLink
           href={href}
-          hoveredStyle={looks.hoveredFoot}
-          style={looks.foot}
+          hoveredStyle={styles.hoveredFoot}
+          style={styles.foot}
         >
-          <Text style={looks.caption}>{caption}</Text>
+          <Text style={styles.caption}>{caption}</Text>
           <Icon
             color="mutedForeground"
             height={16}
@@ -50,7 +50,7 @@ export function GuideScene({ id, caption, href, children }: GuideSceneProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scene: {
     width: '100%',
     overflow: 'hidden',

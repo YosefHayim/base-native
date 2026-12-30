@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { ColorToken, Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -99,7 +99,7 @@ export function LivePill({
 }: LivePillProps) {
   const words = useWords('livePill', englishWords, passedWords)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const pressArea = useRef<ComponentRef<typeof View>>(null)
@@ -272,12 +272,12 @@ export function LivePill({
       onKeyDown={closeWithEscape}
       onLayout={rememberFrame}
       pointerEvents="box-none"
-      style={[looks.frame, style]}
+      style={[styles.frame, style]}
     >
       <Animated.View
         style={[
-          looks.shell,
-          isFirstOpen && looks.firstOpenShell,
+          styles.shell,
+          isFirstOpen && styles.firstOpenShell,
           { transform: [{ scale: movement.press }] },
         ]}
       >
@@ -290,20 +290,22 @@ export function LivePill({
             onPressIn={sinkUnderFinger}
             onPressOut={riseAgain}
             ref={pressArea}
-            style={looks.pressArea}
+            style={styles.pressArea}
           />
         )}
 
         <Animated.View
           pointerEvents="box-none"
-          style={[looks.pill, isHeldBySprings && heldSize]}
+          style={[styles.pill, isHeldBySprings && heldSize]}
         >
           <Animated.View
             pointerEvents="none"
-            style={[looks.header, moves.header]}
+            style={[styles.header, moves.header]}
           >
             <Animated.View onLayout={rememberStart} style={moves.start}>
-              <View style={[looks.start, leading == null && looks.plainStart]}>
+              <View
+                style={[styles.start, leading == null && styles.plainStart]}
+              >
                 {leading}
               </View>
             </Animated.View>
@@ -311,24 +313,24 @@ export function LivePill({
             <Animated.View
               accessibilityLiveRegion="polite"
               style={[
-                looks.words,
-                (isFirstCompact && hasTrailing) == false && looks.plainEnd,
-                isFirstOpen && looks.stackedWords,
+                styles.words,
+                (isFirstCompact && hasTrailing) == false && styles.plainEnd,
+                isFirstOpen && styles.stackedWords,
                 isHeldBySprings && heldWords,
                 moves.start,
               ]}
             >
               <Animated.View
                 style={[
-                  looks.wordsPart,
+                  styles.wordsPart,
                   moves.title,
-                  isFirstOpen && looks.standsStill,
+                  isFirstOpen && styles.standsStill,
                 ]}
               >
                 <ChangingWords
                   numberEffect={numberEffect}
                   onWidthChange={setTitleWidth}
-                  textStyle={looks.title}
+                  textStyle={styles.title}
                   words={title}
                 />
               </Animated.View>
@@ -337,17 +339,17 @@ export function LivePill({
                 <Animated.View
                   aria-hidden={showsStatus == false}
                   style={[
-                    looks.wordsPart,
-                    isHeldBySprings && looks.heldDescription,
-                    isFirstResting && looks.takesNoRoom,
+                    styles.wordsPart,
+                    isHeldBySprings && styles.heldDescription,
+                    isFirstResting && styles.takesNoRoom,
                     moves.description,
-                    isFirstOpen && looks.standsStill,
+                    isFirstOpen && styles.standsStill,
                   ]}
                 >
                   <ChangingWords
                     numberEffect={numberEffect}
                     onWidthChange={setDescriptionWidth}
-                    textStyle={looks.description}
+                    textStyle={styles.description}
                     words={description}
                   />
                 </Animated.View>
@@ -359,8 +361,8 @@ export function LivePill({
                 aria-hidden={showsStatus == false}
                 onLayout={rememberTrailing}
                 style={[
-                  looks.trailing,
-                  isFirstCompact == false && looks.trailingAtEnd,
+                  styles.trailing,
+                  isFirstCompact == false && styles.trailingAtEnd,
                   moves.trailing,
                 ]}
               >
@@ -384,9 +386,9 @@ export function LivePill({
               onLayout={rememberDetails}
               pointerEvents={pickPointerEvents(isOpen)}
               style={[
-                looks.details,
-                isFirstOpen && looks.firstOpenDetails,
-                isFirstOpen == false && looks.detailsUnderHeader,
+                styles.details,
+                isFirstOpen && styles.firstOpenDetails,
+                isFirstOpen == false && styles.detailsUnderHeader,
                 isFirstOpen == false && detailsPlace,
                 moves.details,
               ]}
@@ -395,7 +397,7 @@ export function LivePill({
             </Animated.View>
           )}
 
-          <View pointerEvents="none" style={looks.rim} />
+          <View pointerEvents="none" style={styles.rim} />
         </Animated.View>
       </Animated.View>
     </View>
@@ -455,12 +457,12 @@ function readHeaderHeight(design: Design): number {
   return design.controlHeightLarge + HEADER_DROP + HEADER_DROP
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   // Larger than half of the closed height, so the closed pill is a capsule and
   // the open one a card, with one corner all the way between them.
   const corner = design.radiusExtraLarge + 12
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       alignItems: 'center',
@@ -580,7 +582,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

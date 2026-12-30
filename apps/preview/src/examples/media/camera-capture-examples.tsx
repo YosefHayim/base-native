@@ -21,7 +21,7 @@ export function CameraCaptureExamples() {
           <CameraCapture
             holdToFilm={false}
             modes={PICTURES_ONLY}
-            style={looks.camera}
+            style={styles.camera}
           >
             <CameraCaptureScene side="land" zoom={1} />
           </CameraCapture>
@@ -37,7 +37,7 @@ export function CameraCaptureExamples() {
           <CameraCapture
             defaultMode="video"
             maxSeconds={15}
-            style={looks.camera}
+            style={styles.camera}
           >
             <CameraCaptureScene side="sea" zoom={1.4} />
           </CameraCapture>
@@ -47,7 +47,7 @@ export function CameraCaptureExamples() {
           <CameraCapture
             defaultMode="picture"
             modes={copy.ownModes}
-            style={looks.camera}
+            style={styles.camera}
           >
             <CameraCaptureScene side="land" zoom={1.6} />
           </CameraCapture>
@@ -64,7 +64,7 @@ function CameraWithZoom() {
     <CameraCapture
       defaultGrid
       onZoomChange={setZoom}
-      style={looks.camera}
+      style={styles.camera}
       zoom={zoom}
       zoomSteps={copy.zoomSteps}
     >
@@ -73,7 +73,7 @@ function CameraWithZoom() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   camera: {
     maxWidth: 240,
   },

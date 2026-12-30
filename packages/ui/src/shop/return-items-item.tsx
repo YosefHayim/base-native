@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
@@ -35,7 +35,7 @@ export function ItemCard({
   onPress,
   children,
 }: ItemCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const spokenParts = [item.title, item.description, price, line]
   let sheetName = 'closed'
@@ -45,11 +45,11 @@ export function ItemCard({
   }
 
   function pickHeaderLook({ pressed }: PressableStateCallbackType) {
-    return [looks.header, pressed && looks.pressed]
+    return [styles.header, pressed && styles.pressed]
   }
 
   return (
-    <View style={[looks.card, isChosen && looks.cardChosen]}>
+    <View style={[styles.card, isChosen && styles.cardChosen]}>
       <Pressable
         accessibilityLabel={spokenParts.filter(Boolean).join(', ')}
         accessibilityRole="checkbox"
@@ -59,7 +59,7 @@ export function ItemCard({
         style={pickHeaderLook}
         onPress={onPress}
       >
-        <View style={[looks.box, isChosen && looks.boxChosen]}>
+        <View style={[styles.box, isChosen && styles.boxChosen]}>
           {isChosen && <CheckMark color={design.primaryForeground} />}
         </View>
         <ItemWords
@@ -71,7 +71,7 @@ export function ItemCard({
       </Pressable>
 
       <CrossFade name={sheetName}>
-        {isChosen && <View style={looks.questions}>{children}</View>}
+        {isChosen && <View style={styles.questions}>{children}</View>}
       </CrossFade>
     </View>
   )
@@ -92,21 +92,21 @@ export function ItemWords({
   line,
   hasPicturePlace,
 }: ItemWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
-      {hasPicturePlace && <View style={looks.picture}>{item.picture}</View>}
+      {hasPicturePlace && <View style={styles.picture}>{item.picture}</View>}
 
-      <View style={looks.words}>
-        <View style={looks.heading}>
-          <Text style={looks.title}>{item.title}</Text>
-          <Text style={looks.price}>{price}</Text>
+      <View style={styles.words}>
+        <View style={styles.heading}>
+          <Text style={styles.title}>{item.title}</Text>
+          <Text style={styles.price}>{price}</Text>
         </View>
         {item.description != null && (
-          <Text style={looks.quiet}>{item.description}</Text>
+          <Text style={styles.quiet}>{item.description}</Text>
         )}
-        {line != null && <Text style={looks.quiet}>{line}</Text>}
+        {line != null && <Text style={styles.quiet}>{line}</Text>}
       </View>
     </>
   )
@@ -118,8 +118,8 @@ export const CARD_PADDING = 14
 export const ROW_GAP = 12
 const PICTURE_SIDE = 48
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       borderWidth: 1,
       borderColor: design.border,
@@ -201,7 +201,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

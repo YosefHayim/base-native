@@ -78,11 +78,11 @@ export function TabBarShowcase() {
   return (
     <ShowcaseSheet>
       <CrossFade name={activeName}>
-        <View style={looks.screen}>{showScreen()}</View>
+        <View style={styles.screen}>{showScreen()}</View>
       </CrossFade>
 
-      <View style={looks.barClip}>
-        <View style={looks.bar}>
+      <View style={styles.barClip}>
+        <View style={styles.bar}>
           <TabBar
             value={activeName}
             entrance="none"
@@ -116,7 +116,7 @@ function TodayScreen({ isWatered, onToggleWatered }: PlantScreenProps) {
     <>
       <ShowcaseTitle>{copy.showcasePlant}</ShowcaseTitle>
       <CrossFade name={line}>
-        <Text style={looks.line}>{line}</Text>
+        <Text style={styles.line}>{line}</Text>
       </CrossFade>
       <Button
         entrance="none"
@@ -134,13 +134,13 @@ function ListScreen({ lines }: ListScreenProps) {
 
 function showRow(row: string) {
   return (
-    <Text key={row} style={looks.row}>
+    <Text key={row} style={styles.row}>
       {row}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     minHeight: 132,
     gap: 8,

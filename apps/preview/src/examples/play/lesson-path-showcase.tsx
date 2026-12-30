@@ -31,9 +31,9 @@ export function LessonPathShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{progressWords}</Text>
+        <Text style={styles.note}>{progressWords}</Text>
       </View>
 
       <LessonPath
@@ -55,7 +55,7 @@ export function LessonPathShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

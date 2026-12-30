@@ -9,12 +9,12 @@ export function ReviewSummaryCardPicture() {
       counts={copy.counts}
       entrance="none"
       locale={copy.locale}
-      style={looks.summary}
+      style={styles.summary}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   summary: {
     width: 232,
     alignSelf: 'center',

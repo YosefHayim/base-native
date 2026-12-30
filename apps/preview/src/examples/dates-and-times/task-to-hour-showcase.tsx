@@ -9,7 +9,7 @@ import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 export function TaskToHourShowcase() {
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
       <TaskToHour
         defaultTasks={copy.showcaseTasks}
@@ -21,7 +21,7 @@ export function TaskToHourShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 20,

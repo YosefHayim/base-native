@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -107,7 +107,7 @@ export function CartScreen({
   style,
 }: CartScreenProps) {
   const words = useWords('cartScreen', englishCartScreenWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const [items, setItems] = useOwnValue(
     passedItems,
@@ -348,20 +348,20 @@ export function CartScreen({
     <ScreenFrame
       {...frame}
       footer={
-        <View style={looks.footer}>
+        <View style={styles.footer}>
           {problem != null && <ProblemLine message={problem.message} />}
 
-          <View style={looks.total}>
-            <Text style={looks.totalLabel}>{words.total}</Text>
-            <View style={isCounting && looks.uncertain}>
-              <MovingNumber style={looks.totalAmount}>
+          <View style={styles.total}>
+            <Text style={styles.totalLabel}>{words.total}</Text>
+            <View style={isCounting && styles.uncertain}>
+              <MovingNumber style={styles.totalAmount}>
                 {writeAmount(total)}
               </MovingNumber>
             </View>
           </View>
 
           {isUnchecked && (
-            <Text style={looks.unchecked}>{words.totalUnchecked}</Text>
+            <Text style={styles.unchecked}>{words.totalUnchecked}</Text>
           )}
 
           {asksAgain && (
@@ -381,7 +381,7 @@ export function CartScreen({
       title={words.title}
     >
       {cartRows.length > 0 && (
-        <View style={looks.rows}>{cartRows.map(showRow)}</View>
+        <View style={styles.rows}>{cartRows.map(showRow)}</View>
       )}
 
       {lines.length > 0 && (
@@ -410,8 +410,8 @@ export function CartScreen({
       )}
 
       {savedRows.length > 0 && (
-        <View style={looks.saved}>
-          <Text accessibilityRole="header" style={looks.savedTitle}>
+        <View style={styles.saved}>
+          <Text accessibilityRole="header" style={styles.savedTitle}>
             {words.savedTitle}
           </Text>
           {savedRows.map(showRow)}
@@ -450,8 +450,8 @@ function readDeliveryCents(delivery: CartDelivery): number | null {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // The first row has its own room above it.
     rows: {
       marginTop: -14,
@@ -499,7 +499,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

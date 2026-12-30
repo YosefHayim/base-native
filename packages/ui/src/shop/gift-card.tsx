@@ -10,7 +10,11 @@ import {
 } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
@@ -98,7 +102,7 @@ export function GiftCard({
   style,
   entrance,
 }: GiftCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale(passedLocale)
   const words = useWords('giftCard', englishWords, passedWords)
@@ -163,7 +167,7 @@ export function GiftCard({
   )
 
   function pickOpenLook({ pressed }: PressableStateCallbackType) {
-    return [looks.open, pressed && looks.openPressed]
+    return [styles.open, pressed && styles.openPressed]
   }
 
   const amountLook = {
@@ -185,46 +189,46 @@ export function GiftCard({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.card, style]}>
-      <View style={looks.face}>
+    <Entrance preset={entrance} style={[styles.card, style]}>
+      <View style={styles.face}>
         <Animated.View
           aria-hidden={isOpen == false}
           inert={isOpen == false}
-          style={[looks.faceWords, amountLook]}
+          style={[styles.faceWords, amountLook]}
         >
-          <View style={looks.topLine}>
+          <View style={styles.topLine}>
             <Icon
               color="primaryForeground"
               height={18}
               name="gift"
               width={18}
             />
-            <Text style={looks.kind}>{words.giftCard}</Text>
+            <Text style={styles.kind}>{words.giftCard}</Text>
             {validUntil != null && giftCard.status != 'ended' && (
-              <Text style={looks.until}>
+              <Text style={styles.until}>
                 {words.until(writeDay(validUntil, locale))}
               </Text>
             )}
           </View>
 
-          <View ref={amountPlace} style={looks.amounts} tabIndex={-1}>
+          <View ref={amountPlace} style={styles.amounts} tabIndex={-1}>
             <Text
               style={[
-                looks.amount,
+                styles.amount,
                 { fontSize: pickAmountSize(shownAmount) },
-                isPaying == false && looks.faded,
+                isPaying == false && styles.faded,
               ]}
             >
               {shownAmount}
             </Text>
-            <Text style={looks.status}>{statusLine}</Text>
+            <Text style={styles.status}>{statusLine}</Text>
 
             {wasUsed && (
-              <View aria-hidden style={looks.track}>
-                <View style={looks.whole} />
+              <View aria-hidden style={styles.track}>
+                <View style={styles.whole} />
                 <View
                   style={[
-                    looks.left,
+                    styles.left,
                     { width: `${giftCard.shareLeft * 100}%` },
                   ]}
                 />
@@ -239,16 +243,16 @@ export function GiftCard({
           aria-hidden={isOpen}
           inert={isOpen}
           pointerEvents={pickTouches(isOpen)}
-          style={[looks.wrapping, wrappingLook]}
+          style={[styles.wrapping, wrappingLook]}
         >
-          <View style={looks.names}>
+          <View style={styles.names}>
             {to != null && (
-              <Text numberOfLines={2} style={looks.forName}>
+              <Text numberOfLines={2} style={styles.forName}>
                 {words.forName(to)}
               </Text>
             )}
             {from != null && (
-              <Text numberOfLines={1} style={looks.status}>
+              <Text numberOfLines={1} style={styles.status}>
                 {words.fromName(from)}
               </Text>
             )}
@@ -261,24 +265,24 @@ export function GiftCard({
             onPress={openCard}
           >
             <Icon color="primary" height={16} name="gift" width={16} />
-            <Text style={looks.openLabel}>{words.open}</Text>
+            <Text style={styles.openLabel}>{words.open}</Text>
           </Pressable>
         </Animated.View>
       </View>
 
       <CrossFade milliseconds={INSIDE_MILLISECONDS} name={insideName}>
         {hasInside && (
-          <View style={looks.inside}>
+          <View style={styles.inside}>
             {hasLetter && (
-              <View style={looks.letter}>
+              <View style={styles.letter}>
                 {to != null && (
-                  <Text style={looks.letterName}>{words.forName(to)}</Text>
+                  <Text style={styles.letterName}>{words.forName(to)}</Text>
                 )}
                 {message != null && (
-                  <Text style={looks.message}>{message}</Text>
+                  <Text style={styles.message}>{message}</Text>
                 )}
                 {from != null && (
-                  <Text style={looks.letterFrom}>{words.fromName(from)}</Text>
+                  <Text style={styles.letterFrom}>{words.fromName(from)}</Text>
                 )}
               </View>
             )}
@@ -288,11 +292,11 @@ export function GiftCard({
                 key={code}
                 label={words.scratchForCode}
                 words={{ reveal: words.showCode }}
-                style={looks.foil}
+                style={styles.foil}
                 {...(onCodeShow != null && { onReveal: onCodeShow })}
               >
-                <View style={looks.codeRow}>
-                  <Text selectable style={looks.code}>
+                <View style={styles.codeRow}>
+                  <Text selectable style={styles.code}>
                     {writeCodeInGroups(code)}
                   </Text>
                   <CopyButton entrance="none" text={code.trim()} />
@@ -355,8 +359,8 @@ function pickAmountSize(shownAmount: string): number {
 const INSIDE_MILLISECONDS = 420
 const FACE_HEIGHT = 192
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       alignSelf: 'stretch',
       overflow: 'hidden',
@@ -519,7 +523,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

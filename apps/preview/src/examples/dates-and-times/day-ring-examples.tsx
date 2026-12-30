@@ -25,10 +25,10 @@ export function DayRingExamples() {
           <DayRing
             defaultValue={SHIFT}
             words={{ to: copy.shiftEndLabel, from: copy.shiftStartLabel }}
-            endSign={<Text style={looks.sign}>{copy.closeSign}</Text>}
+            endSign={<Text style={styles.sign}>{copy.closeSign}</Text>}
             longest={600}
             size="sm"
-            startSign={<Text style={looks.sign}>{copy.openSign}</Text>}
+            startSign={<Text style={styles.sign}>{copy.openSign}</Text>}
           />
         </ExampleCase>
 
@@ -40,7 +40,7 @@ export function DayRingExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sign: {
     color: design.foreground,
     fontSize: 12,

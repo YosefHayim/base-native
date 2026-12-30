@@ -22,10 +22,10 @@ function TwoScreens() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <FlyingPictureRoom>
         <FlyingPictureScreen inFront={isOpen == false}>
-          <View style={looks.screen} testID="inbox">
+          <View style={styles.screen} testID="inbox">
             <InboxScreen
               conversations={inbox.conversations.map(function keepName({
                 id,
@@ -44,7 +44,7 @@ function TwoScreens() {
         </FlyingPictureScreen>
 
         {isOpen && (
-          <View style={looks.over} testID="conversation">
+          <View style={styles.over} testID="conversation">
             <FlyingPictureScreen inFront={true}>
               <ConversationScreen
                 conversationId={NOA}
@@ -143,7 +143,7 @@ export const WithLessMotion: Story = {
   play: openWithoutMotion,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 360,
     height: 640,

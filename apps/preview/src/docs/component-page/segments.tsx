@@ -85,9 +85,9 @@ export function Segments<Name extends string>({
         {...(isRadioGroup == false && buttonParts)}
         {...(isRadioGroup && readRadioParts(name))}
         style={[
-          looks.segment,
-          sign != null && looks.signSegment,
-          isChosen && chosenPlace == null && looks.plate,
+          styles.segment,
+          sign != null && styles.signSegment,
+          isChosen && chosenPlace == null && styles.plate,
         ]}
         onLayout={rememberPlace}
         onPress={function choose() {
@@ -96,7 +96,7 @@ export function Segments<Name extends string>({
       >
         {sign}
         {isSignOnly == false && (
-          <Text style={[looks.label, isChosen && looks.chosenLabel]}>
+          <Text style={[styles.label, isChosen && styles.chosenLabel]}>
             {segmentLabel}
           </Text>
         )}
@@ -107,15 +107,15 @@ export function Segments<Name extends string>({
   return (
     <View
       accessibilityLabel={label}
-      style={looks.row}
+      style={styles.row}
       {...(isRadioGroup == false && { role: 'group' })}
       {...(isRadioGroup && { role: 'radiogroup' })}
     >
       {chosenPlace != null && (
         <View
           style={[
-            looks.plate,
-            looks.thumb,
+            styles.plate,
+            styles.thumb,
             {
               width: chosenPlace.width,
               transform: [{ translateX: chosenPlace.x }],
@@ -129,7 +129,7 @@ export function Segments<Name extends string>({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

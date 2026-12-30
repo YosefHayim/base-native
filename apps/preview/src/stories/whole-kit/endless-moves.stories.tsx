@@ -24,12 +24,12 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function EndlessMoves() {
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <View testID="spinner">
         <Spinner entrance="none" />
       </View>
       <View testID="skeleton">
-        <Skeleton entrance="none" style={looks.plate} />
+        <Skeleton entrance="none" style={styles.plate} />
       </View>
       <View testID="shimmer text">
         <ShimmerText>{WAITING_WORDS}</ShimmerText>
@@ -91,7 +91,7 @@ async function movesWithoutDrawingAgain({ canvas }: PlayStep) {
   await expect(changedParts).toEqual([])
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     width: 240,
     gap: 16,
@@ -106,7 +106,7 @@ const looks = StyleSheet.create({
 
 function ShiftedSkeleton() {
   return (
-    <Skeleton entrance="none" style={[looks.plate, looks.shifted]}>
+    <Skeleton entrance="none" style={[styles.plate, styles.shifted]}>
       <Text>{WAITING_WORDS}</Text>
     </Skeleton>
   )

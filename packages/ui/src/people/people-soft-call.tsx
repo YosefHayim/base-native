@@ -167,10 +167,10 @@ export function SoftPersonOnCall({
       aria-hidden
       collapsable={false}
       ref={face}
-      style={looks.whole}
+      style={styles.whole}
       onLayout={measureRoom}
     >
-      <Animated.View style={[looks.whole, headLook]}>
+      <Animated.View style={[styles.whole, headLook]}>
         <Layer
           frame={frame}
           parts={[HairBehind]}
@@ -179,7 +179,7 @@ export function SoftPersonOnCall({
         />
       </Animated.View>
 
-      <Animated.View style={[looks.whole, bodyLook]}>
+      <Animated.View style={[styles.whole, bodyLook]}>
         <Layer
           frame={{ ...frame, top: frame.top - BODY_RISE }}
           parts={[Neck, Clothes]}
@@ -188,7 +188,7 @@ export function SoftPersonOnCall({
         />
       </Animated.View>
 
-      <Animated.View style={[looks.whole, headLook]}>
+      <Animated.View style={[styles.whole, headLook]}>
         <Layer
           frame={frame}
           parts={[Skull, Beard]}
@@ -196,7 +196,7 @@ export function SoftPersonOnCall({
           uses={PAINTS_OF_THE_HEAD}
         />
 
-        <Animated.View style={[looks.whole, faceLook]}>
+        <Animated.View style={[styles.whole, faceLook]}>
           <Layer
             frame={frame}
             parts={[EyeSockets, AgeLines, EyeWhites]}
@@ -295,7 +295,7 @@ interface MovingProps {
 }
 
 function Moving({ look, children }: MovingProps) {
-  return <Animated.View style={[looks.whole, look]}>{children}</Animated.View>
+  return <Animated.View style={[styles.whole, look]}>{children}</Animated.View>
 }
 
 interface LayerProps {
@@ -319,7 +319,7 @@ function Layer({ person, frame, parts, uses }: LayerProps) {
     <Svg
       height="100%"
       preserveAspectRatio={PERSON_IN_PICTURE}
-      style={looks.whole}
+      style={styles.whole}
       viewBox={writeViewBox(frame)}
       width="100%"
     >
@@ -333,7 +333,7 @@ function Layer({ person, frame, parts, uses }: LayerProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     ...StyleSheet.absoluteFill,
   },

@@ -20,13 +20,13 @@ export function HoverCardExamples() {
         <ExampleCase api={copy.defaultApi} name={copy.defaultName} span="half">
           <HoverCard entrance="none">
             <HoverCardTrigger>
-              <Text style={looks.name}>{copy.name}</Text>
+              <Text style={styles.name}>{copy.name}</Text>
             </HoverCardTrigger>
 
             <HoverCardContent>
-              <View style={looks.lines}>
-                <Text style={looks.firstLine}>{copy.firstLine}</Text>
-                <Text style={looks.secondLine}>{copy.secondLine}</Text>
+              <View style={styles.lines}>
+                <Text style={styles.firstLine}>{copy.firstLine}</Text>
+                <Text style={styles.secondLine}>{copy.secondLine}</Text>
               </View>
             </HoverCardContent>
           </HoverCard>
@@ -36,7 +36,7 @@ export function HoverCardExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   name: {
     color: design.foreground,
     fontSize: design.bodySize,

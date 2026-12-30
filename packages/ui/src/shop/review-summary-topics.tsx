@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { type ReviewTopic, readHappyPercent } from './review-summary-rules'
 
@@ -21,10 +21,10 @@ export function TopicChips({
   describeTopic,
   onPress,
 }: TopicChipsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.chips}>
+    <View style={styles.chips}>
       {topics.map(function drawChip(topic) {
         const isChosen = topic.id == chosenId
         const happyPercent = readHappyPercent(topic)
@@ -36,25 +36,25 @@ export function TopicChips({
             aria-selected={isChosen}
             aria-pressed={isChosen}
             key={topic.id}
-            style={[looks.chip, isChosen && looks.chosenChip]}
+            style={[styles.chip, isChosen && styles.chosenChip]}
             onPress={function filterByTopic() {
               onPress(topic.id)
             }}
           >
-            <View style={looks.words}>
-              <Text style={[looks.label, isChosen && looks.chosenLabel]}>
+            <View style={styles.words}>
+              <Text style={[styles.label, isChosen && styles.chosenLabel]}>
                 {topic.label}
               </Text>
-              <Text style={[looks.count, isChosen && looks.chosenCount]}>
+              <Text style={[styles.count, isChosen && styles.chosenCount]}>
                 {writeCount(topic.count)}
               </Text>
             </View>
 
-            <View style={[looks.track, isChosen && looks.chosenTrack]}>
+            <View style={[styles.track, isChosen && styles.chosenTrack]}>
               <View
                 style={[
-                  looks.happy,
-                  isChosen && looks.chosenHappy,
+                  styles.happy,
+                  isChosen && styles.chosenHappy,
                   { width: `${happyPercent}%` },
                 ]}
               />
@@ -69,8 +69,8 @@ export function TopicChips({
 // The chosen chip is black in light and white in dark. Grey shows on both.
 const TRACK_ON_THE_CHOICE = 'rgba(128, 128, 128, 0.7)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     chips: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -133,7 +133,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -181,10 +181,10 @@ export function ButtonStatusFace({
   }
 
   return (
-    <View style={looks.face}>
+    <View style={styles.face}>
       <Animated.View style={labelMotion}>{children}</Animated.View>
 
-      <Animated.View aria-hidden={true} style={[looks.markPlace, markMotion]}>
+      <Animated.View aria-hidden={true} style={[styles.markPlace, markMotion]}>
         <StatusMark color={color} markSide={markSide} status={lastStatus} />
       </Animated.View>
     </View>
@@ -302,7 +302,7 @@ function StatusMark({ status, color, markSide }: StatusMarkProps) {
       <Svg
         fill="none"
         height={markSide}
-        style={looks.sign}
+        style={styles.sign}
         viewBox="0 0 20 20"
         width={markSide}
       >
@@ -379,7 +379,7 @@ const ARC_SHARE = 0.28
 const RING_PART = 0.5
 const CHECK_LENGTH = 11
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   face: {
     alignItems: 'center',
     justifyContent: 'center',

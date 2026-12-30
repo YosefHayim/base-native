@@ -23,7 +23,7 @@ export function WaitingShutterExamples() {
           <WaitingShutter
             name={copy.showcase.name}
             seconds={30}
-            style={looks.shutter}
+            style={styles.shutter}
           >
             <LoopsFeed />
           </WaitingShutter>
@@ -34,7 +34,7 @@ export function WaitingShutterExamples() {
             words={ownWords}
             name={copy.showcase.name}
             seconds={60}
-            style={looks.shutter}
+            style={styles.shutter}
           >
             <LoopsFeed />
           </WaitingShutter>
@@ -46,7 +46,7 @@ export function WaitingShutterExamples() {
           <WaitingShutter
             defaultStatus="shut"
             name={copy.showcase.name}
-            style={looks.shutter}
+            style={styles.shutter}
           >
             <LoopsFeed />
           </WaitingShutter>
@@ -56,7 +56,7 @@ export function WaitingShutterExamples() {
           <WaitingShutter
             defaultStatus="open"
             name={copy.showcase.name}
-            style={looks.shutter}
+            style={styles.shutter}
           >
             <LoopsFeed />
           </WaitingShutter>
@@ -70,14 +70,14 @@ export function WaitingShutterExamples() {
           <WaitingShutter
             name={copy.longAppName}
             seconds={3600}
-            style={looks.shutter}
+            style={styles.shutter}
           >
             <LoopsFeed />
           </WaitingShutter>
         </ExampleCase>
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
-          <View style={looks.shutter}>
+          <View style={styles.shutter}>
             <DirectionProvider direction="rtl" entrance="none">
               <WaitingShutter
                 words={hebrewWords}
@@ -113,12 +113,12 @@ function ShutterWithButton() {
   }
 
   return (
-    <View style={looks.withButton}>
+    <View style={styles.withButton}>
       <WaitingShutter
         name={copy.showcase.name}
         onStatusChange={setStatus}
         status={status}
-        style={looks.shutter}
+        style={styles.shutter}
       >
         <LoopsFeed />
       </WaitingShutter>
@@ -159,7 +159,7 @@ const hebrewWords = {
   waitAgain: copy.rtlWaitAgain,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   shutter: {
     width: '100%',
     maxWidth: 320,

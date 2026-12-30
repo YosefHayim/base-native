@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -45,9 +45,9 @@ interface AlertTextProps {
 }
 
 interface AlertLook {
-  plate: Looks['defaultPlate'] | Looks['destructivePlate']
-  title: Looks['defaultTitle'] | Looks['destructiveTitle']
-  description: Looks['defaultDescription'] | Looks['destructiveDescription']
+  plate: Styles['defaultPlate'] | Styles['destructivePlate']
+  title: Styles['defaultTitle'] | Styles['destructiveTitle']
+  description: Styles['defaultDescription'] | Styles['destructiveDescription']
 }
 
 interface AlertActionButtonProps {
@@ -110,7 +110,7 @@ function createAlertActions(
     onConfirm,
     onDismiss,
   }: AlertActionFields,
-  looks: Looks,
+  styles: Styles,
 ) {
   if (layout == 'stacked') {
     return null
@@ -138,7 +138,7 @@ function createAlertActions(
       variant: 'primary',
     },
   ]
-  const actionsLook = readActionsLook(layout, looks)
+  const actionsLook = readActionsLook(layout, styles)
 
   return <View style={actionsLook}>{alertActions.map(showAlertAction)}</View>
 }
@@ -150,12 +150,15 @@ function AlertPlate({
   plateLook,
   style,
 }: AlertPlateProps): ReactElement {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   switch (layout) {
     case 'stacked':
       return (
-        <View accessibilityRole="alert" style={[looks.plate, plateLook, style]}>
+        <View
+          accessibilityRole="alert"
+          style={[styles.plate, plateLook, style]}
+        >
           {children}
         </View>
       )
@@ -164,9 +167,9 @@ function AlertPlate({
       return (
         <View
           accessibilityRole="alert"
-          style={[looks.plate, plateLook, looks.floating, style]}
+          style={[styles.plate, plateLook, styles.floating, style]}
         >
-          <View style={looks.words}>{children}</View>
+          <View style={styles.words}>{children}</View>
           {actions}
         </View>
       )
@@ -175,9 +178,9 @@ function AlertPlate({
       return (
         <View
           accessibilityRole="alert"
-          style={[looks.plate, plateLook, looks.banner, style]}
+          style={[styles.plate, plateLook, styles.banner, style]}
         >
-          <View style={looks.words}>{children}</View>
+          <View style={styles.words}>{children}</View>
           {actions}
         </View>
       )
@@ -195,8 +198,8 @@ export function Alert({
   variant = 'default',
   entrance,
 }: AlertProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickAlertLook(variant, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickAlertLook(variant, styles)
   const actions = createAlertActions(
     {
       confirmLabel,
@@ -205,7 +208,7 @@ export function Alert({
       onConfirm,
       onDismiss: onClose,
     },
-    looks,
+    styles,
   )
 
   return (
@@ -225,10 +228,10 @@ export function Alert({
 }
 
 export function AlertTitle({ children, style }: AlertTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const variant = useContext(SharedAlertVariant)
-  const chosenLook = pickAlertLook(variant, looks)
-  const alertTitleLook = [looks.title, chosenLook.title, style]
+  const chosenLook = pickAlertLook(variant, styles)
+  const alertTitleLook = [styles.title, chosenLook.title, style]
 
   return (
     <Text numberOfLines={1} style={alertTitleLook}>
@@ -238,11 +241,11 @@ export function AlertTitle({ children, style }: AlertTextProps) {
 }
 
 export function AlertDescription({ children, style }: AlertTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const variant = useContext(SharedAlertVariant)
-  const chosenLook = pickAlertLook(variant, looks)
+  const chosenLook = pickAlertLook(variant, styles)
   const alertDescriptionLook = [
-    looks.description,
+    styles.description,
     chosenLook.description,
     style,
   ]
@@ -252,11 +255,11 @@ export function AlertDescription({ children, style }: AlertTextProps) {
 
 const alertLineHeight = 20
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const defaultColors = pickAlertColors('default', design)
   const destructiveColors = pickAlertColors('destructive', design)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     plate: {
       alignSelf: 'stretch',
       gap: design.captionGap,
@@ -322,10 +325,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 export function pickAlertColors(
   variant: AlertVariant,
@@ -350,36 +353,36 @@ export function pickAlertColors(
   }
 }
 
-function pickAlertLook(variant: AlertVariant, looks: Looks): AlertLook {
+function pickAlertLook(variant: AlertVariant, styles: Styles): AlertLook {
   switch (variant) {
     case 'default':
       return {
-        plate: looks.defaultPlate,
-        title: looks.defaultTitle,
-        description: looks.defaultDescription,
+        plate: styles.defaultPlate,
+        title: styles.defaultTitle,
+        description: styles.defaultDescription,
       }
 
     case 'destructive':
       return {
-        plate: looks.destructivePlate,
-        title: looks.destructiveTitle,
-        description: looks.destructiveDescription,
+        plate: styles.destructivePlate,
+        title: styles.destructiveTitle,
+        description: styles.destructiveDescription,
       }
   }
 }
 
 function readActionsLook(
   layout: AlertLayout,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (layout == 'floating') {
-    return [looks.actions, looks.floatingActions]
+    return [styles.actions, styles.floatingActions]
   }
 
-  return looks.actions
+  return styles.actions
 }
 
 // A View does not pass color down to its text.
 const SharedAlertVariant = createContext<AlertVariant>('default')
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

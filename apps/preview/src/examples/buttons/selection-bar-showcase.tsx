@@ -128,10 +128,10 @@ export function SelectionBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <View style={looks.titles}>
+      <View style={styles.heading}>
+        <View style={styles.titles}>
           <ShowcaseTitle>{copy.inbox}</ShowcaseTitle>
-          <Text aria-live="polite" style={looks.quiet}>
+          <Text aria-live="polite" style={styles.quiet}>
             {quietLine}
           </Text>
         </View>
@@ -147,13 +147,13 @@ export function SelectionBarShowcase() {
         )}
       </View>
 
-      <View style={looks.screen}>
-        <ScrollView style={looks.list}>
+      <View style={styles.screen}>
+        <ScrollView style={styles.list}>
           {rows}
 
           {messages.length == 0 && (
-            <View style={looks.empty}>
-              <Text style={looks.quiet}>{copy.empty}</Text>
+            <View style={styles.empty}>
+              <Text style={styles.quiet}>{copy.empty}</Text>
               <Button
                 entrance="none"
                 label={copy.restore}
@@ -192,22 +192,22 @@ function MessageRow({ message, isSelected, isRead, onPress }: MessageRowProps) {
       accessibilityRole="checkbox"
       aria-checked={isSelected}
       onPress={handlePress}
-      style={looks.row}
+      style={styles.row}
     >
-      <View style={[looks.circle, isSelected && looks.chosenCircle]}>
+      <View style={[styles.circle, isSelected && styles.chosenCircle]}>
         {isSelected && (
           <Icon color="primaryForeground" height={14} name="check" width={14} />
         )}
       </View>
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         <Text
           numberOfLines={1}
-          style={[looks.sender, isRead && looks.readSender]}
+          style={[styles.sender, isRead && styles.readSender]}
         >
           {message.sender}
         </Text>
-        <Text numberOfLines={1} style={looks.quiet}>
+        <Text numberOfLines={1} style={styles.quiet}>
           {message.subject}
         </Text>
       </View>
@@ -215,7 +215,7 @@ function MessageRow({ message, isSelected, isRead, onPress }: MessageRowProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -94,7 +94,7 @@ export function CardWallet({
   words: passedWords,
   style,
 }: CardWalletProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('cardWallet', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -163,10 +163,10 @@ export function CardWallet({
   })
 
   return (
-    <View style={[looks.wallet, { height }, style]}>
-      <View style={looks.pocketShadow} />
+    <View style={[styles.wallet, { height }, style]}>
+      <View style={styles.pocketShadow} />
 
-      <View aria-label={label} role="list" style={looks.list}>
+      <View aria-label={label} role="list" style={styles.list}>
         {cards.map(function showCard(card, cardIndex) {
           const isRaised = cardIndex == raisedIndex
           const position = { cardIndex, raisedIndex, cardCount, cardHeight }
@@ -180,7 +180,7 @@ export function CardWallet({
               key={card.id}
               pointerEvents="box-none"
               role="listitem"
-              style={looks.listItem}
+              style={styles.listItem}
               {...(isRaised && isWalletOpen && pullDown)}
             >
               <WalletCard
@@ -213,7 +213,7 @@ export function CardWallet({
           aria-hidden={true}
           onResponderRelease={putCardBack}
           onStartShouldSetResponder={takeTouch}
-          style={[looks.putBackArea, { top: TOP_ROOM + cardHeight }]}
+          style={[styles.putBackArea, { top: TOP_ROOM + cardHeight }]}
         />
       )}
     </View>
@@ -233,7 +233,7 @@ function WalletCard({
   pull,
   onPress,
 }: WalletCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const [isTouched, setIsTouched] = useState(false)
   const isLifted = isTouched && isWalletOpen == false
@@ -304,22 +304,22 @@ function WalletCard({
   return (
     <Animated.View
       style={[
-        looks.card,
-        isOpen && looks.draggable,
+        styles.card,
+        isOpen && styles.draggable,
         { height, transform: [{ translateY }, { scale }] },
       ]}
     >
       {isRaised && (
-        <Animated.View style={[looks.raisedShadow, { opacity: openness }]} />
+        <Animated.View style={[styles.raisedShadow, { opacity: openness }]} />
       )}
 
       <View
         aria-hidden={isOpen == false}
         pointerEvents="none"
-        style={looks.face}
+        style={styles.face}
       >
         {card.content}
-        <View style={looks.edge} />
+        <View style={styles.edge} />
       </View>
 
       <Pressable
@@ -333,7 +333,7 @@ function WalletCard({
         onPress={onPress}
         onPressIn={handleTouch}
         onPressOut={handleTouchEnd}
-        style={[looks.pressArea, { height: pickPressHeight() }]}
+        style={[styles.pressArea, { height: pickPressHeight() }]}
       />
     </Animated.View>
   )
@@ -457,8 +457,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     wallet: {
       width: '100%',
       maxWidth: 360,
@@ -533,7 +533,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

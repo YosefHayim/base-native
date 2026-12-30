@@ -248,11 +248,11 @@ function BodyPart({
             <View
               key={name}
               style={[
-                looks.part,
+                styles.part,
                 place,
                 { backgroundColor: color, opacity },
                 border != null &&
-                  name == 'plate' && [looks.lined, { borderColor: border }],
+                  name == 'plate' && [styles.lined, { borderColor: border }],
               ]}
             >
               {name == 'plate' && children}
@@ -322,7 +322,7 @@ function Picture({
     // The box holds the place, because a drawing on the web always takes `start`
     // for the left side.
     <View
-      style={[looks.part, { top: -ROOM_AROUND, start: start - ROOM_AROUND }]}
+      style={[styles.part, { top: -ROOM_AROUND, start: start - ROOM_AROUND }]}
     >
       <Svg
         height={pictureHeight}
@@ -395,7 +395,7 @@ function findDent({ pose, box, touch }: TouchedButton): LiquidDent | null {
 
 const ROOM_AROUND = 24
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   part: {
     position: 'absolute',
     overflow: 'hidden',

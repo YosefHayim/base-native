@@ -88,7 +88,7 @@ export function MasonryShowcase() {
       <Pressable
         accessibilityLabel={work.title}
         accessibilityRole="button"
-        style={looks.work}
+        style={styles.work}
         onPress={showTitle}
       >
         <Bunch work={work} />
@@ -98,14 +98,14 @@ export function MasonryShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text aria-live="polite" style={looks.line}>
+        <Text aria-live="polite" style={styles.line}>
           {chosenTitle}
         </Text>
       </View>
 
-      <View style={looks.filters}>
+      <View style={styles.filters}>
         {filters.map(function drawFilter(filter) {
           let variant: ButtonVariant = 'ghost'
 
@@ -138,7 +138,7 @@ export function MasonryShowcase() {
         label={copy.listLabel}
         renderItem={renderWork}
         scrollHeight={380}
-        style={looks.board}
+        style={styles.board}
       />
     </ShowcaseSheet>
   )
@@ -229,7 +229,7 @@ export function Bunch({ work }: { work: Work }) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

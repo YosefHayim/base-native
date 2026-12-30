@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { Icon } from '../icons/icon'
@@ -70,7 +70,7 @@ export function TurnRuler({
   onAmountChange,
   onHeldChange,
 }: CropBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = writeDegrees(amount)
 
@@ -124,14 +124,14 @@ export function TurnRuler({
       step={0.5}
       words={words}
     >
-      <Text maxFontSizeMultiplier={1.2} style={looks.degrees}>
+      <Text maxFontSizeMultiplier={1.2} style={styles.degrees}>
         {words}
       </Text>
-      <View style={looks.ruler}>
+      <View style={styles.ruler}>
         <Svg height={TICK_AREA_HEIGHT} width="100%">
           {RULER_DEGREES.map(drawTick)}
         </Svg>
-        <View style={looks.pointer} />
+        <View style={styles.pointer} />
       </View>
     </AdjustBar>
   )
@@ -145,7 +145,7 @@ export function ZoomBar({
   onAmountChange,
   onHeldChange,
 }: ZoomBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const range = Math.max(maxZoom - 1, 0.01)
   const thumbPlace = writePercent((amount - 1) / range)
 
@@ -168,9 +168,9 @@ export function ZoomBar({
       step={0.1}
       words={`${amount.toFixed(1)}×`}
     >
-      <View style={looks.track}>
-        <View style={[looks.trackFill, { width: thumbPlace }]} />
-        <View style={[looks.thumb, { start: thumbPlace }]} />
+      <View style={styles.track}>
+        <View style={[styles.trackFill, { width: thumbPlace }]} />
+        <View style={[styles.thumb, { start: thumbPlace }]} />
       </View>
     </AdjustBar>
   )
@@ -189,7 +189,7 @@ function AdjustBar({
   onHeldChange,
   children,
 }: AdjustBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const width = useRef(0)
   const drag = useRef({ pageX: 0, across: 0, amount: 0, hasMoved: false })
 
@@ -330,7 +330,7 @@ function AdjustBar({
   }
 
   return (
-    <View {...frameTouches} style={looks.barFrame}>
+    <View {...frameTouches} style={styles.barFrame}>
       <View
         {...pictureTouches}
         accessibilityActions={ADJUST_ACTIONS}
@@ -342,7 +342,7 @@ function AdjustBar({
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onLayout={rememberWidth}
-        style={looks.bar}
+        style={styles.bar}
         tabIndex={pickTabIndex(disabled)}
       >
         <View pointerEvents="none">{children}</View>
@@ -357,13 +357,13 @@ export function CropButton({
   onPress,
   children,
 }: CropButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.button,
-      pressed && looks.buttonPressed,
-      disabled && looks.buttonResting,
+      styles.button,
+      pressed && styles.buttonPressed,
+      disabled && styles.buttonResting,
     ]
   }
 
@@ -383,11 +383,11 @@ export function CropButton({
 }
 
 export function ZoomSign({ name }: { name: 'minus' | 'plus' }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View aria-hidden={true} style={looks.zoomSign}>
+    <View aria-hidden={true} style={styles.zoomSign}>
       <Icon color={design.mutedForeground} height={16} name={name} width={16} />
     </View>
   )
@@ -435,10 +435,10 @@ function writeDegrees(degrees: number) {
   return amount
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const buttonSide = design.controlHeightLarge
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     barFrame: {
       flex: 1,
     },
@@ -514,7 +514,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Spinner } from '../feedback/spinner'
 import { Icon, type IconName } from '../icons/icon'
@@ -47,7 +47,7 @@ export function AddressSearchRow({
   onLeave,
   onPress,
 }: AddressSearchRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const spokenParts = [title]
 
   if (description != null) {
@@ -82,10 +82,10 @@ export function AddressSearchRow({
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.row,
-      rowIndex > 0 && looks.ruled,
-      isOutdated && looks.outdated,
-      pressed && looks.pressed,
+      styles.row,
+      rowIndex > 0 && styles.ruled,
+      isOutdated && styles.outdated,
+      pressed && styles.pressed,
     ]
   }
 
@@ -101,7 +101,7 @@ export function AddressSearchRow({
       onKeyDown={handleKeyDown}
       onPress={onPress}
     >
-      <View style={looks.sign}>
+      <View style={styles.sign}>
         {isBusy && <Spinner entrance="none" size="sm" />}
         {isBusy == false && (
           <Icon
@@ -113,26 +113,26 @@ export function AddressSearchRow({
         )}
       </View>
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         <HighlightText
           search={search}
-          style={looks.title}
+          style={styles.title}
           text={title}
           variant="quiet"
         />
 
         {description != null && (
-          <Text style={looks.description}>{description}</Text>
+          <Text style={styles.description}>{description}</Text>
         )}
       </View>
 
-      {distance != null && <Text style={looks.distance}>{distance}</Text>}
+      {distance != null && <Text style={styles.distance}>{distance}</Text>}
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       minHeight: 52,
       flexDirection: 'row',
@@ -177,7 +177,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -90,9 +90,9 @@ export function SeatMapShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <SeatMap
@@ -105,9 +105,9 @@ export function SeatMapShowcase() {
       />
 
       {bookedIds.length == 0 && (
-        <View style={looks.checkout}>
-          <Text style={looks.total}>{total}</Text>
-          <View style={looks.book}>
+        <View style={styles.checkout}>
+          <Text style={styles.total}>{total}</Text>
+          <View style={styles.book}>
             <Button
               disabled={hasChosen == false}
               entrance="none"
@@ -119,8 +119,8 @@ export function SeatMapShowcase() {
       )}
 
       {bookedIds.length > 0 && (
-        <View style={looks.checkout}>
-          <Text style={looks.booked}>
+        <View style={styles.checkout}>
+          <Text style={styles.booked}>
             {`${copy.showcaseBooked} ${joinSeats(bookedIds)}`}
           </Text>
           <Button
@@ -135,7 +135,7 @@ export function SeatMapShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

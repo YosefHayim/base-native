@@ -111,13 +111,13 @@ function HomeTileFace({ icon, label, isOn }: HomeTile) {
   }
 
   return (
-    <View style={[looks.tile, { backgroundColor: plate }]}>
+    <View style={[styles.tile, { backgroundColor: plate }]}>
       <Icon color={ink} height={22} name={icon} width={22} />
       <View>
-        <Text numberOfLines={1} style={[looks.name, { color: ink }]}>
+        <Text numberOfLines={1} style={[styles.name, { color: ink }]}>
           {label}
         </Text>
-        <Text style={[looks.state, { color: ink }]}>{state}</Text>
+        <Text style={[styles.state, { color: ink }]}>{state}</Text>
       </View>
     </View>
   )
@@ -131,7 +131,7 @@ const FIXED_COVER = CABIN_PHOTOS.slice(1, 10).map(
   },
 )
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tile: {
     flex: 1,
     justifyContent: 'space-between',

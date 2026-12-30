@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import { Button, type ButtonStatus } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { focusFirstButton } from '../device/undo-focus'
@@ -108,7 +108,7 @@ export function SectionFooter({
   entrance,
 }: SectionFooterProps) {
   const words = useWords('sectionFooter', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const barRef = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)
   const [hasJustSaved, setHasJustSaved] = useState(false)
@@ -208,22 +208,22 @@ export function SectionFooter({
   }
 
   return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.footer, style]}>
+    <Entrance preset={entrance} style={styles.fill}>
+      <View style={[styles.footer, style]}>
         <RisingWindow isOpen={view != 'rest'}>
-          <View ref={barRef} style={looks.bar}>
+          <View ref={barRef} style={styles.bar}>
             <CrossFade name={pickSheet(view)}>
               {view == 'saved' && (
-                <View style={looks.saved}>
+                <View style={styles.saved}>
                   <CheckMark />
-                  <Text style={looks.strong}>{words.saved}</Text>
+                  <Text style={styles.strong}>{words.saved}</Text>
                 </View>
               )}
 
               {view != 'saved' && (
                 <View>
                   <RisingWindow followsContent isOpen={isListOpen}>
-                    <ScrollView style={looks.list}>
+                    <ScrollView style={styles.list}>
                       {shownChanges.map(function toRow(change) {
                         return (
                           <ChangeRow
@@ -237,14 +237,14 @@ export function SectionFooter({
                     </ScrollView>
                   </RisingWindow>
 
-                  <View style={looks.line}>
+                  <View style={styles.line}>
                     <Summary
                       changes={shownChanges}
                       isListOpen={isListOpen}
                       onToggleList={toggleList}
                     />
 
-                    <View style={looks.answers}>
+                    <View style={styles.answers}>
                       <Button
                         disabled={isSending}
                         entrance="none"
@@ -260,13 +260,13 @@ export function SectionFooter({
                         label={saveWords}
                         onPress={save}
                         status={saveStatus}
-                        style={looks.save}
+                        style={styles.save}
                       />
                     </View>
                   </View>
 
                   {problem != null && (
-                    <Text style={looks.problem}>{problem.message}</Text>
+                    <Text style={styles.problem}>{problem.message}</Text>
                   )}
                 </View>
               )}
@@ -276,7 +276,7 @@ export function SectionFooter({
 
         {note != null && (
           <RisingWindow isOpen={view == 'rest'}>
-            <Text style={looks.note}>{note}</Text>
+            <Text style={styles.note}>{note}</Text>
           </RisingWindow>
         )}
 
@@ -288,14 +288,14 @@ export function SectionFooter({
 
 function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
   const words = useWords('sectionFooter', englishWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const turn = useShare(isListOpen, 'front')
   const [onlyChange] = changes
 
   if (changes.length == 1 && onlyChange != null) {
     return (
-      <View style={looks.summary}>
-        <Text numberOfLines={1} style={looks.quiet}>
+      <View style={styles.summary}>
+        <Text numberOfLines={1} style={styles.quiet}>
           {onlyChange.label}
         </Text>
         <OldToNew change={onlyChange} />
@@ -304,7 +304,7 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
   }
 
   function pickSummaryLook({ pressed }: PressableStateCallbackType) {
-    return [looks.summary, pressed && looks.pressed]
+    return [styles.summary, pressed && styles.pressed]
   }
 
   return (
@@ -314,8 +314,8 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
       onPress={onToggleList}
       style={pickSummaryLook}
     >
-      <View style={looks.firstLine}>
-        <MovingNumber numberOfLines={1} style={looks.strong}>
+      <View style={styles.firstLine}>
+        <MovingNumber numberOfLines={1} style={styles.strong}>
           {words.changes(changes.length)}
         </MovingNumber>
 
@@ -329,7 +329,7 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
         </View>
       </View>
 
-      <Text numberOfLines={1} style={looks.quiet}>
+      <Text numberOfLines={1} style={styles.quiet}>
         {listChangeLabels(changes)}
       </Text>
     </Pressable>
@@ -338,16 +338,16 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
 
 function ChangeRow({ change, isSaving, onUndo }: ChangeRowProps) {
   const words = useWords('sectionFooter', englishWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function undoThis() {
     onUndo(change.id)
   }
 
   return (
-    <View style={looks.row}>
-      <View style={looks.summaryWords}>
-        <Text numberOfLines={1} style={looks.quiet}>
+    <View style={styles.row}>
+      <View style={styles.summaryWords}>
+        <Text numberOfLines={1} style={styles.quiet}>
           {change.label}
         </Text>
         <OldToNew change={change} />
@@ -367,7 +367,7 @@ function ChangeRow({ change, isSaving, onUndo }: ChangeRowProps) {
 }
 
 function OldToNew({ change }: ChangeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   let arrow: IconName = 'arrow-right'
 
@@ -376,16 +376,16 @@ function OldToNew({ change }: ChangeProps) {
   }
 
   return (
-    <View style={looks.firstLine}>
+    <View style={styles.firstLine}>
       {change.from != null && (
         <>
-          <Text numberOfLines={1} style={looks.old}>
+          <Text numberOfLines={1} style={styles.old}>
             {change.from}
           </Text>
           <Icon color="mutedForeground" height={14} name={arrow} width={14} />
         </>
       )}
-      <Text numberOfLines={1} style={looks.strong}>
+      <Text numberOfLines={1} style={styles.strong}>
         {change.to}
       </Text>
     </View>
@@ -409,13 +409,13 @@ const COMFORTABLE_SUMMARY_WIDTH = 132
 // The words take the room that is left, and an own line belongs to the buttons.
 const TAKES_MOST_ROOM = 1000
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const words = {
     fontSize: design.labelSize,
     lineHeight: design.labelSize + 6,
   }
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     fill: {
       width: '100%',
     },
@@ -520,7 +520,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

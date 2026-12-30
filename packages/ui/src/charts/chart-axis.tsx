@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { CHANGE_MILLISECONDS } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CrossFade } from '../motion/cross-fade'
@@ -53,19 +53,19 @@ export const LABEL_LINE_HEIGHT = 16
 const NARROWEST_CATEGORY = 46
 
 export function ChartLegendRow({ series, isLine }: ChartLegendRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.legend}>
+    <View style={styles.legend}>
       {series.map(function showName(oneSeries, seriesIndex) {
         return (
-          <View key={oneSeries.name} style={looks.legendName}>
+          <View key={oneSeries.name} style={styles.legendName}>
             <ChartSwatch
               color={oneSeries.color}
               isLine={isLine}
               seriesIndex={seriesIndex}
             />
-            <Text style={looks.name}>{oneSeries.name}</Text>
+            <Text style={styles.name}>{oneSeries.name}</Text>
           </View>
         )
       })}
@@ -78,10 +78,10 @@ export function TickColumn({
   size,
   writeAmount = writeTick,
 }: TickColumnProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.tickColumn}>
+    <View style={styles.tickColumn}>
       {scale.ticks.map(function showTick(tick) {
         return (
           <TickBesidePlot
@@ -97,21 +97,21 @@ export function TickColumn({
 }
 
 function TickBesidePlot({ tick, size, writeAmount }: TickBesidePlotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const place = {
     top: readAmountY(tick.amount, size) - LABEL_LINE_HEIGHT / 2,
     opacity: fadeBeyondPlot(tick, size),
   }
 
   return (
-    <Text numberOfLines={1} style={[looks.tick, looks.tickBesidePlot, place]}>
+    <Text numberOfLines={1} style={[styles.tick, styles.tickBesidePlot, place]}>
       {writeAmount(tick.amount)}
     </Text>
   )
 }
 
 export function LevelLines({ scale, size }: AxisProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return scale.ticks.map(function showLine(tick) {
     const place = {
@@ -119,32 +119,32 @@ export function LevelLines({ scale, size }: AxisProps) {
       opacity: fadeBeyondPlot(tick, size),
     }
 
-    return <View key={tick.amount} style={[looks.levelLine, place]} />
+    return <View key={tick.amount} style={[styles.levelLine, place]} />
   })
 }
 
 export function UprightLines({ scale, size }: AxisProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.insidePads}>
+    <View style={styles.insidePads}>
       {scale.ticks.map(function showLine(tick) {
         const place = {
           start: writePercent(readShare(tick.amount, size)),
           opacity: fadeBeyondPlot(tick, size),
         }
 
-        return <View key={tick.amount} style={[looks.uprightLine, place]} />
+        return <View key={tick.amount} style={[styles.uprightLine, place]} />
       })}
     </View>
   )
 }
 
 export function TickRow({ scale, size }: AxisProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.tickRow}>
+    <View style={styles.tickRow}>
       {scale.ticks.map(function showTick(tick) {
         return <TickBelowPlot key={tick.amount} size={size} tick={tick} />
       })}
@@ -154,7 +154,7 @@ export function TickRow({ scale, size }: AxisProps) {
 
 // Zero starts at its line and the peak ends at its line, so none hangs out.
 function TickBelowPlot({ tick, size }: TickProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const share = readShare(tick.amount, size)
   let shift = writePercent(-share)
@@ -170,7 +170,7 @@ function TickBelowPlot({ tick, size }: TickProps) {
   }
 
   return (
-    <Text style={[looks.tick, looks.tickBelowPlot, place]}>
+    <Text style={[styles.tick, styles.tickBelowPlot, place]}>
       {writeTick(tick.amount)}
     </Text>
   )
@@ -181,7 +181,7 @@ function writePercent(share: number): `${number}%` {
 }
 
 export function LabelRow({ labels, plotWidth }: LabelsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const slotWidth = plotWidth / labels.length
   const isCrowded = slotWidth < NARROWEST_CATEGORY
   const doubleSlot = { width: slotWidth * 2 }
@@ -190,17 +190,17 @@ export function LabelRow({ labels, plotWidth }: LabelsProps) {
   const isHidden = plotWidth <= 0
 
   return (
-    <View style={[looks.labelRow, isHidden && looks.hidden]}>
+    <View style={[styles.labelRow, isHidden && styles.hidden]}>
       {labels.map(function showLabel(label, slot) {
         // A narrow plot names every second place, each across two slots.
         const isNamed = isCrowded == false || slot % 2 == 0
 
         return (
-          <View key={label} style={looks.labelSlot}>
+          <View key={label} style={styles.labelSlot}>
             {isNamed && (
               <Text
                 style={[
-                  looks.label,
+                  styles.label,
                   isCrowded && isHidden == false && doubleSlot,
                 ]}
               >
@@ -215,19 +215,19 @@ export function LabelRow({ labels, plotWidth }: LabelsProps) {
 }
 
 export function SideLabels({ labels }: Pick<LabelsProps, 'labels'>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <CrossFade
       milliseconds={CHANGE_MILLISECONDS}
       name={labels.join(', ')}
-      style={looks.sideColumn}
+      style={styles.sideColumn}
     >
-      <View style={looks.sideLabels}>
+      <View style={styles.sideLabels}>
         {labels.map(function showLabel(label) {
           return (
-            <View key={label} style={looks.sideLabelSlot}>
-              <Text style={looks.sideLabel}>{label}</Text>
+            <View key={label} style={styles.sideLabelSlot}>
+              <Text style={styles.sideLabel}>{label}</Text>
             </View>
           )
         })}
@@ -236,8 +236,8 @@ export function SideLabels({ labels }: Pick<LabelsProps, 'labels'>) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     legend: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -333,7 +333,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

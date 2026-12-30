@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -76,7 +76,7 @@ export function ThreadLayer({
   openPartIndex,
   textLook,
 }: ThreadLayerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMeasured = lines.length > 0
   const opacity = useMovingNumber(Number(isMeasured), SHOW_MILLISECONDS)
 
@@ -114,7 +114,7 @@ export function ThreadLayer({
     }
 
     return (
-      <View key={line.y} style={[looks.line, { top: line.y }]}>
+      <View key={line.y} style={[styles.line, { top: line.y }]}>
         {pieces.map(renderPiece)}
       </View>
     )
@@ -124,7 +124,7 @@ export function ThreadLayer({
     <Animated.View
       aria-hidden={true}
       pointerEvents="none"
-      style={[looks.layer, { opacity }]}
+      style={[styles.layer, { opacity }]}
     >
       {lines.map(renderLine)}
     </Animated.View>
@@ -132,7 +132,7 @@ export function ThreadLayer({
 }
 
 function Piece({ text, confidence, isOpen, textLook }: PieceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // A phone leaves a space at the end of a text out of its width.
   const measuredText = text.replaceAll(' ', HARD_SPACE)
 
@@ -140,12 +140,12 @@ function Piece({ text, confidence, isOpen, textLook }: PieceProps) {
     <View>
       {confidence != 'sure' && <Highlight isOpen={isOpen} />}
 
-      <Text numberOfLines={1} style={[textLook, looks.unseen]}>
+      <Text numberOfLines={1} style={[textLook, styles.unseen]}>
         {measuredText}
       </Text>
 
       {confidence != 'sure' && (
-        <View style={looks.underline}>
+        <View style={styles.underline}>
           <Thread confidence={confidence} direction="horizontal" />
         </View>
       )}
@@ -154,13 +154,13 @@ function Piece({ text, confidence, isOpen, textLook }: PieceProps) {
 }
 
 function Highlight({ isOpen }: HighlightProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const opacity = useMovingNumber(
     Number(isOpen) * HIGHLIGHT_OPACITY,
     HIGHLIGHT_MILLISECONDS,
   )
 
-  return <Animated.View style={[looks.highlight, { opacity }]} />
+  return <Animated.View style={[styles.highlight, { opacity }]} />
 }
 
 // The less sure the words are, the further the thread has come apart.
@@ -185,7 +185,7 @@ interface WholeThreadProps {
 }
 
 function WholeThread({ direction }: WholeThreadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const drawing = useMovingNumber(1, DRAW_MILLISECONDS, 0)
   const drawnShare = drawing.interpolate({
     inputRange: [0, 1],
@@ -194,17 +194,17 @@ function WholeThread({ direction }: WholeThreadProps) {
 
   if (direction == 'vertical') {
     return (
-      <Animated.View style={[looks.wholeVertical, { height: drawnShare }]} />
+      <Animated.View style={[styles.wholeVertical, { height: drawnShare }]} />
     )
   }
 
   return (
-    <Animated.View style={[looks.wholeHorizontal, { width: drawnShare }]} />
+    <Animated.View style={[styles.wholeHorizontal, { width: drawnShare }]} />
   )
 }
 
 function Strands({ weave, direction }: StrandsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [length, setLength] = useState(0)
   const strands = placeStrands(length, weave)
@@ -244,7 +244,7 @@ function Strands({ weave, direction }: StrandsProps) {
   }
 
   return (
-    <View onLayout={rememberLength} style={looks.strands}>
+    <View onLayout={rememberLength} style={styles.strands}>
       <Svg height="100%" style={StyleSheet.absoluteFill} width="100%">
         {strands.map(renderStrand)}
       </Svg>
@@ -377,8 +377,8 @@ const HARD_SPACE = '\u00A0'
 const FIRST_HEBREW = '\u0590'
 const LAST_ARABIC = '\u08FF'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     layer: {
       position: 'absolute',
       top: 0,
@@ -426,7 +426,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

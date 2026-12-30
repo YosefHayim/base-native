@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
 import { useFieldFocus } from '../hooks/use-field-focus'
@@ -24,16 +24,16 @@ interface TitleBarProps {
 }
 
 export function TitleBar({ title, description, children }: TitleBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.titleBar}>
-      <View style={looks.titleWords}>
-        <Text accessibilityRole="header" numberOfLines={1} style={looks.title}>
+    <View style={styles.titleBar}>
+      <View style={styles.titleWords}>
+        <Text accessibilityRole="header" numberOfLines={1} style={styles.title}>
           {title}
         </Text>
         {description != null && (
-          <Text numberOfLines={1} style={looks.description}>
+          <Text numberOfLines={1} style={styles.description}>
             {description}
           </Text>
         )}
@@ -67,7 +67,7 @@ export function SearchRow({
   onClose,
   words,
 }: SearchRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { isFocused, enterField, leaveField } = useFieldFocus()
   const hasHits = hitCount > 0
@@ -108,7 +108,7 @@ export function SearchRow({
   return (
     <View
       onKeyDownCapture={handleKeyDown}
-      style={[looks.searchRow, isFocused && looks.searchRowInUse]}
+      style={[styles.searchRow, isFocused && styles.searchRowInUse]}
     >
       <Announcement words={line} />
 
@@ -124,7 +124,7 @@ export function SearchRow({
         placeholder={words.search}
         placeholderTextColor={design.mutedForeground}
         returnKeyType="search"
-        style={looks.searchField}
+        style={styles.searchField}
         submitBehavior="submit"
         value={search}
       />
@@ -132,9 +132,9 @@ export function SearchRow({
       {searching && (
         <Spinner entrance="none" label={words.searching} size="sm" />
       )}
-      {searching == false && <Text style={looks.hitLine}>{line}</Text>}
+      {searching == false && <Text style={styles.hitLine}>{line}</Text>}
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <ViewerButton
           disabled={hasHits == false}
           icon="chevron-up"
@@ -184,7 +184,7 @@ export function FootBar({
   isNarrow,
   words,
 }: FootBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let smallPagesLabel = words.showPages
 
   if (hasSmallPages) {
@@ -196,7 +196,7 @@ export function FootBar({
   }
 
   return (
-    <View style={looks.footBar}>
+    <View style={styles.footBar}>
       <ViewerButton
         icon="grid"
         isOn={hasSmallPages}
@@ -211,9 +211,9 @@ export function FootBar({
         pageNumber={pageNumber}
       />
 
-      <View style={looks.space} />
+      <View style={styles.space} />
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <ViewerButton
           disabled={canZoomOut == false}
           icon="minus"
@@ -225,9 +225,9 @@ export function FootBar({
             accessibilityLabel={`${words.zoomBack}, ${Math.round(zoom * 100)}%`}
             accessibilityRole="button"
             onPress={onZoomBack}
-            style={looks.zoomPress}
+            style={styles.zoomPress}
           >
-            <Text style={looks.zoom}>{`${Math.round(zoom * 100)}%`}</Text>
+            <Text style={styles.zoom}>{`${Math.round(zoom * 100)}%`}</Text>
           </Pressable>
         )}
         <ViewerButton
@@ -255,7 +255,7 @@ function PageField({
   onPageChange,
   words,
 }: PageFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [typedText, setTypedText] = useState<string | null>(null)
 
@@ -277,11 +277,14 @@ function PageField({
   }
 
   return (
-    <View style={looks.pageField}>
-      <View style={[looks.pagePlace, { width: readFieldWidth(pageCount) }]}>
+    <View style={styles.pageField}>
+      <View style={[styles.pagePlace, { width: readFieldWidth(pageCount) }]}>
         <View
           pointerEvents="none"
-          style={[looks.pagePlate, typedText != null && looks.pagePlateFocused]}
+          style={[
+            styles.pagePlate,
+            typedText != null && styles.pagePlateFocused,
+          ]}
         />
         <TextInput
           accessibilityLabel={words.formatPage(pageNumber, pageCount)}
@@ -294,12 +297,12 @@ function PageField({
           placeholder={String(pageNumber)}
           placeholderTextColor={design.mutedForeground}
           returnKeyType="go"
-          style={looks.pageNumber}
+          style={styles.pageNumber}
           submitBehavior="blurAndSubmit"
           value={typedText ?? String(pageNumber)}
         />
       </View>
-      <Text style={looks.pageCount}>{`/ ${pageCount}`}</Text>
+      <Text style={styles.pageCount}>{`/ ${pageCount}`}</Text>
     </View>
   )
 }
@@ -323,15 +326,15 @@ export function ViewerButton({
   disabled = false,
   onPress,
 }: ViewerButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.button,
-      isOn && looks.buttonOn,
-      pressed && looks.buttonPressed,
-      disabled && looks.disabled,
+      styles.button,
+      isOn && styles.buttonOn,
+      pressed && styles.buttonPressed,
+      disabled && styles.disabled,
     ]
   }
 
@@ -352,8 +355,8 @@ export function ViewerButton({
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     titleBar: {
       minHeight: 56,
       flexDirection: 'row',
@@ -493,7 +496,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

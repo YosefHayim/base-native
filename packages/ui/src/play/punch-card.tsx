@@ -8,7 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -93,7 +97,7 @@ export function PunchCard({
   words: passedWords,
   style,
 }: PunchCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const words = useWords('punchCard', englishWords, passedWords)
@@ -271,7 +275,7 @@ export function PunchCard({
   } as const
 
   return (
-    <View style={[looks.frame, style]}>
+    <View style={[styles.frame, style]}>
       <Animated.View style={cardMovement}>
         <Pressable
           accessibilityLabel={`${title}, ${reward}, ${spokenCount}`}
@@ -280,34 +284,34 @@ export function PunchCard({
           aria-disabled={canPunch == false}
           disabled={isPunchable == false || disabled}
           style={[
-            looks.card,
-            canPunch && looks.punchable,
-            disabled && looks.disabled,
+            styles.card,
+            canPunch && styles.punchable,
+            disabled && styles.disabled,
           ]}
           {...(isPunchable && buttonParts)}
         >
-          <Text numberOfLines={2} style={looks.title}>
+          <Text numberOfLines={2} style={styles.title}>
             {title}
           </Text>
 
-          <View style={looks.rows}>
+          <View style={styles.rows}>
             {rows.map(function drawRow(holes) {
               const emptyPlaces = columns - holes.length
 
               return (
-                <View key={holes[0]} style={looks.row}>
+                <View key={holes[0]} style={styles.row}>
                   {holes.map(drawHole)}
                   {listNewHoles(0, emptyPlaces).map(function leaveRoom(place) {
-                    return <View key={`empty ${place}`} style={looks.empty} />
+                    return <View key={`empty ${place}`} style={styles.empty} />
                   })}
                 </View>
               )
             })}
           </View>
 
-          <View style={looks.foot}>
-            <Text style={looks.left}>{leftWords}</Text>
-            <Text style={looks.reward}>{reward}</Text>
+          <View style={styles.foot}>
+            <Text style={styles.left}>{leftWords}</Text>
+            <Text style={styles.reward}>{reward}</Text>
           </View>
         </Pressable>
       </Animated.View>
@@ -327,8 +331,8 @@ function listRows(total: number, columns: number): number[][] {
   return rows
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       maxWidth: 380,
@@ -390,7 +394,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

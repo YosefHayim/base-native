@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -50,7 +50,7 @@ export function TypingDots({
   words: passedWords,
   style,
 }: TypingDotsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('typingDots', englishTypingDotsWords, passedWords)
   const isWriting = people.length > 0
 
@@ -71,7 +71,7 @@ export function TypingDots({
   const drawnWords = writeSentence(drawnPeople)
 
   return (
-    <View style={[looks.outside, style]}>
+    <View style={[styles.outside, style]}>
       <Announcement words={spokenWords} />
 
       <Fold open={isWriting}>
@@ -79,19 +79,19 @@ export function TypingDots({
           accessibilityLabel={drawnWords}
           accessible={true}
           role="img"
-          style={looks.row}
+          style={styles.row}
         >
           {hasAvatars && <Writers people={drawnPeople} />}
 
           {layout == 'bubble' && (
-            <View style={looks.bubble}>
+            <View style={styles.bubble}>
               <Dots isMoving={isWriting} />
             </View>
           )}
 
           {layout == 'line' && (
             <>
-              <Text numberOfLines={1} style={looks.words}>
+              <Text numberOfLines={1} style={styles.words}>
                 {drawnWords}
               </Text>
               <Dots isMoving={isWriting} />
@@ -108,11 +108,11 @@ interface WritersProps {
 }
 
 function Writers({ people }: WritersProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const shownPeople = people.slice(0, MOST_AVATARS)
 
   return (
-    <AvatarGroup style={looks.writers}>
+    <AvatarGroup style={styles.writers}>
       {shownPeople.map(function showWriter(person) {
         return (
           <Avatar
@@ -136,7 +136,7 @@ interface DotsProps {
 }
 
 function Dots({ isMoving }: DotsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const round = useAnimatedValue(0)
 
@@ -166,13 +166,13 @@ function Dots({ isMoving }: DotsProps) {
   )
 
   return (
-    <View style={looks.dots}>
+    <View style={styles.dots}>
       {DOT_NUMBERS.map(function showDot(dotNumber) {
         return (
           <Animated.View
             key={dotNumber}
             style={[
-              looks.dot,
+              styles.dot,
               isMotionReduced == false && describeDot(round, dotNumber),
             ]}
           />
@@ -217,8 +217,8 @@ function readName(person: TypingPerson): string {
   return person.name
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
     },
@@ -259,7 +259,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

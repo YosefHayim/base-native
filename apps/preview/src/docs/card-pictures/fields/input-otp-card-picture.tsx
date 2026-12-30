@@ -22,7 +22,7 @@ export function InputOtpCardPicture() {
       cardPictureHeight={otpCardPictureHeight}
       cardPictureWidth={otpCardPictureWidth}
     >
-      <View style={looks.code}>
+      <View style={styles.code}>
         <Label entrance="none">{copy.fieldLabel}</Label>
 
         <InputOTP entrance="none" maxLength={codeLength}>
@@ -35,7 +35,7 @@ export function InputOtpCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   code: {
     alignItems: 'flex-start',
     gap: design.captionGap,

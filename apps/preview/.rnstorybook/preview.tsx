@@ -6,7 +6,7 @@ const storyPadding = 24
 
 function padStory(Story: () => ReactNode) {
   return (
-    <View style={looks.pad}>
+    <View style={styles.pad}>
       <Story />
     </View>
   )
@@ -18,7 +18,7 @@ const preview: Preview = {
 
 export default preview
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pad: {
     flex: 1,
     padding: storyPadding,

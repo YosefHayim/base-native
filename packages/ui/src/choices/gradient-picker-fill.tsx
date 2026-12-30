@@ -32,7 +32,7 @@ export function GradientFill({ value, style }: GradientFillProps) {
   const thread = layThread(value, EDGE_TO_EDGE)
 
   return (
-    <View pointerEvents="none" style={[looks.fill, style]}>
+    <View pointerEvents="none" style={[styles.fill, style]}>
       <GradientDrawing thread={thread} value={value} />
     </View>
   )
@@ -92,7 +92,7 @@ function writeShare(share: number) {
   return `${share * 100}%`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   fill: {
     overflow: 'hidden',
   },

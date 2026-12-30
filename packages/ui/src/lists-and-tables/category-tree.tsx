@@ -8,7 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -87,7 +91,7 @@ export function CategoryTree({
   const [lastFocusedId, setLastFocusedId] = useState<string | null>(null)
 
   const rowViews = useRef(new Map<string, ViewInstance>())
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const words = useWords('categoryTree', englishWords, passedWords)
@@ -215,14 +219,14 @@ export function CategoryTree({
 
   if (rows.length == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.frame, style]}>
-        <Text style={looks.empty}>{words.empty}</Text>
+      <Entrance preset={entrance} style={[styles.frame, style]}>
+        <Text style={styles.empty}>{words.empty}</Text>
       </Entrance>
     )
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View aria-label={label} role="tree" {...SEVERAL_CAN_BE_PICKED}>
         {[...rows.entries()].map(showRow)}
       </View>
@@ -240,8 +244,8 @@ function hasShortcutKey({ nativeEvent }: KeyDownEvent): boolean {
   return altKey || ctrlKey || metaKey
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -253,7 +257,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

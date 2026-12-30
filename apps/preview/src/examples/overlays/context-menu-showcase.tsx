@@ -33,7 +33,7 @@ export function ContextMenuShowcase() {
   if (isDeleted) {
     return (
       <ShowcaseSheet view="deleted">
-        <Text style={looks.line}>{copy.showcase.deleted}</Text>
+        <Text style={styles.line}>{copy.showcase.deleted}</Text>
         <Button
           entrance="none"
           label={copy.showcase.restore}
@@ -54,14 +54,14 @@ export function ContextMenuShowcase() {
 
   return (
     <ShowcaseSheet view="file">
-      <Text style={looks.line}>{copy.showcase.hint}</Text>
+      <Text style={styles.line}>{copy.showcase.hint}</Text>
 
       <ContextMenu entrance="none">
-        <ContextMenuTrigger style={looks.file}>
-          <View style={looks.words}>
-            <Text style={looks.title}>{copy.showcase.file}</Text>
+        <ContextMenuTrigger style={styles.file}>
+          <View style={styles.words}>
+            <Text style={styles.title}>{copy.showcase.file}</Text>
             <CrossFade name={fileLine}>
-              <Text style={looks.line}>{fileLine}</Text>
+              <Text style={styles.line}>{fileLine}</Text>
             </CrossFade>
           </View>
         </ContextMenuTrigger>
@@ -82,7 +82,7 @@ export function ContextMenuShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

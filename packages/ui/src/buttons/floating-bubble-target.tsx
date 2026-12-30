@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { Icon } from '../icons/icon'
 import { mix } from '../motion/growing-shape'
@@ -32,7 +32,7 @@ export function FloatingBubbleTarget({
   corner,
   bubbleSide,
 }: FloatingBubbleTargetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const rise = Number(isShown)
   const hit = Number(isShown && isHit)
 
@@ -75,7 +75,7 @@ export function FloatingBubbleTarget({
     <View
       aria-hidden={true}
       style={[
-        looks.target,
+        styles.target,
         {
           left: corner.x + (bubbleSide - side) / 2,
           top: corner.y + (bubbleSide - side) / 2,
@@ -87,7 +87,7 @@ export function FloatingBubbleTarget({
         },
       ]}
     >
-      <View style={[looks.hitPlate, { opacity: redShare }]} />
+      <View style={[styles.hitPlate, { opacity: redShare }]} />
       <Icon color="foreground" height={20} name="close" width={20} />
     </View>
   )
@@ -106,8 +106,8 @@ export const RESTING_SIDE = 52
 const RING_ROOM = 18
 const RISE = 48
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     target: {
       position: 'absolute',
       alignItems: 'center',
@@ -125,7 +125,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -10,14 +10,14 @@ import copy from '@/copy/hover-card.json'
 
 export function HoverCardCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <HoverCard defaultOpen entrance="none">
         <HoverCardTrigger>
-          <Text style={looks.name}>{copy.name}</Text>
+          <Text style={styles.name}>{copy.name}</Text>
         </HoverCardTrigger>
 
         <HoverCardContent>
-          <Text style={looks.line}>{copy.firstLine}</Text>
+          <Text style={styles.line}>{copy.firstLine}</Text>
         </HoverCardContent>
       </HoverCard>
     </View>
@@ -26,7 +26,7 @@ export function HoverCardCardPicture() {
 
 const plateHeight = 120
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignItems: 'center',
     height: plateHeight,

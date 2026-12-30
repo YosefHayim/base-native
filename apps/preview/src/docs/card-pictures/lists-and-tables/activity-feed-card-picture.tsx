@@ -11,7 +11,7 @@ export function ActivityFeedCardPicture() {
       cardPictureHeight={feedCardPictureHeight}
       cardPictureWidth={feedCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <ActivityFeed entrance="none" items={twoItems} />
       </View>
     </FittedCardPicture>
@@ -22,7 +22,7 @@ const feedCardPictureWidth = 290
 const feedCardPictureHeight = 200
 const twoItems = copy.items.slice(0, 2)
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',

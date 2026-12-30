@@ -46,7 +46,7 @@ function AppThatTakesNothing({ showControl }: AppProps) {
   }
 
   return (
-    <View style={looks.app}>
+    <View style={styles.app}>
       {showControl(isPassingValue)}
       <Button label={STOP_PASSING} onPress={stopPassing} />
     </View>
@@ -188,7 +188,7 @@ function showCropper() {
             defaultValue={WHOLE_PHOTO}
             onValueChange={tellApp}
             photoRatio={1}
-            picture={<View style={looks.photo} />}
+            picture={<View style={styles.photo} />}
             {...(isPassingValue && { value: HALF_OF_THE_PHOTO })}
           />
         )
@@ -253,7 +253,7 @@ async function staysInTheList({ canvas, userEvent }: PlayStep) {
   ).toBeVisible()
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     gap: 24,
     width: 340,

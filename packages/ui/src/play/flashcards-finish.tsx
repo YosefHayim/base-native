@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { Flashcard } from './flashcards-card'
 import {
@@ -28,7 +28,7 @@ export function FlashcardsFinish({
   onPractice,
   onStartOver,
 }: FlashcardsFinishProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const cardIds = cards.map(function readId(card) {
     return card.id
   })
@@ -44,28 +44,28 @@ export function FlashcardsFinish({
   }
 
   return (
-    <View style={looks.outside}>
-      <View style={looks.words}>
-        <Text aria-level={3} role="heading" style={looks.title}>
+    <View style={styles.outside}>
+      <View style={styles.words}>
+        <Text aria-level={3} role="heading" style={styles.title}>
           {words.finished(total)}
         </Text>
-        <Text style={looks.line}>{words.knownAtOnce(knownAtOnce)}</Text>
+        <Text style={styles.line}>{words.knownAtOnce(knownAtOnce)}</Text>
       </View>
 
       {hardCards.length > 0 && (
-        <View style={looks.rows}>
+        <View style={styles.rows}>
           {hardCards.map(function showHardCard(card) {
             return (
-              <View key={card.id} style={looks.row}>
-                <View style={looks.sides}>
-                  <Text numberOfLines={1} style={looks.front}>
+              <View key={card.id} style={styles.row}>
+                <View style={styles.sides}>
+                  <Text numberOfLines={1} style={styles.front}>
                     {card.front}
                   </Text>
-                  <Text numberOfLines={1} style={looks.line}>
+                  <Text numberOfLines={1} style={styles.line}>
                     {card.back}
                   </Text>
                 </View>
-                <Text style={looks.misses}>
+                <Text style={styles.misses}>
                   {words.missed(countMisses(card.id, answers))}
                 </Text>
               </View>
@@ -74,7 +74,7 @@ export function FlashcardsFinish({
         </View>
       )}
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         {hardIds.length > 0 && (
           <Button
             entrance="none"
@@ -97,8 +97,8 @@ export function FlashcardsFinish({
 
 const MOST_ROWS = 3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       gap: 20,
       padding: 20,
@@ -156,7 +156,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

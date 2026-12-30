@@ -46,7 +46,7 @@ function ClosableTags() {
     return <ClosableTag key={label} label={label} onClose={handleClose} />
   }
 
-  return <View style={looks.line}>{labels.map(showClosableTag)}</View>
+  return <View style={styles.line}>{labels.map(showClosableTag)}</View>
 }
 
 function PlainTag() {
@@ -77,7 +77,7 @@ export function TagExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     flexDirection: 'row',
     flexWrap: 'wrap',

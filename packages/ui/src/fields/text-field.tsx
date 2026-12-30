@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
 import { splitFieldLook } from './android-field-look'
@@ -40,7 +40,7 @@ export function TextField({
   style,
   entrance,
 }: TextFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const [isFocused, setIsFocused] = useState(false)
   const labelId = useId()
@@ -82,9 +82,9 @@ export function TextField({
   }
 
   const wholeLook = [
-    looks.field,
-    isFocused && looks.fieldFocused,
-    isInvalid && looks.fieldInvalid,
+    styles.field,
+    isFocused && styles.fieldFocused,
+    isInvalid && styles.fieldInvalid,
   ]
   let field = showField(wholeLook)
 
@@ -101,8 +101,8 @@ export function TextField({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View style={isDisabled && looks.disabled}>
-        <Text nativeID={labelId} style={looks.caption}>
+      <View style={isDisabled && styles.disabled}>
+        <Text nativeID={labelId} style={styles.caption}>
           {label}
         </Text>
         {field}
@@ -111,8 +111,8 @@ export function TextField({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     caption: {
       marginBottom: design.captionGap,
       color: design.foreground,
@@ -144,7 +144,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function readKeyboardType(fieldKind: FieldKind): KeyboardTypeOptions {
@@ -177,4 +177,4 @@ function readCapitalize(fieldKind: FieldKind) {
   return 'none' as const
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -12,13 +12,13 @@ import copy from '@/copy/message.json'
 
 export function MessageCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Message entrance="none">
         <MessageAvatar>{copy.startAvatar}</MessageAvatar>
 
         <MessageContent>
           <MessageHeader>{copy.startHeader}</MessageHeader>
-          <Text style={looks.note}>{copy.startNote}</Text>
+          <Text style={styles.note}>{copy.startNote}</Text>
           <MessageFooter>{copy.startFooter}</MessageFooter>
         </MessageContent>
       </Message>
@@ -26,7 +26,7 @@ export function MessageCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

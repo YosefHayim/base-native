@@ -36,7 +36,7 @@ export function PlacesMapExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.togetherNote} title={copy.togetherTitle}>
         <ExampleCase api={copy.manyApi} name={copy.manyName} span="full">
-          <PlacesMap places={manyPlaces} style={looks.tallMap} />
+          <PlacesMap places={manyPlaces} style={styles.tallMap} />
         </ExampleCase>
 
         <ExampleCase
@@ -44,7 +44,7 @@ export function PlacesMapExamples() {
           name={copy.sameAddressName}
           span="half"
         >
-          <PlacesMap places={housePlaces} style={looks.map} />
+          <PlacesMap places={housePlaces} style={styles.map} />
         </ExampleCase>
 
         <ExampleCase api={copy.oneApi} name={copy.oneName} span="half">
@@ -52,7 +52,7 @@ export function PlacesMapExamples() {
             defaultValue="farol"
             defaultView={EUROPE_VIEW}
             places={copy.lighthouses}
-            style={looks.map}
+            style={styles.map}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -62,7 +62,7 @@ export function PlacesMapExamples() {
           <PlacesMap
             defaultView={PORTO_VIEW}
             places={housePlaces}
-            style={looks.map}
+            style={styles.map}
             tiles={exampleTiles}
           />
         </ExampleCase>
@@ -75,7 +75,7 @@ export function PlacesMapExamples() {
           <PlacesMap
             defaultView={EUROPE_VIEW}
             places={copy.lighthouses}
-            style={looks.map}
+            style={styles.map}
             tiles={lostTiles}
           />
         </ExampleCase>
@@ -86,7 +86,7 @@ export function PlacesMapExamples() {
           <PlacesMap
             onFindMyPlace={findLisbon}
             places={copy.lighthouses}
-            style={looks.map}
+            style={styles.map}
           />
         </ExampleCase>
 
@@ -94,7 +94,7 @@ export function PlacesMapExamples() {
           <PlacesMap
             onFindMyPlace={refuseLocation}
             places={[]}
-            style={looks.map}
+            style={styles.map}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -102,7 +102,7 @@ export function PlacesMapExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   map: {
     height: 380,
   },

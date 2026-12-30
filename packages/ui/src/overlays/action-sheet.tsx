@@ -18,7 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -189,7 +189,7 @@ interface ActionSheetDockProps {
 }
 
 function ActionSheetDock({ children, style }: ActionSheetDockProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const openFlags = useActionSheetOpen()
   const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
 
@@ -204,12 +204,12 @@ function ActionSheetDock({ children, style }: ActionSheetDockProps) {
   return (
     <Animated.View
       inert={openFlags.isOpen == false}
-      style={[looks.dockedFrame, style, { opacity: fade }]}
+      style={[styles.dockedFrame, style, { opacity: fade }]}
     >
-      <WindowBackdrop onPress={handleMaskPress} style={looks.mask} />
+      <WindowBackdrop onPress={handleMaskPress} style={styles.mask} />
       <Animated.View
         pointerEvents="box-none"
-        style={[looks.panel, { transform: [{ translateY: panelTravel }] }]}
+        style={[styles.panel, { transform: [{ translateY: panelTravel }] }]}
       >
         {children}
       </Animated.View>
@@ -286,7 +286,7 @@ interface ActionSheetOverlayProps {
 }
 
 function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const openFlags = useActionSheetOpen()
   const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
 
@@ -318,8 +318,8 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
       visible={isMounted}
       onRequestClose={goBack}
     >
-      <Animated.View style={[looks.overlayFrame, { opacity: fade }]}>
-        <WindowBackdrop onPress={handleMaskPress} style={looks.mask} />
+      <Animated.View style={[styles.overlayFrame, { opacity: fade }]}>
+        <WindowBackdrop onPress={handleMaskPress} style={styles.mask} />
         <Animated.View
           accessibilityViewIsModal
           onAccessibilityEscape={handleRequestClose}
@@ -327,7 +327,7 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
           ref={focusWindow}
           tabIndex={-1}
           style={[
-            looks.panel,
+            styles.panel,
             {
               bottom: room.bottom + room.keyboard,
               transform: [{ translateY: panelTravel }],
@@ -363,12 +363,12 @@ export function ActionSheetGroup({
   description,
   style,
 }: ActionSheetGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const headingTitle = title ?? null
   const headingDescription = description ?? null
 
   return (
-    <View style={[looks.group, style]}>
+    <View style={[styles.group, style]}>
       <ActionSheetHeading
         description={headingDescription}
         title={headingTitle}
@@ -384,14 +384,14 @@ interface ActionSheetHeadingProps {
 }
 
 function ActionSheetHeading({ title, description }: ActionSheetHeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (title == null && description == null) {
     return null
   }
 
   return (
-    <View style={looks.heading}>
+    <View style={styles.heading}>
       <ActionSheetHeadingTitle title={title} />
       <ActionSheetHeadingDescription description={description} />
     </View>
@@ -403,7 +403,7 @@ interface ActionSheetHeadingTitleProps {
 }
 
 function ActionSheetHeadingTitle({ title }: ActionSheetHeadingTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { nameSheet } = useActionSheetOpen()
 
   useEffect(
@@ -426,7 +426,7 @@ function ActionSheetHeadingTitle({ title }: ActionSheetHeadingTitleProps) {
   }
 
   return (
-    <Text accessibilityRole="header" style={looks.headingTitle}>
+    <Text accessibilityRole="header" style={styles.headingTitle}>
       {title}
     </Text>
   )
@@ -439,13 +439,13 @@ interface ActionSheetHeadingDescriptionProps {
 function ActionSheetHeadingDescription({
   description,
 }: ActionSheetHeadingDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (description == null) {
     return null
   }
 
-  return <Text style={looks.headingDescription}>{description}</Text>
+  return <Text style={styles.headingDescription}>{description}</Text>
 }
 
 interface ActionSheetChoiceProps {
@@ -463,9 +463,9 @@ export function ActionSheetChoice({
   onPress,
   style,
 }: ActionSheetChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const openFlags = useActionSheetOpen()
-  const labelLook = pickChoiceLabelLook(variant, looks)
+  const labelLook = pickChoiceLabelLook(variant, styles)
 
   function runChoicePress() {
     if (onPress == null) {
@@ -490,14 +490,14 @@ export function ActionSheetChoice({
 
   function pickChoiceFace({ pressed }: PressableStateCallbackType) {
     if (isDisabled) {
-      return [looks.choice, looks.choiceDisabled, style]
+      return [styles.choice, styles.choiceDisabled, style]
     }
 
     if (pressed) {
-      return [looks.choice, looks.pressedPlate, style]
+      return [styles.choice, styles.pressedPlate, style]
     }
 
-    return [looks.choice, style]
+    return [styles.choice, style]
   }
 
   return (
@@ -509,7 +509,7 @@ export function ActionSheetChoice({
       style={pickChoiceFace}
     >
       <Text style={labelLook}>{label}</Text>
-      <View style={looks.choiceLine} />
+      <View style={styles.choiceLine} />
     </Pressable>
   )
 }
@@ -520,7 +520,7 @@ interface ActionSheetCancelProps {
 }
 
 export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const openFlags = useActionSheetOpen()
 
   function handleCancelPress() {
@@ -535,10 +535,10 @@ export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
 
   function pickCancelFace({ pressed }: PressableStateCallbackType) {
     if (pressed) {
-      return [looks.cancel, looks.pressedPlate, style]
+      return [styles.cancel, styles.pressedPlate, style]
     }
 
-    return [looks.cancel, style]
+    return [styles.cancel, style]
   }
 
   return (
@@ -547,15 +547,15 @@ export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
       onPress={handleCancelPress}
       style={pickCancelFace}
     >
-      <Text style={looks.cancelLabel}>{label}</Text>
+      <Text style={styles.cancelLabel}>{label}</Text>
     </Pressable>
   )
 }
 
 const CHOICES_MAX_WIDTH = 480
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     dockedFrame: {
       width: DOCKED_FRAME_WIDTH,
       height: DOCKED_FRAME_HEIGHT,
@@ -664,10 +664,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickChoicePress(isDisabled: boolean): ActionSheetPress {
   if (isDisabled) {
@@ -677,13 +677,13 @@ function pickChoicePress(isDisabled: boolean): ActionSheetPress {
   return 'enabled'
 }
 
-function pickChoiceLabelLook(tone: ActionSheetVariant, looks: Looks) {
+function pickChoiceLabelLook(tone: ActionSheetVariant, styles: Styles) {
   switch (tone) {
     case 'default':
-      return looks.choiceLabel
+      return styles.choiceLabel
 
     case 'destructive':
-      return [looks.choiceLabel, looks.destructiveLabel]
+      return [styles.choiceLabel, styles.destructiveLabel]
   }
 }
 
@@ -712,4 +712,4 @@ function useActionSheetOpen(): ActionSheetOpen {
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const SharedActionSheetOpen = createContext<ActionSheetOpen | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

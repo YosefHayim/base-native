@@ -178,13 +178,13 @@ function PeopleTable({ size = 'md', look = 'default' }: PeopleTableProps) {
 
 function CardTable() {
   return (
-    <View style={looks.card}>
-      <View style={looks.cardHeading}>
-        <Text style={looks.cardTitle}>{copy.cardTitle}</Text>
+    <View style={styles.card}>
+      <View style={styles.cardHeading}>
+        <Text style={styles.cardTitle}>{copy.cardTitle}</Text>
         <Badge variant="secondary">{copy.cardCount}</Badge>
       </View>
 
-      <Text style={looks.cardLine}>{copy.cardLine}</Text>
+      <Text style={styles.cardLine}>{copy.cardLine}</Text>
 
       <PeopleTable />
     </View>
@@ -202,7 +202,7 @@ function NameHeading({ onSort }: NameHeadingProps) {
       accessibilityRole="button"
       onPress={onSort}
     >
-      <Text style={looks.namePress}>{copy.nameHeading}</Text>
+      <Text style={styles.namePress}>{copy.nameHeading}</Text>
     </Pressable>
   )
 }
@@ -243,7 +243,7 @@ function ActionPerson({ person, onRemove }: ActionPersonProps) {
       <TableCell>{person.desk}</TableCell>
 
       <TableCell>
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           <Button label={copy.edit} size="sm" variant="ghost" />
 
           <Button
@@ -292,7 +292,7 @@ function RemovalNote({ removedName }: RemovalNoteProps) {
     return null
   }
 
-  return <Text style={looks.note}>{note}</Text>
+  return <Text style={styles.note}>{note}</Text>
 }
 
 function ActionsTable() {
@@ -311,7 +311,7 @@ function ActionsTable() {
   const lines = deskPeople.map(showActionPerson)
 
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -340,7 +340,7 @@ function ShareCell({ person }: ShareCellProps) {
   if (isTrack) {
     return (
       <TableCell>
-        <PortionTrack style={looks.progress} value={copy.filledShare} />
+        <PortionTrack style={styles.progress} value={copy.filledShare} />
       </TableCell>
     )
   }
@@ -378,13 +378,13 @@ function ProgressTable() {
 
 function FailedTable() {
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <Table>
         <DeskHeader nameControl={null} />
         <TableBody>{null}</TableBody>
       </Table>
 
-      <Text style={looks.quietNote}>{copy.failedLine}</Text>
+      <Text style={styles.quietNote}>{copy.failedLine}</Text>
 
       <Button label={copy.refresh} variant="outline" />
     </View>
@@ -402,7 +402,7 @@ function InviteNote({ isInviteReady }: InviteNoteProps) {
     return null
   }
 
-  return <Text style={looks.note}>{copy.inviteConfirmation}</Text>
+  return <Text style={styles.note}>{copy.inviteConfirmation}</Text>
 }
 
 function InviteTable() {
@@ -413,7 +413,7 @@ function InviteTable() {
   }
 
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <Table>
         <DeskHeader nameControl={null} />
         <TableBody>{null}</TableBody>
@@ -611,18 +611,18 @@ const LONG_WORD = 'Donaudampfschifffahrtsgesellschaft'
 
 function showFilledCells() {
   return (
-    <View style={looks.narrowPlace}>
+    <View style={styles.narrowPlace}>
       <Table entrance="none">
         <TableBody>
           <TableRow>
             <TableCell>{LONG_WORD}</TableCell>
 
             <TableCell>
-              <Text style={looks.amount}>120</Text>
+              <Text style={styles.amount}>120</Text>
             </TableCell>
 
             <TableCell>
-              <View style={looks.bar} testID="bar" />
+              <View style={styles.bar} testID="bar" />
             </TableCell>
           </TableRow>
         </TableBody>
@@ -666,7 +666,7 @@ export const PartsFillTheirCells: Story = {
 const cardBorderWidth = 1
 const progressWidth = 120
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     gap: design.dialogGap,
     width: '100%',

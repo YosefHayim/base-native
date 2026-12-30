@@ -11,7 +11,7 @@ const firstMessages = exampleGroupMessages.slice(0, 3)
 export function ConversationScreenCardPicture() {
   return (
     <ScreenCardPicture>
-      <View style={looks.shortScreen}>
+      <View style={styles.shortScreen}>
         <ConversationScreen
           conversationId="studio"
           group={true}
@@ -24,7 +24,7 @@ export function ConversationScreenCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // The card only shows the top of the phone, and messages start at the bottom
   // of the screen. On a short one they reach the top.
   shortScreen: {

@@ -44,7 +44,7 @@ function FieldControl({
   }
 
   return (
-    <View style={looks.field}>
+    <View style={styles.field}>
       <TextField
         entrance="none"
         kind={fieldKind}
@@ -87,7 +87,7 @@ export function TextFieldExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: '100%',
   },

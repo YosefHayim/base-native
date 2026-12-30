@@ -20,7 +20,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
@@ -113,7 +113,7 @@ export function VideoFeed<Clip extends FeedClip>({
   entrance,
 }: VideoFeedProps<Clip>) {
   const words = useWords('videoFeed', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
@@ -304,7 +304,7 @@ export function VideoFeed<Clip extends FeedClip>({
   return (
     <Entrance
       preset={entrance}
-      style={[looks.outside, height == null && looks.filling, style]}
+      style={[styles.outside, height == null && styles.filling, style]}
     >
       <View
         accessibilityLabel={label}
@@ -313,8 +313,8 @@ export function VideoFeed<Clip extends FeedClip>({
         ref={frameRef}
         role="group"
         style={[
-          looks.frame,
-          height == null && looks.filling,
+          styles.frame,
+          height == null && styles.filling,
           height != null && { height },
         ]}
       >
@@ -326,13 +326,13 @@ export function VideoFeed<Clip extends FeedClip>({
           ref={scrollRef}
           scrollEventThrottle={16}
           showsVerticalScrollIndicator={false}
-          style={looks.scroller}
+          style={styles.scroller}
         >
           {clips.map(showClip)}
         </Animated.ScrollView>
 
         {arrows && (
-          <View style={looks.arrows}>
+          <View style={styles.arrows}>
             <ArrowButton
               disabled={shownIndex == 0}
               icon="chevron-up"
@@ -354,13 +354,13 @@ export function VideoFeed<Clip extends FeedClip>({
 
 function ArrowButton({ icon, label, disabled, onPress }: ArrowButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.arrow,
-      pressed && looks.pressedArrow,
-      disabled && looks.disabledArrow,
+      styles.arrow,
+      pressed && styles.pressedArrow,
+      disabled && styles.disabledArrow,
     ]
   }
 
@@ -379,8 +379,8 @@ function ArrowButton({ icon, label, disabled, onPress }: ArrowButtonProps) {
 
 const FIRST_HEIGHT = 560
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -420,9 +420,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const ARROW_SHADE = 'rgba(0, 0, 0, 0.3)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

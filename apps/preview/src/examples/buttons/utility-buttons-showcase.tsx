@@ -47,7 +47,7 @@ export function UtilityButtonsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.row}>
+      <View style={styles.row}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <UtilityButton
           action="dismiss"
@@ -59,8 +59,8 @@ export function UtilityButtonsShowcase() {
         />
       </View>
 
-      <View style={looks.row}>
-        <Text selectable style={looks.password}>
+      <View style={styles.row}>
+        <Text selectable style={styles.password}>
           {copy.showcasePassword}
         </Text>
         <UtilityButton
@@ -71,12 +71,12 @@ export function UtilityButtonsShowcase() {
         />
       </View>
 
-      <Text style={looks.line}>{hint}</Text>
+      <Text style={styles.line}>{hint}</Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

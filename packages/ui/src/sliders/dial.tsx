@@ -10,7 +10,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -73,7 +77,7 @@ export function Dial({
   disabled = false,
   style,
 }: DialProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const [shownValue, setShownValue] = useOwnValue(
     value,
@@ -246,7 +250,7 @@ export function Dial({
   }
 
   return (
-    <View style={[looks.outside, style]}>
+    <View style={[styles.outside, style]}>
       <View
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
@@ -262,31 +266,31 @@ export function Dial({
         onResponderTerminate={letGo}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={canTakeTouch}
-        style={[looks.dial, roundShape, disabled && looks.disabled]}
+        style={[styles.dial, roundShape, disabled && styles.disabled]}
         tabIndex={pickTabIndex(disabled)}
       >
-        <View style={looks.layer}>
-          <View style={[looks.knobShadow, knobShape]} />
+        <View style={styles.layer}>
+          <View style={[styles.knobShadow, knobShape]} />
         </View>
 
-        <View style={looks.layer}>
+        <View style={styles.layer}>
           <DialDrawing scale={scale} side={side} swell={swell} turn={turn} />
         </View>
 
-        <View style={looks.layer}>
-          <View style={[looks.middle, middleShape]}>
-            <View style={looks.amount}>
+        <View style={styles.layer}>
+          <View style={[styles.middle, middleShape]}>
+            <View style={styles.amount}>
               <MovingNumber
                 allowFontScaling={false}
                 effect={numberEffect}
-                style={[looks.number, numberShape]}
+                style={[styles.number, numberShape]}
               >
                 {words}
               </MovingNumber>
               {unit != '' && (
                 <Text
                   allowFontScaling={false}
-                  style={[looks.unit, unitShape, isSign(unit) && looks.sign]}
+                  style={[styles.unit, unitShape, isSign(unit) && styles.sign]}
                 >
                   {unit}
                 </Text>
@@ -295,7 +299,7 @@ export function Dial({
             <Text
               maxFontSizeMultiplier={1.2}
               numberOfLines={2}
-              style={looks.label}
+              style={styles.label}
             >
               {label}
             </Text>
@@ -339,8 +343,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignItems: 'center',
     },
@@ -401,7 +405,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -90,7 +90,7 @@ function ConfirmationLine({ isVisible, label }: ConfirmationLineProps) {
     return null
   }
 
-  return <Text style={looks.confirmation}>{label}</Text>
+  return <Text style={styles.confirmation}>{label}</Text>
 }
 
 export function FeaturedIconEmpty() {
@@ -101,7 +101,7 @@ export function FeaturedIconEmpty() {
   }
 
   return (
-    <Empty entrance="none" style={looks.frame}>
+    <Empty entrance="none" style={styles.frame}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <PlusMark color={design.foreground} />
@@ -130,7 +130,7 @@ export function FeaturedIconEmpty() {
 
 export function IllustrationEmpty() {
   return (
-    <Empty entrance="none" style={looks.frame}>
+    <Empty entrance="none" style={styles.frame}>
       <EmptyHeader>
         <Illustration entrance="none" size="sm" subject="box" />
 
@@ -144,7 +144,7 @@ export function IllustrationEmpty() {
 
 export function FileIconEmpty() {
   return (
-    <Empty entrance="none" style={looks.frame}>
+    <Empty entrance="none" style={styles.frame}>
       <EmptyHeader>
         <FileIcon entrance="none" kind="folder" />
 
@@ -158,14 +158,14 @@ export function FileIconEmpty() {
 
 export function AvatarRadiusEmpty() {
   return (
-    <Empty entrance="none" style={looks.frame}>
+    <Empty entrance="none" style={styles.frame}>
       <EmptyHeader>
-        <View style={looks.cluster}>
-          <PersonMarks people={radiusTop} style={looks.clusterLine} />
+        <View style={styles.cluster}>
+          <PersonMarks people={radiusTop} style={styles.clusterLine} />
 
-          <PersonMarks people={radiusMiddle} style={looks.clusterSpread} />
+          <PersonMarks people={radiusMiddle} style={styles.clusterSpread} />
 
-          <PersonMarks people={radiusBottom} style={looks.clusterLine} />
+          <PersonMarks people={radiusBottom} style={styles.clusterLine} />
         </View>
 
         <EmptyTitle>{copy.radiusTitle}</EmptyTitle>
@@ -178,15 +178,15 @@ export function AvatarRadiusEmpty() {
 
 export function AvatarRowEmpty() {
   return (
-    <Empty entrance="none" style={looks.frame}>
-      <View style={looks.flank}>
-        <PersonMarks people={leftPeople} style={looks.marks} />
+    <Empty entrance="none" style={styles.frame}>
+      <View style={styles.flank}>
+        <PersonMarks people={leftPeople} style={styles.marks} />
 
-        <View style={looks.middle}>
+        <View style={styles.middle}>
           <EmptyTitle>{copy.teamTitle}</EmptyTitle>
         </View>
 
-        <PersonMarks people={rightPeople} style={looks.marks} />
+        <PersonMarks people={rightPeople} style={styles.marks} />
       </View>
 
       <EmptyDescription>{copy.teamDescription}</EmptyDescription>
@@ -196,12 +196,12 @@ export function AvatarRowEmpty() {
 
 export function AvatarGridEmpty() {
   return (
-    <Empty entrance="none" style={looks.frame}>
+    <Empty entrance="none" style={styles.frame}>
       <EmptyHeader>
-        <View style={looks.grid}>
-          <PersonMarks people={firstGridPeople} style={looks.gridLine} />
+        <View style={styles.grid}>
+          <PersonMarks people={firstGridPeople} style={styles.gridLine} />
 
-          <PersonMarks people={secondGridPeople} style={looks.gridLine} />
+          <PersonMarks people={secondGridPeople} style={styles.gridLine} />
         </View>
 
         <EmptyTitle>{copy.gridTitle}</EmptyTitle>
@@ -234,7 +234,7 @@ export function EmptyExamples() {
 
 const clusterSpreadWidth = 168
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

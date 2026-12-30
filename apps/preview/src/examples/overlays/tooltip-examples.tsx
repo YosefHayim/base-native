@@ -20,8 +20,8 @@ export function TooltipExamples() {
         <ExampleCase api={copy.tipApi} name={copy.tipName} span="half">
           <TooltipProvider>
             <Tooltip entrance="none">
-              <TooltipTrigger style={looks.trigger}>
-                <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+              <TooltipTrigger style={styles.trigger}>
+                <Text style={styles.triggerLabel}>{copy.trigger}</Text>
               </TooltipTrigger>
 
               <TooltipContent>{copy.tip}</TooltipContent>
@@ -33,7 +33,7 @@ export function TooltipExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     backgroundColor: design.background,
     borderColor: design.border,

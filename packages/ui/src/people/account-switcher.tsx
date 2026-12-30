@@ -11,9 +11,9 @@ import {
 import { UnreadCount } from '../buttons/unread-count'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -92,8 +92,8 @@ export function AccountSwitcher({
   entrance,
 }: AccountSwitcherProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
-  const panelLooks = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const panelLooks = useStyles(describePanelLooks)
   const vibrate = useVibration()
   const words = useWords(
     'accountSwitcher',
@@ -254,19 +254,19 @@ export function AccountSwitcher({
     <>
       {current != null && <AccountPicture account={current} />}
       {isEmpty && onAddPress != null && (
-        <View style={looks.addPicture}>
+        <View style={styles.addPicture}>
           <PlusMark color={design.mutedForeground} />
         </View>
       )}
 
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.name}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.name}>
           {shownName}
         </Text>
         {shownLine != null && (
           <Text
             numberOfLines={2}
-            style={[looks.line, shownLine.isProblem && looks.problem]}
+            style={[styles.line, shownLine.isProblem && styles.problem]}
           >
             {shownLine.text}
           </Text>
@@ -277,8 +277,8 @@ export function AccountSwitcher({
 
   if (canPress == false) {
     return (
-      <Entrance preset={entrance} style={[looks.outside, style]}>
-        <View style={[looks.button, isEmpty && looks.withoutPicture]}>
+      <Entrance preset={entrance} style={[styles.outside, style]}>
+        <View style={[styles.button, isEmpty && styles.withoutPicture]}>
           {face}
         </View>
       </Entrance>
@@ -286,7 +286,7 @@ export function AccountSwitcher({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <Pressable
         accessibilityLabel={describeButton()}
         accessibilityRole="button"
@@ -297,10 +297,10 @@ export function AccountSwitcher({
         ref={buttonRef}
         style={function pickButtonLook({ pressed }) {
           return [
-            looks.button,
-            current == null && isEmpty == false && looks.withoutPicture,
-            (pressed || isOpen) && looks.pressedButton,
-            disabled && looks.disabled,
+            styles.button,
+            current == null && isEmpty == false && styles.withoutPicture,
+            (pressed || isOpen) && styles.pressedButton,
+            disabled && styles.disabled,
           ]
         }}
         onPress={pressButton}
@@ -356,13 +356,13 @@ export function AccountSwitcher({
           <PanelRow
             disabled={openingId != null}
             role="menuitem"
-            style={looks.add}
+            style={styles.add}
             onPress={addAccount}
           >
-            <View style={looks.addPicture}>
+            <View style={styles.addPicture}>
               <PlusMark color={design.mutedForeground} />
             </View>
-            <Text style={looks.name}>{words.add}</Text>
+            <Text style={styles.name}>{words.add}</Text>
           </PanelRow>
         )}
       </FloatingPanel>
@@ -388,8 +388,8 @@ function describePanel(isEmpty: boolean, isOpen: boolean) {
 const LEAST_PANEL_WIDTH = 260
 const MOST_PANEL_WIDTH = 420
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
     },
@@ -449,7 +449,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

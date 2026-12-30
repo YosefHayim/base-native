@@ -6,12 +6,12 @@ import copy from '@/copy/pull-to-refresh.json'
 
 export function PullToRefreshCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <PullToRefresh cues={copy} entrance="none" status="refreshing">
-        <View style={looks.feed}>
-          <Text style={looks.line}>{copy.firstLine}</Text>
-          <Text style={looks.line}>{copy.secondLine}</Text>
-          <Text style={looks.line}>{copy.thirdLine}</Text>
+        <View style={styles.feed}>
+          <Text style={styles.line}>{copy.firstLine}</Text>
+          <Text style={styles.line}>{copy.secondLine}</Text>
+          <Text style={styles.line}>{copy.thirdLine}</Text>
         </View>
       </PullToRefresh>
     </View>
@@ -20,7 +20,7 @@ export function PullToRefreshCardPicture() {
 
 const pullCardPictureWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: pullCardPictureWidth,
   },

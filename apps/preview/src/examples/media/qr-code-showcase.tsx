@@ -43,15 +43,15 @@ export function QrCodeShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.choices}>{copy.showcaseNetworks.map(showPlace)}</View>
+      <View style={styles.choices}>{copy.showcaseNetworks.map(showPlace)}</View>
 
-      <View style={looks.code}>
+      <View style={styles.code}>
         <QrCode entrance="none" size="xl" text={joinText} />
       </View>
 
-      <View style={looks.words}>
-        <Text style={looks.label}>{network.networkName}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <View style={styles.words}>
+        <Text style={styles.label}>{network.networkName}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -65,7 +65,7 @@ function pickChoiceVariant(isChosen: boolean) {
   return 'ghost'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   choices: {
     flexDirection: 'row',
     justifyContent: 'center',

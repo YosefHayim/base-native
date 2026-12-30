@@ -53,7 +53,7 @@ function ignoreClose() {}
 // One picture of the component list beside the control it stands for.
 function SideBySide({ control }: SideBySideProps) {
   return (
-    <View style={looks.pair}>
+    <View style={styles.pair}>
       {control == 'tooltip' && (
         <>
           <TooltipCardPicture />
@@ -206,7 +206,7 @@ export const AlertDialogPicture: Story = {
   play: expectSameSurface('Delete this note?'),
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     gap: 24,
   },

@@ -191,7 +191,7 @@ export function ReplyActions({
         <Animated.View
           aria-label={words.aboutThisAnswer}
           role="group"
-          style={[looks.row, { opacity: ink }]}
+          style={[styles.row, { opacity: ink }]}
         >
           <CopyAction
             copiedLabel={words.copied}
@@ -367,7 +367,7 @@ const THANKS_MILLISECONDS = 2000
 // The first icon stands exactly under the first letter of the answer.
 const ROW_EDGE = -9
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

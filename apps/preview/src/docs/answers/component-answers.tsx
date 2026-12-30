@@ -54,18 +54,18 @@ interface AnswerProps {
 
 function Answer({ title, words, links, code }: AnswerProps) {
   return (
-    <View style={looks.answer} testID="answer">
+    <View style={styles.answer} testID="answer">
       <Text
         aria-level={3}
         role="heading"
-        style={looks.title}
+        style={styles.title}
         testID="answer-title"
       >
         {title}
       </Text>
 
-      <View style={looks.said}>
-        <Text style={looks.words} testID="answer-words">
+      <View style={styles.said}>
+        <Text style={styles.words} testID="answer-words">
           {readAnswerPieces(words, links).map(showPiece)}
         </Text>
 
@@ -82,21 +82,21 @@ function showPiece({ start, words, kind, address }: AnswerPiece) {
 
     case 'code':
       return (
-        <Text key={start} style={looks.code}>
+        <Text key={start} style={styles.code}>
           {words}
         </Text>
       )
 
     case 'link':
       return (
-        <Link key={start} href={{ pathname: address }} style={looks.link}>
+        <Link key={start} href={{ pathname: address }} style={styles.link}>
           {words}
         </Link>
       )
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   answer: {
     gap: 10,
     paddingVertical: 24,

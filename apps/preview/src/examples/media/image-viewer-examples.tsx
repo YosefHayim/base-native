@@ -41,27 +41,27 @@ function ThumbnailPress({
       accessibilityLabel={picture.label}
       accessibilityRole="button"
       onPress={handlePress}
-      style={looks.thumb}
+      style={styles.thumb}
     >
       <View style={frameLook}>
         <Image
           accessibilityLabel={picture.label}
           resizeMode="cover"
           source={address}
-          style={looks.thumbPicture}
+          style={styles.thumbPicture}
         />
       </View>
-      <Text style={looks.thumbLabel}>{picture.label}</Text>
+      <Text style={styles.thumbLabel}>{picture.label}</Text>
     </Pressable>
   )
 }
 
 function pickThumbFrameLook(isCurrent: boolean) {
   if (isCurrent) {
-    return [looks.thumbFrame, looks.thumbFrameCurrent]
+    return [styles.thumbFrame, styles.thumbFrameCurrent]
   }
 
-  return looks.thumbFrame
+  return styles.thumbFrame
 }
 
 export function ImageViewerExamples() {
@@ -109,8 +109,10 @@ export function ImageViewerExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.boardNote} title={copy.boardTitle}>
         <ExampleCase api={copy.boardApi} name={copy.boardName} span="full">
-          <View style={looks.board}>
-            <View style={looks.thumbs}>{copy.pictures.map(showThumbnail)}</View>
+          <View style={styles.board}>
+            <View style={styles.thumbs}>
+              {copy.pictures.map(showThumbnail)}
+            </View>
 
             <ImageViewer
               entrance="none"
@@ -138,7 +140,7 @@ export function ImageViewerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     alignSelf: 'stretch',
     width: '100%',

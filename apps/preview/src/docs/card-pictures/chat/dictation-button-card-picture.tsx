@@ -8,7 +8,7 @@ export function DictationButtonCardPicture() {
       level={0.6}
       listening={true}
       onChangeText={keepText}
-      style={looks.middle}
+      style={styles.middle}
       text=""
     />
   )
@@ -16,7 +16,7 @@ export function DictationButtonCardPicture() {
 
 function keepText() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   middle: {
     alignSelf: 'center',
   },

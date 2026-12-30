@@ -8,7 +8,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from './text'
@@ -29,12 +29,12 @@ export function BadgeLink({
   style,
   entrance,
 }: BadgeLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (onPress == null) {
     return (
       <Entrance preset={entrance} style={style}>
-        <View style={looks.frame}>
+        <View style={styles.frame}>
           <BadgeLinkWords badge={badge} label={label} />
         </View>
       </Entrance>
@@ -48,7 +48,7 @@ export function BadgeLink({
         accessibilityRole="button"
         hitSlop={FINGER_ROOM}
         style={function pickFrameLook({ pressed }) {
-          return [looks.frame, pressed && looks.pressedFrame]
+          return [styles.frame, pressed && styles.pressedFrame]
         }}
         onPress={onPress}
       >
@@ -60,28 +60,28 @@ export function BadgeLink({
 }
 
 function BadgeLinkWords({ badge, label }: { badge: string; label: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
-      <View style={looks.kind}>
-        <Text style={looks.kindWords}>{badge}</Text>
+      <View style={styles.kind}>
+        <Text style={styles.kindWords}>{badge}</Text>
       </View>
-      <Text style={looks.label}>{label}</Text>
+      <Text style={styles.label}>{label}</Text>
     </>
   )
 }
 
 // It points to where a press leads, so words without a press have none.
 function Arrow() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
 
   return (
     <View
       aria-hidden={true}
-      style={[looks.arrow, isRightToLeft && looks.mirrored]}
+      style={[styles.arrow, isRightToLeft && styles.mirrored]}
     >
       <Svg height={16} viewBox="0 0 16 16" width={16}>
         <Path
@@ -99,8 +99,8 @@ function Arrow() {
 
 const FINGER_ROOM = { top: 6, bottom: 6 }
 
-export function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+export function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       flexDirection: 'row',
       alignItems: 'stretch',
@@ -148,7 +148,7 @@ export function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

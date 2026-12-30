@@ -54,7 +54,7 @@ const meta: Meta<typeof TwoFactorScreen> = {
   decorators: [
     function standOnAPhone(Story) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <Story />
         </View>
       )
@@ -62,7 +62,7 @@ const meta: Meta<typeof TwoFactorScreen> = {
   ],
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 360,
     height: 720,

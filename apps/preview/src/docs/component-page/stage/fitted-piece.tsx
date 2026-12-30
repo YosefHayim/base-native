@@ -55,8 +55,8 @@ export function FittedPiece({
     <View
       ref={viewRef}
       style={[
-        looks.piece,
-        isWide && looks.widePiece,
+        styles.piece,
+        isWide && styles.widePiece,
         // A smaller piece still keeps its old place, so the edges close in.
         { marginVertical: -emptyEdge, transform: [{ scale: times }] },
       ]}
@@ -69,7 +69,7 @@ export function FittedPiece({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   piece: {
     maxWidth: '100%',
   },

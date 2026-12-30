@@ -9,7 +9,11 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -66,7 +70,7 @@ export function RatingInput({
   disabled,
   isRightToLeft,
 }: RatingInputProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const slide = useRef<RatingSlide | null>(null)
   const [slidRating, setSlidRating] = useState<number | null>(null)
@@ -210,7 +214,7 @@ export function RatingInput({
         onKeyDown={handleKeyDown}
         onPointerLeave={forgetMouse}
         onPointerMove={followMouse}
-        style={[looks.row, { gap: starGap }, disabled && looks.disabled]}
+        style={[styles.row, { gap: starGap }, disabled && styles.disabled]}
         tabIndex={pickTabIndex(disabled)}
       >
         {STAR_INDEXES.map(function showStar(starIndex) {
@@ -301,8 +305,8 @@ function pickTabIndex(disabled: boolean) {
   return 0
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       alignSelf: 'flex-start',
       flexDirection: 'row',
@@ -318,7 +322,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

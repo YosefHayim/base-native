@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, G, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useGlide } from '../hooks/use-glide'
 import {
   type BarsAndLineMoment,
@@ -64,7 +64,7 @@ export function BarsWithLinePlot({
   plotWidth,
   reading,
 }: BarsWithLinePlotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { slot, slotCount, isRightToLeft, onSlotChange } = reading
   const scale = useGlide({
     start: targetScale,
@@ -85,22 +85,22 @@ export function BarsWithLinePlot({
   }
 
   return (
-    <View style={looks.row}>
-      <View style={[looks.ticks, { height }]}>
+    <View style={styles.row}>
+      <View style={[styles.ticks, { height }]}>
         <TickColumn scale={scale} size={size} writeAmount={writeTick} />
       </View>
 
-      <View style={[looks.plot, { height }]}>
+      <View style={[styles.plot, { height }]}>
         <LevelLines scale={scale} size={size} />
 
         {scale.floor < 0 && scale.peak > 0 && (
-          <View style={[looks.zeroLine, { top: readAmountY(0, size) }]} />
+          <View style={[styles.zeroLine, { top: readAmountY(0, size) }]} />
         )}
 
         {isMeasured && slot != null && (
           <View
             style={[
-              looks.readingLine,
+              styles.readingLine,
               {
                 start: readSlotCenter({ slot, slotCount, room: plotWidth }),
               },
@@ -111,7 +111,7 @@ export function BarsWithLinePlot({
         {isMeasured && (
           <View
             aria-hidden={true}
-            style={[looks.drawing, isRightToLeft && looks.mirrored]}
+            style={[styles.drawing, isRightToLeft && styles.mirrored]}
           >
             <Drawing
               drawing={drawing}
@@ -218,8 +218,8 @@ function Drawing({ drawing, slotCount, size, readSlot }: DrawingProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -254,7 +254,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -87,7 +87,7 @@ export function NavBar({
   style,
   entrance,
 }: NavBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const layout = pickNavBarLayout(backLabel, trailingLabel)
   const [backWidth, setBackWidth] = useState(sideSlotWidth)
   const [trailingWidth, setTrailingWidth] = useState(sideSlotWidth)
@@ -101,7 +101,7 @@ export function NavBar({
   }
 
   const titleInset = readTitleInset(layout, backWidth, trailingWidth)
-  const titleLook = [looks.title, { left: titleInset, right: titleInset }]
+  const titleLook = [styles.title, { left: titleInset, right: titleInset }]
 
   function showTitle() {
     if (largeTitle != null) {
@@ -121,7 +121,7 @@ export function NavBar({
     )
   }
 
-  const barLook = [looks.bar, largeTitle != null && looks.clearLine, style]
+  const barLook = [styles.bar, largeTitle != null && styles.clearLine, style]
 
   return (
     <Entrance preset={entrance} style={barLook}>
@@ -145,7 +145,7 @@ export function NavBar({
 // The bar has no line while the large title stands under it, and both arrive
 // together: the title and the line that separates the page from the bar.
 function ShrinkingTitle({ title, largeTitle, style }: ShrinkingTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const isHidden = largeTitle.hasShrunk == false
   const motion = describeTitleInBar(largeTitle, isMotionReduced)
@@ -164,7 +164,7 @@ function ShrinkingTitle({ title, largeTitle, style }: ShrinkingTitleProps) {
       </AnimatedText>
       <Animated.View
         pointerEvents="none"
-        style={[looks.line, { opacity: motion.opacity }]}
+        style={[styles.line, { opacity: motion.opacity }]}
       />
     </>
   )
@@ -190,7 +190,7 @@ function readTitleInset(
 }
 
 function NavBarBack({ hasBack, label, onMeasure, onPress }: NavBarBackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (hasBack == false) {
     return null
@@ -201,7 +201,7 @@ function NavBarBack({ hasBack, label, onMeasure, onPress }: NavBarBackProps) {
   }
 
   return (
-    <View onLayout={onMeasure} style={looks.leading}>
+    <View onLayout={onMeasure} style={styles.leading}>
       <NavBarControl isBack={true} label={label} onPress={onPress} />
     </View>
   )
@@ -213,7 +213,7 @@ function NavBarTrailing({
   onMeasure,
   onPress,
 }: NavBarTrailingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (hasTrailing == false) {
     return null
@@ -224,14 +224,14 @@ function NavBarTrailing({
   }
 
   return (
-    <View onLayout={onMeasure} style={looks.trailing}>
+    <View onLayout={onMeasure} style={styles.trailing}>
       <NavBarControl isBack={false} label={label} onPress={onPress} />
     </View>
   )
 }
 
 function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fadeScale = useFadeScale()
   const wash = useAnimatedValue(washResting)
 
@@ -269,19 +269,19 @@ function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
       onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={looks.control}
+      style={styles.control}
     >
-      <Animated.View pointerEvents="none" style={[looks.wash, washLook]} />
+      <Animated.View pointerEvents="none" style={[styles.wash, washLook]} />
       {showChevron()}
-      <Text numberOfLines={1} style={looks.controlLabel}>
+      <Text numberOfLines={1} style={styles.controlLabel}>
         {label}
       </Text>
     </Pressable>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       alignSelf: 'stretch',
       width: '100%',
@@ -358,7 +358,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function fadeNavBarWash(
@@ -399,4 +399,4 @@ export function pickNavBarLayout(
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

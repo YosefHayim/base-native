@@ -32,9 +32,9 @@ export function ReorderListShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={[looks.line, lateStops.length > 0 && looks.late]}>
+        <Text style={[styles.line, lateStops.length > 0 && styles.late]}>
           {describeLateStops(lateStops.length)}
         </Text>
       </View>
@@ -62,14 +62,14 @@ function StopRow({ stop, arrival }: StopRowProps) {
   const isLate = isArrivalLate(stop, arrival)
 
   return (
-    <View style={looks.stop}>
-      <Text style={looks.time}>{formatTime(arrival)}</Text>
+    <View style={styles.stop}>
+      <Text style={styles.time}>{formatTime(arrival)}</Text>
 
-      <View style={looks.stopWords}>
-        <Text numberOfLines={1} style={looks.name}>
+      <View style={styles.stopWords}>
+        <Text numberOfLines={1} style={styles.name}>
           {stop.label}
         </Text>
-        <Text numberOfLines={1} style={[looks.line, isLate && looks.late]}>
+        <Text numberOfLines={1} style={[styles.line, isLate && styles.late]}>
           {describeDue(stop, isLate)}
         </Text>
       </View>
@@ -138,7 +138,7 @@ function formatTime(totalMinutes: number): string {
   return `${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

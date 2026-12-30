@@ -39,10 +39,10 @@ function Setting({ label, line, startsOn, isLocked = false }: SettingProps) {
   const [isOn, setIsOn] = useState(startsOn)
 
   return (
-    <View style={looks.setting}>
-      <View style={looks.words}>
-        <Text style={looks.label}>{label}</Text>
-        <Text style={looks.line}>{line}</Text>
+    <View style={styles.setting}>
+      <View style={styles.words}>
+        <Text style={styles.label}>{label}</Text>
+        <Text style={styles.line}>{line}</Text>
       </View>
 
       <Switch
@@ -56,7 +56,7 @@ function Setting({ label, line, startsOn, isLocked = false }: SettingProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   setting: {
     flexDirection: 'row',
     alignItems: 'center',

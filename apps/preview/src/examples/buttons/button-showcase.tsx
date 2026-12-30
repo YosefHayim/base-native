@@ -46,9 +46,9 @@ export function ButtonShowcase() {
   if (isDeleted) {
     return (
       <ShowcaseSheet view="deleted">
-        <View style={looks.words}>
+        <View style={styles.words}>
           <ShowcaseTitle>{copy.albumDeleted}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.albumDeletedLine}</Text>
+          <Text style={styles.line}>{copy.albumDeletedLine}</Text>
         </View>
 
         <Button
@@ -63,12 +63,12 @@ export function ButtonShowcase() {
 
   return (
     <ShowcaseSheet view="album">
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.albumTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.albumLine}</Text>
+        <Text style={styles.line}>{copy.albumLine}</Text>
       </View>
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           entrance="none"
           words={{
@@ -95,7 +95,7 @@ export function ButtonShowcase() {
 
 const STEP_MILLISECONDS = 1400
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

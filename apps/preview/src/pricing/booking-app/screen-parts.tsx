@@ -37,7 +37,7 @@ export function AppPage({
       title={title}
       onBack={onBack}
     >
-      <View style={looks.content}>{children}</View>
+      <View style={styles.content}>{children}</View>
     </ScreenFrame>
   )
 }
@@ -50,11 +50,11 @@ interface FactLineProps {
 
 export function FactLine({ label, text, isStrong = false }: FactLineProps) {
   return (
-    <View style={looks.fact}>
-      <Text style={looks.factLabel}>{label}</Text>
+    <View style={styles.fact}>
+      <Text style={styles.factLabel}>{label}</Text>
       <Text
         numberOfLines={1}
-        style={[looks.factText, isStrong && looks.strongFact]}
+        style={[styles.factText, isStrong && styles.strongFact]}
       >
         {text}
       </Text>
@@ -63,11 +63,11 @@ export function FactLine({ label, text, isStrong = false }: FactLineProps) {
 }
 
 export function Sheet({ children }: { children: ReactNode }) {
-  return <View style={looks.sheet}>{children}</View>
+  return <View style={styles.sheet}>{children}</View>
 }
 
 export function SheetLine() {
-  return <View style={looks.sheetLine} />
+  return <View style={styles.sheetLine} />
 }
 
 export function PersonSign({ name }: { name: string }) {
@@ -84,7 +84,7 @@ export const calendarLook = {
   marginHorizontal: -10,
 } as const
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   content: {
     gap: 20,
   },

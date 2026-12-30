@@ -17,7 +17,7 @@ const turnSwitch = fn()
 const chooseAmount = fn()
 const choosePeriod = fn()
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   slider: {
     width: 200,
   },
@@ -26,7 +26,7 @@ const looks = StyleSheet.create({
 function RightToLeftSlider() {
   return (
     <DirectionProvider direction="rtl" entrance="none">
-      <View style={looks.slider}>
+      <View style={styles.slider}>
         <Slider defaultValue={[50]} onValueChange={chooseAmount} />
       </View>
     </DirectionProvider>
@@ -157,7 +157,7 @@ async function dropOnMonth({ canvas, userEvent }: PlayStep) {
 function ClassicControls() {
   return (
     <AppWithMotion selection="classic">
-      <View style={looks.slider}>
+      <View style={styles.slider}>
         <Slider defaultValue={[50]} />
         <PeriodWithoutMonth />
       </View>
@@ -208,7 +208,7 @@ function VolumeAndSwitch() {
   }
 
   return (
-    <View style={looks.slider}>
+    <View style={styles.slider}>
       <Switch checked={isOn} onCheckedChange={rememberSwitch} />
       <Slider defaultValue={[20]} onValueChange={chooseAmount} />
     </View>

@@ -28,16 +28,16 @@ export function FlyingCommentsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <FlyingComments comments={comments} entrance="none">
         <Sunset height={220} />
       </FlyingComments>
 
-      <View style={looks.form}>
+      <View style={styles.form}>
         <TextField
           entrance="none"
           label={copy.fieldLabel}
@@ -56,7 +56,7 @@ export function FlyingCommentsShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

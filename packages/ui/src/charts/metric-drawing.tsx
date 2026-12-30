@@ -43,7 +43,7 @@ export function MetricDrawing({ amounts, type, label }: MetricDrawingProps) {
   }
 
   return (
-    <View accessibilityLabel={label} role="img" style={looks.drawing}>
+    <View accessibilityLabel={label} role="img" style={styles.drawing}>
       <CrossFade milliseconds={CHANGE_MILLISECONDS} name={String(drawing)}>
         <ChartShape
           amounts={[readShares(amounts, type)]}
@@ -98,7 +98,7 @@ export function readShares(
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   drawing: {
     width: SIZE.width,
     height: SIZE.height,

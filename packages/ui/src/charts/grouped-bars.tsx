@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -132,7 +132,7 @@ export function GroupedBars({
   style,
   entrance,
 }: GroupedBarsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
@@ -201,9 +201,9 @@ export function GroupedBars({
 
   if (slotCount == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.outside, style]}>
-        <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.emptyWords}>{shownWords.empty}</Text>
+      <Entrance preset={entrance} style={[styles.outside, style]}>
+        <View accessibilityLabel={label} role="group" style={styles.empty}>
+          <Text style={styles.emptyWords}>{shownWords.empty}</Text>
         </View>
       </Entrance>
     )
@@ -213,19 +213,19 @@ export function GroupedBars({
   const seriesNames = series.map(readName).join(', ')
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <View onLayout={measureWidth} style={looks.column}>
-        <View {...readerProps} style={looks.chart}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <View onLayout={measureWidth} style={styles.column}>
+        <View {...readerProps} style={styles.chart}>
           <GroupedBarsLegend
             formatValue={formatValue}
             series={shownSeries}
             slot={slot ?? shownWindow.count - 1}
           />
 
-          <View style={looks.plotRow}>
+          <View style={styles.plotRow}>
             <TickColumn scale={scale} size={size} writeAmount={writeTick} />
 
-            <View style={[looks.plot, { height: size.height }]}>
+            <View style={[styles.plot, { height: size.height }]}>
               <LevelLines scale={scale} size={size} />
 
               {isMeasured && (
@@ -273,7 +273,7 @@ export function GroupedBars({
         </View>
 
         {zoomable && slotCount > 1 && (
-          <View style={looks.strip}>
+          <View style={styles.strip}>
             {isMeasured && (
               <GroupedBarsStrip
                 amounts={amounts}
@@ -307,7 +307,7 @@ function Bars({
   isRightToLeft,
   formatValue,
 }: BarsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const gap = design.captionGap
   const targetView = describeWindowView({
@@ -338,7 +338,7 @@ function Bars({
 
   return (
     <View aria-hidden={true}>
-      <View style={isRightToLeft && looks.mirrored}>
+      <View style={isRightToLeft && styles.mirrored}>
         <Svg height={size.height} width={size.width}>
           {bars.map(function showBar(bar) {
             const { seriesIndex, slot } = bar
@@ -356,7 +356,7 @@ function Bars({
         </Svg>
       </View>
 
-      {hasLosses && <View style={[looks.zeroLine, { top: zeroLine }]} />}
+      {hasLosses && <View style={[styles.zeroLine, { top: zeroLine }]} />}
 
       {moment.naming > 0 && (
         <BarNames
@@ -370,7 +370,7 @@ function Bars({
         />
       )}
 
-      <View style={looks.labels}>
+      <View style={styles.labels}>
         <CrossFade milliseconds={CHANGE_MILLISECONDS} name={labels[0] ?? ''}>
           <ChartWindowLabels
             labels={labels}
@@ -415,7 +415,7 @@ function BarNames({
   strength,
   formatValue,
 }: BarNamesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let names = bars.map(function nameBar(bar): BarName {
     const amount = amounts[bar.seriesIndex]?.[bar.slot] ?? 0
 
@@ -440,7 +440,7 @@ function BarNames({
     }
 
     return (
-      <Text key={name} numberOfLines={1} style={[looks.barName, place]}>
+      <Text key={name} numberOfLines={1} style={[styles.barName, place]}>
         {written}
       </Text>
     )
@@ -530,8 +530,8 @@ function findLongest(
   return longest
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -591,7 +591,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

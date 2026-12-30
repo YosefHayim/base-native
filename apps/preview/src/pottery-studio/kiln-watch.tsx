@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'
 import { Card, CardDescription, CardHeader, CardTitle } from 'touchmade/card'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Progress } from 'touchmade/progress'
 import { Slider } from 'touchmade/slider'
 import { Switch } from 'touchmade/switch'
@@ -14,7 +14,7 @@ import copy from '@/copy/pottery-studio.json'
 import { ControlRow } from './control-row'
 
 export function KilnWatch() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [topTemperatures, setTopTemperatures] = useState<readonly number[]>([
     1220,
   ])
@@ -35,9 +35,9 @@ export function KilnWatch() {
         <AlertDescription>{copy.kilnWarning}</AlertDescription>
       </Alert>
 
-      <View style={looks.temperature}>
+      <View style={styles.temperature}>
         <ControlRow label={copy.kilnTop}>
-          <Text style={looks.degrees}>
+          <Text style={styles.degrees}>
             {`${topTemperatures[0]} ${copy.kilnUnit}`}
           </Text>
         </ControlRow>
@@ -76,8 +76,8 @@ export function KilnWatch() {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     temperature: {
       gap: design.fieldPaddingHorizontal,
     },
@@ -88,7 +88,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

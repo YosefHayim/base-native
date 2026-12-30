@@ -14,15 +14,15 @@ interface LegalPageProps {
 // The description is the short answer, for whoever reads nothing else.
 export function LegalPage({ copy, children }: LegalPageProps) {
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <PageTitle title={copy.title} />
 
-      <View style={looks.heading}>
-        <Text aria-level={1} role="heading" style={looks.title}>
+      <View style={styles.heading}>
+        <Text aria-level={1} role="heading" style={styles.title}>
           {copy.title}
         </Text>
-        <Text style={looks.shortAnswer}>{writeFacts(copy.description)}</Text>
-        <Text style={looks.changed}>{copy.changed}</Text>
+        <Text style={styles.shortAnswer}>{writeFacts(copy.description)}</Text>
+        <Text style={styles.changed}>{copy.changed}</Text>
       </View>
 
       {children}
@@ -30,7 +30,7 @@ export function LegalPage({ copy, children }: LegalPageProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: '100%',
     maxWidth: 760,

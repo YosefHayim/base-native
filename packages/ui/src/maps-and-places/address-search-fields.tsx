@@ -48,7 +48,7 @@ export function AddressSearchFields({
   }
 
   return (
-    <View style={looks.grid}>
+    <View style={styles.grid}>
       {fields.map(function showField(field, fieldIndex) {
         const { part, label, optional = false, width = 'full' } = field
         const isLast = fieldIndex == fields.length - 1
@@ -72,7 +72,10 @@ export function AddressSearchFields({
         }
 
         return (
-          <View key={part} style={[looks.full, width == 'half' && looks.half]}>
+          <View
+            key={part}
+            style={[styles.full, width == 'half' && styles.half]}
+          >
             <ScreenField
               {...TYPING_HELP[part]}
               {...pickReturnKey(isLast)}
@@ -111,7 +114,7 @@ function pickReturnKey(isLast: boolean): TextInputProps {
   return { returnKeyType: 'next', submitBehavior: 'submit' }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

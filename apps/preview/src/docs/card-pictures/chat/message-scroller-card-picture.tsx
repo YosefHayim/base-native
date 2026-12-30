@@ -20,9 +20,9 @@ export function MessageScrollerCardPicture() {
       cardPictureWidth={scrollerCardPictureWidth}
     >
       <MessageScrollerProvider>
-        <MessageScroller entrance="none" style={looks.frame}>
+        <MessageScroller entrance="none" style={styles.frame}>
           <MessageScrollerViewport>
-            <MessageScrollerContent style={looks.lines}>
+            <MessageScrollerContent style={styles.lines}>
               {copy.lines.map(showScrollerLine)}
             </MessageScrollerContent>
           </MessageScrollerViewport>
@@ -39,7 +39,7 @@ const scrollerCardPictureWidth = 280
 const scrollerCardPictureHeight = 176
 const scrollerBorderWidth = 1
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     height: scrollerCardPictureHeight,
     width: scrollerCardPictureWidth,
@@ -60,7 +60,7 @@ const looks = StyleSheet.create({
 function showScrollerLine(line: string) {
   return (
     <MessageScrollerItem key={line}>
-      <Text style={looks.line}>{line}</Text>
+      <Text style={styles.line}>{line}</Text>
     </MessageScrollerItem>
   )
 }

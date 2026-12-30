@@ -43,7 +43,7 @@ export function Facts({ installCommand, place }: FactsProps) {
     <WindowBox
       id={`facts-in-${place}`}
       role="list"
-      style={[looks.facts, place == 'bar' && looks.factsInBar]}
+      style={[styles.facts, place == 'bar' && styles.factsInBar]}
       windowLooks={place == 'bar' ? barLooks : headingLooks}
     >
       <Fact
@@ -58,7 +58,7 @@ export function Facts({ installCommand, place }: FactsProps) {
       <WindowBox
         id={`platforms-in-${place}`}
         role="presentation"
-        style={looks.platforms}
+        style={styles.platforms}
         windowLooks={place == 'bar' ? barPlatformsLooks : []}
       >
         <Fact icon="mobile" line={en.factPlatforms} />
@@ -74,14 +74,14 @@ interface FactProps {
 
 function Fact({ icon, line }: FactProps) {
   return (
-    <View role="listitem" style={looks.fact}>
+    <View role="listitem" style={styles.fact}>
       <Icon color="mutedForeground" height={15} name={icon} width={15} />
-      <Text style={looks.line}>{line}</Text>
+      <Text style={styles.line}>{line}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   facts: {
     display: 'none',
     flexDirection: 'row',

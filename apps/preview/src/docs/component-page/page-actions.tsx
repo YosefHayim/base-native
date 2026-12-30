@@ -48,7 +48,7 @@ export function PageActions({ path, readSharedLink }: PageActionsProps) {
   return (
     <WindowBox
       id="page-actions"
-      style={looks.actions}
+      style={styles.actions}
       windowLooks={actionsLooks}
     >
       <WindowBox id="stage-phone-code" windowLooks={phoneCodeLooks}>
@@ -80,11 +80,11 @@ function CopyLink({
   return (
     <Pressable
       role="button"
-      style={[looks.button, looks.linkButton]}
+      style={[styles.button, styles.linkButton]}
       onPress={copyLink}
     >
       <Icon height={16} name={pickCopyIcon(copyState, 'link')} width={16} />
-      <Text aria-live="polite" style={looks.buttonLabel}>
+      <Text aria-live="polite" style={styles.buttonLabel}>
         {linkLabels[copyState]}
       </Text>
     </Pressable>
@@ -136,21 +136,21 @@ function PhoneCode({ path }: PageProps) {
     <Popover entrance="none" open={isCodeOpen} onOpenChange={changeOpen}>
       <PopoverTrigger
         label={en.openOnPhone}
-        style={[looks.button, looks.signButton]}
+        style={[styles.button, styles.signButton]}
       >
         <PhoneSign />
       </PopoverTrigger>
-      <PopoverContent align="end" style={looks.code}>
+      <PopoverContent align="end" style={styles.code}>
         {QrCode != null && (
           <QrCode entrance="none" size="xl" text={`${siteUrl}${path}`} />
         )}
         {QrCode == null && (
-          <Text role="status" style={looks.lostPart}>
+          <Text role="status" style={styles.lostPart}>
             {en.partLost}
           </Text>
         )}
-        <Text style={looks.codeTitle}>{en.openOnPhone}</Text>
-        <Text style={looks.codeLine}>{en.openOnPhoneLine}</Text>
+        <Text style={styles.codeTitle}>{en.openOnPhone}</Text>
+        <Text style={styles.codeLine}>{en.openOnPhoneLine}</Text>
       </PopoverContent>
     </Popover>
   )
@@ -202,20 +202,20 @@ export function CopyPage({ path, question, menuAlign }: CopyPageProps) {
   }
 
   return (
-    <View style={looks.split}>
-      <Pressable role="button" style={looks.splitMain} onPress={copyPage}>
+    <View style={styles.split}>
+      <Pressable role="button" style={styles.splitMain} onPress={copyPage}>
         <Icon height={16} name={pickCopyIcon(copyState, 'copy')} width={16} />
-        <Text aria-live="polite" style={looks.buttonLabel}>
+        <Text aria-live="polite" style={styles.buttonLabel}>
           {pageLabels[copyState]}
         </Text>
       </Pressable>
 
       <Popover entrance="none" open={isMenuOpen} onOpenChange={changeOpen}>
-        <PopoverTrigger label={en.copyPageMore} style={looks.splitMore}>
+        <PopoverTrigger label={en.copyPageMore} style={styles.splitMore}>
           <Icon height={16} name="chevron-down" width={16} />
         </PopoverTrigger>
-        <PopoverContent align={menuAlign} style={looks.menu}>
-          <Pressable role="button" style={looks.choice} onPress={copyPage}>
+        <PopoverContent align={menuAlign} style={styles.menu}>
+          <Pressable role="button" style={styles.choice} onPress={copyPage}>
             <ChoiceWords
               icon="copy"
               line={en.copyMarkdownLine}
@@ -232,7 +232,7 @@ export function CopyPage({ path, question, menuAlign }: CopyPageProps) {
             <AssistantList question={questionWithAddress} />
           )}
           {AssistantList == null && (
-            <Text role="status" style={looks.lostPart}>
+            <Text role="status" style={styles.lostPart}>
               {en.partLost}
             </Text>
           )}
@@ -293,8 +293,8 @@ function ChoiceLink({ address, icon, name, line }: ChoiceLinkProps) {
   return (
     <HoverLink
       href={{ pathname: address }}
-      hoveredStyle={looks.hoveredChoice}
-      style={looks.choice}
+      hoveredStyle={styles.hoveredChoice}
+      style={styles.choice}
     >
       <ChoiceWords icon={icon} line={line} name={name}>
         <Icon
@@ -311,19 +311,19 @@ function ChoiceLink({ address, icon, name, line }: ChoiceLinkProps) {
 function ChoiceWords({ icon, name, line, children }: ChoiceWordsProps) {
   return (
     <>
-      <View style={looks.choiceSign}>
+      <View style={styles.choiceSign}>
         <Icon height={16} name={icon} width={16} />
       </View>
-      <View style={looks.choiceWords}>
-        <Text style={looks.choiceName}>{name}</Text>
-        <Text style={looks.choiceLine}>{line}</Text>
+      <View style={styles.choiceWords}>
+        <Text style={styles.choiceName}>{name}</Text>
+        <Text style={styles.choiceLine}>{line}</Text>
       </View>
       {children}
     </>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // As wide as its longest messages need, so a message moves nothing.
   actions: {
     flexDirection: 'row',

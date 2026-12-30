@@ -8,7 +8,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRowHeight } from '../hooks/use-row-height'
 import { CheckMark } from '../icons/check-mark'
 import { Flag, listFlagCodes } from '../icons/flag'
@@ -86,8 +86,8 @@ function CountryChoice({
   onChoose,
   onClose,
 }: CountryChoiceProps) {
-  const looks = useLooks(describeLooks)
-  const { rows } = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const { rows } = useStyles(describePanelLooks)
   const design = useDesign()
   const rowHeight = useRowHeight()
   const listRef = useRef<FlatList<PhoneCountry>>(null)
@@ -174,7 +174,7 @@ function CountryChoice({
   }
 
   return (
-    <View style={looks.choice}>
+    <View style={styles.choice}>
       <SearchLine
         accessibilityLabel={searchLabel}
         autoFocus
@@ -205,9 +205,9 @@ function CountryChoice({
         initialScrollIndex={firstPlace}
         keyboardShouldPersistTaps="handled"
         keyExtractor={readCountryCode}
-        ListEmptyComponent={<Text style={looks.empty}>{emptyLabel}</Text>}
+        ListEmptyComponent={<Text style={styles.empty}>{emptyLabel}</Text>}
         renderItem={showCountry}
-        style={looks.list}
+        style={styles.list}
       />
     </View>
   )
@@ -221,8 +221,8 @@ function CountryRow({
   isHighlighted,
   onChoose,
 }: CountryRowProps) {
-  const looks = useLooks(describeLooks)
-  const panel = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const panel = useStyles(describePanelLooks)
   const height = useRowHeight()
 
   function choose() {
@@ -249,29 +249,29 @@ function CountryRow({
       onPress={choose}
     >
       <CountryFlag country={country} />
-      <Text numberOfLines={1} style={[panel.words, looks.name]}>
+      <Text numberOfLines={1} style={[panel.words, styles.name]}>
         {country.name}
       </Text>
       {isChosen && <CheckMark />}
-      <Text style={looks.dial}>{`+${country.dial}`}</Text>
+      <Text style={styles.dial}>{`+${country.dial}`}</Text>
     </Pressable>
   )
 }
 
 // The kit has no flag for a few small places, so those show their letters.
 export function CountryFlag({ country }: { country: PhoneCountry }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (listFlagCodes().includes(country.code) == false) {
     return (
-      <View style={looks.letters}>
-        <Text style={looks.lettersText}>{country.code}</Text>
+      <View style={styles.letters}>
+        <Text style={styles.lettersText}>{country.code}</Text>
       </View>
     )
   }
 
   return (
-    <View style={looks.flag}>
+    <View style={styles.flag}>
       <Flag code={country.code} entrance="none" height={14} width={21} />
     </View>
   )
@@ -281,8 +281,8 @@ function readCountryCode(country: PhoneCountry): string {
   return country.code
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     choice: {
       flexShrink: 1,
       maxHeight: LIST_HEIGHT,
@@ -327,7 +327,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

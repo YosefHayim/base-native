@@ -24,9 +24,9 @@ export function KanbanBoardShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.quiet}>
+        <Text style={styles.quiet}>
           {`${doneTasks.length} ${copy.showcaseOf} ${tasks.length} ${copy.showcaseDone}`}
         </Text>
       </View>
@@ -53,17 +53,17 @@ export function KanbanBoardShowcase() {
 
 function drawTask(task: Task) {
   return (
-    <View style={looks.task}>
-      <Text style={looks.name}>{task.label}</Text>
-      <View style={looks.facts}>
+    <View style={styles.task}>
+      <Text style={styles.name}>{task.label}</Text>
+      <View style={styles.facts}>
         <Avatar entrance="none" name={task.owner} size="sm" />
-        <Text style={looks.quiet}>{task.due}</Text>
+        <Text style={styles.quiet}>{task.due}</Text>
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

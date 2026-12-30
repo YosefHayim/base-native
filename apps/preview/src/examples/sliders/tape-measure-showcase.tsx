@@ -30,9 +30,9 @@ export function TapeMeasureShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
       {unit == 'cm' && (
@@ -64,7 +64,7 @@ export function TapeMeasureShowcase() {
       <ToggleGroup
         entrance="none"
         onValueChange={setUnit}
-        style={looks.units}
+        style={styles.units}
         type="single"
         value={unit}
         variant="outline"
@@ -76,7 +76,7 @@ export function TapeMeasureShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
     alignItems: 'center',

@@ -23,12 +23,12 @@ export function CalendarColor() {
     <ColorPicker
       defaultValue="Plum"
       entrance="none"
-      style={looks.picker}
+      style={styles.picker}
       swatches={copy.showcaseSwatches}
     >
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.calendarTitle}</Text>
-        <Text style={looks.line}>{copy.calendarLine}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.calendarTitle}</Text>
+        <Text style={styles.line}>{copy.calendarLine}</Text>
       </View>
       <ColorPickerSwatches caption={copy.calendarCaption} />
     </ColorPicker>
@@ -40,11 +40,11 @@ export function MarkerColor() {
     <ColorPicker
       defaultValue="Lemon"
       entrance="none"
-      style={looks.picker}
+      style={styles.picker}
       swatches={copy.markerSwatches}
     >
-      <Text style={looks.title}>{copy.markerTitle}</Text>
-      <ColorPickerField style={looks.markerField} />
+      <Text style={styles.title}>{copy.markerTitle}</Text>
+      <ColorPickerField style={styles.markerField} />
       <ColorPickerSwatches />
       <ColorPickerAlphaSlider label={copy.markerStrengthLabel} />
     </ColorPicker>
@@ -56,10 +56,10 @@ export function LampColor() {
     <ColorPicker
       defaultValue={copy.lampSwatch.name}
       entrance="none"
-      style={looks.picker}
+      style={styles.picker}
       swatches={[copy.lampSwatch]}
     >
-      <Text style={looks.title}>{copy.lampTitle}</Text>
+      <Text style={styles.title}>{copy.lampTitle}</Text>
       <ColorPickerField />
       <ColorPickerHueSlider label={copy.lampHueLabel} />
       <ColorPickerFormats labels={formatLabels} />
@@ -68,7 +68,7 @@ export function LampColor() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picker: {
     alignSelf: 'center',
   },

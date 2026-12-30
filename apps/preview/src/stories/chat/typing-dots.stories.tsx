@@ -57,7 +57,7 @@ function showPreview() {
 
 const DAAN = [{ name: 'Daan' }]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   center: {
     alignItems: 'center',
   },
@@ -65,7 +65,7 @@ const looks = StyleSheet.create({
 
 function CenteredDots() {
   return (
-    <View style={looks.center}>
+    <View style={styles.center}>
       <View>
         <TypingDots people={DAAN} />
       </View>

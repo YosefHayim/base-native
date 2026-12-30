@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { useWords } from '../hooks/use-words'
@@ -76,21 +76,21 @@ export function FileUpload({
   style,
   entrance,
 }: FileUploadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('fileUpload', englishWords, passedWords)
 
   function pickAddLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.row,
-      looks.addRow,
-      pressed && looks.pressed,
-      disabled && looks.disabled,
+      styles.row,
+      styles.addRow,
+      pressed && styles.pressed,
+      disabled && styles.disabled,
     ]
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.list, style]}>
+    <Entrance preset={entrance} style={[styles.list, style]}>
       <Pressable
         accessibilityLabel={prompt}
         accessibilityRole="button"
@@ -99,13 +99,13 @@ export function FileUpload({
         style={pickAddLook}
         onPress={onPress}
       >
-        <View style={looks.plusPlate}>
+        <View style={styles.plusPlate}>
           <PlusMark color={design.foreground} />
         </View>
 
-        <View style={looks.words}>
-          <Text style={looks.name}>{prompt}</Text>
-          <Text style={looks.detail}>{hint}</Text>
+        <View style={styles.words}>
+          <Text style={styles.name}>{prompt}</Text>
+          <Text style={styles.detail}>{hint}</Text>
         </View>
       </Pressable>
 
@@ -143,7 +143,7 @@ function FileRow({
   onRemove,
   onRetry,
 }: FileRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const hasFailed = file.status == 'failed'
 
@@ -156,19 +156,23 @@ function FileRow({
   }
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <FileIcon entrance="none" kind={file.kind} />
 
-      <View style={looks.words}>
-        <Text numberOfLines={2} style={looks.name}>
+      <View style={styles.words}>
+        <Text numberOfLines={2} style={styles.name}>
           {file.name}
         </Text>
 
-        <View style={looks.statusAndSize}>
-          <View style={looks.statusAndRetry}>
+        <View style={styles.statusAndSize}>
+          <View style={styles.statusAndRetry}>
             <Text
               aria-live="polite"
-              style={[looks.detail, looks.status, hasFailed && looks.failure]}
+              style={[
+                styles.detail,
+                styles.status,
+                hasFailed && styles.failure,
+              ]}
             >
               {file.statusLabel}
             </Text>
@@ -181,18 +185,18 @@ function FileRow({
                 hitSlop={FINGER_ROOM}
                 style={function pickRetryLook({ pressed }) {
                   return [
-                    pressed && looks.pressed,
-                    isDisabled && looks.disabled,
+                    pressed && styles.pressed,
+                    isDisabled && styles.disabled,
                   ]
                 }}
                 onPress={handleRetryPress}
               >
-                <Text style={looks.retry}>{retryLabel}</Text>
+                <Text style={styles.retry}>{retryLabel}</Text>
               </Pressable>
             )}
           </View>
 
-          <Text style={looks.detail}>{readByteLabel(file.byteCount)}</Text>
+          <Text style={styles.detail}>{readByteLabel(file.byteCount)}</Text>
         </View>
       </View>
 
@@ -204,9 +208,9 @@ function FileRow({
         hitSlop={FINGER_ROOM}
         style={function pickRemoveLook({ pressed }) {
           return [
-            looks.remove,
-            pressed && looks.pressed,
-            isDisabled && looks.disabled,
+            styles.remove,
+            pressed && styles.pressed,
+            isDisabled && styles.disabled,
           ]
         }}
         onPress={handleRemovePress}
@@ -253,8 +257,8 @@ const FINGER_ROOM = 8
 // As large as the icon of a file, so every row starts its words in one line.
 const PLATE_SIDE = 40
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     list: {
       width: '100%',
       maxWidth: design.dialogMaxWidth,
@@ -330,7 +334,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

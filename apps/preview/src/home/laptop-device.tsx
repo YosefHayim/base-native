@@ -24,29 +24,29 @@ const BROWSER_HEIGHT = 46
 
 export function LaptopDevice({ children }: LaptopDeviceProps) {
   return (
-    <View style={looks.laptop}>
+    <View style={styles.laptop}>
       <GroundShadow />
 
-      <View style={looks.lid}>
-        <View style={looks.webcam} />
-        <View style={looks.screen}>
+      <View style={styles.lid}>
+        <View style={styles.webcam} />
+        <View style={styles.screen}>
           <BrowserBar />
-          <View style={looks.page}>{children}</View>
+          <View style={styles.page}>{children}</View>
           <Glass height={SCREEN_HEIGHT} width={SCREEN_WIDTH} />
         </View>
       </View>
 
-      <View style={looks.hinge} />
+      <View style={styles.hinge} />
 
-      <View style={looks.base}>
+      <View style={styles.base}>
         <Metal
           height={BASE_HEIGHT}
           radius={0}
           stops={baseStops}
           width={LAPTOP_WIDTH}
         />
-        <View style={looks.notch} />
-        <View style={looks.baseEnds} />
+        <View style={styles.notch} />
+        <View style={styles.baseEnds} />
       </View>
     </View>
   )
@@ -54,7 +54,7 @@ export function LaptopDevice({ children }: LaptopDeviceProps) {
 
 function BrowserBar() {
   return (
-    <View style={looks.browser}>
+    <View style={styles.browser}>
       <Metal
         height={BROWSER_HEIGHT}
         radius={0}
@@ -62,29 +62,29 @@ function BrowserBar() {
         width={SCREEN_WIDTH}
       />
 
-      <View style={looks.lights}>
+      <View style={styles.lights}>
         {LIGHTS.map(function showLight(color) {
           return (
             <View
               key={color}
-              style={[looks.light, { backgroundColor: color }]}
+              style={[styles.light, { backgroundColor: color }]}
             />
           )
         })}
       </View>
 
-      <View style={looks.tools}>
+      <View style={styles.tools}>
         <Icon height={15} name="chevron-left" width={15} />
         <Icon height={15} name="chevron-right" width={15} />
       </View>
 
-      <View style={looks.address}>
+      <View style={styles.address}>
         <Icon height={11} name="lock" width={11} />
-        <Text style={looks.addressLetters}>{copy.deviceAddress}</Text>
+        <Text style={styles.addressLetters}>{copy.deviceAddress}</Text>
         <Icon height={12} name="refresh" width={12} />
       </View>
 
-      <View style={looks.tools}>
+      <View style={styles.tools}>
         <Icon height={15} name="share" width={15} />
         <Icon height={15} name="plus" width={15} />
       </View>
@@ -127,7 +127,7 @@ const notchShadow = [
   `inset -12px 0px 10px -8px ${readDeviceColor('notchEdge')}`,
 ].join(', ')
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   laptop: {
     width: LAPTOP_WIDTH,
     alignItems: 'center',

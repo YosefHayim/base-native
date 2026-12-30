@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -115,7 +115,7 @@ export function HundredSquares({
   style,
   entrance,
 }: HundredSquaresProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('hundredSquares', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
@@ -184,18 +184,18 @@ export function HundredSquares({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       <View
         accessibilityLabel={label}
         onLayout={measureWidth}
         role="group"
-        style={[looks.chart, isWide && looks.wideChart]}
+        style={[styles.chart, isWide && styles.wideChart]}
       >
-        <View style={[looks.gridColumn, isWide && looks.gridBesideNames]}>
+        <View style={[styles.gridColumn, isWide && styles.gridBesideNames]}>
           <View accessibilityLabel={spokenChart} accessible={true} role="img">
-            <View style={looks.grid}>
+            <View style={styles.grid}>
               {width > 0 && (
-                <View style={isRightToLeft && looks.mirrored}>
+                <View style={isRightToLeft && styles.mirrored}>
                   <CrossFade name={squaresName.join(', ')}>
                     <Squares
                       parts={countedParts}
@@ -215,11 +215,11 @@ export function HundredSquares({
             </View>
           </View>
 
-          <Text style={looks.quiet}>{caption}</Text>
+          <Text style={styles.quiet}>{caption}</Text>
         </View>
 
         {countedParts.length > 0 && (
-          <View style={[looks.names, isWide && looks.namesBesideGrid]}>
+          <View style={[styles.names, isWide && styles.namesBesideGrid]}>
             {countedParts.map(function showPart(part, place) {
               function pressPart() {
                 let nextName: string | null = part.name
@@ -301,7 +301,7 @@ function PartRow({
   mostLetters,
   onPress,
 }: PartRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const spokenWords = [part.name, amount]
   const isPartOfWhole = part.share != null
@@ -333,9 +333,9 @@ function PartRow({
       aria-selected={isShown}
       aria-pressed={isShown}
       onPress={onPress}
-      style={[looks.row, isShown && looks.shownRow]}
+      style={[styles.row, isShown && styles.shownRow]}
     >
-      <View style={looks.swatch}>
+      <View style={styles.swatch}>
         {isPartOfWhole && (
           <Svg height={SWATCH_SIDE} width={SWATCH_SIDE}>
             <SquareMark
@@ -350,22 +350,22 @@ function PartRow({
         )}
       </View>
 
-      <View style={looks.nameColumn}>
-        <Text numberOfLines={2} style={looks.name}>
+      <View style={styles.nameColumn}>
+        <Text numberOfLines={2} style={styles.name}>
           {part.name}
         </Text>
-        {note != '' && <Text style={looks.quiet}>{note}</Text>}
+        {note != '' && <Text style={styles.quiet}>{note}</Text>}
       </View>
 
-      <View style={looks.numbers}>
-        <Text style={looks.share}>{writtenShare}</Text>
+      <View style={styles.numbers}>
+        <Text style={styles.share}>{writtenShare}</Text>
 
         {/* Without a number, one dash says enough. */}
         {amount != MISSING_AMOUNT && (
           <ChartAmount
             mostLetters={mostLetters}
             room={roomForAmount}
-            style={looks.amount}
+            style={styles.amount}
           >
             {amount}
           </ChartAmount>
@@ -385,8 +385,8 @@ const GRID_BESIDE_NAMES = 240
 const NARROWEST_ROW = 480
 const ROW_INSET = 10
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -469,7 +469,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

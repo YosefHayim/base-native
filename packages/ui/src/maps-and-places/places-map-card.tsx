@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { MapPlace } from './places-map-groups'
 import { CloseButton, PANEL_WIDTH } from './places-map-list'
@@ -21,23 +21,26 @@ export function PlacesMapCard({
   onClose,
   children,
 }: PlacesMapCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       accessibilityLabel={place.title}
       role="group"
-      style={looks.card}
+      style={styles.card}
       testID="places-map-card"
     >
-      <View style={looks.heading}>
-        <Text style={looks.title}>{place.title}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{place.title}</Text>
         <CloseButton label={closeLabel} onPress={onClose} />
       </View>
 
-      <ScrollView contentContainerStyle={looks.content} style={looks.scroller}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        style={styles.scroller}
+      >
         {place.description != null && (
-          <Text style={looks.line}>{place.description}</Text>
+          <Text style={styles.line}>{place.description}</Text>
         )}
         {children}
       </ScrollView>
@@ -47,8 +50,8 @@ export function PlacesMapCard({
 
 const CARD_PADDING = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       width: '100%',
       maxWidth: PANEL_WIDTH,
@@ -92,7 +95,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

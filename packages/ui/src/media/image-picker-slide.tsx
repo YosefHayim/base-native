@@ -179,18 +179,18 @@ export function PhotoSlideArea({
 
   if (label == null) {
     return (
-      <View {...frameTouches} style={looks.wholePhoto}>
+      <View {...frameTouches} style={styles.wholePhoto}>
         <View
           {...pictureTouches}
           aria-hidden={true}
-          style={[looks.wholePhoto, looks.area, scrollsUpAndDown]}
+          style={[styles.wholePhoto, styles.area, scrollsUpAndDown]}
         />
       </View>
     )
   }
 
   return (
-    <View {...frameTouches} style={looks.wholePhoto}>
+    <View {...frameTouches} style={styles.wholePhoto}>
       <View
         {...pictureTouches}
         accessibilityActions={ADJUST_ACTIONS}
@@ -204,14 +204,14 @@ export function PhotoSlideArea({
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
-        style={[looks.wholePhoto, looks.area, scrollsUpAndDown]}
+        style={[styles.wholePhoto, styles.area, scrollsUpAndDown]}
         tabIndex={0}
       />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wholePhoto: {
     position: 'absolute',
     top: 0,

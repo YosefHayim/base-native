@@ -5,7 +5,7 @@ import copy from '@/copy/index-bar.json'
 
 export function IndexBarCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <IndexBar entrance="none" groups={contactGroups} />
     </View>
   )
@@ -13,7 +13,7 @@ export function IndexBarCardPicture() {
 
 const indexBarCardPictureWidth = 224
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: indexBarCardPictureWidth,
   },

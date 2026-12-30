@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
@@ -78,7 +78,7 @@ export function WhatsNewScreen({
   onBack,
 }: WhatsNewScreenProps) {
   const words = useWords('whatsNewScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <ScreenFrame
@@ -92,7 +92,7 @@ export function WhatsNewScreen({
       title={words.title}
       onBack={onBack}
     >
-      <View style={looks.changes}>
+      <View style={styles.changes}>
         {changes.map(function showChange(change) {
           return (
             <Change
@@ -110,7 +110,7 @@ export function WhatsNewScreen({
 
 function Change({ change, isFirst, words }: ChangeProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpened, setIsOpened] = useState(false)
 
   let openLabel = words.open
@@ -125,8 +125,8 @@ function Change({ change, isFirst, words }: ChangeProps) {
   }
 
   return (
-    <View style={looks.change}>
-      <View style={looks.sign}>
+    <View style={styles.change}>
+      <View style={styles.sign}>
         <Icon
           color={design.foreground}
           height={24}
@@ -135,24 +135,24 @@ function Change({ change, isFirst, words }: ChangeProps) {
         />
       </View>
 
-      <View style={[looks.inside, isFirst == false && looks.hairline]}>
-        <Text accessibilityRole="header" style={looks.title}>
+      <View style={[styles.inside, isFirst == false && styles.hairline]}>
+        <Text accessibilityRole="header" style={styles.title}>
           {change.title}
         </Text>
-        <Text style={looks.line}>{change.line}</Text>
+        <Text style={styles.line}>{change.line}</Text>
 
         {change.picture != null && (
-          <View style={looks.picture}>{change.picture}</View>
+          <View style={styles.picture}>{change.picture}</View>
         )}
 
         {change.onTry != null && (
           <Pressable
             accessibilityLabel={`${openLabel}: ${change.title}`}
             accessibilityRole="button"
-            style={looks.open}
+            style={styles.open}
             onPress={openChange}
           >
-            <Text style={[looks.openWords, isOpened && looks.openedWords]}>
+            <Text style={[styles.openWords, isOpened && styles.openedWords]}>
               {openLabel}
             </Text>
             {isOpened && (
@@ -170,8 +170,8 @@ function Change({ change, isFirst, words }: ChangeProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     changes: {
       marginTop: -8,
     },
@@ -225,7 +225,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

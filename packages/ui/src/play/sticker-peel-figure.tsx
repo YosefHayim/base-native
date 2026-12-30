@@ -135,14 +135,14 @@ export function StickerFigure({
     <View style={{ width: size, height: size }}>
       {shadowInTheAir}
 
-      <View style={[looks.window, windowPlace]}>
-        <View style={[looks.layer, sticker, { transform: standing }]}>
+      <View style={[styles.window, windowPlace]}>
+        <View style={[styles.layer, sticker, { transform: standing }]}>
           {front}
         </View>
 
         <View
           style={[
-            looks.layer,
+            styles.layer,
             sticker,
             { transform: [{ scaleX: -1 }, ...standing] },
           ]}
@@ -193,7 +193,7 @@ function StickerFront({ children, path, size, height }: StickerFrontProps) {
         <Path d={path} fill={PAPER} stroke={PAPER_EDGE} strokeWidth={0.8} />
       </Drawing>
 
-      <View style={looks.art}>{children}</View>
+      <View style={styles.art}>{children}</View>
 
       <Drawing size={size}>
         <Defs>
@@ -279,7 +279,7 @@ function Drawing({ children, size }: { children: ReactNode; size: number }) {
   return (
     <View
       pointerEvents="none"
-      style={[looks.layer, { left: start, top: start }]}
+      style={[styles.layer, { left: start, top: start }]}
     >
       <Svg height={side} viewBox={DRAWING_BOX} width={side}>
         {children}
@@ -342,7 +342,7 @@ function readPlainId(reactId: string): string {
   return reactId.split(':').join('')
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   window: {
     position: 'absolute',
     overflow: 'hidden',

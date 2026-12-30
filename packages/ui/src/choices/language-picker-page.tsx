@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, Platform, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -35,7 +35,7 @@ const PARTS: readonly PagePart[] = [
 // A small app page. In a language that runs from right to left, everything on
 // it goes over to the other side.
 export function LanguagePage({ isRightToLeft }: LanguagePageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const turn = useAnimatedValue(Number(isRightToLeft))
 
@@ -67,8 +67,8 @@ export function LanguagePage({ isRightToLeft }: LanguagePageProps) {
       <Animated.View
         key={name}
         style={[
-          looks.part,
-          (name == 'title' || name == 'button') && looks.strongPart,
+          styles.part,
+          (name == 'title' || name == 'button') && styles.strongPart,
           { width, height, top, transform: [{ translateX }] },
         ]}
       />
@@ -79,7 +79,7 @@ export function LanguagePage({ isRightToLeft }: LanguagePageProps) {
     <View
       aria-hidden
       dir="ltr"
-      style={[looks.page, Platform.OS != 'web' && FROM_THE_LEFT]}
+      style={[styles.page, Platform.OS != 'web' && FROM_THE_LEFT]}
     >
       {PARTS.map(showPart)}
     </View>
@@ -88,8 +88,8 @@ export function LanguagePage({ isRightToLeft }: LanguagePageProps) {
 
 const FROM_THE_LEFT = { direction: 'ltr' } as const
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     page: {
       width: PAGE_WIDTH,
       height: PAGE_HEIGHT,
@@ -111,7 +111,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

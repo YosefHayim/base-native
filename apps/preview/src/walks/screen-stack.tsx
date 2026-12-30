@@ -218,7 +218,7 @@ export function ScreenStack<Screen>({
 
   return (
     <View
-      style={[looks.room, { backgroundColor: design.background }]}
+      style={[styles.room, { backgroundColor: design.background }]}
       onLayout={measureRoom}
     >
       {entries.map(function showEntry(entry, place) {
@@ -265,7 +265,7 @@ export function ScreenStack<Screen>({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     flex: 1,
     minHeight: 0,

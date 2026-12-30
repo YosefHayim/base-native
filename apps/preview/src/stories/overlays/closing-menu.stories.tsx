@@ -20,7 +20,7 @@ interface MenuWithNeighborProps {
   selection: SelectionMotion
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: 200,
@@ -30,7 +30,7 @@ const looks = StyleSheet.create({
 function MenuWithNeighbor({ selection }: MenuWithNeighborProps) {
   return (
     <AppWithMotion selection={selection}>
-      <View style={looks.row}>
+      <View style={styles.row}>
         <DropdownMenu>
           <DropdownMenuTrigger>{WORDS.open}</DropdownMenuTrigger>
           <DropdownMenuContent>

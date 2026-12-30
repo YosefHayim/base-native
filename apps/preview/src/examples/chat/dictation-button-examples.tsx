@@ -64,7 +64,7 @@ function SpokenRemarks() {
   const voice = usePlayedVoice(copy.areaWords)
 
   return (
-    <View style={looks.remarks}>
+    <View style={styles.remarks}>
       <Textarea
         onChangeText={setText}
         placeholder={copy.areaLabel}
@@ -77,14 +77,14 @@ function SpokenRemarks() {
         listening={voice.isListening}
         onChangeText={setText}
         onListeningChange={voice.changeListening}
-        style={looks.corner}
+        style={styles.corner}
         text={text}
       />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   remarks: {
     width: '100%',
     maxWidth: 360,

@@ -1,7 +1,7 @@
 import { type ComponentRef, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
@@ -45,7 +45,7 @@ export function CalendarMonthChoices({
   createKeyboard,
   onChoose,
 }: CalendarMonthChoicesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const { view } = page
   const shownKey = writePeriodKey(view, shownMonth)
@@ -84,7 +84,7 @@ export function CalendarMonthChoices({
     <View style={{ height }}>
       {rows.map(function showRow(row) {
         return (
-          <View key={String(row[0])} style={looks.row}>
+          <View key={String(row[0])} style={styles.row}>
             {row.map(showChoice)}
           </View>
         )
@@ -102,7 +102,7 @@ function MonthChoice({
   keyboard,
   onPress,
 }: MonthChoiceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const cellRef = useRef<ComponentRef<typeof View>>(null)
 
   return (
@@ -113,24 +113,24 @@ function MonthChoice({
       keyboard={keyboard}
       label={spokenLabel}
       style={[
-        looks.choice,
-        isShown && looks.shownChoice,
-        isDisabled && looks.disabledChoice,
+        styles.choice,
+        isShown && styles.shownChoice,
+        isDisabled && styles.disabledChoice,
       ]}
       onPress={onPress}
     >
       <Text
         numberOfLines={1}
         style={[
-          looks.label,
-          isDisabled && looks.disabledLabel,
-          isShown && looks.shownLabel,
+          styles.label,
+          isDisabled && styles.disabledLabel,
+          isShown && styles.shownLabel,
         ]}
       >
         {label}
       </Text>
       {isToday && (
-        <View style={[looks.todayMark, isShown && looks.shownTodayMark]} />
+        <View style={[styles.todayMark, isShown && styles.shownTodayMark]} />
       )}
     </CalendarCell>
   )
@@ -148,8 +148,8 @@ function groupIntoRows(dates: readonly Date[]): readonly (readonly Date[])[] {
   return rows
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       alignItems: 'center',
       flex: 1,
@@ -192,7 +192,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -16,22 +16,24 @@ export function AccessNote({ title, line, children }: AccessNoteProps) {
   return (
     <View
       style={[
-        looks.note,
+        styles.note,
         { backgroundColor: design.card, borderColor: design.border },
       ]}
     >
-      <View role="alert" style={looks.words}>
-        <Text style={[looks.title, { color: design.foreground }]}>{title}</Text>
-        <Text style={[looks.line, { color: design.mutedForeground }]}>
+      <View role="alert" style={styles.words}>
+        <Text style={[styles.title, { color: design.foreground }]}>
+          {title}
+        </Text>
+        <Text style={[styles.line, { color: design.mutedForeground }]}>
           {line}
         </Text>
       </View>
-      <View style={looks.ways}>{children}</View>
+      <View style={styles.ways}>{children}</View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   note: {
     gap: 14,
     borderWidth: 1,

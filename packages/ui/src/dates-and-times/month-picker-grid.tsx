@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
@@ -59,7 +59,7 @@ export function MonthPickerGrid({
   createKeyboard,
   onChoose,
 }: MonthPickerGridProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const locale = useLocale()
   const [pointedMonth, setPointedMonth] = useState<Date | null>(null)
   const { view } = page
@@ -116,7 +116,7 @@ export function MonthPickerGrid({
         onFocus={pointHere}
         onPointerEnter={pointHere}
         onPointerLeave={pointAway}
-        style={looks.place}
+        style={styles.place}
       >
         {isSpanShown && (
           <MonthBand
@@ -135,33 +135,33 @@ export function MonthPickerGrid({
             onChoose(date)
           }}
           style={[
-            looks.choice,
-            isPointedEdge && looks.pointedChoice,
-            isChosen && looks.chosenChoice,
-            isDisabled && looks.disabledChoice,
+            styles.choice,
+            isPointedEdge && styles.pointedChoice,
+            isChosen && styles.chosenChoice,
+            isDisabled && styles.disabledChoice,
           ]}
         >
           <Text
             numberOfLines={1}
-            style={[looks.label, isChosen && looks.chosenLabel]}
+            style={[styles.label, isChosen && styles.chosenLabel]}
           >
             {label}
           </Text>
           {isPeriodSame(view, date, today) && (
-            <View style={[looks.today, isChosen && looks.chosenToday]} />
+            <View style={[styles.today, isChosen && styles.chosenToday]} />
           )}
         </CalendarCell>
       </View>
     )
   }
 
-  return <View style={looks.grid}>{listPageDates(page).map(showChoice)}</View>
+  return <View style={styles.grid}>{listPageDates(page).map(showChoice)}</View>
 }
 
 // One quiet band runs through the span. It starts and ends in the middle of its
 // first and last month, and is round where a row ends.
 function MonthBand({ place, column, isPointed }: MonthBandProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (place == 'outside' || place == 'alone') {
     return null
@@ -170,19 +170,19 @@ function MonthBand({ place, column, isPointed }: MonthBandProps) {
   return (
     <View
       style={[
-        looks.band,
-        isPointed && looks.pointedBand,
-        place == 'start' && looks.bandFromMiddle,
-        place == 'end' && looks.bandToMiddle,
-        column == 0 && looks.bandStartsRow,
-        column == CHOICES_IN_ROW - 1 && looks.bandEndsRow,
+        styles.band,
+        isPointed && styles.pointedBand,
+        place == 'start' && styles.bandFromMiddle,
+        place == 'end' && styles.bandToMiddle,
+        column == 0 && styles.bandStartsRow,
+        column == CHOICES_IN_ROW - 1 && styles.bandEndsRow,
       ]}
     />
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     grid: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -254,7 +254,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

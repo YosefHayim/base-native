@@ -5,7 +5,7 @@ import { tracks } from '@/sound/tracks'
 
 export function VoiceNoteCardPicture() {
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <VoiceNote
         defaultState="review"
         levels={tracks.whistledNote.levels}
@@ -16,7 +16,7 @@ export function VoiceNoteCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 220,
     alignSelf: 'center',

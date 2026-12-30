@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -99,7 +99,7 @@ export function ColorPicker({
   style,
   entrance,
 }: ColorPickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function createStartingChannels(): ColorChannels {
     if (value != null) {
@@ -148,25 +148,27 @@ export function ColorPicker({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.picker, style]}>
+    <Entrance preset={entrance} style={[styles.picker, style]}>
       <SharedColorPicker value={share}>{children}</SharedColorPicker>
     </Entrance>
   )
 }
 
 export function ColorPickerField({ style }: ColorPickerFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useColorPicker()
   const swatchColor = readFieldColor(share.channels)
 
-  return <View style={[looks.field, { backgroundColor: swatchColor }, style]} />
+  return (
+    <View style={[styles.field, { backgroundColor: swatchColor }, style]} />
+  )
 }
 
 export function ColorPickerHueSlider({
   label,
   style,
 }: ColorPickerHueSliderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useColorPicker()
   const hueTop = 360
   const hueThumbs = [share.channels.hue]
@@ -182,8 +184,8 @@ export function ColorPickerHueSlider({
   }
 
   return (
-    <View style={[looks.sliderBlock, style]}>
-      <Text style={looks.sliderLabel}>{label}</Text>
+    <View style={[styles.sliderBlock, style]}>
+      <Text style={styles.sliderLabel}>{label}</Text>
       <Slider
         label={label}
         max={hueTop}
@@ -198,7 +200,7 @@ export function ColorPickerAlphaSlider({
   label,
   style,
 }: ColorPickerAlphaSliderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useColorPicker()
   const alphaTop = 100
   const alphaPercent = Math.round(share.channels.alpha * alphaTop)
@@ -217,8 +219,8 @@ export function ColorPickerAlphaSlider({
   }
 
   return (
-    <View style={[looks.sliderBlock, style]}>
-      <Text style={looks.sliderLabel}>{label}</Text>
+    <View style={[styles.sliderBlock, style]}>
+      <Text style={styles.sliderLabel}>{label}</Text>
       <Slider
         label={label}
         max={alphaTop}
@@ -230,7 +232,7 @@ export function ColorPickerAlphaSlider({
 }
 
 function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useColorPicker()
 
   function handleFormatPress() {
@@ -238,8 +240,8 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
   }
 
   const isSelected = share.colorFormat == choice.id
-  const formatLook = pickFormatLook(isSelected, looks)
-  const formatText = pickFormatText(isSelected, looks)
+  const formatLook = pickFormatLook(isSelected, styles)
+  const formatText = pickFormatText(isSelected, styles)
 
   return (
     <Pressable
@@ -247,7 +249,7 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
       accessibilityRole="button"
       aria-selected={isSelected}
       onPress={handleFormatPress}
-      style={[looks.formatChoice, formatLook]}
+      style={[styles.formatChoice, formatLook]}
     >
       <Text style={formatText}>{choice.label}</Text>
     </Pressable>
@@ -255,7 +257,7 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
 }
 
 export function ColorPickerFormats({ labels, style }: ColorPickerFormatsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const choices: readonly FormatChoice[] = [
     { id: 'hex', label: labels.hex },
     { id: 'rgb', label: labels.rgb },
@@ -267,14 +269,14 @@ export function ColorPickerFormats({ labels, style }: ColorPickerFormatsProps) {
   }
 
   return (
-    <View style={[looks.formatRow, style]}>
+    <View style={[styles.formatRow, style]}>
       {choices.map(showFormatChoice)}
     </View>
   )
 }
 
 export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useColorPicker()
   const colorText = formatColor(share.channels, share.colorFormat)
 
@@ -285,7 +287,7 @@ export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
   return (
     <Text
       accessibilityLabel={nameWithChoice(label, colorText)}
-      style={[looks.readout, style]}
+      style={[styles.readout, style]}
     >
       {colorText}
     </Text>
@@ -293,7 +295,7 @@ export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
 }
 
 function ColorSwatchButton({ swatch }: ColorSwatchButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const share = useColorPicker()
 
@@ -312,7 +314,7 @@ function ColorSwatchButton({ swatch }: ColorSwatchButtonProps) {
       aria-selected={isChosen}
       hitSlop={design.actionGap / 2}
       onPress={handleSwatchPress}
-      style={[looks.swatch, frame, { backgroundColor: swatchColor }]}
+      style={[styles.swatch, frame, { backgroundColor: swatchColor }]}
     />
   )
 }
@@ -321,7 +323,7 @@ export function ColorPickerSwatches({
   caption,
   style,
 }: ColorPickerSwatchesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useColorPicker()
 
   function showSwatch(swatch: ColorSwatch) {
@@ -329,9 +331,9 @@ export function ColorPickerSwatches({
   }
 
   return (
-    <View style={[looks.swatchBlock, style]}>
-      {caption != null && <Text style={looks.caption}>{caption}</Text>}
-      <View style={looks.swatches}>{share.swatches.map(showSwatch)}</View>
+    <View style={[styles.swatchBlock, style]}>
+      {caption != null && <Text style={styles.caption}>{caption}</Text>}
+      <View style={styles.swatches}>{share.swatches.map(showSwatch)}</View>
     </View>
   )
 }
@@ -339,8 +341,8 @@ export function ColorPickerSwatches({
 const fieldHeight = 96
 const pickerWidth = 320
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     picker: {
       alignSelf: 'flex-start',
       flexDirection: 'column',
@@ -416,10 +418,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function useColorPicker(): ColorPickerShare {
   const share = useContext(SharedColorPicker)
@@ -502,24 +504,24 @@ function pickSwatchFrame(isChosen: boolean, design: Design): ViewStyle {
 
 function pickFormatLook(
   isSelected: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (isSelected) {
-    return looks.formatSelected
+    return styles.formatSelected
   }
 
-  return looks.formatResting
+  return styles.formatResting
 }
 
 function pickFormatText(
   isSelected: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<TextStyle> {
   if (isSelected) {
-    return looks.formatTextSelected
+    return styles.formatTextSelected
   }
 
-  return looks.formatTextResting
+  return styles.formatTextResting
 }
 
 const SharedColorPicker = createContext<ColorPickerShare | null>(null)
@@ -712,4 +714,4 @@ export function readRgbFromHsl(
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

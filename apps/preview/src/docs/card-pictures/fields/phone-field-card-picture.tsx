@@ -5,7 +5,7 @@ import copy from '@/copy/phone-field.json'
 
 export function PhoneFieldCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <PhoneField
         defaultValue={copy.sampleValue}
         entrance="none"
@@ -15,7 +15,7 @@ export function PhoneFieldCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

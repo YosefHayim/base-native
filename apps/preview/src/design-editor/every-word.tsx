@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Platform, StyleSheet, Text, View } from 'react-native'
 import { CopyButton } from 'touchmade/copy-button'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
 import { githubUrl } from '@/docs/shell/docs-urls'
@@ -12,7 +12,7 @@ const WORDS_ON_GITHUB = `${githubUrl}/raw/main/apps/preview/public/english-words
 // Every English word of the kit in one file, for whoever translates an app. It
 // is loaded before the press, because a browser only copies right after one.
 export function EveryWord() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [everyWord, setEveryWord] = useState('')
 
   useEffect(function loadEveryWord() {
@@ -32,7 +32,7 @@ export function EveryWord() {
   }, [])
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <CopyButton
         disabled={everyWord == ''}
         entrance="none"
@@ -40,7 +40,7 @@ export function EveryWord() {
         size="sm"
         text={everyWord}
       />
-      <Text style={looks.line}>{copy.everyWordLine}</Text>
+      <Text style={styles.line}>{copy.everyWordLine}</Text>
     </View>
   )
 }
@@ -53,8 +53,8 @@ function pickAddress() {
   return WORDS_ON_GITHUB
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       alignItems: 'flex-start',
       gap: 8,
@@ -66,7 +66,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

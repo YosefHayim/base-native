@@ -7,7 +7,11 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { isKeyboardFocus } from '../device/undo-focus'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -41,7 +45,7 @@ export function SplitViewDivider({
   onMove,
   onSettle,
 }: SplitViewDividerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const drag = useRef({ pageX: 0, startWidth: 0, width: 0 })
@@ -162,7 +166,7 @@ export function SplitViewDivider({
       aria-valuenow={percent}
       focusable
       pointerEvents="box-none"
-      style={[looks.divider, { start: listWidth - TOUCH_WIDTH / 2 }]}
+      style={[styles.divider, { start: listWidth - TOUCH_WIDTH / 2 }]}
       tabIndex={0}
       onAccessibilityAction={moveByScreenReader}
       onBlur={function loseFocus() {
@@ -186,19 +190,19 @@ export function SplitViewDivider({
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponder={claimTouch}
     >
-      <View ref={showResizeCursor} style={looks.lineZone}>
-        <View style={[looks.line, isActive && looks.activeLine]} />
+      <View ref={showResizeCursor} style={styles.lineZone}>
+        <View style={[styles.line, isActive && styles.activeLine]} />
       </View>
 
       {/* Only the grip is as wide as a finger needs, so the rows beside the
           line can still be pressed up to their end. */}
-      <View ref={showResizeCursor} style={looks.gripZone}>
+      <View ref={showResizeCursor} style={styles.gripZone}>
         <View
           style={[
-            looks.grip,
-            isPointed && looks.pointedGrip,
-            isActive && looks.activeGrip,
-            isFocused && looks.focusedGrip,
+            styles.grip,
+            isPointed && styles.pointedGrip,
+            isActive && styles.activeGrip,
+            isFocused && styles.focusedGrip,
           ]}
         />
       </View>
@@ -222,8 +226,8 @@ const GRIP_WIDTH = 5
 const DOUBLE_TAP_MILLISECONDS = 320
 const SCREEN_READER_STEP = 40
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     divider: {
       position: 'absolute',
       zIndex: 2,
@@ -274,7 +278,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

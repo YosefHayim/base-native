@@ -196,13 +196,13 @@ export function MovingScreen({
       ref={screen}
       role="group"
       style={[
-        looks.screen,
+        styles.screen,
         box,
         isSeeThrough == false && [
-          looks.solid,
+          styles.solid,
           { backgroundColor: design.background },
         ],
-        isSeeThrough && looks.seeThrough,
+        isSeeThrough && styles.seeThrough,
         isPulledSmaller && {
           borderRadius: motion.pulled.interpolate({
             inputRange: [0, 1],
@@ -223,7 +223,7 @@ export function MovingScreen({
       {shade != null && (
         <Animated.View
           style={[
-            looks.shade,
+            styles.shade,
             { backgroundColor: design.scrim, opacity: shade },
           ]}
         />
@@ -232,7 +232,7 @@ export function MovingScreen({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     ...StyleSheet.absoluteFill,
     overflow: 'hidden',

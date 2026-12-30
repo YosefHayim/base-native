@@ -104,13 +104,13 @@ function BookingCard() {
 }
 
 function CardWords({ words }: CardWordsProps) {
-  return <Text style={looks.words}>{words}</Text>
+  return <Text style={styles.words}>{words}</Text>
 }
 
 function CardWithButton({ words, buttonLabel, onPress }: CardWithButtonProps) {
   return (
-    <View style={looks.withButton}>
-      <Text style={looks.words}>{words}</Text>
+    <View style={styles.withButton}>
+      <Text style={styles.words}>{words}</Text>
       <Button
         entrance="none"
         label={buttonLabel}
@@ -122,7 +122,7 @@ function CardWithButton({ words, buttonLabel, onPress }: CardWithButtonProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     color: design.foreground,
     fontSize: 18,

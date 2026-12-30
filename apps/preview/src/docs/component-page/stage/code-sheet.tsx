@@ -46,14 +46,14 @@ export function CodeSheet({
   }
 
   return (
-    <WindowBox id="stage-code" style={looks.sheet} windowLooks={sheetLooks}>
+    <WindowBox id="stage-code" style={styles.sheet} windowLooks={sheetLooks}>
       <WindowBox
         id="stage-code-install"
-        style={looks.install}
+        style={styles.install}
         windowLooks={installLooks}
       >
         <PackageManagers chosen={chosenManager} onChoose={setChosenManager} />
-        <View style={looks.command}>
+        <View style={styles.command}>
           <CommandLine
             command={writeInstallCommand(installCommand, chosenManager)}
             isPlain={true}
@@ -61,8 +61,8 @@ export function CodeSheet({
         </View>
       </WindowBox>
 
-      <View style={looks.file}>
-        <Text style={looks.fileName}>{fileName}</Text>
+      <View style={styles.file}>
+        <Text style={styles.fileName}>{fileName}</Text>
         <CopyCodeButton
           copiedLabel={en.copiedCode}
           label={en.copyCode}
@@ -70,11 +70,11 @@ export function CodeSheet({
         />
       </View>
 
-      <ScrollView style={looks.code} tabIndex={0} testID="code-scroll">
+      <ScrollView style={styles.code} tabIndex={0} testID="code-scroll">
         <ScrollView
-          contentContainerStyle={looks.codeWords}
+          contentContainerStyle={styles.codeWords}
           horizontal
-          style={looks.codeLine}
+          style={styles.codeLine}
           tabIndex={0}
           testID="code-scroll"
         >
@@ -82,7 +82,7 @@ export function CodeSheet({
             return (
               <View
                 key={`${sample}:${line}`}
-                style={[looks.changedLine, { top: line * codeLineHeight }]}
+                style={[styles.changedLine, { top: line * codeLineHeight }]}
                 testID="changed-line"
               />
             )
@@ -94,7 +94,7 @@ export function CodeSheet({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: 920,

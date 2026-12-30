@@ -83,35 +83,35 @@ export function CutPersonOnCall({
       aria-hidden={true}
       collapsable={false}
       ref={face}
-      style={looks.whole}
+      style={styles.whole}
       onLayout={measureRoom}
     >
-      <Animated.View style={[looks.whole, headLook]}>
+      <Animated.View style={[styles.whole, headLook]}>
         <Layer person={person} viewBox={viewBox}>
           <HairBehind person={person} />
         </Layer>
       </Animated.View>
 
-      <Animated.View style={[looks.whole, bodyLook]}>
+      <Animated.View style={[styles.whole, bodyLook]}>
         <Sheet viewBox={viewBox}>
           <Neck person={person} />
           <WornClothes person={person} />
         </Sheet>
       </Animated.View>
 
-      <Animated.View style={[looks.whole, headLook]}>
+      <Animated.View style={[styles.whole, headLook]}>
         <Layer person={person} viewBox={viewBox}>
           <Head person={person} />
         </Layer>
 
-        <Animated.View style={[looks.whole, faceLook]}>
+        <Animated.View style={[styles.whole, faceLook]}>
           <FaceLayer person={person} viewBox={viewBox}>
             <YearsAndFreckles person={person} />
             <LowerLids person={person} />
             <NoseAndBrows person={person} />
             <EyeWhites person={person} />
           </FaceLayer>
-          <Animated.View style={[looks.whole, gazeLook]}>
+          <Animated.View style={[styles.whole, gazeLook]}>
             <FaceLayer person={person} viewBox={viewBox}>
               <Irises person={person} />
             </FaceLayer>
@@ -120,7 +120,7 @@ export function CutPersonOnCall({
             <UpperLids person={person} />
           </FaceLayer>
           {hasLids && (
-            <Animated.View style={[looks.whole, { opacity: closedness }]}>
+            <Animated.View style={[styles.whole, { opacity: closedness }]}>
               <FaceLayer person={person} viewBox={viewBox}>
                 <ClosedLids person={person} />
               </FaceLayer>
@@ -170,7 +170,7 @@ function Sheet({ viewBox, children }: SheetProps) {
     <Svg
       height="100%"
       preserveAspectRatio={PERSON_IN_PICTURE}
-      style={looks.whole}
+      style={styles.whole}
       viewBox={viewBox}
       width="100%"
     >
@@ -199,7 +199,7 @@ function FaceLayer({ person, viewBox, children }: LayerProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     ...StyleSheet.absoluteFill,
   },

@@ -30,14 +30,14 @@ export function ActionSheetShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcase.memo}</Text>
-        <Text style={looks.line}>{status}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcase.memo}</Text>
+        <Text style={styles.line}>{status}</Text>
       </View>
 
       <ActionSheet entrance="none">
-        <ActionSheetTrigger style={looks.trigger}>
-          <Text style={looks.triggerWords}>{copy.showcase.trigger}</Text>
+        <ActionSheetTrigger style={styles.trigger}>
+          <Text style={styles.triggerWords}>{copy.showcase.trigger}</Text>
         </ActionSheetTrigger>
 
         <ActionSheetPanel>
@@ -64,7 +64,7 @@ export function ActionSheetShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

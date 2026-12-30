@@ -45,24 +45,24 @@ export function StoryViewerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcasePlace}</Text>
+        <Text style={styles.line}>{copy.showcasePlace}</Text>
       </View>
 
       <StoryRings onPress={openStory} seen={seen} stories={studioStories} />
 
-      <View style={looks.event}>
-        <View style={looks.picture}>
+      <View style={styles.event}>
+        <View style={styles.picture}>
           <TableScene />
         </View>
-        <View style={looks.eventWords}>
-          <Text style={looks.eventTitle}>{copy.showcaseEvent}</Text>
-          <Text style={looks.line}>{copy.showcaseTime}</Text>
+        <View style={styles.eventWords}>
+          <Text style={styles.eventTitle}>{copy.showcaseEvent}</Text>
+          <Text style={styles.line}>{copy.showcaseTime}</Text>
         </View>
       </View>
 
-      <View style={looks.actions}>
+      <View style={styles.actions}>
         <Button
           entrance="none"
           label={pickWatchLabel()}
@@ -92,7 +92,7 @@ export function StoryViewerShowcase() {
 
 const SLIDE_COUNT = 6
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

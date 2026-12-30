@@ -44,7 +44,7 @@ function NumberedPages() {
       pageLabels={NUMBERED_PAGE_LABELS}
       previousLabel={copy.previous}
       showBreak={true}
-      style={looks.bar}
+      style={styles.bar}
     />
   )
 }
@@ -60,7 +60,7 @@ function DotPages() {
     <PaginationDots
       currentLabel={currentPage}
       pages={DOT_PAGES}
-      style={looks.bar}
+      style={styles.bar}
       onPageChange={handlePagePress}
     />
   )
@@ -133,7 +133,7 @@ function AdvancedPages() {
       pageLabels={SHORT_PAGE_LABELS}
       previousLabel={previousLabel}
       showBreak={false}
-      style={looks.wrapping}
+      style={styles.wrapping}
     />
   )
 }
@@ -186,7 +186,7 @@ export function PaginationExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bar: {
     alignSelf: 'stretch',
   },

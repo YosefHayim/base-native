@@ -12,10 +12,10 @@ import {
 
 export function ProjectTimelineShowcase() {
   return (
-    <View style={looks.sheet}>
-      <View style={looks.head}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+    <View style={styles.sheet}>
+      <View style={styles.head}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
       <ProjectTimeline
@@ -28,7 +28,7 @@ export function ProjectTimelineShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     gap: 16,

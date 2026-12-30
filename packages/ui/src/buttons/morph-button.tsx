@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useSharedWords } from '../hooks/use-words'
@@ -107,7 +107,7 @@ export function MorphButton({
   entrance,
   style,
 }: MorphButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useSharedWords(passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
@@ -156,17 +156,17 @@ export function MorphButton({
     }
 
     return [
-      looks.button,
+      styles.button,
       { backgroundColor: color },
-      variant == 'outline' && looks.outline,
-      pressed && looks.pressed,
-      disabled && looks.disabled,
-      isCovered && looks.covered,
+      variant == 'outline' && styles.outline,
+      pressed && styles.pressed,
+      disabled && styles.disabled,
+      isCovered && styles.covered,
     ]
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
@@ -226,8 +226,8 @@ export function MorphButton({
 }
 
 function MorphMenu({ items, hasTitle, onClose }: MorphMenuProps) {
-  const looks = useLooks(describeLooks)
-  const rowLooks = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const rowLooks = useStyles(describePanelLooks)
 
   function showItem(item: MorphButtonItem) {
     const isDestructive = item.variant == 'destructive'
@@ -248,7 +248,7 @@ function MorphMenu({ items, hasTitle, onClose }: MorphMenuProps) {
         key={item.id}
         onPress={chooseItem}
         role="menuitem"
-        style={looks.menuRow}
+        style={styles.menuRow}
       >
         {item.icon != null && (
           <Icon color={ink} height={18} name={item.icon} width={18} />
@@ -261,7 +261,7 @@ function MorphMenu({ items, hasTitle, onClose }: MorphMenuProps) {
   }
 
   return (
-    <View style={[looks.menu, hasTitle && looks.menuUnderTitle]}>
+    <View style={[styles.menu, hasTitle && styles.menuUnderTitle]}>
       {items.map(showItem)}
     </View>
   )
@@ -277,7 +277,7 @@ function MorphPanel({
   onConfirm,
   onClose,
 }: MorphPanelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let confirmVariant: 'primary' | 'destructive' = 'primary'
 
   if (isDestructive) {
@@ -285,21 +285,21 @@ function MorphPanel({
   }
 
   return (
-    <View style={looks.panel}>
+    <View style={styles.panel}>
       {description != null && (
-        <Text style={looks.description}>{description}</Text>
+        <Text style={styles.description}>{description}</Text>
       )}
 
-      {children != null && <View style={looks.children}>{children}</View>}
+      {children != null && <View style={styles.children}>{children}</View>}
 
       {confirmLabel != null && (
-        <View style={looks.buttons}>
+        <View style={styles.buttons}>
           <Button
             entrance="none"
             label={cancelLabel}
             onPress={onClose}
             size="lg"
-            style={looks.panelButton}
+            style={styles.panelButton}
             variant="secondary"
           />
           <Button
@@ -308,7 +308,7 @@ function MorphPanel({
             label={confirmLabel}
             onPress={onConfirm}
             size="lg"
-            style={looks.panelButton}
+            style={styles.panelButton}
             variant={confirmVariant}
           />
         </View>
@@ -372,8 +372,8 @@ const LEAST_TOUCH = 44
 const MENU_WIDTH = 220
 const FORM_WIDTH = 300
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       alignSelf: 'flex-start',
     },
@@ -427,7 +427,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

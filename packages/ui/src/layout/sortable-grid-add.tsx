@@ -4,7 +4,7 @@ import {
   StyleSheet,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
@@ -18,7 +18,7 @@ interface AddFaceProps {
 
 export function AddFace({ label, countLine, onPress }: AddFaceProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMissingCount = countLine == null
   let spokenName = label
 
@@ -27,7 +27,7 @@ export function AddFace({ label, countLine, onPress }: AddFaceProps) {
   }
 
   function pickLook({ pressed }: PressableStateCallbackType) {
-    return [looks.face, pressed && looks.pressed]
+    return [styles.face, pressed && styles.pressed]
   }
 
   return (
@@ -38,11 +38,11 @@ export function AddFace({ label, countLine, onPress }: AddFaceProps) {
       style={pickLook}
     >
       <Icon color={design.foreground} height={20} name="plus" width={20} />
-      <Text numberOfLines={1} style={looks.label}>
+      <Text numberOfLines={1} style={styles.label}>
         {label}
       </Text>
       {isMissingCount == false && (
-        <Text numberOfLines={1} style={looks.count}>
+        <Text numberOfLines={1} style={styles.count}>
           {countLine}
         </Text>
       )}
@@ -50,8 +50,8 @@ export function AddFace({ label, countLine, onPress }: AddFaceProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     face: {
       flex: 1,
       alignItems: 'center',
@@ -81,7 +81,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

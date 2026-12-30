@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from './floating-panel'
@@ -75,7 +75,7 @@ export function DropdownMenu({
   style,
   entrance,
 }: DropdownMenuProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const triggerRef = useRef<ViewInstance | null>(null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -86,7 +86,7 @@ export function DropdownMenu({
   return (
     <Entrance preset={entrance}>
       <SharedMenuOpen value={{ isOpen, changeOpen, triggerRef }}>
-        <View style={[looks.root, style]}>{children}</View>
+        <View style={[styles.root, style]}>{children}</View>
       </SharedMenuOpen>
     </Entrance>
   )
@@ -97,7 +97,7 @@ export function DropdownMenuTrigger({
   label,
   style,
 }: DropdownMenuTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, changeOpen, triggerRef } = useMenuOpen()
 
   function openWithArrows(event: KeyDownEvent) {
@@ -118,7 +118,7 @@ export function DropdownMenuTrigger({
         changeOpen(isOpen == false)
       }}
       ref={triggerRef}
-      style={[looks.trigger, style]}
+      style={[styles.trigger, style]}
     >
       <PanelWords>{children}</PanelWords>
     </Pressable>
@@ -138,7 +138,7 @@ export function DropdownMenuContent({
   sideOffset = PANEL_GAP,
   style,
 }: DropdownMenuContentProps) {
-  const { rows } = useLooks(describePanelLooks)
+  const { rows } = useStyles(describePanelLooks)
   const { isOpen, changeOpen, triggerRef } = useMenuOpen()
 
   function closeMenu() {
@@ -163,8 +163,8 @@ export function DropdownMenuContent({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
       flexDirection: 'column',
@@ -176,7 +176,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function useMenuOpen(): MenuOpen {
@@ -192,4 +192,4 @@ function useMenuOpen(): MenuOpen {
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const SharedMenuOpen = createContext<MenuOpen | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

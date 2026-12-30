@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { CalendarEvent, EventSource } from './event-calendar-times'
 
@@ -28,10 +28,10 @@ export function EventSources({
   hiddenNames,
   onToggle,
 }: EventSourcesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       {sources.map(function drawSource({ name, color }) {
         const isShown = hiddenNames.includes(name) == false
 
@@ -47,16 +47,16 @@ export function EventSources({
             hitSlop={{ top: 6, bottom: 6 }}
             key={name}
             onPress={toggle}
-            style={looks.source}
+            style={styles.source}
           >
             <View
               style={[
-                looks.mark,
+                styles.mark,
                 { borderColor: color },
                 isShown && { backgroundColor: color },
               ]}
             />
-            <Text style={[looks.name, isShown == false && looks.hiddenName]}>
+            <Text style={[styles.name, isShown == false && styles.hiddenName]}>
               {name}
             </Text>
           </Pressable>
@@ -66,8 +66,8 @@ export function EventSources({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -97,7 +97,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

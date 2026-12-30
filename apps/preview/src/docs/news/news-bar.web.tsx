@@ -29,16 +29,16 @@ export function NewsBar() {
       accessibilityLabel={copy.news}
       id="news-bar"
       role="region"
-      style={looks.bar}
+      style={styles.bar}
     >
-      <View id="news-messages" style={looks.messages}>
+      <View id="news-messages" style={styles.messages}>
         {newsMessages.map(showMessage)}
       </View>
 
       <Pressable
         accessibilityLabel={copy.closeNews}
         role="button"
-        style={looks.close}
+        style={styles.close}
         onPress={closeNews}
       >
         <Icon
@@ -55,12 +55,12 @@ export function NewsBar() {
 function showMessage({ id, text, linkLabel, href }: NewsMessage) {
   return (
     <Link key={id} href={href} asChild>
-      <Pressable id={`news-${id}`} style={looks.message}>
-        <Text numberOfLines={1} style={looks.text}>
+      <Pressable id={`news-${id}`} style={styles.message}>
+        <Text numberOfLines={1} style={styles.text}>
           {text}
         </Text>
-        <View style={looks.link}>
-          <Text style={looks.linkLabel} testID="news-link-words">
+        <View style={styles.link}>
+          <Text style={styles.linkLabel} testID="news-link-words">
             {linkLabel}
           </Text>
           <View testID="news-arrow">
@@ -132,7 +132,7 @@ function changeMessages() {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   bar: {
     height: NEWS_HEIGHT,
     flexDirection: 'row',

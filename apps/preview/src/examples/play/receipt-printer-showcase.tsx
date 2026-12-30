@@ -37,8 +37,8 @@ export function ReceiptPrinterShowcase() {
         printing={printRound > 0}
       />
 
-      <View style={looks.footer}>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <View style={styles.footer}>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
           {line}
         </Text>
         <Button
@@ -81,7 +81,7 @@ export function readReceiptLines(writtenLines: WrittenLine[]): ReceiptLine[] {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     flexWrap: 'wrap',

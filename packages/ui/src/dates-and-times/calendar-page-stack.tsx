@@ -221,7 +221,7 @@ function PageLayer({
 
   if (isShown) {
     return (
-      <View pointerEvents="box-none" style={looks.window}>
+      <View pointerEvents="box-none" style={styles.window}>
         <Animated.View style={moving}>{children}</Animated.View>
       </View>
     )
@@ -233,7 +233,7 @@ function PageLayer({
       aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
-      style={[looks.window, looks.leavingWindow]}
+      style={[styles.window, styles.leavingWindow]}
     >
       <Animated.View style={moving}>{children}</Animated.View>
     </View>
@@ -265,7 +265,7 @@ function pickPoses(movement: PageMovement, isRightToLeft: boolean) {
   return { arriving: left, leaving: right }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Wider than the page, so sliding sideways is never cut off.
   window: {
     position: 'absolute',

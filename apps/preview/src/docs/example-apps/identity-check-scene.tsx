@@ -52,11 +52,11 @@ export function IdentityScene({
   }
 
   return (
-    <View style={looks.table}>
+    <View style={styles.table}>
       <Svg
         height="100%"
         preserveAspectRatio="xMidYMid slice"
-        style={looks.grain}
+        style={styles.grain}
         viewBox="0 0 360 400"
         width="100%"
       >
@@ -65,9 +65,9 @@ export function IdentityScene({
 
       <View
         style={[
-          looks.document,
+          styles.document,
           { aspectRatio: ratio },
-          isCut && looks.cutDocument,
+          isCut && styles.cutDocument,
         ]}
       >
         {documentKind == 'page' && (
@@ -343,7 +343,7 @@ const person = {
   mouth: '#a3594d',
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   table: {
     flex: 1,
     alignItems: 'center',

@@ -23,9 +23,9 @@ export function PhotoGridShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
-        <Text style={looks.line}>{pickLine(addedCount)}</Text>
+        <Text style={styles.line}>{pickLine(addedCount)}</Text>
       </View>
 
       <PhotoGrid
@@ -57,7 +57,7 @@ function pickLine(addedCount: number) {
   return `${copy.showcase.added}: ${addedCount}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

@@ -83,10 +83,10 @@ export function CodeScannerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text accessibilityLiveRegion="polite" style={looks.line}>
-          <Text style={looks.count}>{insideCount}</Text>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
+          <Text style={styles.count}>{insideCount}</Text>
           {` ${copy.showcaseOf}`}
         </Text>
       </View>
@@ -109,10 +109,10 @@ export function CodeScannerShowcase() {
         </CodeScanner>
       </View>
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         {guest == 'none' && (
           <>
-            <View style={looks.button}>
+            <View style={styles.button}>
               <Button
                 entrance="none"
                 label={copy.showcaseShowUsed}
@@ -120,7 +120,7 @@ export function CodeScannerShowcase() {
                 variant="outline"
               />
             </View>
-            <View style={looks.button}>
+            <View style={styles.button}>
               <Button
                 entrance="none"
                 label={copy.showcaseShow}
@@ -131,7 +131,7 @@ export function CodeScannerShowcase() {
         )}
 
         {guest != 'none' && (
-          <View style={looks.button}>
+          <View style={styles.button}>
             <Button
               disabled={status == 'searching'}
               entrance="none"
@@ -158,7 +158,7 @@ function pickName(guest: Guest) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

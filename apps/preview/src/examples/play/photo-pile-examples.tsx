@@ -50,7 +50,7 @@ function EveningPile() {
   }
 
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <PhotoPile
         items={eveningPhotos}
         label={copy.appLabel}
@@ -69,7 +69,7 @@ function EveningPile() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     alignSelf: 'stretch',
     alignItems: 'center',

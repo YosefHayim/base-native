@@ -79,7 +79,7 @@ function PlaceControl({
   onPress,
 }: PlaceControlProps) {
   return (
-    <View style={looks.control} testID="use-my-location">
+    <View style={styles.control} testID="use-my-location">
       <Button
         entrance="none"
         icon={<Icon height={18} name={iconName} width={18} />}
@@ -89,7 +89,7 @@ function PlaceControl({
         status={status}
         variant="outline"
       />
-      <Text accessibilityLiveRegion="polite" style={looks.line}>
+      <Text accessibilityLiveRegion="polite" style={styles.line}>
         {line}
       </Text>
     </View>
@@ -124,7 +124,7 @@ function explainNoPlace(search: PlaceSearch): string {
 
 const LINE_HEIGHT = 18
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   control: {
     gap: 8,
   },

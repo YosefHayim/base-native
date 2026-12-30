@@ -37,7 +37,7 @@ export function FrozenCardExamples() {
             defaultFrozen
             freezeLabel={copy.tileFreeze}
             label={copy.tileLabel}
-            style={looks.tileWidth}
+            style={styles.tileWidth}
             thawLabel={copy.tileThaw}
           >
             <Tile text={copy.tileText} title={copy.tileTitle} />
@@ -67,7 +67,7 @@ export function FrozenCardExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
-          <View style={looks.tileWidth}>
+          <View style={styles.tileWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <FrozenCard
                 defaultFrozen
@@ -100,14 +100,14 @@ function BankCard() {
 
 function Tile({ title, text }: TileProps) {
   return (
-    <View style={looks.tile}>
-      <Text style={looks.title}>{title}</Text>
-      <Text style={looks.text}>{text}</Text>
+    <View style={styles.tile}>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.text}>{text}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   tileWidth: {
     width: '100%',
     maxWidth: 300,

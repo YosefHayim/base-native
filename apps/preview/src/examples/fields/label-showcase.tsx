@@ -55,14 +55,14 @@ export function LabelShowcase() {
         onPack={setHasPowerBank}
       />
 
-      <Text style={looks.progress}>{progress}</Text>
+      <Text style={styles.progress}>{progress}</Text>
     </ShowcaseSheet>
   )
 }
 
 function PackingRow({ name, isPacked, onPack }: PackingRowProps) {
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <Checkbox
         checked={isPacked}
         entrance="none"
@@ -76,7 +76,7 @@ function PackingRow({ name, isPacked, onPack }: PackingRowProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

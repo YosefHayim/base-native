@@ -12,7 +12,7 @@ export function NavBarCardPicture() {
       cardPictureHeight={navBarCardPictureHeight}
       cardPictureWidth={navBarCardPictureWidth}
     >
-      <View style={looks.plate}>
+      <View style={styles.plate}>
         <NavBar
           backLabel={copy.back}
           entrance="none"
@@ -28,7 +28,7 @@ export function NavBarCardPicture() {
 const navBarCardPictureWidth = 300
 const navBarCardPictureHeight = 46
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     overflow: 'hidden',
     borderWidth: 1,

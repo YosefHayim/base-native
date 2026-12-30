@@ -31,7 +31,7 @@ export function AlertDialogShowcase() {
   if (isDeleted) {
     return (
       <ShowcaseSheet>
-        <Text style={looks.line}>{copy.showcase.deleted}</Text>
+        <Text style={styles.line}>{copy.showcase.deleted}</Text>
         <Button
           entrance="none"
           label={copy.showcase.restore}
@@ -44,14 +44,14 @@ export function AlertDialogShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcase.file}</Text>
-        <Text style={looks.line}>{copy.showcase.fileLine}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcase.file}</Text>
+        <Text style={styles.line}>{copy.showcase.fileLine}</Text>
       </View>
 
       <AlertDialog entrance="none">
-        <AlertDialogTrigger style={looks.trigger}>
-          <Text style={looks.triggerWords}>{copy.showcase.trigger}</Text>
+        <AlertDialogTrigger style={styles.trigger}>
+          <Text style={styles.triggerWords}>{copy.showcase.trigger}</Text>
         </AlertDialogTrigger>
 
         <AlertDialogContent size="sm">
@@ -77,7 +77,7 @@ export function AlertDialogShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

@@ -47,9 +47,9 @@ function PlaybackExample() {
   const mark = readPlayMark(isPlaying)
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <PlayButton entrance="none" mark={mark} onPress={handlePlayPress} />
-      <Text style={looks.caption}>{caption}</Text>
+      <Text style={styles.caption}>{caption}</Text>
     </View>
   )
 }
@@ -87,7 +87,7 @@ export function PlayButtonExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

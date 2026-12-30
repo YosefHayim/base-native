@@ -8,7 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
@@ -108,7 +112,7 @@ export function BuyBar({
   style,
   entrance,
 }: BuyBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const locale = useLocale(passedLocale)
   const words = useWords('buyBar', englishWords, passedWords)
@@ -268,12 +272,12 @@ export function BuyBar({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.whole, style]}>
+    <Entrance preset={entrance} style={[styles.whole, style]}>
       <View
         collapsable={false}
         ref={frameRef}
         style={[
-          looks.bar,
+          styles.bar,
           {
             paddingBottom: pickRoomBelow({
               bottomInset,
@@ -284,12 +288,12 @@ export function BuyBar({
         ]}
         onLayout={measureNewSize}
       >
-        <View style={looks.inside}>
-          <View style={looks.priceAndAmount}>
-            <View style={looks.prices}>
-              <View style={looks.priceLine}>
+        <View style={styles.inside}>
+          <View style={styles.priceAndAmount}>
+            <View style={styles.prices}>
+              <View style={styles.priceLine}>
                 <MovingNumber
-                  style={[looks.price, isOpen == false && looks.quietPrice]}
+                  style={[styles.price, isOpen == false && styles.quietPrice]}
                 >
                   {writePrice(price * amount)}
                 </MovingNumber>
@@ -299,7 +303,7 @@ export function BuyBar({
                     accessibilityLabel={words.priceBefore(
                       writePrice(oldPrice * amount),
                     )}
-                    style={looks.oldPrice}
+                    style={styles.oldPrice}
                   >
                     {writePrice(oldPrice * amount)}
                   </Text>
@@ -307,7 +311,7 @@ export function BuyBar({
               </View>
 
               <Text
-                style={[looks.caption, moment == 'failed' && looks.problem]}
+                style={[styles.caption, moment == 'failed' && styles.problem]}
               >
                 {caption}
               </Text>
@@ -325,7 +329,7 @@ export function BuyBar({
             )}
           </View>
 
-          <View style={looks.button}>
+          <View style={styles.button}>
             <ScreenButton
               disabled={button.isClosed || isWaitingForStock}
               isWaiting={moment == 'busy' || waitsForKeyboard}
@@ -521,8 +525,8 @@ const BAR_PADDING = 12
 const FEW_LEFT = 5
 const ADDED_MILLISECONDS = 2000
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
     },
@@ -596,7 +600,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

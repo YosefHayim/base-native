@@ -312,7 +312,7 @@ export function FiringScreen({
 
       {hasPlus && (
         <ScreenRowGroup title={words.curve}>
-          <View style={looks.curve}>
+          <View style={styles.curve}>
             <Chart
               formatValue={writeDegrees}
               series={[{ name: facts.kiln, readings: heat }]}
@@ -324,7 +324,7 @@ export function FiringScreen({
 
       {hasPlus == false && (
         <ScreenRowGroup note={words.curveLine} title={words.curve}>
-          <View style={looks.curve}>
+          <View style={styles.curve}>
             <ScreenButton
               label={words.seeCurve}
               variant="outline"
@@ -457,7 +457,7 @@ export function pickLegalText(text: 'terms' | 'privacy') {
   return legal[text]
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   curve: {
     paddingVertical: 12,
   },

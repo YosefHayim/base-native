@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -152,7 +152,7 @@ export function ChartReadingMark({
   isLine = false,
   hasLabel = true,
 }: ChartReadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isReading = slot != null
   const [lastSlot, setLastSlot] = useState(0)
@@ -205,20 +205,20 @@ export function ChartReadingMark({
   return (
     <Animated.View
       aria-hidden={true}
-      style={[StyleSheet.absoluteFill, looks.mark, { opacity: strength }]}
+      style={[StyleSheet.absoluteFill, styles.mark, { opacity: strength }]}
     >
       <View
         style={[
-          looks.line,
-          axis == 'vertical' && looks.uprightLine,
-          axis == 'horizontal' && looks.flatLine,
+          styles.line,
+          axis == 'vertical' && styles.uprightLine,
+          axis == 'horizontal' && styles.flatLine,
           linePlace,
         ]}
       />
 
       {hasLabel && (
-        <View onLayout={measureLabel} style={[looks.label, labelPlace]}>
-          <Text numberOfLines={1} style={looks.place}>
+        <View onLayout={measureLabel} style={[styles.label, labelPlace]}>
+          <Text numberOfLines={1} style={styles.place}>
             {readPlaceName(series, shownSlot)}
           </Text>
 
@@ -230,16 +230,16 @@ export function ChartReadingMark({
             }
 
             return (
-              <View key={oneSeries.name} style={looks.amountRow}>
+              <View key={oneSeries.name} style={styles.amountRow}>
                 <ChartSwatch
                   color={oneSeries.color}
                   isLine={isLine}
                   seriesIndex={seriesIndex}
                 />
-                <Text numberOfLines={1} style={looks.name}>
+                <Text numberOfLines={1} style={styles.name}>
                   {oneSeries.name}
                 </Text>
-                <Text numberOfLines={1} style={looks.amount}>
+                <Text numberOfLines={1} style={styles.amount}>
                   {formatValue(reading.amount)}
                 </Text>
               </View>
@@ -275,8 +275,8 @@ export function writeReading(
   return `${readPlaceName(series, slot)}: ${amounts.join(', ')}`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     mark: {
       pointerEvents: 'none',
     },
@@ -324,7 +324,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

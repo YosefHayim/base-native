@@ -24,7 +24,7 @@ const meta = {
   decorators: [
     function inAPhone(ShowStory) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <ShowStory />
         </View>
       )
@@ -194,7 +194,7 @@ function ClosableWalk(args: PlayStep['args']) {
   const [isOpen, setIsOpen] = useState(true)
 
   return (
-    <View style={looks.phone}>
+    <View style={styles.phone}>
       <Pressable
         role="button"
         onPress={function close() {
@@ -334,7 +334,7 @@ export const ATextOfManyShortLinesOpens: Story = {
   play: openLongText('1240 C\n'.repeat((15 * MEGABYTE) / 7)),
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,

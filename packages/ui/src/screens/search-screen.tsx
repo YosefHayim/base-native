@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Skeleton } from '../feedback/skeleton'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -104,7 +104,7 @@ export function SearchScreen({
   onBack,
 }: SearchScreenProps) {
   const words = useWords('searchScreen', englishSearchScreenWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [typed, setTyped] = useState(defaultSearch)
   const [recent, keepRecent] = useOwnValue(
     passedRecent,
@@ -210,7 +210,7 @@ export function SearchScreen({
     const resultCount = countResults(answered.answer)
 
     return (
-      <View style={[looks.answer, isWaitingLong && looks.olderAnswer]}>
+      <View style={[styles.answer, isWaitingLong && styles.olderAnswer]}>
         {showsCompletions && isAnswered && (
           <Completions
             completions={answered.answer.completions ?? []}
@@ -260,9 +260,9 @@ export function SearchScreen({
   return (
     <KeyboardAvoidingView
       behavior="padding"
-      style={[looks.screen, { paddingTop: insets.top }, style]}
+      style={[styles.screen, { paddingTop: insets.top }, style]}
     >
-      <View style={looks.top}>
+      <View style={styles.top}>
         <SearchScreenField
           autoFocus={autoFocus}
           clearLabel={words.clearSearch}
@@ -276,16 +276,16 @@ export function SearchScreen({
           <Pressable
             accessibilityLabel={words.cancel}
             accessibilityRole="button"
-            style={looks.cancel}
+            style={styles.cancel}
             onPress={onBack}
           >
-            <Text style={looks.cancelWords}>{words.cancel}</Text>
+            <Text style={styles.cancelWords}>{words.cancel}</Text>
           </Pressable>
         )}
       </View>
 
       {isAsking && filters.length > 0 && (
-        <View style={looks.filters}>
+        <View style={styles.filters}>
           <SearchScreenFilters
             filterIds={question.filterIds}
             filters={filters}
@@ -300,19 +300,19 @@ export function SearchScreen({
         </View>
       )}
 
-      <Text accessibilityLiveRegion="polite" style={looks.onlySpoken}>
+      <Text accessibilityLiveRegion="polite" style={styles.onlySpoken}>
         {spokenCount}
       </Text>
 
       <ScrollView
         contentContainerStyle={[
-          looks.content,
+          styles.content,
           { paddingBottom: insets.bottom + roomAtTheEnd },
         ]}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         ref={page}
-        style={looks.scroll}
+        style={styles.scroll}
       >
         {showBody()}
       </ScrollView>
@@ -335,7 +335,7 @@ function StartPage({
   onSearch,
   onRecentChange,
 }: StartPageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // The list before the last removal, to bring it back.
   const [removedFrom, setRemovedFrom] = useState<readonly string[] | null>(null)
 
@@ -356,11 +356,11 @@ function StartPage({
   }
 
   return (
-    <View style={looks.start}>
+    <View style={styles.start}>
       {(recent.length > 0 || removedFrom != null) && (
         <View>
-          <View style={looks.heading}>
-            <Text accessibilityRole="header" style={looks.headingWords}>
+          <View style={styles.heading}>
+            <Text accessibilityRole="header" style={styles.headingWords}>
               {words.recent}
             </Text>
 
@@ -374,14 +374,14 @@ function StartPage({
             )}
 
             {removedFrom != null && (
-              <View accessibilityLiveRegion="polite" style={looks.removed}>
-                <Text style={looks.headingWords}>{words.forgotten}</Text>
+              <View accessibilityLiveRegion="polite" style={styles.removed}>
+                <Text style={styles.headingWords}>{words.forgotten}</Text>
                 <QuietButton label={words.undo} onPress={undoRemoval} />
               </View>
             )}
           </View>
 
-          <View style={looks.rows}>
+          <View style={styles.rows}>
             {recent.map(function showRecent(text) {
               return (
                 <RecentRow
@@ -403,11 +403,11 @@ function StartPage({
         <View>
           <Text
             accessibilityRole="header"
-            style={[looks.headingWords, looks.ideasHeading]}
+            style={[styles.headingWords, styles.ideasHeading]}
           >
             {words.ideas}
           </Text>
-          <View style={looks.ideas}>
+          <View style={styles.ideas}>
             {ideas.map(function showIdea(idea) {
               return <Idea key={idea} text={idea} onSearch={onSearch} />
             })}
@@ -424,16 +424,16 @@ interface QuietButtonProps {
 }
 
 function QuietButton({ label, onPress }: QuietButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.quietButton}
+      style={styles.quietButton}
       onPress={onPress}
     >
-      <Text style={looks.quietWords}>{label}</Text>
+      <Text style={styles.quietWords}>{label}</Text>
     </Pressable>
   )
 }
@@ -447,14 +447,14 @@ interface RecentRowProps {
 
 function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickSearchLook({ pressed }: PressableStateCallbackType) {
-    return [looks.recentSearch, pressed && looks.pressed]
+    return [styles.recentSearch, pressed && styles.pressed]
   }
 
   return (
-    <View style={looks.recentRow}>
+    <View style={styles.recentRow}>
       <Pressable
         accessibilityLabel={text}
         accessibilityRole="button"
@@ -469,7 +469,7 @@ function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
           name="clock"
           width={20}
         />
-        <Text numberOfLines={1} style={looks.recentWords}>
+        <Text numberOfLines={1} style={styles.recentWords}>
           {text}
         </Text>
       </Pressable>
@@ -477,7 +477,7 @@ function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
       <Pressable
         accessibilityLabel={forgetLabel}
         accessibilityRole="button"
-        style={looks.forget}
+        style={styles.forget}
         onPress={onForget}
       >
         <Icon
@@ -497,10 +497,10 @@ interface IdeaProps {
 }
 
 function Idea({ text, onSearch }: IdeaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickIdeaLook({ pressed }: PressableStateCallbackType) {
-    return [looks.idea, pressed && looks.pressed]
+    return [styles.idea, pressed && styles.pressed]
   }
 
   return (
@@ -512,7 +512,7 @@ function Idea({ text, onSearch }: IdeaProps) {
         onSearch(text)
       }}
     >
-      <Text style={looks.ideaWords}>{text}</Text>
+      <Text style={styles.ideaWords}>{text}</Text>
     </Pressable>
   )
 }
@@ -526,18 +526,18 @@ interface CompletionsProps {
 // What is typed steps back, and the words that come next stand out.
 function Completions({ completions, text, onSearch }: CompletionsProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (completions.length == 0) {
     return null
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.completion, pressed && looks.pressed]
+    return [styles.completion, pressed && styles.pressed]
   }
 
   return (
-    <View style={looks.completions}>
+    <View style={styles.completions}>
       {completions
         .slice(0, MOST_COMPLETIONS)
         .map(function showCompletion(completion) {
@@ -557,12 +557,12 @@ function Completions({ completions, text, onSearch }: CompletionsProps) {
                 name="search"
                 width={20}
               />
-              <Text numberOfLines={1} style={looks.completionWords}>
+              <Text numberOfLines={1} style={styles.completionWords}>
                 {markFoundWords(completion, text).map(function showPart(part) {
                   return (
                     <Text
                       key={part.start}
-                      style={part.isFound && looks.typedPart}
+                      style={part.isFound && styles.typedPart}
                     >
                       {part.text}
                     </Text>
@@ -596,7 +596,7 @@ function NoResults({
   onTakeWay,
   onAsk,
 }: NoResultsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { question, answer } = answered
   const ways = useWaysOn({ question, answer, mostExtraSearches, onSearch })
 
@@ -653,12 +653,12 @@ function NoResults({
   }
 
   return (
-    <View style={looks.noResults}>
-      <Text accessibilityRole="header" style={looks.noResultsTitle}>
+    <View style={styles.noResults}>
+      <Text accessibilityRole="header" style={styles.noResultsTitle}>
         {words.noResults(question.text)}
       </Text>
 
-      <ScreenRowGroup style={looks.ways} title={words.waysOn}>
+      <ScreenRowGroup style={styles.ways} title={words.waysOn}>
         {ways.map(function showWay(way) {
           return (
             <ScreenRow
@@ -673,7 +673,7 @@ function NoResults({
         })}
       </ScreenRowGroup>
 
-      {askButton != null && <View style={looks.ask}>{askButton}</View>}
+      {askButton != null && <View style={styles.ask}>{askButton}</View>}
     </View>
   )
 }
@@ -685,10 +685,10 @@ interface NoticeProps {
 }
 
 function Notice({ title, line, children }: NoticeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.notice}>
+    <View accessibilityLiveRegion="polite" style={styles.notice}>
       <ScreenMoment footer={children} line={line} size="small" title={title} />
     </View>
   )
@@ -700,24 +700,24 @@ interface WaitingRowsProps {
 
 // As high as real rows, so nothing jumps when they come.
 function WaitingRows({ isShown }: WaitingRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isShown == false) {
     return null
   }
 
   return (
-    <View aria-hidden={true} style={looks.waitingRows}>
+    <View aria-hidden={true} style={styles.waitingRows}>
       {WAITING_WIDTHS.map(function showWaitingRow(width) {
         return (
-          <View key={width} style={looks.waitingRow}>
-            <Skeleton entrance="fade" style={looks.waitingPicture} />
-            <View style={looks.waitingWords}>
+          <View key={width} style={styles.waitingRow}>
+            <Skeleton entrance="fade" style={styles.waitingPicture} />
+            <View style={styles.waitingWords}>
               <Skeleton
                 entrance="fade"
-                style={[looks.waitingTitle, { width }]}
+                style={[styles.waitingTitle, { width }]}
               />
-              <Skeleton entrance="fade" style={looks.waitingLine} />
+              <Skeleton entrance="fade" style={styles.waitingLine} />
             </View>
           </View>
         )
@@ -731,7 +731,7 @@ interface WaitingWaysProps {
 }
 
 function WaitingWays({ label }: WaitingWaysProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
@@ -739,10 +739,10 @@ function WaitingWays({ label }: WaitingWaysProps) {
       aria-busy={true}
       aria-label={label}
       role="status"
-      style={looks.waitingWays}
+      style={styles.waitingWays}
     >
-      <Skeleton entrance="fade" style={looks.waitingLine} />
-      <Skeleton entrance="fade" style={looks.waitingWay} />
+      <Skeleton entrance="fade" style={styles.waitingLine} />
+      <Skeleton entrance="fade" style={styles.waitingWay} />
     </View>
   )
 }
@@ -752,8 +752,8 @@ const SIDE_GAP = 24
 const WIDEST_CONTENT = 440
 const WAITING_WIDTHS = [168, 132, 190, 120]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.background,
@@ -972,7 +972,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

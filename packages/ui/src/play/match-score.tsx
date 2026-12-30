@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
@@ -97,7 +97,7 @@ export function MatchScore({
   style,
   entrance,
 }: MatchScoreProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('matchScore', englishMatchScoreWords, passedWords)
   const locale = useLocale(passedLocale)
   const score = readShownScore(match)
@@ -116,7 +116,7 @@ export function MatchScore({
       {title != null && (
         <Text
           numberOfLines={1}
-          style={[looks.title, layout == 'card' && looks.centered]}
+          style={[styles.title, layout == 'card' && styles.centered]}
         >
           {title}
         </Text>
@@ -145,13 +145,13 @@ export function MatchScore({
   )
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
       {onPress == null && (
         <View
           accessibilityLabel={spokenMatch}
           accessible={true}
           role="img"
-          style={looks.plate}
+          style={styles.plate}
         >
           {face}
         </View>
@@ -164,9 +164,9 @@ export function MatchScore({
           onPress={onPress}
           style={function pickPlate({ pressed }) {
             return [
-              looks.plate,
-              looks.pressablePlate,
-              pressed && looks.pressedPlate,
+              styles.plate,
+              styles.pressablePlate,
+              pressed && styles.pressedPlate,
             ]
           }}
         >
@@ -250,7 +250,7 @@ const ROW_STATUS_WIDTH = 90
 const PART_GAP = 8
 
 function ScoreCard({ lastScore, ...face }: ScoreCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { match, words, locale } = face
   const [width, setWidth] = useState(0)
   const isNarrow = width > 0 && width < NARROW_CARD
@@ -260,8 +260,8 @@ function ScoreCard({ lastScore, ...face }: ScoreCardProps) {
   }
 
   return (
-    <View style={looks.card} onLayout={rememberWidth}>
-      <View style={looks.versus}>
+    <View style={styles.card} onLayout={rememberWidth}>
+      <View style={styles.versus}>
         <TeamColumn
           isNarrow={isNarrow}
           lastScore={lastScore}
@@ -270,7 +270,7 @@ function ScoreCard({ lastScore, ...face }: ScoreCardProps) {
           words={words}
         />
 
-        <View style={looks.middle}>
+        <View style={styles.middle}>
           <ScoreFigures locale={locale} match={match} />
           <StatusLine {...face} showsTime={false} />
         </View>
@@ -295,7 +295,7 @@ interface ScoreRowProps extends MatchFaceProps {
 }
 
 function ScoreRow({ unknownTeams, ...face }: ScoreRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { match, locale } = face
   const [width, setWidth] = useState(0)
   const { fontScale } = useWindowDimensions()
@@ -312,14 +312,14 @@ function ScoreRow({ unknownTeams, ...face }: ScoreRowProps) {
   }
 
   return (
-    <View style={looks.row} onLayout={rememberWidth}>
+    <View style={styles.row} onLayout={rememberWidth}>
       <TeamLines
         isNarrow={isNarrow}
         locale={locale}
         match={match}
         unknownTeams={unknownTeams}
       />
-      <View style={looks.rowStatus}>
+      <View style={styles.rowStatus}>
         <StatusLine {...face} showsTime={true} />
       </View>
     </View>
@@ -341,17 +341,17 @@ function TeamColumn({
   isNarrow,
   words,
 }: TeamColumnProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const team = match[side]
   const winner = readWinner(match)
 
   // The other place of a bye stays empty.
   if (team == null && match.status == 'bye') {
-    return <View style={looks.team} />
+    return <View style={styles.team} />
   }
 
   return (
-    <View style={looks.team}>
+    <View style={styles.team}>
       <View>
         {lastScore.scoringSide == side && (
           <ScoredRing key={lastScore.goalCount} side={BADGE_SIDE} />
@@ -362,9 +362,9 @@ function TeamColumn({
       <Text
         numberOfLines={2}
         style={[
-          looks.teamName,
-          team == null && looks.quietName,
-          winner == side && looks.winnerName,
+          styles.teamName,
+          team == null && styles.quietName,
+          winner == side && styles.winnerName,
         ]}
       >
         {pickTeamName(team, isNarrow, words.unknownTeam)}
@@ -380,7 +380,7 @@ interface ScoreFiguresProps {
 
 // The score, or the time while there is none yet.
 function ScoreFigures({ match, locale }: ScoreFiguresProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const score = readShownScore(match)
   const winner = readWinner(match)
 
@@ -392,27 +392,35 @@ function ScoreFigures({ match, locale }: ScoreFiguresProps) {
     }
 
     return (
-      <View style={looks.figures}>
-        <Text numberOfLines={1} style={looks.time}>
+      <View style={styles.figures}>
+        <Text numberOfLines={1} style={styles.time}>
           {figure}
         </Text>
       </View>
     )
   }
 
-  const sizeLook = pickSizeLook(pickScoreSize(score), looks)
+  const sizeLook = pickSizeLook(pickScoreSize(score), styles)
 
   return (
-    <View style={looks.figures}>
+    <View style={styles.figures}>
       <MovingNumber
-        style={[looks.figure, sizeLook, winner == 'away' && looks.quietFigure]}
+        style={[
+          styles.figure,
+          sizeLook,
+          winner == 'away' && styles.quietFigure,
+        ]}
         usualEffect="roll"
       >
         {writePoints(score.home, locale)}
       </MovingNumber>
-      <Text style={looks.dash}>–</Text>
+      <Text style={styles.dash}>–</Text>
       <MovingNumber
-        style={[looks.figure, sizeLook, winner == 'home' && looks.quietFigure]}
+        style={[
+          styles.figure,
+          sizeLook,
+          winner == 'home' && styles.quietFigure,
+        ]}
         usualEffect="roll"
       >
         {writePoints(score.away, locale)}
@@ -421,16 +429,16 @@ function ScoreFigures({ match, locale }: ScoreFiguresProps) {
   )
 }
 
-function pickSizeLook(size: ScoreSize, looks: Looks) {
+function pickSizeLook(size: ScoreSize, styles: Styles) {
   switch (size) {
     case 'large':
-      return looks.largeFigure
+      return styles.largeFigure
 
     case 'medium':
-      return looks.mediumFigure
+      return styles.mediumFigure
 
     case 'small':
-      return looks.smallFigure
+      return styles.smallFigure
   }
 }
 
@@ -448,7 +456,7 @@ function StatusLine({
   isConnected,
   showsTime,
 }: StatusLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isLive = match.status == 'live'
   let line = writeStatus({ match, words, locale, isConnected })
 
@@ -461,13 +469,15 @@ function StatusLine({
   }
 
   return (
-    <View style={looks.status}>
+    <View style={styles.status}>
       {isLive && (
         <View
-          style={[looks.liveMark, isConnected == false && looks.lostMark]}
+          style={[styles.liveMark, isConnected == false && styles.lostMark]}
         />
       )}
-      <Text style={[looks.statusWords, isLive && looks.liveWords]}>{line}</Text>
+      <Text style={[styles.statusWords, isLive && styles.liveWords]}>
+        {line}
+      </Text>
     </View>
   )
 }
@@ -475,8 +485,8 @@ function StatusLine({
 const BADGE_SIDE = 52
 const LIVE_MARK_SIDE = 7
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -622,9 +632,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

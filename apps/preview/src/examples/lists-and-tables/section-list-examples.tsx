@@ -29,7 +29,7 @@ export function SectionListExamples() {
             entrance="none"
             rowHeight={44}
             sections={archiveMonths}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
 
@@ -77,8 +77,8 @@ function TrainList() {
         />
       }
       header={
-        <View style={looks.header}>
-          <Text style={looks.words}>{copy.refreshWords}</Text>
+        <View style={styles.header}>
+          <Text style={styles.words}>{copy.refreshWords}</Text>
           <Button
             entrance="none"
             label={copy.refreshButton}
@@ -91,7 +91,7 @@ function TrainList() {
       refreshing={isRefreshing}
       words={{ refreshing: copy.refreshing }}
       sections={copy.trainSections}
-      style={looks.list}
+      style={styles.list}
       onRefresh={refresh}
     />
   )
@@ -121,7 +121,7 @@ function listOrders(year: number, month: string): readonly ListRow[] {
 
 const archiveMonths = ARCHIVE_YEARS.flatMap(describeArchiveYear)
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: '100%',
     height: 320,

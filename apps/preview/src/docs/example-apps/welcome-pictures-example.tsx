@@ -13,7 +13,7 @@ const waitingItems: OutboxItem[] = copy.waiting.map(function toItem(waiting) {
 
 export function BoardPicture() {
   return (
-    <View style={looks.board}>
+    <View style={styles.board}>
       <TeamBoard answers={boardCopy.finishedAnswers} />
     </View>
   )
@@ -21,7 +21,7 @@ export function BoardPicture() {
 
 function HebrewBoardPicture() {
   return (
-    <View style={looks.board}>
+    <View style={styles.board}>
       <TeamBoard
         answers={{
           ...boardCopy.finishedAnswers,
@@ -35,13 +35,13 @@ function HebrewBoardPicture() {
 
 export function PeoplePicture() {
   return (
-    <View style={looks.people}>
+    <View style={styles.people}>
       {copy.peopleRows.map(function showRow(names) {
         return (
-          <View key={names.join()} style={looks.peopleRow}>
+          <View key={names.join()} style={styles.peopleRow}>
             {names.map(function showPerson(name) {
               return (
-                <View key={name} style={looks.person}>
+                <View key={name} style={styles.person}>
                   <Avatar
                     entrance="pop"
                     name={name}
@@ -60,7 +60,7 @@ export function PeoplePicture() {
 
 export function OfflinePicture() {
   return (
-    <View style={looks.offline}>
+    <View style={styles.offline}>
       <OfflineOutbox items={waitingItems} online={false} />
     </View>
   )
@@ -97,7 +97,7 @@ export const welcomePages = [
   },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     width: '100%',
     maxWidth: 440,

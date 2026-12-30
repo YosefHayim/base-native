@@ -24,9 +24,9 @@ import { Button } from '../buttons/button'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
@@ -168,7 +168,7 @@ export function DropToAdd<Item extends DropToAddItem>({
     empty: emptyLabel,
   })
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
@@ -662,9 +662,9 @@ export function DropToAdd<Item extends DropToAddItem>({
   return (
     <View
       onLayout={rememberListSize}
-      style={[looks.outside, disabled && looks.disabled, style]}
+      style={[styles.outside, disabled && styles.disabled, style]}
     >
-      <View aria-label={label} role="list" style={looks.rows}>
+      <View aria-label={label} role="list" style={styles.rows}>
         {carry != null && gapIndex != null && (
           <ReorderGap
             height={carry.gapHeight}
@@ -675,15 +675,15 @@ export function DropToAdd<Item extends DropToAddItem>({
         {carry != null && gapIndex != null && isWaiting && (
           <View
             style={[
-              looks.gapWords,
+              styles.gapWords,
               {
                 top: findGapTop(carry.rowPlaces, gapIndex),
                 height: carry.gapHeight,
               },
             ]}
           >
-            <View style={looks.gapHint}>
-              <Text style={looks.quiet}>{words.placeHint}</Text>
+            <View style={styles.gapHint}>
+              <Text style={styles.quiet}>{words.placeHint}</Text>
             </View>
             <Button
               entrance="none"
@@ -696,22 +696,22 @@ export function DropToAdd<Item extends DropToAddItem>({
         )}
 
         {items.length == 0 && isCarried == false && (
-          <View style={looks.empty}>
-            <Text style={looks.quiet}>{words.empty}</Text>
+          <View style={styles.empty}>
+            <Text style={styles.quiet}>{words.empty}</Text>
           </View>
         )}
-        {items.length == 0 && isCarried && <View style={looks.emptyPlace} />}
+        {items.length == 0 && isCarried && <View style={styles.emptyPlace} />}
 
         {items.map(renderRow)}
       </View>
 
-      <View onLayout={rememberFooterHeight} style={looks.footer}>
-        <View style={[looks.hint, isCarried && looks.unseen]}>
-          <Text style={looks.quiet}>{words.hint}</Text>
+      <View onLayout={rememberFooterHeight} style={styles.footer}>
+        <View style={[styles.hint, isCarried && styles.unseen]}>
+          <Text style={styles.quiet}>{words.hint}</Text>
         </View>
 
-        <Animated.View style={[looks.plusPlace, plusLook]}>
-          <Animated.View style={[looks.plusShadow, { opacity: lift }]} />
+        <Animated.View style={[styles.plusPlace, plusLook]}>
+          <Animated.View style={[styles.plusShadow, { opacity: lift }]} />
 
           <View
             accessibilityActions={[
@@ -733,7 +733,7 @@ export function DropToAdd<Item extends DropToAddItem>({
             onResponderTerminationRequest={keepTouch}
             onStartShouldSetResponder={canTakeTouch}
             ref={plusButton}
-            style={looks.plus}
+            style={styles.plus}
             tabIndex={0}
             {...(Platform.OS == 'web' && { onClick: handleWebClick })}
           >
@@ -758,20 +758,20 @@ interface RowWordsProps {
 }
 
 function RowWords({ item }: RowWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
       <Text
         style={[
-          looks.rowLabel,
-          hasVeryLongWord(item.label) && looks.smallerLabel,
+          styles.rowLabel,
+          hasVeryLongWord(item.label) && styles.smallerLabel,
         ]}
       >
         {item.label}
       </Text>
       {item.description != null && (
-        <Text style={looks.quiet}>{item.description}</Text>
+        <Text style={styles.quiet}>{item.description}</Text>
       )}
     </>
   )
@@ -794,8 +794,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       gap: ROW_GAP,
@@ -889,11 +889,11 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const EMPTY_HEIGHT = 56
 // The padding of a row and its line, so all words start at one edge.
 const WORDS_EDGE = 17
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

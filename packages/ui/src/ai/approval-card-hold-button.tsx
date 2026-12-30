@@ -12,9 +12,9 @@ import {
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -45,7 +45,7 @@ export function HoldButton({
   onApprove,
 }: HoldButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
@@ -236,11 +236,11 @@ export function HoldButton({
       onResponderTerminate={letGo}
       onResponderTerminationRequest={giveTouchToScrolling}
       onStartShouldSetResponder={takeTouch}
-      style={[looks.button, { borderColor: colors.plate }]}
+      style={[styles.button, { borderColor: colors.plate }]}
       tabIndex={0}
       {...(Platform.OS == 'web' && webClicks)}
     >
-      <Text numberOfLines={1} style={looks.label}>
+      <Text numberOfLines={1} style={styles.label}>
         {label}
       </Text>
 
@@ -249,7 +249,7 @@ export function HoldButton({
           aria-hidden={true}
           pointerEvents="none"
           style={[
-            looks.plate,
+            styles.plate,
             {
               backgroundColor: colors.plate,
               transform: [{ translateX: plateShift }],
@@ -257,11 +257,11 @@ export function HoldButton({
           ]}
         >
           <Animated.View
-            style={[looks.words, { transform: [{ translateX: wordShift }] }]}
+            style={[styles.words, { transform: [{ translateX: wordShift }] }]}
           >
             <Text
               numberOfLines={1}
-              style={[looks.label, { color: colors.ink }]}
+              style={[styles.label, { color: colors.ink }]}
             >
               {label}
             </Text>
@@ -302,8 +302,8 @@ function giveTouchToScrolling() {
   return Platform.OS != 'web'
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       flexGrow: 6,
       maxWidth: '100%',
@@ -340,7 +340,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

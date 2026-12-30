@@ -32,7 +32,7 @@ export function DropToAddExamples() {
             createItem={createRow}
             defaultItems={plainItems}
             label={copy.plainLabel}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
 
@@ -41,7 +41,7 @@ export function DropToAddExamples() {
             createItem={createRow}
             emptyLabel={copy.emptyLabel}
             label={copy.emptyListLabel}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
 
@@ -51,7 +51,7 @@ export function DropToAddExamples() {
             defaultItems={songs}
             label={copy.ownLabel}
             renderItem={drawSong}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
 
@@ -60,7 +60,7 @@ export function DropToAddExamples() {
             createItem={createRow}
             defaultItems={longItems}
             label={copy.longLabel}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -76,12 +76,12 @@ export function DropToAddExamples() {
             defaultItems={copy.disabledItems}
             disabled
             label={copy.disabledLabel}
-            style={looks.list}
+            style={styles.list}
           />
         </ExampleCase>
 
         <ExampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
-          <View style={looks.list}>
+          <View style={styles.list}>
             <DirectionProvider direction="rtl" entrance="none">
               <DropToAdd
                 addLabel={copy.rtlNew}
@@ -118,16 +118,16 @@ function createSong({ items }: NewItemPlace<Song>): Song {
 
 function drawSong(song: Song) {
   return (
-    <View style={looks.song}>
-      <Text numberOfLines={1} style={looks.songName}>
+    <View style={styles.song}>
+      <Text numberOfLines={1} style={styles.songName}>
         {song.label}
       </Text>
-      <Text style={looks.length}>{song.length}</Text>
+      <Text style={styles.length}>{song.length}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: {
     width: '100%',
     maxWidth: 320,

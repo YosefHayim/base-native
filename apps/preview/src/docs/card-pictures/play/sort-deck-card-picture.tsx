@@ -8,23 +8,23 @@ export function SortDeckCardPicture() {
   const topExpense = copy.showcaseExpenses[0]
 
   return (
-    <View style={looks.deck}>
-      <View style={[looks.card, looks.third]} />
-      <View style={[looks.card, looks.second]} />
+    <View style={styles.deck}>
+      <View style={[styles.card, styles.third]} />
+      <View style={[styles.card, styles.second]} />
 
-      <View style={[looks.card, looks.top]}>
-        <Text style={looks.word}>{copy.showcaseSides.right}</Text>
-        <Text style={looks.amount}>€218.40</Text>
-        <Text numberOfLines={1} style={looks.line}>
+      <View style={[styles.card, styles.top]}>
+        <Text style={styles.word}>{copy.showcaseSides.right}</Text>
+        <Text style={styles.amount}>€218.40</Text>
+        <Text numberOfLines={1} style={styles.line}>
           {topExpense?.merchant}
         </Text>
-        <View style={looks.edge} />
+        <View style={styles.edge} />
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   deck: {
     width: 200,
     height: 140,

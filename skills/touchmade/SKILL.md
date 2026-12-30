@@ -154,7 +154,7 @@ The text of the component has the exact props and an example. Ask the user befor
 - **Type errors inside `components/ui/`:** old and new files are mixed. Look at what the command lists under `Kept`. Don't repair the copied file.
 - **One component has other corners or colors than the rest:** it is imported from `touchmade/…`, which has a provider of its own. Import the copied file.
 - **A color isn't drawn on the web:** there, a color of the design is a CSS variable, so `${design.primary}22` is nothing. For a paler one, use a `View` with that color and `opacity`.
-- **A page stays light in the dark:** its styles use `design` imported from `design.ts`, or a fixed color. Use `useLooks` or `useDesign()` inside the component.
+- **A page stays light in the dark:** its styles use `design` imported from `design.ts`, or a fixed color. Use `useStyles` or `useDesign()` inside the component.
 - **The last choices of a `toggle-group` are cut off:** it doesn't wrap. Use a `chip-group`.
 - **A long chat is slow:** use `MessageScrollerList` with `messages` and `renderMessage`, not `MessageScrollerContent`. It draws only what is near the screen.
 - **The main button of a whole screen isn't at the bottom:** the screen is inside a `ScrollView`. Take it out.

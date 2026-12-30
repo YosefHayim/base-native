@@ -7,9 +7,9 @@ import { docsColors } from '@/docs/theme/docs-colors'
 
 export function MenuButtonShowcase() {
   return (
-    <View style={looks.screen}>
-      <View style={looks.bar}>
-        <Text style={looks.brand}>{copy.brand}</Text>
+    <View style={styles.screen}>
+      <View style={styles.bar}>
+        <Text style={styles.brand}>{copy.brand}</Text>
 
         <MenuButton entrance="none" label={copy.menu}>
           <MenuButtonItem label={copy.treatments} note={copy.treatmentsNote} />
@@ -20,19 +20,19 @@ export function MenuButtonShowcase() {
         </MenuButton>
       </View>
 
-      <View style={looks.page}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <View style={styles.page}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
-        <View style={looks.visit}>
-          <Text style={looks.words}>{copy.showcaseDay}</Text>
-          <Text style={looks.quietWords}>{copy.showcaseVisit}</Text>
+        <View style={styles.visit}>
+          <Text style={styles.words}>{copy.showcaseDay}</Text>
+          <Text style={styles.quietWords}>{copy.showcaseVisit}</Text>
         </View>
 
-        <Text style={looks.quietWords}>{copy.showcaseFree}</Text>
+        <Text style={styles.quietWords}>{copy.showcaseFree}</Text>
 
         {copy.showcaseTimes.map(function showTime(time) {
           return (
-            <Text key={time} style={looks.words}>
+            <Text key={time} style={styles.words}>
               {time}
             </Text>
           )
@@ -42,7 +42,7 @@ export function MenuButtonShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     maxWidth: 340,

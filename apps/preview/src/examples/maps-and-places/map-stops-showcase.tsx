@@ -30,9 +30,9 @@ export function MapStopsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{trip.title}</ShowcaseTitle>
-        <Text style={looks.line}>{trip.line}</Text>
+        <Text style={styles.line}>{trip.line}</Text>
       </View>
 
       <UseMyLocation reason={copy.placeReason} />
@@ -44,7 +44,7 @@ export function MapStopsShowcase() {
         readTravelMinutes={trip.readTravelMinutes}
         startsAt={HALF_PAST_NINE}
         stops={trip.stops}
-        style={looks.map}
+        style={styles.map}
       >
         {trip.renderMap}
       </MapStops>
@@ -75,7 +75,7 @@ function planTrip(stops: MapStop[], place: RememberedPlace | null) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

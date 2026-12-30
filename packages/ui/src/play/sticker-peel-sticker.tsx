@@ -426,7 +426,7 @@ export function LooseSticker({
       onStartShouldSetResponder={canTake}
       ref={view}
       style={[
-        locked == false && looks.grabbable,
+        locked == false && styles.grabbable,
         {
           width: size,
           height: size,
@@ -539,7 +539,7 @@ function isPageElement(node: unknown): node is PageElement {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   grabbable: {
     cursor: 'pointer',
     userSelect: 'none',

@@ -33,16 +33,16 @@ export function WalkNote({
 
   return (
     // Belongs to the page, also when its phone runs right to left.
-    <View dir="ltr" style={looks.note}>
+    <View dir="ltr" style={styles.note}>
       <Text
         accessibilityLiveRegion="polite"
         numberOfLines={mostLines}
-        style={[looks.hint, isNarrow && looks.smallHint]}
+        style={[styles.hint, isNarrow && styles.smallHint]}
       >
         {hint}
       </Text>
 
-      <View inert={isAtStart} style={isAtStart && looks.resting}>
+      <View inert={isAtStart} style={isAtStart && styles.resting}>
         <StartAgain
           hidesWords={isNarrow}
           onPress={function startAgain() {
@@ -54,7 +54,7 @@ export function WalkNote({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   note: {
     width: '100%',
     maxWidth: 440,

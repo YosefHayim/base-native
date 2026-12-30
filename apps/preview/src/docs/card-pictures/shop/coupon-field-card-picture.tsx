@@ -13,13 +13,13 @@ export function CouponFieldCardPicture() {
       defaultValue={appliedCoupon}
       entrance="none"
       locale={copy.locale}
-      style={looks.field}
+      style={styles.field}
       onCheck={checkPotteryCode}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     width: 232,
     alignSelf: 'center',

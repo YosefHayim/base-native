@@ -41,12 +41,12 @@ export function DoubleTapLikeShowcase() {
         onLikedChange={setIsLiked}
         onPress={togglePicture}
       >
-        <View style={looks.picture}>
+        <View style={styles.picture}>
           <MadeiraPicture place="peaks" />
         </View>
       </DoubleTapLike>
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         {isOpen && <PictureFacts />}
         {isOpen == false && <Likes isLiked={isLiked} />}
       </View>
@@ -56,12 +56,12 @@ export function DoubleTapLikeShowcase() {
 
 function PostHeading({ isOpen, onClose }: PostHeadingProps) {
   return (
-    <View style={looks.heading}>
+    <View style={styles.heading}>
       <Avatar entrance="none" name={copy.showcase.author} size="md" />
 
-      <View style={looks.headingWords}>
-        <Text style={looks.name}>{copy.showcase.author}</Text>
-        <Text style={looks.line}>{copy.showcase.when}</Text>
+      <View style={styles.headingWords}>
+        <Text style={styles.name}>{copy.showcase.author}</Text>
+        <Text style={styles.line}>{copy.showcase.when}</Text>
       </View>
 
       {isOpen && (
@@ -83,10 +83,10 @@ function Likes({ isLiked }: LikesProps) {
 
   return (
     <>
-      <MovingNumber effect="roll" style={looks.name}>
+      <MovingNumber effect="roll" style={styles.name}>
         {likeWords}
       </MovingNumber>
-      <Text style={looks.line}>{copy.showcase.hint}</Text>
+      <Text style={styles.line}>{copy.showcase.hint}</Text>
     </>
   )
 }
@@ -96,9 +96,9 @@ function PictureFacts() {
     <>
       {copy.showcase.facts.map(function showFact(fact) {
         return (
-          <View key={fact.name} style={looks.fact}>
-            <Text style={looks.line}>{fact.name}</Text>
-            <Text style={looks.factWords}>{fact.words}</Text>
+          <View key={fact.name} style={styles.fact}>
+            <Text style={styles.line}>{fact.name}</Text>
+            <Text style={styles.factWords}>{fact.words}</Text>
           </View>
         )
       })}
@@ -106,7 +106,7 @@ function PictureFacts() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -16,15 +16,15 @@ export function PeekExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.wordsNote} title={copy.wordsTitle}>
         <ExampleCase api={copy.codeApi} name={copy.codeName} span="half">
-          <View style={looks.lensRoom}>
-            <Peek label={copy.codeLabel} textStyle={looks.code}>
+          <View style={styles.lensRoom}>
+            <Peek label={copy.codeLabel} textStyle={styles.code}>
               {copy.code}
             </Peek>
           </View>
         </ExampleCase>
 
         <ExampleCase api={copy.addressApi} name={copy.addressName} span="half">
-          <View style={looks.lensRoom}>
+          <View style={styles.lensRoom}>
             <Peek label={copy.addressLabel}>{copy.address}</Peek>
           </View>
         </ExampleCase>
@@ -36,11 +36,11 @@ export function PeekExamples() {
           name={copy.openFirstName}
           span="half"
         >
-          <View style={looks.lensRoom}>
+          <View style={styles.lensRoom}>
             <Peek
               defaultOpen
               label={copy.openFirstLabel}
-              textStyle={looks.password}
+              textStyle={styles.password}
             >
               {copy.openFirstWords}
             </Peek>
@@ -48,7 +48,7 @@ export function PeekExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.appApi} name={copy.appName} span="half">
-          <View style={looks.lensRoom}>
+          <View style={styles.lensRoom}>
             <SalaryRow />
           </View>
         </ExampleCase>
@@ -61,21 +61,21 @@ function SalaryRow() {
   const [areAmountsShown, setAreAmountsShown] = useState(false)
 
   return (
-    <View style={looks.salary}>
-      <View style={looks.salaryRow}>
-        <Text style={looks.salaryLabel}>{copy.appLabel}</Text>
+    <View style={styles.salary}>
+      <View style={styles.salaryRow}>
+        <Text style={styles.salaryLabel}>{copy.appLabel}</Text>
         <Peek
           label={copy.appLabel}
           onOpenChange={setAreAmountsShown}
           open={areAmountsShown}
-          textStyle={looks.amount}
+          textStyle={styles.amount}
         >
           {copy.appWords}
         </Peek>
       </View>
 
-      <View style={looks.salaryRow}>
-        <Text style={looks.switchLabel}>{copy.appSwitch}</Text>
+      <View style={styles.salaryRow}>
+        <Text style={styles.switchLabel}>{copy.appSwitch}</Text>
         <Switch
           checked={areAmountsShown}
           entrance="none"
@@ -87,7 +87,7 @@ function SalaryRow() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // A lens above a finger needs room, and the tile cuts off what leaves it.
   lensRoom: {
     width: '100%',

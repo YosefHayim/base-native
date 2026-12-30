@@ -8,7 +8,7 @@ import {
 
 export function RepeatPickerCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <RepeatPicker
         defaultValue={everySecondWeek}
         entrance="none"
@@ -18,7 +18,7 @@ export function RepeatPickerCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: 300,
   },

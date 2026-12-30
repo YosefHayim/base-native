@@ -165,7 +165,7 @@ function slosh(liquid: LiquidMotion) {
 
 export function JarLiquid({ liquid }: JarLiquidProps) {
   return (
-    <View style={looks.inside}>
+    <View style={styles.inside}>
       <Wave liquid={liquid} place="back" />
       <Drop liquid={liquid} />
       <Wave liquid={liquid} place="front" />
@@ -199,10 +199,10 @@ function Wave({ liquid, place }: WaveProps) {
   const wavePlace = { start: (INSIDE_WIDTH - width) / 2 }
 
   return (
-    <Animated.View style={[looks.floating, floating]}>
+    <Animated.View style={[styles.floating, floating]}>
       <EndlessMove
         stops={pickDrift(place, isMotionReduced)}
-        style={[looks.drifting, wavePlace]}
+        style={[styles.drifting, wavePlace]}
       >
         <Svg height={DEEPEST + WAVE_ROOM} width={width}>
           <Defs>
@@ -266,7 +266,7 @@ function Drop({ liquid }: JarLiquidProps) {
   }
 
   return (
-    <Animated.View style={[looks.drop, falling]}>
+    <Animated.View style={[styles.drop, falling]}>
       <Svg height={DROP_HEIGHT} width={DROP_WIDTH}>
         <Path d={DROP_SHAPE} fill={design.primary} />
         <Path
@@ -298,7 +298,7 @@ function drawSurface(period: number, waveHeight: number): string {
   return `M0 ${WAVE_ROOM} ${firstCrest} ${otherHalves}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   inside: {
     position: 'absolute',
     top: DROP_START_Y,

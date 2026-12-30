@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
 import { docsColors } from '@/docs/theme/docs-colors'
@@ -18,16 +18,16 @@ import { TextTabs } from './text-tabs'
 // On a narrow screen one setting is open at a time, so most of the screen is
 // left for the controls.
 export function SettingsDock({ settings, onSettingsChange }: SettingsControl) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [openSetting, setOpenSetting] = useState<SettingName>('brand')
 
   return (
-    <View aria-label={copy.settings} role="group" style={looks.dock}>
-      <View style={looks.top}>
+    <View aria-label={copy.settings} role="group" style={styles.dock}>
+      <View style={styles.top}>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          style={looks.tabs}
+          style={styles.tabs}
         >
           <TextTabs
             chosenName={openSetting}
@@ -38,7 +38,7 @@ export function SettingsDock({ settings, onSettingsChange }: SettingsControl) {
         <ResetButton settings={settings} onSettingsChange={onSettingsChange} />
       </View>
 
-      <View style={looks.choice}>
+      <View style={styles.choice}>
         <SettingChoice
           isShort={true}
           settingName={openSetting}
@@ -50,8 +50,8 @@ export function SettingsDock({ settings, onSettingsChange }: SettingsControl) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     dock: {
       gap: 8,
       paddingHorizontal: 12,
@@ -78,7 +78,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

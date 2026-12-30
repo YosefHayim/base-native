@@ -8,12 +8,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 
 type ScrollBarOrientation = 'vertical' | 'horizontal'
 
-type ScrollBarLook = Looks['vertical'] | Looks['horizontal']
+type ScrollBarLook = Styles['vertical'] | Styles['horizontal']
 
 interface ScrollAreaProps
   extends Pick<ScrollViewProps, 'keyboardShouldPersistTaps'> {
@@ -33,15 +33,15 @@ export function ScrollArea({
   style,
   entrance,
 }: ScrollAreaProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Entrance preset={entrance}>
-      <View style={[looks.row, style]}>
+      <View style={[styles.row, style]}>
         <ScrollView
           keyboardShouldPersistTaps={keyboardShouldPersistTaps}
           showsVerticalScrollIndicator
-          style={looks.viewport}
+          style={styles.viewport}
         >
           {children}
         </ScrollView>
@@ -51,16 +51,16 @@ export function ScrollArea({
 }
 
 export function ScrollBar({ orientation = 'vertical', style }: ScrollBarProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickScrollBarLook(orientation, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickScrollBarLook(orientation, styles)
 
-  return <View style={[looks.bar, chosenLook, style]} />
+  return <View style={[styles.bar, chosenLook, style]} />
 }
 
 const SCROLL_BAR_THICKNESS = 10
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'stretch',
@@ -81,22 +81,22 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickScrollBarLook(
   orientation: ScrollBarOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ScrollBarLook {
   switch (orientation) {
     case 'vertical':
-      return looks.vertical
+      return styles.vertical
 
     case 'horizontal':
-      return looks.horizontal
+      return styles.horizontal
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

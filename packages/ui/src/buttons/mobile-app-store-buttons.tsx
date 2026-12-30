@@ -66,7 +66,7 @@ export function MobileAppStoreButton({
   const name = `${eyebrow} ${storeName}`
 
   const plateLook = [
-    looks.plate,
+    styles.plate,
     {
       minHeight: metrics.height,
       gap: metrics.gap,
@@ -81,7 +81,7 @@ export function MobileAppStoreButton({
     <>
       <StoreMark ink={palette.ink} side={metrics.markSide} store={store} />
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         <Text
           style={{
             color: palette.ink,
@@ -93,7 +93,7 @@ export function MobileAppStoreButton({
         </Text>
         <Text
           style={[
-            looks.storeName,
+            styles.storeName,
             {
               color: palette.ink,
               fontSize: metrics.storeNameSize,
@@ -108,12 +108,12 @@ export function MobileAppStoreButton({
   )
 
   function pickPlateLook({ pressed }: PressableStateCallbackType) {
-    return [plateLook, pressed && looks.pressed]
+    return [plateLook, pressed && styles.pressed]
   }
 
   if (onPress == null) {
     return (
-      <Entrance preset={entrance} style={[looks.place, style]}>
+      <Entrance preset={entrance} style={[styles.place, style]}>
         <View
           accessibilityLabel={name}
           accessibilityRole="image"
@@ -127,7 +127,7 @@ export function MobileAppStoreButton({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.place, style]}>
+    <Entrance preset={entrance} style={[styles.place, style]}>
       <Pressable
         accessibilityLabel={name}
         accessibilityRole="link"
@@ -177,7 +177,7 @@ const WHITE = '#ffffff'
 // The thin line around the black badges, which shows them on a black page.
 const BADGE_GRAY = '#a6a6a6'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     maxWidth: '100%',
   },

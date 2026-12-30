@@ -23,12 +23,12 @@ export function TableCardPicture() {
       cardPictureHeight={tableCardPictureHeight}
       cardPictureWidth={tableCardPictureWidth}
     >
-      <View style={looks.page}>
+      <View style={styles.page}>
         <Table entrance="none">
           <TableHeader>
             <TableRow>
-              <TableHead style={looks.column}>{copy.invoiceHeading}</TableHead>
-              <TableHead style={looks.column}>{copy.statusHeading}</TableHead>
+              <TableHead style={styles.column}>{copy.invoiceHeading}</TableHead>
+              <TableHead style={styles.column}>{copy.statusHeading}</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -43,7 +43,7 @@ const columnWidth = 132
 const tableCardPictureWidth = 270
 const tableCardPictureHeight = 148
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     flex: 1,
     justifyContent: 'center',
@@ -56,8 +56,8 @@ const looks = StyleSheet.create({
 function showInvoiceLine(invoice: Invoice) {
   return (
     <TableRow key={invoice.invoiceNumber}>
-      <TableCell style={looks.column}>{invoice.invoiceNumber}</TableCell>
-      <TableCell style={looks.column}>{invoice.status}</TableCell>
+      <TableCell style={styles.column}>{invoice.invoiceNumber}</TableCell>
+      <TableCell style={styles.column}>{invoice.status}</TableCell>
     </TableRow>
   )
 }

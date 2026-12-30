@@ -15,13 +15,13 @@ export function MarqueeShowcase() {
   })
 
   return (
-    <View style={looks.panel}>
-      <View style={looks.heading}>
+    <View style={styles.panel}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcasePlace}</Text>
+        <Text style={styles.line}>{copy.showcasePlace}</Text>
       </View>
 
-      <Marquee gap={12} label={copy.showcaseLabel} style={looks.reviews}>
+      <Marquee gap={12} label={copy.showcaseLabel} style={styles.reviews}>
         {copy.showcaseReviews.map(function showReview(review) {
           const isOpen = review.id == openReviewId
 
@@ -35,19 +35,19 @@ export function MarqueeShowcase() {
               aria-pressed={isOpen}
               key={review.id}
               onPress={openThisReview}
-              style={[looks.review, isOpen && looks.openReview]}
+              style={[styles.review, isOpen && styles.openReview]}
             >
-              <Text style={looks.short}>{review.short}</Text>
-              <Text style={looks.line}>{review.guest}</Text>
+              <Text style={styles.short}>{review.short}</Text>
+              <Text style={styles.line}>{review.guest}</Text>
             </Pressable>
           )
         })}
       </Marquee>
 
       {openReview != null && (
-        <View accessibilityLiveRegion="polite" style={looks.whole}>
-          <Text style={looks.wholeText}>{openReview.whole}</Text>
-          <Text style={looks.line}>
+        <View accessibilityLiveRegion="polite" style={styles.whole}>
+          <Text style={styles.wholeText}>{openReview.whole}</Text>
+          <Text style={styles.line}>
             {`${openReview.guest}, ${openReview.date}`}
           </Text>
         </View>
@@ -56,7 +56,7 @@ export function MarqueeShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   panel: {
     width: '100%',
     maxWidth: 640,

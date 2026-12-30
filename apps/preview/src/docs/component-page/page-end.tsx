@@ -27,13 +27,13 @@ export function SimilarComponents() {
             accessibilityLabel={name}
             href={href}
             hoveredStyle={null}
-            style={looks.card}
+            style={styles.card}
           >
             <View inert={true}>
               <GalleryCardPicture href={href} />
             </View>
-            <View style={looks.cardName}>
-              <Text numberOfLines={1} style={looks.name}>
+            <View style={styles.cardName}>
+              <Text numberOfLines={1} style={styles.name}>
                 {name}
               </Text>
               <Icon
@@ -62,8 +62,8 @@ export function PageEnd({ title, sourceAddress }: PageEndProps) {
   const problemTitle = encodeURIComponent(title)
 
   return (
-    <WindowBox id="page-end" style={looks.end} windowLooks={endLooks}>
-      <View style={looks.side}>
+    <WindowBox id="page-end" style={styles.end} windowLooks={endLooks}>
+      <View style={styles.side}>
         {previous != null && (
           <NeighborLink direction="previous" neighbor={previous} />
         )}
@@ -71,7 +71,7 @@ export function PageEnd({ title, sourceAddress }: PageEndProps) {
 
       <WindowBox
         id="page-end-links"
-        style={looks.pageLinks}
+        style={styles.pageLinks}
         windowLooks={pageLinksLooks}
       >
         <PageLink href={sourceAddress} icon="code" label={en.viewSource} />
@@ -82,7 +82,7 @@ export function PageEnd({ title, sourceAddress }: PageEndProps) {
         />
       </WindowBox>
 
-      <View style={[looks.side, looks.nextSide]}>
+      <View style={[styles.side, styles.nextSide]}>
         {next != null && <NeighborLink direction="next" neighbor={next} />}
       </View>
     </WindowBox>
@@ -102,15 +102,18 @@ export function NeighborLink({ neighbor, direction }: NeighborLinkProps) {
     <HoverLink
       accessibilityLabel={`${directionWord} ${neighbor.label}`}
       href={neighbor.href}
-      hoveredStyle={looks.hovered}
-      style={[looks.neighbor, isNext && looks.nextNeighbor]}
+      hoveredStyle={styles.hovered}
+      style={[styles.neighbor, isNext && styles.nextNeighbor]}
     >
       {isNext == false && <Icon height={18} name="arrow-left" width={18} />}
-      <View style={looks.neighborWords}>
-        <Text style={[looks.direction, isNext && looks.endWords]}>
+      <View style={styles.neighborWords}>
+        <Text style={[styles.direction, isNext && styles.endWords]}>
           {directionWord}
         </Text>
-        <Text numberOfLines={1} style={[looks.name, isNext && looks.endWords]}>
+        <Text
+          numberOfLines={1}
+          style={[styles.name, isNext && styles.endWords]}
+        >
           {neighbor.label}
         </Text>
       </View>
@@ -127,14 +130,18 @@ interface PageLinkProps {
 
 function PageLink({ href, icon, label }: PageLinkProps) {
   return (
-    <HoverLink href={href} hoveredStyle={looks.hovered} style={looks.pageLink}>
+    <HoverLink
+      href={href}
+      hoveredStyle={styles.hovered}
+      style={styles.pageLink}
+    >
       <Icon color="mutedForeground" height={16} name={icon} width={16} />
-      <Text style={looks.pageLinkLabel}>{label}</Text>
+      <Text style={styles.pageLinkLabel}>{label}</Text>
     </HoverLink>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     minWidth: 0,
     overflow: 'hidden',

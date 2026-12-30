@@ -91,7 +91,10 @@ export function DeviceFrame({ drawing, scale }: DeviceFrameProps) {
       aria-hidden
       height={height / density}
       pointerEvents="none"
-      style={[looks.frame, { top: -margin / density, left: -margin / density }]}
+      style={[
+        styles.frame,
+        { top: -margin / density, left: -margin / density },
+      ]}
       viewBox={`${-margin} ${-margin} ${width} ${height}`}
       width={width / density}
     >
@@ -214,7 +217,10 @@ export function DeviceKeys({ drawing, scale }: DeviceFrameProps) {
       aria-hidden
       height={height / density}
       pointerEvents="none"
-      style={[looks.frame, { top: -margin / density, left: -margin / density }]}
+      style={[
+        styles.frame,
+        { top: -margin / density, left: -margin / density },
+      ]}
       viewBox={`${-margin} ${-margin} ${width} ${height}`}
       width={width / density}
     >
@@ -351,7 +357,7 @@ function turnToSide(side: DeviceSide, deviceWidth: number) {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     position: 'absolute',
   },

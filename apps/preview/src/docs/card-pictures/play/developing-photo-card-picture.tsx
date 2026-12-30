@@ -6,12 +6,12 @@ import { LighthousePicture } from '@/examples/play/developing-photo-lighthouse'
 
 export function DevelopingPhotoCardPicture() {
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <DevelopingPhoto
         label={copy.pictureLabel}
         progress={0.6}
         size="sm"
-        style={looks.print}
+        style={styles.print}
       >
         <LighthousePicture />
       </DevelopingPhoto>
@@ -19,7 +19,7 @@ export function DevelopingPhotoCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: {
     alignItems: 'center',
   },

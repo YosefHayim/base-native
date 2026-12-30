@@ -136,7 +136,7 @@ export function ReturnItemsExamples() {
 
       <ExampleGroup note={copy.otherNote} title={copy.otherTitle}>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl">
               <ReturnItems
                 {...order}
@@ -188,7 +188,7 @@ const hebrewRefunds = [
   { id: credit.id, title: copy.hebrewRefunds.credit, bonusPercent: 10 },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

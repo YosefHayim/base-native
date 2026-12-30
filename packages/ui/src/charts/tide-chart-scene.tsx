@@ -120,16 +120,16 @@ export function TideScene({
   }
 
   return (
-    <View aria-hidden style={looks.scene}>
-      <View style={[looks.scene, isMirrored && looks.mirrored]}>
+    <View aria-hidden style={styles.scene}>
+      <View style={[styles.scene, isMirrored && styles.mirrored]}>
         <Sky light={light} />
       </View>
 
       {sunHeight != null && sunHeight > SUN_IS_GONE && (
-        <View style={looks.day}>
+        <View style={styles.day}>
           <View
             style={[
-              looks.sun,
+              styles.sun,
               {
                 start: placeMinute(minute),
                 top: placeSun(sunHeight, size) - SUN_SIZE * 2,
@@ -145,10 +145,10 @@ export function TideScene({
       <Staff size={size} />
 
       {waterLine != null && (
-        <View style={looks.day}>
+        <View style={styles.day}>
           <View
             style={[
-              looks.buoy,
+              styles.buoy,
               {
                 start: placeMinute(minute),
                 top: waterLine - BUOY_FREEBOARD,
@@ -164,7 +164,7 @@ export function TideScene({
       )}
 
       {waterLine != null && (
-        <View style={[looks.scene, isMirrored && looks.mirrored]}>
+        <View style={[styles.scene, isMirrored && styles.mirrored]}>
           <Water
             height={size.height}
             light={light}
@@ -181,8 +181,8 @@ export function TideScene({
         writeMark={writeMark}
       />
 
-      <View style={[looks.day, isMirrored && looks.mirrored]}>
-        <View style={[looks.scene, Platform.OS != 'web' && NATIVE_DIRECTION]}>
+      <View style={[styles.day, isMirrored && styles.mirrored]}>
+        <View style={[styles.scene, Platform.OS != 'web' && NATIVE_DIRECTION]}>
           <TideCurve
             light={light}
             scale={scale}
@@ -257,8 +257,8 @@ function Staff({ size }: { size: TideSceneSize }) {
   return (
     <View
       style={[
-        looks.staff,
-        looks.staffBoard,
+        styles.staff,
+        styles.staffBoard,
         { top: boardTop, height: size.height - boardTop },
       ]}
     />
@@ -274,16 +274,16 @@ function StaffMarks({ size, scale, waterLine, writeMark }: StaffMarksProps) {
     return (
       <View
         key={mark}
-        style={[looks.staff, looks.staffMark, { top: markLine - 7 }]}
+        style={[styles.staff, styles.staffMark, { top: markLine - 7 }]}
       >
         <Text
           allowFontScaling={false}
           numberOfLines={1}
-          style={[looks.staffNumber, isUnderWater && looks.wetNumber]}
+          style={[styles.staffNumber, isUnderWater && styles.wetNumber]}
         >
           {writeMark(mark)}
         </Text>
-        <View style={[looks.staffLine, isUnderWater && looks.wetLine]} />
+        <View style={[styles.staffLine, isUnderWater && styles.wetLine]} />
       </View>
     )
   })
@@ -386,7 +386,7 @@ function TideCurve({
       <Svg
         height={size.height}
         preserveAspectRatio="none"
-        style={looks.layer}
+        style={styles.layer}
         viewBox={`0 0 ${MINUTES_IN_DAY} ${size.height}`}
         width="100%"
       >
@@ -450,7 +450,7 @@ function TideCurve({
           <View
             key={turn.minute}
             style={[
-              looks.turn,
+              styles.turn,
               {
                 left: placeMinute(turn.minute),
                 top: line - TURN_SIZE / 2,
@@ -617,7 +617,7 @@ function drawCurve(
   return { line, area: `${line} V ${size.height} H ${first} Z` }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scene: {
     ...StyleSheet.absoluteFill,
     pointerEvents: 'none',

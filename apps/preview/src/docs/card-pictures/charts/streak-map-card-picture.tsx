@@ -5,7 +5,7 @@ const amounts = inventAmounts()
 
 export function StreakMapCardPicture() {
   return (
-    <View pointerEvents="none" style={looks.frame}>
+    <View pointerEvents="none" style={styles.frame}>
       <StreakMap days={amounts} locale="en-GB" size="sm" />
     </View>
   )
@@ -26,7 +26,7 @@ function inventAmounts() {
   return days
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 240,
     alignSelf: 'center',

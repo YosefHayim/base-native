@@ -8,8 +8,8 @@ export function SwitchCardPicture() {
   function handleSwitchToggle() {}
 
   return (
-    <View style={looks.line}>
-      <Text style={looks.label}>{en.switchLabel}</Text>
+    <View style={styles.line}>
+      <Text style={styles.label}>{en.switchLabel}</Text>
       <Switch
         entrance="none"
         label={en.switchLabel}
@@ -20,7 +20,7 @@ export function SwitchCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     alignItems: 'center',
     alignSelf: 'stretch',

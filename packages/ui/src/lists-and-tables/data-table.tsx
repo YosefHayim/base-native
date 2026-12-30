@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { DataTableGrid } from './data-table-grid'
@@ -60,11 +60,11 @@ export function DataTable<Row extends DataTableRow>({
   entrance,
   ...settings
 }: DataTableProps<Row>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const state = useDataTableState(settings)
 
   return (
-    <Entrance preset={entrance} style={[looks.table, style]}>
+    <Entrance preset={entrance} style={[styles.table, style]}>
       <SharedDataTable value={state}>
         {children ?? <WholeTable />}
       </SharedDataTable>
@@ -84,7 +84,7 @@ function WholeTable() {
 }
 
 export function DataTableFooter({ style }: DataTableFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const table = useDataTable()
   const { words, shownPage, isPaged, knownCount } = table
 
@@ -97,7 +97,7 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
   }
 
   if (table.view != 'rows') {
-    return <View style={[looks.footer, style]} />
+    return <View style={[styles.footer, style]} />
   }
 
   const count = writeCount(knownCount, table)
@@ -112,13 +112,13 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
   }
 
   return (
-    <View style={[looks.footer, style]}>
-      <Text aria-live="polite" style={looks.place}>
+    <View style={[styles.footer, style]}>
+      <Text aria-live="polite" style={styles.place}>
         {place}
       </Text>
 
       {isPaged && (
-        <View style={looks.turns}>
+        <View style={styles.turns}>
           <ToolButton
             disabled={shownPage.page <= 1}
             icon="chevron-left"
@@ -139,8 +139,8 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     table: {
       width: '100%',
       gap: 8,
@@ -162,7 +162,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

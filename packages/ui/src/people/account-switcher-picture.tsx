@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { readInitials } from '../overlays/share-sheet-rules'
 import { Text } from '../words-and-labels/text'
 import type { SwitcherAccount } from './account-switcher-rules'
@@ -12,16 +12,16 @@ interface AccountPictureProps {
 
 // The name stands beside it, so a screen reader passes the picture over.
 export function AccountPicture({ account }: AccountPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { name, photo, person, kind = 'person' } = account
 
   if (kind == 'workspace') {
     return (
-      <View aria-hidden={true} style={looks.workspace}>
-        <Text allowFontScaling={false} style={looks.letters}>
+      <View aria-hidden={true} style={styles.workspace}>
+        <Text allowFontScaling={false} style={styles.letters}>
           {readInitials(name)}
         </Text>
-        {photo != null && <AvatarImage src={photo} style={looks.photo} />}
+        {photo != null && <AvatarImage src={photo} style={styles.photo} />}
       </View>
     )
   }
@@ -41,8 +41,8 @@ export function AccountPicture({ account }: AccountPictureProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     workspace: {
       width: design.controlHeightLarge,
       height: design.controlHeightLarge,
@@ -63,7 +63,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

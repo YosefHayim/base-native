@@ -17,7 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
@@ -71,7 +71,7 @@ export function HoverCard({
   style,
   entrance,
 }: HoverCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const triggerRef = useRef<ViewInstance | null>(null)
   const [nextMove, setNextMove] = useState<CardMove | null>(null)
   const { isOpen, changeOpen } = useControlledOpen(
@@ -120,11 +120,11 @@ export function HoverCard({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.root, style]}>
+    <Entrance preset={entrance} style={[styles.root, style]}>
       <SharedHoverCard
         value={{ isOpen, closeNow, moveSoon: setNextMove, triggerRef }}
       >
-        <View style={looks.root}>{children}</View>
+        <View style={styles.root}>{children}</View>
       </SharedHoverCard>
     </Entrance>
   )
@@ -135,7 +135,7 @@ export function HoverCardTrigger({
   label,
   style,
 }: HoverCardTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, moveSoon, triggerRef } = useHoverCard()
 
   function openSoon() {
@@ -160,7 +160,7 @@ export function HoverCardTrigger({
       onPressIn={openSoon}
       onPressOut={closeSoon}
       ref={triggerRef}
-      style={[looks.trigger, style]}
+      style={[styles.trigger, style]}
     >
       {children}
     </Pressable>
@@ -174,7 +174,7 @@ export function HoverCardContent({
   sideOffset = PANEL_GAP,
   style,
 }: HoverCardContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, closeNow, moveSoon, triggerRef } = useHoverCard()
 
   return (
@@ -192,7 +192,7 @@ export function HoverCardContent({
         moveSoon('close')
       }}
       side={side}
-      style={[looks.card, style]}
+      style={[styles.card, style]}
     >
       {children}
     </FloatingPanel>
@@ -201,8 +201,8 @@ export function HoverCardContent({
 
 const CARD_WIDTH = 256
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
       alignSelf: 'flex-start',
@@ -216,7 +216,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function useHoverCard(): HoverCardShared {
@@ -232,4 +232,4 @@ function useHoverCard(): HoverCardShared {
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const SharedHoverCard = createContext<HoverCardShared | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

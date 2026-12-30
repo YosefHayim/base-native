@@ -44,10 +44,10 @@ export function AssistantList({ question }: AssistantListProps) {
   }
 
   return (
-    <View id={LIST_ID} style={looks.part}>
-      <Text style={looks.title}>{words.title}</Text>
+    <View id={LIST_ID} style={styles.part}>
+      <Text style={styles.title}>{words.title}</Text>
 
-      <View style={looks.search}>
+      <View style={styles.search}>
         <SearchBar
           words={{ clearSearch: words.clear }}
           entrance="none"
@@ -63,7 +63,7 @@ export function AssistantList({ question }: AssistantListProps) {
 
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        style={looks.list}
+        style={styles.list}
         testID="assistant-rows"
       >
         {shownAssistants.map(function showAssistant(assistant) {
@@ -77,7 +77,7 @@ export function AssistantList({ question }: AssistantListProps) {
         })}
 
         {shownAssistants.length == 0 && (
-          <Text role="status" style={looks.empty}>
+          <Text role="status" style={styles.empty}>
             {words.nothingFound.replace('{name}', typedText.trim())}
           </Text>
         )}
@@ -116,7 +116,7 @@ function AssistantRow({ assistant, question }: AssistantRowProps) {
     <Link href={{ pathname: writeAddress(assistant, question) }} asChild>
       <Pressable
         {...newTab}
-        style={StyleSheet.flatten([looks.row, isHovered && looks.markedRow])}
+        style={StyleSheet.flatten([styles.row, isHovered && styles.markedRow])}
         testID="assistant-row"
         onHoverIn={function markRow() {
           setIsHovered(true)
@@ -126,15 +126,15 @@ function AssistantRow({ assistant, question }: AssistantRowProps) {
         }}
         onPress={handlePress}
       >
-        <View style={looks.sign}>
+        <View style={styles.sign}>
           <BrandIcon name={mark} width={18} />
         </View>
-        <View style={looks.words}>
-          <Text style={looks.name}>{name}</Text>
+        <View style={styles.words}>
+          <Text style={styles.name}>{name}</Text>
           <Text
             aria-live="polite"
             numberOfLines={1}
-            style={[looks.line, message != null && looks.message]}
+            style={[styles.line, message != null && styles.message]}
           >
             {message ?? pickLine(assistant)}
           </Text>
@@ -210,7 +210,7 @@ function moveWithArrows() {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   part: {
     marginTop: 6,
     paddingTop: 12,

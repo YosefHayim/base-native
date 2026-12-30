@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
 import { ComponentWall } from '@/home/component-wall'
@@ -18,17 +18,17 @@ export function SettingsWall({ settings }: { settings: DesignSettings }) {
 }
 
 function Wall() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View aria-label={copy.wall} role="region" style={looks.frame}>
+    <View aria-label={copy.wall} role="region" style={styles.frame}>
       <ComponentWall />
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       overflow: 'hidden',
@@ -40,7 +40,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

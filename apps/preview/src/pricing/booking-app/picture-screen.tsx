@@ -108,16 +108,16 @@ function PictureEditor({ story, onStep, onNext, onBack }: AppScreenProps) {
         />
       )}
       {photo == null && (
-        <View style={looks.empty}>
-          <Text style={looks.letter}>{service.name.slice(0, 1)}</Text>
+        <View style={styles.empty}>
+          <Text style={styles.letter}>{service.name.slice(0, 1)}</Text>
         </View>
       )}
 
-      <View style={looks.photos}>
+      <View style={styles.photos}>
         <Pressable
           accessibilityLabel={copy.pictureOwn}
           accessibilityRole="button"
-          style={[looks.choice, looks.add]}
+          style={[styles.choice, styles.add]}
           onPress={function openFiles() {
             fileField.current?.click()
           }}
@@ -134,12 +134,12 @@ function PictureEditor({ story, onStep, onNext, onBack }: AppScreenProps) {
               accessibilityLabel={copy.photoNames[name]}
               accessibilityRole="button"
               aria-selected={isChosen}
-              style={[looks.choice, isChosen && looks.chosen]}
+              style={[styles.choice, isChosen && styles.chosen]}
               onPress={function takePainted() {
                 choosePhoto({ kind: 'painted', name })
               }}
             >
-              <View style={looks.choicePhoto}>
+              <View style={styles.choicePhoto}>
                 <Photo photo={{ kind: 'painted', name }} />
               </View>
             </Pressable>
@@ -150,7 +150,7 @@ function PictureEditor({ story, onStep, onNext, onBack }: AppScreenProps) {
           accessibilityLabel={copy.pictureRemove}
           accessibilityRole="button"
           disabled={photo == null}
-          style={[looks.choice, looks.remove, photo == null && looks.off]}
+          style={[styles.choice, styles.remove, photo == null && styles.off]}
           onPress={function removePhoto() {
             choosePhoto(null)
           }}
@@ -184,7 +184,7 @@ function writePhotoKey(photo: ServicePhoto) {
   return photo.name
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   empty: {
     height: 226,
     alignItems: 'center',

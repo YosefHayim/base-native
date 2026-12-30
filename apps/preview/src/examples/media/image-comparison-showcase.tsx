@@ -14,11 +14,11 @@ export function ImageComparisonShowcase() {
   })
 
   return (
-    <View style={looks.stage}>
-      <View style={looks.top}>
-        <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcase.title}</Text>
-          <Text style={looks.line}>{copy.showcase.detail}</Text>
+    <View style={styles.stage}>
+      <View style={styles.top}>
+        <View style={styles.words}>
+          <Text style={styles.title}>{copy.showcase.title}</Text>
+          <Text style={styles.line}>{copy.showcase.detail}</Text>
         </View>
 
         <Tabs entrance="none" onValueChange={setEditName} value={editName}>
@@ -36,11 +36,14 @@ export function ImageComparisonShowcase() {
 
       <ImageComparison
         after={
-          <Image source={{ uri: shownEdit?.address }} style={looks.photo} />
+          <Image source={{ uri: shownEdit?.address }} style={styles.photo} />
         }
         afterLabel={editName}
         before={
-          <Image source={{ uri: copy.showcase.original }} style={looks.photo} />
+          <Image
+            source={{ uri: copy.showcase.original }}
+            style={styles.photo}
+          />
         }
         beforeLabel={copy.beforeLabel}
         entrance="none"
@@ -50,7 +53,7 @@ export function ImageComparisonShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     width: '100%',
     maxWidth: 640,

@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -51,7 +51,7 @@ interface PressState {
 }
 
 function TagClose({ label, onRemove, words: passedWords }: TagCloseProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const words = useWords('tag', englishWords, passedWords)
   const closeSide = 12
@@ -59,10 +59,10 @@ function TagClose({ label, onRemove, words: passedWords }: TagCloseProps) {
 
   function pickCloseLook({ pressed }: PressState) {
     if (pressed) {
-      return [looks.close, looks.closePressed]
+      return [styles.close, styles.closePressed]
     }
 
-    return looks.close
+    return styles.close
   }
 
   return (
@@ -86,9 +86,9 @@ function TagClose({ label, onRemove, words: passedWords }: TagCloseProps) {
 }
 
 function TagFrame({ children }: { children: ReactNode }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={looks.tag}>{children}</View>
+  return <View style={styles.tag}>{children}</View>
 }
 
 export function Tag({
@@ -98,14 +98,14 @@ export function Tag({
   style,
   entrance,
 }: TagProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const closePress = onRemove ?? null
 
   if (closePress != null) {
     return (
       <Entrance preset={entrance} style={style}>
-        <View style={[looks.tag, looks.closableTag]}>
-          <Text numberOfLines={1} style={looks.label}>
+        <View style={[styles.tag, styles.closableTag]}>
+          <Text numberOfLines={1} style={styles.label}>
             {label}
           </Text>
           <TagClose label={label} words={passedWords} onRemove={closePress} />
@@ -117,7 +117,7 @@ export function Tag({
   return (
     <Entrance preset={entrance} style={style}>
       <TagFrame>
-        <Text numberOfLines={1} style={looks.label}>
+        <Text numberOfLines={1} style={styles.label}>
           {label}
         </Text>
       </TagFrame>
@@ -127,8 +127,8 @@ export function Tag({
 
 const CLOSE_SIZE = 18
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     tag: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -161,7 +161,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

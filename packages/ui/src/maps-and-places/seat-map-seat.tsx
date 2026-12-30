@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -143,7 +143,7 @@ export function SeatButton({
   onSeatFocus,
   onSeatMount,
 }: SeatButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const size = useAnimatedValue(1)
   const isChosen = look == 'chosen'
@@ -207,7 +207,7 @@ export function SeatButton({
       onKeyDown={pressKey}
       onPress={press}
       ref={mount}
-      style={[looks.seat, place]}
+      style={[styles.seat, place]}
       tabIndex={tabIndex}
     >
       <Animated.View style={{ transform: [{ scale: size }] }}>
@@ -217,15 +217,15 @@ export function SeatButton({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     seat: {
       position: 'absolute',
       borderRadius: design.radiusMedium,
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

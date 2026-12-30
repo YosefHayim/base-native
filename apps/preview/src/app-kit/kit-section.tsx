@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 interface KitSectionProps {
   title: string
@@ -10,23 +10,23 @@ interface KitSectionProps {
 }
 
 export function KitSection({ title, line, children }: KitSectionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.section}>
-      <View style={looks.words}>
-        <Text aria-level={2} role="heading" style={looks.title}>
+    <View style={styles.section}>
+      <View style={styles.words}>
+        <Text aria-level={2} role="heading" style={styles.title}>
           {title}
         </Text>
-        {line != null && <Text style={looks.line}>{line}</Text>}
+        {line != null && <Text style={styles.line}>{line}</Text>}
       </View>
       {children}
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     section: {
       gap: 14,
     },
@@ -47,7 +47,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -83,9 +83,9 @@ export function TextEditorsShowcase() {
 
 function NoteSheet({ children, view }: NoteSheetProps) {
   return (
-    <View style={looks.sheet}>
+    <View style={styles.sheet}>
       <CrossFade name={view}>
-        <View style={looks.sheetContent}>{children}</View>
+        <View style={styles.sheetContent}>{children}</View>
       </CrossFade>
     </View>
   )
@@ -93,14 +93,14 @@ function NoteSheet({ children, view }: NoteSheetProps) {
 
 function Heading({ title, line }: HeadingProps) {
   return (
-    <View style={looks.heading}>
+    <View style={styles.heading}>
       <ShowcaseTitle>{title}</ShowcaseTitle>
-      <Text style={looks.line}>{line}</Text>
+      <Text style={styles.line}>{line}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Wide enough for all ten buttons to stay on one line.
   sheet: {
     width: '100%',

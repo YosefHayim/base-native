@@ -10,7 +10,7 @@ import { Textarea } from 'touchmade/textarea'
 const OWN_BORDER = 'teal'
 const SEE_THROUGH = 'transparent'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     height: 700,
     width: 360,
@@ -47,13 +47,13 @@ const looks = StyleSheet.create({
 })
 
 const APP_STYLES = [
-  { name: 'margins', appStyle: looks.margins },
-  { name: 'at the end', appStyle: looks.atTheEnd },
-  { name: 'own border', appStyle: looks.ownBorder },
-  { name: 'see-through', appStyle: looks.seeThrough },
-  { name: 'high words', appStyle: looks.highWords },
-  { name: 'growing', appStyle: looks.growing },
-  { name: 'fixed height', appStyle: looks.fixedHeight },
+  { name: 'margins', appStyle: styles.margins },
+  { name: 'at the end', appStyle: styles.atTheEnd },
+  { name: 'own border', appStyle: styles.ownBorder },
+  { name: 'see-through', appStyle: styles.seeThrough },
+  { name: 'high words', appStyle: styles.highWords },
+  { name: 'growing', appStyle: styles.growing },
+  { name: 'fixed height', appStyle: styles.fixedHeight },
 ]
 
 const meta = {
@@ -132,7 +132,7 @@ function StyledByTheApp() {
   }
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <Pressable accessibilityRole="button" onPress={drawAgain}>
         <Text>Draw again</Text>
       </Pressable>

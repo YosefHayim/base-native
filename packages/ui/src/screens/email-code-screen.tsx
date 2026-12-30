@@ -7,7 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
@@ -88,7 +92,7 @@ export function EmailCodeScreen({
   autoFocus = true,
   style,
 }: EmailCodeScreenProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const shownWords = useWords('emailCodeScreen', englishWords, words)
   const [code, setCode] = useState('')
@@ -184,7 +188,7 @@ export function EmailCodeScreen({
       title={shownWords.title}
       onBack={onBack}
     >
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <EmailCodeField
           autoFocus={autoFocus}
           code={code}
@@ -197,13 +201,13 @@ export function EmailCodeScreen({
           onType={typeCode}
         />
 
-        <View accessibilityLiveRegion="polite" style={looks.news}>
+        <View accessibilityLiveRegion="polite" style={styles.news}>
           {problem != null && (
-            <Text style={looks.problemWords}>{problem.message}</Text>
+            <Text style={styles.problemWords}>{problem.message}</Text>
           )}
-          {isRight && <Text style={looks.goodWords}>{shownWords.right}</Text>}
+          {isRight && <Text style={styles.goodWords}>{shownWords.right}</Text>}
           {isSentAgain && problem == null && isRight == false && (
-            <Text style={looks.goodWords}>{shownWords.sentAgain}</Text>
+            <Text style={styles.goodWords}>{shownWords.sentAgain}</Text>
           )}
         </View>
 
@@ -221,8 +225,8 @@ export function EmailCodeScreen({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     answer: {
       gap: 8,
     },
@@ -242,7 +246,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -16,16 +16,16 @@ export function MenuWord({ word, isCurrent }: MenuWordProps) {
       href={word.href}
       hoveredStyle={null}
       isCurrent={isCurrent}
-      style={looks.word}
+      style={styles.word}
     >
-      <Text style={[looks.label, isCurrent && looks.currentLabel]}>
+      <Text style={[styles.label, isCurrent && styles.currentLabel]}>
         {word.label}
       </Text>
     </HoverLink>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   word: {
     height: 44,
     justifyContent: 'center',

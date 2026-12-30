@@ -66,7 +66,7 @@ export function QuestionnaireExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.stepsNote} title={copy.stepsTitle}>
         <ExampleCase api={copy.stepsApi} name={copy.stepsName} span="full">
-          <Questionnaire style={looks.sheet}>
+          <Questionnaire style={styles.sheet}>
             <QuestionnaireProgress>
               {copy.progressPattern}
             </QuestionnaireProgress>
@@ -101,7 +101,7 @@ export function QuestionnaireExamples() {
 
             <QuestionnaireActions>
               <QuestionnairePrevious>{copy.previous}</QuestionnairePrevious>
-              <View style={looks.laterActions}>
+              <View style={styles.laterActions}>
                 <QuestionnaireSkip>{copy.skip}</QuestionnaireSkip>
                 <QuestionnaireNext>{copy.next}</QuestionnaireNext>
                 <QuestionnaireSubmit>{copy.submit}</QuestionnaireSubmit>
@@ -114,7 +114,7 @@ export function QuestionnaireExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: design.dialogMaxWidth,

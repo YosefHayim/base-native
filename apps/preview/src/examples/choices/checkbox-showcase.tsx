@@ -47,14 +47,14 @@ export function CheckboxShowcase() {
     <ShowcaseSheet>
       <View>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {doneChores.length} {copy.showcaseOf} {copy.showcaseChores.length}{' '}
           {copy.showcaseDone}
         </Text>
       </View>
 
-      <View style={looks.list}>
-        <View style={[looks.chore, looks.allRow]}>
+      <View style={styles.list}>
+        <View style={[styles.chore, styles.allRow]}>
           <Checkbox
             checked={allState}
             entrance="none"
@@ -63,7 +63,7 @@ export function CheckboxShowcase() {
           >
             {readAllMark(isAllDone)}
           </Checkbox>
-          <Text style={looks.allLabel}>{copy.showcaseAll}</Text>
+          <Text style={styles.allLabel}>{copy.showcaseAll}</Text>
         </View>
 
         {copy.showcaseChores.map(function showChore(chore) {
@@ -95,7 +95,7 @@ function Chore({ chore, isDone, onToggle }: ChoreProps) {
   }
 
   return (
-    <View style={looks.chore}>
+    <View style={styles.chore}>
       <Checkbox
         checked={isDone}
         entrance="none"
@@ -104,7 +104,7 @@ function Chore({ chore, isDone, onToggle }: ChoreProps) {
       >
         {copy.checkedMark}
       </Checkbox>
-      <Text style={looks.label}>{chore}</Text>
+      <Text style={styles.label}>{chore}</Text>
     </View>
   )
 }
@@ -121,7 +121,7 @@ function readAllState(doneCount: number, choreCount: number) {
   return 'indeterminate'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

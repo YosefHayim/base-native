@@ -5,7 +5,7 @@ import copy from '@/copy/alert.json'
 
 export function AlertCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <Alert entrance="none">
         <AlertTitle>{copy.defaultTitle}</AlertTitle>
         <AlertDescription>{copy.defaultMessage}</AlertDescription>
@@ -14,7 +14,7 @@ export function AlertCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
   },

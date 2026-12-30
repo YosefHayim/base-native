@@ -15,7 +15,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -112,7 +116,7 @@ export function VideoTrimmer({
   style,
   entrance,
 }: VideoTrimmerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('videoTrimmer', englishVideoTrimmerWords, passedWords)
   const vibrate = useVibration()
 
@@ -378,14 +382,14 @@ export function VideoTrimmer({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <PlayingDirection style={[looks.column, disabled && looks.disabled]}>
-        <View aria-label={label} role="group" style={looks.column}>
-          <View style={looks.heading}>
-            <Text style={[looks.time, isHandleHeld && looks.unseen]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <PlayingDirection style={[styles.column, disabled && styles.disabled]}>
+        <View aria-label={label} role="group" style={styles.column}>
+          <View style={styles.heading}>
+            <Text style={[styles.time, isHandleHeld && styles.unseen]}>
               {writeTime(shownPosition)}
             </Text>
-            <Text style={[looks.length, isHandleHeld && looks.unseen]}>
+            <Text style={[styles.length, isHandleHeld && styles.unseen]}>
               {writeSeconds(words.length, range.end - range.start)}
             </Text>
 
@@ -403,9 +407,9 @@ export function VideoTrimmer({
             <View
               {...pictureTouches}
               onLayout={measureFilm}
-              style={[looks.touchArea, isLocked && looks.locked]}
+              style={[styles.touchArea, isLocked && styles.locked]}
             >
-              <View style={looks.track}>
+              <View style={styles.track}>
                 <Film
                   duration={duration}
                   frames={frames}
@@ -416,7 +420,7 @@ export function VideoTrimmer({
 
                 {isLengthKnown && (
                   <>
-                    <View style={[looks.chosenPart, chosenPart]} />
+                    <View style={[styles.chosenPart, chosenPart]} />
 
                     <FilmHandle
                       {...movable}
@@ -455,7 +459,7 @@ export function VideoTrimmer({
           </View>
 
           <View
-            style={[looks.buttons, isLengthKnown == false && looks.disabled]}
+            style={[styles.buttons, isLengthKnown == false && styles.disabled]}
           >
             <PlayButton
               entrance="none"
@@ -488,7 +492,7 @@ interface HeldTimeProps {
 
 // Above the finger, where the finger doesn't cover it.
 function HeldTime({ time, why, share, filmWidth }: HeldTimeProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [width, setWidth] = useState(0)
   const middle = HANDLE_WIDTH + share * filmWidth
   const furthestStart = filmWidth + HANDLE_WIDTH * 2 - width
@@ -501,10 +505,10 @@ function HeldTime({ time, why, share, filmWidth }: HeldTimeProps) {
   return (
     <View
       onLayout={measureWidth}
-      style={[looks.heldTime, { start }, width == 0 && looks.unseen]}
+      style={[styles.heldTime, { start }, width == 0 && styles.unseen]}
     >
-      <Text style={looks.heldWords}>{time}</Text>
-      {why != null && <Text style={[looks.heldWords, looks.why]}>{why}</Text>}
+      <Text style={styles.heldWords}>{time}</Text>
+      {why != null && <Text style={[styles.heldWords, styles.why]}>{why}</Text>}
     </View>
   )
 }
@@ -524,8 +528,8 @@ function writeSeconds(words: string, seconds: number): string {
   return words.replace('{seconds}', seconds.toFixed(1))
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -615,7 +619,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

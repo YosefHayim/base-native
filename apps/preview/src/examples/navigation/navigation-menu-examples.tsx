@@ -110,8 +110,8 @@ export function NavigationMenuExample({
   isSharedPanel,
 }: NavigationMenuExampleProps) {
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{caption}</Text>
+    <View style={styles.sample}>
+      <Text style={styles.caption}>{caption}</Text>
       <NavigationMenuExampleMenu isSharedPanel={isSharedPanel} />
     </View>
   )
@@ -140,7 +140,7 @@ export function NavigationMenuExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     alignItems: 'flex-start',
     gap: design.captionGap,

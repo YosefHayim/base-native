@@ -1,7 +1,7 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useSharedWords } from '../hooks/use-words'
 import { EndlessMove } from '../motion/endless-move'
@@ -33,7 +33,7 @@ export function Spinner({
   style,
   entrance,
 }: SpinnerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useSharedWords()
 
   if (label == null) {
@@ -56,11 +56,11 @@ export function Spinner({
         accessibilityLabel={label}
         accessible={true}
         role="status"
-        style={[looks.beside, style]}
+        style={[styles.beside, style]}
       >
         <TurningArc size={size} />
 
-        <Text style={looks.label}>{label}</Text>
+        <Text style={styles.label}>{label}</Text>
       </View>
     </Entrance>
   )
@@ -122,7 +122,7 @@ function TurningArc({ size }: TurningArcProps) {
 // The arc grows by turning two half circles into view, each behind a window
 // over its own half. A turn runs without JavaScript, the length of a line not.
 function HalfArc({ side, half }: HalfArcProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const radius = findRadius(side)
   const { start, end, sweepsRight, tipDirection, stops } = halves[half]
@@ -134,8 +134,8 @@ function HalfArc({ side, half }: HalfArcProps) {
   const arcPlace = { left: -windowStart, width: side, height: side }
 
   return (
-    <View style={[looks.window, windowPlace]}>
-      <EndlessMove stops={stops} style={[looks.arc, arcPlace]}>
+    <View style={[styles.window, windowPlace]}>
+      <EndlessMove stops={stops} style={[styles.arc, arcPlace]}>
         <Svg height={side} width={side}>
           <Path
             d={`M${side / 2} ${side / 2 - radius} a${radius} ${radius} 0 0 ${sweepsRight} 0 ${2 * radius}`}
@@ -155,8 +155,8 @@ function HalfArc({ side, half }: HalfArcProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     beside: {
       alignItems: 'center',
       alignSelf: 'flex-start',
@@ -179,7 +179,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function findRadius(side: number): number {
@@ -275,4 +275,4 @@ const halves = {
   },
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -55,16 +55,16 @@ interface DoctorCardProps {
 function DoctorCard({ isLoading }: DoctorCardProps) {
   if (isLoading) {
     return (
-      <View style={looks.doctor}>
-        <Skeleton entrance="none" style={looks.faceShape} />
+      <View style={styles.doctor}>
+        <Skeleton entrance="none" style={styles.faceShape} />
 
-        <View style={looks.words}>
-          <View style={looks.textRow}>
-            <Skeleton entrance="none" style={looks.nameShape} />
+        <View style={styles.words}>
+          <View style={styles.textRow}>
+            <Skeleton entrance="none" style={styles.nameShape} />
           </View>
 
-          <View style={looks.textRow}>
-            <Skeleton entrance="none" style={looks.lineShape} />
+          <View style={styles.textRow}>
+            <Skeleton entrance="none" style={styles.lineShape} />
           </View>
         </View>
       </View>
@@ -72,20 +72,20 @@ function DoctorCard({ isLoading }: DoctorCardProps) {
   }
 
   return (
-    <View style={looks.doctor}>
-      <View style={looks.face}>
-        <Text style={looks.initials}>{copy.showcaseInitials}</Text>
+    <View style={styles.doctor}>
+      <View style={styles.face}>
+        <Text style={styles.initials}>{copy.showcaseInitials}</Text>
       </View>
 
-      <View style={looks.words}>
-        <Text style={looks.name}>{copy.showcaseName}</Text>
-        <Text style={looks.line}>{copy.showcaseVisit}</Text>
+      <View style={styles.words}>
+        <Text style={styles.name}>{copy.showcaseName}</Text>
+        <Text style={styles.line}>{copy.showcaseVisit}</Text>
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   doctor: {
     flexDirection: 'row',
     alignItems: 'center',

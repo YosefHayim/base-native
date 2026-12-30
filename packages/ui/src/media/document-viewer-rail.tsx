@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -51,7 +51,7 @@ export function DocumentRail({
   onPageChange,
   onFlyingChange,
 }: DocumentRailProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const [railHeight, setRailHeight] = useState(0)
   const [isHeld, setIsHeld] = useState(false)
@@ -135,7 +135,7 @@ export function DocumentRail({
   }
 
   return (
-    <View onLayout={measureRail} pointerEvents="box-none" style={looks.rail}>
+    <View onLayout={measureRail} pointerEvents="box-none" style={styles.rail}>
       {railHeight > 0 &&
         marks.map(function showMark({ id, share }) {
           const markPlace = {
@@ -146,7 +146,7 @@ export function DocumentRail({
             <View
               key={id}
               pointerEvents="none"
-              style={[looks.mark, markPlace]}
+              style={[styles.mark, markPlace]}
             />
           )
         })}
@@ -168,20 +168,20 @@ export function DocumentRail({
         onResponderTerminate={letGripGo}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={claimTouch}
-        style={[looks.gripTouch, gripPlace]}
+        style={[styles.gripTouch, gripPlace]}
         tabIndex={0}
       >
         {isHeld && (
           <View
             pointerEvents="none"
-            style={[looks.bubble, isRightToLeft && looks.bubbleMirrored]}
+            style={[styles.bubble, isRightToLeft && styles.bubbleMirrored]}
           >
-            <Text style={looks.bubbleNumber}>{pageNumber}</Text>
-            <Text style={looks.bubbleCount}>{`/ ${pageCount}`}</Text>
+            <Text style={styles.bubbleNumber}>{pageNumber}</Text>
+            <Text style={styles.bubbleCount}>{`/ ${pageCount}`}</Text>
           </View>
         )}
 
-        <View style={[looks.grip, isHeld && looks.gripHeld]} />
+        <View style={[styles.grip, isHeld && styles.gripHeld]} />
       </Animated.View>
     </View>
   )
@@ -216,8 +216,8 @@ const GRIP_TOUCH_SIDE = 44
 const SPOKEN_STEPS = [{ name: 'increment' }, { name: 'decrement' }] as const
 const MARK_ORANGE = '#f0a020'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     rail: {
       position: 'absolute',
       top: 4,
@@ -292,7 +292,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

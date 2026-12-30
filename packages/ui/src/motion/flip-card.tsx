@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -84,7 +84,7 @@ export function FlipCard({
   words: passedWords,
   style,
 }: FlipCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const words = useWords('flipCard', englishWords, passedWords)
   const [isFlipped, changeFlipped] = useOwnValue(
@@ -113,18 +113,18 @@ export function FlipCard({
   }
 
   return (
-    <View style={[looks.frame, style]}>
-      <View accessibilityLiveRegion="polite" style={looks.sides}>
+    <View style={[styles.frame, style]}>
+      <View accessibilityLiveRegion="polite" style={styles.sides}>
         <Animated.View
           pointerEvents="box-none"
-          style={[looks.sidePlace, describeFrontTurn({ turn, direction })]}
+          style={[styles.sidePlace, describeFrontTurn({ turn, direction })]}
         >
           <CardSide isHidden={isFlipped}>{front}</CardSide>
         </Animated.View>
 
         <Animated.View
           pointerEvents="box-none"
-          style={[looks.sidePlace, describeBackTurn({ turn, direction })]}
+          style={[styles.sidePlace, describeBackTurn({ turn, direction })]}
         >
           <CardSide isHidden={isFlipped == false}>{back}</CardSide>
         </Animated.View>
@@ -139,7 +139,7 @@ export function FlipCard({
           })}
           accessibilityRole="button"
           onPress={handlePress}
-          style={looks.pressArea}
+          style={styles.pressArea}
         />
       )}
     </View>
@@ -147,14 +147,14 @@ export function FlipCard({
 }
 
 function CardSide({ children, isHidden }: CardSideProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       aria-hidden={isHidden}
       inert={isHidden}
       pointerEvents={pickPointerEvents(isHidden)}
-      style={looks.side}
+      style={styles.side}
     >
       {children}
     </View>
@@ -164,8 +164,8 @@ function CardSide({ children, isHidden }: CardSideProps) {
 const TURN_MILLISECONDS = 480
 const EYE_DISTANCE = 1100
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
@@ -201,7 +201,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Each side goes out of sight at the moment the card stands on its edge.
@@ -266,4 +266,4 @@ function pickPressLabel({
   return turnLabel
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

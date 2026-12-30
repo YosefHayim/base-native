@@ -60,9 +60,9 @@ export function ItemShowcase() {
       <Fragment key={device.name}>
         <ItemSeparator />
 
-        <Item entrance="none" size="sm" style={looks.row}>
+        <Item entrance="none" size="sm" style={styles.row}>
           <ItemMedia variant="icon">
-            <Text style={looks.mark}>{device.mark}</Text>
+            <Text style={styles.mark}>{device.mark}</Text>
           </ItemMedia>
 
           <ItemContent>
@@ -104,7 +104,7 @@ export function ItemShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     paddingHorizontal: 0,
   },

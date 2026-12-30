@@ -14,9 +14,9 @@ export function IndexBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{showing}</Text>
+        <Text style={styles.line}>{showing}</Text>
       </View>
 
       <IndexBar
@@ -29,7 +29,7 @@ export function IndexBarShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 6,
   },

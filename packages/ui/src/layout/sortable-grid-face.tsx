@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { ReorderListItem } from '../lists-and-tables/reorder-list-rules'
 import { Picture } from '../media/picture'
 import { Text } from '../words-and-labels/text'
@@ -17,7 +17,7 @@ interface ItemFaceProps {
 // What is on a tile when the app doesn't draw it. The tile says the label, so
 // the photo has none.
 export function ItemFace({ item }: ItemFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (item.address != null) {
     return (
@@ -25,22 +25,22 @@ export function ItemFace({ item }: ItemFaceProps) {
         entrance="none"
         label=""
         source={{ uri: item.address }}
-        style={looks.photo}
+        style={styles.photo}
       />
     )
   }
 
   return (
-    <View style={looks.words}>
-      <Text numberOfLines={2} style={looks.label}>
+    <View style={styles.words}>
+      <Text numberOfLines={2} style={styles.label}>
         {item.label}
       </Text>
     </View>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     photo: {
       height: '100%',
       borderRadius: 0,
@@ -60,7 +60,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

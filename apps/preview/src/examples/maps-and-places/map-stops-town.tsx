@@ -95,10 +95,10 @@ function TownMap({ view: stopsView, spots, myPlace }: TownMapProps) {
   })
 
   return (
-    <View onLayout={rememberSize} style={looks.map}>
-      <Animated.View aria-hidden={true} style={[looks.middle, place]}>
+    <View onLayout={rememberSize} style={styles.map}>
+      <Animated.View aria-hidden={true} style={[styles.middle, place]}>
         {/* A map is never mirrored, and neither is the lettering on it. */}
-        <View dir="ltr" style={looks.drawing}>
+        <View dir="ltr" style={styles.drawing}>
           <TownDrawing
             route={route}
             withinMeters={myPlace?.withinMeters ?? 0}
@@ -129,8 +129,8 @@ function TownMap({ view: stopsView, spots, myPlace }: TownMapProps) {
           <Animated.View
             key={stop.id}
             style={[
-              looks.middle,
-              isChosen && looks.above,
+              styles.middle,
+              isChosen && styles.above,
               { transform: [{ translateX }, { translateY }] },
             ]}
           >
@@ -139,7 +139,7 @@ function TownMap({ view: stopsView, spots, myPlace }: TownMapProps) {
               accessibilityRole="button"
               aria-pressed={isChosen}
               onPress={choose}
-              style={looks.pin}
+              style={styles.pin}
             >
               {isMyPlace && <PlaceDot chosen={isChosen} />}
               {isMyPlace == false && (
@@ -179,7 +179,7 @@ function TownDrawing({ route, withinMeters }: TownDrawingProps) {
     <Svg
       fill="none"
       height={TOWN_HEIGHT}
-      style={looks.overflowing}
+      style={styles.overflowing}
       viewBox={`0 0 ${TOWN_WIDTH} ${TOWN_HEIGHT}`}
       width={TOWN_WIDTH}
     >
@@ -388,7 +388,7 @@ function readSplit(column: number, row: number): number {
   return 0.36 + ((column * 5 + row * 3) % 7) * 0.045
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   map: {
     flex: 1,
     overflow: 'hidden',

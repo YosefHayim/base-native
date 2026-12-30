@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -68,7 +72,7 @@ export function ChipGroup(groupProps: ChipGroupProps) {
     style,
     entrance,
   } = groupProps
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('chipGroup', englishChipGroupWords, passedWords)
   const vibrate = useVibration()
   const { pulse, playPulse } = useRefusalPulse()
@@ -128,12 +132,12 @@ export function ChipGroup(groupProps: ChipGroupProps) {
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.group, style]}>
-      <View style={looks.group}>
+    <Entrance preset={entrance} style={[styles.group, style]}>
+      <View style={styles.group}>
         {(showLabel || limit != null) && (
-          <View style={looks.heading}>
+          <View style={styles.heading}>
             {showLabel && (
-              <Text numberOfLines={1} style={looks.label}>
+              <Text numberOfLines={1} style={styles.label}>
                 {label}
               </Text>
             )}
@@ -173,7 +177,7 @@ interface LimitLineProps {
 }
 
 function LimitLine({ chosenCount, limit, isRefused, words }: LimitLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const countWords = words.chosenCount(chosenCount, limit)
 
   if (isRefused) {
@@ -181,7 +185,7 @@ function LimitLine({ chosenCount, limit, isRefused, words }: LimitLineProps) {
 
     return (
       <>
-        <Text style={[looks.limit, looks.refusal]}>{refusal}</Text>
+        <Text style={[styles.limit, styles.refusal]}>{refusal}</Text>
         <Announcement words={refusal} />
       </>
     )
@@ -189,7 +193,7 @@ function LimitLine({ chosenCount, limit, isRefused, words }: LimitLineProps) {
 
   return (
     <>
-      <MovingNumber style={looks.limit} usualEffect="roll">
+      <MovingNumber style={styles.limit} usualEffect="roll">
         {countWords}
       </MovingNumber>
       <Announcement words={countWords} />
@@ -219,8 +223,8 @@ function readLimit(groupProps: ChipGroupProps): number | null {
   return groupProps.limit ?? null
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       width: '100%',
       gap: design.captionGap,
@@ -248,7 +252,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -50,7 +50,7 @@ export function NotificationStackShowcase() {
     <ShowcaseSheet>
       <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
-      <View style={looks.stacks}>
+      <View style={styles.stacks}>
         <NotificationStack
           entrance="none"
           label={copy.messagesLabel}
@@ -65,23 +65,23 @@ export function NotificationStackShowcase() {
           onRemove={removeDeliveries}
         />
 
-        {isEmpty && <Text style={looks.empty}>{copy.showcaseEmpty}</Text>}
+        {isEmpty && <Text style={styles.empty}>{copy.showcaseEmpty}</Text>}
       </View>
 
-      <View style={looks.answers}>
+      <View style={styles.answers}>
         <Button
           disabled={messages == firstMessages && deliveries == firstDeliveries}
           entrance="none"
           label={copy.showcaseUndo}
           onPress={bringBack}
-          style={looks.answer}
+          style={styles.answer}
           variant="outline"
         />
         <Button
           entrance="none"
           label={copy.showcaseNew}
           onPress={sendMessage}
-          style={looks.answer}
+          style={styles.answer}
         />
       </View>
     </ShowcaseSheet>
@@ -108,7 +108,7 @@ function showParcel(delivery: StackedNotification): StackedNotification {
 
 function ParcelMark() {
   return (
-    <View style={looks.parcel}>
+    <View style={styles.parcel}>
       <Icon height={18} name="bag" width={18} />
     </View>
   )
@@ -123,7 +123,7 @@ export function dropNotifications(
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stacks: {
     minHeight: 230,
     gap: 20,

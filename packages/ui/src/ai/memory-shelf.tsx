@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -63,7 +63,7 @@ export function MemoryShelf({
   words: passedWords,
   style,
 }: MemoryShelfProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('memoryShelf', englishMemoryShelfWords, passedWords)
   const [memories, changeMemories] = useOwnValue(
     value,
@@ -206,9 +206,9 @@ export function MemoryShelf({
   }
 
   return (
-    <View onLayout={measureShelf} style={[looks.frame, style]}>
-      <View style={looks.heading}>
-        <Text role="heading" style={looks.title}>
+    <View onLayout={measureShelf} style={[styles.frame, style]}>
+      <View style={styles.heading}>
+        <Text role="heading" style={styles.title}>
           {title}
         </Text>
 
@@ -218,7 +218,7 @@ export function MemoryShelf({
       </View>
 
       {memories.length == 0 && (
-        <Text style={looks.empty}>{words.nothingRemembered}</Text>
+        <Text style={styles.empty}>{words.nothingRemembered}</Text>
       )}
 
       {groupByTopic(memories).map(function showTopic(shelf) {
@@ -229,9 +229,9 @@ export function MemoryShelf({
             aria-label={shelf.topic}
             key={shelf.topic}
             role="list"
-            style={looks.topic}
+            style={styles.topic}
           >
-            <Text style={looks.topicName}>{shelf.topic}</Text>
+            <Text style={styles.topicName}>{shelf.topic}</Text>
 
             {rows.flatMap(function showRow(row, rowPlace) {
               const openMemory = row.find(function isOpenOne(memory) {
@@ -257,8 +257,8 @@ export function MemoryShelf({
               )
 
               const shelfRow = (
-                <View key={row[0]?.id} style={looks.row}>
-                  <View style={looks.notes}>
+                <View key={row[0]?.id} style={styles.row}>
+                  <View style={styles.notes}>
                     {row.map(function showNote(memory, place) {
                       const order = rowPlace * notesPerShelf + place
 
@@ -281,12 +281,12 @@ export function MemoryShelf({
                       )
                     })}
                     {emptySpots.map(function showSpot(spot) {
-                      return <View key={spot} style={looks.spot} />
+                      return <View key={spot} style={styles.spot} />
                     })}
                   </View>
 
-                  <View style={looks.board} />
-                  <View style={looks.boardEdge} />
+                  <View style={styles.board} />
+                  <View style={styles.boardEdge} />
                 </View>
               )
 
@@ -321,8 +321,8 @@ export function MemoryShelf({
 
       {orphanDrafts.map(function showOrphan([id, draft]) {
         return (
-          <View key={id} style={looks.removed}>
-            <Text style={looks.removedWords}>
+          <View key={id} style={styles.removed}>
+            <Text style={styles.removedWords}>
               {`${words.unsaved}: ${draft.words}`}
             </Text>
             <ShelfButton
@@ -337,8 +337,8 @@ export function MemoryShelf({
 
       <View accessibilityLiveRegion="polite">
         {thrownMemory != null && (
-          <View key={thrownMemory.id} style={looks.removed}>
-            <Text numberOfLines={1} style={looks.removedWords}>
+          <View key={thrownMemory.id} style={styles.removed}>
+            <Text numberOfLines={1} style={styles.removedWords}>
               {`${words.removed}: ${thrownMemory.text}`}
             </Text>
             <ShelfButton label={words.undo} onPress={undoRemoval} shouldFocus />
@@ -349,8 +349,8 @@ export function MemoryShelf({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: 18,
@@ -425,7 +425,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

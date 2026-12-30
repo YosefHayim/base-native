@@ -5,10 +5,10 @@ type ShowcaseTitleProps = Omit<TextProps, 'style'>
 
 // The title at the top of a finished example.
 export function ShowcaseTitle(props: ShowcaseTitleProps) {
-  return <Text {...props} style={looks.title} />
+  return <Text {...props} style={styles.title} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 20,

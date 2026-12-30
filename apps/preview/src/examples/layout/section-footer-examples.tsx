@@ -66,9 +66,9 @@ function FooterExample({ change, failsAtFirst = false }: FooterExampleProps) {
   }
 
   return (
-    <View style={looks.example}>
+    <View style={styles.example}>
       {changes.length == 0 && (
-        <View style={looks.again}>
+        <View style={styles.again}>
           <Button
             entrance="fade"
             label={copy.bringBack}
@@ -114,7 +114,7 @@ export function SectionFooterExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   example: {
     width: '100%',
     maxWidth: 420,

@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -86,7 +86,7 @@ export function PillPack({
   words: passedWords,
   style,
 }: PillPackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('pillPack', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [takenIds, changeTaken] = useOwnValue(
@@ -237,13 +237,13 @@ export function PillPack({
       accessibilityLabel={label}
       role="group"
       style={[
-        looks.pack,
+        styles.pack,
         { maxWidth: packWidth },
-        disabled && looks.disabled,
+        disabled && styles.disabled,
         style,
       ]}
     >
-      <View style={looks.surface}>
+      <View style={styles.surface}>
         <FoilSurface />
       </View>
 
@@ -254,7 +254,7 @@ export function PillPack({
         return (
           <View
             key={row[0]?.id}
-            style={[looks.row, rowIndex > 0 && looks.perforated]}
+            style={[styles.row, rowIndex > 0 && styles.perforated]}
           >
             {row.map(showDose)}
 
@@ -263,8 +263,8 @@ export function PillPack({
         )
       })}
 
-      <View style={[looks.foot, looks.perforated]}>
-        <Text numberOfLines={2} style={looks.footWords}>
+      <View style={[styles.foot, styles.perforated]}>
+        <Text numberOfLines={2} style={styles.footWords}>
           {footWords}
         </Text>
 
@@ -275,9 +275,9 @@ export function PillPack({
             onBlur={noteUndoBlur}
             onFocus={noteUndoFocus}
             onPress={putBack}
-            style={looks.undo}
+            style={styles.undo}
           >
-            <Text style={looks.undoWords}>{words.putBack}</Text>
+            <Text style={styles.undoWords}>{words.putBack}</Text>
           </Pressable>
         )}
       </View>
@@ -287,8 +287,8 @@ export function PillPack({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     pack: {
       width: '100%',
       paddingTop: PACK_PADDING,
@@ -359,11 +359,11 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Shade is black in every design.
 const FOIL_SHADOW =
   '0 1px 2px rgba(0, 0, 0, 0.1), 0 10px 24px -8px rgba(0, 0, 0, 0.18)'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

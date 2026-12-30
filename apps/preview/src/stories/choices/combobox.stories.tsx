@@ -91,7 +91,7 @@ function FruitOfTheApp() {
   }
 
   return (
-    <View style={looks.field}>
+    <View style={styles.field}>
       <Combobox entrance="none" value={fruit} onValueChange={takeFruit}>
         <ComboboxInput label="Fruit" />
 
@@ -152,7 +152,7 @@ export const ChoiceOfTheApp: Story = {
 function ComboboxReading({ direction }: { direction: Direction }) {
   return (
     <DirectionProvider direction={direction} entrance="none">
-      <View style={looks.field} testID={direction}>
+      <View style={styles.field} testID={direction}>
         <Combobox entrance="none">
           <ComboboxInput placeholder={copy.filterHint} />
 
@@ -202,6 +202,6 @@ export const BothDirections: Story = {
   play: keepsTheSameRoomBesideTheArrow,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: { width: 280 },
 })

@@ -36,13 +36,13 @@ export function ProductOptionsCardPicture() {
       entrance="none"
       locale={copy.locale}
       options={sampleOptions}
-      style={looks.options}
+      style={styles.options}
       variants={linenVariants}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   options: {
     width: 208,
     alignSelf: 'center',

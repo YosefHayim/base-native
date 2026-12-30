@@ -124,7 +124,7 @@ export function SettingChoice({
 
     case 'people':
       return (
-        <View style={[looks.example, isShort && looks.shortExample]}>
+        <View style={[styles.example, isShort && styles.shortExample]}>
           <WordChoice
             choices={nameChoices(peopleChoices, copy.peopleLooks)}
             chosenId={settings.people}
@@ -179,7 +179,7 @@ export function SettingChoice({
 
     case 'selection':
       return (
-        <View style={[looks.example, isShort && looks.shortExample]}>
+        <View style={[styles.example, isShort && styles.shortExample]}>
           <WordChoice
             choices={nameChoices(selectionChoices, copy.selections)}
             chosenId={settings.selection}
@@ -250,7 +250,7 @@ export const settingTitles: readonly { name: SettingName; title: string }[] = [
   { name: 'vibration', title: copy.vibrationTitle },
 ]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   example: {
     gap: 10,
   },

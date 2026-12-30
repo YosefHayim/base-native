@@ -131,7 +131,7 @@ function Tool({
     const { plate, border } = pickColors(pressed)
 
     return [
-      looks.plate,
+      styles.plate,
       {
         width: side,
         height: side,
@@ -139,7 +139,7 @@ function Tool({
         borderColor: border,
         backgroundColor: plate,
       },
-      pressed && looks.pressed,
+      pressed && styles.pressed,
       disabled && { opacity: design.disabledOpacity },
     ]
   }
@@ -330,7 +330,7 @@ const PAPER = '#ffffff'
 const INK = '#18181b'
 const MIDDLE_GRAY = '#808086'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignItems: 'center',
     justifyContent: 'center',

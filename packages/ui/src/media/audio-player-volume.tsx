@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon, type IconName } from '../icons/icon'
 import { Slider } from '../sliders/slider'
 import { BUTTON_SIDE, SIDE_REACH } from './audio-player-rules'
@@ -25,7 +25,7 @@ export function AudioPlayerVolume({
   onVolumeChange,
 }: AudioPlayerVolumeProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [volumeBeforeMute, setVolumeBeforeMute] = useState(1)
 
   const isMuted = volume == 0
@@ -54,20 +54,20 @@ export function AudioPlayerVolume({
   }
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <Pressable
         accessibilityLabel={buttonWords}
         accessibilityRole="button"
         disabled={disabled}
         onPress={toggleSound}
         style={function pickLook({ pressed }) {
-          return [looks.button, pressed && looks.pressed]
+          return [styles.button, pressed && styles.pressed]
         }}
       >
         <Icon color={design.foreground} name={sign} width={20} />
       </Pressable>
 
-      <View style={looks.line}>
+      <View style={styles.line}>
         <Slider
           disabled={disabled}
           entrance="none"
@@ -81,8 +81,8 @@ export function AudioPlayerVolume({
   )
 }
 
-function describeLooks(_design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(_design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -107,7 +107,7 @@ function describeLooks(_design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

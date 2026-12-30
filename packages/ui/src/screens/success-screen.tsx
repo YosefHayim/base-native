@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import type { CopyForApp } from '../device/copy-text'
@@ -73,16 +73,16 @@ export function SuccessScreen({
   style,
 }: SuccessScreenProps) {
   const words = useWords('successScreen', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const spokenWords = useWordsAfterArriving(joinSentences(title, line))
   // The large drawing would push the news out of sight there.
   const { screen, isLow, measure } = useScreenHeight()
 
   return (
-    <View ref={screen} style={[looks.screen, style]} onLayout={measure}>
+    <View ref={screen} style={[styles.screen, style]} onLayout={measure}>
       <ScreenFrame
         footer={
-          <View style={looks.ways}>
+          <View style={styles.ways}>
             <ScreenButton label={words.done} onPress={onDone} />
 
             {onMore != null && (
@@ -101,7 +101,7 @@ export function SuccessScreen({
         title={title}
       >
         {facts.length > 0 && (
-          <View style={looks.facts}>
+          <View style={styles.facts}>
             {facts.map(function showFact(fact) {
               return (
                 <Fact
@@ -122,14 +122,14 @@ export function SuccessScreen({
 }
 
 function DoneDrawing({ isSmall }: { isSmall: boolean }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isSmall) {
     return (
       <Illustration
         entrance="none"
         size="sm"
-        style={looks.smallDrawing}
+        style={styles.smallDrawing}
         subject="done"
       />
     )
@@ -145,13 +145,13 @@ interface FactProps {
 }
 
 function Fact({ fact, words, onCopy }: FactProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.fact}>
-      <View style={looks.factWords}>
-        <Text style={looks.label}>{fact.label}</Text>
-        <Text selectable={fact.copyable} style={looks.value}>
+    <View style={styles.fact}>
+      <View style={styles.factWords}>
+        <Text style={styles.label}>{fact.label}</Text>
+        <Text selectable={fact.copyable} style={styles.value}>
           {fact.value}
         </Text>
       </View>
@@ -162,7 +162,7 @@ function Fact({ fact, words, onCopy }: FactProps) {
           entrance="none"
           label={words.copyValue(fact.label)}
           size="sm"
-          style={looks.copyButton}
+          style={styles.copyButton}
           text={fact.value}
           variant="icon"
           {...(onCopy != null && { onCopy })}
@@ -204,8 +204,8 @@ function joinSentences(title: string, line: string | undefined) {
   return `${title}. ${line}`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // The drawing has empty room above and below it, which a low screen lacks.
     smallDrawing: {
       marginTop: -12,
@@ -259,7 +259,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

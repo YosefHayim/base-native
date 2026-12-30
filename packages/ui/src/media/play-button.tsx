@@ -129,7 +129,7 @@ export function PlayButton({
 
   function pickPressedLook({ pressed }: PlayFaceProps) {
     if (pressed) {
-      return [plate, looks.pressed]
+      return [plate, styles.pressed]
     }
 
     return plate
@@ -159,7 +159,7 @@ export function PlayButton({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pressed: {
     opacity: 0.85,
     transform: [{ scale: 0.96 }],

@@ -1,6 +1,6 @@
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Text } from '../words-and-labels/text'
 import { TeamLines } from './match-score-lines'
@@ -44,7 +44,7 @@ export function BracketMatch({
   locale,
   onPress,
 }: BracketMatchProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isBye = match.status == 'bye'
   // "Time not set" under thirty matches says nothing, so the line stays empty.
   const hasNoTime = match.status == 'scheduled' && match.startsAt == null
@@ -68,12 +68,12 @@ export function BracketMatch({
         match={match}
         unknownTeams={unknownTeams}
       />
-      <View style={looks.status}>
-        {isLive && <View style={looks.liveMark} />}
+      <View style={styles.status}>
+        {isLive && <View style={styles.liveMark} />}
         {hasNoTime == false && (
           <Text
             numberOfLines={1}
-            style={[looks.statusWords, isLive && looks.liveWords]}
+            style={[styles.statusWords, isLive && styles.liveWords]}
           >
             {status}
           </Text>
@@ -82,18 +82,18 @@ export function BracketMatch({
     </>
   )
 
-  const plateLook = [looks.plate, isBye && looks.byePlate, { height }]
+  const plateLook = [styles.plate, isBye && styles.byePlate, { height }]
 
   return (
     <Animated.View
       role="listitem"
       style={[
-        looks.place,
+        styles.place,
         { width, top: -height / 2, transform: [{ translateY: down }] },
       ]}
     >
       {title != null && (
-        <Text aria-hidden={true} numberOfLines={1} style={looks.title}>
+        <Text aria-hidden={true} numberOfLines={1} style={styles.title}>
           {title}
         </Text>
       )}
@@ -119,8 +119,8 @@ export function BracketMatch({
           style={function pickPlate({ pressed }) {
             return [
               plateLook,
-              looks.pressablePlate,
-              pressed && looks.pressedPlate,
+              styles.pressablePlate,
+              pressed && styles.pressedPlate,
             ]
           }}
         >
@@ -134,8 +134,8 @@ export function BracketMatch({
 const LIVE_MARK_SIDE = 6
 const TITLE_HEIGHT = 22
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       start: 0,
@@ -193,7 +193,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

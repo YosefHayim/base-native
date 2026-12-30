@@ -9,15 +9,15 @@ export function EnvelopeCardPicture() {
     <Envelope
       label={copy.showcaseOpen}
       sealLetter={copy.showcaseSealLetter}
-      style={looks.envelope}
+      style={styles.envelope}
     >
-      <Text style={looks.title}>{copy.sampleTitle}</Text>
-      <Text style={looks.text}>{copy.sampleText}</Text>
+      <Text style={styles.title}>{copy.sampleTitle}</Text>
+      <Text style={styles.text}>{copy.sampleText}</Text>
     </Envelope>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   envelope: {
     width: 200,
   },

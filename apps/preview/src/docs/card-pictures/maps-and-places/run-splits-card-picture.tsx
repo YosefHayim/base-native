@@ -9,12 +9,12 @@ export function RunSplitsCardPicture() {
       defaultValue={3}
       entrance="none"
       points={RIVER_RUN}
-      style={looks.run}
+      style={styles.run}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   run: {
     width: 210,
     alignSelf: 'center',

@@ -36,9 +36,9 @@ export function ProductOptionsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.note}>{copy.showcaseNote}</Text>
+        <Text style={styles.note}>{copy.showcaseNote}</Text>
       </View>
 
       <ProductOptions
@@ -57,7 +57,7 @@ export function ProductOptionsShowcase() {
         entrance="none"
         label={buttonLabel}
         size="lg"
-        style={looks.button}
+        style={styles.button}
         onPress={function addToBag() {
           setIsInBag(true)
         }}
@@ -69,7 +69,7 @@ export function ProductOptionsShowcase() {
 // A real shop writes the address down here.
 function rememberWhoAsked() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

@@ -27,7 +27,7 @@ const meta = {
   decorators: [
     function inAPhone(ShowStory) {
       return (
-        <View style={looks.phone}>
+        <View style={styles.phone}>
           <ShowStory />
         </View>
       )
@@ -685,7 +685,7 @@ export const TwoFastPressesTakeOnePhoto: Story = {
   },
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,

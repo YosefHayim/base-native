@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -99,7 +99,7 @@ export function AudioPlayer({
   const words = useWords('audioPlayer', englishAudioPlayerWords, passedWords)
 
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isPlaying, changePlaying] = useOwnValue(
     playing,
     false,
@@ -207,20 +207,20 @@ export function AudioPlayer({
   const hasLowerTracks = hasLowerRow && canSkip && hasTracks
 
   const speedSide = (
-    <View style={[looks.side, { minWidth: sideWidth }]}>
+    <View style={[styles.side, { minWidth: sideWidth }]}>
       {canChangeSpeed && (
         <SideButton
           disabled={disabled}
           label={words.speedNow(currentSpeed)}
           onPress={changeSpeed}
         >
-          <Text style={looks.speed}>{currentSpeed}×</Text>
+          <Text style={styles.speed}>{currentSpeed}×</Text>
         </SideButton>
       )}
     </View>
   )
   const chaptersSide = (
-    <View style={[looks.side, looks.lastSide, { minWidth: sideWidth }]}>
+    <View style={[styles.side, styles.lastSide, { minWidth: sideWidth }]}>
       {hasChapters && (
         <SideButton
           disabled={disabled}
@@ -257,10 +257,10 @@ export function AudioPlayer({
   return (
     <View
       onLayout={rememberWidth}
-      style={[looks.frame, disabled && looks.disabled, style]}
+      style={[styles.frame, disabled && styles.disabled, style]}
     >
       {chapter != null && (
-        <Text numberOfLines={1} style={looks.chapter}>
+        <Text numberOfLines={1} style={styles.chapter}>
           {chapter.title}
         </Text>
       )}
@@ -280,30 +280,30 @@ export function AudioPlayer({
           valueText={valueText}
         />
 
-        <View aria-hidden={true} style={looks.times}>
+        <View aria-hidden={true} style={styles.times}>
           <Text
             maxFontSizeMultiplier={MOST_TIME_GROWTH}
-            style={[looks.time, scrub != null && looks.heldTime]}
+            style={[styles.time, scrub != null && styles.heldTime]}
           >
             {formatPlayTime(shownPosition)}
           </Text>
           <Text
             maxFontSizeMultiplier={MOST_TIME_GROWTH}
             numberOfLines={1}
-            style={[looks.time, looks.scrubWords]}
+            style={[styles.time, styles.scrubWords]}
           >
             {describeScrub()}
           </Text>
-          <Text maxFontSizeMultiplier={MOST_TIME_GROWTH} style={looks.time}>
+          <Text maxFontSizeMultiplier={MOST_TIME_GROWTH} style={styles.time}>
             -{formatPlayTime(timeLeft)}
           </Text>
         </View>
       </PlayingDirection>
 
-      <PlayingDirection style={looks.controls}>
+      <PlayingDirection style={styles.controls}>
         {hasSides && hasLowerRow == false && speedSide}
 
-        <View style={looks.middle}>
+        <View style={styles.middle}>
           {hasLowerTracks == false && previousButton}
           {canSkip && (
             <SkipButton
@@ -322,7 +322,7 @@ export function AudioPlayer({
             disabled={disabled}
             onPress={togglePlaying}
             style={function pickPlayLook({ pressed }) {
-              return [looks.play, pressed && looks.pressedPlay]
+              return [styles.play, pressed && styles.pressedPlay]
             }}
           >
             <PlayPauseMark
@@ -349,7 +349,7 @@ export function AudioPlayer({
       </PlayingDirection>
 
       {hasLowerRow && (
-        <PlayingDirection style={looks.lowerRow}>
+        <PlayingDirection style={styles.lowerRow}>
           {speedSide}
           {hasLowerTracks && previousButton}
           {hasLowerTracks && nextButton}
@@ -395,7 +395,7 @@ function SideButton({
   onPress,
   children,
 }: SideButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -406,9 +406,9 @@ function SideButton({
       onPress={onPress}
       style={function pickSideLook({ pressed }) {
         return [
-          looks.sideButton,
-          expanded == true && looks.openSideButton,
-          pressed && looks.pressed,
+          styles.sideButton,
+          expanded == true && styles.openSideButton,
+          pressed && styles.pressed,
         ]
       }}
     >
@@ -426,7 +426,7 @@ interface MoveButtonProps {
 
 function TrackButton({ direction, label, disabled, onPress }: MoveButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -435,7 +435,7 @@ function TrackButton({ direction, label, disabled, onPress }: MoveButtonProps) {
       disabled={disabled}
       onPress={onPress}
       style={function pickTrackLook({ pressed }) {
-        return [looks.moveButton, pressed && looks.pressed]
+        return [styles.moveButton, pressed && styles.pressed]
       }}
     >
       <TrackMark color={design.foreground} direction={direction} side={26} />
@@ -456,7 +456,7 @@ function SkipButton({
   seconds,
 }: SkipButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const turn = useAnimatedValue(0)
 
@@ -494,14 +494,14 @@ function SkipButton({
       disabled={disabled}
       onPress={pressAndTurn}
       style={function pickSkipLook({ pressed }) {
-        return [looks.moveButton, pressed && looks.pressed]
+        return [styles.moveButton, pressed && styles.pressed]
       }}
     >
       <Animated.View style={{ transform: [{ rotate }] }}>
         <SkipMark color={design.foreground} direction={direction} side={32} />
       </Animated.View>
       {/* Part of the drawing, so it keeps the size of the ring around it. */}
-      <Text allowFontScaling={false} style={looks.skipSeconds}>
+      <Text allowFontScaling={false} style={styles.skipSeconds}>
         {seconds}
       </Text>
     </Pressable>
@@ -514,8 +514,8 @@ const SEEN_ZOOM = 1.15
 // Both times and the words between them share one line.
 const MOST_TIME_GROWTH = 1.4
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
     },
@@ -625,7 +625,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -72,14 +72,14 @@ export function NavBarShowcase() {
   if (openInvoice == null) {
     return (
       <ShowcaseSheet>
-        <View style={looks.barClip}>
-          <View style={looks.bar}>
+        <View style={styles.barClip}>
+          <View style={styles.bar}>
             <NavBar entrance="none" title={copy.showcaseListTitle} />
           </View>
         </View>
 
         <CrossFade name="list">
-          <View style={looks.body}>{copy.showcaseInvoices.map(showRow)}</View>
+          <View style={styles.body}>{copy.showcaseInvoices.map(showRow)}</View>
         </CrossFade>
       </ShowcaseSheet>
     )
@@ -93,8 +93,8 @@ export function NavBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.barClip}>
-        <View style={looks.bar}>
+      <View style={styles.barClip}>
+        <View style={styles.bar}>
           <NavBar
             backLabel={copy.showcaseBack}
             entrance="none"
@@ -107,10 +107,10 @@ export function NavBarShowcase() {
       </View>
 
       <CrossFade name={openInvoice.number}>
-        <View style={looks.body}>
-          <Text style={looks.amount}>{openInvoice.amount}</Text>
-          <Text style={looks.client}>{openInvoice.client}</Text>
-          <Text style={looks.status}>{readStatus(openInvoice)}</Text>
+        <View style={styles.body}>
+          <Text style={styles.amount}>{openInvoice.amount}</Text>
+          <Text style={styles.client}>{openInvoice.client}</Text>
+          <Text style={styles.status}>{readStatus(openInvoice)}</Text>
         </View>
       </CrossFade>
     </ShowcaseSheet>
@@ -131,21 +131,21 @@ function InvoiceRow({
     <Pressable
       accessibilityRole="button"
       onPress={handlePress}
-      style={[looks.row, hasLineAbove && looks.lineAbove]}
+      style={[styles.row, hasLineAbove && styles.lineAbove]}
     >
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.client}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.client}>
           {invoice.client}
         </Text>
-        <Text style={looks.status}>{status}</Text>
+        <Text style={styles.status}>{status}</Text>
       </View>
 
-      <Text style={looks.client}>{invoice.amount}</Text>
+      <Text style={styles.client}>{invoice.amount}</Text>
     </Pressable>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Reaches the sheet's edges and keeps the bar inside its rounded corners.
   barClip: {
     marginTop: -24,

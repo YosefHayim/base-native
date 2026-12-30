@@ -21,7 +21,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useModalSize } from '../device/status-bar-height'
@@ -147,7 +147,7 @@ export function SourcePeekCard({
 }: SourcePeekCardProps) {
   const cardView = useRef<ViewInstance | null>(null)
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const screen = useModalSize()
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -238,7 +238,7 @@ export function SourcePeekCard({
         ref={cardView}
         role={pickCardRole(isPinned)}
         style={[
-          looks.card,
+          styles.card,
           describeGrowth({
             growth,
             chip,
@@ -252,7 +252,7 @@ export function SourcePeekCard({
           dir={contentDirection}
           onLayout={rememberPagesHeight}
           style={[
-            looks.pagesPlace,
+            styles.pagesPlace,
             {
               width: pagesWidth,
               opacity: fadeInLate(growth),
@@ -269,7 +269,7 @@ export function SourcePeekCard({
         </Animated.View>
 
         <Animated.View
-          style={[looks.chipColor, { opacity: fadeOutEarly(growth) }]}
+          style={[styles.chipColor, { opacity: fadeOutEarly(growth) }]}
         />
       </Animated.View>
     </PeekLayer>
@@ -277,7 +277,7 @@ export function SourcePeekCard({
 }
 
 function PeekLayer({ label, closeLabel, onClose, children }: PeekLayerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (Platform.OS == 'web') {
     return <View ref={raiseWhenDrawn}>{children}</View>
@@ -293,12 +293,12 @@ function PeekLayer({ label, closeLabel, onClose, children }: PeekLayerProps) {
       transparent
       visible
     >
-      <View style={[looks.stage, describeNativeDirection('ltr')]}>
+      <View style={[styles.stage, describeNativeDirection('ltr')]}>
         <Pressable
           accessibilityLabel={closeLabel}
           accessibilityRole="button"
           onPress={onClose}
-          style={looks.stage}
+          style={styles.stage}
         />
         {children}
       </View>
@@ -307,7 +307,7 @@ function PeekLayer({ label, closeLabel, onClose, children }: PeekLayerProps) {
 }
 
 function PeekPages({ sources, width, words, onSourcePress }: PeekPagesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const [shownPage, setShownPage] = useState(0)
@@ -334,7 +334,7 @@ function PeekPages({ sources, width, words, onSourcePress }: PeekPagesProps) {
 
   return (
     <View>
-      <Animated.View style={[looks.pages, { transform: [{ translateX }] }]}>
+      <Animated.View style={[styles.pages, { transform: [{ translateX }] }]}>
         {sources.map(function drawPage(source, page) {
           return (
             <PeekPage
@@ -369,7 +369,7 @@ function PeekPage({
   onSourcePress,
 }: PeekPageProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   function handleOpenPress() {
@@ -380,13 +380,13 @@ function PeekPage({
     <View
       aria-hidden={isShown == false}
       inert={isShown == false}
-      style={[looks.page, { width }]}
+      style={[styles.page, { width }]}
     >
-      <View style={looks.site}>
-        <View aria-hidden={true} style={looks.siteMark}>
-          <Text style={looks.siteLetter}>{source.site.slice(0, 1)}</Text>
+      <View style={styles.site}>
+        <View aria-hidden={true} style={styles.siteMark}>
+          <Text style={styles.siteLetter}>{source.site.slice(0, 1)}</Text>
         </View>
-        <Text numberOfLines={1} style={looks.siteName}>
+        <Text numberOfLines={1} style={styles.siteName}>
           {source.site}
         </Text>
       </View>
@@ -397,12 +397,12 @@ function PeekPage({
         shown={isShown}
       />
 
-      <View style={looks.foot}>
-        <View style={looks.origin}>
-          <Text numberOfLines={2} style={looks.title}>
+      <View style={styles.foot}>
+        <View style={styles.origin}>
+          <Text numberOfLines={2} style={styles.title}>
             {source.title}
           </Text>
-          <Text style={looks.date}>{source.date}</Text>
+          <Text style={styles.date}>{source.date}</Text>
         </View>
 
         <Pressable
@@ -410,10 +410,10 @@ function PeekPage({
           accessibilityRole="link"
           hitSlop={8}
           onPress={handleOpenPress}
-          style={looks.openLink}
+          style={styles.openLink}
         >
-          <Text style={looks.openWords}>{openLabel}</Text>
-          <View style={isRightToLeft && looks.mirrored}>
+          <Text style={styles.openWords}>{openLabel}</Text>
+          <View style={isRightToLeft && styles.mirrored}>
             <Svg fill="none" height={14} viewBox="0 0 24 24" width={14}>
               <Path
                 d="M7 17 17 7M8.5 7H17v8.5"
@@ -432,7 +432,7 @@ function PeekPage({
 
 // A marker pen runs over the words once the page has come to rest.
 function MarkedQuote({ quote, markedWords, shown: isShown }: MarkedQuoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [markedLength, setMarkedLength] = useState(0)
   const { before, marked, after } = splitQuote(quote, markedWords)
@@ -470,10 +470,10 @@ function MarkedQuote({ quote, markedWords, shown: isShown }: MarkedQuoteProps) {
   )
 
   return (
-    <Text style={looks.quote}>
+    <Text style={styles.quote}>
       {before}
-      <Text style={looks.markedWords}>
-        <Text style={looks.marker}>{marked.slice(0, markedLength)}</Text>
+      <Text style={styles.markedWords}>
+        <Text style={styles.marker}>{marked.slice(0, markedLength)}</Text>
         {marked.slice(markedLength)}
       </Text>
       {after}
@@ -482,7 +482,7 @@ function MarkedQuote({ quote, markedWords, shown: isShown }: MarkedQuoteProps) {
 }
 
 function Pager({ pageCount, shownPage, words, onPageChange }: PagerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   function showPrevious() {
@@ -494,8 +494,8 @@ function Pager({ pageCount, shownPage, words, onPageChange }: PagerProps) {
   }
 
   return (
-    <View style={looks.pager}>
-      <Text accessibilityLiveRegion="polite" style={looks.pageCount}>
+    <View style={styles.pager}>
+      <Text accessibilityLiveRegion="polite" style={styles.pageCount}>
         {`${shownPage + 1} / ${pageCount}`}
       </Text>
       <PageArrow
@@ -520,7 +520,7 @@ function PageArrow({
   disabled: isDisabled,
   onPress,
 }: PageArrowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -530,7 +530,7 @@ function PageArrow({
       disabled={isDisabled}
       hitSlop={ARROW_TOUCH_MARGIN}
       onPress={onPress}
-      style={[looks.arrow, isDisabled && looks.arrowAtEnd]}
+      style={[styles.arrow, isDisabled && styles.arrowAtEnd]}
     >
       {pointsRight && <ChevronRightMark />}
       {pointsRight == false && <ChevronLeftMark />}
@@ -663,12 +663,12 @@ function describeNativeDirection(direction: Direction): ViewStyle {
   return { direction }
 }
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   // On the web, words inside a sentence borrow its font, and the card stands in
   // one. A headline's or a code font would not suit it.
   const font = Platform.select({ web: { fontFamily: 'System' } })
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     stage: {
       ...StyleSheet.absoluteFill,
     },
@@ -811,7 +811,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

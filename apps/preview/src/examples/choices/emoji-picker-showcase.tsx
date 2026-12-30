@@ -41,16 +41,16 @@ export function EmojiPickerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.name}>{copy.chatName}</Text>
-        <Text style={looks.when}>{copy.chatWhen}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.name}>{copy.chatName}</Text>
+        <Text style={styles.when}>{copy.chatWhen}</Text>
       </View>
 
-      <View style={[looks.bubble, looks.theirs]}>
-        <Text style={looks.message}>{copy.chatMessage}</Text>
+      <View style={[styles.bubble, styles.theirs]}>
+        <Text style={styles.message}>{copy.chatMessage}</Text>
       </View>
 
-      <View style={looks.reactions}>
+      <View style={styles.reactions}>
         {reactions.map(function renderReaction(emoji) {
           return (
             <Pressable
@@ -60,9 +60,9 @@ export function EmojiPickerShowcase() {
               onPress={function removeThis() {
                 removeReaction(emoji)
               }}
-              style={looks.reaction}
+              style={styles.reaction}
             >
-              <Text style={looks.message}>{emoji}</Text>
+              <Text style={styles.message}>{emoji}</Text>
             </Pressable>
           )
         })}
@@ -81,15 +81,15 @@ export function EmojiPickerShowcase() {
       {isOpen && <EmojiPicker onValueChange={addReaction} recent={recent} />}
 
       {!isOpen && (
-        <View style={[looks.bubble, looks.mine]}>
-          <Text style={looks.myMessage}>{copy.chatReply}</Text>
+        <View style={[styles.bubble, styles.mine]}>
+          <Text style={styles.myMessage}>{copy.chatReply}</Text>
         </View>
       )}
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: { gap: 2 },
   name: { color: design.foreground, fontSize: 17, fontWeight: '600' },
   when: { color: design.mutedForeground, fontSize: 13 },

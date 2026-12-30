@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design, SelectionMotion } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/design-editor.json'
@@ -22,7 +22,7 @@ const TRACK_PADDING = 3
 
 // A small row to press, so the chosen movement can be seen next to its name.
 export function SelectionExample({ selection }: SelectionExampleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [chosenPlace, setChosenPlace] = useState(0)
   const [edges] = useState(function createEdges() {
@@ -59,9 +59,9 @@ export function SelectionExample({ selection }: SelectionExampleProps) {
   const markerWidth = Animated.subtract(edges.right, edges.left)
 
   return (
-    <View aria-label={copy.selectionExample} role="group" style={looks.track}>
+    <View aria-label={copy.selectionExample} role="group" style={styles.track}>
       <Animated.View
-        style={[looks.marker, { left: edges.left, width: markerWidth }]}
+        style={[styles.marker, { left: edges.left, width: markerWidth }]}
       />
 
       {copy.selectionExampleChoices.map(function showChoice(name, place) {
@@ -76,10 +76,10 @@ export function SelectionExample({ selection }: SelectionExampleProps) {
             accessibilityRole="button"
             aria-pressed={isChosen}
             key={name}
-            style={looks.choice}
+            style={styles.choice}
             onPress={handlePress}
           >
-            <Text style={[looks.name, isChosen && looks.chosenName]}>
+            <Text style={[styles.name, isChosen && styles.chosenName]}>
               {name}
             </Text>
           </Pressable>
@@ -110,8 +110,8 @@ function pickEdgeTimes({ selection, isMovingRight }: EdgeMove) {
   return { leftTime: 280, rightTime: 620 }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     track: {
       flexDirection: 'row',
       alignSelf: 'flex-start',
@@ -144,7 +144,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

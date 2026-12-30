@@ -4,8 +4,8 @@ import { design } from 'touchmade/design'
 
 export function AspectRatioCardPicture() {
   return (
-    <AspectRatio entrance="none" ratio={wideFrameRatio} style={looks.frame}>
-      <Text style={looks.words}>16:9</Text>
+    <AspectRatio entrance="none" ratio={wideFrameRatio} style={styles.frame}>
+      <Text style={styles.words}>16:9</Text>
     </AspectRatio>
   )
 }
@@ -13,7 +13,7 @@ export function AspectRatioCardPicture() {
 const wideFrameRatio = 16 / 9
 const aspectFrameWidth = 220
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: aspectFrameWidth,
     alignItems: 'center',

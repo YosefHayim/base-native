@@ -18,7 +18,7 @@ import {
 } from 'react-native'
 import type { ChatFile, ChatInputInstance } from '../chat/chat-input'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
 import { useConversationPlace } from '../hooks/use-conversation-place'
@@ -186,7 +186,7 @@ function OneConversation({
   insets = NO_INSETS,
   style,
 }: Omit<ConversationScreenProps, 'conversationId'>) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'conversationScreen',
     englishConversationWords,
@@ -336,7 +336,7 @@ function OneConversation({
   function showLine({ item: line }: { item: ConversationLine }) {
     if (line.kind == 'day') {
       return (
-        <Text accessibilityRole="header" style={looks.day}>
+        <Text accessibilityRole="header" style={styles.day}>
           {line.day}
         </Text>
       )
@@ -344,10 +344,12 @@ function OneConversation({
 
     if (line.kind == 'unread') {
       return (
-        <View style={looks.unread}>
-          <View style={looks.unreadRule} />
-          <Text style={looks.unreadWords}>{words.newMessages(line.count)}</Text>
-          <View style={looks.unreadRule} />
+        <View style={styles.unread}>
+          <View style={styles.unreadRule} />
+          <Text style={styles.unreadWords}>
+            {words.newMessages(line.count)}
+          </Text>
+          <View style={styles.unreadRule} />
         </View>
       )
     }
@@ -409,7 +411,7 @@ function OneConversation({
   const earlierButton = (
     <View>
       {earlierLoad.problem != null && (
-        <Text role="alert" style={looks.earlierProblem}>
+        <Text role="alert" style={styles.earlierProblem}>
           {earlierLoad.problem.message}
         </Text>
       )}
@@ -431,7 +433,7 @@ function OneConversation({
       behavior="padding"
       // The keyboard covers the home line, so its room isn't kept twice.
       keyboardVerticalOffset={-insets.bottom}
-      style={[looks.screen, { paddingTop: insets.top }, style]}
+      style={[styles.screen, { paddingTop: insets.top }, style]}
     >
       {insteadOfBar}
 
@@ -454,16 +456,16 @@ function OneConversation({
 
       {status == 'failed' && (
         <ScrollView
-          contentContainerStyle={looks.note}
+          contentContainerStyle={styles.note}
           keyboardShouldPersistTaps="handled"
-          style={looks.noteRoom}
+          style={styles.noteRoom}
         >
           <ScreenMoment
             line={words.failedLine}
             size="small"
             title={words.failedTitle}
           >
-            <View style={looks.noteActions}>
+            <View style={styles.noteActions}>
               {onRetry != null && (
                 <ScreenButton
                   isWaiting={isSending}
@@ -475,7 +477,7 @@ function OneConversation({
                 />
               )}
               {problem != null && (
-                <Text role="alert" style={looks.problem}>
+                <Text role="alert" style={styles.problem}>
                   {problem.message}
                 </Text>
               )}
@@ -486,9 +488,9 @@ function OneConversation({
 
       {isReadable && messages.length == 0 && (
         <ScrollView
-          contentContainerStyle={looks.note}
+          contentContainerStyle={styles.note}
           keyboardShouldPersistTaps="handled"
-          style={looks.noteRoom}
+          style={styles.noteRoom}
         >
           <ScreenMoment
             line={words.emptyLine}
@@ -509,9 +511,9 @@ function OneConversation({
       )}
 
       {isShown && (
-        <View ref={room} style={looks.room}>
+        <View ref={room} style={styles.room}>
           <FlatList
-            contentContainerStyle={looks.content}
+            contentContainerStyle={styles.content}
             data={lines}
             initialNumToRender={FIRST_DRAWN_LINES}
             inverted={true}
@@ -523,7 +525,7 @@ function OneConversation({
             renderItem={showMeasuredLine}
             renderScrollComponent={pickReadingOrderScroll()}
             scrollEventThrottle={16}
-            style={[LIST_ROOM, isPlaced == false && looks.unplaced]}
+            style={[LIST_ROOM, isPlaced == false && styles.unplaced]}
             // Upside down, the head of the list is right over the field.
             ListFooterComponent={earlierButton}
             ListHeaderComponent={typingSign}
@@ -552,7 +554,7 @@ function OneConversation({
       <Announcement words={spokenTyping} />
       <Announcement words={spokenNews} />
 
-      <View style={[looks.footer, { paddingBottom: insets.bottom + 8 }]}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 8 }]}>
         {status == 'offline' && <OfflineLine words={words.offline} />}
 
         {answered != null && (
@@ -570,7 +572,7 @@ function OneConversation({
         {insteadOfField}
 
         {/* Hidden and not gone, so what somebody started to write stays. */}
-        <View style={insteadOfField != null && looks.hiddenField}>
+        <View style={insteadOfField != null && styles.hiddenField}>
           <DraftField
             defaultDraft={defaultDraft}
             files={files}
@@ -613,7 +615,7 @@ function ConversationBar({
   onVideoCall,
   flyingPictureId,
 }: ConversationBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const { name, photo } = person
@@ -640,7 +642,7 @@ function ConversationBar({
   }
 
   return (
-    <View style={looks.bar}>
+    <View style={styles.bar}>
       {onBack != null && (
         <BarButton icon={backArrow} label={words.back} onPress={onBack} />
       )}
@@ -648,7 +650,7 @@ function ConversationBar({
       <Pressable
         accessibilityRole="button"
         disabled={onOpenPerson == null}
-        style={looks.person}
+        style={styles.person}
         onPress={onOpenPerson}
       >
         <View aria-hidden={true}>
@@ -669,12 +671,12 @@ function ConversationBar({
             </Avatar>
           </FlyingPicture>
         </View>
-        <View style={looks.personWords}>
-          <Text numberOfLines={1} style={looks.personName}>
+        <View style={styles.personWords}>
+          <Text numberOfLines={1} style={styles.personName}>
             {name}
           </Text>
           {line != null && (
-            <Text numberOfLines={1} style={looks.personLine}>
+            <Text numberOfLines={1} style={styles.personLine}>
               {line}
             </Text>
           )}
@@ -698,14 +700,14 @@ interface BarButtonProps {
 }
 
 function BarButton({ icon, label, onPress }: BarButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.barButton}
+      style={styles.barButton}
       onPress={onPress}
     >
       <Icon color={design.foreground} height={24} name={icon} width={24} />
@@ -728,7 +730,7 @@ function NewestButton({
   words,
   onPress,
 }: NewestButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const hasNews = missedCount > 0
   let label = words.toNewest
@@ -738,22 +740,22 @@ function NewestButton({
   }
 
   return (
-    <View pointerEvents="box-none" style={looks.newestPlace}>
+    <View pointerEvents="box-none" style={styles.newestPlace}>
       <Entrance key={String(hasNews)} preset="rise">
         <Pressable
           accessibilityLabel={label}
           accessibilityRole="button"
-          style={[looks.newest, hasNews && looks.newestWithWords]}
+          style={[styles.newest, hasNews && styles.newestWithWords]}
           onPress={onPress}
         >
           {hasNews && (
-            <Text numberOfLines={1} style={looks.newestWords}>
+            <Text numberOfLines={1} style={styles.newestWords}>
               {newestWords}
             </Text>
           )}
           {missedCount > 1 && (
-            <View style={looks.newestCount}>
-              <Text style={looks.newestCountText}>{missedCount}</Text>
+            <View style={styles.newestCount}>
+              <Text style={styles.newestCountText}>{missedCount}</Text>
             </View>
           )}
           <Icon
@@ -776,25 +778,25 @@ interface AnswerBarProps {
 }
 
 function AnswerBar({ message, title, words, onClose }: AnswerBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
     <Entrance preset="rise">
-      <View style={looks.answer}>
-        <View style={looks.answerLine} />
-        <View style={looks.answerWords}>
-          <Text numberOfLines={1} style={looks.answerTitle}>
+      <View style={styles.answer}>
+        <View style={styles.answerLine} />
+        <View style={styles.answerWords}>
+          <Text numberOfLines={1} style={styles.answerTitle}>
             {title}
           </Text>
-          <Text numberOfLines={1} style={looks.answerText}>
+          <Text numberOfLines={1} style={styles.answerText}>
             {readMessageWords(message)}
           </Text>
         </View>
         <Pressable
           accessibilityLabel={words.stopAnswer}
           accessibilityRole="button"
-          style={looks.barButton}
+          style={styles.barButton}
           onPress={onClose}
         >
           <CloseMark color={design.mutedForeground} />
@@ -809,29 +811,29 @@ interface OfflineLineProps {
 }
 
 function OfflineLine({ words }: OfflineLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View style={looks.offline}>
+    <View style={styles.offline}>
       <Icon
         color={design.mutedForeground}
         height={16}
         name="cloud"
         width={16}
       />
-      <Text style={looks.offlineWords}>{words}</Text>
+      <Text style={styles.offlineWords}>{words}</Text>
     </View>
   )
 }
 
 function TypingSign() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
     <Entrance preset="fade">
-      <View aria-hidden={true} style={looks.typing}>
+      <View aria-hidden={true} style={styles.typing}>
         <EllipsisMark color={design.mutedForeground} size={22} />
       </View>
     </Entrance>
@@ -843,7 +845,7 @@ interface LoadingMessagesProps {
 }
 
 function LoadingMessages({ label }: LoadingMessagesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
@@ -851,14 +853,14 @@ function LoadingMessages({ label }: LoadingMessagesProps) {
       aria-busy={true}
       aria-label={label}
       role="status"
-      style={looks.loading}
+      style={styles.loading}
     >
       {LOADING_BUBBLES.map(function showBubble({ width, isMine }) {
         return (
-          <View key={width} style={isMine && looks.loadingMine}>
+          <View key={width} style={isMine && styles.loadingMine}>
             <Skeleton
               entrance="none"
-              style={[looks.loadingBubble, { width }]}
+              style={[styles.loadingBubble, { width }]}
             />
           </View>
         )
@@ -900,8 +902,8 @@ const LOADING_BUBBLES = [
   { width: 120, isMine: true },
 ]
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       minHeight: 0,
@@ -1141,7 +1143,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

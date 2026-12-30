@@ -302,7 +302,7 @@ export function TabsPages({
 
   function describeHeight() {
     if (fillsHeight) {
-      return looks.fill
+      return styles.fill
     }
 
     const selectedTab = pages[selectedPage]?.tab ?? ''
@@ -337,13 +337,13 @@ export function TabsPages({
 
   return (
     <Animated.View
-      style={[looks.frame, isBesideList && looks.fill, describeHeight()]}
+      style={[styles.frame, isBesideList && styles.fill, describeHeight()]}
     >
       <ScrollView
         ref={scroller}
         contentContainerStyle={[
           pickRowLook(isMeasured),
-          fillsHeight && looks.fullPages,
+          fillsHeight && styles.fullPages,
         ]}
         directionalLockEnabled={true}
         horizontal={true}
@@ -353,7 +353,7 @@ export function TabsPages({
         scrollEventThrottle={16}
         showsHorizontalScrollIndicator={false}
         {...(isRightToLeft && describeDirection('ltr'))}
-        style={[looks.scroller, isRightToLeft && pickDirectionLook('ltr')]}
+        style={[styles.scroller, isRightToLeft && pickDirectionLook('ltr')]}
         onContentSizeChange={handleContentSize}
         onLayout={handleLayout}
         onScroll={handleScroll}
@@ -392,12 +392,12 @@ function PageFrame({
       {...(isRightToLeft && describeDirection('rtl'))}
       style={[
         pickWidth(width),
-        fillsHeight && looks.fullHeight,
+        fillsHeight && styles.fullHeight,
         isRightToLeft && pickDirectionLook('rtl'),
       ]}
     >
       <View
-        style={[fillsHeight && looks.fill, page.style]}
+        style={[fillsHeight && styles.fill, page.style]}
         onLayout={handleLayout}
       >
         {isOpened && page.children}
@@ -422,7 +422,7 @@ function pickDirectionLook(direction: 'ltr' | 'rtl'): ViewStyle | null {
 // Before the first measuring the selected page stands alone and fills the width.
 function pickWidth(width: number): ViewStyle {
   if (width == 0) {
-    return looks.fullWidth
+    return styles.fullWidth
   }
 
   return { width }
@@ -430,16 +430,16 @@ function pickWidth(width: number): ViewStyle {
 
 function pickRowLook(isMeasured: boolean) {
   if (isMeasured) {
-    return looks.row
+    return styles.row
   }
 
-  return looks.onePage
+  return styles.onePage
 }
 
 // On the web, a swipe past the last page would leave the site.
 const webScrollLook = { overscrollBehaviorX: 'contain' } as const
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
     flexShrink: 1,

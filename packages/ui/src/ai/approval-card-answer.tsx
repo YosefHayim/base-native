@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
@@ -43,14 +43,14 @@ export function ApprovalAnswer({
   ...answer
 }: ApprovalAnswerProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
 
   const isJustApproved = answer.value == 'approved' && buttonsWidth > 0
   const showsInk = isJustApproved && isMotionReduced == false
 
   return (
-    <View style={looks.row}>
+    <View style={styles.row}>
       <ColoredWords
         {...answer}
         color={design.foreground}
@@ -71,18 +71,18 @@ function ColoredWords({
   color,
   quietColor,
 }: ColoredWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <>
-      <View style={looks.mark}>
+      <View style={styles.mark}>
         {value == 'approved' && <CheckMark color={color} />}
         {value != 'approved' && <CloseMark color={quietColor} size={14} />}
       </View>
 
-      <View style={looks.wordsAndTime}>
-        <Text style={[looks.words, { color }]}>{words}</Text>
-        <Text style={[looks.time, { color: quietColor }]}>{timeLabel}</Text>
+      <View style={styles.wordsAndTime}>
+        <Text style={[styles.words, { color }]}>{words}</Text>
+        <Text style={[styles.time, { color: quietColor }]}>{timeLabel}</Text>
       </View>
     </>
   )
@@ -91,7 +91,7 @@ function ColoredWords({
 // The full button runs out over the whole row and leaves at its start. It
 // carries its own light words and never fades, so every moment can be read.
 function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const rowSize = { width: rowWidth }
 
@@ -127,16 +127,16 @@ function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
     <Animated.View
       aria-hidden={true}
       pointerEvents="none"
-      style={[looks.arrivingInk, { width: arrivingWidth }]}
+      style={[styles.arrivingInk, { width: arrivingWidth }]}
     >
-      <View style={[looks.inkPlace, rowSize]}>
+      <View style={[styles.inkPlace, rowSize]}>
         <Animated.View
           style={[
-            looks.leavingInk,
+            styles.leavingInk,
             { backgroundColor: colors.plate, width: leavingWidth },
           ]}
         >
-          <View style={[looks.row, looks.inkRow, rowSize]}>
+          <View style={[styles.row, styles.inkRow, rowSize]}>
             <ColoredWords
               {...answer}
               color={colors.ink}
@@ -151,8 +151,8 @@ function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
 
 const SWEEP_MILLISECONDS = 720
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flex: 1,
       height: design.controlHeightLarge,
@@ -217,7 +217,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

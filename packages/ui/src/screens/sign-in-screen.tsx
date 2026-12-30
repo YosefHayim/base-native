@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
@@ -60,7 +60,7 @@ export function SignInScreen({
   onBack,
 }: SignInScreenProps) {
   const words = useWords('signInScreen', englishSignInScreenWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const emailField = useRef<TextInputInstance>(null)
   const passwordField = useRef<TextInputInstance>(null)
 
@@ -163,7 +163,7 @@ export function SignInScreen({
       title={words.title}
       onBack={onBack}
     >
-      <View style={looks.form}>
+      <View style={styles.form}>
         <ScreenField
           autoCapitalize="none"
           autoComplete="username"
@@ -212,16 +212,16 @@ export function SignInScreen({
         {onForgotPassword != null && (
           <Pressable
             accessibilityRole="button"
-            style={looks.link}
+            style={styles.link}
             onPress={function forgetPassword() {
               onForgotPassword(email)
             }}
           >
-            <Text style={looks.linkWords}>{forgotWords}</Text>
+            <Text style={styles.linkWords}>{forgotWords}</Text>
           </Pressable>
         )}
 
-        <View style={looks.signIn}>
+        <View style={styles.signIn}>
           <ScreenButton
             isWaiting={isSending}
             label={words.signIn}
@@ -239,15 +239,15 @@ export function SignInScreen({
       />
 
       {onSignUp != null && (
-        <View style={[looks.end, { paddingBottom: insets.bottom }]}>
+        <View style={[styles.end, { paddingBottom: insets.bottom }]}>
           <Pressable
             accessibilityRole="button"
-            style={looks.signUp}
+            style={styles.signUp}
             onPress={onSignUp}
           >
-            <Text style={looks.newHere}>
+            <Text style={styles.newHere}>
               {words.newHere}{' '}
-              <Text style={looks.linkWords}>{words.signUp}</Text>
+              <Text style={styles.linkWords}>{words.signUp}</Text>
             </Text>
           </Pressable>
         </View>
@@ -264,7 +264,7 @@ interface EyeButtonProps {
 
 function EyeButton({ isShown, words, onChange }: EyeButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   let label = words.showPassword
   let iconName: 'eye' | 'eye-off' = 'eye'
@@ -284,7 +284,7 @@ function EyeButton({ isShown, words, onChange }: EyeButtonProps) {
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        style={looks.eye}
+        style={styles.eye}
         onPress={function changeShown() {
           onChange(isShown == false)
         }}
@@ -302,8 +302,8 @@ function EyeButton({ isShown, words, onChange }: EyeButtonProps) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     form: {
       gap: 8,
     },
@@ -348,7 +348,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

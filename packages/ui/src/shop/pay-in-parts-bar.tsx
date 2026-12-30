@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -15,7 +15,7 @@ interface PaymentBarProps {
 // A piece for every payment, as wide as its amount. Many pieces would be too
 // thin to see, so a long plan is one line. The words above say the same.
 export function PaymentBar({ placedPayments, sums }: PaymentBarProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const keptPayments = placedPayments.filter(function isKept({ stage }) {
     return stage.kind != 'refunded'
@@ -23,14 +23,14 @@ export function PaymentBar({ placedPayments, sums }: PaymentBarProps) {
 
   if (keptPayments.length > MOST_PIECES) {
     return (
-      <View aria-hidden style={looks.bar}>
+      <View aria-hidden style={styles.bar}>
         <BarPiece hasTrouble={false} share={readShare(sums)} weight={1} />
       </View>
     )
   }
 
   return (
-    <View aria-hidden style={looks.bar}>
+    <View aria-hidden style={styles.bar}>
       {keptPayments.map(function showPiece({ payment, stage }) {
         const isPaid = stage.kind == 'paid'
 
@@ -55,7 +55,7 @@ interface BarPieceProps {
 }
 
 function BarPiece({ weight, share, hasTrouble }: BarPieceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const shownShare = useAnimatedValue(share)
 
@@ -85,9 +85,9 @@ function BarPiece({ weight, share, hasTrouble }: BarPieceProps) {
 
   return (
     <View
-      style={[looks.piece, { flexGrow: weight }, hasTrouble && looks.trouble]}
+      style={[styles.piece, { flexGrow: weight }, hasTrouble && styles.trouble]}
     >
-      <Animated.View style={[looks.fill, { width }]} />
+      <Animated.View style={[styles.fill, { width }]} />
     </View>
   )
 }
@@ -104,8 +104,8 @@ const MOST_PIECES = 12
 const FILL_MILLISECONDS = 400
 const BAR_HEIGHT = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     bar: {
       flexDirection: 'row',
       gap: 4,
@@ -128,7 +128,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

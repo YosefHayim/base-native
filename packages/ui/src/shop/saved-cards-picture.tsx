@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -19,7 +19,7 @@ export function SavedCardPicture({
   isChosen,
   isFaded,
 }: SavedCardPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const lift = useAnimatedValue(Number(isChosen))
@@ -59,10 +59,10 @@ export function SavedCardPicture({
   })
 
   return (
-    <View aria-hidden style={isFaded && looks.faded}>
+    <View aria-hidden style={isFaded && styles.faded}>
       <Animated.View
         style={[
-          looks.shadow,
+          styles.shadow,
           { backgroundColor: color ?? design.foreground },
           { opacity: lift, transform: [{ translateY }, { rotate }] },
         ]}
@@ -70,14 +70,14 @@ export function SavedCardPicture({
 
       <Animated.View
         style={[
-          looks.card,
+          styles.card,
           { backgroundColor: color ?? design.foreground },
           { transform: [{ translateY }, { rotate }] },
         ]}
       >
-        <View style={looks.glow} />
-        <View style={looks.chip} />
-        <View style={looks.name} />
+        <View style={styles.glow} />
+        <View style={styles.chip} />
+        <View style={styles.name} />
       </Animated.View>
     </View>
   )
@@ -91,8 +91,8 @@ const GLOW_SIDE = 52
 const CARD_MARKS = '#ffffff'
 const CHIP_COLOR = '#d9c08a'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       width: PICTURE_WIDTH,
       height: PICTURE_HEIGHT,
@@ -141,7 +141,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -8,14 +8,14 @@ import { StillMenu, StillRow } from '@/docs/card-pictures/still-parts'
 
 export function DropdownMenuCardPicture() {
   return (
-    <View style={looks.stack}>
+    <View style={styles.stack}>
       <Button
         entrance="none"
         label={copy.trigger}
         size="sm"
         variant="outline"
       />
-      <View style={looks.menu}>
+      <View style={styles.menu}>
         <StillMenu>
           <StillRow isHighlighted label={rename} />
           <StillRow label={duplicate} />
@@ -31,7 +31,7 @@ const duplicate = 'Duplicate'
 const remove = 'Delete'
 const menuWidth = 180
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stack: {
     alignItems: 'center',
     gap: design.captionGap,

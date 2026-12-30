@@ -55,7 +55,7 @@ export function CallScreenExamples() {
         <StillCall connection="lost" />
       </ScreenState>
       <ScreenState line={states.smallLine} name={states.small}>
-        <View style={looks.app}>
+        <View style={styles.app}>
           <InboxExample />
           <StillCall small={true} />
         </View>
@@ -128,7 +128,7 @@ function EndedCall() {
   return <StillCall status={status} theirLevel={0} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   app: {
     flex: 1,
     minHeight: 0,

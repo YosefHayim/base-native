@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
@@ -34,7 +34,7 @@ export function SizeAnswer({
   onTakeUnit,
 }: SizeAnswerProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let unitLabel = words.showCentimeters
 
   if (wantedUnit == 'in') {
@@ -42,16 +42,16 @@ export function SizeAnswer({
   }
 
   return (
-    <View style={looks.panel}>
+    <View style={styles.panel}>
       <CrossFade name={name}>
-        <View style={looks.answer}>
-          <View style={looks.sentences}>
-            <Text style={looks.title}>{title}</Text>
-            <Text style={looks.line}>{line}</Text>
+        <View style={styles.answer}>
+          <View style={styles.sentences}>
+            <Text style={styles.title}>{title}</Text>
+            <Text style={styles.line}>{line}</Text>
           </View>
 
           {suggestedSizes.length > 0 && (
-            <View style={looks.buttons}>
+            <View style={styles.buttons}>
               {suggestedSizes.map(function offerSize(size) {
                 return (
                   <SizeButton
@@ -68,7 +68,7 @@ export function SizeAnswer({
           )}
 
           {wantedUnit != null && (
-            <View style={looks.buttons}>
+            <View style={styles.buttons}>
               <Button
                 entrance="none"
                 icon={
@@ -155,8 +155,8 @@ function SizeButton({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     panel: {
       padding: 16,
       borderRadius: design.radiusLarge,
@@ -190,7 +190,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

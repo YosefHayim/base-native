@@ -17,7 +17,7 @@ interface TooltipStoryProps {
 
 const triggerBorderWidth = 1
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     backgroundColor: design.background,
     borderColor: design.border,
@@ -37,8 +37,8 @@ function TooltipStory({ defaultOpen }: TooltipStoryProps) {
   return (
     <TooltipProvider>
       <Tooltip defaultOpen={defaultOpen}>
-        <TooltipTrigger style={looks.trigger}>
-          <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+        <TooltipTrigger style={styles.trigger}>
+          <Text style={styles.triggerLabel}>{copy.trigger}</Text>
         </TooltipTrigger>
 
         <TooltipContent>{copy.tip}</TooltipContent>

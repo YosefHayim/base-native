@@ -17,15 +17,15 @@ export function TurningMedalShowcase() {
         size={200}
       />
 
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcase.heading}</Text>
-        <Text style={looks.line}>{copy.showcase.line}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcase.heading}</Text>
+        <Text style={styles.line}>{copy.showcase.line}</Text>
       </View>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     alignItems: 'center',
     gap: 4,

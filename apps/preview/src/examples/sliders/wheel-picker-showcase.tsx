@@ -26,8 +26,8 @@ export function WheelPickerShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.line}>{copy.showcaseTitle}</Text>
-        <Text accessibilityLiveRegion="polite" style={looks.time}>
+        <Text style={styles.line}>{copy.showcaseTitle}</Text>
+        <Text accessibilityLiveRegion="polite" style={styles.time}>
           {brewTime.join(' ')}
         </Text>
       </View>
@@ -61,7 +61,7 @@ function toChoice(label: string) {
   return { id: label, label }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     color: design.mutedForeground,
     fontSize: 13,

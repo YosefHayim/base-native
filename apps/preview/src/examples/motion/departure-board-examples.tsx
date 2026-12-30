@@ -70,7 +70,7 @@ export function DepartureBoardExamples() {
           <DirectionProvider
             direction="rtl"
             entrance="none"
-            style={looks.hebrew}
+            style={styles.hebrew}
           >
             <DepartureBoard
               columns={hebrewColumns}
@@ -95,7 +95,7 @@ function DoorSign() {
   }
 
   return (
-    <View style={looks.sign}>
+    <View style={styles.sign}>
       <DepartureBoard
         columns={[{ cells: 13 }]}
         label={copy.messageLabel}
@@ -112,7 +112,7 @@ function DoorSign() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sign: {
     width: '100%',
     alignItems: 'center',

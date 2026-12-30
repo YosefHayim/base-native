@@ -60,23 +60,23 @@ export function WhyGuide() {
         <DressedBooking />
         <GuideText lines={copy.looks.more} />
         <GuideScene id="why-boring">
-          <View style={looks.pair}>
-            <View style={looks.piece}>
-              <View style={looks.toy}>
+          <View style={styles.pair}>
+            <View style={styles.piece}>
+              <View style={styles.toy}>
                 <TapeMeasure
                   defaultValue={172}
                   label={copy.looks.height}
-                  style={looks.tape}
+                  style={styles.tape}
                   unitLabel={copy.looks.heightUnit}
                 />
               </View>
-              <Text style={looks.toyName}>{copy.looks.tapeCaption}</Text>
+              <Text style={styles.toyName}>{copy.looks.tapeCaption}</Text>
             </View>
-            <View style={looks.piece}>
-              <View style={looks.toy}>
+            <View style={styles.piece}>
+              <View style={styles.toy}>
                 <TearTicketCardPicture />
               </View>
-              <Text style={looks.toyName}>{copy.looks.ticketCaption}</Text>
+              <Text style={styles.toyName}>{copy.looks.ticketCaption}</Text>
             </View>
           </View>
         </GuideScene>
@@ -99,7 +99,7 @@ export function WhyGuide() {
       <GuideSection id="other-kits" title={copy.others.title}>
         <GuideText lines={copy.others.lines} />
         <View>{copy.others.kits.map(showKit)}</View>
-        <Text style={looks.checked}>{copy.others.checked}</Text>
+        <Text style={styles.checked}>{copy.others.checked}</Text>
         <GuideLink
           href={`${githubUrl}/issues/new`}
           label={copy.others.report}
@@ -122,16 +122,16 @@ interface OtherKit {
 
 function showKit({ name, address, when, strength }: OtherKit) {
   return (
-    <View key={name} style={looks.kit}>
-      <Text style={looks.kitWhen}>{when}</Text>
+    <View key={name} style={styles.kit}>
+      <Text style={styles.kitWhen}>{when}</Text>
       <HoverLink
         href={address as `https://${string}`}
-        hoveredStyle={looks.hoveredKit}
-        style={looks.kitLink}
+        hoveredStyle={styles.hoveredKit}
+        style={styles.kitLink}
       >
-        <Text style={looks.kitName}>{name}</Text>
+        <Text style={styles.kitName}>{name}</Text>
       </HoverLink>
-      <Text style={looks.kitStrength}>{strength}</Text>
+      <Text style={styles.kitStrength}>{strength}</Text>
     </View>
   )
 }
@@ -139,7 +139,7 @@ function showKit({ name, address, when, strength }: OtherKit) {
 // The tape brings a plate of its own, and here it lies on the page's.
 const NO_PLATE = 'transparent'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     width: '100%',
     flexDirection: 'row',

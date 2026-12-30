@@ -18,7 +18,7 @@ interface RingMovement {
 
 interface BrowserElement {
   animate: (
-    looks: Record<string, string | number>[],
+    styles: Record<string, string | number>[],
     movement: RingMovement,
   ) => { cancel: () => void }
 }
@@ -71,7 +71,7 @@ function CallRing({ ringNumber, side, color, style }: CallRingProps) {
       aria-hidden={true}
       ref={ring}
       style={[
-        looks.ring,
+        styles.ring,
         {
           width: side,
           height: side,
@@ -88,7 +88,7 @@ function canMove(element: object): element is BrowserElement {
   return 'animate' in element && typeof element.animate == 'function'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     opacity: 0,

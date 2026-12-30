@@ -64,7 +64,7 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
       <MessageScrollerItem
         key={`${id} ${isAnswered}`}
         scrollAnchor
-        style={looks.exchange}
+        style={styles.exchange}
       >
         <Bubble align="end" entrance="none">
           <BubbleContent>{question}</BubbleContent>
@@ -89,9 +89,9 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
 
       <MessageScrollerProvider>
         {/* MessageScroller needs a height in numbers. This one fills the window. */}
-        <View style={looks.scroller}>
+        <View style={styles.scroller}>
           <MessageScrollerViewport>
-            <MessageScrollerContent style={looks.messages}>
+            <MessageScrollerContent style={styles.messages}>
               <Bubble variant="secondary">
                 <BubbleContent>{words.greeting}</BubbleContent>
               </Bubble>
@@ -111,9 +111,9 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
         </View>
       </MessageScrollerProvider>
 
-      <View style={looks.foot}>
+      <View style={styles.foot}>
         {typedQuestion.trim().length > LONGEST_QUESTION && (
-          <Text role="alert" style={looks.tooLong}>
+          <Text role="alert" style={styles.tooLong}>
             {words.tooLong}
           </Text>
         )}
@@ -132,9 +132,9 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
           onStop={chat.stop}
         />
 
-        <Text style={looks.note}>
+        <Text style={styles.note}>
           {words.noteBefore}{' '}
-          <Link href="/privacy" style={looks.privacy}>
+          <Link href="/privacy" style={styles.privacy}>
             {words.privacy}
           </Link>
         </Text>
@@ -143,7 +143,7 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   scroller: {
     flex: 1,
   },

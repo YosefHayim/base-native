@@ -39,7 +39,7 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // As in the browser on the stage of a laptop.
   lowWindow: {
     height: 300,
@@ -147,7 +147,7 @@ export const NothingCoversThePlansInALowWindow: Story = {
   decorators: [
     function inALowWindow(ShowStory) {
       return (
-        <View style={looks.lowWindow}>
+        <View style={styles.lowWindow}>
           <ShowStory />
         </View>
       )

@@ -8,7 +8,7 @@ import {
 import { Chart } from '../charts/chart'
 import { MetricDrawing } from '../charts/metric-drawing'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
@@ -30,7 +30,7 @@ interface ChangeLineProps {
 // The arrow and the words say it too, so nobody needs to see the red.
 export function ChangeLine({ change, isLarge = false }: ChangeLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { line, trend, bad: isBad = false } = change
   let color = design.mutedForeground
   let arrow: IconName | null = null
@@ -48,9 +48,9 @@ export function ChangeLine({ change, isLarge = false }: ChangeLineProps) {
   }
 
   return (
-    <View style={looks.change}>
+    <View style={styles.change}>
       {arrow != null && (
-        <View style={[looks.arrow, isLarge && looks.arrowLarge]}>
+        <View style={[styles.arrow, isLarge && styles.arrowLarge]}>
           <Icon
             color={color}
             height={14}
@@ -62,9 +62,9 @@ export function ChangeLine({ change, isLarge = false }: ChangeLineProps) {
       )}
       <Text
         style={[
-          looks.changeWords,
-          isLarge && looks.changeWordsLarge,
-          isBad && looks.changeBad,
+          styles.changeWords,
+          isLarge && styles.changeWordsLarge,
+          isBad && styles.changeBad,
         ]}
       >
         {line}
@@ -92,26 +92,26 @@ export function NumberLine({
   open,
   onPress,
 }: NumberLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   // One amount has no way to go.
   const hasHistory = history.length > 1
 
   const inside = (
     <>
-      <View style={looks.words}>
-        <Text style={looks.label}>{label}</Text>
+      <View style={styles.words}>
+        <Text style={styles.label}>{label}</Text>
         {change != null && <ChangeLine change={change} />}
       </View>
 
       {hasHistory && open != true && (
-        <View aria-hidden={true} style={looks.history}>
-          <View style={looks.historyDrawing}>
+        <View aria-hidden={true} style={styles.history}>
+          <View style={styles.historyDrawing}>
             <MetricDrawing amounts={history} label="" type="line" />
           </View>
         </View>
       )}
 
-      <MovingNumber numberOfLines={1} style={looks.amount}>
+      <MovingNumber numberOfLines={1} style={styles.amount}>
         {amount}
       </MovingNumber>
 
@@ -120,11 +120,11 @@ export function NumberLine({
   )
 
   if (onPress == null) {
-    return <View style={looks.line}>{inside}</View>
+    return <View style={styles.line}>{inside}</View>
   }
 
   function pickLineLook({ pressed }: PressableStateCallbackType) {
-    return [looks.line, pressed && looks.pressed]
+    return [styles.line, pressed && styles.pressed]
   }
 
   return (
@@ -166,7 +166,7 @@ interface ChartLineProps {
 
 // A chart that doesn't lead is one line like the numbers. A press opens it.
 export function ChartLine({ part, periodsLabel }: ChartLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpen, setIsOpen] = useState(false)
   const { period, choosePeriod } = usePeriod(part.periods)
 
@@ -193,7 +193,7 @@ export function ChartLine({ part, periodsLabel }: ChartLineProps) {
       />
 
       {isOpen && (
-        <Entrance preset="fade" style={looks.opened}>
+        <Entrance preset="fade" style={styles.opened}>
           <PeriodChart
             part={part}
             period={period}
@@ -229,18 +229,18 @@ export function PeriodChart({
   periodsLabel,
   onChoose,
 }: PeriodChartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { periods, type = 'area', formatValue = String } = part
   const { formatTick = formatValue } = part
 
   return (
-    <View style={looks.chartAndPeriods}>
+    <View style={styles.chartAndPeriods}>
       <Chart
         entrance="none"
         formatTick={formatTick}
         formatValue={formatValue}
         series={period.series}
-        style={looks.chart}
+        style={styles.chart}
         type={type}
       />
 
@@ -248,7 +248,7 @@ export function PeriodChart({
         <View
           accessibilityLabel={periodsLabel}
           role="radiogroup"
-          style={looks.periods}
+          style={styles.periods}
         >
           {periods.map(function showPeriod({ id, label }) {
             return (
@@ -275,10 +275,10 @@ interface PeriodButtonProps {
 }
 
 function PeriodButton({ label, isChosen, onPress }: PeriodButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function pickPeriodLook({ pressed }: PressableStateCallbackType) {
-    return [looks.period, pressed && looks.pressed]
+    return [styles.period, pressed && styles.pressed]
   }
 
   return (
@@ -289,8 +289,10 @@ function PeriodButton({ label, isChosen, onPress }: PeriodButtonProps) {
       style={pickPeriodLook}
       onPress={onPress}
     >
-      <View style={[looks.periodPlate, isChosen && looks.periodPlateChosen]}>
-        <Text style={[looks.periodWords, isChosen && looks.periodWordsChosen]}>
+      <View style={[styles.periodPlate, isChosen && styles.periodPlateChosen]}>
+        <Text
+          style={[styles.periodWords, isChosen && styles.periodWordsChosen]}
+        >
           {label}
         </Text>
       </View>
@@ -303,10 +305,10 @@ interface PartHeadingProps {
 }
 
 export function PartHeading({ children }: PartHeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Text accessibilityRole="header" style={looks.heading}>
+    <Text accessibilityRole="header" style={styles.heading}>
       {children}
     </Text>
   )
@@ -314,8 +316,8 @@ export function PartHeading({ children }: PartHeadingProps) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     heading: {
       marginBottom: 6,
       color: design.mutedForeground,
@@ -429,7 +431,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

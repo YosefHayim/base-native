@@ -261,17 +261,17 @@ export function ForwardStage({
 
       <div id="forward-words">
         {part != null && (
-          <View style={looks.words}>
-            <View style={looks.nameLine}>
-              <Text aria-level={2} role="heading" style={looks.name}>
+          <View style={styles.words}>
+            <View style={styles.nameLine}>
+              <Text aria-level={2} role="heading" style={styles.name}>
                 {part.name}
               </Text>
               <HoverLink
                 href={part.href}
-                hoveredStyle={looks.hoveredLink}
-                style={looks.link}
+                hoveredStyle={styles.hoveredLink}
+                style={styles.link}
               >
-                <Text style={looks.linkWords}>{words.forward.page}</Text>
+                <Text style={styles.linkWords}>{words.forward.page}</Text>
               </HoverLink>
             </View>
             <CopyCommand key={part.command} command={part.command} />
@@ -285,7 +285,7 @@ export function ForwardStage({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     flexDirection: 'row',
     flexWrap: 'wrap',

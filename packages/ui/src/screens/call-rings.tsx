@@ -83,7 +83,7 @@ function CallRing({ ringNumber, side, color, style }: CallRingProps) {
     <Animated.View
       aria-hidden={true}
       style={[
-        looks.ring,
+        styles.ring,
         { width: side, height: side, borderRadius: side / 2 },
         { backgroundColor: color, opacity, transform: [{ scale }] },
         style,
@@ -92,7 +92,7 @@ function CallRing({ ringNumber, side, color, style }: CallRingProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     pointerEvents: 'none',

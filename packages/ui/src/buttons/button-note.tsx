@@ -13,7 +13,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -45,7 +45,7 @@ export function ButtonNote({
   reach,
   lowerBy,
 }: ButtonNoteProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { width: screenWidth } = useWindowDimensions()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
@@ -168,17 +168,17 @@ export function ButtonNote({
 
   return (
     <>
-      <View pointerEvents="none" ref={button} style={looks.buttonSize} />
+      <View pointerEvents="none" ref={button} style={styles.buttonSize} />
       <View
         aria-hidden={true}
         pointerEvents="none"
-        style={[looks.place, pickPlaceLook()]}
+        style={[styles.place, pickPlaceLook()]}
       >
         <Animated.View
           style={{ opacity: arrival, transform: [{ translateX }] }}
         >
-          <View ref={note} style={looks.note}>
-            <Text style={looks.words}>{words}</Text>
+          <View ref={note} style={styles.note}>
+            <Text style={styles.words}>{words}</Text>
           </View>
         </Animated.View>
       </View>
@@ -192,8 +192,8 @@ const SCREEN_MARGIN = 12
 const WAIT_MILLISECONDS = 150
 const ARRIVE_MILLISECONDS = 120
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     buttonSize: {
       ...StyleSheet.absoluteFill,
     },
@@ -215,7 +215,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

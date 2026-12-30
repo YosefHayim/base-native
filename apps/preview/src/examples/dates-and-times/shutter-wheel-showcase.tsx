@@ -44,9 +44,9 @@ export function ShutterWheelShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.heading}</Text>
-        <Text style={looks.quiet}>{copy.showcase.task}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcase.heading}</Text>
+        <Text style={styles.quiet}>{copy.showcase.task}</Text>
       </View>
 
       <ShutterWheel
@@ -65,11 +65,11 @@ export function ShutterWheelShowcase() {
         value={minutes}
       />
 
-      <Text style={[looks.quiet, looks.hint]}>{pickHint(isRunning)}</Text>
+      <Text style={[styles.quiet, styles.hint]}>{pickHint(isRunning)}</Text>
 
-      <View style={looks.footer}>
-        <Text style={looks.quiet}>{copy.showcase.doneToday}</Text>
-        <Text style={looks.amount}>{copy.showcase.doneMinutes}</Text>
+      <View style={styles.footer}>
+        <Text style={styles.quiet}>{copy.showcase.doneToday}</Text>
+        <Text style={styles.amount}>{copy.showcase.doneMinutes}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -90,7 +90,7 @@ function writeClock(allSeconds: number) {
   return `${minutes}:${seconds.padStart(2, '0')}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

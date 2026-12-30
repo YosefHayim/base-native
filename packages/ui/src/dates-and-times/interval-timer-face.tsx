@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Circle, G } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
@@ -38,7 +38,7 @@ export function IntervalTimerFace({
   line,
   numberEffect,
 }: IntervalTimerFaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const fadeScale = useFadeScale()
   const isMotionReduced = useReducedMotion()
@@ -111,27 +111,27 @@ export function IntervalTimerFace({
         </G>
       </Svg>
 
-      <View style={looks.center}>
+      <View style={styles.center}>
         <Animated.View
-          style={[looks.disc, discPlace, { opacity: solidness }]}
+          style={[styles.disc, discPlace, { opacity: solidness }]}
         />
 
-        <View style={[looks.words, { width: discSide * 0.86 }]}>
+        <View style={[styles.words, { width: discSide * 0.86 }]}>
           <Text
             numberOfLines={1}
-            style={[looks.name, isWork && looks.nameOnDisc]}
+            style={[styles.name, isWork && styles.nameOnDisc]}
           >
             {name}
           </Text>
           <MovingNumber
             effect={numberEffect}
-            style={[looks.time, timeSize, isWork && looks.nameOnDisc]}
+            style={[styles.time, timeSize, isWork && styles.nameOnDisc]}
           >
             {time}
           </MovingNumber>
           <Text
             numberOfLines={1}
-            style={[looks.line, isWork && looks.lineOnDisc]}
+            style={[styles.line, isWork && styles.lineOnDisc]}
           >
             {line}
           </Text>
@@ -178,8 +178,8 @@ function turnToTop(middle: number, isWork: boolean): string {
   return `rotate(-90, ${middle}, ${middle})`
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     center: {
       ...StyleSheet.absoluteFill,
       alignItems: 'center',
@@ -223,7 +223,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

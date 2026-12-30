@@ -8,10 +8,10 @@ import { docsColors } from '@/docs/theme/docs-colors'
 
 export function CompareChangesShowcase() {
   return (
-    <View style={looks.sheet}>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+    <View style={styles.sheet}>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <CompareChanges
@@ -21,7 +21,7 @@ export function CompareChangesShowcase() {
         label={copy.showcaseLabel}
       />
 
-      <View style={looks.answer}>
+      <View style={styles.answer}>
         <Button
           entrance="none"
           label={copy.showcaseButton}
@@ -34,7 +34,7 @@ export function CompareChangesShowcase() {
 
 function stayHere() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: 760,

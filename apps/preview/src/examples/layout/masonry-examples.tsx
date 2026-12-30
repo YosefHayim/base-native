@@ -13,7 +13,7 @@ import { Bunch } from './masonry-showcase'
 
 export function renderBunch(work: (typeof copy.works)[number]) {
   return (
-    <View accessibilityLabel={work.title} role="img" style={looks.picture}>
+    <View accessibilityLabel={work.title} role="img" style={styles.picture}>
       <Bunch work={work} />
     </View>
   )
@@ -21,8 +21,8 @@ export function renderBunch(work: (typeof copy.works)[number]) {
 
 function renderNote(note: (typeof copy.notes)[number]) {
   return (
-    <View style={looks.note}>
-      <Text style={looks.words}>{note.words}</Text>
+    <View style={styles.note}>
+      <Text style={styles.words}>{note.words}</Text>
     </View>
   )
 }
@@ -37,7 +37,7 @@ export function MasonryExamples() {
             defaultWidth={220}
             items={copy.works.slice(0, 4)}
             renderItem={renderBunch}
-            style={looks.board}
+            style={styles.board}
           />
         </ExampleCase>
         <ExampleCase api={copy.fitApi} name={copy.fitName} span="third">
@@ -47,7 +47,7 @@ export function MasonryExamples() {
             gap={6}
             items={copy.works}
             renderItem={renderBunch}
-            style={looks.board}
+            style={styles.board}
           />
         </ExampleCase>
         <ExampleCase
@@ -61,7 +61,7 @@ export function MasonryExamples() {
             items={copy.notes}
             label={copy.measuredLabel}
             renderItem={renderNote}
-            style={looks.board}
+            style={styles.board}
           />
         </ExampleCase>
       </ExampleGroup>
@@ -69,7 +69,7 @@ export function MasonryExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   board: {
     width: '100%',
     maxWidth: 240,

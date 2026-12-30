@@ -38,12 +38,12 @@ export function Devices({ shownDesign }: DevicesProps) {
       <ShownDesign design={shownDesign}>
         <WindowBox
           id="front-stage-room"
-          style={looks.room}
+          style={styles.room}
           windowLooks={roomLooks}
         >
           <WindowBox
             id="front-stage"
-            style={looks.stage}
+            style={styles.stage}
             windowLooks={stageLooks}
           >
             <WhenNear style={StyleSheet.absoluteFill}>
@@ -51,19 +51,19 @@ export function Devices({ shownDesign }: DevicesProps) {
 
               <WindowBox
                 id="front-laptop"
-                style={looks.laptop}
+                style={styles.laptop}
                 windowLooks={notOnPhone}
               >
                 <LaptopDevice>{app}</LaptopDevice>
               </WindowBox>
 
-              <View style={looks.iphone}>
+              <View style={styles.iphone}>
                 <IphoneDevice isStraight={isAlone}>{app}</IphoneDevice>
               </View>
 
               <WindowBox
                 id="front-android"
-                style={looks.android}
+                style={styles.android}
                 windowLooks={notOnPhone}
               >
                 <AndroidDevice isStraight={false}>{app}</AndroidDevice>
@@ -81,7 +81,7 @@ const STAGE_HEIGHT = 690
 const TABLET_SCALE = 0.8
 const SMALL_TABLET_SCALE = 0.6
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     width: STAGE_WIDTH,
     height: STAGE_HEIGHT,

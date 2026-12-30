@@ -25,18 +25,18 @@ export function ImageCropperShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.person}>
+      <View style={styles.person}>
         <CroppedImage
           label={copy.showcasePreview}
           photoRatio={RIDGE_PHOTO_RATIO}
           picture={<RidgePhoto />}
           shape="circle"
-          style={looks.face}
+          style={styles.face}
           value={crop}
         />
-        <View style={looks.words}>
-          <Text style={looks.name}>{copy.showcaseName}</Text>
-          <Text accessibilityLiveRegion="polite" style={looks.line}>
+        <View style={styles.words}>
+          <Text style={styles.name}>{copy.showcaseName}</Text>
+          <Text accessibilityLiveRegion="polite" style={styles.line}>
             {pickLine(isSaved)}
           </Text>
         </View>
@@ -86,7 +86,7 @@ function pickLine(isSaved: boolean) {
   return copy.showcaseLine
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   person: {
     flexDirection: 'row',
     alignItems: 'center',

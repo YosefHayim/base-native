@@ -21,7 +21,11 @@ import {
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { KEEP_FINGER, keepFinger } from '../device/keep-finger'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -126,7 +130,7 @@ export function ReorderList<Item extends ReorderListItem>({
     spokenHint = words.keyboardHint
   }
 
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const [givenItems, changeItems] = useOwnValue(
     items,
@@ -785,9 +789,9 @@ export function ReorderList<Item extends ReorderListItem>({
       aria-label={label}
       role="list"
       style={[
-        looks.column,
+        styles.column,
         hasPlaces && { height: totalHeight },
-        disabled && looks.disabled,
+        disabled && styles.disabled,
       ]}
     >
       {lift != null && (
@@ -802,7 +806,7 @@ export function ReorderList<Item extends ReorderListItem>({
   )
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         onMoveShouldSetResponderCapture={takeLiftedRow}
         onResponderGrant={keepFinger}
@@ -816,21 +820,21 @@ export function ReorderList<Item extends ReorderListItem>({
 
         {maxHeight != null && (
           <ScrollView
-            contentContainerStyle={looks.scrolled}
+            contentContainerStyle={styles.scrolled}
             nestedScrollEnabled={true}
             onLayout={rememberWindowHeight}
             onScroll={rememberScroll}
             ref={scrollRef}
             scrollEnabled={isCarriedByFinger == false}
             scrollEventThrottle={16}
-            style={[looks.window, { maxHeight }]}
+            style={[styles.window, { maxHeight }]}
           >
             {column}
           </ScrollView>
         )}
       </View>
 
-      <Text accessibilityLiveRegion="polite" style={looks.spoken}>
+      <Text accessibilityLiveRegion="polite" style={styles.spoken}>
         {spokenWords}
       </Text>
     </Entrance>
@@ -852,8 +856,8 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
     },
@@ -878,7 +882,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

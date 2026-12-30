@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { Icon } from '../icons/icon'
 import { Illustration } from '../illustrations/illustration'
@@ -20,17 +20,17 @@ interface ProblemLineProps {
 
 export function ProblemLine({ message }: ProblemLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View role="alert" style={looks.problem}>
+    <View role="alert" style={styles.problem}>
       <Icon
         color={design.destructiveInk}
         height={16}
         name="warning"
         width={16}
       />
-      <Text style={looks.problemWords}>{message}</Text>
+      <Text style={styles.problemWords}>{message}</Text>
     </View>
   )
 }
@@ -67,13 +67,13 @@ export function LoadFailed({
   onRetry,
   ...frame
 }: LoadFailedProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isSending, problem, send } = useScreenSend(words.failed)
   let retryPart: ReactNode = null
 
   if (onRetry != null) {
     retryPart = (
-      <View style={looks.retry}>
+      <View style={styles.retry}>
         {problem != null && <ProblemLine message={problem.message} />}
         <ScreenButton
           isWaiting={isSending}
@@ -98,8 +98,8 @@ export function LoadFailed({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     problem: {
       flexDirection: 'row',
       gap: 8,
@@ -115,7 +115,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

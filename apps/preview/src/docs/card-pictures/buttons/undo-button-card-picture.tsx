@@ -8,11 +8,11 @@ import copy from '@/copy/undo-button.json'
 // The button before the press, and a still picture of it with three seconds left.
 export function UndoButtonCardPicture() {
   return (
-    <View style={looks.pair}>
+    <View style={styles.pair}>
       <UndoButton label={copy.sampleLabel} onCommit={doNothing} />
 
-      <View style={looks.counting}>
-        <View style={looks.line}>
+      <View style={styles.counting}>
+        <View style={styles.line}>
           <Svg fill="none" height={36} viewBox="0 0 140 36" width={140}>
             <Path
               d="M25 1H8a7 7 0 0 0-7 7v20a7 7 0 0 0 7 7h124a7 7 0 0 0 7-7V8a7 7 0 0 0-7-7h-17"
@@ -23,8 +23,8 @@ export function UndoButtonCardPicture() {
           </Svg>
         </View>
 
-        <Text style={looks.word}>{copy.undo}</Text>
-        <Text style={[looks.word, looks.seconds]}>{copy.sampleSeconds}</Text>
+        <Text style={styles.word}>{copy.undo}</Text>
+        <Text style={[styles.word, styles.seconds]}>{copy.sampleSeconds}</Text>
       </View>
     </View>
   )
@@ -32,7 +32,7 @@ export function UndoButtonCardPicture() {
 
 function doNothing() {}
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     width: 140,
     gap: 12,

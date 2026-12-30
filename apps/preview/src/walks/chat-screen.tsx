@@ -340,12 +340,12 @@ export function ChatScreen({
       <ActionSheet
         entrance="none"
         open={activity == 'choosing'}
-        style={looks.choice}
+        style={styles.choice}
         onOpenChange={function closeChoice() {
           setActivity('writing')
         }}
       >
-        <ActionSheetPanel docked={true} style={looks.choiceRoom}>
+        <ActionSheetPanel docked={true} style={styles.choiceRoom}>
           <View style={{ paddingBottom: insets.bottom }}>
             <ActionSheetGroup
               description={messagesWords.staysHere}
@@ -393,17 +393,17 @@ function ProblemNote({ words, onClose }: ProblemNoteProps) {
   const design = useDesign()
 
   return (
-    <View style={[looks.problem, { backgroundColor: design.secondary }]}>
+    <View style={[styles.problem, { backgroundColor: design.secondary }]}>
       <Text
         role="alert"
-        style={[looks.problemWords, { color: design.foreground }]}
+        style={[styles.problemWords, { color: design.foreground }]}
       >
         {words}
       </Text>
       <Pressable
         accessibilityLabel={messagesWords.hideProblem}
         accessibilityRole="button"
-        style={looks.closeProblem}
+        style={styles.closeProblem}
         onPress={onClose}
       >
         <CloseMark color={design.mutedForeground} />
@@ -412,7 +412,7 @@ function ProblemNote({ words, onClose }: ProblemNoteProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   choice: {
     ...StyleSheet.absoluteFill,
     pointerEvents: 'box-none',

@@ -47,16 +47,16 @@ export function MentionInputShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.comments}
+        contentContainerStyle={styles.comments}
         onContentSizeChange={scrollToLatest}
         ref={thread}
-        style={looks.thread}
+        style={styles.thread}
       >
         {comments.map(showComment)}
       </ScrollView>
@@ -76,7 +76,7 @@ export function MentionInputShowcase() {
 
 function showComment({ id, writer, message }: TaskComment) {
   return (
-    <View key={id} style={looks.comment}>
+    <View key={id} style={styles.comment}>
       <Avatar
         blinks={false}
         entrance="none"
@@ -84,15 +84,15 @@ function showComment({ id, writer, message }: TaskComment) {
         person={facesByName[writer]}
         size="sm"
       />
-      <View style={looks.words}>
-        <Text style={looks.writer}>{writer}</Text>
+      <View style={styles.words}>
+        <Text style={styles.writer}>{writer}</Text>
         <MentionText message={message} />
       </View>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

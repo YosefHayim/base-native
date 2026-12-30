@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -136,7 +136,7 @@ export function FloorPlan({
     ...passedWords,
     floorPlan: label ?? passedWords?.floorPlan,
   })
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [lights, changeLights] = useOwnValue(value, defaultValue, onValueChange)
   const [chosenId, changeChosenId] = useOwnValue(
     selected,
@@ -303,10 +303,10 @@ export function FloorPlan({
       dir="ltr"
       role="group"
       style={[
-        looks.frame,
+        styles.frame,
         Platform.OS != 'web' && NATIVE_DIRECTION,
         planShape,
-        disabled && looks.disabled,
+        disabled && styles.disabled,
         style,
       ]}
     >
@@ -361,7 +361,7 @@ function RoomPlace({
   lightLevel,
   onPress,
 }: RoomPlaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { room, otherAreas, lampPlace } = placed
   const needsLampRoom = lightLevel != null && hasTables == false
   const quietWords = [room.description, stateWord].filter(Boolean).join(' · ')
@@ -379,7 +379,7 @@ function RoomPlace({
             focusable={false}
             key={`${otherArea.left} ${otherArea.top}`}
             onPress={onPress}
-            style={[looks.place, describePlace(plan, otherArea)]}
+            style={[styles.place, describePlace(plan, otherArea)]}
             tabIndex={-1}
           />
         )
@@ -388,7 +388,7 @@ function RoomPlace({
       <View
         pointerEvents="box-none"
         style={[
-          looks.place,
+          styles.place,
           describePlace(plan, area),
           describeLayer(plan, area),
         ]}
@@ -398,23 +398,25 @@ function RoomPlace({
           accessibilityLabel={spokenWords}
           disabled={blocked}
           onPress={onPress}
-          style={[looks.pressArea, hasTables && looks.pressAreaWithTables]}
+          style={[styles.pressArea, hasTables && styles.pressAreaWithTables]}
         >
           <View
             style={[
-              looks.name,
-              needsLampRoom && lampPlace == 'above-name' && looks.nameUnderLamp,
+              styles.name,
+              needsLampRoom &&
+                lampPlace == 'above-name' &&
+                styles.nameUnderLamp,
               needsLampRoom &&
                 lampPlace == 'beside-name' &&
-                looks.nameBesideLamp,
-              hasTables && looks.nameInCorner,
+                styles.nameBesideLamp,
+              hasTables && styles.nameInCorner,
             ]}
           >
-            <View style={[looks.plate, chosen && looks.chosenPlate]}>
+            <View style={[styles.plate, chosen && styles.chosenPlate]}>
               <Text
                 maxFontSizeMultiplier={1.3}
                 numberOfLines={2}
-                style={[looks.label, chosen && looks.chosenLabel]}
+                style={[styles.label, chosen && styles.chosenLabel]}
               >
                 {room.label}
               </Text>
@@ -424,7 +426,7 @@ function RoomPlace({
               <Text
                 maxFontSizeMultiplier={1.3}
                 numberOfLines={2}
-                style={looks.description}
+                style={styles.description}
               >
                 {quietWords}
               </Text>
@@ -445,12 +447,12 @@ function ItemPlace({
   spokenWords,
   onPress,
 }: ItemPlaceProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <View
       pointerEvents="box-none"
-      style={[looks.place, looks.itemPlace, describePlace(plan, area)]}
+      style={[styles.place, styles.itemPlace, describePlace(plan, area)]}
     >
       <Pressable
         accessibilityLabel={spokenWords}
@@ -458,15 +460,15 @@ function ItemPlace({
         aria-disabled={blocked}
         disabled={blocked}
         onPress={onPress}
-        style={looks.pressArea}
+        style={styles.pressArea}
       >
         <Text
           maxFontSizeMultiplier={1.2}
           numberOfLines={1}
           style={[
-            looks.label,
-            item.state == 'closed' && looks.closedLabel,
-            chosen && looks.chosenLabel,
+            styles.label,
+            item.state == 'closed' && styles.closedLabel,
+            chosen && styles.chosenLabel,
           ]}
         >
           {item.label}
@@ -483,8 +485,8 @@ const SMALLEST_PRESS_SIDE = 44
 const TOP_ROOM_LAYER = 100
 const NAME_PADDING = 7
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       zIndex: 0,
@@ -562,7 +564,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function describePlace(plan: Area, area: Area): ViewStyle {
@@ -603,4 +605,4 @@ function joinWords(words: readonly (string | undefined)[]): string {
   return words.filter(Boolean).join(', ')
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -21,8 +21,8 @@ export function QuietEffect({
 
   return (
     <PlateSurface paint={paint} radius={radius}>
-      <View style={[looks.line, { borderRadius: lineRadius }]}>
-        <View style={[looks.track, { backgroundColor: paint.accent }]} />
+      <View style={[styles.line, { borderRadius: lineRadius }]}>
+        <View style={[styles.track, { backgroundColor: paint.accent }]} />
         <LightRibbon
           clock={clock}
           height={height - LINE_INSET * 2}
@@ -43,7 +43,7 @@ export function QuietEffect({
 const LINE_INSET = 3
 const LINE_WIDTH = 1.5
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   line: {
     position: 'absolute',
     top: LINE_INSET,

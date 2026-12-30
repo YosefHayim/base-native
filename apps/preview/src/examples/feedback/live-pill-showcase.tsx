@@ -54,7 +54,7 @@ export function LivePillShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.screen}>
+      <View style={styles.screen}>
         <LivePill
           color={DELIVERY_GREEN}
           description={step.description}
@@ -64,7 +64,7 @@ export function LivePillShowcase() {
           onOpenChange={setIsOpen}
           open={isOpen}
           progress={step.progress}
-          style={looks.pillPlace}
+          style={styles.pillPlace}
           title={step.title}
         >
           <DeliveryCard step={step} />
@@ -85,26 +85,26 @@ export function LivePillShowcase() {
 
 function OrderSummary() {
   return (
-    <View style={looks.order}>
-      <View style={looks.heading}>
-        <Text style={looks.restaurant}>{words.restaurant}</Text>
-        <Text style={looks.quiet}>{words.orderLine}</Text>
+    <View style={styles.order}>
+      <View style={styles.heading}>
+        <Text style={styles.restaurant}>{words.restaurant}</Text>
+        <Text style={styles.quiet}>{words.orderLine}</Text>
       </View>
 
-      <View style={looks.dishes}>
+      <View style={styles.dishes}>
         {words.dishes.map(function showDish(dish) {
           return (
-            <View key={dish.name} style={looks.row}>
-              <Text style={looks.dish}>{dish.name}</Text>
-              <Text style={looks.price}>{dish.price}</Text>
+            <View key={dish.name} style={styles.row}>
+              <Text style={styles.dish}>{dish.name}</Text>
+              <Text style={styles.price}>{dish.price}</Text>
             </View>
           )
         })}
       </View>
 
-      <View style={[looks.row, looks.total]}>
-        <Text style={looks.totalWords}>{words.totalName}</Text>
-        <Text style={looks.totalWords}>{words.totalPrice}</Text>
+      <View style={[styles.row, styles.total]}>
+        <Text style={styles.totalWords}>{words.totalName}</Text>
+        <Text style={styles.totalWords}>{words.totalPrice}</Text>
       </View>
     </View>
   )
@@ -118,19 +118,19 @@ function DeliveryCard({ step }: DeliveryCardProps) {
   }
 
   return (
-    <View style={looks.card}>
+    <View style={styles.card}>
       <RouteMap way={step.way} />
 
-      <View style={looks.riderRow}>
-        <View style={looks.face}>
-          <Text style={looks.initials}>{words.riderInitials}</Text>
+      <View style={styles.riderRow}>
+        <View style={styles.face}>
+          <Text style={styles.initials}>{words.riderInitials}</Text>
         </View>
 
-        <View style={looks.riderWords}>
-          <Text numberOfLines={1} style={looks.riderName}>
+        <View style={styles.riderWords}>
+          <Text numberOfLines={1} style={styles.riderName}>
             {words.rider}
           </Text>
-          <Text numberOfLines={1} style={looks.riderLine}>
+          <Text numberOfLines={1} style={styles.riderLine}>
             {pickRiderLine(isCalling, step)}
           </Text>
         </View>
@@ -140,7 +140,7 @@ function DeliveryCard({ step }: DeliveryCardProps) {
           label={pickCallLabel(isCalling)}
           onPress={startOrEndCall}
           size="sm"
-          style={looks.call}
+          style={styles.call}
           variant="secondary"
         />
       </View>
@@ -158,7 +158,7 @@ function RouteMap({ way }: RouteMapProps) {
       accessibilityLabel={words.map}
       accessibilityRole="image"
       accessible={true}
-      style={looks.map}
+      style={styles.map}
     >
       <Svg fill="none" height="100%" viewBox="0 0 300 124" width="100%">
         {BLOCKS.map(function drawBlock(block) {
@@ -435,7 +435,7 @@ function readRiderPlace(travelled: number): MapPoint {
   return ROUTE_END
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     gap: 20,
   },

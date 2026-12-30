@@ -58,9 +58,9 @@ export function PasswordFieldShowcase() {
   if (isCreated) {
     return (
       <ShowcaseSheet>
-        <View style={looks.heading}>
+        <View style={styles.heading}>
           <ShowcaseTitle>{copy.welcome}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.welcomeLine}</Text>
+          <Text style={styles.line}>{copy.welcomeLine}</Text>
         </View>
         <Button label={copy.again} variant="outline" onPress={startOver} />
       </ShowcaseSheet>
@@ -69,9 +69,9 @@ export function PasswordFieldShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <TextField
@@ -102,7 +102,7 @@ export function PasswordFieldShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

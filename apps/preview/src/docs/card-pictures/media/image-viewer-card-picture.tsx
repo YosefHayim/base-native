@@ -11,9 +11,9 @@ export function ImageViewerCardPicture() {
       cardPictureHeight={viewerCardPictureSide}
       cardPictureWidth={viewerCardPictureSide}
     >
-      <View style={looks.viewer}>
+      <View style={styles.viewer}>
         <ThemeScope themeMode="light">
-          <View style={looks.viewer}>
+          <View style={styles.viewer}>
             <ImageViewer
               entrance="none"
               open
@@ -30,7 +30,7 @@ export function ImageViewerCardPicture() {
 // The framed viewer is 360 high, so a square of that size keeps it balanced.
 const viewerCardPictureSide = 360
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   viewer: {
     width: viewerCardPictureSide,
   },

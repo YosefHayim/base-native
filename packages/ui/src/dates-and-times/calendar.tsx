@@ -9,10 +9,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
   useLanguage,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -229,14 +229,14 @@ function CalendarFrame({
   words: passedWords,
   style,
 }: CalendarRoomProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const allLabels = useWords('calendar', englishCalendarWords, passedWords)
 
   function waitForVisit() {}
 
   return (
-    <View style={[looks.room, style]}>
+    <View style={[styles.room, style]}>
       <CalendarCaption
         buttonVariant={buttonVariant}
         captionLayout={captionLayout}
@@ -286,7 +286,7 @@ function CalendarPages({
   onDayChoose,
   onTodayChoose,
 }: CalendarPagesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const titleRef = useRef<ComponentRef<typeof View>>(null)
@@ -513,7 +513,7 @@ function CalendarPages({
   return (
     <View
       accessibilityLabel={title}
-      style={[looks.room, style]}
+      style={[styles.room, style]}
       onKeyDown={closeOnEscape}
     >
       <CalendarCaption
@@ -553,7 +553,7 @@ export function CalendarDayButton(props: CalendarDayButtonProps) {
 }
 
 function TodayButton({ label, isDisabled, onPress }: TodayButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Pressable
@@ -562,9 +562,9 @@ function TodayButton({ label, isDisabled, onPress }: TodayButtonProps) {
       aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={onPress}
-      style={[looks.todayButton, isDisabled && looks.disabledTodayButton]}
+      style={[styles.todayButton, isDisabled && styles.disabledTodayButton]}
     >
-      <Text style={looks.todayLabel}>{label}</Text>
+      <Text style={styles.todayLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -581,8 +581,8 @@ function createLeavingKeyboard(): CellKeyboard {
   }
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     room: {
       alignSelf: 'flex-start',
       gap: design.dialogGap,
@@ -605,7 +605,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

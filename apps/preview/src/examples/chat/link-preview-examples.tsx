@@ -20,7 +20,7 @@ export function LinkPreviewExamples() {
           <LinkPreview
             description={copy.wideDescription}
             picture={<MadeiraPicture place="waterfall" />}
-            style={looks.card}
+            style={styles.card}
             title={copy.wideTitle}
             url={copy.wideUrl}
           />
@@ -31,7 +31,7 @@ export function LinkPreviewExamples() {
             description={copy.wideDescription}
             layout="small"
             picture={<MadeiraPicture place="waterfall" />}
-            style={looks.card}
+            style={styles.card}
             title={copy.wideTitle}
             url={copy.wideUrl}
           />
@@ -40,14 +40,14 @@ export function LinkPreviewExamples() {
         <ExampleCase api={copy.plainApi} name={copy.plainName} span="half">
           <LinkPreview
             description={copy.plainDescription}
-            style={looks.card}
+            style={styles.card}
             title={copy.plainTitle}
             url={copy.plainUrl}
           />
         </ExampleCase>
 
         <ExampleCase api={copy.bareApi} name={copy.bareName} span="half">
-          <LinkPreview style={looks.card} url={copy.bareUrl} />
+          <LinkPreview style={styles.card} url={copy.bareUrl} />
         </ExampleCase>
       </ExampleGroup>
 
@@ -68,13 +68,13 @@ function ArrivingPreview() {
   const [isLoading, setIsLoading] = useState(true)
 
   return (
-    <View style={looks.arriving}>
+    <View style={styles.arriving}>
       <LinkPreview
         description={copy.wideDescription}
         busy={isLoading}
         words={{ loadingPreview: copy.loadingLabel }}
         picture={<MadeiraPicture place="headland" />}
-        style={looks.card}
+        style={styles.card}
         title={copy.wideTitle}
         url={copy.wideUrl}
       />
@@ -91,7 +91,7 @@ function ArrivingPreview() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     maxWidth: 300,
   },

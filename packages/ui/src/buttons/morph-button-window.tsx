@@ -17,7 +17,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useKeyboardTop } from '../hooks/use-keyboard-top'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -96,7 +96,7 @@ export function MorphButtonWindow({
   onCover,
   onGone,
 }: MorphButtonWindowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const strength = useMarkerStrength()
   const isRightToLeft = useRightToLeft()
@@ -254,32 +254,32 @@ export function MorphButtonWindow({
           dir="ltr"
           pointerEvents={pickTouches(isClosing)}
           ref={layerNode}
-          style={[looks.fill, pickPhoneDirection('ltr')]}
+          style={[styles.fill, pickPhoneDirection('ltr')]}
         >
           <Pressable
             accessible={false}
             focusable={false}
             onPress={onClose}
-            style={[looks.fill, looks.outside]}
+            style={[styles.fill, styles.outside]}
           />
 
           <View
             pointerEvents="box-none"
-            style={[looks.plate, plate, isPlaced == false && looks.unseen]}
+            style={[styles.plate, plate, isPlaced == false && styles.unseen]}
           >
             <View
               style={[
-                looks.fill,
-                looks.shadow,
+                styles.fill,
+                styles.shadow,
                 corners,
                 { opacity: picture.openShare },
               ]}
             />
 
-            <View style={[looks.fill, looks.surface, corners]}>
+            <View style={[styles.fill, styles.surface, corners]}>
               <View
                 style={[
-                  looks.fill,
+                  styles.fill,
                   { backgroundColor: plateColor, opacity: picture.buttonShare },
                 ]}
               />
@@ -291,8 +291,8 @@ export function MorphButtonWindow({
                 onLayout={measurePanel}
                 ref={contentNode}
                 style={[
-                  looks.carried,
-                  looks.content,
+                  styles.carried,
+                  styles.content,
                   insideDirection,
                   {
                     left: contentLeft,
@@ -304,7 +304,7 @@ export function MorphButtonWindow({
                 <ScrollView
                   keyboardShouldPersistTaps="handled"
                   style={[
-                    looks.scroller,
+                    styles.scroller,
                     { maxHeight: windowSize.height - WINDOW_MARGIN * 2 },
                   ]}
                 >
@@ -313,7 +313,7 @@ export function MorphButtonWindow({
                       accessibilityRole="header"
                       collapsable={false}
                       ref={titleNode}
-                      style={[looks.title, isTitleTravelling && looks.unseen]}
+                      style={[styles.title, isTitleTravelling && styles.unseen]}
                     >
                       <MorphTitleWords color={design.foreground}>
                         {title}
@@ -330,8 +330,8 @@ export function MorphButtonWindow({
                   aria-hidden={true}
                   dir={pageDirection}
                   style={[
-                    looks.carried,
-                    looks.untouchable,
+                    styles.carried,
+                    styles.untouchable,
                     insideDirection,
                     {
                       left: from.left - plate.left,
@@ -360,7 +360,12 @@ export function MorphButtonWindow({
               )}
 
               <View
-                style={[looks.fill, looks.rim, corners, { opacity: rimShare }]}
+                style={[
+                  styles.fill,
+                  styles.rim,
+                  corners,
+                  { opacity: rimShare },
+                ]}
               />
             </View>
           </View>
@@ -389,7 +394,7 @@ function TravellingTitle({
   pose,
   buttonShare,
 }: TravellingTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const { left, top, scale } = readTitlePicture({ label, title, pose })
   const place = {
@@ -403,14 +408,14 @@ function TravellingTitle({
   return (
     <View
       aria-hidden={true}
-      style={[looks.carried, looks.untouchable, looks.walkingTitle, place]}
+      style={[styles.carried, styles.untouchable, styles.walkingTitle, place]}
     >
       <View style={{ opacity: 1 - buttonShare }}>
         <MorphTitleWords color={design.foreground}>
           {look.label}
         </MorphTitleWords>
       </View>
-      <View style={[looks.fill, { opacity: buttonShare }]}>
+      <View style={[styles.fill, { opacity: buttonShare }]}>
         <MorphTitleWords color={pickInk(look.variant, design)}>
           {look.label}
         </MorphTitleWords>
@@ -504,8 +509,8 @@ function ignore() {
   return
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       ...StyleSheet.absoluteFill,
     },
@@ -556,9 +561,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 export const PANEL_PADDING = 16
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

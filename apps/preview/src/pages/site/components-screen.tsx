@@ -50,14 +50,14 @@ export function ComponentsScreen() {
   )
 
   return (
-    <View style={looks.page}>
+    <View style={styles.page}>
       <PageTitle title={writeWithComponentCount(en.componentsSearchTitle)} />
 
-      <View style={looks.heading}>
-        <Text aria-level={1} role="heading" style={looks.title}>
+      <View style={styles.heading}>
+        <Text aria-level={1} role="heading" style={styles.title}>
           {en.componentsTitle}
         </Text>
-        <Text style={looks.paragraph}>
+        <Text style={styles.paragraph}>
           {writeWithComponentCount(en.componentsBody)}
         </Text>
       </View>
@@ -105,15 +105,15 @@ interface GallerySectionProps {
 
 function GallerySection({ group, entriesShownFirst }: GallerySectionProps) {
   return (
-    <View id={group.id} style={looks.group}>
-      <View style={looks.groupHeading}>
-        <Text aria-level={2} role="heading" style={looks.groupTitle}>
+    <View id={group.id} style={styles.group}>
+      <View style={styles.groupHeading}>
+        <Text aria-level={2} role="heading" style={styles.groupTitle}>
           {group.title}
         </Text>
-        <Text style={looks.groupLine}>{group.line}</Text>
+        <Text style={styles.groupLine}>{group.line}</Text>
       </View>
 
-      <View style={looks.grid}>
+      <View style={styles.grid}>
         {group.components.map(function showCard(entry) {
           return (
             <GalleryCell
@@ -132,7 +132,7 @@ function GalleryCell({ entry, isShownFirst }: GalleryCellProps) {
   const viewport = useWindowDimensions()
 
   return (
-    <View style={[looks.cell, pickCellWidth(viewport.width)]}>
+    <View style={[styles.cell, pickCellWidth(viewport.width)]}>
       <CatalogueCard
         entry={entry}
         isFarDown={firstEntries.includes(entry) == false}
@@ -144,19 +144,19 @@ function GalleryCell({ entry, isShownFirst }: GalleryCellProps) {
 
 function pickCellWidth(windowWidth: number) {
   if (windowWidth >= 1180) {
-    return looks.thirdCell
+    return styles.thirdCell
   }
 
   if (windowWidth >= 640) {
-    return looks.halfCell
+    return styles.halfCell
   }
 
-  return looks.fullCell
+  return styles.fullCell
 }
 
 const cellGap = 8
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     width: '100%',
     maxWidth: 1100,

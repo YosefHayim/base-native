@@ -64,8 +64,8 @@ export function CountdownExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.codeApi} name={copy.codeName} span="half">
-          <View style={looks.sentence}>
-            <Text style={looks.words}>{copy.codeCaption}</Text>
+          <View style={styles.sentence}>
+            <Text style={styles.words}>{copy.codeCaption}</Text>
             <Countdown
               endsAt={codeReadyAt}
               entrance="none"
@@ -89,7 +89,7 @@ const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 const LONG_AGO = new Date('2024-01-01')
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sentence: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -264,14 +264,14 @@ const slots = (
   />
 )
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     height: 500,
   },
 })
 
 const plants = (
-  <View style={looks.screen}>
+  <View style={styles.screen}>
     <Plants defaultPlantId="fig" />
   </View>
 )

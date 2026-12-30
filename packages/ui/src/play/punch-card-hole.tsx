@@ -2,7 +2,7 @@ import { useEffect, useId } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -53,12 +53,17 @@ export function CardHole({
   fallsAfter,
   onFallEnd,
 }: CardHoleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View style={looks.cell}>
-      <Svg height="100%" style={looks.layer} viewBox="0 0 100 100" width="100%">
+    <View style={styles.cell}>
+      <Svg
+        height="100%"
+        style={styles.layer}
+        viewBox="0 0 100 100"
+        width="100%"
+      >
         <Path
           d="M50 10a40 40 0 1 0 0 80a40 40 0 1 0 0-80z"
           fill="none"
@@ -68,7 +73,7 @@ export function CardHole({
         />
       </Svg>
 
-      <View style={looks.print}>
+      <View style={styles.print}>
         {isReward && (
           <Icon
             color={design.primaryForeground}
@@ -78,7 +83,7 @@ export function CardHole({
           />
         )}
         {isReward == false && (
-          <Text allowFontScaling={false} style={looks.number}>
+          <Text allowFontScaling={false} style={styles.number}>
             {hole + 1}
           </Text>
         )}
@@ -87,7 +92,7 @@ export function CardHole({
       {press != null && (
         <Animated.View
           style={[
-            looks.punch,
+            styles.punch,
             {
               opacity: press,
               transform: [
@@ -119,7 +124,7 @@ export function CardHole({
 
 // What lies under the card shows through, in the shadow of the paper's edge.
 function CutHole({ hole, shape }: { hole: number; shape: PunchHole }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   // A paint address breaks on the colons that useId puts in.
   const clipId = `hole-${useId().replaceAll(':', '')}`
@@ -135,7 +140,7 @@ function CutHole({ hole, shape }: { hole: number; shape: PunchHole }) {
   }
 
   return (
-    <View style={[looks.layer, looks.whole, place]}>
+    <View style={[styles.layer, styles.whole, place]}>
       <Svg height="100%" viewBox="0 0 100 100" width="100%">
         <Defs>
           <ClipPath id={clipId}>
@@ -166,7 +171,7 @@ function CutHole({ hole, shape }: { hole: number; shape: PunchHole }) {
 }
 
 function FallingDot({ hole, shape, fallsAfter, onEnd }: FallingDotProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const timeScale = useTimeScale()
   const progress = useAnimatedValue(0)
@@ -230,7 +235,7 @@ function FallingDot({ hole, shape, fallsAfter, onEnd }: FallingDotProps) {
   }
 
   return (
-    <Animated.View style={[looks.layer, looks.whole, looks.dot, place]}>
+    <Animated.View style={[styles.layer, styles.whole, styles.dot, place]}>
       <Svg height="100%" viewBox="0 0 100 100" width="100%">
         <Path
           d={HOLE_PATHS[shape]}
@@ -244,8 +249,8 @@ function FallingDot({ hole, shape, fallsAfter, onEnd }: FallingDotProps) {
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     cell: {
       flex: 1,
       aspectRatio: 1,
@@ -293,10 +298,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // Steel looks the same in every design.
 const STEEL = '#aeb4bd'
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

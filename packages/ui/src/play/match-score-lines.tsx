@@ -1,6 +1,6 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
@@ -32,15 +32,15 @@ interface TeamBadgeProps {
 // nobody knows yet is an empty place.
 export function TeamBadge({ team, side }: TeamBadgeProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const round = { width: side, height: side, borderRadius: side / 2 }
 
   if (team == null) {
-    return <View style={[looks.badge, looks.emptyBadge, round]} />
+    return <View style={[styles.badge, styles.emptyBadge, round]} />
   }
 
   if (team.picture != null) {
-    return <View style={[looks.badge, round]}>{team.picture}</View>
+    return <View style={[styles.badge, round]}>{team.picture}</View>
   }
 
   const color = readTeamColor(team.color)
@@ -55,8 +55,8 @@ export function TeamBadge({ team, side }: TeamBadgeProps) {
   return (
     <View
       style={[
-        looks.badge,
-        looks.letterBadge,
+        styles.badge,
+        styles.letterBadge,
         round,
         { backgroundColor: plate },
       ]}
@@ -65,7 +65,7 @@ export function TeamBadge({ team, side }: TeamBadgeProps) {
         // The letters belong to the badge, which keeps its size.
         allowFontScaling={false}
         numberOfLines={1}
-        style={[looks.letters, { color: ink, fontSize: side * LETTER_SHARE }]}
+        style={[styles.letters, { color: ink, fontSize: side * LETTER_SHARE }]}
       >
         {readTeamLetters(team)}
       </Text>
@@ -87,7 +87,7 @@ interface TeamLinesProps {
 
 // Two teams below each other, for a list and for a tournament.
 export function TeamLines({ match, ...lineSettings }: TeamLinesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   // Without an opponent there is one line, and not an empty place.
   if (match.status == 'bye') {
@@ -98,14 +98,14 @@ export function TeamLines({ match, ...lineSettings }: TeamLinesProps) {
     }
 
     return (
-      <View style={looks.lines}>
+      <View style={styles.lines}>
         <TeamLine {...lineSettings} match={match} side={onlySide} />
       </View>
     )
   }
 
   return (
-    <View style={looks.lines}>
+    <View style={styles.lines}>
       <TeamLine {...lineSettings} match={match} side="home" />
       <TeamLine {...lineSettings} match={match} side="away" />
     </View>
@@ -126,7 +126,7 @@ function TeamLine({
   locale,
 }: TeamLineProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const team = match[side]
   const score = readShownScore(match)
   const parts = listPartsInRow(match)
@@ -136,22 +136,22 @@ function TeamLine({
   const isFollowed = team != null && team.id == followedTeamId
 
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       <TeamBadge side={LINE_BADGE_SIDE} team={team} />
 
-      <View style={looks.nameRoom}>
+      <View style={styles.nameRoom}>
         <Text
           numberOfLines={1}
           style={[
-            looks.lineName,
-            (hasLost || team == null) && looks.quiet,
-            (hasWon || isFollowed) && looks.strong,
+            styles.lineName,
+            (hasLost || team == null) && styles.quiet,
+            (hasWon || isFollowed) && styles.strong,
           ]}
         >
           {pickTeamName(team, isNarrow, unknownTeams[side])}
         </Text>
         {team?.seed != null && (
-          <Text style={looks.seed}>{writePoints(team.seed, locale)}</Text>
+          <Text style={styles.seed}>{writePoints(team.seed, locale)}</Text>
         )}
       </View>
 
@@ -174,9 +174,9 @@ function TeamLine({
       {score != null && parts.length == 0 && (
         <MovingNumber
           style={[
-            looks.lineScore,
-            hasLost && looks.quiet,
-            hasWon && looks.strong,
+            styles.lineScore,
+            hasLost && styles.quiet,
+            hasWon && styles.strong,
           ]}
           usualEffect="roll"
         >
@@ -196,7 +196,7 @@ interface PartPointsProps {
 // The points of one set. As on a tennis board, the loser of a tie-break shows
 // its points beside the set.
 export function PartPoints({ part, side, locale }: PartPointsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { fontScale } = useWindowDimensions()
   const width = readPartWidth(part) * Math.max(1, fontScale)
   let otherSide: MatchSide = 'home'
@@ -210,15 +210,15 @@ export function PartPoints({ part, side, locale }: PartPointsProps) {
     part.tieBreak != null && part.tieBreak[side] < part.tieBreak[otherSide]
 
   return (
-    <View style={[looks.part, { width }]}>
+    <View style={[styles.part, { width }]}>
       <Text
         numberOfLines={1}
-        style={[looks.partPoints, isAhead && looks.strong]}
+        style={[styles.partPoints, isAhead && styles.strong]}
       >
         {writePoints(part[side], locale)}
       </Text>
       {hasLostTieBreak && (
-        <Text style={looks.tieBreak}>
+        <Text style={styles.tieBreak}>
           {writePoints(part.tieBreak?.[side] ?? 0, locale)}
         </Text>
       )}
@@ -230,8 +230,8 @@ export const LINE_HEIGHT = 28
 const LINE_BADGE_SIDE = 20
 const LETTER_SHARE = 0.36
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     badge: {
       overflow: 'hidden',
       alignItems: 'center',
@@ -317,7 +317,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

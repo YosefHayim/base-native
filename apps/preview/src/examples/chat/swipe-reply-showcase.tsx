@@ -50,16 +50,16 @@ export function SwipeReplyShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        <Text style={styles.hint}>{copy.showcaseHint}</Text>
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.lines}
+        contentContainerStyle={styles.lines}
         onContentSizeChange={scrollToLatest}
         ref={thread}
-        style={looks.thread}
+        style={styles.thread}
       >
         {lines.map(function showLine(line) {
           return <ChatBubble key={line.id} line={line} onReply={setReply} />
@@ -71,7 +71,7 @@ export function SwipeReplyShowcase() {
           words={{ stopReplying: copy.closeQuote }}
           message={reply}
           onRemove={forgetReply}
-          style={looks.quote}
+          style={styles.quote}
         />
         <ChatInput
           entrance="none"
@@ -111,9 +111,9 @@ function ChatBubble({ line, onReply }: ChatBubbleProps) {
         {line.quoted == null && <BubbleContent>{line.text}</BubbleContent>}
 
         {line.quoted != null && (
-          <BubbleContent style={looks.answer}>
+          <BubbleContent style={styles.answer}>
             <ReplyQuote message={line.quoted} variant="primary" />
-            <Text style={looks.answerText}>{line.text}</Text>
+            <Text style={styles.answerText}>{line.text}</Text>
           </BubbleContent>
         )}
       </Bubble>
@@ -123,7 +123,7 @@ function ChatBubble({ line, onReply }: ChatBubbleProps) {
 
 const SHEET_PADDING = 24
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

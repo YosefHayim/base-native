@@ -30,10 +30,10 @@ export function FingerRoom({ margin }: FingerRoomProps) {
     right: -margin,
   }
 
-  return <View style={[looks.room, reachPastEachSide]} />
+  return <View style={[styles.room, reachPastEachSide]} />
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     position: 'absolute',
   },

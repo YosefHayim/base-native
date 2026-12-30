@@ -3,28 +3,28 @@ import { StyleSheet } from 'react-native'
 import { Calendar } from 'touchmade/calendar'
 import { Card } from 'touchmade/card'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 
 const studioDay = new Date(2027, 3, 6)
 
 export function DayPicker() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [chosenDay, setChosenDay] = useState(studioDay)
 
   return (
-    <Card entrance="none" style={looks.card}>
+    <Card entrance="none" style={styles.card}>
       <Calendar
         entrance="none"
         value={chosenDay}
-        style={looks.month}
+        style={styles.month}
         onValueChange={setChosenDay}
       />
     </Card>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Seven roomy days are almost as wide as a phone.
     card: {
       paddingHorizontal: design.captionGap,
@@ -35,7 +35,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

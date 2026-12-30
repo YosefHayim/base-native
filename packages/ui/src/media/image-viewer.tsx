@@ -22,7 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -206,7 +206,7 @@ export function stepPicturePlace(
 }
 
 function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   function handlePress() {
@@ -219,14 +219,14 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
 
   function pickLook({ pressed }: ControlFace) {
     if (isQuiet) {
-      return [looks.control, looks.quiet]
+      return [styles.control, styles.quiet]
     }
 
     if (pressed) {
-      return [looks.control, looks.controlPressed]
+      return [styles.control, styles.controlPressed]
     }
 
-    return looks.control
+    return styles.control
   }
 
   return (
@@ -250,7 +250,7 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
 }
 
 function ShownPicture({ picture }: ShownPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (picture == null) {
     return null
@@ -261,7 +261,7 @@ function ShownPicture({ picture }: ShownPictureProps) {
       <View
         accessibilityLabel={picture.label}
         accessibilityRole="image"
-        style={looks.picture}
+        style={styles.picture}
       >
         {picture.drawing}
       </View>
@@ -275,22 +275,22 @@ function ShownPicture({ picture }: ShownPictureProps) {
       accessibilityLabel={picture.label}
       resizeMode="contain"
       source={address}
-      style={looks.picture}
+      style={styles.picture}
     />
   )
 }
 
 function PictureCaption({ picture }: ShownPictureProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (picture == null) {
     return null
   }
 
   return (
-    <View style={looks.captionLine}>
-      <View style={looks.captionPlate}>
-        <Text style={looks.caption}>{picture.label}</Text>
+    <View style={styles.captionLine}>
+      <View style={styles.captionPlate}>
+        <Text style={styles.caption}>{picture.label}</Text>
       </View>
     </View>
   )
@@ -303,7 +303,7 @@ function PictureWell({
   onLayout,
   panHandlers,
 }: PictureWellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const pictureMotion = readPictureMotion(motion)
 
   return (
@@ -311,11 +311,11 @@ function PictureWell({
       accessibilityLabel={label}
       {...panHandlers}
       onLayout={onLayout}
-      style={looks.pictureWell}
+      style={styles.pictureWell}
     >
       <Animated.View
         pointerEvents="none"
-        style={[looks.pictureFrame, pictureMotion]}
+        style={[styles.pictureFrame, pictureMotion]}
       >
         <ShownPicture picture={picture} />
         <PictureCaption picture={picture} />
@@ -331,7 +331,7 @@ function PictureShell({
   screenStyle,
   children,
 }: PictureShellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const stageFade = readStageFade(fade)
   const room = useModalRoom()
 
@@ -348,7 +348,7 @@ function PictureShell({
         >
           <Animated.View
             style={[
-              looks.screen,
+              styles.screen,
               stageFade,
               { paddingTop: room.top, paddingBottom: room.bottom },
               screenStyle,
@@ -361,14 +361,14 @@ function PictureShell({
 
     case 'frame':
       return (
-        <Animated.View style={[looks.frame, stageFade]}>
+        <Animated.View style={[styles.frame, stageFade]}>
           {children}
         </Animated.View>
       )
 
     case 'parent':
       return (
-        <Animated.View style={[looks.parent, stageFade]}>
+        <Animated.View style={[styles.parent, stageFade]}>
           {children}
         </Animated.View>
       )
@@ -388,7 +388,7 @@ export function ImageViewer({
   style,
   entrance,
 }: ImageViewerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('imageViewer', englishWords, passedWords)
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
@@ -684,7 +684,7 @@ export function ImageViewer({
   }
 
   if (stage == 'parent') {
-    frameStyle = [looks.parent, style]
+    frameStyle = [styles.parent, style]
   }
 
   if (stage == 'screen') {
@@ -699,15 +699,15 @@ export function ImageViewer({
         screenStyle={screenStyle}
         stage={stage}
       >
-        <View style={looks.stage}>
-          <View style={looks.topBar}>
+        <View style={styles.stage}>
+          <View style={styles.topBar}>
             <ViewerControl
               isQuiet={false}
               label={words.close}
               mark="close"
               onPress={handleClosePress}
             />
-            <Text style={looks.placeCaption}>{placeCaption}</Text>
+            <Text style={styles.placeCaption}>{placeCaption}</Text>
           </View>
 
           <PictureWell
@@ -718,7 +718,7 @@ export function ImageViewer({
             picture={picture}
           />
 
-          <View style={looks.bottomBar}>
+          <View style={styles.bottomBar}>
             <ViewerControl
               isQuiet={shownPlace <= 0}
               label={words.earlier}
@@ -731,7 +731,7 @@ export function ImageViewer({
               mark="minus"
               onPress={handleZoomOutPress}
             />
-            <Text style={looks.zoomCaption}>{zoomCaption}</Text>
+            <Text style={styles.zoomCaption}>{zoomCaption}</Text>
             <ViewerControl
               isQuiet={zoom >= MAX_ZOOM}
               label={words.zoomIn}
@@ -754,8 +754,8 @@ export function ImageViewer({
 // Weaker than other disabled controls: on black, half strength still looks ready.
 const QUIET_CONTROL_OPACITY = 0.3
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     screen: {
       flex: 1,
       backgroundColor: design.viewerBackground,
@@ -855,7 +855,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function ignorePlace() {
@@ -1354,4 +1354,4 @@ function readPictureHandlers(
   return pan.panHandlers
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

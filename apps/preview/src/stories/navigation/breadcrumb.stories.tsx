@@ -115,7 +115,7 @@ function startsWithRenovation(name: string) {
 function ArabicTrail() {
   return (
     <DirectionProvider direction="rtl">
-      <View style={looks.arabicPlace}>
+      <View style={styles.arabicPlace}>
         <Breadcrumb
           crumbs={[
             { id: 'home', label: 'الرئيسية' },
@@ -139,7 +139,7 @@ async function startsAtTheRight({ canvas }: PlayStep) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   arabicPlace: {
     width: 200,
   },

@@ -21,7 +21,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -66,7 +66,7 @@ export function MovingBackground({
   children,
   style,
 }: MovingBackgroundProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const isOnScreen = useIsOnScreen(frame)
@@ -82,12 +82,12 @@ export function MovingBackground({
   }
 
   return (
-    <View onLayout={rememberBox} ref={frame} style={[looks.frame, style]}>
+    <View onLayout={rememberBox} ref={frame} style={[styles.frame, style]}>
       {box != null && (
         <View
           aria-hidden
           pointerEvents="none"
-          style={[looks.layer, PHONE_DIRECTION]}
+          style={[styles.layer, PHONE_DIRECTION]}
         >
           <Scene
             box={box}
@@ -201,14 +201,14 @@ function Light({ color, strength, size, place, turn, start }: LightProps) {
 
 // Two sheets of lines drift at two speeds, so they weave like silk.
 function DriftingLines({ box, color, isMoving }: SceneProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const frontTurn = useTurn({ milliseconds: 38_000, isMoving })
   const backTurn = useTurn({ milliseconds: 61_000, isMoving })
 
   return (
     <>
       <LineSheet box={box} color={color} opacity={0.13} turn={backTurn} />
-      <View style={[looks.layer, looks.turnedOver]}>
+      <View style={[styles.layer, styles.turnedOver]}>
         <LineSheet box={box} color={color} opacity={0.26} turn={frontTurn} />
       </View>
       <FadedSides />
@@ -224,7 +224,7 @@ interface LineSheetProps {
 }
 
 function LineSheet({ box, color, opacity, turn }: LineSheetProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { width, height } = box
   const lineIndexes = [...Array.from({ length: LINE_COUNT }).keys()]
 
@@ -235,9 +235,9 @@ function LineSheet({ box, color, opacity, turn }: LineSheetProps) {
 
   return (
     <Animated.View
-      style={[looks.layer, { transform: [{ translateX: place }] }]}
+      style={[styles.layer, { transform: [{ translateX: place }] }]}
     >
-      <Svg height={height} style={looks.wide} width={width * 2}>
+      <Svg height={height} style={styles.wide} width={width * 2}>
         {lineIndexes.map(function drawLine(lineIndex) {
           return (
             <Path
@@ -261,12 +261,12 @@ function LineSheet({ box, color, opacity, turn }: LineSheetProps) {
 }
 
 function FadedSides() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const paintId = `moving-sides-${useId().replaceAll(':', '')}`
 
   return (
-    <Svg height="100%" style={looks.layer} width="100%">
+    <Svg height="100%" style={styles.layer} width="100%">
       <Defs>
         <LinearGradient id={paintId} x1="0" x2="1" y1="0" y2="0">
           <Stop offset="0" stopColor={design.background} stopOpacity={1} />
@@ -281,7 +281,7 @@ function FadedSides() {
 }
 
 function Grain({ box, color, isMoving }: SceneProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const turn = useTurn({ milliseconds: 34_000, isMoving })
   const size = Math.max(box.width, box.height)
@@ -298,7 +298,7 @@ function Grain({ box, color, isMoving }: SceneProps) {
       />
       <Animated.View
         style={[
-          looks.grain,
+          styles.grain,
           describeOrbit({ turn, start: 0.5, reach: GRAIN_MARGIN * 0.9 }),
         ]}
       >
@@ -306,7 +306,7 @@ function Grain({ box, color, isMoving }: SceneProps) {
       </Animated.View>
       <Animated.View
         style={[
-          looks.grain,
+          styles.grain,
           describeOrbit({ turn, start: 0, reach: GRAIN_MARGIN * 0.9 }),
         ]}
       >
@@ -506,8 +506,8 @@ const GRAIN_SIDE = 140
 const GRAIN_COUNT = 4200
 const GRAIN_MARGIN = 24
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       overflow: 'hidden',
       backgroundColor: design.background,
@@ -534,7 +534,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -19,7 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
@@ -98,7 +98,7 @@ export function ScrollProgress({
   style,
   entrance,
 }: ScrollProgressProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords(
     'scrollProgress',
     englishScrollProgressWords,
@@ -110,14 +110,14 @@ export function ScrollProgress({
 
   if (variant == 'ring') {
     return (
-      <Entrance preset={entrance} style={[looks.ring, style]}>
+      <Entrance preset={entrance} style={[styles.ring, style]}>
         <RingButton track={track} words={words} />
       </Entrance>
     )
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.line, style]}>
+    <Entrance preset={entrance} style={[styles.line, style]}>
       <Line track={track} words={words} />
       {variant == 'bar' && <SectionButton track={track} words={words} />}
     </Entrance>
@@ -177,18 +177,18 @@ function Line({ track, words }: PartProps) {
 // The name of the section someone reads. Opens the list of all of them.
 function SectionButton({ track, words }: PartProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const buttonRef = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
   const { sections, sectionId } = useReadingNow(track)
   const { number, title } = findSection(sections, sectionId)
 
   if (sections.length == 0) {
-    return <View style={looks.sectionButton} />
+    return <View style={styles.sectionButton} />
   }
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.sectionButton, pressed && looks.pressed]
+    return [styles.sectionButton, pressed && styles.pressed]
   }
 
   return (
@@ -204,10 +204,12 @@ function SectionButton({ track, words }: PartProps) {
           setIsOpen(true)
         }}
       >
-        <Text numberOfLines={1} style={looks.sectionTitle}>
+        <Text numberOfLines={1} style={styles.sectionTitle}>
           {title}
         </Text>
-        <Text style={looks.sectionCount}>{`${number}/${sections.length}`}</Text>
+        <Text
+          style={styles.sectionCount}
+        >{`${number}/${sections.length}`}</Text>
         <Icon
           color={design.mutedForeground}
           height={16}
@@ -231,7 +233,7 @@ function SectionButton({ track, words }: PartProps) {
 
 // With sections it opens their list, without them it goes back to the top.
 function RingButton({ track, words }: PartProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const buttonRef = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -240,7 +242,7 @@ function RingButton({ track, words }: PartProps) {
   const percentWords = writePercent(words, percent)
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
-    return [looks.ringButton, pressed && looks.pressed]
+    return [styles.ringButton, pressed && styles.pressed]
   }
 
   if (sections.length == 0) {
@@ -276,7 +278,7 @@ function RingButton({ track, words }: PartProps) {
         }}
       >
         <ScrollProgressRing track={track} />
-        <Text allowFontScaling={false} style={looks.ringNumber}>
+        <Text allowFontScaling={false} style={styles.ringNumber}>
           {number}
         </Text>
       </Pressable>
@@ -426,8 +428,8 @@ function writePercent(words: ScrollProgressWords, percent: number) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     line: {
       alignSelf: 'stretch',
     },
@@ -469,7 +471,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

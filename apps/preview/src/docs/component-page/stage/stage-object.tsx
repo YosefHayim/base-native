@@ -62,7 +62,7 @@ export function StageObject(props: StageObjectProps) {
     <WindowBox
       id={isOnDevice ? 'stage-room-of-device' : 'stage-room'}
       ref={viewRef}
-      style={isOnDevice ? looks.roomOfDevice : looks.room}
+      style={isOnDevice ? styles.roomOfDevice : styles.room}
       windowLooks={isOnDevice ? deviceRoomLooks : []}
       onLayout={measure}
     >
@@ -70,14 +70,14 @@ export function StageObject(props: StageObjectProps) {
       <View
         id="stage-glide"
         style={[
-          isOnDevice ? looks.middle : looks.freeObject,
-          device == 'phone' && looks.belowSwitch,
+          isOnDevice ? styles.middle : styles.freeObject,
+          device == 'phone' && styles.belowSwitch,
         ]}
       >
         <View
           key={device}
           id="stage-object"
-          style={[looks.object, isOnDevice == false && looks.freeObject]}
+          style={[styles.object, isOnDevice == false && styles.freeObject]}
         >
           <Piece
             {...props}
@@ -134,7 +134,7 @@ function Piece({
 
   if (device == 'tablet') {
     return (
-      <View dir={stageState.direction} style={looks.windowWithNote}>
+      <View dir={stageState.direction} style={styles.windowWithNote}>
         <Tablet room={windowRoom}>
           <DeviceWindow
             isSeen={true}
@@ -160,7 +160,7 @@ function Piece({
 
   if (playground?.isScreen == true) {
     return (
-      <View style={looks.windowWithNote}>
+      <View style={styles.windowWithNote}>
         <Browser room={windowRoom} title={title} onNoteChange={setNote}>
           {piece}
         </Browser>
@@ -282,7 +282,7 @@ function pickScale(device: StageRoom, room: StageRoom) {
   return (Math.floor(fittedWidth / 2) * 2) / device.width
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   room: {
     width: '100%',
     flexGrow: 1,

@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { tieNoteToField } from './field-note'
@@ -70,11 +70,11 @@ interface FormMessageProps {
 }
 
 export function Form({ children, style, entrance }: FormProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Entrance preset={entrance} style={[looks.column, style]}>
-      <View style={[looks.column, looks.rows]}>{children}</View>
+    <Entrance preset={entrance} style={[styles.column, style]}>
+      <View style={[styles.column, styles.rows]}>{children}</View>
     </Entrance>
   )
 }
@@ -108,27 +108,27 @@ export function FormField({
 }
 
 export function FormItem({ children, style }: FormItemProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.item, style]}>{children}</View>
+  return <View style={[styles.item, style]}>{children}</View>
 }
 
 export function FormLabel({ children, style }: FormLabelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fieldShare = useFormField()
 
   if (fieldShare.error == null) {
     return (
-      <View style={looks.labelRow}>
-        <Text style={[looks.label, style]}>{children}</Text>
+      <View style={styles.labelRow}>
+        <Text style={[styles.label, style]}>{children}</Text>
       </View>
     )
   }
 
   return (
-    <View style={looks.labelRow}>
-      <Text style={[looks.label, style]}>{children}</Text>
-      <Text accessibilityRole="alert" style={looks.labelError}>
+    <View style={styles.labelRow}>
+      <Text style={[styles.label, style]}>{children}</Text>
+      <Text accessibilityRole="alert" style={styles.labelError}>
         {fieldShare.error}
       </Text>
     </View>
@@ -146,17 +146,17 @@ export function FormControl({ children, style }: FormControlProps) {
 }
 
 export function FormDescription({ children, style }: FormDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (children == null) {
     return null
   }
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 function FormMessageFromField({ style }: FormMessageFromFieldProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fieldShare = useFormField()
 
   const messageId = useTiedMessage(fieldShare.error)
@@ -166,14 +166,14 @@ function FormMessageFromField({ style }: FormMessageFromFieldProps) {
   }
 
   return (
-    <Text nativeID={messageId} style={[looks.message, style]}>
+    <Text nativeID={messageId} style={[styles.message, style]}>
       {fieldShare.error}
     </Text>
   )
 }
 
 export function FormMessage({ children, style }: FormMessageProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const messageId = useTiedMessage(children)
 
   if (children == null) {
@@ -181,7 +181,7 @@ export function FormMessage({ children, style }: FormMessageProps) {
   }
 
   return (
-    <Text nativeID={messageId} style={[looks.message, style]}>
+    <Text nativeID={messageId} style={[styles.message, style]}>
       {children}
     </Text>
   )
@@ -209,8 +209,8 @@ function useTiedMessage(message: ReactNode): string {
 
 const FULL_WIDTH = '100%'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     column: {
       flexDirection: 'column',
       width: FULL_WIDTH,
@@ -249,7 +249,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 export function useFormField(): FormFieldShare {
@@ -268,4 +268,4 @@ const SharedFormControl = createContext<RefObject<ViewInstance | null> | null>(
   null,
 )
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

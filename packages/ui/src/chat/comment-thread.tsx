@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
@@ -85,7 +85,7 @@ export function CommentThread({
   words: passedWords,
   style,
 }: CommentThreadProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('commentThread', englishCommentWords, passedWords)
 
   const [comments, setComments] = useOwnValue(passedComments, defaultComments)
@@ -299,7 +299,7 @@ export function CommentThread({
   }
 
   return (
-    <View {...pressParts} style={[looks.thread, style]}>
+    <View {...pressParts} style={[styles.thread, style]}>
       <Announcement words={spokenState} />
 
       <CrossFade name={view}>
@@ -315,7 +315,7 @@ export function CommentThread({
             />
 
             {isUnfolded && (
-              <View style={[looks.comments, looks.resolvedComments]}>
+              <View style={[styles.comments, styles.resolvedComments]}>
                 {comments.map(function showComment(comment, position) {
                   return renderComment(comment, position < comments.length - 1)
                 })}
@@ -335,16 +335,16 @@ export function CommentThread({
               quote={quote}
             />
 
-            <View style={looks.comments}>
+            <View style={styles.comments}>
               {opening != null &&
                 renderComment(opening, answers.length > 0 || canAnswer)}
 
               {hiddenCount > 0 && (
-                <View style={looks.fold}>
-                  <View style={looks.foldDots}>
-                    <View style={looks.foldDot} />
-                    <View style={looks.foldDot} />
-                    <View style={looks.foldDot} />
+                <View style={styles.fold}>
+                  <View style={styles.foldDots}>
+                    <View style={styles.foldDot} />
+                    <View style={styles.foldDot} />
+                    <View style={styles.foldDot} />
                   </View>
                   <QuietButton
                     label={words.formatEarlier(hiddenCount)}
@@ -360,12 +360,12 @@ export function CommentThread({
               })}
 
               {user != null && (
-                <View style={looks.reply}>
-                  <View style={looks.replyFace}>
+                <View style={styles.reply}>
+                  <View style={styles.replyFace}>
                     <CommentFace author={user} />
                   </View>
 
-                  <View style={looks.replyField}>
+                  <View style={styles.replyField}>
                     <CommentField
                       label={fieldLabel}
                       onSend={sendDraft}
@@ -373,7 +373,7 @@ export function CommentThread({
                       text={draft}
                     >
                       {hasWords(draft) && (
-                        <View style={looks.sendButtons}>
+                        <View style={styles.sendButtons}>
                           {opening != null && (
                             <Button
                               entrance="none"
@@ -420,7 +420,7 @@ function ThreadHeading({
   onResolve,
   words,
 }: ThreadHeadingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   if (quote == null && number == null && canResolve == false) {
@@ -428,19 +428,19 @@ function ThreadHeading({
   }
 
   function pickResolveLook({ pressed }: PressableStateCallbackType) {
-    return [looks.resolve, pressed && looks.resolvePressed]
+    return [styles.resolve, pressed && styles.resolvePressed]
   }
 
   return (
-    <View style={looks.heading}>
+    <View style={styles.heading}>
       <Pressable
         accessibilityRole="button"
         disabled={onQuotePress == null}
         onPress={onQuotePress}
-        style={looks.about}
+        style={styles.about}
       >
         {number != null && <ThreadNumber number={number} />}
-        <Text numberOfLines={2} style={looks.quote}>
+        <Text numberOfLines={2} style={styles.quote}>
           {quote}
         </Text>
       </Pressable>
@@ -469,11 +469,11 @@ interface ThreadNumberProps {
 }
 
 function ThreadNumber({ number }: ThreadNumberProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View style={looks.numberPlate}>
-      <Text style={looks.number}>{number}</Text>
+    <View style={styles.numberPlate}>
+      <Text style={styles.number}>{number}</Text>
     </View>
   )
 }
@@ -496,18 +496,18 @@ function ResolvedLine({
   onReopen,
   words,
 }: ResolvedLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
-    <View style={looks.resolvedLine}>
+    <View style={styles.resolvedLine}>
       <Pressable
         accessibilityRole="button"
         aria-expanded={isUnfolded}
         onPress={onPress}
-        style={looks.resolvedPress}
+        style={styles.resolvedPress}
       >
-        <View style={looks.resolvedCheck}>
+        <View style={styles.resolvedCheck}>
           <Icon
             color={design.background}
             height={13}
@@ -517,13 +517,13 @@ function ResolvedLine({
           />
         </View>
 
-        <View style={looks.resolvedWords}>
-          <Text style={looks.resolvedTitle}>
+        <View style={styles.resolvedWords}>
+          <Text style={styles.resolvedTitle}>
             {words.resolved}
-            <Text style={looks.resolvedCount}>{`  ${commentCount}`}</Text>
+            <Text style={styles.resolvedCount}>{`  ${commentCount}`}</Text>
           </Text>
           {note != null && (
-            <Text numberOfLines={2} style={looks.resolvedNote}>
+            <Text numberOfLines={2} style={styles.resolvedNote}>
               {note}
             </Text>
           )}
@@ -547,8 +547,8 @@ const TOUCH_SIDE = 44
 const FACE_ROOM = 32
 const PADDING = 16
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     thread: {
       width: '100%',
       overflow: 'hidden',
@@ -697,7 +697,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

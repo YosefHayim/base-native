@@ -264,7 +264,7 @@ async function moveByKeyboard(step: PlayStep) {
 
 function showWideWave() {
   return (
-    <View style={looks.wide}>
+    <View style={styles.wide}>
       <AudioPlayer
         levels={[0.2, 0.8, 0.4]}
         onSeek={heardSeek}
@@ -277,7 +277,7 @@ function showWideWave() {
 
 function showNarrowPlayer() {
   return (
-    <DirectionProvider direction="rtl" entrance="none" style={looks.narrow}>
+    <DirectionProvider direction="rtl" entrance="none" style={styles.narrow}>
       <AudioPlayer
         chapters={talkChapters}
         levels={[0.2, 0.8, 0.4]}
@@ -388,7 +388,7 @@ function forgetCalls() {
 
 const SLOW = { timeout: 4000 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     width: 300,
   },

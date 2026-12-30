@@ -18,9 +18,9 @@ export function DropToAddShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.heading}</Text>
-        <Text style={looks.line}>{copy.showcase.line}</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>{copy.showcase.heading}</Text>
+        <Text style={styles.line}>{copy.showcase.line}</Text>
       </View>
 
       <DropToAdd
@@ -55,7 +55,7 @@ function pickNextIdea({ items }: NewItemPlace<Plan>): Plan {
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 4,
   },

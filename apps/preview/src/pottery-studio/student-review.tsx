@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native'
 import { Card } from 'touchmade/card'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
 import { RatingStars } from 'touchmade/rating-stars'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 
 export function StudentReview() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return (
@@ -19,14 +19,14 @@ export function StudentReview() {
         size="sm"
         value={5}
       />
-      <Text style={looks.review}>{copy.review}</Text>
-      <Text style={looks.student}>{copy.reviewStudent}</Text>
+      <Text style={styles.review}>{copy.review}</Text>
+      <Text style={styles.student}>{copy.reviewStudent}</Text>
     </Card>
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     review: {
       color: design.foreground,
       fontSize: design.bodySize,
@@ -38,7 +38,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -28,7 +28,7 @@ export function Strips({ children, documentSize, fed, fall }: StripsProps) {
   })
 
   return (
-    <View aria-hidden inert style={[looks.strips, { width, height }]}>
+    <View aria-hidden inert style={[styles.strips, { width, height }]}>
       {cutStrips(width).map(function hangStrip(strip) {
         const sway = fed.interpolate({
           inputRange: [0, height],
@@ -47,7 +47,7 @@ export function Strips({ children, documentSize, fed, fall }: StripsProps) {
           <Animated.View
             key={strip.id}
             style={[
-              looks.strip,
+              styles.strip,
               {
                 left: strip.left,
                 width: strip.width,
@@ -80,7 +80,7 @@ export function Strips({ children, documentSize, fed, fall }: StripsProps) {
 const FALL_SHARE = 0.6
 const FALL_WAY = 420
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   strips: {
     position: 'absolute',
     top: 0,

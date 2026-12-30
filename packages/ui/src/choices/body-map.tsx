@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -104,7 +104,7 @@ export function BodyMap({
   const leftLabel = words.leftLetter
   const rightLabel = words.rightLetter
   const levelLabels = passedLevelLabels ?? listLevelNames(levels, words)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [shownValue, changeValue] = useOwnValue(
     value,
     defaultValue,
@@ -197,7 +197,7 @@ export function BodyMap({
     <View
       accessibilityLabel={words.mapName}
       role="group"
-      style={[looks.frame, style]}
+      style={[styles.frame, style]}
     >
       <View dir="ltr" style={[figureSize, PHONE_DIRECTION]}>
         {BODY_AREAS[shownSide].map(function renderAreaButton(area) {
@@ -218,12 +218,12 @@ export function BodyMap({
           aria-hidden
           importantForAccessibility="no-hide-descendants"
           pointerEvents="none"
-          style={looks.cover}
+          style={styles.cover}
         >
-          <Animated.View style={[looks.cover, describeFrontTurn(turn)]}>
+          <Animated.View style={[styles.cover, describeFrontTurn(turn)]}>
             {renderFigure('front')}
           </Animated.View>
-          <Animated.View style={[looks.cover, describeBackTurn(turn)]}>
+          <Animated.View style={[styles.cover, describeBackTurn(turn)]}>
             {renderFigure('back')}
           </Animated.View>
         </View>
@@ -238,7 +238,7 @@ export function BodyMap({
             onResponderRelease={finishTouch}
             onResponderTerminate={hideTouch}
             onStartShouldSetResponder={acceptTouch}
-            style={[looks.cover, looks.touchPlace]}
+            style={[styles.cover, styles.touchPlace]}
           />
         )}
       </View>
@@ -267,7 +267,7 @@ function AreaButton({
   onPress,
   onFocusChange,
 }: AreaButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const scale = height / FIGURE_BOX.height
   const [across, down] = area.middle
   const place = {
@@ -295,7 +295,7 @@ function AreaButton({
       onBlur={handleBlur}
       onFocus={handleFocus}
       onPress={handlePress}
-      style={[looks.areaButton, place]}
+      style={[styles.areaButton, place]}
     />
   )
 }
@@ -307,12 +307,12 @@ function TurnRow({
   rightLabel,
   onTurn,
 }: TurnRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isFront = side == 'front'
 
   return (
-    <View dir="ltr" style={[looks.turnRow, PHONE_DIRECTION]}>
-      <Text style={looks.sideMark}>
+    <View dir="ltr" style={[styles.turnRow, PHONE_DIRECTION]}>
+      <Text style={styles.sideMark}>
         {pickMark(isFront, rightLabel, leftLabel)}
       </Text>
 
@@ -321,13 +321,13 @@ function TurnRow({
         accessibilityRole="button"
         hitSlop={8}
         onPress={onTurn}
-        style={looks.turnButton}
+        style={styles.turnButton}
       >
         <Icon color="foreground" height={15} name="refresh" width={15} />
-        <Text style={looks.turnLabel}>{turnLabel}</Text>
+        <Text style={styles.turnLabel}>{turnLabel}</Text>
       </Pressable>
 
-      <Text style={looks.sideMark}>
+      <Text style={styles.sideMark}>
         {pickMark(isFront, leftLabel, rightLabel)}
       </Text>
     </View>
@@ -343,8 +343,8 @@ const BUTTON_SIDE = 24
 const TURN_MILLISECONDS = 620
 const EYE_DISTANCE = 1400
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignItems: 'center',
       gap: 16,
@@ -397,7 +397,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function useTurn(side: BodySide) {
@@ -510,4 +510,4 @@ function pickMark(isFront: boolean, frontMark: string, backMark: string) {
   return backMark
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -11,12 +11,12 @@ export function ReceiptPrinterCardPicture() {
     <ReceiptPrinter
       lines={CARD_PICTURE_LINES}
       printing={false}
-      style={looks.sample}
+      style={styles.sample}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: 220,
   },

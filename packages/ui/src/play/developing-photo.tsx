@@ -20,7 +20,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { KEEP_FINGER } from '../device/keep-finger'
@@ -83,7 +83,7 @@ export function DevelopingPhoto({
   words: passedWords,
   style,
 }: DevelopingPhotoProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('developingPhoto', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
 
@@ -407,16 +407,16 @@ export function DevelopingPhoto({
   // Without a view of its own on an iPhone, the half of a turned print that is
   // further away goes behind the page, and takes the words around it along.
   return (
-    <View collapsable={false} style={[looks.place, pickWidth(size), style]}>
-      <Animated.View style={[looks.sheet, swing]} {...shakeTouches}>
-        <View style={looks.margins}>
-          <View style={[looks.window, { aspectRatio: ratio }]}>
+    <View collapsable={false} style={[styles.place, pickWidth(size), style]}>
+      <Animated.View style={[styles.sheet, swing]} {...shakeTouches}>
+        <View style={styles.margins}>
+          <View style={[styles.window, { aspectRatio: ratio }]}>
             {isFailed == false && (
               <View
                 accessibilityLabel={describePicture()}
                 accessibilityRole="image"
                 accessible={true}
-                style={[looks.layer, looks.mixing]}
+                style={[styles.layer, styles.mixing]}
               >
                 {source != null && (
                   <Image
@@ -430,7 +430,7 @@ export function DevelopingPhoto({
                   />
                 )}
                 {source == null && (
-                  <View aria-hidden={true} style={looks.layer}>
+                  <View aria-hidden={true} style={styles.layer}>
                     {children}
                   </View>
                 )}
@@ -447,17 +447,17 @@ export function DevelopingPhoto({
               <View
                 ref={failure}
                 onFocus={noteFailureFocus}
-                style={[looks.layer, looks.failure]}
+                style={[styles.layer, styles.failure]}
                 tabIndex={-1}
               >
-                <Text style={looks.failureWords}>{words.failed}</Text>
+                <Text style={styles.failureWords}>{words.failed}</Text>
                 {(isBroken || onRetry != null) && (
                   <Button
                     entrance="none"
                     label={words.tryAgain}
                     onPress={tryAgain}
                     size="sm"
-                    style={looks.tryAgain}
+                    style={styles.tryAgain}
                     variant="secondary"
                   />
                 )}
@@ -465,9 +465,9 @@ export function DevelopingPhoto({
             )}
           </View>
 
-          <View style={[looks.lowerEdge, pickLowerEdge(size)]}>
+          <View style={[styles.lowerEdge, pickLowerEdge(size)]}>
             {caption != null && (
-              <Text style={[looks.caption, pickCaption(size)]}>{caption}</Text>
+              <Text style={[styles.caption, pickCaption(size)]}>{caption}</Text>
             )}
           </View>
         </View>
@@ -480,7 +480,7 @@ export function DevelopingPhoto({
             onBlur={noteShakeBlur}
             onFocus={noteShakeFocus}
             onPress={shakeOnce}
-            style={looks.pressArea}
+            style={styles.pressArea}
           />
         )}
       </Animated.View>
@@ -598,8 +598,8 @@ const sizeLooks = StyleSheet.create({
   largeCaption: { fontSize: 16, lineHeight: 22 },
 })
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     place: {
       maxWidth: '100%',
     },
@@ -670,7 +670,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

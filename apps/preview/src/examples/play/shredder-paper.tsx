@@ -10,15 +10,15 @@ interface NoteProps {
 
 export function Letter() {
   return (
-    <View style={looks.paper}>
-      <View style={looks.head}>
-        <Text style={looks.company}>{copy.showcase.company}</Text>
-        <Text style={looks.date}>{copy.showcase.date}</Text>
+    <View style={styles.paper}>
+      <View style={styles.head}>
+        <Text style={styles.company}>{copy.showcase.company}</Text>
+        <Text style={styles.date}>{copy.showcase.date}</Text>
       </View>
-      <Text style={looks.title}>{copy.showcase.paperTitle}</Text>
+      <Text style={styles.title}>{copy.showcase.paperTitle}</Text>
       {copy.showcase.lines.map(function showLine(line) {
         return (
-          <Text key={line} style={looks.line}>
+          <Text key={line} style={styles.line}>
             {line}
           </Text>
         )
@@ -29,14 +29,14 @@ export function Letter() {
 
 export function Note({ title, text }: NoteProps) {
   return (
-    <View style={looks.paper}>
-      <Text style={looks.title}>{title}</Text>
-      <Text style={looks.line}>{text}</Text>
+    <View style={styles.paper}>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.line}>{text}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   paper: {
     gap: 8,
     padding: 18,

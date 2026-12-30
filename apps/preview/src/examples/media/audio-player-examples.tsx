@@ -78,7 +78,7 @@ export function AudioPlayerExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="full">
-          <View style={looks.hebrew}>
+          <View style={styles.hebrew}>
             <DirectionProvider direction="rtl">
               <AudioPlayer
                 chapters={copy.hebrewParts}
@@ -108,7 +108,7 @@ export function AudioPlayerExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   hebrew: {
     width: '100%',
     maxWidth: 420,

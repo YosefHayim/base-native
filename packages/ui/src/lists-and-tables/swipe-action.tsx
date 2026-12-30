@@ -14,7 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { keepBetween } from '../device/keep-between'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -115,7 +115,7 @@ export function SwipeAction({
   entrance,
   style,
 }: SwipeActionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const direction = pickSwipeDirection(isRightToLeft)
@@ -473,16 +473,16 @@ export function SwipeAction({
 
   function showSwipeButton(button: SwipeButton, isReachable: boolean) {
     const variant = pickButtonVariant(button.variant)
-    const plate = pickButtonPlate(variant, looks)
-    const labelLook = pickButtonLabel(variant, looks)
+    const plate = pickButtonPlate(variant, styles)
+    const labelLook = pickButtonLabel(variant, styles)
     const ring = { outlineColor: labelLook.color }
 
     function pickPressedLook({ pressed }: { pressed: boolean }) {
       if (pressed) {
-        return [looks.menuButton, plate, ring, looks.pressed]
+        return [styles.menuButton, plate, ring, styles.pressed]
       }
 
-      return [looks.menuButton, plate, ring]
+      return [styles.menuButton, plate, ring]
     }
 
     function handlePressMenuButton() {
@@ -534,19 +534,19 @@ export function SwipeAction({
     transform: [{ translateX: Animated.multiply(wordShift, direction) }],
   }
   const dragHandlers = pickPanHandlers(pan)
-  const shellLook = [looks.shell, style]
-  const clipLook = [looks.clip, pickFaceVisibility(isFacePlaced, looks)]
-  const faceLook = pickFaceWidth(clipWidth, looks)
+  const shellLook = [styles.shell, style]
+  const clipLook = [styles.clip, pickFaceVisibility(isFacePlaced, styles)]
+  const faceLook = pickFaceWidth(clipWidth, styles)
 
   // Menus sit beside the plate. The clip hides whichever side is still shut.
   return (
     <Entrance preset={entrance} style={shellLook}>
       <View onLayout={handleClipLayout} style={clipLook}>
-        <Animated.View style={[looks.track, trackLook]}>
+        <Animated.View style={[styles.track, trackLook]}>
           <View
             aria-hidden={shownRest != 'leading'}
             onLayout={handleLeadingLayout}
-            style={looks.leadingStrip}
+            style={styles.leadingStrip}
           >
             {leadingButtons.map(showLeadingButton)}
           </View>
@@ -561,11 +561,11 @@ export function SwipeAction({
               onPress={handleFacePress}
               onPressIn={forgetSwipe}
               ref={faceRef}
-              style={looks.facePress}
+              style={styles.facePress}
             >
-              <Animated.View style={[looks.words, wordLook]}>
-                <Text style={looks.title}>{title}</Text>
-                <Text style={looks.detail}>{description}</Text>
+              <Animated.View style={[styles.words, wordLook]}>
+                <Text style={styles.title}>{title}</Text>
+                <Text style={styles.detail}>{description}</Text>
               </Animated.View>
             </Pressable>
           </View>
@@ -573,7 +573,7 @@ export function SwipeAction({
           <View
             aria-hidden={shownRest != 'trailing'}
             onLayout={handleTrailingLayout}
-            style={looks.trailingStrip}
+            style={styles.trailingStrip}
           >
             {trailingButtons.map(showTrailingButton)}
           </View>
@@ -583,8 +583,8 @@ export function SwipeAction({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     shell: {
       width: FULL_STRETCH,
       maxWidth: FULL_STRETCH,
@@ -683,10 +683,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickLeadingRest(
   offset: number,
@@ -789,46 +789,46 @@ function isSwipeUnmeasured(
   return false
 }
 
-function pickFaceWidth(clipWidth: number, looks: Looks) {
+function pickFaceWidth(clipWidth: number, styles: Styles) {
   if (clipWidth <= 0) {
-    return looks.face
+    return styles.face
   }
 
   const innerWidth = clipWidth - BORDER_WIDTH * 2
 
-  return [looks.face, placeFaceWidth(innerWidth)]
+  return [styles.face, placeFaceWidth(innerWidth)]
 }
 
 function placeFaceWidth(innerWidth: number): ViewStyle {
   return { width: innerWidth }
 }
 
-function pickButtonPlate(variant: SwipeButtonVariant, looks: Looks) {
+function pickButtonPlate(variant: SwipeButtonVariant, styles: Styles) {
   switch (variant) {
     case 'destructive':
-      return looks.destructivePlate
+      return styles.destructivePlate
 
     case 'default':
-      return looks.defaultPlate
+      return styles.defaultPlate
   }
 }
 
-function pickButtonLabel(variant: SwipeButtonVariant, looks: Looks) {
+function pickButtonLabel(variant: SwipeButtonVariant, styles: Styles) {
   switch (variant) {
     case 'destructive':
-      return looks.destructiveLabel
+      return styles.destructiveLabel
 
     case 'default':
-      return looks.defaultLabel
+      return styles.defaultLabel
   }
 }
 
-function pickFaceVisibility(isFacePlaced: boolean, looks: Looks) {
+function pickFaceVisibility(isFacePlaced: boolean, styles: Styles) {
   if (isFacePlaced == false) {
-    return looks.hidden
+    return styles.hidden
   }
 
-  return looks.shown
+  return styles.shown
 }
 
 function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
@@ -871,4 +871,4 @@ function glideFace(offset: Animated.Value, target: number, timeScale: number) {
   motion.start()
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

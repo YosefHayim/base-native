@@ -7,7 +7,7 @@ import copy from '@/copy/text-link.json'
 
 export function TextLinkCardPicture() {
   return (
-    <Text style={looks.words}>
+    <Text style={styles.words}>
       {copy.outsideBefore}
       <TextLink href="https://example.com">{copy.outsideLink}</TextLink>
       {copy.outsideAfter}
@@ -15,7 +15,7 @@ export function TextLinkCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     width: 200,
     color: design.mutedForeground,

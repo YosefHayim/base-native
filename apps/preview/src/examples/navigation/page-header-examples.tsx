@@ -26,7 +26,7 @@ export function PageHeaderExamples() {
     <ExampleBoard>
       <ExampleGroup note={copy.scrollingNote} title={copy.scrollingTitle}>
         <ExampleCase api={copy.plainApi} name={copy.plainName} span="half">
-          <View style={looks.screen}>
+          <View style={styles.screen}>
             <PageHeader
               crumbs={copy.expensesCrumbs}
               description={copy.expensesLine}
@@ -34,7 +34,7 @@ export function PageHeaderExamples() {
               primaryLabel={copy.addExpense}
               title={copy.expensesTitle}
             >
-              <View style={looks.page}>
+              <View style={styles.page}>
                 {copy.expenses.map(function showExpense(expense) {
                   return <ListRow key={expense.label} {...expense} />
                 })}
@@ -58,7 +58,7 @@ export function PageHeaderExamples() {
               <View
                 accessibilityLabel={copy.headlandLabel}
                 accessibilityRole="image"
-                style={looks.picture}
+                style={styles.picture}
               >
                 <MadeiraPicture place="headland" />
               </View>
@@ -80,7 +80,7 @@ function PhotoPage() {
   const photoNumbers = Array.from({ length: PHOTO_COUNT }, countFromOne)
 
   return (
-    <View style={looks.screen}>
+    <View style={styles.screen}>
       <PageHeader
         description={copy.listLine}
         entrance="none"
@@ -88,7 +88,7 @@ function PhotoPage() {
           <View
             accessibilityLabel={copy.photosPictureLabel}
             accessibilityRole="image"
-            style={looks.picture}
+            style={styles.picture}
           >
             <MadeiraPicture place="peaks" />
           </View>
@@ -120,7 +120,7 @@ function showPhotoRow({ item: photoNumber }: ListRenderItemInfo<number>) {
   const day = FIRST_DAY + Math.floor(photoNumber / PHOTOS_A_DAY)
 
   return (
-    <View style={looks.photoRow}>
+    <View style={styles.photoRow}>
       <ListRow
         detail={`${day} July`}
         label={`${copy.listRow} ${photoNumber}`}
@@ -136,14 +136,14 @@ interface ListRowProps {
 
 function ListRow({ label, detail }: ListRowProps) {
   return (
-    <View style={looks.row}>
-      <Text style={looks.words}>{label}</Text>
-      <Text style={looks.detail}>{detail}</Text>
+    <View style={styles.row}>
+      <Text style={styles.words}>{label}</Text>
+      <Text style={styles.detail}>{detail}</Text>
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     width: '100%',
     maxWidth: 360,

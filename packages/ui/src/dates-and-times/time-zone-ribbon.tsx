@@ -11,7 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -124,7 +124,7 @@ export function TimeZoneRibbon({
   disabled = false,
   style,
 }: TimeZoneRibbonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('timeZoneRibbon', englishWords, {
     ...passedWords,
     time: label ?? passedWords?.time,
@@ -383,7 +383,7 @@ export function TimeZoneRibbon({
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onLayout={rememberWidth}
-        style={[looks.frame, disabled && looks.disabled]}
+        style={[styles.frame, disabled && styles.disabled]}
         tabIndex={pickTabIndex(disabled)}
         {...pictureTouches}
       >
@@ -403,8 +403,8 @@ export function TimeZoneRibbon({
           )
         })}
 
-        <View style={looks.line}>
-          <View style={looks.lineHead} />
+        <View style={styles.line}>
+          <View style={styles.lineHead} />
         </View>
       </View>
     </View>
@@ -412,13 +412,13 @@ export function TimeZoneRibbon({
 }
 
 function SharedBands({ cities, dayWidth, slide }: SharedBandsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const minuteWidth = dayWidth / MINUTES_IN_DAY
 
   return (
-    <View style={looks.bandWindow}>
+    <View style={styles.bandWindow}>
       <Animated.View
-        style={[looks.sheet, { transform: [{ translateX: slide }] }]}
+        style={[styles.sheet, { transform: [{ translateX: slide }] }]}
       >
         {listSharedHours(cities).map(function showBand({ start, end }) {
           const bandPlace = {
@@ -426,7 +426,7 @@ function SharedBands({ cities, dayWidth, slide }: SharedBandsProps) {
             width: (end - start) * minuteWidth,
           }
 
-          return <View key={start} style={[looks.band, bandPlace]} />
+          return <View key={start} style={[styles.band, bandPlace]} />
         })}
       </Animated.View>
     </View>
@@ -444,28 +444,28 @@ function CityRow({
   hourCycle,
   value,
 }: CityRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const direction = useReadingDirection()
   const firstMidnight = readFirstMidnight(city, homeCity)
 
   return (
-    <View style={looks.row}>
-      <View style={looks.heading}>
-        <Text numberOfLines={1} style={looks.name}>
+    <View style={styles.row}>
+      <View style={styles.heading}>
+        <Text numberOfLines={1} style={styles.name}>
           {city.name}
         </Text>
 
-        <Text numberOfLines={1} style={looks.timePlace}>
-          <Text style={looks.dayLabel}>{dayLabel}</Text>
-          <Text style={[looks.time, isAtWork == false && looks.timeOffWork]}>
+        <Text numberOfLines={1} style={styles.timePlace}>
+          <Text style={styles.dayLabel}>{dayLabel}</Text>
+          <Text style={[styles.time, isAtWork == false && styles.timeOffWork]}>
             {`  ${time}`}
           </Text>
         </Text>
       </View>
 
-      <View style={looks.ribbon}>
+      <View style={styles.ribbon}>
         <Animated.View
-          style={[looks.sheet, { transform: [{ translateX: slide }] }]}
+          style={[styles.sheet, { transform: [{ translateX: slide }] }]}
         >
           {[0, 1, 2].map(function showDay(dayPlace) {
             return (
@@ -482,8 +482,8 @@ function CityRow({
           })}
         </Animated.View>
 
-        <View style={looks.light} />
-        <View style={looks.cut} />
+        <View style={styles.light} />
+        <View style={styles.cut} />
       </View>
     </View>
   )
@@ -504,8 +504,8 @@ const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const LIGHT_ON_RIBBON =
   'inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -6px 10px -6px rgba(20, 18, 40, 0.28)'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 14,
@@ -628,7 +628,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 // For the words around the ribbon, such as "This time suits everyone".
@@ -691,4 +691,4 @@ function useReadingDirection(): Direction {
   return 'ltr'
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

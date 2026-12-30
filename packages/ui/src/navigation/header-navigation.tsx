@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import { Button, type ButtonVariant } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -86,7 +86,7 @@ export function HeaderNavigation({
   const [ownWidth, setOwnWidth] = useState<number | null>(null)
   const headerRef = useRef<ViewInstance | null>(null)
   const window = useWindowDimensions()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   const linkName = currentLinkName ?? links[0]?.name ?? ''
   // The app may show a page that isn't in the menu. Then no link is current.
@@ -136,12 +136,12 @@ export function HeaderNavigation({
   const linkRow = (
     <TravellingMarkRoom
       inFront
-      markStyle={looks.sheet}
+      markStyle={styles.sheet}
       radius={0}
       style={[
-        looks.links,
-        hasRoomForLinks && looks.linksBesideName,
-        hasRoomForLinks == false && looks.linksBelowName,
+        styles.links,
+        hasRoomForLinks && styles.linksBesideName,
+        hasRoomForLinks == false && styles.linksBelowName,
       ]}
     >
       {links.map(function showLink({ name }) {
@@ -158,22 +158,22 @@ export function HeaderNavigation({
   )
 
   return (
-    <Entrance preset={entrance} style={[looks.fullWidth, style]}>
+    <Entrance preset={entrance} style={[styles.fullWidth, style]}>
       <View
         ref={headerRef}
-        style={[looks.header, hasSecondTier == false && looks.closedHeader]}
+        style={[styles.header, hasSecondTier == false && styles.closedHeader]}
         onLayout={rememberWidth}
       >
-        <View style={looks.bar}>
-          <View style={looks.names}>
-            <Text numberOfLines={1} style={looks.productName}>
+        <View style={styles.bar}>
+          <View style={styles.names}>
+            <Text numberOfLines={1} style={styles.productName}>
               {productName}
             </Text>
             <Text
               accessibilityLabel={nameWithChoice(currentCaption, linkName)}
               accessibilityLiveRegion="polite"
               numberOfLines={1}
-              style={looks.currentName}
+              style={styles.currentName}
             >
               {linkName}
             </Text>
@@ -181,7 +181,7 @@ export function HeaderNavigation({
 
           {hasRoomForLinks && linkRow}
 
-          <View style={looks.actions}>
+          <View style={styles.actions}>
             {hasRoomForActions &&
               actions.map(function showAction({ label, variant, onPress }) {
                 return (
@@ -215,9 +215,9 @@ export function HeaderNavigation({
 
       {hasSecondTier && (
         <TravellingMarkRoom
-          markStyle={looks.underline}
+          markStyle={styles.underline}
           radius={0}
-          style={looks.secondTier}
+          style={styles.secondTier}
         >
           {sublinkNames.map(function showSublink(name) {
             return (
@@ -242,11 +242,11 @@ interface HeaderLinkProps {
 }
 
 function HeaderLink({ isCurrent, name, onPick }: HeaderLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { stopRef, hasOwnMark } = useMarkStop(
     isCurrent,
-    <View style={looks.linkOnMark}>
-      <View style={looks.sheetEdge} />
+    <View style={styles.linkOnMark}>
+      <View style={styles.sheetEdge} />
       <LinkWords isCurrent>{name}</LinkWords>
     </View>,
   )
@@ -258,20 +258,24 @@ function HeaderLink({ isCurrent, name, onPick }: HeaderLinkProps) {
       aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickLinkLook({ pressed }) {
-        return [looks.link, hasOwnMark && looks.sheet, pressed && looks.pressed]
+        return [
+          styles.link,
+          hasOwnMark && styles.sheet,
+          pressed && styles.pressed,
+        ]
       }}
       onPress={function openThisLink() {
         onPick(name)
       }}
     >
-      {hasOwnMark && <View style={looks.sheetEdge} />}
+      {hasOwnMark && <View style={styles.sheetEdge} />}
       <LinkWords isCurrent={isCurrent}>{name}</LinkWords>
     </Pressable>
   )
 }
 
 function HeaderSublink({ isCurrent, name, onPick }: HeaderLinkProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { stopRef, hasOwnMark } = useMarkStop(isCurrent)
 
   return (
@@ -282,9 +286,9 @@ function HeaderSublink({ isCurrent, name, onPick }: HeaderLinkProps) {
       aria-current={isCurrent && 'page'}
       style={function pickSublinkLook({ pressed }) {
         return [
-          looks.sublink,
-          hasOwnMark && looks.underline,
-          pressed && looks.pressed,
+          styles.sublink,
+          hasOwnMark && styles.underline,
+          pressed && styles.pressed,
         ]
       }}
       onPress={function openThisSublink() {
@@ -302,12 +306,12 @@ interface LinkWordsProps {
 }
 
 function LinkWords({ children, isCurrent }: LinkWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
     <Text
       numberOfLines={1}
-      style={[looks.words, isCurrent && looks.currentWords]}
+      style={[styles.words, isCurrent && styles.currentWords]}
     >
       {children}
     </Text>
@@ -335,8 +339,8 @@ function HeaderMenu({
   onPickLink,
 }: HeaderMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const looks = useLooks(describeLooks)
-  const panelLooks = useLooks(describePanelLooks)
+  const styles = useStyles(createStyles)
+  const panelLooks = useStyles(describePanelLooks)
   const buttonRef = useRef<ViewInstance | null>(null)
   let spokenLabel = menuLabel
 
@@ -358,13 +362,13 @@ function HeaderMenu({
         aria-haspopup={pickPopup()}
         hitSlop={MENU_BUTTON_ROOM}
         style={function pickMenuButtonLook({ pressed }) {
-          return [looks.menuButton, pressed && looks.pressed]
+          return [styles.menuButton, pressed && styles.pressed]
         }}
         onPress={function toggleMenu() {
           setIsOpen(isOpen == false)
         }}
       >
-        <Text numberOfLines={1} style={[looks.words, looks.currentWords]}>
+        <Text numberOfLines={1} style={[styles.words, styles.currentWords]}>
           {menuLabel}
         </Text>
       </Pressable>
@@ -390,13 +394,13 @@ function HeaderMenu({
               key={name}
               isCurrentPage={isCurrent}
               role="menuitem"
-              style={isCurrent && looks.currentRow}
+              style={isCurrent && styles.currentRow}
               onPress={function pickThisLink() {
                 closeMenu()
                 onPickLink(name)
               }}
             >
-              {isCurrent && <View style={looks.rowMark} />}
+              {isCurrent && <View style={styles.rowMark} />}
               <LinkWords isCurrent={isCurrent}>{name}</LinkWords>
             </PanelRow>
           )
@@ -486,8 +490,8 @@ const ROW_MARK_WIDTH = 3
 // With this the button is 48 high for a finger.
 const MENU_BUTTON_ROOM = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // In a parent that puts everything in its middle too.
     fullWidth: {
       width: '100%',
@@ -619,7 +623,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -46,29 +46,29 @@ const copy = words.client
 // The locked phone, one day before the visit.
 export function Reminder({ business, story, onNext }: AppScreenProps) {
   return (
-    <View style={looks.lockScreen}>
+    <View style={styles.lockScreen}>
       <IconPattern />
-      <Text style={looks.lockDate}>{writeDayBefore(story.start)}</Text>
-      <Text style={looks.lockTime}>{copy.lockTime}</Text>
+      <Text style={styles.lockDate}>{writeDayBefore(story.start)}</Text>
+      <Text style={styles.lockTime}>{copy.lockTime}</Text>
 
-      <View style={looks.lockNotice}>
+      <View style={styles.lockNotice}>
         <Notice
           business={business}
           line={writeStory(copy.reminderLine, story)}
           title={writeStory(copy.reminderTitle, story)}
         />
-        <View style={looks.pair}>
+        <View style={styles.pair}>
           <Button
             entrance="none"
             label={copy.reminderNo}
-            style={looks.half}
+            style={styles.half}
             variant="secondary"
             onPress={onNext}
           />
           <Button
             entrance="none"
             label={copy.reminderYes}
-            style={looks.wide}
+            style={styles.wide}
             variant="secondary"
             onPress={onNext}
           />
@@ -82,18 +82,18 @@ export function YourVisit({ business, story, onNext, onBack }: AppScreenProps) {
   return (
     <AppPage
       footer={
-        <View style={looks.pair}>
+        <View style={styles.pair}>
           <Button
             entrance="none"
             label={copy.cancel}
-            style={looks.half}
+            style={styles.half}
             variant="outline"
             onPress={doNothing}
           />
           <Button
             entrance="none"
             label={copy.move}
-            style={looks.half}
+            style={styles.half}
             onPress={onNext}
           />
         </View>
@@ -102,19 +102,19 @@ export function YourVisit({ business, story, onNext, onBack }: AppScreenProps) {
       title={copy.visitTitle}
       onBack={onBack}
     >
-      <View style={looks.visitPlate}>
+      <View style={styles.visitPlate}>
         <ServicePicture
           height={138}
           radius={0}
           service={pickVisitService(story)}
           width={PAGE_WIDTH}
         />
-        <View style={looks.visitWords}>
-          <View style={looks.visitWhen}>
-            <Text style={looks.visitDay}>{writeWeekday(story.start)}</Text>
-            <Text style={looks.visitTime}>{writeTime(story.start)}</Text>
+        <View style={styles.visitWords}>
+          <View style={styles.visitWhen}>
+            <Text style={styles.visitDay}>{writeWeekday(story.start)}</Text>
+            <Text style={styles.visitTime}>{writeTime(story.start)}</Text>
           </View>
-          <Text numberOfLines={1} style={looks.visitLine}>
+          <Text numberOfLines={1} style={styles.visitLine}>
             {writeStory(copy.reviewLine, story)}
           </Text>
         </View>
@@ -313,7 +313,7 @@ export function Offline({ onNext }: AppScreenProps) {
 const WHITE = '#ffffff'
 const OWN_COLOR = 'var(--yours)'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   lockScreen: {
     flex: 1,
     alignItems: 'center',

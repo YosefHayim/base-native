@@ -23,12 +23,12 @@ export function ClippedCardPicture({
       cardPictureHeight={clippedCardPictureHeight}
       cardPictureWidth={cardPictureWidth}
     >
-      <View style={[looks.clip, widthLook]}>{children}</View>
+      <View style={[styles.clip, widthLook]}>{children}</View>
     </FittedCardPicture>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   clip: {
     height: clippedCardPictureHeight,
     overflow: 'hidden',

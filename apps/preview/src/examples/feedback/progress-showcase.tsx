@@ -30,14 +30,14 @@ export function ProgressShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseAuthor}</Text>
+        <Text style={styles.line}>{copy.showcaseAuthor}</Text>
       </View>
 
-      <View style={looks.reading}>
+      <View style={styles.reading}>
         <Progress entrance="none" value={percentRead} />
-        <Text style={looks.line}>
+        <Text style={styles.line}>
           {copy.showcasePage} {page} {copy.showcaseOf} {BOOK_PAGES} ·{' '}
           {percentRead}%
         </Text>
@@ -60,7 +60,7 @@ function readButtonLabel(isFinished: boolean) {
   return copy.showcaseRead
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

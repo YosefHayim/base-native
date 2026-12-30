@@ -16,7 +16,7 @@ export function ActivityFeedShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
       <ActivityFeed entrance="none" items={listItems(isChosen)} />
 
@@ -52,7 +52,7 @@ function pickChoiceLabel(isChosen: boolean) {
   return copy.showcaseChoose
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 20,

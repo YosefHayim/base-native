@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -17,12 +17,12 @@ type ItemSize = 'md' | 'sm'
 
 type ItemMediaVariant = 'default' | 'icon' | 'image'
 
-type RowLook = Looks['rowDefault'] | Looks['rowOutline'] | Looks['rowMuted']
+type RowLook = Styles['rowDefault'] | Styles['rowOutline'] | Styles['rowMuted']
 
-type RowSizeLook = Looks['sizeDefault'] | Looks['sizeSmall']
+type RowSizeLook = Styles['sizeDefault'] | Styles['sizeSmall']
 
 type MediaLook =
-  Looks['mediaDefault'] | Looks['mediaIcon'] | Looks['mediaImage']
+  Styles['mediaDefault'] | Styles['mediaIcon'] | Styles['mediaImage']
 
 interface ItemGroupProps {
   children: ReactNode
@@ -78,15 +78,15 @@ interface ItemFooterProps {
 }
 
 export function ItemGroup({ children, style }: ItemGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.group, style]}>{children}</View>
+  return <View style={[styles.group, style]}>{children}</View>
 }
 
 export function ItemSeparator({ style }: ItemSeparatorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.rule, style]} />
+  return <View style={[styles.rule, style]} />
 }
 
 export function Item({
@@ -96,13 +96,15 @@ export function Item({
   style,
   entrance,
 }: ItemProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickRowLook(variant, looks)
-  const chosenSize = pickRowSize(size, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickRowLook(variant, styles)
+  const chosenSize = pickRowSize(size, styles)
 
   return (
     <Entrance preset={entrance}>
-      <View style={[looks.row, chosenLook, chosenSize, style]}>{children}</View>
+      <View style={[styles.row, chosenLook, chosenSize, style]}>
+        {children}
+      </View>
     </Entrance>
   )
 }
@@ -112,53 +114,53 @@ export function ItemMedia({
   variant = 'default',
   style,
 }: ItemMediaProps) {
-  const looks = useLooks(describeLooks)
-  const chosenLook = pickMediaLook(variant, looks)
+  const styles = useStyles(createStyles)
+  const chosenLook = pickMediaLook(variant, styles)
 
-  return <View style={[looks.media, chosenLook, style]}>{children}</View>
+  return <View style={[styles.media, chosenLook, style]}>{children}</View>
 }
 
 export function ItemContent({ children, style }: ItemContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.content, style]}>{children}</View>
+  return <View style={[styles.content, style]}>{children}</View>
 }
 
 export function ItemTitle({ children, style }: ItemTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.title, style]}>{children}</Text>
+  return <Text style={[styles.title, style]}>{children}</Text>
 }
 
 export function ItemDescription({ children, style }: ItemDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 export function ItemActions({ children, style }: ItemActionsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.actions, style]}>{children}</View>
+  return <View style={[styles.actions, style]}>{children}</View>
 }
 
 export function ItemHeader({ children, style }: ItemHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.band, style]}>{children}</View>
+  return <View style={[styles.band, style]}>{children}</View>
 }
 
 export function ItemFooter({ children, style }: ItemFooterProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.band, style]}>{children}</View>
+  return <View style={[styles.band, style]}>{children}</View>
 }
 
 // With less room than this, the actions wrap below instead of squeezing text.
 const TEXT_COMFORT_WIDTH = 120
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       flexDirection: 'column',
     },
@@ -244,45 +246,45 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickRowLook(variant: ItemVariant, looks: Looks): RowLook {
+function pickRowLook(variant: ItemVariant, styles: Styles): RowLook {
   switch (variant) {
     case 'default':
-      return looks.rowDefault
+      return styles.rowDefault
 
     case 'outline':
-      return looks.rowOutline
+      return styles.rowOutline
 
     case 'muted':
-      return looks.rowMuted
+      return styles.rowMuted
   }
 }
 
-function pickRowSize(size: ItemSize, looks: Looks): RowSizeLook {
+function pickRowSize(size: ItemSize, styles: Styles): RowSizeLook {
   switch (size) {
     case 'md':
-      return looks.sizeDefault
+      return styles.sizeDefault
 
     case 'sm':
-      return looks.sizeSmall
+      return styles.sizeSmall
   }
 }
 
-function pickMediaLook(variant: ItemMediaVariant, looks: Looks): MediaLook {
+function pickMediaLook(variant: ItemMediaVariant, styles: Styles): MediaLook {
   switch (variant) {
     case 'default':
-      return looks.mediaDefault
+      return styles.mediaDefault
 
     case 'icon':
-      return looks.mediaIcon
+      return styles.mediaIcon
 
     case 'image':
-      return looks.mediaImage
+      return styles.mediaImage
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

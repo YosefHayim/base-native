@@ -75,7 +75,7 @@ function showVariantExample(example: (typeof BUTTON_VARIANT_EXAMPLES)[number]) {
 
 function InlineStartExample() {
   return (
-    <InputGroup entrance="none" style={looks.group}>
+    <InputGroup entrance="none" style={styles.group}>
       <InputGroupAddon align="inline-start">
         <InputGroupText>{copy.addon}</InputGroupText>
       </InputGroupAddon>
@@ -86,7 +86,7 @@ function InlineStartExample() {
 
 function InlineEndExample() {
   return (
-    <InputGroup entrance="none" style={looks.group}>
+    <InputGroup entrance="none" style={styles.group}>
       <InputGroupInput placeholder={copy.searchPlaceholder} />
       <InputGroupAddon align="inline-end">
         <InputGroupButton onPress={ignorePress}>
@@ -99,7 +99,7 @@ function InlineEndExample() {
 
 function BlockStartExample() {
   return (
-    <InputGroup entrance="none" style={looks.group}>
+    <InputGroup entrance="none" style={styles.group}>
       <InputGroupAddon align="block-start">
         <InputGroupText>{copy.blockStart}</InputGroupText>
       </InputGroupAddon>
@@ -110,7 +110,7 @@ function BlockStartExample() {
 
 function BlockEndExample() {
   return (
-    <InputGroup entrance="none" style={looks.group}>
+    <InputGroup entrance="none" style={styles.group}>
       <InputGroupTextarea placeholder={copy.messagePlaceholder} />
       <InputGroupAddon align="block-end">
         <InputGroupText>{copy.blockEnd}</InputGroupText>
@@ -121,8 +121,8 @@ function BlockEndExample() {
 
 function ButtonSizeExample() {
   return (
-    <InputGroup entrance="none" style={looks.group}>
-      <InputGroupAddon align="block-start" style={looks.addonWrap}>
+    <InputGroup entrance="none" style={styles.group}>
+      <InputGroupAddon align="block-start" style={styles.addonWrap}>
         {WORD_SIZE_EXAMPLES.map(showWordSizeExample)}
         {ICON_SIZE_EXAMPLES.map(showIconSizeExample)}
       </InputGroupAddon>
@@ -133,8 +133,8 @@ function ButtonSizeExample() {
 
 function ButtonVariantExample() {
   return (
-    <InputGroup entrance="none" style={looks.group}>
-      <InputGroupAddon align="block-start" style={looks.addonWrap}>
+    <InputGroup entrance="none" style={styles.group}>
+      <InputGroupAddon align="block-start" style={styles.addonWrap}>
         {BUTTON_VARIANT_EXAMPLES.map(showVariantExample)}
       </InputGroupAddon>
       <InputGroupInput placeholder={copy.searchPlaceholder} />
@@ -144,7 +144,7 @@ function ButtonVariantExample() {
 
 function DisabledExample() {
   return (
-    <InputGroup disabled entrance="none" style={looks.group}>
+    <InputGroup disabled entrance="none" style={styles.group}>
       <InputGroupAddon>
         <InputGroupText>{copy.addon}</InputGroupText>
       </InputGroupAddon>
@@ -155,7 +155,7 @@ function DisabledExample() {
 
 function InvalidExample() {
   return (
-    <InputGroup entrance="none" invalid style={looks.group}>
+    <InputGroup entrance="none" invalid style={styles.group}>
       <InputGroupAddon>
         <InputGroupText>{copy.addon}</InputGroupText>
       </InputGroupAddon>
@@ -232,7 +232,7 @@ export function InputGroupExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   group: {
     width: '100%',
   },

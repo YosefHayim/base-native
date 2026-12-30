@@ -16,9 +16,9 @@ import Svg, {
 } from 'react-native-svg'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
@@ -66,7 +66,7 @@ export function ThumbWheel({
   spokenValue,
   onChange,
 }: ThumbWheelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   // Where the thumb holds the wheel, also between two steps.
@@ -158,10 +158,10 @@ export function ThumbWheel({
       onResponderTerminate={letGo}
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponder={takeTouch}
-      style={looks.wheel}
+      style={styles.wheel}
       tabIndex={0}
     >
-      <View style={looks.drawing}>
+      <View style={styles.drawing}>
         <WheelDrawing turn={turn} />
       </View>
     </View>
@@ -308,8 +308,8 @@ const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     // Wider than what is seen, so a thumb finds it.
     wheel: {
       width: 44,
@@ -332,7 +332,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -24,13 +24,13 @@ export function Announcement({ words }: AnnouncementProps) {
   }
 
   return (
-    <Text aria-live="polite" style={looks.unseen}>
+    <Text aria-live="polite" style={styles.unseen}>
       {words}
     </Text>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   unseen: {
     position: 'absolute',
     width: 1,

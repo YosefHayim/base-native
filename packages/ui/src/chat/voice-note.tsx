@@ -17,7 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { KEEP_FINGER } from '../device/keep-finger'
@@ -126,7 +126,7 @@ export function VoiceNote({
   words: passedWords,
 }: VoiceNoteProps) {
   const words = useWords('voiceNote', englishVoiceNoteWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const firstState = pickFirstState(defaultState)
   const [state, setState] = useState(firstState)
@@ -451,10 +451,10 @@ export function VoiceNote({
 
   if (layout == 'note') {
     return (
-      <View style={[looks.frame, looks.noteRow, style]}>
+      <View style={[styles.frame, styles.noteRow, style]}>
         {playButton}
         {track}
-        <MovingNumber effect={numberEffect} style={looks.time}>
+        <MovingNumber effect={numberEffect} style={styles.time}>
           {formatSeconds(seconds)}
         </MovingNumber>
       </View>
@@ -467,12 +467,12 @@ export function VoiceNote({
     const reviewTime = `${playedTime} / ${keptTime}`
 
     return (
-      <View style={[looks.frame, looks.review, style]}>
-        <View style={looks.trimRow}>
+      <View style={[styles.frame, styles.review, style]}>
+        <View style={styles.trimRow}>
           {playButton}
           {track}
         </View>
-        <View style={looks.noteRow}>
+        <View style={styles.noteRow}>
           <VoiceNoteButton
             label={words.deleteNote}
             onPress={deleteNote}
@@ -480,8 +480,8 @@ export function VoiceNote({
           />
           <MovingNumber
             effect={numberEffect}
-            frameStyle={looks.grow}
-            style={[looks.time, looks.grow]}
+            frameStyle={styles.grow}
+            style={[styles.time, styles.grow]}
           >
             {reviewTime}
           </MovingNumber>
@@ -540,9 +540,9 @@ export function VoiceNote({
   return (
     <View
       onKeyDown={cancelByEscape}
-      style={[looks.frame, looks.recorder, style]}
+      style={[styles.frame, styles.recorder, style]}
     >
-      <Text accessibilityLiveRegion="polite" style={looks.unseen}>
+      <Text accessibilityLiveRegion="polite" style={styles.unseen}>
         {status}
       </Text>
 
@@ -554,14 +554,14 @@ export function VoiceNote({
         />
       )}
 
-      <View style={[looks.middle, state == 'holding' && roomForButton]}>
+      <View style={[styles.middle, state == 'holding' && roomForButton]}>
         {isRecording && (
           <>
-            <View style={looks.liveRow}>
-              <MovingNumber effect={numberEffect} style={looks.time}>
+            <View style={styles.liveRow}>
+              <MovingNumber effect={numberEffect} style={styles.time}>
                 {formatSeconds(seconds)}
               </MovingNumber>
-              <View style={looks.grow}>
+              <View style={styles.grow}>
                 <VoiceNoteWave
                   levels={levels}
                   played={playedWhileRecording}
@@ -571,7 +571,7 @@ export function VoiceNote({
               </View>
             </View>
             {state == 'holding' && (
-              <Text style={[looks.hint, isCancelNear && looks.strongHint]}>
+              <Text style={[styles.hint, isCancelNear && styles.strongHint]}>
                 {underLine}
               </Text>
             )}
@@ -580,19 +580,19 @@ export function VoiceNote({
 
         {state == 'idle' && (
           <>
-            <View pointerEvents="none" style={looks.fallen}>
+            <View pointerEvents="none" style={styles.fallen}>
               <VoiceNoteWave levels={levels} scatter={scatter} shows="latest" />
             </View>
-            <View style={looks.liveRow}>
-              <View style={looks.quietLine} />
-              <Text style={looks.idleLine}>{idleLine}</Text>
+            <View style={styles.liveRow}>
+              <View style={styles.quietLine} />
+              <Text style={styles.idleLine}>{idleLine}</Text>
             </View>
           </>
         )}
       </View>
 
       {state == 'holding' && (
-        <View aria-hidden={true} pointerEvents="none" style={looks.lock}>
+        <View aria-hidden={true} pointerEvents="none" style={styles.lock}>
           <LockSign upward={move.upward} />
         </View>
       )}
@@ -627,13 +627,13 @@ function readButtonShift(move: HoldMove) {
 
 function LockSign({ upward }: { upward: number }) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const rise = { transform: [{ translateY: -keepBetween(upward, 0, 40) / 4 }] }
 
   return (
-    <View style={[looks.lockPill, rise]}>
+    <View style={[styles.lockPill, rise]}>
       <VoiceNoteMark ink={design.foreground} side={18} sign="lock" />
-      <Text style={looks.chevron}>⌃</Text>
+      <Text style={styles.chevron}>⌃</Text>
     </View>
   )
 }
@@ -654,7 +654,7 @@ function HoldButton({
   takesFocus,
 }: HoldButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const button = useRef<ComponentRef<typeof View>>(null)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -816,17 +816,17 @@ function HoldButton({
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponder={canTakeTouch}
       ref={button}
-      style={[looks.hold, follows, disabled && looks.disabled]}
+      style={[styles.hold, follows, disabled && styles.disabled]}
       tabIndex={0}
       {...(Platform.OS == 'web' && webClicks)}
     >
       <Animated.View
         pointerEvents="none"
-        style={[looks.halo, { opacity: growth, transform: [{ scale: halo }] }]}
+        style={[styles.halo, { opacity: growth, transform: [{ scale: halo }] }]}
       />
       <Animated.View
         pointerEvents="none"
-        style={[looks.disc, { transform: [{ scale: swell }] }]}
+        style={[styles.disc, { transform: [{ scale: swell }] }]}
       >
         <VoiceNoteMark ink={design.primaryForeground} side={24} sign={sign} />
       </Animated.View>
@@ -840,8 +840,8 @@ const PULL_APART = 0.3
 const FALL_MILLISECONDS = 520
 const HOLD_SIDE = 52
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       borderWidth: 1,
@@ -975,7 +975,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -5,7 +5,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { useRadioKeys } from '../hooks/use-radio-keys'
 import { Icon, type IconName } from '../icons/icon'
@@ -64,7 +64,7 @@ export function AddressBookRow({
   onMakeDefault,
   onRemove,
 }: AddressBookRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { name, problem } = address
   const lines = listWrittenLines(address)
   const isBlocked = canSendTo(address) == false
@@ -81,19 +81,19 @@ export function AddressBookRow({
 
   function pickChoiceLook({ pressed }: PressableStateCallbackType) {
     return [
-      looks.choice,
-      hasActions && looks.choiceBeforeMore,
-      pressed && looks.pressed,
+      styles.choice,
+      hasActions && styles.choiceBeforeMore,
+      pressed && styles.pressed,
     ]
   }
 
   function pickMoreLook({ pressed }: PressableStateCallbackType) {
-    return [looks.more, (pressed || isUnfolded) && looks.pressed]
+    return [styles.more, (pressed || isUnfolded) && styles.pressed]
   }
 
   return (
     <View>
-      <View style={looks.row}>
+      <View style={styles.row}>
         <Pressable
           {...radioParts}
           accessibilityLabel={spokenParts.join(', ')}
@@ -105,17 +105,17 @@ export function AddressBookRow({
         >
           <View
             style={[
-              looks.ring,
-              isChosen && looks.ringChosen,
-              isBlocked && looks.ringBlocked,
+              styles.ring,
+              isChosen && styles.ringChosen,
+              isBlocked && styles.ringBlocked,
             ]}
           >
-            {isChosen && <View style={looks.dot} />}
+            {isChosen && <View style={styles.dot} />}
           </View>
 
-          <View style={looks.words}>
-            <View style={looks.nameLine}>
-              <Text style={[looks.name, isBlocked && looks.quietName]}>
+          <View style={styles.words}>
+            <View style={styles.nameLine}>
+              <Text style={[styles.name, isBlocked && styles.quietName]}>
                 {name}
               </Text>
               {isDefault && (
@@ -125,8 +125,8 @@ export function AddressBookRow({
               )}
             </View>
 
-            <Text style={looks.lines}>{lines.join('\n')}</Text>
-            {isBlocked && <Text style={looks.problem}>{problem}</Text>}
+            <Text style={styles.lines}>{lines.join('\n')}</Text>
+            {isBlocked && <Text style={styles.problem}>{problem}</Text>}
           </View>
         </Pressable>
 
@@ -149,7 +149,7 @@ export function AddressBookRow({
       </View>
 
       {isUnfolded && (
-        <View style={looks.actions}>
+        <View style={styles.actions}>
           {onEdit != null && (
             <AddressAction
               label={words.edit}
@@ -188,7 +188,7 @@ function AddressAction({
   isDangerous = false,
   onPress,
 }: AddressActionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   let ink: 'foreground' | 'destructiveInk' = 'foreground'
 
   if (isDangerous) {
@@ -196,7 +196,7 @@ function AddressAction({
   }
 
   function pickActionLook({ pressed }: PressableStateCallbackType) {
-    return [looks.action, pressed && looks.pressed]
+    return [styles.action, pressed && styles.pressed]
   }
 
   return (
@@ -207,7 +207,7 @@ function AddressAction({
       onPress={onPress}
     >
       <Icon color={ink} height={16} name={sign} width={16} />
-      <Text style={[looks.actionLabel, isDangerous && looks.dangerousLabel]}>
+      <Text style={[styles.actionLabel, isDangerous && styles.dangerousLabel]}>
         {label}
       </Text>
     </Pressable>
@@ -222,8 +222,8 @@ const RING_GAP = 12
 // As high as the label beside the name, so a row looks the same without it.
 const NAME_LINE_HEIGHT = 26
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -333,9 +333,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const ACTION_PADDING = 8
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -20,7 +20,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 // Two lines of the control's own text.
 const CUT_HEIGHT = 48
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 340,
   },
@@ -28,7 +28,7 @@ const looks = StyleSheet.create({
 
 function showLongText() {
   return (
-    <ShowMore entrance="none" lines={2} style={looks.phone}>
+    <ShowMore entrance="none" lines={2} style={styles.phone}>
       {copy.linesWords}
     </ShowMore>
   )
@@ -36,7 +36,7 @@ function showLongText() {
 
 function showShortText() {
   return (
-    <ShowMore entrance="none" lines={2} style={looks.phone}>
+    <ShowMore entrance="none" lines={2} style={styles.phone}>
       {copy.shortWords}
     </ShowMore>
   )

@@ -75,10 +75,10 @@ export function DownloadListShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <View style={looks.connection}>
-          <Text style={looks.note}>{copy.showcaseConnection}</Text>
+        <View style={styles.connection}>
+          <Text style={styles.note}>{copy.showcaseConnection}</Text>
           <Switch
             checked={isOnline}
             entrance="none"
@@ -114,7 +114,7 @@ export function DownloadListShowcase() {
 
       {openedTitle != '' && (
         <Text
-          style={looks.note}
+          style={styles.note}
         >{`${openedTitle} ${copy.showcaseOpened}`}</Text>
       )}
 
@@ -129,7 +129,7 @@ export function DownloadListShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',

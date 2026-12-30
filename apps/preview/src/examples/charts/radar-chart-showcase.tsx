@@ -30,13 +30,13 @@ export function RadarChartShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={styles.title}>{copy.showcaseTitle}</Text>
 
-      <View style={looks.centered}>
+      <View style={styles.centered}>
         <RadarChart entrance="none" scores={scores} />
       </View>
 
-      <View style={looks.centered}>
+      <View style={styles.centered}>
         <Tabs entrance="none" onValueChange={setBean} value={bean}>
           <TabsList>
             <TabsTrigger value="ethiopia">{copy.showcaseEthiopia}</TabsTrigger>
@@ -48,7 +48,7 @@ export function RadarChartShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   centered: {
     alignItems: 'center',
   },

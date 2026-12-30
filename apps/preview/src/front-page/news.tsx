@@ -86,7 +86,7 @@ export function News() {
               kind="email"
               label={news.field}
               placeholder={news.placeholder}
-              style={looks.field}
+              style={styles.field}
               value={email}
               onChangeText={changeEmail}
             />
@@ -115,7 +115,7 @@ export function News() {
       </div>
 
       <div id="rows-news-letter">
-        <WhenNear style={looks.letter}>
+        <WhenNear style={styles.letter}>
           <NewsLetter />
         </WhenNear>
       </div>
@@ -131,7 +131,7 @@ function pickButtonStatus(newsState: NewsState) {
   return 'idle'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     flex: 1,
   },

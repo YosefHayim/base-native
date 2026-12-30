@@ -14,7 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { rememberFocus } from '../device/loading-cover-focus'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -54,7 +54,7 @@ export function LoadingCover({
   delay = 300,
   style,
 }: LoadingCoverProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isVisible = useCoverVisible(busy, delay)
   const contentOpacity = useAnimatedValue(1)
@@ -106,8 +106,8 @@ export function LoadingCover({
         inert={isBlocked}
         pointerEvents={pickPointerEvents(isBlocked)}
         style={[
-          looks.content,
-          hasOwnHeight(style) && looks.fillingContent,
+          styles.content,
+          hasOwnHeight(style) && styles.fillingContent,
           { opacity: contentOpacity },
         ]}
       >
@@ -115,7 +115,7 @@ export function LoadingCover({
       </Animated.View>
 
       {isBlocked && (
-        <View style={looks.cover}>
+        <View style={styles.cover}>
           {isVisible && <CoverPlate label={label} />}
         </View>
       )}
@@ -126,7 +126,7 @@ export function LoadingCover({
 }
 
 function CoverPlate({ label }: CoverPlateProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const arrival = useAnimatedValue(0)
 
@@ -155,12 +155,12 @@ function CoverPlate({ label }: CoverPlateProps) {
 
   return (
     <Animated.View
-      style={[looks.plate, { opacity: arrival, transform: [{ scale }] }]}
+      style={[styles.plate, { opacity: arrival, transform: [{ scale }] }]}
     >
       <View aria-hidden={true}>
         <Spinner entrance="none" />
       </View>
-      <Text numberOfLines={2} style={looks.label}>
+      <Text numberOfLines={2} style={styles.label}>
         {label}
       </Text>
     </Animated.View>
@@ -231,8 +231,8 @@ function pickPointerEvents(isBlocked: boolean): 'none' | 'auto' {
 const FADE_MILLISECONDS = 200
 const COVERED_OPACITY = 0.35
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     content: {
       flexShrink: 1,
     },
@@ -268,7 +268,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

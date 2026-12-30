@@ -18,7 +18,7 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
@@ -124,7 +124,7 @@ export const DataTableRowLine = memo(function DataTableRowLine({
   selectLabel,
   actions,
 }: DataTableRowLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const firstColumn = Number(isSelectable)
   const place = { top: index * rowHeight, height: rowHeight }
@@ -143,10 +143,10 @@ export const DataTableRowLine = memo(function DataTableRowLine({
 
   function pickRowLook(face: RowFace) {
     return [
-      looks.row,
+      styles.row,
       place,
-      index > 0 && looks.rowBelowAnother,
-      canOpen && looks.rowOpens,
+      index > 0 && styles.rowBelowAnother,
+      canOpen && styles.rowOpens,
       { backgroundColor: pickRowColor(face) },
     ]
   }
@@ -190,7 +190,7 @@ export const DataTableRowLine = memo(function DataTableRowLine({
             width={CHECK_COLUMN_WIDTH}
           >
             <View
-              style={[looks.checkCell, { backgroundColor: rowColor }]}
+              style={[styles.checkCell, { backgroundColor: rowColor }]}
               {...describeOnWeb({ 'aria-colindex': 1, role: 'gridcell' })}
             >
               <RowCheck
@@ -262,7 +262,7 @@ function LineCell({
   isActive,
   onFocus,
 }: LineCellProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const cellRef = useCellFocus<ViewInstance>(isActive)
   const isScrolled = useIsScrolledSideways()
 
@@ -276,11 +276,11 @@ function LineCell({
       <View
         ref={cellRef}
         style={[
-          looks.cell,
+          styles.cell,
           column.isPinned && { backgroundColor: rowColor },
-          column.isLastPinned && isScrolled && looks.lastPinnedCell,
-          column.kind == 'number' && looks.numberCell,
-          column.mostLines > 1 && looks.cellInNarrowTable,
+          column.isLastPinned && isScrolled && styles.lastPinnedCell,
+          column.kind == 'number' && styles.numberCell,
+          column.mostLines > 1 && styles.cellInNarrowTable,
         ]}
         {...describeOnWeb({
           'aria-colindex': columnIndex + 1,
@@ -301,7 +301,7 @@ interface CellContentProps {
 }
 
 function CellContent({ column, line }: CellContentProps): ReactNode {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (column.showCell != null) {
     return column.showCell(line.place)
@@ -310,11 +310,11 @@ function CellContent({ column, line }: CellContentProps): ReactNode {
   const label = line.cells.get(column.id)?.label ?? ''
 
   if (label == '') {
-    return <Text style={[looks.cellLabel, looks.missingLabel]}>–</Text>
+    return <Text style={[styles.cellLabel, styles.missingLabel]}>–</Text>
   }
 
   return (
-    <Text numberOfLines={column.mostLines} style={looks.cellLabel}>
+    <Text numberOfLines={column.mostLines} style={styles.cellLabel}>
       {label}
     </Text>
   )
@@ -327,7 +327,7 @@ export function RowCheck({
   onFocus,
   onPress,
 }: RowCheckProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const checkRef = useCellFocus<PressableInstance>(isActive)
 
@@ -343,10 +343,12 @@ export function RowCheck({
       onFocus={onFocus}
       onPress={handlePress}
       ref={checkRef}
-      style={looks.check}
+      style={styles.check}
       {...describeOnWeb({ tabIndex: pickTabIndex(isActive) })}
     >
-      <View style={[looks.checkBox, checked != false && looks.checkBoxFilled]}>
+      <View
+        style={[styles.checkBox, checked != false && styles.checkBoxFilled]}
+      >
         {checked == true && <CheckMark color={design.primaryForeground} />}
         {checked == 'indeterminate' && (
           <Icon
@@ -438,8 +440,8 @@ function readWholeRow(
     .join(', ')
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       position: 'absolute',
       start: 0,
@@ -515,7 +517,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

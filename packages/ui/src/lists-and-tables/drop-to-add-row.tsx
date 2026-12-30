@@ -14,7 +14,7 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 
@@ -50,7 +50,7 @@ export function DropToAddRow({
   touches,
 }: DropToAddRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const shownPlaceKey = useRef(placeKey)
   const isUnfolding = unfoldsFrom != null
@@ -127,12 +127,12 @@ export function DropToAddRow({
       style={{ transform: [{ translateY: move }] }}
       {...touches}
     >
-      <Animated.View style={[looks.card, wordsLook]}>{children}</Animated.View>
+      <Animated.View style={[styles.card, wordsLook]}>{children}</Animated.View>
 
       {isUnfolding && (
         <Animated.View
           style={[
-            looks.grownPlus,
+            styles.grownPlus,
             {
               start: unfold.interpolate({
                 inputRange: [0, 0.6, 1],
@@ -164,8 +164,8 @@ export function DropToAddRow({
 
 const UNFOLD_MILLISECONDS = 560
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       minHeight: PLUS_SIZE,
       justifyContent: 'center',
@@ -186,7 +186,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

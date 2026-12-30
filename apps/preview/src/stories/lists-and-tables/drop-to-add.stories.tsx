@@ -40,7 +40,7 @@ function createMilk({ items }: NewItemPlace<DropToAddItem>): DropToAddItem {
 
 function showGroceries() {
   return (
-    <View style={looks.list}>
+    <View style={styles.list}>
       <DropToAdd
         createItem={createMilk}
         defaultItems={groceries}
@@ -66,7 +66,7 @@ function BusyGroceries() {
   }
 
   return (
-    <View style={looks.list}>
+    <View style={styles.list}>
       <DropToAdd
         createItem={createMilk}
         disabled={isOff}
@@ -245,7 +245,7 @@ async function addToEmptyList({ canvas, userEvent }: PlayStep) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   list: { width: 320, padding: 24 },
 })
 

@@ -94,7 +94,7 @@ export function BeadThread({
   return (
     <View
       pointerEvents="none"
-      style={[looks.wholePlace, { borderRadius: design.radiusLarge }]}
+      style={[styles.wholePlace, { borderRadius: design.radiusLarge }]}
     >
       <Svg height="100%" width="100%">
         <Strand color={THREAD_SHADOW} pieces={pieces} width={4} />
@@ -248,7 +248,7 @@ export function Bead({
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponder={canTakeTouch}
       style={[
-        looks.touch,
+        styles.touch,
         neverScrolls,
         { left: writeShare(point.x), top: writeShare(point.y) },
         isPulled && {
@@ -257,17 +257,17 @@ export function Bead({
             { translateY: pulled.shift.y },
           ],
         },
-        isChosen && looks.frontTouch,
+        isChosen && styles.frontTouch,
       ]}
       tabIndex={0}
     >
       <View
         style={[
-          looks.bead,
+          styles.bead,
           size,
           { backgroundColor: bead.color },
           { transform: [{ rotate: `${turn}deg` }] },
-          isOff && looks.beadOff,
+          isOff && styles.beadOff,
         ]}
       >
         {isOff && (
@@ -317,7 +317,7 @@ const THREAD_SHADOW = 'rgba(0, 0, 0, 0.22)'
 const BEAD_SHADOW =
   '0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.3)'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wholePlace: {
     position: 'absolute',
     top: 0,

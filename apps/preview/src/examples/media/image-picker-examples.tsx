@@ -25,7 +25,7 @@ export function ImagePickerExamples() {
             entrance="none"
             label={valley?.label}
             source={{ uri: valley?.uri }}
-            style={looks.picker}
+            style={styles.picker}
           />
         </ExampleCase>
 
@@ -43,17 +43,17 @@ export function ImagePickerExamples() {
 
       <ExampleGroup note={copy.savedNote} title={copy.savedTitle}>
         <ExampleCase api={copy.savedApi} name={copy.savedName} span="full">
-          <View style={looks.moods}>
+          <View style={styles.moods}>
             {copy.moods.map(function showMood(mood) {
               return (
-                <View key={mood.name} style={looks.mood}>
+                <View key={mood.name} style={styles.mood}>
                   <AdjustedPhoto
                     label={`${forest?.label}, ${mood.name}`}
                     source={{ uri: forest?.uri }}
-                    style={looks.moodPhoto}
+                    style={styles.moodPhoto}
                     value={mood.value}
                   />
-                  <Text style={looks.moodName}>{mood.name}</Text>
+                  <Text style={styles.moodName}>{mood.name}</Text>
                 </View>
               )
             })}
@@ -78,7 +78,7 @@ function FirstPhoto() {
         entrance="none"
         label={forest?.label}
         source={{ uri: forest?.uri }}
-        style={looks.picker}
+        style={styles.picker}
       />
     )
   }
@@ -88,12 +88,12 @@ function FirstPhoto() {
       entrance="none"
       onChoosePhoto={choosePhoto}
       source={null}
-      style={looks.picker}
+      style={styles.picker}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   picker: {
     maxWidth: 360,
   },

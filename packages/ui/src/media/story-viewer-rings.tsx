@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
 import { Text } from '../words-and-labels/text'
@@ -49,17 +49,17 @@ export function StoryRings({
   words: passedWords,
   style,
 }: StoryRingsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('storyViewer', englishStoryViewerWords, passedWords)
   const storiesWithSlides = listStoriesWithSlides(stories)
   const side = RING_SIDES[size]
 
   return (
     <ScrollView
-      contentContainerStyle={looks.rings}
+      contentContainerStyle={styles.rings}
       horizontal
       showsHorizontalScrollIndicator={false}
-      style={[looks.ringRow, style]}
+      style={[styles.ringRow, style]}
     >
       {storiesWithSlides.map(function showRing(story) {
         const isSeen = isStorySeen(story, seen)
@@ -88,9 +88,9 @@ export function StoryRings({
             <Text
               numberOfLines={1}
               style={[
-                looks.name,
+                styles.name,
                 { maxWidth: side + 12 },
-                isSeen && looks.seenName,
+                isSeen && styles.seenName,
               ]}
             >
               {story.name}
@@ -105,7 +105,7 @@ export function StoryRings({
 // One part for each slide. A new one is thick and in the brand color, a seen
 // one is only a thin line, so it can be told apart without color.
 function Ring({ story, seen, side }: RingProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const middle = side / 2
   const radius = middle - NEW_LINE / 2
@@ -142,13 +142,13 @@ function Ring({ story, seen, side }: RingProps) {
 
       <View
         style={[
-          looks.picture,
+          styles.picture,
           {
             width: pictureSide,
             height: pictureSide,
             borderRadius: pictureSide / 2,
           },
-          isStorySeen(story, seen) && looks.seenPicture,
+          isStorySeen(story, seen) && styles.seenPicture,
         ]}
       >
         <StoryAvatar story={story} />
@@ -203,8 +203,8 @@ const ringPress = StyleSheet.create({
   },
 })
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     ringRow: {
       flexGrow: 0,
       alignSelf: 'stretch',
@@ -237,7 +237,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

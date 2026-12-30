@@ -67,11 +67,11 @@ export function ChartSwatch({
 
 function SwatchLine({ form, color }: SwatchPartProps) {
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       {LINE_PIECES[form].map(function showPiece({ name, width }) {
         const piece = { width, backgroundColor: color }
 
-        return <View key={name} style={[looks.piece, piece]} />
+        return <View key={name} style={[styles.piece, piece]} />
       })}
     </View>
   )
@@ -83,18 +83,18 @@ function SwatchSquare({ form, color }: SwatchPartProps) {
   const outline = { backgroundColor: design.background, borderColor: color }
 
   if (form == 'solid') {
-    return <View style={[looks.square, inside]} />
+    return <View style={[styles.square, inside]} />
   }
 
   return (
-    <View style={[looks.square, looks.outlined, outline]}>
-      {form == 'soft' && <View style={[looks.soft, inside]} />}
-      {form == 'striped' && <View style={[looks.stripe, inside]} />}
+    <View style={[styles.square, styles.outlined, outline]}>
+      {form == 'soft' && <View style={[styles.soft, inside]} />}
+      {form == 'striped' && <View style={[styles.stripe, inside]} />}
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   square: {
     width: 10,
     height: 10,

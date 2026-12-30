@@ -6,8 +6,8 @@ import copy from '@/copy/slider.json'
 
 export function SliderCardPicture() {
   return (
-    <View style={looks.plate}>
-      <Text style={looks.caption}>{copy.caption}</Text>
+    <View style={styles.plate}>
+      <Text style={styles.caption}>{copy.caption}</Text>
       <Slider
         defaultValue={sliderThumbs}
         entrance="none"
@@ -19,7 +19,7 @@ export function SliderCardPicture() {
 
 const sliderThumb = 40
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
     gap: design.captionGap,

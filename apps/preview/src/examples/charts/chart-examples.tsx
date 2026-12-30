@@ -38,7 +38,7 @@ const chartSeries = {
   march: { label: copy.march },
 } satisfies ChartConfig
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: '100%',
     gap: design.dialogGap,
@@ -78,17 +78,17 @@ const CHART_BARS: readonly ChartExample[] = [
   {
     name: copy.january,
     amount: String(shortBarHeight),
-    barLook: [looks.bar, looks.shortBar],
+    barLook: [styles.bar, styles.shortBar],
   },
   {
     name: copy.february,
     amount: String(middleBarHeight),
-    barLook: [looks.bar, looks.middleBar],
+    barLook: [styles.bar, styles.middleBar],
   },
   {
     name: copy.march,
     amount: String(tallBarHeight),
-    barLook: [looks.bar, looks.tallBar],
+    barLook: [styles.bar, styles.tallBar],
   },
 ]
 
@@ -200,12 +200,12 @@ export function ChartPressedBars() {
   }
 
   return (
-    <View style={looks.sample}>
+    <View style={styles.sample}>
       <ChartContainer config={chartSeries}>
-        <View style={looks.plot}>
+        <View style={styles.plot}>
           <ChartStyle />
           <PressedTip pressedBar={pressedBar} />
-          <View style={looks.bars}>{CHART_BARS.map(showChartBar)}</View>
+          <View style={styles.bars}>{CHART_BARS.map(showChartBar)}</View>
         </View>
       </ChartContainer>
 

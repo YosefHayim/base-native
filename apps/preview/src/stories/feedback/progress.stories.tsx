@@ -10,7 +10,7 @@ import copy from '@/copy/progress.json'
 const storyWidth = 240
 const storyAmount = 40
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sample: {
     width: storyWidth,
     gap: design.captionGap,
@@ -23,8 +23,8 @@ const looks = StyleSheet.create({
 
 function ProgressStory() {
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{copy.caption}</Text>
+    <View style={styles.sample}>
+      <Text style={styles.caption}>{copy.caption}</Text>
       <Progress value={storyAmount} />
     </View>
   )

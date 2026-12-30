@@ -60,11 +60,11 @@ export function BeamsEffect({
   return (
     <PlateSurface paint={paint} radius={radius}>
       <Animated.View
-        style={[looks.outline, forwardLook, { borderColor: paint.shade }]}
+        style={[styles.outline, forwardLook, { borderColor: paint.shade }]}
       />
 
-      <Animated.View style={[looks.stroke, backwardLook]}>
-        <View style={[looks.line, { backgroundColor: paint.shade }]} />
+      <Animated.View style={[styles.stroke, backwardLook]}>
+        <View style={[styles.line, { backgroundColor: paint.shade }]} />
       </Animated.View>
     </PlateSurface>
   )
@@ -78,7 +78,7 @@ function easeBetween(share: number): number {
 const OUTLINE_WIDTH = 9
 const LINE_WIDTH = 1.5
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   outline: {
     position: 'absolute',
     top: 0,

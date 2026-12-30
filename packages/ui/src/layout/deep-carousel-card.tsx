@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, useContext, useEffect } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
@@ -25,7 +25,7 @@ interface DeepCarouselCardProps {
 }
 
 export function DeepCarouselCard({ label, children }: DeepCarouselCardProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const share = useContext(SharedCard)
 
   if (share == null) {
@@ -44,7 +44,7 @@ export function DeepCarouselCard({ label, children }: DeepCarouselCardProps) {
   )
 
   return (
-    <View aria-label={label} role="group" style={looks.card}>
+    <View aria-label={label} role="group" style={styles.card}>
       {children}
     </View>
   )
@@ -75,7 +75,7 @@ export function CardInDepth({
   nameFrontCard,
   children,
 }: CardInDepthProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const distance = Math.abs(cardNumber - nearestNumber)
 
@@ -133,7 +133,7 @@ export function CardInDepth({
   return (
     <Animated.View
       style={[
-        looks.place,
+        styles.place,
         {
           start: (frameWidth - cardWidth) / 2,
           width: cardWidth,
@@ -154,7 +154,7 @@ export function CardInDepth({
         aria-hidden={isInFront == false}
         importantForAccessibility={pickImportance(isInFront == false)}
         inert={isInFront == false}
-        style={looks.content}
+        style={styles.content}
       >
         <SharedCard value={{ isInFront, nameFrontCard }}>{children}</SharedCard>
       </View>
@@ -162,7 +162,7 @@ export function CardInDepth({
       <Animated.View
         aria-hidden
         pointerEvents="none"
-        style={[looks.veil, { opacity: veil }]}
+        style={[styles.veil, { opacity: veil }]}
       />
 
       {isInFront == false && distance < FURTHEST_DISTANCE && (
@@ -172,7 +172,7 @@ export function CardInDepth({
           focusable={false}
           importantForAccessibility="no"
           onPress={handleBringToFront}
-          style={looks.pressArea}
+          style={styles.pressArea}
           tabIndex={-1}
         />
       )}
@@ -184,7 +184,7 @@ const DISTANCES = [-3, -2, -1, 0, 1, 2, 3]
 const LAYERS = 10
 const EYE_DISTANCE = 900
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const cover = {
     position: 'absolute',
     top: 0,
@@ -193,7 +193,7 @@ function describeLooks(design: Design) {
     end: 0,
   } as const
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     place: {
       position: 'absolute',
       top: 0,
@@ -222,7 +222,7 @@ function describeLooks(design: Design) {
     pressArea: cover,
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -26,9 +26,9 @@ function doNothing() {}
 
 function showFrozenCard() {
   return (
-    <View style={looks.place}>
+    <View style={styles.place}>
       <FrozenCard defaultFrozen label="Travel card">
-        <View style={looks.card}>
+        <View style={styles.card}>
           <Button entrance="none" label="Pay" onPress={doNothing} />
         </View>
       </FrozenCard>
@@ -111,7 +111,7 @@ async function thawWithTheKeyboard({ canvas, userEvent }: PlayStep) {
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   place: { width: 300, padding: 20 },
   card: { height: 160, padding: 20 },
 })

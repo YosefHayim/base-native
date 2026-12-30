@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import { UnreadCount } from '../buttons/unread-count'
 import { englishUnreadCountWords } from '../buttons/unread-count-words'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Spinner } from '../feedback/spinner'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
@@ -31,7 +31,7 @@ export function AccountSwitcherRow({
   canSignIn,
   onPress,
 }: AccountSwitcherRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { name, signedOut = false } = account
   const isLocked = signedOut && canSignIn == false
   let line = account.line
@@ -46,20 +46,20 @@ export function AccountSwitcherRow({
         disabled={state == 'blocked' || isLocked}
         isChosen={isCurrent}
         role="menuitemradio"
-        style={looks.row}
+        style={styles.row}
         onPress={onPress}
       >
         <AccountPicture account={account} />
 
-        <View style={looks.words}>
-          <Text numberOfLines={2} style={looks.name}>
+        <View style={styles.words}>
+          <Text numberOfLines={2} style={styles.name}>
             {name}
           </Text>
           {line != null && (
             <Text
               ellipsizeMode="middle"
               numberOfLines={1}
-              style={[looks.line, signedOut && looks.problem]}
+              style={[styles.line, signedOut && styles.problem]}
             >
               {line}
             </Text>
@@ -76,7 +76,7 @@ export function AccountSwitcherRow({
       </PanelRow>
 
       {state == 'failed' && (
-        <Text role="alert" style={looks.failed}>
+        <Text role="alert" style={styles.failed}>
           {words.notSwitched(name)}
         </Text>
       )}
@@ -100,7 +100,7 @@ function EndOfRow({
   canSignIn,
 }: EndOfRowProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { unread: describeUnread } = useWords(
     'unreadCount',
     englishUnreadCountWords,
@@ -115,7 +115,7 @@ function EndOfRow({
       return null
     }
 
-    return <Text style={looks.signIn}>{words.signIn}</Text>
+    return <Text style={styles.signIn}>{words.signIn}</Text>
   }
 
   if (isCurrent) {
@@ -135,8 +135,8 @@ function EndOfRow({
   )
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     row: {
       minHeight: 56,
       gap: 12,
@@ -179,7 +179,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -19,7 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -97,7 +97,7 @@ export function Popover({
   style,
   entrance,
 }: PopoverProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const anchorRef = useRef<ViewInstance | null>(null)
   const triggerRef = useRef<ViewInstance | null>(null)
   const titleId = useId()
@@ -123,7 +123,7 @@ export function Popover({
           tellHasTitle: setHasTitle,
         }}
       >
-        <View style={[looks.root, style]}>{children}</View>
+        <View style={[styles.root, style]}>{children}</View>
       </SharedPopover>
     </Entrance>
   )
@@ -134,7 +134,7 @@ export function PopoverTrigger({
   label,
   style,
 }: PopoverTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, changeOpen, triggerRef, triggerId } = usePopover()
 
   return (
@@ -148,7 +148,7 @@ export function PopoverTrigger({
         changeOpen(isOpen == false)
       }}
       ref={triggerRef}
-      style={[looks.trigger, style]}
+      style={[styles.trigger, style]}
     >
       {children}
     </Pressable>
@@ -181,7 +181,7 @@ export function PopoverContent({
   sideOffset = PANEL_GAP,
   style,
 }: PopoverContentProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, changeOpen, anchorRef, triggerRef, ...popover } = usePopover()
 
   function findNameId() {
@@ -210,7 +210,7 @@ export function PopoverContent({
       }}
       openerRef={triggerRef}
       side={side}
-      style={[looks.card, style]}
+      style={[styles.card, style]}
     >
       {children}
     </FloatingPanel>
@@ -218,13 +218,13 @@ export function PopoverContent({
 }
 
 export function PopoverHeader({ children, style }: PopoverHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <View style={[looks.header, style]}>{children}</View>
+  return <View style={[styles.header, style]}>{children}</View>
 }
 
 export function PopoverTitle({ children, style }: PopoverTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { titleId, tellHasTitle } = usePopover()
 
   useLayoutEffect(
@@ -239,7 +239,7 @@ export function PopoverTitle({ children, style }: PopoverTitleProps) {
   )
 
   return (
-    <Text nativeID={titleId} style={[looks.title, style]}>
+    <Text nativeID={titleId} style={[styles.title, style]}>
       {children}
     </Text>
   )
@@ -249,15 +249,15 @@ export function PopoverDescription({
   children,
   style,
 }: PopoverDescriptionProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  return <Text style={[styles.description, style]}>{children}</Text>
 }
 
 const POPOVER_CARD_WIDTH = 288
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
       alignSelf: 'flex-start',
@@ -284,7 +284,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 function usePopover(): PopoverShared {
@@ -299,4 +299,4 @@ function usePopover(): PopoverShared {
 
 const SharedPopover = createContext<PopoverShared | null>(null)
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

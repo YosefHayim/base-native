@@ -7,9 +7,9 @@ import { createDesign, type Design, joinDesigns } from 'touchmade/design'
 import {
   DesignProvider,
   prepareDesign,
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
 } from 'touchmade/design-provider'
 import { createLanguage } from 'touchmade/language'
 import { Leaderboard } from 'touchmade/leaderboard'
@@ -203,12 +203,12 @@ function PageColor() {
   return <Text>{foreground}</Text>
 }
 
-const describeLooks = vi.fn(function describeCorner(design: Design) {
+const createStyles = vi.fn(function describeCorner(design: Design) {
   return { corner: design.radiusMedium }
 })
 
 function Corner() {
-  const { corner } = useLooks(describeLooks)
+  const { corner } = useStyles(createStyles)
 
   return <Text>{corner}</Text>
 }
@@ -217,9 +217,9 @@ function Corner() {
 function hasEveryStyleBeforeDrawing() {
   const partDesign = createDesign({ corners: 'round' })
 
-  prepareLooks(describeLooks)
+  prepareStyles(createStyles)
   prepareDesign(joinDesigns(popDesign, partDesign))
-  describeLooks.mockClear()
+  createStyles.mockClear()
 
   const page = writeScreen(
     <DesignProvider design={popDesign}>
@@ -230,7 +230,7 @@ function hasEveryStyleBeforeDrawing() {
   )
 
   expect(page).toContain(String(partDesign.light.radiusMedium))
-  expect(describeLooks).not.toHaveBeenCalled()
+  expect(createStyles).not.toHaveBeenCalled()
 }
 
 function writeText(design: ReturnType<typeof createDesign>, text: ReactNode) {

@@ -9,11 +9,11 @@ export function CascadePickerCardPicture() {
       defaultValue={['lisboa', 'lisbon', 'estrela']}
       label={copy.label}
       options={copy.places}
-      style={looks.card}
+      style={styles.card}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: { width: 240, height: 200, alignSelf: 'center' },
 })

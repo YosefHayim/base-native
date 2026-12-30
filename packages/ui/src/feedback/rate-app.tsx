@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import type { MobileAppStore } from '../buttons/mobile-app-store-registry'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -71,7 +71,7 @@ export function RateApp({
   style,
   entrance,
 }: RateAppProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('rateApp', englishRateAppWords, passedWords)
   const { fontScale } = useWindowDimensions()
   const { isSending, problem, send } = useScreenSend(words.storeFailed)
@@ -106,13 +106,13 @@ export function RateApp({
   ] as const
 
   return (
-    <Entrance preset={entrance} style={[looks.block, style]}>
-      <Text role="heading" style={looks.title}>
+    <Entrance preset={entrance} style={[styles.block, style]}>
+      <Text role="heading" style={styles.title}>
         {words.title(appName)}
       </Text>
 
       {layout == 'doors' && (
-        <View style={[looks.doors, isStacked && looks.stackedDoors]}>
+        <View style={[styles.doors, isStacked && styles.stackedDoors]}>
           {doors.map(function showDoor(door) {
             return <Door key={door.door} {...door} isStacked={isStacked} />
           })}
@@ -120,7 +120,7 @@ export function RateApp({
       )}
 
       {layout == 'rows' && (
-        <View style={looks.rows}>
+        <View style={styles.rows}>
           {doors.map(function showRow(door, position) {
             return <DoorRow key={door.door} {...door} isFirst={position == 0} />
           })}
@@ -128,7 +128,7 @@ export function RateApp({
       )}
 
       {problemMessage != '' && (
-        <Text style={looks.problem}>{problemMessage}</Text>
+        <Text style={styles.problem}>{problemMessage}</Text>
       )}
       <Announcement words={problemMessage} />
     </Entrance>
@@ -159,7 +159,7 @@ function Door({
   isStacked,
   onPress,
 }: DoorProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isTouched, setIsTouched] = useState(false)
 
   function touch() {
@@ -176,9 +176,9 @@ function Door({
       accessibilityRole={role}
       aria-busy={isWaiting}
       style={[
-        looks.door,
-        isStacked && looks.stackedDoor,
-        isWaiting && looks.waiting,
+        styles.door,
+        isStacked && styles.stackedDoor,
+        isWaiting && styles.waiting,
       ]}
       onHoverIn={touch}
       onHoverOut={letGo}
@@ -187,9 +187,9 @@ function Door({
       onPressOut={letGo}
     >
       <DoorPicture door={door} isTouched={isTouched} />
-      <View style={looks.doorWords}>
-        <Text style={looks.label}>{label}</Text>
-        <Text style={looks.note}>{note}</Text>
+      <View style={styles.doorWords}>
+        <Text style={styles.label}>{label}</Text>
+        <Text style={styles.note}>{note}</Text>
       </View>
     </Pressable>
   )
@@ -208,7 +208,7 @@ function DoorRow({
   isFirst,
   onPress,
 }: DoorRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
 
   return (
@@ -218,17 +218,17 @@ function DoorRow({
       aria-busy={isWaiting}
       style={function pickRowLook({ pressed }) {
         return [
-          looks.row,
-          isFirst == false && looks.laterRow,
-          (pressed || isWaiting) && looks.waiting,
+          styles.row,
+          isFirst == false && styles.laterRow,
+          (pressed || isWaiting) && styles.waiting,
         ]
       }}
       onPress={onPress}
     >
       <Icon color="foreground" name={icon} width={20} />
-      <View style={looks.rowWords}>
-        <Text style={looks.label}>{label}</Text>
-        <Text style={looks.note}>{note}</Text>
+      <View style={styles.rowWords}>
+        <Text style={styles.label}>{label}</Text>
+        <Text style={styles.note}>{note}</Text>
       </View>
       <Icon
         color="mutedForeground"
@@ -256,8 +256,8 @@ const ROW_END_SIDE = 16
 // Two of them still fit beside each other on a phone 320 wide.
 const NARROWEST_DOOR = 128
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     block: {
       alignSelf: 'stretch',
       gap: design.dialogGap,
@@ -341,7 +341,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

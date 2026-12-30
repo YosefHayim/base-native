@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import {
@@ -52,7 +52,7 @@ export function StreamingText({
   size = 'md',
   style,
 }: StreamingTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const words = splitWords(text)
   const readyCount = countReadyWords(words, status)
@@ -176,7 +176,7 @@ export function StreamingText({
       {renderText == null && (
         <SoftWords
           ages={ages}
-          lettersLook={pickLetters(size, looks)}
+          lettersLook={pickLetters(size, styles)}
           words={shownWords}
         />
       )}
@@ -185,13 +185,13 @@ export function StreamingText({
 }
 
 function SoftWords({ words, ages, lettersLook }: SoftWordsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const settledCount = Math.max(words.length - ages.length, 0)
   const settledWords = words.slice(0, settledCount).join('')
   const softWords = words.slice(settledCount)
 
   return (
-    <Text style={[looks.words, lettersLook]}>
+    <Text style={[styles.words, lettersLook]}>
       {settledWords}
       {softWords.map(function showWord(word, place) {
         const inkLook = { opacity: readWordOpacity(ages[place] ?? 0) }
@@ -254,8 +254,8 @@ function pickLiveRegion(isArriving: boolean): 'none' | 'polite' {
 const RESTING_FLOW: WordFlow = { front: 0, speed: 0, ages: [] }
 const LINE_HEIGHT_SHARE = 1.55
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     words: {
       color: design.foreground,
     },
@@ -273,22 +273,22 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickLetters(size: StreamingTextSize, looks: Looks) {
+function pickLetters(size: StreamingTextSize, styles: Styles) {
   switch (size) {
     case 'sm':
-      return looks.small
+      return styles.small
 
     case 'md':
-      return looks.medium
+      return styles.medium
 
     case 'lg':
-      return looks.large
+      return styles.large
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

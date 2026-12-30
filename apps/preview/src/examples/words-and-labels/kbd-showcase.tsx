@@ -38,9 +38,9 @@ export function KbdShowcase() {
         onPress={function pressShortcut() {
           toggleStyle(shortcut.name)
         }}
-        style={[looks.shortcut, isActive && looks.activeShortcut]}
+        style={[styles.shortcut, isActive && styles.activeShortcut]}
       >
-        <Text style={looks.name}>{shortcut.name}</Text>
+        <Text style={styles.name}>{shortcut.name}</Text>
         <KbdGroup>
           <Kbd entrance="none">{copy.showcaseModifier}</Kbd>
           <Kbd entrance="none">{shortcut.letter}</Kbd>
@@ -53,23 +53,23 @@ export function KbdShowcase() {
     <ShowcaseSheet>
       <Text
         style={[
-          looks.sentence,
-          activeNames.includes('Bold') && looks.bold,
-          activeNames.includes('Italic') && looks.italic,
-          activeNames.includes('Underline') && looks.underline,
+          styles.sentence,
+          activeNames.includes('Bold') && styles.bold,
+          activeNames.includes('Italic') && styles.italic,
+          activeNames.includes('Underline') && styles.underline,
         ]}
       >
         {copy.showcaseSentence}
       </Text>
 
-      <View style={looks.shortcuts}>
+      <View style={styles.shortcuts}>
         {copy.showcaseShortcuts.map(showShortcut)}
       </View>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sentence: {
     color: design.foreground,
     fontSize: 18,

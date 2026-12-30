@@ -41,7 +41,7 @@ export function SectionHeaderShowcase() {
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
         stickyHeaderIndices={[0]}
-        style={looks.screen}
+        style={styles.screen}
       >
         <SectionHeader
           action={{ label: copy.add, icon: 'plus', onPress: addBread }}
@@ -53,17 +53,17 @@ export function SectionHeaderShowcase() {
           onSearchTextChange={setSearchText}
           words={{ search: copy.searchHint }}
           searchText={searchText}
-          style={looks.header}
+          style={styles.header}
           title={copy.sectionTitle}
         />
 
-        <View style={looks.list}>
+        <View style={styles.list}>
           {foundBreads.map(function toRow(bread) {
             return <BreadRow bread={bread} key={bread.name} />
           })}
 
           {foundBreads.length == 0 && (
-            <Text style={looks.empty}>{copy.nothingFound}</Text>
+            <Text style={styles.empty}>{copy.nothingFound}</Text>
           )}
         </View>
       </ScrollView>
@@ -73,15 +73,15 @@ export function SectionHeaderShowcase() {
 
 export function BreadRow({ bread }: { bread: Bread }) {
   return (
-    <View style={looks.row}>
-      <View style={looks.words}>
-        <Text numberOfLines={1} style={looks.name}>
+    <View style={styles.row}>
+      <View style={styles.words}>
+        <Text numberOfLines={1} style={styles.name}>
           {bread.name}
         </Text>
-        <Text style={looks.left}>{bread.left}</Text>
+        <Text style={styles.left}>{bread.left}</Text>
       </View>
 
-      <Text style={looks.price}>{bread.price}</Text>
+      <Text style={styles.price}>{bread.price}</Text>
     </View>
   )
 }
@@ -96,7 +96,7 @@ export function findBreads(breads: readonly Bread[], searchText: string) {
 
 const foldsAfter = 8
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   screen: {
     height: 384,
     marginHorizontal: -16,

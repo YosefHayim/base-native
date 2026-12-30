@@ -52,7 +52,7 @@ const STATUS_BAR = 40
 const GESTURE_BAR = 48
 const KEYBOARD = 300
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // Without padding its words show where the panel starts.
   note: {
     padding: 0,
@@ -338,7 +338,7 @@ function NoteBesideButton() {
       <PopoverTrigger label={copy.save}>
         <Text>{copy.save}</Text>
       </PopoverTrigger>
-      <PopoverContent style={looks.note}>
+      <PopoverContent style={styles.note}>
         <Text testID="note">{copy.message}</Text>
       </PopoverContent>
     </Popover>

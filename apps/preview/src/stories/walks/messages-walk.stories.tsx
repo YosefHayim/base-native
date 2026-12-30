@@ -21,7 +21,7 @@ const meta = {
   decorators: [
     function inAPhone(ShowStory) {
       return (
-        <View style={looks.phone} testID="phone">
+        <View style={styles.phone} testID="phone">
           <ShowStory />
         </View>
       )
@@ -237,7 +237,7 @@ export const BackOfTheBrowserLeadsBack: Story = {
 
 function showFromRightToLeft(args: PlayStep['args']) {
   return (
-    <DirectionProvider direction="rtl" entrance="none" style={looks.fill}>
+    <DirectionProvider direction="rtl" entrance="none" style={styles.fill}>
       <MessagesWalk {...args} />
     </DirectionProvider>
   )
@@ -280,7 +280,7 @@ export const PullingFromTheEdgeGoesBack: Story = {
   play: pullBackFromTheRight,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,

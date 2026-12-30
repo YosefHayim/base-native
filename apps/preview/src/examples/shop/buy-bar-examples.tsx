@@ -67,7 +67,7 @@ export function BuyBarExamples() {
           <BuyBar {...bowl} bottomInset={34} />
         </ExampleCase>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl">
               <BuyBar
                 {...bowl}
@@ -89,7 +89,7 @@ export function BuyBarExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

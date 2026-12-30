@@ -52,7 +52,7 @@ export function SavedCardsExamples() {
           />
         </ExampleCase>
         <ExampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <View style={looks.wide}>
+          <View style={styles.wide}>
             <DirectionProvider direction="rtl">
               <SavedCards
                 cards={[dailyCard, workCard, oldCard]}
@@ -86,7 +86,7 @@ export function SavedCardsExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
   },

@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import { canUseNativeDriver } from '../device/native-driver'
 import { ShimmerText } from '../motion/shimmer-text'
@@ -66,7 +66,7 @@ export function ThinkingTrailStep({
   failedLabel,
 }: ThinkingTrailStepProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
   const [isAddedLater] = useState(isNew)
   const [wordsHeight, setWordsHeight] = useState<number>()
@@ -132,25 +132,25 @@ export function ThinkingTrailStep({
 
   return (
     <View aria-busy={step.state == 'running'} role="listitem">
-      <Animated.View style={[looks.window, { height: pickHeight() }]}>
+      <Animated.View style={[styles.window, { height: pickHeight() }]}>
         <View
           onLayout={measureWords}
-          style={[looks.words, isLast && looks.wordsLast]}
+          style={[styles.words, isLast && styles.wordsLast]}
         >
           {isLast == false && (
             <TrailLine isDrawn={isFinished} isNew={isAddedLater} />
           )}
 
           <Animated.View style={{ opacity: wordsOpacity }}>
-            <View style={looks.titleLine}>
-              <View style={looks.titlePlace}>
+            <View style={styles.titleLine}>
+              <View style={styles.titlePlace}>
                 <StepTitle step={step} />
               </View>
               <StepEnd failedLabel={failedLabel} step={step} />
             </View>
 
             {step.description != null && (
-              <Text style={looks.description}>{step.description}</Text>
+              <Text style={styles.description}>{step.description}</Text>
             )}
           </Animated.View>
         </View>
@@ -158,7 +158,7 @@ export function ThinkingTrailStep({
 
       <Animated.View
         style={[
-          looks.signPlace,
+          styles.signPlace,
           step.state == 'waiting' && { opacity: openness },
           signFlight,
         ]}
@@ -175,7 +175,7 @@ export function ThinkingTrailStep({
 }
 
 function TrailLine({ isDrawn, isNew }: TrailLineProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const drawnShare = useMovingNumber({
     start: Number(isDrawn && isNew == false),
     target: Number(isDrawn),
@@ -184,40 +184,42 @@ function TrailLine({ isDrawn, isNew }: TrailLineProps) {
   })
 
   return (
-    <View style={looks.line}>
+    <View style={styles.line}>
       <Animated.View
-        style={[looks.ink, { transform: [{ scaleY: drawnShare }] }]}
+        style={[styles.ink, { transform: [{ scaleY: drawnShare }] }]}
       />
     </View>
   )
 }
 
 function StepTitle({ step }: StepTitleProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (step.state == 'running') {
     return <ShimmerText size="sm">{step.title}</ShimmerText>
   }
 
   return (
-    <Text style={[looks.title, step.state == 'waiting' && looks.titleWaiting]}>
+    <Text
+      style={[styles.title, step.state == 'waiting' && styles.titleWaiting]}
+    >
       {step.title}
     </Text>
   )
 }
 
 function StepEnd({ step, failedLabel }: StepEndProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (step.state == 'failed') {
-    return <Text style={[looks.end, looks.endFailed]}>{failedLabel}</Text>
+    return <Text style={[styles.end, styles.endFailed]}>{failedLabel}</Text>
   }
 
   if (step.timeLabel == null) {
     return null
   }
 
-  return <Text style={looks.end}>{step.timeLabel}</Text>
+  return <Text style={styles.end}>{step.timeLabel}</Text>
 }
 
 // How wide the signs are when they lie on each other in the folded line.
@@ -278,10 +280,10 @@ const TITLE_LINE_SPACING = 1.5
 const ARRIVE_MILLISECONDS = 420
 const DRAW_MILLISECONDS = 480
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const titleLineHeight = design.labelSize * TITLE_LINE_SPACING
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     window: {
       overflow: pickOverflow(),
     },
@@ -347,7 +349,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

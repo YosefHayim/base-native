@@ -1,7 +1,7 @@
 import { type ComponentProps, useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { Icon } from '../icons/icon'
@@ -45,7 +45,7 @@ export function GuideButton({
   onChoose,
 }: GuideButtonProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [isOpen, setIsOpen] = useState(false)
 
   // The arrow keys choose and stay, so one can compare. A press also closes.
@@ -59,18 +59,18 @@ export function GuideButton({
 
   return (
     <Popover entrance="none" open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger style={looks.button}>
+      <PopoverTrigger style={styles.button}>
         <Icon
           color={design.mutedForeground}
           height={16}
           name="scan"
           width={16}
         />
-        <Text style={looks.buttonLabel}>{label}</Text>
+        <Text style={styles.buttonLabel}>{label}</Text>
       </PopoverTrigger>
 
-      <PopoverContent align="end" style={looks.panel}>
-        <PopoverHeader style={looks.heading}>
+      <PopoverContent align="end" style={styles.panel}>
+        <PopoverHeader style={styles.heading}>
           <PopoverTitle>{guide.title}</PopoverTitle>
           {guide.note != null && (
             <PopoverDescription>{guide.note}</PopoverDescription>
@@ -78,15 +78,15 @@ export function GuideButton({
         </PopoverHeader>
 
         <View accessibilityLabel={guide.title} role="radiogroup">
-          <View aria-hidden={true} style={looks.row}>
+          <View aria-hidden={true} style={styles.row}>
             {guide.columns.map(function nameColumn(column, place) {
               return (
                 <Text
                   key={column}
                   style={[
-                    looks.cell,
-                    looks.columnName,
-                    place == 0 && looks.narrowCell,
+                    styles.cell,
+                    styles.columnName,
+                    place == 0 && styles.narrowCell,
                   ]}
                 >
                   {column}
@@ -123,7 +123,7 @@ interface GuideRowProps extends ComponentProps<typeof Pressable> {
 }
 
 function GuideRow({ columns, row, isChosen, ...radioParts }: GuideRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isPointedAt, pointerParts } = usePointedAt()
 
   const spokenCells = row.cells.map(function nameCell(cell, place) {
@@ -137,10 +137,10 @@ function GuideRow({ columns, row, isChosen, ...radioParts }: GuideRowProps) {
       accessibilityLabel={spokenCells.join(', ')}
       aria-checked={isChosen}
       style={[
-        looks.row,
-        looks.pressableRow,
-        isPointedAt && looks.pointedRow,
-        isChosen && looks.chosenRow,
+        styles.row,
+        styles.pressableRow,
+        isPointedAt && styles.pointedRow,
+        isChosen && styles.chosenRow,
       ]}
     >
       {row.cells.map(function drawCell(cell, place) {
@@ -148,9 +148,9 @@ function GuideRow({ columns, row, isChosen, ...radioParts }: GuideRowProps) {
           <Text
             key={columns[place]}
             style={[
-              looks.cell,
-              place == 0 && [looks.narrowCell, looks.firstCell],
-              isChosen && looks.chosenCell,
+              styles.cell,
+              place == 0 && [styles.narrowCell, styles.firstCell],
+              isChosen && styles.chosenCell,
             ]}
           >
             {cell}
@@ -163,8 +163,8 @@ function GuideRow({ columns, row, isChosen, ...radioParts }: GuideRowProps) {
 
 const ROW_PADDING = 10
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     button: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -225,7 +225,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

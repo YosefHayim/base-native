@@ -15,7 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -65,7 +65,7 @@ export function TiltCard({
   style,
 }: TiltCardProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const [box, setBox] = useState({ width: 0, height: 0 })
   const { frame, across, down, strength, touches } = useTilt(listenToPhone)
@@ -137,14 +137,14 @@ export function TiltCard({
 
   return (
     <View onLayout={rememberBox} ref={frame} style={style} {...touches}>
-      <Animated.View style={[looks.card, lean]}>
+      <Animated.View style={[styles.card, lean]}>
         <Animated.View
           pointerEvents="none"
-          style={[looks.shadow, corners, shadowMove]}
+          style={[styles.shadow, corners, shadowMove]}
         />
 
         {onPress == null && (
-          <View style={[looks.surface, corners]}>{inside}</View>
+          <View style={[styles.surface, corners]}>{inside}</View>
         )}
 
         {onPress != null && (
@@ -154,7 +154,7 @@ export function TiltCard({
             onPress={onPress}
             onPressIn={sink}
             onPressOut={rise}
-            style={[looks.surface, corners]}
+            style={[styles.surface, corners]}
           >
             {inside}
           </Pressable>
@@ -201,8 +201,8 @@ const SHADOW_INSET = 10
 const PRESSED_SCALE = 0.98
 const PRESS_MILLISECONDS = 120
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     card: {
       flexGrow: 1,
     },
@@ -226,7 +226,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

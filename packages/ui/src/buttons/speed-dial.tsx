@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
@@ -135,7 +135,7 @@ export function SpeedDial({
   style,
   entrance,
 }: SpeedDialProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -205,7 +205,7 @@ export function SpeedDial({
     opacity: reveal,
     transform: [{ translateY: rise }],
   }
-  const stageLook = pickStageLook(isOpen, looks)
+  const stageLook = pickStageLook(isOpen, styles)
   const roundLabel = pickRoundLabel(isOpen, openLabel, closeLabel)
 
   return (
@@ -217,7 +217,7 @@ export function SpeedDial({
           onPress={handleScrimPress}
         />
 
-        <View style={looks.stackColumn}>
+        <View style={styles.stackColumn}>
           <SpeedDialStack
             buttons={buttons}
             isOpen={isOpen}
@@ -237,19 +237,19 @@ export function SpeedDial({
 }
 
 function SpeedDialScrim({ isOpen, label, onPress }: SpeedDialScrimProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isOpen == false) {
     return null
   }
 
   return (
-    <View style={looks.scrim}>
+    <View style={styles.scrim}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
         onPress={onPress}
-        style={looks.scrimPress}
+        style={styles.scrimPress}
       />
     </View>
   )
@@ -261,14 +261,14 @@ function SpeedDialStack({
   onPressButton,
   riseLook,
 }: SpeedDialStackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (isOpen == false) {
     return null
   }
 
   return (
-    <Animated.View style={[looks.stack, riseLook]}>
+    <Animated.View style={[styles.stack, riseLook]}>
       {buttons.map(function showButton(button) {
         return (
           <SpeedDialLabeledButton
@@ -286,20 +286,20 @@ function SpeedDialLabeledButton({
   button,
   onPressButton,
 }: SpeedDialLabeledButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handlePress() {
     onPressButton(button)
   }
 
   function showFace({ pressed }: SpeedDialFace) {
-    const circleLook = pickCircleLook(pressed, looks)
-    const plateLook = pickPlateLook(pressed, looks)
+    const circleLook = pickCircleLook(pressed, styles)
+    const plateLook = pickPlateLook(pressed, styles)
 
     return (
-      <View style={looks.labeledButton}>
+      <View style={styles.labeledButton}>
         <View style={plateLook}>
-          <Text style={looks.buttonLabel}>{button.label}</Text>
+          <Text style={styles.buttonLabel}>{button.label}</Text>
         </View>
 
         <View style={circleLook}>
@@ -322,7 +322,7 @@ function SpeedDialLabeledButton({
 }
 
 function SpeedDialRound({ isOpen, label, onPress }: SpeedDialRoundProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   function handlePress() {
     onPress()
@@ -330,10 +330,10 @@ function SpeedDialRound({ isOpen, label, onPress }: SpeedDialRoundProps) {
 
   function pickRoundLook({ pressed }: SpeedDialFace) {
     if (pressed) {
-      return [looks.round, looks.roundPressed]
+      return [styles.round, styles.roundPressed]
     }
 
-    return looks.round
+    return styles.round
   }
 
   return (
@@ -369,8 +369,8 @@ const ICON_SIZE = 18
 const REVEAL_MILLISECONDS = 200
 const RISE_DISTANCE = 8
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     stage: {
       width: '100%',
       position: 'relative',
@@ -447,33 +447,33 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-function pickStageLook(isOpen: boolean, looks: Looks) {
+function pickStageLook(isOpen: boolean, styles: Styles) {
   if (isOpen) {
-    return [looks.stage, looks.stageOpen]
+    return [styles.stage, styles.stageOpen]
   }
 
-  return looks.stage
+  return styles.stage
 }
 
-function pickCircleLook(isPressed: boolean, looks: Looks) {
+function pickCircleLook(isPressed: boolean, styles: Styles) {
   if (isPressed) {
-    return [looks.circle, looks.circlePressed]
+    return [styles.circle, styles.circlePressed]
   }
 
-  return looks.circle
+  return styles.circle
 }
 
-function pickPlateLook(isPressed: boolean, looks: Looks) {
+function pickPlateLook(isPressed: boolean, styles: Styles) {
   if (isPressed) {
-    return [looks.labelPlate, looks.labelPlatePressed]
+    return [styles.labelPlate, styles.labelPlatePressed]
   }
 
-  return looks.labelPlate
+  return styles.labelPlate
 }
 
 function pickRoundLabel(
@@ -504,4 +504,4 @@ function pickRise(isOpen: boolean): number {
   return RISE_DISTANCE
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

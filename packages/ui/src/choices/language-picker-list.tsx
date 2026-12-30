@@ -8,7 +8,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { SearchBar } from '../fields/search-bar'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
@@ -54,7 +54,7 @@ export function LanguagePickerList({
   words,
   onChoose,
 }: LanguagePickerListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [typed, setTyped] = useState('')
   const [focusedCode, setFocusedCode] = useState('')
 
@@ -129,7 +129,7 @@ export function LanguagePickerList({
   }
 
   return (
-    <View style={looks.frame}>
+    <View style={styles.frame}>
       {hasSearch && (
         <SearchBar
           disabled={disabled}
@@ -146,11 +146,11 @@ export function LanguagePickerList({
       <View
         accessibilityLabel={words.allLanguages}
         accessibilityRole="radiogroup"
-        style={looks.groups}
+        style={styles.groups}
       >
         {phoneLanguage != null && isSearching == false && (
           <View>
-            <Text style={looks.heading}>{words.phoneLanguage}</Text>
+            <Text style={styles.heading}>{words.phoneLanguage}</Text>
             {showLanguage(phoneLanguage)}
           </View>
         )}
@@ -158,14 +158,14 @@ export function LanguagePickerList({
         {otherLanguages.length > 0 && (
           <View>
             {phoneLanguage != null && isSearching == false && (
-              <Text style={looks.heading}>{words.allLanguages}</Text>
+              <Text style={styles.heading}>{words.allLanguages}</Text>
             )}
             {otherLanguages.map(showLanguage)}
           </View>
         )}
 
         {foundLanguages.length == 0 && (
-          <Text accessibilityLiveRegion="polite" style={looks.empty}>
+          <Text accessibilityLiveRegion="polite" style={styles.empty}>
             {words.nothingFound.replace('{typed}', typed.trim())}
           </Text>
         )}
@@ -185,7 +185,7 @@ function LanguageRow({
   onKeyDown,
   onFocusTaken,
 }: LanguageRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const row = useRef<ViewInstance>(null)
   const { code, ownName, translatedName, isRightToLeft } = language
@@ -211,11 +211,11 @@ function LanguageRow({
 
   function pickRowLook({ pressed, hovered = false }: RowFace) {
     return [
-      looks.row,
-      hovered && looks.pointedRow,
-      isChosen && looks.chosenRow,
-      pressed && looks.pressedRow,
-      disabled && looks.disabledRow,
+      styles.row,
+      hovered && styles.pointedRow,
+      isChosen && styles.chosenRow,
+      pressed && styles.pressedRow,
+      disabled && styles.disabledRow,
     ]
   }
 
@@ -234,12 +234,12 @@ function LanguageRow({
       style={pickRowLook}
       tabIndex={pickTabIndex(isTabStop)}
     >
-      <View style={looks.names}>
-        <Text numberOfLines={1} style={looks.ownName}>
+      <View style={styles.names}>
+        <Text numberOfLines={1} style={styles.ownName}>
           {ownName}
         </Text>
         {translatedName != ownName && (
-          <Text numberOfLines={1} style={looks.translatedName}>
+          <Text numberOfLines={1} style={styles.translatedName}>
             {translatedName}
           </Text>
         )}
@@ -247,7 +247,7 @@ function LanguageRow({
 
       {isRightToLeft && <RightToLeftSign />}
 
-      <View style={looks.checkRoom}>
+      <View style={styles.checkRoom}>
         {isChosen && <CheckMark color={design.primaryInk} />}
       </View>
     </Pressable>
@@ -259,14 +259,17 @@ const FROM_THE_LEFT = { direction: 'ltr' } as const
 // Lines of text that start at the right, with an arrow the way one reads. It
 // looks the same in every app, so it is never turned around.
 function RightToLeftSign() {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <View dir="ltr" style={[looks.sign, Platform.OS != 'web' && FROM_THE_LEFT]}>
+    <View
+      dir="ltr"
+      style={[styles.sign, Platform.OS != 'web' && FROM_THE_LEFT]}
+    >
       <Icon color="mutedForeground" height={14} name="arrow-left" width={14} />
-      <View style={looks.signLines}>
-        <View style={looks.signLine} />
-        <View style={[looks.signLine, looks.shortSignLine]} />
+      <View style={styles.signLines}>
+        <View style={styles.signLine} />
+        <View style={[styles.signLine, styles.shortSignLine]} />
       </View>
     </View>
   )
@@ -280,8 +283,8 @@ function pickTabIndex(isTabStop: boolean): 0 | -1 {
   return -1
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     frame: {
       gap: design.dialogGap,
     },
@@ -370,9 +373,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
 const ROW_INSET = 12
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

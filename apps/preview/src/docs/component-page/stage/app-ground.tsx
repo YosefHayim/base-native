@@ -36,19 +36,19 @@ export function AppGround({
           onNoteChange: stageState.onNoteChange,
         }}
       >
-        <View style={looks.ground}>{piece}</View>
+        <View style={styles.ground}>{piece}</View>
       </ScreenGroundContext>
     )
   }
 
   return (
-    <ScrollView contentContainerStyle={looks.app} style={looks.ground}>
+    <ScrollView contentContainerStyle={styles.app} style={styles.ground}>
       {piece}
     </ScrollView>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   ground: {
     flex: 1,
     backgroundColor: design.background,

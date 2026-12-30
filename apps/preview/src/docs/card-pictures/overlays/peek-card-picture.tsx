@@ -7,13 +7,13 @@ import copy from '@/copy/peek.json'
 // Nobody points at a thumbnail, so this one draws the lens where it would be.
 export function PeekCardPicture() {
   return (
-    <View style={looks.frame}>
-      <Peek label={copy.sampleLabel} textStyle={looks.words}>
+    <View style={styles.frame}>
+      <Peek label={copy.sampleLabel} textStyle={styles.words}>
         {copy.sampleWords}
       </Peek>
 
-      <View style={looks.lens}>
-        <Text style={looks.lensWords}>{copy.sampleLensWords}</Text>
+      <View style={styles.lens}>
+        <Text style={styles.lensWords}>{copy.sampleLensWords}</Text>
       </View>
     </View>
   )
@@ -21,7 +21,7 @@ export function PeekCardPicture() {
 
 const LENS_SIDE = 84
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     alignSelf: 'center',
     alignItems: 'center',

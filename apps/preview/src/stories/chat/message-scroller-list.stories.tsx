@@ -60,7 +60,7 @@ function LongChat({ messageCount, firstMessageIndex = 0 }: LongChatProps) {
 
   return (
     <MessageScrollerProvider>
-      <MessageScroller entrance="none" style={looks.frame}>
+      <MessageScroller entrance="none" style={styles.frame}>
         <MessageScrollerList
           header={
             firstMessageIndex > 0 && (
@@ -76,7 +76,7 @@ function LongChat({ messageCount, firstMessageIndex = 0 }: LongChatProps) {
               />
             )
           }
-          itemStyle={looks.item}
+          itemStyle={styles.item}
           messages={messages}
           renderMessage={showMessage}
         />
@@ -84,7 +84,7 @@ function LongChat({ messageCount, firstMessageIndex = 0 }: LongChatProps) {
         <MessageScrollerButton direction="start" />
       </MessageScroller>
 
-      <View style={looks.buttons}>
+      <View style={styles.buttons}>
         <Button
           label="Noa writes"
           onPress={function writeAsNoa() {
@@ -133,7 +133,7 @@ function showMessage({ text, mine }: ChatMessage) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: 390,
     height: 600,
@@ -355,19 +355,19 @@ export const KeepsThePlaceWhenOlderOnesLoad: Story = {
 function LinkedChat() {
   return (
     <MessageScrollerProvider>
-      <MessageScroller entrance="none" style={looks.frame}>
+      <MessageScroller entrance="none" style={styles.frame}>
         <MessageScrollerList
           footer={
-            <View style={looks.edge}>
+            <View style={styles.edge}>
               <Button label="Under the newest" />
             </View>
           }
           header={
-            <View style={looks.edge}>
+            <View style={styles.edge}>
               <Button label="Over the oldest" />
             </View>
           }
-          itemStyle={looks.item}
+          itemStyle={styles.item}
           messages={manyMessages.slice(0, 3)}
           renderMessage={function showAsButton({ id }) {
             return <Button label={id} />
@@ -422,9 +422,9 @@ function StreamedReply() {
 
   return (
     <MessageScrollerProvider>
-      <MessageScroller entrance="none" style={looks.frame}>
+      <MessageScroller entrance="none" style={styles.frame}>
         <MessageScrollerList
-          itemStyle={looks.item}
+          itemStyle={styles.item}
           messages={[...messages, { id: 'reply', text: reply, mine: false }]}
           renderMessage={showCountedMessage}
         />
@@ -474,7 +474,7 @@ function TwoChats() {
 
   return (
     <MessageScrollerProvider>
-      <MessageScroller entrance="none" style={looks.frame}>
+      <MessageScroller entrance="none" style={styles.frame}>
         <MessageScrollerList messages={messages} renderMessage={showMessage} />
         <MessageScrollerButton />
       </MessageScroller>

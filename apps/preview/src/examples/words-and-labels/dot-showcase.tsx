@@ -45,16 +45,18 @@ export function DotShowcase() {
         key={message.sender}
         accessibilityRole="button"
         onPress={markRead}
-        style={looks.message}
+        style={styles.message}
       >
-        <View style={looks.dotSlot}>{isUnread && <Dot entrance="none" />}</View>
+        <View style={styles.dotSlot}>
+          {isUnread && <Dot entrance="none" />}
+        </View>
 
-        <View style={looks.words}>
-          <View style={looks.topLine}>
-            <Text style={looks.sender}>{message.sender}</Text>
-            <Text style={looks.preview}>{message.time}</Text>
+        <View style={styles.words}>
+          <View style={styles.topLine}>
+            <Text style={styles.sender}>{message.sender}</Text>
+            <Text style={styles.preview}>{message.time}</Text>
           </View>
-          <Text numberOfLines={1} style={looks.preview}>
+          <Text numberOfLines={1} style={styles.preview}>
             {message.preview}
           </Text>
         </View>
@@ -89,7 +91,7 @@ function pickToggleLabel(unreadCount: number) {
   return copy.showcaseMarkRead
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   message: {
     flexDirection: 'row',
     gap: 10,

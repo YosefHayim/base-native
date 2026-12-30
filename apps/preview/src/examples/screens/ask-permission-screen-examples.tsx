@@ -78,7 +78,7 @@ export function KilnWeek() {
   return (
     <NotificationWeek
       appSign={
-        <View style={looks.sign}>
+        <View style={styles.sign}>
           <Icon color="primaryForeground" height={22} name="flame" width={22} />
         </View>
       }
@@ -88,7 +88,7 @@ export function KilnWeek() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sign: {
     width: 40,
     height: 40,

@@ -17,7 +17,7 @@ import {
 } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -94,7 +94,7 @@ export function PageHeader({
   style,
   entrance,
 }: PageHeaderProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isMotionReduced = useReducedMotion()
   const ownScroll = usePageHeaderScroll()
   const { scrolledDown } = scroll ?? ownScroll
@@ -114,13 +114,13 @@ export function PageHeader({
 
   if (children == null) {
     return (
-      <Entrance preset={entrance} style={[looks.still, style]}>
+      <Entrance preset={entrance} style={[styles.still, style]}>
         {hasTrail && (
           <Breadcrumb
             crumbs={crumbs}
             entrance="none"
             onCrumbPress={onCrumbPress}
-            style={looks.trail}
+            style={styles.trail}
           />
         )}
         <HeaderTop
@@ -159,7 +159,7 @@ export function PageHeader({
     if (scroll != null) {
       return (
         <DrawnTop value={top}>
-          <View style={looks.page}>{children}</View>
+          <View style={styles.page}>{children}</View>
         </DrawnTop>
       )
     }
@@ -173,7 +173,7 @@ export function PageHeader({
       <Animated.ScrollView
         onScroll={followScroll}
         scrollEventThrottle={16}
-        style={looks.page}
+        style={styles.page}
       >
         {top}
         {children}
@@ -182,8 +182,8 @@ export function PageHeader({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <View onLayout={rememberWidth} style={looks.page}>
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      <View onLayout={rememberWidth} style={styles.page}>
         {showPage()}
 
         <PageHeaderBar
@@ -253,7 +253,7 @@ function HeaderTop({
   isPictureGone = false,
   onMeasure,
 }: HeaderTopProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [pictureBox, setPictureBox] = useState<MeasuredBox | null>(null)
   const [wordsBox, setWordsBox] = useState<MeasuredBox | null>(null)
   const [titleBox, setTitleBox] = useState<MeasuredBox | null>(null)
@@ -294,37 +294,37 @@ function HeaderTop({
   }
 
   return (
-    <View style={[looks.top, { paddingTop }]}>
+    <View style={[styles.top, { paddingTop }]}>
       {hasPicture && (
-        <View onLayout={rememberPicture} style={looks.picturePlace}>
+        <View onLayout={rememberPicture} style={styles.picturePlace}>
           {isPictureGone == false && (
-            <View style={looks.picture}>{picture}</View>
+            <View style={styles.picture}>{picture}</View>
           )}
         </View>
       )}
 
-      <View onLayout={rememberWords} style={looks.words}>
+      <View onLayout={rememberWords} style={styles.words}>
         <Text
           accessibilityRole="header"
           onLayout={rememberTitle}
-          style={looks.title}
+          style={styles.title}
         >
           {title}
         </Text>
 
         {description != null && (
-          <Text style={looks.description}>{description}</Text>
+          <Text style={styles.description}>{description}</Text>
         )}
 
         {hasActions && (
-          <View style={looks.actions}>
+          <View style={styles.actions}>
             {primaryAction != null && (
               <Button
                 entrance="none"
                 label={primaryAction.label}
                 onPress={primaryAction.onPress}
                 size="lg"
-                style={looks.mainAction}
+                style={styles.mainAction}
               />
             )}
             {secondaryAction != null && (
@@ -353,8 +353,8 @@ const LEAST_WORDS_WIDTH = 280
 // Beside the picture, the words take nearly all the room that is left.
 const WORDS_GROW = 6
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     still: {
       alignSelf: 'stretch',
       backgroundColor: design.background,
@@ -427,7 +427,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

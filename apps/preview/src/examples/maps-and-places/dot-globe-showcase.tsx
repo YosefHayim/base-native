@@ -10,22 +10,22 @@ import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
 export function DotGlobeShowcase() {
   return (
     <ShowcaseSheet view="globe">
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <DotGlobe
         arcs={copy.parcels}
         entrance="none"
         places={copy.cities}
-        style={looks.globe}
+        style={styles.globe}
       />
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

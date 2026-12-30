@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import { LINE_HEIGHT, PartPoints } from './match-score-lines'
 import { type Match, type MatchTeam, readShownScore } from './match-score-rules'
@@ -17,7 +17,7 @@ const SIDES = ['home', 'away'] as const
 // The sets, quarters or periods. The names stay, and a long row of innings
 // scrolls beside them.
 export function MatchParts({ match, words, locale }: MatchPartsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { parts = [] } = match
 
   if (parts.length == 0 || readShownScore(match) == null) {
@@ -25,12 +25,12 @@ export function MatchParts({ match, words, locale }: MatchPartsProps) {
   }
 
   return (
-    <View style={looks.parts}>
-      <View style={looks.names}>
-        <View style={looks.line} />
+    <View style={styles.parts}>
+      <View style={styles.names}>
+        <View style={styles.line} />
         {SIDES.map(function nameLine(side) {
           return (
-            <View key={side} style={looks.line}>
+            <View key={side} style={styles.line}>
               <ShortName team={match[side]} words={words} />
             </View>
           )
@@ -38,25 +38,25 @@ export function MatchParts({ match, words, locale }: MatchPartsProps) {
       </View>
 
       <ScrollView
-        contentContainerStyle={looks.columns}
+        contentContainerStyle={styles.columns}
         horizontal={true}
         showsHorizontalScrollIndicator={false}
-        style={looks.scroller}
+        style={styles.scroller}
       >
         {parts.map(function drawPart(part, place) {
           const label = readPartLabel(part, place)
 
           return (
             // biome-ignore lint/suspicious/noArrayIndexKey: a set is its place
-            <View key={place} style={looks.column}>
-              <View style={looks.line}>
-                <Text numberOfLines={1} style={looks.partLabel}>
+            <View key={place} style={styles.column}>
+              <View style={styles.line}>
+                <Text numberOfLines={1} style={styles.partLabel}>
                   {label}
                 </Text>
               </View>
               {SIDES.map(function drawPoints(side) {
                 return (
-                  <View key={side} style={looks.line}>
+                  <View key={side} style={styles.line}>
                     <PartPoints locale={locale} part={part} side={side} />
                   </View>
                 )
@@ -75,10 +75,10 @@ interface ShortNameProps {
 }
 
 function ShortName({ team, words }: ShortNameProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <Text numberOfLines={1} style={looks.name}>
+    <Text numberOfLines={1} style={styles.name}>
       {team?.shortName ?? team?.name ?? words.unknownTeam}
     </Text>
   )
@@ -91,7 +91,7 @@ interface ShootoutKicksProps {
 
 // Every kick in its order: a full dot went in, an empty ring did not.
 export function ShootoutKicks({ match, words }: ShootoutKicksProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { shootout } = match
 
   if (shootout == null || readShownScore(match) == null) {
@@ -111,20 +111,20 @@ export function ShootoutKicks({ match, words }: ShootoutKicksProps) {
   ] as const
 
   return (
-    <View style={looks.shootout}>
+    <View style={styles.shootout}>
       {kicksOfSides.map(function drawKicks({ side, kicks }) {
         return (
-          <View key={side} style={looks.kicksLine}>
-            <View style={looks.names}>
+          <View key={side} style={styles.kicksLine}>
+            <View style={styles.names}>
               <ShortName team={match[side]} words={words} />
             </View>
-            <View style={looks.kicks}>
+            <View style={styles.kicks}>
               {kicks.map(function drawKick(isIn, place) {
                 return (
                   <View
                     // biome-ignore lint/suspicious/noArrayIndexKey: a kick is its place
                     key={place}
-                    style={[looks.kick, isIn && looks.kickThatWentIn]}
+                    style={[styles.kick, isIn && styles.kickThatWentIn]}
                   />
                 )
               })}
@@ -138,8 +138,8 @@ export function ShootoutKicks({ match, words }: ShootoutKicksProps) {
 
 const KICK_SIDE = 12
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     parts: {
       flexDirection: 'row',
       gap: 12,
@@ -206,7 +206,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

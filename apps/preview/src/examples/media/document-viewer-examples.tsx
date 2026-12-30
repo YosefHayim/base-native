@@ -38,7 +38,7 @@ export function DocumentViewerExamples() {
         <ExampleCase api={copy.paperApi} name={copy.paperName} span="full">
           <DocumentViewer
             pages={leasePages}
-            style={looks.low}
+            style={styles.low}
             title={copy.leaseTitle}
           />
         </ExampleCase>
@@ -47,7 +47,7 @@ export function DocumentViewerExamples() {
           <DocumentViewer
             pages={[]}
             status="loading"
-            style={looks.short}
+            style={styles.short}
             title={copy.leaseTitle}
           />
         </ExampleCase>
@@ -79,7 +79,7 @@ function Logbook() {
       pages={logbookPages}
       renderPage={drawLogbook}
       search={search}
-      style={looks.wide}
+      style={styles.wide}
       title={copy.logbookTitle}
     />
   )
@@ -102,7 +102,7 @@ function SearchedLease() {
       pages={leasePages}
       renderPage={drawLease}
       search={search}
-      style={looks.wide}
+      style={styles.wide}
       title={copy.leaseTitle}
     />
   )
@@ -121,7 +121,7 @@ function LeaseThatFailed() {
         onRetry={openAgain}
         pages={[]}
         status="failed"
-        style={looks.short}
+        style={styles.short}
         title={copy.leaseTitle}
       />
     )
@@ -131,13 +131,13 @@ function LeaseThatFailed() {
     <DocumentViewer
       pages={leasePages}
       renderPage={drawLease}
-      style={looks.short}
+      style={styles.short}
       title={copy.leaseTitle}
     />
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   wide: {
     maxWidth: 560,
   },

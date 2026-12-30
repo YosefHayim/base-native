@@ -36,12 +36,12 @@ const SMALL_TASKS: readonly SmallTask[] = [
 
 export function ProjectTimelineCardPicture() {
   return (
-    <View aria-hidden style={looks.frame}>
+    <View aria-hidden style={styles.frame}>
       {WEEKS.map(function drawWeek(left) {
-        return <View key={left} style={[looks.week, { left }]} />
+        return <View key={left} style={[styles.week, { left }]} />
       })}
 
-      <Svg height={HEIGHT} style={looks.lines} width={WIDTH}>
+      <Svg height={HEIGHT} style={styles.lines} width={WIDTH}>
         <Path
           d="M84 28 H86 Q90 28 90 32 V64 Q90 68 94 68 H96 M162 68 H168 Q172 68 172 72 V104 Q172 108 176 108 H184"
           fill="none"
@@ -52,25 +52,25 @@ export function ProjectTimelineCardPicture() {
 
       {SMALL_TASKS.map(function drawTask({ title, top, left, width, done }) {
         return (
-          <View key={title} style={[looks.task, { top, left }]}>
-            <Text numberOfLines={1} style={looks.title}>
+          <View key={title} style={[styles.task, { top, left }]}>
+            <Text numberOfLines={1} style={styles.title}>
               {title}
             </Text>
-            <View style={[looks.bar, { width }]}>
-              <View style={[looks.done, { width: done }]} />
+            <View style={[styles.bar, { width }]}>
+              <View style={[styles.done, { width: done }]} />
             </View>
           </View>
         )
       })}
 
-      <View style={looks.milestone} />
-      <Text style={looks.opening}>{copy.shopTasks[7]?.title}</Text>
-      <View style={looks.today} />
+      <View style={styles.milestone} />
+      <Text style={styles.opening}>{copy.shopTasks[7]?.title}</Text>
+      <View style={styles.today} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   frame: {
     width: WIDTH,
     height: HEIGHT,

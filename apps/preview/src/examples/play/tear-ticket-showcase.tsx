@@ -26,9 +26,9 @@ export function TearTicketShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcase.heading}</ShowcaseTitle>
-        <Text style={looks.quiet}>{copy.showcase.doors}</Text>
+        <Text style={styles.quiet}>{copy.showcase.doors}</Text>
       </View>
 
       <TearTicket
@@ -38,21 +38,21 @@ export function TearTicketShowcase() {
         stub={<SeatStub />}
         torn={isTorn}
       >
-        <View style={looks.film}>
-          <Text style={looks.cinema}>{copy.showcase.cinema}</Text>
+        <View style={styles.film}>
+          <Text style={styles.cinema}>{copy.showcase.cinema}</Text>
           <NorthernLights />
 
-          <View style={looks.names}>
-            <Text style={looks.filmTitle}>{copy.showcase.film}</Text>
-            <View style={looks.row}>
-              <Text style={looks.quiet}>{copy.showcase.date}</Text>
-              <Text style={looks.time}>{copy.showcase.time}</Text>
+          <View style={styles.names}>
+            <Text style={styles.filmTitle}>{copy.showcase.film}</Text>
+            <View style={styles.row}>
+              <Text style={styles.quiet}>{copy.showcase.date}</Text>
+              <Text style={styles.time}>{copy.showcase.time}</Text>
             </View>
           </View>
         </View>
       </TearTicket>
 
-      <View style={looks.footer}>
+      <View style={styles.footer}>
         {isTorn && (
           <Button
             entrance="none"
@@ -64,7 +64,7 @@ export function TearTicketShowcase() {
         )}
 
         {isTorn == false && (
-          <Text style={looks.quiet}>{copy.showcase.hint}</Text>
+          <Text style={styles.quiet}>{copy.showcase.hint}</Text>
         )}
       </View>
     </ShowcaseSheet>
@@ -73,15 +73,15 @@ export function TearTicketShowcase() {
 
 function SeatStub() {
   return (
-    <View style={looks.seatRow}>
+    <View style={styles.seatRow}>
       <View>
-        <Text style={looks.quiet}>{copy.showcase.seatLabel}</Text>
-        <Text style={looks.seat}>{copy.showcase.seat}</Text>
+        <Text style={styles.quiet}>{copy.showcase.seatLabel}</Text>
+        <Text style={styles.seat}>{copy.showcase.seat}</Text>
       </View>
 
-      <View style={looks.seatDetails}>
-        <Text style={looks.quiet}>{copy.showcase.screen}</Text>
-        <Text style={looks.quiet}>{copy.showcase.price}</Text>
+      <View style={styles.seatDetails}>
+        <Text style={styles.quiet}>{copy.showcase.screen}</Text>
+        <Text style={styles.quiet}>{copy.showcase.price}</Text>
       </View>
     </View>
   )
@@ -146,7 +146,7 @@ function listLightRays() {
   return rays
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

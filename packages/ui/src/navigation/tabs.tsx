@@ -27,7 +27,7 @@ import {
   type UnreadCountWords,
 } from '../buttons/unread-count-words'
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -97,7 +97,7 @@ export function Tabs({
   swipeable = false,
   entrance,
 }: TabsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const tabsId = useId()
   const isRightToLeft = useRightToLeft()
   const [currentTab, changeTab] = useOwnValue(
@@ -213,8 +213,8 @@ export function Tabs({
       <Entrance
         preset={entrance}
         style={[
-          looks.tabs,
-          orientation == 'vertical' && looks.tabsBesidePage,
+          styles.tabs,
+          orientation == 'vertical' && styles.tabsBesidePage,
           style,
         ]}
       >
@@ -245,7 +245,7 @@ export function TabsList({
   style,
   variant = 'default',
 }: TabsListProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const listRef = useRef<ViewInstance>(null)
   const [list, setList] = useState<TabListSize | null>(null)
@@ -284,11 +284,11 @@ export function TabsList({
       accessibilityRole="tablist"
       aria-orientation={orientation}
       style={[
-        looks.list,
-        pickListLook(variant, looks),
-        isInColumn && looks.listInColumn,
-        isInColumn && variant == 'default' && looks.trayInColumn,
-        isInColumn && variant == 'border' && looks.linedListInColumn,
+        styles.list,
+        pickListLook(variant, styles),
+        isInColumn && styles.listInColumn,
+        isInColumn && variant == 'default' && styles.trayInColumn,
+        isInColumn && variant == 'border' && styles.linedListInColumn,
         isInColumn && style,
         isInColumn == false && pickTabsLook(style),
       ]}
@@ -296,23 +296,23 @@ export function TabsList({
     >
       {variant == 'line' && (
         <View
-          style={[looks.baseLine, isInColumn && looks.baseLineBesidePage]}
+          style={[styles.baseLine, isInColumn && styles.baseLineBesidePage]}
         />
       )}
 
       {variant == 'border' && isMarkerReady == false && (
         <View
           style={[
-            looks.baseLine,
-            looks.stillOutline,
-            isInColumn && looks.baseLineBesidePage,
-            isInColumn && looks.stillOutlineBesidePage,
+            styles.baseLine,
+            styles.stillOutline,
+            isInColumn && styles.baseLineBesidePage,
+            isInColumn && styles.stillOutlineBesidePage,
           ]}
         />
       )}
 
       {marker.goal != null && list != null && (
-        <MarkerLane style={looks.markerLane}>
+        <MarkerLane style={styles.markerLane}>
           {swipedFrames == null && (
             <TabsMarker
               goal={marker.goal}
@@ -377,7 +377,7 @@ export function TabsTrigger({
   hasDot = false,
   words: passedWords,
 }: TabsTriggerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
   const { tabsId, selectedTab, orientation, rememberDisabledTab } = useTabs()
   const { variant, marker, isMarkerReady } = useTabsList()
@@ -429,12 +429,12 @@ export function TabsTrigger({
       onPressOut={onPressOut}
       style={function pickTriggerLook({ pressed }) {
         return [
-          looks.trigger,
-          isBare && looks.bareTrigger,
-          isInColumn && looks.triggerInColumn,
-          isInColumn && isBare && looks.bareTriggerInColumn,
-          pressed && looks.pressedTrigger,
-          disabled && looks.disabledTrigger,
+          styles.trigger,
+          isBare && styles.bareTrigger,
+          isInColumn && styles.triggerInColumn,
+          isInColumn && isBare && styles.bareTriggerInColumn,
+          pressed && styles.pressedTrigger,
+          disabled && styles.disabledTrigger,
           style,
         ]
       }}
@@ -447,9 +447,9 @@ export function TabsTrigger({
         <Text
           numberOfLines={1}
           style={[
-            looks.label,
-            isUnderMarker && looks.openLabel,
-            isUnderMarker && variant == 'brand' && looks.brandLabel,
+            styles.label,
+            isUnderMarker && styles.openLabel,
+            isUnderMarker && variant == 'brand' && styles.brandLabel,
           ]}
         >
           {label}
@@ -490,7 +490,7 @@ interface OpenPanelProps {
 }
 
 function OpenPanel({ tab, children, style }: OpenPanelProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const fadeScale = useFadeScale()
   const { tabsId, orientation, hasChangedTab } = useTabs()
   const [opacity] = useState(function createOpacity() {
@@ -523,7 +523,7 @@ function OpenPanel({ tab, children, style }: OpenPanelProps) {
       aria-labelledby={writeTabId(tabsId, tab)}
       role="tabpanel"
       style={[
-        orientation == 'vertical' && looks.panelBesideTabs,
+        orientation == 'vertical' && styles.panelBesideTabs,
         style,
         { opacity },
       ]}
@@ -576,9 +576,9 @@ function showWords(children: ReactNode): ReactNode {
 }
 
 function PanelWords({ children }: { children: string }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
-  return <Text style={looks.panelWords}>{children}</Text>
+  return <Text style={styles.panelWords}>{children}</Text>
 }
 
 // "Step {number}" arrives as two parts. Empty when there is more than words.
@@ -651,30 +651,30 @@ function isBareVariant(variant: TabsListVariant): boolean {
   return variant == 'line' || variant == 'underline' || variant == 'minimal'
 }
 
-function pickListLook(variant: TabsListVariant, looks: Looks) {
+function pickListLook(variant: TabsListVariant, styles: Styles) {
   if (variant == 'default') {
-    return looks.tray
+    return styles.tray
   }
 
   if (variant == 'border') {
-    return looks.linedList
+    return styles.linedList
   }
 
   if (isBareVariant(variant)) {
-    return looks.bareList
+    return styles.bareList
   }
 
-  return looks.plates
+  return styles.plates
 }
 
 const FADE_MILLISECONDS = 180
 const FINGER_ROOM = { top: 4, bottom: 4 }
 const WORD_GAP = 20
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const tabCorner = readTabCorner(design)
 
-  const looks = StyleSheet.create({
+  const styles = StyleSheet.create({
     tabs: {
       gap: design.actionGap,
       minWidth: 0,
@@ -795,9 +795,9 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

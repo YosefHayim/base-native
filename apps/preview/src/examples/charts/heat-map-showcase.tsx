@@ -17,9 +17,9 @@ export function HeatMapShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      <View style={styles.words}>
+        <Text style={styles.title}>{copy.showcaseTitle}</Text>
+        <Text style={styles.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
       <HeatMap
@@ -33,11 +33,11 @@ export function HeatMapShowcase() {
       />
 
       <Tabs entrance="none" onValueChange={setSeason} value={season}>
-        <TabsList style={looks.seasons}>
-          <TabsTrigger style={looks.season} value="term">
+        <TabsList style={styles.seasons}>
+          <TabsTrigger style={styles.season} value="term">
             {copy.showcaseTerm}
           </TabsTrigger>
-          <TabsTrigger style={looks.season} value="holidays">
+          <TabsTrigger style={styles.season} value="holidays">
             {copy.showcaseHolidays}
           </TabsTrigger>
         </TabsList>
@@ -50,7 +50,7 @@ function writePercent(amount: number) {
   return copy.percent.replace('{amount}', String(amount))
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 4,
   },

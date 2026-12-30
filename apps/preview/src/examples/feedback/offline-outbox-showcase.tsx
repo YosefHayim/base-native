@@ -77,10 +77,10 @@ export function OfflineOutboxShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
-          <Text style={looks.place}>{copy.showcasePlace}</Text>
+      <View style={styles.heading}>
+        <View style={styles.words}>
+          <Text style={styles.title}>{copy.showcaseTitle}</Text>
+          <Text style={styles.place}>{copy.showcasePlace}</Text>
         </View>
         <Pressable
           accessibilityLabel={copy.showcaseConnection}
@@ -89,9 +89,9 @@ export function OfflineOutboxShowcase() {
           onPress={function toggleConnection() {
             setIsOnline(isOnline == false)
           }}
-          style={looks.connection}
+          style={styles.connection}
         >
-          <Text style={looks.place}>{copy.showcaseConnection}</Text>
+          <Text style={styles.place}>{copy.showcaseConnection}</Text>
 
           {/* The whole row is the switch, so this one is only a picture. */}
           <View aria-hidden inert pointerEvents="none">
@@ -138,7 +138,7 @@ function changeState(
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',

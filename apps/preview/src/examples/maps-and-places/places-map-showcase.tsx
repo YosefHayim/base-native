@@ -31,9 +31,9 @@ export function PlacesMapShowcase() {
   if (askedPlace != null) {
     return (
       <ShowcaseSheet view="asked">
-        <View style={looks.words}>
+        <View style={styles.words}>
           <ShowcaseTitle>{askedPlace.title}</ShowcaseTitle>
-          <Text style={looks.line}>{copy.showcaseAsked}</Text>
+          <Text style={styles.line}>{copy.showcaseAsked}</Text>
         </View>
         <Button
           entrance="none"
@@ -47,9 +47,9 @@ export function PlacesMapShowcase() {
 
   return (
     <ShowcaseSheet view="map">
-      <View style={looks.words}>
+      <View style={styles.words}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
 
       <PlacesMap
@@ -57,13 +57,13 @@ export function PlacesMapShowcase() {
         entrance="none"
         places={copy.lighthouses}
         renderPlace={showQuestion}
-        style={looks.map}
+        style={styles.map}
       />
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   words: {
     gap: 2,
   },

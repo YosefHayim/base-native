@@ -45,9 +45,9 @@ export function DayRingShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
-        <Text style={looks.line}>{copy.showcaseDays}</Text>
+        <Text style={styles.line}>{copy.showcaseDays}</Text>
       </View>
 
       <DayRing
@@ -58,14 +58,14 @@ export function DayRingShowcase() {
         value={sleep}
       />
 
-      <Text accessibilityLiveRegion="polite" style={looks.goal}>
+      <Text accessibilityLiveRegion="polite" style={styles.goal}>
         {describeGoal(sleep)}
       </Text>
     </ShowcaseSheet>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'baseline',

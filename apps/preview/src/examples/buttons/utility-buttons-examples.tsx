@@ -50,8 +50,8 @@ function showAction(example: ActionExample) {
       name={example.name}
       span="third"
     >
-      <View style={looks.row}>
-        <View style={looks.stack}>
+      <View style={styles.row}>
+        <View style={styles.stack}>
           <UtilityButton
             action={example.id}
             entrance="none"
@@ -59,10 +59,10 @@ function showAction(example: ActionExample) {
             variant="secondary"
             onPress={ignorePress}
           />
-          <Text style={looks.caption}>{copy.secondary}</Text>
+          <Text style={styles.caption}>{copy.secondary}</Text>
         </View>
 
-        <View style={looks.stack}>
+        <View style={styles.stack}>
           <UtilityButton
             action={example.id}
             entrance="none"
@@ -70,7 +70,7 @@ function showAction(example: ActionExample) {
             variant="ghost"
             onPress={ignorePress}
           />
-          <Text style={looks.caption}>{copy.tertiary}</Text>
+          <Text style={styles.caption}>{copy.tertiary}</Text>
         </View>
       </View>
     </ExampleCase>
@@ -85,7 +85,7 @@ function showSize(example: SizeExample) {
       name={example.name}
       span="quarter"
     >
-      <View style={looks.row}>
+      <View style={styles.row}>
         <UtilityButton
           action="copy"
           entrance="none"
@@ -170,7 +170,7 @@ export function UtilityButtonsExamples() {
 const CAPTION_GAP = 4
 const CAPTION_SIZE = 12
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   row: {
     width: '100%',
     flexDirection: 'row',

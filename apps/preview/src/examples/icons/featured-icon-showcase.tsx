@@ -32,30 +32,30 @@ interface InvoiceProps {
 function Invoice({ isPaid, onPress }: InvoiceProps) {
   if (isPaid) {
     return (
-      <View style={looks.invoice}>
+      <View style={styles.invoice}>
         <FeaturedIcon entrance="fade" size="xl" variant="dark">
           <Icon color="background" name="check" width={24} />
         </FeaturedIcon>
-        <Text style={looks.title}>{copy.showcasePaidTitle}</Text>
-        <Text style={looks.line}>{copy.showcasePaidLine}</Text>
+        <Text style={styles.title}>{copy.showcasePaidTitle}</Text>
+        <Text style={styles.line}>{copy.showcasePaidLine}</Text>
         <Button label={copy.showcaseUndo} variant="outline" onPress={onPress} />
       </View>
     )
   }
 
   return (
-    <View style={looks.invoice}>
+    <View style={styles.invoice}>
       <FeaturedIcon entrance="none" size="xl" variant="outline">
         <Icon name="warning" width={24} />
       </FeaturedIcon>
-      <Text style={looks.title}>{copy.showcaseDueTitle}</Text>
-      <Text style={looks.line}>{copy.showcaseDueLine}</Text>
+      <Text style={styles.title}>{copy.showcaseDueTitle}</Text>
+      <Text style={styles.line}>{copy.showcaseDueLine}</Text>
       <Button label={copy.showcasePay} onPress={onPress} />
     </View>
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   invoice: {
     alignItems: 'center',
     gap: 12,

@@ -99,7 +99,7 @@ export function InkPersonOnCall({
       aria-hidden
       collapsable={false}
       ref={face}
-      style={looks.whole}
+      style={styles.whole}
       onLayout={measureRoom}
     >
       <Moving look={headLook}>
@@ -216,7 +216,7 @@ interface MovingProps {
 }
 
 function Moving({ look, children }: MovingProps) {
-  return <Animated.View style={[looks.whole, look]}>{children}</Animated.View>
+  return <Animated.View style={[styles.whole, look]}>{children}</Animated.View>
 }
 
 interface SheetProps {
@@ -229,7 +229,7 @@ function Sheet({ frame, children }: SheetProps) {
     <Svg
       height="100%"
       preserveAspectRatio={PERSON_IN_PICTURE}
-      style={looks.whole}
+      style={styles.whole}
       viewBox={writeViewBox(frame)}
       width="100%"
     >
@@ -438,7 +438,7 @@ const TONGUE = drawShape([
   [88.6, 133.6],
 ])
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     ...StyleSheet.absoluteFill,
   },

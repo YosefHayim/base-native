@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 
 import type { Design } from '../design/design'
-import { prepareLooks, useLooks } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import {
   describeWebLink,
   openOnPhone,
@@ -22,7 +22,7 @@ interface PlacesMapCreditProps {
 // Who made the map pictures. Their rules ask for it, so nothing ever covers it
 // and it can't be closed.
 export function PlacesMapCredit({ tiles }: PlacesMapCreditProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const { credit, creditHref } = tiles
 
   function handlePress(event: GestureResponderEvent) {
@@ -32,20 +32,20 @@ export function PlacesMapCredit({ tiles }: PlacesMapCreditProps) {
   }
 
   const plate = (
-    <View style={looks.plate}>
-      <Text style={looks.words}>{credit}</Text>
+    <View style={styles.plate}>
+      <Text style={styles.words}>{credit}</Text>
     </View>
   )
 
   if (creditHref == null) {
-    return <View style={looks.end}>{plate}</View>
+    return <View style={styles.end}>{plate}</View>
   }
 
   return (
     <Pressable
       accessibilityRole="link"
       onPress={handlePress}
-      style={[looks.end, looks.touch]}
+      style={[styles.end, styles.touch]}
       {...describeWebLink(creditHref)}
     >
       {plate}
@@ -55,8 +55,8 @@ export function PlacesMapCredit({ tiles }: PlacesMapCreditProps) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     end: {
       alignSelf: 'flex-end',
     },
@@ -80,7 +80,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

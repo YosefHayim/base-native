@@ -13,7 +13,7 @@ import { CompassFieldPlaces } from './compass-field-places'
 
 export function CompassFieldExamples() {
   return (
-    <View style={looks.boards}>
+    <View style={styles.boards}>
       <ExampleBoard>
         <ExampleGroup note={copy.placeNote} title={copy.placeTitle}>
           <ExampleCase api={copy.placeApi} name={copy.placeName} span="full">
@@ -27,7 +27,7 @@ export function CompassFieldExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   boards: {
     width: '100%',
     gap: 48,

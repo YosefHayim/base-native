@@ -70,7 +70,7 @@ export function SceneArtLayer({
     <Svg
       height={height}
       pointerEvents="none"
-      style={looks.overPages}
+      style={styles.overPages}
       width={width}
     >
       {hasBothPages == false && (
@@ -135,7 +135,7 @@ export function PageEdge({ cut, color, size }: PageEdgeProps) {
     <Svg
       height={size.height}
       pointerEvents="none"
-      style={looks.pageEdge}
+      style={styles.pageEdge}
       width={size.width}
     >
       <Path d={drawPolygon(cut.outline)} fill={color} />
@@ -262,7 +262,7 @@ export function SceneButton({
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pageEdge: {
     position: 'absolute',
     top: 0,

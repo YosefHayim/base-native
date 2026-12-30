@@ -18,13 +18,13 @@ export function TrendLineExamples() {
           name={copy.sentenceName}
           span="half"
         >
-          <Text style={looks.sentence}>
+          <Text style={styles.sentence}>
             {copy.sentenceStart}
             <TrendLine
               amounts={copy.sentenceAmounts}
               label={copy.sentenceLabel}
               size="sm"
-              style={looks.inSentence}
+              style={styles.inSentence}
             />
             {copy.sentenceEnd}
           </Text>
@@ -36,15 +36,15 @@ export function TrendLineExamples() {
             goodDirection="down"
             label={copy.largeLabel}
             size="lg"
-            style={looks.middle}
+            style={styles.middle}
           />
         </ExampleCase>
       </ExampleGroup>
 
       <ExampleGroup note={copy.tellNote} title={copy.tellTitle}>
         <ExampleCase api={copy.goodApi} name={copy.goodName} span="half">
-          <View style={looks.named}>
-            <Text style={looks.name}>{copy.goodLabel}</Text>
+          <View style={styles.named}>
+            <Text style={styles.name}>{copy.goodLabel}</Text>
             <TrendLine
               amounts={copy.goodAmounts}
               goodDirection="down"
@@ -54,15 +54,15 @@ export function TrendLineExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.badApi} name={copy.badName} span="half">
-          <View style={looks.named}>
-            <Text style={looks.name}>{copy.badLabel}</Text>
+          <View style={styles.named}>
+            <Text style={styles.name}>{copy.badLabel}</Text>
             <TrendLine amounts={copy.badAmounts} label={copy.badLabel} />
           </View>
         </ExampleCase>
 
         <ExampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
-          <View style={looks.named}>
-            <Text style={looks.name}>{copy.wordsLabel}</Text>
+          <View style={styles.named}>
+            <Text style={styles.name}>{copy.wordsLabel}</Text>
             <TrendLine
               amounts={copy.wordsAmounts}
               change={copy.wordsChange}
@@ -72,8 +72,8 @@ export function TrendLineExamples() {
         </ExampleCase>
 
         <ExampleCase api={copy.flatApi} name={copy.flatName} span="half">
-          <View style={looks.named}>
-            <Text style={looks.name}>{copy.flatLabel}</Text>
+          <View style={styles.named}>
+            <Text style={styles.name}>{copy.flatLabel}</Text>
             <TrendLine amounts={copy.flatAmounts} label={copy.flatLabel} />
           </View>
         </ExampleCase>
@@ -82,7 +82,7 @@ export function TrendLineExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sentence: {
     color: design.foreground,
     fontSize: 16,

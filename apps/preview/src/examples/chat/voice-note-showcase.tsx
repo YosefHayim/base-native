@@ -80,13 +80,13 @@ export function VoiceNoteShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.name}>{copy.showcaseTitle}</Text>
-        <Text style={looks.day}>{copy.showcaseDay}</Text>
+        <Text style={styles.name}>{copy.showcaseTitle}</Text>
+        <Text style={styles.day}>{copy.showcaseDay}</Text>
       </View>
 
-      <View style={looks.chat}>
-        <View style={looks.message}>
-          <Text style={looks.words}>{copy.showcaseQuestion}</Text>
+      <View style={styles.chat}>
+        <View style={styles.message}>
+          <Text style={styles.words}>{copy.showcaseQuestion}</Text>
         </View>
 
         <ChatNote
@@ -107,7 +107,7 @@ export function VoiceNoteShowcase() {
         })}
       </View>
 
-      <View style={looks.recorder}>
+      <View style={styles.recorder}>
         <VoiceNote
           levels={whistledNote.levels.slice(0, heardLevels)}
           onCancel={stopListening}
@@ -121,7 +121,7 @@ export function VoiceNoteShowcase() {
           position={sound.position}
           seconds={seconds}
         />
-        <Text style={looks.day}>{copy.showcaseRecorderNote}</Text>
+        <Text style={styles.day}>{copy.showcaseRecorderNote}</Text>
       </View>
     </ShowcaseSheet>
   )
@@ -143,7 +143,7 @@ function ChatNote({ label, part, isYours }: ChatNoteProps) {
     <View
       accessibilityLabel={label}
       role="group"
-      style={[looks.note, isYours && looks.yours]}
+      style={[styles.note, isYours && styles.yours]}
     >
       <VoiceNote
         layout="note"
@@ -158,7 +158,7 @@ function ChatNote({ label, part, isYours }: ChatNoteProps) {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   name: {
     color: design.foreground,
     fontSize: 18,

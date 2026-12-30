@@ -9,13 +9,13 @@ interface SkeletonBar {
 
 export function SkeletonCardPicture() {
   return (
-    <View style={looks.card}>
-      <View style={looks.line}>
-        <Skeleton entrance="none" style={looks.circle} />
-        <View style={looks.bars}>{skeletonBars.map(showSkeletonBar)}</View>
+    <View style={styles.card}>
+      <View style={styles.line}>
+        <Skeleton entrance="none" style={styles.circle} />
+        <View style={styles.bars}>{skeletonBars.map(showSkeletonBar)}</View>
       </View>
 
-      <Skeleton entrance="none" style={looks.block} />
+      <Skeleton entrance="none" style={styles.block} />
     </View>
   )
 }
@@ -28,7 +28,7 @@ const skeletonBlockHeight = design.controlHeightLarge * 2
 const skeletonBlockWidth =
   skeletonCircleSide + design.dialogGap + skeletonWideBarWidth
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     alignItems: 'flex-start',
     gap: design.dialogGap,
@@ -65,6 +65,6 @@ function showSkeletonBar(bar: SkeletonBar) {
 }
 
 const skeletonBars: readonly SkeletonBar[] = [
-  { barKey: 'wide', plate: looks.wideBar },
-  { barKey: 'narrow', plate: looks.narrowBar },
+  { barKey: 'wide', plate: styles.wideBar },
+  { barKey: 'narrow', plate: styles.narrowBar },
 ]

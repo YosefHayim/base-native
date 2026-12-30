@@ -7,7 +7,7 @@ const TUESDAY_AFTERNOON = new Date(2027, 0, 5, 15, 20)
 
 export function WeeklyHoursCardPicture() {
   return (
-    <View style={looks.plate}>
+    <View style={styles.plate}>
       <WeeklyHours
         readOnly
         clock={24}
@@ -19,7 +19,7 @@ export function WeeklyHoursCardPicture() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   plate: {
     width: 230,
   },

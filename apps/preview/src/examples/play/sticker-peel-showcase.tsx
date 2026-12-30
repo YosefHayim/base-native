@@ -42,25 +42,25 @@ export function StickerPeelShowcase() {
         placed={placed}
         stickers={pageStickers}
       >
-        <View style={looks.page}>
+        <View style={styles.page}>
           <View>
-            <Text style={looks.title}>{copy.showcaseTitle}</Text>
-            <Text style={looks.dates}>{copy.showcaseDates}</Text>
+            <Text style={styles.title}>{copy.showcaseTitle}</Text>
+            <Text style={styles.dates}>{copy.showcaseDates}</Text>
           </View>
 
           {copy.showcaseDays.map(function drawDay({ day, words }) {
             return (
-              <View key={day} style={looks.day}>
-                <Text style={looks.dayName}>{day}</Text>
-                <Text style={looks.dayWords}>{words}</Text>
+              <View key={day} style={styles.day}>
+                <Text style={styles.dayName}>{day}</Text>
+                <Text style={styles.dayWords}>{words}</Text>
               </View>
             )
           })}
         </View>
       </StickerPeel>
 
-      <View style={looks.footer}>
-        <Text style={looks.count}>{writeCount(placed.length)}</Text>
+      <View style={styles.footer}>
+        <Text style={styles.count}>{writeCount(placed.length)}</Text>
 
         <Button
           disabled={placed.length == 0}
@@ -83,7 +83,7 @@ function writeCount(count: number) {
   return `${count} ${copy.showcaseOf} ${pageStickers.length} ${copy.showcaseUsed}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   page: {
     minHeight: 330,
     gap: 18,

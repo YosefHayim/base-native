@@ -73,7 +73,7 @@ export function LoadingLayer({
     <Animated.View
       aria-hidden
       onLayout={measurePlate}
-      style={[looks.layer, { opacity }]}
+      style={[styles.layer, { opacity }]}
     >
       {size != null && (
         <LoadingEffect
@@ -161,7 +161,7 @@ export function pickPlatformEffect(
   }
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   // One step out, so it also covers the border of the plate.
   layer: {
     position: 'absolute',

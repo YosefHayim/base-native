@@ -46,9 +46,9 @@ function DayAtPlace({ place }: DayAtPlaceProps) {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
+      <View style={styles.heading}>
         <ShowcaseTitle>{day.title}</ShowcaseTitle>
-        <Text style={looks.line}>{day.date}</Text>
+        <Text style={styles.line}>{day.date}</Text>
       </View>
 
       <UseMyLocation reason={copy.placeReason} />
@@ -62,12 +62,12 @@ function DayAtPlace({ place }: DayAtPlaceProps) {
         value={minute}
       />
 
-      <View style={looks.light}>
-        <Text style={looks.lightLeft}>
+      <View style={styles.light}>
+        <Text style={styles.lightLeft}>
           {light.duration}
-          <Text style={looks.lightWords}>{` ${light.words}`}</Text>
+          <Text style={styles.lightWords}>{` ${light.words}`}</Text>
         </Text>
-        <Text style={looks.line}>{day.plan}</Text>
+        <Text style={styles.line}>{day.plan}</Text>
       </View>
 
       <Button
@@ -153,7 +153,7 @@ function writeDuration(minutes: number): string {
   return `${hours} h ${restMinutes}`
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   heading: {
     gap: 2,
   },

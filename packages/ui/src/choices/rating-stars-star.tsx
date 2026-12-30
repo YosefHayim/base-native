@@ -53,7 +53,7 @@ export function RatingStar({
   return (
     <View style={{ width: side, height: side }}>
       <StarGlyph color={design.switchTrack} side={side} />
-      <View style={looks.partial}>
+      <View style={styles.partial}>
         <Svg height={side} viewBox={STAR_VIEW_BOX} width={side}>
           <Defs>
             <ClipPath id={clipId}>
@@ -79,7 +79,7 @@ const STAR_VIEW_BOX = `0 0 ${STAR_VIEW_BOX_SIDE} ${STAR_VIEW_BOX_SIDE}`
 const STAR_PATH =
   'M10 1.2 12.2 7.1 18.6 7.5 13.6 11.5 15.2 17.8 10 14.4 4.8 17.8 6.4 11.5 1.4 7.5 7.8 7.1Z'
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   partial: {
     position: 'absolute',
     left: 0,

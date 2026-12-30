@@ -12,9 +12,9 @@ import Svg, { Circle, Path } from 'react-native-svg'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import {
-  prepareLooks,
+  prepareStyles,
   useDesign,
-  useLooks,
+  useStyles,
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -91,7 +91,7 @@ export function LocationPicker({
   style,
   entrance,
 }: LocationPickerProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const words = useWords(
     'locationPicker',
@@ -244,8 +244,8 @@ export function LocationPicker({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.outside, style]}>
-      <View style={looks.map}>
+    <Entrance preset={entrance} style={[styles.outside, style]}>
+      <View style={styles.map}>
         {renderMap()}
 
         <View
@@ -261,7 +261,7 @@ export function LocationPicker({
           onKeyDown={handleKeyDown}
           pointerEvents="none"
           role="application"
-          style={looks.pinLayer}
+          style={styles.pinLayer}
           tabIndex={0}
         >
           <LocationPickerPin lifted={isMoving} />
@@ -276,7 +276,7 @@ export function LocationPicker({
             disabled={disabled || myPlace == 'looking'}
             onPress={goToMyPlace}
             style={function pickStyle({ pressed }) {
-              return [looks.myPlace, pressed && looks.pressed]
+              return [styles.myPlace, pressed && styles.pressed]
             }}
           >
             {myPlace == 'looking' && <Spinner entrance="none" size="sm" />}
@@ -285,7 +285,7 @@ export function LocationPicker({
         )}
       </View>
 
-      <View style={looks.panel}>
+      <View style={styles.panel}>
         <PlaceLines isMoving={isMoving} place={place} problem={problem} />
 
         {found?.hasFailed == true && (
@@ -325,34 +325,34 @@ interface PlaceLinesProps {
 
 // Always the same height, so the map above never moves by itself.
 function PlaceLines({ place, problem, isMoving }: PlaceLinesProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (place == null) {
     return (
-      <View aria-hidden={true} style={[looks.lines, isMoving && looks.faded]}>
-        <View style={looks.titleRoom}>
-          <Skeleton entrance="none" style={looks.titleSkeleton} />
+      <View aria-hidden={true} style={[styles.lines, isMoving && styles.faded]}>
+        <View style={styles.titleRoom}>
+          <Skeleton entrance="none" style={styles.titleSkeleton} />
         </View>
-        <View style={looks.lineRoom}>
-          <Skeleton entrance="none" style={looks.lineSkeleton} />
+        <View style={styles.lineRoom}>
+          <Skeleton entrance="none" style={styles.lineSkeleton} />
         </View>
       </View>
     )
   }
 
   return (
-    <View style={[looks.lines, isMoving && looks.faded]}>
-      <Text numberOfLines={1} style={looks.title}>
+    <View style={[styles.lines, isMoving && styles.faded]}>
+      <Text numberOfLines={1} style={styles.title}>
         {place.title}
       </Text>
 
       {problem != null && (
-        <Text numberOfLines={1} style={[looks.line, looks.problem]}>
+        <Text numberOfLines={1} style={[styles.line, styles.problem]}>
           {problem}
         </Text>
       )}
       {problem == null && (
-        <Text numberOfLines={1} style={looks.line}>
+        <Text numberOfLines={1} style={styles.line}>
           {place.line}
         </Text>
       )}
@@ -434,8 +434,8 @@ const STEPS_WITH_SHIFT = 5
 const DEFAULT_HEIGHT = 520
 const MY_PLACE_SIDE = 48
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     outside: {
       width: '100%',
       height: DEFAULT_HEIGHT,
@@ -517,7 +517,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)
