@@ -1,751 +1,153 @@
+import type { ReactNode } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import { drawFocusRing } from '../design/design'
 import {
-  Children,
-  createContext,
-  isValidElement,
-  type ReactNode,
-  type RefObject,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
-import {
-  Platform,
-  Pressable,
-  ScrollView,
-  type StyleProp,
-  StyleSheet,
-  type TextInputInstance,
-  type TextInputKeyPressEvent,
-  type TextInputProps,
-  type TextStyle,
-  useWindowDimensions,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { nameWithChoice } from '../design/spoken-name'
-import { useBackButton } from '../hooks/use-back-button'
-import { useWords } from '../hooks/use-words'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { CheckMark } from '../icons/check-mark'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { CloseIcon } from '../icons/single/close-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import {
-  PANEL_GAP,
-  type PanelAlign,
-  type PanelSide,
-} from '../overlays/floating-panel-rules'
-import { opensPanel } from '../overlays/panel-keys'
 import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelRow, PanelWords } from '../overlays/panel-row'
-import { areOnlyWords, readPlainWords } from '../words-and-labels/plain-words'
-import { Text, TextInput } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text'
+import {
+  type ComboboxChipProps,
+  ComboboxChipsInputField,
+  type ComboboxChipsInputProps,
+  type ComboboxChipsProps,
+  type ComboboxCollectionProps,
+  type ComboboxContentProps,
+  type ComboboxEmptyProps,
+  type ComboboxGroupProps,
+  type ComboboxInputProps,
+  type ComboboxItemProps,
+  type ComboboxLabelProps,
+  type ComboboxListProps,
+  ComboboxMarkButton,
+  ComboboxOpener,
+  ComboboxPanel,
+  type ComboboxProps,
+  ComboboxQuery,
+  ComboboxRoot,
+  ComboboxRow,
+  type ComboboxSeparatorProps,
+  ComboboxSlotWords,
+  type ComboboxTriggerProps,
+  type ComboboxValueProps,
+  searchPresetLabel,
+  useComboboxChip,
+  useComboboxChipsLook,
+  useComboboxField,
+  useComboboxIsListEmpty,
+  useComboboxIsOpen,
+  useComboboxPickedLabel,
+} from './combobox-parts'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    combobox: ComboboxWords
-  }
-}
-
-interface ComboboxWords {
-  showChoices: string
-  clearChoice: string
-  removeChoice: string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  showChoices: 'Show choices',
-  clearChoice: 'Clear',
-  removeChoice: 'Remove',
-}
-
-interface KnownChoice {
-  choice: string
-  label: string
-}
-
-interface ComboboxShared {
-  anchorRef: RefObject<ViewInstance | null>
-  // Missing where only a button opens the list.
-  inputRef: RefObject<TextInputInstance | null>
-  openFromField: (cause: 'focus' | 'press') => void
-  rememberListTouch: () => void
-  changeOpen: (nextOpen: boolean) => void
-  leaveField: () => void
-  choose: (choice: string, label: string) => void
-  clearPicked: () => void
-  isFieldFocused: boolean
-  isListEmpty: boolean
-  isOpen: boolean
-  isRowMarked: boolean
-  tellRowMark: (isRowMarked: boolean) => void
-  isParentDisabled: boolean
-  pickedChoice: string | null
-  pickedLabel: string | null
-  rememberChoice: (choice: string, label: string) => void
-  tellTyped: (typed: string) => void
-  typedWords: string
-  untouchedLabel: string | null
-}
-
-interface LabelSearchProps {
-  value?: string
-  children?: ReactNode
-}
-
-interface PickedLabelParts {
-  knownChoices: readonly KnownChoice[]
-  pickedChoice: string | null
-  storedChoice: string | null
-  storedLabel: string | null
-}
-
-interface SlotWordsProps {
-  children: ReactNode
-  style: StyleProp<TextStyle>
-}
-
-interface ComboboxMarkButtonProps {
-  label: string
-  isBlocked: boolean
-  isShown: boolean
-  mark: ReactNode
-  onPress: () => void
-}
-
-interface ComboboxProps {
-  children: ReactNode
-  value?: string | null
-  onValueChange?: (picked: string | null) => void
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface ComboboxInputProps {
-  // What a screen reader says. Nothing is shown.
-  label?: string
-  words?: SomeWords<ComboboxWords>
-  children?: ReactNode
-  disabled?: boolean
-  showTrigger?: boolean
-  showClear?: boolean
-  placeholder?: string
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxContentProps {
-  children: ReactNode
-  side?: PanelSide
-  sideOffset?: number
-  align?: PanelAlign
-  alignOffset?: number
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxListProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxItemProps {
-  value: string
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxLabelProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-interface ComboboxCollectionProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxEmptyProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-interface ComboboxSeparatorProps {
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxChipsProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxChipProps {
-  children: ReactNode
-  words?: SomeWords<ComboboxWords>
-  showRemove?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxChipsInputProps {
-  label?: string
-  placeholder?: string
-  style?: StyleProp<TextStyle>
-}
-
-interface ComboboxTriggerProps {
-  // What a screen reader says before the choice. Nothing is shown.
-  label?: string
-  children?: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface ComboboxValueProps {
-  children?: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-function SlotWords({ children, style }: SlotWordsProps) {
-  if (areOnlyWords(children)) {
-    return <Text style={style}>{children}</Text>
-  }
-
-  return children
-}
-
-function ComboboxMarkButton({
-  label,
-  isBlocked,
-  isShown,
-  mark,
-  onPress,
-}: ComboboxMarkButtonProps) {
-  const styles = useStyles(createStyles)
-
-  if (isShown == false) {
-    return null
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-disabled={isBlocked}
-      disabled={isBlocked}
-      style={styles.markButton}
-      onPress={onPress}
-    >
-      {mark}
-    </Pressable>
-  )
-}
+export { useComboboxAnchor } from './combobox-parts'
 
 export function Combobox(props: ComboboxProps) {
   const styles = useStyles(createStyles)
-  const anchorRef = useRef<ViewInstance | null>(null)
-  const inputRef = useRef<TextInputInstance | null>(null)
-  const listTouchedAt = useRef(0)
-  const entrance = props.entrance
-  const isControlled = Object.hasOwn(props, 'value')
-  const isParentDisabled = props.disabled ?? false
-  const [storedChoice, setStoredChoice] = useState<string | null>(null)
-  const [storedLabel, setStoredLabel] = useState<string | null>(null)
-  const [typedWords, setTypedWords] = useState('')
-  const [isOpen, setIsOpen] = useState(false)
-  const [isRowMarked, setIsRowMarked] = useState(false)
-  const [isFieldFocused, setIsFieldFocused] = useState(false)
-  const [isFieldUntouched, setIsFieldUntouched] = useState(true)
-  const [knownChoices, setKnownChoices] = useState<readonly KnownChoice[]>([])
-  const pickedChoice = readPickedChoice(isControlled, props.value, storedChoice)
-  const [followedChoice, setFollowedChoice] = useState(pickedChoice)
-  const pickedLabel =
-    findPresetLabel(props.children, pickedChoice) ??
-    readPickedLabel({
-      knownChoices,
-      pickedChoice,
-      storedChoice,
-      storedLabel,
-    })
-  let untouchedLabel: string | null = null
-
-  if (isFieldUntouched) {
-    untouchedLabel = pickedLabel
-  }
-
-  // The app chose something else, which goes before what is typed so far.
-  if (pickedChoice != followedChoice) {
-    setFollowedChoice(pickedChoice)
-    forgetTyped()
-  }
-
-  // The field then shows the choice, which is the app's when it passes one.
-  function forgetTyped() {
-    setTypedWords('')
-    setIsFieldUntouched(true)
-  }
-
-  function rememberChoice(choice: string, label: string) {
-    function keepKnown(previous: readonly KnownChoice[]) {
-      function isSameChoice(known: KnownChoice) {
-        return known.choice == choice
-      }
-
-      const already = previous.find(isSameChoice)
-
-      if (already == null) {
-        return [...previous, { choice, label }]
-      }
-
-      if (already.label == label) {
-        return previous
-      }
-
-      function replaceLabel(known: KnownChoice) {
-        if (known.choice != choice) {
-          return known
-        }
-
-        return { choice, label }
-      }
-
-      return previous.map(replaceLabel)
-    }
-
-    setKnownChoices(keepKnown)
-  }
-
-  function changeOpen(nextOpen: boolean) {
-    if (isParentDisabled) {
-      return
-    }
-
-    // The keys work in the field, also when a button opened the list. On a
-    // phone this would open the keyboard over it.
-    if (nextOpen && Platform.OS == 'web') {
-      inputRef.current?.focus()
-    }
-
-    setIsOpen(nextOpen)
-  }
-
-  // Android gives the focus to the next field when one loses it, which would
-  // open the list of a field nobody pressed. There only a press opens it.
-  function openFromField(cause: 'focus' | 'press') {
-    setIsFieldFocused(true)
-
-    if (Platform.OS == 'android' && cause == 'press') {
-      changeOpen(true)
-    }
-
-    if (Platform.OS != 'android' && cause == 'focus') {
-      changeOpen(true)
-    }
-  }
-
-  function rememberListTouch() {
-    listTouchedAt.current = Date.now()
-  }
-
-  // A press beside the list can take the focus without reaching anything of the
-  // combobox. On a page that closes the keyboard first, a press in the list
-  // takes the focus too, and the list has to stay for the next press.
-  function leaveField() {
-    setIsFieldFocused(false)
-
-    if (Platform.OS != 'android') {
-      return
-    }
-
-    const sinceListTouch = Date.now() - listTouchedAt.current
-
-    if (sinceListTouch < BLUR_AFTER_TOUCH_MILLISECONDS) {
-      return
-    }
-
-    setIsOpen(false)
-  }
-
-  function choose(choice: string, label: string) {
-    if (isParentDisabled) {
-      return
-    }
-
-    setStoredChoice(choice)
-    setStoredLabel(label)
-    forgetTyped()
-    publishPicked(props.onValueChange, choice)
-    setIsOpen(false)
-  }
-
-  function clearPicked() {
-    if (isParentDisabled) {
-      return
-    }
-
-    setStoredChoice(null)
-    setStoredLabel(null)
-    forgetTyped()
-    publishPicked(props.onValueChange, null)
-    setIsOpen(true)
-  }
-
-  function tellTyped(typed: string) {
-    if (isParentDisabled) {
-      return
-    }
-
-    setTypedWords(typed)
-    setIsFieldUntouched(false)
-    setIsOpen(true)
-  }
-
-  const shared: ComboboxShared = {
-    anchorRef,
-    inputRef,
-    openFromField,
-    rememberListTouch,
-    changeOpen,
-    leaveField,
-    choose,
-    clearPicked,
-    isFieldFocused,
-    isListEmpty: readIsListEmpty(knownChoices, typedWords),
-    isOpen,
-    isRowMarked,
-    tellRowMark: setIsRowMarked,
-    isParentDisabled,
-    pickedChoice,
-    pickedLabel,
-    rememberChoice,
-    tellTyped,
-    typedWords,
-    untouchedLabel,
-  }
 
   return (
-    <Entrance
-      preset={entrance}
-      style={[isOpen && styles.aboveNextField, props.style]}
+    <ComboboxRoot
+      {...props}
+      itemKind={ComboboxItem}
+      anchorStyle={styles.anchor}
     >
-      <SharedCombobox value={shared}>
-        <View collapsable={false} ref={anchorRef} style={styles.anchor}>
-          {props.children}
-        </View>
-      </SharedCombobox>
-    </Entrance>
+      {props.children}
+    </ComboboxRoot>
   )
 }
 
 export function ComboboxInput({
-  label,
-  words: passedWords,
   children,
-  disabled = false,
   showTrigger = true,
   showClear = false,
-  placeholder,
   style,
+  ...settings
 }: ComboboxInputProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const { inputRef, ...shared } = useComboboxShared()
-  const isBlocked = readIsBlocked(shared.isParentDisabled, disabled)
-  const hint = readHint(placeholder)
-  const words = useWords('combobox', englishWords, passedWords)
-
-  function handleTypedChangeEvent(typed: string) {
-    shared.tellTyped(typed)
-  }
-
-  function handleFieldFocusEvent() {
-    if (isBlocked) {
-      return
-    }
-
-    shared.openFromField('focus')
-  }
-
-  function handleFieldPressEvent() {
-    if (isBlocked) {
-      return
-    }
-
-    shared.openFromField('press')
-  }
-
-  function openWithArrows({ nativeEvent }: TextInputKeyPressEvent) {
-    if (opensPanel(nativeEvent.key)) {
-      shared.changeOpen(true)
-    }
-  }
-
-  function handleTriggerPressEvent() {
-    shared.changeOpen(shared.isOpen == false)
-  }
-
-  function handleClearPressEvent() {
-    shared.clearPicked()
-  }
+  const field = useComboboxField(settings)
 
   return (
     <View
       style={[
         styles.field,
         (showTrigger || showClear) && styles.fieldEndingInButton,
-        pickFocusLook(shared, styles),
-        isBlocked && styles.disabled,
+        field.hasFocusRing && styles.fieldFocused,
+        field.isBlocked && styles.disabled,
         style,
       ]}
     >
-      <TextInput
-        accessibilityLabel={label}
-        autoCapitalize="none"
-        autoCorrect={false}
-        editable={isBlocked == false}
-        placeholder={hint}
-        placeholderTextColor={design.mutedForeground}
-        selectionColor={design.foreground}
-        style={styles.query}
-        underlineColorAndroid={design.transparent}
-        value={shared.untouchedLabel ?? shared.typedWords}
-        {...pickListField(shared.isOpen)}
-        ref={inputRef}
-        onBlur={shared.leaveField}
-        onChangeText={handleTypedChangeEvent}
-        onFocus={handleFieldFocusEvent}
-        onKeyPress={openWithArrows}
-        onPress={handleFieldPressEvent}
-      />
+      <ComboboxQuery {...settings} style={styles.query} />
 
       {children}
 
-      <ComboboxMarkButton
-        isBlocked={isBlocked}
-        isShown={showTrigger}
-        label={words.showChoices}
-        mark={
-          <ChevronDownIcon
-            color={pickArrowColor(shared.isOpen, design)}
-            width={16}
-          />
-        }
-        onPress={handleTriggerPressEvent}
-      />
+      {showTrigger && (
+        <ComboboxMarkButton
+          isBlocked={field.isBlocked}
+          label={field.words.showChoices}
+          mark={
+            <ChevronDownIcon
+              color={pickArrowColor(field.isOpen, design)}
+              width={CHEVRON_SIZE}
+            />
+          }
+          style={styles.markButton}
+          onPress={field.toggleList}
+        />
+      )}
 
-      <ComboboxMarkButton
-        isBlocked={isBlocked}
-        isShown={showClear}
-        label={words.clearChoice}
-        mark={<CloseIcon color={design.mutedForeground} width={16} />}
-        onPress={handleClearPressEvent}
-      />
+      {showClear && (
+        <ComboboxMarkButton
+          isBlocked={field.isBlocked}
+          label={field.words.clearChoice}
+          mark={
+            <CloseIcon color={design.mutedForeground} width={CHEVRON_SIZE} />
+          }
+          style={styles.markButton}
+          onPress={field.clearPicked}
+        />
+      )}
     </View>
   )
 }
 
-// The marked row of an open list shows what Enter takes, so the field then only
-// has a darker arrow. Until a row is marked, the field has the ring.
-function pickFocusLook(
-  {
-    isFieldFocused,
-    isRowMarked,
-  }: Pick<ComboboxShared, 'isFieldFocused' | 'isRowMarked'>,
-  styles: Styles,
-) {
-  if (isFieldFocused && isRowMarked == false) {
-    return styles.fieldFocused
-  }
-
-  return null
-}
-
-// A field with chips has no arrow, so while a row has the mark its line is
-// darker.
-function pickChipsLook(shared: ComboboxShared, styles: Styles) {
-  if (shared.isFieldFocused && shared.isRowMarked) {
-    return styles.chipsOpen
-  }
-
-  return pickFocusLook(shared, styles)
-}
-
-function pickArrowColor(isOpen: boolean, design: Design) {
-  if (isOpen) {
-    return design.foreground
-  }
-
-  return design.mutedForeground
-}
-
-// A phone already says that it is a field to type in.
-function pickListField(isOpen: boolean): TextInputProps {
-  if (Platform.OS != 'web') {
-    return {}
-  }
-
-  return { accessibilityRole: 'combobox', 'aria-expanded': isOpen }
-}
-
-export function ComboboxContent({
-  children,
-  side = 'bottom',
-  sideOffset = PANEL_GAP,
-  align = 'start',
-  alignOffset = 0,
-  style,
-}: ComboboxContentProps) {
-  const { rows } = useStyles(describePanelLooks)
-  const shared = useComboboxShared()
-
-  if (Platform.OS == 'android') {
-    return <ListUnderField style={style}>{children}</ListUnderField>
-  }
-
-  return (
-    <FloatingPanel
-      align={align}
-      alignShift={alignOffset}
-      anchorRef={shared.anchorRef}
-      canShrink
-      fieldRef={shared.inputRef}
-      gap={sideOffset}
-      isAsWideAsAnchor
-      isOpen={shared.isOpen}
-      isPageAlive
-      keys="list"
-      onClose={function closeList() {
-        shared.changeOpen(false)
-      }}
-      onRowMark={shared.tellRowMark}
-      role="listbox"
-      scrolls
-      side={side}
-      style={[rows, style]}
-    >
-      {children}
-    </FloatingPanel>
-  )
-}
-
-interface ListUnderFieldProps {
-  children: ReactNode
-  style: StyleProp<ViewStyle>
-}
-
-// Android cuts a floating list at the edges of the card or sheet around it, and
-// a window of its own would close the keyboard. So the list takes its own room.
-function ListUnderField({ children, style }: ListUnderFieldProps) {
+export function ComboboxContent(settings: ComboboxContentProps) {
   const styles = useStyles(createStyles)
   const { surface, rows } = useStyles(describePanelLooks)
-  const { changeOpen, isOpen, rememberListTouch } = useComboboxShared()
-  const { width, height } = useWindowDimensions()
-
-  function closeList() {
-    changeOpen(false)
-  }
-
-  useBackButton(isOpen, closeList)
-
-  if (isOpen == false) {
-    return null
-  }
-
-  const everythingAround = {
-    top: -height,
-    bottom: -height,
-    left: -width,
-    right: -width,
-  }
 
   return (
-    <>
-      <Pressable
-        accessible={false}
-        style={[styles.besideList, everythingAround]}
-        onPress={closeList}
-      />
-
-      <View
-        style={[surface, styles.listUnderField, style]}
-        onTouchEnd={rememberListTouch}
-      >
-        <ScrollView
-          keyboardShouldPersistTaps="handled"
-          nestedScrollEnabled
-          style={styles.asTallAsItsRows}
-        >
-          <View style={rows}>{children}</View>
-        </ScrollView>
-      </View>
-    </>
+    <ComboboxPanel
+      {...settings}
+      rowsStyle={rows}
+      underFieldStyle={[surface, styles.listUnderField]}
+    />
   )
 }
 
 export function ComboboxList({ children, style }: ComboboxListProps) {
-  if (style == null) {
-    return <View>{children}</View>
-  }
-
   return <View style={style}>{children}</View>
 }
 
-export function ComboboxItem({
-  value: choice,
-  children,
-  style,
-}: ComboboxItemProps) {
+export function ComboboxItem(settings: ComboboxItemProps) {
   const { markSlot, wordsChosen } = useStyles(describePanelLooks)
-  const shared = useComboboxShared()
-  const label = readChoiceLabel(children, choice)
-  const isPicked = shared.pickedChoice == choice
-
-  function watchChoice() {
-    shared.rememberChoice(choice, label)
-  }
-
-  useEffect(watchChoice)
-
-  function handleChoicePressEvent() {
-    if (shared.isParentDisabled) {
-      return
-    }
-
-    shared.choose(choice, label)
-  }
-
-  if (readLabelStays(label, shared.typedWords) == false) {
-    return null
-  }
 
   return (
-    <PanelRow
-      disabled={shared.isParentDisabled}
-      isChosen={isPicked}
-      onPress={handleChoicePressEvent}
-      role="option"
-      style={style}
-    >
-      <View style={markSlot}>{isPicked && <CheckMark />}</View>
-      <PanelWords style={isPicked && wordsChosen}>{children}</PanelWords>
-    </PanelRow>
+    <ComboboxRow
+      {...settings}
+      markStyle={markSlot}
+      pickedWordsStyle={wordsChosen}
+      mark={<CheckMark />}
+    />
   )
 }
 
 export function ComboboxGroup({ children, style }: ComboboxGroupProps) {
-  if (style == null) {
-    return <View role="group">{children}</View>
-  }
-
   return (
     <View role="group" style={style}>
       {children}
@@ -773,9 +175,9 @@ export function ComboboxCollection({
 
 export function ComboboxEmpty({ children, style }: ComboboxEmptyProps) {
   const styles = useStyles(createStyles)
-  const shared = useComboboxShared()
+  const isListEmpty = useComboboxIsListEmpty()
 
-  if (shared.isListEmpty == false) {
+  if (isListEmpty == false) {
     return null
   }
 
@@ -790,10 +192,17 @@ export function ComboboxSeparator({ style }: ComboboxSeparatorProps) {
 
 export function ComboboxChips({ children, style }: ComboboxChipsProps) {
   const styles = useStyles(createStyles)
-  const shared = useComboboxShared()
+  const look = useComboboxChipsLook()
 
   return (
-    <View style={[styles.chips, pickChipsLook(shared, styles), style]}>
+    <View
+      style={[
+        styles.chips,
+        look == 'row-marked' && styles.chipsOpen,
+        look == 'focused' && styles.fieldFocused,
+        style,
+      ]}
+    >
       {children}
     </View>
   )
@@ -801,85 +210,41 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
 
 export function ComboboxChip({
   children,
-  words: passedWords,
+  words,
   showRemove = true,
   style,
 }: ComboboxChipProps) {
-  const words = useWords('combobox', englishWords, passedWords)
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const shared = useComboboxShared()
-  const chipWords = readPlainWords(children)
-
-  function handleRemovePressEvent() {
-    shared.clearPicked()
-  }
+  const chip = useComboboxChip(children, words)
 
   return (
     <View style={[styles.chip, style]}>
-      <SlotWords style={styles.chipWords}>{children}</SlotWords>
+      <ComboboxSlotWords style={styles.chipWords}>{children}</ComboboxSlotWords>
 
-      <ComboboxMarkButton
-        isBlocked={shared.isParentDisabled}
-        isShown={showRemove}
-        label={
-          nameWithChoice(words.removeChoice, chipWords) ?? words.removeChoice
-        }
-        mark={<CloseIcon color={design.mutedForeground} width={16} />}
-        onPress={handleRemovePressEvent}
-      />
+      {showRemove && (
+        <ComboboxMarkButton
+          isBlocked={chip.isBlocked}
+          label={chip.removeLabel}
+          mark={
+            <CloseIcon color={design.mutedForeground} width={CHEVRON_SIZE} />
+          }
+          style={styles.markButton}
+          onPress={chip.remove}
+        />
+      )}
     </View>
   )
 }
 
 export function ComboboxChipsInput({
-  label,
-  placeholder,
   style,
+  ...settings
 }: ComboboxChipsInputProps) {
   const styles = useStyles(createStyles)
-  const design = useDesign()
-  const { inputRef, ...shared } = useComboboxShared()
-  const hint = readHint(placeholder)
-
-  function handleTypedChangeEvent(typed: string) {
-    shared.tellTyped(typed)
-  }
-
-  function handleFieldFocusEvent() {
-    shared.openFromField('focus')
-  }
-
-  function handleFieldPressEvent() {
-    shared.openFromField('press')
-  }
-
-  function openWithArrows({ nativeEvent }: TextInputKeyPressEvent) {
-    if (opensPanel(nativeEvent.key)) {
-      shared.changeOpen(true)
-    }
-  }
 
   return (
-    <TextInput
-      accessibilityLabel={label}
-      autoCapitalize="none"
-      autoCorrect={false}
-      editable={shared.isParentDisabled == false}
-      placeholder={hint}
-      placeholderTextColor={design.mutedForeground}
-      selectionColor={design.foreground}
-      style={[styles.chipsQuery, style]}
-      underlineColorAndroid={design.transparent}
-      value={shared.typedWords}
-      {...pickListField(shared.isOpen)}
-      ref={inputRef}
-      onBlur={shared.leaveField}
-      onChangeText={handleTypedChangeEvent}
-      onFocus={handleFieldFocusEvent}
-      onKeyPress={openWithArrows}
-      onPress={handleFieldPressEvent}
-    />
+    <ComboboxChipsInputField {...settings} style={[styles.chipsQuery, style]} />
   )
 }
 
@@ -890,44 +255,51 @@ export function ComboboxTrigger({
 }: ComboboxTriggerProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const shared = useComboboxShared()
-
-  function handleTriggerPressEvent() {
-    shared.changeOpen(shared.isOpen == false)
-  }
+  const isOpen = useComboboxIsOpen()
 
   return (
-    <Pressable
-      accessibilityLabel={nameWithChoice(label, shared.pickedLabel)}
-      accessibilityRole="button"
-      aria-disabled={shared.isParentDisabled}
-      aria-expanded={shared.isOpen}
-      disabled={shared.isParentDisabled}
-      style={[styles.field, shared.isParentDisabled && styles.disabled, style]}
-      onPress={handleTriggerPressEvent}
+    <ComboboxOpener
+      label={label}
+      boxStyle={styles.field}
+      blockedStyle={styles.disabled}
+      style={style}
     >
       {children}
       <ChevronDownIcon
-        color={pickArrowColor(shared.isOpen, design)}
-        width={16}
+        color={pickArrowColor(isOpen, design)}
+        width={CHEVRON_SIZE}
       />
-    </Pressable>
+    </ComboboxOpener>
   )
 }
 
+// The picked words, or your own words while nothing is picked.
 export function ComboboxValue({ children, style }: ComboboxValueProps) {
   const styles = useStyles(createStyles)
-  const shared = useComboboxShared()
+  const pickedLabel = useComboboxPickedLabel()
 
-  if (shared.pickedLabel == null) {
+  if (pickedLabel == null) {
     return <Text style={[styles.hintWords, style]}>{children}</Text>
   }
 
-  return <Text style={[styles.pickedWords, style]}>{shared.pickedLabel}</Text>
+  return <Text style={[styles.pickedWords, style]}>{pickedLabel}</Text>
 }
+
+// The words of the row with this value, also before the list has opened.
+export function findPresetLabel(children: ReactNode, choice: string | null) {
+  return searchPresetLabel(children, choice, ComboboxItem)
+}
+
+function pickArrowColor(isOpen: boolean, design: Design) {
+  if (isOpen) {
+    return design.foreground
+  }
+
+  return design.mutedForeground
+}
+
 const CHEVRON_SIZE = 16
 const TALLEST_LIST_UNDER_FIELD = 240
-const BLUR_AFTER_TOUCH_MILLISECONDS = 500
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -935,21 +307,9 @@ function createStyles(design: Design) {
       alignSelf: 'stretch',
       gap: design.captionGap,
     },
-    // On a phone the list is a part of the page, and the next field would be
-    // drawn over it.
-    aboveNextField: {
-      zIndex: 1,
-    },
-    // Over the rest of the page, but under the field and its list.
-    besideList: {
-      position: 'absolute',
-      zIndex: -1,
-    },
+    // Android shows the list under the field, as a part of the page.
     listUnderField: {
       maxHeight: TALLEST_LIST_UNDER_FIELD,
-    },
-    asTallAsItsRows: {
-      flexGrow: 0,
     },
     field: {
       alignSelf: 'stretch',
@@ -1058,166 +418,5 @@ function createStyles(design: Design) {
 
   return styles
 }
-
-type Styles = ReturnType<typeof createStyles>
-
-function readPickedChoice(
-  isControlled: boolean,
-  passedChoice: string | null | undefined,
-  storedChoice: string | null,
-): string | null {
-  if (isControlled == false) {
-    return storedChoice
-  }
-
-  if (passedChoice == null) {
-    return null
-  }
-
-  return passedChoice
-}
-
-function readKnownLabel(
-  knownChoices: readonly KnownChoice[],
-  pickedChoice: string,
-): string | null {
-  function isPicked(known: KnownChoice) {
-    return known.choice == pickedChoice
-  }
-
-  const found = knownChoices.find(isPicked)
-
-  if (found == null) {
-    return null
-  }
-
-  return found.label
-}
-
-function readPickedLabel(parts: PickedLabelParts): string | null {
-  const pickedChoice = parts.pickedChoice
-
-  if (pickedChoice == null) {
-    return null
-  }
-
-  const knownLabel = readKnownLabel(parts.knownChoices, pickedChoice)
-
-  if (knownLabel != null) {
-    return knownLabel
-  }
-
-  if (parts.storedChoice == parts.pickedChoice) {
-    return parts.storedLabel
-  }
-
-  return null
-}
-
-function readLabelStays(label: string, typedWords: string): boolean {
-  if (typedWords == '') {
-    return true
-  }
-
-  const foldedLabel = label.toLowerCase()
-  const foldedTyped = typedWords.toLowerCase()
-
-  return foldedLabel.includes(foldedTyped)
-}
-
-function readIsListEmpty(
-  knownChoices: readonly KnownChoice[],
-  typedWords: string,
-): boolean {
-  if (knownChoices.length == 0) {
-    return false
-  }
-
-  function stays(known: KnownChoice) {
-    return readLabelStays(known.label, typedWords)
-  }
-
-  const kept = knownChoices.filter(stays)
-
-  return kept.length == 0
-}
-
-// The rows are not mounted until the list opens, so a value that was set
-// from the start finds its words in the elements themselves.
-export function findPresetLabel(
-  children: ReactNode,
-  choice: string | null,
-): string | null {
-  for (const child of Children.toArray(children)) {
-    if (isValidElement<LabelSearchProps>(child) == false) {
-      continue
-    }
-
-    if (child.type == ComboboxItem && child.props.value == choice) {
-      return readChoiceLabel(child.props.children, child.props.value)
-    }
-
-    const nestedLabel = findPresetLabel(child.props.children, choice)
-
-    if (nestedLabel != null) {
-      return nestedLabel
-    }
-  }
-
-  return null
-}
-
-function readChoiceLabel(children: ReactNode, choice: string): string {
-  return readPlainWords(children) ?? choice
-}
-
-function readHint(hint: string | undefined): string {
-  if (hint == null) {
-    return ''
-  }
-
-  return hint
-}
-
-function readIsBlocked(
-  isParentDisabled: boolean,
-  isSelfDisabled: boolean,
-): boolean {
-  if (isParentDisabled) {
-    return true
-  }
-
-  return isSelfDisabled
-}
-
-function publishPicked(
-  tellPicked: ((picked: string | null) => void) | undefined,
-  picked: string | null,
-) {
-  if (tellPicked == null) {
-    return
-  }
-
-  tellPicked(picked)
-}
-
-function useComboboxShared(): ComboboxShared {
-  const shared = useContext(SharedCombobox)
-
-  if (shared == null) {
-    throw new Error('Combobox parts must sit inside Combobox')
-  }
-
-  return shared
-}
-
-export function useComboboxAnchor() {
-  const [anchor] = useState({ current: 0 })
-
-  return anchor
-}
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedCombobox = createContext<ComboboxShared | null>(null)
 
 prepareStyles(createStyles)
