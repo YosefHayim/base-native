@@ -1,163 +1,28 @@
-import {
-  type ReactNode,
-  useContext,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react'
-import {
-  Animated,
-  Modal,
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import type { ReactNode } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
 import { drawInsideRing } from '../design/inside-ring'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
 import {
-  type ActionSheetOpen,
-  SharedActionSheetOpen,
-} from './action-sheet-open'
-import { useModalRoom } from './modal-room'
-import { WindowBackdrop } from './window-backdrop'
-import { focusWindow } from './window-focus'
-import { WindowTop } from './window-top'
+  ActionSheetCancelRow,
+  ActionSheetDock,
+  ActionSheetHeadingTitle,
+  ActionSheetOverlay,
+  ActionSheetRow,
+  type ActionSheetVariant,
+} from './action-sheet-parts'
 
-const ACTION_SHEET_MOTION_MILLISECONDS = 200
-const PANEL_TRAVEL = 280
-const DOCKED_FRAME_WIDTH = 280
-const DOCKED_FRAME_HEIGHT = 400
-const CHOICE_MIN_HEIGHT = 52
-
-export type ActionSheetPress = 'cancel' | 'enabled' | 'disabled'
-
-export type ActionSheetVariant = 'default' | 'destructive'
-
-export interface ActionSheetPressDecision {
-  closesPanel: boolean
-  runsChoice: boolean
-}
-
-export function pickActionSheetPress(
-  press: ActionSheetPress,
-): ActionSheetPressDecision {
-  switch (press) {
-    case 'cancel':
-      return {
-        closesPanel: true,
-        runsChoice: false,
-      }
-
-    case 'enabled':
-      return {
-        closesPanel: true,
-        runsChoice: true,
-      }
-
-    case 'disabled':
-      return {
-        closesPanel: false,
-        runsChoice: false,
-      }
-  }
-}
-
-interface ActionSheetProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (nextOpen: boolean) => void
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function ActionSheet({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-  style,
-  entrance,
-}: ActionSheetProps) {
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
-  const [sheetTitle, setSheetTitle] = useState<string | null>(null)
-  const triggerId = useId()
-
-  const openFlags: ActionSheetOpen = {
-    isOpen,
-    changeOpen,
-    sheetTitle,
-    nameSheet: setSheetTitle,
-    triggerId,
-  }
-
-  return (
-    <Entrance preset={entrance} style={style}>
-      <SharedActionSheetOpen value={openFlags}>
-        {children}
-      </SharedActionSheetOpen>
-    </Entrance>
-  )
-}
-
-interface ActionSheetTriggerProps {
-  children: ReactNode
-  label?: string
-  style?: StyleProp<ViewStyle>
-}
-
-export function ActionSheetTrigger({
-  children,
-  label,
-  style,
-}: ActionSheetTriggerProps) {
-  const openFlags = useActionSheetOpen()
-
-  function handleTriggerPress() {
-    openFlags.changeOpen(true)
-  }
-
-  if (style == null) {
-    return (
-      <Pressable
-        accessibilityLabel={label}
-        accessibilityRole="button"
-        nativeID={openFlags.triggerId}
-        onPress={handleTriggerPress}
-      >
-        {children}
-      </Pressable>
-    )
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      nativeID={openFlags.triggerId}
-      onPress={handleTriggerPress}
-      style={style}
-    >
-      {children}
-    </Pressable>
-  )
-}
+export type {
+  ActionSheetPress,
+  ActionSheetPressDecision,
+  ActionSheetVariant,
+} from './action-sheet-parts'
+export {
+  ActionSheet,
+  ActionSheetTrigger,
+  pickActionSheetPress,
+} from './action-sheet-parts'
 
 interface ActionSheetPanelProps {
   children: ReactNode
@@ -165,281 +30,11 @@ interface ActionSheetPanelProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function ActionSheetPanel({
-  children,
-  docked: isDocked = false,
-  style,
-}: ActionSheetPanelProps) {
-  if (isDocked) {
-    return <ActionSheetDock style={style}>{children}</ActionSheetDock>
-  }
-
-  return <ActionSheetOverlay style={style}>{children}</ActionSheetOverlay>
-}
-
-interface ActionSheetDockProps {
-  children: ReactNode
-  style: StyleProp<ViewStyle> | undefined
-}
-
-function ActionSheetDock({ children, style }: ActionSheetDockProps) {
-  const styles = useStyles(createStyles)
-  const openFlags = useActionSheetOpen()
-  const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
-
-  function handleMaskPress() {
-    openFlags.changeOpen(false)
-  }
-
-  if (isMounted == false) {
-    return null
-  }
-
-  return (
-    <Animated.View
-      inert={openFlags.isOpen == false}
-      style={[styles.dockedFrame, style, { opacity: fade }]}
-    >
-      <WindowBackdrop onPress={handleMaskPress} style={styles.mask} />
-      <Animated.View
-        pointerEvents="box-none"
-        style={[styles.panel, { transform: [{ translateY: panelTravel }] }]}
-      >
-        {children}
-      </Animated.View>
-    </Animated.View>
-  )
-}
-
-// Comes up from below and goes back there. It stays drawn until it is gone.
-function useSlidingPanel(isOpen: boolean) {
-  const isMotionReduced = useReducedMotion()
-  const fadeScale = useFadeScale()
-
-  const fade = useAnimatedValue(0)
-  const [isMounted, setIsMounted] = useState(false)
-  const isOpenRef = useRef(isOpen)
-
-  if (shouldMountActionSheet(isOpen, isMounted)) {
-    setIsMounted(true)
-  }
-
-  useEffect(
-    function slideActionSheet() {
-      isOpenRef.current = isOpen
-
-      function finishClose({ finished }: { finished: boolean }) {
-        const didFinish = finished
-
-        if (didFinish == false) {
-          return
-        }
-
-        if (isOpenRef.current) {
-          return
-        }
-
-        setIsMounted(false)
-      }
-
-      if (isOpen) {
-        Animated.timing(fade, {
-          toValue: 1,
-          duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
-          useNativeDriver: canUseNativeDriver(),
-        }).start()
-        return
-      }
-
-      const hasNeverOpened = isMounted == false
-
-      if (hasNeverOpened) {
-        return
-      }
-
-      Animated.timing(fade, {
-        toValue: 0,
-        duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
-        useNativeDriver: canUseNativeDriver(),
-      }).start(finishClose)
-    },
-    [isOpen, isMounted, fade, fadeScale],
-  )
-
-  const panelTravel = fade.interpolate({
-    inputRange: [0, 1],
-    outputRange: [pickPanelTravel(isMotionReduced), 0],
-  })
-
-  return { fade, isMounted, panelTravel }
-}
-
-interface ActionSheetOverlayProps {
-  children: ReactNode
-  style: StyleProp<ViewStyle> | undefined
-}
-
-function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
-  const styles = useStyles(createStyles)
-  const openFlags = useActionSheetOpen()
-  const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
-
-  function handleMaskPress() {
-    openFlags.changeOpen(false)
-  }
-
-  function handleRequestClose() {
-    openFlags.changeOpen(false)
-  }
-
-  const goBack = useWindowBackButton(isMounted, handleRequestClose)
-  const room = useModalRoom()
-  let namedBy: string | undefined
-
-  // Without a title the sheet is called like the button that opened it.
-  if (openFlags.sheetTitle == null) {
-    namedBy = openFlags.triggerId
-  }
-
-  return (
-    <Modal
-      accessibilityLabel={openFlags.sheetTitle ?? undefined}
-      animationType="none"
-      aria-labelledby={namedBy}
-      navigationBarTranslucent={room.coversBars}
-      statusBarTranslucent={room.coversBars}
-      transparent
-      visible={isMounted}
-      onRequestClose={goBack}
-    >
-      <Animated.View style={[styles.overlayFrame, { opacity: fade }]}>
-        <WindowBackdrop onPress={handleMaskPress} style={styles.mask} />
-        <Animated.View
-          accessibilityViewIsModal
-          onAccessibilityEscape={handleRequestClose}
-          pointerEvents="box-none"
-          ref={focusWindow}
-          tabIndex={-1}
-          style={[
-            styles.panel,
-            {
-              bottom: room.bottom + room.keyboard,
-              transform: [{ translateY: panelTravel }],
-            },
-            style,
-          ]}
-        >
-          <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
-        </Animated.View>
-      </Animated.View>
-    </Modal>
-  )
-}
-
-function pickPanelTravel(isMotionReduced: boolean): number {
-  if (isMotionReduced) {
-    return 0
-  }
-
-  return PANEL_TRAVEL
-}
-
 interface ActionSheetGroupProps {
   children: ReactNode
   title?: string
   description?: string
   style?: StyleProp<ViewStyle>
-}
-
-export function ActionSheetGroup({
-  children,
-  title,
-  description,
-  style,
-}: ActionSheetGroupProps) {
-  const styles = useStyles(createStyles)
-  const headingTitle = title ?? null
-  const headingDescription = description ?? null
-
-  return (
-    <View style={[styles.group, style]}>
-      <ActionSheetHeading
-        description={headingDescription}
-        title={headingTitle}
-      />
-      {children}
-    </View>
-  )
-}
-
-interface ActionSheetHeadingProps {
-  title: string | null
-  description: string | null
-}
-
-function ActionSheetHeading({ title, description }: ActionSheetHeadingProps) {
-  const styles = useStyles(createStyles)
-
-  if (title == null && description == null) {
-    return null
-  }
-
-  return (
-    <View style={styles.heading}>
-      <ActionSheetHeadingTitle title={title} />
-      <ActionSheetHeadingDescription description={description} />
-    </View>
-  )
-}
-
-interface ActionSheetHeadingTitleProps {
-  title: string | null
-}
-
-function ActionSheetHeadingTitle({ title }: ActionSheetHeadingTitleProps) {
-  const styles = useStyles(createStyles)
-  const { nameSheet } = useActionSheetOpen()
-
-  useEffect(
-    function nameSheetAfterTitle() {
-      if (title == null) {
-        return
-      }
-
-      nameSheet(title)
-
-      return function forgetName() {
-        nameSheet(null)
-      }
-    },
-    [title, nameSheet],
-  )
-
-  if (title == null) {
-    return null
-  }
-
-  return (
-    <Text accessibilityRole="header" style={styles.headingTitle}>
-      {title}
-    </Text>
-  )
-}
-
-interface ActionSheetHeadingDescriptionProps {
-  description: string | null
-}
-
-function ActionSheetHeadingDescription({
-  description,
-}: ActionSheetHeadingDescriptionProps) {
-  const styles = useStyles(createStyles)
-
-  if (description == null) {
-    return null
-  }
-
-  return <Text style={styles.headingDescription}>{description}</Text>
 }
 
 interface ActionSheetChoiceProps {
@@ -450,102 +45,118 @@ interface ActionSheetChoiceProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function ActionSheetChoice({
-  label,
-  variant = 'default',
-  disabled: isDisabled = false,
-  onPress,
-  style,
-}: ActionSheetChoiceProps) {
-  const styles = useStyles(createStyles)
-  const openFlags = useActionSheetOpen()
-  const labelLook = pickChoiceLabelLook(variant, styles)
-
-  function runChoicePress() {
-    if (onPress == null) {
-      return
-    }
-
-    onPress()
-  }
-
-  function handleChoicePress() {
-    const press = pickChoicePress(isDisabled)
-    const decision = pickActionSheetPress(press)
-
-    if (decision.runsChoice) {
-      runChoicePress()
-    }
-
-    if (decision.closesPanel) {
-      openFlags.changeOpen(false)
-    }
-  }
-
-  function pickChoiceFace({ pressed }: PressableStateCallbackType) {
-    if (isDisabled) {
-      return [styles.choice, styles.choiceDisabled, style]
-    }
-
-    if (pressed) {
-      return [styles.choice, styles.pressedPlate, style]
-    }
-
-    return [styles.choice, style]
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      aria-disabled={isDisabled}
-      disabled={isDisabled}
-      onPress={handleChoicePress}
-      style={pickChoiceFace}
-    >
-      <Text style={labelLook}>{label}</Text>
-      <View style={styles.choiceLine} />
-    </Pressable>
-  )
-}
-
 interface ActionSheetCancelProps {
   label: string
   style?: StyleProp<ViewStyle>
 }
 
-export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
+export function ActionSheetPanel({
+  children,
+  docked = false,
+  style,
+}: ActionSheetPanelProps) {
   const styles = useStyles(createStyles)
-  const openFlags = useActionSheetOpen()
-
-  function handleCancelPress() {
-    const decision = pickActionSheetPress('cancel')
-
-    if (decision.closesPanel == false) {
-      return
-    }
-
-    openFlags.changeOpen(false)
+  const sliding = {
+    maskStyle: styles.mask,
+    panelStyle: styles.panel,
+    ownStyle: style,
+    motionMilliseconds: MOTION_MILLISECONDS,
+    travel: PANEL_TRAVEL,
   }
 
-  function pickCancelFace({ pressed }: PressableStateCallbackType) {
-    if (pressed) {
-      return [styles.cancel, styles.pressedPlate, style]
-    }
-
-    return [styles.cancel, style]
+  if (docked) {
+    return (
+      <ActionSheetDock {...sliding} style={styles.dockedFrame}>
+        {children}
+      </ActionSheetDock>
+    )
   }
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleCancelPress}
-      style={pickCancelFace}
-    >
-      <Text style={styles.cancelLabel}>{label}</Text>
-    </Pressable>
+    <ActionSheetOverlay {...sliding} style={styles.overlayFrame}>
+      {children}
+    </ActionSheetOverlay>
   )
 }
 
+export function ActionSheetGroup({
+  children,
+  title,
+  description,
+  style,
+}: ActionSheetGroupProps) {
+  const styles = useStyles(createStyles)
+  const hasHeading = title != null || description != null
+
+  return (
+    <View style={[styles.group, style]}>
+      {hasHeading && (
+        <View style={styles.heading}>
+          <ActionSheetHeadingTitle
+            title={title ?? null}
+            style={styles.headingTitle}
+          />
+          {description != null && (
+            <Text style={styles.headingDescription}>{description}</Text>
+          )}
+        </View>
+      )}
+      {children}
+    </View>
+  )
+}
+
+export function ActionSheetChoice({
+  label,
+  variant = 'default',
+  disabled = false,
+  onPress,
+  style,
+}: ActionSheetChoiceProps) {
+  const styles = useStyles(createStyles)
+
+  return (
+    <ActionSheetRow
+      disabled={disabled}
+      onPress={onPress}
+      style={styles.choice}
+      disabledStyle={styles.choiceDisabled}
+      pressedStyle={styles.pressedPlate}
+      ownStyle={style}
+    >
+      <Text
+        style={[
+          styles.choiceLabel,
+          variant == 'destructive' && styles.destructiveLabel,
+        ]}
+      >
+        {label}
+      </Text>
+      <View style={styles.choiceLine} />
+    </ActionSheetRow>
+  )
+}
+
+export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
+  const styles = useStyles(createStyles)
+
+  return (
+    <ActionSheetCancelRow
+      style={styles.cancel}
+      pressedStyle={styles.pressedPlate}
+      ownStyle={style}
+    >
+      <Text style={styles.cancelLabel}>{label}</Text>
+    </ActionSheetCancelRow>
+  )
+}
+
+const MOTION_MILLISECONDS = 200
+// How far below its place the panel starts.
+const PANEL_TRAVEL = 280
+const DOCKED_FRAME_WIDTH = 280
+const DOCKED_FRAME_HEIGHT = 400
+const CHOICE_MIN_HEIGHT = 52
 const CHOICES_MAX_WIDTH = 480
 
 function createStyles(design: Design) {
@@ -659,48 +270,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function pickChoicePress(isDisabled: boolean): ActionSheetPress {
-  if (isDisabled) {
-    return 'disabled'
-  }
-
-  return 'enabled'
-}
-
-function pickChoiceLabelLook(tone: ActionSheetVariant, styles: Styles) {
-  switch (tone) {
-    case 'default':
-      return styles.choiceLabel
-
-    case 'destructive':
-      return [styles.choiceLabel, styles.destructiveLabel]
-  }
-}
-
-function shouldMountActionSheet(isOpen: boolean, isMounted: boolean) {
-  if (isOpen == false) {
-    return false
-  }
-
-  if (isMounted) {
-    return false
-  }
-
-  return true
-}
-
-function useActionSheetOpen(): ActionSheetOpen {
-  const openFlags = useContext(SharedActionSheetOpen)
-
-  if (openFlags == null) {
-    throw new Error('Action sheet parts must sit inside ActionSheet')
-  }
-
-  return openFlags
 }
 
 prepareStyles(createStyles)

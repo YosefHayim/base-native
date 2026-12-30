@@ -9,9 +9,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { readStatusBarHeight } from '../device/status-bar-height'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useSharedWords } from '../hooks/use-words'

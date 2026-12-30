@@ -14,8 +14,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'

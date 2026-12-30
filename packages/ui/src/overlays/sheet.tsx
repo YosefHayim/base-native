@@ -1,176 +1,62 @@
-import { type ReactNode, useEffect, useLayoutEffect } from 'react'
-import {
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useToastRoom } from '../feedback/toast-window'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { StyleSheet } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
-import { WEB_DRAG_LOOK } from './sheet-content'
-import { SharedSheetContext, useSheet, useSheetPanel } from './sheet-shared'
+import {
+  SheetDragArea,
+  SheetFooterArea,
+  SheetHeading,
+  SheetOpener,
+  type SheetPartProps,
+  type SheetTriggerProps,
+  type SheetWordsProps,
+} from './sheet-parts'
 
 export { SheetBody } from './sheet-body'
 export { SheetClose, SheetContent, SheetOverlay } from './sheet-content'
+export { Sheet } from './sheet-parts'
 
-interface SheetProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface SheetPartProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SheetTriggerProps extends SheetPartProps {
-  label?: string
-}
-
-interface SheetWordsProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function Sheet({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-  style,
-  entrance,
-}: SheetProps) {
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
-
-  const sheet = {
-    isOpen,
-    changeOpen,
-    triggerEntrance: entrance,
-    panelStyle: style,
-  }
-
-  return <SharedSheetContext value={sheet}>{children}</SharedSheetContext>
-}
-
-export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
+export function SheetTrigger({ style, ...settings }: SheetTriggerProps) {
   const styles = useStyles(createStyles)
-  const { changeOpen, isOpen, triggerEntrance } = useSheet()
 
-  function openSheet() {
-    changeOpen(true)
-  }
-
-  return (
-    <Entrance preset={triggerEntrance}>
-      <Pressable
-        accessibilityLabel={label}
-        accessibilityRole="button"
-        aria-expanded={isOpen}
-        style={[styles.trigger, style]}
-        onPress={openSheet}
-      >
-        {children}
-      </Pressable>
-    </Entrance>
-  )
+  return <SheetOpener {...settings} style={[styles.trigger, style]} />
 }
 
 export function SheetHeader({ children, style }: SheetPartProps) {
   const styles = useStyles(createStyles)
-  const { dragHandlers, hasCloseButton } = useSheetPanel()
 
   return (
-    <View
-      {...dragHandlers}
-      style={[
-        styles.header,
-        hasCloseButton && styles.headerBesideCross,
-        WEB_DRAG_LOOK,
-        style,
-      ]}
+    <SheetDragArea
+      style={styles.header}
+      besideCrossStyle={styles.headerBesideCross}
+      ownStyle={style}
     >
       {children}
-    </View>
+    </SheetDragArea>
   )
 }
 
 export function SheetFooter({ children, style }: SheetPartProps) {
   const styles = useStyles(createStyles)
-  const { hasBody, tellHasFooter, tellFooterHeight } = useSheetPanel()
-  // A toast stands above the footer, where it covers nothing.
-  const toastRoom = useToastRoom()
-
-  useLayoutEffect(
-    function tellPanel() {
-      tellHasFooter(true)
-
-      return function forgetFooter() {
-        tellHasFooter(false)
-      }
-    },
-    [tellHasFooter],
-  )
-
-  function measureFooter(event: LayoutChangeEvent) {
-    tellFooterHeight(event.nativeEvent.layout.height)
-  }
 
   return (
-    <>
-      {toastRoom > 0 && <View style={{ height: toastRoom }} />}
-
-      <View
-        style={[styles.footer, hasBody && styles.footerUnderBody, style]}
-        onLayout={measureFooter}
-      >
-        {children}
-      </View>
-    </>
+    <SheetFooterArea
+      style={styles.footer}
+      underBodyStyle={styles.footerUnderBody}
+      ownStyle={style}
+    >
+      {children}
+    </SheetFooterArea>
   )
 }
 
 export function SheetTitle({ children, style }: SheetWordsProps) {
   const styles = useStyles(createStyles)
-  const { nameSheet } = useSheetPanel()
-
-  useEffect(
-    function nameSheetAfterTitle() {
-      if (typeof children != 'string') {
-        return
-      }
-
-      nameSheet(children)
-
-      return function forgetName() {
-        nameSheet(null)
-      }
-    },
-    [children, nameSheet],
-  )
 
   return (
-    <Text
-      accessibilityRole="header"
-      numberOfLines={MOST_TITLE_LINES}
-      style={[styles.title, style]}
-    >
+    <SheetHeading mostLines={MOST_TITLE_LINES} style={[styles.title, style]}>
       {children}
-    </Text>
+    </SheetHeading>
   )
 }
 
