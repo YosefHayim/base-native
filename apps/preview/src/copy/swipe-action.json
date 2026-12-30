@@ -27,12 +27,17 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Bold first line of the row. Required."
+      "notes": "Bold first line of the row."
     },
     {
       "name": "description",
       "kind": "string",
-      "notes": "Smaller second line of the row. Required."
+      "notes": "Smaller second line of the row."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "Your own row, with a picture, a price or a badge, in place of title and description. Put no buttons inside it."
     },
     {
       "name": "leadingButtons",
@@ -42,7 +47,7 @@
     {
       "name": "trailingButtons",
       "kind": "readonly SwipeButton[]",
-      "notes": "Menus revealed when the line slides left, or with a press on it. The next press closes them. Default none."
+      "notes": "Menus revealed when the line slides left, or with a press on it. The next press closes them. A button with runsOnFullPull is also pressed by pulling the line most of the way across. Offer an Undo if it removes something. Default none."
     },
     {
       "name": "rest",

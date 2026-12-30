@@ -1,5 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react'
 import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  type AccessibilityActionEvent,
   Animated,
   type GestureResponderEvent,
   type LayoutChangeEvent,
@@ -14,16 +21,26 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import {
+  prepareStyles,
+  useStyles,
+  useVibration,
+} from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { keepBetween } from '../device/keep-between'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { closeOtherOpenRow, forgetOpenRow } from './swipe-action-open-row'
+import {
+  isFullPull,
+  pickSwipeRest,
+  type SwipeRest,
+  stretchPull,
+} from './swipe-action-pull'
 
-export type SwipeRest = 'shut' | 'leading' | 'trailing'
+export type { SwipeRest }
 
 export type SwipeButtonVariant = 'default' | 'destructive'
 
@@ -31,11 +48,16 @@ export interface SwipeButton {
   name: string
   label: string
   variant?: SwipeButtonVariant
+  // Pulling the row most of the way across and letting go presses it. Give
+  // the person an Undo if it takes something away.
+  runsOnFullPull?: boolean
 }
 
 interface SwipeActionProps {
-  title: string
-  description: string
+  title?: string
+  description?: string
+  // Your own row, in place of the title and the description.
+  children?: ReactNode
   leadingButtons?: readonly SwipeButton[]
   trailingButtons?: readonly SwipeButton[]
   rest?: SwipeRest
@@ -46,13 +68,6 @@ interface SwipeActionProps {
   style?: StyleProp<ViewStyle>
 }
 
-export interface SwipeRelease {
-  offset: number
-  leadingWidth: number
-  trailingWidth: number
-  openFraction: number
-}
-
 interface SwipeSession {
   // Which way on the screen uncovers the first buttons: 1 right, -1 left.
   direction: 1 | -1
@@ -61,6 +76,10 @@ interface SwipeSession {
   trailingWidth: number
   isControlled: boolean
   timeScale: number
+  rowWidth: number
+  leadingFullButton: SwipeButton | null
+  trailingFullButton: SwipeButton | null
+  vibrate: ReturnType<typeof useVibration>
   sendRest: ((nextRest: SwipeRest) => void) | null
   sendPress: ((buttonName: string) => void) | null
   setOwnRest: (nextRest: SwipeRest) => void
@@ -76,36 +95,14 @@ const EMPTY_BUTTONS: readonly SwipeButton[] = []
 const OPEN_FRACTION = 0.5
 const DRAG_SLOP = 8
 const SLIDE_MILLISECONDS = 200
+const LONGEST_FLICK_REST = 80
 const FULL_STRETCH = '100%' as const
 const BORDER_WIDTH = 1
-
-export function pickSwipeRest(release: SwipeRelease): SwipeRest {
-  const isLeadingSide = release.offset > 0
-
-  if (isLeadingSide) {
-    return pickLeadingRest(
-      release.offset,
-      release.leadingWidth,
-      release.openFraction,
-    )
-  }
-
-  const isTrailingSide = release.offset < 0
-
-  if (isTrailingSide) {
-    return pickTrailingRest(
-      release.offset,
-      release.trailingWidth,
-      release.openFraction,
-    )
-  }
-
-  return 'shut'
-}
 
 export function SwipeAction({
   title,
   description,
+  children,
   leadingButtons = EMPTY_BUTTONS,
   trailingButtons = EMPTY_BUTTONS,
   rest,
@@ -118,6 +115,7 @@ export function SwipeAction({
   const styles = useStyles(createStyles)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
+  const vibrate = useVibration()
   const direction = pickSwipeDirection(isRightToLeft)
   const sessionRef = useRef<SwipeSession | null>(null)
   const grantRef = useRef<SwipeGrant | null>(null)
@@ -128,6 +126,9 @@ export function SwipeAction({
   const faceRef = useRef<PressableInstance>(null)
   const wasSwipedRef = useRef(false)
   const lastPressedOpenRef = useRef<SwipeRest>('shut')
+  const armedRef = useRef(false)
+  const movedAtRef = useRef(0)
+  const closeRef = useRef<(() => void) | null>(null)
 
   function createOwnRest(): SwipeRest {
     const passedDefault = defaultRest ?? null
@@ -158,6 +159,8 @@ export function SwipeAction({
   const [leadingWidth, setLeadingWidth] = useState(0)
   const [trailingWidth, setTrailingWidth] = useState(0)
   const [isFacePlaced, setIsFacePlaced] = useState(false)
+  // The side that is being pulled past its buttons toward a full pull.
+  const [fullPullSide, setFullPullSide] = useState<SwipeRest>('shut')
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,
   )
@@ -169,6 +172,8 @@ export function SwipeAction({
   const hasTrailingButtons = trailingButtons.length > 0
   const sendRest = onRestChange ?? null
   const sendPress = onButtonPress ?? null
+  const leadingFullButton = findFullPullButton(leadingButtons)
+  const trailingFullButton = findFullPullButton(trailingButtons)
 
   useLayoutEffect(
     function listenForOffset() {
@@ -239,6 +244,11 @@ export function SwipeAction({
       })
       dragRef.current = true
       wasSwipedRef.current = true
+      armedRef.current = false
+
+      if (closeRef.current != null) {
+        closeOtherOpenRow(closeRef.current)
+      }
       grantRef.current = {
         across: event.nativeEvent.pageX,
         offset: liveOffsetRef.current,
@@ -259,55 +269,129 @@ export function SwipeAction({
 
       const movedAcross = event.nativeEvent.pageX - grant.across
       const delta = movedAcross * session.direction
-      const nextOffset = keepBetween(
-        grant.offset + delta,
-        -session.trailingWidth,
-        session.leadingWidth,
-      )
+      const nextOffset = stretchPull({
+        offset: grant.offset + delta,
+        leadingWidth: session.leadingWidth,
+        trailingWidth: session.trailingWidth,
+        leadingFullWidth: pickFullWidth(session, session.leadingFullButton),
+        trailingFullWidth: pickFullWidth(session, session.trailingFullButton),
+      })
 
+      movedAtRef.current = Date.now()
       liveOffsetRef.current = nextOffset
       session.offset.setValue(nextOffset)
+      followFullPull(session, nextOffset)
     }
 
-    function releaseSwipeFace() {
+    // Shows the color of the full pull, and ticks where letting go will do it.
+    function followFullPull(session: SwipeSession, offset: number) {
+      const side = pickPulledSide(offset)
+      const fullButton = pickFullButton(session, side)
+      const buttonsWidth = pickButtonsWidth(session, side)
+      const distance = Math.abs(offset)
+
+      if (fullButton == null || distance <= buttonsWidth) {
+        armedRef.current = false
+        setFullPullSide('shut')
+        return
+      }
+
+      setFullPullSide(side)
+
+      const isArmed = isFullPull({
+        distance,
+        buttonsWidth,
+        rowWidth: session.rowWidth,
+      })
+
+      if (isArmed && armedRef.current == false) {
+        session.vibrate('tick')
+      }
+
+      armedRef.current = isArmed
+    }
+
+    function releaseSwipeFace(
+      _event: GestureResponderEvent,
+      gesture: PanResponderGestureState,
+    ) {
       const session = sessionRef.current
 
       if (session == null) {
         return
       }
 
-      dragRef.current = false
-      grantRef.current = null
+      const fullButton = pickFullButton(
+        session,
+        pickPulledSide(liveOffsetRef.current),
+      )
+      const runsFullPull = armedRef.current && fullButton != null
+
+      endDrag()
+
+      if (runsFullPull) {
+        session.sendPress?.(fullButton.name)
+        settleSwipeFace(session, 'shut')
+        return
+      }
+
+      // The speed is the one of the last move, also after the finger rested.
+      let velocity = gesture.vx * session.direction
+
+      if (Date.now() - movedAtRef.current > LONGEST_FLICK_REST) {
+        velocity = 0
+      }
 
       const nextRest = pickSwipeRest({
         offset: liveOffsetRef.current,
+        velocity,
         leadingWidth: session.leadingWidth,
         trailingWidth: session.trailingWidth,
         openFraction: OPEN_FRACTION,
       })
 
-      if (session.isControlled) {
-        sendSessionRest(session, nextRest)
-        const heldTarget = pickRestOffset(
-          session.shownRest,
-          session.leadingWidth,
-          session.trailingWidth,
-        )
+      settleSwipeFace(session, nextRest)
+    }
 
-        aimedOffsetRef.current = heldTarget
-        glideFace(session.offset, heldTarget, session.timeScale)
+    // The phone took the finger away, so nothing is pressed.
+    function cancelSwipeFace() {
+      const session = sessionRef.current
+
+      if (session == null) {
         return
       }
 
+      endDrag()
+      settleSwipeFace(session, session.shownRest)
+    }
+
+    function endDrag() {
+      dragRef.current = false
+      grantRef.current = null
+      armedRef.current = false
+      setFullPullSide('shut')
+    }
+
+    function settleSwipeFace(session: SwipeSession, nextRest: SwipeRest) {
+      let restOnScreen = nextRest
+
+      if (session.isControlled) {
+        restOnScreen = session.shownRest
+      }
+
       const target = pickRestOffset(
-        nextRest,
+        restOnScreen,
         session.leadingWidth,
         session.trailingWidth,
       )
 
       aimedOffsetRef.current = target
       glideFace(session.offset, target, session.timeScale)
-      session.setOwnRest(nextRest)
+
+      if (session.isControlled == false) {
+        session.setOwnRest(nextRest)
+      }
+
       sendSessionRest(session, nextRest)
     }
 
@@ -322,7 +406,7 @@ export function SwipeAction({
         onPanResponderGrant: rememberSwipeGrant,
         onPanResponderMove: dragSwipeFace,
         onPanResponderRelease: releaseSwipeFace,
-        onPanResponderTerminate: releaseSwipeFace,
+        onPanResponderTerminate: cancelSwipeFace,
         onPanResponderTerminationRequest: keepSwipeDrag,
       }),
     )
@@ -337,6 +421,10 @@ export function SwipeAction({
         trailingWidth,
         isControlled,
         timeScale,
+        rowWidth: clipWidth,
+        leadingFullButton,
+        trailingFullButton,
+        vibrate,
         sendRest,
         sendPress,
         setOwnRest,
@@ -344,6 +432,10 @@ export function SwipeAction({
       }
     },
     [
+      clipWidth,
+      leadingFullButton,
+      trailingFullButton,
+      vibrate,
       direction,
       isControlled,
       leadingWidth,
@@ -403,6 +495,31 @@ export function SwipeAction({
       timeScale,
     ],
   )
+
+  useEffect(function joinOpenRows() {
+    function closeThisRow() {
+      const session = sessionRef.current
+
+      if (session == null || session.shownRest == 'shut') {
+        return
+      }
+
+      // The same steps as a press on the row.
+      if (session.isControlled == false) {
+        aimedOffsetRef.current = 0
+        glideFace(session.offset, 0, session.timeScale)
+        session.setOwnRest('shut')
+      }
+
+      sendSessionRest(session, 'shut')
+    }
+
+    closeRef.current = closeThisRow
+
+    return function leaveOpenRows() {
+      forgetOpenRow(closeThisRow)
+    }
+  }, [])
 
   function handleClipLayout(event: LayoutChangeEvent) {
     setClipWidth(event.nativeEvent.layout.width)
@@ -468,6 +585,11 @@ export function SwipeAction({
     const sideToOpen = pickSideToOpen()
 
     lastPressedOpenRef.current = sideToOpen
+
+    if (closeRef.current != null) {
+      closeOtherOpenRow(closeRef.current)
+    }
+
     changeRest(session, sideToOpen)
   }
 
@@ -527,6 +649,49 @@ export function SwipeAction({
     return showSwipeButton(button, shownRest == 'trailing')
   }
 
+  const allButtons = [...leadingButtons, ...trailingButtons]
+  const readerActions = allButtons.map(function toReaderAction(button) {
+    return { name: button.name, label: button.label }
+  })
+
+  // A screen reader offers the buttons without any swipe.
+  function handleReaderAction(event: AccessibilityActionEvent) {
+    onButtonPress?.(event.nativeEvent.actionName)
+
+    const session = sessionRef.current
+
+    if (session != null && shownRest != 'shut') {
+      changeRest(session, 'shut')
+    }
+  }
+
+  function showWords() {
+    if (children != null) {
+      return <View style={styles.ownRow}>{children}</View>
+    }
+
+    return (
+      <Animated.View style={[styles.words, wordLook]}>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.detail}>{description}</Text>
+      </Animated.View>
+    )
+  }
+
+  let fullPullLook = null
+
+  if (fullPullSide == 'leading' && leadingFullButton != null) {
+    const variant = pickButtonVariant(leadingFullButton.variant)
+
+    fullPullLook = pickButtonPlate(variant, styles)
+  }
+
+  if (fullPullSide == 'trailing' && trailingFullButton != null) {
+    const variant = pickButtonVariant(trailingFullButton.variant)
+
+    fullPullLook = pickButtonPlate(variant, styles)
+  }
+
   const trackLook = {
     transform: [{ translateX: Animated.multiply(trackShift, direction) }],
   }
@@ -535,7 +700,11 @@ export function SwipeAction({
   }
   const dragHandlers = pickPanHandlers(pan)
   const shellLook = [styles.shell, style]
-  const clipLook = [styles.clip, pickFaceVisibility(isFacePlaced, styles)]
+  const clipLook = [
+    styles.clip,
+    pickFaceVisibility(isFacePlaced, styles),
+    fullPullLook,
+  ]
   const faceLook = pickFaceWidth(clipWidth, styles)
 
   // Menus sit beside the plate. The clip hides whichever side is still shut.
@@ -553,7 +722,9 @@ export function SwipeAction({
 
           <View {...dragHandlers} style={faceLook}>
             <Pressable
+              accessibilityActions={readerActions}
               accessibilityRole="button"
+              onAccessibilityAction={handleReaderAction}
               aria-expanded={shownRest != 'shut'}
               disabled={
                 hasLeadingButtons == false && hasTrailingButtons == false
@@ -563,10 +734,7 @@ export function SwipeAction({
               ref={faceRef}
               style={styles.facePress}
             >
-              <Animated.View style={[styles.words, wordLook]}>
-                <Text style={styles.title}>{title}</Text>
-                <Text style={styles.detail}>{description}</Text>
-              </Animated.View>
+              {showWords()}
             </Pressable>
           </View>
 
@@ -665,6 +833,9 @@ function createStyles(design: Design) {
       borderRadius: design.radiusMedium,
       ...drawInsideRing(design.radiusMedium, 3),
     },
+    ownRow: {
+      width: FULL_STRETCH,
+    },
     words: {
       width: FULL_STRETCH,
       gap: design.captionGap,
@@ -688,43 +859,53 @@ function createStyles(design: Design) {
 
 type Styles = ReturnType<typeof createStyles>
 
-function pickLeadingRest(
-  offset: number,
-  leadingWidth: number,
-  openFraction: number,
-): SwipeRest {
-  if (leadingWidth <= 0) {
-    return 'shut'
+function findFullPullButton(buttons: readonly SwipeButton[]) {
+  const fullButton = buttons.find(function runsOnFullPull(button) {
+    return button.runsOnFullPull
+  })
+
+  return fullButton ?? null
+}
+
+function pickPulledSide(offset: number): SwipeRest {
+  if (offset > 0) {
+    return 'leading'
   }
 
-  const threshold = leadingWidth * openFraction
-
-  // Past the threshold stays open. Landing on it snaps shut.
-  if (offset > threshold) {
-    return 'leading'
+  if (offset < 0) {
+    return 'trailing'
   }
 
   return 'shut'
 }
 
-function pickTrailingRest(
-  offset: number,
-  trailingWidth: number,
-  openFraction: number,
-): SwipeRest {
-  if (trailingWidth <= 0) {
-    return 'shut'
+function pickFullButton(session: SwipeSession, side: SwipeRest) {
+  if (side == 'leading') {
+    return session.leadingFullButton
   }
 
-  const threshold = trailingWidth * openFraction
-  const distance = -offset
-
-  // Past the threshold stays open. Landing on it snaps shut.
-  if (distance > threshold) {
-    return 'trailing'
+  if (side == 'trailing') {
+    return session.trailingFullButton
   }
 
-  return 'shut'
+  return null
+}
+
+function pickButtonsWidth(session: SwipeSession, side: SwipeRest) {
+  if (side == 'trailing') {
+    return session.trailingWidth
+  }
+
+  return session.leadingWidth
+}
+
+// A side without an action for a full pull keeps the rubber band.
+function pickFullWidth(session: SwipeSession, fullButton: SwipeButton | null) {
+  if (fullButton == null) {
+    return null
+  }
+
+  return session.rowWidth
 }
 
 function pickShownRest(
