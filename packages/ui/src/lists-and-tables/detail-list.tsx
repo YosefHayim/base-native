@@ -1,84 +1,26 @@
-import { type ReactNode, useEffect, useState } from 'react'
-import {
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import type { ReactNode } from 'react'
+import { StyleSheet, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { copyText } from '../device/copy-text'
-import { useWords } from '../hooks/use-words'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { CheckMark } from '../icons/check-mark'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { readTextDirection } from '../motion/moving-number-text'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { splitIntoColumns } from './detail-list-columns'
+import {
+  type Detail,
+  type DetailListProps,
+  DetailRowFrame,
+  DetailValue,
+  useDetailListWords,
+} from './detail-list-parts'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    detailList: DetailListWords
-  }
-}
-
-interface DetailListWords {
-  notSet: string
-  copy: string
-  copied: string
-}
-
-const englishWords = {
-  notSet: 'Not set',
-}
-
-export interface Detail {
-  label: string
-  // Null and an empty text show the words for a missing value.
-  value: string | null
-  // Drawn in place of the value, such as a badge. The value is then only said.
-  content?: ReactNode
-  copyable?: boolean
-  // What is copied, when the value is written nicer than it is used.
-  copyValue?: string
-}
-
-export type DetailListColumns = 'auto' | 'one'
-
-interface DetailListProps {
-  details: readonly Detail[]
-  columns?: DetailListColumns
-  words?: SomeWords<DetailListWords>
-  // A phone has no clipboard of its own, so there the app copies here.
-  onCopy?: (text: string) => void | Promise<void>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface DetailRowProps {
-  detail: Detail
-  emptyLabel: string
-  copyLabel: string
-  copiedLabel: string
-  onCopy?: ((text: string) => void | Promise<void>) | undefined
-}
-
-interface DetailWordsProps {
-  detail: Detail
-  shownLabel: string
-  emptyLabel: string
-  children?: ReactNode
-}
-
-interface CopyGlyphProps {
-  isCopied: boolean
-}
+export type { Detail, DetailListColumns } from './detail-list-parts'
 
 export function DetailList({
   details,
@@ -89,213 +31,117 @@ export function DetailList({
   entrance,
 }: DetailListProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('detailList', englishWords, passedWords)
+  const design = useDesign()
+  const words = useDetailListWords(passedWords)
+
+  // A value that doesn't fit beside its label goes below it, over the whole
+  // width.
+  function showWords(detail: Detail, shownLabel: string, sign: ReactNode) {
+    const { value, content } = detail
+    let shownValue = content
+
+    if (content == null && (value == null || value == '')) {
+      shownValue = (
+        <Text style={[styles.value, styles.emptyValue]}>{words.notSet}</Text>
+      )
+    }
+
+    if (content == null && value != null && value != '') {
+      shownValue = <DetailValue value={value} style={styles.value} />
+    }
+
+    return (
+      <>
+        <Text style={styles.label}>{shownLabel}</Text>
+
+        <View style={styles.valueAndSign}>
+          {shownValue}
+          {sign}
+        </View>
+      </>
+    )
+  }
+
+  function showCopySign(isCopied: boolean) {
+    if (isCopied) {
+      return (
+        <View style={styles.sign}>
+          <CheckMark color={design.foreground} />
+        </View>
+      )
+    }
+
+    return (
+      <View style={styles.sign}>
+        <Svg fill="none" height={14} viewBox="0 0 16 16" width={14}>
+          <Rect
+            height="8.5"
+            rx="2"
+            stroke={design.mutedForeground}
+            strokeWidth={1.5}
+            width="8.5"
+            x="5.5"
+            y="5.5"
+          />
+          <Path
+            d="M3.4 10.4A1.5 1.5 0 0 1 2 8.9V4a2 2 0 0 1 2-2h4.9a1.5 1.5 0 0 1 1.5 1.4"
+            stroke={design.mutedForeground}
+            strokeLinecap="round"
+            strokeWidth={1.5}
+          />
+        </Svg>
+      </View>
+    )
+  }
 
   function showDetail(detail: Detail) {
     return (
       <View key={detail.label} role="listitem" style={styles.line}>
-        <DetailRow
-          copiedLabel={words.copied}
-          copyLabel={words.copy}
+        <DetailRowFrame
           detail={detail}
-          emptyLabel={words.notSet}
+          copyLabel={words.copy}
+          copiedLabel={words.copied}
           onCopy={onCopy}
+          style={[styles.row, detail.content != null && styles.contentRow]}
+          copyStyle={[styles.row, styles.copyRow]}
+          pressedStyle={styles.pressed}
+          showWords={function showRowWords(shownLabel, sign) {
+            return showWords(detail, shownLabel, sign)
+          }}
+          showSign={showCopySign}
         />
       </View>
     )
   }
 
-  if (columns == 'one') {
+  function showColumns() {
+    if (columns == 'one') {
+      return <View style={styles.lines}>{details.map(showDetail)}</View>
+    }
+
+    const [firstColumn, secondColumn] = splitIntoColumns(details)
+
     return (
-      <Entrance preset={entrance} style={style}>
-        <View role="list" style={styles.clip}>
-          <View style={styles.lines}>{details.map(showDetail)}</View>
+      <View style={[styles.lines, styles.columns]}>
+        <View role="presentation" style={styles.column}>
+          {firstColumn.map(showDetail)}
         </View>
-      </Entrance>
+        <View role="presentation" style={styles.column}>
+          {secondColumn.map(showDetail)}
+        </View>
+      </View>
     )
   }
-
-  const [firstColumn, secondColumn] = splitIntoColumns(details)
 
   return (
     <Entrance preset={entrance} style={style}>
       <View role="list" style={styles.clip}>
-        <View style={[styles.lines, styles.columns]}>
-          <View role="presentation" style={styles.column}>
-            {firstColumn.map(showDetail)}
-          </View>
-          <View role="presentation" style={styles.column}>
-            {secondColumn.map(showDetail)}
-          </View>
-        </View>
+        {showColumns()}
       </View>
     </Entrance>
   )
 }
 
-function DetailRow({
-  detail,
-  emptyLabel,
-  copyLabel,
-  copiedLabel,
-  onCopy,
-}: DetailRowProps) {
-  const styles = useStyles(createStyles)
-  const [copyCount, setCopyCount] = useState(0)
-  const [isCopied, setIsCopied] = useState(false)
-
-  useEffect(
-    function showLabelAgain() {
-      if (copyCount == 0) {
-        return
-      }
-
-      const copiedTimer = setTimeout(function forgetCopy() {
-        setIsCopied(false)
-      }, COPIED_MILLISECONDS)
-
-      return function stopWaiting() {
-        clearTimeout(copiedTimer)
-      }
-    },
-    [copyCount],
-  )
-
-  const { label, value } = detail
-  const isEmpty = value == null || value == ''
-
-  if (detail.copyable != true || isEmpty) {
-    return (
-      <View style={[styles.row, detail.content != null && styles.contentRow]}>
-        <DetailWords
-          detail={detail}
-          emptyLabel={emptyLabel}
-          shownLabel={label}
-        />
-      </View>
-    )
-  }
-
-  const copiedText = detail.copyValue ?? value
-
-  async function handlePress() {
-    const didCopy = await copyText(copiedText, onCopy)
-
-    if (didCopy) {
-      setIsCopied(true)
-      setCopyCount(copyCount + 1)
-    }
-  }
-
-  function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [styles.row, styles.copyRow, pressed && styles.pressed]
-  }
-
-  let shownLabel = label
-  let spokenWords = ''
-
-  if (isCopied) {
-    shownLabel = copiedLabel
-    spokenWords = copiedLabel
-  }
-
-  return (
-    <>
-      <Pressable
-        accessibilityLabel={`${label}, ${value}`}
-        accessibilityHint={copyLabel}
-        accessibilityRole="button"
-        onPress={handlePress}
-        style={pickRowLook}
-      >
-        <DetailWords
-          detail={detail}
-          emptyLabel={emptyLabel}
-          shownLabel={shownLabel}
-        >
-          <CopyGlyph isCopied={isCopied} />
-        </DetailWords>
-      </Pressable>
-      <Announcement words={spokenWords} />
-    </>
-  )
-}
-
-// A value that doesn't fit beside its label goes below it, over the whole width.
-function DetailWords({
-  detail,
-  shownLabel,
-  emptyLabel,
-  children,
-}: DetailWordsProps) {
-  const styles = useStyles(createStyles)
-  const { value, content } = detail
-  const isEmpty = value == null || value == ''
-
-  return (
-    <>
-      <Text style={styles.label}>{shownLabel}</Text>
-
-      <View style={styles.valueAndGlyph}>
-        {content != null && content}
-
-        {content == null && isEmpty && (
-          <Text style={[styles.value, styles.emptyValue]}>{emptyLabel}</Text>
-        )}
-
-        {content == null && isEmpty == false && (
-          <Text
-            style={[
-              styles.value,
-              { writingDirection: readTextDirection(value) },
-            ]}
-          >
-            {value}
-          </Text>
-        )}
-
-        {children}
-      </View>
-    </>
-  )
-}
-
-function CopyGlyph({ isCopied }: CopyGlyphProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-
-  if (isCopied) {
-    return (
-      <View style={styles.glyph}>
-        <CheckMark color={design.foreground} />
-      </View>
-    )
-  }
-
-  return (
-    <View style={styles.glyph}>
-      <Svg fill="none" height={14} viewBox="0 0 16 16" width={14}>
-        <Rect
-          height="8.5"
-          rx="2"
-          stroke={design.mutedForeground}
-          strokeWidth={1.5}
-          width="8.5"
-          x="5.5"
-          y="5.5"
-        />
-        <Path
-          d="M3.4 10.4A1.5 1.5 0 0 1 2 8.9V4a2 2 0 0 1 2-2h4.9a1.5 1.5 0 0 1 1.5 1.4"
-          stroke={design.mutedForeground}
-          strokeLinecap="round"
-          strokeWidth={1.5}
-        />
-      </Svg>
-    </View>
-  )
-}
-
-const COPIED_MILLISECONDS = 1800
 const LINE_THICKNESS = 1
 const ROW_ROOM = 8
 // Two columns stand side by side as soon as each has this much room.
@@ -357,7 +203,7 @@ function createStyles(design: Design) {
       lineHeight: 20,
       maxWidth: '100%',
     },
-    valueAndGlyph: {
+    valueAndSign: {
       flexDirection: 'row',
       alignItems: 'flex-start',
       gap: design.actionGap,
@@ -375,7 +221,8 @@ function createStyles(design: Design) {
       color: design.mutedForeground,
       fontWeight: '400',
     },
-    glyph: {
+    // The copy sign, and the check after it was copied.
+    sign: {
       alignItems: 'center',
       flexShrink: 0,
       height: 20,
