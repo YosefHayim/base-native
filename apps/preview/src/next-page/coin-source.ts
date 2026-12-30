@@ -1,6 +1,6 @@
 // The place in turning-medal.tsx where the shown lines begin. A test reads the
 // real file and fails when the lines below no longer stand there.
-export const FIRST_SOURCE_LINE = 90
+export const FIRST_SOURCE_LINE = 101
 
 export interface CoinChoices {
   icon: string | null
@@ -9,6 +9,7 @@ export interface CoinChoices {
   size: number
   side: 'front' | 'back'
   isLocked: boolean
+  spins: boolean
 }
 
 export const firstCoinChoices: CoinChoices = {
@@ -19,6 +20,7 @@ export const firstCoinChoices: CoinChoices = {
   size: 180,
   side: 'front',
   isLocked: false,
+  spins: true,
 }
 
 export interface SourceLine {
@@ -43,6 +45,7 @@ export function writeCoinSource(choices: CoinChoices): SourceLine[] {
     '  onSideChange,',
     '  turnLabel,',
     `  disabled = ${choices.isLocked},`,
+    `  spins = ${choices.spins},`,
     '  style,',
     '}: TurningMedalProps) {',
   ]
@@ -71,6 +74,7 @@ export function listUntouchedCoinLines(): string[] {
     '  onSideChange,',
     '  turnLabel,',
     '  disabled = false,',
+    '  spins = false,',
     '  style,',
     '}: TurningMedalProps) {',
   ]

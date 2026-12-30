@@ -4,22 +4,19 @@
   "browse": "Browse components",
   "command": "npx touchmade add button",
   "assistants": {
-    "line": "Works with the assistant you already use",
-    "label": "AI assistants",
+    "line": "Works with the coding agent you already use",
+    "label": "Coding agents",
     "list": [
-      { "name": "Claude", "icon": "claude" },
-      { "name": "ChatGPT", "icon": "chatgpt" },
+      { "name": "Claude Code", "icon": "claude" },
+      { "name": "Codex", "icon": "chatgpt" },
       { "name": "Cursor", "icon": "cursor" },
       { "name": "GitHub Copilot", "icon": "copilot" },
-      { "name": "Gemini", "icon": "gemini" },
-      { "name": "v0", "icon": "v0" },
-      { "name": "Lovable", "icon": "lovable" },
-      { "name": "Grok", "icon": "grok" },
-      { "name": "Perplexity", "icon": "perplexity" },
-      { "name": "DeepSeek", "icon": "deepseek" },
-      { "name": "Mistral", "icon": "mistral" },
-      { "name": "Qwen", "icon": "qwen" },
-      { "name": "Kimi", "icon": "kimi" }
+      { "name": "Gemini CLI", "icon": "gemini" },
+      { "name": "Grok Build", "icon": "grok" },
+      { "name": "Cline", "icon": "cline" },
+      { "name": "Qwen Code", "icon": "qwen" },
+      { "name": "Mistral Vibe", "icon": "mistral" },
+      { "name": "Kimi Code", "icon": "kimi" }
     ]
   },
   "bench": {
@@ -83,13 +80,13 @@
       {
         "text": "Add a date picker to my booking form",
         "part": "date-picker",
-        "assistant": "Claude",
+        "assistant": "Claude Code",
         "icon": "claude"
       },
       {
         "text": "Give my support page a chat box",
         "part": "chat-input",
-        "assistant": "ChatGPT",
+        "assistant": "Codex",
         "icon": "chatgpt"
       },
       {
@@ -107,69 +104,69 @@
       {
         "text": "Add search to my product list",
         "part": "search-bar",
-        "assistant": "Gemini",
+        "assistant": "Gemini CLI",
         "icon": "gemini"
       },
       {
         "text": "Let my team vote on a day",
         "part": "poll",
-        "assistant": "v0",
-        "icon": "v0"
+        "assistant": "Cline",
+        "icon": "cline"
       },
       {
         "text": "Show how strong a new password is",
         "part": "password-field",
-        "assistant": "Lovable",
-        "icon": "lovable"
+        "assistant": "Claude Code",
+        "icon": "claude"
       },
       {
         "text": "Chart this month's sales",
         "part": "chart",
-        "assistant": "Grok",
+        "assistant": "Grok Build",
         "icon": "grok"
       },
       {
         "text": "Ask for a phone number with its country",
         "part": "phone-field",
-        "assistant": "Perplexity",
-        "icon": "perplexity"
+        "assistant": "Codex",
+        "icon": "chatgpt"
       },
       {
         "text": "Check the code we text to people",
         "part": "input-otp",
-        "assistant": "DeepSeek",
-        "icon": "deepseek"
+        "assistant": "Cursor",
+        "icon": "cursor"
       },
       {
         "text": "Add a keypad for the amount to send",
         "part": "number-keypad",
-        "assistant": "Mistral",
+        "assistant": "Mistral Vibe",
         "icon": "mistral"
       },
       {
         "text": "Let people pick their shop color",
         "part": "color-picker",
-        "assistant": "Qwen",
+        "assistant": "Qwen Code",
         "icon": "qwen"
       },
       {
         "text": "Collect a signature on delivery",
         "part": "signature-pad",
-        "assistant": "Kimi",
+        "assistant": "Kimi Code",
         "icon": "kimi",
         "isOnlyShown": true
       },
       {
         "text": "Play the lesson audio",
         "part": "audio-player",
-        "assistant": "Claude",
-        "icon": "claude"
+        "assistant": "GitHub Copilot",
+        "icon": "copilot"
       },
       {
         "text": "Let guests choose who is coming",
         "part": "guest-picker",
-        "assistant": "ChatGPT",
-        "icon": "chatgpt"
+        "assistant": "Gemini CLI",
+        "icon": "gemini"
       },
       {
         "text": "Give me a board for my orders",
@@ -223,6 +220,7 @@
     "stateLabel": "State",
     "back": "Show the back",
     "locked": "Locked",
+    "spins": "Keeps turning",
     "reset": "Reset to the original"
   },
   "apps": {
@@ -284,8 +282,16 @@
     "priceLine": "once. A launch price that goes up later, and you keep your access",
     "elsewhere": {
       "title": "What others charge",
-      "line": "React Native, paid once, before tax. Read on their price pages on {date}. What each one holds differs, and most of our paid parts don’t exist yet",
-      "ours": "Touchmade lifetime access"
+      "line": "React Native, before tax. Read on their own pages on {date}. What each one holds differs, and most of our paid parts don’t exist yet",
+      "ours": "Touchmade lifetime access",
+      "columns": {
+        "name": "Library",
+        "price": "Price",
+        "pays": "How you pay",
+        "holds": "What it holds",
+        "later": "Later releases",
+        "openSource": "Open source part"
+      }
     },
     "terms": "No subscription. You get code, not a server. The open source components stay under the MIT license",
     "button": "Tell me when it is ready",

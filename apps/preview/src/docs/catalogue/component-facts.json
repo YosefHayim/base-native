@@ -2103,7 +2103,7 @@
     },
     "npx touchmade add turning-medal": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 14,
       "needsSvg": true,
       "sourceFile": "play/turning-medal.tsx"
     },

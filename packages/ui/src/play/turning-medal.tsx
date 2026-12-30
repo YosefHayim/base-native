@@ -32,10 +32,13 @@ import { Text } from '../words-and-labels/text'
 import { GroundShadow, Metal, readFace } from './turning-medal-metal'
 import {
   type MedalSide,
+  moveSpin,
   pickEngravedSize,
   pickLandingHalfTurns,
+  pickStopHalfTurns,
   readSide,
   readVisibleSide,
+  SPIN_BURST,
 } from './turning-medal-rules'
 
 export type { MedalSide } from './turning-medal-rules'
@@ -84,7 +87,15 @@ interface TurningMedalProps {
   onSideChange?: (side: MedalSide) => void
   turnLabel?: string
   disabled?: boolean
+  // Turns slowly without end, with a band of light that crosses it.
+  spins?: boolean
   style?: StyleProp<ViewStyle>
+}
+
+interface MedalPose extends Spring {
+  // Counts up to the number of metals worn since the start.
+  poured: number
+  burstsFelt: number
 }
 
 export function TurningMedal({
@@ -99,6 +110,7 @@ export function TurningMedal({
   onSideChange,
   turnLabel,
   disabled = false,
+  spins = false,
   style,
 }: TurningMedalProps) {
   const words = useWords('turningMedal', englishWords, { turn: turnLabel })
@@ -111,34 +123,80 @@ export function TurningMedal({
   )
   const [isHeld, setIsHeld] = useState(false)
   const [spokenWords, setSpokenWords] = useState('')
+  const [presses, setPresses] = useState(0)
+  const metalColor = metal ?? design.primary
+  const [coat, setCoat] = useState({
+    metal: metalColor,
+    under: metalColor,
+    count: 0,
+  })
   const hand = useRef<MedalHand | null>(null)
   const lastTurn = useRef<Spring>({ at: halfTurns * 180, speed: 0 })
   const feltHalfTurns = useRef(halfTurns)
+  const wasSpinning = useRef(spins)
+
+  if (coat.metal != metalColor) {
+    setCoat({ metal: metalColor, under: coat.metal, count: coat.count + 1 })
+  }
 
   // The app turned it over.
-  if (side != null && isHeld == false && readSide(halfTurns) != side) {
+  if (
+    spins == false &&
+    side != null &&
+    isHeld == false &&
+    readSide(halfTurns) != side
+  ) {
     setHalfTurns(halfTurns + 1)
   }
 
   const goal = halfTurns * 180
+  // A new metal and a press each give a spinning medal one short burst.
+  const bursts = coat.count + presses
 
-  const turn = useMovingPose<Spring>({
-    restingPose: { at: goal, speed: 0 },
+  const turn = useMovingPose<MedalPose>({
+    restingPose: {
+      at: goal,
+      speed: 0,
+      poured: coat.count,
+      burstsFelt: bursts,
+    },
     movePose({ pose, seconds }) {
+      const poured = Math.min(coat.count, pose.poured + seconds / POUR_SECONDS)
+      const next = { poured, burstsFelt: bursts }
+
       if (hand.current != null) {
-        return followHand(pose, hand.current.degrees, seconds)
+        return { ...followHand(pose, hand.current.degrees, seconds), ...next }
       }
 
-      return moveSpring({
+      if (spins) {
+        let { speed } = pose
+
+        if (bursts != pose.burstsFelt) {
+          speed += SPIN_BURST
+        }
+
+        const spun = moveSpin({ turn: { at: pose.at, speed }, seconds })
+
+        return { ...spun, ...next }
+      }
+
+      const sprung = moveSpring({
         spring: pose,
         goal,
         stiffness: 22,
         damping: 0.62,
         seconds,
       })
+
+      return { ...sprung, ...next }
     },
     isStill(pose) {
-      return isHeld == false && isSpringStill(pose, goal)
+      return (
+        spins == false &&
+        isHeld == false &&
+        pose.poured >= coat.count &&
+        isSpringStill(pose, goal)
+      )
     },
   })
 
@@ -151,15 +209,37 @@ export function TurningMedal({
     [turn],
   )
 
-  // Felt each time the edge passes by.
+  // Felt each time the edge passes by, but not while it turns on its own.
   useEffect(
     function feelEdge() {
       if (visibleHalfTurns != feltHalfTurns.current) {
         feltHalfTurns.current = visibleHalfTurns
-        vibrate('tick')
+
+        if (spins == false || isHeld) {
+          vibrate('tick')
+        }
       }
     },
-    [visibleHalfTurns, vibrate],
+    [visibleHalfTurns, spins, isHeld, vibrate],
+  )
+
+  // When the spin stops, the medal comes to rest a little further on.
+  useEffect(
+    function landWhereTheSpinStops() {
+      const hasStopped = wasSpinning.current && spins == false
+
+      wasSpinning.current = spins
+
+      if (hasStopped) {
+        const stop = pickStopHalfTurns({
+          degrees: lastTurn.current.at,
+          side: side ?? defaultSide,
+        })
+
+        setHalfTurns(stop)
+      }
+    },
+    [spins, side, defaultSide],
   )
 
   function landOn(nextHalfTurns: number) {
@@ -219,7 +299,12 @@ export function TurningMedal({
     setIsHeld(false)
 
     if (hasMoved == false) {
-      landOn(halfTurns + 1)
+      turnOver()
+      return
+    }
+
+    // A spinning medal keeps the speed of the throw and goes on from there.
+    if (spins) {
       return
     }
 
@@ -247,9 +332,16 @@ export function TurningMedal({
   })
 
   function turnOver() {
-    if (disabled == false) {
-      landOn(halfTurns + 1)
+    if (disabled) {
+      return
     }
+
+    if (spins) {
+      setPresses(presses + 1)
+      return
+    }
+
+    landOn(halfTurns + 1)
   }
 
   function handleKeyDown(event: KeyDownEvent) {
@@ -262,7 +354,7 @@ export function TurningMedal({
 
     if (isPress || key == 'ArrowRight') {
       event.preventDefault()
-      landOn(halfTurns + 1)
+      turnOver()
     }
 
     if (key == 'ArrowLeft') {
@@ -278,7 +370,7 @@ export function TurningMedal({
   }
 
   const { widthShare, shift } = readFace(size, turn.at)
-  const metalColor = metal ?? design.primary
+  const pouredShare = Math.max(0, 1 - (coat.count - turn.poured))
 
   return (
     <View
@@ -299,7 +391,14 @@ export function TurningMedal({
         {...(Platform.OS == 'web' && { onClick: handleWebClick })}
       >
         <View style={styles.untouchable}>
-          <Metal degrees={turn.at} metal={metalColor} size={size} />
+          <Metal
+            degrees={turn.at}
+            hasGlint={spins}
+            metal={metalColor}
+            pouredShare={pouredShare}
+            size={size}
+            underMetal={coat.under}
+          />
         </View>
 
         <View
@@ -408,6 +507,8 @@ function pickInk(metal: string | undefined, design: Design): string {
 }
 
 const SMALLEST_MOVE = 5
+// How long a new metal takes to run over the medal.
+const POUR_SECONDS = 0.7
 const SHORTEST_FRAME = 1 / 240
 // Only on a metal of the app's own, whose color the design does not know.
 const DARK_INK = '#1c1917'
