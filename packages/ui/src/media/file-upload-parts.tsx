@@ -100,7 +100,7 @@ export function UploadList({
 }
 
 interface UploadButtonStyles {
-  style: StyleProp<ViewStyle>
+  style?: StyleProp<ViewStyle>
   pressedStyle: StyleProp<ViewStyle>
   disabledStyle: StyleProp<ViewStyle>
 }
