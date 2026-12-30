@@ -1,4 +1,4 @@
-import type { Href } from 'expo-router'
+import { type Href, usePathname } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
@@ -18,6 +18,7 @@ import en from '@/en.json'
 import { useSupportPage } from '@/support/support-page'
 import { guideLinks } from './docs-groups'
 import { githubUrl, npmUrl, siteUrl } from './docs-urls'
+import { FooterNews } from './footer-news'
 import { HoverLink } from './hover-link'
 import { WebsiteSigns } from './website-signs'
 
@@ -80,6 +81,11 @@ export interface DocsFooterProps {
 
 // The one footer of the whole website.
 export function DocsFooter({ isBesideList }: DocsFooterProps) {
+  const pagePath = usePathname()
+
+  // The front page has the newsletter right above, so it isn't asked twice.
+  const needsNews = pagePath != '/'
+
   return (
     <WindowBox
       id="docs-footer"
@@ -87,6 +93,12 @@ export function DocsFooter({ isBesideList }: DocsFooterProps) {
       style={[styles.footer, isBesideList == false && styles.footerAlone]}
       windowLooks={pageSideLooks}
     >
+      {needsNews && (
+        <View style={[styles.news, isBesideList == false && styles.newsAlone]}>
+          <FooterNews />
+        </View>
+      )}
+
       <WindowBox
         id="docs-footer-columns"
         style={[styles.columns, isBesideList == false && styles.columnsAlone]}
@@ -169,6 +181,14 @@ const styles = StyleSheet.create({
   },
   footerAlone: {
     paddingStart: pageSide,
+  },
+  news: {
+    width: '100%',
+    maxWidth: 1120,
+  },
+  newsAlone: {
+    maxWidth: 1240,
+    alignSelf: 'center',
   },
   columns: {
     width: '100%',

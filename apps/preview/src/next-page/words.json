@@ -84,11 +84,66 @@
     ],
     "label": "An example of a request"
   },
-  "booking": {
-    "title": "Booking app template",
-    "line": "An app for the clients, an app for the owner and all of the source code, built with these free components. We are still making it, so nothing is on sale yet",
-    "price": "$99",
-    "priceLine": "once for the first 10 buyers, then $149",
-    "button": "See the Booking template"
+  "access": {
+    "title": "Lifetime access",
+    "line": "One payment for every paid template and paid component, those we have and those we release later",
+    "price": "{firstPrice}",
+    "priceLine": "once for the first {firstBuyers} buyers, then {laterPrice}",
+    "terms": "No subscription. You get the apps and their code, not a server. The open source components stay under the MIT license",
+    "button": "Tell me when it is ready",
+    "state": "Nothing is on sale yet, and there is no date. Join the waiting list and we write to you the day you can buy it",
+    "pass": {
+      "name": "Touchmade",
+      "title": "Lifetime access",
+      "holds": [
+        {
+          "icon": "mobile",
+          "name": "Booking app",
+          "line": "The first one inside. We are still making it"
+        },
+        {
+          "icon": "grid",
+          "name": "Paid templates",
+          "line": "Every one we release later"
+        },
+        {
+          "icon": "gift",
+          "name": "Paid components",
+          "line": "Every one we release later"
+        }
+      ],
+      "promise": "For as long as we release them. We don’t promise how many there will be, or when"
+    },
+    "firstTitle": "Booking is the first one inside",
+    "firstLine": "An app for the clients and one for the owner. We are still making it, and these screens already run"
+  },
+  "first": {
+    "title": "Add your first component",
+    "line": "Choose your parts. They land in the phone and in one command",
+    "partsLabel": "Parts of the screen",
+    "command": "npx touchmade add",
+    "pick": "Choose a part to get its command",
+    "button": "Get started",
+    "parts": [
+      { "name": "chip-group", "label": "Chip group" },
+      { "name": "number-field", "label": "Number field" },
+      { "name": "switch", "label": "Switch" },
+      { "name": "confirm-slider", "label": "Confirm slider" }
+    ],
+    "screen": {
+      "title": "Your first screen",
+      "line": "A coffee order",
+      "empty": "Nothing here yet",
+      "sizeLabel": "Size",
+      "sizes": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "cups": "Cups",
+      "oat": "Oat milk",
+      "pay": "Slide to order",
+      "paid": "Ordered"
+    }
   }
 }

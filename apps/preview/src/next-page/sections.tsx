@@ -1,13 +1,13 @@
 import { memo } from 'react'
 
-import { Ending } from '@/front-page/ending'
 import { OwnCode } from '@/front-page/own-code'
 import { Questions } from '@/front-page/questions'
 import { ReadyScreens } from '@/front-page/ready-screens'
 
 import { AskAssistant } from './ask-assistant'
-import { BookingTemplate } from './booking-template'
+import { FirstComponent } from './first-component'
 import { GroupStage } from './group-stage'
+import { LifetimeAccess } from './lifetime-access'
 
 export const Sections = memo(function Sections() {
   return (
@@ -16,9 +16,9 @@ export const Sections = memo(function Sections() {
       <OwnCode />
       <ReadyScreens />
       <AskAssistant />
-      <BookingTemplate />
+      <LifetimeAccess />
       <Questions />
-      <Ending />
+      <FirstComponent />
     </div>
   )
 })
