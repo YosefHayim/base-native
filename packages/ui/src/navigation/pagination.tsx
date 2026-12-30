@@ -1,82 +1,52 @@
 import type { ReactNode } from 'react'
-import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { useWords } from '../hooks/use-words'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import {
-  TravellingMarkRoom,
-  useMarkBarrier,
-  useMarkStop,
-} from '../motion/travelling-mark'
+import { Entrance } from '../motion/entrance'
+import { TravellingMarkRoom } from '../motion/travelling-mark'
 import { Text } from '../words-and-labels/text'
+import {
+  GroupPageButton,
+  GroupStepButton,
+  PageStroke,
+  type PaginationAdvancedProps,
+  type PaginationAlign,
+  type PaginationButtonGroupProps,
+  PaginationControl,
+  type PaginationDotsProps,
+  type PaginationEllipsisProps,
+  PaginationGap,
+  PaginationLandmark,
+  type PaginationLineProps,
+  type PaginationLinkProps,
+  type PaginationMinimalProps,
+  type PaginationNumberedProps,
+  type PaginationPartProps,
+  type PaginationProps,
+  type PaginationStepProps,
+  pickNeighborPage,
+  readNumberedRow,
+  StepWords,
+  useHasStepArrow,
+  useStepSize,
+  useStepSizeBesidePages,
+} from './pagination-parts'
 
-interface PaginationWords {
-  previous: string
-  next: string
-  pagination: string
-  goToPreviousPage: string
-  goToNextPage: string
-  morePages: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    pagination: PaginationWords
-  }
-}
-
-const englishWords = {
-  previous: 'Previous',
-  next: 'Next',
-  // Only heard, with a screen reader.
-  pagination: 'pagination',
-  goToPreviousPage: 'Go to previous page',
-  goToNextPage: 'Go to next page',
-  morePages: 'More pages',
-}
-
-type PaginationLinkSize = 'icon' | 'md'
-type PaginationAlign = 'start' | 'center' | 'end'
-type PickPage = (pageLabel: string) => void
-
-interface PaginationProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
+export { readLeadingLabels } from './pagination-parts'
 
 // Pages stand on a line, and the ink on it runs as far as the person has come.
 export function Pagination({ children, style, entrance }: PaginationProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('pagination', englishWords)
 
   return (
     <Entrance preset={entrance} style={styles.fullWidth}>
-      <View
-        accessibilityLabel={words.pagination}
-        role="navigation"
-        style={[styles.pagination, style]}
-      >
+      <PaginationLandmark style={[styles.pagination, style]}>
         {children}
-      </View>
+      </PaginationLandmark>
     </Entrance>
   )
-}
-
-interface PaginationPartProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
 }
 
 export function PaginationContent({ children, style }: PaginationPartProps) {
@@ -99,19 +69,6 @@ export function PaginationItem({ children, style }: PaginationPartProps) {
   return <View style={[styles.item, style]}>{children}</View>
 }
 
-interface PaginationStepProps {
-  children?: ReactNode
-  onPress?: (() => void) | undefined
-  active?: boolean
-  size?: PaginationLinkSize
-  style?: StyleProp<ViewStyle>
-}
-
-interface PaginationLinkProps extends PaginationStepProps {
-  // Comes before the current page, so the ink runs under it too.
-  passed?: boolean
-}
-
 export function PaginationLink({
   children,
   onPress,
@@ -126,6 +83,7 @@ export function PaginationLink({
     <PaginationControl
       isSelected={active}
       size={size}
+      looks={styles}
       style={[size == 'icon' && styles.numberRoom, style]}
       onPress={onPress}
     >
@@ -142,19 +100,20 @@ export function PaginationPrevious({
   size = 'md',
   style,
 }: PaginationStepProps) {
-  const words = useWords('pagination', englishWords)
+  const styles = useStyles(createStyles)
   const stepSize = useStepSize(children, size)
 
   return (
     <PaginationControl
-      accessibilityLabel={words.goToPreviousPage}
+      direction="previous"
       isSelected={active}
       size={stepSize}
+      looks={styles}
       style={style}
       onPress={onPress}
     >
       <ChevronLeftIcon width={16} />
-      <StepWords size={stepSize} usualWords={words.previous}>
+      <StepWords direction="previous" size={stepSize} style={styles.words}>
         {children}
       </StepWords>
     </PaginationControl>
@@ -168,18 +127,19 @@ export function PaginationNext({
   size = 'md',
   style,
 }: PaginationStepProps) {
-  const words = useWords('pagination', englishWords)
+  const styles = useStyles(createStyles)
   const stepSize = useStepSize(children, size)
 
   return (
     <PaginationControl
-      accessibilityLabel={words.goToNextPage}
+      direction="next"
       isSelected={active}
       size={stepSize}
+      looks={styles}
       style={style}
       onPress={onPress}
     >
-      <StepWords size={stepSize} usualWords={words.next}>
+      <StepWords direction="next" size={stepSize} style={styles.words}>
         {children}
       </StepWords>
       <ChevronRightIcon width={16} />
@@ -187,249 +147,18 @@ export function PaginationNext({
   )
 }
 
-interface PaginationEllipsisProps {
-  // The current page comes after the pages it stands for.
-  passed?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
 export function PaginationEllipsis({
   passed = false,
   style,
 }: PaginationEllipsisProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('pagination', englishWords)
-  const barrierRef = useMarkBarrier()
 
   return (
-    <View
-      ref={barrierRef}
-      accessibilityLabel={words.morePages}
-      role="img"
-      style={[styles.control, styles.square, style]}
-    >
+    <PaginationGap style={[styles.control, styles.square, style]}>
       <EllipsisIcon width={16} />
       <PageLine isInk={passed} />
-    </View>
+    </PaginationGap>
   )
-}
-
-interface PaginationControlProps {
-  children: ReactNode
-  onPress: (() => void) | undefined
-  isSelected: boolean
-  size: PaginationLinkSize
-  style: StyleProp<ViewStyle>
-  accessibilityLabel?: string
-}
-
-function PaginationControl({
-  children,
-  onPress,
-  isSelected,
-  size,
-  style,
-  accessibilityLabel,
-}: PaginationControlProps) {
-  const styles = useStyles(createStyles)
-  const { stopRef, hasOwnMark } = useMarkStop(isSelected)
-
-  return (
-    <Pressable
-      ref={stopRef}
-      accessibilityLabel={accessibilityLabel}
-      accessibilityRole="link"
-      aria-selected={isSelected}
-      aria-current={isSelected && 'page'}
-      style={function pickControlLook({ pressed }) {
-        return [
-          styles.control,
-          size == 'icon' && styles.square,
-          hasOwnMark && styles.plate,
-          pressed && styles.pressed,
-          style,
-        ]
-      }}
-      onPress={onPress}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface PageWordsProps {
-  children: ReactNode
-  isCurrent: boolean
-}
-
-function PageWords({ children, isCurrent }: PageWordsProps) {
-  const styles = useStyles(createStyles)
-
-  if (typeof children != 'string' && typeof children != 'number') {
-    return children
-  }
-
-  return (
-    <Text
-      numberOfLines={1}
-      style={[styles.words, isCurrent == false && styles.quietWords]}
-    >
-      {children}
-    </Text>
-  )
-}
-
-interface PageLineProps {
-  isInk: boolean
-}
-
-// Each page draws its own piece. Pages stand close together, so the pieces are
-// one line in the first picture already, before anything is measured.
-function PageLine({ isInk }: PageLineProps) {
-  const styles = useStyles(createStyles)
-
-  return <View style={[styles.line, isInk && styles.ink]} />
-}
-
-interface StepWordsProps {
-  children: ReactNode
-  usualWords: string
-  size: PaginationLinkSize
-}
-
-function StepWords({ children, usualWords, size }: StepWordsProps) {
-  const styles = useStyles(createStyles)
-
-  if (size == 'icon') {
-    return null
-  }
-
-  return (
-    <Text numberOfLines={1} style={styles.words}>
-      {children ?? usualWords}
-    </Text>
-  )
-}
-
-// An arrow without words is a square like a page. The app's own words always
-// show, and ours leave a phone to the arrow alone.
-function useStepSize(
-  children: ReactNode,
-  size: PaginationLinkSize,
-): PaginationLinkSize {
-  const isNarrow = useIsNarrowWindow()
-
-  if (children == '' || (children == null && isNarrow)) {
-    return 'icon'
-  }
-
-  return size
-}
-
-// On a phone the numbers need the room, so the steps beside them are arrows.
-function useStepSizeBesidePages(): PaginationLinkSize {
-  const isNarrow = useIsNarrowWindow()
-
-  if (isNarrow) {
-    return 'icon'
-  }
-
-  return 'md'
-}
-
-function useIsNarrowWindow(): boolean {
-  const { width } = useWindowDimensions()
-
-  return width < NARROW_WINDOW_WIDTH
-}
-
-interface PageRowProps {
-  children: ReactNode
-  justify: PaginationAlign | 'between'
-  isFramed: boolean
-  style: StyleProp<ViewStyle>
-}
-
-function PageRow({ children, justify, isFramed, style }: PageRowProps) {
-  const styles = useStyles(createStyles)
-  const words = useWords('pagination', englishWords)
-
-  return (
-    <View
-      accessibilityLabel={words.pagination}
-      role="navigation"
-      style={[
-        styles.row,
-        pickJustifyLook(justify, styles),
-        isFramed && styles.framedRow,
-        style,
-      ]}
-    >
-      {children}
-    </View>
-  )
-}
-
-interface NumberedPagesProps extends LeadingPages {
-  onPickPage: PickPage | undefined
-}
-
-function NumberedPages({
-  currentLabel,
-  onPickPage,
-  pageLabels,
-  showsBreak,
-}: NumberedPagesProps) {
-  const styles = useStyles(createStyles)
-  const leadingLabels = readLeadingLabels({
-    currentLabel,
-    pageLabels,
-    showsBreak,
-  })
-  const lastLabel = pageLabels.at(-1)
-  const currentPlace = [...leadingLabels, lastLabel].indexOf(currentLabel)
-  const hasBreak =
-    showsBreak && isNextNumber(leadingLabels.at(-1), lastLabel) == false
-
-  function showPage(pageLabel: string, place: number) {
-    return (
-      <PaginationLink
-        key={pageLabel}
-        active={pageLabel == currentLabel}
-        passed={place < currentPlace}
-        onPress={function pickThisPage() {
-          onPickPage?.(pageLabel)
-        }}
-      >
-        {pageLabel}
-      </PaginationLink>
-    )
-  }
-
-  return (
-    <TravellingMarkRoom
-      markStyle={styles.plate}
-      radius={0}
-      style={styles.numberedPages}
-    >
-      {leadingLabels.map(showPage)}
-
-      {hasBreak && <PaginationEllipsis passed={lastLabel == currentLabel} />}
-
-      {lastLabel != null && showPage(lastLabel, leadingLabels.length)}
-    </TravellingMarkRoom>
-  )
-}
-
-interface PaginationNumberedProps {
-  currentLabel: string
-  framed: boolean
-  nextLabel: string
-  onPageChange: PickPage
-  pageLabels: readonly string[]
-  previousLabel: string
-  showBreak: boolean
-  style?: StyleProp<ViewStyle>
 }
 
 export function PaginationNumbered({
@@ -485,17 +214,6 @@ export function PaginationNumbered({
   )
 }
 
-interface PaginationMinimalProps {
-  align: PaginationAlign
-  caption: string
-  framed: boolean
-  nextLabel: string
-  onNextPress?: () => void
-  onPreviousPress?: () => void
-  previousLabel: string
-  style?: StyleProp<ViewStyle>
-}
-
 export function PaginationMinimal({
   align,
   caption,
@@ -522,16 +240,6 @@ export function PaginationMinimal({
       <PaginationNext onPress={onNextPress}>{nextLabel}</PaginationNext>
     </PageRow>
   )
-}
-
-interface PaginationButtonGroupProps {
-  align: PaginationAlign
-  currentLabel: string
-  nextLabel: string
-  onPageChange?: PickPage
-  pageLabels: readonly string[]
-  previousLabel: string
-  style?: StyleProp<ViewStyle>
 }
 
 export function PaginationButtonGroup({
@@ -597,124 +305,6 @@ export function PaginationButtonGroup({
   )
 }
 
-interface GroupPageProps {
-  isCurrent: boolean
-  isPassed: boolean
-  label: string
-  onPress: () => void
-}
-
-function GroupPage({ isCurrent, isPassed, label, onPress }: GroupPageProps) {
-  const styles = useStyles(createStyles)
-  const { stopRef, hasOwnMark } = useMarkStop(
-    isCurrent,
-    <GroupPageFace isCurrent isInk label={label} />,
-  )
-
-  return (
-    <Pressable
-      ref={stopRef}
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-selected={isCurrent}
-      aria-current={isCurrent && 'page'}
-      style={function pickPageLook({ pressed }) {
-        return [
-          styles.groupPage,
-          hasOwnMark && styles.plate,
-          pressed && styles.pressed,
-        ]
-      }}
-      onPress={onPress}
-    >
-      <GroupPageFace
-        isCurrent={isCurrent}
-        isInk={isCurrent || isPassed}
-        label={label}
-      />
-    </Pressable>
-  )
-}
-
-interface GroupPageFaceProps {
-  isCurrent: boolean
-  isInk: boolean
-  label: string
-}
-
-function GroupPageFace({ isCurrent, isInk, label }: GroupPageFaceProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View style={styles.groupPageFace}>
-      <PageWords isCurrent={isCurrent}>{label}</PageWords>
-      <PageLine isInk={isInk} />
-    </View>
-  )
-}
-
-interface GroupStepProps {
-  direction: PageDirection
-  label: string
-  onPress: () => void
-}
-
-function GroupStep({ direction, label, onPress }: GroupStepProps) {
-  const styles = useStyles(createStyles)
-  const words = useWords('pagination', englishWords)
-  const isNarrow = useIsNarrowWindow()
-  const isPrevious = direction == 'previous'
-  // On a phone the words say it alone.
-  const hasArrow = isNarrow == false || label == ''
-  let spokenLabel = label
-
-  if (label == '') {
-    spokenLabel = words.goToNextPage
-  }
-
-  if (label == '' && isPrevious) {
-    spokenLabel = words.goToPreviousPage
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={spokenLabel}
-      accessibilityRole="button"
-      style={function pickStepLook({ pressed }) {
-        return [
-          styles.control,
-          styles.groupStep,
-          isPrevious && styles.groupStepBefore,
-          isPrevious == false && styles.groupStepAfter,
-          pressed && styles.pressed,
-        ]
-      }}
-      onPress={onPress}
-    >
-      {isPrevious && hasArrow && <ChevronLeftIcon width={16} />}
-      {label != '' && (
-        <Text numberOfLines={1} style={styles.words}>
-          {label}
-        </Text>
-      )}
-      {isPrevious == false && hasArrow && <ChevronRightIcon width={16} />}
-      <PageLine isInk={false} />
-    </Pressable>
-  )
-}
-
-interface PaginationAdvancedProps {
-  caption: string
-  currentLabel: string
-  centered: boolean
-  nextLabel: string
-  onPageChange?: PickPage
-  pageLabels: readonly string[]
-  previousLabel: string
-  showBreak: boolean
-  style?: StyleProp<ViewStyle>
-}
-
 export function PaginationAdvanced({
   caption,
   currentLabel,
@@ -774,18 +364,6 @@ export function PaginationAdvanced({
   )
 }
 
-interface PaginationDotPage {
-  caption: string
-  label: string
-}
-
-interface PaginationDotsProps {
-  currentLabel: string
-  onPageChange: PickPage
-  pages: readonly PaginationDotPage[]
-  style?: StyleProp<ViewStyle>
-}
-
 export function PaginationDots({
   currentLabel,
   onPageChange,
@@ -828,13 +406,6 @@ export function PaginationDots({
   )
 }
 
-interface PaginationLineProps {
-  currentLabel: string
-  onPageChange: PickPage
-  pageLabels: readonly string[]
-  style?: StyleProp<ViewStyle>
-}
-
 export function PaginationLine({
   currentLabel,
   onPageChange,
@@ -862,132 +433,187 @@ export function PaginationLine({
   )
 }
 
-interface PageStrokeProps {
+interface PageWordsProps {
+  children: ReactNode
   isCurrent: boolean
-  label: string
-  onPickPage: PickPage
-  style: StyleProp<ViewStyle>
-  strokeStyle: StyleProp<ViewStyle>
 }
 
-// A page without a number: a dot or a piece of line with room for a finger.
-function PageStroke({
-  isCurrent,
-  label,
-  onPickPage,
-  style,
-  strokeStyle,
-}: PageStrokeProps) {
+// A number or a word gets the page's lettering. Anything else stays as it is.
+function PageWords({ children, isCurrent }: PageWordsProps) {
+  const styles = useStyles(createStyles)
+
+  if (typeof children != 'string' && typeof children != 'number') {
+    return children
+  }
+
   return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-selected={isCurrent}
-      aria-current={isCurrent && 'page'}
-      style={style}
-      onPress={function pickThisPage() {
-        onPickPage(label)
-      }}
+    <Text
+      numberOfLines={1}
+      style={[styles.words, isCurrent == false && styles.quietWords]}
     >
-      <View style={strokeStyle} />
-    </Pressable>
+      {children}
+    </Text>
   )
 }
 
-interface LeadingPages {
+interface PageLineProps {
+  isInk: boolean
+}
+
+// Each page draws its own piece. Pages stand close together, so the pieces are
+// one line in the first picture already, before anything is measured.
+function PageLine({ isInk }: PageLineProps) {
+  const styles = useStyles(createStyles)
+
+  return <View style={[styles.line, isInk && styles.ink]} />
+}
+
+interface PageRowProps {
+  children: ReactNode
+  justify: PaginationAlign | 'between'
+  isFramed: boolean
+  style: StyleProp<ViewStyle>
+}
+
+function PageRow({ children, justify, isFramed, style }: PageRowProps) {
+  const styles = useStyles(createStyles)
+
+  return (
+    <PaginationLandmark
+      style={[
+        styles.row,
+        pickJustifyLook(justify, styles),
+        isFramed && styles.framedRow,
+        style,
+      ]}
+    >
+      {children}
+    </PaginationLandmark>
+  )
+}
+
+interface NumberedPagesProps {
   currentLabel: string
   pageLabels: readonly string[]
-  // Three dots stand for the pages between the last two that are shown.
   showsBreak: boolean
+  onPickPage: ((pageLabel: string) => void) | undefined
 }
 
-// Every page but the last. When the current one is hidden behind the dots, the
-// pages just before it show instead.
-export function readLeadingLabels({
-  currentLabel,
-  pageLabels,
-  showsBreak,
-}: LeadingPages): readonly string[] {
-  const leadingLabels = pageLabels.slice(0, -1)
-  const isHidden = showsBreak && pageLabels.includes(currentLabel) == false
+function NumberedPages({ onPickPage, ...pages }: NumberedPagesProps) {
+  const styles = useStyles(createStyles)
+  const { leadingLabels, lastLabel, currentPlace, hasBreak } =
+    readNumberedRow(pages)
 
-  if (isHidden == false || canCountPages(currentLabel, pageLabels) == false) {
-    return leadingLabels
+  function showPage(pageLabel: string, place: number) {
+    return (
+      <PaginationLink
+        key={pageLabel}
+        active={pageLabel == pages.currentLabel}
+        passed={place < currentPlace}
+        onPress={function pickThisPage() {
+          onPickPage?.(pageLabel)
+        }}
+      >
+        {pageLabel}
+      </PaginationLink>
+    )
   }
 
-  const pageCount = leadingLabels.length
-  const firstPage = Number(pageLabels[0])
-  const firstShown = Math.max(Number(currentLabel) - pageCount + 1, firstPage)
+  return (
+    <TravellingMarkRoom
+      markStyle={styles.plate}
+      radius={0}
+      style={styles.numberedPages}
+    >
+      {leadingLabels.map(showPage)}
 
-  return leadingLabels.map(function readShownLabel(_label, place) {
-    return String(firstShown + place)
-  })
+      {hasBreak && (
+        <PaginationEllipsis passed={lastLabel == pages.currentLabel} />
+      )}
+
+      {lastLabel != null && showPage(lastLabel, leadingLabels.length)}
+    </TravellingMarkRoom>
+  )
 }
 
-// Only numbered pages can be counted through. Other names stay as they are.
-function canCountPages(
-  currentLabel: string,
-  pageLabels: readonly string[],
-): boolean {
-  const current = Number(currentLabel)
-  const first = Number(pageLabels[0])
-  const last = Number(pageLabels.at(-1))
-
-  return current >= first && current <= last
+interface GroupPageProps {
+  isCurrent: boolean
+  isPassed: boolean
+  label: string
+  onPress: () => void
 }
 
-function isNextNumber(
-  label: string | undefined,
-  nextLabel: string | undefined,
-) {
-  return Number(label) + 1 == Number(nextLabel)
+function GroupPage({ isCurrent, isPassed, label, onPress }: GroupPageProps) {
+  const styles = useStyles(createStyles)
+
+  return (
+    <GroupPageButton
+      isCurrent={isCurrent}
+      label={label}
+      looks={styles}
+      chosenFace={<GroupPageFace isCurrent isInk label={label} />}
+      onPress={onPress}
+    >
+      <GroupPageFace
+        isCurrent={isCurrent}
+        isInk={isCurrent || isPassed}
+        label={label}
+      />
+    </GroupPageButton>
+  )
 }
 
-type PageDirection = 'previous' | 'next'
-
-interface PagePicking {
-  currentLabel: string
-  onPickPage: PickPage | undefined
-  pageLabels: readonly string[]
-  hasHiddenPages: boolean
+interface GroupPageFaceProps {
+  isCurrent: boolean
+  isInk: boolean
+  label: string
 }
 
-function pickNeighborPage(picking: PagePicking, direction: PageDirection) {
-  const neighborLabel = readNeighborLabel(picking, direction)
+function GroupPageFace({ isCurrent, isInk, label }: GroupPageFaceProps) {
+  const styles = useStyles(createStyles)
 
-  if (neighborLabel != null) {
-    picking.onPickPage?.(neighborLabel)
-  }
+  return (
+    <View style={styles.groupPageFace}>
+      <PageWords isCurrent={isCurrent}>{label}</PageWords>
+      <PageLine isInk={isInk} />
+    </View>
+  )
 }
 
-// Nothing comes before the first page and after the last one.
-function readNeighborLabel(
-  { currentLabel, pageLabels, hasHiddenPages }: PagePicking,
-  direction: PageDirection,
-): string | null {
-  let step = 1
+interface GroupStepProps {
+  direction: 'previous' | 'next'
+  label: string
+  onPress: () => void
+}
 
-  if (direction == 'previous') {
-    step = -1
-  }
+function GroupStep({ direction, label, onPress }: GroupStepProps) {
+  const styles = useStyles(createStyles)
+  const hasArrow = useHasStepArrow(label)
+  const isPrevious = direction == 'previous'
 
-  if (hasHiddenPages && canCountPages(currentLabel, pageLabels)) {
-    const neighborLabel = String(Number(currentLabel) + step)
-
-    if (canCountPages(neighborLabel, pageLabels)) {
-      return neighborLabel
-    }
-
-    return null
-  }
-
-  const currentPlace = pageLabels.indexOf(currentLabel)
-
-  if (currentPlace < 0) {
-    return null
-  }
-
-  return pageLabels[currentPlace + step] ?? null
+  return (
+    <GroupStepButton
+      direction={direction}
+      label={label}
+      style={[
+        styles.control,
+        styles.groupStep,
+        isPrevious && styles.groupStepBefore,
+        isPrevious == false && styles.groupStepAfter,
+      ]}
+      pressedStyle={styles.pressed}
+      onPress={onPress}
+    >
+      {isPrevious && hasArrow && <ChevronLeftIcon width={16} />}
+      {label != '' && (
+        <Text numberOfLines={1} style={styles.words}>
+          {label}
+        </Text>
+      )}
+      {isPrevious == false && hasArrow && <ChevronRightIcon width={16} />}
+      <PageLine isInk={false} />
+    </GroupStepButton>
+  )
 }
 
 function pickJustifyLook(justify: PageRowProps['justify'], styles: Styles) {
@@ -1006,7 +632,6 @@ function pickJustifyLook(justify: PageRowProps['justify'], styles: Styles) {
   }
 }
 
-const NARROW_WINDOW_WIDTH = 480
 const LINE_WIDTH = 2
 const DOT_SIZE = 8
 const CURRENT_DOT_WIDTH = 24
