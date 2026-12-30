@@ -1,317 +1,56 @@
-import { type ReactNode, useRef, useState } from 'react'
-import {
-  type LayoutChangeEvent,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import type { ReactNode } from 'react'
+import { StyleSheet, View } from 'react-native'
+
 import { Button } from '../buttons/button'
 import { SelectionBar } from '../buttons/selection-bar'
-import type { SomeWords } from '../design/language'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { readByteLabel } from '../media/file-upload'
-import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
 import { OrderBar, PathBar } from './file-browser-bars'
-import {
-  type EntryAnswers,
-  EntryView,
-  type FileLayout,
-  type PressKind,
-} from './file-browser-entry'
+import { EntryView } from './file-browser-entry'
 import { FolderPicture } from './file-browser-folder'
 import {
-  type BrowserEntry,
-  type FileOrder,
-  groupByFolder,
-  isFolder,
-  keepShownIds,
-  listRange,
-  orderEntries,
-  readPath,
-} from './file-browser-rules'
-import {
-  englishFileBrowserWords,
-  type FileBrowserAllWords,
-} from './file-browser-words'
+  EntryList,
+  EntryListItem,
+  FileBrowserFrame,
+  type FileBrowserProps,
+  FolderView,
+  LoadingBox,
+  type OpenBrowser,
+} from './file-browser-parts'
+import type { BrowserEntry } from './file-browser-rules'
 
 export type { FileLayout } from './file-browser-entry'
+export type { FileAction } from './file-browser-parts'
 export type { BrowserEntry, FileOrder } from './file-browser-rules'
 export type { FileBrowserAllWords } from './file-browser-words'
 
-export interface FileAction {
-  id: string
-  label: string
-  icon: IconName
-  variant?: 'default' | 'destructive'
-  onPress: (entryIds: readonly string[]) => void
-}
-
-interface FileBrowserProps {
-  // All of them in one list. Each says which folder it lies in.
-  entries: readonly BrowserEntry[]
-  onOpenFile?: (file: BrowserEntry) => void
-  // What can be done with the chosen files.
-  actions?: readonly FileAction[]
-  onUpload?: (folderId: string | null) => void
-  onUploadRetry?: (entryId: string) => void
-  onUploadCancel?: (entryId: string) => void
-  folderId?: string | null
-  defaultFolderId?: string | null
-  onFolderChange?: (folderId: string | null) => void
-  layout?: FileLayout
-  defaultLayout?: FileLayout
-  onLayoutChange?: (layout: FileLayout) => void
-  order?: FileOrder
-  defaultOrder?: FileOrder
-  onOrderChange?: (order: FileOrder) => void
-  // How the open folder itself is doing.
-  status?: 'ready' | 'loading' | 'failed'
-  onRetry?: () => void
-  words?: SomeWords<FileBrowserAllWords>
-  style?: StyleProp<ViewStyle>
-}
-
-const NO_ACTIONS: readonly FileAction[] = []
-
-export function FileBrowser({
-  entries,
-  onOpenFile,
-  actions = NO_ACTIONS,
-  onUpload,
-  onUploadRetry,
-  onUploadCancel,
-  folderId: passedFolderId,
-  defaultFolderId = null,
-  onFolderChange,
-  layout: passedLayout,
-  defaultLayout = 'list',
-  onLayoutChange,
-  order: passedOrder,
-  defaultOrder = 'name',
-  onOrderChange,
-  status = 'ready',
-  onRetry,
-  words: passedWords,
-  style,
-}: FileBrowserProps) {
+export function FileBrowser({ onRetry, style, ...settings }: FileBrowserProps) {
   const styles = useStyles(createStyles)
-  const kitWords = useWords('fileBrowser', englishFileBrowserWords, passedWords)
-  const formatBytes = passedWords?.formatBytes ?? readByteLabel
-  const words = { ...kitWords, formatBytes }
 
-  const [askedFolderId, changeFolderId] = useOwnValue(
-    passedFolderId,
-    defaultFolderId,
-    onFolderChange,
-  )
-  const [layout, setLayout] = useOwnValue(
-    passedLayout,
-    defaultLayout,
-    onLayoutChange,
-  )
-  const [order, setOrder] = useOwnValue(
-    passedOrder,
-    defaultOrder,
-    onOrderChange,
-  )
-  const [isChoosing, setIsChoosing] = useState(false)
-  const [chosenIds, setChosenIds] = useState<readonly string[]>([])
-  const [leftFolderId, setLeftFolderId] = useState<string | null>(null)
-  const [mostShown, setMostShown] = useState(ENTRIES_AT_ONCE)
-  const [columnCount, setColumnCount] = useState(3)
-  const lastChosenId = useRef<string | null>(null)
+  function showBrowser(browser: OpenBrowser) {
+    const { words, status, isEmptyFolder, upload } = browser
 
-  const path = readPath(entries, askedFolderId)
-  // A folder that was deleted meanwhile leads back to the top.
-  const folderId = path.at(-1)?.id ?? null
-  const entriesByFolder = groupByFolder(entries)
-  const inFolder = entriesByFolder.get(folderId) ?? []
-  const orderedEntries = orderEntries(inFolder, order, entriesByFolder)
-  const shownEntries = orderedEntries.slice(0, mostShown)
-  const shownIds = keepShownIds(
-    shownEntries.map(function readId(entry) {
-      return entry.id
-    }),
-    shownEntries,
-  )
-  const keptIds = keepShownIds(chosenIds, orderedEntries)
-  const canChoose = actions.length > 0
+    return (
+      <>
+        <PathBar
+          words={words}
+          onFolderChange={browser.changeFolder}
+          onUpload={upload}
+          path={browser.path}
+        />
 
-  function changeFolder(nextFolderId: string | null) {
-    const pathIds = [null, ...path].map(function readId(folder) {
-      return folder?.id ?? null
-    })
-    const placeInPath = pathIds.indexOf(nextFolderId)
-    let nextLeftId: string | null = null
+        <OrderBar
+          choosing={browser.isChoosing}
+          words={words}
+          layout={browser.layout}
+          onChoosingChange={browser.changeChoosing}
+          onLayoutChange={browser.changeLayout}
+          onOrderChange={browser.changeOrder}
+          order={browser.order}
+        />
 
-    // On the way back, the folder somebody was in is easy to find again.
-    if (placeInPath >= 0) {
-      nextLeftId = pathIds[placeInPath + 1] ?? null
-    }
-
-    setLeftFolderId(nextLeftId)
-    setMostShown(ENTRIES_AT_ONCE)
-    stopChoosing()
-    changeFolderId(nextFolderId)
-  }
-
-  function changeLayout(nextLayout: FileLayout) {
-    setLeftFolderId(null)
-    setLayout(nextLayout)
-  }
-
-  function changeOrder(nextOrder: FileOrder) {
-    setLeftFolderId(null)
-    setOrder(nextOrder)
-  }
-
-  function stopChoosing() {
-    lastChosenId.current = null
-    setChosenIds([])
-    setIsChoosing(false)
-  }
-
-  function changeChoosing(isNowChoosing: boolean) {
-    setLeftFolderId(null)
-
-    if (isNowChoosing) {
-      setIsChoosing(true)
-      return
-    }
-
-    stopChoosing()
-  }
-
-  function chooseEntry(entry: BrowserEntry, pressKind: PressKind) {
-    const rangeStart = lastChosenId.current
-
-    lastChosenId.current = entry.id
-    setIsChoosing(true)
-
-    if (pressKind == 'range') {
-      const rangeIds = listRange(shownIds, rangeStart, entry.id)
-
-      setChosenIds([...new Set([...keptIds, ...rangeIds])])
-      return
-    }
-
-    if (keptIds.includes(entry.id)) {
-      setChosenIds(
-        keptIds.filter(function isOther(chosenId) {
-          return chosenId != entry.id
-        }),
-      )
-      return
-    }
-
-    setChosenIds([...keptIds, entry.id])
-  }
-
-  function pressEntry(entry: BrowserEntry, pressKind: PressKind) {
-    if (canChoose && (isChoosing || pressKind != 'plain')) {
-      chooseEntry(entry, pressKind)
-      return
-    }
-
-    if (isFolder(entry)) {
-      changeFolder(entry.id)
-      return
-    }
-
-    onOpenFile?.(entry)
-  }
-
-  function holdEntry(entry: BrowserEntry) {
-    if (canChoose && isChoosing == false) {
-      chooseEntry(entry, 'more')
-    }
-  }
-
-  function uploadHere() {
-    onUpload?.(folderId)
-  }
-
-  function showMore() {
-    setMostShown(mostShown + ENTRIES_AT_ONCE)
-  }
-
-  function fitColumns(event: LayoutChangeEvent) {
-    const { width } = event.nativeEvent.layout
-    const fittingColumns = Math.floor(width / LEAST_TILE_WIDTH)
-
-    setColumnCount(Math.max(fittingColumns, 2))
-  }
-
-  const answers: EntryAnswers = {
-    onPress: pressEntry,
-    onHold: holdEntry,
-    onRetry: onUploadRetry,
-    onCancel: onUploadCancel,
-  }
-
-  const barActions = actions.map(function toBarAction(action) {
-    function runWithChosen() {
-      action.onPress(keptIds)
-      stopChoosing()
-    }
-
-    return { ...action, onPress: runWithChosen }
-  })
-
-  const openFolderName = path.at(-1)?.name ?? words.top
-  const tileWidth = { width: `${100 / columnCount}%` } as const
-  let view = `${folderId}-${layout}`
-  let spokenFolder = `${openFolderName}, ${words.formatItems(inFolder.length)}`
-  let uploadAnswer: (() => void) | undefined
-  let choosingAnswer: ((isNowChoosing: boolean) => void) | null = null
-
-  if (status != 'ready') {
-    view = status
-    spokenFolder = words.loading
-  }
-
-  if (status == 'failed') {
-    spokenFolder = words.failedTitle
-  }
-
-  if (onUpload != null) {
-    uploadAnswer = uploadHere
-  }
-
-  if (canChoose) {
-    choosingAnswer = changeChoosing
-  }
-
-  return (
-    <View style={[styles.browser, style]}>
-      <Announcement words={spokenFolder} />
-
-      <PathBar
-        words={words}
-        onFolderChange={changeFolder}
-        onUpload={uploadAnswer}
-        path={path}
-      />
-
-      <OrderBar
-        choosing={isChoosing}
-        words={words}
-        layout={layout}
-        onChoosingChange={choosingAnswer}
-        onLayoutChange={changeLayout}
-        onOrderChange={changeOrder}
-        order={order}
-      />
-
-      <View onLayout={fitColumns}>
-        <CrossFade name={view}>
+        <FolderView browser={browser}>
           {status == 'loading' && <LoadingRows label={words.loading} />}
 
           {status == 'failed' && (
@@ -328,13 +67,13 @@ export function FileBrowser({
             </FolderNote>
           )}
 
-          {status == 'ready' && inFolder.length == 0 && (
+          {status == 'ready' && isEmptyFolder && (
             <FolderNote note={words.emptyNote} title={words.emptyTitle}>
-              {onUpload != null && (
+              {upload != null && (
                 <Button
                   entrance="none"
                   label={words.upload}
-                  onPress={uploadHere}
+                  onPress={upload}
                   size="sm"
                   variant="outline"
                 />
@@ -342,58 +81,72 @@ export function FileBrowser({
             </FolderNote>
           )}
 
-          {status == 'ready' && inFolder.length > 0 && (
-            <View
-              accessibilityRole="list"
-              style={[styles.entries, layout == 'grid' && styles.grid]}
-            >
-              {shownEntries.map(function showEntry(entry) {
-                return (
-                  <View
-                    key={entry.id}
-                    role="listitem"
-                    style={layout == 'grid' && tileWidth}
-                  >
-                    <EntryView
-                      answers={answers}
-                      choosing={isChoosing}
-                      chosen={keptIds.includes(entry.id)}
-                      entriesByFolder={entriesByFolder}
-                      entry={entry}
-                      justLeft={entry.id == leftFolderId}
-                      words={words}
-                      layout={layout}
-                    />
-                  </View>
-                )
-              })}
-            </View>
+          {status == 'ready' && isEmptyFolder == false && (
+            <Entries browser={browser} />
           )}
 
-          {status == 'ready' && orderedEntries.length > mostShown && (
+          {status == 'ready' && browser.hasMore && (
             <View style={styles.more}>
               <Button
                 entrance="none"
                 label={words.more}
-                onPress={showMore}
+                onPress={browser.showMore}
                 size="sm"
                 variant="ghost"
               />
             </View>
           )}
-        </CrossFade>
-      </View>
+        </FolderView>
 
-      {canChoose && (
-        <SelectionBar
-          actions={barActions}
-          count={keptIds.length}
-          words={{ selected: words.formatChosen }}
-          onClear={stopChoosing}
-          style={styles.selectionBar}
+        {browser.canChoose && (
+          <SelectionBar
+            actions={browser.barActions}
+            count={browser.chosenIds.length}
+            words={{ selected: words.formatChosen }}
+            onClear={browser.stopChoosing}
+            style={styles.selectionBar}
+          />
+        )}
+      </>
+    )
+  }
+
+  return (
+    <FileBrowserFrame
+      {...settings}
+      renderBrowser={showBrowser}
+      style={[styles.browser, style]}
+    />
+  )
+}
+
+// The files and folders, as rows or as tiles.
+function Entries({ browser }: { browser: OpenBrowser }) {
+  const styles = useStyles(createStyles)
+  const isGrid = browser.layout == 'grid'
+  const tileWidth = { width: `${100 / browser.columnCount}%` } as const
+
+  function showEntry(entry: BrowserEntry) {
+    return (
+      <EntryListItem key={entry.id} style={isGrid && tileWidth}>
+        <EntryView
+          answers={browser.answers}
+          choosing={browser.isChoosing}
+          chosen={browser.chosenIds.includes(entry.id)}
+          entriesByFolder={browser.entriesByFolder}
+          entry={entry}
+          justLeft={entry.id == browser.leftFolderId}
+          words={browser.words}
+          layout={browser.layout}
         />
-      )}
-    </View>
+      </EntryListItem>
+    )
+  }
+
+  return (
+    <EntryList style={[styles.entries, isGrid && styles.grid]}>
+      {browser.shownEntries.map(showEntry)}
+    </EntryList>
   )
 }
 
@@ -403,6 +156,7 @@ interface FolderNoteProps {
   children: ReactNode
 }
 
+// An empty folder, or one that did not open.
 function FolderNote({ title, note, children }: FolderNoteProps) {
   const styles = useStyles(createStyles)
 
@@ -418,15 +172,11 @@ function FolderNote({ title, note, children }: FolderNoteProps) {
   )
 }
 
-interface LoadingRowsProps {
-  label: string
-}
-
-function LoadingRows({ label }: LoadingRowsProps) {
+function LoadingRows({ label }: { label: string }) {
   const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={label} role="status" style={styles.entries}>
+    <LoadingBox label={label} style={styles.entries}>
       {LOADING_ROWS.map(function showRow(nameWidth) {
         return (
           <View key={nameWidth} style={styles.loadingRow}>
@@ -441,12 +191,10 @@ function LoadingRows({ label }: LoadingRowsProps) {
           </View>
         )
       })}
-    </View>
+    </LoadingBox>
   )
 }
 
-const ENTRIES_AT_ONCE = 60
-const LEAST_TILE_WIDTH = 92
 const LOADING_ROWS = [148, 112, 170, 96] as const
 
 function createStyles(design: Design) {
