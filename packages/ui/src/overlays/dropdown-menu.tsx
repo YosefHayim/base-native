@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type ReactNode,
-  type RefObject,
-  useContext,
-  useRef,
-} from 'react'
+import { type ReactNode, useContext, useRef } from 'react'
 import {
   type KeyDownEvent,
   Platform,
@@ -19,6 +13,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { type MenuOpen, SharedMenuOpen } from './dropdown-menu-open'
 import { FloatingPanel } from './floating-panel'
 import { PANEL_GAP } from './floating-panel-rules'
 import { opensPanel } from './panel-keys'
@@ -39,12 +34,6 @@ export {
   MenuSubContent as DropdownMenuSubContent,
   MenuSubTrigger as DropdownMenuSubTrigger,
 } from './panel-menu'
-
-interface MenuOpen {
-  isOpen: boolean
-  changeOpen: (nextOpen: boolean) => void
-  triggerRef: RefObject<ViewInstance | null>
-}
 
 interface DropdownMenuProps {
   open?: boolean
@@ -188,8 +177,5 @@ function useMenuOpen(): MenuOpen {
 
   return menuOpen
 }
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedMenuOpen = createContext<MenuOpen | null>(null)
 
 prepareStyles(createStyles)

@@ -1,9 +1,4 @@
-import {
-  createContext,
-  type ReactElement,
-  type ReactNode,
-  useContext,
-} from 'react'
+import { type ReactElement, type ReactNode, useContext } from 'react'
 import {
   Pressable,
   ScrollView,
@@ -17,10 +12,11 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-
-type AttachmentStatus = 'idle' | 'uploading' | 'processing' | 'error' | 'done'
-
-type AttachmentSize = 'md' | 'sm' | 'xs'
+import {
+  type AttachmentSize,
+  type AttachmentStatus,
+  SharedAttachment,
+} from './attachment-share'
 
 type AttachmentOrientation = 'horizontal' | 'vertical'
 
@@ -35,11 +31,6 @@ type AttachmentDirectionLook =
 type AttachmentTextSize = Styles['textDefault'] | Styles['textCompact']
 
 type DescriptionColor = Styles['descriptionQuiet'] | Styles['descriptionError']
-
-interface AttachmentShare {
-  phase: AttachmentStatus
-  size: AttachmentSize
-}
 
 interface AttachmentProps {
   children: ReactNode
@@ -454,11 +445,5 @@ function pickDescriptionColor(
       return styles.descriptionQuiet
   }
 }
-
-// A View does not pass the phase or the size down to its text.
-const SharedAttachment = createContext<AttachmentShare>({
-  phase: 'done',
-  size: 'md',
-})
 
 prepareStyles(createStyles)

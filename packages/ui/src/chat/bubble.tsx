@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -10,15 +10,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-
-type BubbleVariant =
-  | 'primary'
-  | 'secondary'
-  | 'muted'
-  | 'tinted'
-  | 'outline'
-  | 'ghost'
-  | 'destructive'
+import { type BubbleVariant, SharedBubbleVariant } from './bubble-variant'
 
 type BubbleAlign = 'start' | 'end'
 
@@ -360,8 +352,5 @@ function pickReactionsAlign(
       return styles.reactionsEnd
   }
 }
-
-// A View does not pass color down to its text.
-const SharedBubbleVariant = createContext<BubbleVariant>('primary')
 
 prepareStyles(createStyles)

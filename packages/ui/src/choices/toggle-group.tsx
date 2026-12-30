@@ -23,7 +23,8 @@ import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerPlate, useMarkerPose } from '../motion/moving-marker'
 import { isMarkerStill, type MarkerGoal } from '../motion/moving-marker-shape'
-import { SharedToggleFillContext, Toggle, type ToggleFace } from './toggle'
+import { Toggle, type ToggleFace } from './toggle'
+import { SharedToggleFillContext } from './toggle-fill'
 
 type ToggleGroupKind = 'single' | 'multiple'
 

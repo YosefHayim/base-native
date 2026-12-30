@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { type ReactNode, useContext, useState } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -11,12 +11,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-
-type MessageAlign = 'start' | 'end'
-
-interface MessageAlignShare {
-  align: MessageAlign
-}
+import { type MessageAlign, SharedMessageAlign } from './message-align'
 
 type MessageDirection = Styles['rowStart'] | Styles['rowEnd']
 
@@ -322,9 +317,5 @@ function pickReceiptLook(
       return styles.receiptRead
   }
 }
-
-const messageAlignStart: MessageAlignShare = { align: 'start' }
-
-const SharedMessageAlign = createContext<MessageAlignShare>(messageAlignStart)
 
 prepareStyles(createStyles)

@@ -1,6 +1,5 @@
 import {
   type ComponentRef,
-  createContext,
   type ReactNode,
   useContext,
   useEffect,
@@ -28,6 +27,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { SharedToggleFillContext } from './toggle-fill'
 import { type SpreadPlace, ToggleSpread } from './toggle-spread'
 
 type ToggleVariant = 'default' | 'outline'
@@ -63,17 +63,6 @@ interface ToggleSettings {
 }
 
 type ToggleProps = ToggleSettings & ToggleFace
-
-interface SharedToggleFill {
-  isTravelling: boolean
-  onPressIn: () => void
-  onPressOut: () => void
-}
-
-// A group lends its toggles one fill. While it travels, theirs are hidden.
-export const SharedToggleFillContext = createContext<SharedToggleFill | null>(
-  null,
-)
 
 function ToggleLabel({ children }: ToggleLabelProps) {
   const styles = useStyles(createStyles)

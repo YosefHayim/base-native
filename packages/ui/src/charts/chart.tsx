@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -10,6 +10,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { SharedChart } from './chart-config'
 import { ChartFrame, WIDEST_CHART } from './chart-frame'
 import type { FormatValue } from './chart-reading'
 import {
@@ -437,7 +438,5 @@ export function ChartLegend({ children, style }: ChartLegendProps) {
 export function ChartStyle(): null {
   return null
 }
-
-const SharedChart = createContext<ChartConfig | null>(null)
 
 prepareStyles(createStyles)

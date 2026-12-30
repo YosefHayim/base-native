@@ -1,5 +1,4 @@
 import {
-  createContext,
   type ReactNode,
   useContext,
   useEffect,
@@ -27,6 +26,10 @@ import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import {
+  type ActionSheetOpen,
+  SharedActionSheetOpen,
+} from './action-sheet-open'
 import { useModalRoom } from './modal-room'
 import { WindowBackdrop } from './window-backdrop'
 import { focusWindow } from './window-focus'
@@ -69,15 +72,6 @@ export function pickActionSheetPress(
         runsChoice: false,
       }
   }
-}
-
-interface ActionSheetOpen {
-  isOpen: boolean
-  changeOpen: (nextOpen: boolean) => void
-  // What a screen reader calls the sheet.
-  sheetTitle: string | null
-  nameSheet: (title: string | null) => void
-  triggerId: string
 }
 
 interface ActionSheetProps {
@@ -708,8 +702,5 @@ function useActionSheetOpen(): ActionSheetOpen {
 
   return openFlags
 }
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedActionSheetOpen = createContext<ActionSheetOpen | null>(null)
 
 prepareStyles(createStyles)
