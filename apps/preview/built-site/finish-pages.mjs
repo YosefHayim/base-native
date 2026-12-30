@@ -56,6 +56,10 @@ async function keepWindowsOutOfSearch() {
   }
 }
 
+// Without scripts nothing can be confirmed, so the page moves on to pricing.
+const LEAVE_WITHOUT_SCRIPTS =
+  '<noscript><meta http-equiv="refresh" content="0; url=/pricing"></noscript>'
+
 // The checkout id leaves the address before any other script reads it, so it
 // never reaches visitor statistics. It stays for this tab, so a reload works.
 const HIDE_CHECKOUT_ID = `<script>
@@ -72,7 +76,9 @@ async function hideCheckoutId() {
   const file = `${builtFolder}/thank-you.html`
   const html = await readFile(file, 'utf8')
 
-  await writeFile(file, html.replace('<head>', `<head>${HIDE_CHECKOUT_ID}`))
+  const firstInHead = `<head>${HIDE_CHECKOUT_ID}${LEAVE_WITHOUT_SCRIPTS}`
+
+  await writeFile(file, html.replace('<head>', firstInHead))
 }
 
 // Cloudflare delivers the pages and replaces every email address in them with

@@ -1,11 +1,46 @@
 import { BACKEND_ADDRESS } from '@/backend-address'
 
-// Growing pauses, one minute together.
-const PAUSES_SECONDS = [1, 2, 3, 5, 8, 10, 15, 16]
+// Growing pauses first, then a long one for as long as the page stays open.
+const FIRST_PAUSES_SECONDS = [1, 2, 3, 4, 5, 8, 10, 15]
+const LONG_PAUSE_SECONDS = 30
+// A message from Polar can be late, so "none" is not believed at once.
+const GRACE_SECONDS = 10
+const SECONDS_UNTIL_SLOW = 60
 const LONGEST_ANSWER_MILLISECONDS = 8000
 
-export type CheckoutAnswer = 'paid' | 'waiting' | 'unreachable'
-export type PaymentEnd = 'paid' | 'unconfirmed' | 'unreachable'
+export type CheckoutAnswer =
+  | { status: 'paid'; firstName: string }
+  | { status: 'none'; hasFailed: boolean }
+  | { status: 'confirming' }
+  | { status: 'unreachable' }
+
+export type PaymentEnd = Extract<CheckoutAnswer, { status: 'paid' | 'none' }>
+
+export type WaitingState = 'checking' | 'slow' | 'unreachable'
+
+interface ServerAnswer {
+  status?: unknown
+  firstName?: unknown
+  hasFailed?: unknown
+}
+
+function readServerAnswer(answer: ServerAnswer): CheckoutAnswer {
+  if (answer.status == 'paid') {
+    let firstName = ''
+
+    if (typeof answer.firstName == 'string') {
+      firstName = answer.firstName
+    }
+
+    return { status: 'paid', firstName }
+  }
+
+  if (answer.status == 'none') {
+    return { status: 'none', hasFailed: answer.hasFailed == true }
+  }
+
+  return { status: 'confirming' }
+}
 
 export async function askCheckout(
   checkoutId: string,
@@ -21,49 +56,64 @@ export async function askCheckout(
 
     // Asked too often: the server is there, so ask again later.
     if (response.status == 429) {
-      return 'waiting'
+      return { status: 'confirming' }
     }
 
     if (response.ok == false) {
-      return 'unreachable'
+      return { status: 'unreachable' }
     }
 
-    const answer: unknown = await response.json()
-    const isPaid = JSON.stringify(answer) == '{"status":"paid"}'
-
-    if (isPaid) {
-      return 'paid'
-    }
-
-    return 'waiting'
+    return readServerAnswer(await response.json())
   } catch {
-    return 'unreachable'
+    return { status: 'unreachable' }
   }
 }
 
 interface PaymentQuestions {
   ask: () => Promise<CheckoutAnswer>
   wait: (milliseconds: number) => Promise<void>
+  show: (state: WaitingState) => void
 }
 
+// Ends only with an answer: paid, or nothing was bought. Otherwise it goes on.
 export async function followPayment({
   ask,
   wait,
+  show,
 }: PaymentQuestions): Promise<PaymentEnd> {
-  let answer = await ask()
+  let asked = 0
+  let waitedSeconds = 0
+  let secondsOfNone = 0
 
-  for (const pauseSeconds of PAUSES_SECONDS) {
-    if (answer == 'paid') {
-      break
+  while (true) {
+    const answer = await ask()
+
+    if (answer.status == 'paid') {
+      return answer
     }
 
+    if (answer.status == 'none' && secondsOfNone >= GRACE_SECONDS) {
+      return answer
+    }
+
+    if (answer.status == 'unreachable') {
+      show('unreachable')
+    } else if (waitedSeconds >= SECONDS_UNTIL_SLOW) {
+      show('slow')
+    } else {
+      show('checking')
+    }
+
+    const pauseSeconds = FIRST_PAUSES_SECONDS[asked] ?? LONG_PAUSE_SECONDS
+
+    if (answer.status == 'none') {
+      secondsOfNone += pauseSeconds
+    } else {
+      secondsOfNone = 0
+    }
+
+    asked += 1
+    waitedSeconds += pauseSeconds
     await wait(pauseSeconds * 1000)
-    answer = await ask()
   }
-
-  if (answer == 'waiting') {
-    return 'unconfirmed'
-  }
-
-  return answer
 }

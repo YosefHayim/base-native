@@ -93,8 +93,15 @@ function breakLine(line: string, columns: number): string[] {
 
   const words = line.split(' ')
 
+  // A double name joined by a hyphen breaks after it.
   if (words.length == 1) {
-    return [line]
+    const [start = '', ...rest] = line.split('-')
+
+    if (rest.length == 0) {
+      return [line]
+    }
+
+    return [`${start}-`, rest.join('-')]
   }
 
   const half = Math.ceil(words.length / 2)

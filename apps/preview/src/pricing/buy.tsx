@@ -7,6 +7,7 @@ import { beforeBuyingLinks } from '@/legal/link-addresses'
 import { LegalLinks } from '@/legal/links'
 import { BuyButton } from '@/sale/buy-button'
 import { isOnSale } from '@/sale/checkout-link'
+import { FailedNote } from '@/sale/failed-note'
 
 import { PRICE_ID } from './name-bar'
 import { WaitingListForm } from './waiting-list/form'
@@ -55,6 +56,7 @@ export function Buy() {
           </div>
         </div>
         <p id="pricing-currency">{copy.currency}</p>
+        <FailedNote />
         {isOnSale && <BuyButton />}
         {isOnSale == false && <WaitingListForm />}
         <nav aria-label={copy.legalPages} id="pricing-legal">

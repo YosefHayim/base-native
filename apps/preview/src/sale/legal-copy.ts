@@ -108,5 +108,9 @@ export const buyingPrivacy = {
       name: 'What you type there',
       text: 'It goes to Polar, which sells you the access, takes the payment and gives you the invoice. We see your email address and your order, so that we can give you the code and help you. We never see your card number.',
     },
+    {
+      name: 'Your first name',
+      text: 'Our own server keeps it for one day, to greet you on the page you see after paying. Then it is deleted. That page keeps your checkout’s number in this browser tab until you close it.',
+    },
   ],
 }

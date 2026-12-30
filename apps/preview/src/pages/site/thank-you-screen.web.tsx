@@ -14,7 +14,8 @@ import { useCheckoutPayment } from '@/sale/use-checkout-payment'
 import { tidyName } from '@/sale/wall-words'
 
 const LIBRARY = 'https://polar.sh/touchmade/portal'
-const NAME_KEY = 'touchmade-thanked-name'
+// A changed name stays for this tab only.
+const CHANGED_NAME_KEY = 'touchmade-thanked-name'
 
 // Neither the day nor what the browser kept changes by itself.
 function watchNothing() {
@@ -29,8 +30,8 @@ function readToday() {
   })
 }
 
-function readKeptName() {
-  return localStorage.getItem(NAME_KEY) ?? ''
+function readChangedName() {
+  return sessionStorage.getItem(CHANGED_NAME_KEY)
 }
 
 // The page is built ahead of time, before there is a visitor or a day.
@@ -38,23 +39,23 @@ function readBeforeVisit() {
   return ''
 }
 
-function readNoCheckoutYet() {
+function readNothingYet() {
   return null
 }
 
-function ThanksForTheBuyer() {
+function ThanksForTheBuyer({ firstName }: { firstName: string }) {
   const [typedName, setTypedName] = useState<string | null>(null)
   const date = useSyncExternalStore(watchNothing, readToday, readBeforeVisit)
-  const keptName = useSyncExternalStore(
+  const changedName = useSyncExternalStore(
     watchNothing,
-    readKeptName,
-    readBeforeVisit,
+    readChangedName,
+    readNothingYet,
   )
-  const name = typedName ?? keptName
+  const name = typedName ?? changedName ?? firstName
 
-  function handleNameChange(changedName: string) {
-    setTypedName(changedName)
-    localStorage.setItem(NAME_KEY, changedName)
+  function handleNameChange(newName: string) {
+    setTypedName(newName)
+    sessionStorage.setItem(CHANGED_NAME_KEY, newName)
   }
 
   return (
@@ -71,7 +72,12 @@ function ThanksForTheBuyer() {
         <AccessCard date={date} name={tidyName(name)} />
       </div>
 
-      <ThankWall date={date} name={name} onNameChange={handleNameChange} />
+      <ThankWall
+        canChangeName={firstName != ''}
+        date={date}
+        name={name}
+        onNameChange={handleNameChange}
+      />
     </>
   )
 }
@@ -80,55 +86,39 @@ function BeforeThanks() {
   const checkoutId = useSyncExternalStore(
     watchNothing,
     readCheckoutId,
-    readNoCheckoutYet,
+    readNothingYet,
   )
   const payment = useCheckoutPayment(checkoutId)
 
-  // The checkout id is kept for this tab, so a reload asks about it again.
-  function checkAgain() {
-    window.location.reload()
+  if (payment.status == 'paid') {
+    return <ThanksForTheBuyer firstName={payment.firstName} />
   }
 
-  if (payment == 'paid') {
-    return <ThanksForTheBuyer />
+  // Without a checkout id the page leaves for pricing, so it shows nothing.
+  if (checkoutId == null) {
+    return null
   }
 
   let heading = copy.checkingTitle
   let explanation = copy.checking
 
-  if (payment == 'unconfirmed') {
-    heading = copy.unconfirmedTitle
-    explanation = copy.unconfirmed
+  if (payment.status == 'slow') {
+    heading = copy.slowTitle
+    explanation = copy.slow
   }
 
-  if (payment == 'unreachable') {
-    heading = copy.unreachableTitle
+  if (payment.status == 'unreachable') {
+    heading = copy.slowTitle
     explanation = copy.unreachable
   }
 
   return (
     <>
-      <noscript>
-        <div className="thank-plain">
-          <p>{copy.withoutScripts}</p>
-          <a href="/pricing">{copy.pricing}</a>
-        </div>
-      </noscript>
-
-      {checkoutId != null && (
-        <>
-          <div aria-live="polite" className="thank-waiting">
-            <h1>{heading}</h1>
-            <p>{explanation}</p>
-            {payment != 'checking' && (
-              <button className="thank-open" type="button" onClick={checkAgain}>
-                {copy.again}
-              </button>
-            )}
-          </div>
-          <DarkWall />
-        </>
-      )}
+      <div aria-live="polite" className="thank-waiting">
+        <h1>{heading}</h1>
+        <p>{explanation}</p>
+      </div>
+      <DarkWall />
     </>
   )
 }

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 
 import { isCheckoutId } from './checkout-id'
-import { askCheckout, followPayment, type PaymentEnd } from './follow-payment'
+import { askCheckout, followPayment, type WaitingState } from './follow-payment'
+import { leaveForPricing } from './payment-failed'
 
-export type PaymentState = 'checking' | PaymentEnd
+export type PaymentState =
+  { status: WaitingState } | { status: 'paid'; firstName: string }
 
 export function useCheckoutPayment(checkoutId: string | null) {
-  const [payment, setPayment] = useState<PaymentState>('checking')
+  const [payment, setPayment] = useState<PaymentState>({ status: 'checking' })
 
   useEffect(
     function followCheckout() {
@@ -16,7 +18,7 @@ export function useCheckoutPayment(checkoutId: string | null) {
       }
 
       if (isCheckoutId(checkoutId) == false) {
-        window.location.replace('/pricing')
+        leaveForPricing({ hasFailed: false })
 
         return
       }
@@ -41,11 +43,22 @@ export function useCheckoutPayment(checkoutId: string | null) {
             return askCheckout(id, leaving.signal)
           },
           wait,
+          show: function show(status) {
+            setPayment({ status })
+          },
         })
 
-        if (leaving.signal.aborted == false) {
-          setPayment(end)
+        if (leaving.signal.aborted) {
+          return
         }
+
+        if (end.status == 'none') {
+          leaveForPricing({ hasFailed: end.hasFailed })
+
+          return
+        }
+
+        setPayment(end)
       }
 
       void showPayment()

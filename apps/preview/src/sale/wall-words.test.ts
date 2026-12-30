@@ -64,6 +64,16 @@ test('a long name gets smaller switches instead of being cut', function fitsLong
   expect(wall.lit).toHaveLength(wall.columns * wall.rows)
 })
 
+test('a double name breaks after its hyphen, so its letters stay large', function breaksAtHyphen() {
+  const wall = composeWall({
+    name: 'Maximiliana-Alexandrina',
+    columns: 33,
+    rows: 21,
+  })
+
+  expect(wall.columns).toBeLessThan(90)
+})
+
 test('a name is kept short and without extra spaces', function tidies() {
   expect(tidyName('  Dana   Levi  ')).toBe('Dana Levi')
   expect(tidyName('a'.repeat(40))).toHaveLength(24)
