@@ -550,7 +550,11 @@ function GroupPage({ isCurrent, isPassed, label, onPress }: GroupPageProps) {
     <GroupPageButton
       isCurrent={isCurrent}
       label={label}
-      looks={styles}
+      looks={{
+        groupPage: styles.groupPage,
+        plate: styles.plate,
+        pressed: styles.pressed,
+      }}
       chosenFace={<GroupPageFace isCurrent isInk label={label} />}
       onPress={onPress}
     >

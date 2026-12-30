@@ -31,13 +31,21 @@ export function HeaderNavigation(settings: HeaderNavigationProps) {
     style,
     entrance,
   } = settings
-  const header = useHeaderNavigation(settings)
+  const {
+    headerRef,
+    rememberWidth,
+    width,
+    linkName,
+    sublinkNames,
+    shownSublinkName,
+    openLink,
+    openSublink,
+  } = useHeaderNavigation(settings)
   const styles = useStyles(createStyles)
 
-  const { linkName, sublinkNames, openLink } = header
   const hasSecondTier = layout == 'dualTier' && sublinkNames.length > 0
-  const hasRoomForLinks = header.width >= ONE_ROW_WIDTH
-  const hasRoomForActions = header.width >= ACTIONS_WIDTH
+  const hasRoomForLinks = width >= ONE_ROW_WIDTH
+  const hasRoomForActions = width >= ACTIONS_WIDTH
   const actions = listActions(settings)
 
   const linkRow = (
@@ -67,9 +75,9 @@ export function HeaderNavigation(settings: HeaderNavigationProps) {
   return (
     <Entrance preset={entrance} style={[styles.fullWidth, style]}>
       <View
-        ref={header.headerRef}
+        ref={headerRef}
         style={[styles.header, hasSecondTier == false && styles.closedHeader]}
-        onLayout={header.rememberWidth}
+        onLayout={rememberWidth}
       >
         <View style={styles.bar}>
           <View style={styles.names}>
@@ -130,9 +138,9 @@ export function HeaderNavigation(settings: HeaderNavigationProps) {
             return (
               <HeaderSublink
                 key={name}
-                isCurrent={name == header.shownSublinkName}
+                isCurrent={name == shownSublinkName}
                 name={name}
-                onPick={header.openSublink}
+                onPick={openSublink}
               />
             )
           })}
