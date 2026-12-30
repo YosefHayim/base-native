@@ -34,7 +34,7 @@ function listCodeFiles() {
 }
 
 // Each part after the start of a sheet, up to the bracket that closes it.
-function listStyleSheets(code: string) {
+function listStyleSheets(code) {
   const afterEachStart = code.split(SHEET_START).slice(1)
 
   return afterEachStart.map(function cutAtClosingBracket(rest) {
@@ -62,6 +62,6 @@ function listStyleSheets(code: string) {
 }
 
 // "default: { direction: 'ltr' }" in Platform.select never reaches a browser.
-function writesDirectionForEveryPlatform(line: string) {
+function writesDirectionForEveryPlatform(line) {
   return line.trim().startsWith('direction:')
 }

@@ -1523,6 +1523,7 @@
     "./parts/sortable-grid-parts": "./src/layout/sortable-grid-parts.tsx",
     "./parts/source-peek-card": "./src/ai/source-peek-card.tsx",
     "./parts/source-peek-parts": "./src/ai/source-peek-parts.tsx",
+    "./parts/space-press": "./src/device/space-press.ts",
     "./parts/speed-dial-parts": "./src/buttons/speed-dial-parts.tsx",
     "./parts/spinner-parts": "./src/feedback/spinner-parts.tsx",
     "./parts/split-button-menu": "./src/buttons/split-button-menu.tsx",

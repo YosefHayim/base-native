@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
 } from 'react'
 import { Appearance, Platform } from 'react-native'
+import { followSpaceKey } from '../device/space-press'
 import {
   type AppDesign,
   type ColorMode,
@@ -34,6 +35,9 @@ const SharedDesign = createContext<Design>(defaultDesign.page)
 const SharedColorMode = createContext<ColorMode | null>(null)
 const SharedLanguage = createContext<Language>(defaultLanguage)
 const SharedVibrate = createContext<Vibrate | null>(null)
+
+// Every component reads the design, so this works with and without a provider.
+followSpaceKey()
 
 // How the app looks and moves, what it says and what it feels like. A provider
 // inside another one takes over everything it doesn't say itself.
