@@ -99,7 +99,7 @@
     },
     "npx touchmade add audio-player": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 10,
       "needsSvg": true,
       "sourceFile": "media/audio-player.tsx"
     },
@@ -201,7 +201,7 @@
     },
     "npx touchmade add call-screen": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 14,
       "needsSvg": true,
       "sourceFile": "screens/call-screen.tsx"
     },
@@ -381,7 +381,7 @@
     },
     "npx touchmade add conversation-screen": {
       "files": 1,
-      "kilobytes": 30,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "screens/conversation-screen.tsx"
     },
@@ -639,7 +639,7 @@
     },
     "npx touchmade add file-upload": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "media/file-upload.tsx"
     },
@@ -873,19 +873,19 @@
     },
     "npx touchmade add image-viewer": {
       "files": 1,
-      "kilobytes": 31,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "media/image-viewer.tsx"
     },
     "npx touchmade add inbox-screen": {
       "files": 1,
-      "kilobytes": 21,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "screens/inbox-screen.tsx"
     },
     "npx touchmade add incoming-call-screen": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 10,
       "needsSvg": true,
       "sourceFile": "screens/incoming-call-screen.tsx"
     },
@@ -1365,7 +1365,7 @@
     },
     "npx touchmade add places-map": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "maps-and-places/places-map.tsx"
     },
@@ -1647,7 +1647,7 @@
     },
     "npx touchmade add search-screen": {
       "files": 1,
-      "kilobytes": 24,
+      "kilobytes": 12,
       "needsSvg": true,
       "sourceFile": "screens/search-screen.tsx"
     },
@@ -2151,7 +2151,7 @@
     },
     "npx touchmade add video-player": {
       "files": 1,
-      "kilobytes": 22,
+      "kilobytes": 8,
       "needsSvg": true,
       "sourceFile": "media/video-player.tsx"
     },
