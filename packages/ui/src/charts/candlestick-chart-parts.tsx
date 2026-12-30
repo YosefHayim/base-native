@@ -39,11 +39,7 @@ import {
 import { mixRangeScales, writeRangeTick, writeShortAmount } from './chart-range'
 import { type FormatValue, ReadingArea } from './chart-reading'
 import { type PlotSize, readAmountY, readSlotCenter } from './chart-scale'
-import {
-  type ChartWindow,
-  describeWindowView,
-  mixWindowViews,
-} from './chart-window'
+import { describeWindowView, mixWindowViews } from './chart-window'
 import { ChartWindowLabels } from './chart-window-labels'
 import { useChartReader } from './use-chart-reader'
 
@@ -286,7 +282,7 @@ function Candles({
     labels,
     plotWidth: size.width,
   })
-  const view: ChartWindow = useGlide({
+  const view = useGlide({
     start: targetView,
     target: targetView,
     mix: mixWindowViews,
