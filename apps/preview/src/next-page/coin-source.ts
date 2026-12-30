@@ -14,7 +14,8 @@ export interface CoinChoices {
 export const firstCoinChoices: CoinChoices = {
   icon: null,
   record: null,
-  metal: null,
+  // Gold from the start, the most precious of the metals on offer.
+  metal: '#d9ab3c',
   size: 180,
   side: 'front',
   isLocked: false,

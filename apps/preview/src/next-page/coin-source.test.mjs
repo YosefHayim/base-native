@@ -25,7 +25,11 @@ describe('the code beside the coin', function describeCoinCode() {
   })
 
   it('marks only the line of the value a visitor changed', function marksOneLine() {
-    const lines = writeCoinSource({ ...firstCoinChoices, size: 220 })
+    const lines = writeCoinSource({
+      ...firstCoinChoices,
+      metal: null,
+      size: 220,
+    })
     const changedTexts = lines
       .filter(function isChanged(line) {
         return line.isChanged

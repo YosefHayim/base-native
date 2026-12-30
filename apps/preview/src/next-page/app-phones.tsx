@@ -1,8 +1,7 @@
 import { lazy, type ReactNode, useState } from 'react'
 import type { InboxStatus } from 'touchmade/inbox-screen'
 
-import { componentGroups } from '@/docs/catalogue/component-groups'
-import { HoverLink } from '@/docs/shell/hover-link'
+import { ActionLink } from '@/docs/shell/action-link'
 import { PhoneStage } from '@/docs/stages/phone-stage'
 
 import { WhenInReach } from './when-in-reach'
@@ -27,10 +26,6 @@ const ConnectionApp = lazy(async function loadConnection() {
 })
 const SignInApp = lazy(async function loadSignIn() {
   return { default: (await import('./app-phone-screens')).SignInApp }
-})
-
-const screenGroup = componentGroups.find(function holdsScreens({ id }) {
-  return id == 'screens'
 })
 
 // Three phones with whole screens of the kit, each one to be used.
@@ -82,15 +77,9 @@ export function AppPhones() {
         </Phone>
       </div>
 
-      <nav aria-label={apps.list} id="next-apps-names">
-        {screenGroup?.components.map(function showScreen({ name, href }) {
-          return (
-            <HoverLink hoveredStyle={null} href={href} key={href} style={null}>
-              <span>{name}</span>
-            </HoverLink>
-          )
-        })}
-      </nav>
+      <div id="next-apps-all">
+        <ActionLink href="/components" label={apps.all} size="lg" />
+      </div>
     </section>
   )
 }

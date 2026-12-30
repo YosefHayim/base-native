@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type PointerEvent, useState } from 'react'
 import type { IconName } from 'touchmade/icon'
 import { Slider } from 'touchmade/slider'
 import { Switch } from 'touchmade/switch'
@@ -20,6 +20,7 @@ const { coin } = words
 const SMALLEST_COIN = 140
 const LARGEST_COIN = 250
 const LONGEST_ENGRAVING = 10
+const TILT_DEGREES = 28
 
 export function CoinWorkshop() {
   const [choices, setChoices] = useState(firstCoinChoices)
@@ -57,6 +58,25 @@ export function CoinWorkshop() {
     setChoices(firstCoinChoices)
   }
 
+  // The light and the tilt follow the pointer. It is written straight into the
+  // style, so nothing is drawn again while the pointer moves.
+  function followPointer(event: PointerEvent<HTMLDivElement>) {
+    const stage = event.currentTarget
+    const box = stage.getBoundingClientRect()
+    const across = (event.clientX - box.left) / box.width
+    const down = (event.clientY - box.top) / box.height
+
+    stage.style.setProperty('--light-x', `${across * 100}%`)
+    stage.style.setProperty('--light-y', `${down * 100}%`)
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    stage.style.setProperty('--turn', `${(across - 0.5) * TILT_DEGREES}deg`)
+    stage.style.setProperty('--lean', `${(0.5 - down) * TILT_DEGREES}deg`)
+  }
+
   const icon = coin.icons.find(function isChosen({ name }) {
     return name == choices.icon
   })
@@ -67,24 +87,31 @@ export function CoinWorkshop() {
       <p className="next-line">{coin.line}</p>
 
       <div id="next-coin-board">
-        <div data-theme-scope="dark" data-rows-design="" id="next-coin-stage">
+        <div
+          data-rows-design=""
+          data-theme-scope="dark"
+          id="next-coin-stage"
+          onPointerMove={followPointer}
+        >
           <div
             id="next-coin-light"
             style={{ color: choices.metal ?? 'var(--tm-primary)' }}
           />
-          <TurningMedal
-            date={coin.date}
-            disabled={choices.isLocked}
-            icon={(icon?.name ?? 'star') as IconName}
-            label={coin.label}
-            {...(choices.metal != null && { metal: choices.metal })}
-            onSideChange={function keepSide(side) {
-              change({ side })
-            }}
-            record={choices.record ?? coin.record}
-            side={choices.side}
-            size={choices.size}
-          />
+          <div id="next-coin-tilt">
+            <TurningMedal
+              date={coin.date}
+              disabled={choices.isLocked}
+              icon={(icon?.name ?? 'star') as IconName}
+              label={coin.label}
+              {...(choices.metal != null && { metal: choices.metal })}
+              onSideChange={function keepSide(side) {
+                change({ side })
+              }}
+              record={choices.record ?? coin.record}
+              side={choices.side}
+              size={choices.size}
+            />
+          </div>
           <p>{coin.hint}</p>
         </div>
 

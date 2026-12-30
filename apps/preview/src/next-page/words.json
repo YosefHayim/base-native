@@ -175,7 +175,10 @@
     "added": "It's added. Try it here",
     "composer": "Write a message",
     "notLive": "This page only plays examples. Run the command above in your own project",
-    "waiting": "The component appears here"
+    "sides": [
+      { "id": "talk", "title": "Chat" },
+      { "id": "part", "title": "Component" }
+    ]
   },
   "coin": {
     "title": "Customize every component in your own project",
@@ -248,9 +251,17 @@
         "description": "Sand",
         "price": 3400,
         "quantity": 1
+      },
+      {
+        "id": "vase",
+        "title": "Bud vase",
+        "description": "Moss",
+        "price": 2600,
+        "quantity": 1
       }
     ],
-    "list": "All screens"
+    "shopName": "Kiln",
+    "all": "See all screens"
   },
   "booking": {
     "title": "Booking app template",

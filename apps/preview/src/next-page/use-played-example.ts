@@ -9,6 +9,7 @@ export const EXAMPLE_STEPS = [
   'added',
   'asked-more',
   'answered',
+  'trying',
 ] as const
 
 export type ExampleStep = (typeof EXAMPLE_STEPS)[number]
@@ -59,7 +60,13 @@ export function usePlayedExample() {
   function takeOver() {
     stop()
     setDraft('')
-    setStep('answered')
+    setStep(function finishTalk(knownStep) {
+      if (knownStep == 'trying') {
+        return knownStep
+      }
+
+      return 'answered'
+    })
   }
 
   function placeCursorOn(selector: string, isPressing = false) {
@@ -162,8 +169,19 @@ export function usePlayedExample() {
 
     setStep('answered')
 
+    if ((await hasWaited(1100)) == false) {
+      return
+    }
+
+    // On a narrow page the part now takes the place of the talk.
+    setStep('trying')
+
     // Pressed last, so what the part opens never covers the talk before it ends.
     if (isPressed) {
+      if ((await hasWaited(300)) == false) {
+        return
+      }
+
       placeCursorOn(PRESSABLE_PARTS)
 
       if ((await hasWaited(CURSOR_MILLISECONDS)) == false) {

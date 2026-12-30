@@ -12,7 +12,7 @@ import words from './words.json'
 
 const { ask } = words
 
-const PART_HEIGHT = 520
+const PART_HEIGHT = 360
 
 interface AskedRequest {
   text: string
@@ -44,12 +44,22 @@ export function AskAssistant() {
   const { playerRef, draft, setDraft, cursor, hasReached, play, takeOver } =
     usePlayedExample()
 
+  // Only a narrow page shows one side at a time. A visitor may pick it.
+  const [pickedSide, setPickedSide] = useState<string | null>(null)
+  let playedSide = 'talk'
+
+  if (hasReached('trying')) {
+    playedSide = 'part'
+  }
+
+  const shownSide = pickedSide ?? playedSide
   const Part = askedParts[asked.part]
   const command = `npx touchmade add ${asked.part}`
 
   function choose(request: AskedRequest) {
     setAsked(request)
     setOwnMessages([])
+    setPickedSide(null)
     playerRef.current?.scrollIntoView({ block: 'nearest' })
     play(writeTalk(request))
   }
@@ -158,6 +168,7 @@ export function AskAssistant() {
       </div>
 
       <div
+        data-side={shownSide}
         id="next-ask-player"
         onKeyDownCapture={handleTouch}
         onPointerDownCapture={handleTouch}
@@ -177,6 +188,23 @@ export function AskAssistant() {
           >
             {ask.again}
           </button>
+        </div>
+
+        <div className="next-chips" id="next-ask-sides">
+          {ask.sides.map(function showSide({ id, title }) {
+            return (
+              <button
+                aria-pressed={id == shownSide}
+                key={id}
+                onClick={function pickSide() {
+                  setPickedSide(id)
+                }}
+                type="button"
+              >
+                {title}
+              </button>
+            )
+          })}
         </div>
 
         <div id="next-ask-talk">
@@ -238,13 +266,14 @@ export function AskAssistant() {
           </div>
         </div>
 
-        <div id="next-ask-stage">
-          {hasReached('added') && (
-            <WhenInReach height={PART_HEIGHT} key={asked.part}>
-              {Part != null && <Part />}
-            </WhenInReach>
-          )}
-          {hasReached('added') == false && <p>{ask.waiting}</p>}
+        <div
+          data-added={hasReached('added')}
+          data-part={asked.part}
+          id="next-ask-stage"
+        >
+          <WhenInReach height={PART_HEIGHT} key={asked.part}>
+            {Part != null && <Part />}
+          </WhenInReach>
         </div>
 
         {cursor != null && (

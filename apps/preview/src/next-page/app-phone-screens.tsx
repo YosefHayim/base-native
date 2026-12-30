@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 import { CartScreen } from 'touchmade/cart-screen'
 import {
   type ConversationMessage,
@@ -14,6 +15,7 @@ import { SuccessScreen } from 'touchmade/success-screen'
 import searchCopy from '@/copy/search-screen.json'
 import { exampleApp, waitLikeANetwork } from '@/docs/example-apps/example-app'
 import { exampleConversations } from '@/docs/example-apps/inbox-example'
+import { PotteryPicture } from '@/examples/screens/search-screen-pictures'
 import {
   findTitle,
   searchStudio,
@@ -24,6 +26,51 @@ import words from './words.json'
 const { apps } = words
 
 const REPLY_AFTER_MILLISECONDS = 1400
+
+const cartGlazes: Record<string, string> = {
+  mug: 'cobalt',
+  bowl: 'sand',
+  vase: 'moss',
+}
+
+const cartItems = apps.cart.map(function addPicture(product) {
+  const glaze = cartGlazes[product.id] ?? 'speckled'
+
+  return {
+    ...product,
+    picture: <PotteryPicture form={product.id} glaze={glaze} />,
+  }
+})
+
+// What the shop sells, large over the sign in.
+function ShopFront() {
+  return (
+    <View style={styles.front}>
+      {apps.cart.map(function showPiece({ id }) {
+        return (
+          <View key={id} style={styles.piece}>
+            <View style={styles.enlarged}>
+              <PotteryPicture form={id} glaze={cartGlazes[id] ?? 'speckled'} />
+            </View>
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  front: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
+  piece: {
+    width: 108,
+    height: 108,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderRadius: 16,
+  },
+  enlarged: { transform: [{ scale: 2.25 }] },
+})
 
 interface MessagesProps {
   status: InboxStatus
@@ -196,7 +243,7 @@ export function CartApp() {
   return (
     <CartScreen
       currency="EUR"
-      defaultItems={apps.cart}
+      defaultItems={cartItems}
       onCheckout={async function pay() {
         await waitLikeANetwork()
         setIsPaid(true)
@@ -241,7 +288,13 @@ export function SignInApp() {
         await waitLikeANetwork()
         setIsSignedIn(true)
       }}
+      onSignInWith={async function signInElsewhere() {
+        await waitLikeANetwork()
+        setIsSignedIn(true)
+      }}
       onSignUp={exampleApp.opensAnotherScreen}
+      picture={<ShopFront />}
+      ways={['apple', 'google']}
     />
   )
 }
