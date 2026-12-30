@@ -1,81 +1,23 @@
-import { useState } from 'react'
-import {
-  Animated,
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
+import { StyleSheet } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { AnimatedText, Text } from '../words-and-labels/text'
-import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
+import { Text } from '../words-and-labels/text'
+import {
+  NavBarBack,
+  NavBarControl,
+  NavBarFrame,
+  type NavBarProps,
+  NavBarTitle,
+  NavBarTrailing,
+} from './nav-bar-parts'
 
 export { NavBarLargeTitle, useLargeTitle } from './nav-bar-large-title'
-
-// A phone screen bar is taller than a button.
-const navBarHeight = 44
-
-// The most room one end may take.
-const sideSlotWidth = 112
-
-const washMilliseconds = 120
-const washResting = 0
-const washPressed = 1
-
-export type NavBarTitlePlace = 'full' | 'inset'
-
-export interface NavBarLayout {
-  hasBack: boolean
-  hasTrailing: boolean
-  titlePlace: NavBarTitlePlace
-}
-
-interface NavBarProps {
-  title: string
-  backLabel?: string | null
-  trailingLabel?: string | null
-  onBackPress?: (() => void) | null
-  onTrailingPress?: (() => void) | null
-  largeTitle?: LargeTitle
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface ShrinkingTitleProps {
-  title: string
-  largeTitle: LargeTitle
-  style: StyleProp<TextStyle>
-}
-
-interface NavBarBackProps {
-  hasBack: boolean
-  label: string | null
-  onMeasure: (layoutEvent: LayoutChangeEvent) => void
-  onPress: (() => void) | null
-}
-
-interface NavBarTrailingProps {
-  hasTrailing: boolean
-  label: string | null
-  onMeasure: (layoutEvent: LayoutChangeEvent) => void
-  onPress: (() => void) | null
-}
-
-interface NavBarControlProps {
-  isBack: boolean
-  label: string
-  onPress: (() => void) | null
-}
+export {
+  type NavBarLayout,
+  type NavBarTitlePlace,
+  pickNavBarLayout,
+} from './nav-bar-parts'
 
 export function NavBar({
   title,
@@ -88,204 +30,62 @@ export function NavBar({
   entrance,
 }: NavBarProps) {
   const styles = useStyles(createStyles)
-  const layout = pickNavBarLayout(backLabel, trailingLabel)
-  const [backWidth, setBackWidth] = useState(sideSlotWidth)
-  const [trailingWidth, setTrailingWidth] = useState(sideSlotWidth)
-
-  function measureBack(layoutEvent: LayoutChangeEvent) {
-    setBackWidth(layoutEvent.nativeEvent.layout.width)
-  }
-
-  function measureTrailing(layoutEvent: LayoutChangeEvent) {
-    setTrailingWidth(layoutEvent.nativeEvent.layout.width)
-  }
-
-  const titleInset = readTitleInset(layout, backWidth, trailingWidth)
-  const titleLook = [styles.title, { left: titleInset, right: titleInset }]
-
-  function showTitle() {
-    if (largeTitle != null) {
-      return (
-        <ShrinkingTitle
-          largeTitle={largeTitle}
-          style={titleLook}
-          title={title}
-        />
-      )
-    }
-
-    return (
-      <Text accessibilityRole="header" numberOfLines={1} style={titleLook}>
-        {title}
-      </Text>
-    )
-  }
-
-  const barLook = [styles.bar, largeTitle != null && styles.clearLine, style]
 
   return (
-    <Entrance preset={entrance} style={barLook}>
-      <NavBarBack
-        hasBack={layout.hasBack}
-        label={backLabel}
-        onMeasure={measureBack}
-        onPress={onBackPress}
-      />
-      {showTitle()}
-      <NavBarTrailing
-        hasTrailing={layout.hasTrailing}
-        label={trailingLabel}
-        onMeasure={measureTrailing}
-        onPress={onTrailingPress}
-      />
-    </Entrance>
-  )
-}
-
-// The bar has no line while the large title stands under it, and both arrive
-// together: the title and the line that separates the page from the bar.
-function ShrinkingTitle({ title, largeTitle, style }: ShrinkingTitleProps) {
-  const styles = useStyles(createStyles)
-  const isMotionReduced = useReducedMotion()
-  const isHidden = largeTitle.hasShrunk == false
-  const motion = describeTitleInBar(largeTitle, isMotionReduced)
-
-  return (
-    <>
-      <AnimatedText
-        accessibilityElementsHidden={isHidden}
-        accessibilityRole="header"
-        aria-hidden={isHidden}
-        importantForAccessibility={pickImportance(isHidden)}
-        numberOfLines={1}
-        style={[style, motion]}
-      >
-        {title}
-      </AnimatedText>
-      <Animated.View
-        pointerEvents="none"
-        style={[styles.line, { opacity: motion.opacity }]}
-      />
-    </>
-  )
-}
-
-// Both sides give up the wider end's width, so the title stays centered.
-function readTitleInset(
-  layout: NavBarLayout,
-  backWidth: number,
-  trailingWidth: number,
-): number {
-  let widestEnd = 0
-
-  if (layout.hasBack) {
-    widestEnd = backWidth
-  }
-
-  if (layout.hasTrailing) {
-    widestEnd = Math.max(widestEnd, trailingWidth)
-  }
-
-  return widestEnd
-}
-
-function NavBarBack({ hasBack, label, onMeasure, onPress }: NavBarBackProps) {
-  const styles = useStyles(createStyles)
-
-  if (hasBack == false) {
-    return null
-  }
-
-  if (label == null) {
-    return null
-  }
-
-  return (
-    <View onLayout={onMeasure} style={styles.leading}>
-      <NavBarControl isBack={true} label={label} onPress={onPress} />
-    </View>
-  )
-}
-
-function NavBarTrailing({
-  hasTrailing,
-  label,
-  onMeasure,
-  onPress,
-}: NavBarTrailingProps) {
-  const styles = useStyles(createStyles)
-
-  if (hasTrailing == false) {
-    return null
-  }
-
-  if (label == null) {
-    return null
-  }
-
-  return (
-    <View onLayout={onMeasure} style={styles.trailing}>
-      <NavBarControl isBack={false} label={label} onPress={onPress} />
-    </View>
-  )
-}
-
-function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
-  const styles = useStyles(createStyles)
-  const fadeScale = useFadeScale()
-  const wash = useAnimatedValue(washResting)
-
-  function handlePressIn() {
-    fadeNavBarWash(wash, washPressed, fadeScale)
-  }
-
-  function handlePressOut() {
-    fadeNavBarWash(wash, washResting, fadeScale)
-  }
-
-  function handlePress() {
-    if (onPress == null) {
-      return
-    }
-
-    onPress()
-  }
-
-  function showChevron() {
-    if (isBack) {
-      return <ChevronLeftIcon width={16} />
-    }
-
-    return null
-  }
-
-  const washLook = {
-    opacity: wash,
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handlePress}
-      onPressIn={handlePressIn}
-      onPressOut={handlePressOut}
-      style={styles.control}
+    <NavBarFrame
+      backLabel={backLabel}
+      trailingLabel={trailingLabel}
+      entrance={entrance}
+      endWidth={END_WIDTH}
+      style={[styles.bar, largeTitle != null && styles.clearLine, style]}
     >
-      <Animated.View pointerEvents="none" style={[styles.wash, washLook]} />
-      {showChevron()}
-      <Text numberOfLines={1} style={styles.controlLabel}>
-        {label}
-      </Text>
-    </Pressable>
+      <NavBarBack label={backLabel} style={styles.leading}>
+        <NavBarControl
+          onPress={onBackPress}
+          style={styles.control}
+          washStyle={styles.wash}
+        >
+          <ChevronLeftIcon width={16} />
+          <Text numberOfLines={1} style={styles.controlLabel}>
+            {backLabel}
+          </Text>
+        </NavBarControl>
+      </NavBarBack>
+
+      <NavBarTitle
+        title={title}
+        largeTitle={largeTitle}
+        style={styles.title}
+        lineStyle={styles.line}
+      />
+
+      <NavBarTrailing label={trailingLabel} style={styles.trailing}>
+        <NavBarControl
+          onPress={onTrailingPress}
+          style={styles.control}
+          washStyle={styles.wash}
+        >
+          <Text numberOfLines={1} style={styles.controlLabel}>
+            {trailingLabel}
+          </Text>
+        </NavBarControl>
+      </NavBarTrailing>
+    </NavBarFrame>
   )
 }
+
+// A phone screen bar is taller than a button.
+const BAR_HEIGHT = 44
+
+// The most room one end may take.
+const END_WIDTH = 112
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
     bar: {
       alignSelf: 'stretch',
       width: '100%',
-      height: navBarHeight,
+      height: BAR_HEIGHT,
       backgroundColor: design.background,
       borderBottomWidth: 1,
       borderBottomColor: design.border,
@@ -306,7 +106,7 @@ function createStyles(design: Design) {
       top: 0,
       bottom: 0,
       left: 0,
-      maxWidth: sideSlotWidth,
+      maxWidth: END_WIDTH,
       justifyContent: 'center',
       alignItems: 'flex-start',
       paddingLeft: design.buttonPaddingSmall,
@@ -316,7 +116,7 @@ function createStyles(design: Design) {
       top: 0,
       bottom: 0,
       right: 0,
-      maxWidth: sideSlotWidth,
+      maxWidth: END_WIDTH,
       justifyContent: 'center',
       alignItems: 'flex-end',
       paddingRight: design.buttonPaddingSmall,
@@ -324,8 +124,8 @@ function createStyles(design: Design) {
     title: {
       position: 'absolute',
       top: 0,
-      height: navBarHeight,
-      lineHeight: navBarHeight,
+      height: BAR_HEIGHT,
+      lineHeight: BAR_HEIGHT,
       textAlign: 'center',
       color: design.foreground,
       fontSize: design.bodySize,
@@ -333,7 +133,7 @@ function createStyles(design: Design) {
     },
     control: {
       minHeight: design.controlHeightSmall,
-      maxWidth: sideSlotWidth,
+      maxWidth: END_WIDTH,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -359,44 +159,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-function fadeNavBarWash(
-  wash: Animated.Value,
-  nextWash: number,
-  fadeScale: number,
-) {
-  const fade = Animated.timing(wash, {
-    toValue: nextWash,
-    duration: washMilliseconds * fadeScale,
-    useNativeDriver: canUseNativeDriver(),
-  })
-
-  fade.start()
-}
-
-// A present end insets the title on both sides so it stays centered.
-export function pickNavBarLayout(
-  backLabel: string | null,
-  trailingLabel: string | null,
-): NavBarLayout {
-  const hasBack = backLabel != null
-  const hasTrailing = trailingLabel != null
-  const hasEitherEnd = hasBack || hasTrailing
-
-  if (hasEitherEnd) {
-    return {
-      hasBack,
-      hasTrailing,
-      titlePlace: 'inset',
-    }
-  }
-
-  return {
-    hasBack,
-    hasTrailing,
-    titlePlace: 'full',
-  }
 }
 
 prepareStyles(createStyles)
