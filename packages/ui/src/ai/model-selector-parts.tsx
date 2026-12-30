@@ -195,7 +195,7 @@ export function ModelButton({
   disabledStyle,
   children,
 }: ModelButtonProps) {
-  const { words, model, thinking, isOpen, changeOpen } = selector
+  const { words, model, thinking, isOpen, changeOpen, buttonRef } = selector
   let state: string | undefined
 
   if (thinking != null) {
@@ -218,7 +218,7 @@ export function ModelButton({
       aria-haspopup={pickDialogPopup()}
       disabled={disabled}
       hitSlop={{ top: TOUCH_MARGIN, bottom: TOUCH_MARGIN }}
-      ref={selector.buttonRef}
+      ref={buttonRef}
       style={function pickButtonLook({ pressed }) {
         return [
           style,

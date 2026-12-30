@@ -409,13 +409,21 @@ export function ChatInputField({
   typedStyle,
   placeholderColor,
 }: ChatInputFieldProps) {
-  const chatInput = useChatInput()
-  const { words, text, disabled, sendMessage } = chatInput
+  const {
+    words,
+    text,
+    disabled,
+    maxLines,
+    fieldRef,
+    changeText,
+    setIsFocused,
+    sendMessage,
+  } = useChatInput()
   const { fontScale } = useWindowDimensions()
   const isWeb = Platform.OS == 'web'
   const maxHeight = readHighestField({
     wordsStyle,
-    maxLines: chatInput.maxLines,
+    maxLines,
     fontScale,
   })
 
@@ -427,11 +435,11 @@ export function ChatInputField({
   }
 
   function handleFocus() {
-    chatInput.setIsFocused(true)
+    setIsFocused(true)
   }
 
   function handleBlur() {
-    chatInput.setIsFocused(false)
+    setIsFocused(false)
   }
 
   return (
@@ -448,12 +456,12 @@ export function ChatInputField({
         editable={disabled == false}
         multiline={true}
         onBlur={handleBlur}
-        onChangeText={chatInput.changeText}
+        onChangeText={changeText}
         onFocus={handleFocus}
         onKeyPress={handleKeyPress}
         placeholder={words.writeAMessage}
         placeholderTextColor={placeholderColor}
-        ref={chatInput.fieldRef}
+        ref={fieldRef}
         style={[
           wordsStyle,
           typedStyle,
