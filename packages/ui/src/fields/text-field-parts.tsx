@@ -134,11 +134,6 @@ export function TextFieldInput({
     onChangeText(nextTypedText)
   }
 
-  // The app gets no key event, because it has the typed text already.
-  function handleSubmit() {
-    onSubmitEditing?.()
-  }
-
   function showField(fieldLook: StyleProp<TextStyle>) {
     return (
       <TextInput
@@ -158,7 +153,8 @@ export function TextFieldInput({
         onBlur={handleBlur}
         onChangeText={handleType}
         onFocus={handleFocus}
-        onSubmitEditing={handleSubmit}
+        // Only the app's own: with one, a browser no longer sends the form.
+        onSubmitEditing={onSubmitEditing}
       />
     )
   }
