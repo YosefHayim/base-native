@@ -20,14 +20,14 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
+import type { SomeWords } from '../design/language'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
+} from '../design/touchmade'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'

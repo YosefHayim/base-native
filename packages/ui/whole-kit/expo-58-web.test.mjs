@@ -35,7 +35,7 @@ const PRESSED_WHILE_DISABLED = [
   'lists-and-tables/data-table-heading.tsx',
   'maps-and-places/seat-map-seat.tsx',
   'overlays/share-sheet-parts.tsx',
-  'play/punch-card.tsx',
+  'play/punch-card-parts.tsx',
 ]
 
 const require = createRequire(import.meta.url)
