@@ -6,7 +6,6 @@ import { legalFacts, writeFacts } from '@/legal/facts'
 import { beforeBuyingLinks } from '@/legal/link-addresses'
 import { LegalLinks } from '@/legal/links'
 
-import { screenCount } from './booking-app/screens'
 import { PRICE_ID } from './name-bar'
 import { WaitingListForm } from './waiting-list/form'
 
@@ -17,20 +16,29 @@ export function Buy() {
     <section id="pricing-buy">
       <h2 dir="auto">{writeFacts(copy.title)}</h2>
 
-      <ul id="pricing-lines">
-        {copy.lines.map(function showLine({ icon, title, line }) {
+      <ol id="pricing-times">
+        {copy.times.map(function showTime({ when, title, line }) {
           return (
-            <li key={title}>
+            <li key={when}>
+              <small dir="auto">{when}</small>
+              <h3 dir="auto">{writeFacts(title)}</h3>
+              <p dir="auto">{line}</p>
+            </li>
+          )
+        })}
+      </ol>
+
+      <ul id="pricing-lines">
+        {copy.facts.map(function showFact({ icon, line }) {
+          return (
+            <li key={line}>
               <Icon
                 color={design.primaryInk}
                 height={24}
                 name={icon as IconName}
                 width={24}
               />
-              <h3 dir="auto">
-                {writeFacts(title).replace('{count}', String(screenCount))}
-              </h3>
-              <p dir="auto">{line}</p>
+              <h3 dir="auto">{writeFacts(line)}</h3>
             </li>
           )
         })}
