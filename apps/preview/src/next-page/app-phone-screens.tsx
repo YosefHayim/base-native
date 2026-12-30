@@ -38,7 +38,13 @@ const cartItems = apps.cart.map(function addPicture(product) {
 
   return {
     ...product,
-    picture: <PotteryPicture form={product.id} glaze={glaze} />,
+    picture: (
+      <View style={styles.cartPicture}>
+        <View style={styles.filling}>
+          <PotteryPicture form={product.id} glaze={glaze} />
+        </View>
+      </View>
+    ),
   }
 })
 
@@ -70,6 +76,14 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   enlarged: { transform: [{ scale: 2.25 }] },
+  cartPicture: {
+    width: 80,
+    height: 80,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  filling: { transform: [{ scale: 1.7 }] },
 })
 
 interface MessagesProps {
