@@ -1,396 +1,60 @@
-import { useState } from 'react'
-import {
-  Animated,
-  type KeyboardTypeOptions,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { SomeWords } from '../design/language'
+import { StyleSheet } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useFadeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
-  MovingNumber,
-  type NumberEffect,
-  useNumberEffect,
-} from '../motion/moving-number'
-import { Text, TextInput } from '../words-and-labels/text'
+  StepperAmount,
+  StepperBox,
+  StepperButton,
+  type StepperProps,
+} from './stepper-parts'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    stepper: StepperWords
-  }
-}
+export { clampStepperAmount, readNextAmount } from './stepper-parts'
 
-interface StepperWords {
-  decrease: string
-  increase: string
-  amount: string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  decrease: 'Decrease',
-  increase: 'Increase',
-  amount: 'Amount',
-}
-
-const MOST_AMOUNT = 10
-const DEFAULT_AMOUNT = 1
 const MINUS_MARK = '−'
 const PLUS_MARK = '+'
 const AMOUNT_FIELD_MIN_WIDTH = 48
-const AMOUNT_DIGIT_WIDTH = 10
-const SHORTEST_AMOUNT_LENGTH = 2
-const AMOUNT_DIP_OPACITY = 0.45
-const AMOUNT_DIP_MILLISECONDS = 80
-const AMOUNT_RISE_MILLISECONDS = 120
 const PRESSED_SCALE = 0.92
 const MARK_SIZE = 20
 const MARK_LINE_HEIGHT = 22
 
-interface StepperProps {
-  value?: number
-  defaultValue?: number
-  min?: number
-  max?: number
-  step?: number
-  disabled?: boolean
-  onValueChange?: (nextAmount: number) => void
-  numberEffect?: NumberEffect
-  words?: SomeWords<StepperWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface StepperFace {
-  pressed: boolean
-}
-
-interface AmountStep {
-  amount: number
-  direction: 'up' | 'down'
-  leastAmount: number
-  mostAmount: number
-  amountStep: number
-}
-
-export function Stepper({
-  value,
-  defaultValue,
-  min = 0,
-  max = MOST_AMOUNT,
-  step = 1,
-  disabled: isDisabled = false,
-  onValueChange,
-  numberEffect: passedNumberEffect,
-  words: passedWords,
-  style,
-  entrance,
-}: StepperProps) {
+export function Stepper(settings: StepperProps) {
   const styles = useStyles(createStyles)
-  const numberEffect = useNumberEffect(passedNumberEffect)
-  const words = useWords('stepper', englishWords, passedWords)
-
-  function readStartingAmount() {
-    if (defaultValue == null) {
-      return clampStepperAmount(DEFAULT_AMOUNT, min, max, step)
-    }
-
-    return clampStepperAmount(defaultValue, min, max, step)
-  }
-
-  const [currentAmount, setCurrentAmount] = useOwnValue(
-    value,
-    readStartingAmount,
-    onValueChange,
-  )
-  const shownAmount = clampStepperAmount(currentAmount, min, max, step)
-  const [typedAmount, setTypedAmount] = useState<string | null>(null)
-  const [isAmountFocused, setIsAmountFocused] = useState(false)
-  const amountOpacity = useAnimatedValue(1)
-  const fadeScale = useFadeScale()
-
-  function readDraftAmount(): number | null {
-    const isEditing = typedAmount != null
-
-    if (isEditing == false) {
-      return null
-    }
-
-    return readTypedStepperAmount(typedAmount)
-  }
-
-  function readBoundAmount(): number {
-    const draftAmount = readDraftAmount()
-
-    if (draftAmount == null) {
-      return shownAmount
-    }
-
-    return draftAmount
-  }
-
-  function readWorkingAmount(): number {
-    const draftAmount = readDraftAmount()
-
-    if (draftAmount == null) {
-      return shownAmount
-    }
-
-    return clampStepperAmount(draftAmount, min, max, step)
-  }
-
-  const boundAmount = readBoundAmount()
-  const workingAmount = readWorkingAmount()
-  const isMinusQuiet = boundAmount <= min
-  const isPlusQuiet = boundAmount >= max
-  const isDecreaseBlocked = isDisabled || isMinusQuiet
-  const isIncreaseBlocked = isDisabled || isPlusQuiet
-
-  // A field can't move its digits, so the number is drawn on top of it until a
-  // person types.
-  const isNumberMoving = numberEffect != 'none' && isAmountFocused == false
-
-  function changeAmount(nextAmount: number) {
-    if (nextAmount == shownAmount) {
-      return
-    }
-
-    setCurrentAmount(nextAmount)
-  }
-
-  function moveAmount(direction: AmountStep['direction']): boolean {
-    const steppedAmount = readNextAmount({
-      amount: workingAmount,
-      direction,
-      leastAmount: min,
-      mostAmount: max,
-      amountStep: step,
-    })
-
-    setTypedAmount(null)
-
-    if (steppedAmount == shownAmount) {
-      return false
-    }
-
-    changeAmount(steppedAmount)
-
-    return true
-  }
-
-  function playAmountChange() {
-    if (isNumberMoving) {
-      return
-    }
-
-    amountOpacity.stopAnimation()
-
-    const isNativeDriver = canUseNativeDriver()
-    const dip = Animated.timing(amountOpacity, {
-      toValue: AMOUNT_DIP_OPACITY,
-      duration: AMOUNT_DIP_MILLISECONDS * fadeScale,
-      useNativeDriver: isNativeDriver,
-    })
-    const rise = Animated.timing(amountOpacity, {
-      toValue: 1,
-      duration: AMOUNT_RISE_MILLISECONDS * fadeScale,
-      useNativeDriver: isNativeDriver,
-    })
-    const motion = Animated.sequence([dip, rise])
-
-    motion.start()
-  }
-
-  function handleDecreaseAmount() {
-    if (isDecreaseBlocked) {
-      return
-    }
-
-    const hasDecreased = moveAmount('down')
-
-    if (hasDecreased == false) {
-      return
-    }
-
-    playAmountChange()
-  }
-
-  function handleIncreaseAmount() {
-    if (isIncreaseBlocked) {
-      return
-    }
-
-    const hasIncreased = moveAmount('up')
-
-    if (hasIncreased == false) {
-      return
-    }
-
-    playAmountChange()
-  }
-
-  function handleFocusAmount() {
-    setIsAmountFocused(true)
-  }
-
-  function handleBlurAmount() {
-    setIsAmountFocused(false)
-
-    const draftAmount = readDraftAmount()
-
-    setTypedAmount(null)
-
-    if (draftAmount == null) {
-      return
-    }
-
-    const nextAmount = clampStepperAmount(draftAmount, min, max, step)
-
-    changeAmount(nextAmount)
-  }
-
-  function pickFrameLook() {
-    if (isDisabled) {
-      return [styles.frame, styles.disabled]
-    }
-
-    if (isAmountFocused) {
-      return [styles.frame, styles.frameFocused]
-    }
-
-    return styles.frame
-  }
-
-  function pickAmountLook() {
-    if (isAmountFocused) {
-      return [amountFieldLook, styles.amountFocused]
-    }
-
-    if (isNumberMoving) {
-      return [amountFieldLook, styles.hiddenAmount]
-    }
-
-    return amountFieldLook
-  }
-
-  function pickMinusPlate({ pressed }: StepperFace) {
-    if (isMinusQuiet) {
-      return [styles.markPlate, styles.markPlateAtLimit]
-    }
-
-    if (pressed) {
-      return [styles.markPlate, styles.markPlatePressed]
-    }
-
-    return styles.markPlate
-  }
-
-  function pickPlusPlate({ pressed }: StepperFace) {
-    if (isPlusQuiet) {
-      return [styles.markPlate, styles.markPlateAtLimit]
-    }
-
-    if (pressed) {
-      return [styles.markPlate, styles.markPlatePressed]
-    }
-
-    return styles.markPlate
-  }
-
-  function pickMinusMark() {
-    if (isMinusQuiet) {
-      return [styles.mark, styles.quietMark]
-    }
-
-    return styles.mark
-  }
-
-  function pickPlusMark() {
-    if (isPlusQuiet) {
-      return [styles.mark, styles.quietMark]
-    }
-
-    return styles.mark
-  }
-
-  function readAmountLabel(): string {
-    const isEditing = typedAmount != null
-
-    if (isEditing) {
-      return typedAmount
-    }
-
-    return String(shownAmount)
-  }
-
-  const frameLook = pickFrameLook()
-  const minusMarkLook = pickMinusMark()
-  const plusMarkLook = pickPlusMark()
-  const amountLabel = readAmountLabel()
-  const amountFieldLook = readAmountFieldLook(amountLabel, styles)
-  const amountKeyboard = readAmountKeyboard(min, step)
-  const amountMotion = { opacity: amountOpacity }
 
   return (
-    <Entrance preset={entrance} style={style}>
-      <View style={frameLook}>
-        <Pressable
-          accessibilityLabel={words.decrease}
-          accessibilityRole="button"
-          aria-disabled={isDecreaseBlocked}
-          disabled={isDecreaseBlocked}
-          style={pickMinusPlate}
-          onPress={handleDecreaseAmount}
-        >
-          <Text style={minusMarkLook}>{MINUS_MARK}</Text>
-        </Pressable>
+    <StepperBox
+      {...settings}
+      frameStyle={styles.frame}
+      focusedFrameStyle={styles.frameFocused}
+      disabledFrameStyle={styles.disabled}
+    >
+      <StepperButton
+        direction="down"
+        mark={MINUS_MARK}
+        plateStyle={styles.markPlate}
+        pressedPlateStyle={styles.markPlatePressed}
+        limitPlateStyle={styles.markPlateAtLimit}
+        markStyle={styles.mark}
+        limitMarkStyle={styles.quietMark}
+      />
 
-        <Animated.View style={amountMotion}>
-          <TextInput
-            accessibilityLabel={words.amount}
-            aria-disabled={isDisabled}
-            editable={isDisabled == false}
-            keyboardType={amountKeyboard}
-            returnKeyType="done"
-            style={pickAmountLook()}
-            underlineColorAndroid="transparent"
-            value={amountLabel}
-            onBlur={handleBlurAmount}
-            onChangeText={setTypedAmount}
-            onFocus={handleFocusAmount}
-          />
+      <StepperAmount
+        narrowestWidth={AMOUNT_FIELD_MIN_WIDTH}
+        style={styles.amountField}
+        focusedStyle={styles.amountFocused}
+        hiddenStyle={styles.hiddenAmount}
+        movingPlaceStyle={styles.movingAmount}
+        movingNumberStyle={styles.movingNumber}
+      />
 
-          {isNumberMoving && (
-            <View aria-hidden pointerEvents="none" style={styles.movingAmount}>
-              <MovingNumber effect={numberEffect} style={styles.movingNumber}>
-                {amountLabel}
-              </MovingNumber>
-            </View>
-          )}
-        </Animated.View>
-
-        <Pressable
-          accessibilityLabel={words.increase}
-          accessibilityRole="button"
-          aria-disabled={isIncreaseBlocked}
-          disabled={isIncreaseBlocked}
-          style={pickPlusPlate}
-          onPress={handleIncreaseAmount}
-        >
-          <Text style={plusMarkLook}>{PLUS_MARK}</Text>
-        </Pressable>
-      </View>
-    </Entrance>
+      <StepperButton
+        direction="up"
+        mark={PLUS_MARK}
+        plateStyle={styles.markPlate}
+        pressedPlateStyle={styles.markPlatePressed}
+        limitPlateStyle={styles.markPlateAtLimit}
+        markStyle={styles.mark}
+        limitMarkStyle={styles.quietMark}
+      />
+    </StepperBox>
   )
 }
 
@@ -408,6 +72,7 @@ function createStyles(design: Design) {
     disabled: {
       opacity: design.disabledOpacity,
     },
+    // The round button behind the minus and the plus.
     markPlate: {
       width: design.controlHeight,
       height: design.controlHeight,
@@ -477,145 +142,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-// From a number between two steps, such as a highest number, this is the nearest
-// step in that direction.
-export function readNextAmount({
-  amount,
-  direction,
-  leastAmount,
-  mostAmount,
-  amountStep,
-}: AmountStep): number {
-  if (amountStep == 0) {
-    return amount
-  }
-
-  // The rest of a small step such as 0.1 must not count as part of a step.
-  const stepsFromLeast = Number(
-    ((amount - leastAmount) / amountStep).toFixed(6),
-  )
-
-  let nextSteps = Math.floor(stepsFromLeast) + 1
-
-  if (direction == 'down') {
-    nextSteps = Math.ceil(stepsFromLeast) - 1
-  }
-
-  const nextAmount = leastAmount + nextSteps * amountStep
-
-  return clampStepperAmount(nextAmount, leastAmount, mostAmount, amountStep)
-}
-
-export function clampStepperAmount(
-  candidate: number,
-  leastAmount: number,
-  mostAmount: number,
-  amountStep: number,
-): number {
-  const isLeastKnown = Number.isFinite(leastAmount)
-  const isMostKnown = Number.isFinite(mostAmount)
-
-  if (isLeastKnown == false || isMostKnown == false) {
-    throw new Error('Stepper least and most amounts must be finite numbers.')
-  }
-
-  if (leastAmount > mostAmount) {
-    throw new Error('Stepper least amount is above the most amount.')
-  }
-
-  if (Number.isFinite(amountStep) == false) {
-    throw new Error('Stepper amount step is not a finite number.')
-  }
-
-  if (amountStep < 0) {
-    throw new Error('Stepper amount step is below zero.')
-  }
-
-  if (Number.isFinite(candidate) == false) {
-    return leastAmount
-  }
-
-  if (candidate < leastAmount) {
-    return leastAmount
-  }
-
-  // The highest number need not be on a step, so it never snaps away from itself.
-  if (candidate >= mostAmount) {
-    return mostAmount
-  }
-
-  if (amountStep == 0) {
-    return candidate
-  }
-
-  const stepsFromLeast = Math.round((candidate - leastAmount) / amountStep)
-  const snappedAmount = leastAmount + stepsFromLeast * amountStep
-
-  if (snappedAmount > mostAmount) {
-    return mostAmount
-  }
-
-  if (snappedAmount < leastAmount) {
-    return leastAmount
-  }
-
-  // Adding up steps such as 0.1 leaves a tiny rest that would be shown.
-  return Number(snappedAmount.toFixed(10))
-}
-
-function readTypedStepperAmount(typedAmount: string): number | null {
-  const trimmedAmount = typedAmount.trim()
-
-  if (trimmedAmount == '') {
-    return null
-  }
-
-  const amount = Number(trimmedAmount)
-
-  if (Number.isFinite(amount) == false) {
-    return null
-  }
-
-  return amount
-}
-
-function readAmountKeyboard(
-  leastAmount: number,
-  amountStep: number,
-): KeyboardTypeOptions {
-  const canBeNegative = leastAmount < 0
-
-  if (canBeNegative) {
-    return 'numbers-and-punctuation'
-  }
-
-  const isWholeStep = amountStep % 1 == 0
-
-  if (isWholeStep) {
-    return 'number-pad'
-  }
-
-  return 'decimal-pad'
-}
-
-function readAmountFieldLook(amountLabel: string, styles: Styles) {
-  const amountFieldWidth = readAmountFieldWidth(amountLabel)
-
-  return [styles.amountField, { width: amountFieldWidth }]
-}
-
-function readAmountFieldWidth(amountLabel: string): number {
-  if (amountLabel.length <= SHORTEST_AMOUNT_LENGTH) {
-    return AMOUNT_FIELD_MIN_WIDTH
-  }
-
-  const extraDigits = amountLabel.length - SHORTEST_AMOUNT_LENGTH
-
-  return AMOUNT_FIELD_MIN_WIDTH + extraDigits * AMOUNT_DIGIT_WIDTH
 }
 
 prepareStyles(createStyles)

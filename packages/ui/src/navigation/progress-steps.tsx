@@ -1,54 +1,89 @@
-import {
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { useOwnValue } from '../hooks/use-own-value'
 import { CheckMark } from '../icons/check-mark'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import {
+  isHorizontalLayout,
+  type ProgressStep,
+  ProgressStepButton,
+  type ProgressStepStatus,
+  type ProgressStepsLayout,
+  type ProgressStepsProps,
+  readEarlierStatus,
+  readMarkerLabel,
+  readStepStatus,
+  type StepPlace,
+  useCurrentStep,
+} from './progress-steps-parts'
 
-export interface ProgressStep {
-  id: string
-  mark: string
-  name: string
-  description: string
+export type {
+  ProgressStep,
+  ProgressStepsLayout,
+} from './progress-steps-parts'
+
+export function ProgressSteps(settings: ProgressStepsProps) {
+  const { currentLead, layout, steps, style, entrance } = settings
+  const styles = useStyles(createStyles)
+  const { currentIndex, currentStep, chooseStep } = useCurrentStep(settings)
+
+  return (
+    // One box carries the look and the given style, so margins apply once.
+    <Entrance preset={entrance} style={[styles.frame, style]}>
+      {currentStep != null && (
+        <Text style={styles.readout}>
+          {`${currentLead} ${currentStep.name}`}
+        </Text>
+      )}
+
+      <View style={pickTrackLook(layout, styles)}>
+        {steps.map(function showStep(step, stepIndex) {
+          return (
+            <Step
+              key={step.id}
+              onChoose={chooseStep}
+              place={{
+                currentIndex,
+                layout,
+                stepCount: steps.length,
+                stepIndex,
+              }}
+              step={step}
+            />
+          )
+        })}
+      </View>
+    </Entrance>
+  )
 }
 
-export type ProgressStepsLayout =
-  'horizontal' | 'horizontalIcons' | 'vertical' | 'verticalMinimal'
-
-type ProgressStepStatus = 'complete' | 'current' | 'upcoming'
-
-interface ProgressStepsProps {
-  currentLead: string
-  layout: ProgressStepsLayout
-  // Id of the current step, when the app keeps it.
-  value?: string
-  // Without it, the first step.
-  defaultValue?: string
-  onValueChange?: (stepId: string) => void
-  steps: readonly ProgressStep[]
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface StepPlace {
-  currentIndex: number
-  layout: ProgressStepsLayout
-  stepCount: number
-  stepIndex: number
-}
-
-interface MarkerLabelFields {
-  layout: ProgressStepsLayout
-  status: ProgressStepStatus
+interface StepProps {
+  onChoose: (stepId: string) => void
+  place: StepPlace
   step: ProgressStep
-  stepIndex: number
+}
+
+function Step({ onChoose, place, step }: StepProps) {
+  const styles = useStyles(createStyles)
+  const status = readStepStatus(place.stepIndex, place.currentIndex)
+  const isReached = place.layout == 'verticalMinimal' && status != 'upcoming'
+
+  return (
+    <ProgressStepButton
+      name={step.name}
+      isCurrent={status == 'current'}
+      style={[
+        pickStepFrame(place.layout, styles),
+        isReached && styles.minimalStepReached,
+      ]}
+      pressedStyle={styles.stepPressed}
+      onPress={function chooseThisStep() {
+        onChoose(step.id)
+      }}
+    >
+      <StepFace place={place} status={status} step={step} />
+    </ProgressStepButton>
+  )
 }
 
 interface StepFaceProps {
@@ -57,112 +92,35 @@ interface StepFaceProps {
   step: ProgressStep
 }
 
-interface ProgressStepControlProps {
-  onChoose: (stepId: string) => void
-  place: StepPlace
-  step: ProgressStep
-}
-
-interface ProgressTrackProps {
-  currentIndex: number
-  layout: ProgressStepsLayout
-  onChoose: (stepId: string) => void
-  steps: readonly ProgressStep[]
-}
-
-interface ConnectorProps {
-  isHidden: boolean
-  status: ProgressStepStatus
-}
-
-interface StepMarkerProps {
-  label: string | null
-  status: ProgressStepStatus
-}
-
-interface MinimalFaceProps {
-  status: ProgressStepStatus
-  step: ProgressStep
-}
-
-interface CurrentReadoutProps {
-  currentLead: string
-  currentStep: ProgressStep | null
-}
-
-type MarkerLook =
-  Styles['markerCurrent'] | Styles['markerComplete'] | Styles['markerUpcoming']
-
-type MarkerTextLook = Styles['markerTextFilled'] | Styles['markerTextUpcoming']
-
-type TitleLook =
-  Styles['titleCurrent'] | Styles['titleComplete'] | Styles['titleUpcoming']
-
-type ConnectorLook = Styles['connectorComplete'] | Styles['connectorWaiting']
-
-type StepFrameLook =
-  Styles['horizontalStep'] | Styles['verticalStep'] | Styles['minimalStep']
-
-type TrackLook = Styles['horizontalTrack'] | Styles['verticalTrack']
-
-function StepMarker({ label, status }: StepMarkerProps) {
+function StepFace({ place, status, step }: StepFaceProps) {
   const styles = useStyles(createStyles)
-  const markerLook = pickMarkerLook(status, styles)
-  const isCheck = label == null
 
-  if (isCheck) {
-    return (
-      <View style={[styles.marker, markerLook, styles.markerCheck]}>
-        <CheckMark />
-      </View>
-    )
+  if (isHorizontalLayout(place.layout)) {
+    return <HorizontalFace place={place} status={status} step={step} />
   }
 
-  const textLook = pickMarkerTextLook(status, styles)
+  if (place.layout == 'vertical') {
+    return <VerticalFace place={place} status={status} step={step} />
+  }
 
   return (
-    <View style={[styles.marker, markerLook]}>
-      <Text style={[styles.markerText, textLook]}>{label}</Text>
-    </View>
+    <Text style={[styles.title, pickTitleLook(status, styles)]}>
+      {step.name}
+    </Text>
   )
 }
 
-function HorizontalConnector({ isHidden, status }: ConnectorProps) {
-  const styles = useStyles(createStyles)
-
-  if (isHidden) {
-    return <View style={styles.connectorSpacer} />
-  }
-
-  const connectorLook = pickConnectorLook(status, styles)
-
-  return <View style={[styles.horizontalConnector, connectorLook]} />
-}
-
-function VerticalConnector({ isHidden, status }: ConnectorProps) {
-  const styles = useStyles(createStyles)
-
-  if (isHidden) {
-    return null
-  }
-
-  const connectorLook = pickConnectorLook(status, styles)
-
-  return <View style={[styles.verticalConnector, connectorLook]} />
-}
-
+// The marker between its two lines, and the name under it.
 function HorizontalFace({ place, status, step }: StepFaceProps) {
   const styles = useStyles(createStyles)
   const lastIndex = place.stepCount - 1
   const earlierStatus = readEarlierStatus(place.stepIndex, place.currentIndex)
-
   const markerLabel = readMarkerLabel({
     layout: place.layout,
     status,
     step,
     stepIndex: place.stepIndex,
   })
-  const titleLook = pickTitleLook(status, styles)
 
   return (
     <>
@@ -178,24 +136,29 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
         />
       </View>
 
-      <Text style={[styles.title, styles.titleCentered, titleLook]}>
+      <Text
+        style={[
+          styles.title,
+          styles.titleCentered,
+          pickTitleLook(status, styles),
+        ]}
+      >
         {step.name}
       </Text>
     </>
   )
 }
 
+// The marker with a line down to the next one, and the words beside them.
 function VerticalFace({ place, status, step }: StepFaceProps) {
   const styles = useStyles(createStyles)
   const lastIndex = place.stepCount - 1
-
   const markerLabel = readMarkerLabel({
     layout: place.layout,
     status,
     step,
     stepIndex: place.stepIndex,
   })
-  const titleLook = pickTitleLook(status, styles)
 
   return (
     <>
@@ -208,7 +171,13 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
       </View>
 
       <View style={styles.words}>
-        <Text style={[styles.title, styles.titleBesideMarker, titleLook]}>
+        <Text
+          style={[
+            styles.title,
+            styles.titleBesideMarker,
+            pickTitleLook(status, styles),
+          ]}
+        >
           {step.name}
         </Text>
         <Text style={styles.supporting}>{step.description}</Text>
@@ -217,155 +186,68 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
   )
 }
 
-function MinimalFace({ status, step }: MinimalFaceProps) {
-  const styles = useStyles(createStyles)
-  const titleLook = pickTitleLook(status, styles)
-
-  return <Text style={[styles.title, titleLook]}>{step.name}</Text>
+interface StepMarkerProps {
+  label: string | null
+  status: ProgressStepStatus
 }
 
-function StepFace(face: StepFaceProps) {
-  if (isHorizontalLayout(face.place.layout)) {
-    return (
-      <HorizontalFace
-        place={face.place}
-        status={face.status}
-        step={face.step}
-      />
-    )
-  }
-
-  if (face.place.layout == 'vertical') {
-    return (
-      <VerticalFace place={face.place} status={face.status} step={face.step} />
-    )
-  }
-
-  return <MinimalFace status={face.status} step={face.step} />
-}
-
-function ProgressStepControl({
-  onChoose,
-  place,
-  step,
-}: ProgressStepControlProps) {
+function StepMarker({ label, status }: StepMarkerProps) {
   const styles = useStyles(createStyles)
-  const status = readStepStatus(place.stepIndex, place.currentIndex)
-  const frameLook = pickStepFrame(place.layout, styles)
+  const markerLook = pickMarkerLook(status, styles)
 
-  function handleStepPress() {
-    onChoose(step.id)
-  }
-
-  function pickStepLook({ pressed }: PressableStateCallbackType) {
-    const isReached = place.layout == 'verticalMinimal' && status != 'upcoming'
-    const stepLooks: StyleProp<ViewStyle>[] = [frameLook]
-
-    if (isReached) {
-      stepLooks.push(styles.minimalStepReached)
-    }
-
-    if (pressed) {
-      stepLooks.push(styles.stepPressed)
-    }
-
-    return stepLooks
+  if (label == null) {
+    return (
+      <View style={[styles.marker, markerLook, styles.markerCheck]}>
+        <CheckMark />
+      </View>
+    )
   }
 
   return (
-    <Pressable
-      accessibilityLabel={step.name}
-      accessibilityRole="button"
-      aria-selected={status == 'current'}
-      onPress={handleStepPress}
-      style={pickStepLook}
-    >
-      <StepFace place={place} status={status} step={step} />
-    </Pressable>
+    <View style={[styles.marker, markerLook]}>
+      <Text style={[styles.markerText, pickMarkerTextLook(status, styles)]}>
+        {label}
+      </Text>
+    </View>
   )
 }
 
-function ProgressTrack({
-  currentIndex,
-  layout,
-  onChoose,
-  steps,
-}: ProgressTrackProps) {
-  const styles = useStyles(createStyles)
-  const stepCount = steps.length
-  const trackLook = pickTrackLook(layout, styles)
-
-  function showStep(step: ProgressStep, stepIndex: number) {
-    const place: StepPlace = {
-      currentIndex,
-      layout,
-      stepCount,
-      stepIndex,
-    }
-
-    return (
-      <ProgressStepControl
-        key={step.id}
-        onChoose={onChoose}
-        place={place}
-        step={step}
-      />
-    )
-  }
-
-  return <View style={trackLook}>{steps.map(showStep)}</View>
+interface ConnectorProps {
+  isHidden: boolean
+  status: ProgressStepStatus
 }
 
-function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
+function HorizontalConnector({ isHidden, status }: ConnectorProps) {
   const styles = useStyles(createStyles)
 
-  if (currentStep == null) {
+  if (isHidden) {
+    return <View style={styles.connectorSpacer} />
+  }
+
+  return (
+    <View
+      style={[styles.horizontalConnector, pickConnectorLook(status, styles)]}
+    />
+  )
+}
+
+function VerticalConnector({ isHidden, status }: ConnectorProps) {
+  const styles = useStyles(createStyles)
+
+  if (isHidden) {
     return null
   }
 
-  const readout = `${currentLead} ${currentStep.name}`
-
-  return <Text style={styles.readout}>{readout}</Text>
-}
-
-export function ProgressSteps({
-  currentLead,
-  layout,
-  value,
-  defaultValue,
-  onValueChange,
-  steps,
-  style,
-  entrance,
-}: ProgressStepsProps) {
-  const styles = useStyles(createStyles)
-  const [currentId, chooseStep] = useOwnValue(
-    value,
-    defaultValue ?? steps[0]?.id,
-    onValueChange,
-  )
-
-  const currentIndex = readStepIndex(steps, currentId)
-  const currentStep = readStepAt(steps, currentIndex)
-
   return (
-    // One box carries the look and the given style, so margins apply once.
-    <Entrance preset={entrance} style={[styles.frame, style]}>
-      <CurrentReadout currentLead={currentLead} currentStep={currentStep} />
-
-      <ProgressTrack
-        currentIndex={currentIndex}
-        layout={layout}
-        onChoose={chooseStep}
-        steps={steps}
-      />
-    </Entrance>
+    <View
+      style={[styles.verticalConnector, pickConnectorLook(status, styles)]}
+    />
   )
 }
 
 const PROGRESS_TITLE_SIZE = 15
-const connectorThickness = 2
-const markerBorderWidth = 2
+const CONNECTOR_THICKNESS = 2
+const MARKER_BORDER_WIDTH = 2
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -421,7 +303,7 @@ function createStyles(design: Design) {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
       borderRadius: design.controlHeightSmall / 2,
-      borderWidth: markerBorderWidth,
+      borderWidth: MARKER_BORDER_WIDTH,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -453,7 +335,7 @@ function createStyles(design: Design) {
     },
     horizontalConnector: {
       flex: 1,
-      height: connectorThickness,
+      height: CONNECTOR_THICKNESS,
     },
     connectorSpacer: {
       flex: 1,
@@ -469,7 +351,7 @@ function createStyles(design: Design) {
       alignItems: 'center',
     },
     verticalConnector: {
-      width: connectorThickness,
+      width: CONNECTOR_THICKNESS,
       flexGrow: 1,
       minHeight: design.dialogGap,
     },
@@ -511,89 +393,7 @@ function createStyles(design: Design) {
 
 type Styles = ReturnType<typeof createStyles>
 
-function readStepStatus(
-  stepIndex: number,
-  currentIndex: number,
-): ProgressStepStatus {
-  if (currentIndex < 0) {
-    return 'upcoming'
-  }
-
-  if (stepIndex < currentIndex) {
-    return 'complete'
-  }
-
-  if (stepIndex == currentIndex) {
-    return 'current'
-  }
-
-  return 'upcoming'
-}
-
-function readEarlierStatus(
-  stepIndex: number,
-  currentIndex: number,
-): ProgressStepStatus {
-  if (stepIndex == 0) {
-    return 'upcoming'
-  }
-
-  const earlierIndex = stepIndex - 1
-
-  return readStepStatus(earlierIndex, currentIndex)
-}
-
-function readStepIndex(
-  steps: readonly ProgressStep[],
-  stepId: string | undefined,
-): number {
-  function hasSameId(step: ProgressStep): boolean {
-    return step.id == stepId
-  }
-
-  return steps.findIndex(hasSameId)
-}
-
-function readStepAt(
-  steps: readonly ProgressStep[],
-  stepIndex: number,
-): ProgressStep | null {
-  const step = steps[stepIndex]
-
-  if (step == null) {
-    return null
-  }
-
-  return step
-}
-
-function isHorizontalLayout(layout: ProgressStepsLayout): boolean {
-  if (layout == 'horizontal') {
-    return true
-  }
-
-  return layout == 'horizontalIcons'
-}
-
-function readMarkerLabel(marker: MarkerLabelFields): string | null {
-  if (marker.layout == 'horizontalIcons') {
-    return marker.step.mark
-  }
-
-  if (marker.status == 'complete') {
-    return null
-  }
-
-  const firstDisplayedNumber = 1
-  const stepNumber = marker.stepIndex + firstDisplayedNumber
-
-  return String(stepNumber)
-}
-
-function pickMarkerLook(
-  status: ProgressStepStatus,
-  styles: Styles,
-): MarkerLook {
+function pickMarkerLook(status: ProgressStepStatus, styles: Styles) {
   switch (status) {
     case 'current':
       return styles.markerCurrent
@@ -606,23 +406,15 @@ function pickMarkerLook(
   }
 }
 
-function pickMarkerTextLook(
-  status: ProgressStepStatus,
-  styles: Styles,
-): MarkerTextLook {
-  switch (status) {
-    case 'current':
-      return styles.markerTextFilled
-
-    case 'complete':
-      return styles.markerTextFilled
-
-    case 'upcoming':
-      return styles.markerTextUpcoming
+function pickMarkerTextLook(status: ProgressStepStatus, styles: Styles) {
+  if (status == 'upcoming') {
+    return styles.markerTextUpcoming
   }
+
+  return styles.markerTextFilled
 }
 
-function pickTitleLook(status: ProgressStepStatus, styles: Styles): TitleLook {
+function pickTitleLook(status: ProgressStepStatus, styles: Styles) {
   switch (status) {
     case 'current':
       return styles.titleCurrent
@@ -635,26 +427,15 @@ function pickTitleLook(status: ProgressStepStatus, styles: Styles): TitleLook {
   }
 }
 
-function pickConnectorLook(
-  status: ProgressStepStatus,
-  styles: Styles,
-): ConnectorLook {
-  switch (status) {
-    case 'complete':
-      return styles.connectorComplete
-
-    case 'current':
-      return styles.connectorWaiting
-
-    case 'upcoming':
-      return styles.connectorWaiting
+function pickConnectorLook(status: ProgressStepStatus, styles: Styles) {
+  if (status == 'complete') {
+    return styles.connectorComplete
   }
+
+  return styles.connectorWaiting
 }
 
-function pickStepFrame(
-  layout: ProgressStepsLayout,
-  styles: Styles,
-): StepFrameLook {
+function pickStepFrame(layout: ProgressStepsLayout, styles: Styles) {
   if (isHorizontalLayout(layout)) {
     return styles.horizontalStep
   }
@@ -666,7 +447,7 @@ function pickStepFrame(
   return styles.minimalStep
 }
 
-function pickTrackLook(layout: ProgressStepsLayout, styles: Styles): TrackLook {
+function pickTrackLook(layout: ProgressStepsLayout, styles: Styles) {
   if (isHorizontalLayout(layout)) {
     return styles.horizontalTrack
   }
