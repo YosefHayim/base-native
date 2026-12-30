@@ -8,6 +8,7 @@ import {
 } from 'react'
 import {
   Image,
+  type ImageSourcePropType,
   type ImageStyle,
   type StyleProp,
   type TextStyle,
@@ -44,7 +45,8 @@ export interface AvatarProps {
 }
 
 export interface AvatarImageProps {
-  src: string
+  // An address, or a photo of the app: require('./maya.webp').
+  src: string | ImageSourcePropType
   alt?: string
   style?: StyleProp<ImageStyle>
 }
@@ -220,7 +222,13 @@ export function AvatarPhoto({
     return null
   }
 
-  const picture = { uri: src }
+  let picture: ImageSourcePropType
+
+  if (typeof src == 'string') {
+    picture = { uri: src }
+  } else {
+    picture = src
+  }
 
   return (
     <Image

@@ -83,7 +83,7 @@ export function AvatarImage(props: AvatarImageProps) {
   // Each new address starts over, also after one that failed.
   return (
     <AvatarPhoto
-      key={props.src}
+      key={JSON.stringify(props.src)}
       {...props}
       style={[styles.image, props.style]}
       loadingStyle={styles.imageHidden}

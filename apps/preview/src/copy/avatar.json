@@ -133,8 +133,8 @@
     },
     {
       "name": "AvatarImage src",
-      "kind": "string",
-      "notes": "Web address of the picture. Required."
+      "kind": "string | ImageSourcePropType",
+      "notes": "A web address, or a photo of the app: require('./maya.webp'). Required."
     },
     {
       "name": "AvatarImage alt",
