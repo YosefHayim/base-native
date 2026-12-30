@@ -21,30 +21,12 @@ import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
 import { useGiftCardOpenness } from './gift-card-ribbon'
 import { canPay, type GiftCardState, readGiftCard } from './gift-card-rules'
+import { englishGiftCardWords, type GiftCardWords } from './gift-card-words'
 import { writeMoney } from './money-text'
 import { useToday } from './use-today'
 import { writeDay } from './valid-days'
 
-export interface GiftCardWords {
-  giftCard: string
-  open: string
-  // On the foil over the code.
-  scratchForCode: string
-  showCode: string
-  empty: string
-  forName: (name: string) => string
-  fromName: (name: string) => string
-  leftOf: (amount: string) => string
-  until: (day: string) => string
-  ended: (day: string) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    giftCard: GiftCardWords
-  }
-}
+export type { GiftCardWords } from './gift-card-words'
 
 export interface GiftCardProps {
   // The cents it was bought for.
@@ -90,7 +72,7 @@ export function useGiftCard({
 }: GiftCardProps) {
   const vibrate = useVibration()
   const locale = useLocale(passedLocale)
-  const words = useWords('giftCard', englishWords, passedWords)
+  const words = useWords('giftCard', englishGiftCardWords, passedWords)
   const shownDay = useToday(today)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -171,29 +153,6 @@ export function useGiftCard({
     // The amount takes the focus when the card opens.
     amountFocus: { ref: amountPlace, tabIndex: -1 as const },
   }
-}
-
-const englishWords = {
-  giftCard: 'Gift card',
-  open: 'Open',
-  scratchForCode: 'Scratch here',
-  showCode: 'Show code',
-  empty: 'Nothing left',
-  forName(name: string) {
-    return `For ${name}`
-  },
-  fromName(name: string) {
-    return `From ${name}`
-  },
-  leftOf(amount: string) {
-    return `left of ${amount}`
-  },
-  until(day: string) {
-    return `Until ${day}`
-  },
-  ended(day: string) {
-    return `Ended ${day}`
-  },
 }
 
 // Long amounts get smaller letters, so that no digit is ever cut off.

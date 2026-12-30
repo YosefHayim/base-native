@@ -17,29 +17,13 @@ import {
   readProblem,
   tidyCode,
 } from './coupon-field-rules'
+import {
+  type CouponFieldWords,
+  englishCouponFieldWords,
+} from './coupon-field-words'
 import { writeMoney } from './money-text'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    couponField: CouponFieldWords
-  }
-}
-
-export interface CouponFieldWords {
-  // Over the field, unless it has its own label.
-  couponCode: string
-  add: string
-  apply: string
-  checking: string
-  removeCode: (code: string) => string
-  codeRemoved: (code: string) => string
-  wrong: string
-  expired: string
-  // The check itself did not work, such as without a connection.
-  failed: string
-  savings: (amount: string) => string
-}
+export type { CouponFieldWords } from './coupon-field-words'
 
 export interface CouponFieldProps {
   // The three letters of the currency that is saved.
@@ -77,7 +61,7 @@ export function useCouponField({
   words: passedWords,
 }: CouponFieldProps) {
   const locale = useLocale(passedLocale)
-  const words = useWords('couponField', englishWords, passedWords)
+  const words = useWords('couponField', englishCouponFieldWords, passedWords)
 
   const [coupon, changeCoupon] = useOwnValue(value, defaultValue, onValueChange)
   const [isOpen, setIsOpen] = useState(defaultOpen)
@@ -213,26 +197,6 @@ export function useCouponField({
     spokenWords,
     ticketProblem,
   }
-}
-
-const englishWords = {
-  couponCode: 'Coupon code',
-  add: 'Add a coupon',
-  apply: 'Apply',
-  wrong: 'We don’t know this code. Check the letters and try again.',
-  expired: 'This code has ended.',
-  failed: 'The code could not be checked. Try again.',
-  savings(amount: string) {
-    return `You save ${amount}`
-  },
-  // Only heard, with a screen reader.
-  checking: 'Checking the code',
-  removeCode(code: string) {
-    return `Remove ${code}`
-  },
-  codeRemoved(code: string) {
-    return `${code} removed`
-  },
 }
 
 function pickView(coupon: Coupon | null, isOpen: boolean): CouponView {

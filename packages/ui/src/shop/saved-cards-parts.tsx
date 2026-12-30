@@ -7,33 +7,20 @@ import { useUndoSeconds } from '../hooks/use-undo-hold'
 import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
 import { UndoTime } from './saved-cards-removed-row'
-import type { CardRowElement, SavedCardsRowWords } from './saved-cards-row'
+import type { CardRowElement } from './saved-cards-row'
 import {
   keepLastDigits,
   readCardExpiry,
   readNeighborCard,
   type SavedCard,
 } from './saved-cards-rules'
+import {
+  englishSavedCardsWords,
+  type SavedCardsWords,
+} from './saved-cards-words'
 import { useToday } from './use-today'
 
-export interface SavedCardsWords extends SavedCardsRowWords {
-  // Over the cards, unless they have their own label.
-  payWith: string
-  add: string
-  edit: string
-  done: string
-  undo: string
-  notRemoved: string
-  empty: string
-  removed: (card: string) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    savedCards: SavedCardsWords
-  }
-}
+export type { SavedCardsWords } from './saved-cards-words'
 
 export interface SavedCardsProps {
   cards: readonly SavedCard[]
@@ -69,7 +56,7 @@ export function useSavedCards({
   label,
   words: passedWords,
 }: SavedCardsProps) {
-  const words = useWords('savedCards', englishWords, passedWords)
+  const words = useWords('savedCards', englishSavedCardsWords, passedWords)
   const title = label ?? words.payWith
   const shownDay = useToday(today)
   const rows = useRef(new Map<string, CardRowElement>())
@@ -355,32 +342,6 @@ export function SavedCardsUndoTimes({
       />
     )
   })
-}
-
-const englishWords = {
-  payWith: 'Pay with',
-  add: 'Add a card',
-  edit: 'Edit',
-  remove: 'Remove',
-  renew: 'Update',
-  notRemoved: 'This card could not be removed. Try again.',
-  empty: 'No saved cards yet',
-  removed(card: string) {
-    return `${card} removed`
-  },
-  expires(expiry: string) {
-    return `Expires ${expiry}`
-  },
-  expiresSoon(expiry: string) {
-    return `Expires soon, ${expiry}`
-  },
-  expired(expiry: string) {
-    return `Expired ${expiry}`
-  },
-  // Only heard, with a screen reader.
-  endingIn(lastDigits: string) {
-    return `ending in ${lastDigits}`
-  },
 }
 
 function pickEditLabel(isEditing: boolean, words: SavedCardsWords): string {

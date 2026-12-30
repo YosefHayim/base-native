@@ -34,6 +34,10 @@ import {
   type PlanValue,
   scrollToColumn,
 } from './plan-comparison-rules'
+import {
+  englishPlanComparisonWords,
+  type PlanComparisonWords,
+} from './plan-comparison-words'
 
 // React Native's styles leave out scroll snapping. React Native Web gives it to
 // the browser, so a swipe rests on whole plans there too.
@@ -42,26 +46,6 @@ declare module 'react-native' {
     scrollSnapType?: 'x mandatory'
     scrollSnapAlign?: 'start'
   }
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    planComparison: PlanComparisonWords
-  }
-}
-
-interface PlanComparisonWords {
-  onlyDifferences: string
-  included: string
-  notIncluded: string
-}
-
-const englishWords = {
-  onlyDifferences: 'Only differences',
-  // Only heard, with a screen reader.
-  included: 'Included',
-  notIncluded: 'Not included',
 }
 
 export interface ComparedPlan {
@@ -98,7 +82,11 @@ export function usePlanComparison({
   defaultDifferencesOnly = false,
   words: passedWords,
 }: PlanComparisonProps) {
-  const words = useWords('planComparison', englishWords, passedWords)
+  const words = useWords(
+    'planComparison',
+    englishPlanComparisonWords,
+    passedWords,
+  )
   const { fontScale } = useWindowDimensions()
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null)

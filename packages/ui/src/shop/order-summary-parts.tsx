@@ -29,50 +29,17 @@ import {
   type OrderPart,
   readPartsTotal,
 } from './order-summary-sums'
+import {
+  englishOrderSummaryWords,
+  type OrderSummaryPriceWords,
+  type OrderSummaryWords,
+} from './order-summary-words'
+
+export type { OrderSummaryPriceWords } from './order-summary-words'
 
 export type OrderSummaryFolding = 'phone' | 'always' | 'never'
 
 export type OrderSummaryVariant = 'outline' | 'ghost'
-
-export interface OrderSummaryPriceWords {
-  subtotal: string
-  delivery: string
-  tax: string
-  total: string
-  free: string
-  notKnownYet: string
-  taxIncluded: string
-  countPieces: (pieces: number) => string
-}
-
-interface OrderSummaryWords extends OrderSummaryPriceWords {
-  title: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    orderSummary: OrderSummaryWords
-  }
-}
-
-const englishWords = {
-  title: 'Your order',
-  subtotal: 'Subtotal',
-  delivery: 'Delivery',
-  tax: 'Tax',
-  total: 'Total',
-  free: 'Free',
-  notKnownYet: 'Next step',
-  taxIncluded: 'Includes tax of',
-  countPieces: function countInEnglish(pieces: number) {
-    if (pieces == 1) {
-      return '1 item'
-    }
-
-    return `${pieces} items`
-  },
-}
 
 export interface OrderSummaryProps extends OrderAmounts {
   currency: string
@@ -115,7 +82,7 @@ export function useOrderSummary({
   const screen = useWindowDimensions()
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
 
-  const words = useWords('orderSummary', englishWords, {
+  const words = useWords('orderSummary', englishOrderSummaryWords, {
     ...passedWords,
     title: passedTitle ?? passedWords?.title,
   })
