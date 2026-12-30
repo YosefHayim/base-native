@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -103,4 +104,11 @@ export const englishConversationWords = {
     return `${name}: ${text}`
   },
   loadingMessages: 'Loading the conversation',
+}
+
+// The words of the screen and of each of its areas.
+export function useConversationWords(
+  passedWords: Partial<ConversationWords> | undefined,
+) {
+  return useWords('conversationScreen', englishConversationWords, passedWords)
 }
