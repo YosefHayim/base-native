@@ -2,17 +2,11 @@
   "title": "Thank you",
   "portal": "Open Polar’s customer portal",
   "searchDescription": "What happens after you buy lifetime access to Touchmade.",
-  "description": "If you have just paid for lifetime access, this page explains what happens next and where to find your code.",
-  "notOnSale": "Lifetime access isn’t for sale yet, so nobody has been charged. This page explains what will happen after a purchase, once it is.",
+  "description": "We are grateful you are backing our work. If you have just bought lifetime access, everything you need arrives through Polar, and we are glad to help if anything is missing.",
+  "notOnSale": "Lifetime access isn’t for sale yet, so nobody has been charged. Once it is, this is how your access will reach you.",
   "help": {
     "title": "If something is missing",
     "line": "Write to us at {email} from the address you bought with, and we will be glad to help you."
-  },
-  "key": {
-    "press": "Press the key to walk through what happens next",
-    "again": "Press the key to start over",
-    "label": "Lifetime access",
-    "engraved": "Lifetime"
   },
   "steps": [
     {
@@ -33,5 +27,22 @@
       "command": "npx touchmade add button"
     }
   ],
-  "nothingCharged": "Opening this page does not charge you or confirm an order. Your receipt from Polar is the proof of your purchase."
+  "nothingCharged": "Opening this page does not charge you or confirm an order. Your receipt from Polar is the proof of your purchase.",
+  "back": "Back to touchmade.dev",
+  "card": {
+    "brand": "touchmade",
+    "label": "Lifetime access",
+    "turn": "See your next steps",
+    "turnBack": "Turn it back",
+    "backTitle": "Your next steps",
+    "copy": "Copy",
+    "copied": "Copied",
+    "lines": [
+      "Polar emails it to you",
+      "Accept it in Polar’s portal",
+      "Take it from the same portal",
+      "Add a free component today"
+    ]
+  },
+  "legal": "Legal pages"
 }

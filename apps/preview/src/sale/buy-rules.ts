@@ -9,4 +9,8 @@ export const buyRules = [
   '.buy .buy-state{min-height:40px;margin:6px 0 0;font-size:14px;line-height:20px}',
   '.buy .buy-state a{margin-inline-start:4px;color:inherit;text-decoration:underline;text-underline-offset:3px}',
   '@media (prefers-reduced-motion: reduce){.buy .buy-key{transition:none}}',
+  // Beside a price in the color of the visitor's client, the key wears it too.
+  '#pricing-price .buy .buy-key{background:var(--ink);color:var(--tm-background);box-shadow:inset 0 1px 0 #ffffff55,0 6px 0 color-mix(in oklab,var(--ink) 60%,black),0 18px 30px -14px #000a}',
+  '#pricing-price .buy .buy-key:hover{filter:brightness(1.08)}',
+  '#pricing-price .buy .buy-key:active,#pricing-price .buy .buy-key[aria-busy=true]{box-shadow:inset 0 1px 0 #ffffff55,0 1px 0 color-mix(in oklab,var(--ink) 60%,black),0 8px 16px -12px #000a}',
 ].join('')
