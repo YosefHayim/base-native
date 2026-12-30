@@ -9,10 +9,10 @@ interface MovingCloseProps extends MovingIconLook {
 
 export function MovingClose({ moveOn, size = 24, ...look }: MovingCloseProps) {
   const progress = useIconMove(moveOn)
-  // A cross looks the same after a quarter turn, so it ends as it began.
+  // A cross looks the same after a quarter turn, so it starts as it ends.
   const turn = progress.interpolate({
     inputRange: [0, 1],
-    outputRange: ['0deg', '90deg'],
+    outputRange: ['-90deg', '0deg'],
   })
 
   return (
