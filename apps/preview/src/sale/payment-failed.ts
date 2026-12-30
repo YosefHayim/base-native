@@ -9,6 +9,11 @@ export function leaveForPricing({ hasFailed }: { hasFailed: boolean }) {
   window.location.replace('/pricing')
 }
 
+// A second try that worked: pricing must not go on saying it didn't.
+export function forgetFailedPayment() {
+  sessionStorage.removeItem(FAILED_PAYMENT_KEY)
+}
+
 export function readHasPaymentFailed() {
   return sessionStorage.getItem(FAILED_PAYMENT_KEY) == 'yes'
 }

@@ -5,7 +5,7 @@
   "checkingTitle": "One moment",
   "checking": "We’re confirming your payment. It takes a few seconds.",
   "slowTitle": "Still on its way",
-  "slow": "Your payment is with your bank or with Polar, and there is nothing you need to do. The link to your library arrives by email the moment it’s confirmed, so you’re free to close this page.",
+  "slow": "If you’ve paid, there is nothing you need to do while your bank and Polar finish. The link to your library arrives by email the moment it’s confirmed, so you’re free to close this page.",
   "unreachable": "We can’t see the confirmation from here just now, and we’ll keep looking. There is nothing you need to do: the link to your library arrives by email the moment your payment is confirmed.",
   "failed": "Your payment didn’t go through.",
   "description": "Every premium template and component is yours from today, including the ones we haven’t made yet.",

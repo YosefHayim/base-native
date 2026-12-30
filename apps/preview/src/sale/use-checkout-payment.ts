@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { isCheckoutId } from './checkout-id'
 import { askCheckout, followPayment, type WaitingState } from './follow-payment'
-import { leaveForPricing } from './payment-failed'
+import { forgetFailedPayment, leaveForPricing } from './payment-failed'
 
 export type PaymentState =
   { status: WaitingState } | { status: 'paid'; firstName: string }
@@ -58,6 +58,7 @@ export function useCheckoutPayment(checkoutId: string | null) {
           return
         }
 
+        forgetFailedPayment()
         setPayment(end)
       }
 

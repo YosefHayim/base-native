@@ -110,7 +110,7 @@ export const buyingPrivacy = {
     },
     {
       name: 'Your first name',
-      text: 'Our own server keeps it for one day, to greet you on the page you see after paying. Then it is deleted. That page keeps your checkout’s number in this browser tab until you close it.',
+      text: 'Our own server keeps it for about a day, to greet you on the page you see after paying. Then it is deleted, and the database’s backups forget it within 30 days. That page keeps your checkout’s number in this browser tab until you close it.',
     },
   ],
 }
