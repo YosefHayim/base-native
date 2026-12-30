@@ -11,14 +11,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useWeekSwipe } from '../dates-and-times/week-strip-swipe'
-import type { Design } from '../design/design'
+import type { SomeWords } from '../design/language'
+import { useLocale } from '../design/locale'
 import {
+  type Design,
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
+} from '../design/touchmade'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { scrollsUpAndDown } from '../device/web-touches'
