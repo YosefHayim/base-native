@@ -9,9 +9,28 @@ import {
 } from 'react-native'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
+import type { SharedWords } from '../design/language'
 import { Text } from '../words-and-labels/text'
 import type { SocialButtonStatus } from './social-button'
 import { useFade } from './social-button-status'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module '../design/language' {
+  interface WordsOfControls {
+    socialButton: SocialButtonWords
+  }
+}
+
+export interface SocialButtonWords extends Pick<SharedWords, 'loading'> {
+  finished: string
+  failed: string
+}
+
+export const englishSocialButtonWords = {
+  // Only heard, with a screen reader.
+  finished: 'Done',
+  failed: 'That didn’t work',
+}
 
 // The words of the app, and the words that take their place for a while.
 export interface ButtonWords {
