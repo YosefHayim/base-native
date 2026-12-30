@@ -15,7 +15,8 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { CheckMark } from '../icons/check-mark'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import type { PanelAlign } from '../overlays/floating-panel-rules'
@@ -139,7 +140,7 @@ export function SelectTrigger({
         ]}
       >
         {children}
-        <ChevronDownMark color={design.mutedForeground} />
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
       </Pressable>
     </View>
   )
@@ -354,8 +355,12 @@ function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
       onPress={onPress}
       style={styles.scrollButton}
     >
-      {edge == 'up' && <ChevronUpMark color={design.mutedForeground} />}
-      {edge == 'down' && <ChevronDownMark color={design.mutedForeground} />}
+      {edge == 'up' && (
+        <ChevronUpIcon color={design.mutedForeground} width={16} />
+      )}
+      {edge == 'down' && (
+        <ChevronDownIcon color={design.mutedForeground} width={16} />
+      )}
     </Pressable>
   )
 }

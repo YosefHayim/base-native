@@ -9,7 +9,7 @@ import { kitFiles, kitFolder } from './kit-files.mjs'
 // the other components. So what such a file creates exists twice.
 
 // Still create shared state in their own file. Take each off once it is moved.
-const SKIPPED_FOR_NOW = ['button', 'select']
+const SKIPPED_FOR_NOW = ['button']
 
 const componentList = readFileSync(
   join(kitFolder, 'kit-command/component-list.json'),
