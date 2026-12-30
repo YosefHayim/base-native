@@ -1,225 +1,46 @@
-import { useEffect, useEffectEvent, useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import { StyleSheet } from 'react-native'
 
-export type TypewriterSize = 'sm' | 'md' | 'lg'
-export type TypewriterVariant = 'default' | 'muted'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { TypedText, type TypewriterProps } from './typewriter-parts'
 
-interface TypewriterProps {
-  lines: readonly string[]
-  loop?: boolean
-  lettersPerSecond?: number
-  onFinish?: () => void
-  size?: TypewriterSize
-  variant?: TypewriterVariant
-  style?: StyleProp<ViewStyle>
-}
+export type { TypewriterSize, TypewriterVariant } from './typewriter-parts'
+export {
+  countShownLetters,
+  isLastStep,
+  moveOn,
+  typeFor,
+} from './typewriter-steps'
 
-interface TypingStep {
-  lineIndex: number
-  letterCount: number
-  isErasing: boolean
-}
-
-interface TypingPlan {
-  letterCounts: readonly number[]
-  isLooping: boolean
-}
-
-interface TypedLineProps {
-  line: string
-  letterCount: number
-  hasCaret: boolean
-  isCaretBlinking: boolean
-  size: TypewriterSize
-  variant: TypewriterVariant
-}
-
-interface CaretProps {
-  isBlinking: boolean
-}
-
-export function Typewriter({ lines, ...typing }: TypewriterProps) {
-  // Other words start from the first letter again.
-  return <TypedLines key={lines.join('\n')} lines={lines} {...typing} />
-}
-
-function TypedLines({
-  lines,
-  loop: isLooping = false,
-  lettersPerSecond = 28,
-  onFinish,
+export function Typewriter({
   size = 'md',
   variant = 'default',
   style,
+  ...settings
 }: TypewriterProps) {
   const styles = useStyles(createStyles)
-  const isMotionReduced = useReducedMotion()
-  const [letterCounts] = useState(lines.map(countLetters))
-  const [step, setStep] = useState(FIRST_STEP)
-
-  const plan = { letterCounts, isLooping }
-  const isLineTyped = step.letterCount == letterCounts[step.lineIndex]
-  const isStandingStill = isMotionReduced || isLastStep(step, plan)
-  const isAtEnd = isStandingStill && isLooping == false
-  const pauseMilliseconds = pickPause({ step, plan, lettersPerSecond })
-
-  const typeOnFrom = useEffectEvent(function typeOnFrom(
-    lastStep: TypingStep,
-    passedMilliseconds: number,
-  ) {
-    setStep(
-      typeFor({ step: lastStep, plan, lettersPerSecond, passedMilliseconds }),
-    )
-  })
-
-  useEffect(
-    function typeNextLetter() {
-      if (isStandingStill) {
-        return
-      }
-
-      const startedAt = Date.now()
-
-      const nextLetter = setTimeout(function showNextLetters() {
-        typeOnFrom(step, Date.now() - startedAt)
-      }, pauseMilliseconds)
-
-      return function stopTyping() {
-        clearTimeout(nextLetter)
-      }
-    },
-    [isStandingStill, pauseMilliseconds, step],
-  )
-
-  const tellTheEnd = useEffectEvent(function tellTheEnd() {
-    if (onFinish != null) {
-      onFinish()
-    }
-  })
-
-  useEffect(
-    function endOnce() {
-      if (isAtEnd) {
-        tellTheEnd()
-      }
-    },
-    [isAtEnd],
-  )
-
-  function showLine(line: string, lineIndex: number) {
-    const isCurrentLine = lineIndex == step.lineIndex
-
-    return (
-      <View
-        key={`${lineIndex} ${line}`}
-        style={isLooping && styles.lineInOnePlace}
-      >
-        <TypedLine
-          hasCaret={isCurrentLine && isStandingStill == false}
-          isCaretBlinking={isLineTyped}
-          letterCount={countShownLetters({
-            step,
-            plan,
-            lineIndex,
-            isMotionReduced,
-          })}
-          line={line}
-          size={size}
-          variant={variant}
-        />
-      </View>
-    )
+  const letters = {
+    sm: styles.lettersSmall,
+    md: styles.lettersMedium,
+    lg: styles.lettersLarge,
+  }
+  const inks = {
+    default: styles.defaultInk,
+    muted: styles.mutedInk,
   }
 
   return (
-    <View style={[styles.frame, style]}>
-      <View aria-hidden style={pickLinesLook(isLooping, styles)}>
-        {lines.map(showLine)}
-      </View>
-
-      <View style={styles.spokenFrame}>
-        <Text style={[pickLetters(size, styles), styles.untypedLetters]}>
-          {lines.join('\n')}
-        </Text>
-      </View>
-    </View>
+    <TypedText
+      {...settings}
+      caretStyle={styles.caret}
+      lettersStyle={[letters[size], inks[variant]]}
+      lineInOnePlaceStyle={styles.lineInOnePlace}
+      linesStyle={[styles.lines, settings.loop && styles.linesInOnePlace]}
+      spokenStyle={styles.spokenFrame}
+      style={[styles.frame, style]}
+      untypedStyle={styles.untypedLetters}
+    />
   )
 }
-
-function TypedLine({
-  line,
-  letterCount,
-  hasCaret,
-  isCaretBlinking,
-  size,
-  variant,
-}: TypedLineProps) {
-  const styles = useStyles(createStyles)
-  const letters = Array.from(line)
-  const typedLetters = letters.slice(0, letterCount).join('')
-  const untypedLetters = letters.slice(letterCount).join('')
-
-  // The letters to come are there without a colour. They hold the place, so a
-  // word never jumps to the next line while it is typed.
-  return (
-    <Text style={[pickLetters(size, styles), pickInk(variant, styles)]}>
-      {typedLetters}
-      {hasCaret && <Caret isBlinking={isCaretBlinking} />}
-      {hasCaret == false && <Text>{CARET_SPACE}</Text>}
-      <Text style={styles.untypedLetters}>{untypedLetters}</Text>
-    </Text>
-  )
-}
-
-function Caret({ isBlinking }: CaretProps) {
-  const styles = useStyles(createStyles)
-  const [isDark, setIsDark] = useState(false)
-
-  useEffect(
-    function blinkWhileWaiting() {
-      if (isBlinking == false) {
-        return
-      }
-
-      const blinking = setInterval(function switchLight() {
-        setIsDark(function turnOver(wasDark) {
-          return wasDark == false
-        })
-      }, BLINK_MILLISECONDS)
-
-      return function stopBlinking() {
-        clearInterval(blinking)
-        setIsDark(false)
-      }
-    },
-    [isBlinking],
-  )
-
-  if (isDark) {
-    return <Text>{CARET_SPACE}</Text>
-  }
-
-  return <Text style={styles.caret}>{CARET_SPACE}</Text>
-}
-
-const FIRST_STEP: TypingStep = {
-  lineIndex: 0,
-  letterCount: 0,
-  isErasing: false,
-}
-
-// A hair space with a colour behind it draws a thin caret inside a sentence on
-// every platform. The word joiners around it keep the word on one line.
-const CARET_SPACE = '\u2060\u200a\u2060'
-
-const BLINK_MILLISECONDS = 530
-const READING_MILLISECONDS = 1800
-const NEXT_LINE_MILLISECONDS = 320
-const ERASING_SPEED = 2
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -230,10 +51,11 @@ function createStyles(design: Design) {
       gap: design.actionGap,
       userSelect: 'none',
     },
+    // While looping, the lines take turns in one place.
     linesInOnePlace: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      userSelect: 'none',
+      gap: 0,
     },
     // Every line lies on the one before, so the highest one makes the space.
     lineInOnePlace: {
@@ -272,180 +94,13 @@ function createStyles(design: Design) {
     untypedLetters: {
       color: design.transparent,
     },
+    // The thin line that blinks.
     caret: {
       backgroundColor: design.primaryInk,
     },
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function pickLinesLook(isLooping: boolean, styles: Styles) {
-  if (isLooping) {
-    return styles.linesInOnePlace
-  }
-
-  return styles.lines
-}
-
-function pickLetters(size: TypewriterSize, styles: Styles) {
-  switch (size) {
-    case 'sm':
-      return styles.lettersSmall
-
-    case 'md':
-      return styles.lettersMedium
-
-    case 'lg':
-      return styles.lettersLarge
-  }
-}
-
-function pickInk(variant: TypewriterVariant, styles: Styles) {
-  switch (variant) {
-    case 'default':
-      return styles.defaultInk
-
-    case 'muted':
-      return styles.mutedInk
-  }
-}
-
-function countLetters(line: string): number {
-  return Array.from(line).length
-}
-
-export function isLastStep(step: TypingStep, plan: TypingPlan): boolean {
-  if (plan.letterCounts.length == 0) {
-    return true
-  }
-
-  if (plan.isLooping) {
-    return false
-  }
-
-  const isLastLine = step.lineIndex == plan.letterCounts.length - 1
-
-  return isLastLine && step.letterCount == plan.letterCounts[step.lineIndex]
-}
-
-export function moveOn(step: TypingStep, plan: TypingPlan): TypingStep {
-  const nextLine = {
-    lineIndex: (step.lineIndex + 1) % plan.letterCounts.length,
-    letterCount: 0,
-    isErasing: false,
-  }
-
-  if (step.isErasing && step.letterCount == 0) {
-    return nextLine
-  }
-
-  if (step.isErasing) {
-    return { ...step, letterCount: step.letterCount - 1 }
-  }
-
-  if (step.letterCount != plan.letterCounts[step.lineIndex]) {
-    return { ...step, letterCount: step.letterCount + 1 }
-  }
-
-  if (plan.isLooping) {
-    return { ...step, isErasing: true }
-  }
-
-  return nextLine
-}
-
-interface PauseChoice {
-  step: TypingStep
-  plan: TypingPlan
-  lettersPerSecond: number
-}
-
-function pickPause({ step, plan, lettersPerSecond }: PauseChoice): number {
-  const letterMilliseconds = 1000 / Math.max(lettersPerSecond, 1)
-
-  if (step.isErasing) {
-    return letterMilliseconds / ERASING_SPEED
-  }
-
-  const isLineTyped = step.letterCount == plan.letterCounts[step.lineIndex]
-
-  if (isLineTyped && plan.isLooping) {
-    return READING_MILLISECONDS
-  }
-
-  if (isLineTyped || step.letterCount == 0) {
-    return NEXT_LINE_MILLISECONDS
-  }
-
-  return letterMilliseconds
-}
-
-interface TypingTime extends PauseChoice {
-  passedMilliseconds: number
-}
-
-// A busy phone comes back late. Then every letter that is due by now appears at
-// once, so a text doesn't take longer on a slow phone.
-export function typeFor({
-  step,
-  plan,
-  lettersPerSecond,
-  passedMilliseconds,
-}: TypingTime): TypingStep {
-  let shownStep = moveOn(step, plan)
-  let millisecondsLeft =
-    passedMilliseconds - pickPause({ step, plan, lettersPerSecond })
-
-  while (isLastStep(shownStep, plan) == false) {
-    const pause = pickPause({ step: shownStep, plan, lettersPerSecond })
-
-    if (pause > millisecondsLeft) {
-      return shownStep
-    }
-
-    millisecondsLeft -= pause
-    shownStep = moveOn(shownStep, plan)
-  }
-
-  return shownStep
-}
-
-interface LineOnScreen {
-  step: TypingStep
-  plan: TypingPlan
-  lineIndex: number
-  isMotionReduced: boolean
-}
-
-export function countShownLetters({
-  step,
-  plan,
-  lineIndex,
-  isMotionReduced,
-}: LineOnScreen): number {
-  const wholeLine = plan.letterCounts[lineIndex] ?? 0
-
-  // Lines that share one place can't all stand still there, so the first does.
-  if (isMotionReduced && plan.isLooping && lineIndex > 0) {
-    return 0
-  }
-
-  if (isMotionReduced) {
-    return wholeLine
-  }
-
-  if (lineIndex == step.lineIndex) {
-    return step.letterCount
-  }
-
-  if (lineIndex < step.lineIndex && plan.isLooping == false) {
-    return wholeLine
-  }
-
-  return 0
 }
 
 prepareStyles(createStyles)
