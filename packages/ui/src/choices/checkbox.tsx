@@ -74,6 +74,9 @@ export function Checkbox({
         disabled={disabled}
         hitSlop={fingerMargin}
         nativeID={id}
+        // Android would fade the two lines of the check one by one, and show
+        // where they meet.
+        needsOffscreenAlphaCompositing={disabled}
         style={[
           styles.box,
           isFilled && styles.boxFilled,
