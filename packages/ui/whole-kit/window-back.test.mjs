@@ -7,7 +7,7 @@ import { kitFiles } from './kit-files.mjs'
 const WINDOWS_WITHOUT_FIELDS = [
   'feature-tour.tsx',
   'hint.tsx',
-  'image-viewer.tsx',
+  'image-viewer-parts.tsx',
   'reaction-picker.tsx',
   'source-peek-card.tsx',
   'theme-spread-layer.tsx',

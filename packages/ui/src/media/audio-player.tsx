@@ -1,262 +1,126 @@
-import { type ReactNode, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
 import {
-  Animated,
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { keepBetween } from '../device/keep-between'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { ListIcon } from '../icons/single/list-glyph'
 import { Text } from '../words-and-labels/text'
 import { AudioPlayerChapters } from './audio-player-chapters'
-import { usePlayingPosition } from './audio-player-clock'
 import { PlayPauseMark, SkipMark, TrackMark } from './audio-player-marks'
 import {
-  type AudioChapter,
+  AudioButton,
+  type AudioPlayerProps,
+  TurningButton,
+  useAudioPlayer,
+} from './audio-player-parts'
+import {
   BUTTON_GAP,
   BUTTON_SIDE,
-  findChapter,
   formatPlayTime,
-  needsLowerRow,
   PLAY_SIDE,
-  pickNextSpeed,
-  readTimeLeft,
   SIDE_REACH,
 } from './audio-player-rules'
 import { AudioPlayerVolume } from './audio-player-volume'
-import {
-  AudioPlayerWave,
-  describePlace,
-  PlayingDirection,
-  type Scrub,
-} from './audio-player-wave'
-import {
-  type AudioPlayerWords,
-  englishAudioPlayerWords,
-} from './audio-player-words'
+import { AudioPlayerWave, PlayingDirection } from './audio-player-wave'
 
 export type { AudioChapter } from './audio-player-rules'
 
-interface AudioPlayerProps {
-  levels: readonly number[]
-  seconds: number
-  position?: number
-  defaultPosition?: number
-  onSeek?: (seconds: number) => void
-  playing?: boolean
-  onPlayingChange?: (playing: boolean) => void
-  // Play was pressed, and the sound is still on its way.
-  busy?: boolean
-  // From 0, muted, to 1. Shown only together with onVolumeChange.
-  volume?: number
-  onVolumeChange?: (volume: number) => void
-  speed?: number
-  onSpeedChange?: (speed: number) => void
-  speeds?: readonly number[]
-  skipSeconds?: number
-  chapters?: readonly AudioChapter[]
-  onPrevious?: () => void
-  onNext?: () => void
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-  words?: SomeWords<AudioPlayerWords>
-}
-
-export function AudioPlayer({
-  levels,
-  seconds,
-  position,
-  defaultPosition = 0,
-  onSeek,
-  playing,
-  onPlayingChange,
-  busy = false,
-  volume = 1,
-  onVolumeChange,
-  speed,
-  onSpeedChange,
-  speeds = COMMON_SPEEDS,
-  skipSeconds = 15,
-  chapters = NO_CHAPTERS,
-  onPrevious,
-  onNext,
-  disabled = false,
-  style,
-  words: passedWords,
-}: AudioPlayerProps) {
-  const words = useWords('audioPlayer', englishAudioPlayerWords, passedWords)
-
+export function AudioPlayer(settings: AudioPlayerProps) {
+  const {
+    levels,
+    seconds,
+    busy = false,
+    volume = 1,
+    onVolumeChange,
+    onPrevious,
+    onNext,
+    disabled = false,
+    style,
+  } = settings
+  const player = useAudioPlayer(settings)
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const [isPlaying, changePlaying] = useOwnValue(
-    playing,
-    false,
-    onPlayingChange,
-  )
-  const [currentSpeed, setCurrentSpeed] = useOwnValue(speed, 1, onSpeedChange)
-  const [scrub, setScrub] = useState<Scrub | null>(null)
-  const [showsChapters, setShowsChapters] = useState(false)
-  const [width, setWidth] = useState(0)
-  const { fontScale } = useWindowDimensions()
-
-  const isHeard = isPlaying && busy == false
-
-  const { shown, moveTo } = usePlayingPosition({
-    position,
-    defaultPosition,
-    playing: isHeard,
-    seconds,
-    speed: currentSpeed,
-    updatesPerSecond: 20,
-    onEnd: function stopAtTheEnd() {
-      changePlaying(false)
-    },
-  })
-
-  const shownPosition = keepBetween(scrub?.position ?? shown, 0, seconds)
-  const chapter = findChapter(chapters, shownPosition)
-  const timeLeft = readTimeLeft({
-    seconds,
-    position: shownPosition,
-    speed: currentSpeed,
-  })
-
-  function seek(wanted: number) {
-    const next = keepBetween(wanted, 0, seconds)
-
-    moveTo(next)
-
-    if (onSeek != null) {
-      onSeek(next)
-    }
-  }
-
-  function togglePlaying() {
-    const isAtEnd = shownPosition >= seconds
-
-    if (isPlaying == false && isAtEnd) {
-      seek(0)
-    }
-
-    changePlaying(isPlaying == false)
-  }
-
-  function changeSpeed() {
-    const next = pickNextSpeed(speeds, currentSpeed)
-
-    setCurrentSpeed(next)
-  }
-
-  function skipBack() {
-    seek(shownPosition - skipSeconds)
-  }
-
-  function skipForward() {
-    seek(shownPosition + skipSeconds)
-  }
-
-  function toggleChapters() {
-    setShowsChapters(showsChapters == false)
-  }
-
-  function describeScrub() {
-    if (scrub == null) {
-      return ''
-    }
-
-    if (scrub.zoom < SEEN_ZOOM) {
-      return words.scrubHint
-    }
-
-    return `${scrub.zoom.toFixed(1)}× ${words.finer}`
-  }
-
-  let playWords = words.play
-  let valueText = describePlace(shownPosition, seconds)
-
-  if (isPlaying) {
-    playWords = words.pause
-  }
-
-  if (chapter != null) {
-    valueText = `${valueText}, ${chapter.title}`
-  }
-
-  const canSkip = skipSeconds > 0
-  const canChangeSpeed = speeds.length > 1
-  const hasChapters = chapters.length > 0
-  const hasSides = canChangeSpeed || hasChapters
-  const hasTracks = onPrevious != null || onNext != null
-
-  const moveButtonCount =
-    Number(onPrevious != null) + Number(onNext != null) + Number(canSkip) * 2
-  const sideWidth = BUTTON_SIDE * Math.max(fontScale, 1)
-  const hasLowerRow = needsLowerRow({ width, moveButtonCount, sideWidth })
-  const hasLowerTracks = hasLowerRow && canSkip && hasTracks
+  const { words, chapter } = player
 
   const speedSide = (
-    <View style={[styles.side, { minWidth: sideWidth }]}>
-      {canChangeSpeed && (
-        <SideButton
+    <View style={[styles.side, { minWidth: player.sideWidth }]}>
+      {player.canChangeSpeed && (
+        <AudioButton
           disabled={disabled}
-          label={words.speedNow(currentSpeed)}
-          onPress={changeSpeed}
+          label={words.speedNow(player.currentSpeed)}
+          onPress={player.changeSpeed}
+          style={styles.sideButton}
+          pressedStyle={styles.pressed}
         >
-          <Text style={styles.speed}>{currentSpeed}×</Text>
-        </SideButton>
+          <Text style={styles.speed}>{player.currentSpeed}×</Text>
+        </AudioButton>
       )}
     </View>
   )
+
   const chaptersSide = (
-    <View style={[styles.side, styles.lastSide, { minWidth: sideWidth }]}>
-      {hasChapters && (
-        <SideButton
+    <View
+      style={[styles.side, styles.lastSide, { minWidth: player.sideWidth }]}
+    >
+      {player.hasChapters && (
+        <AudioButton
           disabled={disabled}
-          expanded={showsChapters}
+          expanded={player.showsChapters}
           label={words.chapters}
-          onPress={toggleChapters}
+          onPress={player.toggleChapters}
+          style={[
+            styles.sideButton,
+            player.showsChapters && styles.openSideButton,
+          ]}
+          pressedStyle={styles.pressed}
         >
           <ListIcon color={design.foreground} width={20} />
-        </SideButton>
+        </AudioButton>
       )}
     </View>
   )
+
   const previousButton = onPrevious != null && (
-    <TrackButton
-      direction="back"
+    <AudioButton
       disabled={disabled}
       label={words.previous}
       onPress={onPrevious}
-    />
+      style={styles.moveButton}
+      pressedStyle={styles.pressed}
+    >
+      <TrackMark color={design.foreground} direction="back" side={TRACK_SIDE} />
+    </AudioButton>
   )
+
   const nextButton = onNext != null && (
-    <TrackButton
-      direction="forward"
+    <AudioButton
       disabled={disabled}
       label={words.next}
       onPress={onNext}
-    />
+      style={styles.moveButton}
+      pressedStyle={styles.pressed}
+    >
+      <TrackMark
+        color={design.foreground}
+        direction="forward"
+        side={TRACK_SIDE}
+      />
+    </AudioButton>
   )
 
-  function rememberWidth(event: LayoutChangeEvent) {
-    setWidth(event.nativeEvent.layout.width)
-  }
+  // Part of the drawing, so it keeps the size of the ring around it.
+  const secondsInRing = (
+    <Text allowFontScaling={false} style={styles.skipSeconds}>
+      {player.skipSeconds}
+    </Text>
+  )
 
   return (
     <View
-      onLayout={rememberWidth}
+      onLayout={player.rememberWidth}
       style={[styles.frame, disabled && styles.disabled, style]}
     >
       {chapter != null && (
@@ -267,92 +131,112 @@ export function AudioPlayer({
 
       <PlayingDirection>
         <AudioPlayerWave
-          chapters={chapters}
+          chapters={player.chapters}
           disabled={disabled}
           label={words.positionInRecording}
           levels={levels}
-          onScrub={setScrub}
-          onSeek={seek}
-          playing={isHeard}
-          position={shownPosition}
-          scrub={scrub}
+          onScrub={player.setScrub}
+          onSeek={player.seek}
+          playing={player.isHeard}
+          position={player.shownPosition}
+          scrub={player.scrub}
           seconds={seconds}
-          valueText={valueText}
+          valueText={player.valueText}
         />
 
         <View aria-hidden={true} style={styles.times}>
           <Text
             maxFontSizeMultiplier={MOST_TIME_GROWTH}
-            style={[styles.time, scrub != null && styles.heldTime]}
+            style={[styles.time, player.scrub != null && styles.heldTime]}
           >
-            {formatPlayTime(shownPosition)}
+            {formatPlayTime(player.shownPosition)}
           </Text>
           <Text
             maxFontSizeMultiplier={MOST_TIME_GROWTH}
             numberOfLines={1}
             style={[styles.time, styles.scrubWords]}
           >
-            {describeScrub()}
+            {player.scrubWords}
           </Text>
           <Text maxFontSizeMultiplier={MOST_TIME_GROWTH} style={styles.time}>
-            -{formatPlayTime(timeLeft)}
+            -{formatPlayTime(player.timeLeft)}
           </Text>
         </View>
       </PlayingDirection>
 
       <PlayingDirection style={styles.controls}>
-        {hasSides && hasLowerRow == false && speedSide}
+        {player.hasSides && player.hasLowerRow == false && speedSide}
 
         <View style={styles.middle}>
-          {hasLowerTracks == false && previousButton}
-          {canSkip && (
-            <SkipButton
+          {player.hasLowerTracks == false && previousButton}
+
+          {player.canSkip && (
+            <TurningButton
               direction="back"
               disabled={disabled}
-              label={words.skipBackBy(skipSeconds)}
-              onPress={skipBack}
-              seconds={skipSeconds}
-            />
+              label={words.skipBackBy(player.skipSeconds)}
+              onPress={player.skipBack}
+              style={styles.moveButton}
+              pressedStyle={styles.pressed}
+              ring={
+                <SkipMark
+                  color={design.foreground}
+                  direction="back"
+                  side={SKIP_SIDE}
+                />
+              }
+            >
+              {secondsInRing}
+            </TurningButton>
           )}
 
-          <Pressable
-            accessibilityLabel={playWords}
-            accessibilityRole="button"
-            aria-busy={isPlaying && busy}
+          <AudioButton
+            label={player.playWords}
+            busy={player.isPlaying && busy}
             disabled={disabled}
-            onPress={togglePlaying}
-            style={function pickPlayLook({ pressed }) {
-              return [styles.play, pressed && styles.pressedPlay]
-            }}
+            onPress={player.togglePlaying}
+            style={styles.play}
+            pressedStyle={styles.pressedPlay}
           >
             <PlayPauseMark
               color={design.primaryForeground}
               busy={busy}
-              playing={isPlaying}
-              side={30}
+              playing={player.isPlaying}
+              side={PLAY_MARK_SIDE}
             />
-          </Pressable>
+          </AudioButton>
 
-          {canSkip && (
-            <SkipButton
+          {player.canSkip && (
+            <TurningButton
               direction="forward"
               disabled={disabled}
-              label={words.skipForwardBy(skipSeconds)}
-              onPress={skipForward}
-              seconds={skipSeconds}
-            />
+              label={words.skipForwardBy(player.skipSeconds)}
+              onPress={player.skipForward}
+              style={styles.moveButton}
+              pressedStyle={styles.pressed}
+              ring={
+                <SkipMark
+                  color={design.foreground}
+                  direction="forward"
+                  side={SKIP_SIDE}
+                />
+              }
+            >
+              {secondsInRing}
+            </TurningButton>
           )}
-          {hasLowerTracks == false && nextButton}
+
+          {player.hasLowerTracks == false && nextButton}
         </View>
 
-        {hasSides && hasLowerRow == false && chaptersSide}
+        {player.hasSides && player.hasLowerRow == false && chaptersSide}
       </PlayingDirection>
 
-      {hasLowerRow && (
+      {player.hasLowerRow && (
         <PlayingDirection style={styles.lowerRow}>
           {speedSide}
-          {hasLowerTracks && previousButton}
-          {hasLowerTracks && nextButton}
+          {player.hasLowerTracks && previousButton}
+          {player.hasLowerTracks && nextButton}
           {chaptersSide}
         </PlayingDirection>
       )}
@@ -368,149 +252,21 @@ export function AudioPlayer({
         />
       )}
 
-      {showsChapters && (
+      {player.showsChapters && (
         <AudioPlayerChapters
-          chapters={chapters}
+          chapters={player.chapters}
           currentId={chapter?.id}
           disabled={disabled}
-          onSeek={seek}
+          onSeek={player.seek}
         />
       )}
     </View>
   )
 }
 
-interface SideButtonProps {
-  label: string
-  disabled: boolean
-  expanded?: boolean
-  onPress: () => void
-  children: ReactNode
-}
-
-function SideButton({
-  label,
-  disabled,
-  expanded,
-  onPress,
-  children,
-}: SideButtonProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-expanded={expanded}
-      disabled={disabled}
-      onPress={onPress}
-      style={function pickSideLook({ pressed }) {
-        return [
-          styles.sideButton,
-          expanded == true && styles.openSideButton,
-          pressed && styles.pressed,
-        ]
-      }}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface MoveButtonProps {
-  direction: 'back' | 'forward'
-  label: string
-  disabled: boolean
-  onPress: () => void
-}
-
-function TrackButton({ direction, label, disabled, onPress }: MoveButtonProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={function pickTrackLook({ pressed }) {
-        return [styles.moveButton, pressed && styles.pressed]
-      }}
-    >
-      <TrackMark color={design.foreground} direction={direction} side={26} />
-    </Pressable>
-  )
-}
-
-interface SkipButtonProps extends MoveButtonProps {
-  seconds: number
-}
-
-// The ring turns with every press, the way the time does.
-function SkipButton({
-  direction,
-  label,
-  disabled,
-  onPress,
-  seconds,
-}: SkipButtonProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-  const isMotionReduced = useReducedMotion()
-  const turn = useAnimatedValue(0)
-
-  let turnedDegrees = '50deg'
-
-  if (direction == 'back') {
-    turnedDegrees = '-50deg'
-  }
-
-  const rotate = turn.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', turnedDegrees],
-  })
-
-  function pressAndTurn() {
-    onPress()
-
-    if (isMotionReduced) {
-      return
-    }
-
-    turn.setValue(1)
-    Animated.spring(turn, {
-      toValue: 0,
-      speed: 14,
-      bounciness: 9,
-      useNativeDriver: canUseNativeDriver(),
-    }).start()
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={pressAndTurn}
-      style={function pickSkipLook({ pressed }) {
-        return [styles.moveButton, pressed && styles.pressed]
-      }}
-    >
-      <Animated.View style={{ transform: [{ rotate }] }}>
-        <SkipMark color={design.foreground} direction={direction} side={32} />
-      </Animated.View>
-      {/* Part of the drawing, so it keeps the size of the ring around it. */}
-      <Text allowFontScaling={false} style={styles.skipSeconds}>
-        {seconds}
-      </Text>
-    </Pressable>
-  )
-}
-
-const COMMON_SPEEDS = [1, 1.25, 1.5, 2]
-const NO_CHAPTERS: readonly AudioChapter[] = []
-const SEEN_ZOOM = 1.15
+const PLAY_MARK_SIDE = 30
+const SKIP_SIDE = 32
+const TRACK_SIDE = 26
 // Both times and the words between them share one line.
 const MOST_TIME_GROWTH = 1.4
 

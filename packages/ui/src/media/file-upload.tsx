@@ -1,68 +1,33 @@
+import { StyleSheet, View } from 'react-native'
+
 import {
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { keepBetween } from '../device/keep-between'
-import { useWords } from '../hooks/use-words'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { FileIcon } from '../icons/file-icon'
 import { CloseIcon } from '../icons/single/close-glyph'
 import { PlusIcon } from '../icons/single/plus-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-import { ArrivalLine } from './file-upload-line'
+import {
+  ArrivalLine,
+  type FileUploadProps,
+  readByteLabel,
+  UploadAddButton,
+  type UploadFile,
+  UploadList,
+  UploadRemoveButton,
+  UploadRetryButton,
+  UploadStatusText,
+} from './file-upload-parts'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    fileUpload: FileUploadWords
-  }
-}
-
-interface FileUploadWords {
-  removeFile: (fileName: string) => string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  removeFile: function writeRemoveFile(fileName: string) {
-    return `Remove ${fileName}`
-  },
-}
-
-export type UploadStatus = 'uploading' | 'complete' | 'failed'
-
-export interface UploadFile {
-  id: string
-  name: string
-  // Such as pdf or image. It picks the icon.
-  kind: string
-  byteCount: number
-  // From 0 to 100.
-  progress: number
-  status: UploadStatus
-  statusLabel: string
-}
-
-interface FileUploadProps {
-  prompt: string
-  hint: string
-  retryLabel: string
-  files: readonly UploadFile[]
-  onPress: () => void
-  onRemove: (fileId: string) => void
-  onRetry: (fileId: string) => void
-  disabled?: boolean
-  words?: SomeWords<FileUploadWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
+export {
+  readByteLabel,
+  readShownProgress,
+  type UploadFile,
+  type UploadStatus,
+} from './file-upload-parts'
 
 export function FileUpload({
   prompt,
@@ -70,91 +35,47 @@ export function FileUpload({
   retryLabel,
   files,
   onPress,
-  onRemove,
-  onRetry,
-  disabled = false,
-  words: passedWords,
   style,
-  entrance,
+  ...settings
 }: FileUploadProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const words = useWords('fileUpload', englishWords, passedWords)
-
-  function pickAddLook({ pressed }: PressableStateCallbackType) {
-    return [
-      styles.row,
-      styles.addRow,
-      pressed && styles.pressed,
-      disabled && styles.disabled,
-    ]
-  }
 
   return (
-    <Entrance preset={entrance} style={[styles.list, style]}>
-      <Pressable
-        accessibilityLabel={prompt}
-        accessibilityRole="button"
-        aria-disabled={disabled}
-        disabled={disabled}
-        style={pickAddLook}
+    <UploadList {...settings} style={[styles.list, style]}>
+      <UploadAddButton
+        label={prompt}
+        style={[styles.row, styles.addRow]}
+        pressedStyle={styles.pressed}
+        disabledStyle={styles.disabled}
         onPress={onPress}
       >
         <View style={styles.plusPlate}>
-          <PlusIcon color={design.foreground} width={16} />
+          <PlusIcon color={design.foreground} width={ICON_WIDTH} />
         </View>
 
         <View style={styles.words}>
           <Text style={styles.name}>{prompt}</Text>
           <Text style={styles.detail}>{hint}</Text>
         </View>
-      </Pressable>
+      </UploadAddButton>
 
       {files.map(function showFile(file) {
-        return (
-          <FileRow
-            key={file.id}
-            file={file}
-            isDisabled={disabled}
-            removeName={words.removeFile(file.name)}
-            retryLabel={retryLabel}
-            onRemove={onRemove}
-            onRetry={onRetry}
-          />
-        )
+        return <FileRow key={file.id} file={file} retryLabel={retryLabel} />
       })}
-    </Entrance>
+    </UploadList>
   )
 }
 
 interface FileRowProps {
   file: UploadFile
-  isDisabled: boolean
   retryLabel: string
-  removeName: string
-  onRemove: (fileId: string) => void
-  onRetry: (fileId: string) => void
 }
 
-function FileRow({
-  file,
-  isDisabled,
-  retryLabel,
-  removeName,
-  onRemove,
-  onRetry,
-}: FileRowProps) {
+function FileRow({ file, retryLabel }: FileRowProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
   const hasFailed = file.status == 'failed'
-
-  function handleRemovePress() {
-    onRemove(file.id)
-  }
-
-  function handleRetryPress() {
-    onRetry(file.id)
-  }
 
   return (
     <View style={styles.row}>
@@ -167,8 +88,7 @@ function FileRow({
 
         <View style={styles.statusAndSize}>
           <View style={styles.statusAndRetry}>
-            <Text
-              aria-live="polite"
+            <UploadStatusText
               style={[
                 styles.detail,
                 styles.status,
@@ -176,24 +96,17 @@ function FileRow({
               ]}
             >
               {file.statusLabel}
-            </Text>
+            </UploadStatusText>
 
             {hasFailed && (
-              <Pressable
-                accessibilityRole="button"
-                aria-disabled={isDisabled}
-                disabled={isDisabled}
-                hitSlop={FINGER_ROOM}
-                style={function pickRetryLook({ pressed }) {
-                  return [
-                    pressed && styles.pressed,
-                    isDisabled && styles.disabled,
-                  ]
-                }}
-                onPress={handleRetryPress}
+              <UploadRetryButton
+                fileId={file.id}
+                style={null}
+                pressedStyle={styles.pressed}
+                disabledStyle={styles.disabled}
               >
                 <Text style={styles.retry}>{retryLabel}</Text>
-              </Pressable>
+              </UploadRetryButton>
             )}
           </View>
 
@@ -201,62 +114,29 @@ function FileRow({
         </View>
       </View>
 
-      <Pressable
-        accessibilityLabel={removeName}
-        accessibilityRole="button"
-        aria-disabled={isDisabled}
-        disabled={isDisabled}
-        hitSlop={FINGER_ROOM}
-        style={function pickRemoveLook({ pressed }) {
-          return [
-            styles.remove,
-            pressed && styles.pressed,
-            isDisabled && styles.disabled,
-          ]
-        }}
-        onPress={handleRemovePress}
+      <UploadRemoveButton
+        file={file}
+        style={styles.remove}
+        pressedStyle={styles.pressed}
+        disabledStyle={styles.disabled}
       >
-        <CloseIcon color={design.mutedForeground} width={16} />
-      </Pressable>
+        <CloseIcon color={design.mutedForeground} width={ICON_WIDTH} />
+      </UploadRemoveButton>
 
       <ArrivalLine
-        fileName={file.name}
-        hasFailed={hasFailed}
-        progress={readShownProgress(file)}
+        file={file}
+        lineStyle={styles.line}
+        inkStyle={[styles.ink, hasFailed && styles.stoppedInk]}
       />
     </View>
   )
 }
 
-// A file that has arrived has its whole line, whatever number the app still has.
-export function readShownProgress({
-  status,
-  progress,
-}: Pick<UploadFile, 'status' | 'progress'>): number {
-  if (status == 'complete') {
-    return 100
-  }
-
-  return keepBetween(progress, 0, 100)
-}
-
-export function readByteLabel(byteCount: number): string {
-  if (byteCount < BYTES_IN_KILOBYTE) {
-    return `${byteCount} B`
-  }
-
-  if (byteCount < BYTES_IN_MEGABYTE) {
-    return `${Math.round(byteCount / BYTES_IN_KILOBYTE)} KB`
-  }
-
-  return `${Math.round(byteCount / BYTES_IN_MEGABYTE)} MB`
-}
-
-const BYTES_IN_KILOBYTE = 1024
-const BYTES_IN_MEGABYTE = BYTES_IN_KILOBYTE * 1024
-const FINGER_ROOM = 8
+const ICON_WIDTH = 16
+const PRESSED_OPACITY = 0.6
 // As large as the icon of a file, so every row starts its words in one line.
 const PLATE_SIDE = 40
+const LINE_HEIGHT = 2
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -275,7 +155,7 @@ function createStyles(design: Design) {
       backgroundColor: design.secondary,
     },
     pressed: {
-      opacity: 0.6,
+      opacity: PRESSED_OPACITY,
     },
     disabled: {
       opacity: design.disabledOpacity,
@@ -332,6 +212,22 @@ function createStyles(design: Design) {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
       borderRadius: design.radiusMedium,
+    },
+    // The line under a file, and the ink that shows how far it has arrived.
+    line: {
+      position: 'absolute',
+      start: 0,
+      end: 0,
+      bottom: 0,
+      height: LINE_HEIGHT,
+      backgroundColor: design.border,
+    },
+    ink: {
+      height: LINE_HEIGHT,
+      backgroundColor: design.foreground,
+    },
+    stoppedInk: {
+      backgroundColor: design.destructive,
     },
   })
 
