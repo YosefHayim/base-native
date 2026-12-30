@@ -1,42 +1,24 @@
-import { type ReactNode, useState } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import { drawFocusRing } from '../design/design'
 import {
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
-import {
-  putLink,
-  putPicture,
-  readActiveFormats,
-  removeLink,
-  toggleLineFormat,
-  toggleMark,
-} from './text-editors-changes'
 import { EditorField } from './text-editors-field'
-import { type EditorButtonName, EditorIcon } from './text-editors-icon'
-import type { EditorPicture } from './text-editors-letters'
+import type { EditorButtonName } from './text-editors-icon'
 import { EditorLinkForm } from './text-editors-link-form'
-import type { CanShowPicture } from './text-editors-pictures'
-import { TextEditorReading } from './text-editors-reading'
 import {
-  type EditorLevel,
-  EditorShareContext,
-  type EditorSize,
-  type EditorToolbarMode,
-  useEditorShare,
-} from './text-editors-share'
-import { type EditorWords, englishTextEditorsWords } from './text-editors-words'
-import { useEditorWriting } from './use-editor-writing'
+  EditorBox,
+  EditorButton,
+  type TextEditorProps,
+  type TextEditorStyleProps,
+} from './text-editors-parts'
+import { TextEditorReading } from './text-editors-reading'
+import { type EditorLevel, useEditorShare } from './text-editors-share'
 
 export type { EditorPicture } from './text-editors-letters'
 export { TextEditorReading } from './text-editors-reading'
@@ -46,27 +28,6 @@ export type {
   EditorToolbarMode,
 } from './text-editors-share'
 export type { EditorWords } from './text-editors-words'
-
-interface TextEditorProps {
-  children: ReactNode
-  words?: SomeWords<EditorWords>
-  size?: EditorSize
-  level?: EditorLevel
-  toolbar?: EditorToolbarMode
-  value?: string
-  defaultValue?: string
-  onChangeText?: (text: string) => void
-  // Opens the app's own picker. Null when nothing was chosen.
-  onPickImage?: () => Promise<EditorPicture | null>
-  canShowPicture?: CanShowPicture
-  placeholder?: string
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface TextEditorSurfaceProps {
-  style?: StyleProp<TextStyle>
-}
 
 interface TextEditorToolbarProps {
   style?: StyleProp<ViewStyle>
@@ -78,167 +39,31 @@ interface TextEditorTooltipProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface EditorButtonProps {
-  name: EditorButtonName
-}
-
-interface ButtonGroupProps {
-  names: readonly EditorButtonName[]
-}
-
-interface MousePress {
-  preventDefault: () => void
-}
-
-export function TextEditor({
-  children,
-  words: passedWords,
-  size = 'md',
-  level = 'basic',
-  toolbar = 'static',
-  value,
-  defaultValue = '',
-  onChangeText,
-  onPickImage,
-  canShowPicture,
-  placeholder,
-  style,
-  entrance,
-}: TextEditorProps) {
+export function TextEditor(settings: TextEditorProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('textEditors', englishTextEditorsWords, passedWords)
-  const editing = useEditorWriting({ value, defaultValue, onChangeText })
-  const [isReading, setIsReading] = useState(false)
-  const [isLinking, setIsLinking] = useState(false)
-  const [isPickingImage, setIsPickingImage] = useState(false)
-  const [isFocused, setIsFocused] = useState(false)
-
-  async function pickImage() {
-    if (onPickImage == null) {
-      return
-    }
-
-    setIsPickingImage(true)
-
-    try {
-      const picture = await onPickImage()
-
-      if (picture != null) {
-        editing.change(function addPicture(writing) {
-          return putPicture(writing, picture)
-        })
-      }
-    } finally {
-      setIsPickingImage(false)
-    }
-  }
-
-  function pressButton(name: EditorButtonName) {
-    switch (name) {
-      case 'read':
-        setIsLinking(false)
-        setIsReading(true)
-        // A field that goes away doesn’t say that it lost the focus.
-        setIsFocused(false)
-        return
-      case 'write':
-        setIsReading(false)
-        return
-      case 'undo':
-        editing.stepBack()
-        return
-      case 'redo':
-        editing.stepForward()
-        return
-      case 'link':
-        setIsLinking(isLinking == false)
-        return
-      case 'image':
-        pickImage()
-        return
-      case 'bold':
-      case 'italic':
-      case 'strike':
-      case 'code':
-        editing.change(function changeMark(writing) {
-          return toggleMark(writing, name)
-        })
-        return
-      default:
-        editing.change(function changeLines(writing) {
-          return toggleLineFormat(writing, name)
-        })
-    }
-  }
-
-  function addLink(address: string) {
-    setIsLinking(false)
-    editing.change(function linkWords(writing) {
-      return putLink(writing, address)
-    })
-  }
-
-  function takeLinkOff() {
-    setIsLinking(false)
-    editing.change(removeLink)
-  }
-
-  function closeLink() {
-    setIsLinking(false)
-    editing.change(function keepWriting(writing) {
-      return writing
-    })
-  }
 
   return (
-    <EditorShareContext
-      value={{
-        words: words,
-        size,
-        level,
-        toolbar,
-        placeholder,
-        fieldRef: editing.fieldRef,
-        writing: editing.writing,
-        placedChoice: editing.placedChoice,
-        activeFormats: readActiveFormats(editing.writing),
-        canUndo: editing.canUndo,
-        canRedo: editing.canRedo,
-        canPickImage: onPickImage != null,
-        canShowPicture,
-        isPickingImage,
-        isReading,
-        isLinking,
-        onChange: editing.handleChange,
-        onSelectionChange: editing.handleSelectionChange,
-        onPressButton: pressButton,
-        onAddLink: addLink,
-        onRemoveLink: takeLinkOff,
-        onCloseLink: closeLink,
-        onFocusChange: setIsFocused,
-      }}
-    >
-      <Entrance
-        preset={entrance}
-        style={[
-          styles.root,
-          isFocused && isReading == false && styles.rootFocused,
-          style,
-        ]}
-      >
-        {children}
-      </Entrance>
-    </EditorShareContext>
+    <EditorBox
+      settings={settings}
+      boxStyle={styles.root}
+      focusedStyle={styles.rootFocused}
+    />
   )
 }
 
-export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
+export function TextEditorSurface({ style }: TextEditorStyleProps) {
   const styles = useStyles(createStyles)
   const share = useEditorShare()
 
   if (share.isReading) {
+    let sizeStyle: ViewStyle = styles.surfaceMedium
+
+    if (share.size == 'sm') {
+      sizeStyle = styles.surfaceSmall
+    }
+
     return (
-      <View style={[styles.surface, pickSurfaceLook(share.size, styles)]}>
+      <View style={[styles.surface, sizeStyle]}>
         <TextEditorReading
           canShowPicture={share.canShowPicture}
           text={share.writing.text}
@@ -258,11 +83,16 @@ export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
 export function TextEditorToolbar({ style }: TextEditorToolbarProps) {
   const styles = useStyles(createStyles)
   const { level, canPickImage, isReading, toolbar } = useEditorShare()
+  const toolbarStyles = {
+    static: styles.toolbarStatic,
+    floating: styles.toolbarFloating,
+    contextual: null,
+  }
 
   return (
     <View
       accessibilityRole="toolbar"
-      style={[styles.toolbar, pickToolbarLook(toolbar, styles), style]}
+      style={[styles.toolbar, toolbarStyles[toolbar], style]}
     >
       <ButtonGroup names={MARK_BUTTONS[level]} />
       <ButtonGroup names={LIST_BUTTONS[level]} />
@@ -278,13 +108,26 @@ export function TextEditorToolbar({ style }: TextEditorToolbarProps) {
 }
 
 // On a narrow screen a whole group moves to the next line.
-function ButtonGroup({ names }: ButtonGroupProps) {
+function ButtonGroup({ names }: { names: readonly EditorButtonName[] }) {
   const styles = useStyles(createStyles)
+  const design = useDesign()
 
   return (
     <View style={styles.buttonGroup}>
       {names.map(function showButton(name) {
-        return <EditorButton key={name} name={name} />
+        return (
+          <EditorButton
+            key={name}
+            name={name}
+            style={styles.button}
+            faceStyle={styles.buttonFace}
+            hoveredStyle={styles.buttonHovered}
+            activeStyle={styles.buttonActive}
+            pressedStyle={styles.buttonPressed}
+            disabledStyle={styles.buttonDisabled}
+            iconColor={design.foreground}
+          />
+        )
       })}
     </View>
   )
@@ -315,102 +158,6 @@ export function TextEditorTooltip({
   )
 }
 
-function EditorButton({ name }: EditorButtonProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  const share = useEditorShare()
-  const isActive = isButtonOn(name, share)
-  const isDisabled = isButtonDisabled(name, share)
-  const webEvents = { onMouseDown: keepFocusInField }
-
-  function handlePress() {
-    share.onPressButton(name)
-  }
-
-  function pickFaceLook({ pressed, hovered }: ButtonState) {
-    return [
-      styles.buttonFace,
-      hovered && styles.buttonHovered,
-      isActive && styles.buttonActive,
-      pressed && styles.buttonPressed,
-      isDisabled && styles.buttonDisabled,
-    ]
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={share.words[name]}
-      accessibilityRole="button"
-      aria-disabled={isDisabled}
-      aria-selected={isActive}
-      aria-pressed={isActive}
-      disabled={isDisabled}
-      style={styles.button}
-      onPress={handlePress}
-      {...(Platform.OS == 'web' && webEvents)}
-    >
-      {function showFace(state) {
-        return (
-          <View style={pickFaceLook(state)}>
-            <EditorIcon color={design.foreground} name={name} />
-          </View>
-        )
-      }}
-    </Pressable>
-  )
-}
-
-interface ButtonState {
-  pressed: boolean
-  hovered?: boolean | undefined
-}
-
-type ButtonShare = Pick<
-  ReturnType<typeof useEditorShare>,
-  | 'activeFormats'
-  | 'canUndo'
-  | 'canRedo'
-  | 'isLinking'
-  | 'isPickingImage'
-  | 'isReading'
->
-
-function isButtonOn(name: EditorButtonName, share: ButtonShare): boolean {
-  if (share.isReading) {
-    return name == 'write'
-  }
-
-  if (name == 'link' && share.isLinking) {
-    return true
-  }
-
-  return share.activeFormats.some(function isActive(format) {
-    return format == name
-  })
-}
-
-function isButtonDisabled(name: EditorButtonName, share: ButtonShare): boolean {
-  if (share.isReading) {
-    return name != 'write'
-  }
-
-  switch (name) {
-    case 'undo':
-      return share.canUndo == false
-    case 'redo':
-      return share.canRedo == false
-    case 'image':
-      return share.isPickingImage
-    default:
-      return false
-  }
-}
-
-// A press with the mouse would take the caret out of the field.
-function keepFocusInField(press: MousePress) {
-  press.preventDefault()
-}
-
 const MARK_BUTTONS: Record<EditorLevel, readonly EditorButtonName[]> = {
   basic: ['heading', 'bold', 'italic'],
   advanced: ['heading', 'bold', 'italic', 'strike', 'code'],
@@ -420,27 +167,6 @@ const LIST_BUTTONS: Record<EditorLevel, readonly EditorButtonName[]> = {
   basic: ['bulletList', 'orderedList'],
   advanced: ['bulletList', 'orderedList', 'quote'],
 }
-
-function pickSurfaceLook(size: EditorSize, styles: Styles) {
-  if (size == 'sm') {
-    return styles.surfaceSmall
-  }
-
-  return styles.surfaceMedium
-}
-
-function pickToolbarLook(toolbar: EditorToolbarMode, styles: Styles) {
-  switch (toolbar) {
-    case 'static':
-      return styles.toolbarStatic
-    case 'floating':
-      return styles.toolbarFloating
-    case 'contextual':
-      return null
-  }
-}
-
-type Styles = ReturnType<typeof createStyles>
 
 const TOUCH_SIZE = 44
 

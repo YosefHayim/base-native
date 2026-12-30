@@ -1,407 +1,89 @@
-import { type ComponentRef, type ReactNode, useRef } from 'react'
+import { StyleSheet } from 'react-native'
+
 import {
-  type AccessibilityActionEvent,
-  type KeyDownEvent,
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import {
+  BottomStartKey,
+  DeleteKey,
+  DigitKey,
+  KeypadBox,
+  KeypadRow,
+  type NumberKeypadProps,
+} from './number-keypad-parts'
 
-interface NumberKeypadWords {
-  keypad: string
-  decimalSign: string
-  delete: string
-  deleteEverything: string
-}
+export {
+  type KeypadExtraKey,
+  type KeypadKind,
+  type KeypadRules,
+  type KeypadSize,
+  typeOnKeypad,
+} from './number-keypad-parts'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    numberKeypad: NumberKeypadWords
-  }
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  keypad: 'Number keypad',
-  decimalSign: 'Decimal sign',
-  delete: 'Delete',
-  deleteEverything: 'Delete everything',
-}
-
-export type KeypadKind = 'amount' | 'code'
-export type KeypadSize = 'sm' | 'md' | 'lg'
-
-export interface KeypadExtraKey {
-  label: string
-  icon?: ReactNode
-  onPress: () => void
-}
-
-export interface KeypadRules {
-  kind: KeypadKind
-  hasDecimals: boolean
-  maxLength?: number | undefined
-}
-
-interface NumberKeypadProps {
-  value?: string
-  defaultValue?: string
-  onValueChange?: (nextValue: string) => void
-  onComplete?: (code: string) => void
-  kind?: KeypadKind
-  maxLength?: number
-  decimalSign?: string
-  extraKey?: KeypadExtraKey
-  size?: KeypadSize
-  disabled?: boolean
-  label?: string
-  words?: SomeWords<NumberKeypadWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface KeypadKeyProps {
-  label: string
-  size: KeypadSize
-  isDigit?: boolean
-  disabled: boolean
-  onPress: () => void
-  onHold?: () => void
-  holdLabel?: string
-  children: ReactNode
-}
-
-interface KeyFaceProps {
-  pressed: boolean
-}
-
-export function NumberKeypad({
-  value,
-  defaultValue = '',
-  onValueChange,
-  onComplete,
-  kind = 'amount',
-  maxLength,
-  decimalSign = '.',
-  extraKey,
-  size = 'md',
-  disabled = false,
-  label,
-  words: passedWords,
-  style,
-  entrance,
-}: NumberKeypadProps) {
-  const words = useWords('numberKeypad', englishWords, {
-    ...passedWords,
-    keypad: label ?? passedWords?.keypad,
-  })
+export function NumberKeypad(settings: NumberKeypadProps) {
   const styles = useStyles(createStyles)
-  const isRightToLeft = useRightToLeft()
-  const keypadRef = useRef<ComponentRef<typeof View>>(null)
-  const [shownValue, changeValue] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
+  const design = useDesign()
+  const size = settings.size ?? 'md'
 
-  const hasDecimals = kind == 'amount' && extraKey == null
-  const rowLooks = [styles.row, isRightToLeft && styles.rowKeptLeftToRight]
-  const digitLooks = [styles.digit, pickDigitSize(size, styles)]
-
-  function pressKey(key: string) {
-    const nextValue = typeOnKeypad(shownValue, key, {
-      kind,
-      hasDecimals,
-      maxLength,
-    })
-
-    if (nextValue == shownValue) {
-      return
-    }
-
-    changeValue(nextValue)
-
-    if (kind == 'code' && nextValue.length == maxLength) {
-      onComplete?.(nextValue)
-    }
+  const sizes = {
+    sm: { key: styles.keySmall, digit: styles.digitSmall },
+    md: { key: styles.keyMedium, digit: styles.digitMedium },
+    lg: { key: styles.keyLarge, digit: styles.digitLarge },
   }
-
-  function pressDelete() {
-    pressKey('Backspace')
+  const digitStyle = [styles.digit, sizes[size].digit]
+  const plainKey = {
+    style: [styles.key, sizes[size].key],
+    pressedStyle: styles.pressedKey,
   }
-
-  function clearValue() {
-    changeValue('')
-  }
-
-  function typeOnRealKeyboard(event: KeyDownEvent) {
-    const { key, altKey, ctrlKey, metaKey } = event.nativeEvent
-
-    if (disabled || altKey || ctrlKey || metaKey) {
-      return
-    }
-
-    if (KEYBOARD_KEYS.includes(key) == false) {
-      return
-    }
-
-    pressKey(key)
-
-    // Enter must not press the last key again, so the focus moves off that key.
-    if (Platform.OS == 'web') {
-      keypadRef.current?.focus()
-    }
+  const digitKey = {
+    style: [styles.key, sizes[size].key, styles.digitPlate],
+    pressedStyle: [styles.pressedKey, styles.pressedDigitPlate],
   }
 
   function showDigit(digit: string) {
-    function pressDigit() {
-      pressKey(digit)
-    }
-
     return (
-      <KeypadKey
-        disabled={disabled}
-        isDigit={true}
+      <DigitKey
+        {...digitKey}
         key={digit}
-        label={digit}
-        onPress={pressDigit}
-        size={size}
-      >
-        <Text style={digitLooks}>{digit}</Text>
-      </KeypadKey>
+        digit={digit}
+        wordsStyle={digitStyle}
+      />
     )
   }
 
-  function showBottomStartKey() {
-    if (extraKey != null) {
-      return (
-        <KeypadKey
-          disabled={disabled}
-          label={extraKey.label}
-          onPress={extraKey.onPress}
-          size={size}
-        >
-          {extraKey.icon ?? (
-            <Text numberOfLines={1} style={styles.extraLabel}>
-              {extraKey.label}
-            </Text>
-          )}
-        </KeypadKey>
-      )
-    }
-
-    if (hasDecimals == false) {
-      return <View style={styles.emptyPlace} />
-    }
-
-    function pressDecimalSign() {
-      pressKey('.')
-    }
-
+  function showRow(digits: readonly string[]) {
     return (
-      <KeypadKey
-        disabled={disabled}
-        label={words.decimalSign}
-        onPress={pressDecimalSign}
-        size={size}
-      >
-        <Text style={digitLooks}>{decimalSign}</Text>
-      </KeypadKey>
+      <KeypadRow style={styles.row} mirroredStyle={styles.rowKeptLeftToRight}>
+        {digits.map(showDigit)}
+      </KeypadRow>
     )
   }
 
   return (
-    <Entrance preset={entrance} style={[styles.outside, style]}>
-      <View
-        accessibilityLabel={words.keypad}
-        onKeyDown={typeOnRealKeyboard}
-        ref={keypadRef}
-        role="group"
-        style={[styles.keypad, disabled && styles.disabled]}
-        tabIndex={-1}
-      >
-        <View style={rowLooks}>{['1', '2', '3'].map(showDigit)}</View>
-        <View style={rowLooks}>{['4', '5', '6'].map(showDigit)}</View>
-        <View style={rowLooks}>{['7', '8', '9'].map(showDigit)}</View>
-
-        <View style={rowLooks}>
-          {showBottomStartKey()}
-          {showDigit('0')}
-
-          <KeypadKey
-            disabled={disabled}
-            holdLabel={words.deleteEverything}
-            label={words.delete}
-            onHold={clearValue}
-            onPress={pressDelete}
-            size={size}
-          >
-            <DeleteMark />
-          </KeypadKey>
-        </View>
-      </View>
-    </Entrance>
-  )
-}
-
-function KeypadKey({
-  label,
-  size,
-  isDigit = false,
-  disabled,
-  onPress,
-  onHold,
-  holdLabel,
-  children,
-}: KeypadKeyProps) {
-  const styles = useStyles(createStyles)
-
-  function pickKeyLooks({ pressed }: KeyFaceProps) {
-    return [
-      styles.key,
-      pickKeySize(size, styles),
-      isDigit && styles.digitPlate,
-      pressed && styles.pressedKey,
-      pressed && isDigit && styles.pressedDigitPlate,
-    ]
-  }
-
-  function runScreenReaderAction(event: AccessibilityActionEvent) {
-    if (event.nativeEvent.actionName == 'longpress') {
-      onHold?.()
-      return
-    }
-
-    onPress()
-  }
-
-  return (
-    <Pressable
-      accessibilityActions={listKeyActions(holdLabel)}
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-disabled={disabled}
-      disabled={disabled}
-      onAccessibilityAction={runScreenReaderAction}
-      onLongPress={onHold}
-      onPress={onPress}
-      style={pickKeyLooks}
+    <KeypadBox
+      settings={settings}
+      frameStyle={[styles.outside, settings.style]}
+      style={[styles.keypad, settings.disabled && styles.disabled]}
     >
-      {children}
-    </Pressable>
+      {showRow(['1', '2', '3'])}
+      {showRow(['4', '5', '6'])}
+      {showRow(['7', '8', '9'])}
+
+      <KeypadRow style={styles.row} mirroredStyle={styles.rowKeptLeftToRight}>
+        <BottomStartKey
+          {...plainKey}
+          signStyle={digitStyle}
+          wordsStyle={styles.extraLabel}
+          emptyStyle={styles.emptyPlace}
+        />
+        {showDigit('0')}
+        <DeleteKey {...plainKey} markColor={design.foreground} />
+      </KeypadRow>
+    </KeypadBox>
   )
-}
-
-function DeleteMark() {
-  const design = useDesign()
-
-  return (
-    <Svg fill="none" height={24} viewBox="0 0 24 24" width={24}>
-      <Path
-        d="M9 5.5h9.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9L3 12Z"
-        stroke={design.foreground}
-        strokeLinejoin="round"
-        strokeWidth={1.6}
-      />
-      <Path
-        d="M11.5 9.5l5 5M16.5 9.5l-5 5"
-        stroke={design.foreground}
-        strokeLinecap="round"
-        strokeWidth={1.6}
-      />
-    </Svg>
-  )
-}
-
-const KEYBOARD_KEYS: readonly string[] = [
-  '0',
-  '1',
-  '2',
-  '3',
-  '4',
-  '5',
-  '6',
-  '7',
-  '8',
-  '9',
-  '.',
-  ',',
-  'Backspace',
-]
-
-const MOST_DECIMALS = 2
-
-export function typeOnKeypad(
-  value: string,
-  key: string,
-  rules: KeypadRules,
-): string {
-  switch (key) {
-    case 'Backspace':
-      return value.slice(0, -1)
-
-    case '.':
-    case ',':
-      return addDecimalSign(value, rules.hasDecimals)
-
-    default:
-      return addDigit(value, key, rules)
-  }
-}
-
-function addDecimalSign(value: string, hasDecimals: boolean): string {
-  if (hasDecimals == false || value.includes('.')) {
-    return value
-  }
-
-  if (value == '') {
-    return '0.'
-  }
-
-  return `${value}.`
-}
-
-function addDigit(value: string, digit: string, rules: KeypadRules): string {
-  const decimals = value.split('.')[1]
-
-  if (decimals != null) {
-    if (decimals.length >= MOST_DECIMALS) {
-      return value
-    }
-
-    return value + digit
-  }
-
-  if (rules.kind == 'amount' && value == '0') {
-    return digit
-  }
-
-  if (rules.maxLength != null && value.length >= rules.maxLength) {
-    return value
-  }
-
-  return value + digit
-}
-
-function listKeyActions(holdLabel: string | undefined) {
-  if (holdLabel == null) {
-    return []
-  }
-
-  return [{ name: 'longpress', label: holdLabel }]
 }
 
 function createStyles(design: Design) {
@@ -476,34 +158,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function pickKeySize(size: KeypadSize, styles: Styles) {
-  switch (size) {
-    case 'sm':
-      return styles.keySmall
-
-    case 'md':
-      return styles.keyMedium
-
-    case 'lg':
-      return styles.keyLarge
-  }
-}
-
-function pickDigitSize(size: KeypadSize, styles: Styles) {
-  switch (size) {
-    case 'sm':
-      return styles.digitSmall
-
-    case 'md':
-      return styles.digitMedium
-
-    case 'lg':
-      return styles.digitLarge
-  }
 }
 
 prepareStyles(createStyles)
