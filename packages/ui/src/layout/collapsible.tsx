@@ -1,126 +1,36 @@
-import { type ReactNode, useContext } from 'react'
+import { StyleSheet } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { type CollapsibleOpen, SharedCollapsibleOpen } from './collapsible-open'
+  CollapsibleBox,
+  CollapsibleButton,
+  type CollapsibleContentProps,
+  CollapsiblePanel,
+  type CollapsibleProps,
+  type CollapsibleTriggerProps,
+} from './collapsible-parts'
 
-interface CollapsibleProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  disabled?: boolean
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface CollapsibleTriggerProps {
-  children: ReactNode
-  label?: string
-  style?: StyleProp<ViewStyle>
-}
-
-interface CollapsibleContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function Collapsible({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  disabled = false,
-  children,
-  style,
-  entrance,
-}: CollapsibleProps) {
+export function Collapsible({ style, ...settings }: CollapsibleProps) {
   const styles = useStyles(createStyles)
-  const [isOpen, setIsOpen] = useOwnValue(open, defaultOpen, onOpenChange)
 
-  function changeOpen(nextOpen: boolean) {
-    if (disabled) {
-      return
-    }
+  return <CollapsibleBox {...settings} style={[styles.root, style]} />
+}
 
-    setIsOpen(nextOpen)
-  }
-
-  const openFlags: CollapsibleOpen = {
-    isOpen,
-    isDisabled: disabled,
-    changeOpen,
-  }
+export function CollapsibleTrigger(settings: CollapsibleTriggerProps) {
+  const styles = useStyles(createStyles)
 
   return (
-    <Entrance preset={entrance}>
-      <SharedCollapsibleOpen value={openFlags}>
-        <View style={[styles.root, style]}>{children}</View>
-      </SharedCollapsibleOpen>
-    </Entrance>
+    <CollapsibleButton
+      {...settings}
+      buttonStyle={styles.trigger}
+      disabledStyle={styles.disabled}
+      pressedStyle={styles.pressed}
+    />
   )
 }
 
-export function CollapsibleTrigger({
-  children,
-  label,
-  style,
-}: CollapsibleTriggerProps) {
-  const styles = useStyles(createStyles)
-  const openFlags = useCollapsibleOpen()
-  const restingLook = pickTriggerLook(openFlags.isDisabled, style, styles)
-
-  function pickPressedLook({ pressed }: { pressed: boolean }) {
-    if (pressed) {
-      return [restingLook, styles.pressed]
-    }
-
-    return restingLook
-  }
-
-  function handleTriggerPress() {
-    const nextOpen = openFlags.isOpen == false
-
-    openFlags.changeOpen(nextOpen)
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-disabled={openFlags.isDisabled}
-      aria-expanded={openFlags.isOpen}
-      disabled={openFlags.isDisabled}
-      onPress={handleTriggerPress}
-      style={pickPressedLook}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-export function CollapsibleContent({
-  children,
-  style,
-}: CollapsibleContentProps) {
-  const openFlags = useCollapsibleOpen()
-
-  if (openFlags.isOpen == false) {
-    return null
-  }
-
-  if (style == null) {
-    return <View>{children}</View>
-  }
-
-  return <View style={style}>{children}</View>
+export function CollapsibleContent(settings: CollapsibleContentProps) {
+  return <CollapsiblePanel {...settings} />
 }
 
 const PRESSED_OPACITY = 0.6
@@ -145,30 +55,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-type Styles = ReturnType<typeof createStyles>
-
-function useCollapsibleOpen(): CollapsibleOpen {
-  const openFlags = useContext(SharedCollapsibleOpen)
-
-  if (openFlags == null) {
-    throw new Error('Collapsible parts must sit inside Collapsible')
-  }
-
-  return openFlags
-}
-
-function pickTriggerLook(
-  isDisabled: boolean,
-  style: StyleProp<ViewStyle> | undefined,
-  styles: Styles,
-) {
-  if (isDisabled) {
-    return [styles.trigger, styles.disabled, style]
-  }
-
-  return [styles.trigger, style]
 }
 
 prepareStyles(createStyles)

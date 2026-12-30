@@ -1,87 +1,121 @@
-import { useEffect, useRef, useState } from 'react'
 import {
   Pressable,
   type PressableStateCallbackType,
   ScrollView,
-  type StyleProp,
   StyleSheet,
   View,
-  type ViewInstance,
-  type ViewStyle,
 } from 'react-native'
+
 import { Button } from '../buttons/button'
-import { type ButtonStatus, StatusButton } from '../buttons/status-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
+import { StatusButton } from '../buttons/status-button'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
-import { focusFirstButton } from '../device/undo-focus'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useShare } from '../hooks/use-spring'
-import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon } from '../icons/icon'
 import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { UndoIcon } from '../icons/single/undo-glyph'
 import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
 import { RisingWindow } from './rising-window'
+import { listChangeLabels } from './section-footer-changes'
 import {
-  listChangeIds,
-  listChangeLabels,
-  pickFooterView,
   type SectionFooterChange,
-} from './section-footer-changes'
+  type SectionFooterProps,
+  TurningArrow,
+  useReadingArrow,
+  useSectionFooter,
+  useSectionFooterWords,
+} from './section-footer-parts'
 
-export type { SectionFooterChange } from './section-footer-changes'
+export type { SectionFooterChange } from './section-footer-parts'
+export { englishWords } from './section-footer-words'
 
-interface SectionFooterWords extends Pick<SharedWords, 'undo' | 'tryAgain'> {
-  changes: (count: number) => string
-  save: string
-  saved: string
-  notSaved: string
-  undoAll: string
-  undoChange: (label: string) => string
-}
+// Nobody has to remember what they touched: the bar rises with the first change,
+// shows it from old to new, and takes back any one of them.
+export function SectionFooter(settings: SectionFooterProps) {
+  const { note, style, entrance } = settings
+  const styles = useStyles(createStyles)
+  const { barRef, ...footer } = useSectionFooter(settings)
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    sectionFooter: SectionFooterWords
-  }
-}
+  return (
+    <Entrance preset={entrance} style={styles.fill}>
+      <View style={[styles.footer, style]}>
+        <RisingWindow isOpen={footer.view != 'rest'}>
+          <View ref={barRef} style={styles.bar}>
+            <CrossFade name={footer.sheetName}>
+              {footer.view == 'saved' && (
+                <View style={styles.saved}>
+                  <CheckMark />
+                  <Text style={styles.strong}>{footer.savedWords}</Text>
+                </View>
+              )}
 
-export const englishWords = {
-  changes(count: number) {
-    if (count == 1) {
-      return '1 change'
-    }
+              {footer.view != 'saved' && (
+                <View>
+                  <RisingWindow followsContent isOpen={footer.isListOpen}>
+                    <ScrollView style={styles.list}>
+                      {footer.changes.map(function toRow(change) {
+                        return (
+                          <ChangeRow
+                            change={change}
+                            isSaving={footer.isSending}
+                            key={change.id}
+                            onUndo={footer.undoOne}
+                          />
+                        )
+                      })}
+                    </ScrollView>
+                  </RisingWindow>
 
-    return `${count} changes`
-  },
-  save: 'Save',
-  saved: 'Saved',
-  notSaved: 'Not saved, please try again',
-  // Only heard, with a screen reader.
-  undoAll: 'Undo all changes',
-  undoChange(label: string) {
-    return `Undo ${label}`
-  },
-}
+                  <View style={styles.line}>
+                    <Summary
+                      changes={footer.changes}
+                      isListOpen={footer.isListOpen}
+                      onToggleList={footer.toggleList}
+                    />
 
-interface SectionFooterProps {
-  changes: readonly SectionFooterChange[]
-  // One id from the list, or every id for "undo all".
-  onUndo: (changeIds: readonly string[]) => void
-  onSave: () => ScreenAnswer | Promise<ScreenAnswer>
-  // Stands here while nothing is changed, such as who saved last.
-  note?: string
-  words?: SomeWords<SectionFooterWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+                    <View style={styles.answers}>
+                      <Button
+                        disabled={footer.isSending}
+                        entrance="none"
+                        icon={<UndoIcon height={18} width={18} />}
+                        label={footer.undoWords}
+                        onPress={footer.undoAll}
+                        size="icon"
+                        variant="ghost"
+                      />
+
+                      <StatusButton
+                        entrance="none"
+                        label={footer.saveWords}
+                        onPress={footer.save}
+                        status={footer.saveStatus}
+                        style={styles.save}
+                      />
+                    </View>
+                  </View>
+
+                  {footer.problem != null && (
+                    <Text style={styles.problem}>{footer.problem.message}</Text>
+                  )}
+                </View>
+              )}
+            </CrossFade>
+          </View>
+        </RisingWindow>
+
+        {note != null && (
+          <RisingWindow isOpen={footer.view == 'rest'}>
+            <Text style={styles.note}>{note}</Text>
+          </RisingWindow>
+        )}
+
+        <Announcement words={footer.spokenWords} />
+      </View>
+    </Entrance>
+  )
 }
 
 interface ChangeProps {
@@ -99,200 +133,10 @@ interface SummaryProps {
   onToggleList: () => void
 }
 
-// Nobody has to remember what they touched: the bar rises with the first change,
-// shows it from old to new, and takes back any one of them.
-export function SectionFooter({
-  changes,
-  onUndo,
-  onSave,
-  note,
-  words: passedWords,
-  style,
-  entrance,
-}: SectionFooterProps) {
-  const words = useWords('sectionFooter', englishWords, passedWords)
-  const styles = useStyles(createStyles)
-  const barRef = useRef<ViewInstance | null>(null)
-  const [isListOpen, setIsListOpen] = useState(false)
-  const [hasJustSaved, setHasJustSaved] = useState(false)
-  const [shownChanges, setShownChanges] = useState(changes)
-  const { isSending, problem, clearProblem, send } = useScreenSend(
-    words.notSaved,
-  )
-
-  const view = pickFooterView({
-    changeCount: changes.length,
-    isSaving: isSending,
-    hasJustSaved,
-  })
-  const hasSeveral = shownChanges.length > 1
-
-  // While the bar leaves, it keeps the last changes instead of an empty line.
-  if (changes.length > 0 && changes != shownChanges) {
-    setShownChanges(changes)
-  }
-
-  if (isListOpen && (view != 'changed' || changes.length == 1)) {
-    setIsListOpen(false)
-  }
-
-  useEffect(
-    function sinkAfterAMoment() {
-      if (hasJustSaved == false) {
-        return
-      }
-
-      const moment = setTimeout(function forgetGoodNews() {
-        setHasJustSaved(false)
-      }, SAVED_MILLISECONDS)
-
-      return function stopWaiting() {
-        clearTimeout(moment)
-      }
-    },
-    [hasJustSaved],
-  )
-
-  async function askAppToSave() {
-    const foundProblem = await onSave()
-
-    if (foundProblem == null) {
-      setHasJustSaved(true)
-    }
-
-    return foundProblem
-  }
-
-  function save() {
-    setHasJustSaved(false)
-    void send(askAppToSave)
-  }
-
-  function undoAll() {
-    clearProblem()
-    onUndo(listChangeIds(changes))
-  }
-
-  function undoOne(changeId: string) {
-    clearProblem()
-    onUndo([changeId])
-    // The pressed row leaves, and the keyboard goes on from the bar.
-    focusFirstButton(barRef.current)
-  }
-
-  function toggleList() {
-    setIsListOpen(isListOpen == false)
-  }
-
-  let undoLabel = words.undoAll
-  let saveWords = words.save
-  let saveStatus: ButtonStatus = 'idle'
-  let spokenWords = ''
-
-  if (hasSeveral == false) {
-    undoLabel = words.undo
-  }
-
-  if (isSending) {
-    saveStatus = 'loading'
-  }
-
-  if (view == 'changed') {
-    spokenWords = words.changes(shownChanges.length)
-  }
-
-  if (view == 'saved') {
-    spokenWords = words.saved
-  }
-
-  if (problem != null) {
-    saveWords = words.tryAgain
-    spokenWords = problem.message
-  }
-
-  return (
-    <Entrance preset={entrance} style={styles.fill}>
-      <View style={[styles.footer, style]}>
-        <RisingWindow isOpen={view != 'rest'}>
-          <View ref={barRef} style={styles.bar}>
-            <CrossFade name={pickSheet(view)}>
-              {view == 'saved' && (
-                <View style={styles.saved}>
-                  <CheckMark />
-                  <Text style={styles.strong}>{words.saved}</Text>
-                </View>
-              )}
-
-              {view != 'saved' && (
-                <View>
-                  <RisingWindow followsContent isOpen={isListOpen}>
-                    <ScrollView style={styles.list}>
-                      {shownChanges.map(function toRow(change) {
-                        return (
-                          <ChangeRow
-                            change={change}
-                            isSaving={isSending}
-                            key={change.id}
-                            onUndo={undoOne}
-                          />
-                        )
-                      })}
-                    </ScrollView>
-                  </RisingWindow>
-
-                  <View style={styles.line}>
-                    <Summary
-                      changes={shownChanges}
-                      isListOpen={isListOpen}
-                      onToggleList={toggleList}
-                    />
-
-                    <View style={styles.answers}>
-                      <Button
-                        disabled={isSending}
-                        entrance="none"
-                        icon={<UndoIcon height={18} width={18} />}
-                        label={undoLabel}
-                        onPress={undoAll}
-                        size="icon"
-                        variant="ghost"
-                      />
-
-                      <StatusButton
-                        entrance="none"
-                        label={saveWords}
-                        onPress={save}
-                        status={saveStatus}
-                        style={styles.save}
-                      />
-                    </View>
-                  </View>
-
-                  {problem != null && (
-                    <Text style={styles.problem}>{problem.message}</Text>
-                  )}
-                </View>
-              )}
-            </CrossFade>
-          </View>
-        </RisingWindow>
-
-        {note != null && (
-          <RisingWindow isOpen={view == 'rest'}>
-            <Text style={styles.note}>{note}</Text>
-          </RisingWindow>
-        )}
-
-        <Announcement words={spokenWords} />
-      </View>
-    </Entrance>
-  )
-}
-
+// The one change from old to new, or how many there are. A press shows them all.
 function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
-  const words = useWords('sectionFooter', englishWords)
+  const words = useSectionFooterWords()
   const styles = useStyles(createStyles)
-  const turn = useShare(isListOpen, 'front')
   const [onlyChange] = changes
 
   if (changes.length == 1 && onlyChange != null) {
@@ -322,9 +166,9 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
           {words.changes(changes.length)}
         </MovingNumber>
 
-        <View style={{ transform: [{ rotate: `${turn * 180}deg` }] }}>
+        <TurningArrow isListOpen={isListOpen}>
           <ChevronUpIcon color="mutedForeground" height={16} width={16} />
-        </View>
+        </TurningArrow>
       </View>
 
       <Text numberOfLines={1} style={styles.quiet}>
@@ -335,7 +179,7 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
 }
 
 function ChangeRow({ change, isSaving, onUndo }: ChangeRowProps) {
-  const words = useWords('sectionFooter', englishWords)
+  const words = useSectionFooterWords()
   const styles = useStyles(createStyles)
 
   function undoThis() {
@@ -366,12 +210,7 @@ function ChangeRow({ change, isSaving, onUndo }: ChangeRowProps) {
 
 function OldToNew({ change }: ChangeProps) {
   const styles = useStyles(createStyles)
-  const isRightToLeft = useRightToLeft()
-  let arrow: IconName = 'arrow-right'
-
-  if (isRightToLeft) {
-    arrow = 'arrow-left'
-  }
+  const arrow = useReadingArrow()
 
   return (
     <View style={styles.firstLine}>
@@ -390,16 +229,6 @@ function OldToNew({ change }: ChangeProps) {
   )
 }
 
-// The bar keeps its changes while it leaves without saving.
-function pickSheet(view: 'rest' | 'changed' | 'saved') {
-  if (view == 'saved') {
-    return 'saved'
-  }
-
-  return 'changed'
-}
-
-const SAVED_MILLISECONDS = 1600
 const LINE_HEIGHT = 44
 const MOST_LIST_HEIGHT = 260
 // With less room than this, the buttons take a line of their own.
