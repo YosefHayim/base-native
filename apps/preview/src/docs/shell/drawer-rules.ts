@@ -8,7 +8,8 @@ const BUTTON = '20px -40px'
 const ROW_COUNT = 14
 const ROW_DELAY = 13
 
-const shut = `clip-path:circle(40px at ${BUTTON});transform:scale(.94)`
+// Never so small that a wheel or a finger misses it while it opens.
+const shut = 'transform:scale(.6)'
 
 // Each row starts a moment after the one above it.
 function listRowDelays() {
@@ -27,8 +28,7 @@ function listRowDelays() {
 export const drawerRules = [
   `#docs-list{transform-origin:${BUTTON}}`,
   '@media (prefers-reduced-motion:no-preference){',
-  `#docs-list[data-drawer]{transition:clip-path .3s ${MOVE},transform .3s ${MOVE},opacity .3s ${MOVE},visibility .3s}`,
-  '#docs-list[data-drawer=open]{clip-path:circle(160% at 20px -40px)}',
+  `#docs-list[data-drawer]{transition:transform .3s ${MOVE},opacity .24s ${MOVE},visibility .3s}`,
   `#docs-list[data-floating=true][data-drawer=shut]{${shut}}`,
   `@media (width < ${narrowestWindowWithList}px){#docs-list[data-drawer=shut]{${shut}}}`,
   `#docs-list[data-drawer=open] #docs-list-groups>[data-testid=list-section]{animation:drawerRow .2s ${MOVE} backwards}`,

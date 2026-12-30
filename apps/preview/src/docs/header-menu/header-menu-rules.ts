@@ -33,7 +33,8 @@ export const headerMenuRules = [
   '@media (hover:hover){a:hover>[data-testid=menu-arrow]{transform:translateX(3px)}}',
   '[dir=rtl] [data-testid=menu-arrow]{transform:scaleX(-1)}',
   // Where the words of the menus don't fit, the list makes room for a finger.
-  `@media (width < ${narrowestWindowWithTopLinks}px){#docs-list [aria-expanded]{height:44px;gap:10px}}`,
+  '#docs-list [aria-expanded]{gap:10px!important}',
+  `@media (width < ${narrowestWindowWithTopLinks}px){#docs-list [aria-expanded]{height:44px}}`,
   // The signs and names of the entries stand below those of their group.
   '#docs-list [role=group] a{gap:11px!important;padding-inline-start:38px!important}',
 ]
