@@ -7,6 +7,7 @@ import {
   fullCircle,
   type IconDrawings,
   line,
+  straightLines,
 } from './icon-shapes'
 
 // Icons made only of dots need bigger ones, or they look pale at 16 px.
@@ -15,15 +16,102 @@ function bigDot(cx: number, cy: number) {
 }
 
 export const navigationIcons = {
-  'arrow-up': [line('M12 19.5v-15M6 10.5l6-6 6 6')],
-  'arrow-down': [line('M12 4.5v15M6 13.5l6 6 6-6')],
-  'arrow-left': [line('M19.5 12h-15M10.5 6l-6 6 6 6')],
-  'arrow-right': [line('M4.5 12h15M13.5 6l6 6-6 6')],
-  'chevron-up': [line('M6.25 14.75L12 9l5.75 5.75')],
-  'chevron-down': [line('M6.25 9.25L12 15l5.75-5.75')],
-  'chevron-left': [line('M14.75 6.25L9 12l5.75 5.75')],
-  'chevron-right': [line('M9.25 6.25L15 12l-5.75 5.75')],
-  menu: [line('M4 7h16M4 12h16M4 17h16')],
+  'arrow-up': [
+    straightLines(
+      [
+        [12, 19.5],
+        [12, 4.5],
+      ],
+      [
+        [6, 10.5],
+        [12, 4.5],
+        [18, 10.5],
+      ],
+    ),
+  ],
+  'arrow-down': [
+    straightLines(
+      [
+        [12, 4.5],
+        [12, 19.5],
+      ],
+      [
+        [6, 13.5],
+        [12, 19.5],
+        [18, 13.5],
+      ],
+    ),
+  ],
+  'arrow-left': [
+    straightLines(
+      [
+        [19.5, 12],
+        [4.5, 12],
+      ],
+      [
+        [10.5, 6],
+        [4.5, 12],
+        [10.5, 18],
+      ],
+    ),
+  ],
+  'arrow-right': [
+    straightLines(
+      [
+        [4.5, 12],
+        [19.5, 12],
+      ],
+      [
+        [13.5, 6],
+        [19.5, 12],
+        [13.5, 18],
+      ],
+    ),
+  ],
+  'chevron-up': [
+    straightLines([
+      [6.25, 14.75],
+      [12, 9],
+      [17.75, 14.75],
+    ]),
+  ],
+  'chevron-down': [
+    straightLines([
+      [6.25, 9.25],
+      [12, 15],
+      [17.75, 9.25],
+    ]),
+  ],
+  'chevron-left': [
+    straightLines([
+      [14.75, 6.25],
+      [9, 12],
+      [14.75, 17.75],
+    ]),
+  ],
+  'chevron-right': [
+    straightLines([
+      [9.25, 6.25],
+      [15, 12],
+      [9.25, 17.75],
+    ]),
+  ],
+  menu: [
+    straightLines(
+      [
+        [4, 7],
+        [20, 7],
+      ],
+      [
+        [4, 12],
+        [20, 12],
+      ],
+      [
+        [4, 17],
+        [20, 17],
+      ],
+    ),
+  ],
   home: [
     line(
       'M4.5 10.8L12 4.5l7.5 6.3v6.7a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5zM12 20v-4.5',
@@ -35,7 +123,22 @@ export const navigationIcons = {
     circle(10.5, 8, 2.5),
     circle(13.5, 16, 2.5),
   ],
-  filter: [line('M4 7h16M7 12h10M10 17h4')],
+  filter: [
+    straightLines(
+      [
+        [4, 7],
+        [20, 7],
+      ],
+      [
+        [7, 12],
+        [17, 12],
+      ],
+      [
+        [10, 17],
+        [14, 17],
+      ],
+    ),
+  ],
   'external-link': [
     box({ x: 4, y: 4, width: 16, height: 16, corner: 3.5 }),
     line('M8.75 15.25l6.5-6.5M10 8.75h5.25V14'),
@@ -64,8 +167,24 @@ export const navigationIcons = {
 } satisfies IconDrawings
 
 export const actionIcons = {
-  plus: [line('M4.5 12h15M12 4.5v15')],
-  minus: [line('M4.5 12h15')],
+  plus: [
+    straightLines(
+      [
+        [4.5, 12],
+        [19.5, 12],
+      ],
+      [
+        [12, 4.5],
+        [12, 19.5],
+      ],
+    ),
+  ],
+  minus: [
+    straightLines([
+      [4.5, 12],
+      [19.5, 12],
+    ]),
+  ],
   edit: [
     line(
       'M4.5 19.5l1-4.2L16 4.8a2.26 2.26 0 0 1 3.2 3.2L8.7 18.5zM13.4 7.4l3.2 3.2',
@@ -85,9 +204,55 @@ export const actionIcons = {
     circle(17, 18, 2.5),
     line('M8.67 10.76l6.16-3.52M8.67 13.24l6.16 3.52'),
   ],
-  download: [line('M12 4v11.5M7.5 11l4.5 4.5 4.5-4.5M4.5 20h15')],
-  upload: [line('M12 15.5V4M7.5 8.5L12 4l4.5 4.5M4.5 20h15')],
-  send: [line('M20.5 3.5l-17 6.3 7 3.7 3.7 7zM10.5 13.5l3.7-3.7')],
+  download: [
+    straightLines(
+      [
+        [12, 4],
+        [12, 15.5],
+      ],
+      [
+        [7.5, 11],
+        [12, 15.5],
+        [16.5, 11],
+      ],
+      [
+        [4.5, 20],
+        [19.5, 20],
+      ],
+    ),
+  ],
+  upload: [
+    straightLines(
+      [
+        [12, 15.5],
+        [12, 4],
+      ],
+      [
+        [7.5, 8.5],
+        [12, 4],
+        [16.5, 8.5],
+      ],
+      [
+        [4.5, 20],
+        [19.5, 20],
+      ],
+    ),
+  ],
+  send: [
+    straightLines(
+      [
+        [20.5, 3.5],
+        [3.5, 9.8],
+        [10.5, 13.5],
+        [14.2, 20.5],
+        [20.5, 3.5],
+      ],
+      [
+        [10.5, 13.5],
+        [14.2, 9.8],
+      ],
+    ),
+  ],
   save: [
     line(
       'M4 7.5A3.5 3.5 0 0 1 7.5 4h7.4a3 3 0 0 1 2.1.9L19.1 7a3 3 0 0 1 .9 2.1v7.4a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5z',
@@ -136,8 +301,25 @@ const eyeOutline = line(
 const bell = line('M6 16v-5.5a6 6 0 0 1 12 0V16M4 16h16M10.3 20h3.4')
 
 export const stateIcons = {
-  check: [line('M4.25 12.5l5 5L19.5 7.25')],
-  close: [line('M6 6l12 12M18 6L6 18')],
+  check: [
+    straightLines([
+      [4.25, 12.5],
+      [9.25, 17.5],
+      [19.5, 7.25],
+    ]),
+  ],
+  close: [
+    straightLines(
+      [
+        [6, 6],
+        [18, 18],
+      ],
+      [
+        [18, 6],
+        [6, 18],
+      ],
+    ),
+  ],
   'check-circle': [fullCircle, line('M8.25 12.25L11 15l5-5.25')],
   'close-circle': [fullCircle, line('M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5')],
   info: [fullCircle, line('M12 11.5V16'), dot(12, 8.25)],
@@ -160,9 +342,19 @@ export const stateIcons = {
   bell: [bell],
   'bell-off': [bell, crossingLine],
   star: [
-    line(
-      'M12 3.75l2.53 5.52 6.03.7-4.47 4.11 1.2 5.95L12 17.05l-5.29 2.98 1.2-5.95-4.47-4.11 6.03-.7z',
-    ),
+    straightLines([
+      [12, 3.75],
+      [14.53, 9.27],
+      [20.56, 9.97],
+      [16.09, 14.08],
+      [17.29, 20.03],
+      [12, 17.05],
+      [6.71, 20.03],
+      [7.91, 14.08],
+      [3.44, 9.97],
+      [9.47, 9.27],
+      [12, 3.75],
+    ]),
   ],
   heart: [
     line(
@@ -170,12 +362,36 @@ export const stateIcons = {
     ),
   ],
   bookmark: [line('M6 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v13l-6-4.5L6 20z')],
-  flag: [line('M5.5 3.5v17M5.5 5H19l-3 4.25 3 4.25H5.5')],
+  flag: [
+    straightLines(
+      [
+        [5.5, 3.5],
+        [5.5, 20.5],
+      ],
+      [
+        [5.5, 5],
+        [19, 5],
+        [16, 9.25],
+        [19, 13.5],
+        [5.5, 13.5],
+      ],
+    ),
+  ],
   spark: [
     line(
       'M12 3.25C13.58 9.48 14.52 10.42 20.75 12 14.52 13.58 13.58 14.52 12 20.75 10.42 14.52 9.48 13.58 3.25 12 9.48 10.42 10.42 9.48 12 3.25z',
     ),
   ],
-  bolt: [line('M13.25 3.5l-8 10h6l-1 7 8.25-10h-6z')],
+  bolt: [
+    straightLines([
+      [13.25, 3.5],
+      [5.25, 13.5],
+      [11.25, 13.5],
+      [10.25, 20.5],
+      [18.5, 10.5],
+      [12.5, 10.5],
+      [13.25, 3.5],
+    ]),
+  ],
   dot: [filledCircle(12, 12, 4)],
 } satisfies IconDrawings

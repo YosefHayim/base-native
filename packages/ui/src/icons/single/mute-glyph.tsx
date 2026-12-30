@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const muteShapes = [
   line('M4 9.5h3.5l4.5-4v13l-4.5-4H4z'),

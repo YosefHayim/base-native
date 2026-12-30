@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { box, dot, line } from '../icon-shapes'
+import { type DrawnIconProps, box, dot, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const trainShapes = [
   box({ x: 5.5, y: 3.5, width: 13, height: 14, corner: 3.5 }),

@@ -1,5 +1,6 @@
-import { DrawnIcon, type DrawnIconProps } from './drawn-icon'
+import { DrawnIcon } from './drawn-icon'
 import { type IconName, readIconDefinition } from './icon-registry'
+import type { DrawnIconProps } from './icon-shapes'
 
 export type { IconGroup, IconName } from './icon-registry'
 export { listIconGroups, listIconNames } from './icon-registry'

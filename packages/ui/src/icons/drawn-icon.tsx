@@ -1,17 +1,14 @@
 import { Platform, StyleSheet } from 'react-native'
 import { Circle, G, Path, Rect, Svg } from 'react-native-svg'
-import { type ColorToken, readDesignColor } from '../design/design'
+import { readDesignColor } from '../design/design'
 import { useDesign } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ICON_STROKE_WIDTH, ICON_VIEW_BOX, type IconShape } from './icon-shapes'
-
-// What every icon takes, however it is imported.
-export interface DrawnIconProps {
-  color?: ColorToken | string
-  height?: number
-  strokeWidth?: number
-  width?: number
-}
+import {
+  type DrawnIconProps,
+  ICON_STROKE_WIDTH,
+  ICON_VIEW_BOX,
+  type IconShape,
+} from './icon-shapes'
 
 interface IconDrawingProps extends DrawnIconProps {
   isFilled?: boolean

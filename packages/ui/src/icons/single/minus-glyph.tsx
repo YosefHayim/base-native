@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const minusShapes = [
-  line('M4.5 12h15'),
+  straightLines([[4.5, 12], [19.5, 12]]),
 ]
 
 export function MinusIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={minusShapes} />
+  return <LineIcon {...props} shapes={minusShapes} />
 }

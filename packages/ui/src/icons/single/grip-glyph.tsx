@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { filledCircle } from '../icon-shapes'
+import { type DrawnIconProps, filledCircle } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const gripShapes = [
   filledCircle(9, 6, 0.75),

@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const uploadShapes = [
-  line('M12 15.5V4M7.5 8.5L12 4l4.5 4.5M4.5 20h15'),
+  straightLines([[12, 15.5], [12, 4]], [[7.5, 8.5], [12, 4], [16.5, 8.5]], [[4.5, 20], [19.5, 20]]),
 ]
 
 export function UploadIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={uploadShapes} />
+  return <LineIcon {...props} shapes={uploadShapes} />
 }

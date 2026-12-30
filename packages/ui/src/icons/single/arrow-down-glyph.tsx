@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const arrowDownShapes = [
-  line('M12 4.5v15M6 13.5l6 6 6-6'),
+  straightLines([[12, 4.5], [12, 19.5]], [[6, 13.5], [12, 19.5], [18, 13.5]]),
 ]
 
 export function ArrowDownIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={arrowDownShapes} />
+  return <LineIcon {...props} shapes={arrowDownShapes} />
 }

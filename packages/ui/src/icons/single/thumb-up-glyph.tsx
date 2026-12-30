@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const thumbUpShapes = [
   line('M8 11l3.5-6.6a1 1 0 0 1 .9-.5c1.5 0 2.4 1.2 2.1 2.7L14 9.5h3.6a2.5 2.5 0 0 1 2.4 3L18.8 18a2.5 2.5 0 0 1-2.4 2H8z'),

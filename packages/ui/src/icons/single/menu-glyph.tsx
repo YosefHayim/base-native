@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const menuShapes = [
-  line('M4 7h16M4 12h16M4 17h16'),
+  straightLines([[4, 7], [20, 7]], [[4, 12], [20, 12]], [[4, 17], [20, 17]]),
 ]
 
 export function MenuIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={menuShapes} />
+  return <LineIcon {...props} shapes={menuShapes} />
 }

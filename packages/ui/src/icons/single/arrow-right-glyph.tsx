@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const arrowRightShapes = [
-  line('M4.5 12h15M13.5 6l6 6-6 6'),
+  straightLines([[4.5, 12], [19.5, 12]], [[13.5, 6], [19.5, 12], [13.5, 18]]),
 ]
 
 export function ArrowRightIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={arrowRightShapes} />
+  return <LineIcon {...props} shapes={arrowRightShapes} />
 }
