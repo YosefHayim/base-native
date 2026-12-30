@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { dot, line } from '../icon-shapes'
+import { type DrawnIconProps, dot, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const cartShapes = [
   line('M3.5 4.5h1.7a1.5 1.5 0 0 1 1.5 1.2l1.6 7.85a1.5 1.5 0 0 0 1.5 1.2h7.35a1.5 1.5 0 0 0 1.45-1.15l1.65-6.1H7.05'),

@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const starShapes = [
-  line('M12 3.75l2.53 5.52 6.03.7-4.47 4.11 1.2 5.95L12 17.05l-5.29 2.98 1.2-5.95-4.47-4.11 6.03-.7z'),
+  straightLines([[12, 3.75], [14.53, 9.27], [20.56, 9.97], [16.09, 14.08], [17.29, 20.03], [12, 17.05], [6.71, 20.03], [7.91, 14.08], [3.44, 9.97], [9.47, 9.27], [12, 3.75]]),
 ]
 
 export function StarIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={starShapes} />
+  return <LineIcon {...props} shapes={starShapes} />
 }

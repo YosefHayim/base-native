@@ -1,6 +1,6 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, line } from '../icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
 
 export const fingerprintShapes = [
   line('M5.5 15.5V11a6.5 6.5 0 0 1 13 0v2.5c0 1.4-.1 2.7-.3 4'),

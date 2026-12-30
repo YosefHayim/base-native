@@ -1,11 +1,11 @@
 // Written from the drawings by single-icons.test.mjs. Do not change it here.
-import { DrawnIcon, type DrawnIconProps } from '../drawn-icon'
-import { line } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { LineIcon } from '../line-icon'
 
 export const mapShapes = [
-  line('M4 6.5l5.3-2 5.4 2 5.3-2v13l-5.3 2-5.4-2-5.3 2zM9.3 4.5v13M14.7 6.5v13'),
+  straightLines([[4, 6.5], [9.3, 4.5], [14.7, 6.5], [20, 4.5], [20, 17.5], [14.7, 19.5], [9.3, 17.5], [4, 19.5], [4, 6.5]], [[9.3, 4.5], [9.3, 17.5]], [[14.7, 6.5], [14.7, 19.5]]),
 ]
 
 export function MapIcon(props: DrawnIconProps) {
-  return <DrawnIcon {...props} shapes={mapShapes} />
+  return <LineIcon {...props} shapes={mapShapes} />
 }

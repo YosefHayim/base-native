@@ -5,6 +5,7 @@ import {
   fullCircle,
   type IconDrawings,
   line,
+  straightLines,
 } from './icon-shapes'
 
 const personOnTheLeft = [
@@ -100,7 +101,30 @@ export const mediaIcons = {
     speaker,
     line('M15 9.25a3.9 3.9 0 0 1 0 5.5M17.75 6.5a7.78 7.78 0 0 1 0 11'),
   ],
-  'sound-wave': [line('M4 10.5v3M8 7.5v9M12 4.5v15M16 7.5v9M20 10.5v3')],
+  'sound-wave': [
+    straightLines(
+      [
+        [4, 10.5],
+        [4, 13.5],
+      ],
+      [
+        [8, 7.5],
+        [8, 16.5],
+      ],
+      [
+        [12, 4.5],
+        [12, 19.5],
+      ],
+      [
+        [16, 7.5],
+        [16, 16.5],
+      ],
+      [
+        [20, 10.5],
+        [20, 13.5],
+      ],
+    ),
+  ],
   mute: [speaker, line('M15.5 9.5l5 5M20.5 9.5l-5 5')],
   music: [
     circle(6.75, 17.25, 2.75),
@@ -136,7 +160,20 @@ export const fileIcons = {
       'M5 6.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3',
     ),
   ],
-  code: [line('M8.5 7l-5 5 5 5M15.5 7l5 5-5 5')],
+  code: [
+    straightLines(
+      [
+        [8.5, 7],
+        [3.5, 12],
+        [8.5, 17],
+      ],
+      [
+        [15.5, 7],
+        [20.5, 12],
+        [15.5, 17],
+      ],
+    ),
+  ],
   terminal: [
     box({ x: 3.5, y: 4.75, width: 17, height: 14.5, corner: 3.5 }),
     line('M7.5 9.5L10 12l-2.5 2.5M13 14.5h3.5'),
