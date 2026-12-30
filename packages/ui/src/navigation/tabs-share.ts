@@ -1,6 +1,6 @@
 import { createContext } from 'react'
 
-import type { TabsListState, TabsState } from './tabs'
+import type { TabsListState, TabsState } from './tabs-parts'
 
 export const SharedTabs = createContext<TabsState | null>(null)
 

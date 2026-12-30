@@ -1,42 +1,19 @@
-import {
-  createContext,
-  type ReactNode,
-  type RefObject,
-  useContext,
-  useEffect,
-  useEffectEvent,
-  useId,
-  useRef,
-  useState,
-} from 'react'
-import {
-  type KeyDownEvent,
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import {
-  followTriggerKeys,
-  type WindowPoint,
-} from '../overlays/floating-panel-page'
-import {
-  findPressedButton,
-  PANEL_GAP,
-  type PanelAlign,
-} from '../overlays/floating-panel-rules'
-import { opensPanel, type SidewaysStep } from '../overlays/panel-keys'
-import { describePanelLooks, LEAST_MENU_WIDTH } from '../overlays/panel-looks'
-import { SharedCloseMenu } from '../overlays/panel-menu'
+import { StyleSheet } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { PANEL_GAP } from '../overlays/floating-panel-rules'
+import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelWords } from '../overlays/panel-row'
+import {
+  MenubarButton,
+  type MenubarContentProps,
+  type MenubarMenuProps,
+  MenubarPanel,
+  type MenubarProps,
+  MenubarRow,
+  MenubarSlot,
+  type MenubarTriggerProps,
+} from './menubar-parts'
 
 export {
   MenuCheckboxItem as MenubarCheckboxItem,
@@ -52,235 +29,50 @@ export {
   MenuSubTrigger as MenubarSubTrigger,
 } from '../overlays/panel-menu'
 
-interface BarTrigger {
-  menuKey: string
-  node: RefObject<ViewInstance | null>
-}
-
-interface BarShare {
-  openMenuKey: string | null
-  changeMenu: (menuKey: string | null) => void
-  addTrigger: (trigger: BarTrigger) => () => void
-  changeMenuAt: (point: WindowPoint) => void
-  stepMenu: (step: SidewaysStep) => void
-}
-
-interface MenuShare {
-  menuKey: string
-  triggerRef: RefObject<ViewInstance | null>
-}
-
-interface MenubarProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface MenubarMenuProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface MenubarTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface MenubarContentProps {
-  children: ReactNode
-  align?: PanelAlign
-  alignOffset?: number
-  sideOffset?: number
-  style?: StyleProp<ViewStyle>
-}
-
-export function Menubar({ children, style, entrance }: MenubarProps) {
+export function Menubar({ style, ...settings }: MenubarProps) {
   const styles = useStyles(createStyles)
-  const isRightToLeft = useRightToLeft()
-  const barRef = useRef<ViewInstance | null>(null)
-  const triggers = useRef<BarTrigger[]>([])
-  const [openMenuKey, setOpenMenuKey] = useState<string | null>(null)
 
-  const listen = useEffectEvent(function listen() {
-    return followTriggerKeys({
-      bar: barRef.current,
-      triggerRole: 'menuitem',
-      isRightToLeft,
-    })
-  })
-
-  useEffect(function walkWithArrows() {
-    return listen()
-  }, [])
-
-  function addTrigger(trigger: BarTrigger) {
-    triggers.current.push(trigger)
-
-    return function removeTrigger() {
-      triggers.current = triggers.current.filter(function isOther(other) {
-        return other != trigger
-      })
-    }
-  }
-
-  function changeMenuAt(point: WindowPoint) {
-    const pressedTrigger = findPressedButton(triggers.current, point)
-
-    if (pressedTrigger == null || pressedTrigger.menuKey == openMenuKey) {
-      setOpenMenuKey(null)
-      return
-    }
-
-    setOpenMenuKey(pressedTrigger.menuKey)
-  }
-
-  function stepMenu(step: SidewaysStep) {
-    const keysInOrder = triggers.current.map(function readKey({ menuKey }) {
-      return menuKey
-    })
-
-    if (step == 'back') {
-      keysInOrder.reverse()
-    }
-
-    const openPlace = keysInOrder.findIndex(function isOpenMenu(menuKey) {
-      return menuKey == openMenuKey
-    })
-    const nextPlace = (openPlace + 1) % keysInOrder.length
-
-    setOpenMenuKey(keysInOrder[nextPlace] ?? null)
-  }
-
-  const barShare: BarShare = {
-    openMenuKey,
-    changeMenu: setOpenMenuKey,
-    addTrigger,
-    changeMenuAt,
-    stepMenu,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <SharedBar value={barShare}>
-        <View
-          accessibilityRole="menubar"
-          ref={barRef}
-          style={[styles.bar, style]}
-        >
-          {children}
-        </View>
-      </SharedBar>
-    </Entrance>
-  )
+  return <MenubarRow {...settings} style={[styles.bar, style]} />
 }
 
 export function MenubarMenu({ children, style }: MenubarMenuProps) {
   const styles = useStyles(createStyles)
-  const menuKey = useId()
-  const triggerRef = useRef<ViewInstance | null>(null)
 
-  return (
-    <SharedMenu value={{ menuKey, triggerRef }}>
-      <View style={[styles.menu, style]}>{children}</View>
-    </SharedMenu>
-  )
+  return <MenubarSlot style={[styles.menu, style]}>{children}</MenubarSlot>
 }
 
 export function MenubarTrigger({ children, style }: MenubarTriggerProps) {
   const styles = useStyles(createStyles)
-  const { openMenuKey, changeMenu, addTrigger } = useBar()
-  const { menuKey, triggerRef } = useMenu()
-  const isOpen = openMenuKey == menuKey
-
-  const joinBar = useEffectEvent(function joinBar() {
-    return addTrigger({ menuKey, node: triggerRef })
-  })
-
-  useEffect(function standInBar() {
-    return joinBar()
-  }, [])
-
-  function toggleMenu() {
-    if (isOpen) {
-      changeMenu(null)
-      return
-    }
-
-    changeMenu(menuKey)
-  }
-
-  function openWithKeys(event: KeyDownEvent) {
-    const { key } = event.nativeEvent
-
-    if (opensPanel(key) || key == ' ') {
-      event.preventDefault()
-      changeMenu(menuKey)
-    }
-  }
 
   return (
-    <Pressable
-      accessibilityRole="menuitem"
-      aria-expanded={isOpen}
-      aria-haspopup={pickMenuPopup()}
-      onKeyDown={openWithKeys}
-      onPress={toggleMenu}
-      ref={triggerRef}
-      style={function pickTriggerLook({ pressed }) {
-        return [
-          styles.trigger,
-          (isOpen || pressed) && styles.triggerOpen,
-          style,
-        ]
-      }}
+    <MenubarButton
+      look={styles.trigger}
+      openStyle={styles.triggerOpen}
+      style={style}
     >
       <PanelWords style={styles.triggerWords}>{children}</PanelWords>
-    </Pressable>
+    </MenubarButton>
   )
 }
 
-function pickMenuPopup() {
-  if (Platform.OS == 'web') {
-    return 'menu'
-  }
-
-  return undefined
-}
-
 export function MenubarContent({
-  children,
   align = 'start',
   alignOffset = -BAR_EDGE,
   sideOffset = PANEL_GAP + BAR_EDGE,
   style,
+  children,
 }: MenubarContentProps) {
   const { rows } = useStyles(describePanelLooks)
-  const { openMenuKey, changeMenu, changeMenuAt, stepMenu } = useBar()
-  const { menuKey, triggerRef } = useMenu()
-
-  function closeMenu() {
-    changeMenu(null)
-  }
 
   return (
-    <FloatingPanel
+    <MenubarPanel
       align={align}
-      alignShift={alignOffset}
-      anchorRef={triggerRef}
-      canShrink
-      gap={sideOffset}
-      isOpen={openMenuKey == menuKey}
-      keys="menu"
-      leastWidth={LEAST_MENU_WIDTH}
-      onClose={closeMenu}
-      onPressOutside={changeMenuAt}
-      onSideways={stepMenu}
-      role="menu"
-      scrolls
+      alignOffset={alignOffset}
+      sideOffset={sideOffset}
       style={[rows, style]}
     >
-      <SharedCloseMenu value={closeMenu}>{children}</SharedCloseMenu>
-    </FloatingPanel>
+      {children}
+    </MenubarPanel>
   )
 }
 
@@ -322,29 +114,5 @@ function createStyles(design: Design) {
 
   return styles
 }
-
-function useBar(): BarShare {
-  const bar = useContext(SharedBar)
-
-  if (bar == null) {
-    throw new Error('Menubar parts must sit inside Menubar')
-  }
-
-  return bar
-}
-
-function useMenu(): MenuShare {
-  const menu = useContext(SharedMenu)
-
-  if (menu == null) {
-    throw new Error('Menubar parts must sit inside MenubarMenu')
-  }
-
-  return menu
-}
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedBar = createContext<BarShare | null>(null)
-const SharedMenu = createContext<MenuShare | null>(null)
 
 prepareStyles(createStyles)

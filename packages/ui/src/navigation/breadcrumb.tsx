@@ -1,158 +1,53 @@
-import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
 import {
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
-  type Crumb,
-  EARLIER_PAGES_WIDTH,
-  EarlierPages,
-} from './breadcrumb-earlier'
-import { countFoldedCrumbs, guessFoldedCrumbs } from './breadcrumb-fold'
-import {
-  type BreadcrumbWords,
-  englishBreadcrumbWords,
-} from './breadcrumb-words'
+  type BreadcrumbProps,
+  BreadcrumbTrail,
+  CrumbHere,
+  CrumbLink,
+  type CrumbPlace,
+} from './breadcrumb-parts'
 
-interface BreadcrumbProps {
-  // From the first page to this one, so the last is where people are.
-  crumbs: readonly Crumb[]
-  onCrumbPress?: (id: string) => void
-  words?: SomeWords<BreadcrumbWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-function ignorePress() {}
-
-export function Breadcrumb({
-  crumbs,
-  onCrumbPress = ignorePress,
-  words: passedWords,
-  style,
-  entrance,
-}: BreadcrumbProps) {
+export function Breadcrumb({ style, ...settings }: BreadcrumbProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('breadcrumb', englishBreadcrumbWords, passedWords)
-  const [roomWidth, setRoomWidth] = useState(0)
-  const [widths, setWidths] = useState<Readonly<Record<string, number>>>({})
-  const foldedCount = countFolded()
-  const shownCrumbs = crumbs.slice(foldedCount)
-
-  function countFolded() {
-    const crumbWidths: number[] = []
-
-    for (const [position, crumb] of crumbs.entries()) {
-      const width = widths[writeCrumbKey(crumb, position)]
-
-      if (width == null || roomWidth == 0) {
-        return guessFoldedCrumbs(crumbs.length)
-      }
-
-      crumbWidths.push(width)
-    }
-
-    return countFoldedCrumbs({
-      crumbWidths,
-      roomWidth,
-      foldButtonWidth: EARLIER_PAGES_WIDTH,
-    })
-  }
-
-  function rememberRoom(event: LayoutChangeEvent) {
-    setRoomWidth(event.nativeEvent.layout.width)
-  }
-
-  function rememberWidth(crumbKey: string, width: number) {
-    setWidths(function addWidth(knownWidths) {
-      return { ...knownWidths, [crumbKey]: Math.ceil(width) }
-    })
-  }
 
   return (
-    <Entrance preset={entrance} style={[styles.trail, style]}>
-      <View
-        accessibilityLabel={words.breadcrumb}
-        aria-label={words.breadcrumb}
-        onLayout={rememberRoom}
-        role="navigation"
-        style={styles.line}
-      >
-        <EarlierPages
-          crumbs={crumbs}
-          foldedCount={foldedCount}
-          onCrumbPress={onCrumbPress}
-        />
-
-        {shownCrumbs.map(function showCrumb(crumb, position) {
-          return (
-            <CrumbOnLine
-              crumb={crumb}
-              hasArrow={position > 0}
-              isAtEdge={position == 0 && foldedCount == 0}
-              isThisPage={position == shownCrumbs.length - 1}
-              key={crumb.id}
-              onPress={onCrumbPress}
-            />
-          )
-        })}
-      </View>
-
-      <View
-        accessibilityElementsHidden
-        aria-hidden
-        importantForAccessibility="no-hide-descendants"
-        pointerEvents="none"
-        style={styles.ruler}
-      >
-        {crumbs.map(function measureCrumb(crumb, position) {
-          const crumbKey = writeCrumbKey(crumb, position)
-
-          return (
-            <View
-              key={crumbKey}
-              onLayout={function rememberCrumb(event: LayoutChangeEvent) {
-                rememberWidth(crumbKey, event.nativeEvent.layout.width)
-              }}
-              style={styles.crumb}
-            >
-              {position > 0 && <NextMark />}
-              <CrumbWords
-                isThisPage={position == crumbs.length - 1}
-                label={crumb.label}
-              />
-            </View>
-          )
-        })}
-      </View>
-    </Entrance>
+    <BreadcrumbTrail
+      {...settings}
+      style={[styles.trail, style]}
+      lineStyle={styles.line}
+      rulerStyle={styles.ruler}
+      crumbStyle={styles.crumb}
+      renderCrumb={function showCrumb(place, onPress) {
+        return <CrumbOnLine key={place.crumb.id} {...place} onPress={onPress} />
+      }}
+      renderMeasured={function showMeasuredCrumb({
+        crumb,
+        hasArrow,
+        isThisPage,
+      }) {
+        return (
+          <>
+            {hasArrow && <NextMark />}
+            <CrumbWords isThisPage={isThisPage} label={crumb.label} />
+          </>
+        )
+      }}
+    />
   )
 }
 
-// Another name, and the last place with its heavier letters, change the width.
-function writeCrumbKey(crumb: Crumb, position: number): string {
-  return `${position} ${crumb.id} ${crumb.label}`
-}
-
-interface CrumbOnLineProps {
-  crumb: Crumb
-  hasArrow: boolean
-  // Its first letter then stands exactly where the page's words start.
-  isAtEdge: boolean
-  isThisPage: boolean
+interface CrumbOnLineProps extends CrumbPlace {
   onPress: (id: string) => void
 }
 
@@ -165,26 +60,25 @@ function CrumbOnLine({
 }: CrumbOnLineProps) {
   const styles = useStyles(createStyles)
 
-  function goToPage() {
-    onPress(crumb.id)
-  }
-
   if (isThisPage) {
     return (
-      <View
-        aria-current="page"
+      <CrumbHere
         style={[styles.crumb, styles.thisCrumb, isAtEdge && styles.atEdge]}
       >
         {hasArrow && <NextMark />}
         <CrumbWords isThisPage label={crumb.label} />
-      </View>
+      </CrumbHere>
     )
   }
 
   return (
     <View style={[styles.crumb, isAtEdge && styles.atEdge]}>
       {hasArrow && <NextMark />}
-      <Pressable accessibilityRole="link" onPress={goToPage}>
+      <CrumbLink
+        onPress={function goToPage() {
+          onPress(crumb.id)
+        }}
+      >
         {function showWords({ pressed }) {
           return (
             <CrumbWords
@@ -194,7 +88,7 @@ function CrumbOnLine({
             />
           )
         }}
-      </Pressable>
+      </CrumbLink>
     </View>
   )
 }
@@ -222,6 +116,7 @@ function CrumbWords({ label, isThisPage, isPressed = false }: CrumbWordsProps) {
   )
 }
 
+// The arrow between two pages points the way the words are read.
 function NextMark() {
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
