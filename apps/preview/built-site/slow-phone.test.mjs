@@ -18,6 +18,9 @@ const kindsOfPages = [
   '/components/icon',
 ]
 
+// A browser scrolls smoothly, so the page moves a moment after the key.
+const TIME_TO_SCROLL = 300
+
 let site
 
 async function openSite() {
@@ -102,6 +105,13 @@ function isPageAwake() {
   })
 }
 
+// Runs in the page. The Space key scrolls whatever can be scrolled.
+function readScrollPlaces() {
+  return [...document.querySelectorAll('*')].map(function readPlace(element) {
+    return element.scrollTop
+  })
+}
+
 async function measureJumps(path, viewport) {
   const { page, letScriptsCome } = await openWithoutScripts(path, viewport)
 
@@ -161,6 +171,25 @@ function describeSlowPhone() {
     await page.close()
   }, 30000)
 
+  test.each(['Enter', 'Space'])(
+    'the %s key on a button before the page is ready works as soon as it is',
+    async function keepsKey(keyName) {
+      const { page, letScriptsCome } = await openWithoutScripts('/')
+
+      await page.getByRole('button', { name: 'Try Switch' }).focus()
+
+      const placeBefore = await page.evaluate(readScrollPlaces)
+
+      await page.keyboard.press(keyName)
+      await page.waitForTimeout(TIME_TO_SCROLL)
+      expect(await page.evaluate(readScrollPlaces)).toEqual(placeBefore)
+      letScriptsCome()
+      await page.getByRole('dialog', { name: 'Switch' }).waitFor()
+      await page.close()
+    },
+    30000,
+  )
+
   test('somebody who presses twice because nothing happens gets it once', async function countsOnce() {
     const { page, letScriptsCome } =
       await openWithoutScripts('/components/button')
@@ -219,13 +248,16 @@ function describeSlowPhone() {
   test('a page that is left before its phones are awake takes no copy of the website along', async function copiesOnlyWhatIsSeen() {
     const page = await openWithSleepingPhones('/components/button')
 
-    await page.waitForFunction(function isWebsiteOnEachPhone() {
+    await page.waitForFunction(function isEachPhoneOpen() {
       const windows = [...document.querySelectorAll('#stage-object iframe')]
 
       return (
         windows.length > 0 &&
-        windows.every(function holdsWebsite({ contentDocument }) {
-          return contentDocument?.getElementById('docs-footer') != null
+        windows.every(function hasOpenedItsPage({ contentDocument }) {
+          return (
+            contentDocument?.location.pathname == '/on-device' &&
+            contentDocument.body != null
+          )
         })
       )
     })

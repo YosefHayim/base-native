@@ -384,6 +384,15 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (await import('@/docs/card-pictures/play/leaderboard-card-picture'))
       .LeaderboardCardPicture
   },
+  async '/components/match-score'() {
+    return (await import('@/docs/card-pictures/play/match-score-card-picture'))
+      .MatchScoreCardPicture
+  },
+  async '/components/tournament-bracket'() {
+    return (
+      await import('@/docs/card-pictures/play/tournament-bracket-card-picture')
+    ).TournamentBracketCardPicture
+  },
   async '/components/kanban-board'() {
     return (
       await import(
@@ -577,6 +586,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       await import('@/docs/card-pictures/shop/coupon-wallet-card-picture')
     ).CouponWalletCardPicture
   },
+  async '/components/return-items'() {
+    return (await import('@/docs/card-pictures/shop/return-items-card-picture'))
+      .ReturnItemsCardPicture
+  },
   async '/components/gift-card'() {
     return (await import('@/docs/card-pictures/shop/gift-card-card-picture'))
       .GiftCardCardPicture
@@ -585,6 +598,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/shop/order-summary-card-picture')
     ).OrderSummaryCardPicture
+  },
+  async '/components/pay-in-parts'() {
+    return (await import('@/docs/card-pictures/shop/pay-in-parts-card-picture'))
+      .PayInPartsCardPicture
   },
   async '/components/heat-map'() {
     return (await import('@/docs/card-pictures/charts/heat-map-card-picture'))
@@ -606,6 +623,13 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
         '@/docs/card-pictures/lists-and-tables/file-browser-card-picture'
       )
     ).FileBrowserCardPicture
+  },
+  async '/components/signed-in-devices'() {
+    return (
+      await import(
+        '@/docs/card-pictures/lists-and-tables/signed-in-devices-card-picture'
+      )
+    ).SignedInDevicesCardPicture
   },
   async '/components/comment-thread'() {
     return (
@@ -660,6 +684,18 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       )
     ).WeeklyHoursCardPicture
   },
+  async '/components/repeat-picker'() {
+    return (
+      await import(
+        '@/docs/card-pictures/dates-and-times/repeat-picker-card-picture'
+      )
+    ).RepeatPickerCardPicture
+  },
+  async '/components/guest-picker'() {
+    return (
+      await import('@/docs/card-pictures/choices/guest-picker-card-picture')
+    ).GuestPickerCardPicture
+  },
   async '/components/month-picker'() {
     return (
       await import(
@@ -686,6 +722,13 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/buttons/floating-bubble-card-picture')
     ).FloatingBubbleCardPicture
+  },
+  async '/components/add-to-calendar'() {
+    return (
+      await import(
+        '@/docs/card-pictures/dates-and-times/add-to-calendar-card-picture'
+      )
+    ).AddToCalendarCardPicture
   },
   async '/components/glow-border'() {
     return (
@@ -773,6 +816,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/shop/product-options-card-picture')
     ).ProductOptionsCardPicture
+  },
+  async '/components/size-guide'() {
+    return (await import('@/docs/card-pictures/shop/size-guide-card-picture'))
+      .SizeGuideCardPicture
   },
   async '/components/review-summary'() {
     return (
@@ -985,6 +1032,15 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/feedback/offline-outbox-card-picture')
     ).OfflineOutboxCardPicture
+  },
+  async '/components/download-list'() {
+    return (
+      await import('@/docs/card-pictures/feedback/download-list-card-picture')
+    ).DownloadListCardPicture
+  },
+  async '/components/rate-app'() {
+    return (await import('@/docs/card-pictures/feedback/rate-app-card-picture'))
+      .RateAppCardPicture
   },
   async '/components/permission-preview'() {
     return (
@@ -1483,6 +1539,11 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/navigation/sidebar-card-picture')
     ).SidebarCardPicture
+  },
+  async '/components/account-switcher'() {
+    return (
+      await import('@/docs/card-pictures/people/account-switcher-card-picture')
+    ).AccountSwitcherCardPicture
   },
   async '/components/sign-in-screen'() {
     return (

@@ -392,6 +392,13 @@
     "page": "https://touchmade.dev/components/floating-bubble"
   },
   {
+    "name": "add-to-calendar",
+    "title": "Add to calendar",
+    "group": "Actions",
+    "description": "One button that puts an event in Apple Calendar, Google Calendar or Outlook. It writes the file and the links itself, and says added only when it knows that.",
+    "page": "https://touchmade.dev/components/add-to-calendar"
+  },
+  {
     "name": "buy-bar",
     "title": "Buy bar",
     "group": "Actions",
@@ -833,6 +840,13 @@
     "page": "https://touchmade.dev/components/coupon-wallet"
   },
   {
+    "name": "return-items",
+    "title": "Return items",
+    "group": "Forms",
+    "description": "Pick what goes back, say why and choose the refund. It asks for a photo when a reason needs one, and says why an item has to stay.",
+    "page": "https://touchmade.dev/components/return-items"
+  },
+  {
     "name": "chip-group",
     "title": "Chip group",
     "group": "Forms",
@@ -861,6 +875,20 @@
     "page": "https://touchmade.dev/components/weekly-hours"
   },
   {
+    "name": "repeat-picker",
+    "title": "Repeat picker",
+    "group": "Forms",
+    "description": "How often an event comes back, such as every 2 weeks on Monday and Thursday until May 3. It shows the days it lands on, and reads and writes the RRULE text of calendars.",
+    "page": "https://touchmade.dev/components/repeat-picker"
+  },
+  {
+    "name": "guest-picker",
+    "title": "Guest picker",
+    "group": "Forms",
+    "description": "How many adults, children and rooms, for a hotel, a flight or a table. Every room keeps an adult, everybody has a place, and each child has an age.",
+    "page": "https://touchmade.dev/components/guest-picker"
+  },
+  {
     "name": "month-picker",
     "title": "Month picker",
     "group": "Forms",
@@ -887,6 +915,13 @@
     "group": "Forms",
     "description": "Color, size and material of one product. What can't be had together stays in sight, says why, and offers the nearest one that can. The price and the picture follow.",
     "page": "https://touchmade.dev/components/product-options"
+  },
+  {
+    "name": "size-guide",
+    "title": "Size guide",
+    "group": "Forms",
+    "description": "A size table in cm and inches that suggests a size from somebody's own measures. It names both sizes when a measure lies between two.",
+    "page": "https://touchmade.dev/components/size-guide"
   },
   {
     "name": "tabs",
@@ -929,6 +964,13 @@
     "group": "Navigation",
     "description": "A column of pages beside the screen. The trigger collapses it, and on a phone it opens over the page.",
     "page": "https://touchmade.dev/components/sidebar"
+  },
+  {
+    "name": "account-switcher",
+    "title": "Account switcher",
+    "group": "Navigation",
+    "description": "Change between accounts or workspaces. The old one stays open until the new one is ready, and a switch that fails says so.",
+    "page": "https://touchmade.dev/components/account-switcher"
   },
   {
     "name": "header-navigation",
@@ -1197,6 +1239,20 @@
     "page": "https://touchmade.dev/components/offline-outbox"
   },
   {
+    "name": "download-list",
+    "title": "Download list",
+    "group": "Feedback",
+    "description": "Files on their way to the phone. Pause one or all, try again, and see how much space they take before it runs out.",
+    "page": "https://touchmade.dev/components/download-list"
+  },
+  {
+    "name": "rate-app",
+    "title": "Rate app",
+    "group": "Feedback",
+    "description": "Two equal ways to talk about your app: a review in the store and a message to your team. With it comes a hook that asks the store for its own rating window at a good moment.",
+    "page": "https://touchmade.dev/components/rate-app"
+  },
+  {
     "name": "permission-preview",
     "title": "Permission preview",
     "group": "Feedback",
@@ -1384,6 +1440,20 @@
     "group": "Play",
     "description": "Who leads, who moved up, and where you are. Your own row never leaves the screen.",
     "page": "https://touchmade.dev/components/leaderboard"
+  },
+  {
+    "name": "match-score",
+    "title": "Match score",
+    "group": "Play",
+    "description": "The score of one match, live or over. It knows extra time, penalties, sets, postponed games, and what to say when the connection is lost.",
+    "page": "https://touchmade.dev/components/match-score"
+  },
+  {
+    "name": "tournament-bracket",
+    "title": "Tournament bracket",
+    "group": "Play",
+    "description": "A knockout tournament for 3 to 64 teams. Swipe from round to round, and the matches close up so nobody scrolls through empty space.",
+    "page": "https://touchmade.dev/components/tournament-bracket"
   },
   {
     "name": "lesson-path",
@@ -1869,6 +1939,13 @@
     "page": "https://touchmade.dev/components/order-summary"
   },
   {
+    "name": "pay-in-parts",
+    "title": "Pay in parts",
+    "group": "Data",
+    "description": "A purchase in several payments: the date and the amount of each one, and what is left. It never takes money itself.",
+    "page": "https://touchmade.dev/components/pay-in-parts"
+  },
+  {
     "name": "heat-map",
     "title": "Heat map",
     "group": "Data",
@@ -1895,6 +1972,13 @@
     "group": "Data",
     "description": "Folders and files as a list or as pictures. A folder shows what is in it before you open it, and coming back you find the one you left.",
     "page": "https://touchmade.dev/components/file-browser"
+  },
+  {
+    "name": "signed-in-devices",
+    "title": "Signed-in devices",
+    "group": "Data",
+    "description": "Every device that is signed in, with its place and when it was used last. Sign one out, or all others at once.",
+    "page": "https://touchmade.dev/components/signed-in-devices"
   },
   {
     "name": "stacked-meter",
@@ -2145,7 +2229,7 @@
     "name": "message",
     "title": "Message",
     "group": "Chat",
-    "description": "One entry in a chat, with a picture or initials, a name, the words and a time. Use it wherever people or an assistant write to each other.",
+    "description": "One entry in a chat, with a picture or initials, a name, the words and a time. Use it wherever people or an AI assistant write to each other.",
     "page": "https://touchmade.dev/components/message"
   },
   {
@@ -2173,7 +2257,7 @@
     "name": "trace",
     "title": "Trace",
     "group": "Chat",
-    "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an assistant did.",
+    "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an AI assistant did.",
     "page": "https://touchmade.dev/components/trace"
   },
   {
@@ -2278,7 +2362,7 @@
     "name": "memory-shelf",
     "title": "Memory shelf",
     "group": "Chat",
-    "description": "What an assistant remembers, as notes you can correct, pause or throw away.",
+    "description": "What an AI assistant remembers, as notes you can correct, pause or throw away.",
     "page": "https://touchmade.dev/components/memory-shelf"
   },
   {

@@ -16,7 +16,7 @@ const legalPages = [
 const websiteFolder = `${builtFolder}/(docs)`
 
 // Only the preview card of the list opens it, and nobody reads it as a page.
-const PREVIEW_ROOM = 'preview-room.html'
+const PAGES_IN_WINDOWS = ['preview-room.html', 'on-device.html']
 
 let site
 let page
@@ -34,7 +34,7 @@ function listPagesOfWebsite() {
   const builtFiles = readdirSync(websiteFolder, { recursive: true })
 
   return builtFiles.filter(function isPage(file) {
-    return file.endsWith('.html') && file != PREVIEW_ROOM
+    return file.endsWith('.html') && PAGES_IN_WINDOWS.includes(file) == false
   })
 }
 

@@ -162,7 +162,7 @@ interface InstallError {
 function showError({ id, message, meaning, command }: InstallError) {
   return (
     <View key={id} style={looks.error}>
-      <Text selectable style={looks.message}>
+      <Text selectable style={looks.message} testID="guide-output">
         {message}
       </Text>
       <GuideText lines={[meaning]} />

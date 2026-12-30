@@ -14,19 +14,14 @@ import { HoverLink } from '@/docs/shell/hover-link'
 import { docsColors } from '@/docs/theme/docs-colors'
 
 import { DressedBooking } from './dressed-booking'
-import { MeasuredSignUp } from './measured-sign-up'
-import { NamedFacts } from './named-facts'
-import { ThreeRequests } from './three-requests'
 import { TravellingCalendar } from './travelling-calendar'
 
 const sections = [
-  { id: 'drafts', title: copy.drafts.title },
-  { id: 'found', title: copy.found.title },
-  { id: 'finished-parts', title: copy.parts.title },
   { id: 'finished', title: copy.finished.title },
   { id: 'your-look', title: copy.looks.title },
   { id: 'your-file', title: copy.yours.title },
-  { id: 'assistant-alone', title: copy.alone.title },
+  { id: 'ai-assistant', title: copy.assistant.title },
+  { id: 'not-needed', title: copy.alone.title },
   { id: 'other-kits', title: copy.others.title },
   { id: 'cost', title: copy.cost.title },
 ]
@@ -51,28 +46,9 @@ export function WhyGuide() {
       sections={sections}
       title={copy.title}
     >
-      <GuideSection id="drafts" title={copy.drafts.title}>
-        <GuideText lines={copy.drafts.before} />
-        <ThreeRequests />
-      </GuideSection>
-
-      <GuideSection id="found" title={copy.found.title}>
-        <GuideText lines={[copy.found.intro]} />
-        <NamedFacts facts={copy.found.faults} />
-        <GuideText lines={copy.found.after} />
-      </GuideSection>
-
-      <GuideSection id="finished-parts" title={copy.parts.title}>
-        <GuideText lines={copy.parts.lines} />
-        <MeasuredSignUp />
-        <GuideText lines={copy.parts.after} />
-        <GuideLink href="/with-ai" label={copy.parts.link} />
-      </GuideSection>
-
       <GuideSection id="finished" title={copy.finished.title}>
         <GuideText lines={copy.finished.lines} />
         <TravellingCalendar />
-        <GuideText lines={copy.finished.after} />
         <GuideLink
           href="/components"
           label={writeWithComponentCount(copy.finished.link)}
@@ -111,7 +87,12 @@ export function WhyGuide() {
         <GuideLink href="/your-code" label={copy.yours.link} />
       </GuideSection>
 
-      <GuideSection id="assistant-alone" title={copy.alone.title}>
+      <GuideSection id="ai-assistant" title={copy.assistant.title}>
+        <GuideText lines={copy.assistant.lines} />
+        <GuideLink href="/with-ai" label={copy.assistant.link} />
+      </GuideSection>
+
+      <GuideSection id="not-needed" title={copy.alone.title}>
         <GuideText lines={copy.alone.lines} />
       </GuideSection>
 

@@ -44,6 +44,7 @@ export function WaitingListForm() {
     setFormMoment('sending')
 
     const answer = await waitingList.join({
+      listName: 'booking',
       email,
       robotTrap: robotTrap.current?.value ?? '',
     })

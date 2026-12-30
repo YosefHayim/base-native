@@ -85,6 +85,8 @@ describe('the list of components', { timeout: 30_000 }, () => {
 
       if (isDrawer) {
         await page.locator('#docs-menu-button').getByRole('button').click()
+        // The list opens once its script is there, and then slides in.
+        await page.locator('#docs-list').waitFor({ state: 'visible' })
         await page.waitForTimeout(500)
       }
 
@@ -127,9 +129,18 @@ describe('the cursors', { timeout: 30_000 }, () => {
     const page = await openPage({ viewport: { width: 1440, height: 900 } })
 
     async function readCursorOf(selector) {
-      const cursor = await page.locator(selector).first().evaluate(readCursor)
+      const place = page.locator(selector).first()
+      let cursor = ''
 
-      expect(cursor).toContain('image-set(')
+      // A part that wakes up is drawn once more, and the old one has no cursor.
+      // So the cursor that was waited for is kept, and not read a second time.
+      await expect
+        .poll(async function readCursorNow() {
+          cursor = await place.evaluate(readCursor)
+
+          return cursor
+        })
+        .toContain('image-set(')
 
       return cursor.split(', ').at(-1)
     }

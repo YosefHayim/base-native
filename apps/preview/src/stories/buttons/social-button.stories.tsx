@@ -439,6 +439,82 @@ async function checkAppleRules({ canvas }: PlayStep) {
   await expect(words).toHaveStyle({ color: 'rgb(255, 255, 255)' })
 }
 
+function showWaitingWithoutLight() {
+  return (
+    <View style={looks.start}>
+      <SocialButton
+        entrance="none"
+        glow="none"
+        label={copy.discord}
+        platform="discord"
+        status="loading"
+      />
+      <SocialButton
+        entrance="none"
+        glow={{ opacity: 1, blur: 0, spread: 3 }}
+        label={copy.slack}
+        loadingEffect="voice"
+        platform="slack"
+        status="loading"
+      />
+      <SocialButton
+        entrance="none"
+        label={copy.twitch}
+        loadingEffect="voice"
+        platform="twitch"
+        status="loading"
+      />
+    </View>
+  )
+}
+
+function readShadows(button: HTMLElement): string[] {
+  const parts = Array.from(button.querySelectorAll('*'))
+
+  const shadows = parts.map(function readShadow(part) {
+    return getComputedStyle(part).boxShadow
+  })
+
+  return shadows.filter(function isDrawn(shadow) {
+    return shadow != 'none'
+  })
+}
+
+// The light comes one moment after the button is measured.
+async function expectShadow(button: HTMLElement, shadow: string) {
+  await waitFor(async function expectDrawn() {
+    await expect(readShadows(button)[0]).toContain(shadow)
+  })
+}
+
+async function waitWithoutLight({ canvas }: PlayStep) {
+  const buttonWithoutLight = await canvas.findByRole('button', {
+    name: `${copy.discord}, Loading`,
+  })
+
+  await waitFor(async function expectMovingLight() {
+    const movingLight = buttonWithoutLight.querySelector(
+      'svg:not([width="20"])',
+    )
+
+    await expect(movingLight).toBeInTheDocument()
+  })
+
+  await expect(readShadows(buttonWithoutLight)).toHaveLength(0)
+
+  const buttonWithSharpLight = await canvas.findByRole('button', {
+    name: `${copy.slack}, Loading`,
+  })
+
+  await expectShadow(buttonWithSharpLight, '0px 0px 0px 3px')
+
+  const buttonWithUsualLight = await canvas.findByRole('button', {
+    name: `${copy.twitch}, Loading`,
+  })
+
+  await expectShadow(buttonWithUsualLight, '0px 0px 7px 1px')
+}
+
 const BLUE_WORDS = createDesign({ light: { foreground: '#1d4ed8' } })
 
 export const AppleFollowsItsRules: Story = {
@@ -449,6 +525,11 @@ export const AppleFollowsItsRules: Story = {
 export const WordsStayReadable: Story = {
   render: showEveryLogo,
   play: compareWordsContrast,
+}
+
+export const WaitsWithoutLight: Story = {
+  render: showWaitingWithoutLight,
+  play: waitWithoutLight,
 }
 
 export const LongerWords: Story = {

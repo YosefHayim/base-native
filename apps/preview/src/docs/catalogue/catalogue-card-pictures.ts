@@ -82,6 +82,7 @@ import { ComboboxCardPicture } from '@/docs/card-pictures/choices/combobox-card-
 import { EmojiPickerCardPicture } from '@/docs/card-pictures/choices/emoji-picker-card-picture'
 import { FilterBarCardPicture } from '@/docs/card-pictures/choices/filter-bar-card-picture'
 import { GradientPickerCardPicture } from '@/docs/card-pictures/choices/gradient-picker-card-picture'
+import { GuestPickerCardPicture } from '@/docs/card-pictures/choices/guest-picker-card-picture'
 import { LanguagePickerCardPicture } from '@/docs/card-pictures/choices/language-picker-card-picture'
 import { MultiSelectCardPicture } from '@/docs/card-pictures/choices/multi-select-card-picture'
 import { NativeSelectCardPicture } from '@/docs/card-pictures/choices/native-select-card-picture'
@@ -93,6 +94,7 @@ import { SelectCardPicture } from '@/docs/card-pictures/choices/select-card-pict
 import { SwitchCardPicture } from '@/docs/card-pictures/choices/switch-card-picture'
 import { ToggleCardPicture } from '@/docs/card-pictures/choices/toggle-card-picture'
 import { ToggleGroupCardPicture } from '@/docs/card-pictures/choices/toggle-group-card-picture'
+import { AddToCalendarCardPicture } from '@/docs/card-pictures/dates-and-times/add-to-calendar-card-picture'
 import { CalendarCardPicture } from '@/docs/card-pictures/dates-and-times/calendar-card-picture'
 import { CandleTimerCardPicture } from '@/docs/card-pictures/dates-and-times/candle-timer-card-picture'
 import { CountdownCardPicture } from '@/docs/card-pictures/dates-and-times/countdown-card-picture'
@@ -104,6 +106,7 @@ import { IntervalTimerCardPicture } from '@/docs/card-pictures/dates-and-times/i
 import { MonthPickerCardPicture } from '@/docs/card-pictures/dates-and-times/month-picker-card-picture'
 import { MoonDialCardPicture } from '@/docs/card-pictures/dates-and-times/moon-dial-card-picture'
 import { ProjectTimelineCardPicture } from '@/docs/card-pictures/dates-and-times/project-timeline-card-picture'
+import { RepeatPickerCardPicture } from '@/docs/card-pictures/dates-and-times/repeat-picker-card-picture'
 import { ShutterWheelCardPicture } from '@/docs/card-pictures/dates-and-times/shutter-wheel-card-picture'
 import { TaskToHourCardPicture } from '@/docs/card-pictures/dates-and-times/task-to-hour-card-picture'
 import { TimePickerCardPicture } from '@/docs/card-pictures/dates-and-times/time-picker-card-picture'
@@ -114,6 +117,7 @@ import { WeeklyHoursCardPicture } from '@/docs/card-pictures/dates-and-times/wee
 import { DirectionCardPicture } from '@/docs/card-pictures/design/direction-card-picture'
 import { AlertCardPicture } from '@/docs/card-pictures/feedback/alert-card-picture'
 import { ConfettiCardPicture } from '@/docs/card-pictures/feedback/confetti-card-picture'
+import { DownloadListCardPicture } from '@/docs/card-pictures/feedback/download-list-card-picture'
 import { EmptyCardPicture } from '@/docs/card-pictures/feedback/empty-card-picture'
 import { FlyingProgressCardPicture } from '@/docs/card-pictures/feedback/flying-progress-card-picture'
 import { LivePillCardPicture } from '@/docs/card-pictures/feedback/live-pill-card-picture'
@@ -124,6 +128,7 @@ import { OfflineOutboxCardPicture } from '@/docs/card-pictures/feedback/offline-
 import { PermissionPreviewCardPicture } from '@/docs/card-pictures/feedback/permission-preview-card-picture'
 import { ProgressCardPicture } from '@/docs/card-pictures/feedback/progress-card-picture'
 import { PullToRefreshCardPicture } from '@/docs/card-pictures/feedback/pull-to-refresh-card-picture'
+import { RateAppCardPicture } from '@/docs/card-pictures/feedback/rate-app-card-picture'
 import { ShapeLoaderCardPicture } from '@/docs/card-pictures/feedback/shape-loader-card-picture'
 import { SkeletonCardPicture } from '@/docs/card-pictures/feedback/skeleton-card-picture'
 import { SpinnerCardPicture } from '@/docs/card-pictures/feedback/spinner-card-picture'
@@ -184,6 +189,7 @@ import { KanbanBoardCardPicture } from '@/docs/card-pictures/lists-and-tables/ka
 import { ListFooterCardPicture } from '@/docs/card-pictures/lists-and-tables/list-footer-card-picture'
 import { ReorderListCardPicture } from '@/docs/card-pictures/lists-and-tables/reorder-list-card-picture'
 import { SectionListCardPicture } from '@/docs/card-pictures/lists-and-tables/section-list-card-picture'
+import { SignedInDevicesCardPicture } from '@/docs/card-pictures/lists-and-tables/signed-in-devices-card-picture'
 import { SwipeActionCardPicture } from '@/docs/card-pictures/lists-and-tables/swipe-action-card-picture'
 import { TableCardPicture } from '@/docs/card-pictures/lists-and-tables/table-card-picture'
 import { TimelineCardPicture } from '@/docs/card-pictures/lists-and-tables/timeline-card-picture'
@@ -264,6 +270,7 @@ import { ShareSheetCardPicture } from '@/docs/card-pictures/overlays/share-sheet
 import { SheetCardPicture } from '@/docs/card-pictures/overlays/sheet-card-picture'
 import { StepTrayCardPicture } from '@/docs/card-pictures/overlays/step-tray-card-picture'
 import { TooltipCardPicture } from '@/docs/card-pictures/overlays/tooltip-card-picture'
+import { AccountSwitcherCardPicture } from '@/docs/card-pictures/people/account-switcher-card-picture'
 import { AvatarCardPicture } from '@/docs/card-pictures/people/avatar-card-picture'
 import { BreathPacerCardPicture } from '@/docs/card-pictures/play/breath-pacer-card-picture'
 import { CardWalletCardPicture } from '@/docs/card-pictures/play/card-wallet-card-picture'
@@ -274,6 +281,7 @@ import { FrozenCardCardPicture } from '@/docs/card-pictures/play/frozen-card-car
 import { HabitGardenCardPicture } from '@/docs/card-pictures/play/habit-garden-card-picture'
 import { LeaderboardCardPicture } from '@/docs/card-pictures/play/leaderboard-card-picture'
 import { LessonPathCardPicture } from '@/docs/card-pictures/play/lesson-path-card-picture'
+import { MatchScoreCardPicture } from '@/docs/card-pictures/play/match-score-card-picture'
 import { PassportStampsCardPicture } from '@/docs/card-pictures/play/passport-stamps-card-picture'
 import { PhotoPileCardPicture } from '@/docs/card-pictures/play/photo-pile-card-picture'
 import { PillPackCardPicture } from '@/docs/card-pictures/play/pill-pack-card-picture'
@@ -286,6 +294,7 @@ import { SortDeckCardPicture } from '@/docs/card-pictures/play/sort-deck-card-pi
 import { StickerPeelCardPicture } from '@/docs/card-pictures/play/sticker-peel-card-picture'
 import { TearTicketCardPicture } from '@/docs/card-pictures/play/tear-ticket-card-picture'
 import { TossBinCardPicture } from '@/docs/card-pictures/play/toss-bin-card-picture'
+import { TournamentBracketCardPicture } from '@/docs/card-pictures/play/tournament-bracket-card-picture'
 import { TurningMedalCardPicture } from '@/docs/card-pictures/play/turning-medal-card-picture'
 import { WaitingShutterCardPicture } from '@/docs/card-pictures/play/waiting-shutter-card-picture'
 import { WeighingScaleCardPicture } from '@/docs/card-pictures/play/weighing-scale-card-picture'
@@ -332,10 +341,13 @@ import { CouponWalletCardPicture } from '@/docs/card-pictures/shop/coupon-wallet
 import { CreditCardCardPicture } from '@/docs/card-pictures/shop/credit-card-card-picture'
 import { GiftCardCardPicture } from '@/docs/card-pictures/shop/gift-card-card-picture'
 import { OrderSummaryCardPicture } from '@/docs/card-pictures/shop/order-summary-card-picture'
+import { PayInPartsCardPicture } from '@/docs/card-pictures/shop/pay-in-parts-card-picture'
 import { PlanComparisonCardPicture } from '@/docs/card-pictures/shop/plan-comparison-card-picture'
 import { ProductOptionsCardPicture } from '@/docs/card-pictures/shop/product-options-card-picture'
+import { ReturnItemsCardPicture } from '@/docs/card-pictures/shop/return-items-card-picture'
 import { ReviewSummaryCardPicture } from '@/docs/card-pictures/shop/review-summary-card-picture'
 import { SavedCardsCardPicture } from '@/docs/card-pictures/shop/saved-cards-card-picture'
+import { SizeGuideCardPicture } from '@/docs/card-pictures/shop/size-guide-card-picture'
 import { DialCardPicture } from '@/docs/card-pictures/sliders/dial-card-picture'
 import { MoodSliderCardPicture } from '@/docs/card-pictures/sliders/mood-slider-card-picture'
 import { PriceRangeCardPicture } from '@/docs/card-pictures/sliders/price-range-card-picture'
@@ -439,6 +451,8 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/run-splits': RunSplitsCardPicture,
   '/components/poll': PollCardPicture,
   '/components/leaderboard': LeaderboardCardPicture,
+  '/components/match-score': MatchScoreCardPicture,
+  '/components/tournament-bracket': TournamentBracketCardPicture,
   '/components/kanban-board': KanbanBoardCardPicture,
   '/components/lesson-path': LessonPathCardPicture,
   '/components/price-range': PriceRangeCardPicture,
@@ -475,12 +489,15 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/buy-bar': BuyBarCardPicture,
   '/components/address-book': AddressBookCardPicture,
   '/components/coupon-wallet': CouponWalletCardPicture,
+  '/components/return-items': ReturnItemsCardPicture,
   '/components/gift-card': GiftCardCardPicture,
   '/components/order-summary': OrderSummaryCardPicture,
+  '/components/pay-in-parts': PayInPartsCardPicture,
   '/components/heat-map': HeatMapCardPicture,
   '/components/candlestick-chart': CandlestickChartCardPicture,
   '/components/grouped-bars': GroupedBarsCardPicture,
   '/components/file-browser': FileBrowserCardPicture,
+  '/components/signed-in-devices': SignedInDevicesCardPicture,
   '/components/comment-thread': CommentThreadCardPicture,
   '/components/document-viewer': DocumentViewerCardPicture,
   '/components/chip-group': ChipGroupCardPicture,
@@ -491,11 +508,14 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/video-trimmer': VideoTrimmerCardPicture,
   '/components/time-slots': TimeSlotsCardPicture,
   '/components/weekly-hours': WeeklyHoursCardPicture,
+  '/components/repeat-picker': RepeatPickerCardPicture,
+  '/components/guest-picker': GuestPickerCardPicture,
   '/components/month-picker': MonthPickerCardPicture,
   '/components/language-picker': LanguagePickerCardPicture,
   '/components/floating-toolbar': FloatingToolbarCardPicture,
   '/components/morph-button': MorphButtonCardPicture,
   '/components/floating-bubble': FloatingBubbleCardPicture,
+  '/components/add-to-calendar': AddToCalendarCardPicture,
   '/components/glow-border': GlowBorderCardPicture,
   '/components/tilt-card': TiltCardCardPicture,
   '/components/rotating-words': RotatingWordsCardPicture,
@@ -513,6 +533,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/goal-bar': GoalBarCardPicture,
   '/components/treemap': TreemapCardPicture,
   '/components/product-options': ProductOptionsCardPicture,
+  '/components/size-guide': SizeGuideCardPicture,
   '/components/review-summary': ReviewSummaryCardPicture,
   '/components/model-selector': ModelSelectorCardPicture,
   '/components/flashcards': FlashcardsCardPicture,
@@ -553,6 +574,8 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/seat-map': SeatMapCardPicture,
   '/components/thumb-menu': ThumbMenuCardPicture,
   '/components/offline-outbox': OfflineOutboxCardPicture,
+  '/components/download-list': DownloadListCardPicture,
+  '/components/rate-app': RateAppCardPicture,
   '/components/permission-preview': PermissionPreviewCardPicture,
   '/components/sort-deck': SortDeckCardPicture,
   '/components/toss-bin': TossBinCardPicture,
@@ -657,6 +680,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/show-more': ShowMoreCardPicture,
   '/components/shimmer-text': ShimmerTextCardPicture,
   '/components/sidebar': SidebarCardPicture,
+  '/components/account-switcher': AccountSwitcherCardPicture,
   '/components/sign-in-screen': SignInScreenCardPicture,
   '/components/sign-up-screen': SignUpScreenCardPicture,
   '/components/forgot-password-screen': ForgotPasswordScreenCardPicture,

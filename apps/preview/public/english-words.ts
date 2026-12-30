@@ -28,6 +28,27 @@ export const language = createLanguage({
       tryAgain: 'Try again',
       undo: 'Undo',
     },
+    accountSwitcher: {
+      add: 'Add an account',
+      signIn: 'Sign in',
+      signedOut: 'Signed out',
+      choose: 'Choose an account',
+      empty: 'No account yet',
+      switchingTo(name: string) {
+        return `Opening ${name}`
+      },
+      notSwitched(name: string) {
+        return `${name} did not open. Try again.`
+      },
+      // Only heard, with a screen reader.
+      switchAccount: 'Switch account',
+      switchedTo(name: string) {
+        return `You are in ${name} now`
+      },
+      unreadElsewhere(count: number) {
+        return `${count} unread in other accounts`
+      },
+    },
     activityFeed: {
       earlier(count: number) {
         return `${count} earlier`
@@ -38,6 +59,25 @@ export const language = createLanguage({
       showLess: 'Show less',
       // Only heard, with a screen reader.
       unread: 'New',
+    },
+    addToCalendar: {
+      addToCalendar: 'Add to calendar',
+      // Only after your app said that the event was saved.
+      added: 'Added to calendar',
+      // Under the name of a calendar. Nothing is saved yet after the press.
+      opensFile: 'Get a file and open it',
+      opensPage: 'Save it on the next page',
+      opensCalendar: 'Save it on the next screen',
+      apple: 'Apple Calendar',
+      google: 'Google Calendar',
+      outlook: 'Outlook',
+      outlookWork: 'Outlook for work',
+      phoneCalendar: 'Phone calendar',
+      otherCalendar: 'Other calendar',
+      didNotOpen(name: string) {
+        return `${name} didn't open`
+      },
+      noTime: 'This event has no valid time yet',
     },
     addressBook: {
       sendTo: 'Send to',
@@ -934,6 +974,71 @@ export const language = createLanguage({
       like: 'Like',
       unlike: 'Unlike',
     },
+    downloadList: {
+      empty: 'No downloads yet',
+      emptyNote: 'What you download stays here, also without internet.',
+      downloadingCount: function countDownloading(count: number) {
+        return `${count} downloading`
+      },
+      waitingCount: function countWaiting(count: number) {
+        return `${count} waiting`
+      },
+      pausedCount: function countPaused(count: number) {
+        return `${count} paused`
+      },
+      problemCount: function countProblems(count: number) {
+        return `${count} not on this phone`
+      },
+      allDone: function countDone(count: number) {
+        if (count == 1) {
+          return '1 on this phone'
+        }
+
+        return `All ${count} on this phone`
+      },
+      pauseAll: 'Pause all',
+      continueAll: 'Continue all',
+      showMore: 'Show more',
+      waiting: 'Waiting',
+      paused: 'Paused',
+      noConnection: 'Waits for a connection',
+      noWifi: 'Waits for Wi-Fi',
+      pausedByPhone: 'Paused by the phone',
+      failed: 'Not downloaded',
+      connectionLost: 'The connection was lost',
+      noSpace: 'Not enough space on this phone',
+      goneOnline: 'No longer available',
+      missing: 'The file is no longer on this phone',
+      amountOf: function writeAmount(received: string, total: string) {
+        return `${received} of ${total}`
+      },
+      amountSoFar: function writeAmountSoFar(received: string) {
+        return `${received} so far`
+      },
+      used: function writeUsed(amount: string) {
+        return `${amount} used`
+      },
+      toCome: function writeToCome(amount: string) {
+        return `${amount} to come`
+      },
+      // When a file doesn't say its size.
+      moreToCome: function writeMoreToCome(amount: string) {
+        return `More than ${amount} to come`
+      },
+      // When none of them does.
+      unknownToCome: 'More to come',
+      free: function writeFree(amount: string) {
+        return `${amount} free`
+      },
+      tooLittleSpace: function writeTooLittle(amount: string) {
+        return `Make room for ${amount} more`
+      },
+      // Only heard, with a screen reader.
+      pause: 'Pause',
+      continue: 'Continue',
+      open: 'Open',
+      remove: 'Remove',
+    },
     dropToAdd: {
       hint: 'Drag the plus to where it belongs',
       placeHint: 'Above which row?',
@@ -1307,6 +1412,91 @@ export const language = createLanguage({
       span: 'Shown part',
       spanStart: 'Start of the shown part',
       spanEnd: 'End of the shown part',
+    },
+    guestPicker: {
+      adults: 'Adults',
+      children: 'Children',
+      rooms: 'Rooms',
+      // These lines are short, so that they fit beside the buttons on a small phone.
+      adultAge(age: number) {
+        return `${age} or older`
+      },
+      childAge(age: number) {
+        return `Up to ${age} years old`
+      },
+      roomSize(guests: number) {
+        if (guests == 1) {
+          return '1 guest in each'
+        }
+
+        return `Up to ${guests} in each`
+      },
+      roomNeedsAdult: 'Adult in every room',
+      // Under the rooms, when there can't be fewer.
+      neededRooms(guests: number) {
+        return `Needed for ${guests} guests`
+      },
+      mostGuests(guests: number) {
+        if (guests == 1) {
+          return '1 guest at most'
+        }
+
+        return `${guests} guests at most`
+      },
+      mostChildren(children: number) {
+        if (children == 1) {
+          return '1 child at most'
+        }
+
+        return `${children} children at most`
+      },
+      mostRooms(rooms: number) {
+        return `${rooms} rooms at most`
+      },
+      ageOfChild(child: number) {
+        return `Age of child ${child}`
+      },
+      chooseAge: 'Choose',
+      yearsOld(age: number) {
+        if (age == 0) {
+          return 'Under 1'
+        }
+
+        return String(age)
+      },
+      // For a button that opens the picker. Null leaves the rooms out.
+      summary(adults: number, children: number, rooms: number | null) {
+        const parts = [`${adults} adults`]
+
+        if (adults == 1) {
+          parts[0] = '1 adult'
+        }
+
+        if (children == 1) {
+          parts.push('1 child')
+        }
+
+        if (children > 1) {
+          parts.push(`${children} children`)
+        }
+
+        if (rooms == 1) {
+          parts.push('1 room')
+        }
+
+        if (rooms != null && rooms > 1) {
+          parts.push(`${rooms} rooms`)
+        }
+
+        return parts.join(', ')
+      },
+      // Only heard, with a screen reader.
+      removeAdult: 'One adult fewer',
+      addAdult: 'One more adult',
+      removeChild: 'One child fewer',
+      addChild: 'One more child',
+      removeRoom: 'One room fewer',
+      addRoom: 'One more room',
     },
     habitGarden: {
       days: function writeDays(count: number) {
@@ -1898,6 +2088,29 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       copyCode: 'Copy code',
     },
+    matchScore: {
+      unknownTeam: 'To be decided',
+      live: 'Live',
+      // The connection is lost, so the score may be old.
+      lastKnown: 'Last known score',
+      break: 'Break',
+      finished: 'Finished',
+      extraTime: 'After extra time',
+      walkover: 'Walkover',
+      retired: 'Retired',
+      shootout: '{home}–{away} on penalties',
+      postponed: 'Postponed',
+      newTime: 'Postponed to {time}',
+      cancelled: 'Cancelled',
+      stopped: 'Stopped',
+      bye: 'Goes on without a game',
+      noTime: 'Time not set',
+      // Only heard, with a screen reader.
+      teams: '{home} against {away}',
+      teamWithScore: '{team} {points}',
+      part: '{part}, {home} to {away}',
+      winner: '{team} won',
+    },
     memoryShelf: {
       pauseAll: 'Pause all',
       resumeAll: 'Use again',
@@ -2203,6 +2416,58 @@ export const language = createLanguage({
       hidePassword: 'Hide password',
       ruleMet: 'done',
       ruleNotMet: 'not yet',
+    },
+    payInParts: {
+      leftToPay: 'Left to pay',
+      allPaid: 'All paid',
+      empty: 'No payments yet',
+      paidOf(paid: string, total: string) {
+        return `${paid} of ${total} paid`
+      },
+      paid: 'Paid',
+      paidOn(day: string) {
+        return `Paid ${day}`
+      },
+      paidEarly(day: string) {
+        return `Paid early, ${day}`
+      },
+      processing: 'On its way',
+      refunded: 'Refunded',
+      refundedInAll(amount: string) {
+        return `${amount} refunded`
+      },
+      hasFee(fee: string) {
+        return `With a fee of ${fee}`
+      },
+      feesInAll(fees: string) {
+        return `With ${fees} in fees`
+      },
+      failed: 'Didn’t go through',
+      late(days: number) {
+        if (days == 1) {
+          return '1 day late'
+        }
+
+        return `${days} days late`
+      },
+      // While the day of the device isn't known yet.
+      next: 'Next payment',
+      dueIn(days: number) {
+        if (days == 0) {
+          return 'Due today'
+        }
+
+        if (days == 1) {
+          return 'Due tomorrow'
+        }
+
+        return `Due in ${days} days`
+      },
+      pay: 'Pay now',
+      showAll(count: number) {
+        return `Show all ${count} payments`
+      },
+      showFewer: 'Show fewer',
     },
     paywallScreen: {
       perWeek: 'a week',
@@ -2584,6 +2849,19 @@ export const language = createLanguage({
         return `Place ${place}`
       },
     },
+    rateApp: {
+      title: function writeTitle(appName: string) {
+        return `Rate ${appName} or write to us`
+      },
+      rateInAppStore: 'Rate in the App Store',
+      rateOnGooglePlay: 'Rate on Google Play',
+      rateInGalaxyStore: 'Rate in the Galaxy Store',
+      rateInAppGallery: 'Rate in AppGallery',
+      rateNote: 'Everybody can read it',
+      writeToUs: 'Write to us',
+      writeNote: 'Only our team reads it',
+      storeFailed: 'The store didn’t open. Check your connection and try again.',
+    },
     ratingBadge: {
       // Only heard, with a screen reader.
       ratingOfFive(rating: string) {
@@ -2643,6 +2921,105 @@ export const language = createLanguage({
         }
       },
     },
+    repeatPicker: {
+      repeats: 'Repeats',
+      doesNotRepeat: 'Does not repeat',
+      // These three start a line that goes on with a choice: "Every 2 weeks",
+      // "On the last Friday", "Ends never".
+      every: 'Every',
+      on: 'On',
+      ends: 'Ends',
+      unitName(unit: 'day' | 'week' | 'month' | 'year', interval: number) {
+        if (interval == 1) {
+          return unit
+        }
+
+        return `${unit}s`
+      },
+      never: 'never',
+      onADay: 'on a day',
+      after: 'after',
+      // Behind the number: "after 10 times".
+      times(count: number) {
+        if (count == 1) {
+          return 'time'
+        }
+
+        return 'times'
+      },
+      everyDays(interval: number) {
+        if (interval == 1) {
+          return 'Every day'
+        }
+
+        return `Every ${interval} days`
+      },
+      everyWeeks(interval: number, days: readonly string[]) {
+        const lastDay = days.at(-1) ?? ''
+        let dayList = lastDay
+
+        if (days.length > 1) {
+          dayList = `${days.slice(0, -1).join(', ')} and ${lastDay}`
+        }
+
+        if (interval == 1) {
+          return `Every week on ${dayList}`
+        }
+
+        return `Every ${interval} weeks on ${dayList}`
+      },
+      everyMonths(interval: number, place: string) {
+        if (interval == 1) {
+          return `Every month on ${place}`
+        }
+
+        return `Every ${interval} months on ${place}`
+      },
+      everyYears(interval: number, place: string) {
+        if (interval == 1) {
+          return `Every year on ${place}`
+        }
+
+        return `Every ${interval} years on ${place}`
+      },
+      untilDay(rhythm: string, day: string) {
+        return `${rhythm}, until ${day}`
+      },
+      forCount(rhythm: string, count: number) {
+        if (count == 1) {
+          return `${rhythm}, once`
+        }
+
+        return `${rhythm}, ${count} times`
+      },
+      dayNumber(date: number) {
+        return `day ${date}`
+      },
+      lastDay: 'the last day',
+      weekdayPlace(place: number, weekday: string) {
+        const placeNames = ['first', 'second', 'third', 'fourth', 'fifth']
+
+        return `the ${placeNames[place - 1]} ${weekday}`
+      },
+      lastWeekday(weekday: string) {
+        return `the last ${weekday}`
+      },
+      inMonth(place: string, month: string) {
+        return `${place} of ${month}`
+      },
+      // When the first day is not one of the chosen weekdays.
+      startsOn(day: string) {
+        return `Starts on ${day}`
+      },
+      keepsOneDay: 'It needs at least one day',
+      skipsMonths: 'Months without this day are skipped',
+      skipsYears: 'Years without this day are skipped',
+      endsTooEarly: 'This ends before the first time',
+      // Only heard, with a screen reader.
+      chooseUnit: 'Days, weeks, months or years',
+      choosePlace: 'Which day',
+      chooseEnd: 'When it ends',
+    },
     replyActions: {
       whatWasWrong: 'What was wrong with it?',
       thanks: 'Thank you. That helps.',
@@ -2660,6 +3037,52 @@ export const language = createLanguage({
       panelSize: 'Panel size',
       smaller: 'Smaller panel',
       larger: 'Larger panel',
+    },
+    returnItems: {
+      pickItems: 'What goes back?',
+      staysTitle: 'Can’t go back',
+      empty: 'Nothing in this order can go back',
+      until(day: string) {
+        return `Until ${day}`
+      },
+      lastDay: 'Today is the last day',
+      ended(day: string) {
+        return `The last day was ${day}`
+      },
+      returned: 'Already returned',
+      partlyReturned(returned: number, quantity: number) {
+        return `${returned} of ${quantity} already returned`
+      },
+      howMany(most: number) {
+        return `How many of the ${most}?`
+      },
+      reason: 'Why?',
+      note: 'What is wrong with it?',
+      addPhoto: 'Add a photo',
+      photoHint: 'Show what is wrong with it',
+      quantityMissing: 'Write how many',
+      reasonMissing: 'Choose a reason',
+      noteMissing: 'Write a few words',
+      photoMissing: 'Add at least one photo',
+      photoUploading: 'Wait until the photo is there',
+      refund: 'How do you want your money back?',
+      refundMissing: 'Choose how you get your money back',
+      itemsTotal: 'Items',
+      bonus: 'Extra from the shop',
+      fee: 'Return fee',
+      // The shop looks at the items first.
+      total: 'Expected refund',
+      sendRequest: 'Send request',
+      pickFirst: 'Pick an item first',
+      missing(count: number) {
+        if (count == 1) {
+          return '1 answer is missing'
+        }
+
+        return `${count} answers are missing`
+      },
+      failed: 'It was not sent',
+      sent: 'Request sent',
     },
     reviewSummary: {
       // {count} is the number as the reader's country writes it.
@@ -2969,6 +3392,91 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       signed: 'signed',
       notSigned: 'not signed',
+    },
+    signedInDevices: {
+      title: 'Signed-in devices',
+      thisDevice: 'This device',
+      signOut: 'Sign out',
+      signedOut: 'Signed out',
+      question(device: string) {
+        return `Sign out ${device}?`
+      },
+      warning: 'To come back, somebody has to sign in there again.',
+      notSignedOut:
+        'It is not signed out yet. Check your connection and try again.',
+      signOutOthers: 'Sign out all other devices',
+      othersQuestion(count: number) {
+        if (count == 1) {
+          return 'Sign out 1 other device?'
+        }
+
+        return `Sign out ${count} other devices?`
+      },
+      othersNotSignedOut:
+        'Some devices may still be signed in. Check your connection and try again.',
+      placeNote: 'Places come from the internet connection, so they can be wrong.',
+      thisDeviceUnknown:
+        "We can't tell which of these you are using now. Look twice before you sign one out.",
+      unknownPlace: 'Unknown place',
+      noOthers: 'You are not signed in anywhere else',
+      empty: 'No devices to show',
+      failed: 'Your devices did not load',
+      activeNow: 'Active now',
+      minutesAgo(minutes: number) {
+        return `Active ${minutes} minutes ago`
+      },
+      hoursAgo(hours: number) {
+        if (hours == 1) {
+          return 'Active 1 hour ago'
+        }
+
+        return `Active ${hours} hours ago`
+      },
+      // The day is yesterday, Monday or December 3.
+      lastActive(day: string) {
+        return `Last active: ${day}`
+      },
+      yesterday: 'yesterday',
+      unknownTime: 'Last active: unknown',
+      // Only heard, with a screen reader.
+      signedOutDevice(device: string) {
+        return `${device} is signed out`
+      },
+      othersSignedOut: 'All other devices are signed out',
+    },
+    sizeGuide: {
+      // Above the column with the names of the sizes.
+      size: 'Size',
+      centimeters: 'cm',
+      inches: 'in',
+      // In a sentence.
+      centimetersInFull: 'cm',
+      inchesInFull: 'inches',
+      noMeasures: 'Find your size',
+      noMeasuresLine: 'Type one measure or more to get a suggestion.',
+      // Suggestions, never a promise. Nobody knows the cut from two numbers.
+      fits: '{size} is the closest match',
+      fitsLine: 'Your measures are in the range of {size}. The cut can differ.',
+      between: 'Between {closer} and {looser}',
+      betweenLine: '{closer} sits closer and {looser} sits looser.',
+      mixed: '{largest} has room for all of them',
+      mixedLine: 'Your measures are in sizes {smallest} to {largest}.',
+      outside: 'No size for this measure',
+      startsAt: '{measure} starts at {limit} {unit} here. Yours is {amount}.',
+      endsAt: '{measure} ends at {limit} {unit} here. Yours is {amount}.',
+      otherUnit: 'Did you mean {unit}?',
+      otherUnitLine:
+        '{amount} {unit} would fit this table and {amount} {typedUnit} would not.',
+      showCentimeters: 'Change to cm',
+      showInches: 'Change to inches',
+      choose: 'Choose {size}',
+      chosen: '{size} chosen',
+      notAvailable: '{size} not available',
+      noSizes: 'No sizes in this table yet',
+      // Only heard, with a screen reader.
+      unit: 'Unit',
+      spokenRange: '{measure} {from} to {to} {unit}',
+      suggested: 'suggested',
     },
     socialButton: {
       // Only heard, with a screen reader.
@@ -3335,6 +3843,16 @@ export const language = createLanguage({
       backNews(name: string) {
         return `${name} is back`
       },
+    },
+    tournamentBracket: {
+      final: 'Final',
+      semiFinals: 'Semi-finals',
+      quarterFinals: 'Quarter-finals',
+      roundOf: 'Round of {count}',
+      thirdPlace: 'Third place',
+      // Who can still get this place, such as "HAR or KES".
+      eitherTeam: '{home} or {away}',
+      noMatches: 'No matches yet',
     },
     treemap: {
       tooSmall: 'Too small for a name',

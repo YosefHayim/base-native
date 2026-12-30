@@ -1,7 +1,7 @@
 import { usePathname } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
 import type { AddressWord } from '@/docs/component-page/stage/page-choices'
-import { useIsInPreviewRoom } from '@/docs/list-preview/preview-room'
+import { useIsInPreviewRoom } from '@/docs/list-preview/is-in-preview-room'
 import { usePageTheme } from '@/docs/theme/use-page-theme'
 import { useIsInDevice } from '@/docs/window/device-page'
 import { useIsStatisticsOn } from '@/statistics/project-key'

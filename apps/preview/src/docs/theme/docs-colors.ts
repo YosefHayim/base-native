@@ -1,16 +1,6 @@
 import { Platform } from 'react-native'
 
-import { darkMetalColors, lightMetalColors } from '@/devices/device-colors'
-import { componentPageRules } from '@/docs/component-page/component-page-rules'
-import { guideRules } from '@/docs/guide/guide-rules'
-import { headerMenuRules } from '@/docs/header-menu/header-menu-rules'
-import { liquidRules } from '@/docs/list-liquid/liquid-rules'
-import { newsRules } from '@/docs/news/news-rules'
-import { pageTurnRules } from '@/docs/page-turn/page-turn-rules'
-import { signRules } from '@/docs/signs/sign-rules'
-import { scrollRules } from '@/docs/window/scroll-rules'
-
-const lightDocsColors = {
+export const lightDocsColors = {
   accent: '#0a7a4a',
   accentSoft: '#e4f4ec',
   stage: '#f6f6f8',
@@ -35,7 +25,7 @@ const lightDocsColors = {
   addedWord: '#97dfb8',
 }
 
-const darkDocsColors: typeof lightDocsColors = {
+export const darkDocsColors: typeof lightDocsColors = {
   accent: '#4ade99',
   accentSoft: '#12291f',
   stage: '#111114',
@@ -62,7 +52,7 @@ const darkDocsColors: typeof lightDocsColors = {
 
 // The things on the front page: the laptop, the glass of the three devices and
 // the plates in the small scenes.
-const lightDeviceColors = {
+export const lightDeviceColors = {
   glass: 'rgba(255, 255, 255, 0.2)',
   glow: 'transparent',
   lidRim: '#b9bcc2',
@@ -86,7 +76,7 @@ const lightDeviceColors = {
   plateShade: 'rgba(20, 20, 40, 0.16)',
 }
 
-const darkDeviceColors: typeof lightDeviceColors = {
+export const darkDeviceColors: typeof lightDeviceColors = {
   glass: 'rgba(255, 255, 255, 0.08)',
   glow: 'rgba(150, 160, 190, 0.17)',
   lidRim: '#4b4d53',
@@ -111,7 +101,7 @@ const darkDeviceColors: typeof lightDeviceColors = {
 }
 
 // The stage of a component page: a wall, a floor and one large soft light.
-const lightStageColors = {
+export const lightStageColors = {
   wall: '#e4e5e9',
   wallEdge: '#d2d4da',
   wallLight: 'rgba(255, 255, 255, 0.92)',
@@ -129,7 +119,7 @@ const lightStageColors = {
   codeChange: 'rgba(28, 160, 96, 0.2)',
 }
 
-const darkStageColors: typeof lightStageColors = {
+export const darkStageColors: typeof lightStageColors = {
   wall: '#1a1b20',
   wallEdge: '#0f1013',
   wallLight: 'rgba(136, 142, 162, 0.42)',
@@ -173,58 +163,6 @@ export function readStageColor(colorName: StageColorName): string {
   }
 
   return lightStageColors[colorName]
-}
-
-function writeVariables(colors: Record<string, string>): string {
-  return Object.entries(colors)
-    .map(function writeVariable([colorName, color]) {
-      return `--docs-${colorName}:${color}`
-    })
-    .join(';')
-}
-
-export function createDocsStyleSheet(): string {
-  const lightVariables = writeVariables({
-    ...lightDocsColors,
-    ...lightDeviceColors,
-    ...lightStageColors,
-    ...lightMetalColors,
-  })
-
-  const darkVariables = writeVariables({
-    ...darkDocsColors,
-    ...darkDeviceColors,
-    ...darkStageColors,
-    ...darkMetalColors,
-  })
-
-  return [
-    `[data-theme-scope=light],:root{${lightVariables}}`,
-    `[data-theme-scope=dark],:root[data-theme=dark]{${darkVariables}}`,
-    // An answer takes the keyboard to be read aloud. Nobody can press it.
-    '[role=status]:focus-visible{outline:none}',
-    'body{-webkit-font-smoothing:antialiased}',
-    // Keeps what the keyboard reaches below the settings bar of the design page.
-    '#design-result *{scroll-margin-top:160px}',
-    // React Native styles have no blur, sticky, clip, mask or balanced lines.
-    '#docs-top-bar{backdrop-filter:blur(16px)}',
-    '#front-page *{scroll-margin-block:80px}',
-    '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
-    ...componentPageRules,
-    ...guideRules,
-    ...signRules,
-    ...liquidRules,
-    ...scrollRules,
-    ...headerMenuRules,
-    ...newsRules,
-    // Three boxes a row, or two when three would be narrower than 150 pixels.
-    '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
-    'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
-    ...pageTurnRules,
-    // A new page would come in with the old colors of its links, still fading.
-    'html:active-view-transition a{transition:none}',
-    '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',
-  ].join('')
 }
 
 export const docsColors = {

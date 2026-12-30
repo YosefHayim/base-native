@@ -14,12 +14,42 @@ export function forgetLostParts() {
   }
 }
 
+// The connection is back, or a visitor does something. A page that nobody uses
+// asks for nothing.
+const SIGNS_OF_ANOTHER_TRY = ['online', 'pointerdown', 'keydown']
+
+function waitForAnotherTry() {
+  return new Promise<void>(function listenForSigns(resolve) {
+    const listening = new AbortController()
+
+    function tryAgain() {
+      listening.abort()
+      resolve()
+    }
+
+    for (const sign of SIGNS_OF_ANOTHER_TRY) {
+      window.addEventListener(sign, tryAgain, {
+        capture: true,
+        passive: true,
+        signal: listening.signal,
+      })
+    }
+  })
+}
+
+// React looks for these two on a promise, and then draws at once instead of
+// waiting for a moment: https://react.dev/reference/react/use
+function markAsThere<Value>(promise: Promise<Value>, value: Value) {
+  Object.assign(promise, { status: 'fulfilled', value })
+}
+
 // Parts of a page that are scripts of their own. Each is loaded once.
 export function createLateParts<
   Name extends string,
   Props extends object = object,
 >(loadPart: (name: Name) => Promise<ComponentType<Props>>) {
   const partsOnTheirWay = new Map<Name, Promise<ComponentType<Props>>>()
+  const partsWaitedFor = new Map<Name, Promise<ComponentType<Props>>>()
   const partsThatArrived = new Map<string, ComponentType<Props>>()
   const lostParts = new Set<Name>()
   const arrivalListeners = new Set<() => void>()
@@ -30,6 +60,12 @@ export function createLateParts<
       const Part = await loadPart(name)
 
       partsThatArrived.set(name, Part)
+
+      const wait = partsWaitedFor.get(name)
+
+      if (wait != null) {
+        markAsThere(wait, Part)
+      }
 
       for (const noticeArrival of arrivalListeners) {
         noticeArrival()
@@ -57,8 +93,51 @@ export function createLateParts<
     const partOnItsWay = keepPart(name)
 
     partsOnTheirWay.set(name, partOnItsWay)
+    // Whoever asked says what happens when it is lost.
+    partOnItsWay.then(
+      function noteArrival(Part) {
+        markAsThere(partOnItsWay, Part)
+      },
+      function leaveToTheOthers() {},
+    )
 
     return partOnItsWay
+  }
+
+  async function loadAgainUntilThere(name: Name) {
+    while (true) {
+      try {
+        return await load(name)
+      } catch (error) {
+        console.error({ error })
+        await waitForAnotherTry()
+        forgetLost()
+      }
+    }
+  }
+
+  // Never fails, for a part whose place is never empty: what the build drew
+  // stands there. It is asked for again as long as somebody uses the page.
+  function loadUntilThere(name: Name) {
+    const knownWait = partsWaitedFor.get(name)
+
+    if (knownWait != null) {
+      return knownWait
+    }
+
+    const ArrivedPart = partsThatArrived.get(name)
+    let wait: Promise<ComponentType<Props>>
+
+    if (ArrivedPart == null) {
+      wait = loadAgainUntilThere(name)
+    } else {
+      wait = Promise.resolve(ArrivedPart)
+      markAsThere(wait, ArrivedPart)
+    }
+
+    partsWaitedFor.set(name, wait)
+
+    return wait
   }
 
   // For a new try. A lost part isn't asked for again without this, or a page
@@ -75,6 +154,7 @@ export function createLateParts<
 
   return {
     load,
+    loadUntilThere,
 
     // Whoever draws the part later notices when it is lost.
     loadAhead(name: Name) {

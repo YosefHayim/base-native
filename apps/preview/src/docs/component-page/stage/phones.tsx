@@ -145,6 +145,7 @@ export function Phones({
           <View dir={stageState.direction}>
             <PhoneStage device={kind} width={phoneWidth}>
               <DeviceWindow
+                isSeen={isRoomKnown && places[kind].isShown}
                 playground={playground}
                 showcase={showcase}
                 stageState={stageState}

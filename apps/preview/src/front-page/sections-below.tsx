@@ -4,8 +4,8 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { Devices } from '@/home/devices'
 
-import { Booking } from './booking'
 import { Ending } from './ending'
+import { News } from './news'
 import { OwnCode } from './own-code'
 import { Questions } from './questions'
 import { ReadyScreens } from './ready-screens'
@@ -35,7 +35,7 @@ export const SectionsBelow = memo(function SectionsBelow({
         data-theme-scope={pickOppositeTheme(pageTheme)}
         id="rows-night"
       >
-        <Booking />
+        <News />
       </div>
       <div data-ground="" data-rows-design="" data-theme-scope={pageTheme}>
         <Ending />

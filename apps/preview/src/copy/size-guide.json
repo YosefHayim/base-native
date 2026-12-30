@@ -1,0 +1,109 @@
+{
+  "title": "Size guide",
+  "description": "A size table in cm and inches that suggests a size from somebody's own measures. It names both sizes when a measure lies between two.",
+  "showcaseTitle": "Wool overshirt",
+  "showcaseLine": "Regular cut, meant to be worn over a T-shirt.",
+  "tableLabel": "Shirt sizes",
+  "adviceTitle": "What it says",
+  "adviceNote": "It never forces a size. Between two sizes it names both, and outside the table it says where the table ends.",
+  "betweenName": "Between two sizes",
+  "betweenApi": "defaultMeasurements={{ chest: 103 }}",
+  "mixedName": "Measures of different sizes",
+  "mixedApi": "{ chest: 92, waist: 95 }",
+  "unitName": "Inches typed as centimeters",
+  "unitApi": "defaultMeasurements={{ chest: 40 }}",
+  "outsideName": "Larger than the table",
+  "outsideApi": "defaultMeasurements={{ chest: 128 }}",
+  "tableTitle": "Any table of sizes",
+  "tableNote": "Name the measures yourself. Leave them out and it's only a table to choose from.",
+  "shoesLabel": "Shoe sizes",
+  "shoesName": "Shoes, by the length of the foot",
+  "shoesApi": "otherName: 'US 8.5'",
+  "soldOutName": "A size that is sold out",
+  "soldOutApi": "disabled: true",
+  "installCommand": "npx touchmade add size-guide",
+  "manualImport": "import { SizeGuide } from 'touchmade/size-guide'",
+  "codeSample": "import { useState } from 'react'\nimport { SizeGuide } from 'touchmade/size-guide'\n\nconst measures = [\n  { id: 'chest', label: 'Chest', how: 'Around the widest part' },\n  { id: 'waist', label: 'Waist', how: 'Around the narrowest part' },\n]\n\n// From the smallest to the largest, always in centimeters.\nconst sizes = [\n  { id: 's', label: 'S', ranges: { chest: [88, 94], waist: [74, 80] } },\n  { id: 'm', label: 'M', ranges: { chest: [95, 101], waist: [81, 87] } },\n  { id: 'l', label: 'L', ranges: { chest: [102, 109], waist: [88, 95] } },\n] as const\n\nexport function ShirtSizes() {\n  const [size, setSize] = useState<string | null>(null)\n\n  return (\n    <SizeGuide\n      label=\"Shirt sizes\"\n      measures={measures}\n      sizes={sizes}\n      value={size}\n      onValueChange={setSize}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The title above the table. Required."
+    },
+    {
+      "name": "measures",
+      "kind": "BodyMeasure[]",
+      "notes": "What is measured, with id, label and how: where to hold the tape. With an empty list it's only a table. Required."
+    },
+    {
+      "name": "sizes",
+      "kind": "GuideSize[]",
+      "notes": "From the smallest to the largest, each with id, label and ranges in centimeters, such as { chest: [95, 101] }. otherName is a second name, and disabled one that can't be chosen. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the chosen size, when your app keeps it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "Default null. The size at the start, when the control keeps it itself."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(sizeId: string) => void",
+      "notes": "Called with the id of the chosen size."
+    },
+    {
+      "name": "measurements",
+      "kind": "Measurements",
+      "notes": "What somebody measured, by the id of the measure and always in centimeters. For when your app keeps it."
+    },
+    {
+      "name": "defaultMeasurements",
+      "kind": "Measurements",
+      "notes": "The measures at the start, such as the ones of the last order."
+    },
+    {
+      "name": "onMeasurementsChange",
+      "kind": "(measurements: Measurements) => void",
+      "notes": "Called with all measures, in centimeters. They are never rounded, so they don't drift between the units."
+    },
+    {
+      "name": "unit",
+      "kind": "'cm' | 'in'",
+      "notes": "The unit that is shown, when your app keeps it."
+    },
+    {
+      "name": "defaultUnit",
+      "kind": "'cm' | 'in'",
+      "notes": "Default cm."
+    },
+    {
+      "name": "onUnitChange",
+      "kind": "(unit: SizeUnit) => void",
+      "notes": "Called when somebody changes the unit."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Such as de-DE. Default: the app's language, or else the phone's."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SizeGuideWords>",
+      "notes": "Other words for fits, between, choose and the rest. {size} becomes the name of the size."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

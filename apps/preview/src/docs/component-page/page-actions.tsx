@@ -55,7 +55,7 @@ export function PageActions({ path, readSharedLink }: PageActionsProps) {
         <PhoneCode path={path} />
       </WindowBox>
       <CopyLink readSharedLink={readSharedLink} />
-      <CopyPage path={path} />
+      <CopyPage menuAlign="end" path={path} question={en.assistantQuestion} />
     </WindowBox>
   )
 }
@@ -156,8 +156,15 @@ function PhoneCode({ path }: PageProps) {
   )
 }
 
+interface CopyPageProps extends PageProps {
+  // What the menu asks an AI assistant, with "{address}" for the text.
+  question: string
+  // The side of the small arrow where the menu starts.
+  menuAlign: 'start' | 'end'
+}
+
 // The page as Markdown, for people and for agents.
-function CopyPage({ path }: PageProps) {
+export function CopyPage({ path, question, menuAlign }: CopyPageProps) {
   const [copyState, setCopyState] = useCopyState()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { Part: AssistantList, openEvenWithoutPart } = usePartBehindButton(
@@ -166,7 +173,7 @@ function CopyPage({ path }: PageProps) {
   )
 
   const textUrl = `${siteUrl}${path}.md`
-  const question = en.assistantQuestion.replace('{address}', textUrl)
+  const questionWithAddress = question.replace('{address}', textUrl)
 
   function changeOpen(isOpen: boolean) {
     if (isOpen) {
@@ -207,7 +214,7 @@ function CopyPage({ path }: PageProps) {
         <PopoverTrigger label={en.copyPageMore} style={looks.splitMore}>
           <Icon height={16} name="chevron-down" width={16} />
         </PopoverTrigger>
-        <PopoverContent align="end" style={looks.menu}>
+        <PopoverContent align={menuAlign} style={looks.menu}>
           <Pressable role="button" style={looks.choice} onPress={copyPage}>
             <ChoiceWords
               icon="copy"
@@ -221,7 +228,9 @@ function CopyPage({ path }: PageProps) {
             line={en.viewPlainTextLine}
             name={en.viewPlainText}
           />
-          {AssistantList != null && <AssistantList question={question} />}
+          {AssistantList != null && (
+            <AssistantList question={questionWithAddress} />
+          )}
           {AssistantList == null && (
             <Text role="status" style={looks.lostPart}>
               {en.partLost}

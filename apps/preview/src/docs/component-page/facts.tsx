@@ -24,7 +24,7 @@ export function findSourceFile(installCommand: string) {
   return factsByCommand[installCommand]?.sourceFile
 }
 
-interface FactsProps {
+export interface FactsProps {
   installCommand: string
   // In the wide bar, or under the description where the bar is too narrow.
   place: 'bar' | 'heading'

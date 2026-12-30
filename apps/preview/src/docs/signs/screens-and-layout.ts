@@ -425,6 +425,11 @@ const actionSigns: Record<string, ListSign> = {
     movement: slide({ y: 3 }),
     isInFront: true,
   },
+  'add-to-calendar': {
+    still: readKitShapes('calendar'),
+    moving: [line('M12 12.75v5M9.5 15.25h5')],
+    movement: arriveFrom({ y: -4 }),
+  },
 }
 
 const navigationSigns: Record<string, ListSign> = {
@@ -458,6 +463,12 @@ const navigationSigns: Record<string, ListSign> = {
     ],
     moving: [dot(6.75, 8.5), dot(6.75, 12), dot(6.75, 15.5)],
     movement: arriveFrom({ x: -2.5 }),
+  },
+  'account-switcher': {
+    // A person, and the two ways to another one.
+    still: personOnTheLeft,
+    moving: [line('M15.75 9l2.75-2.75 2.75 2.75M15.75 14l2.75 2.75 2.75-2.75')],
+    movement: slide({ y: 1.5 }),
   },
   'header-navigation': {
     still: [

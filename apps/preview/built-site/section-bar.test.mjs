@@ -38,6 +38,9 @@ function describeSectionBar() {
 
     expect(await readRightEdge()).toBeGreaterThan(PHONE_WIDTH)
 
+    // The bar wakes up after the component. Its first line is drawn then.
+    await page.locator('#section-marker').waitFor()
+
     // The number keys lead to the sections.
     const lastKey = await lastName.getAttribute('aria-keyshortcuts')
 

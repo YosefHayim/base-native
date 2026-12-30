@@ -334,6 +334,32 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: slide({ x: 2 }),
     isInFront: true,
   },
+  'repeat-picker': {
+    // Three weeks of dots. The middle day comes back every second week.
+    still: [
+      dot(4.5, 5),
+      dot(19.5, 5),
+      dot(4.5, 12),
+      dot(12, 12),
+      dot(19.5, 12),
+      dot(4.5, 19),
+      dot(19.5, 19),
+    ],
+    moving: [circle(12, 5, 2.25), circle(12, 19, 2.25)],
+    movement: growFrom({ x: 12, y: 12 }),
+  },
+  'guest-picker': {
+    // An adult, and a child that comes along.
+    still: [
+      circle(8.5, 6.5, 2.75),
+      line('M3.5 19.5v-2.75a5 5 0 0 1 10 0v2.75'),
+    ],
+    moving: [
+      circle(17.5, 12, 2),
+      line('M16 19.5h4.75v-1.25a3.25 3.25 0 0 0-3.25-3.25'),
+    ],
+    movement: arriveFrom({ x: 3 }),
+  },
   'emoji-picker': {
     moving: readKitShapes('smile'),
     movement: turn(15),
@@ -460,6 +486,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [line('M5.500 11V5.500a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V11M10 7h4')],
     movement: slide({ y: -2 }),
   },
+  'return-items': {
+    // A box, and the arrow back.
+    still: [
+      line('M3.500 9h17v9.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z'),
+      line('M3.500 9L6 3.500h12L20.500 9'),
+    ],
+    moving: [line('M10.500 12.250L8 14.750l2.500 2.500M8 14.750h8')],
+    movement: slide({ x: -2 }),
+  },
   'gift-card': {
     still: [
       box({ x: 2.75, y: 5, width: 18.5, height: 14, corner: 2.5 }),
@@ -509,6 +544,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   'location-picker': {
     moving: readKitShapes('map'),
     movement: growFrom(MIDDLE),
+  },
+  'size-guide': {
+    // A tape with its marks, and the size that it points to.
+    still: [
+      box({ x: 2.75, y: 8, width: 18.5, height: 8, corner: 2.5 }),
+      line('M7 8v2.75M11 8v2.75M19 8v2.75'),
+    ],
+    moving: [line('M15 8v4.5')],
+    movement: slide({ x: -4 }),
   },
   'product-options': {
     moving: [
@@ -564,6 +608,26 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     moving: [crossingLine],
     movement: draw,
+  },
+  'download-list': {
+    // Two files, and one of them is still coming.
+    still: [line('M3.5 6h9M3.5 12h5M3.5 18h9')],
+    moving: [line('M17.5 7.500v9M14 13.250l3.500 3.500 3.500-3.500')],
+    movement: slide({ y: 2.5 }),
+  },
+  'rate-app': {
+    // A note on the wall of the store, and its star.
+    still: [
+      line(
+        'M6.500 4h11A2.750 2.750 0 0 1 20.250 6.750v7.500A2.750 2.750 0 0 1 17.500 17H11l-4.250 3.500V17H6.500a2.750 2.750 0 0 1-2.750-2.750v-7.500A2.750 2.750 0 0 1 6.500 4z',
+      ),
+    ],
+    moving: [
+      line(
+        'M12 6.900l1.150 2.350 2.600.350-1.900 1.800.450 2.550L12 12.700l-2.300 1.250.450-2.550-1.900-1.800 2.600-.350z',
+      ),
+    ],
+    movement: turn(36, { x: 12, y: 10.5 }),
   },
   'permission-preview': {
     still: [
@@ -759,6 +823,21 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     still: [box({ x: 3, y: 12.5, width: 18, height: 8.5, corner: 2 })],
     moving: [line('M7 12.5V3h10v9.5'), line('M9.5 7.75l1.75 1.75 3.25-3.25')],
     movement: arriveFrom({ y: -3 }),
+  },
+  'match-score': {
+    // Two badges, and the ball that goes from one to the other.
+    still: [circle(5.75, 12, 3), circle(18.25, 12, 3)],
+    moving: [dot(12, 9), dot(12, 15)],
+    movement: slide({ y: -1.5 }),
+  },
+  'tournament-bracket': {
+    still: [
+      line('M3 5.5h5v13H3'),
+      line('M3 5.5h1M3 18.5h1'),
+      line('M8 12h4.5'),
+    ],
+    moving: [circle(17.25, 12, 3)],
+    movement: growFrom({ x: 17.25, y: 12 }),
   },
   leaderboard: {
     moving: [

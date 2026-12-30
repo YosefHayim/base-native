@@ -145,16 +145,16 @@
     }
   },
   "waitingList": {
-    "title": "The waiting list for the booking app",
-    "line": "Only if you type your address on the front page or the pricing page. Our own server keeps the list.",
+    "title": "The newsletter and the waiting list",
+    "line": "Only if you type your address: on the front page for the newsletter, or on the pricing page for the waiting list of the booking app. Our own server keeps both lists.",
     "points": [
       {
         "name": "What we keep",
-        "text": "Your email address, a second copy of it without dots and plus signs so that nobody fills one inbox with many spellings, the app you wait for, when you joined and confirmed, how many times we sent you the link and when, and the secret number in that link."
+        "text": "Your email address, a second copy of it without dots and plus signs so that nobody fills one inbox with many spellings, the list you joined, when you joined and confirmed, how many times we sent you the link and when, and the secret number in that link."
       },
       {
         "name": "Why",
-        "text": "To write to you when you join and on the day you can buy the app. We don’t use the address for anything else."
+        "text": "To write to you when you join. After that the newsletter brings new components and app templates, and the waiting list tells you the day you can buy the booking app. We don’t use the address for anything else."
       },
       {
         "name": "Legal ground",

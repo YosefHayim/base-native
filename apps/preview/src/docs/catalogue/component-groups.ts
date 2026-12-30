@@ -4,7 +4,7 @@ const writtenGroups = [
   {
     id: 'screens',
     title: 'Screens',
-    line: 'Whole app screens, ready to use',
+    line: 'Full screens like sign up, inbox and checkout',
     // Account, first days, everyday, talking, buying, how it went.
     components: [
       { href: '/components/sign-in-screen', name: 'Sign in' },
@@ -48,7 +48,7 @@ const writtenGroups = [
   {
     id: 'actions',
     title: 'Actions',
-    line: 'Everything a person presses',
+    line: 'Buttons, toggles and floating menus',
     components: [
       { href: '/components/button', name: 'Button' },
       { href: '/components/button-group', name: 'Button group' },
@@ -73,13 +73,14 @@ const writtenGroups = [
       { href: '/components/morph-button', name: 'Morph button' },
       { href: '/components/floating-toolbar', name: 'Floating toolbar' },
       { href: '/components/floating-bubble', name: 'Floating bubble' },
+      { href: '/components/add-to-calendar', name: 'Add to calendar' },
       { href: '/components/buy-bar', name: 'Buy bar' },
     ],
   },
   {
     id: 'forms',
     title: 'Forms',
-    line: 'Typing, choosing and picking',
+    line: 'Text fields, pickers and sliders',
     components: [
       { href: '/components/text-field', name: 'Text field' },
       { href: '/components/textarea', name: 'Textarea' },
@@ -142,20 +143,24 @@ const writtenGroups = [
       { href: '/components/saved-cards', name: 'Saved cards' },
       { href: '/components/address-book', name: 'Address book' },
       { href: '/components/coupon-wallet', name: 'Coupon wallet' },
+      { href: '/components/return-items', name: 'Return items' },
       { href: '/components/chip-group', name: 'Chip group' },
       { href: '/components/bubble-choice', name: 'Bubble choice' },
       { href: '/components/time-slots', name: 'Time slots' },
       { href: '/components/weekly-hours', name: 'Weekly hours' },
+      { href: '/components/repeat-picker', name: 'Repeat picker' },
+      { href: '/components/guest-picker', name: 'Guest picker' },
       { href: '/components/month-picker', name: 'Month picker' },
       { href: '/components/language-picker', name: 'Language picker' },
       { href: '/components/location-picker', name: 'Location picker' },
       { href: '/components/product-options', name: 'Product options' },
+      { href: '/components/size-guide', name: 'Size guide' },
     ],
   },
   {
     id: 'navigation',
     title: 'Navigation',
-    line: 'Moving between screens and steps',
+    line: 'Tabs, menus, links and steps',
     components: [
       { href: '/components/tabs', name: 'Tabs' },
       { href: '/components/tab-bar', name: 'Tab bar' },
@@ -163,6 +168,7 @@ const writtenGroups = [
       { href: '/components/app-bar', name: 'App bar' },
       { href: '/components/menu-button', name: 'Menu button' },
       { href: '/components/sidebar', name: 'Sidebar' },
+      { href: '/components/account-switcher', name: 'Account switcher' },
       { href: '/components/header-navigation', name: 'Header navigation' },
       { href: '/components/navigation-menu', name: 'Navigation menu' },
       { href: '/components/menubar', name: 'Menubar' },
@@ -180,7 +186,7 @@ const writtenGroups = [
   {
     id: 'overlays',
     title: 'Overlays',
-    line: 'Anything that opens on top',
+    line: 'Dialogs, sheets, menus and tooltips',
     components: [
       { href: '/components/dialog', name: 'Dialog' },
       { href: '/components/alert-dialog', name: 'Alert dialog' },
@@ -202,7 +208,7 @@ const writtenGroups = [
   {
     id: 'feedback',
     title: 'Feedback',
-    line: 'What happened and what is running',
+    line: 'Toasts, alerts, progress and loading',
     components: [
       { href: '/components/toast', name: 'Toast' },
       { href: '/components/alert', name: 'Alert' },
@@ -215,6 +221,8 @@ const writtenGroups = [
       { href: '/components/confetti', name: 'Confetti' },
       { href: '/components/live-pill', name: 'Live pill' },
       { href: '/components/offline-outbox', name: 'Offline outbox' },
+      { href: '/components/download-list', name: 'Download list' },
+      { href: '/components/rate-app', name: 'Rate app' },
       { href: '/components/permission-preview', name: 'Permission preview' },
       { href: '/components/notification-stack', name: 'Notification stack' },
       { href: '/components/wave-progress', name: 'Wave progress' },
@@ -226,7 +234,7 @@ const writtenGroups = [
   {
     id: 'play',
     title: 'Play',
-    line: 'Moments people remember',
+    line: 'Tickets, stamps, timers and gift cards',
     components: [
       { href: '/components/card-wallet', name: 'Card wallet' },
       { href: '/components/tear-ticket', name: 'Tear ticket' },
@@ -249,6 +257,11 @@ const writtenGroups = [
       { href: '/components/sticker-peel', name: 'Sticker peel' },
       { href: '/components/poll', name: 'Poll' },
       { href: '/components/leaderboard', name: 'Leaderboard' },
+      { href: '/components/match-score', name: 'Match score' },
+      {
+        href: '/components/tournament-bracket',
+        name: 'Tournament bracket',
+      },
       { href: '/components/lesson-path', name: 'Lesson path' },
       { href: '/components/flashcards', name: 'Flashcards' },
       { href: '/components/interval-timer', name: 'Interval timer' },
@@ -261,7 +274,7 @@ const writtenGroups = [
   {
     id: 'motion',
     title: 'Motion',
-    line: 'Movement that says something',
+    line: 'Animated text, numbers and cards',
     components: [
       { href: '/components/entrance', name: 'Entrance' },
       { href: '/components/number-ticker', name: 'Number ticker' },
@@ -332,10 +345,12 @@ const writtenGroups = [
       { href: '/components/event-calendar', name: 'Event calendar' },
       { href: '/components/project-timeline', name: 'Project timeline' },
       { href: '/components/order-summary', name: 'Order summary' },
+      { href: '/components/pay-in-parts', name: 'Pay in parts' },
       { href: '/components/heat-map', name: 'Heat map' },
       { href: '/components/candlestick-chart', name: 'Candlestick chart' },
       { href: '/components/grouped-bars', name: 'Grouped bars' },
       { href: '/components/file-browser', name: 'File browser' },
+      { href: '/components/signed-in-devices', name: 'Signed-in devices' },
       { href: '/components/stacked-meter', name: 'Stacked meter' },
       { href: '/components/gauge', name: 'Gauge' },
       { href: '/components/live-chart', name: 'Live chart' },
@@ -350,7 +365,7 @@ const writtenGroups = [
   {
     id: 'layout',
     title: 'Layout',
-    line: 'Holding a screen together',
+    line: 'Cards, headers, carousels and dividers',
     components: [
       { href: '/components/card', name: 'Card' },
       { href: '/components/profile-header', name: 'Profile header' },
@@ -382,7 +397,7 @@ const writtenGroups = [
   {
     id: 'chat',
     title: 'Chat',
-    line: 'Conversations with people and agents',
+    line: 'Messages, chat inputs and AI replies',
     components: [
       { href: '/components/chat-input', name: 'Chat input' },
       { href: '/components/message', name: 'Message' },
@@ -422,7 +437,7 @@ const writtenGroups = [
   {
     id: 'icons-and-media',
     title: 'Icons and media',
-    line: 'Marks, flags, pictures and video',
+    line: 'Icons, flags, images and video',
     components: [
       { href: '/components/icon', name: 'Icon' },
       { href: '/components/featured-icon', name: 'Featured icon' },

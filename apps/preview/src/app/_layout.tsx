@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router'
+import { Slot } from 'expo-router'
 import { Platform, StyleSheet } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { type ColorMode, design } from 'touchmade/design'
@@ -21,7 +21,7 @@ export default function RootLayout() {
   return (
     <DesignProvider colorMode={docsColorMode} language={docsLanguage}>
       <SafeAreaProvider style={looks.provider}>
-        <Stack screenOptions={{ headerShown: false }} />
+        <Slot />
       </SafeAreaProvider>
     </DesignProvider>
   )

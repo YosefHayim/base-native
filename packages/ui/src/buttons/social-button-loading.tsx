@@ -8,6 +8,7 @@ import { BeamsEffect } from './social-button-beams'
 import { CursorEffect } from './social-button-cursor'
 import { EdgeEffect } from './social-button-edge'
 import { GlassEffect } from './social-button-glass'
+import type { AskedGlow } from './social-button-glow'
 import type { LoadingPaint, LoadingSceneProps } from './social-button-light'
 import { QuietEffect } from './social-button-quiet'
 import { RelayEffect } from './social-button-relay'
@@ -21,6 +22,7 @@ interface LoadingLayerProps {
   effect: SocialButtonLoadingEffect
   isShown: boolean
   paint: LoadingPaint
+  glow: AskedGlow
   radius: number
   contentWidth: number
 }
@@ -40,6 +42,7 @@ export function LoadingLayer({
   effect,
   isShown,
   paint,
+  glow,
   radius,
   contentWidth,
 }: LoadingLayerProps) {
@@ -77,6 +80,7 @@ export function LoadingLayer({
           contentMiddle={findContentMiddle(size.width)}
           contentWidth={contentWidth}
           effect={effect}
+          glow={glow}
           height={size.height}
           paint={paint}
           radius={radius}

@@ -8,6 +8,8 @@ export interface DeviceWindowProps {
   showcase: ReactNode
   playground: Playground | null
   stageState: StageState
+  // Whether its device stands on the stage. A small window has room for one phone.
+  isSeen: boolean
 }
 
 export type DevicePieceProps = Pick<

@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { legalFacts } from '../src/legal/facts.ts'
 import { openBuiltSite } from './open-built-site.mjs'
 
 // Of the 28 parts, only those that stand beside each other in this window live.
@@ -127,9 +126,8 @@ describe('the front page', function describeFrontPage() {
   beforeAll(openSite, 60_000)
   afterAll(closeSite)
 
-  test('the booking section names both prices of the terms, leads to the pricing page and sends one email address', async function showsTheOffer() {
+  test('the newsletter shows an example and sends one email address', async function joinsTheNewsletter() {
     const page = await openFrontPage(laptop)
-    const booking = page.locator('#rows-booking')
     const news = page.locator('#rows-news')
 
     // Whoever leaves an address can read first what happens with it.
@@ -154,15 +152,14 @@ describe('the front page', function describeFrontPage() {
       },
     )
 
-    const offer = await booking.textContent()
-
-    expect(offer).toContain(legalFacts.firstPrice)
-    expect(offer).toContain(`For the first ${legalFacts.firstBuyers} buyers`)
-    expect(offer).toContain(legalFacts.laterPrice)
-    expect(await booking.locator('a[href="/pricing"]').count()).toBe(1)
+    await news.scrollIntoViewIfNeeded()
+    await news.getByRole('button', { name: 'Open an example' }).click()
+    expect(
+      await news.locator('a[href^="/components"]').count(),
+    ).toBeGreaterThan(0)
 
     await news.locator('input[type=email]').fill('ada@example.com')
-    await news.getByRole('button').last().click()
+    await news.getByRole('button', { name: 'Join the newsletter' }).click()
     await news.getByText('Check your inbox').waitFor()
 
     const [joinForm] = sentForms.filter(function isForm(form) {
@@ -171,9 +168,58 @@ describe('the front page', function describeFrontPage() {
 
     expect(joinForm).toEqual({
       email: 'ada@example.com',
-      appName: 'booking',
+      appName: 'newsletter',
       robotTrap: '',
     })
+    await page.close()
+  }, 30_000)
+
+  test('an address that is not complete never leaves the newsletter form', async function keepsWrongAddress() {
+    const page = await openFrontPage(laptop)
+    const news = page.locator('#rows-news')
+    const sentForms = []
+
+    await page.route('https://api.touchmade.dev/**', function noteForm(route) {
+      if (route.request().method() == 'POST') {
+        sentForms.push(route.request().postDataJSON())
+      }
+
+      return route.abort()
+    })
+
+    await news.locator('input[type=email]').fill('ada@')
+    await news.getByRole('button', { name: 'Join the newsletter' }).click()
+    await news.getByText('That address isn’t complete').waitFor()
+
+    expect(sentForms).toEqual([])
+    await page.close()
+  }, 30_000)
+
+  test('whoever left a list gets back to the newsletter form with one press', async function leadsToTheForm() {
+    const page = await site.browser.newPage({ viewport: laptop })
+
+    await page.route('https://api.touchmade.dev/**', function answer(route) {
+      return route.fulfill({
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Headers': '*',
+        },
+      })
+    })
+    await page.goto(`${site.address}/waiting-list?code=example`)
+    await page.getByRole('button', { name: 'Take me off the list' }).click()
+    await page.getByRole('button', { name: 'Go to the newsletter' }).click()
+
+    const field = page.locator('#rows-news input[type=email]')
+
+    await expect
+      .poll(async function readPlace() {
+        const place = await field.boundingBox()
+
+        return place != null && place.y > 0 && place.y < laptop.height
+      })
+      .toBe(true)
     await page.close()
   }, 30_000)
 
@@ -443,11 +489,7 @@ describe('the front page', function describeFrontPage() {
   test('the phones further down are there when somebody scrolls to them', async function drawsInTime() {
     const page = await openFrontPage(laptop)
 
-    for (const placeId of [
-      'front-stage',
-      'rows-states',
-      'rows-booking-phones',
-    ]) {
+    for (const placeId of ['front-stage', 'rows-states']) {
       const place = page.locator(`#${placeId}`)
 
       await place.scrollIntoViewIfNeeded()

@@ -22,6 +22,14 @@ interface SearchedNames {
 // People look for these components under another name than ours. The titles, the
 // search of the site and the filter of the list all read it here.
 const searchedNames: Readonly<Record<string, SearchedNames>> = {
+  '/components/add-to-calendar': {
+    inTitle: 'Add to calendar button',
+    others: ['ICS file', 'Save the date'],
+  },
+  '/components/account-switcher': {
+    inTitle: 'Account switcher',
+    others: ['Team switcher', 'Workspace switcher'],
+  },
   '/components/body-map': { inTitle: 'Body map, body highlighter' },
   '/components/command': { inTitle: 'Command palette' },
   '/components/confirm-slider': {
@@ -31,6 +39,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   '/components/dial': { inTitle: 'Dial, circular slider' },
   '/components/direction': { inTitle: 'Right-to-left layout' },
   '/components/dot': { inTitle: 'Status dot' },
+  '/components/download-list': {
+    inTitle: 'Download list and progress',
+    others: ['Download manager', 'Offline files'],
+  },
   '/components/empty': { inTitle: 'Empty state' },
   '/components/entrance': { inTitle: 'Entrance animations' },
   '/components/feature-tour': { inTitle: 'Feature tour, app tour' },
@@ -42,20 +54,48 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   },
   '/components/input-otp': { inTitle: 'OTP input' },
   '/components/kbd': { inTitle: 'Keyboard key' },
+  '/components/match-score': {
+    inTitle: 'Match score, scoreboard',
+    others: ['Live score', 'Scoreboard'],
+  },
   '/components/number-ticker': {
     inTitle: 'Animated number counter',
     others: ['Animated counter'],
   },
+  '/components/pay-in-parts': {
+    inTitle: 'Installment payment plan',
+    others: ['Buy now pay later', 'Payment schedule'],
+  },
   '/components/phone-field': { inTitle: 'Phone number input' },
   '/components/price-range': { inTitle: 'Price range slider' },
+  '/components/rate-app': {
+    inTitle: 'Rate app, app review prompt',
+    others: ['In-app review', 'Rate us'],
+  },
   '/components/reorder-list': {
     inTitle: 'Drag and drop reorder list',
     others: ['Drag and drop list'],
+  },
+  '/components/repeat-picker': {
+    inTitle: 'Repeat or recurrence picker',
+    others: ['Recurring event picker', 'RRULE picker'],
+  },
+  '/components/size-guide': {
+    inTitle: 'Size guide, size chart',
+    others: ['Size chart', 'Size finder'],
+  },
+  '/components/return-items': {
+    inTitle: 'Return and refund form',
+    others: ['Order return', 'Refund request'],
   },
   '/components/sheet': { inTitle: 'Sheet and bottom sheet' },
   '/components/sign-in-screen': {
     inTitle: 'Sign-in and login screen',
     others: ['Login screen template'],
+  },
+  '/components/signed-in-devices': {
+    inTitle: 'Signed-in devices',
+    others: ['Active sessions', 'Session manager'],
   },
   '/components/sort-deck': {
     inTitle: 'Tinder-style swipe cards',

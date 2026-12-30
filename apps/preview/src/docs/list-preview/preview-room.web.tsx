@@ -1,4 +1,4 @@
-import { type Href, usePathname, useRouter } from 'expo-router'
+import { type Href, useRouter } from 'expo-router'
 import {
   createContext,
   useContext,
@@ -6,12 +6,12 @@ import {
   useEffectEvent,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import { ScreenGroundContext } from '@/docs/component-page/stage/stage-state'
 import { readDrawnMovement } from './drawn-movement'
+import { readIsInCard } from './is-in-preview-room'
 import { ownMovements } from './own-movements'
 import { playSteps } from './play-steps'
 import type { PreviewRoomProps, RoomPieceProps } from './preview-room'
@@ -19,8 +19,6 @@ import {
   type MessageToCard,
   type MessageToRoom,
   PIECE_ROOM,
-  ROOM_ADDRESS,
-  ROOM_NAME,
   type ShowPieceMessage,
   standsInPhone,
 } from './room-messages'
@@ -46,25 +44,6 @@ const roomRules = [
   // A phone has no browser bar.
   '*{scrollbar-width:none!important}::-webkit-scrollbar{display:none}',
 ].join('')
-
-export function useIsInPreviewRoom() {
-  const pathname = usePathname()
-  const isInCard = useSyncExternalStore(followNothing, readIsInCard, isNever)
-
-  return isInCard || pathname == ROOM_ADDRESS
-}
-
-function followNothing() {
-  return function stopFollowing() {}
-}
-
-function readIsInCard() {
-  return window.parent != window && window.name == ROOM_NAME
-}
-
-function isNever() {
-  return false
-}
 
 // The page inside the card. It stays while the card asks for one component
 // after the other, so only the page of that component has to load.

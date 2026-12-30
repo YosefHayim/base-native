@@ -7,6 +7,12 @@
       "needsSvg": true,
       "sourceFile": "layout/accordion.tsx"
     },
+    "npx touchmade add account-switcher": {
+      "files": 101,
+      "kilobytes": 420,
+      "needsSvg": true,
+      "sourceFile": "people/account-switcher.tsx"
+    },
     "npx touchmade add action-sheet": {
       "files": 30,
       "kilobytes": 93,
@@ -24,6 +30,12 @@
       "kilobytes": 113,
       "needsSvg": true,
       "sourceFile": "charts/activity-gauge.tsx"
+    },
+    "npx touchmade add add-to-calendar": {
+      "files": 90,
+      "kilobytes": 421,
+      "needsSvg": true,
+      "sourceFile": "dates-and-times/add-to-calendar.tsx"
     },
     "npx touchmade add address-book": {
       "files": 76,
@@ -511,6 +523,12 @@
       "needsSvg": true,
       "sourceFile": "media/double-tap-like.tsx"
     },
+    "npx touchmade add download-list": {
+      "files": 71,
+      "kilobytes": 300,
+      "needsSvg": true,
+      "sourceFile": "feedback/download-list.tsx"
+    },
     "npx touchmade add drop-to-add": {
       "files": 73,
       "kilobytes": 309,
@@ -762,6 +780,12 @@
       "kilobytes": 196,
       "needsSvg": true,
       "sourceFile": "charts/grouped-bars.tsx"
+    },
+    "npx touchmade add guest-picker": {
+      "files": 66,
+      "kilobytes": 269,
+      "needsSvg": true,
+      "sourceFile": "choices/guest-picker.tsx"
     },
     "npx touchmade add habit-garden": {
       "files": 30,
@@ -1045,6 +1069,12 @@
       "needsSvg": false,
       "sourceFile": "layout/masonry.tsx"
     },
+    "npx touchmade add match-score": {
+      "files": 39,
+      "kilobytes": 161,
+      "needsSvg": true,
+      "sourceFile": "play/match-score.tsx"
+    },
     "npx touchmade add memory-shelf": {
       "files": 26,
       "kilobytes": 98,
@@ -1273,6 +1303,12 @@
       "needsSvg": true,
       "sourceFile": "fields/password-field.tsx"
     },
+    "npx touchmade add pay-in-parts": {
+      "files": 73,
+      "kilobytes": 304,
+      "needsSvg": true,
+      "sourceFile": "shop/pay-in-parts.tsx"
+    },
     "npx touchmade add paywall-screen": {
       "files": 40,
       "kilobytes": 135,
@@ -1477,6 +1513,12 @@
       "needsSvg": true,
       "sourceFile": "charts/ranked-list.tsx"
     },
+    "npx touchmade add rate-app": {
+      "files": 36,
+      "kilobytes": 187,
+      "needsSvg": true,
+      "sourceFile": "feedback/rate-app.tsx"
+    },
     "npx touchmade add rating-stars\nnpx touchmade add rating-badge": {
       "files": 37,
       "kilobytes": 126,
@@ -1501,6 +1543,12 @@
       "needsSvg": true,
       "sourceFile": "lists-and-tables/reorder-list.tsx"
     },
+    "npx touchmade add repeat-picker": {
+      "files": 105,
+      "kilobytes": 460,
+      "needsSvg": true,
+      "sourceFile": "dates-and-times/repeat-picker.tsx"
+    },
     "npx touchmade add reply-actions": {
       "files": 36,
       "kilobytes": 120,
@@ -1512,6 +1560,12 @@
       "kilobytes": 125,
       "needsSvg": true,
       "sourceFile": "layout/resizable.tsx"
+    },
+    "npx touchmade add return-items": {
+      "files": 110,
+      "kilobytes": 463,
+      "needsSvg": true,
+      "sourceFile": "shop/return-items.tsx"
     },
     "npx touchmade add review-summary": {
       "files": 56,
@@ -1711,6 +1765,18 @@
       "needsSvg": true,
       "sourceFile": "fields/signature-pad.tsx"
     },
+    "npx touchmade add signed-in-devices": {
+      "files": 75,
+      "kilobytes": 297,
+      "needsSvg": true,
+      "sourceFile": "lists-and-tables/signed-in-devices.tsx"
+    },
+    "npx touchmade add size-guide": {
+      "files": 98,
+      "kilobytes": 412,
+      "needsSvg": true,
+      "sourceFile": "shop/size-guide.tsx"
+    },
     "npx touchmade add skeleton": {
       "files": 23,
       "kilobytes": 79,
@@ -1724,8 +1790,8 @@
       "sourceFile": "sliders/slider.tsx"
     },
     "npx touchmade add social-button": {
-      "files": 49,
-      "kilobytes": 214,
+      "files": 50,
+      "kilobytes": 219,
       "needsSvg": true,
       "sourceFile": "buttons/social-button.tsx"
     },
@@ -2004,6 +2070,12 @@
       "kilobytes": 148,
       "needsSvg": true,
       "sourceFile": "play/toss-bin.tsx"
+    },
+    "npx touchmade add tournament-bracket": {
+      "files": 72,
+      "kilobytes": 287,
+      "needsSvg": true,
+      "sourceFile": "play/tournament-bracket.tsx"
     },
     "npx touchmade add trace": {
       "files": 29,

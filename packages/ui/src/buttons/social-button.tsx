@@ -23,6 +23,7 @@ import {
   pickSocialColors,
   type SocialButtonVariant,
 } from './social-button-colors'
+import type { AskedGlow } from './social-button-glow'
 import { LoadingLayer, pickPlatformEffect } from './social-button-loading'
 import type { SocialPlatform } from './social-button-platforms'
 import { pickSocialSizes } from './social-button-sizes'
@@ -35,6 +36,7 @@ import {
 } from './social-button-words'
 
 export type { SocialButtonVariant } from './social-button-colors'
+export type { SocialButtonGlow } from './social-button-glow'
 export {
   listSocialPlatforms,
   type SocialPlatform,
@@ -79,6 +81,7 @@ interface SocialButtonProps {
   size?: SocialButtonSize
   status?: SocialButtonStatus
   loadingEffect?: SocialButtonLoadingEffect
+  glow?: AskedGlow
   words?: SomeWords<SocialButtonWords>
   disabled?: boolean
   onPress?: () => void
@@ -101,6 +104,7 @@ export function SocialButton({
   size = 'lg',
   status = 'idle',
   loadingEffect = pickPlatformEffect(platform),
+  glow = USUAL_GLOW,
   words: passedWords,
   disabled = false,
   onPress,
@@ -188,6 +192,7 @@ export function SocialButton({
         <LoadingLayer
           contentWidth={logoColumn + shownWidth}
           effect={loadingEffect}
+          glow={glow}
           isShown={shownStatus == 'loading'}
           paint={pickLoadingPaint({ platform, variant, design })}
           radius={design.radiusMedium}
@@ -210,7 +215,11 @@ export function SocialButton({
               isShown={shownStatus != 'done'}
               platform={platform}
             />
-            <DoneCheck ink={colors.ink} isShown={shownStatus == 'done'} />
+            <DoneCheck
+              hasLight={glow != 'none'}
+              ink={colors.ink}
+              isShown={shownStatus == 'done'}
+            />
           </View>
 
           <SocialWords
@@ -291,6 +300,9 @@ function readTouchMargin(side: number): number {
 
   return Math.max(missingSide / 2, 0)
 }
+
+// Names nothing, so every loading effect keeps its own.
+const USUAL_GLOW: AskedGlow = {}
 
 const LOGO_SIDE = 20
 const LINE_WIDTH = 1

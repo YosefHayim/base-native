@@ -351,6 +351,16 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     moving: readKitShapes('receipt'),
     movement: arriveFrom({ y: -3 }),
   },
+  'pay-in-parts': {
+    // One ring in four parts. The first one is paid.
+    still: [
+      line('M20.37 13.5A8.5 8.5 0 0 1 13.5 20.37'),
+      line('M10.5 20.37A8.5 8.5 0 0 1 3.63 13.5'),
+      line('M3.63 10.5A8.5 8.5 0 0 1 10.5 3.63'),
+    ],
+    moving: [line('M13.5 3.63A8.5 8.5 0 0 1 20.37 10.5')],
+    movement: draw,
+  },
   'heat-map': {
     still: [
       box({ x: 3.25, y: 3.25, width: 4.5, height: 4.5, corner: 1.5 }),
@@ -385,6 +395,16 @@ export const dataAndChatSigns: Record<string, ListSign> = {
   'file-browser': {
     moving: readKitShapes('folder'),
     movement: growFrom({ x: 12, y: 19 }),
+  },
+  'signed-in-devices': {
+    // A laptop, and a phone in front of it that is signed out.
+    still: [
+      box({ x: 4.5, y: 4, width: 15, height: 10.5, corner: 2.5 }),
+      line('M2.75 18h9.5'),
+    ],
+    moving: [box({ x: 14.25, y: 9.5, width: 7, height: 11.5, corner: 2 })],
+    movement: slide({ x: 2 }),
+    isInFront: true,
   },
   'stacked-meter': {
     still: [

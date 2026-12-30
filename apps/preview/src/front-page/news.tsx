@@ -8,14 +8,18 @@ import { waitingListLinks } from '@/legal/link-addresses'
 import { LegalLinks } from '@/legal/links'
 import { type JoinAnswer, waitingList } from '@/pricing/waiting-list/service'
 
-import { NEWS_ID } from './focus-on-news'
+import { NewsLetter } from './news-letter'
+import { WhenNear } from './when-near'
 import words from './words.json'
 
 type NewsState = 'open' | 'empty' | 'sending' | JoinAnswer
 
 const { news } = words
 
-// One field for the waiting list of the booking app.
+const LETTER_WIDTH = 400
+const LETTER_HEIGHT = 390
+
+// One field for the newsletter, beside an example of what it brings.
 export function News() {
   const [email, setEmail] = useState('')
   const [newsState, setNewsState] = useState<NewsState>('open')
@@ -44,6 +48,7 @@ export function News() {
     setNewsState('sending')
 
     const answer = await waitingList.join({
+      listName: 'newsletter',
       email,
       robotTrap: robotTrapRef.current?.value ?? '',
     })
@@ -68,46 +73,52 @@ export function News() {
     newsState == 'failed'
 
   return (
-    <section id={NEWS_ID}>
-      <div>
-        <h3>{news.title}</h3>
+    <section id="rows-news">
+      <div id="rows-news-words">
+        <h2>{news.title}</h2>
         <p>{news.line}</p>
+
+        <form noValidate onKeyDownCapture={joinOnEnter}>
+          <div id="rows-news-field">
+            <TextField
+              entrance="none"
+              invalid={isRefused}
+              kind="email"
+              label={news.field}
+              placeholder={news.placeholder}
+              style={looks.field}
+              value={email}
+              onChangeText={changeEmail}
+            />
+            <Button
+              entrance="none"
+              label={news.join}
+              words={{ loading: news.sending }}
+              status={pickButtonStatus(newsState)}
+              onPress={joinList}
+            />
+          </div>
+          <input
+            ref={robotTrapRef}
+            aria-hidden
+            autoComplete="off"
+            id="rows-news-trap"
+            name="website"
+            tabIndex={-1}
+            type="text"
+          />
+          <p aria-live="polite" data-problem={isProblem} id="rows-news-answer">
+            {news.answers[newsState].replace('{email}', email.trim())}
+          </p>
+          <LegalLinks links={waitingListLinks} />
+        </form>
       </div>
 
-      <form noValidate onKeyDownCapture={joinOnEnter}>
-        <div id="rows-news-field">
-          <TextField
-            entrance="none"
-            invalid={isRefused}
-            kind="email"
-            label={news.field}
-            placeholder={news.placeholder}
-            style={looks.field}
-            value={email}
-            onChangeText={changeEmail}
-          />
-          <Button
-            entrance="none"
-            label={news.join}
-            words={{ loading: news.sending }}
-            status={pickButtonStatus(newsState)}
-            onPress={joinList}
-          />
-        </div>
-        <input
-          ref={robotTrapRef}
-          aria-hidden
-          autoComplete="off"
-          id="rows-news-trap"
-          name="website"
-          tabIndex={-1}
-          type="text"
-        />
-        <p aria-live="polite" data-problem={isProblem} id="rows-news-answer">
-          {news.answers[newsState].replace('{email}', email.trim())}
-        </p>
-        <LegalLinks links={waitingListLinks} />
-      </form>
+      <div id="rows-news-letter">
+        <WhenNear style={looks.letter}>
+          <NewsLetter />
+        </WhenNear>
+      </div>
     </section>
   )
 }
@@ -123,5 +134,10 @@ function pickButtonStatus(newsState: NewsState) {
 const looks = StyleSheet.create({
   field: {
     flex: 1,
+  },
+  letter: {
+    width: '100%',
+    maxWidth: LETTER_WIDTH,
+    minHeight: LETTER_HEIGHT,
   },
 })

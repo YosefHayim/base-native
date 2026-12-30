@@ -114,6 +114,7 @@ export function FileUpload({
           <FileRow
             key={file.id}
             file={file}
+            isDisabled={disabled}
             removeName={words.removeFile(file.name)}
             retryLabel={retryLabel}
             onRemove={onRemove}
@@ -127,6 +128,7 @@ export function FileUpload({
 
 interface FileRowProps {
   file: UploadFile
+  isDisabled: boolean
   retryLabel: string
   removeName: string
   onRemove: (fileId: string) => void
@@ -135,6 +137,7 @@ interface FileRowProps {
 
 function FileRow({
   file,
+  isDisabled,
   retryLabel,
   removeName,
   onRemove,
@@ -173,9 +176,14 @@ function FileRow({
             {hasFailed && (
               <Pressable
                 accessibilityRole="button"
+                aria-disabled={isDisabled}
+                disabled={isDisabled}
                 hitSlop={FINGER_ROOM}
                 style={function pickRetryLook({ pressed }) {
-                  return pressed && looks.pressed
+                  return [
+                    pressed && looks.pressed,
+                    isDisabled && looks.disabled,
+                  ]
                 }}
                 onPress={handleRetryPress}
               >
@@ -191,9 +199,15 @@ function FileRow({
       <Pressable
         accessibilityLabel={removeName}
         accessibilityRole="button"
+        aria-disabled={isDisabled}
+        disabled={isDisabled}
         hitSlop={FINGER_ROOM}
         style={function pickRemoveLook({ pressed }) {
-          return [looks.remove, pressed && looks.pressed]
+          return [
+            looks.remove,
+            pressed && looks.pressed,
+            isDisabled && looks.disabled,
+          ]
         }}
         onPress={handleRemovePress}
       >

@@ -3,6 +3,7 @@ import type { QrCode } from 'touchmade/qr-code'
 
 import type { AssistantListProps } from '@/docs/assistants/assistant-list'
 import { createLateParts } from '@/docs/window/late-parts'
+import type { ComponentSearchProps } from './component-search'
 
 type QrCodeProps = ComponentProps<typeof QrCode>
 
@@ -22,3 +23,12 @@ export const assistantLists = createLateParts<'list', AssistantListProps>(
     return AssistantList
   },
 )
+
+export const componentSearches = createLateParts<
+  'search',
+  ComponentSearchProps
+>(async function loadSearch() {
+  const { ComponentSearch } = await import('./component-search')
+
+  return ComponentSearch
+})

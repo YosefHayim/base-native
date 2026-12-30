@@ -12,6 +12,12 @@ import { LIGHT_LEAVES_MILLISECONDS, useFade } from './social-button-status'
 interface DoneCheckProps {
   ink: string
   isShown: boolean
+  hasLight: boolean
+}
+
+interface GrowingCheckProps {
+  ink: string
+  hasLight: boolean
 }
 
 interface FailureRingProps {
@@ -25,8 +31,8 @@ interface FailureShakeProps {
 }
 
 // The light of the waiting gathers where the logo was, spreads once, and leaves a
-// check behind.
-export function DoneCheck({ ink, isShown }: DoneCheckProps) {
+// check behind. A button without light shows only the check.
+export function DoneCheck({ ink, isShown, hasLight }: DoneCheckProps) {
   const looks = useLooks(describeLooks)
   const { isPresent, opacity } = useFade(isShown)
 
@@ -36,12 +42,12 @@ export function DoneCheck({ ink, isShown }: DoneCheckProps) {
 
   return (
     <Animated.View aria-hidden style={[looks.done, { opacity }]}>
-      <GrowingCheck ink={ink} />
+      <GrowingCheck hasLight={hasLight} ink={ink} />
     </Animated.View>
   )
 }
 
-function GrowingCheck({ ink }: { ink: string }) {
+function GrowingCheck({ ink, hasLight }: GrowingCheckProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -112,9 +118,11 @@ function GrowingCheck({ ink }: { ink: string }) {
 
   return (
     <View style={looks.check}>
-      <Animated.View style={[looks.spread, spreadLook]}>
-        <SoftSpot color={ink} radius={SPREAD_RADIUS} />
-      </Animated.View>
+      {hasLight && (
+        <Animated.View style={[looks.spread, spreadLook]}>
+          <SoftSpot color={ink} radius={SPREAD_RADIUS} />
+        </Animated.View>
+      )}
 
       <Animated.View style={[looks.window, windowLook]}>
         <Animated.View style={checkLook}>

@@ -1,0 +1,86 @@
+{
+  "title": "Rate app",
+  "description": "Two equal ways to talk about your app: a review in the store and a message to your team. With it comes a hook that asks the store for its own rating window at a good moment.",
+  "appName": "Parcels",
+  "showcaseTitle": "Tuesday round",
+  "showcaseDeliver": "Finish a delivery",
+  "showcaseWaiting": "The store is asked after more deliveries:",
+  "showcaseReady": "Four done. Two quiet seconds, and the store is asked.",
+  "showcaseAsked": "Now the store shows its own window, if it wants to. Nobody is asked again for 122 days, and never twice in one version.",
+  "showcaseRestart": "Start again",
+  "storeOpened": "Your page in the store opens here",
+  "messageOpened": "Your feedback screen opens here",
+  "layoutTitle": "Layout",
+  "layoutNote": "Put it in settings or help, where people go on their own. Apple turns down apps that ask for a rating in a window of their own.",
+  "doorsName": "Doors",
+  "doorsApi": "layout=\"doors\"",
+  "rowsName": "Rows",
+  "rowsApi": "layout=\"rows\"",
+  "storeTitle": "Store",
+  "storeNote": "Without a store it is the one of the phone.",
+  "appleName": "App Store",
+  "appleApi": "store=\"apple-app-store\"",
+  "googleName": "Google Play",
+  "googleApi": "store=\"google-play\"",
+  "galaxyName": "Galaxy Store",
+  "galaxyApi": "store=\"samsung-galaxy-store\"",
+  "huaweiName": "AppGallery",
+  "huaweiApi": "store=\"huawei-appgallery\"",
+  "wordsTitle": "Your words",
+  "wordsNote": "Don't ask whether people like the app before they rate it. Google forbids it, and Apple counts filtered reviews as manipulation.",
+  "hebrewName": "Hebrew",
+  "hebrewApi": "words={{ title, rateInAppStore }}",
+  "hebrew": {
+    "appName": "חבילות",
+    "title": "לדרג את חבילות או לכתוב לנו",
+    "rateInAppStore": "דירוג ב-App Store",
+    "rateNote": "כולם יכולים לקרוא",
+    "writeToUs": "לכתוב לנו",
+    "writeNote": "רק הצוות שלנו קורא"
+  },
+  "installCommand": "npx touchmade add rate-app",
+  "manualImport": "import { RateApp, useRatingMoment } from 'touchmade/rate-app'",
+  "codeSample": "import * as StoreReview from 'expo-store-review'\nimport { router } from 'expo-router'\nimport { useState } from 'react'\nimport { Linking, Platform } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport {\n  RateApp,\n  rememberStoreVisit,\n  startRatingHistory,\n  useRatingMoment,\n  writeAppStoreReviewAddress,\n  writeGooglePlayAddress,\n} from 'touchmade/rate-app'\n\nconst storeAddress = Platform.select({\n  ios: writeAppStoreReviewAddress('1234567890'),\n  default: writeGooglePlayAddress('com.example.parcels'),\n})\n\n// The store's own window. It decides by itself whether to show it.\nasync function askStore() {\n  try {\n    await StoreReview.requestReview()\n  } catch (problem) {\n    console.warn('The store could not ask', problem)\n  }\n}\n\nexport function RoundScreen() {\n  // Keep the history in the storage of your app. It is plain JSON.\n  const [history, setHistory] = useState(() => startRatingHistory(new Date()))\n\n  const { countGoodMoment } = useRatingMoment({\n    history,\n    appVersion: '2.4.0',\n    onAsk: askStore,\n    onHistoryChange: setHistory,\n  })\n\n  async function openStore() {\n    await Linking.openURL(storeAddress)\n    setHistory(rememberStoreVisit(history, new Date()))\n  }\n\n  return (\n    <>\n      <Button label=\"Finish a delivery\" onPress={countGoodMoment} />\n      <RateApp\n        appName=\"Parcels\"\n        onOpenStore={openStore}\n        onWriteToUs={() => router.push('/feedback')}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "appName",
+      "kind": "string",
+      "notes": "The name of your app, for the title. Required."
+    },
+    {
+      "name": "onOpenStore",
+      "kind": "() => void | Promise<void>",
+      "notes": "Open your page in the store. writeAppStoreReviewAddress and writeGooglePlayAddress write its address. When it throws or rejects, the person reads that the store didn't open. Required."
+    },
+    {
+      "name": "onWriteToUs",
+      "kind": "() => void",
+      "notes": "Open your own screen for messages, such as the feedback screen. Required, because both ways are there for everybody."
+    },
+    {
+      "name": "store",
+      "kind": "apple-app-store | google-play | samsung-galaxy-store | huawei-appgallery",
+      "notes": "The store that is named. Without it, the store of the phone."
+    },
+    {
+      "name": "layout",
+      "kind": "doors | rows",
+      "notes": "Two pictures side by side, or two quiet lines between other settings. Default doors."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<RateAppWords>",
+      "notes": "Replace only the words you want: title, rateInAppStore, rateOnGooglePlay, rateInGalaxyStore, rateInAppGallery, rateNote, writeToUs, writeNote and storeFailed. The others stay English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default is the entrance of the design."
+    }
+  ]
+}

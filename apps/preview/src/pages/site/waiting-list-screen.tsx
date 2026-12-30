@@ -47,6 +47,11 @@ export function WaitingListScreen() {
     focusSoon(`#${ANSWER_ID}`)
   }
 
+  // Only a new page load goes down to the form. The router stays at the top.
+  function openNewsletter() {
+    window.location.assign('/#rows-news')
+  }
+
   function openPricing() {
     router.push('/pricing')
   }
@@ -73,11 +78,19 @@ export function WaitingListScreen() {
           />
         )}
         {(listMoment == 'old-link' || listMoment == 'left') && (
-          <Button
-            entrance="none"
-            label={words.backToPricing}
-            onPress={openPricing}
-          />
+          <>
+            <Button
+              entrance="none"
+              label={words.toNewsletter}
+              onPress={openNewsletter}
+            />
+            <Button
+              entrance="none"
+              label={words.toPricing}
+              variant="outline"
+              onPress={openPricing}
+            />
+          </>
         )}
       </View>
     </View>

@@ -82,6 +82,7 @@ import { comboboxPlayground } from '@/docs/playgrounds/choices/combobox'
 import { emojiPickerPlayground } from '@/docs/playgrounds/choices/emoji-picker'
 import { filterBarPlayground } from '@/docs/playgrounds/choices/filter-bar'
 import { gradientPickerPlayground } from '@/docs/playgrounds/choices/gradient-picker'
+import { guestPickerPlayground } from '@/docs/playgrounds/choices/guest-picker'
 import { languagePickerPlayground } from '@/docs/playgrounds/choices/language-picker'
 import { multiSelectPlayground } from '@/docs/playgrounds/choices/multi-select'
 import { nativeSelectPlayground } from '@/docs/playgrounds/choices/native-select'
@@ -93,6 +94,7 @@ import { selectPlayground } from '@/docs/playgrounds/choices/select'
 import { switchPlayground } from '@/docs/playgrounds/choices/switch'
 import { togglePlayground } from '@/docs/playgrounds/choices/toggle'
 import { toggleGroupPlayground } from '@/docs/playgrounds/choices/toggle-group'
+import { addToCalendarPlayground } from '@/docs/playgrounds/dates-and-times/add-to-calendar'
 import { calendarPlayground } from '@/docs/playgrounds/dates-and-times/calendar'
 import { candleTimerPlayground } from '@/docs/playgrounds/dates-and-times/candle-timer'
 import { countdownPlayground } from '@/docs/playgrounds/dates-and-times/countdown'
@@ -104,6 +106,7 @@ import { intervalTimerPlayground } from '@/docs/playgrounds/dates-and-times/inte
 import { monthPickerPlayground } from '@/docs/playgrounds/dates-and-times/month-picker'
 import { moonDialPlayground } from '@/docs/playgrounds/dates-and-times/moon-dial'
 import { projectTimelinePlayground } from '@/docs/playgrounds/dates-and-times/project-timeline'
+import { repeatPickerPlayground } from '@/docs/playgrounds/dates-and-times/repeat-picker'
 import { shutterWheelPlayground } from '@/docs/playgrounds/dates-and-times/shutter-wheel'
 import { taskToHourPlayground } from '@/docs/playgrounds/dates-and-times/task-to-hour'
 import { timePickerPlayground } from '@/docs/playgrounds/dates-and-times/time-picker'
@@ -113,6 +116,7 @@ import { weekStripPlayground } from '@/docs/playgrounds/dates-and-times/week-str
 import { weeklyHoursPlayground } from '@/docs/playgrounds/dates-and-times/weekly-hours'
 import { directionPlayground } from '@/docs/playgrounds/design/direction'
 import { alertPlayground } from '@/docs/playgrounds/feedback/alert'
+import { downloadListPlayground } from '@/docs/playgrounds/feedback/download-list'
 import { emptyPlayground } from '@/docs/playgrounds/feedback/empty'
 import { flyingProgressPlayground } from '@/docs/playgrounds/feedback/flying-progress'
 import { livePillPlayground } from '@/docs/playgrounds/feedback/live-pill'
@@ -123,6 +127,7 @@ import { offlineOutboxPlayground } from '@/docs/playgrounds/feedback/offline-out
 import { permissionPreviewPlayground } from '@/docs/playgrounds/feedback/permission-preview'
 import { progressPlayground } from '@/docs/playgrounds/feedback/progress'
 import { pullToRefreshPlayground } from '@/docs/playgrounds/feedback/pull-to-refresh'
+import { rateAppPlayground } from '@/docs/playgrounds/feedback/rate-app'
 import { shapeLoaderPlayground } from '@/docs/playgrounds/feedback/shape-loader'
 import { skeletonPlayground } from '@/docs/playgrounds/feedback/skeleton'
 import { spinnerPlayground } from '@/docs/playgrounds/feedback/spinner'
@@ -183,6 +188,7 @@ import { kanbanBoardPlayground } from '@/docs/playgrounds/lists-and-tables/kanba
 import { listFooterPlayground } from '@/docs/playgrounds/lists-and-tables/list-footer'
 import { reorderListPlayground } from '@/docs/playgrounds/lists-and-tables/reorder-list'
 import { sectionListPlayground } from '@/docs/playgrounds/lists-and-tables/section-list'
+import { signedInDevicesPlayground } from '@/docs/playgrounds/lists-and-tables/signed-in-devices'
 import { swipeActionPlayground } from '@/docs/playgrounds/lists-and-tables/swipe-action'
 import { tablePlayground } from '@/docs/playgrounds/lists-and-tables/table'
 import { timelinePlayground } from '@/docs/playgrounds/lists-and-tables/timeline'
@@ -263,6 +269,7 @@ import { shareSheetPlayground } from '@/docs/playgrounds/overlays/share-sheet'
 import { sheetPlayground } from '@/docs/playgrounds/overlays/sheet'
 import { stepTrayPlayground } from '@/docs/playgrounds/overlays/step-tray'
 import { tooltipPlayground } from '@/docs/playgrounds/overlays/tooltip'
+import { accountSwitcherPlayground } from '@/docs/playgrounds/people/account-switcher'
 import { avatarPlayground } from '@/docs/playgrounds/people/avatar'
 import { breathPacerPlayground } from '@/docs/playgrounds/play/breath-pacer'
 import { cardWalletPlayground } from '@/docs/playgrounds/play/card-wallet'
@@ -273,6 +280,7 @@ import { frozenCardPlayground } from '@/docs/playgrounds/play/frozen-card'
 import { habitGardenPlayground } from '@/docs/playgrounds/play/habit-garden'
 import { leaderboardPlayground } from '@/docs/playgrounds/play/leaderboard'
 import { lessonPathPlayground } from '@/docs/playgrounds/play/lesson-path'
+import { matchScorePlayground } from '@/docs/playgrounds/play/match-score'
 import { passportStampsPlayground } from '@/docs/playgrounds/play/passport-stamps'
 import { photoPilePlayground } from '@/docs/playgrounds/play/photo-pile'
 import { pillPackPlayground } from '@/docs/playgrounds/play/pill-pack'
@@ -285,6 +293,7 @@ import { sortDeckPlayground } from '@/docs/playgrounds/play/sort-deck'
 import { stickerPeelPlayground } from '@/docs/playgrounds/play/sticker-peel'
 import { tearTicketPlayground } from '@/docs/playgrounds/play/tear-ticket'
 import { tossBinPlayground } from '@/docs/playgrounds/play/toss-bin'
+import { tournamentBracketPlayground } from '@/docs/playgrounds/play/tournament-bracket'
 import { turningMedalPlayground } from '@/docs/playgrounds/play/turning-medal'
 import { waitingShutterPlayground } from '@/docs/playgrounds/play/waiting-shutter'
 import { weighingScalePlayground } from '@/docs/playgrounds/play/weighing-scale'
@@ -331,10 +340,13 @@ import { couponWalletPlayground } from '@/docs/playgrounds/shop/coupon-wallet'
 import { creditCardPlayground } from '@/docs/playgrounds/shop/credit-card'
 import { giftCardPlayground } from '@/docs/playgrounds/shop/gift-card'
 import { orderSummaryPlayground } from '@/docs/playgrounds/shop/order-summary'
+import { payInPartsPlayground } from '@/docs/playgrounds/shop/pay-in-parts'
 import { planComparisonPlayground } from '@/docs/playgrounds/shop/plan-comparison'
 import { productOptionsPlayground } from '@/docs/playgrounds/shop/product-options'
+import { returnItemsPlayground } from '@/docs/playgrounds/shop/return-items'
 import { reviewSummaryPlayground } from '@/docs/playgrounds/shop/review-summary'
 import { savedCardsPlayground } from '@/docs/playgrounds/shop/saved-cards'
+import { sizeGuidePlayground } from '@/docs/playgrounds/shop/size-guide'
 import { dialPlayground } from '@/docs/playgrounds/sliders/dial'
 import { moodSliderPlayground } from '@/docs/playgrounds/sliders/mood-slider'
 import { priceRangePlayground } from '@/docs/playgrounds/sliders/price-range'
@@ -463,6 +475,8 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/run-splits': runSplitsPlayground,
   '/components/poll': pollPlayground,
   '/components/leaderboard': leaderboardPlayground,
+  '/components/match-score': matchScorePlayground,
+  '/components/tournament-bracket': tournamentBracketPlayground,
   '/components/kanban-board': kanbanBoardPlayground,
   '/components/lesson-path': lessonPathPlayground,
   '/components/price-range': priceRangePlayground,
@@ -499,12 +513,15 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/buy-bar': buyBarPlayground,
   '/components/address-book': addressBookPlayground,
   '/components/coupon-wallet': couponWalletPlayground,
+  '/components/return-items': returnItemsPlayground,
   '/components/gift-card': giftCardPlayground,
   '/components/order-summary': orderSummaryPlayground,
+  '/components/pay-in-parts': payInPartsPlayground,
   '/components/heat-map': heatMapPlayground,
   '/components/candlestick-chart': candlestickChartPlayground,
   '/components/grouped-bars': groupedBarsPlayground,
   '/components/file-browser': fileBrowserPlayground,
+  '/components/signed-in-devices': signedInDevicesPlayground,
   '/components/comment-thread': commentThreadPlayground,
   '/components/document-viewer': documentViewerPlayground,
   '/components/chip-group': chipGroupPlayground,
@@ -515,11 +532,14 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/video-trimmer': videoTrimmerPlayground,
   '/components/time-slots': timeSlotsPlayground,
   '/components/weekly-hours': weeklyHoursPlayground,
+  '/components/repeat-picker': repeatPickerPlayground,
+  '/components/guest-picker': guestPickerPlayground,
   '/components/month-picker': monthPickerPlayground,
   '/components/language-picker': languagePickerPlayground,
   '/components/floating-toolbar': floatingToolbarPlayground,
   '/components/morph-button': morphButtonPlayground,
   '/components/floating-bubble': floatingBubblePlayground,
+  '/components/add-to-calendar': addToCalendarPlayground,
   '/components/glow-border': glowBorderPlayground,
   '/components/tilt-card': tiltCardPlayground,
   '/components/rotating-words': rotatingWordsPlayground,
@@ -537,6 +557,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/goal-bar': goalBarPlayground,
   '/components/treemap': treemapPlayground,
   '/components/product-options': productOptionsPlayground,
+  '/components/size-guide': sizeGuidePlayground,
   '/components/review-summary': reviewSummaryPlayground,
   '/components/model-selector': modelSelectorPlayground,
   '/components/flashcards': flashcardsPlayground,
@@ -601,6 +622,8 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/pagination': paginationPlayground,
   '/components/password-field': passwordFieldPlayground,
   '/components/peek': peekPlayground,
+  '/components/download-list': downloadListPlayground,
+  '/components/rate-app': rateAppPlayground,
   '/components/permission-preview': permissionPreviewPlayground,
   '/components/photo-pile': photoPilePlayground,
   '/components/pie-chart': pieChartPlayground,
@@ -638,6 +661,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/shimmer-text': shimmerTextPlayground,
   '/components/show-more': showMorePlayground,
   '/components/sidebar': sidebarPlayground,
+  '/components/account-switcher': accountSwitcherPlayground,
   '/components/sign-in-screen': signInScreenPlayground,
   '/components/sign-up-screen': signUpScreenPlayground,
   '/components/forgot-password-screen': forgotPasswordScreenPlayground,

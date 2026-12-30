@@ -67,7 +67,7 @@ export function ChangePlaces() {
   const way = words.ways[place]
 
   return (
-    <View style={looks.places}>
+    <View id="change-places" style={looks.places} testID="guide-choices">
       <Segments
         chosen={place}
         hasLabels={true}

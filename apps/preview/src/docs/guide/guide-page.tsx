@@ -1,9 +1,10 @@
 import { usePathname } from 'expo-router'
 import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { Platform, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import { pickComponentNeighbors } from '@/docs/catalogue/component-neighbors'
+import { CopyPage } from '@/docs/component-page/page-actions'
 import { NeighborLink } from '@/docs/component-page/page-end'
 import type { PageSection } from '@/docs/component-page/section-bar'
 import { guideSteps } from '@/docs/shell/docs-groups'
@@ -12,6 +13,7 @@ import { docsColors } from '@/docs/theme/docs-colors'
 import { WindowBox, WindowText } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
 import { narrowestWindowWithRow } from '@/docs/window/window-widths'
+import en from '@/en.json'
 import { GuideContents } from './guide-contents'
 
 interface GuidePageProps {
@@ -53,6 +55,7 @@ export function GuidePage({
           >
             {lead}
           </WindowText>
+          <GuideActions />
         </View>
 
         <WindowBox
@@ -66,6 +69,22 @@ export function GuidePage({
       </View>
 
       <GuideContents sections={sections} />
+    </View>
+  )
+}
+
+// Most people don't read a guide to the end. They hand it to an AI assistant.
+// The app on a phone has no such text.
+function GuideActions() {
+  const pathname = usePathname()
+
+  if (Platform.OS != 'web') {
+    return null
+  }
+
+  return (
+    <View style={looks.actions}>
+      <CopyPage menuAlign="start" path={pathname} question={en.guideQuestion} />
     </View>
   )
 }
@@ -119,6 +138,10 @@ const looks = StyleSheet.create({
     fontSize: 20,
     letterSpacing: -0.2,
     lineHeight: 32,
+  },
+  actions: {
+    flexDirection: 'row',
+    paddingTop: 6,
   },
   sections: {
     gap: 76,

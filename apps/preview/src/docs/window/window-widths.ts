@@ -6,6 +6,7 @@ export const narrowestWindowWithTopLinks = 960
 export const narrowestWindowWithMenu = 900
 export const narrowestWindowWithRow = 640
 export const narrowestTablet = 600
+export const narrowestWindowWithWideBar = 360
 
 export const listWidth = 248
 export const listMargin = 16

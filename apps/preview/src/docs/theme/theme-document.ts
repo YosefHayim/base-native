@@ -1,10 +1,4 @@
-import { createDesignStyleSheet } from 'touchmade/design'
-
 import type { ThemeChange, ThemeMode } from 'touchmade/theme-toggle'
-
-import { createFontStyleSheet } from '@/site-font/style-sheet'
-
-import { createDocsStyleSheet } from './docs-colors'
 
 function readStoredThemeName(): string | null {
   try {
@@ -86,32 +80,6 @@ function applyStoredThemeMode() {
   document.documentElement.style.colorScheme = 'light'
 }
 
-export function installThemeColors() {
-  if (typeof document == 'undefined') {
-    return
-  }
-
-  const current = document.getElementById('tm-design')
-
-  if (current != null) {
-    return
-  }
-
-  const nextStyle = document.createElement('style')
-
-  nextStyle.id = 'tm-design'
-  nextStyle.textContent = createPageStyleSheet()
-  document.head.append(nextStyle)
-}
-
-export function createPageStyleSheet(): string {
-  return [
-    createDesignStyleSheet(),
-    createFontStyleSheet(),
-    createDocsStyleSheet(),
-  ].join('')
-}
-
 // Runs inside the built page before its first drawing, so a reader who chose
 // dark never sees the light page, and one on a dark device sees no dark one.
 export const applyStoredThemeEarly = `
@@ -136,6 +104,5 @@ export function installDocsDocument() {
   document.body.style.height = '100%'
   document.body.style.margin = '0'
   document.body.style.overflow = 'hidden'
-  installThemeColors()
   applyStoredThemeMode()
 }

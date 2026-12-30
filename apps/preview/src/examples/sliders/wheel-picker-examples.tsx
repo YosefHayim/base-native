@@ -11,7 +11,7 @@ import {
   ExampleCase,
   ExampleGroup,
 } from '@/docs/component-page/example-case'
-import { installThemeColors } from '@/docs/theme/theme-document'
+import { installThemeColors } from '@/docs/theme/page-style-sheet'
 
 installThemeColors()
 

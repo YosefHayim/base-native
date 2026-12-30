@@ -1,10 +1,10 @@
 {
-  "title": "Waiting list",
-  "description": "Your place on the waiting list for the booking app",
+  "title": "Your email list",
+  "description": "Join or leave an email list of Touchmade",
   "moments": {
     "asking": {
-      "title": "Your place on the waiting list",
-      "line": "Join, and we write to you the day you can buy the booking app. Or leave, and we delete your address."
+      "title": "Your place on the list",
+      "line": "Join, and we send you the emails you signed up for. Or leave, and we delete your address."
     },
     "sending": {
       "title": "One moment",
@@ -12,7 +12,7 @@
     },
     "on-the-list": {
       "title": "You are on the list",
-      "line": "We write to you the day you can buy the booking app"
+      "line": "We send you the emails you signed up for"
     },
     "old-link": {
       "title": "This link doesn’t work anymore",
@@ -29,5 +29,6 @@
   },
   "join": "Yes, put me on the list",
   "leave": "Take me off the list",
-  "backToPricing": "Back to the booking app"
+  "toNewsletter": "Go to the newsletter",
+  "toPricing": "Go to the booking app"
 }

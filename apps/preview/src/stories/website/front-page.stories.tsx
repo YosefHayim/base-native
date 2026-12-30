@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, fireEvent, spyOn, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/home.json'
-import { Booking } from '@/front-page/booking'
 import { FrontPage } from '@/front-page/front-page'
+import { News } from '@/front-page/news'
 import words from '@/front-page/words.json'
 
 const meta = {
@@ -164,8 +164,8 @@ async function saysThatTheListIsFull({ canvas, userEvent }: PlayStep) {
   await expect(field).toHaveValue('maya@example.com')
 }
 
-function showBooking() {
-  return <Booking />
+function showNews() {
+  return <News />
 }
 
 export const DesignControlRestylesTheComponents: Story = {
@@ -185,16 +185,16 @@ export const MovedMoneyShowsOnEveryDevice: Story = {
 }
 
 export const UnfinishedEmailCanBeCorrected: Story = {
-  render: showBooking,
+  render: showNews,
   play: correctsAnUnfinishedEmail,
 }
 
 export const JoiningTellsToCheckTheInbox: Story = {
-  render: showBooking,
+  render: showNews,
   play: tellsWhereToLook,
 }
 
 export const FullListKeepsTheTypedEmail: Story = {
-  render: showBooking,
+  render: showNews,
   play: saysThatTheListIsFull,
 }
