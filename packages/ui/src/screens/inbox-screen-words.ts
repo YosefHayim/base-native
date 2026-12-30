@@ -1,4 +1,10 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
+
+// The words of the screen and of each of its areas.
+export function useInboxWords(passedWords: Partial<InboxWords> | undefined) {
+  return useWords('inboxScreen', englishInboxScreenWords, passedWords)
+}
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
