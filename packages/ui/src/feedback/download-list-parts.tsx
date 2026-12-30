@@ -45,6 +45,26 @@ export interface DownloadListProps {
 const ROWS_AT_ONCE = 30
 const DOUBLE_TAP_MILLISECONDS = 400
 
+// Where the last press landed. Buttons change into others under a finger, and
+// rows slide, so the second tap of a double tap would do something else.
+function useDoubleTapGuard() {
+  const lastPress = useRef({ place: '', time: 0 })
+
+  return function isDoubleTap(place: string) {
+    const time = Date.now()
+    const isSamePlace = lastPress.current.place == place
+    const isSoon = time - lastPress.current.time < DOUBLE_TAP_MILLISECONDS
+
+    if (isSamePlace && isSoon) {
+      return true
+    }
+
+    lastPress.current = { place, time }
+
+    return false
+  }
+}
+
 export function useDownloadList({
   downloads,
   onPause,
@@ -76,23 +96,7 @@ export function useDownloadList({
   const [mostShown, setMostShown] = useState(ROWS_AT_ONCE)
   const shownDownloads = downloads.slice(0, mostShown)
 
-  // Where the last press landed. Buttons change into others under a finger, and
-  // rows slide, so the second tap of a double tap would do something else.
-  const lastPress = useRef({ place: '', time: 0 })
-
-  function isDoubleTap(place: string) {
-    const time = Date.now()
-    const isSamePlace = lastPress.current.place == place
-    const isSoon = time - lastPress.current.time < DOUBLE_TAP_MILLISECONDS
-
-    if (isSamePlace && isSoon) {
-      return true
-    }
-
-    lastPress.current = { place, time }
-
-    return false
-  }
+  const isDoubleTap = useDoubleTapGuard()
 
   const answers = { pause: onPause, continue: onContinue, retry: onRetry }
 
