@@ -26,6 +26,7 @@ import { docsFooters, websiteLists } from './late-shell-parts'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageWait } from './page-wait'
+import { useDrawerDismiss } from './use-drawer-dismiss'
 
 interface DocsShellProps {
   children: ReactNode
@@ -93,6 +94,10 @@ function WebsiteFrame({ children }: DocsShellProps) {
   // A list that still sleeps can't close itself. On a wide page it would lie
   // over the page as the column that it was on the page before.
   const isListHidden = isWidePage && isListAwake == false
+
+  useDrawerDismiss(isMenuOpen, function closeMenu() {
+    setMenuOpenedOn(null)
+  })
 
   function handleMenuToggle() {
     if (isMenuOpen) {

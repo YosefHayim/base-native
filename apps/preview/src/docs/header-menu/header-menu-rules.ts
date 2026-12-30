@@ -32,10 +32,8 @@ export const headerMenuRules = [
   '[data-testid=menu-arrow]{transition:transform .2s}',
   '@media (hover:hover){a:hover>[data-testid=menu-arrow]{transform:translateX(3px)}}',
   '[dir=rtl] [data-testid=menu-arrow]{transform:scaleX(-1)}',
-  // The groups of the menus stand in the list behind the menu button, where the
-  // words don't fit. There they get the same signs, and room for a finger.
-  `@media (width >= ${narrowestWindowWithTopLinks}px){#docs-list [data-testid=group-sign]{display:none}}`,
+  // Where the words of the menus don't fit, the list makes room for a finger.
   `@media (width < ${narrowestWindowWithTopLinks}px){#docs-list [aria-expanded]{height:44px;gap:10px}}`,
   // The signs and names of the entries stand below those of their group.
-  `@media (width < ${narrowestWindowWithTopLinks}px){#docs-list [role=group] a{gap:11px!important;padding-inline-start:38px!important}}`,
+  '#docs-list [role=group] a{gap:11px!important;padding-inline-start:38px!important}',
 ]
