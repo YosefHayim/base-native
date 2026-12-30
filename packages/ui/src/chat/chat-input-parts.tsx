@@ -476,8 +476,10 @@ interface FieldLines {
 
 // Larger text of the phone makes the lines higher, but not the room around them.
 function readHighestField({ wordsStyle, maxLines, fontScale }: FieldLines) {
-  const { lineHeight = 0, paddingVertical } =
-    StyleSheet.flatten(wordsStyle) ?? {}
+  const wordsLook = StyleSheet.flatten(wordsStyle) ?? {}
+  const { paddingVertical } = wordsLook
+  // The web types of Expo also allow words here.
+  const lineHeight = Number(wordsLook.lineHeight ?? 0)
   let linePadding = 0
 
   if (typeof paddingVertical == 'number') {
