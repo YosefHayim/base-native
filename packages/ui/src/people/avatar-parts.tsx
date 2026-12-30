@@ -51,6 +51,9 @@ export interface AvatarImageProps {
   style?: StyleProp<ImageStyle>
 }
 
+// A phone draws a photo of the app as large as its file, unless it gets a size.
+const FILLS_THE_CIRCLE: ImageStyle = { width: '100%', height: '100%' }
+
 interface AvatarCircleProps extends AvatarProps {
   size: AvatarSize
   // The width and height of the circle.
@@ -235,7 +238,7 @@ export function AvatarPhoto({
       accessibilityLabel={alt}
       resizeMode="cover"
       source={picture}
-      style={[style, hasLoaded == false && loadingStyle]}
+      style={[FILLS_THE_CIRCLE, style, hasLoaded == false && loadingStyle]}
       onError={function markFailed() {
         setHasFailed(true)
       }}
