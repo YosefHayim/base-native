@@ -141,7 +141,7 @@ The text of the component has the exact props and an example. Ask the user befor
 ## 7. Common mistakes
 
 - **An import with `@/` doesn't find a copied file:** the command ran next to `src`, without `touchmade.json`. Run `npx touchmade init --path src/components/ui`, and add them again. Then delete the misplaced files, but only the ones that the first command listed as written. The `components` folder next to `src` may hold files of the user, so never delete the folder itself.
-- **Type errors inside `components/ui/`:** the package is older than a copied file. Run `npm install touchmade@latest`. Don't repair the copied file.
+- **Type errors inside `components/ui/`:** the package is older than a copied file, so run `npm install touchmade@latest`. In an app with whole folders from version 4, old and new files are mixed: look at what the command lists under `Kept`. Don't repair the copied file.
 - **A change to a component doesn't show:** it is imported from `touchmade/…`. Import the copied file.
 - **A color isn't drawn on the web:** there, a color of the design is a CSS variable, so `${design.primary}22` is nothing. For a paler one, use a `View` with that color and `opacity`.
 - **A page stays light in the dark:** its styles use `design` imported from `touchmade/design`, or a fixed color. Use `useStyles` or `useDesign()` inside the component.
