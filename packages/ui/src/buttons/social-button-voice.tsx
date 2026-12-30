@@ -1,16 +1,35 @@
 import { Animated, StyleSheet } from 'react-native'
 
 import { followClock, useLoadingClock } from './social-button-clock'
+import { pickShownGlow, type ShownGlow } from './social-button-glow'
 import { type LoadingSceneProps, PlateCover } from './social-button-light'
 import { wrapShare } from './social-button-path'
+import { QuietEffect } from './social-button-quiet'
+
+interface VoiceRingsProps extends LoadingSceneProps {
+  shownGlow: ShownGlow
+}
+
+// The rings are made of light only. Without it the quiet effect plays, so the
+// button still shows that it waits.
+export function VoiceEffect(scene: LoadingSceneProps) {
+  const shownGlow = pickShownGlow(scene.glow, USUAL_GLOW)
+
+  if (shownGlow == null) {
+    return <QuietEffect {...scene} />
+  }
+
+  return <VoiceRings {...scene} shownGlow={shownGlow} />
+}
 
 // Soft rings leave the button, as around someone who talks in a call.
-export function VoiceEffect({
+function VoiceRings({
   width,
   height,
   radius,
   paint,
-}: LoadingSceneProps) {
+  shownGlow,
+}: VoiceRingsProps) {
   const clock = useLoadingClock({ milliseconds: 3600, stillAt: 0.15 })
   const [color] = paint.lights
 
@@ -32,12 +51,12 @@ export function VoiceEffect({
     function measureStrength(share: number) {
       const place = wrapShare(share + lag)
 
-      return Math.min(1, place * 12) * (1 - place) * 0.75
+      return Math.min(1, place * 12) * (1 - place) * shownGlow.opacity
     }
 
     const ringLook = {
       borderRadius: radius,
-      boxShadow: `0 0 7px 1px ${color}`,
+      boxShadow: `0 0 ${shownGlow.blur}px ${shownGlow.spread}px ${color}`,
       opacity: followClock(clock, measureStrength),
       transform: [
         { scaleX: followClock(clock, measureWidth) },
@@ -57,6 +76,7 @@ export function VoiceEffect({
   )
 }
 
+const USUAL_GLOW: ShownGlow = { opacity: 0.75, blur: 7, spread: 1 }
 const RING_REACH = 7
 
 // Two words and a breath: uneven, as people talk.

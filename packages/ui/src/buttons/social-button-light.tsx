@@ -9,6 +9,8 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
+import type { AskedGlow } from './social-button-glow'
+
 export type BrandLights = readonly [string, ...string[]]
 
 // What every loading effect is told about the button it plays on.
@@ -17,6 +19,7 @@ export interface LoadingSceneProps {
   height: number
   radius: number
   paint: LoadingPaint
+  glow: AskedGlow
   // The logo and the words together, and the middle of them from the left.
   contentWidth: number
   contentMiddle: number

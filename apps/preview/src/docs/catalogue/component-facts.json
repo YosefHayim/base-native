@@ -1730,8 +1730,8 @@
       "sourceFile": "sliders/slider.tsx"
     },
     "npx touchmade add social-button": {
-      "files": 49,
-      "kilobytes": 214,
+      "files": 50,
+      "kilobytes": 219,
       "needsSvg": true,
       "sourceFile": "buttons/social-button.tsx"
     },
