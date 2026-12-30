@@ -7,7 +7,7 @@ import { ThankYouScreen } from '@/pages/site/thank-you-screen'
 // sitemap, and the build keeps it out of search.
 export function generateMetadata() {
   return {
-    title: writeTabTitle(copy.title),
+    title: writeTabTitle(copy.tabTitle),
     description: copy.searchDescription,
   }
 }
@@ -15,7 +15,7 @@ export function generateMetadata() {
 export default function ThankYouRoute() {
   return (
     <>
-      <PageTitle title={copy.title} />
+      <PageTitle title={copy.tabTitle} />
       <ThankYouScreen />
     </>
   )

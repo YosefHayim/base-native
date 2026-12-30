@@ -44,6 +44,12 @@ export const thankYouRules = [
   '#thank-you footer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:36px 20px 24px;color:#9aa1c4;font-size:14px}',
   '#thank-you footer p{margin:0}',
   '#thank-you :focus-visible{outline:3px solid #8ea4ff;outline-offset:4px}',
+  // Before the thanks: one calm sentence over the dark wall.
+  '.thank-waiting{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;min-height:320px;padding:8px 20px 20px;text-align:center}',
+  '#thank-you .thank-waiting h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;line-height:1.1}',
+  '.thank-waiting p,.thank-plain{margin:0;max-width:440px;font-size:17px;line-height:26px;color:#d4d9f2;text-wrap:balance}',
+  '.thank-plain{margin:80px auto;padding:0 20px;text-align:center}',
+  '.thank-plain a{color:#fff}',
   // The arrival: the lamp goes on, the card lands with its weight, then calm.
   '@media (prefers-reduced-motion: no-preference){.card-holder{animation:card-lands 1.3s cubic-bezier(.3,.7,.3,1) .1s backwards}}',
   '@keyframes card-lands{0%{opacity:0;transform:translateY(-45vh) rotate(-9deg) scale(1.18)}20%{opacity:1}66%{transform:translateY(9px) rotate(1deg) scale(.985)}82%{transform:translateY(-6px) rotate(-.4deg)}100%{transform:none}}',

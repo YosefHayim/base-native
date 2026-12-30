@@ -2,6 +2,7 @@ import { copyFile, readFile, writeFile } from 'node:fs/promises'
 
 import { RENAMED_COMPONENTS } from '../../../packages/ui/src/renamed-components.mjs'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
+import { CHECKOUT_ID_KEY } from '../src/sale/checkout-id.ts'
 import { listBuiltPages, NOINDEX_TAG } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
 import { saveSitemap } from './sitemap.mjs'
@@ -55,6 +56,25 @@ async function keepWindowsOutOfSearch() {
   }
 }
 
+// The checkout id leaves the address before any other script reads it, so it
+// never reaches visitor statistics. It stays for this tab, so a reload works.
+const HIDE_CHECKOUT_ID = `<script>
+const address = new URL(location.href)
+const checkoutId = address.searchParams.get('checkout_id')
+
+if (checkoutId != null) {
+  sessionStorage.setItem('${CHECKOUT_ID_KEY}', checkoutId)
+  history.replaceState(history.state, '', address.pathname)
+}
+</script>`
+
+async function hideCheckoutId() {
+  const file = `${builtFolder}/thank-you.html`
+  const html = await readFile(file, 'utf8')
+
+  await writeFile(file, html.replace('<head>', `<head>${HIDE_CHECKOUT_ID}`))
+}
+
 // Cloudflare delivers the pages and replaces every email address in them with
 // "[email protected]" until a script runs, also inside a code sample. Whoever
 // reads without scripts would copy that. Between these two comments it changes
@@ -80,6 +100,7 @@ export async function finishPages() {
   }
 
   await keepWindowsOutOfSearch()
+  await hideCheckoutId()
   await keepEmailsReadable()
 
   // Without this file GitHub Pages sends a visitor of /components on to
