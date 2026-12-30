@@ -22,12 +22,12 @@ import {
   useEmptyLook,
   useLiquidPress,
 } from './press-movements/liquid'
-import { LiquidPlate } from './press-movements/liquid-plate'
 import {
   type ButtonBox,
   readLiquidBody,
   readSize,
-} from './press-movements/liquid-pose'
+} from './press-movements/liquid-places'
+import { LiquidPlate } from './press-movements/liquid-plate'
 import type { PressMovementProps } from './press-movements/press-movement'
 import {
   addStatusToBody,
@@ -36,7 +36,7 @@ import {
   isStatusStill,
   moveStatus,
   type StatusPose,
-} from './status-button-pose'
+} from './status-button-places'
 
 interface StatusOnPlate {
   status: ButtonStatus

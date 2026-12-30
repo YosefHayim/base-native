@@ -19,7 +19,7 @@ import {
   readPageScroll,
   readStyleLeft,
   watchHeldClicks,
-} from '../buttons/thumb-menu-page'
+} from '../buttons/thumb-menu-page-events'
 import { EmojiPicker } from '../choices/emoji-picker'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'

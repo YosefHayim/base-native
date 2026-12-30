@@ -11,6 +11,7 @@
 - `AvatarImage` shows a photo of the app too: `src={require('./maya.webp')}`.
 - `DirectionProvider` turns the layout on phones too, not only on the web.
 - On Android, hidden measuring texts no longer show as black text.
+- Some files under `touchmade/parts/` have new names, such as `status-button-places` in place of `status-button-pose`. If a copied component no longer finds one, add it again with `--overwrite`. That replaces your changes in that file, so save them first.
 
 ## 5.0.0
 

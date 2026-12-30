@@ -13,7 +13,7 @@ import {
   readSize,
   showAfter,
   standAt,
-} from './press-movements/liquid-pose'
+} from './press-movements/liquid-places'
 
 // How a button comes apart into two answers, and becomes one again. All places
 // are measured in points from the side where reading starts.

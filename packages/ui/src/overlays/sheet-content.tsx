@@ -21,7 +21,6 @@ import { ToastFloor } from '../feedback/toast-window'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { useModalRoom } from './modal-room'
 import { SheetHandle, SheetHandleBar } from './sheet-handle'
 import { useSheetMovement } from './sheet-movement'
 import {
@@ -35,6 +34,7 @@ import {
 } from './sheet-rules'
 import { SharedSheetPanelContext, useSheet } from './sheet-shared'
 import { englishSheetWords, type SheetWords } from './sheet-words'
+import { useModalRoom } from './use-modal-room'
 import { WindowBackdrop } from './window-backdrop'
 import { WindowTop } from './window-top'
 

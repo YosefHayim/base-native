@@ -28,7 +28,7 @@ import {
   type ActionSheetOpen,
   SharedActionSheetOpen,
 } from './action-sheet-open'
-import { useModalRoom } from './modal-room'
+import { useModalRoom } from './use-modal-room'
 import { WindowBackdrop } from './window-backdrop'
 import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'

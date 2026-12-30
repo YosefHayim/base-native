@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { hasRoomBeside, readCountOverhang } from './unread-count-room'
+import { hasRoomBeside, readCountOverhang } from './unread-count-places'
 
 const SCREEN_WIDTH = 320
 

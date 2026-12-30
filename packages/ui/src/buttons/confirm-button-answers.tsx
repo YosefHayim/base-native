@@ -26,13 +26,13 @@ import {
   findAnswerNeck,
   placeAnswers,
   readAnswersBody,
-} from './confirm-button-pose'
-import { LiquidPicture, LiquidPlate } from './press-movements/liquid-plate'
+} from './confirm-button-places'
 import {
   type ButtonBox,
   readCorner,
   readSize,
-} from './press-movements/liquid-pose'
+} from './press-movements/liquid-places'
+import { LiquidPicture, LiquidPlate } from './press-movements/liquid-plate'
 import type { ButtonPlate } from './press-movements/press-movement'
 
 interface AnswerBodiesProps {

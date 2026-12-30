@@ -2,7 +2,6 @@ import { StyleSheet, View } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { neverScrolls } from '../device/web-touches'
-import { POCKET_HEIGHT } from './card-wallet-layout'
 import {
   CardWalletCards,
   CardWalletFront,
@@ -11,6 +10,7 @@ import {
   CardWalletRoot,
   POCKET_FLOOR,
 } from './card-wallet-parts'
+import { POCKET_HEIGHT } from './card-wallet-places'
 
 export type { CardWalletCard } from './card-wallet-parts'
 

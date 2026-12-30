@@ -8,7 +8,7 @@ import {
   readEdgeFades,
   readRowLight,
   type Travel,
-} from './menu-button-place'
+} from './menu-button-places'
 import { drawThread } from './menu-button-thread'
 
 const PHONE = { width: 390, height: 844 }

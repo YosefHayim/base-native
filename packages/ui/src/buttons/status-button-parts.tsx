@@ -8,13 +8,13 @@ import { useWords } from '../hooks/use-words'
 import type { ButtonProps } from './button'
 import { ButtonNote } from './button-note'
 import { Liquid } from './press-movements/liquid'
-import { readFlatDepth } from './press-movements/liquid-pose'
+import { readFlatDepth } from './press-movements/liquid-places'
 import type {
   ButtonPlate,
   PressMovement,
 } from './press-movements/press-movement'
 import { SharedButtonStatus, StatusLiquid } from './status-button-liquid'
-import { type ButtonStatus, pickPlateStatus } from './status-button-pose'
+import { type ButtonStatus, pickPlateStatus } from './status-button-places'
 import { StatusButtonSign } from './status-button-sign'
 import {
   englishStatusButtonWords,
