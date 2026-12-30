@@ -225,7 +225,7 @@ export function drawBadge(text, { right, y, label, kind, brand }) {
 }
 
 const PEOPLE_COLORS = {
-  PR: '#3b3f5c',
+  NK: '#3b3f5c',
   ML: '#4a3a55',
   JO: '#2f4a48',
   TL: '#534232',
@@ -247,7 +247,7 @@ export function drawAvatar(text, { x, y, initials, radius = 18 }) {
 }
 
 export function drawAvatarGroup(text, { x, y }) {
-  const people = ['PR', 'ML', 'JO', 'TL', '+8'].map(
+  const people = ['ML', 'JO', 'TL', 'NK', '+8'].map(
     function drawPerson(initials, position) {
       return drawAvatar(text, { x: x + 18 + position * 28, y, initials })
     },

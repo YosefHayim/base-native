@@ -2,6 +2,7 @@
 import {
   box,
   COLORS,
+  drawAvatar,
   drawAvatarGroup,
   drawBadge,
   drawButton,
@@ -97,62 +98,68 @@ export function drawPreferences(text, { brand }) {
   )
 }
 
-export const INVOICES = { width: 460, height: 300 }
+export const TEAM = { width: 320, height: 312 }
 
-export function drawInvoices(text, { brand }) {
-  const heads = [
-    { label: 'Invoice', x: 24 },
-    { label: 'Client', x: 112 },
-    { label: 'Status', x: 278 },
-  ].map(function writeHead({ label, x }) {
-    return text.write(label, { x, y: 130, size: 12, tone: 'faint' })
-  })
-  const rows = [
+export function drawTeam(text, { brand }) {
+  const members = [
     {
-      number: '1042',
-      client: 'Harbor Studio',
-      status: 'Open',
+      initials: 'ML',
+      name: 'Maya Levin',
+      role: 'Admin',
+      status: 'Active',
       kind: 'primary',
     },
-    { number: '1041', client: 'Northwind', status: 'Paid', kind: 'secondary' },
-    { number: '1040', client: 'Alfama Ltd', status: 'Draft', kind: 'outline' },
-    { number: '1039', client: 'Corner Co', status: 'Paid', kind: 'secondary' },
-  ].map(function drawRow({ number, client, status, kind }, position) {
-    const y = 144 + position * 38
+    {
+      initials: 'JO',
+      name: 'Jonas Oren',
+      role: 'Developer',
+      status: 'Active',
+      kind: 'primary',
+    },
+    {
+      initials: 'TL',
+      name: 'Tom Levy',
+      role: 'Billing',
+      status: 'Away',
+      kind: 'secondary',
+    },
+    {
+      initials: 'NK',
+      name: 'Noa Klein',
+      role: 'Designer',
+      status: 'Invited',
+      kind: 'outline',
+    },
+  ].map(function drawMember({ initials, name, role, status, kind }, position) {
+    const y = 134 + position * 42
 
     return (
-      `<path d="M24 ${y}H436" stroke="${COLORS.edge}"/>` +
-      text.write(number, { x: 24, y: y + 24, size: 14 }) +
-      text.write(client, { x: 112, y: y + 24, size: 14 }) +
-      drawBadge(text, {
-        right: 278 + 58,
-        y: y + 7,
-        label: status,
-        kind,
-        brand,
-      })
+      `<path d="M24 ${y}H296" stroke="${COLORS.edge}"/>` +
+      drawAvatar(text, { x: 38, y: y + 21, initials, radius: 14 }) +
+      text.write(name, { x: 62, y: y + 19, size: 13, weight: 'bold' }) +
+      text.write(role, { x: 62, y: y + 35, size: 12, tone: 'soft' }) +
+      drawBadge(text, { right: 296, y: y + 9, label: status, kind, brand })
     )
   })
 
   return (
-    drawCard(INVOICES) +
-    drawHeading(text, { title: 'Team', line: '12 members, 4 open invoices' }) +
-    drawAvatarGroup(text, { x: 24, y: 88 }) +
+    drawCard(TEAM) +
+    drawHeading(text, { title: 'Team', line: '12 members, 1 invite pending' }) +
+    drawAvatarGroup(text, { x: 24, y: 100 }) +
     box({
-      x: 236,
-      y: 72,
-      width: 108,
+      x: 196,
+      y: 83,
+      width: 100,
       height: 34,
       attributes: `fill="${COLORS.muted}"`,
     }) +
     text.write('Manage', {
-      x: 290,
-      y: 94,
+      x: 246,
+      y: 105,
       size: 13,
       weight: 'bold',
       align: 'middle',
     }) +
-    heads.join('') +
-    rows.join('')
+    members.join('')
   )
 }

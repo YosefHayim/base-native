@@ -1,4 +1,4 @@
-import { drawInvite, drawInvoices, drawPreferences, INVITE } from './cast.mjs'
+import { drawInvite, drawPreferences, drawTeam, INVITE, TEAM } from './cast.mjs'
 import { createLettering } from './lettering.mjs'
 import {
   BRANDS,
@@ -36,7 +36,15 @@ export const HERO_LAYOUTS = {
     invite: { x: 402, y: 270, scale: 1.04 },
     preferences: { x: 40, y: 290, scale: 0.98 },
     calendar: { x: 852, y: 36, scale: 0.98 },
-    invoices: { x: 852, y: 398, scale: 0.98 },
+    team: { x: 852, y: 398, scale: 0.98 },
+    // The way from the mark to the form that passes over no word.
+    way: [
+      { x: 140, y: 20 },
+      { x: 574, y: 20 },
+      { x: 574, y: 250 },
+      { x: 835, y: 250 },
+      { x: 835, y: 405 },
+    ],
     chart: { x: 584, y: 48, width: 236 },
     toast: { x: 44, y: 646, scale: 1 },
   },
@@ -49,7 +57,12 @@ export const HERO_LAYOUTS = {
     invite: { x: 40, y: 286, scale: 1.3 },
     preferences: { x: 40, y: 932, scale: 1 },
     calendar: { x: 386, y: 932, scale: 0.98 },
-    invoices: null,
+    team: null,
+    way: [
+      { x: 140, y: 18 },
+      { x: 580, y: 18 },
+      { x: 580, y: 459 },
+    ],
     chart: null,
     toast: { x: 140, y: 838, scale: 1.3 },
   },
@@ -114,18 +127,30 @@ function listTouchPoints(layout) {
   }
 }
 
-function writeFlight(points) {
+function writeFlight(points, way) {
   const { home } = points
 
   function at(point, scale = 1) {
     return `transform:translate(${point.x}px,${point.y}px) scale(${scale})`
   }
 
+  // The corners of the way, spread evenly between two moments of the loop.
+  function along(corners, { from, to }) {
+    const step = (to - from) / (corners.length + 1)
+
+    return corners.map(function writeCorner(corner, position) {
+      return [from + step * (position + 1), at(corner)]
+    })
+  }
+
+  const wayBack = [...way].reverse()
+
   return [
     [0, at(home, home.scale)],
     [4, at(home, home.scale)],
-    [10, at(points.field)],
-    [11, at(points.field, 0.78)],
+    ...along(way, { from: 4, to: 11 }),
+    [11, at(points.field)],
+    [12, at(points.field, 0.78)],
     [13, at(points.field)],
     [23, at(points.field)],
     [28, at(points.select)],
@@ -143,8 +168,8 @@ function writeFlight(points) {
     [65, at(points.send)],
     [66.5, at(points.send, 0.78)],
     [69, at(points.send)],
-    [76, at({ x: 30, y: 262 })],
-    [82, at(home, home.scale)],
+    ...along(wayBack, { from: 69, to: 86 }),
+    [86, at(home, home.scale)],
     [100, at(home, home.scale)],
   ]
 }
@@ -210,10 +235,10 @@ function writeColorChange(reachedAt) {
   ]
 }
 
-function writeMovements({ points, text }) {
+function writeMovements({ points, text, way }) {
   const movements = {
-    fly: writeFlight(points),
-    halo: writeShown(6, 72),
+    fly: writeFlight(points, way),
+    halo: writeShown(9, 69),
     typing: writeTyping(text),
     focusName: writeShown(10, 26),
     focusRole: writeShown(29, 40),
@@ -346,7 +371,7 @@ function placeFurtherBack(position, { width, height }, drawing) {
 }
 
 function writeBackParts({ text, layout }) {
-  const { preferences, calendar, invoices, chart } = layout
+  const { preferences, calendar, team, chart } = layout
   const switched = `<g class="switched" opacity="0">${drawSwitch({ x: 252, y: 118, brand: 'brandMid', isOn: true })}</g>`
   const parts = [
     placeFurtherBack(
@@ -363,9 +388,9 @@ function writeBackParts({ text, layout }) {
     )
   }
 
-  if (invoices != null) {
-    const table = drawInvoices(text, { brand: 'brandMid' })
-    parts.push(placeFurtherBack(invoices, { width: 460, height: 300 }, table))
+  if (team != null) {
+    const table = drawTeam(text, { brand: 'brandMid' })
+    parts.push(placeFurtherBack(team, TEAM, table))
   }
 
   parts.push(
@@ -405,7 +430,7 @@ export function drawHero({ layoutName }) {
     title:
       'Touchmade, the component library for premium mobile apps, for React Native and Expo',
     styles: `.brandNear,.brandMid,.brandFar{fill:${BRANDS.blue}}.fly{transform:translate(${home.x}px,${home.y}px) scale(${home.scale})}`,
-    movements: writeMovements({ points, text }),
+    movements: writeMovements({ points, text, way: layout.way }),
     shapes: writeMaterials() + lettering.writeShapes(),
     drawing: `<g clip-path="url(#stage)">${scene}</g>`,
   })
