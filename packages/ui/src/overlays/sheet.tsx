@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { useToastRoom } from '../feedback/toast-window'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -111,6 +112,8 @@ export function SheetHeader({ children, style }: SheetPartProps) {
 export function SheetFooter({ children, style }: SheetPartProps) {
   const styles = useStyles(createStyles)
   const { hasBody, tellHasFooter, tellFooterHeight } = useSheetPanel()
+  // A toast stands above the footer, where it covers nothing.
+  const toastRoom = useToastRoom()
 
   useLayoutEffect(
     function tellPanel() {
@@ -128,12 +131,16 @@ export function SheetFooter({ children, style }: SheetPartProps) {
   }
 
   return (
-    <View
-      style={[styles.footer, hasBody && styles.footerUnderBody, style]}
-      onLayout={measureFooter}
-    >
-      {children}
-    </View>
+    <>
+      {toastRoom > 0 && <View style={{ height: toastRoom }} />}
+
+      <View
+        style={[styles.footer, hasBody && styles.footerUnderBody, style]}
+        onLayout={measureFooter}
+      >
+        {children}
+      </View>
+    </>
   )
 }
 

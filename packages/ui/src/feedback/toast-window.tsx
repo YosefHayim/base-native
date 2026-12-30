@@ -45,21 +45,40 @@ interface ToastFloorPlace {
   height: number
   // A sheet from the bottom ends below the status bar.
   isUnderStatusBar: boolean
+  // How far up from the bottom of the sheet the toasts at the bottom reach.
+  tellToastsReach: (reach: number) => void
 }
 
-interface ToastFloorProps extends ToastFloorPlace {
+interface ToastFloorProps {
   isOpen: boolean
+  height: number
+  isUnderStatusBar: boolean
+  bottomPadding: number
+  // A footer makes the room itself, above its buttons.
+  hasFooter: boolean
   children: ReactNode
 }
 
-const PAGE_FLOOR: ToastFloorPlace = { height: 0, isUnderStatusBar: true }
+function ignoreToastsReach() {}
+
+const PAGE_FLOOR: ToastFloorPlace = {
+  height: 0,
+  isUnderStatusBar: true,
+  tellToastsReach: ignoreToastsReach,
+}
 
 const SharedToastWindowContext = createContext<ToastWindowHost | null>(null)
 const SharedDialogPlaces = createContext<DialogPlaces | null>(null)
 const SharedToastFloor = createContext(PAGE_FLOOR)
+const SharedToastRoom = createContext(0)
 
 export function useToastFloor(): ToastFloorPlace {
   return useContext(SharedToastFloor)
+}
+
+// How much room the sheet keeps free so that a toast covers none of it.
+export function useToastRoom(): number {
+  return useContext(SharedToastRoom)
 }
 
 // The dialog that toasts must stay clear of, or null on a page.
@@ -71,16 +90,25 @@ function readNoWindow() {
   return null
 }
 
-// The window that covers everything else shows the toasts. Without one, a
-// toaster stays in the dialog or sheet it was written in, or on the page.
+// A window that opened over a toaster shows its toasts. Otherwise the toaster
+// stays where it was written: a window of the app's own, which is unknown here,
+// may lie over an older dialog.
 export function useToastWindow() {
   const ownWindow = useContext(SharedToastWindowContext)
+  const [openingsAtStart] = useState(openToastWindows.countOpenings)
   const topWindow = useSyncExternalStore(
     openToastWindows.subscribe,
     openToastWindows.readTopWindow,
     readNoWindow,
   )
-  const toastWindow = topWindow ?? ownWindow
+  let toastWindow = ownWindow
+
+  if (
+    topWindow != null &&
+    openToastWindows.isOpenedAfter(topWindow, openingsAtStart)
+  ) {
+    toastWindow = topWindow
+  }
 
   return { toastWindow, isVisiting: toastWindow != ownWindow }
 }
@@ -211,19 +239,33 @@ export function ToastFloor({
   isOpen,
   height,
   isUnderStatusBar,
+  bottomPadding,
+  hasFooter,
   children,
 }: ToastFloorProps) {
   const { toastWindow, shownToasters } = useWindowToasters(isOpen)
+  const [toastsReach, setToastsReach] = useState(0)
+  const toastRoom = Math.max(toastsReach - bottomPadding, 0)
 
   return (
     <>
       <SharedToastWindowContext value={toastWindow}>
-        {children}
+        <SharedToastRoom value={toastRoom}>{children}</SharedToastRoom>
       </SharedToastWindowContext>
+
+      {hasFooter == false && toastRoom > 0 && (
+        <View style={{ height: toastRoom }} />
+      )}
 
       <SharedToastWindowContext value={null}>
         <SharedDialogPlaces value={null}>
-          <SharedToastFloor value={{ height, isUnderStatusBar }}>
+          <SharedToastFloor
+            value={{
+              height,
+              isUnderStatusBar,
+              tellToastsReach: setToastsReach,
+            }}
+          >
             {shownToasters.map(function drawToaster({ key, toaster }) {
               return <Fragment key={key}>{toaster}</Fragment>
             })}

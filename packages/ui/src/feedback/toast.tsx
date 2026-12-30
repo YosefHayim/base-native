@@ -51,6 +51,7 @@ import { readRoute } from './toast-route'
 import {
   pickStayMilliseconds,
   type ShownToast,
+  type ToastMemory,
   type ToastVariant,
   toast,
   toastShelf,
@@ -113,6 +114,8 @@ interface ToastProps {
 interface ToastPlateProps extends ToastProps {
   round: number
   isLeaving: boolean
+  // Left out for a toast that an app draws itself.
+  memory?: ToastMemory
   seat?: LiquidSeat | null
   // The person took it back, so it runs back into its button.
   undoneRef?: RefObject<boolean>
@@ -245,10 +248,6 @@ function PlacedToaster({
     [key, toasterId],
   )
 
-  if (isNewest == false) {
-    return null
-  }
-
   const pile = {
     toasts: ownToasts.map(function describeInPile({ id, isLeaving }) {
       return {
@@ -265,6 +264,32 @@ function PlacedToaster({
 
   if (isPile) {
     toastsHeight = findFrontToast(pile.toasts)?.height ?? 0
+  }
+
+  const paddingUnderToasts =
+    design.dialogGap + Math.max(bottomInset, floor.height)
+  let toastsReach = 0
+
+  if (isNewest && ownToasts.length > 0 && readEdge(position) == 'bottom') {
+    // The sheet's own gap parts this room from what is above it.
+    toastsReach = paddingUnderToasts + toastsHeight
+  }
+
+  const { tellToastsReach } = floor
+
+  useEffect(
+    function makeRoomInSheet() {
+      tellToastsReach(toastsReach)
+
+      return function giveRoomBack() {
+        tellToastsReach(0)
+      }
+    },
+    [tellToastsReach, toastsReach],
+  )
+
+  if (isNewest == false) {
+    return null
   }
 
   function measureToasts(event: LayoutChangeEvent) {
@@ -284,10 +309,7 @@ function PlacedToaster({
 
       return {
         edge: wantedEdge,
-        look: {
-          paddingTop,
-          paddingBottom: design.dialogGap + Math.max(bottomInset, floor.height),
-        },
+        look: { paddingTop, paddingBottom: paddingUnderToasts },
       }
     }
 
@@ -456,13 +478,16 @@ function ToastCard({
   // An iPhone says nothing by itself when an alert appears.
   useEffect(
     function sayToastOnIphone() {
-      if (Platform.OS == 'ios') {
-        AccessibilityInfo.announceForAccessibility(
-          `${title}. ${description ?? ''}`,
-        )
+      const spokenWords = `${title}. ${description ?? ''}`
+
+      if (
+        Platform.OS == 'ios' &&
+        toastShelf.isNewToHear(shownToast.memory, spokenWords)
+      ) {
+        AccessibilityInfo.announceForAccessibility(spokenWords)
       }
     },
-    [description, title],
+    [description, title, shownToast.memory],
   )
 
   function removeToast() {
@@ -514,6 +539,7 @@ function ToastCard({
     <ToastPlate
       duration={duration}
       isLeaving={shownToast.isLeaving}
+      memory={shownToast.memory}
       progressLabel={shownToast.progressLabel}
       progressPortion={shownToast.progressPortion}
       round={shownToast.round}
@@ -618,6 +644,7 @@ function ToastPlate({
   onClose,
   round,
   isLeaving,
+  memory,
   seat = null,
   undoneRef,
   style,
@@ -627,8 +654,15 @@ function ToastPlate({
   const timeScale = useTimeScale()
   const edge = useContext(SharedEdge)
 
-  const opacity = useAnimatedValue(0)
-  const presence = useAnimatedValue(0)
+  // One that was on the screen already starts in full view.
+  let startShare = 0
+
+  if (memory?.hasArrived) {
+    startShare = 1
+  }
+
+  const opacity = useAnimatedValue(startShare)
+  const presence = useAnimatedValue(startShare)
   const room = useAnimatedValue(1)
   const [plateHeight, setPlateHeight] = useState(0)
   // A toast that changes starts a new round, so it takes its room again.
@@ -767,9 +801,14 @@ function ToastPlate({
     }
 
     const isFirstTime = hasArrived.current == false
+    const wasShownBefore = memory?.hasArrived == true
     hasArrived.current = true
 
-    if (isFirstTime && flyOut()) {
+    if (memory != null) {
+      memory.hasArrived = true
+    }
+
+    if (isFirstTime && wasShownBefore == false && flyOut()) {
       return
     }
 
@@ -829,7 +868,8 @@ function ToastPlate({
         return
       }
 
-      const leaveTimer = startLeaveTimer(duration, dismiss)
+      const millisecondsLeft = memory?.millisecondsLeft ?? duration
+      const leaveTimer = startLeaveTimer(millisecondsLeft, dismiss)
 
       leaveTimerRef.current = leaveTimer
 
@@ -837,7 +877,13 @@ function ToastPlate({
         leaveTimer.pause()
       }
 
-      return leaveTimer.stop
+      return function rememberTimeLeft() {
+        const timeLeft = leaveTimer.stop()
+
+        if (memory != null) {
+          memory.millisecondsLeft = timeLeft
+        }
+      }
     },
     [canBeDismissed, duration, isLeaving, round],
   )

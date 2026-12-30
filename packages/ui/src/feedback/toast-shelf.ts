@@ -38,7 +38,17 @@ type ToastNote = Omit<ToastOptions, 'variant'>
 
 export type ToastSource = PressedButton | RefObject<unknown>
 
+// A window that opens draws its toasts anew. This is what a toast keeps then.
+export interface ToastMemory {
+  hasArrived: boolean
+  // Null until its time has run for a while.
+  millisecondsLeft: number | null
+  // What an iPhone has already read out.
+  saidWords: string
+}
+
 export interface ShownToast extends Omit<ToastOptions, 'from'> {
+  memory: ToastMemory
   id: string
   title: string
   variant: ToastVariant
@@ -120,6 +130,7 @@ function showToast(title: string, options: ToastOptions = {}): string {
     button: readButton(from),
     round: 0,
     isLeaving: false,
+    memory: { hasArrived: false, millisecondsLeft: null, saidWords: '' },
   }
 
   if (shownBefore == null) {
@@ -128,6 +139,8 @@ function showToast(title: string, options: ToastOptions = {}): string {
   }
 
   nextToast.round = shownBefore.round + 1
+  // It gets its whole time again, but it is on the screen already.
+  nextToast.memory = { ...shownBefore.memory, millisecondsLeft: null }
 
   // It is there already, so it still belongs to the button it came out of.
   if (from === undefined) {
@@ -216,6 +229,14 @@ export const toastShelf = {
     })
 
     changeToasts(otherToasts)
+  },
+
+  // Answers yes once for the same words, and remembers them.
+  isNewToHear(memory: ToastMemory, words: string): boolean {
+    const isNew = memory.saidWords != words
+    memory.saidWords = words
+
+    return isNew
   },
 
   addToaster(toaster: MountedToaster) {

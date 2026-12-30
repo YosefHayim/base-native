@@ -241,9 +241,12 @@ export function SheetContent({
   }
 
   let toastFloor = shownInset
+  // What already lies under the room that the sheet keeps free for a toast.
+  let underToastRoom = roomLook.paddingBottom
 
   if (hasFooter) {
     toastFloor = footerHeight + roomLook.paddingBottom
+    underToastRoom = toastFloor + design.dialogGap
   }
 
   return (
@@ -296,6 +299,8 @@ export function SheetContent({
           <SharedSheetPanelContext value={panel}>
             <WindowTop coversBars={room.coversBars}>
               <ToastFloor
+                bottomPadding={underToastRoom}
+                hasFooter={hasFooter}
                 height={toastFloor}
                 isOpen={isOpen}
                 isUnderStatusBar={isAtBottom == false}
