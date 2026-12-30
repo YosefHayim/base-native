@@ -55,8 +55,22 @@ export function StraightLines({
             color: lineColor,
           })
 
-          return strokes.map(function drawStroke({ key, look }) {
-            return <View key={`${corners.join(' ')} ${key}`} style={look} />
+          return strokes.map(function drawStroke({ key, look, angle }) {
+            // A phone rounds left and top to whole pixels, which leaves small
+            // bumps where two lines meet. It does not round a transform.
+            const place = {
+              left: 0,
+              top: 0,
+              transform: [
+                { translateX: Number(look.left) },
+                { translateY: Number(look.top) },
+                { rotate: `${angle}rad` },
+              ],
+            }
+
+            return (
+              <View key={`${corners.join(' ')} ${key}`} style={[look, place]} />
+            )
           })
         })}
       </View>
