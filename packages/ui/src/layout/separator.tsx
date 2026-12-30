@@ -30,7 +30,9 @@ export function Separator({
 }: SeparatorProps) {
   const styles = useStyles(createStyles)
 
-  return <SeparatorLine {...settings} style={[styles[orientation], style]} />
+  const lines = { horizontal: styles.horizontal, vertical: styles.vertical }
+
+  return <SeparatorLine {...settings} style={[lines[orientation], style]} />
 }
 
 // The line above one part of a long list. Its name opens all the others, so the

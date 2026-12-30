@@ -173,19 +173,19 @@ export function JumpLine({
 
 // The name of this part. A press opens the list of all of them.
 export function JumpName({ style, children }: JumpNameProps) {
-  const jump = useJump()
+  const { nameRef, isOpen, thisPlace, open } = useJump()
 
   return (
     <Pressable
       accessibilityRole="button"
-      aria-expanded={jump.isOpen}
+      aria-expanded={isOpen}
       aria-haspopup="listbox"
-      onPress={jump.open}
-      ref={jump.nameRef}
+      onPress={open}
+      ref={nameRef}
       style={style}
     >
       {function showName({ pressed }) {
-        return children(jump.thisPlace.label, pressed || jump.isOpen)
+        return children(thisPlace.label, pressed || isOpen)
       }}
     </Pressable>
   )
