@@ -13,19 +13,19 @@ import {
   Animated,
   Easing,
   Pressable,
+  type StyleProp,
   StyleSheet,
   View,
   type ViewProps,
+  type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { isKeyboardFocus } from '../device/undo-focus'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { Text } from '../words-and-labels/text'
 import type { GridBox, GridCell, GridPoint } from './sortable-grid-rules'
 
 export interface GridTileActions {
@@ -50,14 +50,18 @@ interface GridTileProps {
   held?: GridPoint | null
   lifted?: boolean
   leaving?: boolean
-  coverLabel?: string
+  // Lies over the tile that is the cover.
+  coverBadge?: ReactNode
   removeLabel?: string
+  // What the button that takes the tile away looks like.
+  removeSign?: ReactNode
   onRemove?: (isByKeyboard: boolean) => void
   onGone?: () => void
 }
 
 interface SlotProps {
   box: GridBox
+  style: StyleProp<ViewStyle>
 }
 
 interface TilePlace {
@@ -87,8 +91,9 @@ export function GridTile({
   held = null,
   lifted = false,
   leaving = false,
-  coverLabel,
+  coverBadge,
   removeLabel,
+  removeSign,
   onRemove,
   onGone,
 }: GridTileProps) {
@@ -302,11 +307,7 @@ export function GridTile({
         </View>
       </View>
 
-      {coverLabel != null && (
-        <View style={styles.cover}>
-          <Text style={styles.coverWords}>{coverLabel}</Text>
-        </View>
-      )}
+      {coverBadge}
 
       {removeLabel != null && lifted == false && (
         <Pressable
@@ -317,37 +318,22 @@ export function GridTile({
           style={styles.remove}
           tabIndex={-1}
         >
-          <RemoveSign />
+          {removeSign}
         </Pressable>
       )}
     </Animated.View>
   )
 }
 
-function RemoveSign() {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-
-  return (
-    <View style={styles.removeSign}>
-      <CloseIcon
-        color={design.viewerInk}
-        height={12}
-        strokeWidth={2.4}
-        width={12}
-      />
-    </View>
-  )
-}
-
 // The room the others leave: it shows where the photo will land.
-export function GridSlot({ box }: SlotProps) {
+export function GridSlot({ box, style }: SlotProps) {
   const styles = useStyles(createStyles)
 
   return (
     <View
       style={[
         styles.slot,
+        style,
         {
           start: box.middleX - box.width / 2,
           top: box.middleY - box.height / 2,
@@ -368,7 +354,6 @@ const PRESENCE_MILLISECONDS = 200
 const LIFTED_GROWTH = 1.05
 const SMALLEST_GROWTH = 0.82
 const REMOVE_TOUCH_SIDE = 44
-const REMOVE_SIDE = 24
 
 function readSpot(box: GridBox, held: GridPoint): GridPoint {
   return {
@@ -448,22 +433,6 @@ function createStyles(design: Design) {
     touchless: {
       pointerEvents: 'none',
     },
-    cover: {
-      position: 'absolute',
-      bottom: 8,
-      start: 8,
-      paddingVertical: 3,
-      paddingHorizontal: 8,
-      borderRadius: 999,
-      backgroundColor: ON_PHOTO,
-      pointerEvents: 'none',
-    },
-    coverWords: {
-      color: design.viewerInk,
-      fontSize: 12,
-      fontWeight: '600',
-      lineHeight: 16,
-    },
     remove: {
       position: 'absolute',
       top: 0,
@@ -473,26 +442,12 @@ function createStyles(design: Design) {
       alignItems: 'flex-end',
       padding: 6,
     },
-    removeSign: {
-      width: REMOVE_SIDE,
-      height: REMOVE_SIDE,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: REMOVE_SIDE / 2,
-      backgroundColor: ON_PHOTO,
-    },
     slot: {
       position: 'absolute',
-      borderRadius: design.radiusLarge,
-      borderCurve: 'continuous',
-      backgroundColor: design.secondary,
     },
   })
 
   return styles
 }
-
-// Reads on every photo, light or dark, in light and in dark.
-const ON_PHOTO = 'rgba(12, 12, 14, 0.62)'
 
 prepareStyles(createStyles)
