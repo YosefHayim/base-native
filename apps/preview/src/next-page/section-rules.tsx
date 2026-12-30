@@ -23,6 +23,8 @@ const rules = [
   '.next-chips button{min-height:44px;padding:0 14px;border:1px solid var(--tm-border);border-radius:999px;background:transparent;color:var(--tm-foreground);font-size:14px;cursor:pointer}',
   '.next-chips button[aria-pressed=true]{background:var(--tm-foreground);border-color:var(--tm-foreground);color:var(--tm-background)}',
 
+  '#next-coin-controls,#next-apps-phones{font-family:var(--site-font)}',
+
   // The coin and the file it comes from.
   '#next-coin-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:36px}',
   '#next-coin-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;min-height:440px;padding:24px;border-radius:28px;background:#0c0d10}',
