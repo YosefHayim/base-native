@@ -48,20 +48,9 @@ import {
   TunerLamp,
   TunerStrip,
 } from './radio-tuner-window'
+import { englishWords } from './radio-tuner-words'
 
 export type RadioTunerOption = TunerStation
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  betweenStations: 'Between stations',
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    radioTuner: typeof englishWords
-  }
-}
 
 interface SharedProps {
   label: string

@@ -44,21 +44,7 @@ import {
   shapeRope,
   useRopePose,
 } from './price-tug-rope'
-
-const englishWords = {
-  yourOffer: 'You offer',
-  theirAsk: 'They ask',
-  likely: 'Likely',
-  // Only heard, with a screen reader.
-  price: 'Price',
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    priceTug: typeof englishWords
-  }
-}
+import { englishWords } from './price-tug-words'
 
 export interface PriceTugProps {
   yourPrice: number
