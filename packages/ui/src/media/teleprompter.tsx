@@ -1,348 +1,50 @@
-import {
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import {
-  type GestureResponderEvent,
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { useId } from 'react'
+import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
-import { writeDuration } from '../dates-and-times/duration-text'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { KEEP_FINGER } from '../device/keep-finger'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { neverScrolls } from '../device/web-touches'
-import { readFrameSeconds } from '../hooks/use-moving-pose'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 import {
-  countAllWords,
-  countSecondsLeft,
-  findPlaceInNewText,
-  keepInPace,
-  type PromptParagraph,
-  readOffset,
-  readOn,
-  readPlaceAtOffset,
-  splitParagraphs,
-  stopAtLine,
-} from './teleprompter-pace'
+  Speech,
+  type TeleprompterProps,
+  useTeleprompter,
+} from './teleprompter-parts'
 import { PlaceLine } from './teleprompter-place'
 import { ThumbWheel } from './teleprompter-wheel'
 
-export type TeleprompterSize = 'sm' | 'md' | 'lg'
+export type { TeleprompterSize } from './teleprompter-parts'
 
-interface TeleprompterWords {
-  empty: string
-  // Under the number of the wheel, so it has to be short.
-  paceUnit: string
-  // Only heard, with a screen reader.
-  play: string
-  pause: string
-  startAgain: string
-  pace: string
-  spokenPace: (wordsPerMinute: number) => string
-  place: string
-  timeLeft: (time: string) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    teleprompter: TeleprompterWords
-  }
-}
-
-const englishWords: TeleprompterWords = {
-  empty: 'No text yet',
-  paceUnit: 'wpm',
-  play: 'Play',
-  pause: 'Pause',
-  startAgain: 'Start again',
-  pace: 'Pace',
-  spokenPace: function writePace(wordsPerMinute) {
-    return `${wordsPerMinute} words per minute`
-  },
-  place: 'Place in the text',
-  timeLeft: function writeTimeLeft(time) {
-    return `${time} left`
-  },
-}
-
-interface TeleprompterProps {
-  text: string
-  wordsPerMinute?: number
-  defaultWordsPerMinute?: number
-  onWordsPerMinuteChange?: (wordsPerMinute: number) => void
-  min?: number
-  max?: number
-  step?: number
-  playing?: boolean
-  defaultPlaying?: boolean
-  onPlayingChange?: (isPlaying: boolean) => void
-  onFinish?: () => void
-  size?: TeleprompterSize
-  mirrored?: boolean
-  emptyLabel?: string
-  style?: StyleProp<ViewStyle>
-}
-
-interface TextDrag {
-  startPageY: number
-  startOffset: number
-  hasMoved: boolean
-}
-
-interface SpeechProps {
-  paragraphs: readonly PromptParagraph[]
-  size: TeleprompterSize
-  onMeasure: (paragraphId: string, height: number) => void
-}
-
-export function Teleprompter({
-  text,
-  wordsPerMinute: heldPace,
-  defaultWordsPerMinute = 130,
-  onWordsPerMinuteChange,
-  min = 60,
-  max = 240,
-  step = 5,
-  playing,
-  defaultPlaying = false,
-  onPlayingChange,
-  onFinish,
-  size = 'md',
-  mirrored = false,
-  emptyLabel,
-  style,
-}: TeleprompterProps) {
-  const words = useWords('teleprompter', englishWords, { empty: emptyLabel })
-  const styles = useStyles(createStyles)
-  const isMotionReduced = useReducedMotion()
-  const [currentPace, changePace] = useOwnValue(
-    heldPace,
-    defaultWordsPerMinute,
-    onWordsPerMinuteChange,
-  )
-  const [wantsToPlay, changePlaying] = useOwnValue(
-    playing,
-    defaultPlaying,
-    onPlayingChange,
-  )
-  const [storedPlace, setPlace] = useState(0)
-  const [isHeld, setIsHeld] = useState(false)
-  const [heights, setHeights] = useState(NO_HEIGHTS)
-  const drag = useRef<TextDrag | null>(null)
-
-  const paragraphs = useMemo(
-    function readParagraphs() {
-      return splitParagraphs(text)
-    },
-    [text],
-  )
-  const [paragraphsBefore, setParagraphsBefore] = useState(paragraphs)
-  let place = storedPlace
-
-  // The app handed over another text.
-  if (paragraphs != paragraphsBefore) {
-    place = findPlaceInNewText({ place, paragraphsBefore, paragraphs })
-    setParagraphsBefore(paragraphs)
-    setPlace(place)
-  }
-
-  const wordCount = countAllWords(paragraphs)
-  const scale = { min, max, step }
-  const wordsPerMinute = keepInPace(currentPace, scale)
-  const isEmpty = wordCount == 0
-  const isAtEnd = isEmpty == false && place == wordCount
-  const isReading = wantsToPlay && isAtEnd == false && isEmpty == false
-
+export function Teleprompter(settings: TeleprompterProps) {
+  const { size = 'md', mirrored = false, style } = settings
   const { fontSize, lineHeight } = LETTERS[size]
-  const textOnScreen = { paragraphs, heights, lineHeight }
-  const offset = readOffset({ ...textOnScreen, place })
-  const timeLeft = writeDuration(
-    Math.ceil(countSecondsLeft({ place, wordsPerMinute, wordCount })),
-  )
-
-  const finish = useEffectEvent(function finish() {
-    changePlaying(false)
-    onFinish?.()
+  const prompter = useTeleprompter(settings, {
+    lineHeight,
+    linesAbove: LINES_ABOVE,
   })
-
-  const isMoving = isReading && isHeld == false
-
-  useEffect(
-    function readAlong() {
-      if (isMoving == false) {
-        return
-      }
-
-      let lastFrameTime: number | null = null
-      let nextFrame = requestAnimationFrame(moveOn)
-
-      function moveOn(frameTime: number) {
-        const passed = readFrameSeconds(lastFrameTime, frameTime)
-        // Nobody read while the page was in the background.
-        const seconds = Math.min(passed, LONGEST_FRAME_SECONDS)
-
-        lastFrameTime = frameTime
-        setPlace(function speak(spokenWords) {
-          return readOn({
-            place: spokenWords,
-            seconds,
-            wordsPerMinute,
-            wordCount,
-          })
-        })
-        nextFrame = requestAnimationFrame(moveOn)
-      }
-
-      return function stopReading() {
-        cancelAnimationFrame(nextFrame)
-      }
-    },
-    [isMoving, wordsPerMinute, wordCount],
-  )
-
-  useEffect(
-    function stopAtTheEnd() {
-      // A finger at the end can still go back.
-      if (isAtEnd == false || wantsToPlay == false || isHeld) {
-        return
-      }
-
-      const nextFrame = requestAnimationFrame(function endReading() {
-        finish()
-      })
-
-      return function forgetTheEnd() {
-        cancelAnimationFrame(nextFrame)
-      }
-    },
-    [isAtEnd, wantsToPlay, isHeld],
-  )
-
-  function togglePlaying() {
-    if (isEmpty) {
-      return
-    }
-
-    if (isAtEnd) {
-      setPlace(0)
-      changePlaying(true)
-      return
-    }
-
-    changePlaying(wantsToPlay == false)
-  }
-
-  function holdText(event: GestureResponderEvent) {
-    drag.current = {
-      startPageY: event.nativeEvent.pageY,
-      startOffset: offset,
-      hasMoved: false,
-    }
-    setIsHeld(true)
-
-    return KEEP_FINGER
-  }
-
-  function pullText(event: GestureResponderEvent) {
-    if (drag.current == null) {
-      return
-    }
-
-    const pulledUp = drag.current.startPageY - event.nativeEvent.pageY
-
-    if (Math.abs(pulledUp) > SHORTEST_PULL) {
-      drag.current.hasMoved = true
-    }
-
-    if (drag.current.hasMoved) {
-      const nextOffset = drag.current.startOffset + pulledUp
-
-      setPlace(readPlaceAtOffset({ ...textOnScreen, offset: nextOffset }))
-    }
-  }
-
-  // A press without a pull starts or stops the text.
-  function releaseText() {
-    if (drag.current?.hasMoved == false) {
-      togglePlaying()
-    }
-
-    loseText()
-  }
-
-  function loseText() {
-    drag.current = null
-    setIsHeld(false)
-  }
-
-  const rememberHeight = useCallback(function rememberHeight(
-    paragraphId: string,
-    height: number,
-  ) {
-    setHeights(function addHeight(knownHeights) {
-      if (knownHeights.get(paragraphId) == height) {
-        return knownHeights
-      }
-
-      return new Map(knownHeights).set(paragraphId, height)
-    })
-  }, [])
-
-  // Stays the same between two frames, so a long speech isn't drawn again.
-  const speech = useMemo(
-    function writeSpeech() {
-      return (
-        <Speech
-          onMeasure={rememberHeight}
-          paragraphs={paragraphs}
-          size={size}
-        />
-      )
-    },
-    [paragraphs, rememberHeight, size],
-  )
-
-  const readingDown = lineHeight * LINES_ABOVE
-  let shownOffset = offset
-
-  if (isMotionReduced && isHeld == false) {
-    shownOffset = stopAtLine({ ...textOnScreen, offset })
-  }
-
-  const textPlace = { transform: [{ translateY: readingDown - shownOffset }] }
+  const styles = useStyles(createStyles)
+  const { words, isEmpty, readingDown } = prompter
 
   return (
     <View style={[styles.prompter, style]}>
       <View style={styles.stage}>
         <View
-          onResponderGrant={holdText}
-          onResponderMove={pullText}
-          onResponderRelease={releaseText}
-          onResponderTerminate={loseText}
-          onResponderTerminationRequest={keepTouch}
-          onStartShouldSetResponder={takeTouch}
+          {...prompter.textTouches}
           style={[styles.window, mirrored && styles.mirrored]}
         >
-          <View style={textPlace}>
-            {speech}
+          <View style={prompter.textPlace}>
+            <Speech
+              lineHeight={lineHeight}
+              onMeasure={prompter.rememberHeight}
+              paragraphs={prompter.paragraphs}
+              textStyle={[styles.speech, LETTERS[size]]}
+            />
             {isEmpty && (
               <Text style={[styles.empty, { fontSize, lineHeight }]}>
                 {words.empty}
@@ -356,10 +58,10 @@ export function Teleprompter({
         <View style={styles.rail}>
           <ThumbWheel
             label={words.pace}
-            onChange={changePace}
-            scale={scale}
-            spokenValue={words.spokenPace(wordsPerMinute)}
-            value={wordsPerMinute}
+            onChange={prompter.changePace}
+            scale={prompter.scale}
+            spokenValue={words.spokenPace(prompter.wordsPerMinute)}
+            value={prompter.wordsPerMinute}
           />
           <View style={styles.pace}>
             <Text
@@ -367,7 +69,7 @@ export function Teleprompter({
               numberOfLines={1}
               style={styles.paceNumber}
             >
-              {wordsPerMinute}
+              {prompter.wordsPerMinute}
             </Text>
             <Text
               maxFontSizeMultiplier={1.2}
@@ -382,54 +84,30 @@ export function Teleprompter({
 
       <View style={styles.bar}>
         <Pressable
-          accessibilityLabel={pickPlayWords({ words, isReading, isAtEnd })}
+          accessibilityLabel={prompter.playWords}
           accessibilityRole="button"
           disabled={isEmpty}
-          onPress={togglePlaying}
+          onPress={prompter.togglePlaying}
           style={[styles.play, isEmpty && styles.playWithoutText]}
         >
-          <PlayMark isAtEnd={isAtEnd} isReading={isReading} />
+          <PlayMark isAtEnd={prompter.isAtEnd} isReading={prompter.isReading} />
         </Pressable>
 
         <PlaceLine
           label={words.place}
-          onChange={setPlace}
-          onHoldChange={setIsHeld}
-          place={place}
-          spokenPlace={words.timeLeft(timeLeft)}
-          wordCount={wordCount}
+          onChange={prompter.setPlace}
+          onHoldChange={prompter.setIsHeld}
+          place={prompter.place}
+          spokenPlace={words.timeLeft(prompter.timeLeft)}
+          wordCount={prompter.wordCount}
         />
 
         <Text numberOfLines={1} style={styles.time}>
-          {timeLeft}
+          {prompter.timeLeft}
         </Text>
       </View>
     </View>
   )
-}
-
-function Speech({ paragraphs, size, onMeasure }: SpeechProps) {
-  const styles = useStyles(createStyles)
-  const { fontSize, lineHeight } = LETTERS[size]
-
-  return paragraphs.map(function showParagraph({ id, text }, position) {
-    const isLast = position == paragraphs.length - 1
-
-    function handleLayout(event: LayoutChangeEvent) {
-      onMeasure(id, event.nativeEvent.layout.height)
-    }
-
-    return (
-      <View
-        key={id}
-        onLayout={handleLayout}
-        // Air below the last line would push it past the reading line.
-        style={isLast == false && { paddingBottom: lineHeight / 2 }}
-      >
-        <Text style={[styles.speech, { fontSize, lineHeight }]}>{text}</Text>
-      </View>
-    )
-  })
 }
 
 // The words come out of the dark and go back into it.
@@ -533,34 +211,7 @@ function pickPlayIcon({ isReading, isAtEnd }: PlayState): IconName {
   return 'play'
 }
 
-function pickPlayWords({
-  words,
-  isReading,
-  isAtEnd,
-}: PlayState & { words: TeleprompterWords }): string {
-  if (isAtEnd) {
-    return words.startAgain
-  }
-
-  if (isReading) {
-    return words.pause
-  }
-
-  return words.play
-}
-
-function takeTouch() {
-  return true
-}
-
-function keepTouch() {
-  return false
-}
-
-const NO_HEIGHTS: ReadonlyMap<string, number> = new Map()
 const EDGE_ON_BLACK = 'rgba(255, 255, 255, 0.14)'
-const LONGEST_FRAME_SECONDS = 1
-const SHORTEST_PULL = 4
 const LINES_ABOVE = 1.5
 const MARK_HEIGHT = 14
 
