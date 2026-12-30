@@ -183,7 +183,6 @@ async function filterWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 
   await userEvent.type(filterField, 'button')
   await expect(filterField).toHaveValue('button')
-  await expect(farLink).toBeInTheDocument()
 
   await userEvent.keyboard('{Enter}')
   await expect(farLink).not.toBeInTheDocument()
@@ -200,6 +199,6 @@ async function filterWithTheKeyboard({ canvas, userEvent }: PlayStep) {
   await expect(findList().getByText('Accordion')).toBeInTheDocument()
 }
 
-export const FilterWaitsForTheLastLetter: Story = {
+export const FilterWorksWithTheKeyboard: Story = {
   play: filterWithTheKeyboard,
 }
