@@ -1,11 +1,11 @@
 {
   "title": "Refunds",
-  "searchDescription": "Write to us within {refundDays} days and you get all your money back, without giving a reason. Booking, our first app, isn’t for sale yet.",
-  "description": "Write to us within {refundDays} days and you get all your money back, without giving a reason. Booking, our first app, isn’t for sale yet, so there is nothing to give back today.",
-  "changed": "Last changed on 28 December 2026",
+  "searchDescription": "Write to us within {refundDays} days and you get all your money back, without giving a reason. Lifetime access isn’t for sale yet.",
+  "description": "Write to us within {refundDays} days and you get all your money back, without giving a reason. Lifetime access isn’t for sale yet, so there is nothing to give back today.",
+  "changed": "Last changed on 30 December 2026",
   "steps": {
     "title": "How you get your money back",
-    "line": "One email is enough. These rules start on the day Booking is for sale.",
+    "line": "One email is enough. These rules start on the day lifetime access is for sale.",
     "points": [
       {
         "name": "Write to us",
@@ -13,7 +13,7 @@
       },
       {
         "name": "What to write",
-        "text": "“Please give me my money back for Booking.” You don’t have to say more."
+        "text": "“Please give me my money back for lifetime access.” You don’t have to say more."
       },
       {
         "name": "How much",
@@ -25,7 +25,7 @@
       },
       {
         "name": "What ends then",
-        "text": "You can’t get the code any more, and you may no longer use it."
+        "text": "Your access ends. You can’t get the code any more, and you may no longer use it."
       }
     ]
   },
@@ -53,7 +53,7 @@
     "points": [
       {
         "name": "Something doesn’t work",
-        "text": "If Booking doesn’t do what its page says, we repair it. If we can’t do that in a reasonable time, you can have part of the price back, or all of it."
+        "text": "If a paid template or component doesn’t do what its page says, we repair it. If we can’t do that in a reasonable time, you can have part of the price back, or all of it."
       },
       {
         "name": "A wrong payment",

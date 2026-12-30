@@ -1,14 +1,14 @@
 {
   "title": "License",
-  "searchDescription": "Use the free components anywhere, in paid work too. What one purchase of Booking, our first app, will cover, and what you may not pass on.",
-  "description": "Use the free components anywhere, in paid work too. Booking, our first app, isn’t for sale yet. One purchase will cover as many apps as you like, but you may not pass its code on.",
-  "changed": "Last changed on 28 December 2026",
+  "searchDescription": "Use the free components anywhere, in paid work too. What lifetime access to the paid templates and components will cover, and what you may not pass on.",
+  "description": "Use the free components anywhere, in paid work too. Lifetime access isn’t for sale yet. It will cover as many apps as you like, but you may not pass the paid code on.",
+  "changed": "Last changed on 30 December 2026",
   "uses": {
     "title": "What you may do",
-    "line": "The column for Booking shows what you may do once it is for sale and you have bought it.",
+    "line": "The last column shows what you may do with paid code once lifetime access is for sale and you have bought it.",
     "useColumn": "What you want to do",
-    "componentsColumn": "Components",
-    "bookingColumn": "Booking",
+    "componentsColumn": "Free components",
+    "bookingColumn": "Lifetime access",
     "yes": "Yes",
     "no": "No",
     "rows": [
@@ -62,8 +62,8 @@
     ]
   },
   "booking": {
-    "title": "Booking",
-    "line": "Booking isn’t for sale yet. This is what one purchase will give you.",
+    "title": "Lifetime access",
+    "line": "It isn’t for sale yet. This counts for every paid template and paid component, also the later ones. Booking is the first.",
     "points": [
       {
         "name": "How many apps",
@@ -79,7 +79,7 @@
       },
       {
         "name": "What isn’t allowed",
-        "text": "Selling the code or giving it to others, as a template, as a kit or as a product that competes with Booking."
+        "text": "Selling the code or giving it to others, as a template, as a kit or as a product that competes with ours."
       },
       {
         "name": "Where you keep it",
@@ -87,11 +87,11 @@
       },
       {
         "name": "The free parts in it",
-        "text": "Components from the free library keep their MIT license, inside Booking too."
+        "text": "Components from the free library keep their MIT license, inside a paid template too."
       },
       {
         "name": "After a refund",
-        "text": "You can’t get the code any more, and you may no longer use it."
+        "text": "Your access ends. You can’t get the code any more, and you may no longer use it."
       }
     ]
   },

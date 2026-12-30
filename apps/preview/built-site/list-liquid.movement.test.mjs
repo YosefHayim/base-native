@@ -262,6 +262,29 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
     await context.close()
   })
 
+  test('the drawer closes with Escape and with a press outside', async () => {
+    const context = await site.browser.newContext({ viewport: desktop })
+    const page = await context.newPage()
+    const menuButton = page.getByRole('button', {
+      name: 'Open the list of components',
+    })
+    const list = page.locator('#docs-list')
+
+    await page.goto(`${site.address}/next`, { waitUntil: 'load' })
+    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+
+    await menuButton.click()
+    await list.waitFor({ state: 'visible' })
+    await page.keyboard.press('Escape')
+    await list.waitFor({ state: 'hidden' })
+
+    await menuButton.click()
+    await list.waitFor({ state: 'visible' })
+    await page.mouse.click(900, 130)
+    await list.waitFor({ state: 'hidden' })
+    await context.close()
+  })
+
   test('with less motion it only changes its place', async () => {
     const page = await openList({ reducedMotion: 'reduce' })
 

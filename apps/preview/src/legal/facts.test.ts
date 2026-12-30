@@ -4,6 +4,7 @@ import license from '@/copy/license.json'
 import privacy from '@/copy/privacy.json'
 import refunds from '@/copy/refunds.json'
 import terms from '@/copy/terms.json'
+import website from '@/en.json'
 
 import { legalFacts, writeFacts } from './facts'
 
@@ -36,9 +37,18 @@ describe('the facts of the legal pages', () => {
   })
 
   test.each([terms, license, refunds])(
-    'the short answer of $title says that Booking isn’t for sale yet',
+    'the short answer of $title says that lifetime access isn’t for sale yet',
     ({ description }) => {
+      expect(description).toContain('ifetime access')
       expect(description).toContain('isn’t for sale yet')
     },
   )
+
+  test('the newsletter, the terms and the privacy page name the same discount', () => {
+    const discount = '20% off'
+
+    expect(website.footerNewsLine).toContain(discount)
+    expect(JSON.stringify(terms.buying)).toContain(discount)
+    expect(JSON.stringify(privacy)).toContain(discount)
+  })
 })
