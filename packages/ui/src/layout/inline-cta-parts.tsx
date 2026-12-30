@@ -21,7 +21,7 @@ import {
 } from 'react-native'
 
 import { useVibration } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
+import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { keepFocusInNewSheet } from '../device/cross-fade-focus'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -40,23 +40,7 @@ import {
   readFoldedHeights,
   useFold,
 } from './inline-cta-fold'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    inlineCta: InlineCtaWords
-  }
-}
-
-interface InlineCtaWords extends Pick<SharedWords, 'tryAgain' | 'undo'> {
-  failed: string
-  notNow: string
-}
-
-const englishWords = {
-  failed: "That didn't work",
-  notNow: 'Not now',
-}
+import { englishWords, type InlineCtaWords } from './inline-cta-words'
 
 export interface InlineCtaProps {
   title: string

@@ -46,26 +46,7 @@ import {
   readPressPercent,
   STEP_PERCENT,
 } from './resizable-steps'
-
-interface ResizableWords {
-  panelSize: string
-  smaller: string
-  larger: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    resizable: ResizableWords
-  }
-}
-
-// Only heard, with a screen reader.
-const englishWords = {
-  panelSize: 'Panel size',
-  smaller: 'Smaller panel',
-  larger: 'Larger panel',
-}
+import { englishWords, type ResizableWords } from './resizable-words'
 
 export interface ResizablePanelGroupProps {
   children: ReactNode
