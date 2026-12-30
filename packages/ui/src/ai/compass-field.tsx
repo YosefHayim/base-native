@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo } from 'react'
 import Svg, { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import {
   createNeedleField,
   moveNeedles,

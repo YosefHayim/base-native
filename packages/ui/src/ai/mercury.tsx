@@ -1,6 +1,6 @@
 import { Fragment, useId } from 'react'
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import {
   createPuddle,
   drawPuddle,
