@@ -4,7 +4,6 @@ import {
   readKitCode,
   writeKitCode,
 } from 'touchmade/kit-command/kit-code.mjs'
-import { readNewNames } from 'touchmade/renamed-components.mjs'
 
 import {
   type DesignAddress,
@@ -65,9 +64,9 @@ function readPicks(words: KitAddress['picks']): string[] {
     return [...basicPicks]
   }
 
-  const names = readNewNames(words.split(NAME_SEPARATOR))
+  const names = new Set(words.split(NAME_SEPARATOR))
 
-  return names.filter(function isKnown(name) {
+  return [...names].filter(function isKnown(name) {
     return kitChoices.includes(name) && name.includes(':') == false
   })
 }

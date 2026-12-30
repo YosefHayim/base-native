@@ -399,7 +399,7 @@ describe('a kit in an app you already have', function describeExisting() {
     expect(again.stdout).toContain(cartData)
 
     const replaced = runTouchmade(
-      ['add', '--kit', shopCode, '--replace'],
+      ['add', '--kit', shopCode, '--overwrite'],
       appFolder,
     )
 
@@ -432,7 +432,7 @@ describe('a kit in an app you already have', function describeExisting() {
     writeFileSync(join(appFolder, 'components/ui/design/design.ts'), '')
 
     const { status } = runTouchmade(
-      ['add', '--kit', shopCode, '--replace'],
+      ['add', '--kit', shopCode, '--overwrite'],
       appFolder,
     )
     const button = join(appFolder, 'components/ui/buttons/button.tsx')
@@ -493,7 +493,7 @@ describe('a kit in an app you already have', function describeExisting() {
     expect(readFileSync(design, 'utf8')).toBe(formattedDesign)
     expect(again.stdout).toContain(`add --kit ${roundCode} --overwrite`)
 
-    runTouchmade(['add', '--kit', roundCode, '--replace'], appFolder)
+    runTouchmade(['add', '--kit', roundCode, '--overwrite'], appFolder)
 
     expect(readFileSync(design, 'utf8')).toContain("corners: 'round'")
     expect(readFileSync(design, 'utf8')).not.toContain('#0f766e')
@@ -513,7 +513,7 @@ describe('a kit in an app you already have', function describeExisting() {
     writeFileSync(design, myDesign)
 
     const { stdout } = runTouchmade(
-      ['add', '--kit', writeCode(['metric']), '--replace'],
+      ['add', '--kit', writeCode(['metric']), '--overwrite'],
       appFolder,
     )
 
@@ -568,7 +568,7 @@ describe('a kit in an app you already have', function describeExisting() {
     writeFileSync(pickedFile, myList)
 
     const { stdout } = runTouchmade(
-      ['add', '--kit', writeCode(['metric']), '--replace'],
+      ['add', '--kit', writeCode(['metric']), '--overwrite'],
       appFolder,
     )
 

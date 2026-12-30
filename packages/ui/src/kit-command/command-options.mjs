@@ -6,7 +6,6 @@ const FOR_EVERY_COMMAND = {
 }
 
 // The names and the short letters are the ones of shadcn, where it has them.
-// --replace is what --overwrite was called in version 3.
 export const OPTIONS_OF_COMMANDS = {
   init: {
     ...FOR_EVERY_COMMAND,
@@ -18,14 +17,12 @@ export const OPTIONS_OF_COMMANDS = {
   add: {
     ...FOR_EVERY_COMMAND,
     all: { type: 'boolean', short: 'a' },
-    beside: { type: 'boolean' },
     diff: { type: 'boolean' },
     'dry-run': { type: 'boolean' },
     kit: { type: 'string' },
     'no-install': { type: 'boolean' },
     overwrite: { type: 'boolean', short: 'o' },
     path: { type: 'string', short: 'p' },
-    replace: { type: 'boolean' },
     view: { type: 'boolean' },
     yes: { type: 'boolean', short: 'y' },
   },
@@ -34,7 +31,6 @@ export const OPTIONS_OF_COMMANDS = {
     kit: { type: 'string' },
     'no-install': { type: 'boolean' },
   },
-  move: FOR_EVERY_COMMAND,
   search: {
     ...FOR_EVERY_COMMAND,
     json: { type: 'boolean' },

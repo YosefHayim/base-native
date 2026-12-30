@@ -15,7 +15,7 @@ Never write a component, a prop or an import from memory. The list grows, so rea
 
 Go on when one of these is true:
 
-- The app has `touchmade` in `package.json`, or a `touchmade.json`. An app from version 3 or 4 may only have a `design-provider.tsx` in `components/ui/`.
+- The app has `touchmade` in `package.json`, or a `touchmade.json`. An app from version 4 may only have a `design-provider.tsx` in `components/ui/`.
 - The user named Touchmade in the request.
 
 Otherwise **stop and ask the user first**. Say that Touchmade would install packages, copy files into the app, and change the root layout and `app.json`. If the app has another component library, name it in the question. Without a yes, or when you can't ask, build the screen without Touchmade.
@@ -27,7 +27,7 @@ Check every step, also in an app that has Touchmade already. Only skip what you 
 1. Look at `expo` in `package.json`. Touchmade works with Expo 58 and 59. With another version, stop and tell the user.
 2. `add` installs what a component needs: `touchmade`, and `react-native-svg` when the component draws with it. With `--no-install` it installs nothing, and then you run what it prints.
 3. **An app with whole folders in `components/ui/`, such as `buttons/` and `design/`, is from version 4.** It keeps working and keeps getting whole folders. To change over, ask the user first, save their changes, delete the folder and add the components again.
-4. Look at the installed version with `npm ls touchmade`, if it is there. This skill is written for version 5. An app with version 3 has other prop names and no folders in `components/ui/`. Ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md). Without a yes, the app stays on version 3, and some things are different: leave out step 6 and `search`, run `npx touchmade add` inside `src` with one name per command, and leave the folder out of every import, so `buttons/button` is only `button`. Never use `--dry-run`, `--view` or `--diff` there: version 3 doesn't know them and writes the files. Take every prop from the copied file.
+4. Look at the installed version with `npm ls touchmade`, if it is there. This skill is written for version 5. An older version has other prop names, so ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md).
 5. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
 6. Save where the components go. In a monorepo, go into the app first:
 
@@ -104,7 +104,6 @@ npx touchmade add time-slots choice-card button text
 - Import from the copied file. The examples on the website say `touchmade/time-slots`. In the app it is `@/components/ui/time-slots`, or a relative path when the app has no `@/`.
 - A file that is already there and differs stays as it is, and is listed under `Kept`. Run the same command with `--diff`: the line with a minus is the one of the app, the line with a plus is the one of this version. Don't add `--overwrite` before you know why it differs.
 - `--dry-run` shows which files would come, and `--view` shows their code. Both write nothing.
-- It stops at files "of an older version": they are from version 3. Follow [references/change-a-copy.md](references/change-a-copy.md), and don't add `--beside`.
 
 **Only when the user gives you a code from the [Design page](https://touchmade.dev/design)**, run one of these. The second one needs the `touchmade.json` of part 1:
 
