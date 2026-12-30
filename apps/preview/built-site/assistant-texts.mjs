@@ -211,6 +211,19 @@ function writeGroup(group) {
   return `## ${group.title}\n\n${group.line}.\n\n${lines}`
 }
 
+function writePaidWork({ title, line, offers, license }) {
+  const offerLines = offers.map(function writeOffer(offer) {
+    return `- ${offer.replace('{pricing}', `${siteUrl}/pricing`)}`
+  })
+
+  return [
+    `### ${title}`,
+    line,
+    offerLines.join('\n'),
+    license.replace('{license}', `${siteUrl}/license`),
+  ]
+}
+
 // The order of the parts is the one of https://llmstxt.org.
 function writeOverview(groups, otherPages) {
   const componentCount = groups.flatMap(function listComponents(group) {
@@ -223,6 +236,7 @@ function writeOverview(groups, otherPages) {
     `### ${withAi.title}`,
     withAi.skill.line,
     writeCode(withAi.skill.command, 'sh'),
+    ...writePaidWork(withAi.paid),
     `### ${copy.needsTitle}`,
     copy.newLine,
     writeCode(copy.newCommand, 'sh'),
