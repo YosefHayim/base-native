@@ -7,46 +7,19 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
 import { MoodSlider } from '../sliders/mood-slider'
 import { Text } from '../words-and-labels/text'
+import { type FeedbackWords, useFeedbackWords } from './feedback-screen-words'
+import { FeedbackText } from './feedback-text'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenTextArea } from './screen-text-area'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    feedbackScreen: FeedbackWords
-  }
-}
-
-export interface FeedbackWords extends Pick<SharedWords, 'close' | 'done'> {
-  title: string
-  line: string
-  mood: string
-  // From the worst to the best.
-  moods: readonly string[]
-  // The question follows the face.
-  askUnhappy: string
-  askSoSo: string
-  askHappy: string
-  messageExample: string
-  sendToTeam: string
-  reviewInStore: string
-  answerMissing: string
-  // Takes how many letters fit in.
-  messageTooLong: (maxLength: number) => string
-  failed: string
-  sentTitle: string
-  sentLine: string
-}
+export type { FeedbackWords } from './feedback-screen-words'
 
 // Open this screen when people ask for it, in settings or help. To ask for a
 // rating, use the store's own prompt (expo-store-review): Apple allows no other.
@@ -70,26 +43,6 @@ interface FeedbackScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords = {
-  title: 'How is it going?',
-  line: 'Your answer goes straight to the people who make this app.',
-  mood: 'How it is going',
-  moods: ['Awful', 'Not good', 'Okay', 'Good', 'Great'],
-  askUnhappy: 'What went wrong?',
-  askSoSo: 'What would make it better?',
-  askHappy: 'What do you like most?',
-  messageExample: 'A few words are enough',
-  sendToTeam: 'Send to the team',
-  reviewInStore: 'Write a review in the store',
-  answerMissing: 'Move the face or write a few words',
-  messageTooLong: function writeTooLong(maxLength: number) {
-    return `Make it shorter, up to ${maxLength} letters`
-  },
-  failed: 'It wasn’t sent. Check your connection and try again.',
-  sentTitle: 'Thank you, we got it',
-  sentLine: 'Someone on our team reads every message.',
-}
-
 export function FeedbackScreen({
   onSend,
   defaultMessage = '',
@@ -101,7 +54,7 @@ export function FeedbackScreen({
   words: passedWords,
   style,
 }: FeedbackScreenProps) {
-  const words = useWords('feedbackScreen', englishWords, passedWords)
+  const words = useFeedbackWords(passedWords)
   const styles = useStyles(createStyles)
 
   const [mood, setMood] = useState<number | null>(null)
@@ -113,14 +66,6 @@ export function FeedbackScreen({
   )
 
   const shownMood = mood ?? MIDDLE_MOOD
-
-  let question = words.askSoSo
-
-  if (shownMood >= HAPPY_FROM) {
-    question = words.askHappy
-  } else if (shownMood < UNHAPPY_UNDER) {
-    question = words.askUnhappy
-  }
 
   let messageProblem: string | null = null
   let screenProblem: string | null = null
@@ -190,6 +135,7 @@ export function FeedbackScreen({
     return [styles.review, pressed && styles.pressed]
   }
 
+  // Inside the frame, each element is one area. To take one out, delete it.
   return (
     <ScreenFrame
       words={{ back: words.close }}
@@ -223,13 +169,12 @@ export function FeedbackScreen({
         onValueChange={moveFace}
       />
 
-      <ScreenTextArea
-        label={question}
+      <FeedbackText
         maxLength={maxLength}
-        placeholder={words.messageExample}
+        message={message}
+        mood={shownMood}
         problem={messageProblem}
-        text={message}
-        writeCount={writeCount}
+        words={passedWords}
         onChangeText={typeMessage}
       />
 
@@ -248,18 +193,6 @@ export function FeedbackScreen({
 }
 
 const MIDDLE_MOOD = 50
-const HAPPY_FROM = 62
-const UNHAPPY_UNDER = 38
-const COUNTS_FROM = 100
-
-// Nobody has to think about letters until they nearly run out.
-function writeCount(lettersLeft: number) {
-  if (lettersLeft > COUNTS_FROM) {
-    return ''
-  }
-
-  return String(lettersLeft)
-}
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
