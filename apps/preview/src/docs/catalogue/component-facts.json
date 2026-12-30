@@ -21,7 +21,7 @@
     },
     "npx touchmade add activity-feed": {
       "files": 1,
-      "kilobytes": 15,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/activity-feed.tsx"
     },
@@ -39,13 +39,13 @@
     },
     "npx touchmade add address-book": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 5,
       "needsSvg": true,
       "sourceFile": "maps-and-places/address-book.tsx"
     },
     "npx touchmade add address-search": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "maps-and-places/address-search.tsx"
     },
@@ -129,7 +129,7 @@
     },
     "npx touchmade add bars-with-line": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "charts/bars-with-line.tsx"
     },
@@ -207,7 +207,7 @@
     },
     "npx touchmade add camera-capture": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 10,
       "needsSvg": true,
       "sourceFile": "media/camera-capture.tsx"
     },
@@ -219,7 +219,7 @@
     },
     "npx touchmade add candlestick-chart": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 8,
       "needsSvg": true,
       "sourceFile": "charts/candlestick-chart.tsx"
     },
@@ -231,7 +231,7 @@
     },
     "npx touchmade add card-wallet": {
       "files": 1,
-      "kilobytes": 13,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "play/card-wallet.tsx"
     },
@@ -255,7 +255,7 @@
     },
     "npx touchmade add category-tree": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 5,
       "needsSvg": false,
       "sourceFile": "lists-and-tables/category-tree.tsx"
     },
@@ -309,7 +309,7 @@
     },
     "npx touchmade add code-scanner": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 10,
       "needsSvg": true,
       "sourceFile": "media/code-scanner.tsx"
     },
@@ -429,13 +429,13 @@
     },
     "npx touchmade add date-picker": {
       "files": 1,
-      "kilobytes": 6,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "dates-and-times/date-picker.tsx"
     },
     "npx touchmade add day-agenda": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 7,
       "needsSvg": false,
       "sourceFile": "dates-and-times/day-agenda.tsx"
     },
@@ -531,7 +531,7 @@
     },
     "npx touchmade add drop-to-add": {
       "files": 1,
-      "kilobytes": 23,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/drop-to-add.tsx"
     },
@@ -627,7 +627,7 @@
     },
     "npx touchmade add file-browser": {
       "files": 1,
-      "kilobytes": 14,
+      "kilobytes": 8,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/file-browser.tsx"
     },
@@ -657,7 +657,7 @@
     },
     "npx touchmade add flashcards": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "play/flashcards.tsx"
     },
@@ -735,13 +735,13 @@
     },
     "npx touchmade add funnel-chart": {
       "files": 1,
-      "kilobytes": 13,
+      "kilobytes": 8,
       "needsSvg": true,
       "sourceFile": "charts/funnel-chart.tsx"
     },
     "npx touchmade add gauge": {
       "files": 1,
-      "kilobytes": 14,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "charts/gauge.tsx"
     },
@@ -777,7 +777,7 @@
     },
     "npx touchmade add grouped-bars": {
       "files": 1,
-      "kilobytes": 15,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "charts/grouped-bars.tsx"
     },
@@ -801,7 +801,7 @@
     },
     "npx touchmade add heat-map": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "charts/heat-map.tsx"
     },
@@ -831,7 +831,7 @@
     },
     "npx touchmade add hundred-squares": {
       "files": 1,
-      "kilobytes": 13,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "charts/hundred-squares.tsx"
     },
@@ -855,19 +855,19 @@
     },
     "npx touchmade add image-comparison": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 5,
       "needsSvg": true,
       "sourceFile": "media/image-comparison.tsx"
     },
     "npx touchmade add image-cropper": {
       "files": 1,
-      "kilobytes": 20,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "media/image-cropper.tsx"
     },
     "npx touchmade add image-picker": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 8,
       "needsSvg": true,
       "sourceFile": "media/image-picker.tsx"
     },
@@ -915,7 +915,7 @@
     },
     "npx touchmade add interval-timer": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 5,
       "needsSvg": true,
       "sourceFile": "dates-and-times/interval-timer.tsx"
     },
@@ -939,7 +939,7 @@
     },
     "npx touchmade add kanban-board": {
       "files": 1,
-      "kilobytes": 26,
+      "kilobytes": 2,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/kanban-board.tsx"
     },
@@ -981,7 +981,7 @@
     },
     "npx touchmade add lesson-path": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "play/lesson-path.tsx"
     },
@@ -1005,7 +1005,7 @@
     },
     "npx touchmade add live-chart": {
       "files": 1,
-      "kilobytes": 20,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "charts/live-chart.tsx"
     },
@@ -1023,19 +1023,19 @@
     },
     "npx touchmade add location-picker": {
       "files": 1,
-      "kilobytes": 13,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "maps-and-places/location-picker.tsx"
     },
     "npx touchmade add lyrics": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "media/lyrics.tsx"
     },
     "npx touchmade add map-stops": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "maps-and-places/map-stops.tsx"
     },
@@ -1119,7 +1119,7 @@
     },
     "npx touchmade add metric": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 5,
       "needsSvg": true,
       "sourceFile": "charts/metric.tsx"
     },
@@ -1149,13 +1149,13 @@
     },
     "npx touchmade add money-flow": {
       "files": 1,
-      "kilobytes": 15,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "charts/money-flow.tsx"
     },
     "npx touchmade add month-picker": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "dates-and-times/month-picker.tsx"
     },
@@ -1335,13 +1335,13 @@
     },
     "npx touchmade add photo-grid": {
       "files": 1,
-      "kilobytes": 21,
+      "kilobytes": 2,
       "needsSvg": true,
       "sourceFile": "media/photo-grid.tsx"
     },
     "npx touchmade add photo-pile": {
       "files": 1,
-      "kilobytes": 14,
+      "kilobytes": 2,
       "needsSvg": false,
       "sourceFile": "play/photo-pile.tsx"
     },
@@ -1467,7 +1467,7 @@
     },
     "npx touchmade add punch-card": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "play/punch-card.tsx"
     },
@@ -1546,7 +1546,7 @@
     "npx touchmade add repeat-picker": {
       "files": 1,
       "kilobytes": 11,
-      "needsSvg": false,
+      "needsSvg": true,
       "sourceFile": "dates-and-times/repeat-picker.tsx"
     },
     "npx touchmade add reply-actions": {
@@ -1611,13 +1611,13 @@
     },
     "npx touchmade add scatter-chart": {
       "files": 1,
-      "kilobytes": 19,
+      "kilobytes": 11,
       "needsSvg": true,
       "sourceFile": "charts/scatter-chart.tsx"
     },
     "npx touchmade add scratch-card": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "play/scratch-card.tsx"
     },
@@ -1653,7 +1653,7 @@
     },
     "npx touchmade add seat-map": {
       "files": 1,
-      "kilobytes": 22,
+      "kilobytes": 11,
       "needsSvg": true,
       "sourceFile": "maps-and-places/seat-map.tsx"
     },
@@ -1797,7 +1797,7 @@
     },
     "npx touchmade add sort-deck": {
       "files": 1,
-      "kilobytes": 13,
+      "kilobytes": 4,
       "needsSvg": false,
       "sourceFile": "play/sort-deck.tsx"
     },
@@ -1839,7 +1839,7 @@
     },
     "npx touchmade add stacked-meter": {
       "files": 1,
-      "kilobytes": 6,
+      "kilobytes": 3,
       "needsSvg": false,
       "sourceFile": "charts/stacked-meter.tsx"
     },
@@ -1863,13 +1863,13 @@
     },
     "npx touchmade add story-viewer": {
       "files": 1,
-      "kilobytes": 24,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "media/story-viewer.tsx"
     },
     "npx touchmade add streak-map": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 8,
       "needsSvg": false,
       "sourceFile": "charts/streak-map.tsx"
     },
@@ -1959,7 +1959,7 @@
     },
     "npx touchmade add teleprompter": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "media/teleprompter.tsx"
     },
@@ -2007,7 +2007,7 @@
     },
     "npx touchmade add tide-chart": {
       "files": 1,
-      "kilobytes": 13,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "charts/tide-chart.tsx"
     },
@@ -2019,13 +2019,13 @@
     },
     "npx touchmade add time-picker": {
       "files": 1,
-      "kilobytes": 4,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "dates-and-times/time-picker.tsx"
     },
     "npx touchmade add time-slots": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "dates-and-times/time-slots.tsx"
     },
@@ -2091,7 +2091,7 @@
     },
     "npx touchmade add treemap": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "charts/treemap.tsx"
     },
@@ -2145,7 +2145,7 @@
     },
     "npx touchmade add video-feed": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "media/video-feed.tsx"
     },
@@ -2157,7 +2157,7 @@
     },
     "npx touchmade add video-trimmer": {
       "files": 1,
-      "kilobytes": 17,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "media/video-trimmer.tsx"
     },
@@ -2181,7 +2181,7 @@
     },
     "npx touchmade add waterfall-chart": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "charts/waterfall-chart.tsx"
     },
@@ -2193,7 +2193,7 @@
     },
     "npx touchmade add week-strip": {
       "files": 1,
-      "kilobytes": 21,
+      "kilobytes": 4,
       "needsSvg": false,
       "sourceFile": "dates-and-times/week-strip.tsx"
     },
