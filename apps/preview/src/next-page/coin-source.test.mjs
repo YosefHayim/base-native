@@ -29,6 +29,7 @@ describe('the code beside the coin', function describeCoinCode() {
       ...firstCoinChoices,
       metal: null,
       size: 220,
+      spins: false,
     })
     const changedTexts = lines
       .filter(function isChanged(line) {

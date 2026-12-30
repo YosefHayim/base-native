@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  moveSpin,
   pickEngravedSize,
   pickLandingHalfTurns,
+  pickStopHalfTurns,
   readSide,
   readVisibleSide,
 } from './turning-medal-rules'
@@ -32,6 +34,35 @@ test('the reader sees the back from a quarter turn on, in both directions', () =
   expect(readVisibleSide(100)).toBe('back')
   expect(readVisibleSide(-100)).toBe('back')
   expect(readVisibleSide(360)).toBe('front')
+})
+
+describe('a medal that keeps turning', () => {
+  test('it makes a round in about twelve seconds', () => {
+    let turn = { at: 0, speed: 30 }
+
+    for (const _frame of Array.from({ length: 720 })) {
+      turn = moveSpin({ turn, seconds: 1 / 60 })
+    }
+
+    expect(Math.round(turn.at)).toBe(360)
+  })
+
+  test('a hard throw dies down to the slow turn again', () => {
+    let turn = { at: 0, speed: 900 }
+
+    for (const _frame of Array.from({ length: 600 })) {
+      turn = moveSpin({ turn, seconds: 1 / 60 })
+    }
+
+    expect(Math.round(turn.speed)).toBe(30)
+  })
+
+  test('asked to show a side, it goes on to the next place with that side', () => {
+    expect(readSide(pickStopHalfTurns({ degrees: 370, side: 'back' }))).toBe(
+      'back',
+    )
+    expect(pickStopHalfTurns({ degrees: 370, side: 'front' })).toBe(4)
+  })
 })
 
 test('a long record is engraved smaller instead of being cut', () => {

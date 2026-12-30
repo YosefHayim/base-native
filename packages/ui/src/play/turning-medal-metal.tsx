@@ -11,11 +11,16 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
+import { readGlintPlace } from './turning-medal-rules'
 
 interface MetalProps {
   size: number
   degrees: number
   metal: string
+  // The metal worn before, still seen where the new one hasn't run yet.
+  underMetal: string
+  pouredShare: number
+  hasGlint: boolean
 }
 
 interface GroundShadowProps {
@@ -38,7 +43,14 @@ export function readFace(size: number, degrees: number) {
 }
 
 // The metal without its engraving: the far side, the edge and the near face.
-export function Metal({ size, degrees, metal }: MetalProps) {
+export function Metal({
+  size,
+  degrees,
+  metal,
+  underMetal,
+  pouredShare,
+  hasGlint,
+}: MetalProps) {
   // A paint address breaks on the colons that useId puts in.
   const id = useId().replaceAll(':', '')
   const sheenId = `turning-medal-sheen-${id}`
@@ -54,6 +66,19 @@ export function Metal({ size, degrees, metal }: MetalProps) {
   const edgeWidth = Math.abs(shift) * 2
   // The light stays where it is, so it runs over the metal as that turns.
   const sheenMiddle = middle - light * radius * 1.6
+  const pourId = `turning-medal-pour-${id}`
+  const glintId = `turning-medal-glint-${id}`
+  const isPouring = pouredShare < 1
+
+  // The new metal runs in behind the band of light, and both lean the same way.
+  let bandPlace = readGlintPlace(degrees)
+
+  if (isPouring) {
+    bandPlace = pouredShare * 2.6 - 1.3
+  }
+
+  const showsBand = isPouring || (hasGlint && Math.abs(bandPlace) < 1.3)
+  const bandOffset = bandPlace * radius
 
   return (
     <Svg height={size} viewBox={`0 0 ${size} ${size}`} width={size}>
@@ -80,6 +105,25 @@ export function Metal({ size, degrees, metal }: MetalProps) {
           <Stop offset={1} stopColor={SHADE} stopOpacity={0.6} />
         </LinearGradient>
 
+        <LinearGradient
+          gradientUnits="userSpaceOnUse"
+          id={pourId}
+          {...readBand(middle, bandOffset, 1)}
+        >
+          <Stop offset={0} stopColor={metal} stopOpacity={1} />
+          <Stop offset={1} stopColor={metal} stopOpacity={0} />
+        </LinearGradient>
+
+        <LinearGradient
+          gradientUnits="userSpaceOnUse"
+          id={glintId}
+          {...readBand(middle, bandOffset, radius * 0.32)}
+        >
+          <Stop offset={0} stopColor={LIGHT} stopOpacity={0} />
+          <Stop offset={0.5} stopColor={LIGHT} stopOpacity={0.85} />
+          <Stop offset={1} stopColor={LIGHT} stopOpacity={0} />
+        </LinearGradient>
+
         <ClipPath id={bodyId}>
           <Ellipse cx={middle - shift} cy={middle} rx={across} ry={radius} />
           <Rect height={radius * 2} width={edgeWidth} x={edgeLeft} y={top} />
@@ -87,7 +131,11 @@ export function Metal({ size, degrees, metal }: MetalProps) {
       </Defs>
 
       <G clipPath={`url(#${bodyId})`}>
-        <Rect fill={metal} height={size} width={size} />
+        <Rect fill={underMetal} height={size} width={size} />
+        {isPouring && (
+          <Rect fill={`url(#${pourId})`} height={size} width={size} />
+        )}
+        {isPouring == false && <Rect fill={metal} height={size} width={size} />}
         <Rect fill={`url(#${edgeId})`} height={size} width={size} />
         <Path
           d={drawNotches(size)}
@@ -100,7 +148,23 @@ export function Metal({ size, degrees, metal }: MetalProps) {
       <G
         transform={`translate(${middle + shift} ${middle}) scale(${widthShare} 1)`}
       >
-        <Circle fill={metal} r={radius} />
+        {isPouring && <Circle fill={underMetal} r={radius} />}
+        {isPouring && (
+          <G
+            transform={`scale(${1 / widthShare} 1) translate(${-middle - shift} ${-middle})`}
+          >
+            <Ellipse
+              cx={middle + shift}
+              cy={middle}
+              fill={`url(#${pourId})`}
+              rx={across}
+              ry={radius}
+            />
+          </G>
+        )}
+        {isPouring == false && <Circle fill={metal} r={radius} />}
+        {/* A face seen at a slant takes less light. */}
+        <Circle fill={SHADE} fillOpacity={(1 - widthShare) * 0.35} r={radius} />
         <G
           transform={`scale(${1 / widthShare} 1) translate(${-middle - shift} ${-middle})`}
         >
@@ -111,6 +175,15 @@ export function Metal({ size, degrees, metal }: MetalProps) {
             rx={across}
             ry={radius}
           />
+          {showsBand && (
+            <Ellipse
+              cx={middle + shift}
+              cy={middle}
+              fill={`url(#${glintId})`}
+              rx={across}
+              ry={radius}
+            />
+          )}
         </G>
 
         <Circle
@@ -173,6 +246,19 @@ export function GroundShadow({ size, widthShare }: GroundShadowProps) {
   )
 }
 
+// The two ends of a gradient across a band that leans at 120 degrees.
+function readBand(middle: number, offset: number, halfWidth: number) {
+  const fromX = offset - halfWidth
+  const toX = offset + halfWidth
+
+  return {
+    x1: middle + fromX * ACROSS_BAND.x,
+    y1: middle + fromX * ACROSS_BAND.y,
+    x2: middle + toX * ACROSS_BAND.x,
+    y2: middle + toX * ACROSS_BAND.y,
+  }
+}
+
 // The fine lines that are milled into the edge of a coin.
 function drawNotches(size: number): string {
   const notches: string[] = []
@@ -184,7 +270,9 @@ function drawNotches(size: number): string {
   return notches.join('')
 }
 
-const THICKNESS = 0.075
+const THICKNESS = 0.1
+// The direction that 120 degrees points to, as CSS counts them.
+const ACROSS_BAND = { x: 0.866, y: 0.5 }
 const BEAD_COUNT = 56
 // Light and shade on the metal. The metal itself is a color of the design.
 const LIGHT = '#ffffff'

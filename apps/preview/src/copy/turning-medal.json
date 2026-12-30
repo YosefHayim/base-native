@@ -102,6 +102,11 @@
       "notes": "Keeps the medal still. Off by default."
     },
     {
+      "name": "spins",
+      "kind": "boolean",
+      "notes": "Turns slowly without end, with a band of light that crosses it. A press gives it a burst and a throw dies down. Stands still with reduced motion. Off by default."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside."

@@ -1,10 +1,18 @@
-import { type PointerEvent, useState } from 'react'
+import {
+  type ComponentRef,
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import { View } from 'react-native'
 import type { IconName } from 'touchmade/icon'
 import { Slider } from 'touchmade/slider'
 import { Switch } from 'touchmade/switch'
 import { TextField } from 'touchmade/text-field'
 import { TurningMedal } from 'touchmade/turning-medal'
 
+import { useIsNear } from '@/docs/card-pictures/use-is-near'
 import { readCodePieces } from '@/docs/component-page/code-pieces'
 import { CopyCommand } from '@/home/copy-command'
 
@@ -21,9 +29,13 @@ const SMALLEST_COIN = 140
 const LARGEST_COIN = 250
 const LONGEST_ENGRAVING = 10
 const TILT_DEGREES = 28
+// How long the back stays in front, so a visitor sees what they changed.
+const SHOWS_BACK_MILLISECONDS = 4000
 
 export function CoinWorkshop() {
   const [choices, setChoices] = useState(firstCoinChoices)
+  const stagePlace = useRef<ComponentRef<typeof View>>(null)
+  const isInView = useIsNear(stagePlace, '0px')
 
   function change(changedChoices: Partial<CoinChoices>) {
     setChoices(function keepTheRest(knownChoices) {
@@ -77,9 +89,38 @@ export function CoinWorkshop() {
     stage.style.setProperty('--lean', `${(0.5 - down) * TILT_DEGREES}deg`)
   }
 
+  function handleSpins(spins: boolean) {
+    change({ spins })
+  }
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each new letter of the engraving starts the wait again
+  useEffect(
+    function turnToTheFrontAgain() {
+      if (choices.side != 'back' || choices.spins == false) {
+        return
+      }
+
+      const wait = setTimeout(function showFront() {
+        setChoices(function keepTheRest(knownChoices) {
+          return { ...knownChoices, side: 'front' }
+        })
+      }, SHOWS_BACK_MILLISECONDS)
+
+      return function forgetWait() {
+        clearTimeout(wait)
+      }
+    },
+    [choices.side, choices.spins, choices.record],
+  )
+
   const icon = coin.icons.find(function isChosen({ name }) {
     return name == choices.icon
   })
+  const spinsNow =
+    choices.spins &&
+    choices.side == 'front' &&
+    choices.isLocked == false &&
+    isInView
 
   return (
     <section className="rows-section" id="next-coin">
@@ -97,7 +138,7 @@ export function CoinWorkshop() {
             id="next-coin-light"
             style={{ color: choices.metal ?? 'var(--tm-primary)' }}
           />
-          <div id="next-coin-tilt">
+          <View id="next-coin-tilt" ref={stagePlace}>
             <TurningMedal
               date={coin.date}
               disabled={choices.isLocked}
@@ -110,8 +151,9 @@ export function CoinWorkshop() {
               record={choices.record ?? coin.record}
               side={choices.side}
               size={choices.size}
+              spins={spinsNow}
             />
-          </div>
+          </View>
           <p>{coin.hint}</p>
         </div>
 
@@ -214,6 +256,14 @@ export function CoinWorkshop() {
                 checked={choices.side == 'back'}
                 label={coin.back}
                 onCheckedChange={handleBack}
+              />
+            </div>
+            <div className="next-switch-row">
+              <span>{coin.spins}</span>
+              <Switch
+                checked={choices.spins}
+                label={coin.spins}
+                onCheckedChange={handleSpins}
               />
             </div>
             <div className="next-switch-row">

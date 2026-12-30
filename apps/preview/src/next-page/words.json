@@ -223,6 +223,7 @@
     "stateLabel": "State",
     "back": "Show the back",
     "locked": "Locked",
+    "spins": "Keeps turning",
     "reset": "Reset to the original"
   },
   "apps": {
