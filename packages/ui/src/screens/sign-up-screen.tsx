@@ -29,6 +29,7 @@ import {
   isEveryRuleMet,
   ScreenNewPasswordField,
 } from './screen-new-password-field'
+import type { OtherWaysProps } from './screen-other-ways'
 import {
   englishSignUpScreenWords,
   type SignUpWords,
@@ -54,8 +55,9 @@ interface SignUpScreenProps {
   onSignIn?: (() => void) | undefined
   onTerms?: (() => void) | undefined
   onPrivacy?: (() => void) | undefined
-  onApple?: (() => void) | undefined
-  onGoogle?: (() => void) | undefined
+  // Such as ['apple', 'google']. One button for each, in this order.
+  ways?: OtherWaysProps['ways']
+  onSignInWith?: OtherWaysProps['onSignInWith']
 }
 
 export function SignUpScreen({
@@ -68,8 +70,8 @@ export function SignUpScreen({
   onSignIn,
   onTerms,
   onPrivacy,
-  onApple,
-  onGoogle,
+  ways,
+  onSignInWith,
 }: SignUpScreenProps) {
   const words = useWords('signUpScreen', englishSignUpScreenWords, passedWords)
   const styles = useStyles(createStyles)
@@ -312,8 +314,8 @@ export function SignUpScreen({
         <OtherWaysToSignIn
           disabled={isSending}
           words={passedWords}
-          onApple={onApple}
-          onGoogle={onGoogle}
+          ways={ways}
+          onSignInWith={onSignInWith}
         />
       </View>
     </ScreenFrame>

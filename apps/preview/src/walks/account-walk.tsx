@@ -220,8 +220,8 @@ export function AccountWalk({
     return (
       <SignUpScreen
         insets={insets}
-        onApple={goOnWithoutCode}
-        onGoogle={goOnWithoutCode}
+        ways={['apple', 'google']}
+        onSignInWith={goOnWithoutCode}
         onPrivacy={function openPrivacy() {
           moves.open({ name: 'legal', text: 'privacy' }, 'sheet')
         }}
@@ -260,12 +260,11 @@ export function AccountWalk({
       <SignInScreen
         defaultEmail={email}
         insets={insets}
-        onApple={openHome}
+        ways={['apple', 'google', 'passkey']}
         onForgotPassword={function openForgotPassword(typedEmail) {
           moves.open({ name: 'forgot-password', email: typedEmail })
         }}
-        onGoogle={openHome}
-        onPasskey={openHome}
+        onSignInWith={openHome}
         onSignIn={async function signIn(typed) {
           const problem = await server.signIn(typed)
 

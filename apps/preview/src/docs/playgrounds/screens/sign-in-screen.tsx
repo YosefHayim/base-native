@@ -34,9 +34,9 @@ export const signInScreenPlayground = createPlayground({
   start: (
     <SignInScreen
       defaultEmail={copy.email}
-      onApple={exampleApp.opensAnotherScreen}
+      ways={['apple', 'google']}
       onForgotPassword={exampleApp.opensAnotherScreen}
-      onGoogle={exampleApp.opensAnotherScreen}
+      onSignInWith={exampleApp.opensAnotherScreen}
       onSignIn={refusePassword}
       onSignUp={exampleApp.opensAnotherScreen}
     />
@@ -52,9 +52,7 @@ export const signInScreenPlayground = createPlayground({
     },
     onForgotPassword: opensScreen,
     onSignUp: opensScreen,
-    onApple: opensScreen,
-    onGoogle: opensScreen,
-    onPasskey: opensScreen,
+    onSignInWith: opensScreen,
     onBack: opensScreen,
   },
 })

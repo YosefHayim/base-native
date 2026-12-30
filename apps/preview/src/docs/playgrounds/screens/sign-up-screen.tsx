@@ -32,7 +32,8 @@ export const signUpScreenPlayground = createPlayground({
   isScreen: true,
   start: (
     <SignUpScreen
-      onApple={exampleApp.opensAnotherScreen}
+      ways={['apple']}
+      onSignInWith={exampleApp.opensAnotherScreen}
       onPrivacy={exampleApp.opensAnotherScreen}
       onSignIn={exampleApp.opensAnotherScreen}
       onSignUp={refuseUsedEmail}
@@ -44,8 +45,7 @@ export const signUpScreenPlayground = createPlayground({
     onSignIn: opensScreen,
     onTerms: opensScreen,
     onPrivacy: opensScreen,
-    onApple: opensScreen,
-    onGoogle: opensScreen,
+    onSignInWith: opensScreen,
     onBack: opensScreen,
   },
 })

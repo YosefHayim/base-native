@@ -58,9 +58,9 @@ type ExampleSignInProps = Pick<ComponentProps<typeof SignInScreen>, 'onSignIn'>
 function ExampleSignIn({ onSignIn }: ExampleSignInProps) {
   return (
     <SignInScreen
-      onApple={exampleApp.opensAnotherScreen}
+      ways={['apple', 'google']}
       onForgotPassword={exampleApp.opensAnotherScreen}
-      onGoogle={exampleApp.opensAnotherScreen}
+      onSignInWith={exampleApp.opensAnotherScreen}
       onSignIn={onSignIn}
       onSignUp={exampleApp.opensAnotherScreen}
     />
