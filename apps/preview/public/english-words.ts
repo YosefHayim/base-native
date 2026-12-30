@@ -2630,8 +2630,7 @@ export const language = createLanguage({
       offline: 'Offline',
     },
     priceRange: {
-      lowestPrice: 'Lowest price',
-      highestPrice: 'Highest price',
+
     },
     priceTug: {
       yourOffer: 'You offer',
@@ -3186,6 +3185,19 @@ export const language = createLanguage({
       apple: 'Continue with Apple',
       google: 'Continue with Google',
       passkey: 'Use a passkey',
+      'email-link': 'Email me a link',
+      phone: 'Text me a code',
+      github: 'Continue with GitHub',
+      gitlab: 'Continue with GitLab',
+      microsoft: 'Continue with Microsoft',
+      facebook: 'Continue with Facebook',
+      linkedin: 'Continue with LinkedIn',
+      discord: 'Continue with Discord',
+      slack: 'Continue with Slack',
+      spotify: 'Continue with Spotify',
+      twitch: 'Continue with Twitch',
+      tiktok: 'Continue with TikTok',
+      x: 'Continue with X',
     },
     scrollProgress: {
       sections: 'Sections',

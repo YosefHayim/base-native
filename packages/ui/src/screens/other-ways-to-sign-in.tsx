@@ -1,33 +1,28 @@
 import { StyleSheet, View } from 'react-native'
 
-import {
-  type Design,
-  prepareStyles,
-  useDesign,
-  useStyles,
-} from '../design/touchmade'
-import { BrandIcon } from '../icons/brand-icon'
-import { FingerprintIcon } from '../icons/single/fingerprint-glyph'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
 import { ScreenButton } from './screen-button'
-import { type OtherWaysProps, useOtherWaysWords } from './screen-other-ways'
+import {
+  type OtherWaysProps,
+  useOtherWaysWords,
+  WayLogo,
+} from './screen-other-ways'
 
-// "or", then Apple, Google and passkey. A way without its function is left out,
-// and with no way at all nothing is shown. Apple asks to stand no lower and no
-// quieter than the others, and both companies allow only their own words.
+export type { WayToSignIn } from './screen-other-ways'
+
+// "or", then one button for each way. With no ways, nothing is shown.
 export function OtherWaysToSignIn({
+  ways = [],
+  onSignInWith,
   words: passedWords,
   disabled = false,
-  onApple,
-  onGoogle,
-  onPasskey,
   style,
 }: OtherWaysProps) {
   const words = useOtherWaysWords(passedWords)
-  const design = useDesign()
   const styles = useStyles(createStyles)
 
-  if (onApple == null && onGoogle == null && onPasskey == null) {
+  if (ways.length == 0 || onSignInWith == null) {
     return null
   }
 
@@ -39,51 +34,24 @@ export function OtherWaysToSignIn({
         <View style={styles.line} />
       </View>
 
-      {onApple != null && (
-        <ScreenButton
-          disabled={disabled}
-          label={words.apple}
-          sign={
-            <View style={styles.sign}>
-              <BrandIcon height={20} name="apple" width={20} />
-            </View>
-          }
-          variant="outline"
-          onPress={onApple}
-        />
-      )}
-
-      {onGoogle != null && (
-        <ScreenButton
-          disabled={disabled}
-          label={words.google}
-          sign={
-            <View style={styles.sign}>
-              <BrandIcon height={18} name="google" width={18} />
-            </View>
-          }
-          variant="outline"
-          onPress={onGoogle}
-        />
-      )}
-
-      {onPasskey != null && (
-        <ScreenButton
-          disabled={disabled}
-          label={words.passkey}
-          sign={
-            <View style={styles.sign}>
-              <FingerprintIcon
-                color={design.foreground}
-                height={20}
-                width={20}
-              />
-            </View>
-          }
-          variant="outline"
-          onPress={onPasskey}
-        />
-      )}
+      {ways.map(function showWay(way) {
+        return (
+          <ScreenButton
+            key={way}
+            disabled={disabled}
+            label={words[way]}
+            sign={
+              <View style={styles.sign}>
+                <WayLogo way={way} />
+              </View>
+            }
+            variant="outline"
+            onPress={function signInThisWay() {
+              onSignInWith(way)
+            }}
+          />
+        )
+      })}
     </View>
   )
 }
@@ -108,7 +76,7 @@ function createStyles(design: Design) {
       color: design.mutedForeground,
       fontSize: 14,
     },
-    // The same box for every sign, so all three stand as far from their words.
+    // The same box for every logo, so all stand as far from their words.
     sign: {
       width: 20,
       height: 20,

@@ -3,6 +3,7 @@ import type { StyleProp, ViewStyle } from 'react-native'
 
 import { OtherWaysToSignIn } from './other-ways-to-sign-in'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import type { OtherWaysProps } from './screen-other-ways'
 import { ScreenPage } from './screen-page'
 import { SignInForm } from './sign-in-form'
 import type { SignInFormProps } from './sign-in-form-parts'
@@ -20,9 +21,9 @@ interface SignInScreenProps {
   onSignIn: SignInFormProps['onSignIn']
   onForgotPassword?: SignInFormProps['onForgotPassword']
   onSignUp?: (() => void) | undefined
-  onApple?: (() => void) | undefined
-  onGoogle?: (() => void) | undefined
-  onPasskey?: (() => void) | undefined
+  // Such as ['apple', 'google']. One button for each, in this order.
+  ways?: OtherWaysProps['ways']
+  onSignInWith?: OtherWaysProps['onSignInWith']
   onBack?: (() => void) | undefined
 }
 
@@ -35,9 +36,8 @@ export function SignInScreen({
   onSignIn,
   onForgotPassword,
   onSignUp,
-  onApple,
-  onGoogle,
-  onPasskey,
+  ways,
+  onSignInWith,
   onBack,
 }: SignInScreenProps) {
   const words = useSignInWords(passedWords)
@@ -65,9 +65,8 @@ export function SignInScreen({
       <OtherWaysToSignIn
         disabled={isSending}
         words={passedWords}
-        onApple={onApple}
-        onGoogle={onGoogle}
-        onPasskey={onPasskey}
+        ways={ways}
+        onSignInWith={onSignInWith}
       />
 
       <SignUpLink words={passedWords} insets={insets} onPress={onSignUp} />

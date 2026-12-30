@@ -15,9 +15,8 @@ const meta = {
     onSignIn: fn(),
     onForgotPassword: fn(),
     onSignUp: fn(),
-    onApple: fn(),
-    onGoogle: fn(),
-    onPasskey: fn(),
+    ways: ['apple', 'google', 'passkey'],
+    onSignInWith: fn(),
   },
 } satisfies Meta<typeof SignInScreen>
 
@@ -194,6 +193,37 @@ export const FormAloneInACard: Story = {
     )
   },
   play: signInWithReturn,
+}
+
+const EVERY_WAY = [
+  'apple',
+  'google',
+  'passkey',
+  'email-link',
+  'phone',
+  'github',
+  'gitlab',
+  'microsoft',
+  'facebook',
+  'linkedin',
+  'discord',
+  'slack',
+  'spotify',
+  'twitch',
+  'tiktok',
+  'x',
+] as const
+
+async function pressOneWay({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Continue with GitHub' }),
+  )
+  await expect(args.onSignInWith).toHaveBeenCalledExactlyOnceWith('github')
+}
+
+export const EveryWay: Story = {
+  args: { ways: EVERY_WAY },
+  play: pressOneWay,
 }
 
 export const EmailOnly: Story = {

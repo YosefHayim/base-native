@@ -36,14 +36,14 @@
       "notes": "Shows the link to your privacy policy."
     },
     {
-      "name": "onApple",
-      "kind": "() => void",
-      "notes": "Shows the Apple button."
+      "name": "ways",
+      "kind": "WayToSignIn[]",
+      "notes": "One button for each, in this order: apple, google, passkey, email-link, phone, github, gitlab, microsoft, facebook, linkedin, discord, slack, spotify, twitch, tiktok, x."
     },
     {
-      "name": "onGoogle",
-      "kind": "() => void",
-      "notes": "Shows the Google button."
+      "name": "onSignInWith",
+      "kind": "(way: WayToSignIn) => void",
+      "notes": "Gets the way that was pressed. Without it, no button is shown."
     },
     {
       "name": "onBack",
@@ -99,6 +99,20 @@
     "or": "Between the main button and the others. Default or.",
     "apple": "Default Continue with Apple.",
     "google": "Default Continue with Google.",
+    "passkey": "Default Use a passkey.",
+    "email-link": "Default Email me a link.",
+    "phone": "Default Text me a code.",
+    "github": "Default Continue with GitHub.",
+    "gitlab": "Default Continue with GitLab.",
+    "microsoft": "Default Continue with Microsoft.",
+    "facebook": "Default Continue with Facebook.",
+    "linkedin": "Default Continue with LinkedIn.",
+    "discord": "Default Continue with Discord.",
+    "slack": "Default Continue with Slack.",
+    "spotify": "Default Continue with Spotify.",
+    "twitch": "Default Continue with Twitch.",
+    "tiktok": "Default Continue with TikTok.",
+    "x": "Default Continue with X.",
     "nameMissing": "Default Type your name.",
     "emailMissing": "Default Type your email.",
     "emailIncomplete": "Default Check your email, it looks unfinished.",
