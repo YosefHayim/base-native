@@ -27,7 +27,7 @@ const KEEPS_THE_FOCUS = [
 // Pressable says only its own "disabled". The name of the punch card says that it
 // is full.
 const PRESSED_WHILE_DISABLED = [
-  'buttons/button.tsx',
+  'buttons/button-parts.tsx',
   'fields/input-group.tsx',
   'fields/number-field.tsx',
   'layout/deep-carousel.tsx',

@@ -1,6 +1,6 @@
 import { useContext } from 'react'
-import { useDesign } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { useDesign } from '../design/touchmade'
 import { useWords } from '../hooks/use-words'
 import {
   Button,
