@@ -62,11 +62,17 @@ export function TableFooter({ children, style }: TablePartProps) {
 export function TableRow(settings: TableRowProps) {
   const styles = useStyles(createStyles)
 
+  const looks = {
+    dividedRow: styles.dividedRow,
+    stripe: styles.stripe,
+    selectedRow: styles.selectedRow,
+  }
+
   return (
     <TableRowFrame
       {...settings}
       rowStyle={styles.row}
-      looks={styles}
+      looks={looks}
       selectedMark={<View style={styles.selectedMark} />}
     />
   )
