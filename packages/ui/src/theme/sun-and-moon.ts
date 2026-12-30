@@ -6,41 +6,77 @@ interface SunAndMoon {
   rayWidth: number
 }
 
-const SUN = { x: 8, y: 8, radius: 2.6 }
-const MOON = { x: 9.35, y: 6.89, radius: 4.8 }
+interface SignShape {
+  sun: Disc
+  moon: Disc
+  // The bite waits at the upper right of the sun and ends as the inside of the
+  // moon.
+  farBite: Disc
+  moonBite: Disc
+  rayStart: number
+  rayLength: number
+  // How far the rays turn on their way in, as a share of a full circle.
+  rayTurn: number
+}
 
-// The bite waits at the upper right of the sun and ends as the inside of the moon.
-const FAR_BITE = { x: 14.8, y: 2.2, radius: 4.22 }
-const MOON_BITE = { x: 11.3, y: 5.7, radius: 4.22 }
+// The sign of the scenes, in a square of 16.
+const SCENE_SIGN: SignShape = {
+  sun: { x: 8, y: 8, radius: 2.6 },
+  moon: { x: 9.35, y: 6.89, radius: 4.8 },
+  farBite: { x: 14.8, y: 2.2, radius: 4.22 },
+  moonBite: { x: 11.3, y: 5.7, radius: 4.22 },
+  rayStart: 4.9,
+  rayLength: 1.7,
+  rayTurn: 0,
+}
+
+// The sign of the theme button, in a square of 20.
+const TOGGLE_SIGN: SignShape = {
+  sun: { x: 10, y: 10, radius: 3.5 },
+  moon: { x: 10.3, y: 9.7, radius: 7 },
+  farBite: { x: 19, y: 1, radius: 5.6 },
+  moonBite: { x: 14.6, y: 5.4, radius: 5.6 },
+  rayStart: 6.25,
+  rayLength: 1.75,
+  rayTurn: 0.125,
+}
 
 const RAY_COUNT = 8
-const RAY_START = 4.9
-const RAY_LENGTH = 1.7
 const RAY_WIDTH = 1.5
 const RAYS_GONE_AT = 0.42
 
-// One drawing in a square of 16: 0 is the sun, 1 the moon, and between them the
-// rays draw in and the disc is bitten into a crescent.
 export function drawSunAndMoon(turned: number): SunAndMoon {
-  const disc = moveBetween(SUN, MOON, turned)
-  const bite = moveBetween(FAR_BITE, MOON_BITE, turned)
+  return drawSign(SCENE_SIGN, turned)
+}
+
+export function drawToggleSign(turned: number): SunAndMoon {
+  return drawSign(TOGGLE_SIGN, turned)
+}
+
+// One drawing: 0 is the sun, 1 the moon, and between them the rays draw in and
+// the disc is bitten into a crescent.
+function drawSign(shape: SignShape, turned: number): SunAndMoon {
+  const disc = moveBetween(shape.sun, shape.moon, turned)
+  const bite = moveBetween(shape.farBite, shape.moonBite, turned)
   const shownPart = Math.max(1 - turned / RAYS_GONE_AT, 0)
 
   return {
     disc: drawBittenDisc(disc, bite),
-    rays: drawRays(shownPart),
+    rays: drawRays(shape, shownPart),
     rayWidth: RAY_WIDTH * Math.min(shownPart * 2, 1),
   }
 }
 
-function drawRays(shownPart: number): string {
-  const rayEnd = RAY_START + RAY_LENGTH * shownPart
+function drawRays(shape: SignShape, shownPart: number): string {
+  const { sun, rayStart, rayLength, rayTurn } = shape
+  const rayEnd = rayStart + rayLength * shownPart
+  const turnedSoFar = rayTurn * (1 - shownPart)
 
   return [...Array(RAY_COUNT).keys()]
     .map(function drawRay(ray) {
-      const turn = ray / RAY_COUNT
-      const start = placeOnCircle({ ...SUN, radius: RAY_START }, turn)
-      const end = placeOnCircle({ ...SUN, radius: rayEnd }, turn)
+      const turn = ray / RAY_COUNT + turnedSoFar
+      const start = placeOnCircle({ ...sun, radius: rayStart }, turn)
+      const end = placeOnCircle({ ...sun, radius: rayEnd }, turn)
 
       return `M${writePoint(start)}L${writePoint(end)}`
     })

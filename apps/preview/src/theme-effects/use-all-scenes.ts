@@ -3,40 +3,13 @@ import type { THEME_SCENES } from 'touchmade/theme-scenes'
 
 import type copy from '@/copy/theme-toggle.json'
 
+import { SHOWN_SCENE_NAMES } from './shown-effects'
+
 type AllScenes = typeof THEME_SCENES
 
 export type PlayableScene = AllScenes[number]
 
 export type SceneName = keyof typeof copy.sceneNames
-
-// In the order of the wall. The names are there before the scenes are.
-export const SCENE_NAMES: readonly SceneName[] = [
-  'skeleton',
-  'archer',
-  'samurai',
-  'ninja',
-  'record',
-  'tablecloth',
-  'screw',
-  'swallow',
-  'air-cushion',
-  'ball',
-  'zip',
-  'skater',
-  'cat',
-  'penguin',
-  'octopus',
-  'sign',
-  'letter',
-  'clap',
-  'fishing',
-  'astronaut',
-  'pixels',
-  'magnet',
-  'station-board',
-  'paper-bird',
-  'falling-letters',
-]
 
 // The scenes are heavy, and only the page of the theme button shows them. So
 // they come after that page, and no other page ever loads them.
@@ -44,6 +17,11 @@ export function useAllScenes() {
   const [scenes, setScenes] = useState<AllScenes>(loadedScenes)
 
   useEffect(function loadAfterFirstDrawing() {
+    // With every scene archived there is nothing to load.
+    if (SHOWN_SCENE_NAMES.length == 0) {
+      return
+    }
+
     let isGone = false
 
     async function loadScenes() {

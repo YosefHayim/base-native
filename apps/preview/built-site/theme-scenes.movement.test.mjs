@@ -114,7 +114,7 @@ function describeSceneMovements() {
   beforeAll(openSite)
   afterAll(closeSite)
 
-  test.each(['screw', 'circle'])(
+  test.each(['circle'])(
     'the new page comes in its own colors, not in fading old ones, with %s',
     async function comesInItsColors(name) {
       const { fadingLinks } = await watchScene(name)
@@ -123,22 +123,6 @@ function describeSceneMovements() {
     },
     30000,
   )
-
-  // The zip needs a copy for the second half of each page.
-  test('a copy of the page looks like the page, and nothing in it starts again', async function copiesStandStill() {
-    const { hasShownACopy, movingCopies } = await watchScene('zip')
-
-    expect(hasShownACopy).toBe(true)
-    expect(movingCopies).toEqual([])
-  }, 30000)
-
-  test('a pressed box trades its small button for the large one softly', async function tradesSoftly() {
-    const { drawingStrengths } = await watchScene('screw')
-
-    expect(Math.max(...drawingStrengths)).toBe(1)
-    expect(drawingStrengths.at(0)).toBeLessThan(0.5)
-    expect(drawingStrengths.at(-1)).toBeLessThan(0.5)
-  }, 30000)
 }
 
 describe('how a scene of the theme button moves', describeSceneMovements)
