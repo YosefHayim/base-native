@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import { createCorona, drawCorona, moveCorona } from './eclipse-corona'
 import { MIDDLE, MOON_RADIUS, SHEET_SIDE } from './eclipse-rays'
 import { useLivingPicture } from './use-living-picture'

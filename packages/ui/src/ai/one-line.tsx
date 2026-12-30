@@ -1,5 +1,5 @@
 import Svg, { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import { createHand, drawHand, moveHand } from './one-line-hand'
 import { SHEET_SIDE } from './one-line-pen'
 import { useLivingPicture } from './use-living-picture'
