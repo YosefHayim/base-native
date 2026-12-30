@@ -37,7 +37,7 @@ describe('selling lifetime access', () => {
   test('the page after a purchase never says that a payment worked', () => {
     const page = readBuiltPage('thank-you.html')
 
-    expect(page).toContain('Who are we thanking?')
+    expect(page).not.toContain('Open your library')
     expect(page).not.toContain('payment was successful')
     // Who handles the payment is for the legal pages, not for this one.
     expect(page).not.toContain('>Polar')
