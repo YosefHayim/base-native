@@ -1,5 +1,18 @@
 # What changed in Touchmade
 
+## 4.0.1
+
+Some components crashed on iPhone and Android and worked in the browser. They used `toSorted`, a function that the engine of phone apps doesn't have. If you use one of these from 4.0.0, take its new files:
+
+`address-search`, `ball-scene`, `bubble-choice`, `coupon-wallet`, `date-picker`, `dot-globe`, `falling-letters-scene`, `file-browser`, `flashcards`, `highlight-text`, `hundred-squares`, `inbox-screen`, `money-flow`, `multi-select`, `phone-field`, `places-map`, `ranked-list`, `review-summary`, `text-editors`, `theme-scenes`, `time-picker`, `two-factor-screen` and `weekly-hours`.
+
+```bash
+npx touchmade@latest add places-map --diff
+npx touchmade@latest add places-map --overwrite
+```
+
+The first command shows what changes, and the second takes the new files. That also replaces the lines you changed yourself, so commit first.
+
 ## 4.0.0
 
 67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.

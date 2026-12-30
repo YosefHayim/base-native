@@ -348,7 +348,7 @@ function ErrorExample({ rows }: ErrorExampleProps) {
 type SortAndPage = Pick<DataTableQuestion, 'sort' | 'page'>
 
 function readServerPage({ sort, page }: SortAndPage) {
-  const sortedInvoices = INVOICES.toSorted(function compare(left, right) {
+  const sortedInvoices = [...INVOICES].sort(function compare(left, right) {
     const order = compareInvoices(left, right, sort?.columnId)
 
     if (sort?.direction == 'descending') {

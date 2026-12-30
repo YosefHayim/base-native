@@ -196,7 +196,7 @@ function findShortestWidth(points: readonly WorldPoint[]) {
     .map(function readPlaceInWorld(point) {
       return keepInWorld(point.x)
     })
-    .toSorted(function compare(first, second) {
+    .sort(function compare(first, second) {
       return first - second
     })
 

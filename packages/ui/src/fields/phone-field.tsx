@@ -322,7 +322,7 @@ function listShownCountries(
     return { ...country, name: names[country.code] ?? country.name }
   })
 
-  return namedCountries.toSorted(function compareNames(first, second) {
+  return [...namedCountries].sort(function compareNames(first, second) {
     return first.name.localeCompare(second.name)
   })
 }

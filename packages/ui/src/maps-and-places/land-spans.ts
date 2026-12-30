@@ -34,7 +34,7 @@ export function findLandSpans(latitude: number): LandSpan[] {
     }
   }
 
-  const coastsFromWest = coasts.toSorted(function compare(first, second) {
+  const coastsFromWest = [...coasts].sort(function compare(first, second) {
     return first - second
   })
 

@@ -53,8 +53,8 @@ export function pickOldScreen(
 
 // Too many parts look like dust, so only the largest move.
 export function keepLargestParts(parts: readonly Part[], count: number) {
-  const largestParts = parts
-    .toSorted(function compareSize(first, second) {
+  const largestParts = [...parts]
+    .sort(function compareSize(first, second) {
       return second.width * second.height - first.width * first.height
     })
     .slice(0, count)
