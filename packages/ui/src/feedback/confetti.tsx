@@ -17,7 +17,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'

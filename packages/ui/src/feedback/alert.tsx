@@ -1,9 +1,4 @@
-import {
-  createContext,
-  type ReactElement,
-  type ReactNode,
-  useContext,
-} from 'react'
+import type { ReactNode } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -11,32 +6,23 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
 
-type AlertVariant = 'default' | 'destructive'
-type AlertLayout = 'stacked' | 'floating' | 'banner'
+import { Button } from '../buttons/button'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { Text } from '../words-and-labels/text'
+import {
+  AlertBox,
+  type AlertProps,
+  AlertSurface,
+  type AlertVariant,
+  useAlertVariant,
+} from './alert-parts'
 
 interface AlertColors {
   backgroundColor: string
   borderColor: string
   titleColor: string
   descriptionColor: string
-}
-
-interface AlertProps {
-  children: ReactNode
-  confirmLabel?: string | null
-  closeLabel?: string | null
-  layout?: AlertLayout
-  onConfirm?: (() => void) | null
-  onClose?: (() => void) | null
-  style?: StyleProp<ViewStyle>
-  variant?: AlertVariant
-  entrance?: EntrancePreset
 }
 
 interface AlertTextProps {
@@ -50,40 +36,112 @@ interface AlertLook {
   description: Styles['defaultDescription'] | Styles['destructiveDescription']
 }
 
-interface AlertActionButtonProps {
-  label: string
-  onPress: (() => void) | null
-  variant: 'outline' | 'primary'
-}
+type AlertActionsProps = Pick<
+  AlertProps,
+  'confirmLabel' | 'closeLabel' | 'layout' | 'onConfirm' | 'onClose'
+>
 
-interface AlertActionPart {
-  id: string
+interface AlertButtonProps {
   label: string
-  onPress: (() => void) | null
+  onPress: (() => void) | null | undefined
   variant: 'outline' | 'primary'
-}
-
-interface AlertActionFields {
-  confirmLabel: string | null
-  dismissLabel: string | null
-  layout: AlertLayout
-  onConfirm: (() => void) | null
-  onDismiss: (() => void) | null
 }
 
 interface AlertPlateProps {
   actions: ReactNode
   children: ReactNode
-  layout: AlertLayout
+  layout: NonNullable<AlertProps['layout']>
   plateLook: AlertLook['plate']
-  style?: StyleProp<ViewStyle>
+  style: StyleProp<ViewStyle>
 }
 
-function AlertActionButton({
-  label,
-  onPress,
-  variant,
-}: AlertActionButtonProps) {
+export function Alert({
+  children,
+  layout = 'stacked',
+  style,
+  variant = 'default',
+  entrance,
+  ...actions
+}: AlertProps) {
+  const styles = useStyles(createStyles)
+  const chosenLook = pickAlertLook(variant, styles)
+
+  return (
+    <AlertBox entrance={entrance} variant={variant}>
+      <AlertPlate
+        actions={<AlertActions {...actions} layout={layout} />}
+        layout={layout}
+        plateLook={chosenLook.plate}
+        style={style}
+      >
+        {children}
+      </AlertPlate>
+    </AlertBox>
+  )
+}
+
+// The words lie above the buttons, or before them in a banner.
+function AlertPlate({
+  actions,
+  children,
+  layout,
+  plateLook,
+  style,
+}: AlertPlateProps) {
+  const styles = useStyles(createStyles)
+
+  switch (layout) {
+    case 'stacked':
+      return (
+        <AlertSurface style={[styles.plate, plateLook, style]}>
+          {children}
+        </AlertSurface>
+      )
+
+    case 'floating':
+      return (
+        <AlertSurface style={[styles.plate, plateLook, styles.floating, style]}>
+          <View style={styles.words}>{children}</View>
+          {actions}
+        </AlertSurface>
+      )
+
+    case 'banner':
+      return (
+        <AlertSurface style={[styles.plate, plateLook, styles.banner, style]}>
+          <View style={styles.words}>{children}</View>
+          {actions}
+        </AlertSurface>
+      )
+  }
+}
+
+// Shown only when both buttons have their words.
+function AlertActions({
+  confirmLabel = null,
+  closeLabel = null,
+  layout,
+  onConfirm,
+  onClose,
+}: AlertActionsProps) {
+  const styles = useStyles(createStyles)
+
+  if (layout == 'stacked' || confirmLabel == null || closeLabel == null) {
+    return null
+  }
+
+  return (
+    <View
+      style={[styles.actions, layout == 'floating' && styles.floatingActions]}
+    >
+      <AlertButton label={closeLabel} onPress={onClose} variant="outline" />
+      <AlertButton label={confirmLabel} onPress={onConfirm} variant="primary" />
+    </View>
+  )
+}
+
+// A button without something to do gets no onPress at all.
+function AlertButton({ label, onPress, variant }: AlertButtonProps) {
   if (onPress == null) {
     return <Button label={label} size="sm" variant={variant} />
   }
@@ -91,145 +149,9 @@ function AlertActionButton({
   return <Button label={label} onPress={onPress} size="sm" variant={variant} />
 }
 
-function showAlertAction(part: AlertActionPart) {
-  return (
-    <AlertActionButton
-      key={part.id}
-      label={part.label}
-      onPress={part.onPress}
-      variant={part.variant}
-    />
-  )
-}
-
-function createAlertActions(
-  {
-    confirmLabel,
-    dismissLabel,
-    layout,
-    onConfirm,
-    onDismiss,
-  }: AlertActionFields,
-  styles: Styles,
-) {
-  if (layout == 'stacked') {
-    return null
-  }
-
-  if (confirmLabel == null) {
-    return null
-  }
-
-  if (dismissLabel == null) {
-    return null
-  }
-
-  const alertActions: readonly AlertActionPart[] = [
-    {
-      id: 'dismiss',
-      label: dismissLabel,
-      onPress: onDismiss,
-      variant: 'outline',
-    },
-    {
-      id: 'confirm',
-      label: confirmLabel,
-      onPress: onConfirm,
-      variant: 'primary',
-    },
-  ]
-  const actionsLook = readActionsLook(layout, styles)
-
-  return <View style={actionsLook}>{alertActions.map(showAlertAction)}</View>
-}
-
-function AlertPlate({
-  actions,
-  children,
-  layout,
-  plateLook,
-  style,
-}: AlertPlateProps): ReactElement {
-  const styles = useStyles(createStyles)
-
-  switch (layout) {
-    case 'stacked':
-      return (
-        <View
-          accessibilityRole="alert"
-          style={[styles.plate, plateLook, style]}
-        >
-          {children}
-        </View>
-      )
-
-    case 'floating':
-      return (
-        <View
-          accessibilityRole="alert"
-          style={[styles.plate, plateLook, styles.floating, style]}
-        >
-          <View style={styles.words}>{children}</View>
-          {actions}
-        </View>
-      )
-
-    case 'banner':
-      return (
-        <View
-          accessibilityRole="alert"
-          style={[styles.plate, plateLook, styles.banner, style]}
-        >
-          <View style={styles.words}>{children}</View>
-          {actions}
-        </View>
-      )
-  }
-}
-
-export function Alert({
-  children,
-  confirmLabel = null,
-  closeLabel = null,
-  layout = 'stacked',
-  onConfirm = null,
-  onClose = null,
-  style,
-  variant = 'default',
-  entrance,
-}: AlertProps) {
-  const styles = useStyles(createStyles)
-  const chosenLook = pickAlertLook(variant, styles)
-  const actions = createAlertActions(
-    {
-      confirmLabel,
-      dismissLabel: closeLabel,
-      layout,
-      onConfirm,
-      onDismiss: onClose,
-    },
-    styles,
-  )
-
-  return (
-    <Entrance preset={entrance}>
-      <SharedAlertVariant value={variant}>
-        <AlertPlate
-          actions={actions}
-          layout={layout}
-          plateLook={chosenLook.plate}
-          style={style}
-        >
-          {children}
-        </AlertPlate>
-      </SharedAlertVariant>
-    </Entrance>
-  )
-}
-
 export function AlertTitle({ children, style }: AlertTextProps) {
   const styles = useStyles(createStyles)
-  const variant = useContext(SharedAlertVariant)
+  const variant = useAlertVariant()
   const chosenLook = pickAlertLook(variant, styles)
   const alertTitleLook = [styles.title, chosenLook.title, style]
 
@@ -242,7 +164,7 @@ export function AlertTitle({ children, style }: AlertTextProps) {
 
 export function AlertDescription({ children, style }: AlertTextProps) {
   const styles = useStyles(createStyles)
-  const variant = useContext(SharedAlertVariant)
+  const variant = useAlertVariant()
   const chosenLook = pickAlertLook(variant, styles)
   const alertDescriptionLook = [
     styles.description,
@@ -370,19 +292,5 @@ function pickAlertLook(variant: AlertVariant, styles: Styles): AlertLook {
       }
   }
 }
-
-function readActionsLook(
-  layout: AlertLayout,
-  styles: Styles,
-): StyleProp<ViewStyle> {
-  if (layout == 'floating') {
-    return [styles.actions, styles.floatingActions]
-  }
-
-  return styles.actions
-}
-
-// A View does not pass color down to its text.
-const SharedAlertVariant = createContext<AlertVariant>('default')
 
 prepareStyles(createStyles)

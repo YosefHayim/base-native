@@ -1,10 +1,10 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { useArrivedNotifications } from './notification-week-parts'
 
 export interface WeekNotification {
   title: string
@@ -32,37 +32,11 @@ export function NotificationWeek({
   style,
 }: NotificationWeekProps) {
   const styles = useStyles(createStyles)
-  const isMotionReduced = useReducedMotion()
-  const [arrivedCount, setArrivedCount] = useState(0)
-
-  useEffect(
-    function letTheNextOneArrive() {
-      if (arrivedCount == notifications.length) {
-        return
-      }
-
-      let wait = NEXT_AFTER
-
-      if (arrivedCount == 0) {
-        wait = FIRST_AFTER
-      }
-
-      const arrival = setTimeout(function arrive() {
-        setArrivedCount(arrivedCount + 1)
-      }, wait)
-
-      return function stopWaiting() {
-        clearTimeout(arrival)
-      }
-    },
-    [arrivedCount, notifications.length],
-  )
-
-  let shownNotifications = notifications.slice(0, arrivedCount)
-
-  if (isMotionReduced) {
-    shownNotifications = [...notifications]
-  }
+  const shownNotifications = useArrivedNotifications({
+    notifications,
+    firstAfter: FIRST_AFTER,
+    nextAfter: NEXT_AFTER,
+  })
 
   return (
     <View style={[styles.week, style]}>
