@@ -33,25 +33,6 @@ export function VideoFeed<Clip extends FeedClip>(
   const { height, style, entrance } = settings
   const styles = useStyles(createStyles)
 
-  function showArrows(arrows: FeedArrowsState) {
-    return (
-      <View style={styles.arrows}>
-        <ArrowButton
-          disabled={arrows.isFirstClip}
-          icon="chevron-up"
-          label={arrows.beforeLabel}
-          onPress={arrows.goEarlier}
-        />
-        <ArrowButton
-          disabled={arrows.isLastClip}
-          icon="chevron-down"
-          label={arrows.nextLabel}
-          onPress={arrows.goLater}
-        />
-      </View>
-    )
-  }
-
   return (
     <Entrance
       preset={entrance}
@@ -64,10 +45,39 @@ export function VideoFeed<Clip extends FeedClip>(
           height == null && styles.filling,
           height != null && { height },
         ]}
-        renderArrows={showArrows}
+        Arrows={FeedArrows}
         scrollerStyle={styles.scroller}
       />
     </Entrance>
+  )
+}
+
+// One on top of the other, in a corner of the feed.
+function FeedArrows({
+  isFirstClip,
+  isLastClip,
+  beforeLabel,
+  nextLabel,
+  goEarlier,
+  goLater,
+}: FeedArrowsState) {
+  const styles = useStyles(createStyles)
+
+  return (
+    <View style={styles.arrows}>
+      <ArrowButton
+        disabled={isFirstClip}
+        icon="chevron-up"
+        label={beforeLabel}
+        onPress={goEarlier}
+      />
+      <ArrowButton
+        disabled={isLastClip}
+        icon="chevron-down"
+        label={nextLabel}
+        onPress={goLater}
+      />
+    </View>
   )
 }
 

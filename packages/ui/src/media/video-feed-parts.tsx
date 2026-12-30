@@ -74,7 +74,7 @@ export interface FeedArrowsState {
 type ClipPagesProps<Clip extends FeedClip> = VideoFeedProps<Clip> & {
   frameStyle: StyleProp<ViewStyle>
   scrollerStyle: StyleProp<ViewStyle>
-  renderArrows: (arrows: FeedArrowsState) => ReactNode
+  Arrows: (state: FeedArrowsState) => ReactNode
 }
 
 interface FeedArrowButtonProps {
@@ -108,7 +108,7 @@ export function ClipPages<Clip extends FeedClip>({
   words: passedWords,
   frameStyle,
   scrollerStyle,
-  renderArrows,
+  Arrows,
 }: ClipPagesProps<Clip>) {
   const words = useWords('videoFeed', englishVideoFeedWords, passedWords)
   const locale = useLocale(passedLocale)
@@ -320,15 +320,16 @@ export function ClipPages<Clip extends FeedClip>({
         {clips.map(showClip)}
       </Animated.ScrollView>
 
-      {arrows &&
-        renderArrows({
-          isFirstClip: shownIndex == 0,
-          isLastClip: shownIndex >= lastIndex,
-          beforeLabel: words.clipBefore,
-          nextLabel: words.nextClip,
-          goEarlier,
-          goLater,
-        })}
+      {arrows && (
+        <Arrows
+          beforeLabel={words.clipBefore}
+          goEarlier={goEarlier}
+          goLater={goLater}
+          isFirstClip={shownIndex == 0}
+          isLastClip={shownIndex >= lastIndex}
+          nextLabel={words.nextClip}
+        />
+      )}
     </View>
   )
 }
