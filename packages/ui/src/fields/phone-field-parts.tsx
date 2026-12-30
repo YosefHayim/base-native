@@ -109,7 +109,7 @@ export function PhoneCountryButton({
   arrowColor,
   openArrowColor,
 }: PhoneCountryButtonProps) {
-  const phoneField = usePhone()
+  const { buttonRef, ...phoneField } = usePhone()
   const { words, namedCountry, disabled, isListOpen } = phoneField
   let shownArrowColor = arrowColor
 
@@ -124,7 +124,7 @@ export function PhoneCountryButton({
       aria-disabled={disabled}
       aria-expanded={isListOpen}
       disabled={disabled}
-      ref={phoneField.buttonRef}
+      ref={buttonRef}
       style={style}
       onPress={phoneField.openList}
     >
@@ -136,7 +136,7 @@ export function PhoneCountryButton({
 }
 
 export function PhoneInput({ slotStyle, style }: PhoneInputProps) {
-  const phoneField = usePhone()
+  const { inputRef, ...phoneField } = usePhone()
   const { settings, disabled } = phoneField
   const design = useDesign()
   const numberAlign = useNumberAlign()
@@ -144,7 +144,7 @@ export function PhoneInput({ slotStyle, style }: PhoneInputProps) {
   return (
     <View style={slotStyle}>
       <TextInput
-        ref={phoneField.inputRef}
+        ref={inputRef}
         accessibilityLabel={settings.label}
         aria-disabled={disabled}
         autoComplete="tel"
@@ -176,17 +176,17 @@ export function PhoneInput({ slotStyle, style }: PhoneInputProps) {
 
 // The list of countries that opens from the button.
 export function PhoneCountries() {
-  const phoneField = usePhone()
+  const { buttonRef, frameRef, ...phoneField } = usePhone()
   const { words } = phoneField
 
   return (
     <PhoneCountryList
-      buttonRef={phoneField.buttonRef}
+      buttonRef={buttonRef}
       chosenCountry={phoneField.namedCountry}
       closeLabel={words.closeList}
       countries={phoneField.shownCountries}
       emptyLabel={words.noCountryFound}
-      frameRef={phoneField.frameRef}
+      frameRef={frameRef}
       isOpen={phoneField.isListOpen}
       searchLabel={words.searchCountries}
       onChoose={phoneField.chooseCountry}

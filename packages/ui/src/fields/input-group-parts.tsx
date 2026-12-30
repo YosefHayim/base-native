@@ -255,7 +255,7 @@ export function GroupField({
   fieldStyle,
 }: GroupFieldProps) {
   const design = useDesign()
-  const shared = useInputGroupShare()
+  const { keepField, ...shared } = useInputGroupShare()
   const spokenLabel = useSpokenLabel(label)
   const isEditable = shared.isDisabled == false && disabled == false
 
@@ -280,7 +280,7 @@ export function GroupField({
       editable={isEditable}
       multiline={multiline}
       placeholderTextColor={design.mutedForeground}
-      ref={shared.keepField}
+      ref={keepField}
       style={[fieldStyle, style]}
       underlineColorAndroid={design.transparent}
       onBlur={handleBlur}

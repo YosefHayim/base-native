@@ -115,7 +115,7 @@ export function SearchBox({ settings, style, children }: SearchBoxProps) {
 }
 
 export function SearchInput({ style, focusedStyle }: SearchInputProps) {
-  const search = useSearch()
+  const { fieldRef, ...search } = useSearch()
   const { settings, words } = search
   const { value, autoFocus = false, busy = false, disabled = false } = settings
   const design = useDesign()
@@ -132,7 +132,7 @@ export function SearchInput({ style, focusedStyle }: SearchInputProps) {
         editable={disabled == false}
         placeholder={words.search}
         placeholderTextColor={design.mutedForeground}
-        ref={search.fieldRef}
+        ref={fieldRef}
         returnKeyType="search"
         role="searchbox"
         style={fieldLook}
@@ -220,7 +220,7 @@ export function SearchCancelButton({
   style,
   wordsStyle,
 }: SearchCancelProps) {
-  const search = useSearch()
+  const { cancelRef, ...search } = useSearch()
   const { cancelShare, cancelWidth } = search
   const slidingLook = {
     opacity: cancelShare,
@@ -237,7 +237,7 @@ export function SearchCancelButton({
           <View style={roomStyle} onLayout={search.measureCancel}>
             <Pressable
               accessibilityRole="button"
-              ref={search.cancelRef}
+              ref={cancelRef}
               style={style}
               onBlur={search.forgetFocus}
               onFocus={search.followCancel}

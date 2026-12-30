@@ -183,7 +183,7 @@ export function Tags(looks: TagLooks) {
 }
 
 export function TagsTyping({ style }: { style: StyleProp<TextStyle> }) {
-  const tagsInput = useTags()
+  const { field, ...tagsInput } = useTags()
   const { settings, tags, typedText } = tagsInput
   const design = useDesign()
   const { disabled = false, invalid = false } = settings
@@ -199,7 +199,7 @@ export function TagsTyping({ style }: { style: StyleProp<TextStyle> }) {
 
   return (
     <TextInput
-      ref={tagsInput.field}
+      ref={field}
       accessibilityLabel={settings.label}
       accessibilityLabelledBy={tagsInput.labelId}
       aria-disabled={disabled}

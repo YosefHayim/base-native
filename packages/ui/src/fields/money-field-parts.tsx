@@ -91,7 +91,7 @@ export function MoneyInput({
   beforeSymbolStyle,
   style,
 }: MoneyInputProps) {
-  const money = useMoney()
+  const { inputRef, ...money } = useMoney()
   const { settings, signs, decimals } = money
   const design = useDesign()
   const numberAlign = useNumberAlign()
@@ -107,7 +107,7 @@ export function MoneyInput({
       ]}
     >
       <TextInput
-        ref={money.inputRef}
+        ref={inputRef}
         accessibilityLabel={`${settings.label}, ${settings.currency}`}
         aria-disabled={money.disabled}
         editable={money.disabled == false}

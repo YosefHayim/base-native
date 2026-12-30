@@ -130,7 +130,7 @@ export function EditableField({
   fieldStyle,
   savingStyle,
 }: EditableFieldProps) {
-  const editable = useEditable()
+  const { field, ...editable } = useEditable()
   const { settings, shownText, saveState } = editable
   const {
     placeholder = '',
@@ -162,7 +162,7 @@ export function EditableField({
       </Text>
 
       <TextInput
-        ref={editable.field}
+        ref={field}
         accessibilityLabel={spokenLabel}
         aria-disabled={disabled}
         aria-busy={isSaving}
