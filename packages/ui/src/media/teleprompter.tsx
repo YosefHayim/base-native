@@ -20,6 +20,7 @@ import { PlaceLine } from './teleprompter-place'
 import { ThumbWheel } from './teleprompter-wheel'
 
 export type { TeleprompterSize } from './teleprompter-parts'
+export type { TeleprompterWords } from './teleprompter-words'
 
 export function Teleprompter(settings: TeleprompterProps) {
   const { size = 'md', mirrored = false, style } = settings
