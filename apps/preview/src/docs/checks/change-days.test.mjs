@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { readChangeDays } from '../../../built-site/change-days.mjs'
+import { readChangeDays } from '../../../build-steps/change-days.mjs'
 
 const history = `commit 2026-12-30
 

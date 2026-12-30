@@ -3,7 +3,7 @@
 import { resolve } from 'node:path'
 import { afterAll, beforeAll, describe, test } from 'vitest'
 
-import { openBuiltSite } from '../built-site/open-built-site.mjs'
+import { openBuiltSite } from '../build-steps/open-built-site.mjs'
 import { listShowcaseFolders, listShowcases } from './showcase-files.mjs'
 
 let app

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { playFrames } from '../../play-frames'
+import { playFrames } from '../../tests/play-frames'
 import { createHand, drawHand, type Hand, moveHand } from './one-line-hand'
 import type { VoiceOrbState } from './voice-orb-motion'
 

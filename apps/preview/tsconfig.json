@@ -16,6 +16,7 @@
     "verbatimModuleSyntax": true,
     "paths": {
       "@/*": ["./src/*"],
+      "touchmade-command/*": ["../../packages/ui/command/*"],
       "touchmade/*": [
         "../../packages/ui/src/*",
         "../../packages/ui/src/design/*",

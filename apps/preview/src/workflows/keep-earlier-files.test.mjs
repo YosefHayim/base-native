@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
-import { keepEarlierFiles } from '../../built-site/keep-earlier-files.mjs'
+import { keepEarlierFiles } from '../../build-steps/keep-earlier-files.mjs'
 
 const playFolder = fileURLToPath(
   new URL('../../node_modules/.keep-files-play', import.meta.url),

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { expect, test } from 'vitest'
 
-import { Platform } from '../../react-native-stub'
+import { Platform } from '../../tests/react-native-stub'
 import { defaultDesign } from './design'
 import { DirectionProvider } from './direction'
 

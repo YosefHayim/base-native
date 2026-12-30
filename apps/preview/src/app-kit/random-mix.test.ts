@@ -3,7 +3,7 @@ import {
   kitComponents,
   kitRoles,
   kitTopics,
-} from 'touchmade/kit-command/kit-list.mjs'
+} from 'touchmade-command/kit-list.mjs'
 import { describe, expect, test } from 'vitest'
 
 import { defaultSettings, findAdjustedBrand } from '@/design-editor/settings'

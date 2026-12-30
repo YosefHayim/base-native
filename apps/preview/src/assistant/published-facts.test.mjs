@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { writeAssistantFacts } from '../../built-site/assistant-facts.mjs'
-import { listAddCommands } from '../../built-site/component-facts.mjs'
+import { writeAssistantFacts } from '../../build-steps/assistant-facts.mjs'
+import { listAddCommands } from '../../build-steps/component-facts.mjs'
 import { componentDocsGroups, componentLinks } from '../docs/shell/docs-groups'
 
 const facts = writeAssistantFacts(componentDocsGroups)

@@ -18,7 +18,7 @@ export function writeTabTitle(pageTitle: string) {
 }
 
 // The openGraph part is what WhatsApp, Slack and X show of a shared link. The
-// build saves the pictures, see the folder built-site.
+// build saves the pictures, see the folder build-steps.
 function writeMetadata(page: PageFacts, pictureName: string) {
   return {
     title: writeTabTitle(page.title),

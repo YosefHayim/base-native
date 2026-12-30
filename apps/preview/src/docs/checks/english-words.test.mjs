@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import {
   declaresWords,
   kitFiles,
-} from '../../../../../packages/ui/whole-kit/kit-files.mjs'
+} from '../../../../../packages/ui/tests/kit-files.mjs'
 
 const INTRODUCTION = [
   '// Every English word of Touchmade, ready to translate.',

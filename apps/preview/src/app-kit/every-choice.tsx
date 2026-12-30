@@ -2,7 +2,7 @@ import {
   kitComponents,
   kitRoles,
   kitScreens,
-} from 'touchmade/kit-command/kit-list.mjs'
+} from 'touchmade-command/kit-list.mjs'
 
 import copy from '@/copy/app-kit.json'
 
