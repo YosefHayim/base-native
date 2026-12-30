@@ -104,6 +104,7 @@ import { intervalTimerPlayground } from '@/docs/playgrounds/dates-and-times/inte
 import { monthPickerPlayground } from '@/docs/playgrounds/dates-and-times/month-picker'
 import { moonDialPlayground } from '@/docs/playgrounds/dates-and-times/moon-dial'
 import { projectTimelinePlayground } from '@/docs/playgrounds/dates-and-times/project-timeline'
+import { repeatPickerPlayground } from '@/docs/playgrounds/dates-and-times/repeat-picker'
 import { shutterWheelPlayground } from '@/docs/playgrounds/dates-and-times/shutter-wheel'
 import { taskToHourPlayground } from '@/docs/playgrounds/dates-and-times/task-to-hour'
 import { timePickerPlayground } from '@/docs/playgrounds/dates-and-times/time-picker'
@@ -515,6 +516,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/video-trimmer': videoTrimmerPlayground,
   '/components/time-slots': timeSlotsPlayground,
   '/components/weekly-hours': weeklyHoursPlayground,
+  '/components/repeat-picker': repeatPickerPlayground,
   '/components/month-picker': monthPickerPlayground,
   '/components/language-picker': languagePickerPlayground,
   '/components/floating-toolbar': floatingToolbarPlayground,

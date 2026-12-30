@@ -146,6 +146,7 @@ const writtenGroups = [
       { href: '/components/bubble-choice', name: 'Bubble choice' },
       { href: '/components/time-slots', name: 'Time slots' },
       { href: '/components/weekly-hours', name: 'Weekly hours' },
+      { href: '/components/repeat-picker', name: 'Repeat picker' },
       { href: '/components/month-picker', name: 'Month picker' },
       { href: '/components/language-picker', name: 'Language picker' },
       { href: '/components/location-picker', name: 'Location picker' },

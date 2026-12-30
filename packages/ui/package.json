@@ -168,6 +168,7 @@
     "./video-trimmer": "./src/media/video-trimmer.tsx",
     "./time-slots": "./src/dates-and-times/time-slots.tsx",
     "./weekly-hours": "./src/dates-and-times/weekly-hours.tsx",
+    "./repeat-picker": "./src/dates-and-times/repeat-picker.tsx",
     "./month-picker": "./src/dates-and-times/month-picker.tsx",
     "./language-picker": "./src/choices/language-picker.tsx",
     "./floating-toolbar": "./src/buttons/floating-toolbar.tsx",

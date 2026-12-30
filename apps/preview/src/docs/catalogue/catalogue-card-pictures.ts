@@ -104,6 +104,7 @@ import { IntervalTimerCardPicture } from '@/docs/card-pictures/dates-and-times/i
 import { MonthPickerCardPicture } from '@/docs/card-pictures/dates-and-times/month-picker-card-picture'
 import { MoonDialCardPicture } from '@/docs/card-pictures/dates-and-times/moon-dial-card-picture'
 import { ProjectTimelineCardPicture } from '@/docs/card-pictures/dates-and-times/project-timeline-card-picture'
+import { RepeatPickerCardPicture } from '@/docs/card-pictures/dates-and-times/repeat-picker-card-picture'
 import { ShutterWheelCardPicture } from '@/docs/card-pictures/dates-and-times/shutter-wheel-card-picture'
 import { TaskToHourCardPicture } from '@/docs/card-pictures/dates-and-times/task-to-hour-card-picture'
 import { TimePickerCardPicture } from '@/docs/card-pictures/dates-and-times/time-picker-card-picture'
@@ -491,6 +492,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/video-trimmer': VideoTrimmerCardPicture,
   '/components/time-slots': TimeSlotsCardPicture,
   '/components/weekly-hours': WeeklyHoursCardPicture,
+  '/components/repeat-picker': RepeatPickerCardPicture,
   '/components/month-picker': MonthPickerCardPicture,
   '/components/language-picker': LanguagePickerCardPicture,
   '/components/floating-toolbar': FloatingToolbarCardPicture,

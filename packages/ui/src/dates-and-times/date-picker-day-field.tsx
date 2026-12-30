@@ -16,12 +16,19 @@ interface DayFieldProps {
   day: Date | null
   words: DayFieldWords
   isOpen: boolean
+  disabled?: boolean
   onPress: () => void
 }
 
 // The button that opens the calendar. The leaf at its end says which weekday is
 // chosen, as the clock at the end of a time field shows the time.
-export function DayField({ day, words, isOpen, onPress }: DayFieldProps) {
+export function DayField({
+  day,
+  words,
+  isOpen,
+  disabled = false,
+  onPress,
+}: DayFieldProps) {
   const looks = useLooks(describeLooks)
   const locale = useLocale()
 
@@ -37,7 +44,9 @@ export function DayField({ day, words, isOpen, onPress }: DayFieldProps) {
     <Pressable
       accessibilityLabel={nameWithChoice(words.openCalendar, spokenDay)}
       accessibilityRole="button"
+      aria-disabled={disabled}
       aria-expanded={isOpen}
+      disabled={disabled}
       style={function pickFieldLook({ pressed }) {
         return [looks.field, pressed && looks.pressedField]
       }}

@@ -1,0 +1,87 @@
+{
+  "title": "Repeat picker",
+  "description": "How often an event comes back, such as every 2 weeks on Monday and Thursday until May 3. It shows the days it lands on, and reads and writes the RRULE text of calendars.",
+  "showcaseTitle": "Team meeting",
+  "showcaseLine": "Starts on Monday, January 4, at 9:30.",
+  "save": "Save event",
+  "saved": "Saved",
+  "fixFirst": "Choose a later end first.",
+  "rhythmTitle": "Days, weeks, months and years",
+  "rhythmNote": "The dots are the next five weeks. Press a weekday and its column fills.",
+  "weekName": "Every second week",
+  "weekApi": "unit: 'week', interval: 2",
+  "dayName": "Every third day",
+  "dayApi": "unit: 'day', interval: 3",
+  "monthTitle": "Days that are not in every month",
+  "monthNote": "Day 31 skips the short months, and the last day never does. The picker shows which months are left out, before anybody misses a payment.",
+  "dateName": "On day 31",
+  "dateApi": "unit: 'month', on: 'date'",
+  "lastFridayName": "On the last Friday",
+  "lastFridayApi": "unit: 'month', on: 'last-weekday'",
+  "leapName": "On February 29",
+  "leapApi": "unit: 'year', on: 'date'",
+  "lastDayName": "On the last day",
+  "lastDayApi": "unit: 'month', on: 'last-day'",
+  "endTitle": "When it ends",
+  "endNote": "Change 10 times into a day, and you get the day of the tenth time. An end before the first time is red, and hasRepeatProblem tells your app.",
+  "countName": "After a number of times",
+  "countApi": "ends: { kind: 'count', count: 6 }",
+  "problemName": "An end that comes too early",
+  "problemApi": "ends: { kind: 'day', day }",
+  "stateTitle": "Off and disabled",
+  "stateNote": "Switched off, the value is null. Switched on again, the last rule comes back.",
+  "offName": "Off",
+  "offApi": "defaultValue={null}",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "installCommand": "npx touchmade add repeat-picker",
+  "manualImport": "import { RepeatPicker } from 'touchmade/repeat-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport {\n  hasRepeatProblem,\n  listRepeatDays,\n  RepeatPicker,\n  type RepeatRule,\n  writeRepeatRule,\n} from 'touchmade/repeat-picker'\n\nconst startDate = new Date(2027, 0, 4)\n\nexport function EventRepeat() {\n  const [rule, setRule] = useState<RepeatRule | null>(null)\n\n  function handleSave() {\n    if (rule != null) {\n      // The first day can be later than the start, such as the first Thursday.\n      const [firstDay] = listRepeatDays(rule, startDate, 1)\n\n      // FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,TH;WKST=SU\n      const rrule = writeRepeatRule(rule, startDate)\n\n      saveEvent({ startDate: firstDay, rrule })\n    }\n  }\n\n  return (\n    <>\n      <RepeatPicker\n        onValueChange={setRule}\n        startDate={startDate}\n        value={rule}\n      />\n      <Button\n        disabled={rule != null && hasRepeatProblem(rule, startDate)}\n        label=\"Save event\"\n        onPress={handleSave}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "startDate",
+      "kind": "Date",
+      "notes": "The day of the event. It decides what day 31 or the second Friday is. Required."
+    },
+    {
+      "name": "value",
+      "kind": "RepeatRule | null",
+      "notes": "The rule, when your app keeps it. Null is an event that happens once."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "RepeatRule | null",
+      "notes": "Default null. The rule at the start, when the control keeps it itself."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(rule: RepeatRule | null) => void",
+      "notes": "Called with the whole rule. Ask hasRepeatProblem before you save it."
+    },
+    {
+      "name": "weekStartsOn",
+      "kind": "'sunday' | 'monday' | 'saturday'",
+      "notes": "Default: the app's language, or else Sunday. A new weekly rule keeps it, so every second week is the same week for everybody."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Nothing can be changed."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<RepeatPickerWords>",
+      "notes": "Other words for every, ends, lastDay and the rest. The sentence is made of them too."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}
