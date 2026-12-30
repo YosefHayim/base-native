@@ -1,30 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { StyleSheet } from 'react-native'
+import { Circle, G, Path } from 'react-native-svg'
+
+import { useDesign } from '../design/touchmade'
 import {
-  Animated,
-  Easing,
-  type LayoutChangeEvent,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import Svg, { Circle, G, Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { LessonPathStop } from './lesson-path-stop'
+  type LessonPathProps,
+  LessonPathRoot,
+  useLessonPath,
+} from './lesson-path-parts'
 import {
   drawHillRing,
   drawTrail,
   isOnStartSide,
   type LessonStep,
-  type LessonStepState,
   placeStop,
-  readStepState,
   readTrailPoint,
-  STEP_HEIGHT,
 } from './lesson-path-trail'
 
 export type {
@@ -33,136 +22,24 @@ export type {
   LessonStepState,
 } from './lesson-path-trail'
 
-interface LessonPathProps {
-  label: string
-  steps: readonly LessonStep[]
-  doneCount: number
-  onStepPress?: (id: string) => void
-  words?: SomeWords<LessonPathWords>
-  style?: StyleProp<ViewStyle>
-}
-
-interface TrailProps {
-  steps: readonly LessonStep[]
-  walked: number
-  width: number
-  isWalking: boolean
-}
-
-interface HillsProps {
-  steps: readonly LessonStep[]
-  width: number
-}
-
-interface LessonPathWords {
-  start: string
-  doneStep: (stepName: string) => string
-  nextStep: (stepName: string) => string
-  lockedStep: (stepName: string) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    lessonPath: LessonPathWords
-  }
-}
-
-const englishWords = {
-  start: 'Start',
-  // Only heard, with a screen reader.
-  doneStep(stepName: string) {
-    return `${stepName}, done`
-  },
-  nextStep(stepName: string) {
-    return `${stepName}, next`
-  },
-  lockedStep(stepName: string) {
-    return `${stepName}, locked`
-  },
-}
-
-export function LessonPath({
-  label,
-  steps,
-  doneCount,
-  onStepPress,
-  words: passedWords,
-  style,
-}: LessonPathProps) {
-  const words = useWords('lessonPath', englishWords, passedWords)
-  const isRightToLeft = useRightToLeft()
-  const [width, setWidth] = useState(EXPECTED_WIDTH)
-
-  // The way goes from stop to stop, so it ends one short of their number.
-  const target = Math.max(Math.min(doneCount, steps.length - 1), 0)
-  const walked = useWalk(target)
-  const isWalking = walked != target
-
-  function measureWidth(event: LayoutChangeEvent) {
-    setWidth(event.nativeEvent.layout.width)
-  }
-
-  function drawStop(step: LessonStep, index: number) {
-    let state = readStepState(index, doneCount)
-
-    // The next stop opens when the walk has reached it.
-    if (isWalking && state == 'current' && walked < target) {
-      state = 'locked'
-    }
-
-    let handlePress: (() => void) | undefined
-
-    if (onStepPress != null) {
-      handlePress = function pressStep() {
-        onStepPress(step.id)
-      }
-    }
-
-    return (
-      <LessonPathStop
-        index={index}
-        key={step.id}
-        onPress={handlePress}
-        spokenLabel={describeStep(step, readStepState(index, doneCount), words)}
-        startLabel={words.start}
-        state={state}
-        step={step}
-        width={width}
-      />
-    )
-  }
-
+export function LessonPath(settings: LessonPathProps) {
   return (
-    <View
-      aria-label={label}
-      onLayout={measureWidth}
-      role="list"
-      style={[styles.frame, { height: steps.length * STEP_HEIGHT }, style]}
+    <LessonPathRoot
+      {...settings}
+      drawingStyle={styles.drawing}
+      frameStyle={styles.frame}
+      mirroredStyle={styles.mirrored}
     >
-      <View
-        aria-hidden
-        pointerEvents="none"
-        style={[styles.drawing, isRightToLeft && styles.mirrored]}
-      >
-        <Svg height={steps.length * STEP_HEIGHT} width={width}>
-          <Hills steps={steps} width={width} />
-          <Trail
-            isWalking={isWalking}
-            steps={steps}
-            walked={walked}
-            width={width}
-          />
-        </Svg>
-      </View>
-
-      {steps.map(drawStop)}
-    </View>
+      <Hills />
+      <Trail />
+    </LessonPathRoot>
   )
 }
 
-function Trail({ steps, walked, width, isWalking }: TrailProps) {
+// The way: dotted where it is still to walk, a full line where it was walked.
+function Trail() {
   const design = useDesign()
+  const { steps, walked, width, isWalking } = useLessonPath()
   const lastStop = steps.length - 1
   const walker = readTrailPoint(walked, width)
 
@@ -195,8 +72,9 @@ function Trail({ steps, walked, width, isWalking }: TrailProps) {
 
 // Height lines of a map around every test and reward: these are the summits of
 // the way. They lie under the words, so they stay very quiet.
-function Hills({ steps, width }: HillsProps) {
+function Hills() {
   const design = useDesign()
+  const { steps, width } = useLessonPath()
 
   return (
     <G fill="none" stroke={design.border} strokeWidth={1}>
@@ -236,82 +114,8 @@ function isSummit(step: LessonStep | undefined): boolean {
   return step?.kind == 'test' || step?.kind == 'reward'
 }
 
-const EXPECTED_WIDTH = 292
 const HILL_RADIUS = 88
 const HILL_SHARES = [0.3, 0.45, 0.6, 0.75, 0.9, 1.05]
-const WALK_MILLISECONDS = 1100
-
-// Walks along the trail to the new stop, from wherever the walk is now.
-function useWalk(target: number): number {
-  const isMotionReduced = useReducedMotion()
-  const timeScale = useTimeScale()
-  const [walked, setWalked] = useState(target)
-  const reached = useRef(target)
-
-  useEffect(
-    function walkToTarget() {
-      if (isMotionReduced || reached.current == target) {
-        reached.current = target
-        setWalked(target)
-        return
-      }
-
-      const way = new Animated.Value(reached.current)
-
-      way.addListener(function takeStep({ value }) {
-        reached.current = value
-        setWalked(value)
-      })
-
-      const walk = Animated.timing(way, {
-        toValue: target,
-        duration: WALK_MILLISECONDS * timeScale,
-        easing: Easing.inOut(Easing.cubic),
-        useNativeDriver: false,
-      })
-
-      walk.start(function arrive({ finished }) {
-        if (finished) {
-          reached.current = target
-          setWalked(target)
-        }
-      })
-
-      return function stopWalk() {
-        way.removeAllListeners()
-        walk.stop()
-      }
-    },
-    [isMotionReduced, target, timeScale],
-  )
-
-  return walked
-}
-
-function describeStep(
-  step: LessonStep,
-  state: LessonStepState,
-  words: LessonPathWords,
-): string {
-  const names = [step.label]
-
-  if (step.description != null) {
-    names.push(step.description)
-  }
-
-  const stepName = names.join(', ')
-
-  switch (state) {
-    case 'done':
-      return words.doneStep(stepName)
-
-    case 'current':
-      return words.nextStep(stepName)
-
-    case 'locked':
-      return words.lockedStep(stepName)
-  }
-}
 
 const styles = StyleSheet.create({
   frame: {

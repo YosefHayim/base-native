@@ -1,39 +1,17 @@
-import { type ReactNode, useEffect } from 'react'
+import type { ReactNode } from 'react'
+import type { StyleProp, ViewStyle } from 'react-native'
+
+import type { ScreenAnswer } from '../hooks/use-screen-send'
 import {
-  AccessibilityInfo,
-  Platform,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { ScreenButton } from './screen-button'
+  type AskPermissionWords,
+  useAskPermissionWords,
+} from './ask-permission-screen-words'
+import { PermissionButtons } from './permission-buttons'
 import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'
+import { SettingsSteps } from './settings-steps'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    askPermissionScreen: AskPermissionWords
-  }
-}
-
-export interface AskPermissionWords extends Pick<SharedWords, 'back'> {
-  // Apple wants "Continue" or "Next" here and never "Allow".
-  goOn: string
-  next: string
-  later: string
-  blocked: string
-  openSettings: string
-  goWithout: string
-  failed: string
-}
+export type { AskPermissionWords } from './ask-permission-screen-words'
 
 interface SharedProps {
   // What people get, in your own words: "Know when your kiln is cool".
@@ -81,21 +59,6 @@ interface AskPrivateThingProps extends SharedProps {
 
 type AskPermissionScreenProps = AskNotificationsProps | AskPrivateThingProps
 
-interface SettingsStepsProps {
-  title: string
-  steps: readonly string[]
-}
-
-const englishWords = {
-  goOn: 'Continue',
-  next: 'Your phone asks next. You can change it later.',
-  later: 'Not now',
-  blocked: "It's off for this app. To turn it on in Settings:",
-  openSettings: 'Open Settings',
-  goWithout: 'Go on without it',
-  failed: "Your phone didn't ask. Try again.",
-}
-
 export function AskPermissionScreen({
   permission,
   title,
@@ -106,7 +69,7 @@ export function AskPermissionScreen({
   blocked = false,
   onOpenSettings,
   onGoWithout,
-  settingsSteps = [],
+  settingsSteps,
   words: passedWords,
   picture,
   insets,
@@ -114,75 +77,29 @@ export function AskPermissionScreen({
   onBack,
   backSign = 'back',
 }: AskPermissionScreenProps) {
-  const words = useWords('askPermissionScreen', englishWords, passedWords)
-  const styles = useStyles(createStyles)
-  const { isSending, problem, send } = useScreenSend(words.failed)
-  const canBeLeft = permission == 'notifications'
+  const words = useAskPermissionWords(passedWords)
   let goBack: (() => void) | undefined
+  let decideLater: (() => void) | undefined
 
-  if (canBeLeft) {
+  if (permission == 'notifications') {
     goBack = onBack
+    decideLater = onLater
   }
 
-  useEffect(
-    function speakTheProblem() {
-      // The other systems read a changed message by themselves.
-      if (problem != null && Platform.OS == 'ios') {
-        AccessibilityInfo.announceForAccessibility(problem.message)
-      }
-    },
-    [problem],
-  )
-
-  function askThePhone() {
-    send(onAllow)
-  }
-
+  // Each area below is its own element. To take one out, delete it.
   return (
     <ScreenFrame
       words={{ back: words.back }}
       backSign={backSign}
       footer={
-        <View>
-          <View accessibilityLiveRegion="polite">
-            {problem != null && (
-              <Text style={styles.problem}>{problem.message}</Text>
-            )}
-          </View>
-
-          {blocked == false && problem == null && (
-            <Text style={styles.next}>{words.next}</Text>
-          )}
-
-          {blocked == false && (
-            <ScreenButton
-              isWaiting={isSending}
-              label={words.goOn}
-              onPress={askThePhone}
-            />
-          )}
-
-          {blocked && onOpenSettings != null && (
-            <ScreenButton label={words.openSettings} onPress={onOpenSettings} />
-          )}
-
-          {blocked && onGoWithout != null && (
-            <ScreenButton
-              label={words.goWithout}
-              variant="quiet"
-              onPress={onGoWithout}
-            />
-          )}
-
-          {canBeLeft && blocked == false && onLater != null && (
-            <ScreenButton
-              disabled={isSending}
-              label={words.later}
-              variant="quiet"
-              onPress={onLater}
-            />
-          )}
-        </View>
+        <PermissionButtons
+          blocked={blocked}
+          words={passedWords}
+          onAllow={onAllow}
+          onGoWithout={onGoWithout}
+          onLater={decideLater}
+          onOpenSettings={onOpenSettings}
+        />
       }
       insets={insets}
       line={line}
@@ -191,80 +108,11 @@ export function AskPermissionScreen({
       title={title}
       onBack={goBack}
     >
-      {blocked && <SettingsSteps steps={settingsSteps} title={words.blocked} />}
+      {blocked && (
+        <SettingsSteps steps={settingsSteps ?? []} words={passedWords} />
+      )}
 
       {blocked == false && example}
     </ScreenFrame>
   )
 }
-
-function SettingsSteps({ title, steps }: SettingsStepsProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View style={styles.steps}>
-      <Text style={styles.stepsTitle}>{title}</Text>
-
-      {[...steps.entries()].map(function showStep([position, step]) {
-        return (
-          <View accessible={true} key={step} style={styles.step}>
-            <Text style={styles.stepNumber}>{position + 1}</Text>
-            <Text style={styles.stepWords}>{step}</Text>
-          </View>
-        )
-      })}
-    </View>
-  )
-}
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    problem: {
-      paddingBottom: 12,
-      color: design.destructiveInk,
-      fontSize: 14,
-      lineHeight: 20,
-    },
-    next: {
-      paddingBottom: 12,
-      color: design.mutedForeground,
-      fontSize: 14,
-      lineHeight: 20,
-      textAlign: 'center',
-    },
-    steps: {
-      gap: 4,
-    },
-    stepsTitle: {
-      paddingBottom: 8,
-      color: design.foreground,
-      fontSize: 16,
-      lineHeight: 23,
-    },
-    step: {
-      minHeight: 52,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 16,
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: design.border,
-    },
-    stepNumber: {
-      minWidth: 12,
-      color: design.mutedForeground,
-      fontSize: 16,
-      fontVariant: ['tabular-nums'],
-    },
-    stepWords: {
-      flex: 1,
-      color: design.foreground,
-      fontSize: 16,
-      fontWeight: '600',
-      lineHeight: 23,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

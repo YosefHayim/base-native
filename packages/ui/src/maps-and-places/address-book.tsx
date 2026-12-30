@@ -1,302 +1,47 @@
-import { useState } from 'react'
-import {
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import {
-  prepareStyles,
-  useStyles,
-  useVibration,
-} from '../design/design-provider'
+import { StyleSheet, View } from 'react-native'
 import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
-import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { useWords } from '../hooks/use-words'
 import { PlusIcon } from '../icons/single/plus-glyph'
 import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { SavedCardsRemovedRow, UndoTime } from '../shop/saved-cards-removed-row'
 import { Text } from '../words-and-labels/text'
-import { AddressBookRow, type AddressBookRowWords } from './address-book-row'
 import {
-  canSendTo,
-  readDefaultAddress,
-  readNextDefault,
-  type SavedAddress,
-} from './address-book-rules'
-import { useAddressBookNow, useDefaultAddress } from './use-default-address'
-import { useUndoRemoval } from './use-undo-removal'
+  AddAddressButton,
+  type AddressBookProps,
+  useAddressBook,
+} from './address-book-parts'
+import { AddressBookRow } from './address-book-row'
+import type { SavedAddress } from './address-book-rules'
 
 export type { SavedAddress } from './address-book-rules'
+export type { AddressBookWords } from './address-book-words'
 
-export interface AddressBookWords extends AddressBookRowWords {
-  // Over the addresses, unless they have their own label.
-  sendTo: string
-  add: string
-  undo: string
-  empty: string
-  notRemoved: string
-  removed: (name: string) => string
-  // The default was removed, and the first address left took its place.
-  nextDefault: (name: string) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    addressBook: AddressBookWords
-  }
-}
-
-interface AddressBookProps {
-  addresses: readonly SavedAddress[]
-  // The address for this order.
-  value?: string | null
-  defaultValue?: string | null
-  onValueChange?: (addressId: string | null) => void
-  // The address that new orders start with.
-  defaultAddressId?: string | null
-  onDefaultAddressChange?: (addressId: string | null) => void
-  onAddPress?: () => void
-  onEditPress?: (addressId: string) => void
-  // Runs when the time to undo is over, or when the screen is left before.
-  onRemove?: (addressId: string) => Promise<void> | void
-  undoSeconds?: number
-  label?: string
-  words?: SomeWords<AddressBookWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function AddressBook({
-  addresses,
-  value,
-  defaultValue = null,
-  onValueChange,
-  defaultAddressId,
-  onDefaultAddressChange,
-  onAddPress,
-  onEditPress,
-  onRemove,
-  undoSeconds = 8,
-  label,
-  words: passedWords,
-  style,
-  entrance,
-}: AddressBookProps) {
+export function AddressBook(settings: AddressBookProps) {
+  const { onAddPress, style, entrance } = settings
+  const book = useAddressBook(settings)
   const styles = useStyles(createStyles)
-  const vibrate = useVibration()
-  const words = useWords('addressBook', englishWords, passedWords)
-  const title = label ?? words.sendTo
-
-  const [chosenId, changeChoice] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
-  const [unfoldedId, setUnfoldedId] = useState<string | null>(null)
-  // The chosen address that was removed. Undo chooses it again.
-  const [unchosenId, setUnchosenId] = useState<string | null>(null)
-  const [spokenWords, setSpokenWords] = useState('')
-  const { wantedDefaultId, changeDefault } = useDefaultAddress({
-    defaultAddressId,
-    onDefaultAddressChange,
-  })
-
-  const removal = useUndoRemoval({
-    undoSeconds,
-    onRemove: removeAddress,
-    onFail: function sayFailure() {
-      setSpokenWords(words.notRemoved)
-    },
-  })
-  const { removals, waitingIds } = removal
-
-  const shownAddresses = addresses.filter(function isStillThere(address) {
-    return removals[address.id] != 'gone'
-  })
-  const stayingAddresses = addresses.filter(function isNotRemoved(address) {
-    return removals[address.id] == null
-  })
-  const readAddressBookNow = useAddressBookNow({
-    wantedDefaultId,
-    stayingAddresses,
-  })
-  const defaultAddress = readDefaultAddress(stayingAddresses, wantedDefaultId)
-  const usableIds = stayingAddresses
-    .filter(canSendTo)
-    .map(function readId(address) {
-      return address.id
-    })
-  const shownIds = shownAddresses.map(function readId(address) {
-    return address.id
-  })
-  const { areRowsStill, pressParts } = useMovedRowGuard(shownIds.join(' '))
-  const readRadioParts = useRadioKeys({
-    ids: usableIds,
-    chosenId,
-    onChoose: chooseAddress,
-  })
-
-  function chooseAddress(addressId: string) {
-    setUnchosenId(null)
-
-    if (addressId != chosenId) {
-      vibrate('tick')
-      changeChoice(addressId)
-    }
-  }
-
-  function makeDefault(address: SavedAddress) {
-    setUnfoldedId(null)
-    setSpokenWords(words.nextDefault(address.name))
-    changeDefault(address.id)
-  }
-
-  function toggleActions(addressId: string) {
-    if (addressId == unfoldedId) {
-      setUnfoldedId(null)
-      return
-    }
-
-    setUnfoldedId(addressId)
-  }
-
-  // A parcel never goes to another address by itself: after this none is chosen.
-  function startRemoving(address: SavedAddress) {
-    removal.startRemoving(address.id)
-    setUnfoldedId(null)
-    setSpokenWords(describeRemoval(address))
-
-    if (address.id == chosenId) {
-      setUnchosenId(address.id)
-      changeChoice(null)
-    }
-  }
-
-  function bringBack(addressId: string) {
-    removal.bringBack(addressId)
-    setSpokenWords('')
-
-    if (addressId == unchosenId && chosenId == null) {
-      setUnchosenId(null)
-      changeChoice(addressId)
-    }
-  }
-
-  async function removeAddress(addressId: string) {
-    await onRemove?.(addressId)
-
-    const now = readAddressBookNow()
-    const wasDefault =
-      readDefaultAddress(addresses, wantedDefaultId)?.id == addressId
-
-    if (wasDefault && now.wantedDefaultId == wantedDefaultId) {
-      const nextDefault = readDefaultAddress(now.stayingAddresses, null)
-
-      changeDefault(nextDefault?.id ?? null)
-    }
-  }
-
-  function describeRemoval(address: SavedAddress): string {
-    const removedWords = words.removed(address.name)
-    const presentAddresses = addresses.filter(function isPresent({ id }) {
-      return id == address.id || removals[id] == null
-    })
-    const nextDefault = readNextDefault(
-      presentAddresses,
-      wantedDefaultId,
-      address.id,
-    )
-
-    if (nextDefault == null) {
-      return removedWords
-    }
-
-    return `${removedWords} ${words.nextDefault(nextDefault.name)}`
-  }
+  const { words, title, shownAddresses, removal } = book
 
   function showRow(address: SavedAddress) {
-    const { id } = address
-
-    if (removals[id] == 'waiting') {
-      return (
-        <SavedCardsRemovedRow
-          milliseconds={removal.undoMilliseconds}
-          undoLabel={words.undo}
-          words={describeRemoval(address)}
-          onHoldChange={function hold(isHeld) {
-            removal.changeHold(id, isHeld)
-          }}
-          onUndo={function undo() {
-            if (areRowsStill()) {
-              bringBack(id)
-            }
-          }}
-        />
-      )
+    if (book.isWaitingForUndo(address.id)) {
+      return <SavedCardsRemovedRow {...book.readRemovedRow(address)} />
     }
 
-    const isDefault = id == defaultAddress?.id
-    const canChangeDefault =
-      isDefault == false && onDefaultAddressChange != null
-
-    return (
-      <AddressBookRow
-        address={address}
-        isChosen={id == chosenId && usableIds.includes(id)}
-        isDefault={isDefault}
-        isUnfolded={id == unfoldedId}
-        words={words}
-        radioParts={readRadioParts(id)}
-        onChoose={function choose() {
-          if (areRowsStill()) {
-            chooseAddress(id)
-          }
-        }}
-        onEdit={
-          onEditPress &&
-          function edit() {
-            onEditPress(id)
-          }
-        }
-        onMakeDefault={pickHandler(canChangeDefault, function chooseDefault() {
-          makeDefault(address)
-        })}
-        onRemove={pickHandler(onRemove != null, function remove() {
-          if (areRowsStill()) {
-            startRemoving(address)
-          }
-        })}
-        onUnfold={function unfold() {
-          toggleActions(id)
-        }}
-      />
-    )
-  }
-
-  function pickAddLook({ pressed }: PressableStateCallbackType) {
-    return [styles.add, pressed && styles.pressed]
+    return <AddressBookRow {...book.readRow(address)} />
   }
 
   return (
     <Entrance preset={entrance} style={[styles.whole, style]}>
       <Text style={styles.title}>{title}</Text>
 
-      <View {...pressParts} style={styles.list}>
+      <View {...book.pressParts} style={styles.list}>
         <View accessibilityLabel={title} role="radiogroup">
           {shownAddresses.map(function showAddress(address, place) {
             return (
               <View key={address.id} style={place > 0 && styles.ruled}>
-                <CrossFade name={removals[address.id] ?? 'address'}>
+                <CrossFade name={book.removals[address.id] ?? 'address'}>
                   {showRow(address)}
                 </CrossFade>
 
@@ -314,20 +59,20 @@ export function AddressBook({
 
         {onAddPress != null && (
           <View style={styles.ruled}>
-            <Pressable
-              accessibilityLabel={words.add}
-              accessibilityRole="button"
-              style={pickAddLook}
+            <AddAddressButton
+              label={words.add}
               onPress={onAddPress}
+              pressedStyle={styles.pressed}
+              style={styles.add}
             >
               <PlusIcon color="foreground" height={20} width={20} />
               <Text style={styles.addLabel}>{words.add}</Text>
-            </Pressable>
+            </AddAddressButton>
           </View>
         )}
       </View>
 
-      {waitingIds.map(function countUndoTime(addressId) {
+      {book.waitingIds.map(function countUndoTime(addressId) {
         return (
           <UndoTime
             key={addressId}
@@ -340,41 +85,9 @@ export function AddressBook({
         )
       })}
 
-      <Announcement words={spokenWords} />
+      <Announcement words={book.spokenWords} />
     </Entrance>
   )
-}
-
-const englishWords = {
-  sendTo: 'Send to',
-  add: 'Add an address',
-  defaultAddress: 'Default',
-  edit: 'Edit',
-  makeDefault: 'Make default',
-  remove: 'Remove',
-  empty: 'No saved addresses yet',
-  notRemoved: 'This address could not be removed. Try again.',
-  removed(name: string) {
-    return `${name} removed.`
-  },
-  nextDefault(name: string) {
-    return `${name} is the default now.`
-  },
-  // Only heard, with a screen reader.
-  moreFor(name: string) {
-    return `More for ${name}`
-  },
-}
-
-function pickHandler(
-  isOffered: boolean,
-  handler: () => void,
-): (() => void) | undefined {
-  if (isOffered) {
-    return handler
-  }
-
-  return undefined
 }
 
 function createStyles(design: Design) {

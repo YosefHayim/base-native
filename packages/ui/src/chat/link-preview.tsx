@@ -1,133 +1,58 @@
-import { type ReactNode, useState } from 'react'
-import {
-  Image,
-  Linking,
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { StyleSheet, View } from 'react-native'
+
 import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Skeleton } from '../feedback/skeleton'
-import { useWords } from '../hooks/use-words'
 import { CloseIcon } from '../icons/single/close-glyph'
 import { LinkIcon } from '../icons/single/link-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-import { canOpenAddress, readSiteName } from './link-preview-address'
+import {
+  LinkPreviewBox,
+  LinkPreviewPress,
+  type LinkPreviewProps,
+  LinkPreviewRemove,
+  PreviewPicture,
+  useLinkPreview,
+} from './link-preview-parts'
 import { Fold } from './swipe-reply-fold'
 
-export type LinkPreviewLayout = 'wide' | 'small'
+export type { LinkPreviewLayout } from './link-preview-parts'
 
-interface LinkPreviewProps {
-  url: string
-  title?: string
-  description?: string
-  // The address of a picture, or a picture the app draws itself.
-  picture?: ReactNode
-  layout?: LinkPreviewLayout
-  busy?: boolean
-  onPress?: (url: string) => void
-  onRemove?: () => void
-  words?: SomeWords<LinkPreviewWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface LinkPreviewWords {
-  removePreview: string
-  loadingPreview: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    linkPreview: LinkPreviewWords
-  }
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  removePreview: 'Remove the preview',
-  loadingPreview: 'Loading the preview',
-}
-
-export function LinkPreview({
-  url,
-  title,
-  description,
-  picture,
-  layout = 'wide',
-  busy = false,
-  onPress,
-  onRemove,
-  words: passedWords,
-  style,
-  entrance,
-}: LinkPreviewProps) {
+export function LinkPreview(settings: LinkPreviewProps) {
+  const {
+    title,
+    description,
+    picture,
+    layout = 'wide',
+    busy = false,
+    onRemove,
+    style,
+    entrance,
+  } = settings
   const styles = useStyles(createStyles)
-  const words = useWords('linkPreview', englishWords, passedWords)
   const design = useDesign()
-  const [failedPicture, setFailedPicture] = useState<ReactNode>(null)
-
-  const siteName = readSiteName(url)
+  const preview = useLinkPreview(settings)
+  const { siteName, hasPicture } = preview
   const isWide = layout == 'wide'
-  const hasPicture =
-    busy == false && picture != null && picture != failedPicture
-  const isPressable = onPress != null || canOpenAddress(url)
-
-  function forgetPicture() {
-    setFailedPicture(picture)
-  }
-
-  function openLink() {
-    if (onPress != null) {
-      onPress(url)
-      return
-    }
-
-    Linking.openURL(url)
-  }
-
-  let spokenLabel = siteName
-
-  if (title != null) {
-    spokenLabel = `${title}, ${siteName}`
-  }
-
-  if (busy) {
-    spokenLabel = `${words.loadingPreview}, ${siteName}`
-  }
-
   const isCrossOnPicture = isWide && hasPicture
 
-  // In a browser it is a true link, so it can be copied or opened in a new tab.
-  let press: object = { onPress: openLink }
-
-  if (Platform.OS == 'web' && onPress == null) {
-    press = { href: url, hrefAttrs: { rel: 'noreferrer', target: 'blank' } }
-  }
-
   return (
-    <Entrance preset={entrance} style={[styles.card, style]}>
-      <Pressable
-        accessibilityLabel={spokenLabel}
-        accessibilityRole="link"
-        aria-busy={busy}
-        disabled={isPressable == false}
-        style={styles.pressArea}
-        {...(isPressable && press)}
-      >
+    <LinkPreviewBox entrance={entrance} style={[styles.card, style]}>
+      <LinkPreviewPress preview={preview} style={styles.pressArea}>
         {isWide && (
           <View style={styles.underTheRing}>
             <Fold open={hasPicture}>
               <View style={styles.widePicture}>
-                <PreviewPicture onFail={forgetPicture} picture={picture} />
+                <PreviewPicture
+                  picture={picture}
+                  preview={preview}
+                  style={styles.photo}
+                />
               </View>
             </Fold>
           </View>
@@ -159,7 +84,11 @@ export function LinkPreview({
 
           {isWide == false && hasPicture && (
             <View style={styles.smallPicture}>
-              <PreviewPicture onFail={forgetPicture} picture={picture} />
+              <PreviewPicture
+                picture={picture}
+                preview={preview}
+                style={styles.photo}
+              />
             </View>
           )}
 
@@ -167,21 +96,20 @@ export function LinkPreview({
             <View style={styles.removeRoom} />
           )}
         </View>
-      </Pressable>
+      </LinkPreviewPress>
 
       {onRemove != null && (
-        <Pressable
-          accessibilityLabel={words.removePreview}
-          accessibilityRole="button"
+        <LinkPreviewRemove
           onPress={onRemove}
+          preview={preview}
           style={styles.remove}
         >
           <View style={styles.removeCircle}>
             <CloseIcon color={design.foreground} width={16} />
           </View>
-        </Pressable>
+        </LinkPreviewRemove>
       )}
-    </Entrance>
+    </LinkPreviewBox>
   )
 }
 
@@ -198,29 +126,6 @@ function LoadingLines() {
         <Skeleton entrance="none" style={styles.loadingShort} />
       </View>
     </>
-  )
-}
-
-interface PreviewPictureProps {
-  picture: ReactNode
-  onFail: () => void
-}
-
-function PreviewPicture({ picture, onFail }: PreviewPictureProps) {
-  const styles = useStyles(createStyles)
-
-  if (typeof picture != 'string') {
-    return picture
-  }
-
-  return (
-    <Image
-      aria-hidden={true}
-      onError={onFail}
-      resizeMode="cover"
-      source={{ uri: picture }}
-      style={styles.photo}
-    />
   )
 }
 

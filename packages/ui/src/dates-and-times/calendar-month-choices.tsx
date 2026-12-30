@@ -1,10 +1,9 @@
 import { type ComponentRef, useRef } from 'react'
-import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { View } from 'react-native'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
+import { useCalendarLooks } from './calendar-looks'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -45,7 +44,7 @@ export function CalendarMonthChoices({
   createKeyboard,
   onChoose,
 }: CalendarMonthChoicesProps) {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
   const locale = useLocale()
   const { view } = page
   const shownKey = writePeriodKey(view, shownMonth)
@@ -84,7 +83,7 @@ export function CalendarMonthChoices({
     <View style={{ height }}>
       {rows.map(function showRow(row) {
         return (
-          <View key={String(row[0])} style={styles.row}>
+          <View key={String(row[0])} style={looks.choiceRow}>
             {row.map(showChoice)}
           </View>
         )
@@ -102,7 +101,7 @@ function MonthChoice({
   keyboard,
   onPress,
 }: MonthChoiceProps) {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
   const cellRef = useRef<ComponentRef<typeof View>>(null)
 
   return (
@@ -113,24 +112,26 @@ function MonthChoice({
       keyboard={keyboard}
       label={spokenLabel}
       style={[
-        styles.choice,
-        isShown && styles.shownChoice,
-        isDisabled && styles.disabledChoice,
+        looks.choice,
+        isShown && looks.shownChoice,
+        isDisabled && looks.disabledChoice,
       ]}
       onPress={onPress}
     >
       <Text
         numberOfLines={1}
         style={[
-          styles.label,
-          isDisabled && styles.disabledLabel,
-          isShown && styles.shownLabel,
+          looks.choiceLabel,
+          isDisabled && looks.disabledChoiceLabel,
+          isShown && looks.shownChoiceLabel,
         ]}
       >
         {label}
       </Text>
       {isToday && (
-        <View style={[styles.todayMark, isShown && styles.shownTodayMark]} />
+        <View
+          style={[looks.choiceTodayMark, isShown && looks.shownChoiceTodayMark]}
+        />
       )}
     </CalendarCell>
   )
@@ -147,52 +148,3 @@ function groupIntoRows(dates: readonly Date[]): readonly (readonly Date[])[] {
 
   return rows
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    row: {
-      alignItems: 'center',
-      flex: 1,
-      flexDirection: 'row',
-      gap: design.captionGap,
-    },
-    choice: {
-      alignItems: 'center',
-      borderRadius: design.radiusMedium,
-      flex: 1,
-      height: design.controlHeight,
-      justifyContent: 'center',
-    },
-    shownChoice: {
-      backgroundColor: design.primary,
-    },
-    disabledChoice: {
-      opacity: design.disabledOpacity,
-    },
-    label: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-    },
-    disabledLabel: {
-      color: design.mutedForeground,
-    },
-    shownLabel: {
-      color: design.primaryForeground,
-    },
-    todayMark: {
-      backgroundColor: design.primaryInk,
-      borderRadius: 2,
-      bottom: 5,
-      height: 4,
-      position: 'absolute',
-      width: 4,
-    },
-    shownTodayMark: {
-      backgroundColor: design.primaryForeground,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -6,48 +6,36 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import type { CopyForApp } from '../device/copy-text'
 import { Skeleton } from '../feedback/skeleton'
 import { useBackButton } from '../hooks/use-back-button'
 import type { ScreenAnswer } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
 import { creditCardScene } from '../illustrations/illustration-credit-card'
 import { writeMoney } from '../shop/money-text'
 import { OrderSummary } from '../shop/order-summary'
 import { type OrderAmounts, readOrderTotal } from '../shop/order-summary-sums'
+import type { CheckoutChoice } from './checkout-choice-row'
 import type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
 import { focusLostByPressing } from './checkout-screen-focus'
 import { writeCheckoutNews } from './checkout-screen-news'
-import { CheckoutPay } from './checkout-screen-pay'
-import { CheckoutProblem } from './checkout-screen-problem'
-import {
-  type CheckoutWords,
-  englishCheckoutScreenWords,
-} from './checkout-screen-words'
+import { type CheckoutWords, useCheckoutWords } from './checkout-screen-words'
+import { DeliveryChoice } from './delivery-choice'
 import { LoadFailed, type OrderScreenStatus } from './order-screen-parts'
+import { PayButton } from './pay-button'
+import { PaymentChoice } from './payment-choice'
 import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'
-import { ScreenRow } from './screen-row'
 import { type SuccessFact, SuccessScreen } from './success-screen'
 import { type PaymentRequest, useCheckoutPayment } from './use-checkout-payment'
 
 export type { OrderAmounts } from '../shop/order-summary-sums'
+export type { CheckoutChoice } from './checkout-choice-row'
 export type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
 export type { CheckoutWords } from './checkout-screen-words'
 export type { PaymentRequest } from './use-checkout-payment'
-
-// What was chosen for one row, in the words of your app.
-export interface CheckoutChoice {
-  title: string
-  line?: string
-  // Instead of the usual sign, such as the logo of a card.
-  sign?: ReactNode
-}
 
 interface CheckoutScreenProps {
   // The same for every try to pay this order.
@@ -121,11 +109,7 @@ function CheckoutOfOrder({
   insets,
   style,
 }: CheckoutScreenProps) {
-  const words = useWords(
-    'checkoutScreen',
-    englishCheckoutScreenWords,
-    passedWords,
-  )
+  const words = useCheckoutWords(passedWords)
   const styles = useStyles(createStyles)
   const locale = useLocale(passedLocale)
   const isOffline = status == 'offline'
@@ -293,17 +277,24 @@ function CheckoutOfOrder({
     words,
   })
 
+  let missingOnTheWay: 'address' | 'delivery' | null = null
+
+  if (missingNow != 'payment') {
+    missingOnTheWay = missingNow
+  }
+
+  // The footer and each line inside the frame are one area.
   return (
     <ScreenFrame
       {...frame}
       footer={
-        <CheckoutPay
+        <PayButton
           amount={writeAmount(shownTotal)}
           amountBefore={amountBefore}
           note={note}
           payment={payment}
           problem={shownProblem}
-          words={words}
+          words={passedWords}
           newsRef={newsRef}
           onCheckAgain={function checkOnceMore() {
             followPress()
@@ -319,32 +310,21 @@ function CheckoutOfOrder({
       onBack={backAction}
     >
       <View style={styles.rows}>
-        <ChoiceRow
-          choice={address}
-          emptyTitle={words.addAddress}
-          isLocked={isPaymentOpen}
-          isMissing={missingNow == 'address'}
-          missingWords={words.addressMissing}
-          sign="place"
-          onPress={onAddress}
+        <DeliveryChoice
+          address={address}
+          delivery={delivery}
+          locked={isPaymentOpen}
+          missing={missingOnTheWay}
+          words={passedWords}
+          onAddress={onAddress}
+          onDelivery={onDelivery}
         />
-        <ChoiceRow
-          choice={delivery}
-          emptyTitle={words.addDelivery}
-          isLocked={isPaymentOpen}
-          isMissing={missingNow == 'delivery'}
-          missingWords={words.deliveryMissing}
-          sign="calendar"
-          onPress={onDelivery}
-        />
-        <ChoiceRow
-          choice={chosenPayment}
-          emptyTitle={words.addPayment}
-          isLocked={isPaymentOpen}
-          isMissing={missingNow == 'payment'}
-          missingWords={words.paymentMissing}
-          sign="card"
-          onPress={onPayment}
+        <PaymentChoice
+          locked={isPaymentOpen}
+          missing={missingNow == 'payment'}
+          payment={chosenPayment}
+          words={passedWords}
+          onPayment={onPayment}
         />
       </View>
 
@@ -479,50 +459,6 @@ function describeMissing(missing: MissingChoice | null, words: CheckoutWords) {
   }
 }
 
-interface ChoiceRowProps {
-  choice: CheckoutChoice | null
-  emptyTitle: string
-  sign: IconName
-  isMissing: boolean
-  missingWords: string
-  isLocked: boolean
-  onPress: () => void
-}
-
-function ChoiceRow({
-  choice,
-  emptyTitle,
-  sign,
-  isMissing,
-  missingWords,
-  isLocked,
-  onPress,
-}: ChoiceRowProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-  const usualSign = (
-    <Icon color={design.foreground} height={22} name={sign} width={22} />
-  )
-
-  return (
-    <View>
-      <ScreenRow
-        disabled={isLocked}
-        line={choice?.line}
-        sign={choice?.sign ?? usualSign}
-        style={styles.row}
-        title={choice?.title ?? emptyTitle}
-        onPress={onPress}
-      />
-      {isMissing && (
-        <View style={styles.problem}>
-          <CheckoutProblem message={missingWords} />
-        </View>
-      )}
-    </View>
-  )
-}
-
 const WAITING_ROWS = ['address', 'delivery', 'payment', 'order']
 
 interface LoadingCheckoutProps {
@@ -564,14 +500,6 @@ function createStyles(design: Design) {
       borderBottomWidth: 1,
       borderColor: design.border,
       overflow: 'hidden',
-    },
-    row: {
-      minHeight: 68,
-    },
-    // Starts where the words of the row start.
-    problem: {
-      paddingBottom: 12,
-      paddingStart: 38,
     },
     waiting: {
       gap: 28,

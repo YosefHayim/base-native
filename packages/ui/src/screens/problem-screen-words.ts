@@ -1,4 +1,8 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
+
+export type ProblemKind =
+  'offline' | 'update' | 'maintenance' | 'not-found' | 'broken'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -113,4 +117,9 @@ export const englishProblemScreenWords = {
   brokenFailed: 'Still not working',
   // Only heard, with a screen reader.
   copyReference: 'Copy the reference',
+}
+
+// The app's words for all five problems, for the screen and each of its areas.
+export function useProblemWords() {
+  return useWords('problemScreen', englishProblemScreenWords)
 }

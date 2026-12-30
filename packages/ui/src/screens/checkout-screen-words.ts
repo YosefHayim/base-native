@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -96,4 +97,10 @@ export const englishCheckoutScreenWords = {
   failed: "That didn't work. Check your connection and try again.",
   // Only heard, with a screen reader.
   orderLoading: 'Your order is loading',
+}
+
+export function useCheckoutWords(
+  passedWords: Partial<CheckoutWords> | undefined,
+) {
+  return useWords('checkoutScreen', englishCheckoutScreenWords, passedWords)
 }

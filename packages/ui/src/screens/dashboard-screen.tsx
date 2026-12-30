@@ -1,7 +1,6 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   type LayoutChangeEvent,
-  Pressable,
   RefreshControl,
   ScrollView,
   type StyleProp,
@@ -9,52 +8,41 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
+
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { CloudIcon } from '../icons/single/cloud-glyph'
 import { CrossFade } from '../motion/cross-fade'
-import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
+import { HeadedPart } from './dashboard-headed-part'
+import { DashboardNumbers } from './dashboard-numbers'
+import { ChartLine, PeriodChart, usePeriod } from './dashboard-screen-lines'
+import { FailedLine, StaleLine } from './dashboard-screen-notices'
 import {
-  ChangeLine,
-  ChartLine,
-  NumberLines,
-  PartHeading,
-  PeriodChart,
-  usePeriod,
-} from './dashboard-screen-lines'
-import {
-  answerPress,
-  type DashboardChange,
   type DashboardChart,
   type DashboardDay,
   type DashboardPart,
-  type DashboardTask,
   type DoneTasks,
-  forgetPress,
-  hearTheApp,
   listAllTasks,
-  listDoneTasks,
   listFilledParts,
-  type PressedTasks,
-  pickFigureSize,
   readDay,
-  writeSpokenNumber,
 } from './dashboard-screen-parts'
+import type { FinishTask } from './dashboard-screen-tasks'
 import {
-  type FinishTask,
-  NextTask,
-  TaskLines,
-  type TaskWords,
-} from './dashboard-screen-tasks'
+  type DashboardWords,
+  useDashboardWords,
+} from './dashboard-screen-words'
+import { DashboardTasks } from './dashboard-tasks'
+import { type SaveTask, useDoneTasks } from './dashboard-tasks-parts'
+import { LeadingFigure } from './leading-figure'
 import { ScreenButton } from './screen-button'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
-import { ScreenRowArrow } from './screen-row'
 
 export type {
   DashboardChange,
@@ -63,71 +51,7 @@ export type {
   DashboardPeriod,
   DashboardTask,
 } from './dashboard-screen-parts'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    dashboardScreen: DashboardWords
-  }
-}
-
-export interface DashboardWords
-  extends TaskWords,
-    Pick<SharedWords, 'tryAgain'> {
-  toDo: (count: number) => string
-  nothingToDo: string
-  // After the last task.
-  nothingElse: string
-  // Over the choice between week, month and year.
-  periods: string
-  updated: (time: string) => string
-  offline: string
-  refreshFailed: string
-  partFailed: (title: string | undefined) => string
-  taskFailed: string
-  emptyTitle: string
-  emptyLine: string
-  start: string
-}
-
-const englishWords = {
-  toDo(count: number) {
-    if (count == 1) {
-      return '1 thing needs you today'
-    }
-
-    return `${count} things need you today`
-  },
-  nothingToDo: 'Nothing needs you today',
-  nothingElse: 'Nothing else needs you today',
-  allDone: "That's everything for today",
-  doneTasks(count: number) {
-    return `${count} done`
-  },
-  // The button that ticks a task off.
-  finishTask: 'Done',
-  // The button that opens a task.
-  open: 'Open',
-  late: 'Late',
-  updated(time: string) {
-    return `Updated at ${time}`
-  },
-  offline: "You're offline",
-  refreshFailed: "This didn't refresh",
-  partFailed(title: string | undefined) {
-    if (title == null) {
-      return "This part didn't load"
-    }
-
-    return `${title} didn't load`
-  },
-  taskFailed: "That wasn't saved. Try it once more.",
-  emptyTitle: 'Nothing here yet',
-  emptyLine: 'Your numbers and tasks appear as soon as there are any.',
-  start: 'Start',
-  // Only heard, with a screen reader.
-  periods: 'Time span',
-}
+export type { DashboardWords } from './dashboard-screen-words'
 
 interface DashboardScreenProps {
   // Such as Good morning, Noa. Your app knows the time and the name.
@@ -144,17 +68,13 @@ interface DashboardScreenProps {
   words?: Partial<DashboardWords> | undefined
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
-  onTaskDone?:
-    | ((
-        taskId: string,
-        isDone: boolean,
-      ) => ScreenAnswer | Promise<ScreenAnswer>)
-    | undefined
+  onTaskDone?: SaveTask | undefined
   // Pulling the page down.
   onRefresh?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   // The button on a screen without parts.
   onStart?: (() => void) | undefined
 }
+
 const WIDTH_FOR_TWO_COLUMNS = 760
 
 export function DashboardScreen({
@@ -171,14 +91,14 @@ export function DashboardScreen({
   onRefresh,
   onStart,
 }: DashboardScreenProps) {
-  const words = useWords('dashboardScreen', englishWords, passedWords)
+  const words = useDashboardWords(passedWords)
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const { doneTasks, taskProblem, finishTask } = useDoneTasks(
-    listAllTasks(parts),
+  const { doneTasks, taskProblem, finishTask } = useDoneTasks({
+    tasks: listAllTasks(parts),
     onTaskDone,
-    words.taskFailed,
-  )
+    failedMessage: words.taskFailed,
+  })
   const refreshing = useScreenSend(words.refreshFailed)
   const [isWide, setIsWide] = useState(false)
 
@@ -342,81 +262,6 @@ export function DashboardScreen({
   )
 }
 
-// Ticks at once, and takes the tick back when the app couldn't save it.
-function useDoneTasks(
-  tasks: readonly DashboardTask[] | null,
-  onTaskDone: DashboardScreenProps['onTaskDone'],
-  failedMessage: string,
-) {
-  const [pressedTasks, setPressedTasks] = useState<PressedTasks>({})
-  const [taskProblem, setTaskProblem] = useState<string | null>(null)
-  const savingIds = useRef(new Set<string>())
-  let heardTasks = pressedTasks
-
-  // While the tasks load, the app says nothing about them.
-  if (tasks != null) {
-    heardTasks = hearTheApp(pressedTasks, tasks)
-  }
-
-  if (heardTasks != pressedTasks) {
-    setPressedTasks(heardTasks)
-  }
-
-  function pressTask(taskId: string, isDone: boolean) {
-    const task = tasks?.find(function isPressed({ id }) {
-      return id == taskId
-    })
-
-    const wasDone = task?.done == true
-
-    setPressedTasks(function press(shownTasks) {
-      return {
-        ...shownTasks,
-        [taskId]: { isDone, wasDone, isSaving: true, hasNews: false },
-      }
-    })
-  }
-
-  function takePressBack(taskId: string) {
-    setPressedTasks(function takeBack(shownTasks) {
-      return forgetPress(shownTasks, taskId)
-    })
-  }
-
-  async function finishTask(taskId: string, isDone: boolean) {
-    // Two answers about one task could arrive in the wrong order.
-    if (onTaskDone == null || savingIds.current.has(taskId)) {
-      return
-    }
-
-    savingIds.current.add(taskId)
-    pressTask(taskId, isDone)
-    setTaskProblem(null)
-
-    try {
-      const problem = await onTaskDone(taskId, isDone)
-
-      if (problem != null) {
-        takePressBack(taskId)
-        setTaskProblem(problem.message)
-
-        return
-      }
-
-      setPressedTasks(function endSaving(shownTasks) {
-        return answerPress(shownTasks, taskId)
-      })
-    } catch {
-      takePressBack(taskId)
-      setTaskProblem(failedMessage)
-    } finally {
-      savingIds.current.delete(taskId)
-    }
-  }
-
-  return { doneTasks: listDoneTasks(heardTasks), taskProblem, finishTask }
-}
-
 function writeDay(
   day: DashboardDay | null,
   words: DashboardWords,
@@ -452,6 +297,7 @@ interface PartProps {
   onFinish: FinishTask | undefined
 }
 
+// The large part at the start. Each kind of part is one area.
 function LeadingPart({ part, doneTasks, words, onFinish }: PartProps) {
   const styles = useStyles(createStyles)
 
@@ -485,7 +331,7 @@ function LeadingPart({ part, doneTasks, words, onFinish }: PartProps) {
             label={firstNumber.label}
             onPress={firstNumber.onPress}
           />
-          <NumberLines numbers={otherNumbers} />
+          <DashboardNumbers numbers={otherNumbers} />
         </View>
       )
     }
@@ -495,8 +341,9 @@ function LeadingPart({ part, doneTasks, words, onFinish }: PartProps) {
 
     case 'tasks':
       return (
-        <NextTask
+        <DashboardTasks
           doneTasks={doneTasks}
+          leading={true}
           tasks={part.tasks}
           words={words}
           onFinish={onFinish}
@@ -508,6 +355,7 @@ function LeadingPart({ part, doneTasks, words, onFinish }: PartProps) {
   }
 }
 
+// A quiet part below the leading one.
 function QuietPart({ part, doneTasks, words, onFinish }: PartProps) {
   const styles = useStyles(createStyles)
 
@@ -525,82 +373,27 @@ function QuietPart({ part, doneTasks, words, onFinish }: PartProps) {
     return <FailedLine part={part} words={words} />
   }
 
-  if (part.kind == 'chart') {
-    return <ChartLine part={part} periodsLabel={words.periods} />
-  }
+  switch (part.kind) {
+    case 'chart':
+      return <ChartLine part={part} periodsLabel={words.periods} />
 
-  const inside = (
-    <>
-      {part.kind == 'numbers' && <NumberLines numbers={part.numbers} />}
-      {part.kind == 'tasks' && (
-        <TaskLines
+    case 'numbers':
+      return <DashboardNumbers numbers={part.numbers} title={part.title} />
+
+    case 'tasks':
+      return (
+        <DashboardTasks
           doneTasks={doneTasks}
           tasks={part.tasks}
+          title={part.title}
           words={words}
           onFinish={onFinish}
         />
-      )}
-      {part.kind == 'own' && part.children}
-    </>
-  )
+      )
 
-  if (part.title == null) {
-    return inside
+    case 'own':
+      return <HeadedPart title={part.title}>{part.children}</HeadedPart>
   }
-
-  return (
-    <View>
-      <PartHeading>{part.title}</PartHeading>
-      <View style={styles.headed}>
-        <View style={styles.withoutFirstLine}>{inside}</View>
-      </View>
-    </View>
-  )
-}
-
-interface LeadingFigureProps {
-  label: string
-  amount: string
-  change?: DashboardChange | undefined
-  onPress?: (() => void) | undefined
-}
-
-function LeadingFigure({ label, amount, change, onPress }: LeadingFigureProps) {
-  const styles = useStyles(createStyles)
-  const fontSize = pickFigureSize(amount)
-
-  const inside = (
-    <>
-      <View style={styles.leadingTop}>
-        <Text accessibilityRole="header" style={styles.leadingLabel}>
-          {label}
-        </Text>
-        {onPress != null && <ScreenRowArrow />}
-      </View>
-      <MovingNumber
-        numberOfLines={1}
-        style={[styles.figure, { fontSize, lineHeight: fontSize * 1.15 }]}
-      >
-        {amount}
-      </MovingNumber>
-      {change != null && <ChangeLine change={change} isLarge={true} />}
-    </>
-  )
-
-  if (onPress == null) {
-    return <View style={styles.leading}>{inside}</View>
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={writeSpokenNumber({ label, amount, change })}
-      accessibilityRole="button"
-      style={styles.leading}
-      onPress={onPress}
-    >
-      {inside}
-    </Pressable>
-  )
 }
 
 interface LeadingChartProps {
@@ -630,72 +423,6 @@ function LeadingChart({ part, periodsLabel }: LeadingChartProps) {
         onChoose={choosePeriod}
       />
     </View>
-  )
-}
-
-interface FailedLineProps {
-  part: DashboardPart
-  words: DashboardWords
-}
-
-function FailedLine({ part, words }: FailedLineProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View accessibilityLiveRegion="polite" style={styles.failed}>
-      <Text style={styles.failedWords}>{words.partFailed(part.title)}</Text>
-      {part.onRetry != null && (
-        <RetryButton label={words.tryAgain} onPress={part.onRetry} />
-      )}
-    </View>
-  )
-}
-
-interface StaleLineProps {
-  reason: string
-  updatedAt: string | undefined
-  words: DashboardWords
-  onRetry: (() => void) | undefined
-}
-
-// Old numbers are better than none, as long as they say how old they are.
-function StaleLine({ reason, updatedAt, words, onRetry }: StaleLineProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-  let sentence = reason
-
-  if (updatedAt != null) {
-    sentence = `${reason} · ${words.updated(updatedAt)}`
-  }
-
-  return (
-    <View accessibilityLiveRegion="polite" style={styles.stale}>
-      <CloudIcon color={design.mutedForeground} height={18} width={18} />
-      <Text style={styles.staleWords}>{sentence}</Text>
-      {onRetry != null && (
-        <RetryButton label={words.tryAgain} onPress={onRetry} />
-      )}
-    </View>
-  )
-}
-
-interface RetryButtonProps {
-  label: string
-  onPress: () => void
-}
-
-function RetryButton({ label, onPress }: RetryButtonProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      style={styles.retry}
-      onPress={onPress}
-    >
-      <Text style={styles.retryWords}>{label}</Text>
-    </Pressable>
   )
 }
 
@@ -758,84 +485,16 @@ function createStyles(design: Design) {
     apart: {
       marginTop: 36,
     },
-    // The heading already divides, so the first line is cut off.
-    // It also leaves room for the ring of the keys beside the words.
-    headed: {
-      overflow: 'hidden',
-      marginHorizontal: -8,
-      paddingHorizontal: 8,
-    },
-    withoutFirstLine: {
-      marginTop: -1,
-    },
-    leading: {
-      paddingBottom: 28,
-    },
-    leadingTop: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-    },
-    leadingLabel: {
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 22,
-    },
-    figure: {
-      color: design.foreground,
-      fontWeight: '700',
-      fontVariant: ['tabular-nums'],
-      letterSpacing: -2,
-    },
     leadingChart: {
       paddingBottom: 24,
     },
     own: {
       paddingBottom: 28,
     },
-    failed: {
-      minHeight: 64,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 14,
-      borderTopWidth: 1,
-      borderColor: design.border,
-    },
-    failedWords: {
-      flex: 1,
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 22,
-    },
-    stale: {
-      minHeight: TOUCH_SIDE,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      marginTop: 8,
-    },
-    staleWords: {
-      flex: 1,
-      color: design.mutedForeground,
-      fontSize: 14,
-      lineHeight: 20,
-    },
     taskProblem: {
       marginTop: 12,
       color: design.destructiveInk,
       fontSize: 14,
-      lineHeight: 20,
-    },
-    retry: {
-      minWidth: TOUCH_SIDE,
-      minHeight: TOUCH_SIDE,
-      alignItems: 'flex-end',
-      justifyContent: 'center',
-    },
-    retryWords: {
-      color: design.foreground,
-      fontSize: 14,
-      fontWeight: '600',
       lineHeight: 20,
     },
     updated: {

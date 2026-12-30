@@ -11,11 +11,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { SharedDirection } from '../design/shared-direction'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'

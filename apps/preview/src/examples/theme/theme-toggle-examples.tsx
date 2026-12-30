@@ -11,11 +11,8 @@ import {
 import { PageThemeToggle } from '@/docs/theme/page-theme-toggle'
 import { storeThemeMode } from '@/docs/theme/theme-document'
 import { usePageTheme } from '@/docs/theme/use-page-theme'
-import {
-  SCENE_NAMES,
-  type SceneName,
-  useAllScenes,
-} from '@/theme-effects/use-all-scenes'
+import { SHOWN_SCENE_NAMES } from '@/theme-effects/shown-effects'
+import { type SceneName, useAllScenes } from '@/theme-effects/use-all-scenes'
 
 const buttonLabels = { light: copy.ownDark, dark: copy.ownLight }
 
@@ -62,26 +59,28 @@ export function ThemeToggleExamples() {
 
   return (
     <ExampleBoard>
-      <ExampleGroup note={copy.sceneNote} title={copy.sceneTitle}>
-        {SCENE_NAMES.map(function showScene(name) {
-          const scene = findScene(name)
+      {SHOWN_SCENE_NAMES.length > 0 && (
+        <ExampleGroup note={copy.sceneNote} title={copy.sceneTitle}>
+          {SHOWN_SCENE_NAMES.map(function showScene(name) {
+            const scene = findScene(name)
 
-          return (
-            <ExampleCase
-              key={name}
-              api={SCENE_APIS[name]}
-              name={copy.sceneNames[name]}
-              span="half"
-            >
-              <View style={styles.sceneRoom}>
-                {scene != null && (
-                  <PageThemeToggle label={copy.themeLabel} spread={scene} />
-                )}
-              </View>
-            </ExampleCase>
-          )
-        })}
-      </ExampleGroup>
+            return (
+              <ExampleCase
+                key={name}
+                api={SCENE_APIS[name]}
+                name={copy.sceneNames[name]}
+                span="half"
+              >
+                <View style={styles.sceneRoom}>
+                  {scene != null && (
+                    <PageThemeToggle label={copy.themeLabel} spread={scene} />
+                  )}
+                </View>
+              </ExampleCase>
+            )
+          })}
+        </ExampleGroup>
+      )}
 
       <ExampleGroup note={copy.startNote} title={copy.startTitle}>
         <ExampleCase api={copy.circleApi} name={copy.circleName} span="third">
@@ -92,8 +91,8 @@ export function ThemeToggleExamples() {
           <PageThemeToggle label={copy.themeLabel} spread="soft-circle" />
         </ExampleCase>
 
-        <ExampleCase api={copy.ringsApi} name={copy.ringsName} span="third">
-          <PageThemeToggle label={copy.themeLabel} spread="rings" />
+        <ExampleCase api={copy.fadeApi} name={copy.fadeName} span="third">
+          <PageThemeToggle label={copy.themeLabel} spread="fade" />
         </ExampleCase>
       </ExampleGroup>
 
@@ -102,7 +101,7 @@ export function ThemeToggleExamples() {
           <PageThemeToggle
             duration={450}
             label={copy.themeLabel}
-            spread="wave"
+            spread="circle"
           />
         </ExampleCase>
 
@@ -110,7 +109,7 @@ export function ThemeToggleExamples() {
           <PageThemeToggle
             duration={1600}
             label={copy.themeLabel}
-            spread="wave"
+            spread="circle"
           />
         </ExampleCase>
       </ExampleGroup>
@@ -130,7 +129,7 @@ function ReadingButton() {
   const { buttonRef, changeTheme, layer } = useThemeSpread({
     colorMode: pageTheme,
     onColorModeChange: storeThemeMode,
-    spread: 'sun',
+    spread: 'circle',
   })
 
   return (

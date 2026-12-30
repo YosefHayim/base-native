@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 import type { NewPasswordFieldWords } from './screen-new-password-field'
 import type { OtherWaysWords } from './screen-other-ways'
 
@@ -60,4 +61,9 @@ export const englishSignUpScreenWords = {
   passwordMissing: 'Choose a password',
   passwordWeak: 'This password needs a little more',
   failed: "That didn't work. Check your connection",
+}
+
+// The words of the screen and of each of its areas.
+export function useSignUpWords(passedWords: Partial<SignUpWords> | undefined) {
+  return useWords('signUpScreen', englishSignUpScreenWords, passedWords)
 }

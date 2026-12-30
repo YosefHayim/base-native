@@ -11,12 +11,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
 import {
+  type Design,
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
+} from '../design/touchmade'
 import { keepBetween } from '../device/keep-between'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'

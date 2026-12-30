@@ -1,45 +1,25 @@
-import { type ReactNode, type Ref, useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import {
-  AccessibilityInfo,
-  Animated,
-  BackHandler,
-  Easing,
-  Keyboard,
-  type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
-  type TextInputInstance,
-  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import type { ScreenAnswer } from '../hooks/use-screen-send'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-import { ManyChoices, OneChoice, ScaleChoice } from './questions-screen-choices'
+import { QuestionAnswerArea } from './question-answer-area'
+import { QuestionPreview } from './question-preview'
+import { usePreviewHeight } from './question-preview-parts'
+import { QuestionProgress } from './question-progress'
+import { useQuestionsFlow } from './questions-screen-parts'
+import type { Question, QuestionAnswers } from './questions-screen-rules'
 import {
-  findFirstOpenQuestion,
-  isAnswered,
-  keepInRange,
-  keepShownAnswers,
-  listShownQuestions,
-  pickPreviewHeight,
-  type Question,
-  type QuestionAnswer,
-  type QuestionAnswers,
-  toggleChoice,
-} from './questions-screen-rules'
-import { NumberAnswer, TextAnswer } from './questions-screen-typed'
-import {
-  englishQuestionsScreenWords,
   type QuestionsWords,
+  useQuestionsWords,
 } from './questions-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
@@ -72,13 +52,6 @@ interface QuestionsScreenProps {
   onBack?: (() => void) | undefined
 }
 
-// Where the person is. Without a question, they look at the finished preview.
-interface Place {
-  question: Question | undefined
-  isReturning: boolean
-  movement: 'none' | 'slide-start' | 'slide-end'
-}
-
 export function QuestionsScreen({
   questions,
   defaultAnswers = {},
@@ -91,225 +64,31 @@ export function QuestionsScreen({
   onDone,
   onBack,
 }: QuestionsScreenProps) {
-  const words = useWords(
-    'questionsScreen',
-    englishQuestionsScreenWords,
-    passedWords,
-  )
+  const words = useQuestionsWords(passedWords)
   const styles = useStyles(createStyles)
-  const [answers, setAnswers] = useState(defaultAnswers)
-  const [place, setPlace] = useState<Place>(findStart)
-  const typedField = useRef<TextInputInstance>(null)
-  const goOnTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const { isSending, problem, setProblem, clearProblem, send } = useScreenSend(
-    words.failed,
-  )
-
-  const windowSize = useWindowDimensions()
-  const [screenHeight, setScreenHeight] = useState(windowSize.height)
-  const keyboardHeight = useKeyboardHeight()
-  const roomHeight = screenHeight - keyboardHeight
-
-  const shownQuestions = listShownQuestions(questions, answers)
-  const { question } = place
-  const title = question?.title ?? words.ready
-  let placeNumber = shownQuestions.length
-
-  if (question != null) {
-    placeNumber = findPlace(shownQuestions, question)
-  }
-
-  const isLast = placeNumber == shownQuestions.length - 1
-
-  function findStart(): Place {
-    const openQuestion = findFirstOpenQuestion(questions, defaultAnswers)
-    const start: Place = {
-      question: openQuestion,
-      isReturning: false,
-      movement: 'none',
-    }
-
-    // All is answered, and there is no last page to show.
-    if (openQuestion == null && preview == null) {
-      start.question = listShownQuestions(questions, defaultAnswers).at(-1)
-      start.isReturning = true
-    }
-
-    return start
-  }
-
-  useEffect(function forgetTimerWithScreen() {
-    return function forgetTimer() {
-      clearTimeout(goOnTimer.current)
-    }
-  }, [])
-
-  useEffect(
-    function sayTheNewTitle() {
-      // The other systems read a changed title by themselves.
-      if (Platform.OS == 'ios' && place.movement != 'none') {
-        AccessibilityInfo.announceForAccessibility(title)
-      }
-    },
-    [place, title],
-  )
-
-  useEffect(
-    function sayTheProblem() {
-      if (Platform.OS == 'ios' && problem != null) {
-        AccessibilityInfo.announceForAccessibility(problem.message)
-      }
-    },
-    [problem],
-  )
-
-  useEffect(function listenToAndroidBack() {
-    if (Platform.OS != 'android') {
-      return
-    }
-
-    const listener = BackHandler.addEventListener(
-      'hardwareBackPress',
-      function goBackInside() {
-        if (placeNumber == 0) {
-          return false
-        }
-
-        goBack()
-        return true
-      },
-    )
-
-    return function stopListening() {
-      listener.remove()
-    }
+  const flow = useQuestionsFlow({
+    questions,
+    defaultAnswers,
+    hasPreview: preview != null,
+    words,
+    onAnswer,
+    onDone,
+    onBack,
   })
-
-  function rememberScreenHeight(event: LayoutChangeEvent) {
-    setScreenHeight(event.nativeEvent.layout.height)
-  }
-
-  function goTo(
-    nextQuestion: Question | undefined,
-    movement: Place['movement'],
-  ) {
-    clearTimeout(goOnTimer.current)
-    clearProblem()
-
-    if (nextQuestion == null) {
-      Keyboard.dismiss()
-      setPlace({ question: undefined, isReturning: false, movement })
-      return
-    }
-
-    const isReturning = isAnswered(answers[nextQuestion.id])
-
-    setPlace({ question: nextQuestion, isReturning, movement })
-  }
-
-  function goBack() {
-    if (isSending) {
-      return
-    }
-
-    if (placeNumber == 0) {
-      onBack?.()
-      return
-    }
-
-    goTo(shownQuestions[placeNumber - 1], 'slide-start')
-  }
-
-  function finish(finalAnswers: QuestionAnswers) {
-    send(function giveAnswersToApp() {
-      return onDone(keepShownAnswers(questions, finalAnswers))
-    })
-  }
-
-  // The new answer can add a question right after this one, or drop some.
-  function goOn(answeredQuestion: Question, answer: QuestionAnswer) {
-    const nextAnswers = { ...answers, [answeredQuestion.id]: answer }
-    const nextQuestions = listShownQuestions(questions, nextAnswers)
-    const nextQuestion =
-      nextQuestions[findPlace(nextQuestions, answeredQuestion) + 1]
-
-    setAnswers(nextAnswers)
-    onAnswer?.(keepShownAnswers(questions, nextAnswers))
-
-    if (nextQuestion == null && preview == null) {
-      finish(nextAnswers)
-      return
-    }
-
-    goTo(nextQuestion, 'slide-end')
-  }
-
-  function change(answeredQuestion: Question, answer: QuestionAnswer) {
-    clearProblem()
-    setAnswers({ ...answers, [answeredQuestion.id]: answer })
-  }
-
-  // One press is the whole answer. The short wait shows what was pressed.
-  function chooseAndGoOn(answeredQuestion: Question, answer: QuestionAnswer) {
-    change(answeredQuestion, answer)
-    clearTimeout(goOnTimer.current)
-
-    goOnTimer.current = setTimeout(function goOnByItself() {
-      goOn(answeredQuestion, answer)
-    }, CHOICE_IN_SIGHT_MILLISECONDS)
-  }
-
-  function pressMainButton() {
-    if (question == null) {
-      finish(answers)
-      return
-    }
-
-    const answer = readAnswer(question, answers)
-
-    if (question.kind == 'number' && typeof answer == 'number') {
-      goOn(question, keepInRange(answer, question))
-      return
-    }
-
-    if (answer != null && isAnswered(answer)) {
-      goOn(question, answer)
-      return
-    }
-
-    if (question.optional) {
-      goOn(question, null)
-      return
-    }
-
-    setProblem({ message: pickMissingWords(question, words) })
-    typedField.current?.focus()
-  }
-
-  // One press answers these two, so a button would only be in the way.
-  const goesOnByItself = question?.kind == 'one' || question?.kind == 'scale'
-  const needsMainButton =
-    goesOnByItself == false || place.isReturning || isSending || problem != null
-
-  let mainLabel = words.next
-
-  if (question == null) {
-    mainLabel = words.start
-  } else if (isLast && preview == null) {
-    mainLabel = words.done
-  }
+  const { question, problem, isSending, movement } = flow
+  const { previewHeight, rememberScreenHeight } = usePreviewHeight(
+    question == null,
+  )
 
   let skipButton: ReactNode = null
 
-  if (question?.optional && isSending == false) {
+  if (flow.skip != null) {
     skipButton = (
       <Pressable
         accessibilityLabel={words.skip}
         accessibilityRole="button"
         style={styles.skip}
-        onPress={function skip() {
-          goOn(question, null)
-        }}
+        onPress={flow.skip}
       >
         <Text style={styles.skipWords}>{words.skip}</Text>
       </Pressable>
@@ -318,7 +97,7 @@ export function QuestionsScreen({
 
   let mainButton: ReactNode = null
 
-  if (needsMainButton) {
+  if (flow.needsMainButton) {
     mainButton = (
       <View>
         <View accessibilityLiveRegion="polite">
@@ -329,19 +108,14 @@ export function QuestionsScreen({
 
         <ScreenButton
           isWaiting={isSending}
-          label={mainLabel}
-          onPress={pressMainButton}
+          label={flow.mainLabel}
+          onPress={flow.pressMainButton}
         />
       </View>
     )
   }
 
-  let leaveQuestion: (() => void) | undefined
-
-  if (placeNumber > 0 || onBack != null) {
-    leaveQuestion = goBack
-  }
-
+  // Each area below is its own element. To take one out, delete it.
   return (
     <View style={styles.whole} onLayout={rememberScreenHeight}>
       <ScreenFrame
@@ -352,32 +126,30 @@ export function QuestionsScreen({
         pageId={question?.id ?? 'ready'}
         picture={
           <View style={styles.top}>
-            <Progress
-              label={words.progress}
-              now={placeNumber}
-              questions={shownQuestions}
+            <QuestionProgress
+              now={flow.placeNumber}
+              questions={flow.shownQuestions}
+              words={passedWords}
             />
 
             {preview != null && (
-              <PreviewRoom
-                fullHeight={pickPreviewHeight(roomHeight, question == null)}
-              >
-                {preview(keepShownAnswers(questions, answers))}
-              </PreviewRoom>
+              <QuestionPreview height={previewHeight}>
+                {preview(flow.shownAnswers)}
+              </QuestionPreview>
             )}
           </View>
         }
         style={style}
-        onBack={leaveQuestion}
+        onBack={flow.leaveQuestion}
       >
         <View accessibilityLiveRegion="polite">
           <Entrance
             key={question?.id ?? 'ready'}
-            preset={place.movement}
+            preset={movement}
             style={styles.heading}
           >
             <Text accessibilityRole="header" style={styles.title}>
-              {title}
+              {flow.title}
             </Text>
             {question == null && (
               <Text style={styles.line}>{words.readyLine}</Text>
@@ -389,22 +161,18 @@ export function QuestionsScreen({
         </View>
 
         {question != null && (
-          <Entrance key={question.id} preset={place.movement}>
-            <AnswerArea
-              answer={readAnswer(question, answers)}
+          <Entrance key={question.id} preset={movement}>
+            <QuestionAnswerArea
+              answer={flow.answer}
               autoFocus={autoFocus}
               disabled={isSending}
-              isWrong={problem != null}
+              wrong={problem != null}
               question={question}
-              typedField={typedField}
-              words={words}
-              onChange={function changeThisAnswer(answer) {
-                change(question, answer)
-              }}
-              onChoose={function chooseThisAnswer(answer) {
-                chooseAndGoOn(question, answer)
-              }}
-              onSend={pressMainButton}
+              typedField={flow.typedField}
+              words={passedWords}
+              onChange={flow.change}
+              onChoose={flow.chooseAndGoOn}
+              onSend={flow.pressMainButton}
             />
           </Entrance>
         )}
@@ -413,233 +181,6 @@ export function QuestionsScreen({
   )
 }
 
-// How far the keyboard covers the screen.
-function useKeyboardHeight(): number {
-  const [keyboardHeight, setKeyboardHeight] = useState(0)
-
-  useEffect(function followKeyboard() {
-    const opening = Keyboard.addListener(
-      'keyboardDidShow',
-      function rememberHeight({ endCoordinates }) {
-        setKeyboardHeight(endCoordinates.height)
-      },
-    )
-    const closing = Keyboard.addListener(
-      'keyboardDidHide',
-      function forgetHeight() {
-        setKeyboardHeight(0)
-      },
-    )
-
-    return function stopFollowing() {
-      opening.remove()
-      closing.remove()
-    }
-  }, [])
-
-  return keyboardHeight
-}
-
-function findPlace(questions: readonly Question[], { id }: Question): number {
-  return questions.findIndex(function hasSameId(question) {
-    return question.id == id
-  })
-}
-
-// A number starts at its smallest, and that is an answer too.
-function readAnswer(question: Question, answers: QuestionAnswers) {
-  const answer = answers[question.id]
-
-  if (question.kind == 'number' && answer === undefined) {
-    return question.smallest ?? 0
-  }
-
-  return answer
-}
-
-function pickMissingWords(question: Question, words: QuestionsWords): string {
-  switch (question.kind) {
-    case 'text':
-      return words.textMissing
-    case 'number':
-      return words.numberMissing
-    default:
-      return words.choiceMissing
-  }
-}
-
-interface AnswerAreaProps {
-  question: Question
-  answer: QuestionAnswer | undefined
-  words: QuestionsWords
-  autoFocus: boolean
-  isWrong: boolean
-  disabled: boolean
-  typedField: Ref<TextInputInstance>
-  onChange: (answer: QuestionAnswer) => void
-  onChoose: (answer: QuestionAnswer) => void
-  onSend: () => void
-}
-
-function AnswerArea({
-  question,
-  answer,
-  words,
-  autoFocus,
-  isWrong,
-  disabled,
-  typedField,
-  onChange,
-  onChoose,
-  onSend,
-}: AnswerAreaProps) {
-  switch (question.kind) {
-    case 'one':
-      return (
-        <OneChoice
-          choices={question.choices}
-          chosenId={typeof answer == 'string' ? answer : undefined}
-          disabled={disabled}
-          title={question.title}
-          onChoose={onChoose}
-        />
-      )
-
-    case 'many':
-      return (
-        <ManyChoices
-          choices={question.choices}
-          chosenIds={Array.isArray(answer) ? answer : []}
-          disabled={disabled}
-          title={question.title}
-          onToggle={function toggle(choiceId) {
-            onChange(toggleChoice(answer, choiceId))
-          }}
-        />
-      )
-
-    case 'scale':
-      return (
-        <ScaleChoice
-          chosenStep={typeof answer == 'number' ? answer : undefined}
-          disabled={disabled}
-          question={question}
-          onChoose={onChoose}
-        />
-      )
-
-    case 'number':
-      return (
-        <NumberAnswer
-          disabled={disabled}
-          lessLabel={words.less}
-          moreLabel={words.more}
-          number={typeof answer == 'number' ? answer : null}
-          question={question}
-          ref={typedField}
-          onChange={onChange}
-          onSend={onSend}
-        />
-      )
-
-    case 'text':
-      return (
-        <TextAnswer
-          autoFocus={autoFocus}
-          disabled={disabled}
-          isWrong={isWrong}
-          question={question}
-          ref={typedField}
-          typed={typeof answer == 'string' ? answer : ''}
-          onSend={onSend}
-          onType={onChange}
-        />
-      )
-  }
-}
-
-interface ProgressProps {
-  questions: readonly Question[]
-  now: number
-  label: string
-}
-
-// One piece for every question, so a person sees one come or go.
-function Progress({ questions, now, label }: ProgressProps) {
-  const styles = useStyles(createStyles)
-  const shownNumber = Math.min(now + 1, questions.length)
-  const spokenLabel = label
-    .split('{now}')
-    .join(String(shownNumber))
-    .split('{all}')
-    .join(String(questions.length))
-
-  return (
-    <View
-      accessibilityLabel={spokenLabel}
-      accessibilityRole="progressbar"
-      aria-valuemin={0}
-      aria-valuemax={questions.length}
-      aria-valuenow={shownNumber}
-      accessible
-      style={styles.progress}
-    >
-      {questions.map(function showPiece({ id }, place) {
-        return (
-          <View
-            key={id}
-            style={[styles.progressPiece, place <= now && styles.reachedPiece]}
-          />
-        )
-      })}
-    </View>
-  )
-}
-
-interface PreviewRoomProps {
-  fullHeight: number
-  children: ReactNode
-}
-
-// Gives way when the keyboard opens, and takes the screen at the end.
-function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
-  const styles = useStyles(createStyles)
-  const isMotionReduced = useReducedMotion()
-  const timeScale = useTimeScale()
-  const height = useAnimatedValue(fullHeight)
-
-  useEffect(
-    function growToHeight() {
-      if (isMotionReduced) {
-        height.setValue(fullHeight)
-        return
-      }
-
-      // The height of a view can't move on the native driver.
-      Animated.timing(height, {
-        toValue: fullHeight,
-        duration: 420 * timeScale,
-        easing: Easing.bezier(0.2, 0.8, 0.2, 1),
-        useNativeDriver: false,
-      }).start()
-    },
-    [height, isMotionReduced, fullHeight, timeScale],
-  )
-
-  return (
-    <Animated.View
-      accessibilityElementsHidden
-      aria-hidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-      style={[styles.preview, { height }]}
-    >
-      {children}
-    </Animated.View>
-  )
-}
-
-const CHOICE_IN_SIGHT_MILLISECONDS = 420
 const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
@@ -649,22 +190,6 @@ function createStyles(design: Design) {
     },
     top: {
       gap: 20,
-    },
-    progress: {
-      flexDirection: 'row',
-      gap: 4,
-    },
-    progressPiece: {
-      flex: 1,
-      height: 3,
-      borderRadius: 1.5,
-      backgroundColor: design.border,
-    },
-    reachedPiece: {
-      backgroundColor: design.primary,
-    },
-    preview: {
-      overflow: 'hidden',
     },
     heading: {
       gap: 8,

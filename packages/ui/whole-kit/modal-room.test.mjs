@@ -6,7 +6,7 @@ import { kitFiles } from './kit-files.mjs'
 // beside a button, and are measured from below the status bar.
 const MENUS_WITHOUT_COVER = [
   'floating-panel.tsx',
-  'hint.tsx',
+  'hint-parts.tsx',
   'morph-button-window.tsx',
 ]
 

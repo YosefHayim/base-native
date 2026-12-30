@@ -53,6 +53,8 @@ vi.mock('react-native', async function writeWhatAndroidHears(loadOriginal) {
 
 const HEARD = { onTheWeb: true, onAndroid: true }
 const NOT_HEARD = { onTheWeb: false, onAndroid: false }
+// An icon of plain lines is never read aloud. Its button has the words.
+const ICON = NOT_HEARD
 
 const CLIPS = [
   { id: 'kiln', title: 'The kiln' },
@@ -154,7 +156,9 @@ function hidesTheClipsOutOfSight() {
 }
 
 function readsTheWeekInSight() {
-  expect(listReach(<WeekStrip locale="en-GB" />)).toEqual([HEARD])
+  const weekStrip = <WeekStrip locale="en-GB" />
+
+  expect(listReach(weekStrip)).toEqual([ICON, ICON, HEARD])
 }
 
 function hidesTheCardsAtTheSides() {
@@ -165,7 +169,7 @@ function hidesTheCardsAtTheSides() {
     </DeepCarousel>
   )
 
-  expect(listReach(carousel)).toEqual([HEARD, NOT_HEARD])
+  expect(listReach(carousel)).toEqual([HEARD, NOT_HEARD, ICON, ICON])
 }
 
 function readsThePageOfTheChosenTab() {
@@ -199,7 +203,7 @@ function readsAnUnchangedLineOnce() {
     />
   )
 
-  expect(listReach(changes)).toEqual([NOT_HEARD, HEARD])
+  expect(listReach(changes)).toEqual([NOT_HEARD, HEARD, ICON, ICON])
 }
 
 describe('what a screen reader reaches', function describeReach() {

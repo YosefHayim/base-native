@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -109,4 +110,8 @@ export const englishCartScreenWords = {
   saveNamed: 'Save for later: {title}',
   moveNamed: 'Move to cart: {title}',
   undoNamed: 'Put {title} back',
+}
+
+export function useCartWords(passedWords: Partial<CartWords> | undefined) {
+  return useWords('cartScreen', englishCartScreenWords, passedWords)
 }

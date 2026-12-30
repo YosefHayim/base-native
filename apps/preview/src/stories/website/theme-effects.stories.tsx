@@ -44,7 +44,7 @@ async function findBox(canvas: PlayStep['canvas'], spread: string) {
   })
 }
 
-// The scenes come first, so the plain effects start below the screen.
+// A story can start with its boxes out of view, and only a box in view moves.
 async function scrollToBox(canvas: PlayStep['canvas'], spread: string) {
   const box = await findBox(canvas, spread)
 
@@ -78,7 +78,7 @@ async function watchWithoutPressing({ canvas }: PlayStep) {
 }
 
 async function pauseAndPlay({ canvas, userEvent }: PlayStep) {
-  const box = await scrollToBox(canvas, 'none')
+  const box = await scrollToBox(canvas, 'circle')
 
   await userEvent.click(
     canvas.getByRole('button', { name: copy.showcasePause }),
@@ -133,11 +133,11 @@ async function startAtTheRight({ canvas }: PlayStep) {
 async function copyName({ canvas, userEvent }: PlayStep) {
   const clipboard = spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
 
-  await userEvent.click(canvas.getByRole('button', { name: 'Copy wave' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Copy fade' }))
 
-  await expect(clipboard).toHaveBeenCalledWith('wave')
+  await expect(clipboard).toHaveBeenCalledWith('fade')
   await expect(
-    await canvas.findByRole('button', { name: 'Copied wave' }),
+    await canvas.findByRole('button', { name: 'Copied fade' }),
   ).toBeVisible()
 }
 

@@ -8,7 +8,6 @@ import { HeaderMenu } from '@/docs/header-menu/header-menu'
 import { docsColors } from '@/docs/theme/docs-colors'
 import { PageThemeToggle } from '@/docs/theme/page-theme-toggle'
 import { usePageTheme } from '@/docs/theme/use-page-theme'
-import { useSceneWhenIdle } from '@/docs/theme/use-scene-when-idle'
 import { usePartBehindButton } from '@/docs/window/use-part-behind-button'
 import { WindowBox } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
@@ -188,18 +187,14 @@ function SearchButton() {
 
 function ThemeSwitcher() {
   const pageTheme = usePageTheme()
-  const scene = useSceneWhenIdle()
   const labels = { light: en.themeDark, dark: en.themeLight }
 
   return (
-    <View style={styles.pressArea}>
-      {scene == null && <View style={styles.themePlate} />}
-      <PageThemeToggle
-        label={labels[pageTheme]}
-        spread={scene ?? 'none'}
-        style={styles.themeToggle}
-      />
-    </View>
+    <PageThemeToggle
+      label={labels[pageTheme]}
+      spread="circle"
+      style={styles.pressArea}
+    />
   )
 }
 
@@ -313,23 +308,6 @@ const styles = StyleSheet.create({
     color: design.mutedForeground,
     fontSize: 11,
     fontWeight: '500',
-  },
-  // The button of the skeleton, until the skeleton itself is there.
-  themePlate: {
-    position: 'absolute',
-    width: 37.5,
-    height: 37.5,
-    borderWidth: 1.5,
-    borderRadius: 18.75,
-    borderColor: design.switchTrack,
-    backgroundColor: design.background,
-  },
-  themeToggle: {
-    position: 'absolute',
-    width: 44,
-    height: 44,
-    borderWidth: 0,
-    backgroundColor: design.transparent,
   },
   menuButton: {
     display: 'none',

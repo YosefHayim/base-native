@@ -18,7 +18,7 @@ const IGNORED_BY_EXPO_58 = ['accessibilityState', 'accessibilityValue']
 // There, a View with the role of a button and aria-disabled can't have the focus.
 // These lock while they have it, and their name also says why.
 const KEEPS_THE_FOCUS = [
-  'buttons/confirm-slider.tsx: accessibilityState',
+  'buttons/confirm-slider-parts.tsx: accessibilityState',
   'play/pill-pack-blister.tsx: accessibilityState',
   'play/toss-bin.tsx: accessibilityState',
 ]
@@ -34,8 +34,8 @@ const PRESSED_WHILE_DISABLED = [
   'lists-and-tables/category-tree-row.tsx',
   'lists-and-tables/data-table-heading.tsx',
   'maps-and-places/seat-map-seat.tsx',
-  'overlays/share-sheet.tsx',
-  'play/punch-card.tsx',
+  'overlays/share-sheet-parts.tsx',
+  'play/punch-card-parts.tsx',
 ]
 
 const require = createRequire(import.meta.url)

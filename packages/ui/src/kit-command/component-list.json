@@ -325,7 +325,7 @@
     "name": "theme-toggle",
     "title": "Theme toggle",
     "group": "Actions",
-    "description": "A sun that turns into a moon. The new theme spreads over the whole screen in one of 29 ways, or a small scene brings it.",
+    "description": "A sun that turns into a moon. The new theme opens as a circle from the button, as a soft light or as a quiet fade.",
     "page": "https://touchmade.dev/components/theme-toggle"
   },
   {

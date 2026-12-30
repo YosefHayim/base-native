@@ -30,12 +30,15 @@ export function StraightLines({
     opacity = parts.opacity
   }
 
+  // Inside a faded button, Android fades each line on its own, which leaves
+  // dark spots where they meet. As one picture, the lines fade together.
   return (
     <View
       accessibilityElementsHidden={true}
       aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       needsOffscreenAlphaCompositing={true}
+      renderToHardwareTextureAndroid={true}
       style={[
         styles.frame,
         { width, height, opacity },

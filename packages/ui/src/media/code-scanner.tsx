@@ -1,174 +1,83 @@
-import {
-  type ReactNode,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from 'react'
-import {
-  Animated,
-  Easing,
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { CheckIcon } from '../icons/single/check-glyph'
 import { CloseIcon } from '../icons/single/close-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
   drawBrackets,
   drawOutline,
   findMiddle,
-  makeRoomAround,
-  placeRestingFrame,
-  readCodeCorners,
   type ScannedCode,
-  type ScannerFrame,
-  stepFrame,
 } from './code-scanner-corners'
+import {
+  type CodeScannerProps,
+  type CodeScannerStatus,
+  pickFrame,
+  TorchSwitch,
+  TypeCodeButton,
+  useBreath,
+  useCodeScanner,
+  useMovingFrame,
+} from './code-scanner-parts'
 
 export type { ScannedCode } from './code-scanner-corners'
+export type { CodeScannerStatus } from './code-scanner-parts'
+export type { CodeScannerWords } from './code-scanner-words'
 
-export type CodeScannerStatus = 'searching' | 'found' | 'invalid'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    codeScanner: CodeScannerWords
-  }
-}
-
-interface CodeScannerWords {
-  scannerName: string
-  searching: string
-  found: string
-  invalid: string
-  light: string
-  typeCode: string
-}
-
-const englishWords = {
-  searching: 'Point the camera at a code',
-  found: 'Found',
-  invalid: 'This code is not valid here',
-  typeCode: 'Type the code',
-  // Only heard, with a screen reader.
-  scannerName: 'Code scanner',
-  light: 'Light',
-}
-
-interface CodeScannerProps {
-  // The camera of the app. It fills the scanner.
-  children?: ReactNode
-  code?: ScannedCode | null
-  status?: CodeScannerStatus
-  label?: string
-  words?: SomeWords<CodeScannerWords>
-  torch?: boolean
-  defaultTorch?: boolean
-  onTorchChange?: (torch: boolean) => void
-  onTypePress?: () => void
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface ViewSize {
-  width: number
-  height: number
-}
-
-export function CodeScanner({
-  children,
-  code = null,
-  status = 'searching',
-  label,
-  words: passedWords,
-  torch,
-  defaultTorch = false,
-  onTorchChange,
-  onTypePress,
-  style,
-  entrance,
-}: CodeScannerProps) {
+export function CodeScanner(settings: CodeScannerProps) {
+  const { children, onTorchChange, onTypePress, style, entrance } = settings
+  const scanner = useCodeScanner(settings)
   const styles = useStyles(createStyles)
-  const [size, setSize] = useState<ViewSize | null>(null)
-  const [isTorchOn, changeTorchOn] = useOwnValue(
-    torch,
-    defaultTorch,
-    onTorchChange,
-  )
-  const codeInSight = useCodeInSight(code, status)
-
-  const words = useWords('codeScanner', englishWords, {
-    ...passedWords,
-    scannerName: label ?? passedWords?.scannerName,
-  })
-  const messages = {
-    searching: words.searching,
-    found: words.found,
-    invalid: words.invalid,
-  }
-
-  function rememberSize(event: LayoutChangeEvent) {
-    const { width, height } = event.nativeEvent.layout
-
-    setSize({ width, height })
-  }
-
-  function switchTorch() {
-    changeTorchOn(isTorchOn == false)
-  }
+  const { words, status, size } = scanner
 
   return (
     <Entrance preset={entrance} style={[styles.outside, style]}>
       <View
         aria-label={words.scannerName}
-        onLayout={rememberSize}
+        onLayout={scanner.rememberSize}
         role="group"
         style={styles.view}
       >
         <View style={styles.camera}>{children}</View>
 
         {size != null && (
-          <FrameOverCamera code={codeInSight} size={size} status={status} />
+          <FrameOverCamera
+            code={scanner.codeInSight}
+            size={size}
+            status={status}
+          />
         )}
 
         <View pointerEvents="box-none" style={styles.bottom}>
-          <Message key={status} status={status} words={messages[status]} />
+          <Message key={status} status={status} words={scanner.message} />
 
           {(onTorchChange != null || onTypePress != null) && (
             <View pointerEvents="box-none" style={styles.tools}>
               {onTorchChange != null && (
                 <TorchButton
-                  isOn={isTorchOn}
+                  isOn={scanner.isTorchOn}
                   label={words.light}
-                  onPress={switchTorch}
+                  onPress={scanner.switchTorch}
                 />
               )}
 
               {onTypePress != null && (
-                <Pressable
-                  accessibilityRole="button"
+                <TypeCodeButton
                   onPress={onTypePress}
-                  style={pickTypeLook}
+                  pressedStyle={styles.toolPressed}
+                  style={[styles.tool, styles.typeTool]}
                 >
                   <Text numberOfLines={1} style={styles.toolWords}>
                     {words.typeCode}
                   </Text>
-                </Pressable>
+                </TypeCodeButton>
               )}
             </View>
           )}
@@ -176,56 +85,20 @@ export function CodeScanner({
       </View>
     </Entrance>
   )
-
-  function pickTypeLook({ pressed }: PressState) {
-    return [styles.tool, styles.typeTool, pressed && styles.toolPressed]
-  }
-}
-
-interface PressState {
-  pressed: boolean
-}
-
-// A camera tells when it sees a code, but not when the code has gone. Without
-// news for a moment, the frame goes home and searches again.
-function useCodeInSight(
-  code: ScannedCode | null,
-  status: CodeScannerStatus,
-): ScannedCode | null {
-  const [lostCode, setLostCode] = useState<ScannedCode | null>(null)
-
-  useEffect(
-    function loseOldCode() {
-      if (code == null || status != 'searching') {
-        return
-      }
-
-      const timer = setTimeout(setLostCode, LOST_MILLISECONDS, code)
-
-      return function stopWaiting() {
-        clearTimeout(timer)
-      }
-    },
-    [code, status],
-  )
-
-  if (status == 'searching' && code == lostCode) {
-    return null
-  }
-
-  return code
 }
 
 interface FrameOverCameraProps {
-  size: ViewSize
+  size: { width: number; height: number }
   code: ScannedCode | null
   status: CodeScannerStatus
 }
 
+// The dark around the code, the brackets at its corners and the answer in it.
 function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const frame = useMovingFrame(pickFrame({ size, code, status }))
+  const target = pickFrame({ size, code, status }, ARM_SHARES)
+  const frame = useMovingFrame(target)
   const glow = useBreath(status == 'searching' && code == null)
 
   const { width, height } = size
@@ -363,22 +236,14 @@ function TorchButton({ isOn, label, onPress }: TorchButtonProps) {
     ink = design.viewerBackground
   }
 
-  function pickLook({ pressed }: PressState) {
-    return [
-      styles.tool,
-      styles.torch,
-      pressed && styles.toolPressed,
-      isOn && styles.torchOn,
-    ]
-  }
-
   return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="switch"
-      aria-checked={isOn}
+    <TorchSwitch
+      isOn={isOn}
+      label={label}
       onPress={onPress}
-      style={pickLook}
+      onStyle={styles.torchOn}
+      pressedStyle={styles.toolPressed}
+      style={[styles.tool, styles.torch]}
     >
       <Svg fill="none" height={26} viewBox="0 0 24 24" width={26}>
         <Path
@@ -397,7 +262,7 @@ function TorchButton({ isOn, label, onPress }: TorchButtonProps) {
           />
         )}
       </Svg>
-    </Pressable>
+    </TorchSwitch>
   )
 }
 
@@ -406,135 +271,7 @@ const SHADE_OPACITY = 0.46
 const BADGE_SIDE = 60
 const BADGE_MARK_SIDE = 32
 const TOOL_SIDE = 44
-const LOST_MILLISECONDS = 900
-const BREATH_MILLISECONDS = 1500
-const OPEN_ARM = 0.2
-const TOUCHING_ARM = 0.3
-const CLOSED_ARM = 0.5
-
-function pickFrame({ size, code, status }: FrameOverCameraProps): ScannerFrame {
-  let armShare = OPEN_ARM
-
-  if (code != null) {
-    armShare = TOUCHING_ARM
-  }
-
-  if (status == 'found') {
-    armShare = CLOSED_ARM
-  }
-
-  if (code == null) {
-    return { corners: placeRestingFrame(size), armShare }
-  }
-
-  const corners = readCodeCorners(code)
-
-  if (corners == null) {
-    return { corners: placeRestingFrame(size), armShare }
-  }
-
-  return { corners: makeRoomAround(corners), armShare }
-}
-
-function useMovingFrame(target: ScannerFrame): ScannerFrame {
-  const isMotionReduced = useReducedMotion()
-  const [shown, setShown] = useState(target)
-  const onScreen = useRef(target)
-
-  // The app hands over a new object with every picture of the camera.
-  const targetPlace = JSON.stringify(target)
-
-  const takeStep = useEffectEvent(function takeStep(milliseconds: number) {
-    const nextFrame = stepFrame({
-      shown: onScreen.current,
-      target,
-      milliseconds,
-    })
-
-    onScreen.current = nextFrame
-    setShown(nextFrame)
-
-    return nextFrame != target
-  })
-
-  useEffect(
-    function followTarget() {
-      if (targetPlace == '') {
-        return
-      }
-
-      let lastMoment: number | null = null
-      let animationFrame = requestAnimationFrame(moveOn)
-
-      function moveOn(moment: number) {
-        const milliseconds = moment - (lastMoment ?? moment - FIRST_STEP)
-        const isStillMoving = takeStep(milliseconds)
-
-        lastMoment = moment
-
-        if (isStillMoving) {
-          animationFrame = requestAnimationFrame(moveOn)
-        }
-      }
-
-      return function stopFollowing() {
-        cancelAnimationFrame(animationFrame)
-      }
-    },
-    [targetPlace],
-  )
-
-  if (isMotionReduced) {
-    return target
-  }
-
-  return shown
-}
-
-const FIRST_STEP = 16
-
-function useBreath(isBreathing: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
-  const timeScale = useTimeScale()
-  const glow = useAnimatedValue(1)
-
-  useEffect(
-    function breathe() {
-      if (isBreathing == false || isMotionReduced) {
-        const wake = Animated.timing(glow, {
-          toValue: 1,
-          duration: 120 * timeScale,
-          useNativeDriver: canUseNativeDriver(),
-        })
-
-        wake.start()
-        return
-      }
-
-      const breath = {
-        duration: BREATH_MILLISECONDS,
-        easing: Easing.inOut(Easing.sin),
-        useNativeDriver: canUseNativeDriver(),
-      }
-
-      const breathing = Animated.loop(
-        Animated.sequence([
-          Animated.timing(glow, { ...breath, toValue: 0.55 }),
-          Animated.timing(glow, { ...breath, toValue: 1 }),
-        ]),
-      )
-
-      breathing.start()
-
-      return function stopBreathing() {
-        breathing.stop()
-      }
-    },
-    [glow, isBreathing, isMotionReduced, timeScale],
-  )
-
-  return glow
-}
+const ARM_SHARES = { open: 0.2, touching: 0.3, closed: 0.5 }
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

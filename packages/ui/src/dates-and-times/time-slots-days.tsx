@@ -8,13 +8,10 @@ import {
   Pressable,
   ScrollView,
   type ScrollViewInstance,
-  StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { useDesign } from '../design/design-provider'
 import type { Direction } from '../design/direction'
-import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
 import { FirstFrameRules } from '../device/first-frame-rules'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -25,6 +22,7 @@ import { MovingMarker } from '../motion/moving-marker'
 import { readRestingGoal } from '../motion/moving-marker-shape'
 import { Text } from '../words-and-labels/text'
 import { CalendarCell } from './calendar-cell'
+import { useTimeSlotsLooks } from './time-slots-looks'
 import {
   DAY_GAP,
   type DayRoom,
@@ -62,7 +60,7 @@ export function TimeSlotsDays({
   words,
   onDayPress,
 }: TimeSlotsDaysProps) {
-  const styles = useStyles(createStyles)
+  const styles = useTimeSlotsLooks()
   const design = useDesign()
   const locale = useLocale()
   const isRightToLeft = useRightToLeft()
@@ -256,21 +254,21 @@ export function TimeSlotsDays({
     )
   }
 
-  let backColor = design.foreground
-  let onColor = design.foreground
+  let backColor = styles.arrowSign.color
+  let onColor = styles.arrowSign.color
   const canGoBack = offset > MARK_ROOM
   const canGoOn = needsRules || offset < lastOffset - MARK_ROOM
 
   if (canGoBack == false) {
-    backColor = design.mutedForeground
+    backColor = styles.restingArrowSign.color
   }
 
   if (canGoOn == false) {
-    onColor = design.mutedForeground
+    onColor = styles.restingArrowSign.color
   }
 
   return (
-    <View id={ids.frameId} style={styles.frame}>
+    <View id={ids.frameId} style={styles.daysFrame}>
       {needsRules && (
         <FirstFrameRules rules={writeDayStepRules(ids, days.length)} />
       )}
@@ -358,7 +356,7 @@ export function TimeSlotsDays({
 // Three short lines for the morning, the afternoon and the evening. Ink means
 // there is room, a pale line means it is taken, and no line means no times.
 export function DayRoomMarks({ rooms }: { rooms: readonly DayRoom[] }) {
-  const styles = useStyles(createStyles)
+  const styles = useTimeSlotsLooks()
 
   return (
     <View style={styles.marks}>
@@ -367,7 +365,7 @@ export function DayRoomMarks({ rooms }: { rooms: readonly DayRoom[] }) {
           <View
             key={part}
             style={[
-              styles.mark,
+              styles.roomMark,
               room == 'free' && styles.freeMark,
               room == 'full' && styles.fullMark,
             ]}
@@ -431,102 +429,3 @@ function pickPhoneDirection(direction: Direction) {
 
   return { direction }
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    frame: {
-      gap: design.captionGap,
-    },
-    header: {
-      minHeight: 44,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-    },
-    month: {
-      flexShrink: 1,
-      color: design.foreground,
-      fontSize: design.bodySize,
-      fontWeight: '600',
-    },
-    arrows: {
-      flexDirection: 'row',
-      // The marks stand at the edge, and their touch room goes past it.
-      marginEnd: -12,
-    },
-    arrow: {
-      width: 44,
-      height: 44,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: design.radiusMedium,
-    },
-    restingArrow: {
-      opacity: design.disabledOpacity,
-    },
-    scroller: {
-      flexGrow: 0,
-    },
-    row: {
-      flexDirection: 'row',
-      gap: DAY_GAP,
-    },
-    marker: {
-      backgroundColor: design.secondary,
-    },
-    cell: {
-      alignItems: 'center',
-      gap: 3,
-      paddingTop: 9,
-      paddingBottom: 10,
-      borderWidth: 1,
-      borderColor: design.transparent,
-      borderRadius: design.radiusLarge,
-      borderCurve: 'continuous',
-      ...drawInsideRing(design.radiusLarge, 3),
-    },
-    shownCell: {
-      backgroundColor: design.secondary,
-    },
-    chosenCell: {
-      borderColor: design.ring,
-    },
-    weekday: {
-      color: design.mutedForeground,
-      fontSize: 12,
-      lineHeight: 16,
-    },
-    number: {
-      color: design.foreground,
-      fontSize: 17,
-      fontWeight: '600',
-      fontVariant: ['tabular-nums'],
-      lineHeight: 22,
-    },
-    quietNumber: {
-      color: design.mutedForeground,
-      fontWeight: '400',
-    },
-    marks: {
-      flexDirection: 'row',
-      gap: 2,
-      paddingTop: 3,
-    },
-    mark: {
-      width: 7,
-      height: 3,
-      borderRadius: 1.5,
-    },
-    freeMark: {
-      backgroundColor: design.primaryInk,
-    },
-    fullMark: {
-      backgroundColor: design.switchTrack,
-      opacity: 0.6,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)

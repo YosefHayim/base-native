@@ -1,262 +1,45 @@
-import { useState } from 'react'
-import {
-  type LayoutChangeEvent,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import {
-  prepareStyles,
-  useStyles,
-  useVibration,
-} from '../design/design-provider'
-import { useLocale } from '../design/locale'
+import { StyleSheet, View } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { scrollsUpAndDown } from '../device/web-touches'
-import { useGlidingMinute } from '../hooks/use-gliding-minute'
-import { useMinuteSlider } from '../hooks/use-minute-slider'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import {
-  keepInDay,
-  measureSunHeight,
-  writeTime,
-} from '../maps-and-places/sun-path-day'
-import { pickSkyLight } from '../maps-and-places/sun-path-light'
 import { Text } from '../words-and-labels/text'
+import type { TideTurn } from './tide-chart-heights'
 import {
-  findNextTurn,
-  listStretches,
-  listTurns,
-  readTideHeight,
-  readTideMovement,
-  readTideScale,
-  type TideReading,
-  type TideTurn,
-} from './tide-chart-heights'
-import { DAY_MARGIN, STAFF_ROOM, TideScene } from './tide-chart-scene'
+  pickSkyInk,
+  placeTime,
+  type TideChartProps,
+  type TideChartState,
+  TideSky,
+  TurnPress,
+  useTideChart,
+  writeShownTime,
+} from './tide-chart-parts'
+import { DAY_MARGIN, STAFF_ROOM } from './tide-chart-scene'
 
 export type { TideReading, TideTurnKind } from './tide-chart-heights'
-export type TideChartSize = 'sm' | 'md' | 'lg'
+export type { TideChartSize } from './tide-chart-parts'
+export type { TideChartWords } from './tide-chart-words'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    tideChart: TideChartWords
-  }
+const TIME_WIDTH = 72
+
+// How high the picture is, and where high and low water stand in it.
+const SCENE_SIZES = {
+  sm: { height: 160, highLine: 62, lowLine: 142 },
+  md: { height: 220, highLine: 70, lowLine: 198 },
+  lg: { height: 290, highLine: 80, lowLine: 262 },
 }
 
-export interface TideChartWords {
-  tideOfDay: string
-  highTide: string
-  lowTide: string
-  rising: string
-  falling: string
-  steady: string
-  risingUntil: (time: string) => string
-  fallingUntil: (time: string) => string
-  noHeight: string
-  noTides: string
-}
-
-const englishWords = {
-  highTide: 'High tide',
-  lowTide: 'Low tide',
-  rising: 'Rising',
-  falling: 'Falling',
-  steady: 'Steady',
-  risingUntil(time: string) {
-    return `Rising until ${time}`
-  },
-  fallingUntil(time: string) {
-    return `Falling until ${time}`
-  },
-  noHeight: 'No reading for this time',
-  noTides: 'No tide times for this day',
-  // Only heard, with a screen reader.
-  tideOfDay: 'Tide of the day',
-}
-
-interface TideChartProps {
-  readings: readonly TideReading[]
-  value?: number
-  defaultValue?: number
-  onValueChange?: (minute: number) => void
-  sunrise?: number
-  sunset?: number
-  longestGap?: number
-  step?: number
-  size?: TideChartSize
-  label?: string
-  words?: Partial<TideChartWords>
-  formatTime?: (minute: number) => string
-  formatHeight?: (height: number) => string
-  style?: StyleProp<ViewStyle>
-}
-
-interface TurnButtonProps {
-  turn: TideTurn
-  isChosen: boolean
-  name: string
-  time: string
-  height: string
-  onChoose: (minute: number) => void
-}
-
-export function TideChart({
-  readings,
-  value,
-  defaultValue = 720,
-  onValueChange,
-  sunrise,
-  sunset,
-  longestGap = SEVEN_HOURS,
-  step = 10,
-  size = 'md',
-  label,
-  words: passedWords,
-  formatTime = writeTime,
-  formatHeight: passedFormatHeight,
-  style,
-}: TideChartProps) {
+export function TideChart(settings: TideChartProps) {
+  const { size = 'md', sunrise, sunset, style } = settings
   const styles = useStyles(createStyles)
-  const vibrate = useVibration()
-  const locale = useLocale()
-  const isRightToLeft = useRightToLeft()
-  const words = useWords('tideChart', englishWords, {
-    ...passedWords,
-    tideOfDay: label ?? passedWords?.tideOfDay,
-  })
-  const [currentMinute, setCurrentMinute] = useOwnValue(
-    value,
-    defaultValue,
-    onValueChange,
-  )
-  const [width, setWidth] = useState(FIRST_WIDTH)
-
-  const stretches = listStretches(readings, longestGap)
-  const turns = listTurns(stretches)
-  const scale = readTideScale(stretches)
-  const hasTides = stretches.length > 0
-
-  const minute = keepInDay(currentMinute)
-  const height = readTideHeight(minute, stretches)
-  const formatHeight = passedFormatHeight ?? writeMeters
-  const statusWords = describeStatus()
-
-  const { isDragging, sliderSettings, frameTouches } = useMinuteSlider({
-    minute,
-    step,
-    width,
-    isRightToLeft,
-    endRoom: STAFF_ROOM,
-    label: words.tideOfDay,
-    spokenMoment: describeMoment(),
-    onMinuteChange: changeMinute,
-  })
-  const shownMinute = useGlidingMinute(minute, isDragging)
+  const tide = useTideChart(settings)
   const sceneSize = SCENE_SIZES[size]
 
-  function writeMeters(meters: number) {
-    const writtenMeters = meters.toLocaleString(locale, {
-      numberingSystem: 'latn',
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1,
-    })
-
-    return `${writtenMeters} m`
-  }
-
-  function writeMark(mark: number) {
-    return mark.toLocaleString(locale, {
-      numberingSystem: 'latn',
-      useGrouping: false,
-    })
-  }
-
-  function describeStatus() {
-    const turnNow = turns.find(function isNow(turn) {
-      return turn.minute == minute
-    })
-    const nextTurn = findNextTurn(minute, stretches)
-
-    if (turnNow != null) {
-      return nameTurn(turnNow)
-    }
-
-    switch (readTideMovement(minute, stretches)) {
-      case 'rising':
-        if (nextTurn == null) {
-          return words.rising
-        }
-
-        return words.risingUntil(formatTime(nextTurn.minute))
-
-      case 'falling':
-        if (nextTurn == null) {
-          return words.falling
-        }
-
-        return words.fallingUntil(formatTime(nextTurn.minute))
-
-      case 'still':
-        return words.steady
-
-      default:
-        return words.noHeight
-    }
-  }
-
-  function describeMoment() {
-    if (height == null) {
-      return `${formatTime(minute)}, ${statusWords}`
-    }
-
-    return `${formatTime(minute)}, ${formatHeight(height)}, ${statusWords}`
-  }
-
-  function nameTurn({ kind }: TideTurn) {
-    if (kind == 'high') {
-      return words.highTide
-    }
-
-    return words.lowTide
-  }
-
-  function changeMinute(nextMinute: number) {
-    if (nextMinute == minute) {
-      return
-    }
-
-    const passedTurn = turns.some(function isPassed(turn) {
-      const earlier = Math.min(minute, nextMinute)
-      const later = Math.max(minute, nextMinute)
-
-      return (
-        turn.minute != minute && turn.minute >= earlier && turn.minute <= later
-      )
-    })
-
-    // At high and low tide the water holds still for a moment.
-    if (passedTurn) {
-      vibrate('tick')
-    }
-
-    setCurrentMinute(nextMinute)
-  }
-
-  function rememberWidth(event: LayoutChangeEvent) {
-    setWidth(event.nativeEvent.layout.width)
-  }
-
-  if (hasTides == false) {
+  if (tide.hasTides == false) {
     return (
       <View style={[styles.root, style]}>
         <View style={[styles.nothing, { height: sceneSize.height }]}>
-          <Text style={styles.nothingWords}>{words.noTides}</Text>
+          <Text style={styles.nothingWords}>{tide.words.noTides}</Text>
         </View>
         <View style={styles.moment}>
           <Text style={styles.height}>–</Text>
@@ -266,70 +49,38 @@ export function TideChart({
   }
 
   return (
-    <View style={[styles.root, style]} {...frameTouches}>
-      <View
-        accessible
-        onLayout={rememberWidth}
-        style={[styles.sky, { height: sceneSize.height }]}
-        {...sliderSettings}
+    <View style={[styles.root, style]} {...tide.frameTouches}>
+      <TideSky
+        sceneSize={sceneSize}
+        style={styles.sky}
+        sunrise={sunrise}
+        sunset={sunset}
+        tide={tide}
       >
-        <TideScene
-          isMirrored={isRightToLeft}
-          minute={shownMinute}
-          scale={scale}
-          size={sceneSize}
-          stretches={stretches}
-          sunrise={sunrise}
-          sunset={sunset}
-          turns={turns}
-          writeMark={writeMark}
-        />
-
         <View style={styles.times}>
-          <View
-            style={[
-              styles.time,
-              {
-                start: `${(shownMinute / MINUTES_IN_DAY) * 100}%`,
-                marginStart: placeTimeMargin(shownMinute),
-              },
-            ]}
-          >
+          <View style={[styles.time, placeTime(tide, TIME_WIDTH)]}>
             <Text
               numberOfLines={1}
               style={[
                 styles.timeWords,
-                { color: pickInk(shownMinute, sunrise, sunset) },
+                { color: pickSkyInk(tide, sunrise, sunset) },
               ]}
             >
-              {formatTime(keepInDay(shownMinute))}
+              {writeShownTime(tide)}
             </Text>
           </View>
         </View>
-      </View>
+      </TideSky>
 
       <View aria-hidden style={styles.moment}>
-        <Text style={styles.height}>
-          {height == null && '–'}
-          {height != null && formatHeight(height)}
-        </Text>
-        <Text style={styles.status}>{statusWords}</Text>
+        <Text style={styles.height}>{tide.writtenHeight}</Text>
+        <Text style={styles.status}>{tide.statusWords}</Text>
       </View>
 
-      {turns.length > 0 && (
+      {tide.turns.length > 0 && (
         <View style={styles.turns}>
-          {turns.map(function drawTurn(turn) {
-            return (
-              <TurnButton
-                height={formatHeight(turn.height)}
-                isChosen={turn.minute == minute}
-                key={turn.minute}
-                name={nameTurn(turn)}
-                onChoose={changeMinute}
-                time={formatTime(turn.minute)}
-                turn={turn}
-              />
-            )
+          {tide.turns.map(function showTurn(turn) {
+            return <TurnButton key={turn.minute} tide={tide} turn={turn} />
           })}
         </View>
       )}
@@ -337,69 +88,22 @@ export function TideChart({
   )
 }
 
-function TurnButton({
-  turn,
-  isChosen,
-  name,
-  time,
-  height,
-  onChoose,
-}: TurnButtonProps) {
+// One high or low tide of the day. A press takes the water there.
+function TurnButton({ tide, turn }: { tide: TideChartState; turn: TideTurn }) {
   const styles = useStyles(createStyles)
-
-  function handlePress() {
-    onChoose(turn.minute)
-  }
+  const isChosen = turn.minute == tide.minute
 
   return (
-    <Pressable
-      accessibilityLabel={`${name}, ${time}, ${height}`}
-      accessibilityRole="button"
-      aria-pressed={isChosen}
-      onPress={handlePress}
+    <TurnPress
       style={[styles.turn, isChosen && styles.chosenTurn]}
+      tide={tide}
+      turn={turn}
     >
-      <Text style={styles.turnName}>{name}</Text>
-      <Text style={styles.turnTime}>{time}</Text>
-      <Text style={styles.turnName}>{height}</Text>
-    </Pressable>
+      <Text style={styles.turnName}>{tide.nameTurn(turn)}</Text>
+      <Text style={styles.turnTime}>{tide.formatTime(turn.minute)}</Text>
+      <Text style={styles.turnName}>{tide.formatHeight(turn.height)}</Text>
+    </TurnPress>
   )
-}
-
-const SEVEN_HOURS = 420
-const MINUTES_IN_DAY = 1440
-const TIME_WIDTH = 72
-const HIGH_SUN = 0.6
-
-// Only a finger needs the width, and it comes long after the first picture.
-const FIRST_WIDTH = 320
-
-const SCENE_SIZES = {
-  sm: { height: 160, highLine: 62, lowLine: 142 },
-  md: { height: 220, highLine: 70, lowLine: 198 },
-  lg: { height: 290, highLine: 80, lowLine: 262 },
-}
-
-function pickInk(
-  minute: number,
-  sunrise: number | undefined,
-  sunset: number | undefined,
-) {
-  if (sunrise == null || sunset == null) {
-    return pickSkyLight(HIGH_SUN).ink
-  }
-
-  return pickSkyLight(measureSunHeight(minute, { sunrise, sunset })).ink
-}
-
-// The time stands over the buoy, and at both ends of the day it stays inside.
-function placeTimeMargin(minute: number): number {
-  const dayShare = minute / MINUTES_IN_DAY
-  const roomForHalf = TIME_WIDTH / 2 - DAY_MARGIN + 4
-  const nearEdge = Math.max(0, 1 - dayShare * 6)
-  const nearEnd = Math.max(0, 1 - (1 - dayShare) * 6)
-
-  return -TIME_WIDTH / 2 + roomForHalf * (nearEdge - nearEnd)
 }
 
 function createStyles(design: Design) {

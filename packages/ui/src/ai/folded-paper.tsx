@@ -6,7 +6,7 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../design/touchmade'
 import { mixPaperTones } from './folded-paper-colors'
 import { createPaper, movePaper } from './folded-paper-motion'
 import {

@@ -5,13 +5,13 @@ import { kitFiles } from './kit-files.mjs'
 // These show only words and pictures, or a copy that takes no touch. Nobody can
 // open a list in them, so going back may close them at once.
 const WINDOWS_WITHOUT_FIELDS = [
-  'feature-tour.tsx',
-  'hint.tsx',
-  'image-viewer.tsx',
+  'feature-tour-parts.tsx',
+  'hint-parts.tsx',
+  'image-viewer-parts.tsx',
   'reaction-picker.tsx',
   'source-peek-card.tsx',
   'theme-spread-layer.tsx',
-  'thumb-menu.tsx',
+  'thumb-menu-parts.tsx',
 ]
 
 const windows = kitFiles.filter(function opensAWindow({ source }) {

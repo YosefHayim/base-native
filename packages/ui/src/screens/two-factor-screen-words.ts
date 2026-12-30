@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -120,4 +121,11 @@ export const englishTwoFactorScreenWords = {
   qrCode: 'QR code with your key',
   loadingKey: 'Making your key',
   recoveryCodes: 'Recovery codes',
+}
+
+// The words of the screen and of each of its areas.
+export function useTwoFactorWords(
+  passedWords: Partial<TwoFactorWords> | undefined,
+) {
+  return useWords('twoFactorScreen', englishTwoFactorScreenWords, passedWords)
 }

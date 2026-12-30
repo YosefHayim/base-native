@@ -1,370 +1,253 @@
-import { useMemo, useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { StyleSheet } from 'react-native'
+
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
+import { drawInsideRing } from '../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { SharedTimeSlotsLooks } from './time-slots-looks'
 import {
-  prepareStyles,
-  useStyles,
-  useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { type Clock, useTimeFormat } from './time-picker-words'
-import { TimeSlotsDays } from './time-slots-days'
-import {
-  findNearestFree,
-  isInComingWeek,
-  isPlacedFree,
-  keepOfferedSlots,
-  listSlotDays,
-  listSlotsOfDay,
-  type PlacedSlot,
-  placeSlots,
-  readDayFromKey,
-  type TimeSlot,
-} from './time-slots-rules'
-import { TimeSlotsTimes, TimeSlotsWaiting } from './time-slots-times'
-import { englishTimeSlotsWords, type TimeSlotsWords } from './time-slots-words'
-import { type SlotTimeZone, TimeSlotsZone } from './time-slots-zone'
-import { readDayKey } from './week-strip-days'
+  type TimeSlotsButton,
+  type TimeSlotsProps,
+  TimeSlotsRoot,
+} from './time-slots-parts'
+import { DAY_GAP } from './time-slots-rules'
 
 export type { TimeSlot } from './time-slots-rules'
 export type { SlotTimeZone } from './time-slots-zone'
 
-interface TimeSlotsProps {
-  slots: readonly TimeSlot[]
-  // The start of the chosen time.
-  value?: Date | null
-  defaultValue?: Date | null
-  onValueChange?: (start: Date) => void
-  defaultDay?: Date
-  onDayChange?: (day: Date) => void
-  minDate?: Date
-  maxDate?: Date
-  timeZones?: readonly SlotTimeZone[]
-  timeZone?: string
-  onTimeZoneChange?: (id: string) => void
-  clock?: Clock
-  busy?: boolean
-  failed?: boolean
-  onTryAgain?: () => void
-  words?: SomeWords<TimeSlotsWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-const noZones: readonly SlotTimeZone[] = []
-
-export function TimeSlots({
-  slots,
-  value,
-  defaultValue = null,
-  onValueChange,
-  defaultDay,
-  onDayChange,
-  minDate,
-  maxDate,
-  timeZones = noZones,
-  timeZone,
-  onTimeZoneChange,
-  clock,
-  busy = false,
-  failed = false,
-  onTryAgain,
-  words: passedWords,
-  style,
-  entrance,
-}: TimeSlotsProps) {
+export function TimeSlots(settings: TimeSlotsProps) {
   const styles = useStyles(createStyles)
-  const words = useWords('timeSlots', englishTimeSlotsWords, passedWords)
-  const format = useTimeFormat(clock)
-  const vibrate = useVibration()
-  const isInBuiltPage = useIsInBuiltPage()
-
-  const [chosenStart, setChosenStart] = useOwnValue(value, defaultValue)
-  const [zoneId, changeZoneId] = useOwnValue(
-    timeZone,
-    timeZones[0]?.id,
-    onTimeZoneChange,
-  )
-  const [openedKey, setOpenedKey] = useState(function openFirstDay() {
-    if (defaultDay == null) {
-      return ''
-    }
-
-    return readDayKey(defaultDay)
-  })
-
-  const shownZone = timeZones.find(function isShown(zone) {
-    return zone.id == zoneId
-  })
-
-  const allSlots = useMemo(
-    function placeAllSlots() {
-      return placeSlots(slots, zoneId)
-    },
-    [slots, zoneId],
-  )
-  const placedSlots = keepOfferedSlots({
-    placedSlots: allSlots,
-    minDate,
-    maxDate,
-  })
-
-  const days = listSlotDays({ placedSlots, minDate, maxDate })
-  const chosenTime = chosenStart?.getTime() ?? null
-  const chosenSlot = placedSlots.find(function isChosen({ slot }) {
-    return slot.start.getTime() == chosenTime
-  })
-  const shownKey = pickShownKey()
-  const slotsOfDay = listSlotsOfDay(placedSlots, shownKey)
-  const hasRoom = slotsOfDay.some(isPlacedFree)
-  const exampleSlot = chosenSlot ?? slotsOfDay.find(isPlacedFree)
-
-  // The website is built in another time zone than the one it is read in. So
-  // without a zone, a built page can't know the times yet.
-  const isWaiting = busy || (isInBuiltPage && zoneId == null)
-
-  function pickShownKey() {
-    if (openedKey != '') {
-      return openedKey
-    }
-
-    if (chosenSlot != null) {
-      return chosenSlot.dayKey
-    }
-
-    const firstFree = placedSlots.find(isPlacedFree)
-
-    if (firstFree != null) {
-      return firstFree.dayKey
-    }
-
-    if (days[0] != null) {
-      return readDayKey(days[0])
-    }
-
-    return ''
-  }
-
-  function openDay(dayKey: string) {
-    if (dayKey == shownKey) {
-      return
-    }
-
-    vibrate('tick')
-    setOpenedKey(dayKey)
-    onDayChange?.(readDayFromKey(dayKey))
-  }
-
-  function chooseTime({ slot, dayKey }: PlacedSlot) {
-    setChosenStart(slot.start)
-    setOpenedKey(dayKey)
-
-    if (slot.start.getTime() != chosenTime) {
-      vibrate('tick')
-      onValueChange?.(slot.start)
-    }
-  }
-
-  // The day stays with the times on it, although another place may call it
-  // Wednesday already.
-  function chooseZone(id: string) {
-    const [firstSlot] = slotsOfDay
-    let keptSlot = firstSlot?.slot
-
-    if (chosenSlot != null && chosenSlot.dayKey == shownKey) {
-      keptSlot = chosenSlot.slot
-    }
-
-    if (keptSlot != null) {
-      const [placedThere] = placeSlots([keptSlot], id)
-
-      setOpenedKey(placedThere?.dayKey ?? '')
-    }
-
-    changeZoneId(id)
-  }
-
-  function showTimes() {
-    if (failed) {
-      return (
-        <View accessibilityRole="alert" style={styles.message}>
-          <Text style={styles.messageTitle}>{words.failed}</Text>
-          {onTryAgain != null && (
-            <Button
-              entrance="none"
-              label={words.tryAgain}
-              onPress={onTryAgain}
-              variant="outline"
-            />
-          )}
-        </View>
-      )
-    }
-
-    if (isWaiting) {
-      return <TimeSlotsWaiting words={words} />
-    }
-
-    if (hasRoom == false) {
-      return (
-        <DayWithoutRoom
-          hasTimes={slotsOfDay.length > 0}
-          nearestFree={findNearestFree(placedSlots, shownKey)}
-          shownKey={shownKey}
-          words={words}
-          onOpenDay={openDay}
-        />
-      )
-    }
-
-    return (
-      <TimeSlotsTimes
-        chosenTime={chosenTime}
-        format={format}
-        slotsOfDay={slotsOfDay}
-        words={words}
-        onTimePress={chooseTime}
-      />
-    )
-  }
-
-  function nameView() {
-    if (failed) {
-      return 'failed'
-    }
-
-    if (isWaiting) {
-      return 'waiting'
-    }
-
-    return `${shownKey} ${zoneId}`
-  }
 
   return (
-    <Entrance preset={entrance} style={[styles.frame, style]}>
-      {days.length > 0 && isInBuiltPage && zoneId == null && (
-        <View style={styles.daysRoom} />
-      )}
-
-      {days.length > 0 && (isInBuiltPage == false || zoneId != null) && (
-        <TimeSlotsDays
-          chosenKey={chosenSlot?.dayKey ?? ''}
-          days={days}
-          isRoomKnown={isWaiting == false && failed == false}
-          placedSlots={placedSlots}
-          shownKey={shownKey}
-          words={words}
-          onDayPress={openDay}
-        />
-      )}
-
-      <CrossFade name={nameView()}>{showTimes()}</CrossFade>
-
-      {shownZone != null && (
-        <TimeSlotsZone
-          exampleSlot={exampleSlot?.slot ?? null}
-          format={format}
-          shownZone={shownZone}
-          timeZones={timeZones}
-          words={words}
-          onChoose={chooseZone}
-        />
-      )}
-    </Entrance>
+    <SharedTimeSlotsLooks.Provider value={styles}>
+      {/* The days in a row, the times of one day, and the time zone below. */}
+      <TimeSlotsRoot {...settings} showButton={showButton} />
+    </SharedTimeSlotsLooks.Provider>
   )
 }
 
-interface DayWithoutRoomProps {
-  hasTimes: boolean
-  nearestFree: PlacedSlot | null
-  shownKey: string
-  words: TimeSlotsWords
-  onOpenDay: (dayKey: string) => void
+function showButton(button: TimeSlotsButton) {
+  return <Button {...button} entrance="none" variant="outline" />
 }
 
-// A full day never is a dead end: it leads to the next free time.
-function DayWithoutRoom({
-  hasTimes,
-  nearestFree,
-  shownKey,
-  words,
-  onOpenDay,
-}: DayWithoutRoomProps) {
-  const styles = useStyles(createStyles)
-  const locale = useLocale()
-  let title = words.noTimes
+// The space between two times.
+const HALF_GAP = 4
 
-  if (hasTimes) {
-    title = words.fullDay
-  }
+// The pieces of the picker read these looks by their names.
+/* eslint-disable react-native/no-unused-styles */
+export function createStyles(design: Design) {
+  const timeHeight = Math.max(design.controlHeight, 44)
 
-  if (nearestFree == null) {
-    return (
-      <View style={styles.message}>
-        <Text style={styles.messageTitle}>{title}</Text>
-        <Text style={styles.messageLine}>{words.nothingFree}</Text>
-        <Announcement words={title} />
-      </View>
-    )
-  }
-
-  let line = words.nextFree
-
-  if (nearestFree.dayKey < shownKey) {
-    line = words.earlierFree
-  }
-
-  let dayName = new Intl.DateTimeFormat(locale, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-  })
-
-  if (isInComingWeek(nearestFree.dayKey, shownKey)) {
-    dayName = new Intl.DateTimeFormat(locale, { weekday: 'long' })
-  }
-
-  const freeDay = dayName.format(readDayFromKey(nearestFree.dayKey))
-
-  function openFreeDay() {
-    if (nearestFree != null) {
-      onOpenDay(nearestFree.dayKey)
-    }
-  }
-
-  return (
-    <View style={styles.message}>
-      <Text style={styles.messageTitle}>{title}</Text>
-      <Button
-        entrance="none"
-        label={line.replace('{day}', freeDay)}
-        onPress={openFreeDay}
-        style={styles.nextButton}
-        variant="outline"
-      />
-      <Announcement words={title} />
-    </View>
-  )
-}
-
-function createStyles(design: Design) {
   const styles = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: design.dialogGap,
     },
+
+    // The month and its two arrows above the days.
+    daysFrame: {
+      gap: design.captionGap,
+    },
+    // Holds the room of the days while they are not known yet.
     daysRoom: {
       height: 128,
     },
+    header: {
+      minHeight: 44,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    month: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.bodySize,
+      fontWeight: '600',
+    },
+    arrows: {
+      flexDirection: 'row',
+      // The marks stand at the edge, and their touch room goes past it.
+      marginEnd: -12,
+    },
+    arrow: {
+      width: 44,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: design.radiusMedium,
+    },
+    restingArrow: {
+      opacity: design.disabledOpacity,
+    },
+    arrowSign: {
+      color: design.foreground,
+    },
+    restingArrowSign: {
+      color: design.mutedForeground,
+    },
+
+    // The days.
+    scroller: {
+      flexGrow: 0,
+    },
+    row: {
+      flexDirection: 'row',
+      gap: DAY_GAP,
+    },
+    // Slides behind the open day.
+    marker: {
+      backgroundColor: design.secondary,
+    },
+    cell: {
+      alignItems: 'center',
+      gap: 3,
+      paddingTop: 9,
+      paddingBottom: 10,
+      borderWidth: 1,
+      borderColor: design.transparent,
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+      ...drawInsideRing(design.radiusLarge, 3),
+    },
+    shownCell: {
+      backgroundColor: design.secondary,
+    },
+    chosenCell: {
+      borderColor: design.ring,
+    },
+    weekday: {
+      color: design.mutedForeground,
+      fontSize: 12,
+      lineHeight: 16,
+    },
+    number: {
+      color: design.foreground,
+      fontSize: 17,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+      lineHeight: 22,
+    },
+    quietNumber: {
+      color: design.mutedForeground,
+      fontWeight: '400',
+    },
+    // The three marks under a day: morning, afternoon and evening.
+    marks: {
+      flexDirection: 'row',
+      gap: 2,
+      paddingTop: 3,
+    },
+    roomMark: {
+      width: 7,
+      height: 3,
+      borderRadius: 1.5,
+    },
+    freeMark: {
+      backgroundColor: design.primaryInk,
+    },
+    fullMark: {
+      backgroundColor: design.switchTrack,
+      opacity: 0.6,
+    },
+
+    // The times of one day, under Morning, Afternoon and Evening.
+    parts: {
+      gap: design.dialogGap,
+    },
+    part: {
+      gap: design.actionGap,
+    },
+    heading: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: design.actionGap,
+    },
+    headingWords: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      fontWeight: '500',
+      lineHeight: 18,
+    },
+    sign: {
+      flexDirection: 'row',
+      gap: 2,
+    },
+    headingMark: {
+      width: 7,
+      height: 3,
+      borderRadius: 1.5,
+      backgroundColor: design.switchTrack,
+      opacity: 0.6,
+    },
+    ownHeadingMark: {
+      backgroundColor: design.primaryInk,
+      opacity: 1,
+    },
+    times: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      margin: -HALF_GAP,
+    },
+    timePlace: {
+      padding: HALF_GAP,
+    },
+    time: {
+      height: timeHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 4,
+      borderWidth: 1,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      borderCurve: 'continuous',
+      backgroundColor: design.background,
+    },
+    takenTime: {
+      borderColor: design.transparent,
+      backgroundColor: design.accent,
+      opacity: 0.6,
+    },
+    chosenTime: {
+      borderColor: design.primary,
+      backgroundColor: design.primary,
+    },
+    clock: {
+      color: design.foreground,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+      fontVariant: ['tabular-nums'],
+      lineHeight: 18,
+    },
+    takenClock: {
+      color: design.mutedForeground,
+      fontWeight: '400',
+      textDecorationLine: 'line-through',
+    },
+    chosenClock: {
+      color: design.primaryForeground,
+    },
+    // "2 left", inside a time.
+    left: {
+      color: design.mutedForeground,
+      fontSize: 11,
+      lineHeight: 13,
+    },
+    chosenLeft: {
+      color: design.primaryForeground,
+      opacity: 0.8,
+    },
+    waitingHeading: {
+      width: 72,
+      height: 14,
+      marginVertical: 2,
+    },
+    waitingPlace: {
+      width: '33.333%',
+    },
+    waitingTime: {
+      height: timeHeight,
+    },
+
+    // A day without a free time, or times that failed to load.
     message: {
       minHeight: 132,
       alignItems: 'center',
@@ -387,6 +270,33 @@ function createStyles(design: Design) {
     nextButton: {
       maxWidth: '100%',
       minHeight: 44,
+    },
+
+    // The time zone below the times.
+    zonePlace: {
+      alignItems: 'flex-start',
+    },
+    zoneLine: {
+      minHeight: 44,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: design.actionGap,
+      borderRadius: design.radiusMedium,
+    },
+    zoneWords: {
+      flexShrink: 1,
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+    zoneSign: {
+      color: design.mutedForeground,
+    },
+    zoneName: {
+      flex: 1,
+    },
+    zoneTime: {
+      fontVariant: ['tabular-nums'],
     },
   })
 

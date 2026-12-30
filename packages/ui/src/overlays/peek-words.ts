@@ -35,6 +35,26 @@ interface SoftShape {
   strength: number
 }
 
+export interface PeekControlWords {
+  hidden: string
+  reveal: string
+  hide: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module '../design/language' {
+  interface WordsOfControls {
+    peek: PeekControlWords
+  }
+}
+
+export const englishWords = {
+  // Only heard, with a screen reader.
+  hidden: 'Hidden',
+  reveal: 'Reveal',
+  hide: 'Hide',
+}
+
 // The drawing over hidden words knows how many letters a word has, and nothing
 // about which letters they are.
 export function describeSoftShapes(letterCount: number): SoftShape[] {
