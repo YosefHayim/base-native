@@ -1,0 +1,97 @@
+{
+  "title": "React Native components you copy into your app",
+  "introduction": "{components} free, open source components and screens for Expo. Press anything below",
+  "browse": "Browse components",
+  "command": "npx touchmade add button",
+  "assistants": {
+    "line": "Works with the assistant you already use",
+    "label": "AI assistants",
+    "list": [
+      { "name": "Claude", "icon": "claude" },
+      { "name": "ChatGPT", "icon": "chatgpt" },
+      { "name": "Cursor", "icon": "cursor" },
+      { "name": "GitHub Copilot", "icon": "copilot" },
+      { "name": "Gemini", "icon": "gemini" },
+      { "name": "v0", "icon": "v0" },
+      { "name": "Lovable", "icon": "lovable" },
+      { "name": "Grok", "icon": "grok" },
+      { "name": "Perplexity", "icon": "perplexity" },
+      { "name": "DeepSeek", "icon": "deepseek" },
+      { "name": "Mistral", "icon": "mistral" },
+      { "name": "Qwen", "icon": "qwen" },
+      { "name": "Kimi", "icon": "kimi" }
+    ]
+  },
+  "bench": {
+    "label": "Try the kit on one phone",
+    "feel": "How a press feels",
+    "color": "Brand color",
+    "corners": "Corners",
+    "darkScreen": "Dark screen",
+    "light": "Stage light",
+    "voice": "Voice orb",
+    "pay": "Slide to pay €48",
+    "paid": "Paid",
+    "screens": "Screen on the phone",
+    "signIn": "Sign in",
+    "checkout": "Checkout",
+    "call": "Call"
+  },
+  "colors": [
+    { "name": "Blue", "color": "#2b50e2" },
+    { "name": "Violet", "color": "#7c3aed" },
+    { "name": "Green", "color": "#0f9d6e" },
+    { "name": "Orange", "color": "#e4572e" },
+    { "name": "Pink", "color": "#db2777" }
+  ],
+  "corners": [
+    { "name": "Square", "value": "square" },
+    { "name": "Soft", "value": "soft" },
+    { "name": "Round", "value": "round" }
+  ],
+  "signInScreen": {
+    "title": "Welcome back",
+    "line": "Sign in to Kiln",
+    "email": "Email",
+    "placeholder": "you@example.com",
+    "button": "Continue with email",
+    "google": "Continue with Google",
+    "apple": "Continue with Apple",
+    "github": "Continue with GitHub",
+    "microsoft": "Continue with Microsoft",
+    "discord": "Continue with Discord"
+  },
+  "groups": {
+    "title": "Everything an app needs",
+    "line": "Open a group and play with each part"
+  },
+  "ask": {
+    "title": "Ask your AI assistant to add it",
+    "line": "Any assistant that can run a command in your project adds the component and connects it to your code",
+    "requests": [
+      {
+        "text": "Add a date picker to my booking form",
+        "command": "npx touchmade add date-picker",
+        "part": "calendar"
+      },
+      {
+        "text": "Give my support page a chat box",
+        "command": "npx touchmade add chat-input",
+        "part": "chat"
+      },
+      {
+        "text": "Let people rate their order",
+        "command": "npx touchmade add rating-stars",
+        "part": "rating"
+      }
+    ],
+    "label": "An example of a request"
+  },
+  "booking": {
+    "title": "Booking app template",
+    "line": "An app for the clients, an app for the owner and all of the source code, built with these free components. We are still making it, so nothing is on sale yet",
+    "price": "$99",
+    "priceLine": "once for the first 10 buyers, then $149",
+    "button": "See the Booking template"
+  }
+}

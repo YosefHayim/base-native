@@ -71,7 +71,8 @@ function WebsiteFrame({ children }: DocsShellProps) {
   })
 
   const isMenuOpen = menuOpenedOn == pathname
-  const isFrontPage = pathname == '/'
+  // "/next" is the front page that is still being decided.
+  const isFrontPage = pathname == '/' || pathname == '/next'
   const isPricingPage = pathname == '/pricing'
   // These two go under the header and have no list beside them.
   const isWidePage = isFrontPage || isPricingPage
