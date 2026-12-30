@@ -14,17 +14,17 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import packageDetails from '../package.json'
-import { listExports } from '../scripts/package-exports.mjs'
+import packageDetails from '../package.json' with { type: 'json' }
+import { listExports } from '../scripts/package-exports.ts'
 import {
   copyComponents,
   listPublishedNames,
   planComponentCopies,
 } from './component-copies.mjs'
 import {
-  listComponentFiles,
+  findComponentFile,
+  listKnownComponentFiles,
   listVersions,
-  pickComponentFile,
 } from './component-files.mjs'
 
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))
@@ -36,6 +36,7 @@ const publishedNames = listPublishedNames()
 const require = createRequire(import.meta.url)
 
 // Node finds a file of this package the way an app does.
+/** @param {string} importName */
 function isPublished(importName) {
   try {
     require.resolve(importName)
@@ -59,6 +60,10 @@ afterEach(function removeApp() {
   rmSync(app, { recursive: true, force: true })
 })
 
+/**
+ * @param {string} path
+ * @param {string} content
+ */
 function writeAppFile(path, content) {
   const file = join(app, path)
 
@@ -66,10 +71,12 @@ function writeAppFile(path, content) {
   writeFileSync(file, content)
 }
 
+/** @param {string} fileName */
 function readComponent(fileName) {
   return readFileSync(join(componentsFolder, fileName), 'utf8')
 }
 
+/** @param {...string} names */
 function add(...names) {
   return copyComponents({
     names,
@@ -78,6 +85,7 @@ function add(...names) {
   })
 }
 
+/** @param {...string} words */
 function runTouchmade(...words) {
   return spawnSync(process.execPath, [commandFile, ...words], {
     cwd: app,
@@ -86,14 +94,16 @@ function runTouchmade(...words) {
 }
 
 // A component and its versions for one platform.
+/** @param {string} name */
 function listOwnFileNames(name) {
-  const folder = dirname(pickComponentFile(name, sourceDirectory))
+  const folder = dirname(findComponentFile(name, sourceDirectory))
 
   return listVersions(folder, name).map(function readFileName(filePath) {
     return basename(filePath)
   })
 }
 
+/** @param {string} code */
 function listImportsOfPackage(code) {
   return code
     .split(" from '")
@@ -106,6 +116,7 @@ function listImportsOfPackage(code) {
     })
 }
 
+/** @param {string} name */
 function listCopies(name) {
   return planComponentCopies({
     names: [name],
@@ -167,7 +178,7 @@ describe('a new app', function describeNewApp() {
 
     const [confirmButton] = listCopies('confirm-button')
 
-    expect(confirmButton.copyState).toBe('same')
+    expect(confirmButton?.copyState).toBe('same')
   })
 
   test('uses its own copy, also when that imports nothing from the package', function ownLeafWins() {
@@ -177,7 +188,7 @@ describe('a new app', function describeNewApp() {
     const [videoPlayer] = listCopies('video-player')
 
     expect(readComponent('aspect-ratio.tsx')).not.toContain(" from 'touchmade/")
-    expect(videoPlayer.content).toContain("'./aspect-ratio'")
+    expect(videoPlayer?.content).toContain("'./aspect-ratio'")
   })
 
   test('gets a newer package when its own is older than the command', function newerPackage() {
@@ -187,6 +198,16 @@ describe('a new app', function describeNewApp() {
     const { stdout } = runTouchmade('add', 'checkbox', '--no-install')
 
     expect(stdout).toContain(`npm add touchmade@${packageDetails.version}`)
+  })
+
+  test('still adds when the installed package.json is broken', function brokenPackage() {
+    writeAppFile('package.json', '{"dependencies":{"touchmade":"^0.1.0"}}')
+    writeAppFile('node_modules/touchmade/package.json', 'half a file')
+
+    const { status } = runTouchmade('add', 'checkbox', '--no-install')
+
+    expect(status).toBe(0)
+    expect(existsSync(join(componentsFolder, 'checkbox.tsx'))).toBe(true)
   })
 
   test('points earlier copies to a newly added button', function pointsEarlier() {
@@ -252,7 +273,7 @@ describe('an app from version 4', function describeVersion4() {
 
     add('button')
 
-    const wantedFiles = listComponentFiles(sourceDirectory, 'button')
+    const wantedFiles = listKnownComponentFiles(sourceDirectory, 'button')
     const copiedFiles = readdirSync(componentsFolder, {
       recursive: true,
       withFileTypes: true,
@@ -273,13 +294,17 @@ test('the copied moving number imports only what the package shares', function c
     destinationDirectory: join(sourceDirectory, 'an-app-that-is-not-there'),
   })
 
+  if (copy == null) {
+    throw new Error('moving-number has no copy')
+  }
+
   const packageImports = copy.content
     .split('\n')
     .filter(function takesFromThePackage(line) {
       return line.includes("from 'touchmade/")
     })
     .map(function readImportName(line) {
-      return line.split("'")[1]
+      return line.split("'")[1] ?? ''
     })
 
   const missingImports = packageImports.filter(function isMissing(importName) {

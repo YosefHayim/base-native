@@ -16,8 +16,27 @@ const PACKAGES_THAT_MATTER = [
 
 const FACT_NAME_WIDTH = 18
 
+/**
+ * @typedef {object} AppReport
+ * @property {string} touchmade
+ * @property {string} app
+ * @property {string | null} settingsFile
+ * @property {string} componentsFolder
+ * @property {{ [packageName: string]: unknown }} packages
+ * @property {string[]} components
+ * @property {string[]} changedFiles
+ */
+
 // What this app has of Touchmade. Every version is null when the app doesn't
 // name that package.
+/**
+ * @param {object} appToReport
+ * @param {string} appToReport.folder
+ * @param {string} appToReport.place
+ * @param {string} appToReport.sourceDirectory
+ * @param {string} appToReport.kitVersion
+ * @returns {AppReport}
+ */
 export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
   const appRoot = findAppRoot(folder)
   const packages = readPackagesOfApp(appRoot)
@@ -33,7 +52,7 @@ export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
         destinationDirectory: place,
       })
 
-      return existsSync(destination)
+      return destination != null && existsSync(destination)
     })
 
   const copies = planComponentCopies({
@@ -49,9 +68,12 @@ export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
       return path
     })
 
-  const versions = PACKAGES_THAT_MATTER.map(function readVersion(name) {
-    return [name, packages?.[name] ?? null]
-  })
+  const versions = PACKAGES_THAT_MATTER.map(
+    /** @returns {[string, unknown]} */
+    function readVersion(name) {
+      return [name, packages?.[name] ?? null]
+    },
+  )
 
   return {
     touchmade: kitVersion,
@@ -64,7 +86,9 @@ export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
   }
 }
 
+/** @param {AppReport} report */
 export function printReport(report) {
+  /** @type {[string, unknown][]} */
   const facts = [
     ['This command', report.touchmade],
     ['App', report.app],

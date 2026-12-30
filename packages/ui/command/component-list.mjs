@@ -4,12 +4,25 @@ import { readFileSync } from 'node:fs'
 // writes this file: pnpm --filter preview facts
 const LIST_FILE = new URL('./component-list.json', import.meta.url)
 
+/**
+ * @typedef {object} ComponentFacts
+ * @property {string} name
+ * @property {string} title
+ * @property {string} group
+ * @property {string} description
+ * @property {string} page
+ */
+
 export function readComponentList() {
-  return JSON.parse(readFileSync(LIST_FILE, 'utf8'))
+  /** @type {ComponentFacts[]} */
+  const components = JSON.parse(readFileSync(LIST_FILE, 'utf8'))
+
+  return components
 }
 
 const BETWEEN_WORDS = ['-', ',', '.', ':', '(', ')', '/']
 
+/** @param {string} text */
 function splitWords(text) {
   let words = text.toLowerCase()
 
@@ -21,6 +34,10 @@ function splitWords(text) {
 }
 
 // "ring" finds "rings" and not "brings".
+/**
+ * @param {string} text
+ * @param {string} searchedWord
+ */
 function hasWord(text, searchedWord) {
   return splitWords(text).some(function startsTheSame(word) {
     return word.startsWith(searchedWord)
@@ -28,6 +45,7 @@ function hasWord(text, searchedWord) {
 }
 
 // The components that have every word, first the ones with a word in the name.
+/** @param {string} query */
 export function searchComponents(query) {
   const searchedWords = splitWords(query)
 
@@ -40,6 +58,7 @@ export function searchComponents(query) {
     })
   })
 
+  /** @param {ComponentFacts} component */
   function hasWordInName({ name }) {
     return searchedWords.some(function isInName(word) {
       return hasWord(name, word)

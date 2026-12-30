@@ -23,12 +23,12 @@
   "author": "YosefHayim",
   "main": "src/entry.ts",
   "scripts": {
-    "build:pages": "pnpm facts && expo export -p web && node build-steps/after-web-export.mjs",
-    "build:site": "pnpm build:pages && node build-steps/add-pictures-and-texts.mjs",
-    "count:libraries": "node scripts/save-other-libraries.mjs",
+    "build:pages": "pnpm facts && expo export -p web && node build-steps/after-web-export.ts",
+    "build:site": "pnpm build:pages && node build-steps/add-pictures-and-texts.ts",
+    "count:libraries": "node scripts/save-other-libraries.ts",
     "dev": "expo start --host localhost --port 8090",
     "dev:web": "expo start --web --host localhost --port 8090",
-    "facts": "node build-steps/save-component-facts.mjs && node build-steps/save-assistant-facts.mjs && node build-steps/save-readme-pictures.mjs",
+    "facts": "node build-steps/save-component-facts.ts && node build-steps/save-assistant-facts.ts && node build-steps/save-readme-pictures.ts",
     "lint": "pnpm -w exec eslint .",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1",
     "storybook:native": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",
@@ -36,7 +36,7 @@
     "test:built-site": "pnpm build:site && vitest run --config built-site-tests/vitest.config.mts --project rules --project pictures-and-texts",
     "test:movement": "pnpm build:site && vitest run --config built-site-tests/vitest.config.mts --project movement",
     "test:storybook": "vitest run --project=storybook",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
   },
   "dependencies": {
     "@polar-sh/checkout": "0.6.2",

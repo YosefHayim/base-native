@@ -19,7 +19,13 @@ import { kitComponents, kitRoles, kitScreens, kitTopics } from './kit-list.mjs'
 
 const require = createRequire(import.meta.url)
 
+/**
+ * @import { PackageList } from './app-files.mjs'
+ * @import { KitSettings } from './kit-code.mjs'
+ */
+
 // Node finds a file of this package the way an app does.
+/** @param {string} importName */
 function isPublished(importName) {
   try {
     require.resolve(importName)
@@ -44,6 +50,7 @@ afterEach(function removeWorkFolder() {
   rmSync(workFolder, { recursive: true, force: true })
 })
 
+/** @param {readonly string[]} words */
 function runTouchmade(words, folder = workFolder) {
   return spawnSync(process.execPath, [commandFile, ...words], {
     cwd: folder,
@@ -52,6 +59,10 @@ function runTouchmade(words, folder = workFolder) {
   })
 }
 
+/**
+ * @param {readonly string[]} picks
+ * @param {Partial<KitSettings>} [settings]
+ */
 function writeCode(picks, settings = {}) {
   return writeKitCode({
     picks,
@@ -60,6 +71,11 @@ function writeCode(picks, settings = {}) {
 }
 
 // An app somebody already has, with the packages and folders it needs.
+/**
+ * @param {object} existing
+ * @param {PackageList} existing.dependencies
+ * @param {string[]} [existing.folders]
+ */
 function makeExistingApp({ dependencies, folders = [] }) {
   const appFolder = join(workFolder, 'existing')
 
@@ -76,6 +92,7 @@ function makeExistingApp({ dependencies, folders = [] }) {
   return appFolder
 }
 
+/** @param {string} folder */
 function listCodeFiles(folder) {
   return readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter(function isCode(entry) {
@@ -87,6 +104,7 @@ function listCodeFiles(folder) {
 }
 
 // Every import of a file next to it, and whether that file is there.
+/** @param {string} appFolder */
 function findBrokenImports(appFolder) {
   return listCodeFiles(appFolder).flatMap(function checkFile(filePath) {
     return readFileSync(filePath, 'utf8')
@@ -118,6 +136,7 @@ function findBrokenImports(appFolder) {
   })
 }
 
+/** @param {{ name: string }} choice */
 function readName({ name }) {
   return name
 }

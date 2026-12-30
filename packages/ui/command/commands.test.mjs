@@ -18,6 +18,10 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
 import { compareLines } from './line-differences.mjs'
 
+/**
+ * @import { ComparedLine } from './line-differences.mjs'
+ */
+
 const commandFile = fileURLToPath(
   new URL('./add-component.mjs', import.meta.url),
 )
@@ -39,6 +43,10 @@ afterEach(function removeWorkFolder() {
   rmSync(workFolder, { recursive: true, force: true })
 })
 
+/**
+ * @param {string} path
+ * @param {string} content
+ */
 function writeAppFile(path, content) {
   const file = join(app, path)
 
@@ -46,10 +54,12 @@ function writeAppFile(path, content) {
   writeFileSync(file, content)
 }
 
+/** @param {string} path */
 function readAppFile(path) {
   return readFileSync(join(app, path), 'utf8')
 }
 
+/** @param {readonly string[]} words */
 function run(words, folder = app) {
   return spawnSync(process.execPath, [commandFile, ...words], {
     cwd: folder,
@@ -58,8 +68,9 @@ function run(words, folder = app) {
   })
 }
 
-function listStrongWords({ parts }) {
-  return parts
+/** @param {ComparedLine | undefined} comparedLine */
+function listStrongWords(comparedLine) {
+  return comparedLine?.parts
     .filter(function isStrong({ isChanged }) {
       return isChanged
     })
@@ -472,9 +483,12 @@ describe('finding out', function describeFindingOut() {
 
   test('search takes the start of a word, not the middle of one', function takesStart() {
     const { components } = JSON.parse(run(['search', 'ring', '--json']).stdout)
-    const names = components.map(function readName({ name }) {
-      return name
-    })
+    const names = components.map(
+      /** @param {{ name: string }} component */
+      function readName({ name }) {
+        return name
+      },
+    )
 
     expect(names).toContain('day-ring')
     // Its text says "brings back".

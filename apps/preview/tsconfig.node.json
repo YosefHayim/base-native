@@ -1,0 +1,24 @@
+{
+  // What runs in Node: the build steps, the tools and the tests.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    // Node runs these files by removing the types, so no syntax may need more.
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "build-steps",
+    "built-site-tests",
+    "scripts",
+    "new-app/**/*.ts",
+    "new-app/**/*.mts",
+    "media-workshop",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.d.ts",
+    "vitest.config.mts",
+    "environment.d.ts"
+  ],
+  "exclude": ["node_modules"]
+}

@@ -14,9 +14,25 @@ import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vitest'
 
-import packageDetails from '../package.json'
+import packageDetails from '../package.json' with { type: 'json' }
 import { copyComponents, listPublishedNames } from './component-copies.mjs'
-import { listComponentFiles, pickComponentFile } from './component-files.mjs'
+import {
+  listKnownComponentFiles,
+  pickComponentFile,
+} from './component-files.mjs'
+
+/**
+ * @import { SpawnSyncReturns } from 'node:child_process'
+ */
+
+/**
+ * What a test looks at after the command ran.
+ *
+ * @callback CheckApp
+ * @param {SpawnSyncReturns<string>} outcome
+ * @param {string} copiedFolder
+ * @returns {void}
+ */
 
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))
 const cliPath = fileURLToPath(new URL('./add-component.mjs', import.meta.url))
@@ -34,8 +50,9 @@ function makeAppOfVersion4() {
   return destinationDirectory
 }
 
+/** @param {string} controlName */
 function listFileNames(controlName) {
-  return listComponentFiles(sourceDirectory, controlName).map(
+  return listKnownComponentFiles(sourceDirectory, controlName).map(
     function readFileName(filePath) {
       return basename(filePath)
     },
@@ -135,6 +152,7 @@ const scenesWithTheirOwnFile = publishedNames.filter(
   },
 )
 
+/** @param {string} controlName */
 function listCopiedScenes(controlName) {
   const fileNames = listFileNames(controlName)
 
@@ -157,6 +175,7 @@ function bringsOnlyTheTwelve() {
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
+/** @param {string} controlName */
 function listFilesThatPlayScenes(controlName) {
   return listFileNames(controlName).filter(function isPartOfScenes(fileName) {
     return fileName.startsWith('theme-scene') || fileName.includes('-scene.')
@@ -168,6 +187,7 @@ function bringsOnlyTheThemeSceneYouPick() {
     return controlName.endsWith('-scene')
   })
 
+  /** @param {string} controlName */
   function listCopiedThemeScenes(controlName) {
     const fileNames = listFileNames(controlName)
 
@@ -337,6 +357,11 @@ function keepsTheLicenseNoteInACopy() {
       })
 
       const [copiedFile] = globSync(`${destinationDirectory}/*/${file}`)
+
+      if (copiedFile == null) {
+        throw new Error(`${control} brought no ${file}`)
+      }
+
       const copy = readFileSync(copiedFile, 'utf8')
 
       for (const author of authors) {
@@ -362,7 +387,7 @@ function bringsOnlyTheNotesItNeeds() {
   )
 
   for (const control of publishedNames) {
-    const copiedFiles = listComponentFiles(sourceDirectory, control)
+    const copiedFiles = listKnownComponentFiles(sourceDirectory, control)
 
     const filesThatNeedANote = copiedFiles.filter(function needsNote(filePath) {
       return namesOfFilesWithWorkOfOthers.includes(basename(filePath))
@@ -485,6 +510,10 @@ function saysAKeptFileCanBeFromAnOlderVersion() {
   }
 }
 
+/**
+ * @param {readonly string[]} cliWords
+ * @param {CheckApp} checkApp
+ */
 function runCliInANewApp(cliWords, checkApp) {
   const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
 
@@ -594,7 +623,7 @@ test.each([
 
     expect(outcome.status).toBe(2)
     expect(closestNames).toContain(meant)
-    expect(closestNames.length).toBeLessThanOrEqual(3)
+    expect(closestNames?.length).toBeLessThanOrEqual(3)
   })
 })
 
@@ -633,6 +662,7 @@ describe('CLI', function describeCli() {
 })
 
 // The lines of the list start with their group in bold.
+/** @param {string} readmeFile */
 function listNamesInReadme(readmeFile) {
   const readme = readFileSync(new URL(readmeFile, import.meta.url), 'utf8')
   const groupLines = readme.split('\n').filter(function isGroupLine(line) {

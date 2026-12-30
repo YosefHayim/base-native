@@ -1,0 +1,16 @@
+{
+  // The npx command stays JavaScript, because Node refuses TypeScript inside
+  // node_modules. Its types are written in JSDoc comments and checked here.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["command/**/*.mjs", "environment.d.ts"],
+  "exclude": ["node_modules"]
+}

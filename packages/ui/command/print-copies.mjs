@@ -5,12 +5,38 @@ import { styleText } from 'node:util'
 import { compareLines, listChangedBlocks } from './line-differences.mjs'
 import { isSameCode } from './same-code.mjs'
 
+/**
+ * @import { ComponentCopy, CopyState } from './component-copies.mjs'
+ * @import { ComparedLine } from './line-differences.mjs'
+ */
+
+/**
+ * @typedef {Parameters<typeof styleText>[0]} TextStyle
+ */
+
+/**
+ * @typedef {object} ChangeLook
+ * @property {string} sign
+ * @property {TextStyle} line
+ * @property {TextStyle} word
+ */
+
+/**
+ * @param {readonly ComponentCopy[]} copies
+ * @param {CopyState} copyState
+ */
 function pickCopies(copies, copyState) {
   return copies.filter(function hasState(copy) {
     return copy.copyState == copyState
   })
 }
 
+/**
+ * @param {object} places
+ * @param {string} places.title
+ * @param {readonly ComponentCopy[]} places.copies
+ * @param {TextStyle} places.color
+ */
 function printPlaces({ title, copies, color }) {
   if (copies.length == 0) {
     return
@@ -22,6 +48,11 @@ function printPlaces({ title, copies, color }) {
   })
 }
 
+/**
+ * @param {object} plan
+ * @param {readonly ComponentCopy[]} plan.copies
+ * @param {boolean} plan.isReplacing
+ */
 export function printPlan({ copies, isReplacing }) {
   const newCopies = pickCopies(copies, 'missing')
   const changedCopies = pickCopies(copies, 'changed')
@@ -54,6 +85,7 @@ export function printPlan({ copies, isReplacing }) {
 }
 
 // Compares the files of the app with this version, and writes nothing.
+/** @param {readonly ComponentCopy[]} copies */
 export function printDifferences(copies) {
   const changedCopies = pickCopies(copies, 'changed')
   const newCopies = pickCopies(copies, 'missing')
@@ -89,12 +121,14 @@ export function printDifferences(copies) {
   console.log('\nNothing was written.')
 }
 
+/** @param {ComponentCopy} copy */
 function isOnlyFormatted({ content, destination }) {
   const appCode = readFileSync(destination, 'utf8')
 
   return isSameCode(appCode, content)
 }
 
+/** @param {ComponentCopy} copy */
 function printChangedFile({ content, destination }) {
   const appCode = readFileSync(destination, 'utf8')
   const lines = compareLines(appCode, content)
@@ -107,6 +141,7 @@ function printChangedFile({ content, destination }) {
   }
 }
 
+/** @type {{ removed: ChangeLook, added: ChangeLook }} */
 const LOOKS_OF_CHANGES = {
   removed: {
     sign: '-',
@@ -122,6 +157,7 @@ const LOOKS_OF_CHANGES = {
 
 // A changed line is red or green, and the words that changed in it are stronger.
 // The sign says the same without any color.
+/** @param {ComparedLine} comparedLine */
 function printLine({ change, text, parts }) {
   if (change == 'same') {
     console.log(`  ${text}`)
@@ -141,6 +177,7 @@ function printLine({ change, text, parts }) {
   console.log(`${sign}${words.join('')}`)
 }
 
+/** @param {readonly ComponentCopy[]} copies */
 export function printCode(copies) {
   for (const { path, content } of copies) {
     console.log(`// ${path}`)

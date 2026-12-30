@@ -1,4 +1,4 @@
-// Written by scripts/wall-parts.mjs. Run it after adding a showcase.
+// Written by scripts/wall-parts.ts. Run it after adding a showcase.
 import type { ComponentType } from 'react'
 
 export const showcaseLoaders: Record<string, () => Promise<ComponentType>> = {
