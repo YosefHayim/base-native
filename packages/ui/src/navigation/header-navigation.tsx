@@ -11,9 +11,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button, type ButtonVariant } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
