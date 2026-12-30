@@ -1,389 +1,119 @@
-import { useRef, useState } from 'react'
-import {
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
+
 import { UnreadCount } from '../buttons/unread-count'
-import type { Design } from '../design/design'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
-  useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
+} from '../design/touchmade'
 import { Spinner } from '../feedback/spinner'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useWords } from '../hooks/use-words'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { PlusIcon } from '../icons/single/plus-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import type { PanelSide } from '../overlays/floating-panel-rules'
 import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelRow } from '../overlays/panel-row'
 import { Text } from '../words-and-labels/text'
+import {
+  AccountButton,
+  AccountPanel,
+  AccountRows,
+  AccountSwitcherBox,
+  type AccountSwitcherProps,
+  AddAccountRow,
+} from './account-switcher-parts'
 import { AccountPicture } from './account-switcher-picture'
-import {
-  type AccountRowState,
-  AccountSwitcherRow,
-} from './account-switcher-row'
-import {
-  countUnreadElsewhere,
-  findAccount,
-  hasSomethingToChoose,
-  type SwitcherAccount,
-} from './account-switcher-rules'
-import {
-  type AccountSwitcherWords,
-  englishAccountSwitcherWords,
-} from './account-switcher-words'
-import { useAccountSwitch } from './use-account-switch'
 
 export type { SwitcherAccount } from './account-switcher-rules'
 
-interface AccountSwitcherProps {
-  // Shown in this order. An account never changes its place by itself.
-  accounts: readonly SwitcherAccount[]
-  // The account that is open.
-  value?: string | null
-  defaultValue?: string | null
-  // Opens another account. The old one stays until this is done, and when it
-  // fails.
-  onSwitch?: (accountId: string) => Promise<void> | void
-  // For an account that is signed out. Without it, it can't be pressed.
-  onSignInPress?: (accountId: string) => void
-  onAddPress?: () => void
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  // Over the button, as at the bottom of a sidebar.
-  side?: PanelSide
-  disabled?: boolean
-  words?: SomeWords<AccountSwitcherWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface ShownLine {
-  text: string
-  isProblem: boolean
-}
-
-export function AccountSwitcher({
-  accounts,
-  value,
-  defaultValue = null,
-  onSwitch,
-  onSignInPress,
-  onAddPress,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  side = 'bottom',
-  disabled = false,
-  words: passedWords,
-  style,
-  entrance,
-}: AccountSwitcherProps) {
+export function AccountSwitcher({ style, ...settings }: AccountSwitcherProps) {
   const design = useDesign()
   const styles = useStyles(createStyles)
   const panelLooks = useStyles(describePanelLooks)
-  const vibrate = useVibration()
-  const words = useWords(
-    'accountSwitcher',
-    englishAccountSwitcherWords,
-    passedWords,
+
+  const pictureLooks = {
+    workspace: styles.workspace,
+    workspacePhoto: styles.workspacePhoto,
+    workspaceLetters: styles.workspaceLetters,
+  }
+  const rowLooks = {
+    ...pictureLooks,
+    row: styles.row,
+    words: styles.words,
+    name: styles.name,
+    line: styles.line,
+    problem: styles.problem,
+    signIn: styles.signIn,
+    failed: styles.failed,
+  }
+
+  const plus = (
+    <View style={styles.addPicture}>
+      <PlusIcon color={design.mutedForeground} width={16} />
+    </View>
   )
-  const buttonRef = useRef<ViewInstance | null>(null)
-  const [spokenWords, setSpokenWords] = useState('')
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
-  const { currentId, openingId, failedId, switchTo, forgetFailure } =
-    useAccountSwitch({
-      value,
-      defaultValue,
-      onSwitch,
-      onOpened: function goOnInAccount(accountId) {
-        vibrate('success')
-        setSpokenWords(words.switchedTo(nameAccount(accountId)))
-        changeOpen(false)
-      },
-      onFail: function sayFailure(accountId) {
-        vibrate('warning')
-        setSpokenWords(words.notSwitched(nameAccount(accountId)))
-      },
-    })
-
-  const current = findAccount(accounts, currentId)
-  const failedAccount = findAccount(accounts, failedId)
-  const openingAccount = findAccount(accounts, openingId)
-  const unreadElsewhere = countUnreadElsewhere(accounts, currentId)
-  // Then the button adds the first one, without a panel in between.
-  const isEmpty = accounts.length == 0
-  const canPress =
-    onAddPress != null ||
-    hasSomethingToChoose(accounts, currentId, onSignInPress != null)
-  const shownName = pickShownName()
-  const shownLine = pickShownLine()
-
-  function nameAccount(accountId: string): string {
-    return findAccount(accounts, accountId)?.name ?? ''
-  }
-
-  function pickShownName(): string {
-    if (current != null) {
-      return current.name
-    }
-
-    if (isEmpty == false) {
-      return words.choose
-    }
-
-    if (onAddPress != null) {
-      return words.add
-    }
-
-    return words.empty
-  }
-
-  // The panel can be closed while an account opens, so the button tells how
-  // that goes on.
-  function pickShownLine(): ShownLine | null {
-    if (openingAccount != null) {
-      return {
-        text: words.switchingTo(openingAccount.name),
-        isProblem: false,
-      }
-    }
-
-    if (failedAccount != null) {
-      return { text: words.notSwitched(failedAccount.name), isProblem: true }
-    }
-
-    if (current?.signedOut) {
-      return { text: words.signedOut, isProblem: true }
-    }
-
-    if (current?.line != null) {
-      return { text: current.line, isProblem: false }
-    }
-
-    return null
-  }
-
-  function describeButton(): string {
-    if (isEmpty) {
-      return shownName
-    }
-
-    const spokenParts = [words.switchAccount, shownName]
-
-    if (shownLine != null) {
-      spokenParts.push(shownLine.text)
-    }
-
-    if (unreadElsewhere > 0) {
-      spokenParts.push(words.unreadElsewhere(unreadElsewhere))
-    }
-
-    return spokenParts.join(', ')
-  }
-
-  function closePanel() {
-    forgetFailure()
-    changeOpen(false)
-  }
-
-  function chooseAccount(account: SwitcherAccount) {
-    if (account.signedOut) {
-      closePanel()
-      onSignInPress?.(account.id)
-      return
-    }
-
-    if (account.id == currentId) {
-      closePanel()
-      return
-    }
-
-    vibrate('tick')
-    setSpokenWords(words.switchingTo(account.name))
-    switchTo(account.id)
-  }
-
-  function pressButton() {
-    if (isEmpty) {
-      onAddPress?.()
-      return
-    }
-
-    changeOpen(true)
-  }
-
-  function addAccount() {
-    closePanel()
-    onAddPress?.()
-  }
-
-  function readRowState(accountId: string): AccountRowState {
-    if (accountId == openingId) {
-      return 'opening'
-    }
-
-    if (openingId != null) {
-      return 'blocked'
-    }
-
-    if (accountId == failedId) {
-      return 'failed'
-    }
-
-    return 'ready'
-  }
-
-  const face = (
-    <>
-      {current != null && <AccountPicture account={current} />}
-      {isEmpty && onAddPress != null && (
-        <View style={styles.addPicture}>
-          <PlusIcon color={design.mutedForeground} width={16} />
-        </View>
-      )}
-
-      <View style={styles.words}>
-        <Text numberOfLines={1} style={styles.name}>
-          {shownName}
-        </Text>
-        {shownLine != null && (
-          <Text
-            numberOfLines={2}
-            style={[styles.line, shownLine.isProblem && styles.problem]}
-          >
-            {shownLine.text}
-          </Text>
-        )}
-      </View>
-    </>
-  )
-
-  if (canPress == false) {
-    return (
-      <Entrance preset={entrance} style={[styles.outside, style]}>
-        <View style={[styles.button, isEmpty && styles.withoutPicture]}>
-          {face}
-        </View>
-      </Entrance>
-    )
-  }
 
   return (
-    <Entrance preset={entrance} style={[styles.outside, style]}>
-      <Pressable
-        accessibilityLabel={describeButton()}
-        accessibilityRole="button"
-        aria-busy={openingId != null}
-        aria-disabled={disabled}
-        {...describePanel(isEmpty, isOpen)}
-        disabled={disabled}
-        ref={buttonRef}
-        style={function pickButtonLook({ pressed }) {
-          return [
-            styles.button,
-            current == null && isEmpty == false && styles.withoutPicture,
-            (pressed || isOpen) && styles.pressedButton,
-            disabled && styles.disabled,
-          ]
-        }}
-        onPress={pressButton}
+    <AccountSwitcherBox {...settings} style={[styles.outside, style]}>
+      <AccountButton
+        style={styles.button}
+        withoutPictureStyle={styles.withoutPicture}
+        pressedStyle={styles.pressedButton}
+        disabledStyle={styles.disabled}
       >
-        {face}
-        <UnreadCount count={unreadElsewhere} />
-        {openingId != null && <Spinner entrance="none" size="sm" />}
-        {openingId == null && isEmpty == false && (
-          <ChevronDownIcon color={design.mutedForeground} width={16} />
-        )}
-      </Pressable>
+        {function showButton(shown) {
+          return (
+            <>
+              {shown.current != null && (
+                <AccountPicture account={shown.current} looks={pictureLooks} />
+              )}
+              {shown.canAddFirst && plus}
 
-      <FloatingPanel
-        anchorRef={buttonRef}
-        canShrink={true}
-        isAsWideAsAnchor={true}
-        isOpen={isOpen}
-        keys="menu"
-        label={words.switchAccount}
+              <View style={styles.words}>
+                <Text numberOfLines={1} style={styles.name}>
+                  {shown.name}
+                </Text>
+                {shown.line != null && (
+                  <Text
+                    numberOfLines={2}
+                    style={[
+                      styles.line,
+                      shown.line.isProblem && styles.problem,
+                    ]}
+                  >
+                    {shown.line.text}
+                  </Text>
+                )}
+              </View>
+
+              <UnreadCount count={shown.unreadElsewhere} />
+              {shown.isOpening && <Spinner entrance="none" size="sm" />}
+              {shown.canPress &&
+                shown.isOpening == false &&
+                shown.isEmpty == false && (
+                  <ChevronDownIcon color={design.mutedForeground} width={16} />
+                )}
+            </>
+          )
+        }}
+      </AccountButton>
+
+      <AccountPanel
+        style={panelLooks.rows}
         leastWidth={LEAST_PANEL_WIDTH}
         mostWidth={MOST_PANEL_WIDTH}
-        role="menu"
-        scrolls={true}
-        side={side}
-        style={panelLooks.rows}
-        onClose={closePanel}
       >
-        {accounts.map(function showAccount(account) {
-          return (
-            <AccountSwitcherRow
-              account={account}
-              canSignIn={onSignInPress != null}
-              isCurrent={account.id == currentId}
-              key={account.id}
-              state={readRowState(account.id)}
-              words={words}
-              onPress={function choose() {
-                chooseAccount(account)
-              }}
-            />
-          )
-        })}
-
-        {onAddPress != null && (
-          <View
-            accessible={false}
-            role="separator"
-            style={panelLooks.separator}
-          />
-        )}
-
-        {onAddPress != null && (
-          <PanelRow
-            disabled={openingId != null}
-            role="menuitem"
-            style={styles.add}
-            onPress={addAccount}
-          >
-            <View style={styles.addPicture}>
-              <PlusIcon color={design.mutedForeground} width={16} />
-            </View>
-            <Text style={styles.name}>{words.add}</Text>
-          </PanelRow>
-        )}
-      </FloatingPanel>
-
-      <Announcement words={spokenWords} />
-    </Entrance>
+        <AccountRows looks={rowLooks} />
+        <AddAccountRow
+          style={styles.add}
+          separatorStyle={panelLooks.separator}
+          showWords={function writeAdd(words) {
+            return <Text style={styles.name}>{words}</Text>
+          }}
+        >
+          {plus}
+        </AddAccountRow>
+      </AccountPanel>
+    </AccountSwitcherBox>
   )
-}
-
-// Without accounts the button opens nothing.
-function describePanel(isEmpty: boolean, isOpen: boolean) {
-  if (isEmpty) {
-    return {}
-  }
-
-  if (Platform.OS != 'web') {
-    return { 'aria-expanded': isOpen }
-  }
-
-  return { 'aria-expanded': isOpen, 'aria-haspopup': 'menu' } as const
 }
 
 const LEAST_PANEL_WIDTH = 260
@@ -417,6 +147,8 @@ function createStyles(design: Design) {
     disabled: {
       opacity: design.disabledOpacity,
     },
+
+    // The words of the button and of each row.
     words: {
       flex: 1,
       minWidth: 0,
@@ -436,6 +168,29 @@ function createStyles(design: Design) {
     problem: {
       color: design.destructiveInk,
     },
+
+    // The rows of the list.
+    row: {
+      minHeight: 56,
+      gap: 12,
+      paddingStart: 8,
+      paddingEnd: 12,
+      paddingVertical: 8,
+    },
+    signIn: {
+      color: design.primaryInk,
+      fontSize: design.labelSize,
+      fontWeight: '500',
+    },
+    // Under the first letter of the name.
+    failed: {
+      paddingStart: 8 + design.controlHeightLarge + 12,
+      paddingEnd: 12,
+      paddingBottom: 8,
+      color: design.destructiveInk,
+      fontSize: 13,
+      lineHeight: 18,
+    },
     add: {
       minHeight: 56,
       gap: 12,
@@ -447,6 +202,26 @@ function createStyles(design: Design) {
       height: design.controlHeightLarge,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+
+    // A workspace without a drawn person.
+    workspace: {
+      width: design.controlHeightLarge,
+      height: design.controlHeightLarge,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+      backgroundColor: design.secondary,
+    },
+    workspacePhoto: {
+      borderRadius: design.radiusLarge,
+    },
+    workspaceLetters: {
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
+      fontWeight: '600',
     },
   })
 

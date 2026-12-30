@@ -1,21 +1,40 @@
-import { StyleSheet, View } from 'react-native'
+import {
+  type StyleProp,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
 import { UnreadCount } from '../buttons/unread-count'
 import { englishUnreadCountWords } from '../buttons/unread-count-words'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { useDesign } from '../design/design-provider'
 import { Spinner } from '../feedback/spinner'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
 import { PanelRow } from '../overlays/panel-row'
 import { Text } from '../words-and-labels/text'
-import { AccountPicture } from './account-switcher-picture'
+import {
+  AccountPicture,
+  type AccountPictureLooks,
+} from './account-switcher-picture'
 import { readUnreadCount, type SwitcherAccount } from './account-switcher-rules'
 import type { AccountSwitcherWords } from './account-switcher-words'
 
 export type AccountRowState = 'ready' | 'opening' | 'failed' | 'blocked'
 
+export interface AccountRowLooks extends AccountPictureLooks {
+  row: StyleProp<ViewStyle>
+  words: StyleProp<ViewStyle>
+  name: StyleProp<TextStyle>
+  line: StyleProp<TextStyle>
+  problem: StyleProp<TextStyle>
+  signIn: StyleProp<TextStyle>
+  failed: StyleProp<TextStyle>
+}
+
 interface AccountSwitcherRowProps {
   account: SwitcherAccount
+  looks: AccountRowLooks
   words: AccountSwitcherWords
   state: AccountRowState
   isCurrent: boolean
@@ -25,13 +44,13 @@ interface AccountSwitcherRowProps {
 
 export function AccountSwitcherRow({
   account,
+  looks,
   words,
   state,
   isCurrent,
   canSignIn,
   onPress,
 }: AccountSwitcherRowProps) {
-  const styles = useStyles(createStyles)
   const { name, signedOut = false } = account
   const isLocked = signedOut && canSignIn == false
   let line = account.line
@@ -46,20 +65,20 @@ export function AccountSwitcherRow({
         disabled={state == 'blocked' || isLocked}
         isChosen={isCurrent}
         role="menuitemradio"
-        style={styles.row}
+        style={looks.row}
         onPress={onPress}
       >
-        <AccountPicture account={account} />
+        <AccountPicture account={account} looks={looks} />
 
-        <View style={styles.words}>
-          <Text numberOfLines={2} style={styles.name}>
+        <View style={looks.words}>
+          <Text numberOfLines={2} style={looks.name}>
             {name}
           </Text>
           {line != null && (
             <Text
               ellipsizeMode="middle"
               numberOfLines={1}
-              style={[styles.line, signedOut && styles.problem]}
+              style={[looks.line, signedOut && looks.problem]}
             >
               {line}
             </Text>
@@ -71,12 +90,13 @@ export function AccountSwitcherRow({
           canSignIn={canSignIn}
           isCurrent={isCurrent}
           isOpening={state == 'opening'}
+          signInStyle={looks.signIn}
           words={words}
         />
       </PanelRow>
 
       {state == 'failed' && (
-        <Text role="alert" style={styles.failed}>
+        <Text role="alert" style={looks.failed}>
           {words.notSwitched(name)}
         </Text>
       )}
@@ -87,6 +107,7 @@ export function AccountSwitcherRow({
 interface EndOfRowProps {
   account: SwitcherAccount
   words: AccountSwitcherWords
+  signInStyle: StyleProp<TextStyle>
   isCurrent: boolean
   isOpening: boolean
   canSignIn: boolean
@@ -95,12 +116,12 @@ interface EndOfRowProps {
 function EndOfRow({
   account,
   words,
+  signInStyle,
   isCurrent,
   isOpening,
   canSignIn,
 }: EndOfRowProps) {
   const design = useDesign()
-  const styles = useStyles(createStyles)
   const { unread: describeUnread } = useWords(
     'unreadCount',
     englishUnreadCountWords,
@@ -115,7 +136,7 @@ function EndOfRow({
       return null
     }
 
-    return <Text style={styles.signIn}>{words.signIn}</Text>
+    return <Text style={signInStyle}>{words.signIn}</Text>
   }
 
   if (isCurrent) {
@@ -134,52 +155,3 @@ function EndOfRow({
     </View>
   )
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    row: {
-      minHeight: 56,
-      gap: 12,
-      paddingStart: 8,
-      paddingEnd: 12,
-      paddingVertical: 8,
-    },
-    words: {
-      flex: 1,
-      minWidth: 0,
-      gap: 1,
-    },
-    name: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-      lineHeight: Math.round(design.labelSize * 1.4),
-    },
-    line: {
-      color: design.mutedForeground,
-      fontSize: 13,
-      lineHeight: 18,
-    },
-    problem: {
-      color: design.destructiveInk,
-    },
-    signIn: {
-      color: design.primaryInk,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    // Under the first letter of the name.
-    failed: {
-      paddingStart: 8 + design.controlHeightLarge + 12,
-      paddingEnd: 12,
-      paddingBottom: 8,
-      color: design.destructiveInk,
-      fontSize: 13,
-      lineHeight: 18,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
