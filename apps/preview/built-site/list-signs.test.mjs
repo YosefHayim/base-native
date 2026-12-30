@@ -85,6 +85,8 @@ describe('the list of components', { timeout: 30_000 }, () => {
 
       if (isDrawer) {
         await page.locator('#docs-menu-button').getByRole('button').click()
+        // The list opens once its script is there, and then slides in.
+        await page.locator('#docs-list').waitFor({ state: 'visible' })
         await page.waitForTimeout(500)
       }
 

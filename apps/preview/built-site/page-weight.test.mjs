@@ -8,10 +8,10 @@ import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 const phone = { width: 390, height: 844 }
 
 // Before each page loaded only its own parts, this was 2,588 KB for all of them.
-const MOST_KILOBYTES_OF_SCRIPTS = 680
+const MOST_KILOBYTES_OF_SCRIPTS = 590
 // The phone at the top of a screen page is a small app of up to 12 screens, and
 // it can be used at once. The design page shows a whole studio at work.
-const MOST_KILOBYTES_WITH_AN_APP = 880
+const MOST_KILOBYTES_WITH_AN_APP = 790
 const SCREEN_PAGE_ENDING = '-screen'
 
 const SCRIPT_START = '<script defer="" src="'

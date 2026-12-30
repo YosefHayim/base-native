@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { usePathname, useRouter } from 'expo-router'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
@@ -8,6 +9,7 @@ import { docsColors } from '@/docs/theme/docs-colors'
 import { PageThemeToggle } from '@/docs/theme/page-theme-toggle'
 import { usePageTheme } from '@/docs/theme/use-page-theme'
 import { useSceneWhenIdle } from '@/docs/theme/use-scene-when-idle'
+import { usePartBehindButton } from '@/docs/window/use-part-behind-button'
 import { WindowBox } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
 import {
@@ -16,8 +18,8 @@ import {
   narrowestWindowWithTopLinks,
 } from '@/docs/window/window-widths'
 import en from '@/en.json'
-import { ComponentSearch } from './component-search'
 import { HoverLink } from './hover-link'
+import { componentSearches } from './late-page-panels'
 import { WebsiteSigns } from './website-signs'
 
 export const topBarHeight = 60
@@ -85,17 +87,44 @@ export function DocsTopBar({
 }
 
 function SearchButton() {
+  const router = useRouter()
+  const pathname = usePathname()
+  const lastPathname = useRef(pathname)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const { Part: ComponentSearch, openWithPart } = usePartBehindButton(
+    componentSearches,
+    'search',
+  )
 
-  function handleOpen() {
+  function openSearch() {
     setIsSearchOpen(true)
+  }
+
+  // Without the search, the page of all components has a list with a filter. If
+  // that is lost too, the page says so and offers another try.
+  async function handleOpen() {
+    const isOpened = await openWithPart(openSearch)
+
+    // Somebody who went on to another page doesn't wait for it any more.
+    if (isOpened == false && lastPathname.current == pathname) {
+      router.push('/components')
+    }
   }
 
   function handleClose() {
     setIsSearchOpen(false)
   }
 
-  useEffect(function openSearchFromKeyboard() {
+  useEffect(
+    function rememberPage() {
+      lastPathname.current = pathname
+    },
+    [pathname],
+  )
+
+  const openFromKeyboard = useEffectEvent(handleOpen)
+
+  useEffect(function listenToKeyboard() {
     if (typeof document == 'undefined') {
       return
     }
@@ -105,7 +134,7 @@ function SearchButton() {
 
       if (isShortcut) {
         event.preventDefault()
-        setIsSearchOpen(true)
+        openFromKeyboard()
       }
     }
 
@@ -148,7 +177,9 @@ function SearchButton() {
         </WindowBox>
       </Pressable>
 
-      {isSearchOpen && <ComponentSearch onClose={handleClose} />}
+      {isSearchOpen && ComponentSearch != null && (
+        <ComponentSearch onClose={handleClose} />
+      )}
     </>
   )
 }

@@ -80,7 +80,9 @@ export function useForward(motions: RowMotions) {
 
     awaitedPartRef.current = nextChosen
 
-    if (loadedRowParts.find(part.name) != null) {
+    const isStageThere = middleRef.current != null
+
+    if (isStageThere && loadedRowParts.find(part.name) != null) {
       setAwaited(null)
       bringForward(nextChosen)
 
@@ -88,6 +90,11 @@ export function useForward(motions: RowMotions) {
     }
 
     setAwaited(nextChosen)
+
+    // The stage comes right after the page is awake, see openAwaited.
+    if (isStageThere == false) {
+      return
+    }
 
     const isLoaded = await loadPart(part.name)
 
@@ -105,6 +112,12 @@ export function useForward(motions: RowMotions) {
     }
 
     router.push(part.href)
+  }
+
+  function openAwaited() {
+    if (awaitedPartRef.current != null) {
+      open(awaitedPartRef.current)
+    }
   }
 
   const stopWaiting = useCallback(function stopWaiting() {
@@ -247,7 +260,17 @@ export function useForward(motions: RowMotions) {
     [chosen, isOpen, motions],
   )
 
-  return { chosen, isOpen, awaited, open, close, step, middleRef, wayBackRef }
+  return {
+    chosen,
+    isOpen,
+    awaited,
+    open,
+    openAwaited,
+    close,
+    step,
+    middleRef,
+    wayBackRef,
+  }
 }
 
 // A part that was lost before is asked for again.

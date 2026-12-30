@@ -41,10 +41,15 @@ export function usePartBehindButton<Name extends string, Props extends object>(
   }
 
   // Somebody was faster than the part. The press counts as soon as it is there.
+  // Says whether it opened, so nobody presses a button that does nothing.
   async function openWithPart(open: () => void) {
-    if (Part != null || (await askForPart())) {
+    const isThere = Part != null || (await askForPart())
+
+    if (isThere) {
       open()
     }
+
+    return isThere
   }
 
   // For a panel that helps without the part too. It has to say what is missing.

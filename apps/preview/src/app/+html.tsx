@@ -7,15 +7,14 @@ import type { ReactNode } from 'react'
 import { catalogueCardPictures } from '@/docs/catalogue/catalogue-card-pictures'
 import { loadedCardPictures } from '@/docs/catalogue/loaded-card-pictures'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
+import { addBuiltWakingParts } from '@/docs/shell/built-waking-parts'
 import { siteUrl } from '@/docs/shell/docs-urls'
 import {
   LostScriptsMessage,
   watchScriptsEarly,
 } from '@/docs/shell/lost-scripts'
-import {
-  applyStoredThemeEarly,
-  createPageStyleSheet,
-} from '@/docs/theme/theme-document'
+import { createPageStyleSheet } from '@/docs/theme/page-style-sheet'
+import { applyStoredThemeEarly } from '@/docs/theme/theme-document'
 import { CopyAgainMessage, keepPressesEarly } from '@/docs/window/early-presses'
 import { builtRowParts } from '@/front-page/built-row-parts'
 import { loadedRowParts } from '@/front-page/loaded-row-parts'
@@ -30,6 +29,7 @@ import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 loadedCardPictures.addAll(catalogueCardPictures)
 loadedRowParts.addAll(builtRowParts)
 loadedScreens.addAll(builtScreens)
+addBuiltWakingParts()
 
 const showNewsEarly = writeEarlyNewsScript(newsMessages)
 

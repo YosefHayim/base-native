@@ -77,19 +77,34 @@ export const keepPressesEarly = `
     })
   }
 
-  document.addEventListener('click', function keepPress(event) {
-    const button = event.target.closest(buttons)
-
-    if (event.isTrusted) {
-      hideMessage()
-    }
-
+  function keepPress(button) {
     if (button == null || isAwake(button) || waitingButtons.has(button)) {
       return
     }
 
     waitingButtons.add(button)
     repeatOnceAwake(button)
+  }
+
+  document.addEventListener('click', function keepClick(event) {
+    if (event.isTrusted) {
+      hideMessage()
+    }
+
+    keepPress(event.target.closest(buttons))
+  }, { capture: true })
+
+  // The browser turns these keys into a click only on a button of its own.
+  document.addEventListener('keydown', function keepKey(event) {
+    const button = event.target
+    const isPressKey = event.key == 'Enter' || event.key == ' '
+    const isOurButton = button.localName != 'button' && button.matches(buttons)
+
+    if (isPressKey && isOurButton && isAwake(button) == false) {
+      // Space would scroll the page.
+      event.preventDefault()
+      keepPress(button)
+    }
   }, { capture: true })
 }
 `

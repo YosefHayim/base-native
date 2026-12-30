@@ -1,4 +1,10 @@
-import { type RefObject, useEffect, useRef, useSyncExternalStore } from 'react'
+import {
+  type RefObject,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useSyncExternalStore,
+} from 'react'
 import { createPortal } from 'react-dom'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
@@ -28,6 +34,8 @@ interface ForwardStageProps {
   themeMode: ThemeMode
   middleRef: RefObject<HTMLDivElement | null>
   wayBackRef: RefObject<HTMLDivElement | null>
+  // The stage is there, so a part can come forward.
+  onArrival: () => void
   onStep: (steps: number) => void
   onClose: () => void
 }
@@ -55,11 +63,23 @@ export function ForwardStage({
   themeMode,
   middleRef,
   wayBackRef,
+  onArrival,
   onStep,
   onClose,
 }: ForwardStageProps) {
   const stageRef = useRef<HTMLDivElement>(null)
   const root = useSyncExternalStore(watchNothing, readRoot, readBuiltRoot)
+
+  const noticeArrival = useEffectEvent(onArrival)
+
+  useEffect(
+    function openWhatWasPressedEarly() {
+      if (root != null) {
+        noticeArrival()
+      }
+    },
+    [root],
+  )
 
   function showPrevious() {
     onStep(-1)

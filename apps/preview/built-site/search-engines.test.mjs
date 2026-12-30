@@ -21,6 +21,7 @@ const OLD_ADDRESSES = [
 
 const WINDOW_ADDRESSES = [
   '/preview-room',
+  '/on-device',
   '/link-picture',
   '/waiting-list',
   '/+not-found',

@@ -3,6 +3,8 @@ const { join } = require('node:path')
 const { getDefaultConfig } = require('expo/metro-config')
 const { withStorybook } = require('@storybook/react-native/withStorybook')
 
+const { isLeftOut, pickSmallerPart } = require('./left-out-parts')
+
 const config = getDefaultConfig(__dirname)
 const headingTagFile = join(__dirname, 'heading-tag.js')
 const siteFontLookFile = join(__dirname, 'site-font-look.js')
@@ -24,7 +26,19 @@ config.resolver.resolveRequest = function findFile(
     return { type: 'sourceFile', filePath: siteFontLookFile }
   }
 
-  return context.resolveRequest(context, moduleName, platform)
+  if (platform != 'web') {
+    return context.resolveRequest(context, moduleName, platform)
+  }
+
+  const askingFile = context.originModulePath
+
+  if (isLeftOut({ askingFile, moduleName })) {
+    return { type: 'empty' }
+  }
+
+  const smallerPart = pickSmallerPart({ askingFile, moduleName })
+
+  return context.resolveRequest(context, smallerPart, platform)
 }
 
 module.exports = withStorybook(config, {

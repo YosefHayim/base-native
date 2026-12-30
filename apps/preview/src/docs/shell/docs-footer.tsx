@@ -73,7 +73,7 @@ const footerGroups: readonly FooterGroup[] = [
   },
 ]
 
-interface DocsFooterProps {
+export interface DocsFooterProps {
   // The front page and the pricing page have no list beside them.
   isBesideList: boolean
 }

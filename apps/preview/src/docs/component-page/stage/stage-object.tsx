@@ -137,6 +137,7 @@ function Piece({
       <View dir={stageState.direction} style={looks.windowWithNote}>
         <Tablet room={windowRoom}>
           <DeviceWindow
+            isSeen={true}
             playground={playground}
             showcase={showcase}
             stageState={{ ...stageState, onNoteChange: setNote }}

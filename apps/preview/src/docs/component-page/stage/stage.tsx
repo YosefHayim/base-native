@@ -27,6 +27,7 @@ import { readStageColor } from '@/docs/theme/docs-colors'
 import { ThemeScope } from '@/docs/theme/theme-scope'
 import { usePageTheme } from '@/docs/theme/use-page-theme'
 import { usePartBehindButton } from '@/docs/window/use-part-behind-button'
+import { WakingPart } from '@/docs/window/waking-part'
 import { WindowBox, WindowText } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
 import {
@@ -39,7 +40,7 @@ import {
 import en from '@/en.json'
 import { statistics } from '@/statistics/statistics'
 import { CommandLine } from '../command-line'
-import { Facts } from '../facts'
+import { pageFacts } from '../late-page-sections'
 import { PageActions } from '../page-actions'
 import { showWordsInAddress, writeSharedLink } from '../page-address'
 import { saveDeviceChoice, useDeviceChoice } from './device-choice'
@@ -372,7 +373,12 @@ export function Stage({
                 >
                   {description}
                 </Text>
-                <Facts installCommand={installCommand} place="heading" />
+                <WakingPart
+                  name="facts"
+                  partProps={{ installCommand, place: 'heading' }}
+                  parts={pageFacts}
+                  placeId="facts-in-heading"
+                />
               </View>
 
               <WindowBox

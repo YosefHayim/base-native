@@ -69,6 +69,7 @@ export function FrontPage() {
         part={forwardPart}
         themeMode={forwardTheme}
         wayBackRef={forward.wayBackRef}
+        onArrival={forward.openAwaited}
         onClose={forward.close}
         onStep={forward.step}
       />

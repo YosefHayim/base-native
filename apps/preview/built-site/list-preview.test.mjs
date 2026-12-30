@@ -79,7 +79,7 @@ describe('the preview card of the list', { timeout: 60_000 }, () => {
       const isPage = response.request().resourceType() == 'document'
 
       // The phones of the open component may still load theirs.
-      if (isPage && path != '/components/button') {
+      if (isPage && path != '/on-device') {
         loadedPages.push(path)
       }
     })

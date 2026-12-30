@@ -2,7 +2,7 @@ import type { Preview } from '@storybook/react-native-web-vite'
 import type { ReactNode } from 'react'
 import { configure } from 'storybook/test'
 
-import { installThemeColors } from '@/docs/theme/theme-document'
+import { installThemeColors } from '@/docs/theme/page-style-sheet'
 import { expectOwnFocusMarks } from '@/stories/steps/focus-marks'
 import { startWithoutPlace } from '@/stories/steps/pretended-location'
 import { StoryPlace } from '@/stories/steps/story-place'
