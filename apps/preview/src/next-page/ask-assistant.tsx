@@ -5,7 +5,7 @@ import words from './words.json'
 
 const { ask } = words
 
-const PART_HEIGHT = 520
+const PART_HEIGHT = 420
 
 const askedParts: Record<string, ComponentType> = {
   calendar: lazy(async function loadPart() {
