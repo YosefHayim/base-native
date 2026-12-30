@@ -24,9 +24,9 @@ function describeReadme() {
     expect(readme).toBe(writeReadme())
   })
 
-  test('its first sentence says how many components have a page', function startsWithTheCount() {
+  test('its opening says how many components have a page', function opensWithTheCount() {
     expect(readme).toContain(
-      `Touchmade is a library of ${catalogueEntries.length} components`,
+      `Its ${catalogueEntries.length} components and screens`,
     )
   })
 
@@ -51,7 +51,7 @@ function describeReadme() {
   })
 
   // Failed? Run `pnpm --filter preview facts` to draw them again.
-  test('its pictures show the current number of components', function areUpToDate() {
+  test('its pictures are the ones the generator draws', function areUpToDate() {
     for (const { file, svg } of drawReadmePictures()) {
       const path = new URL(`.github/readme/${file}`, repositoryFolder)
 

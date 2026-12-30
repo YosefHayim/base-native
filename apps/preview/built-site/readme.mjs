@@ -47,8 +47,24 @@ function writePicture(name, description) {
 </a></p>`
 }
 
-function writeGroupRow({ title, components, line }) {
-  return `| ${title} | ${components.length} | ${line} |`
+// What the table of the README says each group covers.
+const COVERAGE_OF_GROUPS = {
+  screens: 'Sign-up, onboarding, messaging, checkout and account screens',
+  actions: 'Primary actions, toggles and floating menus',
+  forms: 'Text entry, selection, dates and times',
+  navigation: 'Tabs, menus, links and multi-step progress',
+  overlays: 'Dialogs, sheets, menus and tooltips',
+  feedback: 'Confirmations, alerts, progress and loading states',
+  play: 'Rewards, tickets, timers and gift cards',
+  motion: 'Animated text, numbers and cards',
+  data: 'Lists, figures and charts',
+  layout: 'Cards, headers, carousels and dividers',
+  chat: 'Messages, composers and AI replies',
+  'icons-and-media': 'Icons, flags, images and video',
+}
+
+function writeGroupRow({ id, title, components }) {
+  return `| ${title} | ${components.length} | ${COVERAGE_OF_GROUPS[id]} |`
 }
 
 // The page of the ratings, for example, shows two components.
@@ -100,20 +116,11 @@ export function writeReadme() {
   const kit = readJson('../../../packages/ui/package.json')
   const comparison = readJson('../src/docs/catalogue/other-libraries.json')
   const illustrations = readJson('../src/copy/illustrations.json')
-  const facts = readJson('../src/docs/catalogue/component-facts.json')
 
-  const screenGroup = componentGroups.find(function holdsScreens({ id }) {
-    return id == 'screens'
-  })
   const componentCount = componentGroups.flatMap(function listPages(group) {
     return group.components
   }).length
 
-  const standaloneComponents = Object.values(facts.byInstallCommand).filter(
-    function needsNothing({ needsSvg }) {
-      return needsSvg == false
-    },
-  )
   const touchmade = {
     name: 'Touchmade',
     website: WEBSITE,
@@ -124,16 +131,14 @@ export function writeReadme() {
   const words = {
     heroPicture: writePicture(
       'hero',
-      'React Native components made to be touched: the dot of the Touchmade mark presses a key, slides to pay, tears a ticket and changes the brand color',
+      'Touchmade, the component library for premium mobile apps, for React Native and Expo',
     ),
     oneDesignPicture: writePicture(
       'one-design',
-      'A key, a coin, a switch and a slider change together when the brand color changes',
+      'One brand color applied to every component at once',
     ),
     components: componentCount,
-    screens: screenGroup.components.length,
     illustrations: Object.keys(illustrations.scenes).length,
-    standalone: standaloneComponents.length,
     groupRows: componentGroups.map(writeGroupRow).join('\n'),
     names: componentGroups.map(writeNamesOfGroup).join('\n\n'),
     react: writeVersions(kit.peerDependencies.react),

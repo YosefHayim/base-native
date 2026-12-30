@@ -1,35 +1,37 @@
 {heroPicture}
 
-Touchmade is a library of {components} components for React Native and Expo, and {screens} of them are whole app screens. It is for developers who can build an app and would rather not design every button themselves. The buttons give way under a thumb, a payment asks to be slid across, and a ticket tears along its dots.
+Touchmade is an open source component library for teams who build mobile products with React Native and Expo. Its {components} components and screens cover the whole interface, from the first sign-in to the last page of settings, and each one is designed and built with the care you would expect from an in-house design team.
 
-You can [press every component in your browser](https://touchmade.dev/components) before you install anything. When one belongs in your app, run these two commands in your Expo project:
+The details that usually wait until the end of a project are already in place, including dark mode, right-to-left layouts and support for screen readers. Your team starts from a finished foundation and can spend its time on the product itself.
+
+[Explore the components](https://touchmade.dev/components) in your browser, or add the first one to your Expo project:
 
 ```bash
 npx touchmade@latest init
 npx touchmade@latest add button
 ```
 
-## The code lands in your project
+## Source code your team owns
 
-The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes a single file, `components/ui/button.tsx`, which is yours to read and change like anything else you wrote. The shared code behind it stays in the npm package `touchmade`, which the command installs for you, so your project stays tidy as you add more.
+Components are added to your project as source code, so you can read, adapt and maintain them like everything else in your codebase. The foundations they share stay in the `touchmade` package, which keeps your repository small and makes updates simple.
 
-## One design for the whole app
+## One design system for the entire product
 
-Choose your brand color, your corners and your spacing once, and every component follows, in light and in dark. A screen you add later matches the ones you already have. The components also work in languages that are read from right to left.
+Set your brand color, corners and spacing in a single file. Every component and screen follows it, in light and dark mode, so your product stays consistent as it grows.
 
 {oneDesignPicture}
 
-## What is in it
+## What's included
 
-Most of the work in an app is made of ordinary parts, and they are all here, from text fields and tabs to whole screens for signing in, chatting and checking out.
+The library covers the everyday building blocks of an app as well as complete screens for onboarding, messaging, checkout and account management.
 
-| Group | Components | For |
+| Group | Components | Covers |
 | --- | --: | --- |
 {groupRows}
 
-Some are there to make people smile. You can pull a [tape measure](https://touchmade.dev/components/tape-measure), watch a [receipt](https://touchmade.dev/components/receipt-printer) print, tear a [ticket](https://touchmade.dev/components/tear-ticket) or spin a [globe](https://touchmade.dev/components/dot-globe). For the screens that have nothing to show yet, there are {illustrations} moving [illustrations](https://touchmade.dev/components/illustrations).
+For the moments that deserve something more expressive, there are interactions such as a [ticket](https://touchmade.dev/components/tear-ticket) that tears and a [receipt](https://touchmade.dev/components/receipt-printer) that prints, along with {illustrations} animated [illustrations](https://touchmade.dev/components/illustrations) for empty screens.
 
-Everything here is free and open source under the MIT license, including for paid work and apps you build for clients.
+Touchmade is free under the MIT license, for personal and commercial work.
 
 <details>
 <summary>The name of every component</summary>
@@ -42,16 +44,7 @@ Everything here is free and open source under the MIT license, including for pai
 
 ## Start
 
-### In an app you already have
-
-Run these next to the `package.json` of your app. `init` finds the folder of your code, which is `src` in a new Expo app, and saves it. You can name several components in one command.
-
-```bash
-npx touchmade@latest init
-npx touchmade@latest add button card
-```
-
-Each command installs what its components need: the `touchmade` package, and `react-native-svg` only when a component draws with it. `--no-install` skips that. Then use the components like any other file of yours. The design belongs around the whole app.
+The `init` command writes your design to `components/ui/app-design.tsx`, inside your source folder. Wrap your app in it once, and every component you add follows it.
 
 ```tsx
 import { AppDesign } from './components/ui/app-design'
@@ -66,11 +59,14 @@ export function App() {
 }
 ```
 
-The shared parts are updated through npm, with `npm install touchmade@latest`. A copied file is yours: the same `add` command keeps it when it differs from the new one, `--diff` shows you the lines, and `--overwrite` takes the new file. If your app has its own copy of a button, other components you add use that copy. [Getting started](https://touchmade.dev/getting-started) goes through every step.
+You'll need Expo 58 or 59, with React {react} and React Native {reactNative}, for iPhone, Android or the web. There's no Babel plugin to set up, and `react-native-svg` is installed only for the components that draw with it.
 
-### All commands
+[Getting started](https://touchmade.dev/getting-started) walks you through each step, including updates. If you work with an AI assistant, `npx skills add touchmade/touchmade` teaches it to build with Touchmade, and [llms.txt](https://touchmade.dev/llms.txt) lists every component as plain text.
 
-They have the names you may know from shadcn/ui.
+<details>
+<summary>All commands</summary>
+
+<br>
 
 | Command | What it does |
 | --- | --- |
@@ -82,36 +78,29 @@ They have the names you may know from shadcn/ui.
 | `npx touchmade docs button` | Gives you the page of a component |
 | `npx touchmade info` | Shows what your app has, and which files you changed |
 
-### With a new app
-
-Pick components, screens and a design on the [design page](https://touchmade.dev/design). It gives you one command that makes the whole Expo app. This one makes an app with a welcome screen, a dashboard and settings:
+To create a new app, pick its components and design on the [design page](https://touchmade.dev/design), which gives you a command like this one:
 
 ```bash
 npx touchmade@latest create my-app --kit {exampleKit}
 ```
 
-### With an AI assistant
+</details>
 
-`npx skills add touchmade/touchmade` teaches Claude Code, Cursor, Codex and others to build with Touchmade.
+<details>
+<summary>License</summary>
 
-Give it [touchmade.dev/llms.txt](https://touchmade.dev/llms.txt), the list of all components as plain text. There are [prompts that were tried](https://touchmade.dev/with-ai) too.
-
-## What it needs
-
-- Expo 58 or 59, with React {react} and React Native {reactNative}.
-- iPhone, Android or the web.
-- The `touchmade` package, for the parts that components share.
-- `react-native-svg` only for components that draw with it. {standalone} of the {components} work without it.
-
-There is no Babel plugin and nothing to set up. The components use the `StyleSheet` and `Animated` of React Native.
-
-## License
+<br>
 
 Touchmade has the [MIT license](https://github.com/touchmade/touchmade/blob/main/LICENSE). You can use it in paid work and in apps for clients, change it and sell what you make with it. When you pass the code on, the text of the license has to stay with it. There is no warranty.
 
 Some parts come from other open projects, and [their licenses](https://github.com/touchmade/touchmade/tree/main/packages/ui/licenses) are in the repository. The logos of companies belong to those companies, which have their own rules for using them. The [license page](https://touchmade.dev/license) says all of this in plain words.
 
-## Help and contributing
+</details>
+
+<details>
+<summary>Help and contributing</summary>
+
+<br>
 
 Something doesn't work, or a component is missing? [Open an issue](https://github.com/touchmade/touchmade/issues) and add the message from your terminal.
 
@@ -126,14 +115,14 @@ pnpm --filter preview dev:web
 
 The website then runs on http://localhost:8090. Run `pnpm lint`, `pnpm lint:eslint`, `pnpm typecheck` and `pnpm test` before you open a pull request. The text of this page is in `apps/preview/built-site/readme-text.md`, and `pnpm --filter preview facts` fills in its numbers.
 
-## How many components other libraries have
-
-Touchmade has more components than each of the {otherLibraries} other libraries for React Native that were counted on {countedOn}. There are more libraries than these, and they were not counted.
+</details>
 
 <details>
-<summary>The numbers and how they were counted</summary>
+<summary>How Touchmade compares in size</summary>
 
 <br>
+
+Touchmade has more components than each of the {otherLibraries} other libraries for React Native that were counted on {countedOn}. There are more libraries than these, and they were not counted.
 
 One page in the documentation counts as one component, for Touchmade too. Some libraries give the parts of a component their own pages, such as the title of a card, and those count as well.
 

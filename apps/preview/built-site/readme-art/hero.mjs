@@ -53,7 +53,7 @@ export const HERO_LAYOUTS = {
   },
 }
 
-function writeWords({ lettering, layout, componentCount }) {
+function writeWords({ lettering, layout }) {
   const { mark, headline } = layout
   const scale = mark.size / 72
   const shape = `<path transform="translate(${mark.x - 14 * scale} ${mark.y - 14 * scale}) scale(${scale})" d="${MARK_SHAPE}" fill="${INK}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>`
@@ -64,7 +64,7 @@ function writeWords({ lettering, layout, componentCount }) {
     weight: 'bold',
     fill: `fill="${INK}"`,
   })
-  const lines = ['React Native components', 'made to be touched'].map(
+  const lines = ['The component library', 'for premium mobile apps'].map(
     function writeLine(line, position) {
       return lettering.write(line, {
         x: headline.x,
@@ -75,7 +75,7 @@ function writeWords({ lettering, layout, componentCount }) {
       })
     },
   )
-  const count = lettering.write(`${componentCount} of them, free for Expo`, {
+  const count = lettering.write('For React Native and Expo', {
     x: headline.x,
     y: headline.y + headline.size * 2.2,
     size: 22,
@@ -364,7 +364,7 @@ function writeMovements({ layout, points, fall }) {
   return { styles: styles.join(''), movements: written.join('') }
 }
 
-export function drawHero({ layoutName, componentCount }) {
+export function drawHero({ layoutName }) {
   const layout = HERO_LAYOUTS[layoutName]
   const { width, height, floor, coin, key, slider, toggle, ticket } = layout
   const lettering = createLettering()
@@ -389,7 +389,7 @@ export function drawHero({ layoutName, componentCount }) {
       otherLights: [{ light: 'violetLight', className: 'relit' }],
     }),
     place(coin, drawCoin({ brand: 'brandFar', radius: coin.radius })),
-    writeWords({ lettering, layout, componentCount }),
+    writeWords({ lettering, layout }),
     place(key, drawKey({ lettering, brand: 'brandNear', label: 'Continue' })),
     drops.join(''),
     place(slider, drawSlider({ lettering, brand: 'brandMid' })),
@@ -402,7 +402,8 @@ export function drawHero({ layoutName, componentCount }) {
   return writePicture({
     width,
     height,
-    title: `Touchmade: ${componentCount} React Native components. The dot of its mark presses a key, slides to pay, tears a ticket and flips the switch that changes the brand color`,
+    title:
+      'Touchmade, the component library for premium mobile apps, for React Native and Expo',
     styles,
     movements,
     shapes: writeMaterials() + lettering.writeShapes(),
