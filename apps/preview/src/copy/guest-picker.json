@@ -1,0 +1,96 @@
+{
+  "title": "Guest picker",
+  "description": "How many adults, children and rooms, for a hotel, a flight or a table. Every room keeps an adult, everybody has a place, and each child has an age.",
+  "showcaseTitle": "Casa do Sol, Lisbon",
+  "showcaseLine": "Three nights from January 4",
+  "search": "Show prices",
+  "found": "Prices are ready",
+  "agesFirst": "Choose the age of each child first.",
+  "roomTitle": "Rooms that follow the guests",
+  "roomNote": "The fifth guest brings a second room, and the line under Rooms says why. When that guest leaves, the room goes too. A room that somebody added stays.",
+  "fiveName": "Five guests in rooms of four",
+  "fiveApi": "maxGuestsPerRoom={4}",
+  "alonePartyName": "One adult can't take a second room",
+  "alonePartyApi": "rooms: 1, adults: 1",
+  "ageTitle": "Ages of the children",
+  "ageNote": "An age that nobody chose is null, and hasMissingAge tells your app. Prices depend on it, so ask for it before you search.",
+  "agesName": "One age is missing",
+  "agesApi": "childAges: [4, null]",
+  "noAgesName": "Without ages",
+  "noAgesApi": "asksAges={false}",
+  "placeTitle": "Not only hotels",
+  "placeNote": "What can't be chosen isn't shown.",
+  "flightName": "A flight has no rooms",
+  "flightApi": "maxRooms={1} maxGuestsPerRoom={9}",
+  "adultsName": "A hotel for adults",
+  "adultsApi": "maxChildren={0}",
+  "stateTitle": "Disabled",
+  "stateNote": "Such as after the booking is paid.",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "installCommand": "npx touchmade add guest-picker",
+  "manualImport": "import { GuestPicker } from 'touchmade/guest-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport {\n  GuestPicker,\n  type Guests,\n  hasMissingAge,\n  useGuestSummary,\n} from 'touchmade/guest-picker'\n\nexport function SearchRooms() {\n  const [guests, setGuests] = useState<Guests>({\n    adults: 2,\n    childAges: [],\n    rooms: 1,\n  })\n\n  // 2 adults, 1 room\n  const summary = useGuestSummary(guests)\n\n  function handleSearch() {\n    searchRooms(guests)\n  }\n\n  return (\n    <>\n      <GuestPicker value={guests} onValueChange={setGuests} />\n      <Button\n        disabled={hasMissingAge(guests)}\n        label={`Search for ${summary}`}\n        onPress={handleSearch}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "Guests",
+      "notes": "adults, childAges and rooms, when your app keeps them. childAges has one entry for each child, and null is an age that nobody chose yet."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Guests",
+      "notes": "Default: two adults in one room. The guests at the start, when the control keeps them itself."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(guests: Guests) => void",
+      "notes": "Called with all the guests and the rooms they need."
+    },
+    {
+      "name": "maxRooms",
+      "kind": "number",
+      "notes": "Default 8. With 1 there is no line for rooms, such as for a flight or a table."
+    },
+    {
+      "name": "maxGuestsPerRoom",
+      "kind": "number",
+      "notes": "Default 4. Adults and children together. One guest more brings another room."
+    },
+    {
+      "name": "maxChildren",
+      "kind": "number",
+      "notes": "Default 10. With 0 there is no line for children."
+    },
+    {
+      "name": "maxChildAge",
+      "kind": "number",
+      "notes": "Default 17. The oldest age in the list. Anybody older counts as an adult."
+    },
+    {
+      "name": "asksAges",
+      "kind": "boolean",
+      "notes": "Default true. Without it the ages stay null."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Nothing can be changed."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<GuestPickerWords>",
+      "notes": "Other words for adults, roomNeedsAdult and the rest."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

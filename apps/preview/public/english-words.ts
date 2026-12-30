@@ -39,6 +39,25 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       unread: 'New',
     },
+    addToCalendar: {
+      addToCalendar: 'Add to calendar',
+      // Only after your app said that the event was saved.
+      added: 'Added to calendar',
+      // Under the name of a calendar. Nothing is saved yet after the press.
+      opensFile: 'Get a file and open it',
+      opensPage: 'Save it on the next page',
+      opensCalendar: 'Save it on the next screen',
+      apple: 'Apple Calendar',
+      google: 'Google Calendar',
+      outlook: 'Outlook',
+      outlookWork: 'Outlook for work',
+      phoneCalendar: 'Phone calendar',
+      otherCalendar: 'Other calendar',
+      didNotOpen(name: string) {
+        return `${name} didn't open`
+      },
+      noTime: 'This event has no valid time yet',
+    },
     addressBook: {
       sendTo: 'Send to',
       add: 'Add an address',
@@ -1307,6 +1326,91 @@ export const language = createLanguage({
       span: 'Shown part',
       spanStart: 'Start of the shown part',
       spanEnd: 'End of the shown part',
+    },
+    guestPicker: {
+      adults: 'Adults',
+      children: 'Children',
+      rooms: 'Rooms',
+      // These lines are short, so that they fit beside the buttons on a small phone.
+      adultAge(age: number) {
+        return `${age} or older`
+      },
+      childAge(age: number) {
+        return `Up to ${age} years old`
+      },
+      roomSize(guests: number) {
+        if (guests == 1) {
+          return '1 guest in each'
+        }
+
+        return `Up to ${guests} in each`
+      },
+      roomNeedsAdult: 'Adult in every room',
+      // Under the rooms, when there can't be fewer.
+      neededRooms(guests: number) {
+        return `Needed for ${guests} guests`
+      },
+      mostGuests(guests: number) {
+        if (guests == 1) {
+          return '1 guest at most'
+        }
+
+        return `${guests} guests at most`
+      },
+      mostChildren(children: number) {
+        if (children == 1) {
+          return '1 child at most'
+        }
+
+        return `${children} children at most`
+      },
+      mostRooms(rooms: number) {
+        return `${rooms} rooms at most`
+      },
+      ageOfChild(child: number) {
+        return `Age of child ${child}`
+      },
+      chooseAge: 'Choose',
+      yearsOld(age: number) {
+        if (age == 0) {
+          return 'Under 1'
+        }
+
+        return String(age)
+      },
+      // For a button that opens the picker. Null leaves the rooms out.
+      summary(adults: number, children: number, rooms: number | null) {
+        const parts = [`${adults} adults`]
+
+        if (adults == 1) {
+          parts[0] = '1 adult'
+        }
+
+        if (children == 1) {
+          parts.push('1 child')
+        }
+
+        if (children > 1) {
+          parts.push(`${children} children`)
+        }
+
+        if (rooms == 1) {
+          parts.push('1 room')
+        }
+
+        if (rooms != null && rooms > 1) {
+          parts.push(`${rooms} rooms`)
+        }
+
+        return parts.join(', ')
+      },
+      // Only heard, with a screen reader.
+      removeAdult: 'One adult fewer',
+      addAdult: 'One more adult',
+      removeChild: 'One child fewer',
+      addChild: 'One more child',
+      removeRoom: 'One room fewer',
+      addRoom: 'One more room',
     },
     habitGarden: {
       days: function writeDays(count: number) {

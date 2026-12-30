@@ -667,6 +667,11 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       )
     ).RepeatPickerCardPicture
   },
+  async '/components/guest-picker'() {
+    return (
+      await import('@/docs/card-pictures/choices/guest-picker-card-picture')
+    ).GuestPickerCardPicture
+  },
   async '/components/month-picker'() {
     return (
       await import(
@@ -693,6 +698,13 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/buttons/floating-bubble-card-picture')
     ).FloatingBubbleCardPicture
+  },
+  async '/components/add-to-calendar'() {
+    return (
+      await import(
+        '@/docs/card-pictures/dates-and-times/add-to-calendar-card-picture'
+      )
+    ).AddToCalendarCardPicture
   },
   async '/components/glow-border'() {
     return (

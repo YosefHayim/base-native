@@ -425,6 +425,11 @@ const actionSigns: Record<string, ListSign> = {
     movement: slide({ y: 3 }),
     isInFront: true,
   },
+  'add-to-calendar': {
+    still: readKitShapes('calendar'),
+    moving: [line('M12 12.75v5M9.5 15.25h5')],
+    movement: arriveFrom({ y: -4 }),
+  },
 }
 
 const navigationSigns: Record<string, ListSign> = {

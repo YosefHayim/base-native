@@ -15,7 +15,7 @@ The first command shows what changes, and the second takes the new files. That a
 
 ## 4.0.0
 
-68 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
+67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -371,7 +371,6 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - The Google and Microsoft logos keep their own colors in every `variant`, as both companies ask. `variant="gray"` is now a gray plate with a black or white logo, no longer a gray logo
 - The Apple button follows Apple's rules for sign-in buttons. It is only black and white, whatever `foreground` your app has, and white in `variant="color"` and `"gray"`. Its words are 43% of its height, so they are larger than on the other buttons, and with words it is at least 140 wide. The two new colors in `design.ts` are `applePlate` and `appleInk`
 - A button without a `label` is a square everywhere, also inside a column
-- `glow` changes the light around a button that waits with the effect `edge` or `voice`: how strong it is, how softly it fades and how far it reaches. `glow="none"` turns it off
 
 **Table**
 
@@ -394,7 +393,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 ### New components
 
 - Ideas of our own, to press, pull and turn: drop to add, step tray, frozen card, shredder, turning medal, toss bin, ripple code, waiting shutter, shutter wheel, tide chart, task to hour, flying progress, passport stamps, punch card, weighing scale, teleprompter, moon dial
-- For choosing: chip group, bubble choice, category tree, time slots, weekly hours, repeat picker, month picker, language picker, location picker, product options, model selector
+- For choosing: chip group, bubble choice, category tree, time slots, weekly hours, month picker, language picker, location picker, product options, model selector
 - For numbers: stacked meter, gauge, goal bar, hundred squares, ranked list, live chart, scatter chart, bars with a line, waterfall chart, money flow, treemap, review summary
 - For shops: buy bar, address book, coupon wallet, gift card
 - For pictures and video: picture, sortable grid, deep carousel, video trimmer, flying comments

@@ -82,6 +82,7 @@ import { ComboboxCardPicture } from '@/docs/card-pictures/choices/combobox-card-
 import { EmojiPickerCardPicture } from '@/docs/card-pictures/choices/emoji-picker-card-picture'
 import { FilterBarCardPicture } from '@/docs/card-pictures/choices/filter-bar-card-picture'
 import { GradientPickerCardPicture } from '@/docs/card-pictures/choices/gradient-picker-card-picture'
+import { GuestPickerCardPicture } from '@/docs/card-pictures/choices/guest-picker-card-picture'
 import { LanguagePickerCardPicture } from '@/docs/card-pictures/choices/language-picker-card-picture'
 import { MultiSelectCardPicture } from '@/docs/card-pictures/choices/multi-select-card-picture'
 import { NativeSelectCardPicture } from '@/docs/card-pictures/choices/native-select-card-picture'
@@ -93,6 +94,7 @@ import { SelectCardPicture } from '@/docs/card-pictures/choices/select-card-pict
 import { SwitchCardPicture } from '@/docs/card-pictures/choices/switch-card-picture'
 import { ToggleCardPicture } from '@/docs/card-pictures/choices/toggle-card-picture'
 import { ToggleGroupCardPicture } from '@/docs/card-pictures/choices/toggle-group-card-picture'
+import { AddToCalendarCardPicture } from '@/docs/card-pictures/dates-and-times/add-to-calendar-card-picture'
 import { CalendarCardPicture } from '@/docs/card-pictures/dates-and-times/calendar-card-picture'
 import { CandleTimerCardPicture } from '@/docs/card-pictures/dates-and-times/candle-timer-card-picture'
 import { CountdownCardPicture } from '@/docs/card-pictures/dates-and-times/countdown-card-picture'
@@ -493,11 +495,13 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/time-slots': TimeSlotsCardPicture,
   '/components/weekly-hours': WeeklyHoursCardPicture,
   '/components/repeat-picker': RepeatPickerCardPicture,
+  '/components/guest-picker': GuestPickerCardPicture,
   '/components/month-picker': MonthPickerCardPicture,
   '/components/language-picker': LanguagePickerCardPicture,
   '/components/floating-toolbar': FloatingToolbarCardPicture,
   '/components/morph-button': MorphButtonCardPicture,
   '/components/floating-bubble': FloatingBubbleCardPicture,
+  '/components/add-to-calendar': AddToCalendarCardPicture,
   '/components/glow-border': GlowBorderCardPicture,
   '/components/tilt-card': TiltCardCardPicture,
   '/components/rotating-words': RotatingWordsCardPicture,
