@@ -1,8 +1,6 @@
 import { useEffect } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { Animated, View } from 'react-native'
 import Svg, { Circle, G } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
@@ -10,6 +8,7 @@ import { MovingNumber, type NumberEffect } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
 import { formatClockTime } from './candle-timer-clock'
 import { IntervalTimerArc } from './interval-timer-arc'
+import type { IntervalTimerLooks } from './interval-timer-parts'
 import {
   type IntervalPlace,
   readMillisecondsToNextSecond,
@@ -25,6 +24,7 @@ interface IntervalTimerFaceProps {
   name: string
   line: string
   numberEffect: NumberEffect | undefined
+  looks: IntervalTimerLooks
 }
 
 // Read from the other side of the room: the disc is solid while you work, and
@@ -37,9 +37,8 @@ export function IntervalTimerFace({
   name,
   line,
   numberEffect,
+  looks: styles,
 }: IntervalTimerFaceProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
   const fadeScale = useFadeScale()
   const isMotionReduced = useReducedMotion()
   const isWork = place.step?.kind == 'work'
@@ -96,12 +95,12 @@ export function IntervalTimerFace({
           cy={middle}
           fill="none"
           r={middle - lineWidth / 2}
-          stroke={design.secondary}
+          stroke={styles.ringTrack.color}
           strokeWidth={lineWidth}
         />
         <G transform={turnToTop(middle, isWork)}>
           <IntervalTimerArc
-            color={design.primary}
+            color={styles.ring.color}
             lineWidth={lineWidth}
             middle={middle}
             milliseconds={ringMilliseconds}
@@ -116,7 +115,7 @@ export function IntervalTimerFace({
           style={[styles.disc, discPlace, { opacity: solidness }]}
         />
 
-        <View style={[styles.words, { width: discSide * 0.86 }]}>
+        <View style={[styles.faceWords, { width: discSide * 0.86 }]}>
           <Text
             numberOfLines={1}
             style={[styles.name, isWork && styles.nameOnDisc]}
@@ -177,53 +176,3 @@ function turnToTop(middle: number, isWork: boolean): string {
 
   return `rotate(-90, ${middle}, ${middle})`
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    center: {
-      ...StyleSheet.absoluteFill,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    disc: {
-      position: 'absolute',
-      backgroundColor: design.primary,
-    },
-    words: {
-      alignItems: 'center',
-    },
-    name: {
-      color: design.foreground,
-      fontSize: 20,
-      lineHeight: 26,
-      fontWeight: '600',
-      letterSpacing: -0.3,
-      textAlign: 'center',
-    },
-    nameOnDisc: {
-      color: design.primaryForeground,
-    },
-    time: {
-      color: design.foreground,
-      fontWeight: '600',
-      letterSpacing: -3,
-      textAlign: 'center',
-      fontVariant: ['tabular-nums'],
-    },
-    line: {
-      color: design.mutedForeground,
-      fontSize: 15,
-      lineHeight: 20,
-      fontVariant: ['tabular-nums'],
-      textAlign: 'center',
-    },
-    lineOnDisc: {
-      color: design.primaryForeground,
-      opacity: 0.72,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
