@@ -367,9 +367,9 @@
         "line": "One app for clients and one for the owner, with your client’s name and color"
       },
       {
-        "icon": "cloud",
-        "title": "A server that stops double bookings",
-        "line": "It will also handle deposits and reminders by itself"
+        "icon": "plug",
+        "title": "Ready to connect to your server",
+        "line": "It runs with sample data. Prompts for your AI assistant will help you connect your own server, which isn’t included"
       },
       {
         "icon": "code",
@@ -392,7 +392,11 @@
   "questions": [
     {
       "question": "Are these the real screens?",
-      "answer": "Yes, they run in your browser and use the same free components as the app. Here they work without a server. The app you can buy later will have one."
+      "answer": "Yes, they run in your browser and use the same free components as the app. They show sample data, and so will the app until you connect your own."
+    },
+    {
+      "question": "Does it come with a server?",
+      "answer": "No, you buy the app for the phone. Real bookings, deposits and reminders need a server of your own. The app will have one place to connect it, and prompts that your AI assistant can follow."
     },
     {
       "question": "When can I buy it?",
