@@ -26,7 +26,9 @@ import { Spinner } from '../feedback/spinner'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { FileIcon } from '../icons/file-icon'
-import { ArrowUpMark, CloseMark, PlusMark } from '../icons/marks'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text, TextInput } from '../words-and-labels/text'
 import {
@@ -310,7 +312,7 @@ function AttachedFile({
           onPress={handleRemovePress}
           style={styles.touchArea}
         >
-          <CloseMark color={design.mutedForeground} />
+          <CloseIcon color={design.mutedForeground} width={16} />
         </AttachmentAction>
       )}
     </Attachment>
@@ -339,7 +341,7 @@ function AttachButton({ disabled, label, onPress }: AttachButtonProps) {
       {function showCircle({ pressed }: PressableStateCallbackType) {
         return (
           <View style={[styles.circle, pressed && styles.quietPressed]}>
-            <PlusMark color={design.mutedForeground} size={20} />
+            <PlusIcon color={design.mutedForeground} width={20} />
           </View>
         )
       }}
@@ -377,9 +379,9 @@ function SendOrStopButton({
 
   return (
     <RoundButton disabled={canSend == false} label={sendLabel} onPress={onSend}>
-      {canSend && <ArrowUpMark color={design.primaryForeground} size={18} />}
+      {canSend && <ArrowUpIcon color={design.primaryForeground} width={18} />}
       {canSend == false && (
-        <ArrowUpMark color={design.mutedForeground} size={18} />
+        <ArrowUpIcon color={design.mutedForeground} width={18} />
       )}
     </RoundButton>
   )

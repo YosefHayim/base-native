@@ -27,7 +27,8 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { CardInDepth, DeepCarouselCard } from './deep-carousel-card'
@@ -317,8 +318,8 @@ function TurnButton({ label, pointsLeft, isAtEnd, onPress }: TurnButtonProps) {
       onPress={onPress}
       style={[styles.button, isAtEnd && styles.buttonAtEnd]}
     >
-      {pointsLeft && <ChevronLeftMark size={18} />}
-      {pointsLeft == false && <ChevronRightMark size={18} />}
+      {pointsLeft && <ChevronLeftIcon width={18} />}
+      {pointsLeft == false && <ChevronRightIcon width={18} />}
     </Pressable>
   )
 }

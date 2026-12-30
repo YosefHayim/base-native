@@ -28,7 +28,8 @@ import { useModalSize } from '../device/status-bar-height'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   followDismissals,
@@ -532,8 +533,8 @@ function PageArrow({
       onPress={onPress}
       style={[styles.arrow, isDisabled && styles.arrowAtEnd]}
     >
-      {pointsRight && <ChevronRightMark />}
-      {pointsRight == false && <ChevronLeftMark />}
+      {pointsRight && <ChevronRightIcon width={16} />}
+      {pointsRight == false && <ChevronLeftIcon width={16} />}
     </Pressable>
   )
 }

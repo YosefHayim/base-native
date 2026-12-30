@@ -16,6 +16,8 @@ import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { InfoIcon } from '../icons/single/info-glyph'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { parcelScene } from '../illustrations/illustration-parcel'
 import { Timeline } from '../lists-and-tables/timeline'
 import { CrossFade } from '../motion/cross-fade'
@@ -384,7 +386,7 @@ function Arrival({ arrival, arrivesWord, words }: ArrivalProps) {
 
       {reason != null && (
         <View style={styles.reason}>
-          <Icon color={design.foreground} height={16} name="info" width={16} />
+          <InfoIcon color={design.foreground} height={16} width={16} />
           <Text style={styles.reasonWords}>{reason}</Text>
         </View>
       )}
@@ -438,12 +440,7 @@ function FreshLine({
           style={pickLook}
           onPress={onRefresh}
         >
-          <Icon
-            color={design.foreground}
-            height={20}
-            name="refresh"
-            width={20}
-          />
+          <RefreshIcon color={design.foreground} height={20} width={20} />
         </Pressable>
       )}
     </View>

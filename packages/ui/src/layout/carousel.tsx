@@ -24,7 +24,8 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -675,10 +676,10 @@ function pickDotTone(isCurrent: boolean, styles: Styles): StyleProp<ViewStyle> {
 
 function CarouselStepMark({ mark }: CarouselStepMarkProps) {
   if (mark == '‹') {
-    return <ChevronLeftMark />
+    return <ChevronLeftIcon width={16} />
   }
 
-  return <ChevronRightMark />
+  return <ChevronRightIcon width={16} />
 }
 
 function readControlLabel(label: string | undefined, mark: string): string {

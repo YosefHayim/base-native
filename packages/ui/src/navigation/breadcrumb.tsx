@@ -12,7 +12,8 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -226,10 +227,10 @@ function NextMark() {
   const isRightToLeft = useRightToLeft()
 
   if (isRightToLeft) {
-    return <ChevronLeftMark color={design.mutedForeground} size={14} />
+    return <ChevronLeftIcon color={design.mutedForeground} width={14} />
   }
 
-  return <ChevronRightMark color={design.mutedForeground} size={14} />
+  return <ChevronRightIcon color={design.mutedForeground} width={14} />
 }
 
 const LINE_HEIGHT = 44

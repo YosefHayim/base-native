@@ -16,7 +16,7 @@ import { glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRowHeight } from '../hooks/use-row-height'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { pickAvatarSize } from '../people/avatar'
@@ -424,7 +424,7 @@ function MoreButton({
       {newLabel != null && <Text style={styles.newLabel}>{newLabel}</Text>}
 
       <Animated.View style={{ transform: [{ rotate: chevronTurn }] }}>
-        <ChevronDownMark color={design.mutedForeground} size={CHEVRON_SIDE} />
+        <ChevronDownIcon color={design.mutedForeground} width={CHEVRON_SIDE} />
       </Animated.View>
     </Pressable>
   )

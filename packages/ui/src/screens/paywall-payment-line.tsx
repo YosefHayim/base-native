@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { Icon } from '../icons/icon'
+import { BellIcon } from '../icons/single/bell-glyph'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { type PaywallPeriod, planPayments } from './paywall-dates'
@@ -114,10 +114,9 @@ export function PaywallPaymentLine({
         {reminderOn != null && (
           <View style={[styles.bellPlace, { end: `${shareAfterReminder}%` }]}>
             <Entrance preset="swing">
-              <Icon
+              <BellIcon
                 color={design.foreground}
                 height={BELL_SIGN_SIDE}
-                name="bell"
                 width={BELL_SIGN_SIDE}
               />
             </Entrance>

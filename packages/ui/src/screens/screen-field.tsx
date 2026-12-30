@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Text, TextInput } from '../words-and-labels/text'
 
 interface ScreenFieldProps extends TextInputProps {
@@ -105,12 +105,7 @@ export function ScreenField({
       >
         {shownProblem != null && (
           <View style={styles.problem}>
-            <Icon
-              color={design.destructiveInk}
-              height={16}
-              name="warning"
-              width={16}
-            />
+            <WarningIcon color={design.destructiveInk} height={16} width={16} />
             <Text style={styles.problemWords}>{shownProblem}</Text>
           </View>
         )}

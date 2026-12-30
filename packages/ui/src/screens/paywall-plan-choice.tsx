@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface PaywallPlanChoiceProps {
@@ -47,10 +47,9 @@ export function PaywallPlanChoice({
     >
       <View style={[styles.mark, isChosen && styles.chosenMark]}>
         {isChosen && (
-          <Icon
+          <CheckIcon
             color={design.primaryForeground}
             height={14}
-            name="check"
             strokeWidth={2.5}
             width={14}
           />

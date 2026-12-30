@@ -3,7 +3,7 @@ import Svg, { Path } from 'react-native-svg'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { Text } from '../words-and-labels/text'
 import type { PictureSize } from './picture-rules'
 import type { PictureWords } from './picture-words'
@@ -42,10 +42,9 @@ export function BrokenPicture({
         onPress={onTryAgain}
         style={[styles.face, retrying && styles.retrying]}
       >
-        <Icon
+        <RefreshIcon
           color={design.mutedForeground}
           height={pickSignSide(box)}
-          name="refresh"
           width={pickSignSide(box)}
         />
       </Pressable>

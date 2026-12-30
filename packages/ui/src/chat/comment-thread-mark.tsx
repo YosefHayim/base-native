@@ -12,7 +12,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface CommentMarkProps {
@@ -117,10 +117,9 @@ export function CommentMark({
         ]}
       >
         {resolved && (
-          <Icon
+          <CheckIcon
             color={design.mutedForeground}
             height={14}
-            name="check"
             strokeWidth={2.2}
             width={14}
           />

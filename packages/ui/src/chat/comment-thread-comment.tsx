@@ -11,7 +11,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { focusFirstButton } from '../device/undo-focus'
 import { useUndoHold, useUndoSeconds } from '../hooks/use-undo-hold'
-import { Icon } from '../icons/icon'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Avatar, AvatarImage } from '../people/avatar'
 import { Text } from '../words-and-labels/text'
 import { CommentField } from './comment-thread-field'
@@ -268,12 +268,7 @@ function Failure({ words }: FailureProps) {
 
   return (
     <View style={styles.failure}>
-      <Icon
-        color={design.destructiveInk}
-        height={14}
-        name="warning"
-        width={14}
-      />
+      <WarningIcon color={design.destructiveInk} height={14} width={14} />
       <Text style={styles.failureWords}>{words}</Text>
     </View>
   )

@@ -2,7 +2,8 @@ import { useSyncExternalStore } from 'react'
 import { AppState, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+
+import { LockIcon } from '../icons/single/lock-glyph'
 
 // Lies over the pictures while another app is in front. It hides them on an
 // iPhone. Android takes its picture for the list of open apps before React
@@ -22,7 +23,7 @@ export function PictureCover() {
 
   return (
     <View aria-hidden={true} style={styles.cover}>
-      <Icon color={design.mutedForeground} height={40} name="lock" width={40} />
+      <LockIcon color={design.mutedForeground} height={40} width={40} />
     </View>
   )
 }

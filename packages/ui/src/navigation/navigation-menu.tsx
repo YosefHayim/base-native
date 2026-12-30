@@ -22,7 +22,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useRowHeight } from '../hooks/use-row-height'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from '../overlays/floating-panel'
 import {
@@ -294,7 +294,7 @@ export function NavigationMenuTrigger({
     >
       <MenuWords style={styles.triggerLabel}>{children}</MenuWords>
       <View style={isOpen && styles.chevronOpen}>
-        <ChevronDownMark />
+        <ChevronDownIcon width={16} />
       </View>
     </Pressable>
   )

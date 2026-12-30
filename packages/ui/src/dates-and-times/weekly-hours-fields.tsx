@@ -4,7 +4,7 @@ import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Text } from '../words-and-labels/text'
 import { TimeField } from './time-picker-field'
 import { readClockTime, writeClockTime } from './time-picker-rules'
@@ -82,7 +82,7 @@ export function WeeklyHoursFields({
 
         <Button
           entrance="none"
-          icon={<Icon height={16} name="close" width={16} />}
+          icon={<CloseIcon height={16} width={16} />}
           label={names.remove}
           size="icon"
           variant="ghost"

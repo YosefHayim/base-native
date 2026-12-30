@@ -33,7 +33,9 @@ import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { useSharedWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
-import { CloseMark, InfoMark, WarningMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { InfoIcon } from '../icons/single/info-glyph'
+import { WarningIcon } from '../icons/single/warning-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { type LeaveTimer, startLeaveTimer } from './leave-timer'
@@ -1124,7 +1126,7 @@ export function ToastClose({ label, style }: ToastCloseProps) {
       style={[styles.closeButton, { outlineColor: crossColor }, style]}
       onPress={dismiss}
     >
-      <CloseMark color={crossColor} />
+      <CloseIcon color={crossColor} width={16} />
     </Pressable>
   )
 }
@@ -1502,25 +1504,25 @@ function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
   switch (variant) {
     case 'default':
     case 'info':
-      return <InfoMark color={design.foreground} />
+      return <InfoIcon color={design.foreground} width={16} />
 
     case 'quiet':
-      return <InfoMark color={design.mutedForeground} />
+      return <InfoIcon color={design.mutedForeground} width={16} />
 
     case 'accent':
-      return <InfoMark color={design.primaryInk} />
+      return <InfoIcon color={design.primaryInk} width={16} />
 
     case 'success':
       return <CheckMark color={design.primaryInk} />
 
     case 'warning':
-      return <WarningMark color={design.foreground} />
+      return <WarningIcon color={design.foreground} width={16} />
 
     case 'error':
-      return <WarningMark color={design.destructiveInk} />
+      return <WarningIcon color={design.destructiveInk} width={16} />
 
     case 'destructive':
-      return <WarningMark color={design.destructiveForeground} />
+      return <WarningIcon color={design.destructiveForeground} width={16} />
 
     case 'loading':
       return <Spinner entrance="none" />

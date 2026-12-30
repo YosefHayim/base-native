@@ -4,7 +4,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useRadioKeys } from '../hooks/use-radio-keys'
-import { Icon } from '../icons/icon'
+import { ScanIcon } from '../icons/single/scan-glyph'
 import {
   Popover,
   PopoverContent,
@@ -60,12 +60,7 @@ export function GuideButton({
   return (
     <Popover entrance="none" open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger style={styles.button}>
-        <Icon
-          color={design.mutedForeground}
-          height={16}
-          name="scan"
-          width={16}
-        />
+        <ScanIcon color={design.mutedForeground} height={16} width={16} />
         <Text style={styles.buttonLabel}>{label}</Text>
       </PopoverTrigger>
 

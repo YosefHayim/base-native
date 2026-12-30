@@ -14,7 +14,7 @@ import { Announcement } from '../device/announcement'
 import type { PasswordRule } from '../fields/password-field-strength'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   englishNewPasswordScreenWords,
@@ -195,10 +195,9 @@ function SavedSign() {
 
   return (
     <View style={styles.savedSign}>
-      <Icon
+      <CheckIcon
         color={design.primaryForeground}
         height={28}
-        name="check"
         strokeWidth={2}
         width={28}
       />

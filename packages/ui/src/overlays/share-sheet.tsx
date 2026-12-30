@@ -21,6 +21,7 @@ import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { type DrawnPerson, PersonDrawing } from '../people/person-drawing'
 import { Text } from '../words-and-labels/text'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
@@ -401,14 +402,7 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
   }
 
   if (isSent) {
-    face = (
-      <Icon
-        color={design.primaryForeground}
-        height={24}
-        name="check"
-        width={24}
-      />
-    )
+    face = <CheckIcon color={design.primaryForeground} height={24} width={24} />
   }
 
   function pickTileLook({ pressed }: PressableStateCallbackType) {

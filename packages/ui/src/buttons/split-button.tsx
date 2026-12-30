@@ -17,7 +17,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { type SplitButtonAction, SplitButtonMenu } from './split-button-menu'
@@ -233,7 +233,7 @@ function Arrow({ color, isOpen }: ArrowProps) {
 
   return (
     <View style={isOpen && styles.arrowUp}>
-      <Icon color={color} height={16} name="chevron-down" width={16} />
+      <ChevronDownIcon color={color} height={16} width={16} />
     </View>
   )
 }

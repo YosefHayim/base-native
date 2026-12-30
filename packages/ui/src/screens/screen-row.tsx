@@ -12,6 +12,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon, type IconName } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import { ScreenSwitchSign } from './screen-switch-sign'
 
@@ -193,10 +194,9 @@ function RowEnd({ end, checked, selected, open, hasArrow }: RowEndProps) {
     return (
       <View style={styles.chosen}>
         {selected && (
-          <Icon
+          <CheckIcon
             color={design.foreground}
             height={22}
-            name="check"
             strokeWidth={2}
             width={22}
           />

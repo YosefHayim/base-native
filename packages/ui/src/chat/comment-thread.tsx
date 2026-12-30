@@ -15,7 +15,8 @@ import { Announcement } from '../device/announcement'
 import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CheckCircleIcon } from '../icons/single/check-circle-glyph'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
 import { CommentFace, CommentRow, QuietButton } from './comment-thread-comment'
@@ -452,12 +453,7 @@ function ThreadHeading({
           onPress={onResolve}
           style={pickResolveLook}
         >
-          <Icon
-            color={design.foreground}
-            height={20}
-            name="check-circle"
-            width={20}
-          />
+          <CheckCircleIcon color={design.foreground} height={20} width={20} />
         </Pressable>
       )}
     </View>
@@ -508,10 +504,9 @@ function ResolvedLine({
         style={styles.resolvedPress}
       >
         <View style={styles.resolvedCheck}>
-          <Icon
+          <CheckIcon
             color={design.background}
             height={13}
-            name="check"
             strokeWidth={2.6}
             width={13}
           />

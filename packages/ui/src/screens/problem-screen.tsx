@@ -21,6 +21,7 @@ import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import {
   Illustration,
   type IllustrationSubject,
@@ -479,10 +480,9 @@ function FixedSign() {
 
   return (
     <View style={styles.fixedSign}>
-      <Icon
+      <CheckIcon
         color={design.primaryForeground}
         height={28}
-        name="check"
         strokeWidth={2}
         width={28}
       />

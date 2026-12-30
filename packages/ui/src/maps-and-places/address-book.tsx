@@ -20,7 +20,7 @@ import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { SavedCardsRemovedRow, UndoTime } from '../shop/saved-cards-removed-row'
@@ -320,7 +320,7 @@ export function AddressBook({
               style={pickAddLook}
               onPress={onAddPress}
             >
-              <Icon color="foreground" height={20} name="plus" width={20} />
+              <PlusIcon color="foreground" height={20} width={20} />
               <Text style={styles.addLabel}>{words.add}</Text>
             </Pressable>
           </View>

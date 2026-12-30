@@ -6,6 +6,7 @@ import { drawInsideRing } from '../design/inside-ring'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { CheckMark } from '../icons/check-mark'
 import { Icon, type IconName } from '../icons/icon'
+import { ClockIcon } from '../icons/single/clock-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   type AiModel,
@@ -57,12 +58,7 @@ export function ModelRow({
         <Text style={styles.description}>{model.description}</Text>
         {isGone && (
           <View style={styles.reason}>
-            <Icon
-              color={design.foreground}
-              height={13}
-              name="clock"
-              width={13}
-            />
+            <ClockIcon color={design.foreground} height={13} width={13} />
             <Text style={styles.reasonWords}>{model.unavailable}</Text>
           </View>
         )}

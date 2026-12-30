@@ -28,7 +28,8 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useMarkerStrength } from '../hooks/use-selection-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
+import type { IconName } from '../icons/icon'
+import { ToolIcon } from '../icons/single/tool-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingMarker } from '../motion/moving-marker'
 import { pickPhoneDirection } from '../motion/moving-number'
@@ -508,12 +509,7 @@ export function FloatingToolbar({
                 >
                   {chosenTool == null && (
                     <View style={{ opacity: 1 - picture.otherToolsShare }}>
-                      <Icon
-                        color="foreground"
-                        height={20}
-                        name="tool"
-                        width={20}
-                      />
+                      <ToolIcon color="foreground" height={20} width={20} />
                     </View>
                   )}
                 </Pressable>

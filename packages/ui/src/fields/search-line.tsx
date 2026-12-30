@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useFieldFocus } from '../hooks/use-field-focus'
-import { SearchMark } from '../icons/marks'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { TextInput } from '../words-and-labels/text'
 
 interface SearchLineProps extends ComponentProps<typeof TextInput> {
@@ -40,7 +40,7 @@ export function SearchLine({
         editable == false && styles.disabled,
       ]}
     >
-      <SearchMark color={lensColor} />
+      <SearchIcon color={lensColor} width={16} />
 
       <TextInput
         autoCapitalize="none"

@@ -5,7 +5,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Text } from '../words-and-labels/text'
 import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './approval-card-rules'
 
@@ -77,7 +77,7 @@ function ColoredWords({
     <>
       <View style={styles.mark}>
         {value == 'approved' && <CheckMark color={color} />}
-        {value != 'approved' && <CloseMark color={quietColor} size={14} />}
+        {value != 'approved' && <CloseIcon color={quietColor} width={14} />}
       </View>
 
       <View style={styles.wordsAndTime}>

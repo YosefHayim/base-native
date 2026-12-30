@@ -15,7 +15,10 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon } from '../icons/icon'
+import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { FilterIcon } from '../icons/single/filter-glyph'
 import { Text } from '../words-and-labels/text'
 import { ColumnFilter, findFilter } from './data-table-column-filter'
 import { PanelLine, TablePanel } from './data-table-panel'
@@ -144,12 +147,10 @@ function SortArrow({ direction }: SortArrowProps) {
       return null
 
     case 'ascending':
-      return <Icon color="foreground" height={14} name="arrow-up" width={14} />
+      return <ArrowUpIcon color="foreground" height={14} width={14} />
 
     case 'descending':
-      return (
-        <Icon color="foreground" height={14} name="arrow-down" width={14} />
-      )
+      return <ArrowDownIcon color="foreground" height={14} width={14} />
   }
 }
 
@@ -203,16 +204,9 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
         style={pickMenuLook}
         {...describeOnWeb({ tabIndex: pickTabIndex(isActive) })}
       >
-        {isFiltered && (
-          <Icon color="foreground" height={14} name="filter" width={14} />
-        )}
+        {isFiltered && <FilterIcon color="foreground" height={14} width={14} />}
         {isFiltered == false && (
-          <Icon
-            color="mutedForeground"
-            height={14}
-            name="chevron-down"
-            width={14}
-          />
+          <ChevronDownIcon color="mutedForeground" height={14} width={14} />
         )}
       </Pressable>
 

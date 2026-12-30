@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { CloudIcon } from '../icons/single/cloud-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface ScreenOfflineNoteProps {
@@ -15,7 +15,7 @@ export function ScreenOfflineNote({ words }: ScreenOfflineNoteProps) {
 
   return (
     <View accessibilityLiveRegion="polite" style={styles.note}>
-      <Icon color={design.foreground} height={18} name="cloud" width={18} />
+      <CloudIcon color={design.foreground} height={18} width={18} />
       <Text style={styles.words}>{words}</Text>
     </View>
   )

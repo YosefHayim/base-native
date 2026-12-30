@@ -19,7 +19,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   BODY_AREAS,
@@ -323,7 +323,7 @@ function TurnRow({
         onPress={onTurn}
         style={styles.turnButton}
       >
-        <Icon color="foreground" height={15} name="refresh" width={15} />
+        <RefreshIcon color="foreground" height={15} width={15} />
         <Text style={styles.turnLabel}>{turnLabel}</Text>
       </Pressable>
 

@@ -40,7 +40,7 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useTellWhileLifted } from '../hooks/use-tell-while-lifted'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { focusOn } from '../navigation/menu-button-focus'
 import { Text } from '../words-and-labels/text'
 import { DropToAddRow, PLUS_SIZE, type PlusEdges } from './drop-to-add-row'
@@ -737,10 +737,9 @@ export function DropToAdd<Item extends DropToAddItem>({
             tabIndex={0}
             {...(Platform.OS == 'web' && { onClick: handleWebClick })}
           >
-            <Icon
+            <PlusIcon
               color={design.primaryForeground}
               height={24}
-              name="plus"
               strokeWidth={2}
               width={24}
             />

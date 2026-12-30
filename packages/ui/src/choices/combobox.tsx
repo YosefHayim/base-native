@@ -31,7 +31,8 @@ import { nameWithChoice } from '../design/spoken-name'
 import { useBackButton } from '../hooks/use-back-button'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
-import { ChevronDownMark, CloseMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import {
@@ -532,7 +533,12 @@ export function ComboboxInput({
         isBlocked={isBlocked}
         isShown={showTrigger}
         label={words.showChoices}
-        mark={<ChevronDownMark color={pickArrowColor(shared.isOpen, design)} />}
+        mark={
+          <ChevronDownIcon
+            color={pickArrowColor(shared.isOpen, design)}
+            width={16}
+          />
+        }
         onPress={handleTriggerPressEvent}
       />
 
@@ -540,7 +546,7 @@ export function ComboboxInput({
         isBlocked={isBlocked}
         isShown={showClear}
         label={words.clearChoice}
-        mark={<CloseMark color={design.mutedForeground} />}
+        mark={<CloseIcon color={design.mutedForeground} width={16} />}
         onPress={handleClearPressEvent}
       />
     </View>
@@ -819,7 +825,7 @@ export function ComboboxChip({
         label={
           nameWithChoice(words.removeChoice, chipWords) ?? words.removeChoice
         }
-        mark={<CloseMark color={design.mutedForeground} />}
+        mark={<CloseIcon color={design.mutedForeground} width={16} />}
         onPress={handleRemovePressEvent}
       />
     </View>
@@ -901,7 +907,10 @@ export function ComboboxTrigger({
       onPress={handleTriggerPressEvent}
     >
       {children}
-      <ChevronDownMark color={pickArrowColor(shared.isOpen, design)} />
+      <ChevronDownIcon
+        color={pickArrowColor(shared.isOpen, design)}
+        width={16}
+      />
     </Pressable>
   )
 }

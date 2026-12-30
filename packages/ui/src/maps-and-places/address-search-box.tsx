@@ -11,7 +11,8 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { ScreenField } from '../screens/screen-field'
 import { Text } from '../words-and-labels/text'
 import { type AddressRowElement, AddressSearchRow } from './address-search-row'
@@ -372,7 +373,7 @@ function SearchEnd({
   if (isEmpty) {
     return (
       <View aria-hidden style={styles.end}>
-        <Icon color="mutedForeground" height={18} name="search" width={18} />
+        <SearchIcon color="mutedForeground" height={18} width={18} />
       </View>
     )
   }
@@ -384,7 +385,7 @@ function SearchEnd({
       style={styles.end}
       onPress={onClear}
     >
-      <Icon color="mutedForeground" height={16} name="close" width={16} />
+      <CloseIcon color="mutedForeground" height={16} width={16} />
     </Pressable>
   )
 }

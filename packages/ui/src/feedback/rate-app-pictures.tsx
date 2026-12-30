@@ -5,7 +5,9 @@ import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
+
+import { MailIcon } from '../icons/single/mail-glyph'
+import { StarIcon } from '../icons/single/star-glyph'
 
 export type RateDoor = 'store' | 'team'
 
@@ -44,7 +46,7 @@ export function DoorPicture({ door, isTouched }: DoorPictureProps) {
     return (
       <View aria-hidden style={styles.stage}>
         <Animated.View style={[styles.note, styles.letter, risen]}>
-          <Icon color="foreground" name="mail" width={26} />
+          <MailIcon color="foreground" width={26} />
         </Animated.View>
       </View>
     )
@@ -61,7 +63,7 @@ export function DoorPicture({ door, isTouched }: DoorPictureProps) {
         <View style={[styles.line, styles.shortLine]} />
       </View>
       <Animated.View style={[styles.note, styles.noteInFront, risen]}>
-        <Icon color="foreground" name="star" width={18} />
+        <StarIcon color="foreground" width={18} />
         <View style={styles.line} />
       </Animated.View>
     </View>

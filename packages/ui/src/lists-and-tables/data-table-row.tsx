@@ -20,7 +20,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
+import { MinusIcon } from '../icons/single/minus-glyph'
 import { Text } from '../words-and-labels/text'
 import type { DataTableLine, HeaderCheck } from './data-table-rules'
 import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
@@ -351,10 +351,9 @@ export function RowCheck({
       >
         {checked == true && <CheckMark color={design.primaryForeground} />}
         {checked == 'indeterminate' && (
-          <Icon
+          <MinusIcon
             color="primaryForeground"
             height={12}
-            name="minus"
             strokeWidth={3}
             width={12}
           />

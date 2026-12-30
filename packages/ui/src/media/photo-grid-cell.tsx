@@ -19,7 +19,7 @@ import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import type { PhotoGridPhoto } from './photo-grid-layout'
 
 interface PhotoCellProps<Photo extends PhotoGridPhoto> {
@@ -190,10 +190,9 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
           { opacity: choice, transform: [{ scale: choice }] },
         ]}
       >
-        <Icon
+        <CheckIcon
           color={design.primaryForeground}
           height={badgeSide * 0.68}
-          name="check"
           strokeWidth={2.4}
           width={badgeSide * 0.68}
         />

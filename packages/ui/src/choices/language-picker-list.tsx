@@ -11,7 +11,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { SearchBar } from '../fields/search-bar'
 import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
+import { ArrowLeftIcon } from '../icons/single/arrow-left-glyph'
 import { Text } from '../words-and-labels/text'
 import { type ShownLanguage, searchLanguages } from './language-picker-rules'
 import type { LanguagePickerWords } from './language-picker-words'
@@ -266,7 +266,7 @@ function RightToLeftSign() {
       dir="ltr"
       style={[styles.sign, Platform.OS != 'web' && FROM_THE_LEFT]}
     >
-      <Icon color="mutedForeground" height={14} name="arrow-left" width={14} />
+      <ArrowLeftIcon color="mutedForeground" height={14} width={14} />
       <View style={styles.signLines}>
         <View style={styles.signLine} />
         <View style={[styles.signLine, styles.shortSignLine]} />

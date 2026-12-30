@@ -13,7 +13,7 @@ import { useDirection } from '../design/direction'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { PlusMark } from '../icons/marks'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Text } from '../words-and-labels/text'
 import {
   ROW_HEIGHT,
@@ -120,7 +120,7 @@ export function ReactionRow({
         {...slotProps}
       >
         <View style={styles.more}>
-          <PlusMark color={design.foreground} size={18} />
+          <PlusIcon color={design.foreground} width={18} />
         </View>
       </ReactionSlot>
     </Animated.View>

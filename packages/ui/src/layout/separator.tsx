@@ -10,7 +10,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
-import { ChevronDownMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
@@ -135,7 +135,7 @@ export function JumpSeparator({
               <Text numberOfLines={1} style={styles.nameWords}>
                 {thisPlace.label}
               </Text>
-              <ChevronDownMark color={design.mutedForeground} size={14} />
+              <ChevronDownIcon color={design.mutedForeground} width={14} />
             </View>
           )
         }}

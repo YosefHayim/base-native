@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance } from '../motion/entrance'
 import { Avatar, pickAvatarSize } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
@@ -75,12 +75,7 @@ export function InviteTable({
           <Text style={styles.standing}>+{standingCount}</Text>
         )}
         {standingCount == 0 && (
-          <Icon
-            color={design.mutedForeground}
-            height={24}
-            name="plus"
-            width={24}
-          />
+          <PlusIcon color={design.mutedForeground} height={24} width={24} />
         )}
       </Pressable>
     </View>

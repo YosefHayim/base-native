@@ -13,7 +13,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
-import { ChevronRightMark } from '../icons/marks'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import {
   Collapsible,
   CollapsibleContent,
@@ -235,7 +235,7 @@ function TraceMark() {
       importantForAccessibility="no-hide-descendants"
       style={turnLook}
     >
-      <ChevronRightMark color={design.mutedForeground} />
+      <ChevronRightIcon color={design.mutedForeground} width={16} />
     </Animated.View>
   )
 }

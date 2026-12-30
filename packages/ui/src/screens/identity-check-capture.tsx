@@ -23,6 +23,7 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import type { ScreenProblem } from '../hooks/use-screen-send'
 import { Icon, type IconName } from '../icons/icon'
+import { CameraIcon } from '../icons/single/camera-glyph'
 import { Text } from '../words-and-labels/text'
 import { CameraFrame } from './identity-check-frame'
 import {
@@ -426,7 +427,7 @@ function BackButton({ label, onPress }: BackButtonProps) {
 function BlockedSign() {
   const design = useDesign()
 
-  return <Icon color={design.viewerInk} height={40} name="camera" width={40} />
+  return <CameraIcon color={design.viewerInk} height={40} width={40} />
 }
 
 interface ShutterProps {

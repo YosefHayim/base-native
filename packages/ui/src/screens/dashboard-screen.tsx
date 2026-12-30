@@ -15,7 +15,7 @@ import type { SharedWords } from '../design/language'
 import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CloudIcon } from '../icons/single/cloud-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
@@ -670,12 +670,7 @@ function StaleLine({ reason, updatedAt, words, onRetry }: StaleLineProps) {
 
   return (
     <View accessibilityLiveRegion="polite" style={styles.stale}>
-      <Icon
-        color={design.mutedForeground}
-        height={18}
-        name="cloud"
-        width={18}
-      />
+      <CloudIcon color={design.mutedForeground} height={18} width={18} />
       <Text style={styles.staleWords}>{sentence}</Text>
       {onRetry != null && (
         <RetryButton label={words.tryAgain} onPress={onRetry} />

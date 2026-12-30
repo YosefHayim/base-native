@@ -25,7 +25,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { CameraShutter, SHUTTER_SIDE } from './camera-capture-shutter'
@@ -315,7 +315,7 @@ export function CameraCapture({
                 onPress={onFlip}
                 style={pickCornerLook}
               >
-                <Icon color={design.viewerInk} name="refresh" width={22} />
+                <RefreshIcon color={design.viewerInk} width={22} />
               </Pressable>
             )}
           </View>

@@ -18,6 +18,8 @@ import {
 import { drawInsideRing } from '../design/inside-ring'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { Entrance } from '../motion/entrance'
 import { Avatar, AvatarImage } from '../people/avatar'
 import { Text } from '../words-and-labels/text'
@@ -229,12 +231,7 @@ export function NotificationRow({
               onOpenChange(id, open == false)
             }}
           >
-            <Icon
-              color={design.foreground}
-              height={20}
-              name="ellipsis"
-              width={20}
-            />
+            <EllipsisIcon color={design.foreground} height={20} width={20} />
           </Pressable>
         )}
       </View>
@@ -304,10 +301,9 @@ function NotificationAnswer({
   if (answer != null) {
     return (
       <Entrance preset="fade" style={styles.answered}>
-        <Icon
+        <CheckIcon
           color={design.foreground}
           height={16}
-          name="check"
           strokeWidth={2.2}
           width={16}
         />

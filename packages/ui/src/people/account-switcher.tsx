@@ -21,7 +21,8 @@ import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark, PlusMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import type { PanelSide } from '../overlays/floating-panel-rules'
@@ -255,7 +256,7 @@ export function AccountSwitcher({
       {current != null && <AccountPicture account={current} />}
       {isEmpty && onAddPress != null && (
         <View style={styles.addPicture}>
-          <PlusMark color={design.mutedForeground} />
+          <PlusIcon color={design.mutedForeground} width={16} />
         </View>
       )}
 
@@ -309,7 +310,7 @@ export function AccountSwitcher({
         <UnreadCount count={unreadElsewhere} />
         {openingId != null && <Spinner entrance="none" size="sm" />}
         {openingId == null && isEmpty == false && (
-          <ChevronDownMark color={design.mutedForeground} />
+          <ChevronDownIcon color={design.mutedForeground} width={16} />
         )}
       </Pressable>
 
@@ -360,7 +361,7 @@ export function AccountSwitcher({
             onPress={addAccount}
           >
             <View style={styles.addPicture}>
-              <PlusMark color={design.mutedForeground} />
+              <PlusIcon color={design.mutedForeground} width={16} />
             </View>
             <Text style={styles.name}>{words.add}</Text>
           </PanelRow>

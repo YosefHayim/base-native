@@ -17,7 +17,8 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -267,14 +268,14 @@ function FormBar({
         label={previousLabel}
         onPress={moveBack}
       >
-        <ChevronUpMark color={design.foreground} size={20} />
+        <ChevronUpIcon color={design.foreground} width={20} />
       </MoveButton>
       <MoveButton
         isBlocked={place.index == place.count - 1}
         label={nextLabel}
         onPress={moveOn}
       >
-        <ChevronDownMark color={design.foreground} size={20} />
+        <ChevronDownIcon color={design.foreground} width={20} />
       </MoveButton>
 
       <Text aria-hidden style={styles.place}>

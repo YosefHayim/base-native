@@ -23,7 +23,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { HeartIcon } from '../icons/single/heart-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
@@ -336,7 +336,7 @@ function LikeButton({
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={design.viewerInk} height={22} name="heart" width={22} />
+      <HeartIcon color={design.viewerInk} height={22} width={22} />
 
       <Animated.View style={[styles.fill, { transform: [{ scale: fill }] }]}>
         <HeartPicture color={color} side={27} />

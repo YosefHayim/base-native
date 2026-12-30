@@ -29,7 +29,7 @@ import type { SomeWords } from '../design/language'
 import { useConversationPlace } from '../hooks/use-conversation-place'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { ArrowDownMark } from '../icons/marks'
+import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import type { PlacedMessage } from '../screens/conversation-lines'
 import { pickReadingOrderScroll } from '../screens/reading-order-scroll'
@@ -183,12 +183,12 @@ function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
   const turnLook = pickTurnLook(direction, styles)
 
   if (turnLook == null) {
-    return <ArrowDownMark />
+    return <ArrowDownIcon width={16} />
   }
 
   return (
     <View style={turnLook}>
-      <ArrowDownMark />
+      <ArrowDownIcon width={16} />
     </View>
   )
 }

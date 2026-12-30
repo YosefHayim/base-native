@@ -14,7 +14,8 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
-import { CloseMark, PlusMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 
@@ -353,10 +354,10 @@ function SpeedDialGlyph({ isOpen }: SpeedDialGlyphProps) {
   const design = useDesign()
 
   if (isOpen) {
-    return <CloseMark color={design.primaryForeground} size={MARK_SIZE} />
+    return <CloseIcon color={design.primaryForeground} width={MARK_SIZE} />
   }
 
-  return <PlusMark color={design.primaryForeground} size={MARK_SIZE} />
+  return <PlusIcon color={design.primaryForeground} width={MARK_SIZE} />
 }
 
 const OPEN_STAGE_HEIGHT = 300

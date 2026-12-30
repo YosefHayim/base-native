@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import {
   ActionSheet,
   ActionSheetCancel,
@@ -43,12 +43,7 @@ export function KanbanMoveButton({ label, onPress }: KanbanMoveButtonProps) {
       onPress={onPress}
       style={styles.button}
     >
-      <Icon
-        color={design.mutedForeground}
-        height={16}
-        name="ellipsis"
-        width={16}
-      />
+      <EllipsisIcon color={design.mutedForeground} height={16} width={16} />
     </Pressable>
   )
 }

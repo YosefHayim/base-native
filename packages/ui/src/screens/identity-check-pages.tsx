@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { IdentityPiece, PieceStack } from './identity-check-piece'
@@ -446,10 +446,9 @@ function AcceptedMark() {
 
   return (
     <Entrance preset="pop" style={styles.mark}>
-      <Icon
+      <CheckIcon
         color={design.primaryForeground}
         height={24}
-        name="check"
         strokeWidth={2.5}
         width={24}
       />

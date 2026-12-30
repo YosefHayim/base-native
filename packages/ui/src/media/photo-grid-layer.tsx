@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import { PhotoCell } from './photo-grid-cell'
 import { isWholeDayChosen } from './photo-grid-choice'
@@ -167,10 +167,9 @@ function DayHeading({
           style={[styles.dayRing, isWholeDay && styles.wholeDayRing]}
         >
           {isWholeDay && (
-            <Icon
+            <CheckIcon
               color={design.primaryForeground}
               height={15}
-              name="check"
               strokeWidth={2.4}
               width={15}
             />

@@ -12,7 +12,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRowHeight } from '../hooks/use-row-height'
 import { CheckMark } from '../icons/check-mark'
 import { Flag, listFlagCodes } from '../icons/flag'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { Text } from '../words-and-labels/text'
@@ -191,7 +191,7 @@ function CountryChoice({
           hitSlop={CROSS_TOUCH_MARGIN}
           onPress={onClose}
         >
-          <CloseMark color={design.mutedForeground} size={16} />
+          <CloseIcon color={design.mutedForeground} width={16} />
         </Pressable>
       </SearchLine>
 

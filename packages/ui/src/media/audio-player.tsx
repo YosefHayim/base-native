@@ -18,7 +18,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ListIcon } from '../icons/single/list-glyph'
 import { Text } from '../words-and-labels/text'
 import { AudioPlayerChapters } from './audio-player-chapters'
 import { usePlayingPosition } from './audio-player-clock'
@@ -228,7 +228,7 @@ export function AudioPlayer({
           label={words.chapters}
           onPress={toggleChapters}
         >
-          <Icon color={design.foreground} name="list" width={20} />
+          <ListIcon color={design.foreground} width={20} />
         </SideButton>
       )}
     </View>

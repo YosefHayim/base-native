@@ -11,7 +11,8 @@ import {
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Icon } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { Text, TextInput } from '../words-and-labels/text'
 import type { SearchFilter } from './search-screen-rules'
 
@@ -74,12 +75,7 @@ export function SearchScreenField({
           <ActivityIndicator color={design.mutedForeground} size="small" />
         )}
         {isWaitingLong == false && (
-          <Icon
-            color={design.mutedForeground}
-            height={20}
-            name="search"
-            width={20}
-          />
+          <SearchIcon color={design.mutedForeground} height={20} width={20} />
         )}
       </View>
 
@@ -93,12 +89,7 @@ export function SearchScreenField({
             field.current?.focus()
           }}
         >
-          <Icon
-            color={design.mutedForeground}
-            height={20}
-            name="close"
-            width={20}
-          />
+          <CloseIcon color={design.mutedForeground} height={20} width={20} />
         </Pressable>
       )}
     </View>

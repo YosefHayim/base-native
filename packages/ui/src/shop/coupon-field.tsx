@@ -14,7 +14,8 @@ import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlusIcon } from '../icons/single/plus-glyph'
+import { TagIcon } from '../icons/single/tag-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ScreenField } from '../screens/screen-field'
@@ -308,9 +309,9 @@ function AddLine({ label, onPress }: AddLineProps) {
       style={pickLineLook}
       onPress={onPress}
     >
-      <Icon color="mutedForeground" height={18} name="tag" width={18} />
+      <TagIcon color="mutedForeground" height={18} width={18} />
       <Text style={styles.addWords}>{label}</Text>
-      <Icon color="mutedForeground" height={16} name="plus" width={16} />
+      <PlusIcon color="mutedForeground" height={16} width={16} />
     </Pressable>
   )
 }

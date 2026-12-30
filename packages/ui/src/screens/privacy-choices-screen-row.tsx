@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
+import { LockIcon } from '../icons/single/lock-glyph'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import type { PrivacyPurpose } from './privacy-choices-rules'
@@ -76,7 +76,7 @@ function LockedSign({ label }: LockedSignProps) {
       accessible={true}
       style={styles.locked}
     >
-      <Icon color={design.mutedForeground} height={20} name="lock" width={20} />
+      <LockIcon color={design.mutedForeground} height={20} width={20} />
     </View>
   )
 }

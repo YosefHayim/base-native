@@ -5,7 +5,7 @@ import {
   stateIcons,
 } from './icon-drawings-interface'
 import { moneyIcons, placeIcons, worldIcons } from './icon-drawings-world'
-import type { IconShape } from './icon-shapes'
+import { ICON_STROKE_WIDTH, ICON_VIEW_BOX, type IconShape } from './icon-shapes'
 
 const drawings = {
   ...navigationIcons,
@@ -44,9 +44,6 @@ export interface IconDefinition {
   turnsInRightToLeft: boolean
   viewBox: string
 }
-
-const ICON_VIEW_BOX = '0 0 24 24'
-const ICON_STROKE_WIDTH = 1.5
 
 // These point the way people read. A name with left or right in it stays put,
 // because the app already chose that side.

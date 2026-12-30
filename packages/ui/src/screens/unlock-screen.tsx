@@ -19,7 +19,8 @@ import { Announcement } from '../device/announcement'
 import { NumberKeypad } from '../fields/number-keypad'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { FingerprintIcon } from '../icons/single/fingerprint-glyph'
+import { KeyIcon } from '../icons/single/key-glyph'
 import { Avatar } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
 import { Text } from '../words-and-labels/text'
@@ -324,11 +325,11 @@ function KindSign({ kind }: KindSignProps) {
   const color = design.primaryForeground
 
   if (kind == 'fingerprint') {
-    return <Icon color={color} height={20} name="fingerprint" width={20} />
+    return <FingerprintIcon color={color} height={20} width={20} />
   }
 
   if (kind == 'passkey') {
-    return <Icon color={color} height={20} name="key" width={20} />
+    return <KeyIcon color={color} height={20} width={20} />
   }
 
   return (

@@ -10,6 +10,9 @@ import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useSpring } from '../hooks/use-spring'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
@@ -267,12 +270,7 @@ function StateMenu({
           </Text>
         </CrossFade>
 
-        <Icon
-          color="mutedForeground"
-          height={14}
-          name="chevron-down"
-          width={14}
-        />
+        <ChevronDownIcon color="mutedForeground" height={14} width={14} />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent style={styles.panel}>
@@ -368,7 +366,7 @@ function StateRow({ state, stepPlace, place, onChoose }: StateRowProps) {
       </View>
 
       <View style={styles.rowMark}>
-        {isNow && <Icon height={16} name="check" width={16} />}
+        {isNow && <CheckIcon height={16} width={16} />}
       </View>
     </PanelRow>
   )
@@ -411,7 +409,7 @@ function MoreActions({ actions, label }: MoreActionsProps) {
   return (
     <DropdownMenu entrance="none" style={styles.menu}>
       <DropdownMenuTrigger label={label} style={styles.more}>
-        <Icon height={20} name="ellipsis" width={20} />
+        <EllipsisIcon height={20} width={20} />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>

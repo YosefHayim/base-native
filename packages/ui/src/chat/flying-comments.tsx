@@ -15,7 +15,10 @@ import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CommentIcon } from '../icons/single/comment-glyph'
+import { ListIcon } from '../icons/single/list-glyph'
+import { PauseIcon } from '../icons/single/pause-glyph'
+import { PlayIcon } from '../icons/single/play-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { countFittingLanes, FlyingLine } from './flying-comments-flight'
@@ -122,7 +125,7 @@ export function FlyingComments({
           {isList == false && isPaused && (
             <Button
               entrance="none"
-              icon={<Icon height={16} name="play" width={16} />}
+              icon={<PlayIcon height={16} width={16} />}
               label={words.goOn}
               size="sm"
               variant="outline"
@@ -132,7 +135,7 @@ export function FlyingComments({
           {isList == false && isPaused == false && (
             <Button
               entrance="none"
-              icon={<Icon height={16} name="pause" width={16} />}
+              icon={<PauseIcon height={16} width={16} />}
               label={words.pause}
               size="sm"
               variant="outline"
@@ -142,7 +145,7 @@ export function FlyingComments({
           {isList == false && (
             <Button
               entrance="none"
-              icon={<Icon height={16} name="list" width={16} />}
+              icon={<ListIcon height={16} width={16} />}
               label={words.showList}
               size="sm"
               variant="outline"
@@ -152,7 +155,7 @@ export function FlyingComments({
           {isList && (
             <Button
               entrance="none"
-              icon={<Icon height={16} name="comment" width={16} />}
+              icon={<CommentIcon height={16} width={16} />}
               label={words.showFlying}
               size="sm"
               variant="outline"

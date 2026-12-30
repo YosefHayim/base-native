@@ -4,7 +4,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRowHeight } from '../hooks/use-row-height'
-import { Icon } from '../icons/icon'
+import { UndoIcon } from '../icons/single/undo-glyph'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
@@ -64,12 +64,7 @@ export function ScrollProgressList({
             }}
           >
             <View style={styles.sign}>
-              <Icon
-                color={design.foreground}
-                height={16}
-                name="undo"
-                width={16}
-              />
+              <UndoIcon color={design.foreground} height={16} width={16} />
             </View>
             <Text style={[panel.words, styles.words]}>{words.wayBack}</Text>
           </PanelRow>

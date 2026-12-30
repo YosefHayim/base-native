@@ -24,7 +24,8 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -294,9 +295,8 @@ function Badge({ status }: BadgeProps) {
   if (status == 'invalid') {
     return (
       <Entrance preset="pop" style={[styles.badge, styles.invalidBadge]}>
-        <Icon
+        <CloseIcon
           color={design.destructiveForeground}
-          name="close"
           strokeWidth={2.5}
           width={BADGE_MARK_SIDE}
         />
@@ -306,9 +306,8 @@ function Badge({ status }: BadgeProps) {
 
   return (
     <Entrance preset="pop" style={styles.badge}>
-      <Icon
+      <CheckIcon
         color={design.primaryForeground}
-        name="check"
         strokeWidth={2.5}
         width={BADGE_MARK_SIDE}
       />

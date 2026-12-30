@@ -21,7 +21,9 @@ import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { ChevronLeftMark, ChevronRightMark, PlusMark } from '../icons/marks'
+import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+import { PlusIcon } from '../icons/single/plus-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Tabs, TabsList, TabsTrigger } from '../navigation/tabs'
 import { Text } from '../words-and-labels/text'
@@ -482,7 +484,7 @@ export function EventCalendar({
             {onAdd != null && disabled == false && (
               <Button
                 entrance="none"
-                icon={<PlusMark size={16} />}
+                icon={<PlusIcon width={16} />}
                 label={allLabels.add}
                 onPress={addFromButton}
                 size="icon-sm"
@@ -577,10 +579,10 @@ function pickAddPress(
 
 function pickBackMark(pointsLeft: boolean) {
   if (pointsLeft) {
-    return <ChevronRightMark size={16} />
+    return <ChevronRightIcon width={16} />
   }
 
-  return <ChevronLeftMark size={16} />
+  return <ChevronLeftIcon width={16} />
 }
 
 function pickFirstDate(

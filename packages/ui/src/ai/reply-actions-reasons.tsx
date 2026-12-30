@@ -10,7 +10,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
 import { CheckMark } from '../icons/check-mark'
-import { CloseMark } from '../icons/marks'
+import { CloseIcon } from '../icons/single/close-glyph'
 import { Text } from '../words-and-labels/text'
 
 interface ReasonsProps {
@@ -80,7 +80,7 @@ export function Reasons({
                 onPress={onClose}
                 style={styles.close}
               >
-                <CloseMark color={design.mutedForeground} size={14} />
+                <CloseIcon color={design.mutedForeground} width={14} />
               </Pressable>
             </View>
 

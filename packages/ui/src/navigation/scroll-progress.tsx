@@ -22,7 +22,8 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
+import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { ScrollProgressLine } from './scroll-progress-line'
@@ -210,10 +211,9 @@ function SectionButton({ track, words }: PartProps) {
         <Text
           style={styles.sectionCount}
         >{`${number}/${sections.length}`}</Text>
-        <Icon
+        <ChevronDownIcon
           color={design.mutedForeground}
           height={16}
-          name="chevron-down"
           width={16}
         />
       </Pressable>
@@ -299,9 +299,7 @@ function RingButton({ track, words }: PartProps) {
 function UpArrow() {
   const design = useDesign()
 
-  return (
-    <Icon color={design.foreground} height={18} name="arrow-up" width={18} />
-  )
+  return <ArrowUpIcon color={design.foreground} height={18} width={18} />
 }
 
 interface ScrollProgressViewProps {

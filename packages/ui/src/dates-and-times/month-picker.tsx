@@ -11,7 +11,7 @@ import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { CalendarIcon } from '../icons/single/calendar-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { Text } from '../words-and-labels/text'
@@ -247,7 +247,7 @@ function MonthField({
         >
           {spokenWords}
         </Text>
-        <Icon color="mutedForeground" height={16} name="calendar" width={16} />
+        <CalendarIcon color="mutedForeground" height={16} width={16} />
       </Pressable>
 
       <FloatingPanel

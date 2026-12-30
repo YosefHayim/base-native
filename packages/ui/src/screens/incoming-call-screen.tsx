@@ -16,7 +16,7 @@ import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { SendIcon } from '../icons/single/send-glyph'
 import { Entrance } from '../motion/entrance'
 import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
@@ -416,12 +416,7 @@ function ReplyChoices({
             }}
           >
             <Text style={styles.replyText}>{text}</Text>
-            <Icon
-              color={design.mutedForeground}
-              height={18}
-              name="send"
-              width={18}
-            />
+            <SendIcon color={design.mutedForeground} height={18} width={18} />
           </Pressable>
         )
       })}

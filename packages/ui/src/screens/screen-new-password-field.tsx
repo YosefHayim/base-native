@@ -18,6 +18,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
+import { CheckIcon } from '../icons/single/check-glyph'
 import { Text } from '../words-and-labels/text'
 import { ScreenField } from './screen-field'
 
@@ -230,10 +231,9 @@ function Rule({ label, isMet, isMissed, words }: RuleProps) {
             { opacity: progress, transform: [{ scale: progress }] },
           ]}
         >
-          <Icon
+          <CheckIcon
             color={design.primaryForeground}
             height={12}
-            name="check"
             strokeWidth={2.5}
             width={12}
           />

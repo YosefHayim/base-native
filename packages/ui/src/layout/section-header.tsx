@@ -26,6 +26,8 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useShare } from '../hooks/use-spring'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { CloseIcon } from '../icons/single/close-glyph'
+import { SearchIcon } from '../icons/single/search-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
 import { Text, TextInput } from '../words-and-labels/text'
@@ -374,7 +376,7 @@ export function SectionHeader({
                 ref={lensRef}
                 style={pickLensLook}
               >
-                <Icon height={LENS_SIZE} name="search" width={LENS_SIZE} />
+                <SearchIcon height={LENS_SIZE} width={LENS_SIZE} />
               </Pressable>
             </View>
           )}
@@ -547,10 +549,9 @@ function SearchField({
         isFocused && styles.fieldFocused,
       ]}
     >
-      <Icon
+      <SearchIcon
         color="mutedForeground"
         height={LENS_SIZE}
-        name="search"
         width={LENS_SIZE}
       />
 
@@ -578,7 +579,7 @@ function SearchField({
         onPress={onClose}
         style={[styles.close, { width: fieldHeight, height: fieldHeight }]}
       >
-        <Icon color="mutedForeground" height={16} name="close" width={16} />
+        <CloseIcon color="mutedForeground" height={16} width={16} />
       </Pressable>
     </View>
   )

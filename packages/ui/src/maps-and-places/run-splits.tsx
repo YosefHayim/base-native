@@ -21,7 +21,7 @@ import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { PlayIcon } from '../icons/single/play-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
@@ -138,7 +138,7 @@ export function RunSplits({
           onPress={replay.start}
           style={pickReplayLook}
         >
-          <Icon color="mutedForeground" name="play" width={18} />
+          <PlayIcon color="mutedForeground" width={18} />
         </Pressable>
       </View>
 
