@@ -55,6 +55,7 @@ export function GlidingListRow({
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
   const isRightToLeft = useRightToLeft()
+  const hasStartedLeavingRef = useRef(false)
   const rowRef = useRef<ComponentRef<typeof View>>(null)
   const placeRef = useRef<RowPlace | null>(null)
   const glideRef = useRef<Glide | null>(null)
@@ -140,10 +141,12 @@ export function GlidingListRow({
 
     if (leaves) {
       toValue = 0
+      hasStartedLeavingRef.current = true
     }
 
     // The other rows move apart first.
-    if (isFadingIn && leaves == false) {
+    // A row that was leaving comes back at once.
+    if (isFadingIn && hasStartedLeavingRef.current == false) {
       delay = glideMilliseconds * timeScale
     }
 
