@@ -5,9 +5,15 @@ import terms from '@/copy/terms.json'
 import { legalFacts, writeFacts } from '@/legal/facts'
 
 const { claim, claimLine, claimPrice, description } = words
-const { buy, questions, waitingList } = words
+const { assistant, build, buy, compare, hand, moments } = words
+const { questions, waitingList } = words
 const offerText = JSON.stringify({
+  assistant,
+  build,
   buy,
+  compare,
+  hand,
+  moments,
   claim,
   claimLine,
   claimPrice,
@@ -34,13 +40,20 @@ describe('the offer on the pricing page', function describeOffer() {
   it('says that the app is still being made, and never that it is finished', function checkNotForSale() {
     expect(claimLine).toContain('We are still making it')
     expect(description).toContain('we are still making')
+    expect(description).toContain('Lifetime access')
     expect(offerText).not.toContain('finished booking app')
   })
 
   it('counts its screens instead of promising that nothing is missing', function checkCount() {
-    expect(claim).toContain('{count} screens')
+    expect(claimLine).toContain('{count} screens')
     expect(offerText).not.toContain('Every screen')
     expect(offerText).not.toContain('every screen')
+  })
+
+  it('calls the plain screen an example of our own, not the work of an AI product', function checkExample() {
+    expect(compare.line).toContain('a plain example we made')
+    expect(compare.plainSide).toContain('Our')
+    expect(build.shown).toContain('not a live answer from an assistant')
   })
 
   it('says beside the price and in the terms that it goes up and early buyers keep their access', function checkLaunchPrice() {

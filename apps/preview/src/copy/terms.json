@@ -1,7 +1,7 @@
 {
   "title": "Terms",
-  "searchDescription": "What you may expect from touchmade.dev: free components without an account, and Booking, our first app, which isn’t for sale yet.",
-  "description": "The website and the components are free, and you need no account. Our first app, Booking, isn’t for sale yet. When it is, you pay once and have {refundDays} days to change your mind.",
+  "searchDescription": "What you may expect from touchmade.dev: free components without an account, and lifetime access to the paid ones, which isn’t for sale yet.",
+  "description": "The website and the components are free, and you need no account. Lifetime access to our paid templates and components isn’t for sale yet. When it is, you pay once and have {refundDays} days to change your mind.",
   "changed": "Last changed on 30 December 2026",
   "seller": {
     "title": "Who is behind Touchmade",
@@ -34,12 +34,12 @@
     ]
   },
   "buying": {
-    "title": "Buying Booking",
-    "line": "Booking isn’t for sale yet, so you can’t buy anything here today. These are the rules for the day it is.",
+    "title": "Buying lifetime access",
+    "line": "Lifetime access isn’t for sale yet, so you can’t buy anything here today. These are the rules for the day it is.",
     "points": [
       {
         "name": "What it is",
-        "text": "A finished booking app that you get as code. You change it and make your own app from it."
+        "text": "Access to our paid templates and paid components, which you get as code. You change them and make your own apps. The first template is Booking, a booking app that we are still making."
       },
       {
         "name": "The price",
@@ -55,7 +55,7 @@
       },
       {
         "name": "Who you pay",
-        "text": "Polar Software, Inc., a company in the United States. It sells you our app, takes the payment and gives you the invoice."
+        "text": "Polar Software, Inc., a company in the United States. It sells you the access, takes the payment and gives you the invoice."
       },
       {
         "name": "Tax",
@@ -63,7 +63,7 @@
       },
       {
         "name": "Two agreements",
-        "text": "Polar’s buyer terms count for the payment. This page and the license page count for the app, and that part is between you and us."
+        "text": "Polar’s buyer terms count for the payment. This page and the license page count for what you get, and that part is between you and us."
       },
       {
         "name": "Changing your mind",
@@ -71,7 +71,7 @@
       },
       {
         "name": "Who helps you",
-        "text": "Write to {email} about the app, and to {polarEmail} about a payment or an invoice."
+        "text": "Write to {email} about the code, and to {polarEmail} about a payment or an invoice."
       },
       {
         "name": "The waiting list",
@@ -88,7 +88,7 @@
         "text": "You get them as they are, and we don’t promise that they fit your app. Try them out before you publish."
       },
       {
-        "name": "Booking",
+        "name": "What you bought",
         "text": "It has to do what its page says. If it doesn’t, we repair it. If we can’t do that in a reasonable time, you can have part of the price back, or all of it."
       },
       {
@@ -97,7 +97,7 @@
       },
       {
         "name": "Bought for a business",
-        "text": "If we cause you a loss, we pay at most what you paid for the app, and nothing for profit you missed."
+        "text": "If we cause you a loss, we pay at most what you paid us, and nothing for profit you missed."
       },
       {
         "name": "Without a limit",
@@ -125,6 +125,6 @@
   },
   "changes": {
     "title": "When these terms change",
-    "line": "The date at the top changes with them. For an app you have already bought, the terms from the day you bought it go on counting."
+    "line": "The date at the top changes with them. For access you have already bought, the terms from the day you bought it go on counting."
   }
 }

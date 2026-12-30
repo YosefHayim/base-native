@@ -1,6 +1,6 @@
 {
   "title": "Pricing",
-  "description": "A booking app for React Native and Expo that we are still making. Try its {count} screens, and get an email the day you can buy it.",
+  "description": "Lifetime access to our paid React Native and Expo templates. The first is a booking app we are still making, with {count} screens to try.",
   "exampleName": "Linden Hair",
   "colors": [
     { "id": "blue", "name": "Blue", "hex": "#2b50e2" },
@@ -29,8 +29,8 @@
     "inboxLine": "If {email} is new here, we send it a link to join the list. Nothing after a few minutes? Look in your spam folder, or you are on the list already.",
     "otherEmail": "Use another address"
   },
-  "claim": "A booking app in {count} screens",
-  "claimLine": "We are still making it, but you can try the screens",
+  "claim": "Give your AI finished screens to build with",
+  "claimLine": "We are still making it. Try its {count} screens",
   "claimPrice": "{launchPrice} launch price",
   "rowLabel": "The {count} screens of the app. Arrow keys move along, Enter opens one.",
   "clientSide": "What clients see",
@@ -360,48 +360,165 @@
     "later": "A launch price that goes up later. Buy at it and you keep your access",
     "currency": "In US dollars, plus tax where your country asks for it",
     "legalPages": "Before you buy",
-    "lines": [
+    "times": [
       {
-        "icon": "mobile",
-        "title": "{count} screens you don’t have to build",
-        "line": "One app for clients and one for the owner, with your client’s name and color"
+        "when": "Month 1",
+        "title": "You pay {launchPrice}",
+        "line": "You get the paid templates and components that are ready then"
+      },
+      {
+        "when": "Month 6",
+        "title": "You pay nothing",
+        "line": "What we released since you bought is yours too"
+      },
+      {
+        "when": "Month 12",
+        "title": "Still nothing",
+        "line": "There is no renewal. We don’t promise how much will be new, or when"
+      }
+    ],
+    "facts": [
+      {
+        "icon": "code",
+        "line": "The source code, in TypeScript, yours to change"
       },
       {
         "icon": "plug",
-        "title": "Ready to connect to your server",
-        "line": "It runs with sample data. Prompts for your AI assistant will help you connect your own server, which isn’t included"
-      },
-      {
-        "icon": "code",
-        "title": "All of the source code",
-        "line": "TypeScript that you can change, in a private GitHub repository and as a zip"
-      },
-      {
-        "icon": "gift",
-        "title": "Every paid template we release later",
-        "line": "Lifetime access to new paid templates and components, with nothing more to pay"
+        "line": "No server. You connect your own"
       },
       {
         "icon": "building",
-        "title": "Sell it to every client you have",
-        "line": "Pay one time and use it for as many apps as you like"
+        "line": "Use it for as many clients as you like"
       },
       {
         "icon": "undo",
-        "title": "Your money back in the first {refundDays} days",
-        "line": "You don’t have to give a reason"
+        "line": "Your money back in the first {refundDays} days, no reason needed"
       }
     ]
+  },
+  "hand": {
+    "title": "It should feel like a phone app",
+    "line": "A screen can look right and still feel like a website in a phone-shaped box. Your assistant can’t check that with a thumb. You can, here in your browser.",
+    "stepsLabel": "Things to try with your hand",
+    "list": [
+      {
+        "screen": "pay",
+        "name": "Slide to pay",
+        "line": "Drag the handle to the end. Let go early and it goes back"
+      },
+      {
+        "screen": "inbox",
+        "name": "Swipe a message",
+        "line": "Pull a row sideways to mark it"
+      },
+      {
+        "screen": "picture",
+        "name": "Drag a photo",
+        "line": "Move the picture until it fits"
+      },
+      {
+        "screen": "time",
+        "name": "Press a time",
+        "line": "Pick a day, then an hour"
+      }
+    ]
+  },
+  "compare": {
+    "title": "AI apps tend to look alike",
+    "line": "People notice when an app looks made in one prompt, and it reads as cheap. Drag between a plain example we made and a screen of the Booking app.",
+    "label": "Move between the plain draft and the designed screen",
+    "plainSide": "Our plain example",
+    "designedSide": "Booking app",
+    "plainTitle": "Booking App",
+    "plainLine": "Welcome! Please select a service below.",
+    "plainButton": "Continue"
+  },
+  "moments": {
+    "title": "The days a first draft forgets",
+    "line": "The demo goes well. Then somebody has no signal, or does not turn up. Press one and try it.",
+    "stepsLabel": "Moments of the Booking app",
+    "list": [
+      {
+        "screen": "offline",
+        "name": "No connection",
+        "line": "The app says so and offers to try again"
+      },
+      {
+        "screen": "request",
+        "name": "A client does not come",
+        "line": "The owner marks it, and the screen says what happens to the deposit"
+      },
+      {
+        "screen": "move",
+        "name": "A visit has to move",
+        "line": "The client picks another time from the free ones"
+      },
+      {
+        "screen": "days-off",
+        "name": "The owner takes a day off",
+        "line": "Nobody can book those days"
+      },
+      {
+        "screen": "delete",
+        "name": "Somebody wants their account gone",
+        "line": "Apple asks for this in an app where people sign up"
+      }
+    ]
+  },
+  "build": {
+    "title": "Your assistant assembles it",
+    "line": "Ask for a new screen and it often draws one from nothing, a bit different each time. With finished parts in your project, you can tell it to build with those.",
+    "promptLine": "An example of what you would ask",
+    "prompt": "Add a screen where a client sees past visits. Use the same components as the other screens, and draw nothing new.",
+    "shown": "The past visits screen of the Booking app, made from the same parts as the rest. We built it, this is not a live answer from an assistant."
+  },
+  "assistant": {
+    "title": "Yes, you can build this with Claude Code",
+    "line": "It will write the code. You still have to decide what each screen shows, what it says when things go wrong, and how it all looks together.",
+    "doubts": [
+      {
+        "doubt": "My AI can build it",
+        "answer": "It can. Getting it to look right takes your taste and many rounds. Here those rounds are done, and you change what you want."
+      },
+      {
+        "doubt": "Design skills are free",
+        "answer": "Good ones are. A skill is rules for your assistant. These are finished screens. Use both."
+      },
+      {
+        "doubt": "Your library is free too",
+        "answer": "Yes, and it may be enough. It gives you single parts and screens. You put the app together."
+      }
+    ],
+    "shelves": [
+      {
+        "name": "Free",
+        "holds": "Single components and screens, under the MIT license"
+      },
+      {
+        "name": "{launchPrice} adds",
+        "holds": "Whole apps and paid components. Booking comes first and is still being made"
+      }
+    ],
+    "screens": "screens decided and drawn",
+    "parts": "free components they are built from",
+    "moments": "of the hard days above, ready to try",
+    "promptTitle": "Your assistant works with it",
+    "promptLine": "An example of what you would ask",
+    "prompt": "Connect the time screen to my own database. Load the free times from my visits table. Keep the screen as it is, and show the no connection screen when the request fails."
   },
   "questionsTitle": "Questions",
   "questions": [
     {
       "question": "Are these the real screens?",
-      "answer": "Yes, they run in your browser and use the same free components as the app. They show sample data, and so will the app until you connect your own."
+      "answer": "Yes, they run in your browser on sample data. The plain screen you can drag over one is our own example."
+    },
+    {
+      "question": "Will my app look like everyone else’s who bought it?",
+      "answer": "Every buyer gets the same parts. The name, color, corners, pictures and all the code are yours to change. Try a name and a color in the row above."
     },
     {
       "question": "Does it come with a server?",
-      "answer": "No, you buy the app for the phone. Real bookings, deposits and reminders need a server of your own. The app will have one place to connect it, and prompts that your AI assistant can follow."
+      "answer": "No, you connect your own. The app will have one place for that, and prompts your AI assistant can follow."
     },
     {
       "question": "When can I buy it?",
@@ -409,15 +526,11 @@
     },
     {
       "question": "Can I put it in the stores as it is?",
-      "answer": "No, make it your client’s own first, with their name, look and content. Apple refuses an app made from a bought template unless the business it belongs to sends it in (guideline 4.2.6). So your client sends it in from their own Apple developer account."
+      "answer": "No, make it your own first. Apple wants an app made from a bought template sent in by the business it belongs to, from their own Apple developer account (guideline 4.2.6)."
     },
     {
       "question": "How do I check the code before I pay?",
-      "answer": "The components in these screens are free. Add one to your project today and read every line of it."
-    },
-    {
-      "question": "What if I only know web development?",
-      "answer": "It is React and TypeScript, with React Native parts in place of HTML. If you can change one free component in an Expo app, you can change Booking."
+      "answer": "The components in these screens are free. Add one to your project today and read it."
     },
     {
       "question": "Who sends me the invoice?",
