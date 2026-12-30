@@ -7,8 +7,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { useDesign } from '../design/design-provider'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -17,11 +16,17 @@ import { ScrollFade, useScrollFade } from '../layout/scroll-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingMarker } from '../motion/moving-marker'
 import { readCenteredOffset } from './centered-offset'
-import { Chip, type ChipSize, FoldChip, PLATE_HEIGHTS } from './chip-group-chip'
+import {
+  Chip,
+  type ChipLooks,
+  type ChipSize,
+  FoldChip,
+} from './chip-group-chip'
 import { type ChipGroupChip, listFoldedChips } from './chip-group-rules'
 import type { ChipGroupWords } from './chip-group-words'
 
 interface ChipLayoutProps {
+  looks: ChipLooks
   type: 'single' | 'multiple'
   label: string
   chips: readonly ChipGroupChip[]
@@ -49,7 +54,7 @@ interface ChipFrame {
 
 // Chips on as many lines as they need. The rest waits behind "3 more".
 export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
-  const styles = useStyles(createStyles)
+  const { looks } = group
   const readChipRole = useChipRoles(group)
   const [isOpen, setIsOpen] = useState(false)
   // A chip that was let go stays where it is until the group folds again.
@@ -84,7 +89,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
     <View
       accessibilityLabel={group.label}
       role={pickGroupRole(group.type)}
-      style={styles.rows}
+      style={looks.rows}
     >
       {shownChips.map(function showChip(chip) {
         const isChosen = group.chosenValues.includes(chip.value)
@@ -100,6 +105,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
           <Entrance key={chip.value} preset={arrival} style={styles.place}>
             <Chip
               {...readChipRole(chip.value)}
+              looks={looks}
               chip={chip}
               hasOwnFill={true}
               isChosen={isChosen}
@@ -118,6 +124,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
 
       {canFold && (isOpen || hiddenCount > 0) && (
         <FoldChip
+          looks={looks}
           isOpen={isOpen}
           label={foldLabel}
           size={group.size}
@@ -131,7 +138,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
 // One line that scrolls. The pressed chip comes to the middle, so its
 // neighbors on both sides are always in reach.
 export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
-  const styles = useStyles(createStyles)
+  const { looks } = group
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -141,7 +148,7 @@ export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
   const chipFrames = useRef(new Map<string, ChipFrame>())
 
   const isSingle = group.type == 'single'
-  const plateHeight = PLATE_HEIGHTS[group.size]
+  const plateHeight = looks.plateHeights[group.size]
   const marker = useMarkerChoices({
     value: readMarkedValue(group),
     onChoose: group.onPress,
@@ -193,15 +200,15 @@ export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
         <View
           accessibilityLabel={group.label}
           role={pickGroupRole(group.type)}
-          style={styles.line}
+          style={looks.line}
         >
           {marker.goal != null && (
             <View style={[styles.markerRoom, { height: plateHeight }]}>
               <MovingMarker
                 goal={marker.goal}
                 raised={false}
-                radius={design.radiusExtraLarge}
-                style={styles.marker}
+                radius={looks.markerCorner}
+                style={looks.marker}
                 thickness={plateHeight}
                 onMove={marker.followMarker}
               />
@@ -221,6 +228,7 @@ export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
             return (
               <Chip
                 {...readChipRole(value)}
+                looks={looks}
                 chip={chip}
                 hasOwnFill={isSingle == false || waitsForMarker}
                 isChosen={isChosen}
@@ -296,43 +304,25 @@ function readMarkedValue({ type, chosenValues }: ChipLayoutProps) {
   return chosenValues[0] ?? null
 }
 
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    rows: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      columnGap: design.actionGap,
-    },
-    place: {
-      maxWidth: '100%',
-    },
-    // The lane cuts off what stands out, so the ring of its first and last chip
-    // gets room.
-    lane: {
-      flexGrow: 0,
-      marginHorizontal: -4,
-    },
-    laneWords: {
-      paddingHorizontal: 4,
-    },
-    line: {
-      flexDirection: 'row',
-      gap: design.actionGap,
-    },
-    markerRoom: {
-      position: 'absolute',
-      top: 0,
-      bottom: 0,
-      start: 0,
-      end: 0,
-      marginVertical: 'auto',
-    },
-    marker: {
-      backgroundColor: design.primary,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
+const styles = StyleSheet.create({
+  place: {
+    maxWidth: '100%',
+  },
+  // The lane cuts off what stands out, so the ring of its first and last chip
+  // gets room.
+  lane: {
+    flexGrow: 0,
+    marginHorizontal: -4,
+  },
+  laneWords: {
+    paddingHorizontal: 4,
+  },
+  markerRoom: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+    marginVertical: 'auto',
+  },
+})

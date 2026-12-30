@@ -1,3 +1,4 @@
+// How one chip works. How it looks is in chip-group.tsx.
 import { type ComponentRef, useEffect, useState } from 'react'
 import {
   Animated,
@@ -5,12 +6,12 @@ import {
   type NativeSyntheticEvent,
   Pressable,
   type PressableProps,
-  StyleSheet,
+  type StyleProp,
+  type TextStyle,
   View,
+  type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
+
 import { useLocale } from '../design/locale'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -22,11 +23,42 @@ import type { ChipGroupChip } from './chip-group-rules'
 
 export type ChipSize = 'sm' | 'md' | 'lg'
 
+interface ChipWordsLook extends TextStyle {
+  color: string
+}
+
+// Every look and size of the chips, as chip-group.tsx writes them.
+export interface ChipLooks {
+  rows: StyleProp<ViewStyle>
+  line: StyleProp<ViewStyle>
+  marker: ViewStyle
+  place: StyleProp<ViewStyle>
+  touchArea: StyleProp<ViewStyle>
+  disabled: StyleProp<ViewStyle>
+  plate: StyleProp<ViewStyle>
+  plateMuted: StyleProp<ViewStyle>
+  platePressed: StyleProp<ViewStyle>
+  plateMarked: StyleProp<ViewStyle>
+  foldPlate: StyleProp<ViewStyle>
+  fill: StyleProp<ViewStyle>
+  words: ChipWordsLook
+  wordsMuted: ChipWordsLook
+  wordsChosen: ChipWordsLook
+  smallWords: StyleProp<TextStyle>
+  count: StyleProp<TextStyle>
+  countChosen: StyleProp<TextStyle>
+  plateHeights: Record<ChipSize, number>
+  touchHeights: Record<ChipSize, number>
+  iconSize: number
+  markerCorner: number
+}
+
 interface ChipProps
   extends Pick<PressableProps, 'onPressIn' | 'onPressOut' | 'tabIndex'> {
   // Both belong to one choice of several, where the arrow keys choose.
   ref?: (element: ComponentRef<typeof Pressable> | null) => void
   onKeyDown?: (event: NativeSyntheticEvent<{ key: string }>) => void
+  looks: ChipLooks
   chip: ChipGroupChip
   role: 'radio' | 'checkbox'
   isChosen: boolean
@@ -43,8 +75,25 @@ interface ChipProps
   onLayout?: (event: LayoutChangeEvent) => void
 }
 
+interface FoldChipProps {
+  looks: ChipLooks
+  label: string
+  isOpen: boolean
+  size: ChipSize
+  onPress: () => void
+}
+
+interface ChipFillProps {
+  isVisible: boolean
+  style: StyleProp<ViewStyle>
+}
+
+const FILL_MILLISECONDS = 140
+const PULSE_MILLISECONDS = 380
+
 // It is as wide chosen as it was before, so no other chip ever moves.
 export function Chip({
+  looks,
   chip,
   role,
   isChosen,
@@ -57,24 +106,23 @@ export function Chip({
   onPress,
   ...events
 }: ChipProps) {
-  const styles = useStyles(createStyles)
   const locale = useLocale()
   const [isPressed, setIsPressed] = useState(false)
   const { onLayout, onPressIn, onPressOut, ...otherEvents } = events
   const shownCount = chip.count?.toLocaleString(locale)
   let spokenWords = chip.label
-  let wordsLook = styles.words
+  let wordsLook = looks.words
 
   if (shownCount != null) {
     spokenWords = `${chip.label}, ${shownCount}`
   }
 
   if (isMuted) {
-    wordsLook = styles.wordsMuted
+    wordsLook = looks.wordsMuted
   }
 
   if (isMarked) {
-    wordsLook = styles.wordsChosen
+    wordsLook = looks.wordsChosen
   }
 
   function sinkIn(event: Parameters<NonNullable<typeof onPressIn>>[0]) {
@@ -88,7 +136,7 @@ export function Chip({
   }
 
   return (
-    <View style={styles.place} onLayout={onLayout}>
+    <View style={looks.place} onLayout={onLayout}>
       <Pressable
         accessibilityLabel={spokenWords}
         accessibilityRole={role}
@@ -99,38 +147,38 @@ export function Chip({
         onPressIn={sinkIn}
         onPressOut={comeBack}
         style={[
-          styles.touchArea,
-          { minHeight: TOUCH_HEIGHTS[size] },
-          isDisabled && styles.disabled,
+          looks.touchArea,
+          { minHeight: looks.touchHeights[size] },
+          isDisabled && looks.disabled,
         ]}
         {...otherEvents}
       >
         <Animated.View
           style={[
-            styles.plate,
-            { height: PLATE_HEIGHTS[size] },
+            looks.plate,
+            { height: looks.plateHeights[size] },
             isChosen && { transform: [{ scale: readPulseScale(pulse) }] },
-            isMuted && styles.plateMuted,
-            isPressed && isMarked == false && styles.platePressed,
-            isMarked && styles.plateMarked,
+            isMuted && looks.plateMuted,
+            isPressed && isMarked == false && looks.platePressed,
+            isMarked && looks.plateMarked,
           ]}
         >
-          {hasOwnFill && <ChipFill isVisible={isChosen} />}
+          {hasOwnFill && <ChipFill isVisible={isChosen} style={looks.fill} />}
 
           {chip.icon != null && (
             <View>
               <Icon
                 color={wordsLook.color}
-                height={ICON_SIZE}
+                height={looks.iconSize}
                 name={chip.icon}
-                width={ICON_SIZE}
+                width={looks.iconSize}
               />
             </View>
           )}
 
           <Text
             numberOfLines={1}
-            style={[wordsLook, size == 'sm' && styles.smallWords]}
+            style={[wordsLook, size == 'sm' && looks.smallWords]}
           >
             {chip.label}
           </Text>
@@ -138,9 +186,9 @@ export function Chip({
           {shownCount != null && (
             <Text
               style={[
-                styles.count,
-                size == 'sm' && styles.smallWords,
-                isMarked && styles.countChosen,
+                looks.count,
+                size == 'sm' && looks.smallWords,
+                isMarked && looks.countChosen,
               ]}
             >
               {shownCount}
@@ -152,16 +200,14 @@ export function Chip({
   )
 }
 
-interface FoldChipProps {
-  label: string
-  isOpen: boolean
-  size: ChipSize
-  onPress: () => void
-}
-
 // Opens the rest of the chips, and folds them again.
-export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
-  const styles = useStyles(createStyles)
+export function FoldChip({
+  looks,
+  label,
+  isOpen,
+  size,
+  onPress,
+}: FoldChipProps) {
   let arrow: 'chevron-down' | 'chevron-up' = 'chevron-down'
 
   if (isOpen) {
@@ -169,28 +215,28 @@ export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
   }
 
   return (
-    <View style={styles.place}>
+    <View style={looks.place}>
       <Pressable
         accessibilityRole="button"
         aria-expanded={isOpen}
         onPress={onPress}
-        style={[styles.touchArea, { minHeight: TOUCH_HEIGHTS[size] }]}
+        style={[looks.touchArea, { minHeight: looks.touchHeights[size] }]}
       >
         <View
           style={[
-            styles.plate,
-            styles.foldPlate,
-            { height: PLATE_HEIGHTS[size] },
+            looks.plate,
+            looks.foldPlate,
+            { height: looks.plateHeights[size] },
           ]}
         >
-          <Text style={[styles.words, size == 'sm' && styles.smallWords]}>
+          <Text style={[looks.words, size == 'sm' && looks.smallWords]}>
             {label}
           </Text>
           <Icon
             color="mutedForeground"
-            height={ICON_SIZE}
+            height={looks.iconSize}
             name={arrow}
-            width={ICON_SIZE}
+            width={looks.iconSize}
           />
         </View>
       </Pressable>
@@ -198,8 +244,7 @@ export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
   )
 }
 
-function ChipFill({ isVisible }: { isVisible: boolean }) {
-  const styles = useStyles(createStyles)
+function ChipFill({ isVisible, style }: ChipFillProps) {
   const fadeScale = useFadeScale()
   const strength = useAnimatedValue(Number(isVisible))
 
@@ -221,7 +266,7 @@ function ChipFill({ isVisible }: { isVisible: boolean }) {
     [fadeScale, isVisible, strength],
   )
 
-  return <Animated.View style={[styles.fill, { opacity: strength }]} />
+  return <Animated.View style={[style, { opacity: strength }]} />
 }
 
 // The chosen chips swell once, all of them together.
@@ -255,97 +300,3 @@ function readPulseScale(pulse: Animated.Value) {
     outputRange: [1, 1.06, 1],
   })
 }
-
-export const PLATE_HEIGHTS = { sm: 30, md: 36, lg: 42 }
-
-const TOUCH_HEIGHTS = { sm: 44, md: 44, lg: 50 }
-// Between the chip and the edge of its touch area stands the ring of the keys.
-const RING_ROOM = 4
-
-const ICON_SIZE = 16
-const FILL_MILLISECONDS = 140
-const PULSE_MILLISECONDS = 380
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    place: {
-      maxWidth: '100%',
-      minWidth: 44,
-    },
-    touchArea: {
-      justifyContent: 'center',
-      marginHorizontal: -RING_ROOM,
-      paddingHorizontal: RING_ROOM,
-      ...drawInsideRing(design.radiusExtraLarge + RING_ROOM, 2),
-    },
-    disabled: {
-      opacity: 0.4,
-    },
-    plate: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: design.captionGap,
-      paddingHorizontal: 13,
-      borderWidth: 1,
-      borderColor: design.border,
-      borderRadius: design.radiusExtraLarge,
-    },
-    plateMuted: {
-      borderStyle: 'dashed',
-    },
-    platePressed: {
-      backgroundColor: design.secondary,
-    },
-    plateMarked: {
-      borderColor: design.transparent,
-    },
-    foldPlate: {
-      borderColor: design.transparent,
-      backgroundColor: design.secondary,
-    },
-    fill: {
-      position: 'absolute',
-      top: -1,
-      bottom: -1,
-      start: -1,
-      end: -1,
-      borderRadius: design.radiusExtraLarge,
-      backgroundColor: design.primary,
-    },
-    words: {
-      flexShrink: 1,
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    wordsMuted: {
-      flexShrink: 1,
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    wordsChosen: {
-      flexShrink: 1,
-      color: design.primaryForeground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    smallWords: {
-      fontSize: 13,
-    },
-    count: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-      fontVariant: ['tabular-nums'],
-    },
-    countChosen: {
-      color: design.primaryForeground,
-      opacity: 0.7,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
