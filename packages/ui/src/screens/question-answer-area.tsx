@@ -24,7 +24,8 @@ interface QuestionAnswerAreaProps {
   answer: QuestionAnswer | undefined
   words?: Partial<QuestionsWords> | undefined
   autoFocus?: boolean
-  isWrong?: boolean
+  // A typed answer that can't be taken is marked.
+  wrong?: boolean
   disabled?: boolean
   typedField?: Ref<TextInputInstance>
   onChange: (answer: QuestionAnswer) => void
@@ -40,7 +41,7 @@ export function QuestionAnswerArea({
   answer,
   words: passedWords,
   autoFocus = false,
-  isWrong = false,
+  wrong = false,
   disabled = false,
   typedField = null,
   onChange,
@@ -120,7 +121,7 @@ export function QuestionAnswerArea({
         <TextAnswer
           autoFocus={autoFocus}
           disabled={disabled}
-          isWrong={isWrong}
+          isWrong={wrong}
           question={question}
           ref={typedField}
           typed={chosenText ?? ''}

@@ -166,7 +166,7 @@ export function QuestionsScreen({
               answer={flow.answer}
               autoFocus={autoFocus}
               disabled={isSending}
-              isWrong={problem != null}
+              wrong={problem != null}
               question={question}
               typedField={flow.typedField}
               words={passedWords}
