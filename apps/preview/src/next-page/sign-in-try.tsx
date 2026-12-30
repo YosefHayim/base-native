@@ -112,7 +112,9 @@ const styles = StyleSheet.create({
     width: `${100 / LARGER}%`,
     height: `${100 / LARGER}%`,
     transform: [{ scale: LARGER }],
-    transformOrigin: 'top left',
+    // Grown from the middle, so it is the same in right to left.
+    alignSelf: 'center',
+    transformOrigin: 'top center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     paddingTop: 12,

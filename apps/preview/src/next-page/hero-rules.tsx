@@ -35,7 +35,7 @@ const rules = [
   '#next-color>p{align-self:flex-start}',
   '#next-finish{align-items:center;gap:12px}',
   '#next-finish>p{align-self:flex-start}',
-  '#next-middle{display:grid;justify-items:center;perspective:1400px}',
+  '#next-middle{display:grid;justify-items:center;align-content:space-between;gap:8px;perspective:1400px}',
   '#next-phone{transform:rotateY(var(--turn)) rotateX(var(--lean));transition:transform .25s ease-out;text-align:start}',
   '.next-colors{display:flex;justify-content:space-between;width:100%}',
   '.next-colors button{width:44px;height:44px;padding:0;border:2px solid transparent;border-radius:50%;background:currentColor;background-clip:content-box;box-shadow:inset 0 0 0 3px #08090c;cursor:pointer;transition:transform .15s}',

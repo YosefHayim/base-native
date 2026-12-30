@@ -24,6 +24,8 @@ import { useEmptySearchCount } from '@/statistics/use-empty-search-count'
 import { docsGroups } from './docs-groups'
 import { SIGN_SIZE } from './docs-nav-link'
 import { usePreparationOnRest } from './page-preparation'
+import { SearchRules } from './search-rules'
+import { useSearchGrowth } from './use-search-growth'
 
 export interface ComponentSearchProps {
   onClose: () => void
@@ -46,6 +48,8 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
   const isNothingFound = foundComponents.length == 0
 
   useEmptySearchCount(isNothingFound)
+
+  const { panelRef, close } = useSearchGrowth(onClose)
 
   function handleType(nextText: string) {
     setTypedText(nextText)
@@ -92,16 +96,23 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
   }
 
   return (
-    <Modal transparent visible onRequestClose={onClose}>
+    <Modal transparent visible onRequestClose={close}>
+      <SearchRules />
       <View style={styles.screen}>
         <Pressable
           accessibilityLabel={en.closeMenu}
+          id="docs-search-scrim"
           style={styles.scrim}
           tabIndex={-1}
-          onPress={onClose}
+          onPress={close}
         />
 
-        <View accessibilityLabel={en.searchButton} style={styles.panel}>
+        <View
+          accessibilityLabel={en.searchButton}
+          id="docs-search-panel"
+          ref={panelRef}
+          style={styles.panel}
+        >
           <View style={styles.field}>
             <Icon
               color="mutedForeground"

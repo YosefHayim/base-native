@@ -45,6 +45,18 @@
     { "name": "Soft", "value": "soft" },
     { "name": "Round", "value": "round" }
   ],
+  "call": {
+    "useCamera": "Use my camera",
+    "staysHere": "The picture stays in your browser",
+    "noCamera": "No camera here, so the drawing stays",
+    "yourCamera": "Your camera",
+    "speaking": "Noa is speaking",
+    "screens": "Screen on the phone",
+    "tabs": [
+      { "name": "Sign in", "value": "signIn" },
+      { "name": "Video call", "value": "call" }
+    ]
+  },
   "signInScreen": {
     "mark": "K",
     "title": "Welcome back",
@@ -60,7 +72,9 @@
   },
   "groups": {
     "title": "Everything an app needs",
-    "line": "Open a group and play with each part"
+    "line": "Every part of a group, live. Scroll the wall and play",
+    "back": "Back along the wall",
+    "on": "Further along the wall"
   },
   "ask": {
     "title": "Ask your AI assistant to add it",

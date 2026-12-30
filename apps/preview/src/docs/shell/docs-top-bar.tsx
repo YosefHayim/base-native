@@ -21,6 +21,7 @@ import {
 import en from '@/en.json'
 import { HoverLink } from './hover-link'
 import { componentSearches } from './late-page-panels'
+import { MenuLines } from './menu-lines'
 import { WebsiteSigns } from './website-signs'
 
 export const topBarHeight = 60
@@ -208,30 +209,26 @@ interface MenuButtonProps {
 }
 
 function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
+  // One button that stays, so its lines can move. Styles of other parts look
+  // for close-list while the list is open.
+  let label = en.openMenu
+  let listMark: string | undefined
+
   if (isMenuOpen) {
-    return (
-      <Pressable
-        accessibilityLabel={en.closeMenu}
-        accessibilityRole="button"
-        aria-expanded={true}
-        id="close-list"
-        style={styles.pressArea}
-        onPress={onMenuToggle}
-      >
-        <Icon height={18} name="close" width={18} />
-      </Pressable>
-    )
+    label = en.closeMenu
+    listMark = 'close-list'
   }
 
   return (
     <Pressable
-      accessibilityLabel={en.openMenu}
+      accessibilityLabel={label}
       accessibilityRole="button"
-      aria-expanded={false}
+      aria-expanded={isMenuOpen}
+      id={listMark}
       style={styles.pressArea}
       onPress={onMenuToggle}
     >
-      <Icon height={18} name="menu" width={18} />
+      <MenuLines isCross={isMenuOpen} />
     </Pressable>
   )
 }

@@ -1,4 +1,4 @@
-import { type PointerEvent, useState } from 'react'
+import { lazy, type PointerEvent, Suspense, useState } from 'react'
 import { Button } from 'touchmade/button'
 import { ConfirmSlider } from 'touchmade/confirm-slider'
 import type { Corners } from 'touchmade/design'
@@ -22,7 +22,13 @@ import { useFirstSweep } from './use-first-sweep'
 import { usePulse } from './use-pulse'
 import words from './words.json'
 
-const { bench } = words
+const { bench, call } = words
+
+const CallTry = lazy(async function loadCall() {
+  const part = await import('./call-try')
+
+  return { default: part.CallTry }
+})
 
 const feels: readonly { name: string; movement: PressMovement }[] = [
   { name: 'Liquid', movement: Liquid },
@@ -55,6 +61,7 @@ export function Bench({ look, onLookChange }: BenchProps) {
   const [feelName, setFeelName] = useState('Liquid')
   const [screenTheme, setScreenTheme] = useState<ThemeMode>('light')
   const [isPaid, setIsPaid] = useState(false)
+  const [screen, setScreen] = useState('signIn')
   const { sparksRef, phoneRef, rememberTouched, sendPulse } = usePulse()
   const endSweep = useFirstSweep({
     restingHue: FIRST_HUE,
@@ -133,6 +140,14 @@ export function Bench({ look, onLookChange }: BenchProps) {
 
   function showSignIn() {
     setIsPaid(false)
+    setScreen('signIn')
+  }
+
+  function handleScreen(nextScreen: string) {
+    if (nextScreen != '') {
+      setScreen(nextScreen)
+      sendPulse()
+    }
   }
 
   return (
@@ -195,8 +210,20 @@ export function Bench({ look, onLookChange }: BenchProps) {
           id="next-phone"
           ref={phoneRef}
         >
-          <PhoneStage device="iphone" width={266}>
-            {isPaid == false && <SignInTry movement={movement} />}
+          <PhoneStage
+            device="iphone"
+            hasLightSigns={screen == 'call' && isPaid == false}
+            isFull={screen == 'call' && isPaid == false}
+            width={250}
+          >
+            {isPaid == false && screen == 'signIn' && (
+              <SignInTry movement={movement} />
+            )}
+            {isPaid == false && screen == 'call' && (
+              <Suspense fallback={null}>
+                <CallTry onClose={showSignIn} />
+              </Suspense>
+            )}
             {isPaid && (
               <SuccessScreen
                 line={bench.paidLine}
@@ -206,6 +233,22 @@ export function Bench({ look, onLookChange }: BenchProps) {
             )}
           </PhoneStage>
         </div>
+
+        <ToggleGroup
+          label={call.screens}
+          onValueChange={handleScreen}
+          type="single"
+          value={screen}
+          variant="outline"
+        >
+          {call.tabs.map(function showTab({ name, value }) {
+            return (
+              <ToggleGroupItem key={value} label={name} value={value}>
+                {name}
+              </ToggleGroupItem>
+            )
+          })}
+        </ToggleGroup>
       </div>
 
       <div className="next-side" id="next-look">

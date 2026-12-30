@@ -1,124 +1,87 @@
-import { type ComponentType, lazy, useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { componentGroups } from '@/docs/catalogue/component-groups'
-import { HoverLink } from '@/docs/shell/hover-link'
 
+import { WallRules } from './wall-rules'
+import { WallTile } from './wall-tile'
 import { WhenInReach } from './when-in-reach'
 import words from './words.json'
 
-const STAGE_HEIGHT = 560
+const WALL_HEIGHT = 662
 
-// One live part for each group, each a script of its own.
-const groupParts: Record<string, ComponentType> = {
-  screens: lazy(async function loadPart() {
-    const part = await import('@/examples/screens/search-screen-showcase')
-
-    return { default: part.SearchScreenShowcase }
-  }),
-  actions: lazy(async function loadPart() {
-    const part = await import('@/examples/buttons/morph-button-showcase')
-
-    return { default: part.MorphButtonShowcase }
-  }),
-  forms: lazy(async function loadPart() {
-    const part = await import('@/examples/choices/color-picker-showcase')
-
-    return { default: part.ColorPickerShowcase }
-  }),
-  navigation: lazy(async function loadPart() {
-    const part = await import('@/examples/navigation/tabs-showcase')
-
-    return { default: part.TabsShowcase }
-  }),
-  overlays: lazy(async function loadPart() {
-    const part = await import('@/examples/overlays/popover-showcase')
-
-    return { default: part.PopoverShowcase }
-  }),
-  feedback: lazy(async function loadPart() {
-    const part = await import('@/examples/feedback/wave-progress-showcase')
-
-    return { default: part.WaveProgressShowcase }
-  }),
-  play: lazy(async function loadPart() {
-    const part = await import('@/examples/play/scratch-card-showcase')
-
-    return { default: part.ScratchCardShowcase }
-  }),
-  motion: lazy(async function loadPart() {
-    const part = await import('@/examples/motion/departure-board-showcase')
-
-    return { default: part.DepartureBoardShowcase }
-  }),
-  data: lazy(async function loadPart() {
-    const part = await import('@/examples/charts/chart-showcase')
-
-    return { default: part.ChartShowcase }
-  }),
-  layout: lazy(async function loadPart() {
-    const part = await import('@/examples/layout/sortable-grid-showcase')
-
-    return { default: part.SortableGridShowcase }
-  }),
-  chat: lazy(async function loadPart() {
-    const part = await import('@/examples/chat/reaction-picker-showcase')
-
-    return { default: part.ReactionPickerShowcase }
-  }),
-  'icons-and-media': lazy(async function loadPart() {
-    const part = await import('@/examples/media/audio-player-showcase')
-
-    return { default: part.AudioPlayerShowcase }
-  }),
-}
-
+// Every part of a group, live, on a wall that runs sideways.
 export function GroupStage() {
   const [groupId, setGroupId] = useState('actions')
+  const wall = useRef<HTMLDivElement>(null)
 
   const openGroup = componentGroups.find(function isOpen({ id }) {
     return id == groupId
   })
-  const Part = groupParts[groupId]
+
+  function moveWall(direction: number) {
+    const shownWall = wall.current
+
+    if (shownWall == null) {
+      return
+    }
+
+    let step = shownWall.clientWidth * 0.8
+
+    // A right to left page counts its scroll the other way.
+    if (getComputedStyle(shownWall).direction == 'rtl') {
+      step = -step
+    }
+
+    shownWall.scrollBy({ left: step * direction, behavior: 'smooth' })
+  }
 
   return (
     <section className="rows-section" id="next-groups">
+      <WallRules />
       <h2>{words.groups.title}</h2>
       <p className="next-line">{words.groups.line}</p>
 
-      <div id="next-group-board">
-        <div id="next-group-list">
-          {componentGroups.map(function showGroup({ id, title, components }) {
-            return (
-              <button
-                aria-pressed={id == groupId}
-                key={id}
-                onClick={function openThisGroup() {
-                  setGroupId(id)
-                }}
-                type="button"
-              >
-                <span>{title}</span>
-                <b>{components.length}</b>
-              </button>
-            )
-          })}
-        </div>
-
-        <div id="next-group-part">
-          <WhenInReach height={STAGE_HEIGHT} key={groupId}>
-            {Part != null && <Part />}
-          </WhenInReach>
-        </div>
-      </div>
-
-      <div id="next-group-names">
-        {openGroup?.components.map(function showName({ name, href }) {
+      <div id="next-wall-tabs">
+        {componentGroups.map(function showGroup({ id, title, components }) {
           return (
-            <HoverLink hoveredStyle={null} href={href} key={href} style={null}>
-              <span>{name}</span>
-            </HoverLink>
+            <button
+              aria-pressed={id == groupId}
+              key={id}
+              onClick={function openThisGroup() {
+                setGroupId(id)
+              }}
+              type="button"
+            >
+              <span>{title}</span>
+              <b>{components.length}</b>
+            </button>
           )
         })}
+      </div>
+
+      <WhenInReach height={WALL_HEIGHT} key={groupId}>
+        <div id="next-wall" ref={wall}>
+          {openGroup?.components.map(function showPart({ name, href }) {
+            return <WallTile href={href} key={href} name={name} wall={wall} />
+          })}
+        </div>
+      </WhenInReach>
+
+      <div id="next-wall-moves">
+        <button
+          aria-label={words.groups.back}
+          onClick={function goBack() {
+            moveWall(-1)
+          }}
+          type="button"
+        />
+        <button
+          aria-label={words.groups.on}
+          onClick={function goOn() {
+            moveWall(1)
+          }}
+          type="button"
+        />
       </div>
     </section>
   )
