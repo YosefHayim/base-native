@@ -1,4 +1,5 @@
 import type { SharedWords } from '../design/language'
+import { useWords } from '../hooks/use-words'
 import type { OtherWaysWords } from './screen-other-ways'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -47,4 +48,9 @@ export const englishSignInScreenWords = {
   // Only heard, with a screen reader.
   showPassword: 'Show password',
   hidePassword: 'Hide password',
+}
+
+// The words of the screen and of each of its areas.
+export function useSignInWords(passedWords: Partial<SignInWords> | undefined) {
+  return useWords('signInScreen', englishSignInScreenWords, passedWords)
 }

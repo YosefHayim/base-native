@@ -19,6 +19,7 @@ import { useWords } from '../hooks/use-words'
 import { Text } from '../words-and-labels/text'
 import { hasEmailShape } from './email-address'
 import { suggestEmail } from './email-typo'
+import { OtherWaysToSignIn } from './other-ways-to-sign-in'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame } from './screen-frame'
@@ -28,7 +29,6 @@ import {
   isEveryRuleMet,
   ScreenNewPasswordField,
 } from './screen-new-password-field'
-import { OtherWays } from './screen-other-ways'
 import {
   englishSignUpScreenWords,
   type SignUpWords,
@@ -309,7 +309,7 @@ export function SignUpScreen({
       </View>
 
       <View style={{ paddingBottom: insets.bottom }}>
-        <OtherWays
+        <OtherWaysToSignIn
           disabled={isSending}
           words={passedWords}
           onApple={onApple}

@@ -509,4 +509,8 @@ export const kitChoices = [
   'status-button',
   'confirm-button',
   'count-button',
+  'screen-page',
+  'sign-in-form',
+  'other-ways-to-sign-in',
+  'sign-up-link',
 ]

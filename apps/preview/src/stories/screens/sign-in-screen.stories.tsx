@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { Card, CardContent } from 'touchmade/card'
+import { SignInForm } from 'touchmade/sign-in-form'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 
 import copy from '@/copy/sign-in-screen.json'
@@ -27,6 +29,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const NO_CONNECTION = "That didn't work. Check your connection"
 const NARROW_PHONE = { width: 360, height: 800 }
+const NARROW_CARD = { width: 320, padding: 8 }
 
 async function signInWithReturn({ canvas, userEvent, args }: PlayStep) {
   await userEvent.type(canvas.getByLabelText('Email'), `${copy.email} {Enter}`)
@@ -173,6 +176,24 @@ export const NoConnection: Story = {
     }),
   },
   play: loseTheConnection,
+}
+
+export const FormAloneInACard: Story = {
+  render: function showFormOnOwnPage({ onSignIn, onForgotPassword }) {
+    return (
+      <View style={NARROW_CARD}>
+        <Card>
+          <CardContent>
+            <SignInForm
+              onForgotPassword={onForgotPassword}
+              onSignIn={onSignIn}
+            />
+          </CardContent>
+        </Card>
+      </View>
+    )
+  },
+  play: signInWithReturn,
 }
 
 export const EmailOnly: Story = {
