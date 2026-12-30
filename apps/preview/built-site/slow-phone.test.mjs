@@ -248,13 +248,16 @@ function describeSlowPhone() {
   test('a page that is left before its phones are awake takes no copy of the website along', async function copiesOnlyWhatIsSeen() {
     const page = await openWithSleepingPhones('/components/button')
 
-    await page.waitForFunction(function isWebsiteOnEachPhone() {
+    await page.waitForFunction(function isEachPhoneOpen() {
       const windows = [...document.querySelectorAll('#stage-object iframe')]
 
       return (
         windows.length > 0 &&
-        windows.every(function holdsWebsite({ contentDocument }) {
-          return contentDocument?.getElementById('docs-footer') != null
+        windows.every(function hasOpenedItsPage({ contentDocument }) {
+          return (
+            contentDocument?.location.pathname == '/on-device' &&
+            contentDocument.body != null
+          )
         })
       )
     })
