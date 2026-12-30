@@ -1,87 +1,25 @@
-import { type ReactNode, useRef, useState } from 'react'
-import {
-  Platform,
-  Pressable,
-  type PressableStateCallbackType,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
+import { type ReactNode, useState } from 'react'
+import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { countMinutesLeft, countWords } from './reading-time'
+import { useArticleReading } from './article-reading-parts'
+import {
+  type ArticleLetterSize,
+  type ArticleWords,
+  useArticleWords,
+} from './article-screen-words'
+import { type ArticlePart, ArticleText } from './article-text'
+import { type ArticleAuthor, ArticleTop } from './article-top'
+import { LetterSize, LetterSizeButton } from './letter-size'
+import { NextArticle } from './next-article'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenReadingFrame } from './screen-reading-frame'
-import { useReadingPlace } from './use-reading-place'
 
-export type ArticlePart =
-  | { kind: 'paragraph' | 'heading' | 'quote'; text: string }
-  | { kind: 'picture'; picture: ReactNode; line?: string }
-
-export type ArticleLetterSize = 'small' | 'normal' | 'large' | 'huge'
-
-export interface ArticleAuthor {
-  name: string
-  picture?: ReactNode
-}
-
-export interface NextArticle {
-  title: string
-  line?: string
-  picture?: ReactNode
-  onOpen: () => void
-}
-
-export interface ArticleWords {
-  back: string
-  minutesLeft: (minutes: number) => string
-  finished: string
-  letterSize: string
-  letterSizes: Record<ArticleLetterSize, string>
-  next: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    articleScreen: ArticleListWords
-  }
-}
-
-interface ArticleListWords extends Pick<SharedWords, 'back'> {
-  minutesLeft: (minutes: number) => string
-  finished: string
-  letterSize: string
-  letterSizeSmall: string
-  letterSizeNormal: string
-  letterSizeLarge: string
-  letterSizeHuge: string
-  next: string
-}
-
-const englishWords = {
-  minutesLeft(minutes: number) {
-    return `${minutes} min left`
-  },
-  finished: 'Finished',
-  next: 'Read next',
-  // Only heard, with a screen reader.
-  letterSize: 'Letter size',
-  letterSizeSmall: 'Small letters',
-  letterSizeNormal: 'Normal letters',
-  letterSizeLarge: 'Large letters',
-  letterSizeHuge: 'Huge letters',
-}
-
-const letterSizeOrder = ['small', 'normal', 'large', 'huge'] as const
+export type { ArticleLetterSize, ArticleWords } from './article-screen-words'
+export type { ArticlePart } from './article-text'
+export type { ArticleAuthor } from './article-top'
+export type { NextArticle } from './next-article'
 
 interface ArticleScreenProps {
   title: string
@@ -122,53 +60,17 @@ export function ArticleScreen({
   onFinish,
   onBack,
 }: ArticleScreenProps) {
-  const { letterSizes: passedLetterSizes, ...passedFlatWords } =
-    passedWords ?? {}
-  const words = useWords('articleScreen', englishWords, passedFlatWords)
-  const letterSizes: Record<ArticleLetterSize, string> = {
-    small: words.letterSizeSmall,
-    normal: words.letterSizeNormal,
-    large: words.letterSizeLarge,
-    huge: words.letterSizeHuge,
-    ...passedLetterSizes,
-  }
+  const words = useArticleWords(passedWords)
   const styles = useStyles(createStyles)
   const [letterSize, setLetterSize] = useState(defaultLetterSize)
   const [areSizesOpen, setAreSizesOpen] = useState(false)
-  // Someone who scrolls back up doesn't finish the same article twice.
-  const finishedTitle = useRef<string | null>(null)
 
-  const wordCount = countWords(parts.map(readPartText))
-
-  const [minutesLeft, setMinutesLeft] = useState(
-    countMinutesLeft({ wordCount, readShare: 0 }),
-  )
-
-  let firstPartId: string | undefined
-
-  if (firstPart != null) {
-    firstPartId = `${firstPart}`
-  }
-
-  const place = useReadingPlace({
-    firstPartId,
-    onPartChange: function tellPart(partId) {
-      onPartChange?.(Number(partId))
-    },
-    onRead: function countDown(readShare) {
-      const nextMinutesLeft = countMinutesLeft({ wordCount, readShare })
-
-      if (nextMinutesLeft == minutesLeft) {
-        return
-      }
-
-      setMinutesLeft(nextMinutesLeft)
-
-      if (nextMinutesLeft == 0 && finishedTitle.current != title) {
-        finishedTitle.current = title
-        onFinish?.()
-      }
-    },
+  const { place, minutesLeft } = useArticleReading({
+    title,
+    texts: parts.map(readPartText),
+    firstPart,
+    onPartChange,
+    onFinish,
   })
 
   let timeLeft = words.minutesLeft(minutesLeft)
@@ -187,12 +89,13 @@ export function ArticleScreen({
     onLetterSizeChange?.(nextLetterSize)
   }
 
+  // Inside the frame, each element is one area. To take one out, delete it.
   return (
     <ScreenReadingFrame
       action={
         <LetterSizeButton
-          isOpen={areSizesOpen}
-          label={words.letterSize}
+          open={areSizesOpen}
+          words={passedWords}
           onPress={function changeOpen() {
             setAreSizesOpen(areSizesOpen == false)
           }}
@@ -202,9 +105,9 @@ export function ArticleScreen({
       insets={insets}
       panel={
         areSizesOpen && (
-          <LetterSizes
+          <LetterSize
             chosen={letterSize}
-            words={letterSizes}
+            words={passedWords}
             onChoose={changeLetterSize}
           />
         )
@@ -218,45 +121,21 @@ export function ArticleScreen({
       }
       onBack={onBack}
     >
-      <Text accessibilityRole="header" style={styles.title}>
-        {title}
-      </Text>
-      {line != null && <Text style={styles.line}>{line}</Text>}
+      <ArticleTop
+        author={author}
+        line={line}
+        picture={picture}
+        publishedOn={publishedOn}
+        title={title}
+      />
 
-      {(author != null || publishedOn != null) && (
-        <View style={styles.author}>
-          {author?.picture}
-          <View>
-            {author != null && (
-              <Text style={styles.authorName}>{author.name}</Text>
-            )}
-            {publishedOn != null && (
-              <Text style={styles.published}>{publishedOn}</Text>
-            )}
-          </View>
-        </View>
-      )}
+      <ArticleText
+        keepPart={place.keepPart}
+        letterSize={letterSize}
+        parts={parts}
+      />
 
-      {picture != null && <View style={styles.picture}>{picture}</View>}
-
-      <View style={styles.parts}>
-        {parts.map(function showPart(part, partNumber) {
-          const partId = `${partNumber}`
-
-          return (
-            <View
-              key={partId}
-              ref={function keepPart(partView) {
-                place.keepPart(partId, partView)
-              }}
-            >
-              <Part letterSize={letterSize} part={part} />
-            </View>
-          )
-        })}
-      </View>
-
-      {next != null && <Next label={words.next} next={next} />}
+      <NextArticle next={next} words={passedWords} />
     </ScreenReadingFrame>
   )
 }
@@ -269,195 +148,6 @@ function readPartText(part: ArticlePart): string {
   return part.text
 }
 
-interface PartProps {
-  part: ArticlePart
-  letterSize: ArticleLetterSize
-}
-
-function Part({ part, letterSize }: PartProps) {
-  const styles = useStyles(createStyles)
-
-  const sizeLooks = {
-    small: styles.lettersSmall,
-    normal: styles.lettersNormal,
-    large: styles.lettersLarge,
-    huge: styles.lettersHuge,
-  }
-
-  switch (part.kind) {
-    case 'paragraph':
-      return (
-        <Text
-          selectable={true}
-          style={[styles.paragraph, sizeLooks[letterSize]]}
-        >
-          {part.text}
-        </Text>
-      )
-
-    case 'heading':
-      return (
-        <Text accessibilityRole="header" style={styles.heading}>
-          {part.text}
-        </Text>
-      )
-
-    case 'quote':
-      return <Text style={styles.quote}>{part.text}</Text>
-
-    case 'picture':
-      return (
-        <View style={styles.pictureInside}>
-          {part.picture}
-          {part.line != null && (
-            <Text style={styles.pictureLine}>{part.line}</Text>
-          )}
-        </View>
-      )
-  }
-}
-
-interface LetterSizeButtonProps {
-  label: string
-  isOpen: boolean
-  onPress: () => void
-}
-
-function LetterSizeButton({ label, isOpen, onPress }: LetterSizeButtonProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-expanded={isOpen}
-      style={styles.sizeButton}
-      onPress={onPress}
-    >
-      <Text allowFontScaling={false} style={styles.sizeButtonSmall}>
-        A
-      </Text>
-      <Text allowFontScaling={false} style={styles.sizeButtonLarge}>
-        A
-      </Text>
-    </Pressable>
-  )
-}
-
-interface LetterSizesProps {
-  chosen: ArticleLetterSize
-  words: Record<ArticleLetterSize, string>
-  onChoose: (letterSize: ArticleLetterSize) => void
-}
-
-// Each letter stands there in the size it gives, so nobody has to try them all.
-function LetterSizes({ chosen, words, onChoose }: LetterSizesProps) {
-  const styles = useStyles(createStyles)
-
-  const sizeLooks = {
-    small: styles.lettersSmall,
-    normal: styles.lettersNormal,
-    large: styles.lettersLarge,
-    huge: styles.lettersHuge,
-  }
-
-  return (
-    <Entrance preset="fade" style={styles.sizes}>
-      <View accessibilityRole="radiogroup" style={styles.sizesInside}>
-        {letterSizeOrder.map(function showSize(letterSize) {
-          const isChosen = letterSize == chosen
-
-          return (
-            <Pressable
-              accessibilityLabel={words[letterSize]}
-              accessibilityRole="radio"
-              aria-checked={isChosen}
-              key={letterSize}
-              style={styles.size}
-              onPress={function choose() {
-                onChoose(letterSize)
-              }}
-            >
-              <Text
-                style={[
-                  styles.sizeLetter,
-                  sizeLooks[letterSize],
-                  isChosen && styles.sizeLetterChosen,
-                ]}
-              >
-                A
-              </Text>
-              <View
-                style={[styles.sizeLine, isChosen && styles.sizeLineChosen]}
-              />
-            </Pressable>
-          )
-        })}
-      </View>
-    </Entrance>
-  )
-}
-
-interface NextProps {
-  label: string
-  next: NextArticle
-}
-
-function Next({ label, next }: NextProps) {
-  const design = useDesign()
-  const styles = useStyles(createStyles)
-
-  const isRightToLeft = useRightToLeft()
-  let nextArrow: IconName = 'chevron-right'
-
-  if (isRightToLeft) {
-    nextArrow = 'chevron-left'
-  }
-
-  function pickNextLook({ pressed }: PressableStateCallbackType) {
-    return [styles.next, pressed && styles.pressed]
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      style={pickNextLook}
-      onPress={next.onOpen}
-    >
-      <Text style={styles.nextLabel}>{label}</Text>
-
-      <View style={styles.nextRow}>
-        <View style={styles.nextWords}>
-          <Text style={styles.nextTitle}>{next.title}</Text>
-          {next.line != null && (
-            <Text style={styles.published}>{next.line}</Text>
-          )}
-        </View>
-
-        {next.picture != null && (
-          <View style={styles.nextPicture}>{next.picture}</View>
-        )}
-
-        <Icon
-          color={design.mutedForeground}
-          height={20}
-          name={nextArrow}
-          width={20}
-        />
-      </View>
-    </Pressable>
-  )
-}
-
-const TOUCH_SIDE = 44
-
-// Letters with feet lead the eye along a long line.
-const READING_LETTERS = Platform.select({
-  ios: 'Georgia',
-  android: 'serif',
-  default: 'ui-serif, Georgia, serif',
-})
-
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
     timeLeft: {
@@ -466,187 +156,6 @@ function createStyles(design: Design) {
       fontVariant: ['tabular-nums'],
       fontWeight: '500',
       lineHeight: 20,
-    },
-    title: {
-      color: design.foreground,
-      fontSize: 34,
-      fontWeight: '700',
-      letterSpacing: -1,
-      lineHeight: 40,
-    },
-    line: {
-      marginTop: 12,
-      color: design.mutedForeground,
-      fontSize: 18,
-      lineHeight: 26,
-    },
-    author: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 12,
-      marginTop: 20,
-    },
-    authorName: {
-      color: design.foreground,
-      fontSize: 15,
-      fontWeight: '600',
-      lineHeight: 20,
-    },
-    published: {
-      color: design.mutedForeground,
-      fontSize: 14,
-      lineHeight: 20,
-    },
-    picture: {
-      overflow: 'hidden',
-      marginTop: 24,
-      borderRadius: design.radiusLarge,
-      borderCurve: 'continuous',
-    },
-    parts: {
-      gap: 22,
-      marginTop: 28,
-    },
-    paragraph: {
-      color: design.foreground,
-      fontFamily: READING_LETTERS,
-    },
-    lettersSmall: {
-      fontSize: 16,
-      lineHeight: 26,
-    },
-    lettersNormal: {
-      fontSize: 19,
-      lineHeight: 31,
-    },
-    lettersLarge: {
-      fontSize: 23,
-      lineHeight: 36,
-    },
-    lettersHuge: {
-      fontSize: 28,
-      lineHeight: 42,
-    },
-    heading: {
-      marginTop: 14,
-      color: design.foreground,
-      fontSize: 22,
-      fontWeight: '700',
-      letterSpacing: -0.4,
-      lineHeight: 28,
-    },
-    quote: {
-      paddingVertical: 14,
-      color: design.foreground,
-      fontFamily: READING_LETTERS,
-      fontSize: 27,
-      fontStyle: 'italic',
-      letterSpacing: -0.4,
-      lineHeight: 36,
-    },
-    pictureInside: {
-      gap: 10,
-    },
-    pictureLine: {
-      color: design.mutedForeground,
-      fontSize: 14,
-      lineHeight: 20,
-    },
-    sizeButton: {
-      minWidth: TOUCH_SIDE,
-      height: TOUCH_SIDE,
-      flexDirection: 'row',
-      alignItems: 'baseline',
-      justifyContent: 'center',
-      gap: 1,
-      paddingTop: 9,
-    },
-    sizeButtonSmall: {
-      color: design.foreground,
-      fontSize: 14,
-      fontWeight: '600',
-    },
-    sizeButtonLarge: {
-      color: design.foreground,
-      fontSize: 21,
-      fontWeight: '600',
-    },
-    sizes: {
-      position: 'absolute',
-      top: 0,
-      start: 0,
-      end: 0,
-      borderBottomWidth: 1,
-      borderColor: design.border,
-      backgroundColor: design.background,
-    },
-    sizesInside: {
-      width: '100%',
-      maxWidth: 440,
-      alignSelf: 'center',
-      flexDirection: 'row',
-      paddingHorizontal: 24,
-    },
-    size: {
-      flex: 1,
-      height: 72,
-      alignItems: 'center',
-      justifyContent: 'flex-end',
-      gap: 8,
-    },
-    sizeLetter: {
-      color: design.mutedForeground,
-      fontFamily: READING_LETTERS,
-    },
-    sizeLetterChosen: {
-      color: design.foreground,
-    },
-    sizeLine: {
-      width: 28,
-      height: 2,
-      backgroundColor: design.transparent,
-    },
-    sizeLineChosen: {
-      backgroundColor: design.primaryInk,
-    },
-    next: {
-      gap: 8,
-      marginTop: 48,
-      paddingTop: 20,
-      borderTopWidth: 1,
-      borderColor: design.border,
-    },
-    nextLabel: {
-      color: design.mutedForeground,
-      fontSize: 14,
-      fontWeight: '500',
-      lineHeight: 20,
-    },
-    nextRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 16,
-    },
-    nextWords: {
-      flex: 1,
-      gap: 4,
-    },
-    nextTitle: {
-      color: design.foreground,
-      fontSize: 20,
-      fontWeight: '700',
-      letterSpacing: -0.4,
-      lineHeight: 26,
-    },
-    nextPicture: {
-      overflow: 'hidden',
-      width: 72,
-      height: 72,
-      borderRadius: design.radiusMedium,
-      borderCurve: 'continuous',
-    },
-    pressed: {
-      opacity: 0.6,
     },
   })
 
