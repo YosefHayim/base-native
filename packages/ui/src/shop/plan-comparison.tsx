@@ -1,272 +1,63 @@
-import {
-  type ComponentRef,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
-import {
-  Animated,
-  type LayoutChangeEvent,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  Platform,
-  Pressable,
-  ScrollView,
-  type StyleProp,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
+
 import { Toggle } from '../choices/toggle'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { CheckMark } from '../icons/check-mark'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import {
-  isDifferent,
-  measureColumns,
-  type PlanFeature,
-  type PlanValue,
-  scrollToColumn,
-} from './plan-comparison-rules'
+  type ComparedPlan,
+  PlanButton,
+  PlanChosenPlate,
+  type PlanComparisonProps,
+  PlanFoldingRow,
+  PlanTable,
+  PlanValueRoom,
+  usePlanComparison,
+} from './plan-comparison-parts'
+import type { PlanValue } from './plan-comparison-rules'
 
+export type { ComparedPlan } from './plan-comparison-parts'
 export type { PlanFeature, PlanValue } from './plan-comparison-rules'
 
-// React Native's styles leave out scroll snapping. React Native Web gives it to
-// the browser, so a swipe rests on whole plans there too.
-declare module 'react-native' {
-  interface ViewStyle {
-    scrollSnapType?: 'x mandatory'
-    scrollSnapAlign?: 'start'
-  }
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    planComparison: PlanComparisonWords
-  }
-}
-
-interface PlanComparisonWords {
-  onlyDifferences: string
-  included: string
-  notIncluded: string
-}
-
-const englishWords = {
-  onlyDifferences: 'Only differences',
-  // Only heard, with a screen reader.
-  included: 'Included',
-  notIncluded: 'Not included',
-}
-
-export interface ComparedPlan {
-  name: string
-  price: string
-  note?: string
-}
-
-interface PlanComparisonProps {
-  label: string
-  plans: readonly ComparedPlan[]
-  features: readonly PlanFeature[]
-  // The name of the chosen plan.
-  value?: string
-  defaultValue?: string
-  onValueChange?: (planName: string) => void
-  defaultDifferencesOnly?: boolean
-  words?: SomeWords<PlanComparisonWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface FoldingRowProps {
-  children: ReactNode
-  open: boolean
-  height: number
-}
-
-interface PlanHeadProps {
-  plan: ComparedPlan
-  chosen: boolean
-  width: number
-  onPress: () => void
-}
-
-interface PlanMarkProps {
-  planValue: PlanValue
-}
-
-interface PlanCellProps extends PlanMarkProps {
-  spokenValue: string
-  width: number
-}
-
-interface ChosenPlateProps {
-  planIndex: number
-  planWidth: number
-}
-
-export function PlanComparison({
-  label,
-  plans,
-  features,
-  value,
-  defaultValue,
-  onValueChange,
-  defaultDifferencesOnly = false,
-  words: passedWords,
-  style,
-  entrance,
-}: PlanComparisonProps) {
+export function PlanComparison(settings: PlanComparisonProps) {
+  const { label, plans, features } = settings
   const styles = useStyles(createStyles)
-  const words = useWords('planComparison', englishWords, passedWords)
-  const { fontScale } = useWindowDimensions()
-  const isMotionReduced = useReducedMotion()
-  const scroller = useRef<ComponentRef<typeof ScrollView>>(null)
-  const scrolled = useRef(0)
-  const [firstPlanInView, setFirstPlanInView] = useState(0)
-  const [width, setWidth] = useState(0)
-  const [chosenName, setChosenName] = useOwnValue(value, defaultValue)
-  const [isShort, setIsShort] = useState(defaultDifferencesOnly)
-
-  const chosenIndex = plans.findIndex(function isChosen(plan) {
-    return plan.name == chosenName
-  })
-
-  const [startIndex] = useState(chosenIndex)
-  const isRightToLeft = useRightToLeft()
-  let scrollSide = 1
-
-  // A browser counts the other way when people read from the right.
-  if (isRightToLeft && Platform.OS == 'web') {
-    scrollSide = -1
-  }
-
-  // The words are on the page from the start, and seen once they have a place.
-  const isMeasured = width > 0
-  const columns = measureColumns(width || GUESSED_WIDTH, plans.length)
-  const { featureWidth, planWidth, isSwiped } = columns
-  const roomWidth = width - featureWidth
-  const plansInView = Math.round(roomWidth / planWidth)
-  const lastPlanInView = firstPlanInView + plansInView - 1
-  const hasMorePlans = isSwiped && lastPlanInView < plans.length - 1
-  const headHeight = readHeadHeight(plans) * Math.max(1, fontScale)
-  const rowHeight = ROW_HEIGHT * Math.max(1, fontScale)
-  const differences = features.filter(isDifferent)
-
-  const canHideRows =
-    differences.length > 0 && differences.length < features.length
-
-  function isRowOpen(feature: PlanFeature) {
-    return canHideRows == false || isShort == false || isDifferent(feature)
-  }
-
-  function measureWidth(event: LayoutChangeEvent) {
-    setWidth(event.nativeEvent.layout.width)
-  }
-
-  function rememberScroll({
-    nativeEvent,
-  }: NativeSyntheticEvent<NativeScrollEvent>) {
-    scrolled.current = nativeEvent.contentOffset.x * scrollSide
-    setFirstPlanInView(Math.round(scrolled.current / planWidth))
-  }
-
-  function choosePlan(planName: string, planIndex: number) {
-    setChosenName(planName)
-
-    if (planName != chosenName) {
-      onValueChange?.(planName)
-    }
-
-    if (isSwiped) {
-      const nextScroll = scrollToColumn({
-        planIndex,
-        planWidth,
-        scrolled: scrolled.current,
-        roomWidth,
-      })
-
-      scroller.current?.scrollTo({
-        x: nextScroll * scrollSide,
-        animated: isMotionReduced == false,
-      })
-    }
-  }
-
-  // A chosen plan beyond the edge would look like no choice at all.
-  useEffect(
-    function startAtChosenPlan() {
-      const firstScroll = scrollToColumn({
-        planIndex: Math.max(0, startIndex),
-        planWidth,
-        scrolled: 0,
-        roomWidth,
-      })
-
-      if (isSwiped && isMeasured) {
-        scroller.current?.scrollTo({
-          x: firstScroll * scrollSide,
-          animated: false,
-        })
-      }
-    },
-    [isMeasured, isSwiped, planWidth, roomWidth, scrollSide, startIndex],
-  )
-
-  function writeValue(planValue: PlanValue) {
-    if (typeof planValue == 'string') {
-      return planValue
-    }
-
-    if (planValue) {
-      return words.included
-    }
-
-    return words.notIncluded
-  }
+  const table = usePlanComparison(settings)
+  const headHeight = readHeadHeight(plans) * table.textScale
+  const rowHeight = ROW_HEIGHT * table.textScale
 
   return (
-    <Entrance preset={entrance} style={[styles.frame, style]}>
-      {canHideRows && (
+    <Entrance preset={settings.entrance} style={[styles.frame, settings.style]}>
+      {table.canHideRows && (
         <View style={styles.tools}>
           <Toggle
             entrance="none"
-            onPressedChange={setIsShort}
-            pressed={isShort}
+            onPressedChange={table.setIsShort}
+            pressed={table.isShort}
             size="sm"
             variant="outline"
           >
-            {words.onlyDifferences}
+            {table.words.onlyDifferences}
           </Toggle>
         </View>
       )}
 
-      <View
-        accessibilityLabel={label}
-        onLayout={measureWidth}
-        role="group"
-        style={[styles.table, isMeasured == false && styles.unmeasured]}
+      <PlanTable
+        label={label}
+        onLayout={table.measureWidth}
+        style={[styles.table, table.isMeasured == false && styles.unmeasured]}
       >
-        <View aria-hidden={true} style={{ width: featureWidth }}>
+        <View aria-hidden={true} style={{ width: table.featureWidth }}>
           <View style={[styles.corner, { height: headHeight }]}>
-            {isSwiped &&
+            {table.isSwiped &&
               plans.map(function showDot(plan, planIndex) {
-                const isInView =
-                  planIndex >= firstPlanInView && planIndex <= lastPlanInView
+                const isInView = table.isPlanInView(planIndex)
 
                 return (
                   <View
@@ -279,51 +70,47 @@ export function PlanComparison({
 
           {features.map(function showName(feature) {
             return (
-              <FoldingRow
+              <PlanFoldingRow
+                contentStyle={styles.rowContent}
                 height={rowHeight}
                 key={feature.name}
-                open={isRowOpen(feature)}
+                open={table.isRowOpen(feature)}
+                style={styles.row}
               >
                 <View style={styles.nameRoom}>
                   <Text numberOfLines={2} style={styles.featureName}>
                     {feature.name}
                   </Text>
                 </View>
-              </FoldingRow>
+              </PlanFoldingRow>
             )
           })}
         </View>
 
         <View style={styles.plans}>
-          <ScrollView
-            decelerationRate="fast"
-            horizontal={true}
-            onScroll={rememberScroll}
-            ref={scroller}
-            scrollEnabled={isSwiped}
-            scrollEventThrottle={32}
-            showsHorizontalScrollIndicator={false}
-            snapToInterval={planWidth}
-            style={styles.scroller}
-          >
+          <ScrollView {...table.scroll} style={styles.scroller}>
             <View>
-              {chosenIndex >= 0 && isMeasured && (
-                <ChosenPlate planIndex={chosenIndex} planWidth={planWidth} />
+              {table.chosenIndex >= 0 && table.isMeasured && (
+                <PlanChosenPlate
+                  planIndex={table.chosenIndex}
+                  planWidth={table.planWidth}
+                  style={styles.chosenPlate}
+                />
               )}
 
               <View style={[styles.heads, { height: headHeight }]}>
                 {plans.map(function showHead(plan, planIndex) {
                   function chooseThisPlan() {
-                    choosePlan(plan.name, planIndex)
+                    table.choosePlan(plan.name, planIndex)
                   }
 
                   return (
                     <PlanHead
-                      chosen={plan.name == chosenName}
+                      chosen={plan.name == table.chosenName}
                       key={plan.name}
                       onPress={chooseThisPlan}
                       plan={plan}
-                      width={planWidth}
+                      width={table.planWidth}
                     />
                   )
                 })}
@@ -331,125 +118,60 @@ export function PlanComparison({
 
               {features.map(function showValues(feature) {
                 return (
-                  <FoldingRow
+                  <PlanFoldingRow
+                    contentStyle={styles.rowContent}
                     height={rowHeight}
                     key={feature.name}
-                    open={isRowOpen(feature)}
+                    open={table.isRowOpen(feature)}
+                    style={styles.row}
                   >
                     {plans.map(function showValue(plan, planIndex) {
                       const planValue = feature.values[planIndex] ?? false
-                      const writtenValue = writeValue(planValue)
+                      const writtenValue = table.writeValue(planValue)
 
                       return (
-                        <PlanCell
+                        <PlanValueRoom
                           key={plan.name}
-                          planValue={planValue}
                           spokenValue={`${feature.name}, ${plan.name}: ${writtenValue}`}
-                          width={planWidth}
-                        />
+                          style={[styles.cell, { width: table.planWidth }]}
+                        >
+                          <PlanMark planValue={planValue} />
+                        </PlanValueRoom>
                       )
                     })}
-                  </FoldingRow>
+                  </PlanFoldingRow>
                 )
               })}
             </View>
           </ScrollView>
 
-          {firstPlanInView > 0 && (
+          {table.hasPlansBefore && (
             <View style={[styles.edge, styles.startEdge]} />
           )}
-          {hasMorePlans && <View style={[styles.edge, styles.endEdge]} />}
+          {table.hasMorePlans && <View style={[styles.edge, styles.endEdge]} />}
         </View>
-      </View>
+      </PlanTable>
     </Entrance>
   )
 }
 
-// Both halves of a row fold in the same moment, so they look like one.
-function FoldingRow({ children, open, height }: FoldingRowProps) {
-  const styles = useStyles(createStyles)
-  const timeScale = useTimeScale()
-  const openShare = useAnimatedValue(Number(open))
-
-  useEffect(
-    function foldOrUnfold() {
-      const folding = Animated.timing(openShare, {
-        toValue: Number(open),
-        duration: FOLD_MILLISECONDS * timeScale,
-        easing: glideEase,
-        useNativeDriver: false,
-      })
-
-      folding.start()
-    },
-    [open, openShare, timeScale],
-  )
-
-  return (
-    <Animated.View
-      aria-hidden={open == false}
-      style={[
-        styles.row,
-        { opacity: openShare, height: Animated.multiply(openShare, height) },
-      ]}
-    >
-      <View style={[styles.rowContent, { height }]}>{children}</View>
-    </Animated.View>
-  )
-}
-
-function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
-  const styles = useStyles(createStyles)
-  const isRightToLeft = useRightToLeft()
-  const timeScale = useTimeScale()
-  let shift = planIndex * planWidth
-
-  if (isRightToLeft) {
-    shift = -shift
-  }
-
-  const place = useAnimatedValue(shift)
-
-  useEffect(
-    function glideToPlan() {
-      const gliding = Animated.timing(place, {
-        toValue: shift,
-        duration: PLATE_MILLISECONDS * timeScale,
-        easing: glideEase,
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      gliding.start()
-    },
-    [place, shift, timeScale],
-  )
-
-  return (
-    <Animated.View
-      aria-hidden={true}
-      style={[
-        styles.chosenPlate,
-        { width: planWidth, transform: [{ translateX: place }] },
-      ]}
-    />
-  )
+interface PlanHeadProps {
+  plan: ComparedPlan
+  chosen: boolean
+  width: number
+  onPress: () => void
 }
 
 function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
-  const spokenPlan = [plan.name, plan.price, plan.note]
-    .filter(Boolean)
-    .join(', ')
 
   return (
-    <Pressable
-      accessibilityLabel={spokenPlan}
-      accessibilityRole="button"
-      aria-selected={chosen}
-      aria-pressed={chosen}
-      onPress={onPress}
+    <PlanButton
+      chosen={chosen}
+      plan={plan}
       style={[styles.head, { width }]}
+      onPress={onPress}
     >
       <View style={[styles.choice, chosen && styles.chosenChoice]}>
         {chosen && <CheckMark color={design.primaryForeground} />}
@@ -466,26 +188,11 @@ function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
           {plan.note}
         </Text>
       )}
-    </Pressable>
+    </PlanButton>
   )
 }
 
-function PlanCell({ planValue, spokenValue, width }: PlanCellProps) {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View
-      accessibilityLabel={spokenValue}
-      accessible={true}
-      role="img"
-      style={[styles.cell, { width }]}
-    >
-      <PlanMark planValue={planValue} />
-    </View>
-  )
-}
-
-function PlanMark({ planValue }: PlanMarkProps) {
+function PlanMark({ planValue }: { planValue: PlanValue }) {
   const styles = useStyles(createStyles)
   const design = useDesign()
 
@@ -504,11 +211,8 @@ function PlanMark({ planValue }: PlanMarkProps) {
   return <View style={styles.missing} />
 }
 
-const GUESSED_WIDTH = 320
 const HEAD_HEIGHT = 120
 const ROW_HEIGHT = 48
-const FOLD_MILLISECONDS = 260
-const PLATE_MILLISECONDS = 280
 const CHOICE_SIDE = 20
 const NOTE_HEIGHT = 16
 

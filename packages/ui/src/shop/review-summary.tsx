@@ -1,42 +1,25 @@
-import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
+
 import { RatingStars } from '../choices/rating-stars'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
 import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { StarBars } from './review-summary-bars'
-import { HelpfulReview, type Review } from './review-summary-review'
 import {
-  countFiltered,
-  isFiltering,
-  NO_REVIEW_FILTER,
-  type ReviewCounts,
-  type ReviewFilter,
-  type ReviewTopic,
-  readHappyPercent,
-  roundAverage,
-  type StarCount,
-  sumReviews,
-  toggleStars,
-  toggleTopic,
-} from './review-summary-rules'
+  ReviewAverage,
+  ReviewShowAll,
+  type ReviewSummaryProps,
+  useReviewSummary,
+} from './review-summary-parts'
+import { HelpfulReview } from './review-summary-review'
 import { TopicChips } from './review-summary-topics'
-import {
-  englishReviewSummaryWords,
-  type ReviewSummaryWords,
-} from './review-summary-words'
 
 export type { Review } from './review-summary-review'
 export type {
@@ -46,268 +29,91 @@ export type {
   StarCount,
 } from './review-summary-rules'
 
-interface ReviewSummaryProps {
-  // How many people gave each number of stars: { 5: 214, 4: 61, … }.
-  counts: ReviewCounts
-  topics?: readonly ReviewTopic[]
-  helpfulGood?: Review
-  helpfulCritical?: Review
-  value?: ReviewFilter
-  defaultValue?: ReviewFilter
-  // Load the reviews that fit and show them under this.
-  onValueChange?: (filter: ReviewFilter) => void
-  // How many fit stars and a word together. Only your app can count that.
-  shownCount?: number
-  color?: string
-  locale?: string
-  words?: SomeWords<ReviewSummaryWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-const NO_TOPICS: readonly ReviewTopic[] = []
-
-export function ReviewSummary({
-  counts,
-  topics = NO_TOPICS,
-  helpfulGood,
-  helpfulCritical,
-  value,
-  defaultValue = NO_REVIEW_FILTER,
-  onValueChange,
-  shownCount,
-  color,
-  locale: passedLocale,
-  words: passedWords,
-  style,
-  entrance,
-}: ReviewSummaryProps) {
+export function ReviewSummary(settings: ReviewSummaryProps) {
   const design = useDesign()
   const styles = useStyles(createStyles)
-  const words = useWords(
-    'reviewSummary',
-    englishReviewSummaryWords,
-    passedWords,
-  )
-  const locale = useLocale(passedLocale)
-  const [filter, changeFilter] = useOwnValue(value, defaultValue, onValueChange)
+  const summary = useReviewSummary(settings)
+  const starColor = settings.color ?? design.foreground
+  const whole = [styles.outside, settings.style]
 
-  const { total, average } = sumReviews(counts)
-  const numbers = new Intl.NumberFormat(locale, { numberingSystem: 'latn' })
-  const averageNumbers = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-    numberingSystem: 'latn',
-  })
-  const starColor = color ?? design.foreground
-
-  function writeCount(count: number) {
-    return numbers.format(count)
-  }
-
-  function writeReviews(count: number) {
-    return words.reviews(count).replace('{count}', writeCount(count))
-  }
-
-  function describeStars(stars: StarCount) {
-    return words.averageStars.replace('{average}', averageNumbers.format(stars))
-  }
-
-  function writeHelpfulLine({ helpfulCount }: Review) {
-    if (helpfulCount == null || helpfulCount == 0) {
-      return null
-    }
-
-    return words.foundHelpful(writeCount(helpfulCount))
-  }
-
-  if (total == 0) {
+  if (summary.total == 0) {
     return (
-      <Entrance preset={entrance} style={[styles.outside, style]}>
+      <Entrance preset={settings.entrance} style={whole}>
         <View style={styles.empty}>
           <RatingStars entrance="none" size="lg" value={0} />
-          <Text style={styles.emptyTitle}>{words.noReviews}</Text>
-          <Text style={styles.quiet}>{words.noReviewsNote}</Text>
+          <Text style={styles.emptyTitle}>{summary.words.noReviews}</Text>
+          <Text style={styles.quiet}>{summary.words.noReviewsNote}</Text>
         </View>
       </Entrance>
     )
   }
 
-  const chosenTopic = topics.find(function isChosen(topic) {
-    return topic.id == filter.topicId
-  })
-  const filterLine = writeFilterLine()
-  const shownAverage = averageNumbers.format(roundAverage(average))
-
-  // "124 reviews about glaze, 92% of them happy".
-  function writeFilterLine() {
-    const parts: string[] = []
-    const count = shownCount ?? countFiltered({ filter, counts, topics })
-
-    if (isFiltering(filter) == false) {
-      return ''
-    }
-
-    if (count != null) {
-      parts.push(writeReviews(count))
-    }
-
-    if (filter.stars != null) {
-      parts.push(words.withStars(filter.stars))
-    }
-
-    if (chosenTopic != null) {
-      parts.push(words.withTopic.replace('{topic}', chosenTopic.label))
-    }
-
-    const line = parts.join(' ')
-
-    return `${line.charAt(0).toUpperCase()}${line.slice(1)}`
-  }
-
-  function writeHappyShare(topic: ReviewTopic) {
-    const percents = new Intl.NumberFormat(locale, {
-      style: 'percent',
-      numberingSystem: 'latn',
-    })
-
-    return percents.format(readHappyPercent(topic) / 100)
-  }
-
-  const helpfulReviews = [
-    { heading: words.helpfulGood, review: helpfulGood },
-    { heading: words.helpfulCritical, review: helpfulCritical },
-  ]
-
   return (
-    <Entrance preset={entrance} style={[styles.outside, style]}>
+    <Entrance preset={settings.entrance} style={whole}>
       <View style={styles.top}>
-        <View
-          accessibilityLabel={`${words.averageStars.replace(
-            '{average}',
-            shownAverage,
-          )}, ${writeReviews(total)}`}
-          accessible={true}
-          role="img"
+        <ReviewAverage
+          spokenName={summary.spokenAverage}
           style={styles.average}
         >
-          <Text style={styles.averageNumber}>{shownAverage}</Text>
+          <Text style={styles.averageNumber}>{summary.shownAverage}</Text>
           <View style={styles.underAverage}>
             <RatingStars
               color={starColor}
               entrance="none"
               size="md"
-              value={average}
+              value={summary.average}
             />
-            <Text style={styles.quiet}>{writeReviews(total)}</Text>
+            <Text style={styles.quiet}>{summary.totalReviews}</Text>
           </View>
-        </View>
+        </ReviewAverage>
 
         <View style={styles.bars}>
-          <StarBars
-            chosenStars={filter.stars}
-            color={starColor}
-            counts={counts}
-            describeRow={function describeRow(stars) {
-              return words.starsRow(stars, writeReviews(counts[stars]))
-            }}
-            total={total}
-            writeCount={writeCount}
-            onPress={function filterByStars(stars) {
-              changeFilter(toggleStars(filter, stars))
-            }}
-          />
+          <StarBars {...summary.starBars} color={starColor} />
         </View>
       </View>
 
-      {topics.length > 0 && (
+      {summary.topics.length > 0 && (
         <View style={styles.topics}>
           <View>
-            <Text style={styles.title}>{words.mentions}</Text>
-            <Text style={styles.quiet}>{words.mentionsNote}</Text>
+            <Text style={styles.title}>{summary.words.mentions}</Text>
+            <Text style={styles.quiet}>{summary.words.mentionsNote}</Text>
           </View>
-          <TopicChips
-            chosenId={filter.topicId}
-            describeTopic={function describeTopic(topic) {
-              return words.topicSpoken
-                .replace('{topic}', topic.label)
-                .replace('{reviews}', writeReviews(topic.count))
-                .replace('{percent}', writeHappyShare(topic))
-            }}
-            topics={topics}
-            writeCount={writeCount}
-            onPress={function filterByTopic(topicId) {
-              changeFilter(toggleTopic(filter, topicId))
-            }}
-          />
+          <TopicChips {...summary.topicChips} />
         </View>
       )}
 
       <View>
-        <Announcement words={filterLine} />
-        <CrossFade name={filterLine}>
-          {filterLine != '' && (
+        <Announcement words={summary.filterLine} />
+        <CrossFade name={summary.filterLine}>
+          {summary.filterLine != '' && (
             <View style={styles.filter}>
               <View style={styles.filterWords}>
-                <Text style={styles.filterLine}>{filterLine}</Text>
-                {chosenTopic != null && filter.stars == null && (
-                  <Text style={styles.quiet}>
-                    {words.happyShare.replace(
-                      '{percent}',
-                      writeHappyShare(chosenTopic),
-                    )}
-                  </Text>
+                <Text style={styles.filterLine}>{summary.filterLine}</Text>
+                {summary.happyShareLine != null && (
+                  <Text style={styles.quiet}>{summary.happyShareLine}</Text>
                 )}
               </View>
-              <Pressable
-                accessibilityRole="button"
-                style={styles.showAll}
-                onPress={function showAll() {
-                  changeFilter(NO_REVIEW_FILTER)
-                }}
-              >
-                <Text style={styles.showAllLabel}>{words.showAll}</Text>
-              </Pressable>
+              <ReviewShowAll style={styles.showAll} onPress={summary.showAll}>
+                <Text style={styles.showAllLabel}>{summary.words.showAll}</Text>
+              </ReviewShowAll>
             </View>
           )}
         </CrossFade>
       </View>
 
       <View style={styles.reviews}>
-        {helpfulReviews.map(function drawReview({ heading, review }) {
-          if (review == null) {
-            return null
-          }
-
+        {summary.helpfulReviews.map(function drawReview(helpful) {
           return (
             <HelpfulReview
+              {...helpful}
               color={starColor}
-              heading={heading}
-              helpfulLine={writeHelpfulLine(review)}
-              key={review.id}
-              review={review}
-              search={chosenTopic?.label ?? ''}
-              spokenStars={describeStars(review.stars)}
-              writeDate={function writeDate(date) {
-                return writeReviewDate(date, locale)
-              }}
+              key={helpful.review.id}
             />
           )
         })}
       </View>
     </Entrance>
   )
-}
-
-// 2027-03-12 is that day everywhere, whatever the clock of the phone says.
-function writeReviewDate(date: string, locale: string | undefined): string {
-  const days = new Intl.DateTimeFormat(locale, {
-    dateStyle: 'medium',
-    timeZone: 'UTC',
-  })
-  const [day = date] = date.split('T')
-
-  return days.format(new Date(`${day}T00:00:00Z`))
 }
 
 function createStyles(design: Design) {
