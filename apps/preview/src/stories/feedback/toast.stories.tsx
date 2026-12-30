@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type ReactNode, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { type ReactNode, useRef, useState } from 'react'
+import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
 import { expect, fireEvent, screen, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { Dialog } from 'touchmade/dialog'
@@ -121,12 +121,30 @@ function StayInDialog() {
   )
 }
 
-function StayBehindDialog() {
+function StayOfTheAppInDialog() {
   return (
     <View style={looks.stage}>
       <Toaster />
       <RotaDialog>
         <Button entrance="none" label="Show" onPress={callFromDialog} />
+      </RotaDialog>
+    </View>
+  )
+}
+
+function StayOfAButtonBehindTheDialog() {
+  const pageButton = useRef<ViewInstance>(null)
+
+  function callFromPageButton() {
+    toast(CALLED_MESSAGE, { from: pageButton })
+  }
+
+  return (
+    <View style={looks.stage}>
+      <View ref={pageButton} testID="page button" style={looks.pageButton} />
+      <Toaster />
+      <RotaDialog>
+        <Button entrance="none" label="Show" onPress={callFromPageButton} />
       </RotaDialog>
     </View>
   )
@@ -252,6 +270,10 @@ const looks = StyleSheet.create({
   stage: {
     width: 360,
     height: 300,
+  },
+  pageButton: {
+    width: 80,
+    height: 40,
   },
   wideStage: {
     width: 1000,
@@ -451,16 +473,26 @@ async function runBackIntoTheButton({ canvas, userEvent }: PlayStep) {
   await expect(canvas.queryByRole('alert')).toBeNull()
 }
 
-async function arriveInItsPlace({ userEvent }: PlayStep) {
+async function arriveInItsPlace(step: PlayStep) {
   const button = await screen.findByRole('button', { name: 'Show' })
+
+  await showAwayFrom(button, step)
+}
+
+async function arriveWithoutThePageButton(step: PlayStep) {
+  await showAwayFrom(step.canvas.getByTestId('page button'), step)
+}
+
+async function showAwayFrom(source: Element, { userEvent }: PlayStep) {
+  const showButton = await screen.findByRole('button', { name: 'Show' })
   const { endMovements } = holdMovements()
 
-  await userEvent.click(button)
+  await userEvent.click(showButton)
   await expect(await screen.findByText(CALLED_MESSAGE)).toBeInTheDocument()
 
-  // A drop would show up in the button now, and stay there while it is held.
+  // A drop would show up in its source now, and stay there while it is held.
   await wait(100)
-  await expect(isToastInButton(button)).toBe(false)
+  await expect(isToastInButton(source)).toBe(false)
 
   await endMovements()
   await expect(screen.getByText(CALLED_MESSAGE)).toBeVisible()
@@ -660,10 +692,15 @@ export const ComesOutOfItsButtonInADialog: Story = {
   play: comeOutOfTheButton,
 }
 
-// On a phone a dialog is a window of its own, and no drop gets out of it.
-export const ArrivesInItsPlaceBehindTheDialog: Story = {
-  render: StayBehindDialog,
-  play: arriveInItsPlace,
+export const ToastOfTheAppComesOutOfAButtonInADialog: Story = {
+  render: StayOfTheAppInDialog,
+  play: comeOutOfTheButton,
+}
+
+// On a phone a dialog is a window of its own, and no drop gets into it.
+export const ArrivesInItsPlaceFromAButtonBehindTheDialog: Story = {
+  render: StayOfAButtonBehindTheDialog,
+  play: arriveWithoutThePageButton,
 }
 
 export const RunsBackIntoItsButton: Story = {

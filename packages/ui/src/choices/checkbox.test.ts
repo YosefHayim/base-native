@@ -1,20 +1,42 @@
 import type { ReactElement } from 'react'
 import { describe, expect, test } from 'vitest'
 
+import { design } from '../design/design'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { Checkbox, pickCheckboxMark, pickNextChecked } from './checkbox'
 
-interface DrawnBranch {
-  children: ReactElement<DrawnBranch>
+interface DrawnBox {
+  // The mark comes first, and then the room for a finger in a browser.
+  children: readonly [ReactElement, ReactElement]
+  hitSlop: number
+}
+
+interface DrawnCheckbox {
+  children: ReactElement<DrawnBox>
+}
+
+function readDrawnBox(checked: boolean | 'indeterminate') {
+  const entrance = Checkbox({ checked }) as ReactElement<DrawnCheckbox>
+
+  return entrance.props.children
 }
 
 function readDrawnMark(checked: boolean | 'indeterminate') {
-  const entrance = Checkbox({ checked }) as ReactElement<DrawnBranch>
-  const box = entrance.props.children
+  const [mark] = readDrawnBox(checked).props.children
 
-  return box.props.children
+  return mark
 }
+
+function reactsToAFingerOnAPhone() {
+  const { hitSlop } = readDrawnBox(false).props
+
+  expect(design.switchThumb + hitSlop * 2).toBeGreaterThanOrEqual(44)
+}
+
+describe('Checkbox on a phone', function describeCheckboxOnAPhone() {
+  test('reacts to a finger on 44 points', reactsToAFingerOnAPhone)
+})
 
 function drawsACheckWhenCheckedWithoutChildren() {
   const mark = readDrawnMark(true)

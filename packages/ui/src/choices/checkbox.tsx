@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import {
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
@@ -13,6 +15,7 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { writeLabelId } from '../design/spoken-name'
+import { useIsFinger } from '../hooks/use-is-finger'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -119,18 +122,39 @@ export function Checkbox({
         aria-checked={accessibilityChecked}
         aria-labelledby={writeLabelId(id)}
         disabled={disabled}
+        hitSlop={readTouchMargin(design.switchThumb)}
         nativeID={id}
         style={chosenBoxLook}
         onPress={handleCheckboxPress}
       >
         {showCheckboxMark()}
+        <FingerRoom />
       </Pressable>
     </Entrance>
   )
 }
 
+// A browser ignores hitSlop, so on its touch screens a larger unseen square in
+// the checkbox takes the press. A mouse is exact, and keeps the box alone.
+function FingerRoom() {
+  const looks = useLooks(describeLooks)
+  const isFinger = useIsFinger()
+
+  if (Platform.OS != 'web' || isFinger == false) {
+    return null
+  }
+
+  return <View style={looks.fingerRoom} />
+}
+
 const MIXED_MARK_SIDE = 14
 const MIXED_MARK_STROKE_WIDTH = 2.5
+const BOX_LINE_WIDTH = 1.5
+const TOUCH_SIDE = 44
+
+function readTouchMargin(boxSize: number): number {
+  return Math.max((TOUCH_SIDE - boxSize) / 2, 0)
+}
 
 function describeLooks(design: Design) {
   // The shadcn box is 16px. This design keeps that length on the switch thumb.
@@ -139,6 +163,9 @@ function describeLooks(design: Design) {
   // Never rounder than this, or a checkbox looks like a radio button.
   const roundestCorner = 5
   const boxCornerRadius = Math.min(design.radiusMedium / 2, roundestCorner)
+
+  // Places inside the box are measured from the inner side of its line.
+  const marginInsideLine = readTouchMargin(boxSize) + BOX_LINE_WIDTH
 
   const looks = StyleSheet.create({
     root: {
@@ -150,8 +177,15 @@ function describeLooks(design: Design) {
       height: boxSize,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: 1.5,
+      borderWidth: BOX_LINE_WIDTH,
       borderRadius: boxCornerRadius,
+    },
+    fingerRoom: {
+      position: 'absolute',
+      top: -marginInsideLine,
+      bottom: -marginInsideLine,
+      left: -marginInsideLine,
+      right: -marginInsideLine,
     },
     boxEmpty: {
       backgroundColor: design.background,
