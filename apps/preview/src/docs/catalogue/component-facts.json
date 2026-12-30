@@ -69,7 +69,7 @@
     },
     "npx touchmade add approval-card": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "ai/approval-card.tsx"
     },
@@ -267,7 +267,7 @@
     },
     "npx touchmade add chat-input": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 8,
       "needsSvg": true,
       "sourceFile": "chat/chat-input.tsx"
     },
@@ -339,7 +339,7 @@
     },
     "npx touchmade add comment-thread": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 11,
       "needsSvg": true,
       "sourceFile": "chat/comment-thread.tsx"
     },
@@ -489,7 +489,7 @@
     },
     "npx touchmade add dictation-button": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 5,
       "needsSvg": true,
       "sourceFile": "chat/dictation-button.tsx"
     },
@@ -987,7 +987,7 @@
     },
     "npx touchmade add link-preview": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "chat/link-preview.tsx"
     },
@@ -1077,7 +1077,7 @@
     },
     "npx touchmade add memory-shelf": {
       "files": 1,
-      "kilobytes": 12,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "ai/memory-shelf.tsx"
     },
@@ -1113,7 +1113,7 @@
     },
     "npx touchmade add message-scroller": {
       "files": 1,
-      "kilobytes": 25,
+      "kilobytes": 5,
       "needsSvg": false,
       "sourceFile": "chat/message-scroller.tsx"
     },
@@ -1137,7 +1137,7 @@
     },
     "npx touchmade add model-selector": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 6,
       "needsSvg": true,
       "sourceFile": "ai/model-selector.tsx"
     },
@@ -1455,7 +1455,7 @@
     },
     "npx touchmade add prompt-suggestions": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "ai/prompt-suggestions.tsx"
     },
@@ -1551,7 +1551,7 @@
     },
     "npx touchmade add reply-actions": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "ai/reply-actions.tsx"
     },
@@ -1809,7 +1809,7 @@
     },
     "npx touchmade add source-peek": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 3,
       "needsSvg": true,
       "sourceFile": "ai/source-peek.tsx"
     },
@@ -1875,7 +1875,7 @@
     },
     "npx touchmade add streaming-text": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 3,
       "needsSvg": false,
       "sourceFile": "ai/streaming-text.tsx"
     },
@@ -1995,7 +1995,7 @@
     },
     "npx touchmade add thinking-trail": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "ai/thinking-trail.tsx"
     },
@@ -2121,7 +2121,7 @@
     },
     "npx touchmade add typing-dots": {
       "files": 1,
-      "kilobytes": 7,
+      "kilobytes": 4,
       "needsSvg": true,
       "sourceFile": "chat/typing-dots.tsx"
     },
