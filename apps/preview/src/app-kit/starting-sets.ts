@@ -1,7 +1,10 @@
+import type { IconName } from 'touchmade/icon'
+
 import copy from '@/copy/app-kit.json'
 
 interface StartingSet {
   title: string
+  icon: IconName
   picks: readonly string[]
 }
 
@@ -24,10 +27,12 @@ export const basicPicks: readonly string[] = [
 export const startingSets: readonly StartingSet[] = [
   {
     title: copy.sets.basics,
+    icon: 'home',
     picks: basicPicks,
   },
   {
     title: copy.sets.shop,
+    icon: 'bag',
     picks: [
       'chip-group',
       'search-bar',
@@ -42,6 +47,7 @@ export const startingSets: readonly StartingSet[] = [
   },
   {
     title: copy.sets.chat,
+    icon: 'chat',
     picks: [
       'avatar',
       'chat-input',

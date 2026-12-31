@@ -1,10 +1,11 @@
-import { lazy, Suspense } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { lazy, Suspense, useState } from 'react'
+import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Spinner } from 'touchmade/spinner'
 
 import copy from '@/copy/app-kit.json'
+import { useReplay } from '@/design-editor/choices/use-replay'
 import { SettingsScope } from '@/design-editor/settings-scope'
 import { PhoneStage } from '@/docs/stages/phone-stage'
 
@@ -19,28 +20,49 @@ const KitPhoneApp = lazy(async function loadApp() {
 
 interface KitPhoneProps {
   kit: AppKit
-  firstScreen: string | null
+  width: number
+  // What was just picked, and the phone goes to it.
+  pickedName: string | null
   // Another count starts the app on the phone again.
   startCount: number
 }
 
-const PHONE_WIDTH_ON_PAGE = 292
+export function KitPhone({
+  kit,
+  width,
+  pickedName,
+  startCount,
+}: KitPhoneProps) {
+  const [feelCount, setFeelCount] = useState(0)
+  const progress = useReplay(feelCount, 360)
+  const translateX = progress.interpolate({
+    inputRange: [0, 0.15, 0.35, 0.55, 0.75, 1],
+    outputRange: [0, -4, 4, -3, 2, 0],
+  })
 
-export function KitPhone({ kit, firstScreen, startCount }: KitPhoneProps) {
+  // A computer has no motor, so the phone shakes where a real one would.
+  function handleFeel() {
+    setFeelCount(feelCount + 1)
+  }
+
   return (
-    <View aria-label={copy.phone} role="region">
-      <PhoneStage device="iphone" isFull={true} width={PHONE_WIDTH_ON_PAGE}>
-        <SettingsScope settings={kit.settings}>
+    <Animated.View
+      aria-label={copy.phone}
+      role="region"
+      style={{ transform: [{ translateX }] }}
+    >
+      <PhoneStage device="iphone" isFull={true} width={width}>
+        <SettingsScope settings={kit.settings} onFeel={handleFeel}>
           <Suspense fallback={<WaitingGlass />}>
             <KitPhoneApp
-              firstScreen={firstScreen}
-              key={startCount}
+              key={`${startCount} ${kit.settings.entrance} ${kit.settings.speed}`}
+              pickedName={pickedName}
               picks={kit.picks}
             />
           </Suspense>
         </SettingsScope>
       </PhoneStage>
-    </View>
+    </Animated.View>
   )
 }
 

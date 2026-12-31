@@ -171,12 +171,11 @@ function createStyles(design: Design) {
       backgroundColor: design.background,
     },
     row: {
-      minHeight: 44,
+      minHeight: 36,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 4,
-      paddingStart: 14,
-      paddingEnd: 6,
+      paddingStart: 12,
+      paddingEnd: 2,
     },
     nextRow: {
       borderTopWidth: 1,
@@ -185,8 +184,8 @@ function createStyles(design: Design) {
     name: {
       flex: 1,
       color: design.foreground,
-      fontSize: 14,
-      lineHeight: 20,
+      fontSize: 13,
+      lineHeight: 18,
     },
     // The locks stand in one line, also beside a row that can't be removed.
     noButton: {
