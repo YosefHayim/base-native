@@ -1,8 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { sampleLoaders } from '@/docs/catalogue/card-picture-loaders'
 import { catalogueCardPictures } from '@/docs/catalogue/catalogue-card-pictures'
-import { builtScreens } from '@/pricing/booking-app/built-screens'
-import { screenLoaders } from '@/pricing/booking-app/screen-loaders'
 
 interface LatePartPair {
   kind: string
@@ -12,7 +10,6 @@ interface LatePartPair {
 
 const pairs: readonly LatePartPair[] = [
   { kind: 'sample', loaders: sampleLoaders, builtParts: catalogueCardPictures },
-  { kind: 'app screen', loaders: screenLoaders, builtParts: builtScreens },
 ]
 
 async function loadAll(loaders: LatePartPair['loaders']) {

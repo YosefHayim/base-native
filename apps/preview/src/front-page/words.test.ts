@@ -38,10 +38,10 @@ test('the offer promises no number of later releases', function promisesNoNumber
   expect(words.access.promise).toContain('don’t promise how many')
 })
 
-test('the questions say that the booking app is still being made, and name the same price', function answersTruthfully() {
+test('the questions say that the finished booking app is not for sale yet, and name the same price', function answersTruthfully() {
   const answers = JSON.stringify(words.questions)
 
-  expect(answers).toContain('we are still making it')
+  expect(answers).toContain('finished but not for sale yet')
   expect(answers).not.toContain('$')
   expect(writeFacts(answers)).toContain(`${legalFacts.launchPrice} at launch`)
   expect(answers).toContain('keeps their access')

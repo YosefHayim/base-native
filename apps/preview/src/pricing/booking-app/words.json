@@ -1,0 +1,37 @@
+{
+  "client": {
+    "hello": "Hi {name}",
+    "chooseService": "What would you like",
+    "minutes": "{minutes} min",
+    "lengthAndPrice": "{minutes} min, {price}",
+    "continue": "Continue",
+    "timeTitle": "Choose a time",
+    "confirmTitle": "Is this right?",
+    "service": "Service",
+    "with": "With",
+    "when": "When",
+    "price": "Price",
+    "payLater": "Pay at your visit",
+    "payNow": "Deposit now",
+    "slideToPay": "Slide to pay {deposit}",
+    "paid": "Paid",
+    "paying": "Paying",
+    "bookedTitle": "See you {weekday}",
+    "bookedLine": "{staff} is waiting for you at {time}",
+    "deposit": "Deposit",
+    "depositPaid": "{deposit} paid",
+    "toCalendar": "Add to calendar",
+    "privateCard": "Visa"
+  },
+  "colors": [
+    { "id": "blue", "name": "Blue", "hex": "#2b50e2" },
+    { "id": "green", "name": "Green", "hex": "#0f7a55" },
+    { "id": "orange", "name": "Orange", "hex": "#c9481f" },
+    { "id": "plum", "name": "Plum", "hex": "#8a2f72" },
+    { "id": "petrol", "name": "Petrol", "hex": "#0c6a80" },
+    { "id": "rose", "name": "Rose", "hex": "#cf3563" },
+    { "id": "violet", "name": "Violet", "hex": "#6a45d6" },
+    { "id": "coffee", "name": "Coffee", "hex": "#7a4a2c" }
+  ],
+  "exampleName": "Linden Hair"
+}
