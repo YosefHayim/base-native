@@ -2,11 +2,39 @@
 // kit/pieces, and every screen has a page in kit/screens and its data in
 // kit/data.
 
+/**
+ * @typedef {'number' | 'choice' | 'typing' | 'content' | 'action'} KitRole
+ */
+
+/**
+ * @typedef {'money' | 'health' | 'shop' | 'chat' | 'plans'} KitTopic
+ */
+
+/**
+ * @typedef {object} KitListScreen
+ * @property {string} name The name of the component, such as cart-screen.
+ * @property {string} title
+ */
+
+/**
+ * @typedef {object} ComponentPlace
+ * @property {KitRole} role
+ * @property {readonly KitTopic[]} topics Where it fits, so a mix from Random
+ *   belongs together.
+ */
+
+/**
+ * @typedef {KitListScreen & ComponentPlace} KitListComponent
+ */
+
 // A mix from Random takes one component of every role, from top to bottom.
+/** @type {readonly KitRole[]} */
 export const kitRoles = ['number', 'choice', 'typing', 'content', 'action']
 
+/** @type {readonly KitTopic[]} */
 export const kitTopics = ['money', 'health', 'shop', 'chat', 'plans']
 
+/** @type {readonly KitListComponent[]} */
 export const kitComponents = [
   number('metric', 'Metric', ['money', 'shop']),
   number('chart', 'Chart', ['money', 'health']),
@@ -68,6 +96,7 @@ export const kitComponents = [
 ]
 
 // In the order people meet them: first days, every day, buying, talking.
+/** @type {readonly KitListScreen[]} */
 export const kitScreens = [
   { name: 'welcome-screen', title: 'Welcome' },
   { name: 'sign-in-screen', title: 'Sign in' },
@@ -95,22 +124,52 @@ export const kitScreens = [
   { name: 'conversation-screen', title: 'Conversation' },
 ]
 
+/**
+ * @param {string} name
+ * @param {string} title
+ * @param {KitTopic[]} topics
+ * @returns {KitListComponent}
+ */
 function number(name, title, topics) {
   return { name, title, topics, role: 'number' }
 }
 
+/**
+ * @param {string} name
+ * @param {string} title
+ * @param {KitTopic[]} topics
+ * @returns {KitListComponent}
+ */
 function choice(name, title, topics) {
   return { name, title, topics, role: 'choice' }
 }
 
+/**
+ * @param {string} name
+ * @param {string} title
+ * @param {KitTopic[]} topics
+ * @returns {KitListComponent}
+ */
 function typing(name, title, topics) {
   return { name, title, topics, role: 'typing' }
 }
 
+/**
+ * @param {string} name
+ * @param {string} title
+ * @param {KitTopic[]} topics
+ * @returns {KitListComponent}
+ */
 function content(name, title, topics) {
   return { name, title, topics, role: 'content' }
 }
 
+/**
+ * @param {string} name
+ * @param {string} title
+ * @param {KitTopic[]} topics
+ * @returns {KitListComponent}
+ */
 function action(name, title, topics) {
   return { name, title, topics, role: 'action' }
 }

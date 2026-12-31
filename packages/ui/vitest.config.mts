@@ -1,4 +1,5 @@
-import { fileURLToPath } from 'node:url'
+// The URL of Node, because React Native declares another one.
+import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vitest/config'
 

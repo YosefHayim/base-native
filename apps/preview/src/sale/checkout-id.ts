@@ -1,5 +1,5 @@
 // The page's own first script moves the id from the address to here, so it
-// never reaches visitor statistics. add-redirects-and-search-tags.mjs writes
+// never reaches visitor statistics. add-redirects-and-search-tags.ts writes
 // that script.
 export const CHECKOUT_ID_KEY = 'touchmade-checkout-id'
 

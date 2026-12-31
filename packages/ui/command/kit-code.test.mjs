@@ -82,7 +82,8 @@ function refusesLettersThatChangedPlaces() {
 
   for (const position of placesBeforeTheLast) {
     const letters = [...SHOP_CODE]
-    const [first, second] = letters.slice(position, position + 2)
+    const first = SHOP_CODE.charAt(position)
+    const second = SHOP_CODE.charAt(position + 1)
 
     letters[position] = second
     letters[position + 1] = first

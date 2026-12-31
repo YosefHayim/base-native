@@ -59,7 +59,7 @@ jobs:
         # The script ends itself after four minutes.
         continue-on-error: true
         timeout-minutes: 5
-        run: node apps/preview/build-steps/keep-earlier-files.mjs
+        run: node apps/preview/build-steps/keep-earlier-files.ts
 
       - uses: actions/configure-pages@v6.0.0
 

@@ -1,0 +1,20 @@
+{
+  // What runs in Node: the tests and the tools of the package.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    // The tests and tools read the types of the command from its JSDoc.
+    "allowJs": true,
+    "allowImportingTsExtensions": true,
+    // Node runs these files by removing the types, so no syntax may need more.
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "tests",
+    "scripts",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "vitest.config.mts"
+  ],
+  "exclude": ["node_modules"]
+}

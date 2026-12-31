@@ -71,7 +71,7 @@ export default defineConfig({
         },
         test: {
           name: 'unit',
-          include: ['src/**/*.test.{ts,tsx,mjs}'],
+          include: ['src/**/*.test.{ts,tsx}'],
         },
       },
       {

@@ -4,6 +4,7 @@ import pickTag from 'react-native-web/dist/modules/AccessibilityUtil/propsToAcce
 // in an app, where the component is the page. On the website it stands inside a
 // page that has a main heading already, so it is a small heading there.
 // metro.config.js puts this file in the place of the one it calls.
+/** @param {{ 'aria-level'?: number }} props */
 export default function pickHeadingTag(props) {
   const tag = pickTag(props)
 
