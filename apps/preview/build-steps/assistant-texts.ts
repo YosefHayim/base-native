@@ -8,6 +8,7 @@ import type withAiWords from '../src/copy/with-ai.json'
 import { githubUrl, siteUrl } from '../src/docs/shell/docs-urls.ts'
 import type englishWords from '../src/en.json'
 import { listPagesForSearch } from './built-pages.ts'
+import { writeComparisonText } from './comparison.ts'
 import { readGuide, writeGuideText } from './guide-texts.ts'
 import { type BuiltSite, builtFolder } from './open-built-site.ts'
 import { loadOnlyThePage } from './read-pages.ts'
@@ -15,6 +16,8 @@ import { writeCode } from './written-code.ts'
 
 // So many pages are read at the same time.
 const PAGE_COUNT = 4
+
+const COMPARISON_PAGE = '/compare'
 
 type ListedGroup = ReturnType<typeof readGroups>[number]
 type ListedComponent = ListedGroup['components'][number]
@@ -349,9 +352,10 @@ function readSearchWords() {
   }
 }
 
-// The guides, the prices and the legal pages. Only the guides also get a text
-// of their own, because people read them with an AI assistant. The list itself already says what
-// the front page and the page of all components say.
+// The guides, the comparison, the prices and the legal pages. Only the guides and
+// the comparison also get a text of their own, because people read them with an
+// AI assistant. The list itself already says what the front page and the page of
+// all components say.
 async function readOtherPages(page: Page, siteAddress: string) {
   const pagesForSearch = await listPagesForSearch()
 
@@ -368,6 +372,17 @@ async function readOtherPages(page: Page, siteAddress: string) {
     const shortTitle = title.replace(` | ${en.productName}`, '')
 
     const guide = await page.evaluate(readGuide)
+
+    if (address == COMPARISON_PAGE) {
+      const textAddress = `${address}.md`
+
+      await writeFile(
+        `${builtFolder}${textAddress}`,
+        writeComparisonText(`${siteUrl}${address}`),
+      )
+      otherPages.push({ title: shortTitle, textAddress, description })
+      continue
+    }
 
     if (guide == null) {
       otherPages.push({ title: shortTitle, textAddress: address, description })

@@ -4,10 +4,10 @@ import { Icon } from 'touchmade/icon'
 import copy from '@/copy/site-header.json'
 
 import { MenuWord } from './menu-word'
-import { isMenuOfPage, menus, pricingWord } from './menus'
+import { isMenuOfPage, menus, plainWords } from './menus'
 import { useHeaderMenu } from './use-header-menu'
 
-// Four words with one panel, which glides from word to word. It follows the
+// Four words share one panel, which glides from word to word. It follows the
 // pattern for a disclosure menu whose words are links themselves:
 // https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation-hybrid/
 export function HeaderMenu() {
@@ -68,9 +68,17 @@ export function HeaderMenu() {
         )
       })}
 
-      <div className="menu-item" id="menu-item-pricing">
-        <MenuWord isCurrent={pathname == pricingWord.href} word={pricingWord} />
-      </div>
+      {plainWords.map(function showPlainWord(word) {
+        return (
+          <div
+            key={word.name}
+            className="menu-item"
+            id={`menu-item-${word.name}`}
+          >
+            <MenuWord isCurrent={pathname == word.href} word={word} />
+          </div>
+        )
+      })}
     </div>
   )
 }

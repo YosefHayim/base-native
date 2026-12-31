@@ -14,6 +14,8 @@ import type { WindowLook } from '@/docs/window/window-look'
 import {
   narrowestWindowWithList,
   narrowestWindowWithRow,
+  narrowestWindowWithSearchField,
+  narrowestWindowWithSignsBesideWords,
   narrowestWindowWithTopLinks,
   narrowestWindowWithWideBar,
 } from '@/docs/window/window-widths'
@@ -334,12 +336,14 @@ const menuButtonLooks: WindowLook[] = [
 ]
 
 const signsLooks: WindowLook[] = [
+  { below: narrowestWindowWithSignsBesideWords, look: { display: 'none' } },
+  { below: narrowestWindowWithTopLinks, look: { display: 'flex' } },
   { below: narrowestWindowWithRow, look: { display: 'none' } },
 ]
 
 // Beside the menus there is only room for the sign of the search.
 const searchWordsLooks: WindowLook[] = [
-  { below: narrowestWindowWithList, look: { display: 'none' } },
+  { below: narrowestWindowWithSearchField, look: { display: 'none' } },
   { below: narrowestWindowWithTopLinks, look: { display: 'flex' } },
   { below: narrowestWindowWithRow, look: { display: 'none' } },
 ]
@@ -351,7 +355,7 @@ const searchSignOnly = {
 }
 
 const searchLooks: WindowLook[] = [
-  { below: narrowestWindowWithList, look: searchSignOnly },
+  { below: narrowestWindowWithSearchField, look: searchSignOnly },
   {
     below: narrowestWindowWithTopLinks,
     look: {

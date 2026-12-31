@@ -4,6 +4,7 @@ import type { Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { listPagesForSearch } from '../build-steps/built-pages.ts'
+import { comparison } from '../build-steps/comparison.ts'
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { builtFolder, openBuiltSite } from '../build-steps/open-built-site.ts'
 
@@ -138,10 +139,14 @@ function describeAnswers() {
     const texts = [readFileSync(`${builtFolder}/llms.txt`, 'utf8')]
 
     const pagesForSearch = await listPagesForSearch()
+    // The comparison counts other libraries too, and ours without the screens. The
+    // next test adds its two numbers up.
     const pagesAboutTheKit = pagesForSearch.filter(function isAboutTheKit({
       address,
     }) {
-      return address.startsWith('/components/') == false
+      return (
+        address.startsWith('/components/') == false && address != '/compare'
+      )
     })
 
     for (const { address } of pagesAboutTheKit) {
@@ -164,6 +169,23 @@ function describeAnswers() {
 
     expect(writtenCounts.length).toBeGreaterThan(0)
     expect([...new Set(writtenCounts)]).toEqual([assistantTexts.length])
+  })
+
+  test('the components and screens of the comparison add up to that number', async function addsUp() {
+    const { components, screens } = comparison.numbers
+    const pagesForSearch = await listPagesForSearch()
+    const componentPages = pagesForSearch.filter(function isComponent(page) {
+      return page.address.startsWith('/components/')
+    })
+
+    await page.goto(`${site.address}/compare`)
+
+    const firstWords = await page.locator('#compare-hero').innerText()
+
+    expect(firstWords).toContain(
+      `${components} free components and ${screens} whole screens`,
+    )
+    expect(components + screens).toBe(componentPages.length)
   })
 }
 

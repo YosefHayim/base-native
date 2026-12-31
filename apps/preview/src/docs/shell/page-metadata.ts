@@ -11,6 +11,8 @@ interface PageFacts {
   description: string
   // Without the address of the site, such as "/components/button".
   path: string
+  // Without it, a shared link shows the picture of the whole site.
+  pictureName?: string
 }
 
 export function writeTabTitle(pageTitle: string) {
@@ -19,7 +21,10 @@ export function writeTabTitle(pageTitle: string) {
 
 // The openGraph part is what WhatsApp, Slack and X show of a shared link. The
 // build saves the pictures, see the folder build-steps.
-function writeMetadata(page: PageFacts, pictureName: string) {
+export function writePageMetadata({
+  pictureName = 'site',
+  ...page
+}: PageFacts) {
   return {
     title: writeTabTitle(page.title),
     description: page.description,
@@ -41,23 +46,17 @@ function writeMetadata(page: PageFacts, pictureName: string) {
   }
 }
 
-export function writePageMetadata(page: PageFacts) {
-  return writeMetadata(page, 'site')
-}
-
 export function writeControlMetadata(
   controlName: string,
   path: CatalogueHref,
   description: string,
 ) {
-  const pictureName = path.replace('/components/', '')
-  const page = {
+  const metadata = writePageMetadata({
     title: writeSearchTitle(controlName, path),
     description: writeSearchDescription(description),
     path,
-  }
-
-  const metadata = writeMetadata(page, pictureName)
+    pictureName: path.replace('/components/', ''),
+  })
 
   return {
     ...metadata,

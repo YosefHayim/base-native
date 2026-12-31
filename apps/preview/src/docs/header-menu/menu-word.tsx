@@ -2,10 +2,10 @@ import { StyleSheet, Text } from 'react-native'
 import { design } from 'touchmade/design'
 
 import { HoverLink } from '@/docs/shell/hover-link'
-import type { Menu, pricingWord } from './menus'
+import type { Menu, PlainWord } from './menus'
 
 interface MenuWordProps {
-  word: Menu | typeof pricingWord
+  word: Menu | PlainWord
   isCurrent: boolean
 }
 

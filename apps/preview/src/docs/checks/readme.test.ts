@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs'
 
 import { describe, expect, test } from 'vitest'
+import { comparison } from '../../../build-steps/comparison.ts'
 import { readmeFile, writeReadme } from '../../../build-steps/readme.ts'
 import { drawReadmePictures } from '../../../build-steps/readme-art/pictures.ts'
 import { catalogueEntries } from '../catalogue/catalogue'
-import comparison from '../catalogue/other-libraries.json'
 
 const readme = readFileSync(readmeFile, 'utf8')
 const repositoryFolder = new URL('../../../../../', import.meta.url)
@@ -33,20 +33,47 @@ function describeReadme() {
     )
   })
 
-  // Failed? Then the README may not say that Touchmade has the most.
-  test('no library in the comparison has as many components', function hasTheMost() {
-    const counts = comparison.libraries.map(function readCount({ components }) {
-      return components
-    })
+  test('it says the same numbers as the page that compares the libraries', function agreesWithThePage() {
+    const { numbers } = comparison
 
-    expect(Math.max(...counts)).toBeLessThan(catalogueEntries.length)
+    expect(readme).toContain(
+      `**${numbers.components} components and ${numbers.screens} whole screens**`,
+    )
+    expect(readme).toContain(
+      `**${numbers.packages} packages in a new Expo app**`,
+    )
+    expect(readme).toContain(
+      `[See Touchmade beside ${numbers.otherLibraries} other libraries](https://touchmade.dev/compare)`,
+    )
+  })
+
+  test('the numbers of other libraries say in which month they were counted', function namesTheMonth() {
+    const { countedIn } = comparison.numbers
+    const month = `Counted in ${countedIn}`
+
+    expect(readme).toContain(`added to a new Expo app in ${countedIn}: `)
+    expect(readme).toContain(`for the whole set, counted in ${countedIn}`)
+
+    const comparePictures = drawReadmePictures().filter(
+      function showsLibraries({ file }) {
+        return file.startsWith('compare-')
+      },
+    )
+
+    expect(comparePictures).toHaveLength(2)
+
+    for (const { file, svg } of comparePictures) {
+      expect(svg, file).toContain(
+        `<title>Packages added to a new Expo app. ${month}</title>`,
+      )
+    }
   })
 
   test('its pictures and files are in the repository', function hasItsFiles() {
     const pictures = readAddressesAfter('touchmade/touchmade/raw/main/')
     const files = readAddressesAfter('touchmade/touchmade/blob/main/')
 
-    expect(pictures).toHaveLength(4)
+    expect(pictures).toHaveLength(6)
 
     for (const path of [...pictures, ...files]) {
       expect(existsSync(new URL(path, repositoryFolder)), path).toBe(true)

@@ -75,10 +75,12 @@ async function listComponentNames() {
   })
 }
 
-// Every component with a text gets a picture, and the site has one of its own.
+// Every component with a text gets a picture. The comparison and the site have
+// one of their own.
 export async function saveLinkPictures(site: BuiltSite) {
   const address = `${site.address}/link-picture`
-  const waitingNames = await listComponentNames()
+  const componentNames = await listComponentNames()
+  const waitingNames = [...componentNames, 'compare']
   const context = await site.browser.newContext({
     colorScheme: 'light',
     reducedMotion: 'reduce',

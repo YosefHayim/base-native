@@ -6,7 +6,14 @@ import {
 import en from '@/en.json'
 
 export interface DocsLink {
-  href: '/' | GuideHref | '/design' | '/components' | '/pricing' | CatalogueHref
+  href:
+    | '/'
+    | GuideHref
+    | '/design'
+    | '/components'
+    | '/compare'
+    | '/pricing'
+    | CatalogueHref
   label: string
 }
 
@@ -61,6 +68,7 @@ export const docsGroups: DocsGroup[] = [
       ...guideLinks,
       { href: '/design', label: en.designLink },
       allComponentsLink,
+      { href: '/compare', label: en.compareLink },
       { href: '/pricing', label: en.pricingLink },
     ],
   },
