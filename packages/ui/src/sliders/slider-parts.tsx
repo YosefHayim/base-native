@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
+import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useSpokenLabel } from '../fields/field-words'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -147,17 +148,25 @@ export function SliderRoot({
     thumbSize,
   }
 
+  let fingerStyle = scrollsUpAndDown
+
+  if (orientation == 'vertical') {
+    fingerStyle = neverScrolls
+  }
+
   // Children ignore touches so the location stays on this root.
   return (
     <Entrance preset={entrance} style={entranceStyle}>
       <BackSwipeHold disabled={disabled}>
-        <View
-          hitSlop={thumbSize / 2}
-          {...drag.panHandlers}
-          onLayout={drag.rememberLayout}
-          style={[rootStyle, style]}
-        >
-          <SharedSlider value={slider}>{children}</SharedSlider>
+        <View hitSlop={thumbSize / 2} {...drag.frameTouches}>
+          <View
+            hitSlop={thumbSize / 2}
+            {...drag.pictureTouches}
+            onLayout={drag.rememberLayout}
+            style={[rootStyle, fingerStyle, style]}
+          >
+            <SharedSlider value={slider}>{children}</SharedSlider>
+          </View>
         </View>
       </BackSwipeHold>
     </Entrance>

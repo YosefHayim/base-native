@@ -1,21 +1,17 @@
 // The drag of a slider: which thumb the finger moves, and the give at the ends.
 import { useLayoutEffect, useRef, useState } from 'react'
-import {
-  type GestureResponderEvent,
-  type LayoutChangeEvent,
-  PanResponder,
-} from 'react-native'
+import type { GestureResponderEvent, LayoutChangeEvent } from 'react-native'
 
 import { useVibration } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useSliderStretch } from './slider-stretch'
 import {
   readDragPulledPast,
   readThumbDrag,
   readTrackLength,
   type SliderOrientation,
-  type SliderPointer,
   type TrackLayout,
 } from './slider-values'
 
@@ -82,116 +78,76 @@ export function useSliderDrag({
       stretch.pull(pulledPast)
     }
   }
-  const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
-    null,
-  )
 
-  useLayoutEffect(
-    function connectSliderPan() {
-      function claimDrag() {
-        const sliderSession = session.current
+  function claimDrag() {
+    return session.current != null && session.current.disabled == false
+  }
 
-        if (sliderSession == null) {
-          return false
-        }
+  function placeThumb(event: GestureResponderEvent) {
+    const sliderSession = session.current
+    const trackLayout = layoutRef.current
 
-        if (sliderSession.disabled) {
-          return false
-        }
+    if (sliderSession == null || trackLayout == null) {
+      return
+    }
 
-        return true
-      }
+    if (sliderSession.disabled) {
+      return
+    }
 
-      function applyThumbDrag(
-        trackLayout: TrackLayout,
-        pointer: SliderPointer,
-      ) {
-        const sliderSession = session.current
+    const drag = {
+      isRightToLeft: sliderSession.isRightToLeft,
+      thumbs: sliderSession.shownThumbs,
+      min: sliderSession.min,
+      max: sliderSession.max,
+      step: sliderSession.step,
+      orientation: sliderSession.orientation,
+      trackLayout,
+      pointer: {
+        across: event.nativeEvent.locationX,
+        down: event.nativeEvent.locationY,
+      },
+      thumbIndex: draggedThumbIndex.current,
+    }
 
-        if (sliderSession == null) {
-          return
-        }
+    const dragged = readThumbDrag(drag)
 
-        if (sliderSession.disabled) {
-          return
-        }
+    if (dragged == null) {
+      return
+    }
 
-        const drag = {
-          isRightToLeft: sliderSession.isRightToLeft,
-          thumbs: sliderSession.shownThumbs,
-          min: sliderSession.min,
-          max: sliderSession.max,
-          step: sliderSession.step,
-          orientation: sliderSession.orientation,
-          trackLayout,
-          pointer,
-          thumbIndex: draggedThumbIndex.current,
-        }
+    const pulledPast = readDragPulledPast(drag, dragged.thumbIndex)
 
-        const dragged = readThumbDrag(drag)
+    sliderSession.reachPastEnd?.(pulledPast)
+    draggedThumbIndex.current = dragged.thumbIndex
+    setHeldThumbIndex(dragged.thumbIndex)
+    sendThumbs(sliderSession, dragged.nextThumbs)
+  }
 
-        if (dragged == null) {
-          return
-        }
+  // Nothing moves yet: the finger may be on its way to scroll the page.
+  function startDrag() {
+    draggedThumbIndex.current = null
+    hasTickedAtEnd.current = false
+  }
 
-        const pulledPast = readDragPulledPast(drag, dragged.thumbIndex)
+  function letGoOfThumb() {
+    setHeldThumbIndex(null)
+    springBack()
+  }
 
-        sliderSession.reachPastEnd?.(pulledPast)
-        draggedThumbIndex.current = dragged.thumbIndex
-        setHeldThumbIndex(dragged.thumbIndex)
-        sendThumbs(sliderSession, dragged.nextThumbs)
-      }
+  function endDrag(event: GestureResponderEvent) {
+    placeThumb(event)
+    letGoOfThumb()
+  }
 
-      function placeThumb(event: GestureResponderEvent) {
-        const trackLayout = layoutRef.current
-
-        if (trackLayout == null) {
-          return
-        }
-
-        applyThumbDrag(trackLayout, {
-          across: event.nativeEvent.locationX,
-          down: event.nativeEvent.locationY,
-        })
-      }
-
-      function placeThumbAtGrant(event: GestureResponderEvent) {
-        draggedThumbIndex.current = null
-        hasTickedAtEnd.current = false
-        placeThumb(event)
-
-        return true
-      }
-
-      function placeThumbAtMove(event: GestureResponderEvent) {
-        placeThumb(event)
-
-        return true
-      }
-
-      function keepThumbDrag() {
-        return false
-      }
-
-      function letGoOfThumb() {
-        setHeldThumbIndex(null)
-        springBack()
-      }
-
-      setPan(
-        PanResponder.create({
-          onStartShouldSetPanResponder: claimDrag,
-          onMoveShouldSetPanResponder: claimDrag,
-          onPanResponderGrant: placeThumbAtGrant,
-          onPanResponderMove: placeThumbAtMove,
-          onPanResponderRelease: letGoOfThumb,
-          onPanResponderTerminate: letGoOfThumb,
-          onPanResponderTerminationRequest: keepThumbDrag,
-        }),
-      )
-    },
-    [springBack],
-  )
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    alsoGoesUpOrDown: orientation == 'vertical',
+    canStart: claimDrag,
+    onStart: startDrag,
+    onMove: placeThumb,
+    onEnd: endDrag,
+    onLose: letGoOfThumb,
+  })
 
   let followPastEnd: SliderSession['reachPastEnd'] = null
 
@@ -253,7 +209,8 @@ export function useSliderDrag({
   }
 
   return {
-    panHandlers: pan?.panHandlers,
+    pictureTouches,
+    frameTouches,
     rememberLayout,
     trackLength,
     heldThumbIndex,

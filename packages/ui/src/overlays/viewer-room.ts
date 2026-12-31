@@ -8,6 +8,16 @@ import { useModalRoom } from './use-modal-room'
 const HOME_BAR_HEIGHT = 34
 const PLAIN_STATUS_BAR_HEIGHT = 20
 
+// Only a story that fills the screen reaches under the clock. A framed one and
+// a free card stand clear of it already.
+export function readStoryTopRoom(fillsScreen: boolean, clockRoom: number) {
+  if (fillsScreen) {
+    return clockRoom
+  }
+
+  return 0
+}
+
 // What a viewer that fills the screen has to stay clear of. Android is told by
 // the modal. On an iPhone React Native only says how high the status bar is.
 export function useViewerRoom() {

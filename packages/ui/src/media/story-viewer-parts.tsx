@@ -34,7 +34,7 @@ import {
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
-import { useViewerRoom } from '../overlays/viewer-room'
+import { readStoryTopRoom, useViewerRoom } from '../overlays/viewer-room'
 import { WindowTop } from '../overlays/window-top'
 import { Text } from '../words-and-labels/text'
 import { useIsWatched, useSlideClock } from './story-viewer-clock'
@@ -306,12 +306,8 @@ export function StoryStage({
   const freeCard = pickCardSize(stageSize)
   const isFreeCard = stage == 'screen' && freeCard != null
   const room = useViewerRoom()
-  let topRoom = 0
-
-  // Only a card that fills the screen reaches under the clock.
-  if (stage == 'screen' && isFreeCard == false) {
-    topRoom = room.top
-  }
+  const fillsScreen = stage == 'screen' && isFreeCard == false
+  const topRoom = readStoryTopRoom(fillsScreen, room.top)
 
   const progress = useSlideClock({
     slideKey: `${startCount} ${shownStory.id} ${slideId}`,
