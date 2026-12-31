@@ -88,10 +88,15 @@ describe('the first window of the front page', function describeFirstWindow() {
     await page.close()
   }, 30_000)
 
-  test.each([phone, iphone17Pro, iphone15])(
-    'on a phone $width wide, the title keeps its lines when its letters arrive late',
-    async function keepsLines(viewport) {
-      const page = await site.browser.newPage({ viewport })
+  // The bar beside a page takes no room on an iPhone, unlike on a computer.
+  test.each([
+    { viewport: phone },
+    { viewport: iphone17Pro, isMobile: true },
+    { viewport: iphone15, isMobile: true },
+  ])(
+    'on a phone $viewport.width wide, the title keeps its lines when its letters arrive late',
+    async function keepsLines(device) {
+      const page = await site.browser.newPage(device)
       const letters = Promise.withResolvers<void>()
       const title = page.getByRole('heading', { level: 1 })
 
