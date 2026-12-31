@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/sticker-peel.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { stickerPeelPlayground } from '@/docs/playgrounds/play/sticker-peel'

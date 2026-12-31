@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/passport-stamps.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { passportStampsPlayground } from '@/docs/playgrounds/play/passport-stamps'
