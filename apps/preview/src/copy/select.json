@@ -36,6 +36,34 @@
   "showcaseSave": "Save expense",
   "showcaseSaved": "Saved to",
   "showcaseCategories": ["Travel", "Meals", "Software", "Office"],
+  "askedQuestions": [
+    {
+      "question": "Why does my dropdown open behind other views, and will this one?",
+      "answer": "It won't. The list opens in a window over the whole app, so a `zIndex` or a parent with hidden overflow can't cover or cut it, and you don't need to set a `zIndex`.",
+      "source": "https://github.com/hossein-zare/react-native-dropdown-picker/issues/148"
+    },
+    {
+      "question": "How do I clear the choice and show the placeholder again?",
+      "answer": "Keep the value yourself and set it to an empty string, which no row has, so `SelectValue` shows its placeholder. Don't give a `SelectItem` an empty value. There is no built-in clear button.",
+      "code": "const [size, setSize] = useState('')\n\nreturn (\n  <View>\n    <Select value={size} onValueChange={setSize}>\n      {triggerAndRows}\n    </Select>\n    <Pressable onPress={() => setSize('')}>\n      <Text>Clear</Text>\n    </Pressable>\n  </View>\n)",
+      "source": "https://github.com/hossein-zare/react-native-dropdown-picker/issues/136"
+    },
+    {
+      "question": "Can people pick more than one, or search in the list?",
+      "answer": "Not with `Select`, which holds one choice and has no search field. Add `Multi select` for several choices, which has a search field unless you pass `showSearch={false}`, or `Combobox` for one choice with search.",
+      "links": {
+        "Multi select": "/components/multi-select",
+        "Combobox": "/components/combobox"
+      },
+      "source": "https://github.com/founded-labs/react-native-reusables/issues/282"
+    },
+    {
+      "question": "Can the value be a number?",
+      "answer": "No, a value is always a string. Turn the number into a string with `String()` for `value` and for each `SelectItem`, and back with `Number()` in `onValueChange`.",
+      "code": "<Select\n  value={String(guests)}\n  onValueChange={(picked) => setGuests(Number(picked))}\n>\n  {triggerAndRows}\n</Select>",
+      "source": "https://github.com/react-native-picker/picker/issues/538"
+    }
+  ],
   "api": [
     {
       "name": "Select value",

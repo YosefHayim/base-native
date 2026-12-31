@@ -60,6 +60,29 @@
   "installCommand": "npx touchmade add camera-capture",
   "manualImport": "import { CameraCapture } from 'touchmade/camera-capture'",
   "codeSample": "import { CameraView } from 'expo-camera'\nimport { useRef, useState } from 'react'\nimport { StyleSheet } from 'react-native'\nimport { CameraCapture } from 'touchmade/camera-capture'\n\nconst steps = [\n  { value: 0, label: '1×' },\n  { value: 0.1, label: '2×' },\n]\n\nexport function Camera() {\n  const camera = useRef<CameraView>(null)\n  const [mode, setMode] = useState('picture')\n  const [zoom, setZoom] = useState(0)\n\n  async function film(recording: boolean) {\n    if (recording) {\n      await camera.current?.recordAsync()\n      return\n    }\n\n    camera.current?.stopRecording()\n  }\n\n  return (\n    <CameraCapture\n      holdToFilm={false}\n      mode={mode}\n      onCapture={() => camera.current?.takePictureAsync()}\n      onModeChange={setMode}\n      onRecordingChange={film}\n      onZoomChange={setZoom}\n      zoom={zoom}\n      zoomSteps={steps}\n    >\n      <CameraView\n        mode={mode == 'video' ? 'video' : 'picture'}\n        ref={camera}\n        style={StyleSheet.absoluteFill}\n        zoom={zoom}\n      />\n    </CameraCapture>\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Can people flip the camera while it films?",
+      "answer": "No. The flip button is hidden while it films and comes back when filming stops. With `expo-camera`, a flip would also end the recording.",
+      "source": "https://github.com/expo/expo/issues/29367"
+    },
+    {
+      "question": "How do I set a longest time for a video?",
+      "answer": "Set `maxSeconds`. The ring around the shutter fills, and at the end `onRecordingChange` runs with false, so stop your camera there. The time counts from when `onRecordingChange` runs with true.",
+      "source": "https://github.com/margelo/react-native-vision-camera/issues/1578"
+    },
+    {
+      "question": "Can people pinch to zoom?",
+      "answer": "Not by itself. `CameraCapture` zooms with the bar from `zoomSteps`, and by sliding up while the shutter is held to film. Touches on the picture do reach your own camera view, so you can add a pinch gesture there and set `zoom` from it.",
+      "source": "https://github.com/margelo/react-native-vision-camera/issues/2678"
+    },
+    {
+      "question": "How do I add a flash or light button?",
+      "answer": "There is none built in. Put your own button inside `CameraCapture`, after your camera view, and switch `enableTorch` of `expo-camera` with it. Keep it out of the top right corner, where the grid button always stands.",
+      "code": "export function Camera() {\n  const [isLit, setIsLit] = useState(false)\n\n  return (\n    <CameraCapture holdToFilm={false}>\n      <CameraView enableTorch={isLit} style={StyleSheet.absoluteFill} />\n      <Pressable accessibilityRole=\"button\" onPress={() => setIsLit(!isLit)} style={{ margin: 16 }}>\n        <Text style={{ color: 'white' }}>Light</Text>\n      </Pressable>\n    </CameraCapture>\n  )\n}",
+      "source": "https://github.com/margelo/react-native-vision-camera/issues/2846"
+    }
+  ],
   "api": [
     {
       "name": "children",

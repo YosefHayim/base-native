@@ -173,14 +173,26 @@ function writeWallLoaders(componentNames: readonly string[]) {
   ].join('\n')
 }
 
-// Only some components have something real to say about when to use them. The
-// words of the prompt suggestions have other "answers", those of an assistant.
-function hasAnswers(componentName: string) {
+// A component page shows "When to use" and "Questions" only when the words of the
+// component have them. The words of the prompt suggestions have "answers" too,
+// those of an assistant, so "When to use" counts only with its goodFor text.
+function writeAnswerProps(componentName: string) {
   const copyFile = `${websiteFolder}/copy/${componentName}.json`
   const copyText = readFileSync(copyFile, 'utf8')
-  const copy: { answers?: { goodFor?: unknown } } = JSON.parse(copyText)
+  const copy: { answers?: { goodFor?: unknown }; askedQuestions?: unknown } =
+    JSON.parse(copyText)
 
-  return copy.answers?.goodFor != null
+  let answerProps = ''
+
+  if (copy.answers?.goodFor != null) {
+    answerProps += '\n      answers={copy.answers}'
+  }
+
+  if (copy.askedQuestions != null) {
+    answerProps += '\n      askedQuestions={copy.askedQuestions}'
+  }
+
+  return answerProps
 }
 
 // On one line when it fits, as Biome wants it.
@@ -205,11 +217,7 @@ function writePage(componentName: string) {
   const example = findNeededPart(examples, componentName)
   const pageName = example.exportName.replace(examples.exportEnding, 'Page')
 
-  let answers = ''
-
-  if (hasAnswers(componentName)) {
-    answers = '\n      answers={copy.answers}'
-  }
+  const answerProps = writeAnswerProps(componentName)
 
   return `${PAGE_MARK}
 import copy from '@/copy/${componentName}.json'
@@ -225,7 +233,7 @@ ${writeMetadata(componentName)}
 
 export default function ${pageName}() {
   return (
-    <ComponentPage${answers}
+    <ComponentPage${answerProps}
       description={copy.description}
       playground={${playground.exportName}}
       reference={{

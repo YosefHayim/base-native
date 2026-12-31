@@ -39,6 +39,31 @@
     "May",
     "June"
   ],
+  "askedQuestions": [
+    {
+      "question": "How do I change the size and colors of the slider's thumb and track?",
+      "answer": "Edit your copy of slider.tsx, where `TRACK_THICKNESS` sets how thick the track is and the styles `track`, `range` and `thumb` hold the colors and the size of the thumb. For a bigger thumb, give `rootHorizontal` the same height and `rootVertical` the same width. There are no thumb or track props, and `style` only changes the outside.",
+      "source": "https://github.com/callstack/react-native-slider/issues/40"
+    },
+    {
+      "question": "Can I have two thumbs to pick a range, like a lowest and highest price?",
+      "answer": "Yes. Pass two numbers and one name for each thumb, and the thumbs stop at each other. With no `value` and no `defaultValue` you also get two thumbs, so pass one number for a normal slider.",
+      "code": "import { Slider } from 'touchmade/slider'\n\nexport function PriceRange() {\n  return (\n    <Slider\n      defaultValue={[20, 70]}\n      label={['Lowest price', 'Highest price']}\n    />\n  )\n}",
+      "source": "https://github.com/callstack/react-native-slider/issues/269"
+    },
+    {
+      "question": "How do I save the value only when the finger lets go?",
+      "answer": "There is no event for letting go. `onValueChange` runs for every new value during the drag, so show each value at once and save after a short pause.",
+      "code": "export function VolumeSlider({ save }: { save: (volume: number) => void }) {\n  const [thumbs, setThumbs] = useState<readonly number[]>([40])\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)\n\n  function change(next: readonly number[]) {\n    setThumbs(next)\n    clearTimeout(timer.current)\n    timer.current = setTimeout(() => save(next[0] ?? 0), 400)\n  }\n\n  return <Slider label=\"Volume\" onValueChange={change} value={thumbs} />\n}",
+      "source": "https://github.com/callstack/react-native-slider/issues/145"
+    },
+    {
+      "question": "Can the slider be vertical?",
+      "answer": "Yes. Set `orientation=\"vertical\"`, and the lowest value is at the bottom. It is 176 points tall unless you give it more height with `style`, and for a shorter one you lower `VERTICAL_TRACK_MIN_HEIGHT` in your copy of slider.tsx.",
+      "code": "import { Slider } from 'touchmade/slider'\n\nexport function TallVolume() {\n  return (\n    <Slider\n      defaultValue={[30]}\n      label=\"Volume\"\n      orientation=\"vertical\"\n      style={{ height: 300 }}\n    />\n  )\n}",
+      "source": "https://github.com/callstack/react-native-slider/issues/65"
+    }
+  ],
   "api": [
     {
       "name": "label",

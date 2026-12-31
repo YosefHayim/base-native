@@ -17,8 +17,19 @@ function listImportedNames(text: string) {
   })
 }
 
+// "./icons/*" stands for one file for each icon, so an icon has to have its file.
+function isPublished(path: string) {
+  if (path.startsWith('./icons/')) {
+    const iconName = path.replace('./icons/', '')
+    const iconFile = kit.exports['./icons/*'].replace('*', iconName)
+
+    return ts.sys.fileExists(`../../packages/ui/${iconFile}`)
+  }
+
+  return Object.keys(kit.exports).includes(path)
+}
+
 test('every import that a page shows exists in the package', function findsMissingImports() {
-  const publishedPaths = Object.keys(kit.exports)
   const wordFiles = ts.sys.readDirectory(wordsFolder, ['.json'])
 
   const shownImports = wordFiles.flatMap(function listInFile(filePath) {
@@ -30,7 +41,7 @@ test('every import that a page shows exists in the package', function findsMissi
   })
 
   const missingImports = shownImports.filter(function isMissing({ path }) {
-    return publishedPaths.includes(path) == false
+    return isPublished(path) == false
   })
 
   expect(shownImports.length).toBeGreaterThan(0)

@@ -91,6 +91,25 @@
   "installCommand": "npx touchmade add toast",
   "manualImport": "import { Toaster, toast } from 'touchmade/toast'",
   "codeSample": "import { StyleSheet, View } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport { Toaster, toast } from 'touchmade/toast'\n\nexport function App() {\n  function publishRota() {\n    toast.success('Rota published', {\n      description: '6 people can see it now.',\n    })\n  }\n\n  return (\n    <View style={looks.app}>\n      <Button label=\"Publish rota\" onPress={publishRota} />\n      <Toaster />\n    </View>\n  )\n}\n\nconst looks = StyleSheet.create({\n  app: {\n    flex: 1,\n  },\n})",
+  "askedQuestions": [
+    {
+      "question": "Can I show several toasts at the same time?",
+      "answer": "Yes. Every call to `toast()` adds one, and they lie in a pile with the newest in front and at most three to be seen. To change a toast in place of adding one, call `toast()` again with the same `id`.",
+      "source": "https://github.com/calintamas/react-native-toast-message/issues/104"
+    },
+    {
+      "question": "Why is my toast hidden behind a modal?",
+      "answer": "Over a `Sheet`, `Dialog` or `AlertDialog` of Touchmade it is not, because your one `Toaster` shows its toasts there. A React Native `Modal` of your own does hide them, so put a second `Toaster` inside it.",
+      "code": "<Modal visible={isOpen}>\n  <Text>Your own window</Text>\n  <Toaster />\n</Modal>",
+      "source": "https://github.com/calintamas/react-native-toast-message/issues/34"
+    },
+    {
+      "question": "Can a toast stay until my upload is done?",
+      "answer": "Yes. `toast.loading()` stays until you change or dismiss it, so call `toast.success()` with its `id` at the end. If the upload can fail, `toast.promise()` shows the right message for both ends.",
+      "code": "const id = toast.loading('Uploading photos')\n\nawait uploadPhotos()\ntoast.success('Photos uploaded', { id })",
+      "source": "https://github.com/calintamas/react-native-toast-message/issues/405"
+    }
+  ],
   "api": [
     {
       "name": "Toaster position",

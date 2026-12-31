@@ -28,6 +28,24 @@
     "Patch the nail holes",
     "Empty the freezer"
   ],
+  "askedQuestions": [
+    {
+      "question": "How do I make the checkbox bigger?",
+      "answer": "There is no size setting, and a width in `style` only makes the space around the box bigger. In your copy of checkbox.tsx, change `width` and `height` in both `box` and `filling`. The check stays 16, so pass your own sign as `children` if you want it bigger too.",
+      "source": "https://github.com/react-native-checkbox/react-native-checkbox/issues/60"
+    },
+    {
+      "question": "How do I add words next to it that also tick the box?",
+      "answer": "`Checkbox` shows no words of its own, and its `label` is only for screen readers. Put a `Text` beside it and use the same function for both presses. A `Label` with `htmlFor` only names the box, and a press on it does nothing.",
+      "code": "const [isAccepted, setIsAccepted] = useState(false)\nconst turn = () => setIsAccepted(!isAccepted)\n\nreturn (\n  <View style={{ flexDirection: 'row', gap: 8 }}>\n    <Checkbox checked={isAccepted} label=\"I accept\" onCheckedChange={turn} />\n    <Text onPress={turn}>I accept</Text>\n  </View>\n)",
+      "source": "https://github.com/react-native-checkbox/react-native-checkbox/issues/84"
+    },
+    {
+      "question": "Can people see the empty box on an iPhone?",
+      "answer": "Yes. An empty box has a gray line around it, drawn by the same code on iPhone, Android and the web. The line has the color `emptyControl`, which you can change in `createDesign`.",
+      "source": "https://github.com/callstack/react-native-paper/issues/2334"
+    }
+  ],
   "api": [
     {
       "name": "label",
