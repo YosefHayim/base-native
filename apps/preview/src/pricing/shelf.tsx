@@ -5,11 +5,14 @@ import { Icon } from 'touchmade/icon'
 import words from '@/copy/pricing.json'
 
 import { Film } from './film'
-import { businessParts, writeOffer } from './offer-words'
 import { pickPlace } from './pick-place'
 
 const copy = words.shelf
 const STAGE_ID = 'pricing-shelf-stage'
+
+const businessParts = copy.groups.flatMap(function listParts(group) {
+  return group.parts
+})
 
 // The names on each side of the screen, so all of them are in sight at once.
 const SIDES = [
@@ -71,7 +74,7 @@ export function Shelf({
   return (
     <section aria-labelledby="pricing-shelf-title" id="pricing-shelf">
       <header>
-        <h2 id="pricing-shelf-title">{writeOffer(copy.title)}</h2>
+        <h2 id="pricing-shelf-title">{copy.title}</h2>
         <p>{copy.line}</p>
       </header>
 

@@ -142,7 +142,7 @@
   },
   "waitingList": {
     "title": "The newsletter and the waiting list",
-    "line": "Only if you type your address: on the front page or at the end of a page for the newsletter, or on the pricing page for the waiting list of the booking app. Our own server keeps both lists.",
+    "line": "Only if you type your address: on the front page or at the end of a page for the newsletter, or on the pricing page for the waiting list for lifetime access. Our own server keeps both lists.",
     "points": [
       {
         "name": "What we keep",
@@ -150,7 +150,7 @@
       },
       {
         "name": "Why",
-        "text": "To write to you when you join. After that the newsletter brings new components, app templates and your code for 20% off lifetime access, and the waiting list tells you the day you can buy the booking app. We don’t use the address for anything else."
+        "text": "To write to you when you join. After that the newsletter brings new components, app templates and your code for 20% off lifetime access, and the waiting list tells you the day you can buy lifetime access. We don’t use the address for anything else."
       },
       {
         "name": "Legal ground",

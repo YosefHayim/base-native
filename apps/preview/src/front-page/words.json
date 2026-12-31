@@ -393,13 +393,13 @@
     "all": "See all screens"
   },
   "access": {
-    "title": "Lifetime access",
-    "line": "One payment and it is yours, with every paid template and component we release later",
+    "title": "Lifetime access to premium",
+    "line": "Get the apps and components that aren’t in the free library",
     "price": "{launchPrice}",
-    "priceLine": "once. A launch price that goes up later, and you keep your access",
+    "priceLine": "once, no subscription",
     "elsewhere": {
       "title": "What others charge",
-      "line": "React Native, before tax. Read on their own pages on {date}. What each one holds differs",
+      "line": "React Native, before tax. From their own pages on {date}",
       "ours": "Touchmade lifetime access",
       "columns": {
         "name": "Library",
@@ -410,27 +410,8 @@
         "openSource": "Open source part"
       }
     },
-    "terms": "No subscription. You get code, not a server. The open source components stay under the MIT license",
     "button": "Tell me when it is ready",
-    "state": "Nothing is on sale yet, and there is no date",
-    "holds": [
-      {
-        "icon": "mobile",
-        "name": "The Booking app",
-        "line": "The first one inside, a finished app"
-      },
-      {
-        "icon": "grid",
-        "name": "Every paid template",
-        "line": "Those we release later too"
-      },
-      {
-        "icon": "gift",
-        "name": "Every paid component",
-        "line": "Those we release later too"
-      }
-    ],
-    "promise": "We don’t promise how many there will be, or when",
+    "state": "Launch price. Opening soon",
     "demo": {
       "business": "Olive Room",
       "stepsLabel": "Screens of the Booking app",
@@ -517,7 +498,7 @@
       },
       {
         "question": "Is it really free?",
-        "answer": "Yes, the components are free. Later we will sell full apps built with them. The first one is Booking, which is finished but not for sale yet. It will cost {launchPrice} at launch. The price goes up later, and whoever buys at the launch price keeps their access."
+        "answer": "Yes. Every component you can install today is free, and stays free. Premium is a separate one-time purchase."
       },
       {
         "question": "What do I have to install?",

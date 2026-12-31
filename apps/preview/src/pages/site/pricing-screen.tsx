@@ -2,14 +2,14 @@ import { StyleSheet, Text } from 'react-native'
 import { design } from 'touchmade/design'
 
 import words from '@/copy/pricing.json'
-import { writeOffer } from '@/pricing/offer-words'
+import { writeFacts } from '@/legal/facts'
 
 // The whole page is made for the browser, see pricing-screen.web.tsx. The
 // preview app on a phone only says what it is about.
 export function PricingScreen() {
   return (
     <Text role="heading" style={styles.title}>
-      {writeOffer(words.claim)}
+      {writeFacts(words.claim)}
     </Text>
   )
 }

@@ -1,13 +1,13 @@
 import words from '@/copy/pricing.json'
 import { writePageMetadata } from '@/docs/shell/page-metadata'
 import { PageTitle } from '@/docs/shell/page-title'
+import { writeFacts } from '@/legal/facts'
 import { PricingScreen } from '@/pages/site/pricing-screen'
-import { writeOffer } from '@/pricing/offer-words'
 
 export function generateMetadata() {
   return writePageMetadata({
     title: words.title,
-    description: writeOffer(words.description),
+    description: writeFacts(words.description),
     path: '/pricing',
   })
 }

@@ -8,6 +8,7 @@ import {
 import { design } from 'touchmade/design'
 
 import words from '@/copy/pricing.json'
+import { writeFacts } from '@/legal/facts'
 import { isOnSale } from '@/sale/checkout-link'
 import { readPricingQuestions } from '@/sale/words'
 
@@ -29,7 +30,7 @@ export function Questions() {
                   <Text style={styles.question}>{question}</Text>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <Text style={styles.answer}>{answer}</Text>
+                  <Text style={styles.answer}>{writeFacts(answer)}</Text>
                 </AccordionContent>
               </AccordionItem>
             )

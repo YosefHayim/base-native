@@ -3,11 +3,11 @@ import { Icon } from 'touchmade/icon'
 
 import words from '@/copy/pricing.json'
 import { glideToSection } from '@/docs/component-page/section-glide'
+import { writeFacts } from '@/legal/facts'
 import { BuyButton } from '@/sale/buy-button'
 import { isOnSale } from '@/sale/checkout-link'
 
 import { PRICE_ID } from './buy'
-import { writeOffer } from './offer-words'
 
 export function Claim() {
   function handleAsk() {
@@ -23,8 +23,8 @@ export function Claim() {
   return (
     <header id="pricing-claim">
       <div>
-        <h1>{writeOffer(words.claim)}</h1>
-        <p>{writeOffer(words.claimLine)}</p>
+        <h1>{writeFacts(words.claim)}</h1>
+        <p>{words.claimLine}</p>
       </div>
       {isOnSale && <BuyButton />}
       {isOnSale == false && (
