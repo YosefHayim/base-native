@@ -59,21 +59,21 @@ export function readSlotLight(
   rightAnswer: Animated.Value,
   { index, slotCount }: SlotInCode,
 ) {
-  const arrives = (index / slotCount) * LIGHT_PART
-  const isBrightest = arrives + 0.12
-  const hasPassed = arrives + 0.34
+  const arrivesAt = (index / slotCount) * LIGHT_PART
+  const brightestAt = arrivesAt + 0.12
+  const passedAt = arrivesAt + 0.34
 
   return {
     edge: {
       opacity: rightAnswer.interpolate({
-        inputRange: [arrives, isBrightest],
+        inputRange: [arrivesAt, brightestAt],
         outputRange: [0, 1],
         extrapolate: 'clamp',
       }),
     },
     glow: {
       opacity: rightAnswer.interpolate({
-        inputRange: [arrives, isBrightest, hasPassed],
+        inputRange: [arrivesAt, brightestAt, passedAt],
         outputRange: [0, 0.5, 0.12],
         extrapolate: 'clamp',
       }),
@@ -82,7 +82,7 @@ export function readSlotLight(
       transform: [
         {
           translateY: rightAnswer.interpolate({
-            inputRange: [arrives, isBrightest, hasPassed],
+            inputRange: [arrivesAt, brightestAt, passedAt],
             outputRange: [0, -4, 0],
             extrapolate: 'clamp',
           }),
