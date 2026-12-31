@@ -1,39 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-interface AppIconProps {
-  name: string
-  color: string
-  side: number
-}
-
-const CORNER_SHARE = 0.235
-const LETTER_SHARE = 0.56
-const WHITE = '#ffffff'
 const BLACK = '#000000'
 
-// The first letter of the business on its color.
-export function AppIcon({ name, color, side }: AppIconProps) {
-  const letter = name.trim().slice(0, 1).toUpperCase()
-
-  const iconSize = {
-    width: side,
-    height: side,
-    borderRadius: side * CORNER_SHARE,
-    backgroundColor: color,
-  }
-
-  const letterSize = { fontSize: side * LETTER_SHARE, lineHeight: side }
-
-  return (
-    <View style={[styles.icon, iconSize]}>
-      <IconPattern />
-      <Text style={[styles.letter, letterSize]}>{letter}</Text>
-    </View>
-  )
-}
-
-// Two waves of hair. They also stand behind the first screens of the app.
+// Two waves of hair. They stand behind the first screen of the app.
 export function IconPattern() {
   return (
     <Svg
@@ -53,19 +23,9 @@ export function IconPattern() {
 }
 
 const styles = StyleSheet.create({
-  icon: {
-    overflow: 'hidden',
-    borderCurve: 'continuous',
-  },
   pattern: {
     position: 'absolute',
     top: 0,
     left: 0,
-  },
-  letter: {
-    color: WHITE,
-    fontWeight: '700',
-    letterSpacing: -0.5,
-    textAlign: 'center',
   },
 })

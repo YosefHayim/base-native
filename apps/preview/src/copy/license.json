@@ -1,8 +1,8 @@
 {
   "title": "License",
   "searchDescription": "Use the free components anywhere, in paid work too. What lifetime access to the paid templates and components will cover, and what you may not pass on.",
-  "description": "Use the free components anywhere, in paid work too. Lifetime access isn’t for sale yet. It will cover as many apps as you like, but you may not pass the paid code on.",
-  "changed": "Last changed on 30 December 2026",
+  "description": "Use the free components anywhere, in paid work too. Lifetime access isn’t for sale yet. One purchase will cover one person and as many apps as you like, but you may not pass the paid code on.",
+  "changed": "Last changed on 31 December 2026",
   "uses": {
     "title": "What you may do",
     "line": "The last column shows what you may do with paid code once lifetime access is for sale and you have bought it.",
@@ -17,6 +17,10 @@
       { "use": "Make as many apps as you like", "withBooking": true },
       { "use": "Change the code", "withBooking": true },
       { "use": "Sell the apps you make", "withBooking": true },
+      {
+        "use": "Share one purchase with another developer",
+        "withBooking": false
+      },
       {
         "use": "Put the code in a public repository",
         "withBooking": false
@@ -66,12 +70,16 @@
     "line": "It isn’t for sale yet. This counts for every paid template and paid component, also the later ones. Booking is the first.",
     "points": [
       {
+        "name": "Who it covers",
+        "text": "One person. Each developer who works with the paid code buys their own access, also on the same project."
+      },
+      {
         "name": "How many apps",
         "text": "As many as you like. You pay once, not once for every app."
       },
       {
         "name": "Apps for clients",
-        "text": "Included. A client may get the code as part of the app you made for them, but not on its own."
+        "text": "Included. A client may get the code as part of the app you made for them, but not on its own. They may keep and run that app, but not take our parts out to use in other apps."
       },
       {
         "name": "What you may change",

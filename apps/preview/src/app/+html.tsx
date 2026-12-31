@@ -16,8 +16,6 @@ import {
 import { createPageStyleSheet } from '@/docs/theme/page-style-sheet'
 import { applyStoredThemeEarly } from '@/docs/theme/theme-document'
 import { CopyAgainMessage, keepPressesEarly } from '@/docs/window/early-presses'
-import { builtScreens } from '@/pricing/booking-app/built-screens'
-import { loadedScreens } from '@/pricing/booking-app/loaded-screens'
 import { firstFontFile } from '@/site-font/style-sheet'
 import { PROJECT_KEY_NAME } from '@/statistics/project-key'
 import { PROJECT_KEY } from '@/statistics/settings'
@@ -25,7 +23,6 @@ import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 
 // Only the build reads this file, so no visitor loads all of them.
 loadedCardPictures.addAll(catalogueCardPictures)
-loadedScreens.addAll(builtScreens)
 addBuiltWakingParts()
 
 const showNewsEarly = writeEarlyNewsScript(newsMessages)
@@ -55,6 +52,11 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         <script>{keepPressesEarly}</script>
         {headNodes}
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
+        {/* Browsers hold on to a tab icon for a long time. A new drawing gets a
+            new address, so raise the number or rename the file. */}
+        <link href="/favicon.ico?v=2" rel="icon" sizes="32x32" />
+        <link href="/tab-icon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
         <style id="tm-design">{createPageStyleSheet()}</style>
         <link
           as="font"
