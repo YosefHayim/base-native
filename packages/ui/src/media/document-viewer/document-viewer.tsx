@@ -749,7 +749,7 @@ export function DocumentViewer({
                     width: contentWidth,
                     height: layout.height,
                     transform: [{ scale }],
-                    transformOrigin: `${origin.across}px ${origin.down}px`,
+                    transformOrigin: [origin.across, origin.down, 0],
                   }}
                 >
                   {drawnPages.map(function showPage(placedPage) {

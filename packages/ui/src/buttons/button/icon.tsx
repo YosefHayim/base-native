@@ -1,8 +1,12 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { useDesign } from '../../design/design-provider'
-import { LockSign } from '../lock-sign'
 import type { ButtonPlate } from '../press-movements/press-movement'
+
+interface LockSignProps {
+  color: string
+  buttonHeight: number
+}
 
 interface ButtonIconProps {
   icon: ReactNode
@@ -51,6 +55,47 @@ export function ButtonIcon({
   return icon
 }
 
+// Drawn from plain views, so a button needs no drawing library for it.
+function LockSign({ color, buttonHeight }: LockSignProps) {
+  const side = Math.max(Math.round(buttonHeight * 0.41), 14)
+  const unit = side / 18
+  const line = 1.5 * unit
+
+  return (
+    <View aria-hidden={true} style={{ width: side, height: side }}>
+      <View
+        style={[
+          styles.lockHoop,
+          {
+            top: 2 * unit,
+            left: 5.25 * unit,
+            width: 7.5 * unit,
+            height: 7 * unit,
+            borderColor: color,
+            borderWidth: line,
+            borderTopLeftRadius: 3.75 * unit,
+            borderTopRightRadius: 3.75 * unit,
+          },
+        ]}
+      />
+      <View
+        style={[
+          styles.lockBody,
+          {
+            top: 7.25 * unit,
+            left: 3 * unit,
+            width: 12 * unit,
+            height: 8.5 * unit,
+            borderColor: color,
+            borderWidth: line,
+            borderRadius: 2.5 * unit,
+          },
+        ]}
+      />
+    </View>
+  )
+}
+
 const styles = StyleSheet.create({
   hiddenIcon: {
     opacity: 0,
@@ -59,5 +104,12 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  lockHoop: {
+    position: 'absolute',
+    borderBottomWidth: 0,
+  },
+  lockBody: {
+    position: 'absolute',
   },
 })

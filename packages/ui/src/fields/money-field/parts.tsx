@@ -24,7 +24,6 @@ import { useOwnValue } from '../../hooks/use-own-value'
 import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   describeField,
-  readTypedCaret,
   TypedFieldFrame,
   type TypedFieldProps,
   useNumberAlign,
@@ -182,7 +181,7 @@ function useMoneyState(settings: MoneyFieldProps) {
   } = settings
   const locale = useLocale(settings.locale)
   const noteId = useId()
-  const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
+  const { caretPlace, readCaret, placeCaret, letCaretGo } = useTypedCaret()
   const inputRef = useRef<TextInputInstance>(null)
 
   const [cents, changeCents] = useOwnValue(value, defaultValue, onValueChange)
@@ -215,7 +214,7 @@ function useMoneyState(settings: MoneyFieldProps) {
     const typed = typeNumber(
       {
         text: event.nativeEvent.text,
-        caret: readTypedCaret(event),
+        caret: readCaret(event, shownText),
         previousText: shownText,
       },
       {

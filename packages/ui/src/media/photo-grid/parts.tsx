@@ -714,7 +714,7 @@ export function PhotoGridWindow<Photo extends PhotoGridPhoto>({
             style={[
               { height: layout.height },
               stretchFocus != null && {
-                transformOrigin: writeOrigin(stretchFocus),
+                transformOrigin: placeOrigin(stretchFocus),
                 transform: [{ scale: stretch }],
               },
             ]}
@@ -728,10 +728,10 @@ export function PhotoGridWindow<Photo extends PhotoGridPhoto>({
     </>
   )
 
-  function writeOrigin(focus: FingerPlace) {
+  function placeOrigin(focus: FingerPlace) {
     const fromLeft = readFocus(focus.x, 0).x
 
-    return `${fromLeft}px ${focus.y}px`
+    return [fromLeft, focus.y, 0]
   }
 }
 
