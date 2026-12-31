@@ -40,6 +40,12 @@ const kindsOfPages = [
 // A browser scrolls smoothly, so the page moves a moment after the key.
 const TIME_TO_SCROLL = 300
 
+// The browser draws what has arrived, and then notes what jumped.
+const TIME_TO_DRAW = 300
+
+// The first line of the script in early-fit.web.tsx.
+const SCRIPT_THAT_FITS_PHONES = 'const heightAroundPhones'
+
 let site: BuiltSite
 
 async function openSite() {
@@ -152,30 +158,48 @@ async function measureJumps(path: string, viewport: ViewportSize) {
   return measuredJumps
 }
 
-// The page as it is while the rest of it still arrives: all that stands before
-// the script that fits the phones into the window.
-async function openUnfinishedPage(path: string) {
-  const page = await site.browser.newPage({ viewport: phone })
+interface UnfinishedPage {
+  path: string
+  viewport: ViewportSize
+  // The first words that arrive late.
+  lateWords: string
+}
 
-  await page.route(`${site.address}${path}`, async function cutOff(route) {
+// The page as it is while the rest of it still arrives. A script that the test
+// holds back stands before the part with the late words. The page never wakes
+// up: what jumps then has a test of its own.
+async function openUnfinishedPage(unfinishedPage: UnfinishedPage) {
+  const { path, viewport, lateWords } = unfinishedPage
+  const page = await site.browser.newPage({ viewport })
+  const restOfPage = Promise.withResolvers<void>()
+
+  await page.route(SCRIPT_FILES, function stayAsleep() {})
+  await page.route('**/held-back.js', async function holdBack(route) {
+    await restOfPage.promise
+    await route.fulfill({ contentType: 'text/javascript', body: '' })
+  })
+  await page.route(`${site.address}${path}`, async function interrupt(route) {
     const builtPage = await route.fetch()
     const html = await builtPage.text()
-    const [arrivedHtml] = html.split('const heightAroundPhones')
+    const startOfWords = html.indexOf(lateWords)
 
-    if (arrivedHtml == undefined) {
-      throw new Error(`The page ${path} arrived empty`)
+    if (startOfWords == -1) {
+      throw new Error(`The page ${path} has no words "${lateWords}"`)
     }
 
-    const startOfScript = arrivedHtml.lastIndexOf('<script>')
+    const startOfPart = html.lastIndexOf('<', startOfWords)
+    const arrivedHtml = html.slice(0, startOfPart)
+    const lateHtml = html.slice(startOfPart)
 
     await route.fulfill({
       contentType: 'text/html; charset=utf-8',
-      body: arrivedHtml.slice(0, startOfScript),
+      body: `${arrivedHtml}<script src="/held-back.js"></script>${lateHtml}`,
     })
   })
-  await page.goto(`${site.address}${path}`)
+  await page.goto(`${site.address}${path}`, { waitUntil: 'commit' })
+  await page.locator('#stage-title').waitFor()
 
-  return page
+  return { page, letRestCome: restOfPage.resolve }
 }
 
 function describeSlowPhone() {
@@ -321,13 +345,55 @@ function describeSlowPhone() {
   }, 30000)
 
   test('while the page still arrives, the phones are not seen before they have their size', async function waitsForSize() {
-    const page = await openUnfinishedPage('/components/icon')
+    const { page } = await openUnfinishedPage({
+      path: '/components/icon',
+      viewport: phone,
+      lateWords: SCRIPT_THAT_FITS_PHONES,
+    })
 
-    await page.locator('#stage-title').waitFor()
     await page.locator('#stage-phones').waitFor({ state: 'attached' })
     expect(await page.locator('#stage-phones').isVisible()).toBe(false)
     await page.close()
   }, 30000)
+
+  test.each([
+    {
+      latePart: 'the size of the phones',
+      path: '/components/icon',
+      viewport: smallLaptop,
+      lateWords: SCRIPT_THAT_FITS_PHONES,
+    },
+    {
+      latePart: 'the end of the heading',
+      path: '/components/button',
+      viewport: phone,
+      lateWords: 'Needs react-native-svg',
+    },
+  ])(
+    'nothing jumps when $latePart arrives late',
+    async function arrivesWithoutJump(unfinishedPage) {
+      const { page, letRestCome } = await openUnfinishedPage(unfinishedPage)
+
+      await page.evaluate(addUpJumps)
+      await page.waitForTimeout(TIME_TO_DRAW)
+      letRestCome()
+
+      // All that waited for the rest is seen now.
+      for (const part of ['#facts-in-heading', '#stage-phones', '#stage-end']) {
+        await page.locator(part).waitFor()
+      }
+
+      await page.waitForTimeout(TIME_TO_DRAW)
+
+      const movedParts = await page.evaluate(function readMovedParts() {
+        return window.movedParts
+      })
+
+      expect(movedParts).toEqual([])
+      await page.close()
+    },
+    30000,
+  )
 
   test.each(kindsOfPages)(
     'nothing on the page %s jumps while it wakes up',
