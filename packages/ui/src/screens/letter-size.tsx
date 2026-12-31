@@ -5,7 +5,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -106,8 +106,6 @@ export function LetterSize({
     </Entrance>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

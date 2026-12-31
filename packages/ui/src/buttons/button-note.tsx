@@ -23,8 +23,8 @@ import {
   type ButtonNotePlace,
   GAP_BELOW,
   placeButtonNote,
-} from './button-note-place'
-import { readRoomEdges } from './button-note-room'
+} from './button-note-places'
+import { readRoomEdges } from './button-note-room-places'
 
 interface ButtonNoteProps {
   words: string

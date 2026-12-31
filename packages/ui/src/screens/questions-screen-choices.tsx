@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckIcon } from '../icons/single/check-glyph'
 import { Entrance } from '../motion/entrance'
@@ -217,7 +218,6 @@ function ChosenSign() {
   )
 }
 
-const TOUCH_SIDE = 44
 const MARK_SIDE = 24
 
 function createStyles(design: Design) {

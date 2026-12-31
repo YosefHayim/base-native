@@ -11,6 +11,7 @@ import Svg, {
 } from 'react-native-svg'
 
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 
 export type SealPart = 'whole' | 'upperHalf' | 'lowerHalf'
 
@@ -48,11 +49,6 @@ const RIGHT_FLAP =
   'M340 5 L336 7 L174 113 Q164 120 174 127 L336 219 Q340 217 340 212 Z'
 const BOTTOM_FLAP =
   'M3 219 L153 107 Q170 94 187 107 L337 219 Q335 221 332 221 H8 Q5 221 3 219 Z'
-
-// Light and shade belong to the paper and the wax, so they are the same in
-// every design and only as strong as the color under them allows.
-const SHADE = '#000000'
-const LIGHT = '#ffffff'
 
 const SHEET_SPAN = 224
 const LINING_LINE_GAP = 9

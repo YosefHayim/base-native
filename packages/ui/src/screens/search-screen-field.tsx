@@ -8,7 +8,7 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
+import { type Design, drawFocusRing, TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { CloseIcon } from '../icons/single/close-glyph'
@@ -192,7 +192,6 @@ function FilterButton({ label, isOn, onPress }: FilterButtonProps) {
   )
 }
 
-const TOUCH_SIDE = 44
 const SIDE_GAP = 24
 
 function createStyles(design: Design) {

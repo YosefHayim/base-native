@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import {
   prepareStyles,
   useLanguage,
@@ -119,7 +120,6 @@ function useArrival() {
 const ARRIVAL_START = 0.2
 const ARRIVAL_MILLISECONDS = 180
 
-const TOUCH_SIDE = 44
 const DROP_SIDE = 24
 const EYE_SIDE = 8
 const PLATE_HEIGHT = 34

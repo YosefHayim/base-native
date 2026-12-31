@@ -8,7 +8,7 @@ import {
   moveStatus,
   pickPlateStatus,
   type StatusPose,
-} from './status-button-pose'
+} from './status-button-places'
 
 const box = { width: 152, height: 44, corner: 14 }
 const wholeBody = {

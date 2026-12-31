@@ -6,6 +6,7 @@ import {
 } from 'react-native'
 
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import {
   describeWebLink,
@@ -52,8 +53,6 @@ export function PlacesMapCredit({ tiles }: PlacesMapCreditProps) {
     </Pressable>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { FULL_TURN_DEGREES } from '../motion/angles'
 
 // All angles are degrees. An angle is clockwise from the top of the dial. A turn
 // is how far the knob stands from where its scale begins.
@@ -20,7 +21,6 @@ interface KeyPress {
   scale: DialScale
 }
 
-const FULL_CIRCLE = 360
 const TICK_SPACING = 4.5
 const FARTHEST_PAST_END = 24
 const GIVE_PAST_END = 0.3
@@ -32,7 +32,7 @@ const ROUNDING_ROOM = 0.0001
 // The open part of the ring is at the bottom. A full circle begins at the top,
 // like a clock.
 export function readStartAngle(sweep: number): number {
-  if (sweep >= FULL_CIRCLE) {
+  if (sweep >= FULL_TURN_DEGREES) {
     return 0
   }
 
@@ -50,11 +50,11 @@ export function readAngleChange(fromAngle: number, toAngle: number): number {
   const change = toAngle - fromAngle
 
   if (change > 180) {
-    return change - FULL_CIRCLE
+    return change - FULL_TURN_DEGREES
   }
 
   if (change < -180) {
-    return change + FULL_CIRCLE
+    return change + FULL_TURN_DEGREES
   }
 
   return change
@@ -93,13 +93,13 @@ export function readTurnAtAngle(angle: number, sweep: number): number {
     return turn
   }
 
-  const clockwiseTurn = (turn + FULL_CIRCLE) % FULL_CIRCLE
+  const clockwiseTurn = (turn + FULL_TURN_DEGREES) % FULL_TURN_DEGREES
 
   if (clockwiseTurn <= sweep) {
     return clockwiseTurn
   }
 
-  const middleOfOpening = (sweep + FULL_CIRCLE) / 2
+  const middleOfOpening = (sweep + FULL_TURN_DEGREES) / 2
 
   if (clockwiseTurn < middleOfOpening) {
     return sweep

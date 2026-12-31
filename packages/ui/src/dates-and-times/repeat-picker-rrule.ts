@@ -1,4 +1,5 @@
 import type { WeekStart } from '../design/language'
+import { DIGITS } from '../words-and-labels/characters'
 import {
   type RepeatEnd,
   type RepeatPlace,
@@ -25,7 +26,6 @@ interface WeekdayOfMonth {
 type RuleParts = ReadonlyMap<string, string>
 
 const NAME_OF_RULE = 'RRULE:'
-const DIGITS = '0123456789'
 const MOST_DIGITS = 6
 // MO, TU, WE
 const SHORT_NAME_LENGTH = 2

@@ -14,7 +14,7 @@ import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 import { usePlayingPosition } from './audio-player-clock'
 import { PlayingDirection } from './audio-player-wave'
-import { PANEL_BUTTON_HEIGHT } from './mini-player-shape'
+import { PANEL_BUTTON_HEIGHT } from './mini-player-places'
 
 interface PanelButtonProps {
   isOpen: boolean

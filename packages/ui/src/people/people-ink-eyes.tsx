@@ -1,7 +1,7 @@
 import { Path } from 'react-native-svg'
-
+import { LIGHT } from '../design/light-and-shade'
 import type { EyeShape } from './people-description'
-import { EYE_WHITE, IRIS_EDGE, LIGHT } from './people-ink-colors'
+import { EYE_WHITE, IRIS_EDGE } from './people-ink-colors'
 import {
   CLOSED_LID_LINES,
   type EyeDrawing,

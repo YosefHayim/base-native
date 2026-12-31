@@ -7,6 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 import { drawInsideRing } from '../design/inside-ring'
 import {
   type Design,
@@ -400,7 +401,6 @@ function MakeSmallButton({
 const DARK_ROOM = '#111113'
 
 const SMALL_ARRIVES_AFTER = 170
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

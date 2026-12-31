@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   BARREL,
   DOOR,
@@ -16,7 +17,7 @@ import {
   POST_SIDE,
   SHADOW,
 } from './illustration-inbox-outlines'
-import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readShare,

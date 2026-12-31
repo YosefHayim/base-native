@@ -11,7 +11,9 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
 import { Text, TextInput } from '../words-and-labels/text'
 import { listPieces, type MentionMessage } from './mention-input-rules'
 
@@ -160,9 +162,6 @@ function StyledPieces({ message }: StyledPiecesProps) {
   )
 }
 
-const SMALLEST_TOUCH_AREA = 44
-const ZERO_WIDTH_SPACE = '\u200b'
-
 // Without a last character a browser gives an empty last line no height.
 function readEndSign(text: string): string {
   if (text == '' || text.endsWith('\n')) {
@@ -173,7 +172,7 @@ function readEndSign(text: string): string {
 }
 
 export function readTouchArea(design: Design): number {
-  return Math.max(SMALLEST_TOUCH_AREA, design.controlHeight)
+  return Math.max(TOUCH_SIDE, design.controlHeight)
 }
 
 function readLineHeight(design: Design): number {

@@ -4,7 +4,6 @@ import { useDesign } from '../../design/design-provider'
 import { useMovingPose } from '../../hooks/use-moving-pose'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
 import { keepShare, type LiquidDent, readDent } from '../../motion/liquid-body'
-import { LiquidPlate } from './liquid-plate'
 import {
   createRestingPose,
   isLiquidStill,
@@ -13,7 +12,8 @@ import {
   moveLiquid,
   readLiquidBody,
   readSize,
-} from './liquid-pose'
+} from './liquid-places'
+import { LiquidPlate } from './liquid-plate'
 import type { ButtonPlate, PressMovementProps } from './press-movement'
 
 // The plate gives way under the finger like a liquid and swings back. Disabled,

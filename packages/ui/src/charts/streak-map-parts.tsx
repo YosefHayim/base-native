@@ -10,15 +10,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
-import {
-  addDays,
-  DAYS_IN_WEEK,
-  readDayKey,
-} from '../dates-and-times/week-strip-days'
+import { DAYS_IN_WEEK } from '../dates-and-times/time-units'
+import { addDays, readDayKey } from '../dates-and-times/week-strip-days'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { keepFinger } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -349,7 +346,7 @@ export function StreakMapReader({
 }) {
   return (
     <View
-      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={`${map.words.activity}, ${map.summary}`}
       accessibilityRole="adjustable"
       accessible={true}

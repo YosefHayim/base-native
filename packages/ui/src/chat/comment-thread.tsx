@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import { Button } from '../buttons/button'
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -248,7 +249,6 @@ function ResolvedLine({ note, thread }: ResolvedLineProps) {
   )
 }
 
-const TOUCH_SIDE = 44
 const FACE_ROOM = 32
 const PADDING = 16
 

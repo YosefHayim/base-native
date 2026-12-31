@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -438,8 +439,6 @@ function BarButton({ icon, label, isOn = false, onPress }: BarButtonProps) {
     </Pressable>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

@@ -10,7 +10,7 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { useSpokenLabel } from '../fields/field-words'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -86,8 +86,6 @@ interface SpokenThumb {
 }
 
 const SharedSlider = createContext<SliderState | null>(null)
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 export function SliderRoot({
   label,

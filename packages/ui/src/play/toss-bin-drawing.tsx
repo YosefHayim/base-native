@@ -9,6 +9,7 @@ import Svg, {
 } from 'react-native-svg'
 
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   BALL_SIDE,
   BIN_HEIGHT,
@@ -165,11 +166,6 @@ export function PaperBall({ turn }: PaperBallProps) {
 export function readBallTurn(position: number): number {
   return (position * 77) % 360
 }
-
-// Light and shade are the same in every design: they only make its colors
-// lighter or darker.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const BIN_BOX = `0 0 ${BIN_WIDTH} ${BIN_HEIGHT}`
 const MIDDLE = BIN_WIDTH / 2

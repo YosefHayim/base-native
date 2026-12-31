@@ -2,6 +2,9 @@
 // Algorithms" by Jean Meeus, chapters 25 and 47, with the terms that move the
 // moon by more than a hundredth of a degree. Tested against the tables of NASA.
 
+import { FULL_TURN_DEGREES } from '../motion/angles'
+import { MILLISECONDS_IN_DAY } from './time-units'
+
 export type MoonPhase =
   | 'newMoon'
   | 'waxingCrescent'
@@ -32,9 +35,6 @@ export const DAYS_IN_MOON_MONTH = 29.530588
 // Every phase comes back within so many days.
 const LONGEST_MOON_MONTH = 31
 
-export const MILLISECONDS_IN_DAY = 86_400_000
-
-const FULL_CIRCLE = 360
 const DAYS_IN_CENTURY = 36_525
 // Noon on the first of January 2000, where the formulas count from.
 const START_OF_COUNT = Date.UTC(2000, 0, 1, 12)
@@ -243,7 +243,7 @@ export function readDateAfterKey({ key, date }: MoonKey): Date | null {
 }
 
 export function keepInCircle(angle: number): number {
-  return ((angle % FULL_CIRCLE) + FULL_CIRCLE) % FULL_CIRCLE
+  return ((angle % FULL_TURN_DEGREES) + FULL_TURN_DEGREES) % FULL_TURN_DEGREES
 }
 
 function sinus(degrees: number): number {

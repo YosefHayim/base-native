@@ -6,7 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import type { ScreenAnswer } from '../hooks/use-screen-send'
 import { Entrance } from '../motion/entrance'
@@ -180,8 +180,6 @@ export function QuestionsScreen({
     </View>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

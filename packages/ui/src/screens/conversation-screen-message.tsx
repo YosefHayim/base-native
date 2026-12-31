@@ -10,6 +10,7 @@ import {
 } from '../chat/reaction-picker-words'
 import { SwipeReply } from '../chat/swipe-reply'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useWords } from '../hooks/use-words'
@@ -467,7 +468,6 @@ export function readAuthorName(
 const NO_REACTIONS: readonly ReactionCount[] = []
 // Nothing flies here, so nothing has to be measured.
 const NO_PLACE = { current: null }
-const TOUCH_SIDE = 44
 const TAIL_CORNER = 6
 const BUBBLE_CORNER = 20
 

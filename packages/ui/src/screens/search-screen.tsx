@@ -10,7 +10,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Skeleton } from '../feedback/skeleton'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -344,7 +344,6 @@ function WaitingRows({ isShown }: { isShown: boolean }) {
   )
 }
 
-const TOUCH_SIDE = 44
 const SIDE_GAP = 24
 const WIDEST_CONTENT = 440
 const WAITING_WIDTHS = [168, 132, 190, 120]

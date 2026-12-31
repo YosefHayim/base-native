@@ -6,6 +6,7 @@ import type {
 } from 'react-native'
 
 import type { Direction } from '../design/direction'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import {
   dragSun,
   keepInDay,
@@ -33,7 +34,6 @@ interface DayTouch {
   hasMoved: boolean
 }
 
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const SHORTEST_DRAG = 4
 const SPOKEN_STEP = 30
 

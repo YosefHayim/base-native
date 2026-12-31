@@ -284,6 +284,10 @@ const fixedSizes = {
   viewerControlPressed: '#3f3f46',
 }
 
+// The smallest side of a place that a finger hits easily, in points. It is the
+// same in every design.
+export const TOUCH_SIDE = 44
+
 // Written so that it can stand next to another shadow. The word none can't.
 const NO_SHADOW = '0 0 0 rgba(0, 0, 0, 0)'
 

@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon, type IconName } from '../icons/icon'
@@ -122,7 +123,6 @@ export function ScreenReadingFrame({
   )
 }
 
-const TOUCH_SIDE = 44
 const FOOTER_GAP = 16
 const WIDEST_TEXT = 560
 

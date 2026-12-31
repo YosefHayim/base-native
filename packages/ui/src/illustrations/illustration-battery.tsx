@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT } from '../design/light-and-shade'
 import {
   BASE_DIP,
   BASE_SIDE,
@@ -16,7 +17,7 @@ import {
   POLE_TOP,
   SHADOW,
 } from './illustration-battery-outlines'
-import { Glow, GroundShadow, LIGHT, Surface } from './illustration-light'
+import { Glow, GroundShadow, Surface } from './illustration-light'
 import {
   type Motion,
   type Moves,
