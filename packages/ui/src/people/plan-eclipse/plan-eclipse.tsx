@@ -10,16 +10,16 @@ import Svg, {
   TextPath,
 } from 'react-native-svg'
 
-import type { Design } from '../../design/design/design'
 import { useDesign } from '../../design/design-provider'
-import { mixColors } from '../../design/mix-colors'
+import { useDirection } from '../../design/direction'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
 import { usePlanArrival } from '../avatar/plan-arrival'
 import { placeOnTurn } from '../avatar/plan-rim'
 import { PlanWarning } from '../avatar/plan-warning'
-import type { PlanDrawingProps, PlanLook, PlanPattern } from '../people-look'
+import type { PlanDrawingProps, PlanLook } from '../people-look'
 import { canStandOnCurve, fitCurvedWord } from './curved-word'
 import { type Crescent, engraveCrescent, measureThickness } from './engravings'
+import { paintDisc } from './paint'
 import { WORD_FONT } from './word-font'
 
 // A disc of enamel rises from behind the picture, with the plan engraved in it.
@@ -29,16 +29,6 @@ export const eclipsePlans: PlanLook = {
   Behind: EclipseDisc,
 }
 
-// Deep and cool with a pale metal edge, so nothing looks like a card table.
-const ENAMELS: Readonly<Record<PlanPattern, string>> = {
-  rays: '#36455a',
-  lines: '#1c2f86',
-  waves: '#0d5a69',
-  marks: '#5a3570',
-}
-
-const PALE_METAL = '#e3e8f0'
-const DULL_METAL = '#8f9bb0'
 const UPPER_RIGHT = -Math.PI / 4
 const UPPER_LEFT = (-3 * Math.PI) / 4
 const QUARTER_TURN = Math.PI / 2
@@ -46,13 +36,18 @@ const QUARTER_TURN = Math.PI / 2
 const FINE_LINES = { edge: 1.1, engraving: 0.35, strength: 0.6 }
 const FEW_LINES = { edge: 0.9, engraving: 0.75, strength: 0.9 }
 
-// On a large picture the word says it. On a small one a sign has to.
+// Where the disc carries no word, a sign says it: red alone tells nothing to
+// somebody who sees no colors.
 function EclipseWarning(props: PlanDrawingProps) {
-  if (props.state != 'paymentFailed' || props.size == 'xl') {
+  if (props.state != 'paymentFailed' || hasRoomForWord(props)) {
     return null
   }
 
   return <PlanWarning {...props} />
+}
+
+function hasRoomForWord({ size, label }: PlanDrawingProps) {
+  return size == 'xl' && canStandOnCurve(label)
 }
 
 function EclipseDisc(props: PlanDrawingProps) {
@@ -60,6 +55,7 @@ function EclipseDisc(props: PlanDrawingProps) {
   // A paint address breaks on the colons that useId puts in.
   const id = `eclipse-${useId().replaceAll(':', '')}`
   const { size, avatarSide, pattern, label } = props
+  const hasWord = hasRoomForWord(props)
   const { arrival } = usePlanArrival(size)
   const isLarge = size == 'xl'
   const { crescent, across, down } = usePlaceOfDisc(props)
@@ -71,7 +67,7 @@ function EclipseDisc(props: PlanDrawingProps) {
     lines = FINE_LINES
   }
 
-  const word = placeWord({ crescent, avatarSide, label, isLarge })
+  const word = placeWord({ crescent, avatarSide, label, hasWord })
   const engraving = engraveCrescent({
     crescent,
     pattern,
@@ -133,7 +129,10 @@ function EclipseDisc(props: PlanDrawingProps) {
 }
 
 function usePlaceOfDisc({ avatarSide, corner }: PlanDrawingProps) {
-  const isRightToLeft = useRightToLeft()
+  const isPhoneRightToLeft = useRightToLeft()
+  const isPartRightToLeft = useDirection() == 'rtl'
+  // A phone in English can still show one part of an app in Arabic.
+  const isRightToLeft = isPhoneRightToLeft || isPartRightToLeft
   const isOnRight = (corner == 'end') != isRightToLeft
   const middle = avatarSide / 2
   // Enough for a line of engraving on the smallest picture.
@@ -158,68 +157,20 @@ function usePlaceOfDisc({ avatarSide, corner }: PlanDrawingProps) {
   return { crescent, across, down }
 }
 
-// A trial is the engraving without the enamel, and an ended plan an empty line.
-function paintDisc(
-  { state, pattern, color }: PlanDrawingProps,
-  design: Design,
-) {
-  const enamel = color ?? ENAMELS[pattern]
-  const metalOfTrial = mixColors({ from: enamel, to: DULL_METAL, share: 0.45 })
-
-  switch (state) {
-    case 'active':
-    case 'team':
-      return {
-        enamel,
-        litEnamel: mixColors({ from: enamel, to: '#ffffff', share: 0.2 }),
-        edge: PALE_METAL,
-        engraving: PALE_METAL,
-        word: '#ffffff',
-      }
-
-    case 'trial':
-      return {
-        enamel: design.background,
-        litEnamel: design.background,
-        edge: metalOfTrial,
-        engraving: metalOfTrial,
-        word: design.foreground,
-      }
-
-    case 'paymentFailed':
-      return {
-        enamel: design.destructive,
-        litEnamel: design.destructive,
-        edge: PALE_METAL,
-        engraving: undefined,
-        word: design.destructiveForeground,
-      }
-
-    case 'ended':
-      return {
-        enamel: design.background,
-        litEnamel: design.background,
-        edge: design.mutedForeground,
-        engraving: undefined,
-        word: design.mutedForeground,
-      }
-  }
-}
-
 interface WordInCrescent {
   crescent: Crescent
   avatarSide: number
   label: string
-  isLarge: boolean
+  hasWord: boolean
 }
 
 // How high a capital letter is, as a share of the letter size.
 const CAPITAL_HEIGHT = 0.7
 
-function placeWord({ crescent, avatarSide, label, isLarge }: WordInCrescent) {
+function placeWord({ crescent, avatarSide, label, hasWord }: WordInCrescent) {
   const letterSize = avatarSide * 0.074
 
-  if (isLarge == false || canStandOnCurve(label) == false) {
+  if (hasWord == false) {
     return { shownWord: '', halfTurn: 0, line: '', letterSize }
   }
 

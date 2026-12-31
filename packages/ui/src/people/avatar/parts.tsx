@@ -4,6 +4,7 @@ import {
   Image,
   type ImageSourcePropType,
   type ImageStyle,
+  Platform,
   type StyleProp,
   type TextStyle,
   View,
@@ -112,11 +113,16 @@ export function AvatarCircle({
     shownPlan,
   }
 
+  // VoiceOver skips a picture that is no stop of its own. Android finds it by its
+  // name, and as a stop it would be read again in a row that can be pressed.
+  const isOwnStop = Platform.OS == 'ios' && name != null
+
   return (
     <SharedAvatarSize value={size}>
       <SharedAvatarShown value={shown}>
         <Entrance preset={chosenEntrance ?? 'none'} style={sizeStyle}>
           <View
+            accessible={isOwnStop}
             aria-label={spokenName}
             role={avatarRole}
             style={[sizeStyle, style]}

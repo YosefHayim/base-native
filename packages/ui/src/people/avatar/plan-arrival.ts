@@ -13,8 +13,14 @@ const glide = Easing.bezier(0.2, 0.7, 0.1, 1)
 // would move each time somebody scrolls.
 export function usePlanArrival(size: AvatarSize) {
   const timeScale = useTimeScale()
-  const arrival = useAnimatedValue(0)
   const isMoving = size == 'xl' && timeScale > 0
+  let start = 1
+
+  if (isMoving) {
+    start = 0
+  }
+
+  const arrival = useAnimatedValue(start)
 
   useEffect(
     function arriveOnce() {

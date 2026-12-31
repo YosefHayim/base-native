@@ -1334,6 +1334,7 @@
     "./parts/plan-comparison-rules": "./src/shop/plan-comparison/rules.ts",
     "./parts/plan-eclipse-curved-word": "./src/people/plan-eclipse/curved-word.ts",
     "./parts/plan-eclipse-engravings": "./src/people/plan-eclipse/engravings.ts",
+    "./parts/plan-eclipse-paint": "./src/people/plan-eclipse/paint.ts",
     "./parts/plan-eclipse-word-font": "./src/people/plan-eclipse/word-font.ts",
     "./parts/plan-label-word-width": "./src/people/plan-label/word-width.ts",
     "./parts/plan-mark-seals": "./src/people/plan-mark/seals.ts",

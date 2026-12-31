@@ -11,7 +11,7 @@ export const planColors: Readonly<Record<PlanPattern, string>> = {
 }
 
 const READABLE_CONTRAST = 4.5
-const LIGHT_INK = '#ffffff'
+export const LIGHT_INK = '#ffffff'
 const DARK_INK = '#18181b'
 
 // An app may choose any color for a plan, and what is written on it stays
