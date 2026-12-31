@@ -1,4 +1,4 @@
-// Written by built-site/catalogue-files.mjs, never by hand.
+// Written by `pnpm --filter preview facts`, never by hand.
 import type { ComponentType } from 'react'
 
 export const showcaseLoaders: Record<string, () => Promise<ComponentType>> = {

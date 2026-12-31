@@ -7,7 +7,7 @@ import {
   listLeftoverPages,
   writeCatalogueFiles,
   writePages,
-} from '../../../built-site/catalogue-files.mjs'
+} from '../../../build-steps/catalogue-files.mjs'
 
 const HOW_TO_FIX =
   'Run `pnpm --filter preview facts` to write these files again'

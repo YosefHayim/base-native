@@ -1,4 +1,4 @@
-// Written by built-site/catalogue-files.mjs, never by hand.
+// Written by `pnpm --filter preview facts`, never by hand.
 import type { Playground } from '@/docs/playground-section/playground'
 import { accordionPlayground } from '@/docs/playgrounds/layout/accordion'
 import { accountSwitcherPlayground } from '@/docs/playgrounds/people/account-switcher'

@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 
 import { describe, expect, test } from 'vitest'
-import { readmeFile, writeReadme } from '../../../built-site/readme.mjs'
-import { drawReadmePictures } from '../../../built-site/readme-art/pictures.mjs'
+import { readmeFile, writeReadme } from '../../../build-steps/readme.mjs'
+import { drawReadmePictures } from '../../../build-steps/readme-art/pictures.mjs'
 import { catalogueEntries } from '../catalogue/catalogue'
 import comparison from '../catalogue/other-libraries.json'
 
