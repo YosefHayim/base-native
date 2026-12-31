@@ -14,6 +14,7 @@
 - `movement={null}` keeps a button fully still. It no longer gets a little smaller while it is pressed.
 - The page of `Glass` now says which words stay readable on any picture: those in the main text color. Gray words need `variant="solid"`.
 - `TextField` takes `onSubmitEditing` and `autoFocus`.
+- Eleven more icons can move, such as `touchmade/moving-icons/search`, so now there are twenty. New are star, bookmark, plus, upload, send, refresh, eye, volume, search, menu and bag.
 - `npx touchmade add moving-number` copies a file that compiles.
 - `TooltipTrigger` and `ContextMenuTrigger` take `asChild`, to go around a button or a row without a button of their own.
 - `style` on `Tooltip` now styles the box around the trigger. Style the bubble on `TooltipContent`.
