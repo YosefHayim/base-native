@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A disabled icon button with the `Key` movement has no edge any more, as other disabled keys. On Android the edge showed through the faded button.
 - On Android, an open keyboard no longer squashes a screen that has a field and a button under it.
 - On iPhone, the buttons of the story and image viewers stand below the clock.
 - On iPhone, dragging sideways on a slider, price range, picture comparison, video trimmer, sound wave and other such controls no longer goes back to the last screen.
