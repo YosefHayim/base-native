@@ -164,6 +164,12 @@ async function walksWithTheArrows({ canvas, userEvent }: PlayStep) {
   await userEvent.keyboard('{ArrowRight}')
   await expect(square).toBeChecked()
   await expect(square).toHaveFocus()
+
+  // One stop for each setting, however many choices it has.
+  await userEvent.tab()
+  await expect(
+    canvas.getByRole('radio', { name: copy.densities.regular }),
+  ).toHaveFocus()
 }
 
 // The page opens with Your app, and these look at the tab beside it.

@@ -117,15 +117,16 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
       )}
 
       {isMeasured && isWide == false && (
-        <>
-          <View>
-            <StickyStage>{stage}</StickyStage>
-            {panel}
+        <View>
+          <StickyStage>{stage}</StickyStage>
+          {panel}
+          {/* The phone is still in view here, and shows what is pressed. */}
+          <View style={styles.shelfBelow}>
+            <KitSection line={kitCopy.pickedLine} title={kitCopy.pickedTitle}>
+              {pickedShelf}
+            </KitSection>
           </View>
-          <KitSection line={kitCopy.pickedLine} title={kitCopy.pickedTitle}>
-            {pickedShelf}
-          </KitSection>
-        </>
+        </View>
       )}
 
       {/* It comes together with the stage, so the stage never pushes it down. */}
@@ -150,5 +151,8 @@ const styles = StyleSheet.create({
   editor: {
     width: '100%',
     gap: 40,
+  },
+  shelfBelow: {
+    paddingTop: 40,
   },
 })

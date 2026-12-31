@@ -25,7 +25,8 @@ export function LatePart<Props extends object>(props: LatePartProps<Props>) {
   )
 }
 
-function ArrivedPart<Props extends object>({
+// Inside of a Suspense of its own it can wait without a sign, for a small thing.
+export function ArrivedPart<Props extends object>({
   view,
   viewProps,
 }: LatePartProps<Props>) {

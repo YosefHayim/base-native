@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor, within } from 'storybook/test'
 
+import { readKitAddress, writeCode } from '@/app-kit/kit-address'
+import { startingSets } from '@/app-kit/starting-sets'
 import kitCopy from '@/copy/app-kit.json'
 import { SCRIPT_WAIT, SharedEditor } from '@/stories/steps/shared-editor'
 
@@ -40,6 +42,15 @@ function readScroller(titleOfApp: HTMLElement) {
   return scroller
 }
 
+function writeCodeOfTheShop() {
+  const shop = startingSets.find(function isShop({ title }) {
+    return title == kitCopy.sets.shop
+  })
+  const { kit } = readKitAddress({})
+
+  return writeCode({ ...kit, picks: shop?.picks ?? [] })
+}
+
 async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
   await canvas.findByRole('button', { name: kitCopy.sets.shop })
   // A first visitor already has the basics.
@@ -53,6 +64,9 @@ async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
   )
 
   await expect(canvas.queryByText(kitCopy.takeEmpty)).toBeNull()
+  await expect(
+    canvas.getByText(kitCopy.code.replace('{code}', writeCodeOfTheShop())),
+  ).toBeVisible()
 
   const phone = await findPhone(canvas)
   const cartRow = await phone.findByRole(
@@ -114,6 +128,24 @@ async function picksOnANarrowScreen(step: PlayStep) {
   ).toHaveFocus()
 }
 
+async function keepsTheKeysAfterTheLastPick({ canvas, userEvent }: PlayStep) {
+  const cross = await canvas.findByRole(
+    'button',
+    { name: 'Remove Button' },
+    SCRIPT_WAIT,
+  )
+
+  cross.focus()
+  await userEvent.keyboard('{Enter}')
+
+  const colorLock = kitCopy.lock.replace('{title}', kitCopy.colorMix)
+
+  await expect(
+    canvas.queryByRole('button', { name: 'Remove Button' }),
+  ).toBeNull()
+  await expect(canvas.getByRole('button', { name: colorLock })).toHaveFocus()
+}
+
 async function scrollsToTheEndOfALongApp({ canvas }: PlayStep) {
   const phone = await findPhone(canvas)
   const scroller = readScroller(
@@ -169,6 +201,11 @@ export const UndoesAChangeOfManyPicks: Story = {
 export const PicksOnANarrowScreen: Story = {
   globals: { viewport: { value: 'mobile1' } },
   play: picksOnANarrowScreen,
+}
+
+export const RemovesTheLastPick: Story = {
+  args: { address: { picks: 'button' } },
+  play: keepsTheKeysAfterTheLastPick,
 }
 
 export const ScrollsToTheEnd: Story = {

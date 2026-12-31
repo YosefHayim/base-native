@@ -40,6 +40,13 @@ export const lateViews = {
 
     return PickedShelf
   }),
+
+  // Every flag of the world is one large script.
+  flag: createLateView(async function loadFlags() {
+    const { Flag } = await import('touchmade/flag')
+
+    return Flag
+  }),
 }
 
 // Most of them stand behind a tab that nobody has opened yet. The page asks for

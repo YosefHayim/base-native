@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { Animated, StyleSheet } from 'react-native'
 import { Avatar } from 'touchmade/avatar'
 import type { Design } from 'touchmade/design'
@@ -7,16 +7,11 @@ import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { chosenPeople } from '@/docs/example-apps/example-people'
 
 import type { EditorLanguage } from '../languages'
+import { ArrivedPart } from '../late-part'
+import { lateViews } from '../late-views'
 import { type EditorFont, type EditorPeople, peopleLooks } from '../settings'
 import type { PictureMoment } from './choice-tile'
 import { useReplay } from './use-replay'
-
-// Every flag of the world is one large script, so it comes after the page.
-const Flag = lazy(async function loadFlags() {
-  const { Flag: LoadedFlag } = await import('touchmade/flag')
-
-  return { default: LoadedFlag }
-})
 
 interface FontPictureProps extends PictureMoment {
   font: EditorFont
@@ -95,11 +90,14 @@ export function LanguagePicture({ language, playCount }: LanguagePictureProps) {
   return (
     <Animated.View style={[styles.flag, { transform: [{ skewY }] }]}>
       <Suspense>
-        <Flag
-          code={flagCodes[language]}
-          entrance="none"
-          height={FLAG_HEIGHT}
-          width={FLAG_WIDTH}
+        <ArrivedPart
+          view={lateViews.flag}
+          viewProps={{
+            code: flagCodes[language],
+            entrance: 'none',
+            height: FLAG_HEIGHT,
+            width: FLAG_WIDTH,
+          }}
         />
       </Suspense>
     </Animated.View>

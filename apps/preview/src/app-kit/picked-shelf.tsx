@@ -138,7 +138,12 @@ function focusNeighbor(shelf: unknown, place: number) {
   }
 
   const crosses = [...shelf.querySelectorAll(`[data-testid=${REMOVE_SIGN}]`)]
-  const neighbor = crosses[place + 1] ?? crosses[place - 1]
+  let neighbor = crosses[place + 1] ?? crosses[place - 1]
+
+  // It was the only one. The lock of the colors is always there.
+  if (neighbor == null) {
+    neighbor = shelf.querySelector('[role=button], button') ?? undefined
+  }
 
   if (neighbor instanceof HTMLElement) {
     neighbor.focus({ preventScroll: true })

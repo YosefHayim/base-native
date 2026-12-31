@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
@@ -51,12 +52,39 @@ export function NumbersPicture({
   playCount,
   isPlaying,
 }: NumbersPictureProps) {
-  const styles = useStyles(createStyles)
-  const playedFigure = playedFigures[playCount % playedFigures.length] ?? ''
-
   if (isPlaying == false) {
     return <RestingNumber numbers={numbers} />
   }
+
+  return <ChangingNumber numbers={numbers} playCount={playCount} />
+}
+
+const CHANGE_AFTER_MILLISECONDS = 80
+
+interface ChangingNumberProps {
+  numbers: EditorNumbers
+  playCount: number
+}
+
+// A number only moves when it changes, so it stands for a moment with the one
+// before. Else a single press would show nothing.
+function ChangingNumber({ numbers, playCount }: ChangingNumberProps) {
+  const styles = useStyles(createStyles)
+  const [shownCount, setShownCount] = useState(playCount - 1)
+  const playedFigure = playedFigures[shownCount % playedFigures.length] ?? ''
+
+  useEffect(
+    function changeSoon() {
+      const timer = setTimeout(function showNextFigure() {
+        setShownCount(playCount)
+      }, CHANGE_AFTER_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(timer)
+      }
+    },
+    [playCount],
+  )
 
   if (numbers == 'usual') {
     return (

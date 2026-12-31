@@ -115,7 +115,10 @@ describe('the Design page', function describeDesignPage() {
     })
     await page.goto(`${site.address}/design`)
     await page.getByRole('tab', { name: 'Screens' }).click()
-    await page.getByRole('status', { name: 'Loading' }).waitFor()
+
+    const panel = page.getByRole('group', { name: 'Design settings' })
+
+    await panel.getByRole('status', { name: 'Loading' }).waitFor()
 
     await page.unroute(LATE_TAB_SCRIPT)
     await page.getByRole('tab', { name: 'Screens' }).click()
@@ -153,7 +156,28 @@ describe('the Design page', function describeDesignPage() {
     await page.close()
   }, 60000)
 
-  test('only the choice under the mouse plays', async function playsOne() {
+  test('on a phone the app stays in view down to the shelf', async function staysInView() {
+    const page = await site.browser.newPage({
+      viewport: { width: 390, height: 844 },
+    })
+
+    await page.goto(`${site.address}/design`)
+
+    const showCard = page.getByRole('button', {
+      name: 'Show Card on the phone',
+    })
+
+    await showCard.waitFor()
+    await showCard.scrollIntoViewIfNeeded()
+    expect(await page.locator(PHONE).boundingBox()).toMatchObject({
+      y: expect.toSatisfy(function isOnScreen(top: number) {
+        return top >= 0 && top < 400
+      }),
+    })
+    await page.close()
+  }, 60000)
+
+  test('only the choice that is pointed at or focused plays', async function playsOne() {
     const page = await openDesignPage('')
 
     await page.getByRole('tab', { name: 'Movement' }).click()
@@ -163,7 +187,8 @@ describe('the Design page', function describeDesignPage() {
     const swingAtRest = await swing.innerHTML()
     const floatAtRest = await float.innerHTML()
 
-    await swing.hover()
+    // A press alone plays it too, for a finger and for the keys.
+    await swing.focus()
     await expect
       .poll(function readSwing() {
         return swing.innerHTML()
