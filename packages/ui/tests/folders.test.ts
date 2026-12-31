@@ -52,15 +52,12 @@ test('a component with more than one file has its own folder', function hasOwnFo
     })
 
   const loosePaths = mainFiles
+    .filter(function isNotPublished({ name }) {
+      return publishedNames.includes(name) == false
+    })
     .filter(function isPartOfAnother({ name, group }) {
-      const isPublished = publishedNames.includes(name)
-
       return mainFiles.some(function isItsComponent(component) {
-        return (
-          isPublished == false &&
-          component.group == group &&
-          name.startsWith(`${component.name}-`)
-        )
+        return component.group == group && name.startsWith(`${component.name}-`)
       })
     })
     .map(function readPath({ path }) {
@@ -69,6 +66,27 @@ test('a component with more than one file has its own folder', function hasOwnFo
 
   expect(mainFiles.length).toBeGreaterThan(400)
   expect(loosePaths).toEqual([])
+})
+
+// They hold many small things of one kind, and no component.
+const COLLECTIONS = ['buttons/press-movements', 'icons/moving', 'icons/single']
+
+test('the main file of a component has the name of its folder', function hasMainFile() {
+  const foldersInGroups = kitFiles
+    .map(function readFolder({ path }) {
+      return dirname(path)
+    })
+    .filter(function isInGroup(folder) {
+      return folder.includes('/')
+    })
+  const foldersWithoutMainFile = foldersInGroups.filter(
+    function hasNoMainFile(folder) {
+      return isFolderOfComponent(join(kitFolder, folder)) == false
+    },
+  )
+
+  // An "index.tsx" would look like every other one in an editor.
+  expect([...new Set(foldersWithoutMainFile)].toSorted()).toEqual(COLLECTIONS)
 })
 
 test('every file lies in a folder, and no two files share a name', function isSorted() {

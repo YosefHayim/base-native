@@ -275,6 +275,19 @@ describe('an app from version 4', function describeVersion4() {
     expect(readComponent('buttons/button.tsx')).not.toContain('touchmade/')
     expect(readComponent('design/design.ts')).toBe('// my design\n')
   })
+
+  test('gets the parts of a component beside it, as before', function keepsItsFolders() {
+    writeAppFile('components/ui/design/design.ts', '// my design\n')
+
+    add('copy-button')
+
+    const copyButton = readComponent('buttons/copy-button.tsx')
+    const parts = readComponent('buttons/copy-button-parts.tsx')
+
+    expect(copyButton).toContain("from './copy-button-parts'")
+    expect(copyButton).toContain("from '../design/touchmade'")
+    expect(parts).toContain("from '../design/design'")
+  })
 })
 
 test('the copied moving number imports only what the package shares', function compilesInAnApp() {
