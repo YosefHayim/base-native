@@ -104,7 +104,8 @@ function nameSquare({ x, y }: QrSquare): string {
   return `${x}-${y}`
 }
 
-// The longest first, so most squares make a journey that can be seen.
+// The ways a square can slide, in squares. They are tried in this order, the
+// longest first, so most squares make a journey that can be seen.
 const JOURNEY_DIRECTIONS = [
   { across: 5, down: 0 },
   { across: 0, down: 5 },

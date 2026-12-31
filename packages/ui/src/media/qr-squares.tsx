@@ -182,7 +182,8 @@ function SquarePicture({
   )
 }
 
-// Back to the code it came from, the squares turn around where they are.
+// Dining room, Garden and quickly Dining room again: the squares turn around
+// where they are, and with one more press they turn around once more.
 function startMove(
   lastMove: CodeMove | null,
   shownCode: ShownCode,
