@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/developing-photo.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { developingPhotoPlayground } from '@/docs/playgrounds/play/developing-photo'

@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/code-block.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { codeBlockPlayground } from '@/docs/playgrounds/words-and-labels/code-block'
