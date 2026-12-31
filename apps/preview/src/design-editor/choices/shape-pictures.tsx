@@ -105,9 +105,9 @@ const cardShadow: Record<ThemeMode, CardShadows> = {
 }
 
 // On a black page a shadow can't be seen, so everything is lighter there.
-const DARK_PAGE_GROUND = '#33333a'
-const DARK_PAGE_CARD = '#52525b'
-const DARK_PAGE_EDGE = '#6b6b75'
+const DARK_PAGE_GROUND = '#5d5d68'
+const DARK_PAGE_CARD = '#c4c4cc'
+const DARK_PAGE_EDGE = '#d4d4d8'
 
 const cardLift: Record<Shadows, number> = { none: 0, soft: -2, deep: -4 }
 
@@ -177,7 +177,11 @@ function createStyles(design: Design) {
     lighterGround: {
       backgroundColor: DARK_PAGE_GROUND,
     },
+    // Smaller, so the shadow has room on the ground.
     lighterCard: {
+      width: 32,
+      height: 14,
+      marginBottom: 4,
       borderColor: DARK_PAGE_EDGE,
       backgroundColor: DARK_PAGE_CARD,
     },
