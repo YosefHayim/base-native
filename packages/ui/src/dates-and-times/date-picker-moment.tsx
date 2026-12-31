@@ -54,16 +54,17 @@ export function MomentFields({
     title: words.timeLabel,
     ...words.time,
   })
-  let day = moment ?? waitingDay
+  const day = moment ?? waitingDay
+  const isTimeOfToday = mode == 'time' && day == null
+  let dayOfLimits = day
 
-  // Without a day to choose, it is a time of today.
-  if (mode == 'time' && day == null) {
-    day = new Date()
+  if (isTimeOfToday) {
+    dayOfLimits = new Date()
   }
 
   const time = readMomentTime(moment) ?? waitingTime
   const limits = { ...dayLimits, minuteStep }
-  const timeLimits = readTimeLimits(day, limits)
+  const timeLimits = readTimeLimits(dayOfLimits, limits)
 
   function joinParts(nextDay: Date | null, nextTime: number | null) {
     if (nextDay == null || nextTime == null) {
@@ -88,6 +89,12 @@ export function MomentFields({
   }
 
   function takeTime(nextTime: number | null) {
+    // A picker that stands open past midnight saves the new day.
+    if (isTimeOfToday) {
+      joinParts(new Date(), nextTime)
+      return
+    }
+
     joinParts(day, nextTime)
   }
 

@@ -3,19 +3,23 @@ import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { expect } from 'storybook/test'
 import { Alert, AlertTitle } from 'touchmade/alert'
+import { AspectRatio } from 'touchmade/aspect-ratio'
 import { Attachment } from 'touchmade/attachment'
 import { Badge } from 'touchmade/badge'
 import { Bubble } from 'touchmade/bubble'
 import { ButtonGroup } from 'touchmade/button-group'
+import { Card } from 'touchmade/card'
 import { Carousel } from 'touchmade/carousel'
 import { Collapsible } from 'touchmade/collapsible'
 import { Item } from 'touchmade/item'
 import { Kbd } from 'touchmade/kbd'
 import { Label } from 'touchmade/label'
+import { Marker } from 'touchmade/marker'
 import { Menubar } from 'touchmade/menubar'
 import { MessageScroller } from 'touchmade/message-scroller'
 import { NativeSelect } from 'touchmade/native-select'
 import { NavigationMenu } from 'touchmade/navigation-menu'
+import { Pagination } from 'touchmade/pagination'
 import { PullToRefresh } from 'touchmade/pull-to-refresh'
 import { RadioGroup } from 'touchmade/radio-group'
 import { ScrollArea } from 'touchmade/scroll-area'
@@ -104,6 +108,26 @@ function EveryPart({ style }: PlacedProps) {
           <AlertTitle>{WORDS}</AlertTitle>
         </Alert>
       </Row>
+      <Row name="aspect ratio">
+        <AspectRatio entrance="none" ratio={4} style={style}>
+          {words}
+        </AspectRatio>
+      </Row>
+      <Row name="card">
+        <Card entrance="none" style={style}>
+          {words}
+        </Card>
+      </Row>
+      <Row name="marker">
+        <Marker entrance="none" style={style}>
+          {WORDS}
+        </Marker>
+      </Row>
+      <Row name="pagination">
+        <Pagination entrance="none" style={style}>
+          {words}
+        </Pagination>
+      </Row>
       <Row name="attachment">
         <Attachment entrance="none" style={style}>
           {words}
@@ -191,6 +215,10 @@ function EveryPart({ style }: PlacedProps) {
 
 const PARTS = [
   'alert',
+  'aspect ratio',
+  'card',
+  'marker',
+  'pagination',
   'attachment',
   'bubble',
   'button group',
@@ -266,6 +294,12 @@ export const HalfOfTheRow: Story = {
     const partsThatAreNotHalf = listPartsOfAnotherWidth(canvas, ROW_WIDTH / 2)
 
     await expect(partsThatAreNotHalf).toEqual([])
+
+    const rowsThatAreTooWide = PARTS.filter(function isTooWide(name) {
+      return canvas.getByTestId(name).scrollWidth > ROW_WIDTH
+    })
+
+    await expect(rowsThatAreTooWide).toEqual([])
   },
 }
 

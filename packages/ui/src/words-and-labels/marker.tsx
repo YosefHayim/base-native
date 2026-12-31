@@ -2,6 +2,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from './text'
 
 export type MarkerVariant = 'default' | 'separator' | 'border'
@@ -52,12 +53,15 @@ export function Marker({
   entrance,
 }: MarkerProps): ReactElement {
   const styles = useStyles(createStyles)
+  const ownLook = [styles.row, variant == 'border' && styles.border]
+  const { place, look } = splitPlace(style, ownLook)
 
   switch (variant) {
     case 'default':
+    case 'border':
       return (
-        <Entrance preset={entrance} style={styles.row}>
-          <View style={[styles.row, style]}>
+        <Entrance preset={entrance} style={[styles.row, place]}>
+          <View style={look}>
             <MarkerChild>{children}</MarkerChild>
           </View>
         </Entrance>
@@ -65,20 +69,11 @@ export function Marker({
 
     case 'separator':
       return (
-        <Entrance preset={entrance} style={styles.row}>
-          <View style={[styles.row, style]}>
+        <Entrance preset={entrance} style={[styles.row, place]}>
+          <View style={look}>
             <MarkerRule />
             <MarkerChild>{children}</MarkerChild>
             <MarkerRule />
-          </View>
-        </Entrance>
-      )
-
-    case 'border':
-      return (
-        <Entrance preset={entrance} style={styles.row}>
-          <View style={[styles.row, styles.border, style]}>
-            <MarkerChild>{children}</MarkerChild>
           </View>
         </Entrance>
       )

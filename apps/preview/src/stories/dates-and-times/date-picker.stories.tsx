@@ -9,6 +9,7 @@ import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 
 import copy from '@/copy/date-picker.json'
+import { giveTheClockBack, pretendNowIs } from '@/stories/steps/pretended-clock'
 
 function SinglePicker() {
   return <DatePicker layout="single" />
@@ -226,6 +227,42 @@ async function typeTimesOutsideTheHours({ canvas, userEvent }: PlayStep) {
 export const TheNoteNamesTheSavedTime: Story = {
   play: typeTimesOutsideTheHours,
   render: OpeningHours,
+}
+
+function Alarm() {
+  const [alarm, setAlarm] = useState<Date | null>(null)
+
+  return (
+    <>
+      <DatePicker
+        clock={24}
+        mode="time"
+        onValueChange={setAlarm}
+        value={alarm}
+      />
+      <Text testID="alarm">{alarm?.toDateString() ?? 'none'}</Text>
+    </>
+  )
+}
+
+async function typeAfterMidnight({ canvas, userEvent }: PlayStep) {
+  const time = canvas.getByRole('textbox', { name: copy.labels.timeLabel })
+
+  await userEvent.click(time)
+  pretendNowIs(new Date(2027, 2, 11, 0, 0))
+  await userEvent.type(time, '7:30{Enter}')
+
+  await expect(canvas.getByTestId('alarm')).toHaveTextContent('Thu Mar 11 2027')
+}
+
+export const ATimeTypedAfterMidnightIsOfTheNewDay: Story = {
+  beforeEach() {
+    pretendNowIs(new Date(2027, 2, 10, 23, 59))
+
+    return giveTheClockBack
+  },
+  play: typeAfterMidnight,
+  render: Alarm,
 }
 
 export const RangePresets: Story = {

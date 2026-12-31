@@ -344,8 +344,13 @@ function writeStripPath({ amounts, slotCount, width }: StripRequest): string {
     shownWindow: { first: 0, count: slotCount },
     isStacked: true,
   })
-  const range = Math.max(highest - lowest, Number.MIN_VALUE)
-  const pointsPerAmount = BARS_HEIGHT / range
+
+  // Only zeros and unknown amounts have no bars.
+  if (lowest == highest) {
+    return ''
+  }
+
+  const pointsPerAmount = BARS_HEIGHT / (highest - lowest)
   const slotWidth = width / slotCount
   const barWidth = Math.min(WIDEST_STRIP_BAR, Math.max(1, slotWidth * 0.6))
 

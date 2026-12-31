@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 
 interface AspectRatioProps {
   ratio?: number
@@ -22,9 +23,11 @@ export function AspectRatio({
     },
   })
 
+  const { place, look } = splitPlace(style, [styles.frame, ratioLook.plate])
+
   return (
-    <Entrance preset={entrance} style={styles.frame}>
-      <View style={[styles.frame, ratioLook.plate, style]}>{children}</View>
+    <Entrance preset={entrance} style={[styles.frame, place]}>
+      <View style={look}>{children}</View>
     </Entrance>
   )
 }

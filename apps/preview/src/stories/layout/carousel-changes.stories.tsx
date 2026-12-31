@@ -132,6 +132,36 @@ async function takeSlidesAway(step: PlayStep) {
 
 export const TheLastSlideThatIsLeftOpens: Story = { play: takeSlidesAway }
 
+function findOpenDot(canvas: Canvas, room: string) {
+  const dots = canvas.getByLabelText(`Room, ${room}`).nextElementSibling
+  const marks = Array.from(dots?.children ?? [])
+
+  return marks.findIndex(function isOpen(mark) {
+    return mark.getAttribute('aria-selected') == 'true'
+  })
+}
+
+export const SlidesMayGoWhileTheCarouselStillMoves: Story = {
+  async play({ canvas, userEvent }) {
+    await waitForFirstLayout()
+
+    const left = readSlidePlace(canvas, 0)
+    const next = canvas.getByRole('button', { name: 'Next room' })
+
+    await userEvent.click(next)
+    await userEvent.click(next)
+    await userEvent.click(next)
+    await userEvent.click(canvas.getByRole('button', { name: 'Keep two' }))
+
+    await expectOpenSlide(canvas, 1, left)
+    await expect(findOpenDot(canvas, 'Bedroom')).toBe(1)
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Previous room' }))
+    await expectOpenSlide(canvas, 0, left)
+    await expect(findOpenDot(canvas, 'Kitchen')).toBe(0)
+  },
+}
+
 function RoomsFromTheRight() {
   return (
     <DirectionProvider direction="rtl">
@@ -212,18 +242,8 @@ function RoomsWithOneName() {
 export const SlidesMayHaveTheSameName: Story = {
   render: RoomsWithOneName,
   async play({ canvas, userEvent }) {
-    const dots = canvas.getByLabelText('Room, Bedroom').nextElementSibling
-
-    function findOpenDot() {
-      const marks = Array.from(dots?.children ?? [])
-
-      return marks.findIndex(function isOpen(mark) {
-        return mark.getAttribute('aria-selected') == 'true'
-      })
-    }
-
-    await expect(findOpenDot()).toBe(0)
+    await expect(findOpenDot(canvas, 'Bedroom')).toBe(0)
     await userEvent.click(canvas.getByRole('button', { name: 'Next room' }))
-    await expect(findOpenDot()).toBe(1)
+    await expect(findOpenDot(canvas, 'Bedroom')).toBe(1)
   },
 }

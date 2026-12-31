@@ -26,7 +26,7 @@
 - Charts draw losses below a zero line, in every type and also sideways. Stacked losses stack down from zero.
 - One missing number (`NaN`) leaves one gap in a chart, and is read as "–". Before, it could empty the whole chart. This holds for all charts with a list of numbers.
 - Two places of a chart, two spokes of a `RadarChart` and two slides of a carousel may have the same name.
-- `flex: 1` and a width in percent work in a row for `Skeleton`, `Alert`, `Attachment`, `Badge`, `Bubble`, `ButtonGroup`, `Carousel`, `Collapsible`, `Item`, `Kbd`, `Label`, `Menubar`, `MessageScroller`, `NativeSelect`, `NavigationMenu`, `PullToRefresh`, `RadioGroup`, `ScrollArea`, `Spinner` and `ToggleGroup`.
+- `flex: 1` and a width in percent work in a row for `Skeleton`, `Alert`, `AspectRatio`, `Attachment`, `Badge`, `Bubble`, `ButtonGroup`, `Card`, `Carousel`, `Collapsible`, `Item`, `Kbd`, `Label`, `Marker`, `Menubar`, `MessageScroller`, `NativeSelect`, `NavigationMenu`, `Pagination`, `PullToRefresh`, `RadioGroup`, `ScrollArea`, `Spinner` and `ToggleGroup`.
 - `TabsTrigger` takes a `label` for screen readers. A tab that shows more than words, such as an icon, needs one.
 - A `DatePicker` for only a time names the same time that it saves when there is an earliest or latest one.
 - In an app with whole folders, `design/design.ts` needs `TOUCH_SIDE` for components that you add from now on. `--overwrite` brings it.

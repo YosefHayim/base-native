@@ -1281,7 +1281,7 @@
     },
     "npx touchmade add pagination": {
       "files": 1,
-      "kilobytes": 19,
+      "kilobytes": 20,
       "needsSvg": true,
       "sourceFile": "navigation/pagination.tsx"
     },

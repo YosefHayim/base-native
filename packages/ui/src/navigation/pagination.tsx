@@ -5,6 +5,7 @@ import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
 import { Entrance } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { TravellingMarkRoom } from '../motion/travelling-mark'
 import { Text } from '../words-and-labels/text'
 import {
@@ -39,12 +40,11 @@ export { readLeadingLabels } from './pagination-parts'
 // Pages stand on a line, and the ink on it runs as far as the person has come.
 export function Pagination({ children, style, entrance }: PaginationProps) {
   const styles = useStyles(createStyles)
+  const { place, look } = splitPlace(style, styles.pagination)
 
   return (
-    <Entrance preset={entrance} style={styles.fullWidth}>
-      <PaginationLandmark style={[styles.pagination, style]}>
-        {children}
-      </PaginationLandmark>
+    <Entrance preset={entrance} style={[styles.fullWidth, place]}>
+      <PaginationLandmark style={look}>{children}</PaginationLandmark>
     </Entrance>
   )
 }
