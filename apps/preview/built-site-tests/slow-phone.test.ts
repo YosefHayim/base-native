@@ -379,6 +379,12 @@ function describeSlowPhone() {
       lateWords: 'Needs react-native-svg',
     },
     {
+      latePart: 'the command to add it, beside the title',
+      path: '/components/button',
+      viewport: smallLaptop,
+      lateWords: 'data-testid="code"',
+    },
+    {
       latePart: 'the choice of phones on a phone',
       path: '/components/button',
       viewport: phone,
