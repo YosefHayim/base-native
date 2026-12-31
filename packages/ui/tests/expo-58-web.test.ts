@@ -1,5 +1,6 @@
 // In a browser an app gets react-native-web in the place of React Native. The
 // version that Expo 58 brings lacks a few things that the one of the website has.
+// Expo 55, 56 and 57 bring the same version, so this test speaks for them too.
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import ts from 'typescript'

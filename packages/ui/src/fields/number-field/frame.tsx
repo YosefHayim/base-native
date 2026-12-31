@@ -14,6 +14,7 @@ import { prepareStyles, useStyles } from '../../design/design-provider'
 import { useDirection } from '../../design/direction'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../../words-and-labels/text/text'
+import { guessCaret } from './rules'
 
 // What the fields for numbers, money and phone numbers have in common.
 export interface TypedFieldProps {
@@ -156,7 +157,10 @@ export function useTypedCaret() {
 }
 
 // A phone sends the caret with the text. A browser keeps it on the field.
-export function readTypedCaret(event: TextInputChangeEvent): number {
+export function readTypedCaret(
+  event: TextInputChangeEvent,
+  previousText: string,
+): number {
   const { selection, text } = event.nativeEvent
   const field: unknown = event.nativeEvent.target
 
@@ -165,14 +169,14 @@ export function readTypedCaret(event: TextInputChangeEvent): number {
   }
 
   if (typeof field != 'object' || field == null) {
-    return text.length
+    return guessCaret(previousText, text)
   }
 
   if ('selectionEnd' in field && typeof field.selectionEnd == 'number') {
     return field.selectionEnd
   }
 
-  return text.length
+  return guessCaret(previousText, text)
 }
 
 // Numbers run from left to right everywhere, but start at the field's own side.

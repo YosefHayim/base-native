@@ -295,7 +295,7 @@ function useNumberState(settings: NumberFieldProps) {
     const typed = typeNumber(
       {
         text: event.nativeEvent.text,
-        caret: readTypedCaret(event),
+        caret: readTypedCaret(event, shownText),
         previousText: shownText,
       },
       {

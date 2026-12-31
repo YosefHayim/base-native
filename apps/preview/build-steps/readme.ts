@@ -102,7 +102,9 @@ function writeNamesOfGroup({ title, components }: ComponentGroup) {
   return `**${title}** ${links.join(', ')}`
 }
 
-// "~0.88.2 || ~0.89.0" becomes "0.88 or 0.89".
+const versionList = new Intl.ListFormat('en-GB', { type: 'disjunction' })
+
+// "~0.86.0 || ~0.88.2 || ~0.89.0" becomes "0.86, 0.88 or 0.89".
 function writeVersions(versionRange: string) {
   const versions = versionRange.split('||').map(function readVersion(version) {
     const [major, minor] = version.trim().replace('~', '').split('.')
@@ -110,7 +112,7 @@ function writeVersions(versionRange: string) {
     return `${major}.${minor}`
   })
 
-  return versions.join(' or ')
+  return versionList.format(versions)
 }
 
 // What the picture of the stacks shows, for whoever can't see it.

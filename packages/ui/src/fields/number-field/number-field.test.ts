@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   countDecimals,
   formatNumber,
+  guessCaret,
   keepInLimits,
   type NumberRules,
   readNumber,
@@ -49,6 +50,30 @@ describe('the signs of a country', function describeSigns() {
   test('leave four digits together in Spain', function groupsSpanish() {
     expect(paste('1234', createRules('es-ES'))).toBe('1234|')
     expect(paste('12345', createRules('es-ES'))).toBe('12.345|')
+  })
+})
+
+// The typed text as one string, with a | at the place of the caret.
+function showGuessedCaret(previousText: string, text: string) {
+  const caret = guessCaret(previousText, text)
+
+  return `${text.slice(0, caret)}|${text.slice(caret)}`
+}
+
+describe('a phone that does not say where the caret is', function describeGuess() {
+  test('keeps it behind what was typed', function followsTyping() {
+    expect(showGuessedCaret('1,234', '1,2934')).toBe('1,29|34')
+    expect(showGuessedCaret('123', '1239')).toBe('1239|')
+    expect(showGuessedCaret('', '7')).toBe('7|')
+  })
+
+  test('keeps it at the end when the last digit is typed again', function followsSameDigit() {
+    expect(showGuessedCaret('1', '11')).toBe('11|')
+  })
+
+  test('keeps it where something was deleted', function followsDeleting() {
+    expect(showGuessedCaret('1,234', '1,24')).toBe('1,2|4')
+    expect(showGuessedCaret('123', '12')).toBe('12|')
   })
 })
 

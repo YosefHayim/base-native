@@ -275,7 +275,7 @@ function usePhoneState(settings: PhoneFieldProps) {
     const typed = typePhone(
       {
         text: event.nativeEvent.text,
-        caret: readTypedCaret(event),
+        caret: readTypedCaret(event, shownText),
         previousText: shownText,
       },
       phone.country,

@@ -4,6 +4,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -358,7 +359,7 @@ export function ScatterDrawing({ chart }: { chart: ScatterChartState }) {
 export interface PlacedTick {
   amount: number
   words: string
-  place: ViewStyle
+  place: TextStyle
 }
 
 export function listAcrossTicks(
@@ -368,7 +369,7 @@ export function listAcrossTicks(
 ): PlacedTick[] {
   return scale.ticks.map(function placeTick({ amount, strength }) {
     const share = readShare(amount, size)
-    const place: ViewStyle = {
+    const place: TextStyle = {
       start: `${share * 100}%`,
       opacity: strength,
     }

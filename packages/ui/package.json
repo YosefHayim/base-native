@@ -1231,6 +1231,7 @@
     "./parts/offline-outbox-line": "./src/feedback/offline-outbox/line.tsx",
     "./parts/offline-outbox-parts": "./src/feedback/offline-outbox/parts.tsx",
     "./parts/offline-outbox-state": "./src/feedback/offline-outbox/state.ts",
+    "./parts/older-react-native": "./src/device/older-react-native.d.ts",
     "./parts/one-line-hand": "./src/ai/one-line/hand.ts",
     "./parts/one-line-pen": "./src/ai/one-line/pen.ts",
     "./parts/order-screen-parts": "./src/screens/order-screen-parts.tsx",
@@ -1831,9 +1832,9 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "react": "~19.3.0",
-    "react-native": "~0.88.2 || ~0.89.0",
-    "react-native-svg": "~15.16.0"
+    "react": "~19.2.0 || ~19.3.0",
+    "react-native": "~0.83.0 || ~0.85.0 || ~0.86.0 || ~0.88.2 || ~0.89.0",
+    "react-native-svg": "~15.15.3 || ~15.16.0"
   },
   "peerDependenciesMeta": {
     "react-native-svg": {

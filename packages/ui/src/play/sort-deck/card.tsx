@@ -10,6 +10,7 @@ import {
   Easing,
   type GestureResponderEvent,
   I18nManager,
+  type NativeTouchEvent,
   Platform,
   StyleSheet,
   View,
@@ -41,6 +42,13 @@ interface SortDeckCardProps {
   onGone: () => void
 }
 
+interface HeldFinger {
+  identifier: NativeTouchEvent['identifier'] | null
+  start: Touch
+  previous: Touch
+  latest: Touch
+}
+
 export function SortDeckCard({
   content,
   seenAs,
@@ -63,8 +71,8 @@ export function SortDeckCard({
   const [releases, setReleases] = useState(0)
   const [grabbedAs, setGrabbedAs] = useState(seenAs)
 
-  const finger = useRef({
-    identifier: 0,
+  const finger = useRef<HeldFinger>({
+    identifier: null,
     start: NO_TOUCH,
     previous: NO_TOUCH,
     latest: NO_TOUCH,
