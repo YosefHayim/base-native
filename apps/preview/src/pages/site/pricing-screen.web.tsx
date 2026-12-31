@@ -1,6 +1,7 @@
 import { BookingShow } from '@/pricing/booking-show'
 import { Buy } from '@/pricing/buy'
 import { Claim } from '@/pricing/claim'
+import { OtherLibraries } from '@/pricing/other-libraries'
 import { PiecesShow } from '@/pricing/pieces-show'
 import { Questions } from '@/pricing/questions'
 import { Shelf } from '@/pricing/shelf'
@@ -24,6 +25,7 @@ export function PricingScreen() {
       <BookingShow canMove={motion.canMove} />
       <PiecesShow canMove={motion.canMove} />
       <Buy />
+      <OtherLibraries />
       <Questions />
     </div>
   )

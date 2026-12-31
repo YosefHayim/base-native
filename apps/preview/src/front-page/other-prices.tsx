@@ -8,6 +8,7 @@ import {
   TableRow,
 } from 'touchmade/table'
 
+import { PRICES_ID, priceList } from '@/compare/price-list'
 import { legalFacts } from '@/legal/facts'
 
 import otherPrices from './other-prices.json'
@@ -15,7 +16,8 @@ import words from './words.json'
 
 const { elsewhere } = words.access
 const { columns } = elsewhere
-const { checkedOn, products, ours } = otherPrices
+const { products, ours } = otherPrices
+const comparedRows = [...priceList.libraryRows, ...priceList.templateRows]
 
 // Below this width six columns don't fit, so the facts stand under each other.
 const NARROWEST_FULL_TABLE = 1100
@@ -45,7 +47,14 @@ export function OtherPrices() {
   }
 
   const otherRows = products.map(function readRow(product) {
-    return { ...product, price: `$${product.dollars}`, isOurs: false }
+    const compared = findComparedRow(product.library)
+
+    return {
+      ...product,
+      price: compared.once,
+      link: compared.source,
+      isOurs: false,
+    }
   })
   const ourRow = {
     ...ours,
@@ -55,7 +64,7 @@ export function OtherPrices() {
     isOurs: true,
   }
   const rows = [...otherRows, ourRow]
-  const checkedLine = elsewhere.line.replace('{date}', checkedOn)
+  const checkedLine = elsewhere.line.replace('{date}', priceList.checkedOn)
 
   return (
     <div id="front-other-prices">
@@ -71,8 +80,25 @@ export function OtherPrices() {
           />
         )}
       </div>
+
+      <a href={`/compare#${PRICES_ID}`} id="front-more-prices">
+        {elsewhere.more}
+      </a>
     </div>
   )
+}
+
+// The front page shows the same prices as Compare, so it takes them from there.
+function findComparedRow(libraryName: string) {
+  const comparedRow = comparedRows.find(function isThisLibrary({ name }) {
+    return name == libraryName
+  })
+
+  if (comparedRow == null) {
+    throw new Error(`library-prices.json has no price of ${libraryName}`)
+  }
+
+  return comparedRow
 }
 
 function FullTable({ rows }: { rows: PriceRow[] }) {

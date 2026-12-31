@@ -69,6 +69,9 @@ export const pricingStyleSheet = `
 #pricing-price li{padding:15px 0;border-top:${HAIRLINE};font-size:18px;line-height:26px;text-wrap:balance}
 #pricing-ask>p{margin-top:8px;color:var(--tm-mutedForeground);font-size:14px;line-height:20px}
 #pricing-ask nav{margin-top:12px}
+#pricing-others{--price-ours:var(--tm-foreground);--price-ours-text:var(--tm-background);padding:144px 40px 0;text-align:center}
+#pricing-page .price-table>p{margin:12px auto 0}
+#pricing-others>a{display:inline-block;margin-top:24px;color:var(--tm-foreground);text-underline-offset:4px}
 #pricing-questions{max-width:860px;padding-top:144px;padding-bottom:96px}
 #pricing-questions>div{margin-top:28px}
 
@@ -102,6 +105,7 @@ export const pricingStyleSheet = `
 #pricing-buy{padding-top:96px}
 #pricing-price{padding:28px 22px;border-radius:24px}
 #pricing-buy-title strong{font-size:64px}
+#pricing-others{padding:96px 10px 0}
 #pricing-questions{padding-top:88px}
 }
 

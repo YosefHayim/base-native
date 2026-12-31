@@ -1,0 +1,265 @@
+{
+  "checkedOn": "2026-12-31",
+  "readAs": "The normal price in US dollars for one developer, before tax. What the page asked for less on the day of checkedOn is its offer",
+  "paidLibraries": [
+    {
+      "name": "SwipeUI",
+      "holds": "Components and app kits",
+      "once": 79,
+      "offer": 39.5,
+      "source": "https://swipeui.app/pricing"
+    },
+    {
+      "name": "ExpoKit",
+      "holds": "Components, charts and screens",
+      "once": 79,
+      "offer": 49,
+      "source": "https://expokit.in/pricing"
+    },
+    {
+      "name": "Motionary",
+      "holds": "Animations and whole apps",
+      "once": 79,
+      "perMonth": 19,
+      "source": "https://motionary.dev/pricing"
+    },
+    {
+      "name": "beUI",
+      "holds": "Screens and animated blocks",
+      "once": 149,
+      "offer": 119.2,
+      "source": "https://pro.beui.dev/mobile"
+    },
+    {
+      "name": "GoodUI",
+      "holds": "A web kit with screens and apps for React Native",
+      "once": 149,
+      "offer": 99,
+      "source": "https://goodui.dev/"
+    },
+    {
+      "name": "Patine",
+      "holds": "Signature pieces, blocks and apps. Not on sale yet",
+      "once": 199,
+      "offer": 99,
+      "perYear": 129,
+      "source": "https://patine.dev/pricing"
+    },
+    {
+      "name": "GlideUI",
+      "holds": "Components and screen templates",
+      "once": 199,
+      "perMonth": 9,
+      "subscriptionNote": "Without templates",
+      "source": "https://www.glideui.dev/"
+    },
+    {
+      "name": "Arc Native",
+      "holds": "Components, screens and templates",
+      "once": 199,
+      "offer": 119,
+      "source": "https://uiarc.dev/pricing"
+    },
+    {
+      "name": "OTF Kit",
+      "holds": "Whole apps for phone and web",
+      "once": 199,
+      "onceNote": "One app is $99",
+      "offer": 149,
+      "source": "https://otf-kit.dev/pricing"
+    },
+    {
+      "name": "gluestack-ui",
+      "holds": "Screens as code once, or as prompts by the year",
+      "once": 199,
+      "perYear": 72,
+      "subscriptionNote": "With Studio $180",
+      "source": "https://gluestack.io/pricing"
+    },
+    {
+      "name": "Lumio UI",
+      "holds": "Components and screens",
+      "once": 299,
+      "perMonth": 15,
+      "perYear": 150,
+      "source": "https://lumioui.com/pricing"
+    },
+    {
+      "name": "HeroUI Native",
+      "holds": "Components and templates",
+      "once": 299,
+      "onceNote": "With web $399",
+      "perYear": 99,
+      "subscriptionNote": "Later updates, if you want",
+      "source": "https://heroui.pro/pricing"
+    },
+    {
+      "name": "NativewindUI",
+      "holds": "Components and templates",
+      "once": 299,
+      "perQuarter": 99,
+      "source": "https://nativewindui.com/pricing"
+    },
+    {
+      "name": "AniUI",
+      "holds": "Screen templates",
+      "once": 349,
+      "onceNote": "Half of them are $199",
+      "offer": 249,
+      "source": "https://pro.aniui.dev/"
+    }
+  ],
+  "templateShops": [
+    {
+      "name": "gluestack market",
+      "holds": "Whole apps",
+      "once": 99,
+      "onceNote": "Each. One is free",
+      "source": "https://market.gluestack.io/"
+    },
+    {
+      "name": "Native Templates",
+      "holds": "All app templates",
+      "once": 119,
+      "onceNote": "One set is $99",
+      "source": "https://www.native-templates.com/pricing"
+    },
+    {
+      "name": "Dopebase",
+      "holds": "Whole apps, Instamobile’s too",
+      "once": 129,
+      "onceNote": "Most apps, each",
+      "source": "https://dopebase.com/pricing"
+    },
+    {
+      "name": "Argon PRO",
+      "holds": "An app template by Creative Tim",
+      "perMonth": 29,
+      "perYear": 199,
+      "subscriptionNote": "The smallest pass on its page",
+      "source": "https://www.creative-tim.com/product/argon-pro-react-native"
+    }
+  ],
+  "freeLibraries": [
+    {
+      "name": "EveryKit",
+      "source": "https://github.com/use-everykit/everykit/blob/main/LICENSE"
+    },
+    {
+      "name": "Zora",
+      "source": "https://github.com/ankhorage/zora/blob/main/LICENSE"
+    },
+    {
+      "name": "Reacticx",
+      "source": "https://github.com/rit3zh/reacticx/blob/main/LICENSE"
+    },
+    {
+      "name": "Coinbase Design System",
+      "source": "https://github.com/coinbase/cds/blob/master/LICENSE"
+    },
+    {
+      "name": "Expo UI",
+      "source": "https://github.com/expo/expo/blob/main/LICENSE"
+    },
+    {
+      "name": "React Native UI Lib",
+      "source": "https://github.com/wix/react-native-ui-lib/blob/master/LICENSE"
+    },
+    {
+      "name": "React Native Paper",
+      "source": "https://github.com/callstack/react-native-paper/blob/main/LICENSE.md"
+    },
+    {
+      "name": "BNA UI",
+      "source": "https://github.com/ahmedbna/ui/blob/main/LICENSE"
+    },
+    {
+      "name": "Kara UI",
+      "source": "https://github.com/hzblj/kara-ui/blob/main/LICENSE"
+    },
+    {
+      "name": "React Native Elements",
+      "source": "https://github.com/react-native-elements/react-native-elements/blob/next/LICENSE"
+    },
+    {
+      "name": "Blade",
+      "source": "https://github.com/razorpay/blade/blob/master/LICENSE.md"
+    },
+    {
+      "name": "Draftbit UI",
+      "note": "its app builder is paid",
+      "source": "https://github.com/draftbit/react-native-jigsaw/blob/master/LICENSE"
+    },
+    {
+      "name": "Ant Design Mobile RN",
+      "source": "https://github.com/ant-design/ant-design-mobile-rn/blob/master/LICENSE"
+    },
+    {
+      "name": "RootNative",
+      "source": "https://github.com/rootnative/ui/blob/main/LICENSE"
+    },
+    {
+      "name": "NativeBase",
+      "note": "its shop is now the gluestack market",
+      "source": "https://github.com/GeekyAnts/NativeBase/blob/master/LICENSE"
+    },
+    {
+      "name": "Tamagui",
+      "source": "https://github.com/tamagui/tamagui/blob/main/LICENSE"
+    },
+    {
+      "name": "NativeUI",
+      "source": "https://github.com/nativeui-org/ui/blob/master/LICENSE"
+    },
+    {
+      "name": "Vikalp Elements",
+      "source": "https://github.com/deepktp/react-native-vikalp-elements/blob/next/LICENSE"
+    },
+    {
+      "name": "Baklava",
+      "source": "https://github.com/Trendyol/baklava-react-native/blob/main/LICENSE.md"
+    },
+    {
+      "name": "React Native Reusables",
+      "source": "https://github.com/founded-labs/react-native-reusables/blob/main/LICENSE"
+    },
+    {
+      "name": "UI Kitten",
+      "source": "https://github.com/akveo/react-native-ui-kitten/blob/master/LICENSE.txt"
+    },
+    {
+      "name": "Shoutem UI",
+      "source": "https://github.com/shoutem/ui/blob/develop/LICENSE"
+    },
+    {
+      "name": "Glassy UI",
+      "note": "its paid templates are for the web",
+      "source": "https://github.com/alexburlis/glassyui/blob/main/LICENSE"
+    },
+    {
+      "name": "React Native Material",
+      "source": "https://github.com/yamankatby/react-native-material/blob/main/LICENSE"
+    },
+    {
+      "name": "Platform Components",
+      "source": "https://github.com/JarX-Concepts/react-native-platform-components/blob/main/LICENSE"
+    },
+    {
+      "name": "Magnus",
+      "source": "https://github.com/jsartisan/react-native-magnus/blob/master/LICENSE"
+    },
+    {
+      "name": "AlienUI",
+      "source": "https://github.com/AlienUI-Org/AlienUI/blob/main/LICENSE"
+    },
+    {
+      "name": "Fluent UI React Native",
+      "source": "https://github.com/microsoft/fluentui-react-native/blob/main/LICENSE"
+    },
+    {
+      "name": "CraftReactNative",
+      "note": "its app templates are free too",
+      "source": "https://craftreactnative.vercel.app/license"
+    }
+  ]
+}

@@ -116,6 +116,15 @@ it. So all of them wait until the last one is here. */
 #compare-how h3{grid-column:1/-1;margin:0;color:var(--tm-foreground);font-size:20px;font-weight:400;line-height:28px}
 #compare-how p{min-width:0;margin:0;overflow-wrap:anywhere}
 #compare-how strong{color:var(--tm-foreground);font-weight:500}
+#library-prices{--price-ours:var(--blue);--price-ours-text:#fff}
+#library-prices h3{margin:0;font-size:20px;font-weight:400;line-height:28px;text-wrap:balance}
+#library-prices :is(#compare-free,#compare-price-answers){max-width:880px;margin:56px auto 0}
+#compare-free p,#compare-price-answers p{margin:8px 0 0;color:var(--tm-mutedForeground);font-size:16px;line-height:24px}
+#compare-free ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 32px;margin:20px 0 0;padding:0;list-style:none}
+#compare-free a{text-decoration:underline 1px color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:4px}
+#compare-free a:hover{text-decoration-color:currentColor}
+#compare-free small{display:block;color:var(--tm-mutedForeground);font-size:14px;line-height:20px}
+#compare-price-answers{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px}
 #compare-end{padding-bottom:140px}
 
 @media (width < 1180px){
@@ -165,7 +174,8 @@ it. So all of them wait until the last one is here. */
 #compare-file{order:1;height:340px;margin:0 12px}
 #compare-try{padding:40px 12px 32px}
 #compare-browser{order:0}
-#compare-how{grid-template-columns:minmax(0,1fr)}
+#compare-how,#compare-price-answers{grid-template-columns:minmax(0,1fr)}
+#compare-free ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
 }
 
 @media (width < 380px){

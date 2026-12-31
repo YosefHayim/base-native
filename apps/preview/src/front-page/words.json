@@ -402,6 +402,7 @@
       "title": "What others charge",
       "line": "React Native, before tax. From their own pages on {date}",
       "ours": "Touchmade lifetime access",
+      "more": "Compare more prices, and see which React Native UI libraries are free",
       "columns": {
         "name": "Library",
         "price": "Price",
