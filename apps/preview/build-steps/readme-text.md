@@ -69,7 +69,9 @@ export function App() {
 }
 ```
 
-You'll need Expo 58 or 59, for iPhone, Android or the web. There's no Babel plugin to set up, and `react-native-svg` is installed only for the components that draw with it.
+You'll need Expo {expoVersions}, for iPhone, Android or the web. There's no Babel plugin to set up, and `react-native-svg` is installed only for the components that draw with it.
+
+Every change is tested in a new app of each of these Expo versions. An old version is supported for as long as those tests pass.
 
 [Getting started](https://touchmade.dev/getting-started) walks you through each step, including updates. If you work with an AI assistant, `npx skills add touchmade/touchmade` teaches it to build with Touchmade, and [llms.txt](https://touchmade.dev/llms.txt) lists every component as plain text.
 
