@@ -13,6 +13,7 @@ export function generateMetadata() {
 export default function SheetPage() {
   return (
     <ComponentPage
+      askedQuestions={copy.askedQuestions}
       description={copy.description}
       playground={sheetPlayground}
       reference={{

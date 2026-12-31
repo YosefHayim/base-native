@@ -17,6 +17,7 @@ export function generateMetadata() {
 export default function SliderPage() {
   return (
     <ComponentPage
+      askedQuestions={copy.askedQuestions}
       description={copy.description}
       playground={sliderPlayground}
       reference={{

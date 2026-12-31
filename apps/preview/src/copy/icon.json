@@ -28,6 +28,11 @@
   "linesNote": "strokeWidth is measured on the 24 grid, so the line grows and shrinks with the icon.",
   "tonesTitle": "Colors",
   "tonesNote": "color reads a design token by default, or takes a literal color.",
+  "movingTitle": "Icons that move",
+  "movingNote": "Twenty icons can move once when something happens. Each has a file of its own, so your app gets only the ones it adds. With less motion they change without moving.",
+  "movingName": "Press an icon",
+  "movingLine": "Heart, star and bookmark fill. Lock, eye, play and volume turn into their other half.",
+  "movingSample": "import { MovingBell } from 'touchmade/moving-icons/bell'\nimport { MovingEye } from 'touchmade/moving-icons/eye'\n\n<MovingBell moveOn={unreadCount} />\n<MovingEye isShown={isPasswordShown} />",
   "small": "Small",
   "medium": "Medium",
   "large": "Large",
@@ -49,6 +54,32 @@
   "installCommand": "npx touchmade add icon",
   "manualImport": "import { Icon } from 'touchmade/icon'",
   "codeSample": "import { Icon } from 'touchmade/icon'\n\nexport function SearchIcon() {\n  return <Icon name=\"search\" color=\"mutedForeground\" width={20} />\n}",
+  "askedQuestions": [
+    {
+      "question": "Can I add my own icon?",
+      "answer": "Yes, with `DrawnIcon`. Give it paths drawn on a 24 by 24 grid, and it gets the same line, colors and sizes as the others. The `name` setting of `Icon` only knows the built-in icons.",
+      "code": "import { DrawnIcon } from 'touchmade/parts/drawn-icon'\nimport { type DrawnIconProps, line } from 'touchmade/parts/icon-shapes'\n\nconst kite = [line('M12 3l7 7-7 11-7-11z'), line('M5 10h14')]\n\nexport function KiteIcon(props: DrawnIconProps) {\n  return <DrawnIcon {...props} shapes={kite} />\n}",
+      "source": "https://github.com/callstack/react-native-paper/issues/2231"
+    },
+    {
+      "question": "Is there a filled version of an icon, such as a full heart?",
+      "answer": "`Icon` has no setting for it. Use `DrawnIcon` with `isFilled` and the shapes of that icon, which looks right for closed shapes such as heart, star and bookmark. Icons made of open lines can look wrong.",
+      "code": "import { heartShapes } from 'touchmade/icons/heart'\nimport { DrawnIcon } from 'touchmade/parts/drawn-icon'\n\nexport function FullHeart() {\n  return <DrawnIcon isFilled color=\"destructive\" shapes={heartShapes} />\n}",
+      "source": "https://github.com/oblador/react-native-vector-icons/issues/578"
+    },
+    {
+      "question": "Do all icons end up in my app when I only use one?",
+      "answer": "With `Icon`, yes: the name can be any of them, so it brings all the drawings, about 20 KB before your app is built and made smaller, and no font files. For one fixed icon, import it alone from touchmade/icons, as below, and only that drawing comes along.",
+      "code": "import { BellIcon } from 'touchmade/icons/bell'\n\nexport function Alerts() {\n  return <BellIcon color=\"mutedForeground\" width={20} />\n}",
+      "source": "https://github.com/oblador/react-native-vector-icons/issues/1077"
+    },
+    {
+      "question": "How do I make an icon pressable?",
+      "answer": "`Icon` has no `onPress`. Put it in a `Button` with `size=\"icon\"`, where the label is not shown but a screen reader says it.",
+      "code": "import { Button } from 'touchmade/button'\nimport { Icon } from 'touchmade/icon'\n\nexport function AlertsButton({ open }: { open: () => void }) {\n  const bell = <Icon name=\"bell\" />\n\n  return (\n    <Button icon={bell} label=\"Alerts\" size=\"icon\" variant=\"ghost\" onPress={open} />\n  )\n}",
+      "source": "https://github.com/lucide-icons/lucide/issues/3877"
+    }
+  ],
   "api": [
     {
       "name": "name",

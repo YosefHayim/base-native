@@ -54,6 +54,36 @@
   "installCommand": "npx touchmade add button",
   "manualImport": "import { Button } from 'touchmade/button'",
   "codeSample": "import { Button } from 'touchmade/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
+  "askedQuestions": [
+    {
+      "question": "How do I stop a button from running twice when somebody taps it fast?",
+      "answer": "`Button` calls `onPress` for every press and has no setting against that. For a request, use `StatusButton` and set `status` to loading in `onPress`, because it ignores presses while it is loading or done. When a press opens a screen, guard it yourself in `onPress`.",
+      "code": "import { useState } from 'react'\nimport { type ButtonStatus, StatusButton } from 'touchmade/status-button'\n\nexport function PayButton({ pay }: { pay: () => Promise<void> }) {\n  const [status, setStatus] = useState<ButtonStatus>('idle')\n\n  function handlePress() {\n    setStatus('loading')\n    pay().then(() => setStatus('done'), () => setStatus('failed'))\n  }\n\n  return <StatusButton label=\"Pay\" status={status} onPress={handlePress} />\n}",
+      "source": "https://github.com/aksonov/react-native-router-flux/issues/3580"
+    },
+    {
+      "question": "Can the button vibrate when I press it?",
+      "answer": "Not by itself, even when `DesignProvider` has a vibrate function. Call `useVibration` in your own `onPress`. It does nothing until your app hands `vibrate` to `DesignProvider`, for example with `expo-haptics`.",
+      "code": "import { useVibration } from 'touchmade'\nimport { Button } from 'touchmade/button'\n\nexport function SaveButton({ save }: { save: () => void }) {\n  const vibrate = useVibration()\n\n  function handlePress() {\n    vibrate('tick')\n    save()\n  }\n\n  return <Button label=\"Save\" onPress={handlePress} />\n}",
+      "source": "https://github.com/GeekyAnts/NativeBase/discussions/5143"
+    },
+    {
+      "question": "Why is my button as wide as the screen, and how do I make it fit its label?",
+      "answer": "In a column, React Native stretches it to the full width, so give it `style={{ alignSelf: 'flex-start' }}` to fit the label. In a row it already fits its label, and `style={{ flex: 1 }}` makes it fill the space that is left.",
+      "code": "<Button label=\"Save\" style={{ alignSelf: 'flex-start' }} onPress={save} />",
+      "source": "https://github.com/callstack/react-native-paper/issues/1979"
+    },
+    {
+      "question": "How do I make a button taller?",
+      "answer": "Use `size=\"lg\"`, or change the height in `describeSizes` in your copy of button.tsx. A height in `style` doesn't work, because only the space around the button gets taller.",
+      "source": "https://github.com/callstack/react-native-paper/issues/352"
+    },
+    {
+      "question": "Can I put the icon on the right side of the label?",
+      "answer": "There is no setting for it, the icon always stands before the label. To move it for every button, set `flexDirection` to row-reverse under `iconAndLabel` at the end of your copy of button.tsx.",
+      "source": "https://github.com/callstack/react-native-paper/issues/452"
+    }
+  ],
   "api": [
     {
       "name": "Button label",

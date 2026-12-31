@@ -102,6 +102,24 @@
   "installCommand": "npx touchmade add tabs",
   "manualImport": "import { Tabs } from 'touchmade/tabs'",
   "codeSample": "import { Text } from 'react-native'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'\n\nexport function TabsSample() {\n  return (\n    <Tabs defaultValue=\"method\">\n      <TabsList>\n        <TabsTrigger value=\"method\">Method</TabsTrigger>\n        <TabsTrigger value=\"notes\">Notes</TabsTrigger>\n      </TabsList>\n\n      <TabsContent value=\"method\">\n        <Text>Whisk eggs and sugar.</Text>\n      </TabsContent>\n      <TabsContent value=\"notes\">\n        <Text>Keeps for three days.</Text>\n      </TabsContent>\n    </Tabs>\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Can I put tabs inside a ScrollView?",
+      "answer": "Yes. Without `swipeable` the open page has its normal height and the outer `ScrollView` scrolls it, and with `swipeable` the height follows the open page. Don't give `Tabs` a height or flex then, because swiped pages would fill that room and stop following their content.",
+      "source": "https://github.com/react-navigation/react-navigation/issues/11067"
+    },
+    {
+      "question": "Can the tab bar stay at the top while the page scrolls?",
+      "answer": "Yes, if each page scrolls by itself. Give `Tabs` and each `TabsContent` flex: 1 inside a parent with a height, and put a `ScrollView` in each page. `Tabs` has no header that shrinks away above it.",
+      "code": "<Tabs defaultValue=\"one\" style={{ flex: 1 }}>\n  <TabsList>\n    <TabsTrigger value=\"one\">One</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"one\" style={{ flex: 1 }}>\n    <ScrollView>{rows}</ScrollView>\n  </TabsContent>\n</Tabs>",
+      "source": "https://github.com/satya164/react-native-tab-view/issues/411"
+    },
+    {
+      "question": "Are all tab pages rendered at once, and do they keep their state?",
+      "answer": "Without `swipeable` only the open page is there, so leaving it loses what its own parts kept. With `swipeable` the open page and its neighbors are drawn first and the others when you come near, and all of them stay and keep their state.",
+      "source": "https://github.com/satya164/react-native-tab-view/issues/991"
+    }
+  ],
   "api": [
     {
       "name": "Tabs children",

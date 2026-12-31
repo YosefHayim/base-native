@@ -87,6 +87,24 @@
   "installCommand": "npx touchmade add sheet",
   "manualImport": "import { Sheet } from 'touchmade/sheet'",
   "codeSample": "import { Text } from 'react-native'\nimport {\n  Sheet,\n  SheetBody,\n  SheetContent,\n  SheetHeader,\n  SheetTitle,\n  SheetTrigger,\n} from 'touchmade/sheet'\n\nexport function OrderSheet() {\n  return (\n    <Sheet>\n      <SheetTrigger>\n        <Text>Track order</Text>\n      </SheetTrigger>\n\n      <SheetContent stops={[0.4, 0.9]}>\n        <SheetHeader>\n          <SheetTitle>Order 1048 is on its way</SheetTitle>\n        </SheetHeader>\n\n        <SheetBody>\n          <Text>Your courier arrives between 14:20 and 14:40.</Text>\n        </SheetBody>\n      </SheetContent>\n    </Sheet>\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Can the sheet be as tall as its content?",
+      "answer": "Yes. Leave out `stops`, and the sheet takes the height of what is in it, also when that changes while it is open. It stops at 90% of the screen, so put long content in `SheetBody`, which then scrolls.",
+      "source": "https://github.com/gorhom/react-native-bottom-sheet/issues/32"
+    },
+    {
+      "question": "Why does my FlatList not scroll inside the sheet?",
+      "answer": "`SheetBody` is a scroll view by default, so put the list in a `SheetBody` with `scrollable={false}`. The list then scrolls at every stop, and you move the sheet itself by its handle or `SheetHeader`.",
+      "code": "<SheetContent stops={[0.4, 0.9]}>\n  <SheetHeader>\n    <SheetTitle>Cities</SheetTitle>\n  </SheetHeader>\n  <SheetBody scrollable={false}>\n    <FlatList data={cities} renderItem={({ item }) => <Text>{item}</Text>} />\n  </SheetBody>\n</SheetContent>",
+      "source": "https://github.com/gorhom/react-native-bottom-sheet/issues/918"
+    },
+    {
+      "question": "Does the sheet work on the web?",
+      "answer": "Yes, with the same code. You can drag it with the mouse, Escape or a press outside closes it, and with `stops` the arrow keys on the handle raise and lower it. On a wide screen a sheet from the bottom is at most 560 pixels wide.",
+      "source": "https://github.com/gorhom/react-native-bottom-sheet/issues/11"
+    }
+  ],
   "api": [
     {
       "name": "Sheet open",

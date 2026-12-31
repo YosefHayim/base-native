@@ -2,7 +2,7 @@ import { usePathname } from 'expo-router'
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import type { Answers } from '@/docs/answers/component-answers'
+import type { Answers, Question } from '@/docs/answers/component-answers'
 import { writeSearchTitle } from '@/docs/catalogue/search-words'
 import { useIsInPreviewRoom } from '@/docs/list-preview/is-in-preview-room'
 import { RoomPiece } from '@/docs/list-preview/late-preview-room'
@@ -15,7 +15,7 @@ import en from '@/en.json'
 import type { ApiRow } from './api-parts'
 import type { InstallStep } from './install-section'
 import { pageBars, pageSections, useWholePage } from './late-page-sections'
-import { ANSWERS_ID } from './page-section-ids'
+import { ANSWERS_ID, QUESTIONS_ID } from './page-section-ids'
 import { glideToSection } from './section-glide'
 import { DevicePiece } from './stage/device-window'
 import { settingsDrawers } from './stage/late-settings-drawer'
@@ -41,28 +41,41 @@ interface ComponentPageProps {
   reference: ComponentReference
   // Only for a component that has something real to say.
   answers?: Answers
+  // Only for a component that people ask about.
+  askedQuestions?: readonly Question[]
   showcase: ReactNode
   children: ReactNode
 }
 
-const sectionsWithAnswers = [
+const allSections = [
   { id: 'preview', title: en.sectionPreview },
   { id: 'installation', title: en.referenceInstall },
   { id: 'examples', title: en.sectionExamples },
   { id: ANSWERS_ID, title: en.sectionAnswers },
   { id: 'api-reference', title: en.sectionApi },
+  { id: QUESTIONS_ID, title: en.sectionQuestions },
   { id: 'similar', title: en.sectionSimilar },
 ]
 
-const sectionsWithoutAnswers = sectionsWithAnswers.filter(
-  function isOnEveryPage(section) {
-    return section.id != ANSWERS_ID
-  },
-)
-
 export function ComponentPage(props: ComponentPageProps) {
-  const { title, playground, reference, answers, showcase, children } = props
+  const { title, playground, reference, showcase, children } = props
+  const { answers, askedQuestions } = props
   const pathname = usePathname()
+  // The links of the bar above the sections. The bar starts to watch scrolling
+  // and keys again for each new list, so a page makes its list only once.
+  const [linkedSections] = useState(function listSectionsOfPage() {
+    return allSections.filter(function isOnThisPage(section) {
+      if (section.id == ANSWERS_ID) {
+        return answers != null
+      }
+
+      if (section.id == QUESTIONS_ID) {
+        return askedQuestions != null
+      }
+
+      return true
+    })
+  })
   // The address already names the next page while this one is still shown.
   const [ownPathname] = useState(pathname)
   const isInDevice = useIsInDevice()
@@ -85,12 +98,6 @@ export function ComponentPage(props: ComponentPageProps) {
 
   if (isInDevice) {
     return <DevicePiece playground={playground} showcase={showcase} />
-  }
-
-  let linkedSections = sectionsWithoutAnswers
-
-  if (answers != null) {
-    linkedSections = sectionsWithAnswers
   }
 
   function toggleSettings() {
@@ -145,6 +152,7 @@ export function ComponentPage(props: ComponentPageProps) {
           title,
           reference,
           answers,
+          askedQuestions,
           triableNames: listTriableNames(playground),
           examples: children,
           onTry: trySettings,

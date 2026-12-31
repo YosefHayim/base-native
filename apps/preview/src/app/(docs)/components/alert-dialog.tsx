@@ -16,6 +16,7 @@ export function generateMetadata() {
 export default function AlertDialogPage() {
   return (
     <ComponentPage
+      askedQuestions={copy.askedQuestions}
       description={copy.description}
       playground={alertDialogPlayground}
       reference={{

@@ -9,9 +9,11 @@ import type { ButtonPlate, PressMovementProps } from './press-movement'
 // The button stands on an edge and sinks onto it, like the key of a keyboard.
 // The edge hangs below the button's own place, so nothing around it moves.
 export function Key({ children, ...press }: PressMovementProps) {
-  const { plate, isPressed, isDisabled } = press
+  const { plate, isPressed, isDisabled, isSeeThrough } = press
   const sink = useAnimatedValue(0)
   const timeScale = useTimeScale()
+  const standsOnEdge =
+    plate.hasPlate && isDisabled == false && isSeeThrough == false
 
   useEffect(
     function followThePress() {
@@ -38,7 +40,7 @@ export function Key({ children, ...press }: PressMovementProps) {
 
   return (
     <View>
-      {plate.hasPlate && isDisabled == false && <Edge plate={plate} />}
+      {standsOnEdge && <Edge plate={plate} />}
       <Animated.View
         style={[readPlateLook(press), { transform: [{ translateY: sink }] }]}
       >
