@@ -1373,11 +1373,6 @@
       "count": 1
     }
   },
-  "packages/ui/src/buttons/button/parts.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "packages/ui/src/buttons/confirm-button/answers.tsx": {
     "max-lines": {
       "count": 1
