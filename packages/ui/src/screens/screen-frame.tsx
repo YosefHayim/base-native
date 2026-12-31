@@ -20,6 +20,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSharedWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
+import { useKeyboardFit } from './keyboard-fit'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 
@@ -82,6 +83,7 @@ export function ScreenFrame({
   // empty bar would push a moment out of the middle.
   const hasStepsBar = isMoment == false && pageId != null
   const hasBar = onBack != null || action != null || hasStepsBar
+  const { bottomRoom } = useKeyboardFit(insets.bottom)
 
   const lookBelow = useCallback(function lookBelow() {
     const { room, content, scrolled } = heights.current
@@ -185,7 +187,7 @@ export function ScreenFrame({
 
       {footer != null && (
         <View
-          style={[styles.footer, { paddingBottom: insets.bottom + FOOTER_GAP }]}
+          style={[styles.footer, { paddingBottom: bottomRoom + FOOTER_GAP }]}
         >
           {footer}
         </View>

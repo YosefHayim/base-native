@@ -20,6 +20,7 @@ import {
 import type { FormatValue } from '../charts/chart-reading'
 import { ChartShape } from '../charts/chart-shape'
 import type { SomeWords } from '../design/language'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -399,15 +400,17 @@ export function PriceRangeTrack({
   const { touches, measureRail, disabled, railWidth } = usePriceRange()
 
   return (
-    <View {...touches.frameTouches}>
-      <View
-        {...touches.pictureTouches}
-        onLayout={measureRail}
-        style={[style, disabled && disabledStyle]}
-      >
-        {railWidth > 0 && children}
+    <BackSwipeHold disabled={disabled}>
+      <View {...touches.frameTouches}>
+        <View
+          {...touches.pictureTouches}
+          onLayout={measureRail}
+          style={[style, disabled && disabledStyle]}
+        >
+          {railWidth > 0 && children}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

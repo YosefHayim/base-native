@@ -14,6 +14,7 @@ import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -369,45 +370,47 @@ export function TimeZoneRibbon({
   })
 
   return (
-    <View style={style} {...frameTouches}>
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={words.time}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        aria-valuemin={0}
-        aria-valuemax={readLastStep(step)}
-        aria-valuenow={value}
-        aria-valuetext={describeTimes(shownCities, words.everyoneAtWork)}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        style={[styles.frame, disabled && styles.disabled]}
-        tabIndex={pickTabIndex(disabled)}
-        {...pictureTouches}
-      >
-        <SharedBands cities={cities} dayWidth={dayWidth} slide={slide} />
+    <BackSwipeHold disabled={disabled}>
+      <View style={style} {...frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={words.time}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          aria-valuemin={0}
+          aria-valuemax={readLastStep(step)}
+          aria-valuenow={value}
+          aria-valuetext={describeTimes(shownCities, words.everyoneAtWork)}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={[styles.frame, disabled && styles.disabled]}
+          tabIndex={pickTabIndex(disabled)}
+          {...pictureTouches}
+        >
+          <SharedBands cities={cities} dayWidth={dayWidth} slide={slide} />
 
-        {shownCities.map(function showCityRow(shownCity) {
-          return (
-            <CityRow
-              {...shownCity}
-              dayWidth={dayWidth}
-              homeCity={homeCity}
-              hourCycle={hourCycle}
-              key={shownCity.city.name}
-              slide={slide}
-              value={value}
-            />
-          )
-        })}
+          {shownCities.map(function showCityRow(shownCity) {
+            return (
+              <CityRow
+                {...shownCity}
+                dayWidth={dayWidth}
+                homeCity={homeCity}
+                hourCycle={hourCycle}
+                key={shownCity.city.name}
+                slide={slide}
+                value={value}
+              />
+            )
+          })}
 
-        <View style={styles.line}>
-          <View style={styles.lineHead} />
+          <View style={styles.line}>
+            <View style={styles.lineHead} />
+          </View>
         </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

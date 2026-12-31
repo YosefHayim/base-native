@@ -179,10 +179,15 @@ async function changeAsBefore({ canvas, canvasElement, userEvent }: PlayStep) {
     coords: readSpot(track, quarterFromRight),
   })
 
+  await userEvent.pointer({
+    keys: '[/MouseLeft]',
+    target: track,
+    coords: readSpot(track, quarterFromRight),
+  })
+
   const thumb = canvas.getByRole('slider')
 
   await expect(readMiddle(thumb)).toBeCloseTo(quarterFromRight, 0)
-  await userEvent.pointer({ keys: '[/MouseLeft]', target: track })
 
   canvas.getByText(PERIODS.week).click()
   await expect(choosePeriod).toHaveBeenLastCalledWith(PERIODS.week)
@@ -243,7 +248,8 @@ async function dragSlider({ canvas, userEvent }: PlayStep) {
 
   await userEvent.pointer(dragAcross(track, start, end))
 
-  await expect(chooseAmount.mock.calls).toEqual([[[20]], [[50]], [[80]]])
+  // Nothing changes until the finger moves sideways, so a scroll can pass.
+  await expect(chooseAmount.mock.calls).toEqual([[[50]], [[80]]])
   await waitFor(function expectThumbUnderFinger() {
     const missed = readMiddle(canvas.getByRole('slider')) - end
 

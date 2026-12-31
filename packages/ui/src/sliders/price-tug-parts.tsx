@@ -18,11 +18,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -393,27 +393,29 @@ export function PriceTugStage({
   }
 
   return (
-    <View {...priceTug.touches?.frameTouches}>
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={priceTug.words.price}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        aria-valuemin={Math.min(yourPrice, theirPrice)}
-        aria-valuemax={Math.max(yourPrice, theirPrice)}
-        aria-valuenow={price}
-        aria-valuetext={describePrice()}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={priceTug.rememberWidth}
-        style={[style, disabled && disabledStyle]}
-        tabIndex={pickTabIndex(disabled)}
-        {...priceTug.touches?.pictureTouches}
-      >
-        {children}
+    <BackSwipeHold disabled={disabled}>
+      <View {...priceTug.touches?.frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={priceTug.words.price}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          aria-valuemin={Math.min(yourPrice, theirPrice)}
+          aria-valuemax={Math.max(yourPrice, theirPrice)}
+          aria-valuenow={price}
+          aria-valuetext={describePrice()}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={priceTug.rememberWidth}
+          style={[style, disabled && disabledStyle]}
+          tabIndex={pickTabIndex(disabled)}
+          {...priceTug.touches?.pictureTouches}
+        >
+          {children}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

@@ -16,6 +16,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -581,27 +582,29 @@ function SplitBars({
   }
 
   return (
-    <View {...frameTouches}>
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={words.bars}
-        accessibilityRole="adjustable"
-        accessible={true}
-        aria-valuemax={splitCount}
-        aria-valuemin={WHOLE_RUN}
-        aria-valuenow={chosenNumber}
-        aria-valuetext={spokenWords}
-        onAccessibilityAction={handleAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        role="slider"
-        style={styles.bars}
-        tabIndex={0}
-        {...pictureTouches}
-      >
-        {run.splits.map(renderBar)}
+    <BackSwipeHold>
+      <View {...frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={words.bars}
+          accessibilityRole="adjustable"
+          accessible={true}
+          aria-valuemax={splitCount}
+          aria-valuemin={WHOLE_RUN}
+          aria-valuenow={chosenNumber}
+          aria-valuetext={spokenWords}
+          onAccessibilityAction={handleAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          role="slider"
+          style={styles.bars}
+          tabIndex={0}
+          {...pictureTouches}
+        >
+          {run.splits.map(renderBar)}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

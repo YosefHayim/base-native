@@ -47,8 +47,27 @@ vi.mock('@/docs/component-page/component-page', function replacePage() {
 
 const LOADING_MILLISECONDS = 120_000
 
+// These pages show a slider, which a scrolling finger must pass over.
+const PAGES_WITH_A_SLIDER = [
+  '/components/breadcrumb',
+  '/components/color-picker',
+  '/components/compass-field',
+  '/components/developing-photo',
+  '/components/eclipse',
+  '/components/flock',
+  '/components/folded-paper',
+  '/components/listener',
+  '/components/mercury',
+  '/components/one-line',
+  '/components/sand-plate',
+  '/components/slider',
+  '/components/tilt-card',
+  '/components/voice-orb',
+]
+
 // The page scrolls up and down, and a finger that moves sideways stays.
 const WIDE_PICTURES = [
+  ...PAGES_WITH_A_SLIDER,
   '/components/dot-globe',
   '/components/run-splits',
   '/components/flashcards',
