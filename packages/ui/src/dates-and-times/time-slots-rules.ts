@@ -1,3 +1,4 @@
+import { MINUTES_IN_HOUR } from './time-units'
 import { addDays, readDayKey } from './week-strip-days'
 
 export interface TimeSlot {
@@ -48,7 +49,6 @@ export const DAY_PARTS: readonly DayPart[] = ['morning', 'afternoon', 'evening']
 
 export const FEW_PLACES = 3
 
-const MINUTES_IN_HOUR = 60
 const NOON = 12 * MINUTES_IN_HOUR
 const EVENING_START = 17 * MINUTES_IN_HOUR
 

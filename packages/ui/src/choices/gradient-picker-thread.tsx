@@ -7,7 +7,9 @@ import {
   View,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
+import { TOUCH_SIDE } from '../design/design'
 import { useDesign } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { CloseIcon } from '../icons/single/close-glyph'
@@ -54,7 +56,6 @@ interface BeadProps {
   onRemove: (beadId: string) => void
 }
 
-const TOUCH_SIDE = 44
 // A bead lies across the thread, like on an abacus.
 const BEAD_SIZE = { width: 36, height: 20 }
 const CHOSEN_BEAD_SIZE = { width: 44, height: 26 }
@@ -225,8 +226,7 @@ export function Bead({
   return (
     <View
       accessibilityActions={[
-        { name: 'increment' },
-        { name: 'decrement' },
+        ...ADJUST_ACTIONS,
         { name: 'delete', label: removeLabel },
       ]}
       accessibilityLabel={label}

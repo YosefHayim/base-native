@@ -6,6 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
 import { useLocale } from '../design/locale'
 import { useVibration } from '../design/touchmade'
 import { useGlidingMinute } from '../hooks/use-gliding-minute'
@@ -57,7 +58,6 @@ export interface TideChartProps {
 }
 
 const SEVEN_HOURS = 420
-const MINUTES_IN_DAY = 1440
 const HIGH_SUN = 0.6
 // Only a finger needs the width, and it comes long after the first picture.
 const FIRST_WIDTH = 320

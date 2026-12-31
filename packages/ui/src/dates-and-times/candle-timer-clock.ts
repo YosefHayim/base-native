@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { keepBetween } from '../device/keep-between'
 import type { CandleTimerWords } from './candle-timer-words'
 import { writeDuration } from './duration-text'
+import { MILLISECONDS_IN_SECOND, SECONDS_IN_MINUTE } from './time-units'
 
 export interface CandleMark {
   secondsLeft: number
@@ -20,9 +21,6 @@ interface BurningCandle {
   isRunning: boolean
   onSecondsLeftChange: ((secondsLeft: number) => void) | undefined
 }
-
-const SECOND = 1000
-const MINUTE_SECONDS = 60
 
 // Half a pixel of a large candle, so it gets shorter without steps.
 const STEPS_IN_CANDLE = 400
@@ -140,7 +138,7 @@ export function limitSeconds(secondsLeft: number, seconds: number): number {
 
 export function readAgain(before: ClockReading, now: number): ClockReading {
   // A clock that was set back must not make the candle grow.
-  const secondsGone = Math.max(0, now - before.readAt) / SECOND
+  const secondsGone = Math.max(0, now - before.readAt) / MILLISECONDS_IN_SECOND
   const secondsLeft = Math.max(0, before.secondsLeft - secondsGone)
 
   return { secondsLeft, readAt: now }
@@ -153,8 +151,9 @@ export function pickTickMilliseconds(
   seconds: number,
 ): number {
   const nextWholeSecond = Math.ceil(secondsLeft) - 1
-  const untilNextSecond = (secondsLeft - nextWholeSecond) * SECOND
-  const untilNextStep = (seconds * SECOND) / STEPS_IN_CANDLE
+  const untilNextSecond =
+    (secondsLeft - nextWholeSecond) * MILLISECONDS_IN_SECOND
+  const untilNextStep = (seconds * MILLISECONDS_IN_SECOND) / STEPS_IN_CANDLE
   const smoothTick = Math.max(SHORTEST_TICK, untilNextStep)
 
   return Math.min(untilNextSecond, smoothTick)
@@ -212,11 +211,11 @@ export function describeMinutesLeft(
   secondsLeft: number,
   words: CandleTimerWords,
 ): string {
-  if (secondsLeft < MINUTE_SECONDS) {
+  if (secondsLeft < SECONDS_IN_MINUTE) {
     return words.lessThanAMinuteLeft
   }
 
-  const minutes = Math.round(secondsLeft / MINUTE_SECONDS)
+  const minutes = Math.round(secondsLeft / SECONDS_IN_MINUTE)
 
   return words.minutesLeft(minutes)
 }

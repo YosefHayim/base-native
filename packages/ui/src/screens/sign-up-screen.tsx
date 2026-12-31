@@ -6,6 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
 import { OtherWaysToSignIn } from './other-ways-to-sign-in'
@@ -96,8 +97,6 @@ export function SignUpScreen({
     </ScreenFrame>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

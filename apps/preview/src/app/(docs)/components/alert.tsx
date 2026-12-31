@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/alert.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { alertPlayground } from '@/docs/playgrounds/feedback/alert'
@@ -12,7 +13,6 @@ export function generateMetadata() {
 export default function AlertPage() {
   return (
     <ComponentPage
-      showcase={<AlertShowcase />}
       description={copy.description}
       playground={alertPlayground}
       reference={{
@@ -21,6 +21,7 @@ export default function AlertPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<AlertShowcase />}
       title={copy.title}
     >
       <AlertExamples />

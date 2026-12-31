@@ -15,6 +15,7 @@ import {
   useStyles,
   useVibration,
 } from '../design/touchmade'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
@@ -35,7 +36,6 @@ import {
   addDays,
   DAYS_IN_MOON_MONTH,
   findPhaseDay,
-  MILLISECONDS_IN_DAY,
   type MoonPhase,
   readDateAfterKey,
   readLitShareOfDay,
@@ -43,6 +43,7 @@ import {
   readMoonAngle,
   readPhaseOfDay,
 } from './moon-dial-sky'
+import { MILLISECONDS_IN_DAY } from './time-units'
 
 export type { Hemisphere } from './moon-dial-shadow'
 
@@ -412,8 +413,6 @@ const STILL_RADIUS = 12
 const MOST_DAYS_TO_TURN = 60
 // Never seen: a page that is built ahead of time doesn't know today.
 const DAY_BEFORE_THE_CLOCK = new Date(2026, 0, 3, 12)
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

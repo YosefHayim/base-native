@@ -9,7 +9,7 @@ import {
   moveAnswers,
   placeAnswers,
   readAnswersBody,
-} from './confirm-button-pose'
+} from './confirm-button-places'
 
 const box = { width: 152, height: 44, corner: 14 }
 const places = placeAnswers({ box, first: 88, second: 80, roomAtEnd: 200 })

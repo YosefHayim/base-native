@@ -28,6 +28,7 @@ import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
 import { Text, TextInput } from '../words-and-labels/text'
 import { AttachmentGroup } from './attachment'
 import type { AttachmentStatus } from './attachment-share'
@@ -585,8 +586,6 @@ function hasMouseAndKeyboard(): boolean {
 
   return host.matchMedia('(hover: hover) and (pointer: fine)').matches
 }
-
-const ZERO_WIDTH_SPACE = '\u200b'
 
 // Without a last character a browser gives an empty last line no height.
 function readWordsBehindField(text: string, placeholder: string): string {

@@ -25,6 +25,7 @@ import {
   useStyles,
   useVibration,
 } from '../design/touchmade'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -37,7 +38,6 @@ import {
   readRingPlace,
 } from './day-ring-drawing'
 import {
-  DAY_MINUTES,
   type DayRange,
   type DayRingGrip,
   fitRange,
@@ -52,6 +52,7 @@ import {
   writeTime,
 } from './day-ring-time'
 import { type DayRingWords, englishDayRingWords } from './day-ring-words'
+import { MINUTES_IN_DAY } from './time-units'
 
 export type { DayRange } from './day-ring-time'
 
@@ -136,7 +137,7 @@ export function DayRing({
   onValueChange,
   step = 5,
   shortest = 30,
-  longest = DAY_MINUTES - 30,
+  longest = MINUTES_IN_DAY - 30,
   startSign,
   endSign,
   words: passedWords,
@@ -173,7 +174,7 @@ export function DayRing({
   const startWords = formatTime(range.start)
   const endWords = formatTime(range.end)
   const apartMinutes =
-    (HANDLE_APART / (readBandRadius(side) * Math.PI * 2)) * DAY_MINUTES
+    (HANDLE_APART / (readBandRadius(side) * Math.PI * 2)) * MINUTES_IN_DAY
   const shownEnds = spreadEnds(range, apartMinutes)
 
   const changeToFittedRange = useEffectEvent(changeRange)
@@ -438,7 +439,7 @@ function Handle({
     if (Platform.OS == 'web') {
       return {
         'aria-valuemin': 0,
-        'aria-valuemax': DAY_MINUTES - 1,
+        'aria-valuemax': MINUTES_IN_DAY - 1,
         'aria-valuenow': minute,
         'aria-valuetext': words,
       }
@@ -515,7 +516,6 @@ function SunSign({ ink }: { ink: string }) {
   )
 }
 
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const PAGE_MINUTES = 60
 
 function readKeyMinutes(key: string, step: number): number {

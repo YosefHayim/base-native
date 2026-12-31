@@ -20,8 +20,8 @@ import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon } from '../icons/icon'
 import type { IconName } from '../icons/icon-registry'
 import { Text } from '../words-and-labels/text'
+import { useProgressRoom } from './flying-progress-parts'
 import { BrokenRing, ProgressRing, RING_SIDE } from './flying-progress-ring'
-import { useProgressRoom } from './flying-progress-room'
 import {
   countJobs,
   readBreakPercent,

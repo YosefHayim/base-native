@@ -9,7 +9,7 @@ import {
   readMarkBox,
   readTripStart,
   type StopFrame,
-} from './travelling-mark-shape'
+} from './travelling-mark-places'
 
 const first = { left: 0, top: 0, width: 36, height: 36 }
 const besideFirst = { left: 180, top: 0, width: 36, height: 36 }

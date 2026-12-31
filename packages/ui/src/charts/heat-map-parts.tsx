@@ -11,6 +11,7 @@ import {
 import Svg from 'react-native-svg'
 
 import type { SomeWords } from '../design/language'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -37,7 +38,7 @@ import {
   stepThroughCells,
 } from './heat-map-scale'
 import { englishWords, type HeatMapWords } from './heat-map-words'
-import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
+import { describeSpokenPlace } from './use-chart-reader'
 
 export interface HeatMapProps {
   label: string
@@ -208,7 +209,7 @@ export function HeatMapRoot(props: HeatMapRootProps) {
     <HeatMapContext value={map}>
       <Entrance preset={entrance} style={style}>
         <View
-          accessibilityActions={READING_ACTIONS}
+          accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={label}
           {...describeSpokenPlace({
             place: spokenCell.row * grid.columnCount + spokenCell.column,

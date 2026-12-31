@@ -1,3 +1,6 @@
+import { MONTHS_IN_YEAR } from '../dates-and-times/time-units'
+import { DIGITS } from '../words-and-labels/characters'
+
 export interface SavedCard {
   id: string
   // Visa, or the name the person gave it.
@@ -12,9 +15,7 @@ export interface SavedCard {
 
 export type CardExpiry = 'valid' | 'soon' | 'expired'
 
-const DIGITS = '0123456789'
 const SHOWN_DIGITS = 4
-const MONTHS_IN_YEAR = 12
 
 // Even when an app sends the whole number by mistake, only its end is shown.
 export function keepLastDigits(cardNumber: string): string {

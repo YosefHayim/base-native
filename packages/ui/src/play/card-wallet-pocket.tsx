@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { AnimatedText } from '../words-and-labels/text'
-import { POCKET_HEIGHT } from './card-wallet-layout'
+import { POCKET_HEIGHT } from './card-wallet-places'
 
 export type CardWalletVariant = 'secondary' | 'primary'
 

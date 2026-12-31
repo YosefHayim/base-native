@@ -1,6 +1,6 @@
 import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'
 
-export function MobileAppStoreButtonCardPicture() {
+export function MobileAppStoreButtonsCardPicture() {
   return (
     <MobileAppStoreButton
       entrance="none"

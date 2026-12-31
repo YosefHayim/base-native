@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -218,7 +219,7 @@ function useSpokenSlider({
   }
 
   return {
-    accessibilityActions: STEP_ACTIONS,
+    accessibilityActions: ADJUST_ACTIONS,
     accessibilityLabel: label,
     'aria-disabled': disabled,
     ...describeValue(),
@@ -231,7 +232,6 @@ function useSpokenSlider({
   } as const
 }
 
-const STEP_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const HOLD_MILLISECONDS = 140
 const PLAYHEAD_WIDTH = 5
 const PLAYHEAD_OVERHANG = 5

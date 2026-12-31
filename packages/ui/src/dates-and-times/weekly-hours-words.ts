@@ -1,8 +1,8 @@
 import type { SharedWords } from '../design/language'
 import { type TimeFormat, writeTime } from './time-picker-words'
+import { MINUTES_IN_DAY } from './time-units'
 import {
   isWholeDay,
-  MINUTES_IN_DAY,
   type OpenHours,
   type OpenStatus,
   readOpenMinutes,

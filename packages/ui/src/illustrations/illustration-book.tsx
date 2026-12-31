@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { SHADE } from '../design/light-and-shade'
 import {
   BLOCK_SIDE,
   COVER,
@@ -17,7 +18,7 @@ import {
   RIGHT_ROWS,
   SHADOW,
 } from './illustration-book-outlines'
-import { GroundShadow, SHADE, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readJump,

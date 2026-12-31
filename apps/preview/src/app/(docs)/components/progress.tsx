@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/progress.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { progressPlayground } from '@/docs/playgrounds/feedback/progress'
@@ -16,7 +17,6 @@ export function generateMetadata() {
 export default function ProgressPage() {
   return (
     <ComponentPage
-      showcase={<ProgressShowcase />}
       description={copy.description}
       playground={progressPlayground}
       reference={{
@@ -25,6 +25,7 @@ export default function ProgressPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ProgressShowcase />}
       title={copy.title}
     >
       <ProgressExamples />

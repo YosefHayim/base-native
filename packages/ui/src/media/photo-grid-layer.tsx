@@ -13,7 +13,7 @@ import {
   listPhotosInWindow,
   type PhotoGridPhoto,
   type PlacedDay,
-} from './photo-grid-layout'
+} from './photo-grid-places'
 import type { GridZoom, LayerMove } from './photo-grid-zoom'
 
 export interface LayerPart<Photo extends PhotoGridPhoto> {

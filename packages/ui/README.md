@@ -158,6 +158,18 @@ pnpm --filter preview dev:web
 
 The website then runs on http://localhost:8090. Run `pnpm lint`, `pnpm lint:eslint`, `pnpm typecheck` and `pnpm test` before you open a pull request. The text of this page is in `apps/preview/build-steps/readme-text.md`, and `pnpm --filter preview facts` fills in its numbers.
 
+The components lie in `packages/ui/src`, in one folder for each kind, such as `buttons` or `charts`. The last word of a file name often says what is inside:
+
+| Ending | What is inside |
+| --- | --- |
+| `-parts` | What is drawn, and its hooks |
+| `-words` | Texts |
+| `-rules` | Decisions without React |
+| `-places` | Where things go |
+| `-drawing` | Pictures |
+
+A file that says where things go ends in `-places`, and a test refuses `-place`, `-position`, `-shape`, `-layout`, `-room`, `-edges` and `-pose`. Only a hook, or the name of a component, may end in one of these.
+
 </details>
 
 <details>

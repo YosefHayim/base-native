@@ -1,3 +1,4 @@
+import { TOUCH_SIDE } from '../design/design'
 import type { AnchorFrame, PanelSize } from '../overlays/floating-panel-rules'
 import { glide, HALF_CROSS, type ThreadRoom } from './menu-button-thread'
 
@@ -60,7 +61,6 @@ interface TravelFrame {
   isHurried: boolean
 }
 
-export const LEAST_TOUCH_SIZE = 44
 export const ROWS_PADDING = 14
 const WINDOW_MARGIN = 12
 const WIDEST_MENU = 400
@@ -74,7 +74,7 @@ export function readScale(iconSize: number): number {
 }
 
 export function readTouchSize(iconSize: number): number {
-  return Math.max(iconSize, LEAST_TOUCH_SIZE)
+  return Math.max(iconSize, TOUCH_SIDE)
 }
 
 export function placeMenu(space: MenuSpace): MenuPlace {

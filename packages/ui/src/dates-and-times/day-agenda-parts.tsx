@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { SomeWords } from '../design/language'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { Announcement } from '../device/announcement'
 import { useWords } from '../hooks/use-words'
 import { Text } from '../words-and-labels/text'
@@ -512,11 +513,7 @@ function EmptyTime({
   )
 }
 
-const SLOT_ACTIONS = [
-  { name: 'increment' },
-  { name: 'decrement' },
-  { name: 'activate' },
-]
+const SLOT_ACTIONS = [...ADJUST_ACTIONS, { name: 'activate' }]
 
 function takeTouch() {
   return true

@@ -16,7 +16,7 @@ import {
   type TeleprompterProps,
   useTeleprompter,
 } from './teleprompter-parts'
-import { PlaceLine } from './teleprompter-place'
+import { PlaceLine } from './teleprompter-place-line'
 import { ThumbWheel } from './teleprompter-wheel'
 
 export type { TeleprompterSize } from './teleprompter-parts'

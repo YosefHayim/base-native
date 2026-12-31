@@ -12,6 +12,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { Text } from '../words-and-labels/text'
 import {
@@ -35,8 +36,6 @@ interface RailLetterProps {
   isUsed: boolean
   isMarked: boolean
 }
-
-const STEP_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 // Only the letters, to stand beside any long list.
 export function IndexBarRail({
@@ -150,7 +149,7 @@ export function IndexBarRail({
 
   return (
     <View
-      accessibilityActions={STEP_ACTIONS}
+      accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
       aria-valuetext={letter ?? ''}

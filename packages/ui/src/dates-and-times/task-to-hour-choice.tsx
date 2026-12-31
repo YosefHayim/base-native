@@ -8,6 +8,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { readKeySteps } from './day-agenda-block'
 import type { AgendaTimes } from './day-agenda-places'
 
@@ -25,11 +26,7 @@ interface HourChoiceProps {
   onCancel: () => void
 }
 
-const CHOICE_ACTIONS = [
-  { name: 'increment' },
-  { name: 'decrement' },
-  { name: 'activate' },
-]
+const CHOICE_ACTIONS = [...ADJUST_ACTIONS, { name: 'activate' }]
 
 // Lies over the day while a pressed task waits for its hour. The gap follows
 // the mouse, the arrow keys or a screen reader, and a press puts the task in.

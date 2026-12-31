@@ -10,6 +10,7 @@ import Svg, {
 } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { SHADE } from '../design/light-and-shade'
 import { mixColors } from '../design/mix-colors'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
@@ -244,8 +245,5 @@ function createStyles(design: Design) {
 
 const PAPER_WAVES = drawPaperWaves()
 const PAPER_ROSETTE = drawPaperRosette()
-
-// A shadow is dark in every design.
-const SHADE = '#000000'
 
 prepareStyles(createStyles)

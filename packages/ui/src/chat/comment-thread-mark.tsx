@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -131,7 +132,6 @@ export function CommentMark({
 }
 
 const PIN_SIDE = 28
-const TOUCH_SIDE = 44
 const TOUCH_MARGIN = (TOUCH_SIDE - PIN_SIDE) / 2
 
 function pickSize(isSelected: boolean): number {

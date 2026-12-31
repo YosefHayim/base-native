@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   BEAN,
   BEAN_LINE,
@@ -19,7 +20,7 @@ import {
   SLEEVE,
   SLEEVE_EDGE,
 } from './illustration-coffee-outlines'
-import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readJump,

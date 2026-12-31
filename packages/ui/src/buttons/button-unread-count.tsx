@@ -12,7 +12,7 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { ButtonCountDrop, type CountDropWay } from './button-count-drop'
 import { UnreadCount } from './unread-count'
-import { hasRoomBeside, readCountOverhang } from './unread-count-room'
+import { hasRoomBeside, readCountOverhang } from './unread-count-places'
 
 interface ButtonUnreadCountProps {
   count: number | null

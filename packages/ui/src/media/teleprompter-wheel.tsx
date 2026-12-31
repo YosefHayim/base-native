@@ -21,6 +21,8 @@ import {
   useStyles,
   useVibration,
 } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -301,12 +303,6 @@ const DEGREES_PER_STEP = 14
 const WIDEST_ANGLE = 82
 // The arc of one step, so the rib stays under the thumb.
 const PIXELS_PER_STEP = 16
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
-
-// Light and shade are the same in every design.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

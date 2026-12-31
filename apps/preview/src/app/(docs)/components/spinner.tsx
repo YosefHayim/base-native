@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/spinner.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { spinnerPlayground } from '@/docs/playgrounds/feedback/spinner'
@@ -16,7 +17,6 @@ export function generateMetadata() {
 export default function SpinnerPage() {
   return (
     <ComponentPage
-      showcase={<SpinnerShowcase />}
       description={copy.description}
       playground={spinnerPlayground}
       reference={{
@@ -25,6 +25,7 @@ export default function SpinnerPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<SpinnerShowcase />}
       title={copy.title}
     >
       <SpinnerExamples />

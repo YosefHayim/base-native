@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { CheckCircleIcon } from '../icons/single/check-circle-glyph'
@@ -278,7 +279,6 @@ function CheckSign({ isDone }: CheckSignProps) {
   )
 }
 
-const TOUCH_SIDE = 44
 const SIGN_SIDE = 24
 
 function createStyles(design: Design) {
