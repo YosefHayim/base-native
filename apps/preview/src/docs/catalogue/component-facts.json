@@ -237,7 +237,7 @@
     },
     "npx touchmade add carousel": {
       "files": 1,
-      "kilobytes": 4,
+      "kilobytes": 5,
       "needsSvg": false,
       "sourceFile": "layout/carousel.tsx"
     },
@@ -1779,7 +1779,7 @@
     },
     "npx touchmade add skeleton": {
       "files": 1,
-      "kilobytes": 2,
+      "kilobytes": 3,
       "needsSvg": false,
       "sourceFile": "feedback/skeleton.tsx"
     },
