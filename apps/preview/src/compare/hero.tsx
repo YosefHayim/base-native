@@ -30,6 +30,7 @@ export function Hero() {
       <p id="compare-needs">{writeWithNumbers(hero.needs)}</p>
 
       <HeroStage />
+      <div id="compare-stage-end" />
     </section>
   )
 }

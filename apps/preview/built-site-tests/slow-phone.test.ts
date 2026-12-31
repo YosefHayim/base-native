@@ -25,6 +25,7 @@ declare global {
 const SCRIPT_FILES = '**/_expo/static/js/web/*'
 const phone = { width: 412, height: 823 }
 const smallLaptop = { width: 1100, height: 900 }
+const laptop = { width: 1440, height: 900 }
 // Google calls up to 0.1 good. On a laptop the page still moves a little when it
 // wakes up.
 const MOST_JUMPS_ON_PHONE = 0.02
@@ -207,9 +208,37 @@ async function openUnfinishedPage(unfinishedPage: UnfinishedPage) {
     })
   })
   await page.goto(`${site.address}${path}`, { waitUntil: 'commit' })
-  await page.locator('#stage-title').waitFor()
+  await page.getByRole('heading', { level: 1 }).waitFor()
 
   return { page, letRestCome: restOfPage.resolve }
+}
+
+// What jumps when the rest of the page arrives, until all these parts are seen.
+async function measureLateJumps(
+  unfinishedPage: UnfinishedPage,
+  waitingParts: string[],
+) {
+  const { page, letRestCome } = await openUnfinishedPage(unfinishedPage)
+
+  await page.evaluate(addUpJumps)
+  await page.waitForTimeout(TIME_TO_DRAW)
+  await page.evaluate(function forgetEarlierJumps() {
+    window.jumps = 0
+    window.movedParts = []
+  })
+  letRestCome()
+
+  for (const part of waitingParts) {
+    await page.locator(part).waitFor()
+  }
+
+  await page.waitForTimeout(TIME_TO_DRAW)
+
+  const measuredJumps = await page.evaluate(readJumps)
+
+  await page.close()
+
+  return measuredJumps
 }
 
 function describeSlowPhone() {
@@ -412,27 +441,47 @@ function describeSlowPhone() {
   ])(
     'nothing jumps when $latePart arrives late',
     async function arrivesWithoutJump(unfinishedPage) {
-      const { page, letRestCome } = await openUnfinishedPage(unfinishedPage)
-
-      await page.evaluate(addUpJumps)
-      await page.waitForTimeout(TIME_TO_DRAW)
-      await page.evaluate(function forgetEarlierJumps() {
-        window.jumps = 0
-        window.movedParts = []
-      })
-      letRestCome()
-
-      // All that waited for the rest is seen now.
-      for (const part of ['#facts-in-heading', '#stage-phones', '#stage-end']) {
-        await page.locator(part).waitFor()
-      }
-
-      await page.waitForTimeout(TIME_TO_DRAW)
-
-      const { jumps, movedParts } = await page.evaluate(readJumps)
+      const { jumps, movedParts } = await measureLateJumps(unfinishedPage, [
+        '#facts-in-heading',
+        '#stage-phones',
+        '#stage-end',
+      ])
 
       expect(jumps, movedParts).toBeLessThan(MOST_JUMPS_OF_LATE_PART)
-      await page.close()
+    },
+    30000,
+  )
+
+  test.each([
+    {
+      latePart: 'the phone on a phone',
+      viewport: phone,
+      lateWords: 'id="compare-phone"',
+    },
+    {
+      latePart: 'the phone on a small laptop',
+      viewport: smallLaptop,
+      lateWords: 'id="compare-phone"',
+    },
+    {
+      latePart: 'the screen of the phone on a laptop',
+      viewport: laptop,
+      lateWords: 'data-live-part="today"',
+    },
+    {
+      latePart: 'the last component on a laptop',
+      viewport: laptop,
+      lateWords: 'data-live-part="live-chart"',
+    },
+  ])(
+    'nothing on the page /compare jumps when $latePart arrives late',
+    async function arrivesWithoutJump({ viewport, lateWords }) {
+      const { jumps, movedParts } = await measureLateJumps(
+        { path: '/compare', viewport, lateWords },
+        ['#compare-phone', '[data-live-part=live-chart]'],
+      )
+
+      expect(jumps, movedParts).toBeLessThan(MOST_JUMPS_OF_LATE_PART)
     },
     30000,
   )

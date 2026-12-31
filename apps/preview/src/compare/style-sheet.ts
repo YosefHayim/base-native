@@ -35,6 +35,9 @@ body:has(#compare-page)>div:not([id]){--tm-primary:${TOUCHMADE_BLUE};--tm-primar
 .compare-choices button[aria-pressed=true]{border-color:var(--tm-foreground);background:var(--tm-foreground);color:var(--tm-background)}
 
 #compare-stage{display:flex;align-items:center;justify-content:space-between;margin-top:32px;padding:40px 44px;border-radius:32px;background:var(--stage)}
+/* The page arrives in pieces, and each part of the stage moves the ones before
+it. So all of them wait until the last one is here. */
+#compare-stage:not(:has(~ #compare-stage-end))>*{visibility:hidden}
 .compare-side{display:grid;gap:24px;width:340px}
 #compare-phone{display:grid;justify-items:center;gap:24px}
 #compare-phone [data-testid=app-screen]>.compare-live{flex:1;min-height:0}
