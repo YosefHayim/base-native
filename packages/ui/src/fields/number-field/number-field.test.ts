@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest'
 
+import { guessCaret } from './guessed-caret'
 import {
   countDecimals,
   formatNumber,
-  guessCaret,
   keepInLimits,
   type NumberRules,
   readNumber,

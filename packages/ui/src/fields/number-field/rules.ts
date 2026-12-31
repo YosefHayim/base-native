@@ -308,24 +308,6 @@ export function readLatinDigits(text: string): string {
   return latinText
 }
 
-// Android in Expo 55 sends only the text. What is the same at the end of both
-// texts stands behind the caret, but nothing counts twice: "1" that became "11"
-// is one digit that stayed and a new one behind it.
-export function guessCaret(previousText: string, text: string): number {
-  const { start } = readChange({ text, caret: text.length, previousText })
-  const longestEnd = Math.min(previousText.length, text.length) - start
-  let endLength = 0
-
-  while (
-    endLength < longestEnd &&
-    text.at(-endLength - 1) == previousText.at(-endLength - 1)
-  ) {
-    endLength += 1
-  }
-
-  return text.length - endLength
-}
-
 // What stands after the caret was there before, so the change is just before it.
 export function readChange({
   text,

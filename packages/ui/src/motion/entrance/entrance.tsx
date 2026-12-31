@@ -277,7 +277,7 @@ export function describeMoment({
       outputRange: readAmounts(move, isRightToLeft),
     })
 
-    return describeMove(move.property, amount)
+    return createTransform(move.property, amount)
   })
 
   return { opacity, transform, transformOrigin: origin }
@@ -285,7 +285,7 @@ export function describeMoment({
 
 // Each name is written out, because React Native in Expo 57 refuses the type of
 // { [property]: amount }.
-function describeMove(
+function createTransform(
   property: Move['property'],
   amount: Animated.AnimatedInterpolation<number | string>,
 ) {

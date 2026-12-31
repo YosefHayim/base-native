@@ -14,7 +14,7 @@ import { prepareStyles, useStyles } from '../../design/design-provider'
 import { useDirection } from '../../design/direction'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../../words-and-labels/text/text'
-import { guessCaret } from './rules'
+import { guessCaret } from './guessed-caret'
 
 // What the fields for numbers, money and phone numbers have in common.
 export interface TypedFieldProps {
