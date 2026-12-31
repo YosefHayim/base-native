@@ -1,3 +1,5 @@
+import { MILLISECONDS_IN_DAY, MINUTES_IN_DAY } from './time-units'
+
 export type CalendarEventVariant = 'default' | 'primary' | 'outline'
 
 export interface CalendarEvent {
@@ -27,10 +29,6 @@ export interface EventMove {
   dayCount: number
   minutes: number
 }
-
-export const MINUTES_IN_DAY = 1440
-
-const MILLISECONDS_IN_DAY = 86400000
 
 // Counted without hours, so a day with a clock change is still one day.
 export function countDaysBetween(from: Date, to: Date): number {

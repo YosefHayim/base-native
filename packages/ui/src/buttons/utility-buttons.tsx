@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, useDesign } from '../design/touchmade'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -310,12 +310,11 @@ function readMarkSide(size: UtilitySize): number {
 }
 
 function readTouchMargin(side: number): number {
-  const missingSide = COMFORTABLE_TOUCH_SIDE - side
+  const missingSide = TOUCH_SIDE - side
 
   return Math.max(missingSide / 2, 0)
 }
 
-const COMFORTABLE_TOUCH_SIDE = 44
 const DRAWING_SIDE = 24
 const LINE_WIDTH = 1.5
 

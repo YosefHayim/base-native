@@ -1,6 +1,7 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
-import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { LIGHT, SHADE } from '../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from './illustration-light'
 import {
   FOLD_LINES,
   LIT_FOLDS,

@@ -1,5 +1,6 @@
 import type { WeekStart } from '../design/language'
 import { readDayStamp } from './calendar-periods'
+import { DAYS_IN_WEEK } from './time-units'
 
 export interface CalendarSpan {
   from: Date | null
@@ -39,8 +40,6 @@ interface OrderedSpan {
   from: Date
   to: Date | null
 }
-
-export const DAYS_IN_WEEK = 7
 
 const unmarkedDay: CalendarDayFlags = {
   isSelected: false,

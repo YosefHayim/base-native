@@ -14,7 +14,7 @@ import {
 } from './status-button-parts'
 
 export type { StatusButtonProps } from './status-button-parts'
-export type { ButtonStatus } from './status-button-pose'
+export type { ButtonStatus } from './status-button-places'
 export type { StatusButtonWords } from './status-button-words'
 
 // A button that says what its press is doing: it works, it is done, or it failed

@@ -8,6 +8,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { SHADE } from '../design/light-and-shade'
 import { STAMP_FORMS } from './passport-stamps-drawing'
 import type { StampShape } from './passport-stamps-rules'
 
@@ -199,7 +200,6 @@ const WOOD = '#cf9f62'
 const WOOD_EDGE = '#f3d9b1'
 const WOOD_IN_SHADE = '#9a6b38'
 const RUBBER = '#33323a'
-const SHADE = '#000000'
 const SHINE = '#ffffff'
 
 // A shadow in layers, each a little wider, looks soft on every phone.

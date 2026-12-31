@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import {
   prepareStyles,
   useDesign,
@@ -424,7 +425,6 @@ export const NOTIFICATION_SIDE_GAP = 24
 export const NOTIFICATION_SIGN_SIDE = 44
 
 const IS_WEB = Platform.OS == 'web'
-const TOUCH_SIDE = 44
 const GAP_AFTER_SIGN = 14
 const WORDS_START =
   NOTIFICATION_SIDE_GAP + NOTIFICATION_SIGN_SIDE + GAP_AFTER_SIGN

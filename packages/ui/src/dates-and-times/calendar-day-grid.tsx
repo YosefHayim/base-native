@@ -12,7 +12,6 @@ import {
   type CalendarDayFlags,
   type CalendarMode,
   type CalendarSpan,
-  DAYS_IN_WEEK,
   isSameCalendarDay,
   listMonthWeeks,
   type MonthCell,
@@ -31,6 +30,7 @@ import {
   readRangeStretch,
   readShownDays,
 } from './calendar-range-places'
+import { DAYS_IN_WEEK } from './time-units'
 
 interface CalendarDayGridProps {
   month: Date

@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -7,7 +8,7 @@ import {
 } from '../design/touchmade'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { Icon } from '../icons/icon'
-import { HEADING_TOP, PRESS_AREA } from './story-viewer-face'
+import { HEADING_TOP } from './story-viewer-face'
 import {
   type StoryButtonsState,
   StoryFaceButton,
@@ -211,11 +212,11 @@ function createStyles(design: Design) {
       flexDirection: 'row',
     },
     faceButton: {
-      width: PRESS_AREA,
-      height: PRESS_AREA,
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: PRESS_AREA / 2,
+      borderRadius: TOUCH_SIDE / 2,
     },
     pressed: {
       opacity: 0.6,
@@ -238,19 +239,19 @@ function createStyles(design: Design) {
       outlineColor: design.viewerInk,
       position: 'absolute',
       top: '50%',
-      width: PRESS_AREA,
-      height: PRESS_AREA,
-      marginTop: -PRESS_AREA / 2,
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      marginTop: -TOUCH_SIDE / 2,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: PRESS_AREA / 2,
+      borderRadius: TOUCH_SIDE / 2,
       backgroundColor: design.viewerControl,
     },
     earlierBeside: {
-      start: -PRESS_AREA - 20,
+      start: -TOUCH_SIDE - 20,
     },
     laterBeside: {
-      end: -PRESS_AREA - 20,
+      end: -TOUCH_SIDE - 20,
     },
     spoken: {
       position: 'absolute',

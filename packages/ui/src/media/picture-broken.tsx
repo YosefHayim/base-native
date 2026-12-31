@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { RefreshIcon } from '../icons/single/refresh-glyph'
 import { Text } from '../words-and-labels/text'
@@ -98,7 +99,6 @@ function BrokenSign({ ink }: { ink: string }) {
 
 const ROOM_FOR_WORDS = { width: 190, height: 120 }
 const ROOM_FOR_SIGN = 168
-const LEAST_TOUCH_SIDE = 44
 
 function pickStatus(isRetrying: boolean) {
   if (isRetrying) {
@@ -117,7 +117,7 @@ function pickSignSide(box: PictureSize): number {
 function readTouchMargin(box: PictureSize): number {
   const shorterSide = Math.min(box.width, box.height)
 
-  return Math.max((LEAST_TOUCH_SIDE - shorterSide) / 2, 0)
+  return Math.max((TOUCH_SIDE - shorterSide) / 2, 0)
 }
 
 function createStyles(design: Design) {

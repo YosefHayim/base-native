@@ -6,6 +6,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CloseIcon } from '../icons/single/close-glyph'
 import { PercentIcon } from '../icons/single/percent-glyph'
@@ -106,7 +107,6 @@ export function TicketSeam() {
 const BITE_RADIUS = 7
 const SEAM_WIDTH = BITE_RADIUS * 2
 const HOLES = [1, 2, 3, 4, 5, 6]
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

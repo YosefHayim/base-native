@@ -1,5 +1,5 @@
 import { Platform, StyleSheet, View } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -199,8 +199,6 @@ function PartAmount({ part, words, writeAmount, numberEffect }: PartRowProps) {
   )
 }
 
-const TOUCH_HEIGHT = 44
-
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
     card: {
@@ -217,7 +215,7 @@ function createStyles(design: Design) {
       backgroundColor: design.card,
     },
     heading: {
-      minHeight: TOUCH_HEIGHT,
+      minHeight: TOUCH_SIDE,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,

@@ -51,7 +51,7 @@ import {
   splitTools,
   type ToolbarPose,
   type ToolGroup,
-} from './floating-toolbar-shape'
+} from './floating-toolbar-places'
 import { type FloatingTool, MoreTool, RowTool } from './floating-toolbar-tool'
 import {
   englishFloatingToolbarWords,

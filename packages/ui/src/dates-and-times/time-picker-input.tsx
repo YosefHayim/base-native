@@ -8,6 +8,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { Announcement } from '../device/announcement'
 import type { Corner } from '../icons/icon-shapes'
 import { StraightLines } from '../icons/straight-lines'
@@ -245,7 +246,7 @@ function PressedTimeField({
 
   return (
     <Pressable
-      accessibilityActions={ADJUST_ACTIONS}
+      accessibilityActions={CLOCK_ACTIONS}
       accessibilityHint={words.open}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
@@ -338,11 +339,7 @@ const EMPTY_CLOCK_TIME = 9 * 60
 const HOUR_HAND_LENGTH = 2.5
 const MINUTE_HAND_LENGTH = 4
 
-const ADJUST_ACTIONS = [
-  { name: 'activate' },
-  { name: 'increment' },
-  { name: 'decrement' },
-]
+const CLOCK_ACTIONS = [{ name: 'activate' }, ...ADJUST_ACTIONS]
 
 function placeHandTip(turns: number, length: number): Corner {
   const angle = turns * Math.PI * 2

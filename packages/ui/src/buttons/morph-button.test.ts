@@ -7,7 +7,7 @@ import {
   placeMorph,
   readMorphPicture,
   readTitlePicture,
-} from './morph-button-shape'
+} from './morph-button-places'
 
 const window = { width: 390, height: 800 }
 const panel = { width: 260, height: 200 }

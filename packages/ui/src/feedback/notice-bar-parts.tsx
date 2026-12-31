@@ -15,7 +15,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
 import { useDesign } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import type { IconName } from '../icons/icon'
@@ -76,7 +76,6 @@ const NOTICE_PIXELS_EACH_SECOND = 48
 const NOTICE_SHORTEST_SCROLL_MILLISECONDS = 8000
 // The lane rests on the opening before the message travels.
 const NOTICE_OPENING_HOLD_MILLISECONDS = 8000
-const MILLISECONDS_EACH_SECOND = 1000
 const ANY_LINE_COUNT = 0
 
 function ignorePress() {}
@@ -268,7 +267,7 @@ function pickMessageRoom(isMotionReduced: boolean) {
 
 function readNoticeScrollDuration(distance: number): number {
   const duration =
-    (distance / NOTICE_PIXELS_EACH_SECOND) * MILLISECONDS_EACH_SECOND
+    (distance / NOTICE_PIXELS_EACH_SECOND) * MILLISECONDS_IN_SECOND
 
   if (duration < NOTICE_SHORTEST_SCROLL_MILLISECONDS) {
     return NOTICE_SHORTEST_SCROLL_MILLISECONDS

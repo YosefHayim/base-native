@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { FULL_TURN } from '../motion/angles'
 
 export type ConfettiPattern = 'burst' | 'cannons' | 'rain'
 
@@ -58,7 +59,6 @@ const CONFETTI_SHAPES: readonly ConfettiShape[] = [
 // How quickly the air slows a thrown piece. Higher stops it sooner.
 const AIR_RESISTANCE = 3.2
 const HALF_TURN = Math.PI
-const FULL_TURN = Math.PI * 2
 const PIECE_ROOM = 24
 
 const MOMENT_COUNT = 32

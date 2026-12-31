@@ -6,6 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 import { BrandIcon } from '../icons/brand-icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -165,12 +166,11 @@ export function readStoreButtonPalette(
 }
 
 function readTouchMargin(height: number): number {
-  const missingHeight = COMFORTABLE_TOUCH_HEIGHT - height
+  const missingHeight = TOUCH_SIDE - height
 
   return Math.max(missingHeight / 2, 0)
 }
 
-const COMFORTABLE_TOUCH_HEIGHT = 44
 const BLACK = '#000000'
 const WHITE = '#ffffff'
 

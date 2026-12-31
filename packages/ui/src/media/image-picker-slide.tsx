@@ -9,6 +9,7 @@ import {
 import { design } from '../design/design'
 import { useVibration } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import {
@@ -32,7 +33,6 @@ interface PhotoSlideAreaProps {
 const MOVES_AFTER = 6
 const HOLD_MILLISECONDS = 260
 const KEY_STEP = 5
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 // Lies over the whole photo. A finger that moves sideways changes the amount, and
 // one that rests shows the photo as it was.

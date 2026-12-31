@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   DAY_ROWS,
   FREE_DAY,
@@ -14,7 +15,7 @@ import {
   STAND_GAP,
   STAND_LEG,
 } from './illustration-calendar-outlines'
-import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readShare,

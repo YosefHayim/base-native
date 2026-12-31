@@ -14,7 +14,7 @@ import {
   type PhotoGridPhoto,
   placePhotos,
   walkPhotos,
-} from './photo-grid-layout'
+} from './photo-grid-places'
 import {
   pickNextColumns,
   planZoom,

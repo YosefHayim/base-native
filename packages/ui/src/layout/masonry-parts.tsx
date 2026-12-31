@@ -26,7 +26,7 @@ import {
   type Place,
   placeBlocks,
   readColumnCount,
-} from './masonry-layout'
+} from './masonry-places'
 
 export type { MasonryColumns }
 

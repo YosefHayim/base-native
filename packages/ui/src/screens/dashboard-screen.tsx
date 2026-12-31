@@ -8,7 +8,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -426,7 +426,6 @@ function LeadingChart({ part, periodsLabel }: LeadingChartProps) {
   )
 }
 
-const TOUCH_SIDE = 44
 const SIDE_GAP = 24
 
 function createStyles(design: Design) {

@@ -1,4 +1,4 @@
-import { canCutOff } from './button-note-edges'
+import { canCutOff } from './button-note-cutter-rules'
 
 export interface NoteFrame {
   left: number
