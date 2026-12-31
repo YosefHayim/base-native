@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 import { type BubbleVariant, SharedBubbleVariant } from './bubble-variant'
 
@@ -96,12 +97,16 @@ export function Bubble({
   const styles = useStyles(createStyles)
   const chosenLook = pickBubbleLook(variant, styles)
   const chosenAlign = pickBubbleAlign(align, styles)
-  const bubbleLook = [styles.bubble, chosenAlign, chosenLook.width, style]
+  const { place, look } = splitPlace(style, [
+    styles.bubble,
+    chosenAlign,
+    chosenLook.width,
+  ])
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedBubbleVariant value={variant}>
-        <View style={bubbleLook}>{children}</View>
+        <View style={look}>{children}</View>
       </SharedBubbleVariant>
     </Entrance>
   )

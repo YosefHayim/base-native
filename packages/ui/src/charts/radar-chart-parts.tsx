@@ -18,6 +18,7 @@ import {
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { writeKnownAmount } from './chart-amounts'
 
 export interface RadarScore {
   label: string
@@ -163,9 +164,7 @@ function RadarDrawing({ scores, side, look, labelStyle }: RadarDrawingProps) {
   const scoreCount = scores.length
   const { cropTop, height } = readRadarCrop({ side, count: scoreCount, look })
 
-  const portions = scores.map(function readPortion(score) {
-    return score.portion
-  })
+  const portions = scores.map(readKnownPortion)
   const shownPortions = useGlide({
     start: listZeros(portions),
     target: portions,
@@ -211,12 +210,13 @@ function RadarDrawing({ scores, side, look, labelStyle }: RadarDrawingProps) {
           )
         })}
 
-        {scores.map(function showSpoke(score, index) {
+        {scores.map(function showSpoke(_score, index) {
           const end = readScorePlace(index, FULL_REACH)
+          const spokeName = `spoke-${index}`
 
           return (
             <Line
-              key={score.label}
+              key={spokeName}
               stroke={look.gridColor}
               strokeWidth={look.gridWidth}
               x1={shape.center}
@@ -250,9 +250,10 @@ function RadarDrawing({ scores, side, look, labelStyle }: RadarDrawingProps) {
           top: point.y - look.labelLineHeight / 2 - cropTop,
           width: shape.labelBoxWidth,
         }
+        const labelName = `label-${index}`
 
         return (
-          <Text key={score.label} numberOfLines={1} style={[labelStyle, place]}>
+          <Text key={labelName} numberOfLines={1} style={[labelStyle, place]}>
             {score.label}
           </Text>
         )
@@ -313,10 +314,20 @@ function joinRadarPoints(points: readonly RadarPoint[]): string {
 }
 
 function readScoreSummary(score: RadarScore): string {
-  const percentScale = 100
-  const percent = Math.round(score.portion * percentScale)
+  return `${score.label} ${writeKnownAmount(score.portion, writePercent)}`
+}
 
-  return `${score.label} ${percent}`
+function writePercent(portion: number): string {
+  return String(Math.round(portion * 100))
+}
+
+// The shape goes through every spoke, so an unknown score lies in the middle.
+function readKnownPortion({ portion }: RadarScore): number {
+  if (Number.isFinite(portion)) {
+    return portion
+  }
+
+  return 0
 }
 
 function readChartLabel(scores: readonly RadarScore[]): string {

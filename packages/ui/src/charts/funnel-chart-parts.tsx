@@ -18,6 +18,7 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { CrossFade } from '../motion/cross-fade'
 import type { EntrancePreset } from '../motion/entrance'
+import { writeKnownAmount } from './chart-amounts'
 import type { FormatValue } from './chart-reading'
 import {
   type FunnelStep,
@@ -58,7 +59,7 @@ export function useFunnelChart(settings: FunnelChartProps) {
     value,
     defaultValue,
     onValueChange,
-    formatValue = String,
+    formatValue: formatAmount = String,
   } = settings
   const [wantedName, changeWantedName] = useOwnValue(
     value,
@@ -77,6 +78,10 @@ export function useFunnelChart(settings: FunnelChartProps) {
     })
 
     return wantedStep ?? biggestDrop ?? measuredSteps[0]
+  }
+
+  function formatValue(amount: number) {
+    return writeKnownAmount(amount, formatAmount)
   }
 
   return {
@@ -206,6 +211,11 @@ export function FunnelBands({
   const { stepHeight, gapHeight, bandInset, bandCorner } = measures
   const [width, setWidth] = useState(0)
   const targetShares = funnel.steps.map(function readShareOfFirst(step) {
+    // A step that nobody counted has no band.
+    if (Number.isFinite(step.shareOfFirst) == false) {
+      return 0
+    }
+
     return Math.min(1, step.shareOfFirst)
   })
 

@@ -14,6 +14,7 @@ import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CrossFade } from '../motion/cross-fade'
+import { writeKnownAmount } from './chart-amounts'
 import {
   ChartLegendRow,
   LABEL_LINE_HEIGHT,
@@ -26,8 +27,10 @@ import {
   TickColumn,
   TickRow,
   UprightLines,
+  ZeroLine,
 } from './chart-axis'
 import type { ChartDrawingLook } from './chart-parts'
+import { describeChartScale } from './chart-range'
 import {
   ChartReadingMark,
   type FormatValue,
@@ -38,13 +41,11 @@ import {
   type ChartAxis,
   type ChartSeries,
   type ChartType,
-  describeScale,
   listAmounts,
   listColors,
   listLabels,
   mixScales,
   type PlotSize,
-  readPeak,
   writeTick,
 } from './chart-scale'
 import { isDrawnAsLine } from './chart-series-look'
@@ -92,7 +93,7 @@ export function ChartFrame({
   const slotCount = labels.length
   const isLine = isDrawnAsLine(type)
 
-  const targetScale = describeScale(readPeak(series, type))
+  const targetScale = describeChartScale(series, type)
   const scale = useGlide({
     start: targetScale,
     target: targetScale,
@@ -102,6 +103,7 @@ export function ChartFrame({
     width: width - SIDE_COLUMN_WIDTH,
     height: PLOT_HEIGHT,
     pad: PLOT_PAD,
+    floor: scale.floor,
     peak: scale.peak,
   }
 
@@ -188,6 +190,8 @@ export function ChartFrame({
           />
         </CrossFade>
       )}
+
+      {isMeasured && scale.floor < 0 && <ZeroLine axis={axis} size={size} />}
 
       {isMeasured && (
         <ReadingArea
@@ -335,7 +339,7 @@ function writeSummary(
 ): string {
   const summaries = series.map(function writeSeries(oneSeries) {
     const readings = oneSeries.readings.map(function writeAmount(reading) {
-      return `${reading.label} ${formatValue(reading.amount)}`
+      return `${reading.label} ${writeKnownAmount(reading.amount, formatValue)}`
     })
 
     return `${oneSeries.name}: ${readings.join(', ')}`

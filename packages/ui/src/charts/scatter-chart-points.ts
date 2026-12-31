@@ -149,6 +149,19 @@ export function describeScatterScales(
   return { across: describeCloseScale(across), up: describeCloseScale(up) }
 }
 
+// A point without one of its two numbers has no place in the plot.
+export function keepPlacedPoints(
+  groups: readonly ScatterGroup[],
+): ScatterGroup[] {
+  return groups.map(function keepKnownPoints(group) {
+    const knownPoints = group.points.filter(function hasPlace({ x, y }) {
+      return Number.isFinite(x) && Number.isFinite(y)
+    })
+
+    return { ...group, points: knownPoints }
+  })
+}
+
 // A large bubble at the edge must not reach the numbers beside the plot.
 function addBubbleRoom({ lowest, highest }: AmountEnds): AmountEnds {
   const room = (highest - lowest) * BUBBLE_ROOM
@@ -174,7 +187,9 @@ function readLargestSize(groups: readonly ScatterGroup[]): number {
 
   for (const { points } of groups) {
     for (const { size = 0 } of points) {
-      largest = Math.max(largest, size)
+      if (Number.isFinite(size)) {
+        largest = Math.max(largest, size)
+      }
     }
   }
 
@@ -183,7 +198,7 @@ function readLargestSize(groups: readonly ScatterGroup[]): number {
 
 // The area grows with the amount, so twice as much looks twice as much.
 export function readBubbleRadius(size: number | undefined, largest: number) {
-  if (size == null || largest == 0) {
+  if (size == null || Number.isFinite(size) == false || largest == 0) {
     return PLAIN_RADIUS
   }
 

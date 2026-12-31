@@ -25,6 +25,7 @@ import { useVibration } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 
 type RefreshCall = () => void | Promise<void>
@@ -115,6 +116,7 @@ export function PullBox({
   entrance,
   readyDistance,
   boxStyle,
+  style,
   columnStyle,
   openColumnStyle,
   header,
@@ -481,8 +483,10 @@ export function PullBox({
     shownColumnStyle = openColumnStyle
   }
 
+  const { place, look } = splitPlace(style, boxStyle)
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <View
         onMoveShouldSetResponder={pullHandlers.onMoveShouldSetResponder}
         onMoveShouldSetResponderCapture={
@@ -502,7 +506,7 @@ export function PullBox({
         onStartShouldSetResponderCapture={
           pullHandlers.onStartShouldSetResponderCapture
         }
-        style={boxStyle}
+        style={look}
       >
         <Animated.View style={[shownColumnStyle, travelLook]}>
           <SharedPull value={{ phase: shownPhase, cues }}>{header}</SharedPull>

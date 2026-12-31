@@ -132,7 +132,8 @@ function writeScript(heightAroundPhones: number) {
 
     // Everything around the phones already has its size. The browser counts a
     // box that changes later as a jump, also when nobody can see its edge.
-    rules.push(':has(>' + row + '){visibility:inherit!important;width:' + roomWidth + 'px!important;height:' + room.offsetHeight + 'px!important}')
+    rules.push('#stage-object:has(' + row + '){visibility:inherit!important}')
+    rules.push(':has(>' + row + '){width:' + roomWidth + 'px!important;height:' + room.offsetHeight + 'px!important}')
     rules.push(row + '{width:' + roomWidth + 'px!important;height:' + (roomHeight + ${phoneRoom.seenShadowHeight}) + 'px!important}')
     rules.push(row + '>*{width:' + rowWidth + 'px!important;height:' + roomHeight + 'px!important}')
 

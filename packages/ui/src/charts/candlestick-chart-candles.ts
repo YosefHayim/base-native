@@ -1,4 +1,5 @@
 import { type GlideChange, mixNumbers } from '../hooks/use-glide'
+import { MISSING_AMOUNT } from './chart-amounts'
 import { type DrawnBox, writeBox, writeHole } from './chart-boxes'
 import { readBarGrowth } from './chart-places'
 import { describeCloseScale } from './chart-range'
@@ -21,6 +22,7 @@ export interface CandleDay {
 }
 
 type Candle = Required<Omit<CandleDay, 'label'>>
+type Prices = Omit<Candle, 'volume'>
 
 // One day, or several that share a candle.
 export interface JoinedDays extends CandleDay {
@@ -119,10 +121,28 @@ export function joinDays(
   return candles
 }
 
+// A day without one of its prices has a gap in place of its candle.
+export function hasKnownPrices({ open, high, low, close }: Prices): boolean {
+  return [open, high, low, close].every(function isKnown(price) {
+    return Number.isFinite(price)
+  })
+}
+
 function addDay(candle: JoinedDays, day: CandleDay): JoinedDays {
+  const { firstLabel } = candle
+  const label = `${firstLabel} - ${day.label}`
+
+  if (hasKnownPrices(day) == false) {
+    return { ...candle, label }
+  }
+
+  if (hasKnownPrices(candle) == false) {
+    return { ...day, label, firstLabel }
+  }
+
   const joined: JoinedDays = {
-    firstLabel: candle.firstLabel,
-    label: `${candle.firstLabel} - ${day.label}`,
+    firstLabel,
+    label,
     open: candle.open,
     high: Math.max(candle.high, day.high),
     low: Math.min(candle.low, day.low),
@@ -133,7 +153,7 @@ function addDay(candle: JoinedDays, day: CandleDay): JoinedDays {
     return joined
   }
 
-  return { ...joined, volume: (candle.volume ?? 0) + (day.volume ?? 0) }
+  return { ...joined, volume: readVolume(candle) + readVolume(day) }
 }
 
 export function describePriceScale(days: readonly CandleDay[]) {
@@ -142,8 +162,15 @@ export function describePriceScale(days: readonly CandleDay[]) {
 
   // Math.min(...lows) fails with a very long history.
   for (const day of days) {
-    lowest = Math.min(lowest, day.low)
-    highest = Math.max(highest, day.high)
+    if (hasKnownPrices(day)) {
+      lowest = Math.min(lowest, day.low)
+      highest = Math.max(highest, day.high)
+    }
+  }
+
+  // Not one price is known.
+  if (lowest > highest) {
+    return describeCloseScale({ lowest: 0, highest: 0 })
   }
 
   return describeCloseScale({ lowest, highest })
@@ -154,10 +181,18 @@ export function readVolumePeak(days: readonly CandleDay[]): number {
   let peak = 0
 
   for (const day of days) {
-    peak = Math.max(peak, day.volume ?? 0)
+    peak = Math.max(peak, readVolume(day))
   }
 
   return peak
+}
+
+function readVolume({ volume = 0 }: CandleDay): number {
+  if (Number.isFinite(volume)) {
+    return volume
+  }
+
+  return 0
 }
 
 export function toCandle(day: CandleDay): Candle {
@@ -166,7 +201,7 @@ export function toCandle(day: CandleDay): Candle {
     high: day.high,
     low: day.low,
     close: day.close,
-    volume: day.volume ?? 0,
+    volume: readVolume(day),
   }
 }
 
@@ -181,9 +216,13 @@ export function mixCandlesMoments({
   share,
 }: GlideChange<CandlesMoment>): CandlesMoment {
   const candles = to.candles.map(function mixCandle(candle, slot) {
-    const startCandle = from.candles[slot] ?? foldCandle(candle)
+    const candleBefore = from.candles[slot]
 
-    return mixCandles({ from: startCandle, to: candle, share })
+    if (candleBefore == null || hasKnownPrices(candleBefore) == false) {
+      return mixCandles({ from: foldCandle(candle), to: candle, share })
+    }
+
+    return mixCandles({ from: candleBefore, to: candle, share })
   })
 
   return {
@@ -219,7 +258,10 @@ export function writeCandlePaths({
   const fallingVolume: string[] = []
 
   for (const [slot, targetCandle] of moment.candles.entries()) {
-    if (isSlotInSight(slot, shownWindow) == false) {
+    const isDrawn =
+      isSlotInSight(slot, shownWindow) && hasKnownPrices(targetCandle)
+
+    if (isDrawn == false) {
       continue
     }
 
@@ -379,6 +421,10 @@ export function fitInOneRow({ longestWords, room, gap }: RowRequest): boolean {
 }
 
 export function writeChange(share: number): string {
+  if (Number.isFinite(share) == false) {
+    return MISSING_AMOUNT
+  }
+
   const percent = `${Math.abs(share * 100).toFixed(2)}%`
 
   if (Number(Math.abs(share * 100).toFixed(2)) == 0) {

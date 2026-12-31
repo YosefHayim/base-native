@@ -49,12 +49,12 @@
     {
       "name": "minDate",
       "kind": "Date",
-      "notes": "The first day that can be chosen. In date-time its time counts too."
+      "notes": "The first day that can be chosen. In date-time its time counts too, and in time it is the first time of today."
     },
     {
       "name": "maxDate",
       "kind": "Date",
-      "notes": "The last day that can be chosen. In date-time its time counts too, unless it is midnight: then the whole day can be used."
+      "notes": "The last day that can be chosen. In date-time its time counts too, unless it is midnight: then the whole day can be used. In time it is the last time of today."
     },
     {
       "name": "layout",

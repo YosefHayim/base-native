@@ -9,6 +9,7 @@ import {
 
 import { Button } from '../buttons/button'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 import {
   AlertBox,
@@ -65,14 +66,15 @@ export function Alert({
 }: AlertProps) {
   const styles = useStyles(createStyles)
   const chosenLook = pickAlertLook(variant, styles)
+  const { place, look } = splitPlace(style)
 
   return (
-    <AlertBox entrance={entrance} variant={variant}>
+    <AlertBox entrance={entrance} place={place} variant={variant}>
       <AlertPlate
         actions={<AlertActions {...actions} layout={layout} />}
         layout={layout}
         plateLook={chosenLook.plate}
-        style={style}
+        style={look}
       >
         {children}
       </AlertPlate>

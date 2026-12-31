@@ -166,7 +166,12 @@
     {
       "name": "TabsTrigger children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The words of the tab. For an icon, give a label too."
+    },
+    {
+      "name": "TabsTrigger label",
+      "kind": "string",
+      "notes": "What a screen reader says. Required when the tab shows more than words."
     },
     {
       "name": "TabsTrigger style",

@@ -22,6 +22,7 @@ import {
 
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { FloatingPanel } from '../overlays/floating-panel'
 import {
   followTriggerKeys,
@@ -145,10 +146,12 @@ export function MenubarRow({ children, style, entrance }: MenubarProps) {
     stepMenu,
   }
 
+  const { place, look } = splitPlace(style)
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedBar value={barShare}>
-        <View accessibilityRole="menubar" ref={barRef} style={style}>
+        <View accessibilityRole="menubar" ref={barRef} style={look}>
           {children}
         </View>
       </SharedBar>

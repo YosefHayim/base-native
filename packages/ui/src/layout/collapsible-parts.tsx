@@ -4,6 +4,7 @@ import { Pressable, type StyleProp, View, type ViewStyle } from 'react-native'
 
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { type CollapsibleOpen, SharedCollapsibleOpen } from './collapsible-open'
 
 export interface CollapsibleProps {
@@ -58,10 +59,12 @@ export function CollapsibleBox({
     changeOpen,
   }
 
+  const { place, look } = splitPlace(style)
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedCollapsibleOpen value={openFlags}>
-        <View style={style}>{children}</View>
+        <View style={look}>{children}</View>
       </SharedCollapsibleOpen>
     </Entrance>
   )

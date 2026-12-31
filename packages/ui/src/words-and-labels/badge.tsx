@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from './text'
 
 export type BadgeVariant =
@@ -54,9 +55,11 @@ export function Badge({
   const styles = useStyles(createStyles)
   const chosenLook = pickBadgeLook(variant, styles)
 
+  const { place, look } = splitPlace(style, [styles.plate, chosenLook.plate])
+
   return (
-    <Entrance preset={entrance}>
-      <View style={[styles.plate, chosenLook.plate, style]}>
+    <Entrance preset={entrance} style={place}>
+      <View style={look}>
         <BadgeChild labelLook={chosenLook.label}>{children}</BadgeChild>
       </View>
     </Entrance>

@@ -1,5 +1,5 @@
 // One tab: the press, what a screen reader hears, and the mark before it moves.
-import { useContext, useEffect } from 'react'
+import { type ReactNode, useContext, useEffect } from 'react'
 import { Pressable, type StyleProp, View, type ViewStyle } from 'react-native'
 
 import {
@@ -10,7 +10,7 @@ import { useWords } from '../hooks/use-words'
 import { writeTabId } from './tabs-page-rules'
 import {
   isTriggerSelected,
-  type TabsTriggerProps,
+  type TabSettings,
   useIsInColumn,
   useTabs,
   useTabsList,
@@ -29,9 +29,12 @@ export function useTabPlace(value: string) {
   return { variant, isInColumn, isUnderMarker }
 }
 
-interface TabButtonProps extends TabsTriggerProps {
-  // The words of the tab. Empty when it shows more than words.
-  label: string
+interface TabButtonProps extends TabSettings {
+  children: ReactNode
+  // The name from the app, for a tab that shows an icon.
+  label?: string
+  // The words that are shown. Null when there are none.
+  shownWords: string | null
   look: StyleProp<ViewStyle>
   pressedStyle: StyleProp<ViewStyle>
   disabledStyle: StyleProp<ViewStyle>
@@ -46,6 +49,7 @@ export function TabButton({
   hasDot = false,
   words: passedWords,
   label,
+  shownWords,
   look,
   pressedStyle,
   disabledStyle,
@@ -58,11 +62,12 @@ export function TabButton({
   const isOpen = isTriggerSelected(selectedTab, value)
   const { onLayout, onPress, onPressIn, onPressOut } =
     marker.readChoiceEvents(value)
-  let spokenLabel: string | undefined
+  const tabName = label ?? shownWords
+  let unreadLabel: string | undefined
 
-  if (label != '') {
-    spokenLabel = readUnreadLabel({
-      label,
+  if (tabName != null) {
+    unreadLabel = readUnreadLabel({
+      label: tabName,
       count,
       hasDot,
       describeUnread: words.unread,
@@ -103,7 +108,7 @@ export function TabButton({
 
   return (
     <Pressable
-      accessibilityLabel={spokenLabel}
+      accessibilityLabel={unreadLabel ?? label}
       accessibilityRole="tab"
       aria-selected={isOpen}
       aria-disabled={disabled}
