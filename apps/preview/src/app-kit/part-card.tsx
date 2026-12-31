@@ -3,9 +3,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
-import { kitComponents, kitScreens } from 'touchmade-command/kit-list'
 
 import { docsColors } from '@/docs/theme/docs-colors'
+
+import { findPartTitle } from './find-part-title'
 
 interface PartCardProps {
   name: string
@@ -23,7 +24,7 @@ export function PartCard({
 }: PartCardProps) {
   const styles = useStyles(createStyles)
   const [isPointedAt, setIsPointedAt] = useState(false)
-  const title = findTitle(name)
+  const title = findPartTitle(name)
 
   function handlePress() {
     onToggle(name)
@@ -79,16 +80,6 @@ export function PartCard({
       />
     </View>
   )
-}
-
-function findTitle(name: string) {
-  const choice = [...kitComponents, ...kitScreens].find(
-    function hasName(kitChoice) {
-      return kitChoice.name == name
-    },
-  )
-
-  return choice?.title ?? name
 }
 
 function createStyles(design: Design) {

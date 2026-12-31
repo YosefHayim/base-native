@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { entrancePresets } from 'touchmade/entrance'
 
 import copy from '@/copy/design-editor.json'
@@ -29,7 +29,7 @@ export function MovementChoices({
   }
 
   return (
-    <View style={{ gap: 14 }}>
+    <View style={styles.choices}>
       <ChoiceRow
         choices={nameChoices(entrancePresets, copy.entrances)}
         chosenId={settings.entrance}
@@ -101,3 +101,9 @@ export function MovementChoices({
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  choices: {
+    gap: 14,
+  },
+})

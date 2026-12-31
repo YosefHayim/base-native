@@ -12,7 +12,8 @@ interface KitPicksProps {
 // The phone starts again with other picks, so it never stands on a screen that
 // is gone.
 export interface PhoneStart {
-  // What was just picked, so the phone shows it. Null after any other change.
+  // What was just picked or pressed on the shelf, so the phone shows it. Null
+  // after any other change.
   pickedName: string | null
   count: number
 }
@@ -114,6 +115,7 @@ export function useKitPicks({ kit, onKitChange }: KitPicksProps) {
     // Any other change after it ends the way back, so Undo never loses that one.
     canUndo: wayBack?.leadsFrom == writeAddressText(kit),
     toggle,
+    showOnPhone: startPhoneAgain,
     toggleLock,
     toggleColorMixLock,
     rollRandom,

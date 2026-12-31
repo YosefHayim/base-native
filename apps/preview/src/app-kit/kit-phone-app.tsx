@@ -9,6 +9,7 @@ import copy from '@/copy/app-kit.json'
 import { FULL_PHONE_INSETS } from '@/docs/stages/phone-stage'
 
 import { pieces, screens } from './every-kit-part'
+import { PhoneFoot } from './phone-foot'
 import { isScreenName } from './use-kit-picks'
 
 interface KitPhoneAppProps {
@@ -40,15 +41,35 @@ export function KitPhoneApp({ picks, pickedName }: KitPhoneAppProps) {
       }
 
       const scroller = phone.firstElementChild
+      const content = scroller?.firstElementChild
       // The title of the app stands before the first piece.
-      const newPiece =
-        scroller?.firstElementChild?.children[placeOfNewPiece + 1]
+      const newPiece = content?.children[placeOfNewPiece + 1]
 
-      if (placeOfNewPiece < 0 || newPiece instanceof HTMLElement == false) {
+      if (
+        placeOfNewPiece < 0 ||
+        scroller == null ||
+        content == null ||
+        newPiece instanceof HTMLElement == false
+      ) {
         return
       }
 
-      scroller?.scrollTo({ top: newPiece.offsetTop - ROOM_ABOVE_NEW_PIECE })
+      // A chart knows its height a moment later, and moves what is below it.
+      const observer = new ResizeObserver(function showNewPiece() {
+        scroller.scrollTop = newPiece.offsetTop - ROOM_ABOVE_NEW_PIECE
+      })
+
+      function stopFollowing() {
+        observer.disconnect()
+      }
+
+      observer.observe(content)
+      const timer = setTimeout(stopFollowing, SETTLE_MILLISECONDS)
+
+      return function stopAtOnce() {
+        clearTimeout(timer)
+        stopFollowing()
+      }
     },
     [placeOfNewPiece],
   )
@@ -71,11 +92,14 @@ export function KitPhoneApp({ picks, pickedName }: KitPhoneAppProps) {
         pieces={pickedPieces}
         screens={screens.filter(isPicked)}
       />
+      <PhoneFoot />
     </View>
   )
 }
 
 const ROOM_ABOVE_NEW_PIECE = 260
+// After this the phone belongs to the person who scrolls it.
+const SETTLE_MILLISECONDS = 600
 
 function EmptyPhone() {
   const styles = useStyles(createStyles)

@@ -52,7 +52,11 @@ export function KitPhone({
       style={{ transform: [{ translateX }] }}
     >
       <PhoneStage device="iphone" isFull={true} width={width}>
-        <SettingsScope settings={kit.settings} onFeel={handleFeel}>
+        <SettingsScope
+          fillsRoom={true}
+          settings={kit.settings}
+          onFeel={handleFeel}
+        >
           <Suspense fallback={<WaitingGlass />}>
             <KitPhoneApp
               key={`${startCount} ${kit.settings.entrance} ${kit.settings.speed}`}
