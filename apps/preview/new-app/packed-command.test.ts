@@ -1,4 +1,5 @@
-// Runs the npx command from the packed kit, as npm would hand it out:
+// Runs the npx command from the packed kit, as npm would hand it out. For another
+// Expo version, set EXPO_TEMPLATE too, such as expo-template-blank-typescript@sdk-55:
 // TOUCHMADE_PACKAGE=<packed kit> pnpm exec vitest run --config new-app/vitest.config.mts packed-command.test
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
@@ -12,7 +13,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 
-const EXPO_TEMPLATE = 'expo-template-blank-typescript@58.0.41'
+const EXPO_TEMPLATE =
+  process.env.EXPO_TEMPLATE ?? 'expo-template-blank-typescript@58.0.41'
 const INSTALL_MILLISECONDS = 600_000
 
 const workFolder = mkdtempSync(join(tmpdir(), 'touchmade-packed-'))
