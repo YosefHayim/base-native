@@ -1,39 +1,14 @@
 import { Image, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { CroppedImage } from 'touchmade/image-cropper'
-import words from '@/copy/pricing.json'
-import { photoFiles } from './photo-files'
-import type { Service, ServicePhoto } from './salon'
-import { type Story, writeStory } from './story'
 
-export const PHOTO_RATIO = 1.25
+import { photoFiles } from './photo-files'
+import type { Service } from './salon'
+import { type Story, writeStory } from './story'
+import words from './words.json'
+
+const PHOTO_RATIO = 1.25
 
 const OWN_COLOR = 'var(--yours)'
-
-// Where a service has no picture. The style sheet of the row mixes it.
-export const LETTER_GROUND = 'var(--letter-ground)'
-
-// The photo fills its parent. In a painted one the color of the business shines
-// through: the light and everything else is painted over it.
-export function Photo({ photo }: { photo: ServicePhoto }) {
-  if (photo.kind == 'own') {
-    return <Image source={{ uri: photo.address }} style={styles.photo} />
-  }
-
-  return (
-    <View style={styles.painted}>
-      <Image source={photoFiles[photo.name]} style={styles.photo} />
-    </View>
-  )
-}
-
-export function readPhotoRatio(photo: ServicePhoto) {
-  if (photo.kind == 'own') {
-    return photo.ratio
-  }
-
-  return PHOTO_RATIO
-}
 
 interface ServicePictureProps {
   service: Service
@@ -42,42 +17,24 @@ interface ServicePictureProps {
   radius?: number
 }
 
+// In a painted photo the color of the business shines through: the light and
+// everything else is painted over it.
 export function ServicePicture({
   service,
   width,
   height,
   radius = 12,
 }: ServicePictureProps) {
-  const { picture, name } = service
   const frame = { width, height, borderRadius: radius }
-
-  // A service without a picture carries its first letter, in the same color.
-  if (picture == null) {
-    return (
-      <View style={[styles.frame, styles.letterFrame, frame]}>
-        <Text style={[styles.letter, { fontSize: Math.min(height * 0.5, 72) }]}>
-          {name.slice(0, 1)}
-        </Text>
-      </View>
-    )
-  }
-
-  const { photo, crop } = picture
   const photoWidth = Math.max(width, height * PHOTO_RATIO)
   const fill = { width: photoWidth, height: photoWidth / PHOTO_RATIO }
 
   return (
     <View style={[styles.frame, frame]}>
       <View style={fill}>
-        {crop == null && <Photo photo={photo} />}
-        {crop != null && (
-          <CroppedImage
-            photoRatio={readPhotoRatio(photo)}
-            picture={<Photo photo={photo} />}
-            style={fill}
-            value={crop}
-          />
-        )}
+        <View style={styles.painted}>
+          <Image source={photoFiles[service.photo]} style={styles.photo} />
+        </View>
       </View>
     </View>
   )
@@ -122,14 +79,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     borderCurve: 'continuous',
-  },
-  letterFrame: {
-    backgroundColor: LETTER_GROUND,
-  },
-  letter: {
-    color: design.primaryInk,
-    fontWeight: '600',
-    letterSpacing: -1,
   },
   chosen: {
     flexDirection: 'row',
