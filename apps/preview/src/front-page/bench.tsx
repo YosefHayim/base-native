@@ -1,30 +1,23 @@
-import { lazy, type PointerEvent, Suspense, useState } from 'react'
+import { type PointerEvent, useState } from 'react'
 import { Button } from 'touchmade/button'
 import { ConfirmSlider } from 'touchmade/confirm-slider'
 import type { Corners } from 'touchmade/design'
 import { Dial } from 'touchmade/dial'
 import { Liquid } from 'touchmade/press-movements/liquid'
-import { SuccessScreen } from 'touchmade/success-screen'
 import { Switch } from 'touchmade/switch'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import { PhoneStage } from '@/docs/stages/phone-stage'
 
+import { BenchScreens } from './bench-screens'
 import { writeHueColor } from './brand-hue'
 import { FeelKeyRules, feelKeys } from './feel-keys'
-import { SignInTry } from './sign-in-try'
 import { useFirstSweep } from './use-first-sweep'
 import { usePulse } from './use-pulse'
 import words from './words.json'
 
 const { bench, call } = words
-
-const CallTry = lazy(async function loadCall() {
-  const part = await import('./call-try')
-
-  return { default: part.CallTry }
-})
 
 // How far the phone turns towards the pointer, in degrees from side to side.
 const TILT_DEGREES = 10
@@ -206,21 +199,12 @@ export function Bench({ look, onLookChange }: BenchProps) {
             isFull={screen == 'call' && isPaid == false}
             width={240}
           >
-            {isPaid == false && screen == 'signIn' && (
-              <SignInTry movement={movement} />
-            )}
-            {isPaid == false && screen == 'call' && (
-              <Suspense fallback={null}>
-                <CallTry onClose={showSignIn} />
-              </Suspense>
-            )}
-            {isPaid && (
-              <SuccessScreen
-                line={bench.paidLine}
-                onDone={showSignIn}
-                title={bench.paidTitle}
-              />
-            )}
+            <BenchScreens
+              chosenTab={screen}
+              isPaid={isPaid}
+              movement={movement}
+              onSignIn={showSignIn}
+            />
           </PhoneStage>
         </div>
       </div>
