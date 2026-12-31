@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { useWindowDimensions } from 'react-native'
 
 import type { BenchBoxProps } from './bench-box'
+import { LOWEST_WINDOW_FOR_BOTH, STAGE_HEIGHT_ON_PHONE } from './sticky-stage'
 
 // React Native styles have no sticky position and no height of the window, so
 // the web versions are plain divs.
@@ -32,11 +33,6 @@ export function StickyTabs({ children }: BenchBoxProps) {
 
   return <div style={stickyTabs}>{children}</div>
 }
-
-// A phone on its side. A stage that stays would leave no room for the choices.
-const LOWEST_WINDOW_FOR_BOTH = 520
-
-const STAGE_HEIGHT_ON_PHONE = 'clamp(300px, 47vh, 480px)'
 
 const stickyTabs: CSSProperties = {
   position: 'sticky',

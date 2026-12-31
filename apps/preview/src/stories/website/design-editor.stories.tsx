@@ -132,6 +132,13 @@ async function waitsForAFullColor({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText(copy.ownColorProblem)).toBeVisible()
   await expect(findPlate(book)).toHaveStyle({ backgroundColor: BLACK })
 
+  // Another tab doesn't take away what is only half typed.
+  await userEvent.click(canvas.getByRole('tab', { name: copy.movementTab }))
+  await userEvent.click(canvas.getByRole('tab', { name: copy.lookTab }))
+  await expect(canvas.getByPlaceholderText(copy.ownColorHint)).toHaveValue(
+    'red',
+  )
+
   await userEvent.clear(ownColor)
   await userEvent.type(ownColor, '2563EB')
   await expect(canvas.queryByText(copy.ownColorProblem)).toBeNull()
@@ -164,6 +171,10 @@ async function walksWithTheArrows({ canvas, userEvent }: PlayStep) {
   await userEvent.keyboard('{ArrowRight}')
   await expect(square).toBeChecked()
   await expect(square).toHaveFocus()
+
+  // With Alt they belong to the browser, which goes back a page.
+  await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}')
+  await expect(square).toBeChecked()
 
   // One stop for each setting, however many choices it has.
   await userEvent.tab()

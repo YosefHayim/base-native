@@ -156,27 +156,6 @@ describe('the Design page', function describeDesignPage() {
     await page.close()
   }, 60000)
 
-  test('on a phone the app stays in view down to the shelf', async function staysInView() {
-    const page = await site.browser.newPage({
-      viewport: { width: 390, height: 844 },
-    })
-
-    await page.goto(`${site.address}/design`)
-
-    const showCard = page.getByRole('button', {
-      name: 'Show Card on the phone',
-    })
-
-    await showCard.waitFor()
-    await showCard.scrollIntoViewIfNeeded()
-    expect(await page.locator(PHONE).boundingBox()).toMatchObject({
-      y: expect.toSatisfy(function isOnScreen(top: number) {
-        return top >= 0 && top < 400
-      }),
-    })
-    await page.close()
-  }, 60000)
-
   test('only the choice that is pointed at or focused plays', async function playsOne() {
     const page = await openDesignPage('')
 

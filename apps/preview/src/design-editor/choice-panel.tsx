@@ -47,14 +47,18 @@ export function ChoicePanel({
   const { settings, picks } = kit
 
   const choices = (
-    <View style={[styles.choices, isBesidePhone && styles.choicesInPanel]}>
-      {shownPart == 'look' && (
+    <View
+      id="design-choices"
+      style={[styles.choices, isBesidePhone && styles.choicesInPanel]}
+    >
+      {/* It only hides, so a color that is half typed is still there. */}
+      <View style={shownPart != 'look' && styles.hidden}>
         <LookChoices
           paint={paint}
           settings={settings}
           onSettingsChange={onSettingsChange}
         />
-      )}
+      </View>
 
       {shownPart == 'movement' && (
         <MovementChoices
@@ -92,11 +96,18 @@ export function ChoicePanel({
 
   const top = (
     <View style={[styles.top, isBesidePhone && styles.topInPanel]}>
-      <TextTabs
-        chosenName={shownPart}
-        tabs={panelParts}
-        onChoose={setShownPart}
-      />
+      {/* On the narrowest phone the tabs scroll, so Reset stays whole. */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.tabsRoom}
+      >
+        <TextTabs
+          chosenName={shownPart}
+          tabs={panelParts}
+          onChoose={setShownPart}
+        />
+      </ScrollView>
       <ResetButton settings={settings} onSettingsChange={onSettingsChange} />
     </View>
   )
@@ -168,6 +179,13 @@ function createStyles(design: Design) {
       gap: 8,
       paddingVertical: 10,
       backgroundColor: design.background,
+    },
+    tabsRoom: {
+      flexGrow: 0,
+      flexShrink: 1,
+    },
+    hidden: {
+      display: 'none',
     },
     topInPanel: {
       paddingStart: 10,

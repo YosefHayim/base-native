@@ -41,11 +41,14 @@ export function ChoiceRow<Id extends string>({
   const tileWidth: `${number}%` = `${100 / choicesInLine}%`
 
   function handleKeyDown(keyEvent: KeyDownEvent) {
-    const nextChoice = pickNextChoice(
-      choices,
-      chosenId,
-      keyEvent.nativeEvent.key,
-    )
+    const { key, altKey, ctrlKey, metaKey } = keyEvent.nativeEvent
+
+    // The browser goes back a page with these.
+    if (altKey || ctrlKey || metaKey) {
+      return
+    }
+
+    const nextChoice = pickNextChoice(choices, chosenId, key)
 
     if (nextChoice == null) {
       return

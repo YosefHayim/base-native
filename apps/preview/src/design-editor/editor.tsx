@@ -117,11 +117,11 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
       )}
 
       {isMeasured && isWide == false && (
-        <View>
+        <View id="narrow-bench">
           <StickyStage>{stage}</StickyStage>
           {panel}
           {/* The phone is still in view here, and shows what is pressed. */}
-          <View style={styles.shelfBelow}>
+          <View id="design-shelf" style={styles.shelfBelow}>
             <KitSection line={kitCopy.pickedLine} title={kitCopy.pickedTitle}>
               {pickedShelf}
             </KitSection>
