@@ -80,7 +80,9 @@ interface PressState {
 // The plate of a button, its movement and the press: most of the work of a button.
 // memo skips all of it when no prop is new, so a page with hundreds of buttons
 // stays quick. Never pass the label, the icon, the mark or the style as a prop:
-// they are new in nearly every drawing, and memo would skip nothing.
+// they are new in nearly every drawing, and memo would skip nothing. One prop can
+// still be new each time: an onLongPress that an app writes inline, or the one a
+// tooltip always gives its button. Such a button is drawn whole, as before.
 export const PressableBox = memo(function PressableBox({
   plate,
   movement: Movement,
