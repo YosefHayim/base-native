@@ -25,6 +25,7 @@ import {
   type ConversationWords,
   useConversationWords,
 } from './conversation-screen-words'
+import { useKeyboardFit } from './keyboard-fit'
 import { MessageList } from './message-list'
 import type { MessageListProps } from './message-list-parts'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
@@ -111,6 +112,7 @@ function OneConversation({
   const [chosenId, setChosenId] = useState<string | null>(null)
   const [answered, setAnswered] = useState<ConversationMessage | null>(null)
   const { person, status, group, typingNames } = messageSettings
+  const { keyboardOffset, bottomRoom } = useKeyboardFit(insets.bottom)
 
   function startAnswer(message: ConversationMessage) {
     setAnswered(message)
@@ -132,7 +134,7 @@ function OneConversation({
     <KeyboardAvoidingView
       behavior="padding"
       // The keyboard covers the home line, so its room isn't kept twice.
-      keyboardVerticalOffset={-insets.bottom}
+      keyboardVerticalOffset={keyboardOffset}
       style={[styles.screen, { paddingTop: insets.top }, style]}
     >
       {insteadOfBar}
@@ -160,7 +162,7 @@ function OneConversation({
         onAnswer={startAnswer}
       />
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + 8 }]}>
+      <View style={[styles.footer, { paddingBottom: bottomRoom + 8 }]}>
         {status == 'offline' && (
           <View style={styles.offline}>
             <CloudIcon color={design.mutedForeground} height={16} width={16} />

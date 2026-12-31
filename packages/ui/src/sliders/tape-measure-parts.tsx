@@ -22,10 +22,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -107,6 +107,7 @@ interface TapeState {
   numberEffect: NumberEffect | undefined
   formatTick: (value: number) => string
   // Everything the stage needs to be pulled, pressed and read aloud.
+  disabled: boolean
   stageProps: object
   frameTouches: object
 }
@@ -122,6 +123,7 @@ const SharedTape = createContext<TapeState>({
   unitLabel: '',
   numberEffect: undefined,
   formatTick: String,
+  disabled: false,
   stageProps: {},
   frameTouches: {},
 })
@@ -487,6 +489,7 @@ export function TapeMeasureRoot({
     unitLabel,
     numberEffect,
     formatTick,
+    disabled,
     stageProps,
     frameTouches,
   }
@@ -554,22 +557,24 @@ export function TapeMeasureTape({
   const isVertical = shown.layout == 'vertical'
 
   return (
-    <View {...shown.frameTouches}>
-      <View {...shown.stageProps} style={[style, isVertical && uprightStyle]}>
-        <View aria-hidden={true} style={styles.drawing}>
-          <TapeDrawing
-            accent={accent}
-            formatTick={shown.formatTick}
-            isRightToLeft={shown.isRightToLeft}
-            layout={shown.layout}
-            length={shown.length}
-            majorEvery={shown.majorEvery}
-            position={shown.position}
-            step={shown.step}
-          />
+    <BackSwipeHold disabled={shown.disabled}>
+      <View {...shown.frameTouches}>
+        <View {...shown.stageProps} style={[style, isVertical && uprightStyle]}>
+          <View aria-hidden={true} style={styles.drawing}>
+            <TapeDrawing
+              accent={accent}
+              formatTick={shown.formatTick}
+              isRightToLeft={shown.isRightToLeft}
+              layout={shown.layout}
+              length={shown.length}
+              majorEvery={shown.majorEvery}
+              position={shown.position}
+              step={shown.step}
+            />
+          </View>
         </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

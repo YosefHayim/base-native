@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { Entrance } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
@@ -58,62 +59,64 @@ export function VideoTrimmer(settings: VideoTrimmerProps) {
             )}
           </View>
 
-          <View {...trimmer.frameTouches}>
-            <View
-              {...trimmer.pictureTouches}
-              onLayout={trimmer.measureFilm}
-              style={[styles.touchArea, isLocked && styles.locked]}
-            >
-              <View style={styles.track}>
-                <Film
-                  duration={duration}
-                  frames={frames}
-                  range={range}
-                  renderFrame={renderFrame}
-                  width={filmWidth}
-                />
+          <BackSwipeHold disabled={isLocked}>
+            <View {...trimmer.frameTouches}>
+              <View
+                {...trimmer.pictureTouches}
+                onLayout={trimmer.measureFilm}
+                style={[styles.touchArea, isLocked && styles.locked]}
+              >
+                <View style={styles.track}>
+                  <Film
+                    duration={duration}
+                    frames={frames}
+                    range={range}
+                    renderFrame={renderFrame}
+                    width={filmWidth}
+                  />
 
-                {trimmer.isLengthKnown && (
-                  <>
-                    <View
-                      style={[styles.chosenPart, trimmer.chosenPartPlace]}
-                    />
+                  {trimmer.isLengthKnown && (
+                    <>
+                      <View
+                        style={[styles.chosenPart, trimmer.chosenPartPlace]}
+                      />
 
-                    <FilmHandle
-                      {...movable}
-                      handle="start"
-                      held={heldPart?.part == 'start'}
-                      label={words.start}
-                      limits={{ start: 0, end: range.end }}
-                      onFocus={trimmer.chooseStart}
-                      onStep={trimmer.stepStart}
-                      seconds={range.start}
-                    />
-                    <Playhead
-                      {...movable}
-                      filmWidth={filmWidth}
-                      hidden={isHandleHeld || isLocked}
-                      label={words.playhead}
-                      limits={range}
-                      onStep={trimmer.stepPlayhead}
-                      playing={trimmer.isPlaying}
-                      seconds={trimmer.shownPosition}
-                    />
-                    <FilmHandle
-                      {...movable}
-                      handle="end"
-                      held={heldPart?.part == 'end'}
-                      label={words.end}
-                      limits={{ start: range.start, end: duration }}
-                      onFocus={trimmer.chooseEnd}
-                      onStep={trimmer.stepEnd}
-                      seconds={range.end}
-                    />
-                  </>
-                )}
+                      <FilmHandle
+                        {...movable}
+                        handle="start"
+                        held={heldPart?.part == 'start'}
+                        label={words.start}
+                        limits={{ start: 0, end: range.end }}
+                        onFocus={trimmer.chooseStart}
+                        onStep={trimmer.stepStart}
+                        seconds={range.start}
+                      />
+                      <Playhead
+                        {...movable}
+                        filmWidth={filmWidth}
+                        hidden={isHandleHeld || isLocked}
+                        label={words.playhead}
+                        limits={range}
+                        onStep={trimmer.stepPlayhead}
+                        playing={trimmer.isPlaying}
+                        seconds={trimmer.shownPosition}
+                      />
+                      <FilmHandle
+                        {...movable}
+                        handle="end"
+                        held={heldPart?.part == 'end'}
+                        label={words.end}
+                        limits={{ start: range.start, end: duration }}
+                        onFocus={trimmer.chooseEnd}
+                        onStep={trimmer.stepEnd}
+                        seconds={range.end}
+                      />
+                    </>
+                  )}
+                </View>
               </View>
             </View>
-          </View>
+          </BackSwipeHold>
 
           <View
             style={[

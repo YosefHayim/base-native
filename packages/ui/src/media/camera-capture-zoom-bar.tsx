@@ -11,6 +11,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -185,30 +186,32 @@ export function CameraZoomBar({
   }
 
   return (
-    <View {...frameTouches}>
-      <View
-        {...pictureTouches}
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        accessible={true}
-        aria-valuemax={lastPlace}
-        aria-valuemin={0}
-        aria-valuenow={nearestPlace}
-        aria-valuetext={steps[nearestPlace]?.label}
-        onAccessibilityAction={handleAction}
-        onKeyDown={handleKeyDown}
-        role="slider"
-        style={styles.bar}
-        tabIndex={0}
-      >
-        <Animated.View
-          pointerEvents="none"
-          style={[styles.thumb, { transform: [{ translateX: thumbShift }] }]}
-        />
-        {steps.map(renderStep)}
+    <BackSwipeHold disabled={disabled}>
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          accessible={true}
+          aria-valuemax={lastPlace}
+          aria-valuemin={0}
+          aria-valuenow={nearestPlace}
+          aria-valuetext={steps[nearestPlace]?.label}
+          onAccessibilityAction={handleAction}
+          onKeyDown={handleKeyDown}
+          role="slider"
+          style={styles.bar}
+          tabIndex={0}
+        >
+          <Animated.View
+            pointerEvents="none"
+            style={[styles.thumb, { transform: [{ translateX: thumbShift }] }]}
+          />
+          {steps.map(renderStep)}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 
@@ -230,6 +233,9 @@ function createStyles(design: Design) {
   const styles = StyleSheet.create({
     bar: {
       outlineColor: design.viewerInk,
+      // As wide as its steps. The row that holds off the iPhone's back swipe
+      // would be as wide as the screen around a bar that stretches.
+      alignSelf: 'center',
       flexDirection: 'row',
       padding: BAR_PADDING,
       borderRadius: STEP_HEIGHT / 2 + BAR_PADDING,
