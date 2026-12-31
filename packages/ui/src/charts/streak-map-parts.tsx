@@ -153,7 +153,7 @@ export function useStreakMap(
 
     const date = longDate.format(day)
 
-    if (amount == null) {
+    if (amount == null || Number.isNaN(amount)) {
       return words.noRecordOnDay(date)
     }
 

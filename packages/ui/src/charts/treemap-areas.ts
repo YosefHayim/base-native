@@ -89,6 +89,10 @@ export const NAME_PADDING = 8
 const NAME_LINE = 18
 
 export function readPartAmount({ amount, parts = [] }: TreemapPart): number {
+  if (amount != null && Number.isFinite(amount) == false) {
+    return 0
+  }
+
   if (amount != null) {
     return Math.max(0, amount)
   }

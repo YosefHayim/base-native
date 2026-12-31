@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
+import { ArrowUpIcon } from 'touchmade/icons/arrow-up'
 import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/tabs.json'
@@ -106,6 +107,38 @@ async function swipeToTheLeftPage({ canvas }: PlayStep) {
       canvas.getByRole('tab', { name: 'News, new' }),
     ).toHaveAttribute('aria-selected', 'true')
   })
+}
+
+const WORDS_AND_A_NUMBER = ['Step ', 2]
+
+function IconTabs() {
+  return (
+    <Tabs defaultValue="photos" entrance="none">
+      <TabsList>
+        <TabsTrigger label="Photos" value="photos">
+          <ArrowUpIcon />
+        </TabsTrigger>
+        <TabsTrigger count={3} label="Letters" value="letters">
+          <ArrowUpIcon />
+        </TabsTrigger>
+        <TabsTrigger value="step">{WORDS_AND_A_NUMBER}</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  )
+}
+
+async function hearTheNames({ canvas }: PlayStep) {
+  const [photos, letters, step] = canvas.getAllByRole('tab')
+
+  await expect(photos).toHaveAccessibleName('Photos')
+  await expect(letters).toHaveAccessibleName('Letters, 3 unread')
+  await expect(step).toHaveAccessibleName(expect.stringContaining('Step 2'))
+  await expect(step).toHaveTextContent('Step 2')
+}
+
+export const ATabWithAnIconSaysItsName: Story = {
+  play: hearTheNames,
+  render: IconTabs,
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July']

@@ -21,7 +21,7 @@
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "The size and corners of the box. In a row, flex: 1 takes the room that is left."
     },
     {
       "name": "entrance",

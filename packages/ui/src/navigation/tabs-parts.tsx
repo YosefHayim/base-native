@@ -1,5 +1,5 @@
 // What the pieces of tabs share. How they look is in tabs.tsx.
-import { Children, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import type { Animated, StyleProp, ViewStyle } from 'react-native'
 
 import type { UnreadCountWords } from '../buttons/unread-count-words'
@@ -33,9 +33,17 @@ export interface TabsListProps {
   drop?: TabDrop
 }
 
-export interface TabsTriggerProps {
+type Words = string | number
+
+// Words name a tab. An icon can't, so it needs a name for screen readers.
+type TabFace =
+  | { children: Words | readonly Words[]; label?: string }
+  | { children: ReactNode; label: string }
+
+export type TabsTriggerProps = TabSettings & TabFace
+
+export interface TabSettings {
   value: string
-  children: ReactNode
   style?: StyleProp<ViewStyle>
   disabled?: boolean
   count?: number | null
@@ -103,18 +111,4 @@ export function isTriggerSelected(
   triggerTab: string,
 ): boolean {
   return selectedTab == triggerTab
-}
-
-// "Step {number}" arrives as two parts. Empty when there is more than words.
-export function readPlainWords(children: ReactNode): string {
-  const parts = Children.toArray(children)
-  const hasOnlyWords = parts.every(function isWord(part) {
-    return typeof part == 'string' || typeof part == 'number'
-  })
-
-  if (hasOnlyWords) {
-    return parts.join('')
-  }
-
-  return ''
 }

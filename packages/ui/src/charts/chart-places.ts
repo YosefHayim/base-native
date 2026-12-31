@@ -1,6 +1,6 @@
 import { keepBetween } from '../device/keep-between'
 import { mixNumbers } from '../hooks/use-glide'
-import type { ChartPoint } from './chart-curve'
+import { type ChartPoint, hasKnownHeight, splitAtGaps } from './chart-curve'
 import type { ChartMoment } from './chart-moment'
 import {
   type ChartAxis,
@@ -9,8 +9,8 @@ import {
   readAmountY,
   readSlotCenter,
   type SeriesAmounts,
-  sumOfSlot,
 } from './chart-scale'
+import { readStackStart } from './chart-stack'
 
 interface PointsRequest {
   amounts: readonly number[]
@@ -147,7 +147,7 @@ export function writeStepsPath(
     ]
   })
 
-  return writeLinePath(corners)
+  return splitAtGaps(corners).map(writeLinePath).join(' ')
 }
 
 export function placeDots({
@@ -158,7 +158,7 @@ export function placeDots({
   return moment.amounts.flatMap(function placeSeriesDots(amounts, seriesIndex) {
     const points = placePoints({ amounts, size, fromEdgeToEdge })
 
-    return points.map(function placeDot(point, slot) {
+    const dots = points.map(function placeDot(point, slot) {
       return {
         ...point,
         name: `${seriesIndex}-${slot}`,
@@ -166,6 +166,8 @@ export function placeDots({
         growth: readDotGrowth(moment.parts.dots.reach, point.x / size.width),
       }
     })
+
+    return dots.filter(hasKnownHeight)
   })
 }
 
@@ -219,9 +221,9 @@ export function placeBars({
     const besidePlace = seriesIndex * (besideThickness + gap)
     const seriesBelow = amounts.slice(0, seriesIndex)
 
-    return seriesAmounts.map(function placeOneBar(amount, slot) {
+    const bars = seriesAmounts.map(function placeOneBar(amount, slot) {
       const groupStart = slotRoom * slot + (slotRoom - groupThickness) / 2
-      const amountBelow = sumOfSlot(seriesBelow, slot) * stacking
+      const amountBelow = readStackStart(seriesBelow, slot, amount) * stacking
       const growth = readBarGrowth({
         reach: moment.parts.bars.reach,
         slot,
@@ -240,6 +242,10 @@ export function placeBars({
       )
 
       return { ...box, name: `${seriesIndex}-${slot}`, seriesIndex }
+    })
+
+    return bars.filter(function hasKnownAmount(_bar, slot) {
+      return Number.isFinite(seriesAmounts[slot])
     })
   })
 }
@@ -260,16 +266,26 @@ export function readRoom(axis: ChartAxis, size: PlotSize): number {
 
 function drawBarBox(bar: BarPlace, axis: ChartAxis, size: PlotSize): BarBox {
   if (axis == 'horizontal') {
-    const x = readAmountX(bar.fromAmount, size)
-    const end = readAmountX(bar.toAmount, size)
+    const from = readAmountX(bar.fromAmount, size)
+    const to = readAmountX(bar.toAmount, size)
 
-    return { x, y: bar.start, width: end - x, height: bar.thickness }
+    return {
+      x: Math.min(from, to),
+      y: bar.start,
+      width: Math.abs(to - from),
+      height: bar.thickness,
+    }
   }
 
-  const y = readAmountY(bar.toAmount, size)
-  const bottom = readAmountY(bar.fromAmount, size)
+  const from = readAmountY(bar.fromAmount, size)
+  const to = readAmountY(bar.toAmount, size)
 
-  return { x: bar.start, y, width: bar.thickness, height: bottom - y }
+  return {
+    x: bar.start,
+    y: Math.min(from, to),
+    width: bar.thickness,
+    height: Math.abs(to - from),
+  }
 }
 
 // The label of a reading stands after its line, or before it near the end.

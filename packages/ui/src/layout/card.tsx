@@ -9,6 +9,7 @@ import {
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 
 interface CardProps {
@@ -49,10 +50,11 @@ interface CardFooterProps {
 
 export function Card({ children, style, entrance }: CardProps) {
   const styles = useStyles(createStyles)
+  const { place, look } = splitPlace(style, styles.card)
 
   return (
-    <Entrance preset={entrance} style={styles.fill}>
-      <View style={[styles.card, style]}>{children}</View>
+    <Entrance preset={entrance} style={[styles.fill, place]}>
+      <View style={look}>{children}</View>
     </Entrance>
   )
 }
