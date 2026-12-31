@@ -40,12 +40,8 @@ export function TryOut({ felt }: TryOutProps) {
     <View aria-label={copy.tryOut} role="group" style={styles.card}>
       <View style={styles.column}>
         <Metric
-          change={null}
           figure={`$${paidToday.toLocaleString('en-US')}`}
           label={copy.paidToday}
-          line={null}
-          mark={null}
-          menu={null}
         />
 
         <Button label={copy.takePayment} onPress={takePayment} />

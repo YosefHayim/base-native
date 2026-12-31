@@ -20,7 +20,6 @@ export function FileUploadCardPicture() {
         onRemove={leaveUploadPress}
         onRetry={leaveUploadPress}
         prompt={copy.prompt}
-        retryLabel={copy.retry}
       />
     </FittedCardPicture>
   )
@@ -44,7 +43,6 @@ const notesFile = {
   byteCount: notesByteCount,
   progress: notesProgress,
   status: 'uploading',
-  statusLabel: copy.uploading,
 } satisfies UploadFile
 
 const notesUpload = [notesFile] satisfies readonly UploadFile[]

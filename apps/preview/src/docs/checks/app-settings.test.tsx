@@ -51,12 +51,8 @@ function writeScreen(screen: ReactNode) {
 function showMetric(numberEffect?: 'none' | 'roll') {
   return (
     <Metric
-      change={null}
       figure="1240"
       label="Paid today"
-      line={null}
-      mark={null}
-      menu={null}
       {...(numberEffect != null && { numberEffect })}
     />
   )

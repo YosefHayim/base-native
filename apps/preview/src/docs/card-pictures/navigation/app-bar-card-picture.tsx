@@ -31,23 +31,14 @@ const styles = StyleSheet.create({
 const inboxCommands: readonly AppBarCommand[] = [
   {
     icon: 'search',
-    disabled: false,
     label: copy.search,
-    name: 'search',
-    onPress: null,
   },
   {
     icon: 'plus',
-    disabled: false,
     label: copy.add,
-    name: 'add',
-    onPress: null,
   },
   {
     icon: 'ellipsis',
-    disabled: false,
     label: copy.more,
-    name: 'more',
-    onPress: null,
   },
 ]

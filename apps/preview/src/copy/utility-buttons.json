@@ -47,7 +47,7 @@
   "darkCloseApi": "variant=\"dark\"",
   "installCommand": "npx touchmade add utility-buttons",
   "manualImport": "import { UtilityButton } from 'touchmade/utility-buttons'",
-  "codeSample": "import { UtilityButton, UtilityCloseButton } from 'touchmade/utility-buttons'\n\nexport function UtilityButtonsSample() {\n  return (\n    <>\n      <UtilityButton action=\"copy\" label=\"Copy\" />\n      <UtilityCloseButton variant=\"dark\" label=\"Close\" />\n    </>\n  )\n}",
+  "codeSample": "import { UtilityButton, UtilityCloseButton } from 'touchmade/utility-buttons'\n\nexport function UtilityButtonsSample() {\n  return (\n    <>\n      <UtilityButton action=\"copy\" />\n      <UtilityCloseButton variant=\"dark\" />\n    </>\n  )\n}",
   "api": [
     {
       "name": "action",
@@ -57,7 +57,7 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Required. Names the icon button for screen readers."
+      "notes": "Names the icon button for screen readers. Default: the name of its action, such as \"Copy\". Write your own when the same button stands there more than once: \"Edit\" on every row sounds the same, \"Edit the bread order\" does not."
     },
     {
       "name": "variant",
@@ -97,7 +97,7 @@
     {
       "name": "UtilityCloseButton label",
       "kind": "string",
-      "notes": "Required. Names the close button for screen readers."
+      "notes": "Names the close button for screen readers. Default \"Close\"."
     },
     {
       "name": "UtilityCloseButton size",

@@ -33,11 +33,7 @@ export const codeBlockPlayground = createPlayground({
       <CodeBlockHeader>
         <CodeBlockTitle>{copy.blockTitle}</CodeBlockTitle>
         <CodeBlockActions>
-          <CodeBlockCopyButton
-            copiedLabel={copy.copiedWord}
-            label={copy.copyWord}
-            value={copy.sampleCode}
-          />
+          <CodeBlockCopyButton />
         </CodeBlockActions>
       </CodeBlockHeader>
       <CodeBlockContent lineNumbers={true}>

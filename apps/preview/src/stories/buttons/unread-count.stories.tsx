@@ -12,11 +12,11 @@ interface NarrowScreenProps {
 }
 
 const tabs: readonly TabBarTab[] = [
-  { name: 'home', label: 'Home', icon: 'home', count: 128, hasDot: false },
-  { name: 'search', label: 'Find', icon: 'search', count: null, hasDot: false },
-  { name: 'saved', label: 'Saved', icon: 'heart', count: null, hasDot: false },
-  { name: 'orders', label: 'Orders', icon: 'bag', count: null, hasDot: false },
-  { name: 'inbox', label: 'Inbox', icon: 'mail', count: 128, hasDot: false },
+  { name: 'home', label: 'Home', icon: 'home', count: 128 },
+  { name: 'search', label: 'Find', icon: 'search' },
+  { name: 'saved', label: 'Saved', icon: 'heart' },
+  { name: 'orders', label: 'Orders', icon: 'bag' },
+  { name: 'inbox', label: 'Inbox', icon: 'mail', count: 128 },
 ]
 
 function NarrowScreen({ direction }: NarrowScreenProps) {

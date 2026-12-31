@@ -26,28 +26,22 @@ const styles = StyleSheet.create({
 
 const appTabs: readonly TabBarTab[] = [
   {
-    count: null,
-    hasDot: false,
     icon: 'menu',
     label: copy.homeLabel,
     name: 'home',
   },
   {
-    count: null,
-    hasDot: false,
     icon: 'search',
     label: copy.searchLabel,
     name: 'search',
   },
   {
     count: 3,
-    hasDot: false,
     icon: 'warning',
     label: copy.alertsLabel,
     name: 'alerts',
   },
   {
-    count: null,
     hasDot: true,
     icon: 'ellipsis',
     label: copy.moreLabel,

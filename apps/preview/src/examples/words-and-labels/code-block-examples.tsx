@@ -54,12 +54,7 @@ function CodeBlockExample({ size, variant }: CodeBlockExampleProps) {
       <CodeBlockHeader>
         <CodeBlockTitle>{copy.blockTitle}</CodeBlockTitle>
         <CodeBlockActions>
-          <CodeBlockCopyButton
-            copiedLabel={copy.copiedWord}
-            label={copy.copyWord}
-            onCopy={copyOnDevice}
-            value={copy.sampleCode}
-          />
+          <CodeBlockCopyButton onCopy={copyOnDevice} />
         </CodeBlockActions>
       </CodeBlockHeader>
 

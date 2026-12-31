@@ -6,9 +6,6 @@ export function MetricPiece() {
       change={{ amount: '12%', comparison: 'last week', trend: 'positive' }}
       figure="$2,480"
       label="Sales this week"
-      line={null}
-      mark={null}
-      menu={null}
     />
   )
 }

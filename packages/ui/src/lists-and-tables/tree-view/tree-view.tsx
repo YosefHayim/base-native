@@ -13,18 +13,19 @@ import { Text } from '../../words-and-labels/text/text'
 import { TreeBranchRow } from './parts'
 
 export interface TreeBranch {
-  children: readonly TreeBranch[]
+  children?: readonly TreeBranch[]
   label: string
-  mark: string | null
+  // A small letter before the label.
+  mark?: string | null
 }
 
 export type TreeSize = 'sm' | 'md'
 
 interface TreeViewProps {
   branches: readonly TreeBranch[]
-  size: TreeSize
-  showConnectors: boolean
-  showMarks: boolean
+  size?: TreeSize
+  showConnectors?: boolean
+  showMarks?: boolean
   defaultOpen?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -32,9 +33,9 @@ interface TreeViewProps {
 
 export function TreeView({
   branches,
-  size,
-  showConnectors,
-  showMarks,
+  size = 'md',
+  showConnectors = false,
+  showMarks = true,
   defaultOpen = false,
   style,
   entrance,
@@ -50,7 +51,7 @@ export function TreeView({
     connector = <View style={styles.connector} />
   }
 
-  function showMark(mark: string | null) {
+  function showMark({ mark }: TreeBranch) {
     if (showMarks == false || mark == null) {
       return null
     }
@@ -70,6 +71,8 @@ export function TreeView({
   }
 
   function showBranch(branch: TreeBranch) {
+    const innerBranches = branch.children ?? []
+
     return (
       <TreeBranchRow
         key={branch.label}
@@ -84,7 +87,7 @@ export function TreeView({
         openChevronStyle={styles.chevronOpen}
         face={
           <>
-            {showMark(branch.mark)}
+            {showMark(branch)}
             <Text numberOfLines={1} style={styles.label}>
               {branch.label}
             </Text>
@@ -94,7 +97,7 @@ export function TreeView({
         connector={connector}
         besideConnectorStyle={styles.besideConnector}
       >
-        {branch.children.map(showBranch)}
+        {innerBranches.map(showBranch)}
       </TreeBranchRow>
     )
   }

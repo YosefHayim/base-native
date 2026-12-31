@@ -18,15 +18,11 @@ export function HeaderNavigationCardPicture() {
     >
       <View style={styles.page}>
         <HeaderNavigation
-          closeMenuLabel={copy.closeMenu}
-          currentCaption={copy.currentCaption}
           entrance="none"
           links={harborLinks}
-          menuLabel={copy.menu}
           primaryAction="New"
           productName={copy.productName}
           secondaryAction={copy.invite}
-          layout="simple"
         />
       </View>
     </FittedCardPicture>

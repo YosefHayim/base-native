@@ -55,11 +55,8 @@ function showHeaderTier(example: HeaderTierExample) {
     >
       <View style={styles.fill}>
         <HeaderNavigation
-          closeMenuLabel={copy.closeMenu}
-          currentCaption={copy.currentCaption}
           entrance="none"
           links={harborLinks}
-          menuLabel={copy.menu}
           primaryAction={copy.newNote}
           productName={copy.productName}
           secondaryAction={copy.invite}

@@ -35,9 +35,9 @@
   "walkInsComparison": "from last week",
   "walkInsLineLabel": "Walk-ins across the week",
   "casesTitle": "Cases",
-  "casesNote": "line holds the amounts of the small drawing, or null for none. chartType decides how they are drawn.",
+  "casesNote": "line holds the amounts of the small drawing. Without it, there is none. chartType decides how they are drawn.",
   "ordersName": "Orders",
-  "ordersApi": "line={null}",
+  "ordersApi": "change",
   "walkInsName": "Walk-ins",
   "walkInsApi": "line",
   "walkInsBarsName": "Walk-ins as bars",
@@ -47,12 +47,12 @@
   "ordersLineLabel": "Open orders across the week",
   "installCommand": "npx touchmade add metric",
   "manualImport": "import { Metric } from 'touchmade/metric'",
-  "codeSample": "import { Metric } from 'touchmade/metric'\n\nexport function MetricSample() {\n  return (\n    <Metric\n      change={{\n        amount: '+86',\n        comparison: 'since 8 March',\n        trend: 'positive',\n      }}\n      figure=\"4,318\"\n      label=\"Readers\"\n      line={{ amounts: [4232, 4278, 4318], label: 'Readers over time' }}\n      mark={null}\n      menu={null}\n    />\n  )\n}",
+  "codeSample": "import { Metric } from 'touchmade/metric'\n\nexport function MetricSample() {\n  return <Metric figure=\"4,318\" label=\"Readers\" />\n}",
   "api": [
     {
       "name": "change",
       "kind": "MetricChange | null",
-      "notes": "Rise or fall under the number; null hides it. Required."
+      "notes": "Rise or fall under the number. Without it, nothing shows there."
     },
     {
       "name": "figure",
@@ -67,7 +67,7 @@
     {
       "name": "line",
       "kind": "MetricLine | null",
-      "notes": "Amounts of the small drawing beside the number; null hides it. Required."
+      "notes": "Amounts of the small drawing beside the number. Without it, there is none."
     },
     {
       "name": "chartType",
@@ -77,12 +77,12 @@
     {
       "name": "mark",
       "kind": "string | null",
-      "notes": "Short symbol in an icon box; null hides it. Required."
+      "notes": "Short symbol in an icon box. Without it, there is no box."
     },
     {
       "name": "menu",
       "kind": "MetricMenu | null",
-      "notes": "Extra actions in a menu; null hides it. Required."
+      "notes": "Extra actions in a menu. Without it, there is no menu."
     },
     {
       "name": "menu.onActionPress",

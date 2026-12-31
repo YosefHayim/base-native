@@ -36,7 +36,6 @@
   "invite": "Invite",
   "newNote": "New note",
   "menu": "Menu",
-  "closeMenu": "Close menu",
   "currentCaption": "Current section",
   "tiersTitle": "Tiers",
   "tiersNote": "Simple is one row. Dual tier adds a second row under the current link.",
@@ -46,22 +45,22 @@
   "dualApi": "layout=\"dualTier\"",
   "installCommand": "npx touchmade add header-navigation",
   "manualImport": "import { HeaderNavigation } from 'touchmade/header-navigation'",
-  "codeSample": "import { HeaderNavigation } from 'touchmade/header-navigation'\n\nexport function HeaderNavigationSample() {\n  return (\n    <HeaderNavigation\n      closeMenuLabel=\"Close menu\"\n      currentCaption=\"Current section\"\n      links={[{ name: 'Rides', sublinks: ['Upcoming', 'Past'] }]}\n      menuLabel=\"Menu\"\n      primaryAction=\"Add ride\"\n      productName=\"Northside Cycling\"\n      secondaryAction=\"Share\"\n      layout=\"dualTier\"\n    />\n  )\n}",
+  "codeSample": "import { HeaderNavigation } from 'touchmade/header-navigation'\n\nexport function HeaderNavigationSample() {\n  return (\n    <HeaderNavigation\n      links={[{ name: 'Rides' }, { name: 'Members' }]}\n      primaryAction=\"Add ride\"\n      productName=\"Northside Cycling\"\n    />\n  )\n}",
   "api": [
     {
       "name": "closeMenuLabel",
       "kind": "string",
-      "notes": "Name of the menu button read aloud while the menu is open. Required."
+      "notes": "Name of the menu button read aloud while the menu is open. Default \"Close menu\"."
     },
     {
       "name": "currentCaption",
       "kind": "string",
-      "notes": "Name read aloud for the current page line. Required."
+      "notes": "Name read aloud for the current page line. Default \"Current section\"."
     },
     {
       "name": "links",
       "kind": "readonly HeaderNavigationLink[]",
-      "notes": "Page links, each with its own smaller links. Required."
+      "notes": "Page links. Each has a name, and can have sublinks: its own smaller links. Required."
     },
     {
       "name": "value",
@@ -96,7 +95,7 @@
     {
       "name": "menuLabel",
       "kind": "string",
-      "notes": "Words on the menu button on narrow screens. Required."
+      "notes": "Words on the menu button on narrow screens. Default \"Menu\"."
     },
     {
       "name": "primaryAction",
@@ -126,7 +125,7 @@
     {
       "name": "layout",
       "kind": "simple | dualTier",
-      "notes": "\"dualTier\" adds a row of smaller links; \"simple\" hides it. Required."
+      "notes": "Default simple. \"dualTier\" adds a row of smaller links; \"simple\" hides it."
     },
     {
       "name": "style",

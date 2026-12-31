@@ -12,22 +12,17 @@ const tabs: readonly TabBarTab[] = [
     name: 'home',
     label: copy.homeLabel,
     icon: 'menu',
-    count: null,
-    hasDot: false,
   },
   {
     name: 'search',
     label: copy.searchLabel,
     icon: 'search',
-    count: null,
-    hasDot: false,
   },
   {
     name: 'alerts',
     label: copy.alertsLabel,
     icon: 'warning',
     count: 3,
-    hasDot: false,
   },
 ]
 

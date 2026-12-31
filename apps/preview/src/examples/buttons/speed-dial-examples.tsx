@@ -51,19 +51,16 @@ function DialExample({ startsOpen }: DialExampleProps) {
 
   const buttons: readonly SpeedDialButton[] = [
     {
-      id: 'search',
       icon: 'search',
       label: copy.search,
       onPress: handleSearchPress,
     },
     {
-      id: 'add',
       icon: 'plus',
       label: copy.add,
       onPress: handleAddPress,
     },
     {
-      id: 'more',
       icon: 'ellipsis',
       label: copy.more,
       onPress: handleMorePress,
@@ -77,8 +74,6 @@ function DialExample({ startsOpen }: DialExampleProps) {
         entrance="none"
         onOpenChange={handleOpenChange}
         open={isOpen}
-        openLabel={copy.openLabel}
-        closeLabel={copy.shutLabel}
       />
 
       <DialNote note={ranNote} />

@@ -6,6 +6,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/touchmade'
+import { useWords } from '../../hooks/use-words'
 import { FileIcon } from '../../icons/file-icon/file-icon'
 import { CloseIcon } from '../../icons/single/close-glyph'
 import { PlusIcon } from '../../icons/single/plus-glyph'
@@ -21,6 +22,7 @@ import {
   UploadRetryButton,
   UploadStatusText,
 } from './parts'
+import { englishFileUploadWords, type FileUploadWords } from './words'
 
 export {
   readByteLabel,
@@ -34,17 +36,23 @@ export function FileUpload({
   hint,
   retryLabel,
   files,
+  words: passedWords,
   onPress,
   style,
   ...settings
 }: FileUploadProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
+  const words = useWords('fileUpload', englishFileUploadWords, {
+    ...passedWords,
+    addFile: prompt ?? passedWords?.addFile,
+    tryAgain: retryLabel ?? passedWords?.tryAgain,
+  })
 
   return (
-    <UploadList {...settings} style={[styles.list, style]}>
+    <UploadList {...settings} style={[styles.list, style]} words={words}>
       <UploadAddButton
-        label={prompt}
+        label={words.addFile}
         style={[styles.row, styles.addRow]}
         pressedStyle={styles.pressed}
         disabledStyle={styles.disabled}
@@ -55,13 +63,13 @@ export function FileUpload({
         </View>
 
         <View style={styles.words}>
-          <Text style={styles.name}>{prompt}</Text>
-          <Text style={styles.detail}>{hint}</Text>
+          <Text style={styles.name}>{words.addFile}</Text>
+          {hint != null && <Text style={styles.detail}>{hint}</Text>}
         </View>
       </UploadAddButton>
 
       {files.map(function showFile(file) {
-        return <FileRow key={file.id} file={file} retryLabel={retryLabel} />
+        return <FileRow key={file.id} file={file} words={words} />
       })}
     </UploadList>
   )
@@ -69,10 +77,10 @@ export function FileUpload({
 
 interface FileRowProps {
   file: UploadFile
-  retryLabel: string
+  words: FileUploadWords
 }
 
-function FileRow({ file, retryLabel }: FileRowProps) {
+function FileRow({ file, words }: FileRowProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
   const hasFailed = file.status == 'failed'
@@ -95,7 +103,7 @@ function FileRow({ file, retryLabel }: FileRowProps) {
                 hasFailed && styles.failure,
               ]}
             >
-              {file.statusLabel}
+              {file.statusLabel ?? words[file.status]}
             </UploadStatusText>
 
             {hasFailed && (
@@ -104,7 +112,7 @@ function FileRow({ file, retryLabel }: FileRowProps) {
                 pressedStyle={styles.pressed}
                 disabledStyle={styles.disabled}
               >
-                <Text style={styles.retry}>{retryLabel}</Text>
+                <Text style={styles.retry}>{words.tryAgain}</Text>
               </UploadRetryButton>
             )}
           </View>

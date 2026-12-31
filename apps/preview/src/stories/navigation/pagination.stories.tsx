@@ -159,10 +159,7 @@ function PagesReadToTheSixth() {
   return (
     <PaginationNumbered
       currentLabel="6"
-      framed={false}
-      nextLabel={copy.next}
       pageLabels={['1', '2', '3', '10']}
-      previousLabel={copy.previous}
       showBreak={true}
       onPageChange={function stayHere() {}}
     />
@@ -193,20 +190,10 @@ interface NumberedStoryProps {
 }
 
 function NumberedStory({ isFramed }: NumberedStoryProps) {
-  const [currentPage, setCurrentPage] = useState(copy.pageOne)
-
-  function handlePagePress(pageLabel: string) {
-    setCurrentPage(pageLabel)
-  }
-
   return (
     <PaginationNumbered
-      currentLabel={currentPage}
       framed={isFramed}
-      nextLabel={copy.next}
-      onPageChange={handlePagePress}
       pageLabels={numberedPageLabels}
-      previousLabel={copy.previous}
       showBreak={true}
       style={styles.frame}
     />
@@ -219,14 +206,7 @@ function PageDefaultStory() {
 
 function PageMinimalCenterStory() {
   return (
-    <PaginationMinimal
-      align="center"
-      caption={copy.minimalCaption}
-      framed={false}
-      nextLabel={copy.next}
-      previousLabel={copy.previous}
-      style={styles.frame}
-    />
+    <PaginationMinimal caption={copy.minimalCaption} style={styles.frame} />
   )
 }
 
@@ -240,8 +220,6 @@ function CardMinimal({ align }: AlignedProps) {
       align={align}
       caption={copy.minimalCaption}
       framed={true}
-      nextLabel={copy.next}
-      previousLabel={copy.previous}
       style={styles.frame}
     />
   )
@@ -263,10 +241,7 @@ function ButtonGroupStory({ align }: AlignedProps) {
   return (
     <PaginationButtonGroup
       align={align}
-      currentLabel={copy.pageOne}
-      nextLabel={copy.next}
       pageLabels={groupPageLabels}
-      previousLabel={copy.previous}
       style={styles.frame}
     />
   )
@@ -289,10 +264,7 @@ function CardAdvancedStory() {
     <PaginationAdvanced
       caption={copy.pageSizeCaption}
       currentLabel={copy.pageOne}
-      centered={false}
-      nextLabel={copy.next}
       pageLabels={numberedPageLabels}
-      previousLabel={copy.previous}
       showBreak={true}
       style={styles.frame}
     />
@@ -305,55 +277,51 @@ function CardAdvancedCenterStory() {
       caption={copy.pageSizeCaption}
       currentLabel={copy.pageOne}
       centered={true}
-      nextLabel={copy.next}
       pageLabels={numberedPageLabels}
-      previousLabel={copy.previous}
       showBreak={true}
       style={styles.frame}
     />
   )
 }
 
-function DotsPages() {
-  const [currentPage, setCurrentPage] = useState(copy.pageOne)
-
-  function pickPage(pageLabel: string) {
-    setCurrentPage(pageLabel)
-  }
-
-  return (
-    <PaginationDots
-      currentLabel={currentPage}
-      onPageChange={pickPage}
-      pages={dotPages}
-      style={styles.frame}
-    />
-  )
-}
-
 function showDotsPages() {
-  return <DotsPages />
+  return <PaginationDots pages={dotPages} style={styles.frame} />
 }
 
-function LinePages() {
-  const [currentPage, setCurrentPage] = useState(copy.pageTwo)
-
-  function pickPage(pageLabel: string) {
-    setCurrentPage(pageLabel)
-  }
-
+function showLinePages() {
   return (
     <PaginationLine
-      currentLabel={currentPage}
-      onPageChange={pickPage}
+      defaultCurrentLabel={copy.pageTwo}
       pageLabels={groupPageLabels}
       style={styles.frame}
     />
   )
 }
 
-function showLinePages() {
-  return <LinePages />
+function showAKeptAndAPassedPage() {
+  return (
+    <>
+      <PaginationAdvanced pageLabels={groupPageLabels} />
+      <PaginationAdvanced
+        currentLabel={copy.pageTwo}
+        pageLabels={groupPageLabels}
+      />
+    </>
+  )
+}
+
+async function movesOnlyTheKeptPage({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText('Page 1 of 4')).toBeVisible()
+
+  for (const nextPage of canvas.getAllByRole('link', {
+    name: 'Go to next page',
+  })) {
+    await userEvent.click(nextPage)
+    await userEvent.click(nextPage)
+  }
+
+  await expect(canvas.getByText('Page 3 of 4')).toBeVisible()
+  await expect(canvas.getByText('Page 2 of 4')).toBeVisible()
 }
 
 async function pressTheThirdDot({ canvas, userEvent }: PlayStep) {
@@ -387,26 +355,18 @@ async function nextOpensTheHiddenPage({ canvas, userEvent }: PlayStep) {
 }
 
 interface PhonePagesProps {
-  currentLabel: string
-  previousLabel: string
-  nextLabel: string
+  startingPage: string
+  previousLabel?: string
+  nextLabel?: string
 }
 
-function PhonePages({
-  currentLabel,
-  previousLabel,
-  nextLabel,
-}: PhonePagesProps) {
-  const [currentPage, setCurrentPage] = useState(currentLabel)
-
+function PhonePages({ startingPage, ...stepLabels }: PhonePagesProps) {
   return (
     <PaginationNumbered
-      currentLabel={currentPage}
+      {...stepLabels}
+      defaultCurrentLabel={startingPage}
       framed={true}
-      nextLabel={nextLabel}
-      onPageChange={setCurrentPage}
       pageLabels={numberedPageLabels}
-      previousLabel={previousLabel}
       showBreak={true}
     />
   )
@@ -415,23 +375,11 @@ function PhonePages({
 function PagesOnAPhone() {
   return (
     <View style={styles.phonePages} testID="phone">
+      <PhonePages startingPage={copy.pageOne} />
+      <PhonePages startingPage="5" />
+      <PhonePages startingPage={copy.pageTen} />
       <PhonePages
-        currentLabel={copy.pageOne}
-        nextLabel={copy.next}
-        previousLabel={copy.previous}
-      />
-      <PhonePages
-        currentLabel="5"
-        nextLabel={copy.next}
-        previousLabel={copy.previous}
-      />
-      <PhonePages
-        currentLabel={copy.pageTen}
-        nextLabel={copy.next}
-        previousLabel={copy.previous}
-      />
-      <PhonePages
-        currentLabel={copy.pageTwo}
+        startingPage={copy.pageTwo}
         nextLabel="Vers la page suivante"
         previousLabel="Vers la page précédente"
       />
@@ -495,20 +443,10 @@ function PagesWithLongNumbers() {
     <View style={styles.middle} testID="place">
       <PaginationNumbered
         currentLabel="10438"
-        framed={false}
-        nextLabel={copy.next}
         pageLabels={longPageLabels}
-        previousLabel={copy.previous}
-        showBreak={false}
         onPageChange={function stayHere() {}}
       />
-      <PaginationButtonGroup
-        align="center"
-        currentLabel="10438"
-        nextLabel={copy.next}
-        pageLabels={longPageLabels}
-        previousLabel={copy.previous}
-      />
+      <PaginationButtonGroup currentLabel="10438" pageLabels={longPageLabels} />
     </View>
   )
 }
@@ -610,6 +548,11 @@ export const CardAdvanced: Story = {
 
 export const CardAdvancedCenter: Story = {
   render: CardAdvancedCenterStory,
+}
+
+export const KeepsItsPageWhenTheAppPassesNone: Story = {
+  render: showAKeptAndAPassedPage,
+  play: movesOnlyTheKeptPage,
 }
 
 export const Dots: Story = {

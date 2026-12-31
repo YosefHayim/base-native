@@ -27,7 +27,6 @@ function createSeedFiles(): UploadFile[] {
       byteCount: notesByteCount,
       progress: notesProgress,
       status: 'uploading',
-      statusLabel: copy.uploading,
     },
     {
       id: 'photo',
@@ -36,7 +35,6 @@ function createSeedFiles(): UploadFile[] {
       byteCount: photoByteCount,
       progress: photoProgress,
       status: 'failed',
-      statusLabel: copy.failed,
     },
   ]
 }
@@ -58,7 +56,6 @@ function ChosenUpload() {
       byteCount: notesByteCount,
       progress: addedProgress,
       status: 'uploading',
-      statusLabel: copy.uploading,
     }
 
     const nextFiles = [...files, nextFile]
@@ -87,7 +84,6 @@ function ChosenUpload() {
           ...file,
           progress: finishedProgress,
           status: 'complete',
-          statusLabel: copy.complete,
         }
       }
 
@@ -107,7 +103,6 @@ function ChosenUpload() {
       onRemove={handleRemove}
       onRetry={handleRetry}
       prompt={copy.prompt}
-      retryLabel={copy.retry}
     />
   )
 }
@@ -205,7 +200,6 @@ export const DisabledWithFiles: Story = {
         files={createSeedFiles()}
         hint={copy.hint}
         prompt={copy.prompt}
-        retryLabel={copy.retry}
         onPress={leaveFiles}
         onRemove={leaveFiles}
         onRetry={leaveFiles}

@@ -21,7 +21,6 @@
   "lineThree": "open the gallery",
   "lineAdded": "pnpm test",
   "lineRemoved": "npm install",
-  "sampleCode": "pnpm add touchmade\npnpm dev\nopen the gallery",
   "footer": "Shell",
   "partsTitle": "Parts",
   "partsNote": "A title, a copy button, numbered lines, and a footer.",
@@ -29,7 +28,7 @@
   "composedApi": "lineNumbers\nCodeBlockHeader\nCodeBlockFooter",
   "installCommand": "npx touchmade add code-block",
   "manualImport": "import { CodeBlock } from 'touchmade/code-block'",
-  "codeSample": "import {\n  CodeBlock,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n} from 'touchmade/code-block'\n// Native apps need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnDevice(code: string) {\n  await setStringAsync(code)\n}\n\nexport function CodeBlockSample() {\n  return (\n    <CodeBlock>\n      <CodeBlockCopyButton\n        copiedLabel=\"Copied\"\n        label=\"Copy\"\n        onCopy={copyOnDevice}\n        value=\"pnpm add touchmade\"\n      />\n      <CodeBlockContent>pnpm add touchmade</CodeBlockContent>\n    </CodeBlock>\n  )\n}",
+  "codeSample": "import {\n  CodeBlock,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n} from 'touchmade/code-block'\n// Native apps need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnDevice(code: string) {\n  await setStringAsync(code)\n}\n\nexport function CodeBlockSample() {\n  return (\n    <CodeBlock>\n      <CodeBlockCopyButton onCopy={copyOnDevice} />\n      <CodeBlockContent>pnpm add touchmade</CodeBlockContent>\n    </CodeBlock>\n  )\n}",
   "api": [
     {
       "name": "CodeBlock children",
@@ -89,17 +88,17 @@
     {
       "name": "CodeBlockCopyButton value",
       "kind": "string",
-      "notes": "The text that gets copied. Required."
+      "notes": "The text that gets copied. Default: the code of the block around it, as text or as CodeBlockLine rows. Needed outside a block, and when your own component draws a line."
     },
     {
       "name": "CodeBlockCopyButton label",
       "kind": "string",
-      "notes": "Words on the button before copying. Required."
+      "notes": "Words on the button before copying. Default \"Copy\"."
     },
     {
       "name": "CodeBlockCopyButton copiedLabel",
       "kind": "string",
-      "notes": "Words shown for two seconds after copying. Required."
+      "notes": "Words shown for two seconds after copying. Default \"Copied\"."
     },
     {
       "name": "CodeBlockCopyButton onCopy",

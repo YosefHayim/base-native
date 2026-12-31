@@ -42,7 +42,7 @@ export function AppBar({
         {shownCommands.map(function showCommand(command) {
           return (
             <AppBarCommandButton
-              key={command.name}
+              key={command.label}
               command={command}
               style={[styles.command, command.disabled && styles.commandQuiet]}
               washStyle={styles.wash}

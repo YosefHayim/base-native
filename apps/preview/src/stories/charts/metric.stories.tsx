@@ -31,7 +31,6 @@ function WalkInsWithAMenu() {
       figure={copy.walkInsFigure}
       label={copy.walkInsLabel}
       line={walkInsOfTheWeek}
-      mark={null}
       menu={weeklyNoteMenu}
     />
   )
@@ -40,12 +39,9 @@ function WalkInsWithAMenu() {
 function NotesWithALetter() {
   return (
     <Metric
-      change={null}
       figure={copy.notesFigure}
       label={copy.notesLabel}
-      line={null}
       mark={copy.mark}
-      menu={null}
     />
   )
 }
