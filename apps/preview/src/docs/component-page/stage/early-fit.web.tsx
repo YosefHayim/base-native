@@ -137,15 +137,17 @@ function writeScript(heightAroundPhones: number) {
     rules.push(row + '{width:' + roomWidth + 'px!important;height:' + (roomHeight + ${phoneRoom.seenShadowHeight}) + 'px!important}')
     rules.push(row + '>*{width:' + rowWidth + 'px!important;height:' + roomHeight + 'px!important}')
 
-    // The phones stand at the lower end of their row, each in its slot.
-    const drawnSlotWidth = slotWidth / times
+    // The phones stand at the lower end of their row, each in its slot. Zoom
+    // gives them their real size, so nothing moves when the app takes over and
+    // draws them itself. Zoom also multiplies the width and the place written
+    // here, so both are divided by it first.
     const roomMiddle = Math.round(roomWidth / 2)
-    const slotStart = roomMiddle - drawnSlotWidth / 2
+    const slotStart = roomMiddle - slotWidth / 2
     const slot = row + ' [data-testid=stage-phone]'
 
-    rules.push(slot + '{width:' + drawnSlotWidth + 'px!important;transform:none!important;scale:' + times + '}')
-    rules.push(slot + ':first-child{translate:' + (slotStart + iphoneMiddle) + 'px}')
-    rules.push(slot + ':last-child{translate:' + (slotStart + androidMiddle) + 'px}')
+    rules.push(slot + '{width:' + slotWidth / times + 'px!important;transform:none!important;zoom:' + times + '}')
+    rules.push(slot + ':first-child{translate:' + (slotStart + iphoneMiddle) / times + 'px}')
+    rules.push(slot + ':last-child{translate:' + (slotStart + androidMiddle) / times + 'px}')
 
     if (choice == 'iphone') {
       rules.push(row + ' [data-testid=stage-phone]:last-child{display:none}')

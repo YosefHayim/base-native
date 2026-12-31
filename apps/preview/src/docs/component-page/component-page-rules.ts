@@ -78,11 +78,13 @@ const stageRules = [
   // seen once EarlyFit has given them their size, or they would jump into it. The
   // same goes for the box around them.
   '@media (scripting:enabled){#stage-object:has([data-testid=waiting-phones]),[data-testid=waiting-piece]{visibility:hidden}}',
-  // The facts take one more line when their last words arrive, which also moves
-  // the lower edge of the stage. So both are seen once what follows is there.
-  // Until then the stage itself fades out, because that moves nothing.
+  // A row that arrives in parts grows with each of them, which also moves the
+  // lower edge of the stage. So the facts and the buttons in the heading are seen
+  // once the middle has started to arrive. The phones with their switch
+  // (#stage-object) and the lower edge are seen once the bar below them (the
+  // dock) is there. Until then the stage fades out, because that moves nothing.
   '#preview:not(:has(#stage-dock)){mask-image:linear-gradient(180deg,#000 calc(100% - 110px),transparent)}',
-  '#stage-words:not(:has(~#stage-actions)) #facts-in-heading,#preview:not(:has(#stage-dock)) :is(#stage-floor,#stage-end){visibility:hidden}',
+  '#preview:not(:has(#stage-middle)) :is(#facts-in-heading,#stage-actions),#preview:not(:has(#stage-dock)) :is(#stage-floor,#stage-end,#stage-object){visibility:hidden}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
   // Until the page knows what was chosen: see early-choices.web.tsx. On a slow
