@@ -1,7 +1,8 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import Svg, { Rect } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import type { QrModules } from './qr-journeys'
+import { QrSquares } from './qr-squares'
 
 export type QrCodeSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -12,41 +13,9 @@ interface QrCodeProps {
   entrance?: EntrancePreset
 }
 
-interface QrCell {
-  key: string
-  x: number
-  y: number
-}
-
 export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
   const design = useDesign()
   const side = readQrCodeSide(size)
-  const modules = readQrModules(text)
-  const drawnModules = modules.side + QUIET_MODULES * 2
-  const cells: QrCell[] = []
-
-  for (let y = 0; y < modules.dark.length; y += 1) {
-    const line = modules.dark[y]
-
-    if (line == null) {
-      continue
-    }
-
-    for (let x = 0; x < line.length; x += 1) {
-      const isDark = line[x] == true
-
-      if (isDark == false) {
-        continue
-      }
-
-      cells.push({
-        key: `${x}-${y}`,
-        x: x + QUIET_MODULES,
-        y: y + QUIET_MODULES,
-      })
-    }
-  }
-
   const codeLook = {
     backgroundColor: design.qrPlate,
     borderRadius: design.radiusMedium,
@@ -57,24 +26,13 @@ export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
   return (
     <Entrance preset={entrance} style={[codeLook, style]}>
       <View style={codeLook}>
-        <Svg
-          height={side}
-          viewBox={`0 0 ${drawnModules} ${drawnModules}`}
-          width={side}
-        >
-          {cells.map(function showQrCell(cell) {
-            return (
-              <Rect
-                key={cell.key}
-                fill={design.qrInk}
-                height={1}
-                width={1}
-                x={cell.x}
-                y={cell.y}
-              />
-            )
-          })}
-        </Svg>
+        <QrSquares
+          color={design.qrInk}
+          modules={readQrModules(text)}
+          quietModules={QUIET_MODULES}
+          side={side}
+          text={text}
+        />
       </View>
     </Entrance>
   )
@@ -97,11 +55,6 @@ export function readQrCodeSide(size: QrCodeSize): number {
     case 'xl':
       return 192
   }
-}
-
-interface QrModules {
-  side: number
-  dark: readonly (readonly boolean[])[]
 }
 
 type QrMask = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7

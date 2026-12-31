@@ -105,6 +105,7 @@ function StarBar({
       <View style={isQuiet && styles.quiet}>
         <RatingStar
           color={color}
+          edgeColor="none"
           fill={1}
           isRightToLeft={isRightToLeft}
           side={13}

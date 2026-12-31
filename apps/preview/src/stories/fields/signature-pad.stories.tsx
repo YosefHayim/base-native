@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { SignaturePad } from 'touchmade/signature-pad'
 
 import copy from '@/copy/signature-pad.json'
@@ -23,7 +23,11 @@ const SIGNED_PAD = 'Signature, signed'
 const PAGE_STANDS_STILL = 'The page stands still'
 
 async function drawStroke({ canvas, userEvent }: PlayStep) {
-  const pad = canvas.getByLabelText('Signature', { exact: false })
+  const pad = canvas.getByRole('img', {
+    name: function isPad(name) {
+      return name == EMPTY_PAD || name == SIGNED_PAD
+    },
+  })
   const padPlace = pad.getBoundingClientRect()
 
   function readSpot(across: number, down: number) {
@@ -89,9 +93,35 @@ async function signsAndConfirms(step: PlayStep) {
 
   await drawStroke(step)
   await expect(canvas.getByLabelText(SIGNED_PAD)).toBeVisible()
+  const signedPlace = canvas.getByLabelText(SIGNED_PAD).getBoundingClientRect()
+
   await userEvent.click(canvas.getByText(copy.showcase.confirm))
 
-  await expect(canvas.getByLabelText(copy.showcase.pictureLabel)).toBeVisible()
+  // The signature stays where it was, and the receipt comes around it.
+  const receiptInk = canvas.getByLabelText(copy.showcase.pictureLabel)
+
+  await waitFor(function theInkIsOnTheReceipt() {
+    expect(receiptInk).toBeVisible()
+    expect(receiptInk).toHaveStyle({ opacity: '1' })
+  })
+  await expect(receiptInk.getBoundingClientRect()).toEqual(signedPlace)
+}
+
+async function goesBackToTheParcel(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await signsAndConfirms(step)
+  await userEvent.click(
+    canvas.getByRole('button', { name: copy.showcase.again }),
+  )
+
+  const confirm = await canvas.findByRole('button', {
+    name: copy.showcase.confirm,
+  })
+
+  await expect(confirm).toBeVisible()
+  await expect(canvas.getByLabelText(SIGNED_PAD)).toBeVisible()
+  await expect(canvas.getByRole('button', { name: 'Clear' })).toBeEnabled()
 }
 
 async function undoesOneStrokeAndClearsAll(step: PlayStep) {
@@ -117,6 +147,10 @@ export const MissingSignature: Story = {
 
 export const Signed: Story = {
   play: signsAndConfirms,
+}
+
+export const BackToTheParcelKeepsTheSignature: Story = {
+  play: goesBackToTheParcel,
 }
 
 export const InAScrollingPage: Story = {
