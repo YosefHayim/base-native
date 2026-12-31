@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { StyleSheet } from 'react-native'
 
 import {
@@ -171,21 +172,29 @@ export function useButtonPlate({
   const styles = useStyles(createStyles)
   const colors = useStyles(describeVariants)[variant]
   const numbers = useStyles(describeSizes)[size]
-  const { borderColor, color, disabledColor, pressedColor } = colors
 
-  return {
-    ...colors,
-    ...numbers,
-    corner: design.radiusMedium,
-    look: [
-      styles.plate,
-      numbers,
-      { backgroundColor: color },
-      borderColor != null && [styles.lined, { borderColor }],
-    ],
-    pressedLook: { backgroundColor: pressedColor },
-    disabledLook: { backgroundColor: disabledColor },
-  }
+  // A new plate makes the whole button draw again, so it only changes with the
+  // design, the variant or the size. That keeps a page with many buttons quick.
+  return useMemo(
+    function describePlate() {
+      const { borderColor, color, disabledColor, pressedColor } = colors
+
+      return {
+        ...colors,
+        ...numbers,
+        corner: design.radiusMedium,
+        look: [
+          styles.plate,
+          numbers,
+          { backgroundColor: color },
+          borderColor != null && [styles.lined, { borderColor }],
+        ],
+        pressedLook: { backgroundColor: pressedColor },
+        disabledLook: { backgroundColor: disabledColor },
+      }
+    },
+    [design, styles, colors, numbers],
+  )
 }
 
 export function readButtonHeight(design: Design, size: ButtonSize = 'md') {
