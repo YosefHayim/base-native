@@ -17,6 +17,7 @@ export function generateMetadata() {
 export default function DropdownMenuPage() {
   return (
     <ComponentPage
+      askedQuestions={copy.askedQuestions}
       description={copy.description}
       playground={dropdownMenuPlayground}
       reference={{

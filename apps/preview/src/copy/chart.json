@@ -292,6 +292,21 @@
   "installCommand": "npx touchmade add chart",
   "manualImport": "import { Chart } from 'touchmade/chart'",
   "codeSample": "import { Chart } from 'touchmade/chart'\n\nconst series = [\n  {\n    name: 'Loaves',\n    readings: [\n      { label: '6 Mar', amount: 280 },\n      { label: '13 Mar', amount: 320 },\n      { label: '20 Mar', amount: 300 },\n      { label: '27 Mar', amount: 400 },\n    ],\n  },\n]\n\nexport function ChartSample() {\n  return <Chart series={series} type=\"area\" />\n}",
+  "askedQuestions": [
+    {
+      "question": "How do I show money, such as $18k, beside the chart?",
+      "answer": "Pass `formatTick` to `Chart` for the numbers beside the plot, and `formatValue` for the label people see when they point at it. Keep `formatTick` to about 5 characters. `ChartLine` and `ChartBars` only have `formatValue`, so the numbers on their axis stay plain.",
+      "code": "<Chart\n  series={series}\n  formatTick={(amount) => `$${amount / 1000}k`}\n  formatValue={(amount) => `$${amount.toLocaleString('en-US')}`}\n/>",
+      "source": "https://github.com/Abhinandan-Kushwaha/react-native-gifted-charts/issues/22"
+    },
+    {
+      "question": "Can people zoom or scroll through a lot of data?",
+      "answer": "Not in `Chart`, which squeezes everything into its width, so from about 30 points the labels run into each other. You can give it a larger width in `style` and put it in a horizontal `ScrollView`, but the numbers at the side then scroll away too. `Grouped bars` has a row below to pick and zoom a part.",
+      "links": { "Grouped bars": "/components/grouped-bars" },
+      "code": "<ScrollView horizontal>\n  <Chart series={series} style={{ width: 1200 }} />\n</ScrollView>",
+      "source": "https://github.com/FormidableLabs/victory-native-xl/issues/154"
+    }
+  ],
   "api": [
     {
       "name": "Chart series",

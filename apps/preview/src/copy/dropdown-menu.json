@@ -19,6 +19,30 @@
   "installCommand": "npx touchmade add dropdown-menu",
   "manualImport": "import { DropdownMenu } from 'touchmade/dropdown-menu'",
   "codeSample": "import { Text } from 'react-native'\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from 'touchmade/dropdown-menu'\n\nexport function DropdownMenuSample() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger>\n        <Text>Status</Text>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>In progress</DropdownMenuItem>\n        <DropdownMenuItem>Done</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Why does nothing happen when I put my own button inside the trigger?",
+      "answer": "`DropdownMenuTrigger` is already a button, so a `Pressable` or `Button` inside it takes the press and the menu stays closed. Put only words or an icon in it, and give the look of your button to the trigger's `style`.",
+      "source": "https://github.com/react-native-menu/menu/issues/314"
+    },
+    {
+      "question": "How do I change the background color of the menu?",
+      "answer": "Pass a `backgroundColor` in the style of `DropdownMenuContent`, on every platform. The words keep the color of your design, so check that they are still readable.",
+      "code": "<DropdownMenuContent style={{ backgroundColor: '#fbf7f0' }}>\n  <DropdownMenuItem>Rename</DropdownMenuItem>\n</DropdownMenuContent>",
+      "source": "https://github.com/react-native-menu/menu/issues/354"
+    },
+    {
+      "question": "Can I open the menu from code?",
+      "answer": "Yes. Keep the open state yourself and pass `open` and `onOpenChange` to `DropdownMenu`. Keep a `DropdownMenuTrigger` on the page too, because the menu takes its place from it.",
+      "code": "const [isOpen, setIsOpen] = useState(false)\n\nreturn (\n  <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>\n    {triggerAndItems}\n  </DropdownMenu>\n)",
+      "source": "https://github.com/react-native-menu/menu/issues/699"
+    },
+    {
+      "question": "If I tap outside the menu, does the tap also press what is under it?",
+      "answer": "No. The menu opens in a window over the whole app, so the first tap outside only closes it, and the next tap reaches the button under it.",
+      "source": "https://github.com/nandorojo/zeego/issues/91"
+    }
+  ],
   "api": [
     {
       "name": "DropdownMenu open",
