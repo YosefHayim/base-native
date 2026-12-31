@@ -5,7 +5,7 @@
 - `src/app` holds addresses only. The pages themselves are in folders beside it, such as `src/pricing`.
 - Words that people read are in JSON: `src/copy/<page>.json`, or a `words.json` beside the page.
 - `build-steps/` runs in a build, `built-site-tests/` tests the finished website, `scripts/` is run by hand.
-- The components are in `packages/ui`. Import one as `touchmade/slider`, without its folder. A fault you see here is repaired there, not covered up on the page.
+- The components are in `packages/ui`. Import one as `touchmade/slider`, without its folder, and a part of one as `touchmade/parts/slider-parts`. Only what the package doesn't publish comes from `touchmade-source/<group>/…`. A fault you see here is repaired there, not covered up on the page.
 
 ## The page of a component
 
