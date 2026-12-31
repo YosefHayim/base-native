@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
+import { PhoneScreenWidthContext } from '@/docs/window/width-of-screen'
 import { AndroidDevice, IphoneDevice, PHONE_WIDTH } from '@/home/phone-device'
 
 import { WindowPhone } from './window-phone'
@@ -80,7 +81,9 @@ export function PhoneStage({
     >
       <View style={styles.room}>
         <View style={[styles.screen, screenLook]} testID="app-screen">
-          {children}
+          <PhoneScreenWidthContext value={REAL_WIDTH}>
+            {children}
+          </PhoneScreenWidthContext>
         </View>
       </View>
     </Device>

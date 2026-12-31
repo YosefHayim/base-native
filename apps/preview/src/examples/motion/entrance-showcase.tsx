@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { Entrance, type EntrancePreset } from 'touchmade/entrance'
@@ -7,16 +7,17 @@ import { Entrance, type EntrancePreset } from 'touchmade/entrance'
 import copy from '@/copy/entrance.json'
 import { EntranceTiles } from '@/docs/stages/entrance-tiles'
 import { docsColors } from '@/docs/theme/docs-colors'
+import { useWidthOfScreen } from '@/docs/window/width-of-screen'
 
 const NARROWEST_WINDOW_WITH_TILES_BESIDE = 768
 
 export function EntranceShowcase() {
-  const viewport = useWindowDimensions()
+  const screenWidth = useWidthOfScreen()
   const [preset, setPreset] = useState<EntrancePreset>('pop')
   const [playCount, setPlayCount] = useState(0)
   const [isBooked, setIsBooked] = useState(false)
 
-  const isNarrow = viewport.width < NARROWEST_WINDOW_WITH_TILES_BESIDE
+  const isNarrow = screenWidth < NARROWEST_WINDOW_WITH_TILES_BESIDE
 
   function playPreset(nextPreset: EntrancePreset) {
     setPreset(nextPreset)

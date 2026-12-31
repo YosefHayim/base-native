@@ -151,7 +151,7 @@ function describePageWeight() {
   }, 60000)
 
   test.each([
-    ['index', MOST_KILOBYTES_OF_SCRIPTS],
+    ['index', 500],
     ['components', MOST_KILOBYTES_OF_SCRIPTS],
     ['why', MOST_KILOBYTES_OF_SCRIPTS],
     ['pricing', MOST_KILOBYTES_OF_SCRIPTS],

@@ -8,6 +8,7 @@ import {
 interface ReadyTimes {
   [partName: string]: number | undefined
   firstPart?: number
+  firstWindow?: number
 }
 
 // What the page notes down about itself while it loads.
@@ -58,7 +59,30 @@ function noteReadyTimes() {
     })
   }
 
+  // The last part of the first window counts too: a page can answer on top while
+  // what most people press still sleeps. What is hidden or can't be pressed yet
+  // is only a picture.
+  function isFirstWindowAwake() {
+    const controls = document.querySelectorAll(
+      '[role=main] :is(button, a, [role=button], input)',
+    )
+    const shownControls = [...controls].filter(function isShown(control) {
+      const { top, bottom, width } = control.getBoundingClientRect()
+      const isInWindow = top < window.innerHeight && bottom > 0 && width > 0
+
+      return (
+        isInWindow && control.closest('[inert], [aria-hidden=true]') == null
+      )
+    })
+
+    return shownControls.length > 0 && shownControls.every(isAwake)
+  }
+
   function look() {
+    if (window.readyTimes.firstWindow == null && isFirstWindowAwake()) {
+      window.readyTimes.firstWindow = Math.round(performance.now())
+    }
+
     for (const [name, selector] of Object.entries(watchedParts)) {
       const element = document.querySelector(selector)
 

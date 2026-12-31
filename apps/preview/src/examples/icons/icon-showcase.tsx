@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native'
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import {
   Icon,
@@ -22,6 +15,7 @@ import { findIcons } from '@/docs/catalogue/find-icons'
 import { writeClipboardSample } from '@/docs/component-page/copy-code-button'
 import { copyOnDevice } from '@/docs/component-page/copy-on-device'
 import { docsColors } from '@/docs/theme/docs-colors'
+import { useWidthOfScreen } from '@/docs/window/width-of-screen'
 
 const iconGroups = listIconGroups()
 const sizeChoices = ['16', '24', '32']
@@ -40,14 +34,14 @@ interface IconLook {
 }
 
 export function IconShowcase() {
-  const viewport = useWindowDimensions()
+  const screenWidth = useWidthOfScreen()
   const [typedText, setTypedText] = useState('')
   const [size, setSize] = useState('24')
   const [thickness, setThickness] = useState('1.5')
   const [copyAttempt, setCopyAttempt] = useState<CopyAttempt | null>(null)
 
   const foundGroups = findIcons(iconGroups, typedText)
-  const isPhone = viewport.width < phoneWidth
+  const isPhone = screenWidth < phoneWidth
   const iconLook = { size: Number(size), strokeWidth: Number(thickness) }
 
   useEffect(
