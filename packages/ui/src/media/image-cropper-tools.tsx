@@ -13,6 +13,7 @@ import {
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { Icon } from '../icons/icon'
@@ -330,24 +331,26 @@ function AdjustBar({
   }
 
   return (
-    <View {...frameTouches} style={styles.barFrame}>
-      <View
-        {...pictureTouches}
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        {...describeAmount()}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        style={styles.bar}
-        tabIndex={pickTabIndex(disabled)}
-      >
-        <View pointerEvents="none">{children}</View>
+    <BackSwipeHold disabled={disabled} style={styles.barFrame}>
+      <View {...frameTouches} style={styles.barFrame}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          {...describeAmount()}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={styles.bar}
+          tabIndex={pickTabIndex(disabled)}
+        >
+          <View pointerEvents="none">{children}</View>
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

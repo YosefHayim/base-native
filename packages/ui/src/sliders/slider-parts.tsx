@@ -1,11 +1,5 @@
 // How a slider works. How it looks is in slider.tsx.
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useRef,
-  useState,
-} from 'react'
+import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -13,12 +7,11 @@ import {
   Platform,
   type StyleProp,
   View,
-  type ViewInstance,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
-import { BackSwipeHolder } from '../device/back-swipe-holder'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { useSpokenLabel } from '../fields/field-words'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -95,8 +88,6 @@ interface SpokenThumb {
 
 const SharedSlider = createContext<SliderState | null>(null)
 
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
-
 export function SliderRoot({
   label,
   describeValue,
@@ -128,9 +119,7 @@ export function SliderRoot({
   const [ownThumbs, setOwnThumbs] = useState(createOwnThumbs)
   const shownThumbs = value ?? ownThumbs
 
-  const controlRef = useRef<ViewInstance>(null)
   const drag = useSliderDrag({
-    controlRef,
     isRightToLeft,
     shownThumbs,
     min,
@@ -161,16 +150,16 @@ export function SliderRoot({
   // Children ignore touches so the location stays on this root.
   return (
     <Entrance preset={entrance} style={entranceStyle}>
-      <View
-        hitSlop={thumbSize / 2}
-        ref={controlRef}
-        {...drag.panHandlers}
-        onLayout={drag.rememberLayout}
-        style={[rootStyle, style]}
-      >
-        <SharedSlider value={slider}>{children}</SharedSlider>
-        <BackSwipeHolder {...drag.panHandlers} />
-      </View>
+      <BackSwipeHold disabled={disabled}>
+        <View
+          hitSlop={thumbSize / 2}
+          {...drag.panHandlers}
+          onLayout={drag.rememberLayout}
+          style={[rootStyle, style]}
+        >
+          <SharedSlider value={slider}>{children}</SharedSlider>
+        </View>
+      </BackSwipeHold>
     </Entrance>
   )
 }

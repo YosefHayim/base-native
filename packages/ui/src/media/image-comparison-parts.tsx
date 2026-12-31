@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Direction, useDirection } from '../design/direction'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { keepBetween } from '../device/keep-between'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
@@ -181,27 +182,29 @@ export function ComparisonFrame({
   }
 
   return (
-    <View {...frameTouches}>
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={spokenPercent}
-        aria-valuetext={describePercent(spokenPercent, beforeLabel)}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        style={frameStyle}
-        tabIndex={pickTabIndex(disabled)}
-        {...pictureTouches}
-      >
-        {renderPictures(percent)}
+    <BackSwipeHold disabled={disabled}>
+      <View {...frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={spokenPercent}
+          aria-valuetext={describePercent(spokenPercent, beforeLabel)}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={frameStyle}
+          tabIndex={pickTabIndex(disabled)}
+          {...pictureTouches}
+        >
+          {renderPictures(percent)}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

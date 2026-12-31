@@ -19,9 +19,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -714,25 +714,29 @@ function Tuner({
   }
 
   return (
-    <View {...frameTouches} style={[frameStyle, style]}>
-      <View
-        {...pictureTouches}
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        {...describeForScreenReader()}
-        accessible={true}
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        style={[windowStyle, disabled && disabledStyle]}
-        tabIndex={0}
-      >
-        <View aria-hidden={true} onLayout={rememberWidth} style={glassStyle}>
-          <SharedTuner.Provider value={tuner}>{children}</SharedTuner.Provider>
+    <BackSwipeHold disabled={disabled}>
+      <View {...frameTouches} style={[frameStyle, style]}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          {...describeForScreenReader()}
+          accessible={true}
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          style={[windowStyle, disabled && disabledStyle]}
+          tabIndex={0}
+        >
+          <View aria-hidden={true} onLayout={rememberWidth} style={glassStyle}>
+            <SharedTuner.Provider value={tuner}>
+              {children}
+            </SharedTuner.Provider>
+          </View>
         </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

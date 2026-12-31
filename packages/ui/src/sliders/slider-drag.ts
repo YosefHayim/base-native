@@ -1,14 +1,12 @@
 // The drag of a slider: which thumb the finger moves, and the give at the ends.
-import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
   PanResponder,
-  type ViewInstance,
 } from 'react-native'
 
 import { useVibration } from '../design/design-provider'
-import { readFingerOnControl } from '../device/back-swipe-holder'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { useSliderStretch } from './slider-stretch'
@@ -33,12 +31,9 @@ interface SliderDrag {
   onValueChange: ((nextThumbs: readonly number[]) => void) | null
   keepOwnThumbs: (nextThumbs: readonly number[]) => void
   trackThickness: number
-  // The view that takes the finger, to know where on it the finger is.
-  controlRef: RefObject<ViewInstance | null>
 }
 
-interface SliderSession
-  extends Omit<SliderDrag, 'trackThickness' | 'controlRef'> {
+interface SliderSession extends Omit<SliderDrag, 'trackThickness'> {
   // Nothing happens past an end of the classic slider.
   reachPastEnd: ((pulledPast: number) => void) | null
 }
@@ -55,7 +50,6 @@ export function useSliderDrag({
   onValueChange,
   keepOwnThumbs,
   trackThickness,
-  controlRef,
 }: SliderDrag) {
   const layoutRef = useRef<TrackLayout | null>(null)
   const draggedThumbIndex = useRef<number | null>(null)
@@ -155,8 +149,9 @@ export function useSliderDrag({
           return
         }
 
-        readFingerOnControl(event, controlRef.current, function moveTo(finger) {
-          applyThumbDrag(trackLayout, finger)
+        applyThumbDrag(trackLayout, {
+          across: event.nativeEvent.locationX,
+          down: event.nativeEvent.locationY,
         })
       }
 
@@ -195,7 +190,7 @@ export function useSliderDrag({
         }),
       )
     },
-    [springBack, controlRef],
+    [springBack],
   )
 
   let followPastEnd: SliderSession['reachPastEnd'] = null

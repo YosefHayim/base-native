@@ -20,8 +20,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useVibration } from '../design/design-provider'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -360,33 +360,35 @@ export function MoodSliderTrack({
   }
 
   return (
-    <View {...slider.touches?.frameTouches} style={frameStyle}>
-      <View
-        {...slider.touches?.pictureTouches}
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={slider.label}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={chosenMood}
-        aria-valuetext={
-          slider.words[readWordIndex(chosenMood, slider.words.length)]
-        }
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={slider.rememberWidth}
-        style={[
-          style,
-          { height: ballSide, borderRadius: ballSide / 2 },
-          disabled && disabledStyle,
-        ]}
-        tabIndex={pickTabIndex(disabled)}
-      >
-        {children}
+    <BackSwipeHold disabled={disabled}>
+      <View {...slider.touches?.frameTouches} style={frameStyle}>
+        <View
+          {...slider.touches?.pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={slider.label}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={chosenMood}
+          aria-valuetext={
+            slider.words[readWordIndex(chosenMood, slider.words.length)]
+          }
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={slider.rememberWidth}
+          style={[
+            style,
+            { height: ballSide, borderRadius: ballSide / 2 },
+            disabled && disabledStyle,
+          ]}
+          tabIndex={pickTabIndex(disabled)}
+        >
+          {children}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

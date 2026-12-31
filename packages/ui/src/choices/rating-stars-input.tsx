@@ -11,6 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useVibration } from '../design/design-provider'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -196,39 +197,41 @@ export function RatingInput({
 
   // The stars ignore touches, so a touch is measured from the control's edge.
   return (
-    <View {...frameTouches}>
-      <View
-        {...pictureTouches}
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        aria-valuemin={0}
-        aria-valuemax={5}
-        aria-valuenow={rating}
-        aria-valuetext={describeValue(rating)}
-        accessible={true}
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onPointerLeave={forgetMouse}
-        onPointerMove={followMouse}
-        style={[styles.row, { gap: starGap }, style]}
-        tabIndex={pickTabIndex(disabled)}
-      >
-        {STAR_INDEXES.map(function showStar(starIndex) {
-          return (
-            <SwellingStar
-              color={color}
-              fill={readStarFill(shownRating, starIndex)}
-              isRightToLeft={isRightToLeft}
-              isUnderFinger={starIndex == starUnderFinger}
-              key={starIndex}
-              side={starSide}
-            />
-          )
-        })}
+    <BackSwipeHold disabled={disabled}>
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          aria-valuemin={0}
+          aria-valuemax={5}
+          aria-valuenow={rating}
+          aria-valuetext={describeValue(rating)}
+          accessible={true}
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onPointerLeave={forgetMouse}
+          onPointerMove={followMouse}
+          style={[styles.row, { gap: starGap }, style]}
+          tabIndex={pickTabIndex(disabled)}
+        >
+          {STAR_INDEXES.map(function showStar(starIndex) {
+            return (
+              <SwellingStar
+                color={color}
+                fill={readStarFill(shownRating, starIndex)}
+                isRightToLeft={isRightToLeft}
+                isUnderFinger={starIndex == starUnderFinger}
+                key={starIndex}
+                side={starSide}
+              />
+            )
+          })}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

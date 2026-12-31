@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -184,30 +185,32 @@ export function CameraZoomBar({
   }
 
   return (
-    <View {...frameTouches}>
-      <View
-        {...pictureTouches}
-        accessibilityActions={ZOOM_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        accessible={true}
-        aria-valuemax={lastPlace}
-        aria-valuemin={0}
-        aria-valuenow={nearestPlace}
-        aria-valuetext={steps[nearestPlace]?.label}
-        onAccessibilityAction={handleAction}
-        onKeyDown={handleKeyDown}
-        role="slider"
-        style={styles.bar}
-        tabIndex={0}
-      >
-        <Animated.View
-          pointerEvents="none"
-          style={[styles.thumb, { transform: [{ translateX: thumbShift }] }]}
-        />
-        {steps.map(renderStep)}
+    <BackSwipeHold disabled={disabled}>
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ZOOM_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          accessible={true}
+          aria-valuemax={lastPlace}
+          aria-valuemin={0}
+          aria-valuenow={nearestPlace}
+          aria-valuetext={steps[nearestPlace]?.label}
+          onAccessibilityAction={handleAction}
+          onKeyDown={handleKeyDown}
+          role="slider"
+          style={styles.bar}
+          tabIndex={0}
+        >
+          <Animated.View
+            pointerEvents="none"
+            style={[styles.thumb, { transform: [{ translateX: thumbShift }] }]}
+          />
+          {steps.map(renderStep)}
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

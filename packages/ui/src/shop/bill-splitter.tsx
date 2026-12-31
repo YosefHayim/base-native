@@ -24,6 +24,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -447,30 +448,32 @@ export function BillSplitter({
 
       <Flags barWidth={barWidth} flags={placeFlags(flags, barWidth)} />
 
-      <View
-        {...frameTouches}
-        onLayout={rememberBarWidth}
-        style={[styles.bar, disabled && styles.disabled]}
-      >
-        {people.map(function showPerson(person, personIndex) {
-          return (
-            <Fragment key={person.id}>
-              {personIndex > 0 && showBorder(personIndex - 1)}
+      <BackSwipeHold disabled={disabled}>
+        <View
+          {...frameTouches}
+          onLayout={rememberBarWidth}
+          style={[styles.bar, disabled && styles.disabled]}
+        >
+          {people.map(function showPerson(person, personIndex) {
+            return (
+              <Fragment key={person.id}>
+                {personIndex > 0 && showBorder(personIndex - 1)}
 
-              <Segment
-                amount={amounts[personIndex] ?? ''}
-                numberEffect={numberEffect}
-                opacity={pickOpacity(personIndex)}
-                peopleCount={people.length}
-                person={person}
-                personIndex={personIndex}
-                weight={drawnShares[personIndex] ?? 0}
-                words={shownWords[personIndex] ?? NO_WORDS}
-              />
-            </Fragment>
-          )
-        })}
-      </View>
+                <Segment
+                  amount={amounts[personIndex] ?? ''}
+                  numberEffect={numberEffect}
+                  opacity={pickOpacity(personIndex)}
+                  peopleCount={people.length}
+                  person={person}
+                  personIndex={personIndex}
+                  weight={drawnShares[personIndex] ?? 0}
+                  words={shownWords[personIndex] ?? NO_WORDS}
+                />
+              </Fragment>
+            )
+          })}
+        </View>
+      </BackSwipeHold>
     </View>
   )
 }
