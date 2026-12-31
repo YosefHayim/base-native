@@ -92,8 +92,10 @@ export function useEditorWriting({
   function handleChange(event: TextInputChangeEvent) {
     const fieldText = event.nativeEvent.text
     const before = latestHistory.current
-    const previousFieldText = showBullets(before.present.text)
-    const caret = readTypedCaret(event, previousFieldText)
+    const caret = readTypedCaret(event, {
+      text: showBullets(before.present.text),
+      caret: before.present.end,
+    })
     const text = readFieldText(before.present.text, fieldText)
     const typed: EditorWriting = { text, start: caret, end: caret }
     const typedHistory = recordTyping(before, typed)

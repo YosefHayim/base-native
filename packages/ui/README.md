@@ -98,7 +98,7 @@ Touchmade is free under the MIT license, for personal and commercial work.
 - **13 packages in a new Expo app**, for the whole set, counted in December 2026 with everything they bring.
 - **The code is yours**, as files in your project. They run on iPhone, Android and the web, from left to right and from right to left.
 
-For Expo 55 to 59. [See Touchmade beside 37 other libraries](https://touchmade.dev/compare)
+For Expo 58 and 59. [See Touchmade beside 37 other libraries](https://touchmade.dev/compare)
 
 ## Start
 
@@ -117,9 +117,7 @@ export function App() {
 }
 ```
 
-You'll need Expo 55 to 59, with React 19.2 or 19.3 and React Native 0.83, 0.85, 0.86, 0.88 or 0.89, for iPhone, Android or the web. There's no Babel plugin to set up, and `react-native-svg` is installed only for the components that draw with it.
-
-Every change is tested in a new app of each of these Expo versions. An old version is supported for as long as those tests pass.
+You'll need Expo 58 or 59, for iPhone, Android or the web. There's no Babel plugin to set up, and `react-native-svg` is installed only for the components that draw with it.
 
 [Getting started](https://touchmade.dev/getting-started) walks you through each step, including updates. If you work with an AI assistant, `npx skills add touchmade/touchmade` teaches it to build with Touchmade, and [llms.txt](https://touchmade.dev/llms.txt) lists every component as plain text.
 

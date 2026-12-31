@@ -142,7 +142,7 @@ function BlinkingEyes({ part, frame, closedness }: BlinkingEyesProps) {
           StyleSheet.absoluteFill,
           {
             opacity: blinkLooks.eyesOpacity,
-            transformOrigin: `50% ${eyeLinePercent}%`,
+            transformOrigin: ['50%', `${eyeLinePercent}%`, 0],
             transform: [{ scaleY: blinkLooks.eyesHeight }],
           },
         ]}

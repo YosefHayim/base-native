@@ -61,7 +61,7 @@
   "others": {
     "title": "Other libraries to look at",
     "lines": [
-      "Touchmade is new, and it works only with Expo 55 to 59. One of these may fit you better."
+      "Touchmade is new, and it works only with Expo 58 and 59. One of these may fit you better."
     ],
     "kits": [
       {

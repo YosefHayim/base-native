@@ -346,6 +346,15 @@ jobs:
           wait $types
           wait $web_types
 
+      # "skipLibCheck" hides a name that TypeScript can't find in this file (TS2304),
+      # and then a type silently allows everything.
+      - name: The types for an older React Native name nothing unknown
+        run: |
+          cd "$RUNNER_TEMP/expo-app"
+          npx --no-install tsc --noEmit --skipLibCheck false > strict-types.log || true
+          grep -q "error TS" strict-types.log
+          ! grep "older-react-native.d.ts.*TS2304" strict-types.log
+
       - name: The browser shows every component
         working-directory: apps/preview
         env:

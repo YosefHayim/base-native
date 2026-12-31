@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest'
 
-import { guessCaret } from './guessed-caret'
 import {
   countDecimals,
   formatNumber,
@@ -11,6 +10,7 @@ import {
   stepNumber,
   typeNumber,
 } from './rules'
+import { findTypedCaret } from './typed-caret'
 
 const english = createRules('en-US')
 const german = createRules('de-DE')
@@ -53,27 +53,48 @@ describe('the signs of a country', function describeSigns() {
   })
 })
 
-// The typed text as one string, with a | at the place of the caret.
-function showGuessedCaret(previousText: string, text: string) {
-  const caret = guessCaret(previousText, text)
+// The caret is written as | in both, and the phone sends only the typed text.
+function findCaret(before: string, text: string) {
+  const beforeTyping = {
+    text: before.replace('|', ''),
+    caret: before.indexOf('|'),
+  }
+  const caret = findTypedCaret(text, beforeTyping)
 
   return `${text.slice(0, caret)}|${text.slice(caret)}`
 }
 
-describe('a phone that does not say where the caret is', function describeGuess() {
-  test('keeps it behind what was typed', function followsTyping() {
-    expect(showGuessedCaret('1,234', '1,2934')).toBe('1,29|34')
-    expect(showGuessedCaret('123', '1239')).toBe('1239|')
-    expect(showGuessedCaret('', '7')).toBe('7|')
+describe('on a phone that sends only the text, the caret', function describeFound() {
+  test('stands behind what was typed', function followsTyping() {
+    expect(findCaret('1,2|34', '1,2934')).toBe('1,29|34')
+    expect(findCaret('123|', '1239')).toBe('1239|')
+    expect(findCaret('|', '7')).toBe('7|')
   })
 
-  test('keeps it at the end when the last digit is typed again', function followsSameDigit() {
-    expect(showGuessedCaret('1', '11')).toBe('11|')
+  test('stands before an equal digit that was there already', function followsEqualDigit() {
+    expect(findCaret('1,2|34', '1,2334')).toBe('1,23|34')
+    expect(findCaret('|1', '11')).toBe('1|1')
   })
 
-  test('keeps it where something was deleted', function followsDeleting() {
-    expect(showGuessedCaret('1,234', '1,24')).toBe('1,2|4')
-    expect(showGuessedCaret('123', '12')).toBe('12|')
+  test('stands where something was deleted, also between equal digits', function followsDeleting() {
+    expect(findCaret('1,23|4', '1,24')).toBe('1,2|4')
+    expect(findCaret('12|2', '12')).toBe('1|2')
+    expect(findCaret('|1,234', ',234')).toBe('|,234')
+  })
+
+  test('stands behind what was pasted over selected digits', function followsPaste() {
+    // "23" was selected in "1234", and a selection counts from its end.
+    expect(findCaret('123|4', '19994')).toBe('1999|4')
+    expect(findCaret('123|4', '1234')).toBe('123|4')
+  })
+
+  test('stands behind a word that the keyboard corrected', function followsCorrection() {
+    expect(findCaret('recei|ve', 'receive ')).toBe('receive |')
+    expect(findCaret('teh|', 'the ')).toBe('the |')
+  })
+
+  test('stands on the new line after Return in the middle of a list', function followsReturn() {
+    expect(findCaret('- one|\n- two', '- one\n\n- two')).toBe('- one\n|\n- two')
   })
 })
 

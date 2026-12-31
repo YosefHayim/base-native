@@ -2,11 +2,13 @@
 // newer version has. This file adds them, so the components are written only once,
 // with the names of the newest version.
 //
-// The lines are right for a newer React Native too, and "skipLibCheck", which every
-// Expo app has on, keeps TypeScript quiet about names that are there already.
+// In a newer React Native these names are there already, and TypeScript would call
+// them duplicates. "skipLibCheck", which every Expo app has on, keeps it quiet. It
+// also hides a name that nobody knows, so GitHub checks this file without it.
 // Delete this file when Expo 58 is the oldest version that the kit supports.
 import type { ComponentRef, Ref } from 'react'
 import type {
+  GestureResponderEvent,
   NativeSyntheticEvent,
   Pressable,
   ScrollView,
@@ -27,7 +29,7 @@ interface PressedKey {
 }
 
 interface ScrolledContent {
-  readonly getInnerViewRef: () => ViewInstance | null
+  readonly getInnerViewRef: () => ComponentRef<typeof View> | null
 }
 
 declare module 'react-native' {

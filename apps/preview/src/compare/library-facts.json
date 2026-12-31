@@ -26,7 +26,7 @@
     "name": "Touchmade",
     "website": "https://touchmade.dev",
     "note": "Without our {screens} screens",
-    "expoVersions": "55 to 59",
+    "expoVersions": "58 and 59",
     "packages": 13,
     "packageNames": [
       "boolbase@1.0.0",

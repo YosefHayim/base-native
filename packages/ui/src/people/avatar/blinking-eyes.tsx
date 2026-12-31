@@ -63,7 +63,7 @@ export function BlinkingEyes({ eyeLine, blinks, children }: BlinkingEyesProps) {
 
   const eyeLinePercent = (eyeLine / DRAWING_HEIGHT) * 100
   const eyeStyle = {
-    transformOrigin: `50% ${eyeLinePercent}%`,
+    transformOrigin: ['50%', `${eyeLinePercent}%`, 0],
     transform: [{ scaleY: openness }],
   }
 

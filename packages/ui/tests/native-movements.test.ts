@@ -58,6 +58,21 @@ test('every movement of the kit asks if there is a native driver', function asks
   expect(filesThatDontAsk).toEqual([])
 })
 
+// React Native before Expo 58 reads "45.2px 30px" as 2 points and 30 points, and
+// a head flew off its neck. As a list, [45.2, 30, 0], it reads every number right.
+// The one style here that only a browser gets is a text on purpose.
+test('what something turns around is a list when it is calculated, never a text', function givesNumbers() {
+  const filesWithCalculatedTexts = kitFiles
+    .filter(function writesText({ source }) {
+      return source.includes('transformOrigin: `')
+    })
+    .map(function toPath({ path }) {
+      return path
+    })
+
+  expect(filesWithCalculatedTexts).toEqual(['theme/theme-scene/looks.ts'])
+})
+
 // React Native turns every end of a movement into a number there. A share such
 // as '50%' is none, so the whole app closes. This looks at one file at a time:
 // a share in one file that another file moves is not seen.

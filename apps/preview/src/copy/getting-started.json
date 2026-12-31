@@ -1,14 +1,14 @@
 {
   "title": "Getting started",
   "searchTitle": "Add components to your React Native or Expo app",
-  "searchDescription": "Add a component to a React Native app on Expo 55 to 59: the install commands, how to set your brand color, and fixes for common errors.",
-  "description": "Add Touchmade to an app on Expo 55 to 59: from an empty folder to a React Native button on your phone, and what each install error means.",
-  "lead": "Add your first component with one command, or let your AI assistant follow these steps. They work with Expo 55, 56, 57, 58 and 59.",
+  "searchDescription": "Add a component to a React Native app on Expo 58 or 59: the install commands, how to set your brand color, and fixes for common errors.",
+  "description": "Add Touchmade to an Expo 58 or 59 app: from an empty folder to a React Native button on your phone, and what each install error means.",
+  "lead": "Add your first component with one command, or let your AI assistant follow these steps. They work with Expo 58 and Expo 59.",
   "errorsLink": "Got an error? See the common ones",
   "needsTitle": "Create an app or open yours",
   "newLine": "If you already have an app, go to its folder and skip these two commands.",
   "newCommand": "npx create-expo-app@latest my-app\ncd my-app",
-  "needsLine": "Touchmade works in apps on Expo 55 to 59, and every change is tested in each of them. An old version is supported for as long as those tests pass. The commands below install the `touchmade` package. 98 of the 371 components need nothing else. The others also get `react-native-svg`, to draw icons or charts.",
+  "needsLine": "Touchmade works in apps made with Expo 58 or Expo 59. The commands below install the `touchmade` package. 98 of the 371 components need nothing else. The others also get `react-native-svg`, to draw icons or charts.",
   "addTitle": "Add a button",
   "addLine": "Run both next to the `package.json` of your app. The first one finds the folder of your code and saves it in `touchmade.json`. The second one copies the button there. If your app has no `src` folder, leave `src/` out of every path on this page.",
   "addCommand": "npx touchmade init\nnpx touchmade add button",
@@ -48,8 +48,8 @@
   "errors": [
     {
       "id": "react-native-version",
-      "message": "npm error Found: react@19.1.0\nnpm error peer react@\"~19.2.0 || ~19.3.0\" from touchmade",
-      "meaning": "You get this when `touchmade` is installed in an app on Expo 54 or older. Update Expo first, then try again.",
+      "message": "npm error Found: react@19.2.3\nnpm error peer react@\"~19.3.0\" from touchmade",
+      "meaning": "You get this when `touchmade` is installed in an app on Expo 57 or older. Update Expo first, then try again.",
       "command": "npm install expo@^58.0.0\nnpx expo install --fix"
     },
     {
