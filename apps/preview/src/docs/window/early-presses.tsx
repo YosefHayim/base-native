@@ -58,9 +58,46 @@ export const keepPressesEarly = `
     delete clipboard.write
   }
 
-  function repeatOnceAwake(button) {
+  // What the build drew of a component goes away when the component arrives. It
+  // has the same buttons, in the same order.
+  function rememberPlace(button) {
+    const livePart = button.closest('[data-live-part]')
+
+    if (livePart == null) {
+      return null
+    }
+
+    const buttonsOfPart = [...livePart.querySelectorAll(buttons)]
+
+    return {
+      partName: livePart.dataset.livePart,
+      position: buttonsOfPart.indexOf(button),
+    }
+  }
+
+  function findButtonAt({ partName, position }) {
+    const livePart = document.querySelector('[data-live-part="' + partName + '"]')
+
+    if (livePart == null) {
+      return null
+    }
+
+    return livePart.querySelectorAll(buttons)[position]
+  }
+
+  function repeatOnceAwake(button, place) {
     if (button.isConnected == false) {
       waitingButtons.delete(button)
+
+      if (place == null) {
+        return
+      }
+
+      const arrivedButton = findButtonAt(place)
+
+      if (arrivedButton != null) {
+        pressAgain(arrivedButton)
+      }
 
       return
     }
@@ -73,7 +110,7 @@ export const keepPressesEarly = `
     }
 
     requestAnimationFrame(function lookAgain() {
-      repeatOnceAwake(button)
+      repeatOnceAwake(button, place)
     })
   }
 
@@ -83,7 +120,7 @@ export const keepPressesEarly = `
     }
 
     waitingButtons.add(button)
-    repeatOnceAwake(button)
+    repeatOnceAwake(button, rememberPlace(button))
   }
 
   document.addEventListener('click', function keepClick(event) {

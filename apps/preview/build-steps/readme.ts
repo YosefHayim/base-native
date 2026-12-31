@@ -11,16 +11,9 @@ import {
   type ComponentGroup,
   componentGroups,
 } from '../src/docs/catalogue/component-groups.ts'
-import type otherLibraries from '../src/docs/catalogue/other-libraries.json'
+import { comparison } from './comparison.ts'
 import { ADD_COMMAND } from './component-facts.ts'
 import type { ComponentPageWords } from './component-list.ts'
-
-interface LibraryRow {
-  name: string
-  website: string
-  components: number
-  countedIn: string
-}
 
 const WEBSITE = 'https://touchmade.dev'
 
@@ -51,9 +44,16 @@ function readJson(path: string) {
 const PICTURES =
   'https://github.com/touchmade/touchmade/raw/main/.github/readme'
 
+interface LinkedPicture {
+  name: string
+  description: string
+  // The page that a press opens.
+  address: string
+}
+
 // GitHub picks the drawing for the width of its reader. npm shows the wide one.
-function writePicture(name: string, description: string) {
-  return `<p><a href="${WEBSITE}">
+function writePicture({ name, description, address }: LinkedPicture) {
+  return `<p><a href="${address}">
   <picture>
     <source media="(max-width: 600px)" srcset="${PICTURES}/${name}-phone.svg">
     <img alt="${description}" width="100%" src="${PICTURES}/${name}-wide.svg">
@@ -113,26 +113,17 @@ function writeVersions(versionRange: string) {
   return versions.join(' or ')
 }
 
-function writeDate(date: string) {
-  return new Date(date).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
+// What the picture of the stacks shows, for whoever can't see it.
+function writeStacks() {
+  const stacks = comparison.stacks.map(function writeStack(library) {
+    return `${library.name} ${library.packages}`
   })
-}
 
-function writeLibraryRow({ name, website, components, countedIn }: LibraryRow) {
-  const place = countedIn.replace('https://', '')
-
-  return `| [${name}](${website}) | ${components} | [${place}](${countedIn}) |`
+  return `Packages that each library adds to a new Expo app: ${stacks.join(', ')}`
 }
 
 export function writeReadme() {
   const kit: typeof kitPackage = readJson('../../../packages/ui/package.json')
-  const comparison: typeof otherLibraries = readJson(
-    '../src/docs/catalogue/other-libraries.json',
-  )
   const illustrations: typeof illustrationWords = readJson(
     '../src/copy/illustrations.json',
   )
@@ -141,22 +132,21 @@ export function writeReadme() {
     return group.components
   }).length
 
-  const touchmade = {
-    name: 'Touchmade',
-    website: WEBSITE,
-    components: componentCount,
-    countedIn: `${WEBSITE}/components`,
-  }
+  const { numbers } = comparison
 
   const words = {
-    heroPicture: writePicture(
-      'hero',
-      'Touchmade, the component library for premium mobile apps, for React Native and Expo',
-    ),
-    oneDesignPicture: writePicture(
-      'one-design',
-      'A form, the preferences and a calendar take each new brand color together',
-    ),
+    heroPicture: writePicture({
+      name: 'hero',
+      description:
+        'Touchmade, the component library for premium mobile apps, for React Native and Expo',
+      address: WEBSITE,
+    }),
+    oneDesignPicture: writePicture({
+      name: 'one-design',
+      description:
+        'A form, the preferences and a calendar take each new brand color together',
+      address: WEBSITE,
+    }),
     components: componentCount,
     illustrations: Object.keys(illustrations.scenes).length,
     groupRows: componentGroups.map(writeGroupRow).join('\n'),
@@ -164,11 +154,16 @@ export function writeReadme() {
     react: writeVersions(kit.peerDependencies.react),
     reactNative: writeVersions(kit.peerDependencies['react-native']),
     exampleKit,
-    countedOn: writeDate(comparison.countedOn),
-    otherLibraries: comparison.libraries.length,
-    libraryRows: [touchmade, ...comparison.libraries]
-      .map(writeLibraryRow)
-      .join('\n'),
+    comparePicture: writePicture({
+      name: 'compare',
+      description: writeStacks(),
+      address: `${WEBSITE}/compare`,
+    }),
+    parts: numbers.components,
+    screens: numbers.screens,
+    packages: numbers.packages,
+    expoVersions: numbers.expoVersions,
+    otherLibraries: numbers.otherLibraries,
   }
 
   let readme = readText('./readme-text.md')

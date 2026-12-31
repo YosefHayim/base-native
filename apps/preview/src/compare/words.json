@@ -1,0 +1,100 @@
+{
+  "title": "Compare React Native component libraries",
+  "description": "Touchmade beside {otherLibraries} other React Native libraries. How many free components each one has, and how many packages it adds to your Expo app.",
+  "hero": {
+    "title": "One library for your whole app",
+    "line": "{components} free components and {screens} whole screens for React Native, copied into your app as your own code",
+    "browse": "Browse components",
+    "command": "npx touchmade add button",
+    "needs": "For Expo {expoVersions}, on iPhone, Android and the web",
+    "screens": "Whole screens",
+    "today": "Today",
+    "messages": "Messages",
+    "checkout": "Checkout",
+    "profile": "Profile"
+  },
+  "parts": {
+    "title": "One library instead of twelve",
+    "line": "Each of these parts often comes from a library of its own. Here they share one design. Try any of them",
+    "insteadOf": "instead of {package}",
+    "twelveAdd": "Twelve libraries add",
+    "oursAdds": "Touchmade adds",
+    "twelvePackages": "{twelvePackages} packages",
+    "ourPackages": "{packages} packages",
+    "names": {
+      "calendar": "Calendar",
+      "qr-code": "QR code",
+      "slider": "Slider",
+      "select": "Select",
+      "reorder-list": "List to reorder",
+      "signature-pad": "Signature",
+      "rating": "Rating",
+      "sheet": "Bottom sheet",
+      "chart": "Chart",
+      "toast": "Toast",
+      "carousel": "Carousel",
+      "input-otp": "Code field"
+    }
+  },
+  "packages": {
+    "title": "{components} components for {packages} packages",
+    "line": "Every parcel is a package that npm adds to a new Expo app. Press a stack to see what is inside",
+    "packages": "{count} packages",
+    "components": "{count} components",
+    "brings": "{library} brings {count}"
+  },
+  "ownCode": {
+    "title": "Your button is a file in your app",
+    "line": "One command copies it. Change a word in the file, and every button of your app moves the new way",
+    "movements": "How a press feels",
+    "book": "Book the table",
+    "ask": "Ask a question",
+    "cancel": "Cancel the booking"
+  },
+  "devices": {
+    "title": "The same screen on every device",
+    "line": "iPhone, Android and the web, from left to right and from right to left. This is one cart, three times",
+    "language": "Language",
+    "browserTitle": "Your cart"
+  },
+  "table": {
+    "title": "Beside {otherLibraries} other libraries",
+    "line": "Only free components are counted, for every library. The answers link to where we read them on {checkedOn}",
+    "library": "Library",
+    "components": "Components",
+    "packages": "Packages it adds",
+    "code": "You get",
+    "web": "Web",
+    "ownNote": "Without our {screens} screens",
+    "yes": "Yes",
+    "partly": "Partly",
+    "noAnswer": "–",
+    "notNamed": "Not named",
+    "showAll": "Show all {allLibraries} libraries"
+  },
+  "how": {
+    "title": "How we counted",
+    "answers": [
+      {
+        "name": "Packages",
+        "text": "are what a new Expo {appExpo} app has more of afterwards: the library, everything its own guide installs, and everything those bring. We compared the lockfile before and after, the same way for all. The app is the one that create-expo-app makes. It has {appPackages} packages, among them Reanimated, Gesture Handler and Expo UI. Tools for linting and tests aren't counted."
+      },
+      {
+        "name": "Components",
+        "text": "are free ones with a page or a file of their own. Hooks, icons and whole screens aren't counted. A dash means that the library's own pages don't name the web, or name it as not supported."
+      },
+      {
+        "name": "The twelve libraries",
+        "text": "are each among the most downloaded on npm for their part. Ours does the main job of each. Some of them can do more: victory-native also zooms and draws shapes of your own, @gorhom/bottom-sheet also moves with the list inside it, and react-native-signature-canvas also erases and saves PNG and JPEG."
+      },
+      {
+        "name": "Smaller sets we also read",
+        "text": "with their components: {smallerSets}."
+      }
+    ]
+  },
+  "end": {
+    "title": "Start with a button and keep the rest close",
+    "line": "Free and open source. For Expo {expoVersions}"
+  }
+}

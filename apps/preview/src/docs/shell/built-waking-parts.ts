@@ -1,3 +1,7 @@
+import { builtLiveParts } from '@/compare/built-live-parts'
+import { compareSections } from '@/compare/late-sections'
+import { liveParts } from '@/compare/live-parts'
+import { Sections as CompareSections } from '@/compare/sections'
 import { Facts } from '@/docs/component-page/facts'
 import {
   pageBars,
@@ -19,6 +23,7 @@ export const builtWakingParts = {
   bar: PageBar,
   sections: PageSections,
   frontSections: Sections,
+  compareSections: CompareSections,
 }
 
 // Only the build calls this, so every page is complete before its scripts.
@@ -29,4 +34,6 @@ export function addBuiltWakingParts() {
   pageBars.addAll(builtWakingParts)
   pageSections.addAll(builtWakingParts)
   lateSections.addAll(builtWakingParts)
+  compareSections.addAll(builtWakingParts)
+  liveParts.addAll(builtLiveParts)
 }

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { listPagesForSearch } from '../build-steps/built-pages.ts'
+import { writeComparisonText } from '../build-steps/comparison.ts'
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { builtFolder, openBuiltSite } from '../build-steps/open-built-site.ts'
 import { readPagesWithoutScripts } from '../build-steps/read-pages.ts'
@@ -22,9 +23,11 @@ const guides = [
   '/your-code',
 ]
 
-// A guide has a text of its own, so there the list leads to that text.
+const pagesWithText = [...guides, '/compare']
+
+// These have a text of their own, so there the list leads to that text.
 function writeListedAddress(path: string) {
-  if (guides.includes(path)) {
+  if (pagesWithText.includes(path)) {
     return `${siteUrl}${path}.md`
   }
 
@@ -70,9 +73,9 @@ function describePicturesAndTexts() {
     expect(frontPage).toContain('href="/components"')
   })
 
-  test('there is a picture of the site and of every component, small enough for WhatsApp', function hasEveryPicture() {
+  test('there is a picture of the site, of the comparison and of every component, small enough for WhatsApp', function hasEveryPicture() {
     const pictures = readdirSync(`${builtFolder}/pictures`)
-    const expectedPictures = ['site', ...componentNames].map(
+    const expectedPictures = ['site', 'compare', ...componentNames].map(
       function nameFile(name) {
         return `${name}.jpg`
       },
@@ -134,6 +137,13 @@ function describePicturesAndTexts() {
       expect(text, guide).not.toContain('](/')
       expect(list, guide).toContain(`](${siteUrl}${guide}.md): `)
     }
+  })
+
+  test('the text of the comparison is the one that is written from the facts', function hasComparison() {
+    const text = readBuiltFile('/compare.md')
+
+    expect(text).toBe(writeComparisonText(`${siteUrl}/compare`))
+    expect(text).toContain(`The page: ${siteUrl}/compare`)
   })
 
   test('the text of a guide holds every choice, not only the one that is open', function holdsEveryChoice() {

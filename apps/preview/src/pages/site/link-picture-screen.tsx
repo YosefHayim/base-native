@@ -3,6 +3,8 @@ import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Text } from 'touchmade/text'
 
+import { writeWithNumbers } from '@/compare/comparison'
+import compareWords from '@/compare/words.json'
 import copy from '@/copy/home.json'
 import { catalogueEntries } from '@/docs/catalogue/catalogue'
 import type { CatalogueEntry } from '@/docs/catalogue/component-groups'
@@ -11,8 +13,15 @@ import { docsColors } from '@/docs/theme/docs-colors'
 import en from '@/en.json'
 import { CalendarShowcase } from '@/examples/dates-and-times/calendar-showcase'
 import { DayRingShowcase } from '@/examples/dates-and-times/day-ring-showcase'
+import { SignaturePadShowcase } from '@/examples/fields/signature-pad-showcase'
+import { DepartureBoardShowcase } from '@/examples/motion/departure-board-showcase'
+import { CardWalletShowcase } from '@/examples/play/card-wallet-showcase'
+import { TurningMedalShowcase } from '@/examples/play/turning-medal-showcase'
 import { CreditCardShowcase } from '@/examples/shop/credit-card-showcase'
 import { SettingsPiece } from '@/home/settings-piece'
+
+// The page /compare has a picture of its own too.
+const COMPARISON = 'compare'
 
 interface PictureFrameProps {
   pictureName: string
@@ -32,6 +41,10 @@ export function LinkPictureScreen() {
   const entry = catalogueEntries.find(function isShown({ href }) {
     return href == `/components/${componentName}`
   })
+
+  if (componentName == COMPARISON) {
+    return <ComparisonPicture />
+  }
 
   if (entry == null) {
     return <SitePicture />
@@ -104,6 +117,27 @@ function SitePicture() {
         <View style={[styles.column, styles.lowerColumn]}>
           <CalendarShowcase />
           <DayRingShowcase />
+        </View>
+      </View>
+    </PictureFrame>
+  )
+}
+
+function ComparisonPicture() {
+  return (
+    <PictureFrame
+      line={writeWithNumbers(compareWords.packages.title)}
+      pictureName={COMPARISON}
+      title={compareWords.hero.title}
+    >
+      <View style={styles.controls}>
+        <View style={styles.column}>
+          <TurningMedalShowcase />
+          <SignaturePadShowcase />
+        </View>
+        <View style={[styles.column, styles.lowerColumn]}>
+          <CardWalletShowcase />
+          <DepartureBoardShowcase />
         </View>
       </View>
     </PictureFrame>

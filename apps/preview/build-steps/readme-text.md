@@ -42,6 +42,16 @@ Touchmade is free under the MIT license, for personal and commercial work.
 
 </details>
 
+## One library for your whole app
+
+{comparePicture}
+
+- **{parts} components and {screens} whole screens**, from a button to a live chart, a signature field and a checkout. All free.
+- **{packages} packages in a new Expo app**, counted with everything they bring, for the whole set.
+- **The code is yours**, as files in your project. They run on iPhone, Android and the web, from left to right and from right to left.
+
+For Expo {expoVersions}. [See Touchmade beside {otherLibraries} other libraries](https://touchmade.dev/compare)
+
 ## Start
 
 The `init` command writes your design to `components/ui/app-design.tsx`, inside your source folder. Wrap your app in it once, and every component you add follows it.
@@ -136,21 +146,6 @@ The main file has the name of the component, so you can tell the tabs of your ed
 | `drawing` | Pictures |
 
 A longer name ends in the same word, such as `toast/pile-places.ts`. A file that says where things go is called `places`, and a test refuses `place`, `position`, `shape`, `layout`, `room`, `edges` and `pose`. Only a hook, or the name of a component, may end in one of these.
-
-</details>
-
-<details>
-<summary>How Touchmade compares in size</summary>
-
-<br>
-
-Touchmade has more components than each of the {otherLibraries} other libraries for React Native that were counted on {countedOn}. There are more libraries than these, and they were not counted.
-
-One page in the documentation counts as one component, for Touchmade too. Some libraries give the parts of a component their own pages, such as the title of a card, and those count as well.
-
-| Library | Components | Counted in |
-| --- | --: | --- |
-{libraryRows}
 
 </details>
 

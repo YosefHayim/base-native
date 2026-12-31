@@ -148,10 +148,15 @@ function isWindowInsideTheSite(address: string) {
   return WINDOW_ADDRESSES.includes(address)
 }
 
-// Every component has a picture of its own, and the other pages share one.
+// Every component and the comparison have a picture of their own, and the other
+// pages share one.
 function namePicture(path: string) {
   if (path.startsWith('/components/')) {
     return path.replace('/components/', '')
+  }
+
+  if (path == '/compare') {
+    return 'compare'
   }
 
   return 'site'

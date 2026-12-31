@@ -51,8 +51,12 @@ export function writePicture({
   shapes,
   drawing,
 }: Picture) {
-  // Whoever asks for less movement gets the drawing at rest, which is complete.
-  const movingStyles = `@media (prefers-reduced-motion:no-preference){${movements}}`
+  let movingStyles = ''
+
+  if (movements != '') {
+    // Whoever asks for less movement gets the drawing at rest, which is complete.
+    movingStyles = `@media (prefers-reduced-motion:no-preference){${movements}}`
+  }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}"><title>${title}</title><style>${styles}${movingStyles}</style><defs>${shapes}</defs>${drawing}</svg>\n`
 }

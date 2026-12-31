@@ -25,7 +25,6 @@
   "scripts": {
     "build:pages": "pnpm facts && expo export -p web && node build-steps/after-web-export.ts",
     "build:site": "pnpm build:pages && node build-steps/add-pictures-and-texts.ts",
-    "count:libraries": "node scripts/save-other-libraries.ts",
     "dev": "expo start --host localhost --port 8090",
     "dev:web": "expo start --web --host localhost --port 8090",
     "facts": "node build-steps/save-catalogue-files.ts && node build-steps/save-component-facts.ts && node build-steps/save-assistant-facts.ts && node build-steps/save-readme-pictures.ts",

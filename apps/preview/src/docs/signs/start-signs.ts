@@ -41,6 +41,10 @@ export const startSigns: Record<string, ListSign> = {
     moving: readKitShapes('grid'),
     movement: shimmer,
   },
+  '/compare': {
+    moving: readKitShapes('chart'),
+    movement: draw,
+  },
   '/pricing': {
     moving: readKitShapes('coins'),
     movement: draw,

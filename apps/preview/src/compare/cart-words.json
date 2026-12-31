@@ -1,0 +1,88 @@
+{
+  "english": {
+    "name": "English",
+    "currency": "EUR",
+    "words": {},
+    "items": [
+      {
+        "id": "mug",
+        "glaze": "cobalt",
+        "title": "Stoneware mug",
+        "description": "Blue",
+        "price": 1800,
+        "quantity": 2
+      },
+      {
+        "id": "bowl",
+        "glaze": "sand",
+        "title": "Serving bowl",
+        "description": "Sand",
+        "price": 3400,
+        "quantity": 1
+      },
+      {
+        "id": "vase",
+        "glaze": "moss",
+        "title": "Bud vase",
+        "description": "Moss",
+        "price": 2600,
+        "quantity": 1
+      }
+    ]
+  },
+  "hebrew": {
+    "name": "עברית",
+    "currency": "ILS",
+    "words": {
+      "title": "סל הקניות",
+      "remove": "הסרה",
+      "saveForLater": "לשמור לאחר כך",
+      "moveToCart": "להחזיר לסל",
+      "removed": "{title} הוסר",
+      "savedTitle": "נשמר לאחר כך",
+      "subtotal": "סכום ביניים",
+      "delivery": "משלוח",
+      "free": "חינם",
+      "deliveryUnknown": "בשלב הבא",
+      "total": "סך הכול",
+      "addCoupon": "הוספת קופון",
+      "coupon": "קוד קופון",
+      "applyCoupon": "הפעלה",
+      "checkOut": "לתשלום",
+      "emptyTitle": "הסל עדיין ריק",
+      "emptyLine": "מה שתוסיפו יחכה לכם כאן.",
+      "less": "אחד פחות: {title}",
+      "more": "אחד יותר: {title}",
+      "removeNamed": "הסרה של {title}",
+      "saveNamed": "לשמור לאחר כך: {title}",
+      "moveNamed": "להחזיר לסל: {title}",
+      "undoNamed": "להחזיר את {title}"
+    },
+    "items": [
+      {
+        "id": "mug",
+        "glaze": "cobalt",
+        "title": "ספל קרמיקה",
+        "description": "כחול",
+        "price": 6900,
+        "quantity": 2
+      },
+      {
+        "id": "bowl",
+        "glaze": "sand",
+        "title": "קערת הגשה",
+        "description": "חול",
+        "price": 12900,
+        "quantity": 1
+      },
+      {
+        "id": "vase",
+        "glaze": "moss",
+        "title": "אגרטל קטן",
+        "description": "ירוק",
+        "price": 9900,
+        "quantity": 1
+      }
+    ]
+  }
+}

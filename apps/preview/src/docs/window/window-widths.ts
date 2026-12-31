@@ -1,7 +1,11 @@
 import type { WindowLook } from './window-look'
 
+// The words of the header leave room for the whole search field from here on.
+export const narrowestWindowWithSearchField = 1280
 // Narrower windows show the list of components as a drawer.
 export const narrowestWindowWithList = 1180
+// Below it the words of the header stand where the signs of the project were.
+export const narrowestWindowWithSignsBesideWords = 1100
 export const narrowestWindowWithTopLinks = 960
 export const narrowestWindowWithMenu = 900
 export const narrowestWindowWithRow = 640

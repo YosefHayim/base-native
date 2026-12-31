@@ -48,6 +48,7 @@ const footerGroups: readonly FooterGroup[] = [
     title: en.footerStart,
     links: [
       ...guideLinks,
+      { label: en.compareLink, href: '/compare' },
       { label: en.pricingLink, href: '/pricing' },
       { label: en.footerAgentText, href: `${siteUrl}/llms.txt` },
     ],
@@ -75,7 +76,7 @@ const footerGroups: readonly FooterGroup[] = [
 ]
 
 export interface DocsFooterProps {
-  // The front page and the pricing page have no list beside them.
+  // The wide pages, such as the front page, have no list beside them.
   isBesideList: boolean
 }
 

@@ -32,8 +32,17 @@ export const menus: readonly Menu[] = [
   },
 ]
 
-// The last word of the header is a link without a panel.
-export const pricingWord = { label: en.pricingLink, href: '/pricing' } as const
+export interface PlainWord {
+  name: string
+  label: string
+  href: '/compare' | '/pricing'
+}
+
+// The last words of the header are links without a panel.
+export const plainWords: readonly PlainWord[] = [
+  { name: 'compare', label: en.compareLink, href: '/compare' },
+  { name: 'pricing', label: en.pricingLink, href: '/pricing' },
+]
 
 // The page of the icons belongs to "Icons", all other components to
 // "Components".

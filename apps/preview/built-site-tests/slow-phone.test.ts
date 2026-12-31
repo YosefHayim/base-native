@@ -34,6 +34,7 @@ const MOST_JUMPS_OF_LATE_PART = 0.005
 
 const kindsOfPages = [
   '/',
+  '/compare',
   '/components/button',
   '/components/cart-screen',
   '/design',

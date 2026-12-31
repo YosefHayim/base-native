@@ -85,6 +85,21 @@ Touchmade is free under the MIT license, for personal and commercial work.
 
 </details>
 
+## One library for your whole app
+
+<p><a href="https://touchmade.dev/compare">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/compare-phone.svg">
+    <img alt="Packages that each library adds to a new Expo app: Touchmade 13, React Native Paper 9, React Native Elements 10, HeroUI Native 30, gluestack-ui 101, Tamagui 122, React Native Reusables 129" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/compare-wide.svg">
+  </picture>
+</a></p>
+
+- **335 components and 36 whole screens**, from a button to a live chart, a signature field and a checkout. All free.
+- **13 packages in a new Expo app**, counted with everything they bring, for the whole set.
+- **The code is yours**, as files in your project. They run on iPhone, Android and the web, from left to right and from right to left.
+
+For Expo 58 and 59. [See Touchmade beside 37 other libraries](https://touchmade.dev/compare)
+
 ## Start
 
 The `init` command writes your design to `components/ui/app-design.tsx`, inside your source folder. Wrap your app in it once, and every component you add follows it.
@@ -179,33 +194,6 @@ The main file has the name of the component, so you can tell the tabs of your ed
 | `drawing` | Pictures |
 
 A longer name ends in the same word, such as `toast/pile-places.ts`. A file that says where things go is called `places`, and a test refuses `place`, `position`, `shape`, `layout`, `room`, `edges` and `pose`. Only a hook, or the name of a component, may end in one of these.
-
-</details>
-
-<details>
-<summary>How Touchmade compares in size</summary>
-
-<br>
-
-Touchmade has more components than each of the 12 other libraries for React Native that were counted on 29 December 2026. There are more libraries than these, and they were not counted.
-
-One page in the documentation counts as one component, for Touchmade too. Some libraries give the parts of a component their own pages, such as the title of a card, and those count as well.
-
-| Library | Components | Counted in |
-| --- | --: | --- |
-| [Touchmade](https://touchmade.dev) | 371 | [touchmade.dev/components](https://touchmade.dev/components) |
-| [ExpoKit](https://expokit.in) | 165 | [expokit.in/sitemap.xml](https://expokit.in/sitemap.xml) |
-| [Reacticx](https://www.reacticx.com) | 156 | [github.com/rit3zh/reacticx](https://github.com/rit3zh/reacticx) |
-| [HeroUI Native, with Pro](https://heroui.com) | 110 | [heroui.com/en/docs/native/components](https://heroui.com/en/docs/native/components) |
-| [React Native UI Lib](https://wix.github.io/react-native-ui-lib) | 85 | [wix.github.io/react-native-ui-lib/sitemap.xml](https://wix.github.io/react-native-ui-lib/sitemap.xml) |
-| [React Native Paper](https://reactnativepaper.com) | 77 | [callstack.github.io/react-native-paper/sitemap.xml](https://callstack.github.io/react-native-paper/sitemap.xml) |
-| [BNA UI](https://ui.ahmedbna.com) | 70 | [ui.ahmedbna.com/sitemap.xml](https://ui.ahmedbna.com/sitemap.xml) |
-| [beUI for React Native](https://beui.dev) | 62 | [beui.dev/sitemap.xml](https://beui.dev/sitemap.xml) |
-| [React Native Elements](https://reactnativeelements.com) | 56 | [reactnativeelements.com/sitemap.xml](https://reactnativeelements.com/sitemap.xml) |
-| [Ant Design Mobile RN](https://rn.mobile.ant.design) | 50 | [github.com/ant-design/ant-design-mobile-rn](https://github.com/ant-design/ant-design-mobile-rn) |
-| [gluestack-ui](https://gluestack.io) | 50 | [github.com/gluestack/gluestack-ui](https://github.com/gluestack/gluestack-ui) |
-| [Tamagui](https://tamagui.dev) | 48 | [github.com/tamagui/tamagui](https://github.com/tamagui/tamagui) |
-| [React Native Reusables](https://reactnativereusables.com) | 38 | [github.com/founded-labs/react-native-reusables](https://github.com/founded-labs/react-native-reusables) |
 
 </details>
 

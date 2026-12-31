@@ -79,9 +79,9 @@ function WebsiteFrame({ children }: DocsShellProps) {
 
   const isMenuOpen = menuOpenedOn == pathname
   const isFrontPage = pathname == '/'
-  const isPricingPage = pathname == '/pricing'
-  // These two go under the header and have no list beside them.
-  const isWidePage = isFrontPage || isPricingPage
+  const isPricingOrCompare = pathname == '/pricing' || pathname == '/compare'
+  // These go under the header and have no list beside them.
+  const isWidePage = isFrontPage || isPricingOrCompare
   const isComponentPage = componentLinks.some(function leadsHere(link) {
     return link.href == pathname
   })
@@ -134,8 +134,9 @@ function WebsiteFrame({ children }: DocsShellProps) {
               </ScrollView>
             )}
 
-            {isPricingPage && (
+            {isPricingOrCompare && (
               <ScrollView
+                key={pathname}
                 id={SCROLLER_ID}
                 keyboardShouldPersistTaps="handled"
                 role="main"

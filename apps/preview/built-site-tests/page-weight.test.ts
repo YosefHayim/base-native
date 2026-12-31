@@ -155,6 +155,7 @@ function describePageWeight() {
     ['components', MOST_KILOBYTES_OF_SCRIPTS],
     ['why', MOST_KILOBYTES_OF_SCRIPTS],
     ['pricing', MOST_KILOBYTES_OF_SCRIPTS],
+    ['compare', MOST_KILOBYTES_OF_SCRIPTS],
     ['getting-started', MOST_KILOBYTES_OF_SCRIPTS],
     ['design', MOST_KILOBYTES_WITH_AN_APP],
   ])(
