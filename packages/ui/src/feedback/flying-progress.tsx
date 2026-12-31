@@ -26,7 +26,7 @@ import {
   type ProgressRoom,
   SharedProgressRoom,
   useProgressRoom,
-} from './flying-progress-room'
+} from './flying-progress-parts'
 import {
   followBatch,
   isOnlyFailedLeft,
@@ -36,7 +36,7 @@ import {
   type ProgressJob,
 } from './flying-progress-rules'
 
-export type { FlyingProgressWords } from './flying-progress-room'
+export type { FlyingProgressWords } from './flying-progress-parts'
 export type { ProgressJob } from './flying-progress-rules'
 export { FlyingProgressTarget } from './flying-progress-target'
 

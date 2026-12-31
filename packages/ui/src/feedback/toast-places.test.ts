@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { type DialogPlaces, pickToastPlace } from './toast-place'
+import { type DialogPlaces, pickToastPlace } from './toast-places'
 
 const GAP = 16
 const TOAST_HEIGHT = 46

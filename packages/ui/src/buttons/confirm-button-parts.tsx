@@ -36,7 +36,7 @@ import {
   createAnswersPose,
   isWhole,
   moveAnswers,
-} from './confirm-button-pose'
+} from './confirm-button-places'
 import {
   type ConfirmButtonWords,
   englishConfirmButtonWords,

@@ -7,7 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
 import { useDesign } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
@@ -82,7 +82,6 @@ export interface LiveChartMeasures {
 
 // The arrow keys go through the shown time in so many steps.
 const READING_STEPS = 100
-const MILLISECONDS = 1000
 
 export function useLiveChart(
   settings: LiveChartProps,
@@ -120,7 +119,7 @@ export function useLiveChart(
   const shownPoints = heldPoints ?? points
   const endTime = shownPoints.at(-1)?.time ?? 0
   const plotWidth = width - SIDE_COLUMN_WIDTH - measures.dotRoom
-  const span = seconds * MILLISECONDS
+  const span = seconds * MILLISECONDS_IN_SECOND
   const ruler: LiveRuler = {
     plotWidth,
     span,
@@ -128,7 +127,7 @@ export function useLiveChart(
   }
 
   if (gapAfter != null) {
-    ruler.gapAfter = gapAfter * MILLISECONDS
+    ruler.gapAfter = gapAfter * MILLISECONDS_IN_SECOND
   }
 
   function readTimeOfSlot(slot: number) {
@@ -136,7 +135,7 @@ export function useLiveChart(
   }
 
   function writeTimeAgo(time: number) {
-    const secondsAgo = Math.round((endTime - time) / MILLISECONDS)
+    const secondsAgo = Math.round((endTime - time) / MILLISECONDS_IN_SECOND)
 
     if (secondsAgo <= 0) {
       return words.now

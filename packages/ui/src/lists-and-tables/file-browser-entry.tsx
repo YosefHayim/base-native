@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Progress } from '../feedback/progress'
 import { CheckMark } from '../icons/check-mark'
@@ -354,7 +355,6 @@ function pickRole(canBeChosen: boolean) {
 }
 
 const ROW_HEIGHT = 60
-const TOUCH_SIDE = 44
 const TILE_PICTURE = 76
 const TILE_TOP = 12
 const CORNER_REACH = 18

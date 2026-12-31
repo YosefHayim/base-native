@@ -13,7 +13,7 @@ import {
   readToolCenter,
   type ScrollMemory,
   splitTools,
-} from './floating-toolbar-shape'
+} from './floating-toolbar-places'
 
 const groups = [
   { id: 'draw', tools: [{ id: 'pen' }, { id: 'marker' }, { id: 'eraser' }] },

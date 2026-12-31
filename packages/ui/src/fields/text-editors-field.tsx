@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
 import { Text, TextInput } from '../words-and-labels/text'
 import type { EditorWriting } from './text-editors-changes'
 import type { EditorButtonName } from './text-editors-icon'
@@ -93,6 +94,7 @@ export function EditorField({ style }: EditorFieldProps) {
         style={[styles.words, styles.wordsBehind, lineByLineLook, style]}
       >
         <StyledPieces writing={share.writing} />
+        {/* Without a last letter a browser gives an empty last line no height. */}
         {ZERO_WIDTH_SPACE}
       </Text>
 
@@ -110,9 +112,6 @@ export function EditorField({ style }: EditorFieldProps) {
     </View>
   )
 }
-
-// Without a last letter a browser gives an empty last line no height.
-const ZERO_WIDTH_SPACE = '\u200b'
 
 interface StyledPiecesProps {
   writing: EditorWriting

@@ -29,6 +29,7 @@ import {
 
 import type { PressedButton } from '../buttons/pressed-button'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { useDesign } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -47,7 +48,7 @@ import {
   placeToasts,
   readSpreadHeight,
 } from './toast-pile-places'
-import { pickToastPlace } from './toast-place'
+import { pickToastPlace } from './toast-places'
 import { readRoute } from './toast-route'
 import { SharedEdge, type SharedToast, SharedToastContext } from './toast-share'
 import {
@@ -234,7 +235,6 @@ interface FlightLook {
 const USUAL_STAY_MILLISECONDS = 4000
 const MOVE_MILLISECONDS = 160
 const SLIDE_DISTANCE = 12
-const TOUCH_SIDE = 44
 
 // Moves a toaster into the window that lies over it, if one does.
 export function ToasterBox(toaster: ToasterBoxProps) {

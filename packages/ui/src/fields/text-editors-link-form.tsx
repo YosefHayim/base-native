@@ -6,7 +6,7 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
+import { type Design, drawFocusRing, TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { Icon, type IconName } from '../icons/icon'
@@ -131,8 +131,6 @@ function FormButton({ icon, label, onPress }: FormButtonProps) {
   )
 }
 
-const TOUCH_SIZE = 44
-
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
     form: {
@@ -163,7 +161,7 @@ function createStyles(design: Design) {
     input: {
       flex: 1,
       minWidth: 0,
-      height: TOUCH_SIZE,
+      height: TOUCH_SIDE,
       paddingStart: 12,
       color: design.foreground,
       fontSize: 16,
@@ -171,8 +169,8 @@ function createStyles(design: Design) {
       outlineWidth: 0,
     },
     button: {
-      width: TOUCH_SIZE,
-      height: TOUCH_SIZE,
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
     },

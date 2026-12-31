@@ -7,7 +7,7 @@ import words from '@/copy/thank-you.json'
 export function ThankYouScreen() {
   return (
     <Text role="heading" style={styles.title}>
-      {words.title}
+      {words.tabTitle}
     </Text>
   )
 }

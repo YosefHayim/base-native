@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import {
   prepareStyles,
   useDesign,
@@ -462,7 +463,6 @@ function Shutter({ label, isWaiting, onPress }: ShutterProps) {
 }
 
 const FLIGHT_MILLISECONDS = 520
-const TOUCH_SIDE = 44
 const SHUTTER_SIDE = 76
 const SHUTTER_RING = 4
 const SHUTTER_GAP = 4

@@ -1,3 +1,4 @@
+import { DIGITS } from './characters'
 import { countSameLetters } from './markdown-words'
 
 export type ColumnSide = 'start' | 'center' | 'end'
@@ -89,7 +90,6 @@ const DEEPEST_HEADING = 6
 const TAB_WIDTH = 4
 const FENCES = ['```', '~~~']
 const BULLETS = ['-', '*', '+']
-const DIGITS = '0123456789'
 
 // A line made only of these may still become a list, a title or a table.
 const UNDECIDED_SIGNS = `${DIGITS}#-*+>\`|:_~[]().! \t`

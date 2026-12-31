@@ -13,6 +13,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -221,7 +222,6 @@ function BackButton({ label, sign, onPress }: BackButtonProps) {
 
 const SIDE_GAP = 24
 const FOOTER_GAP = 16
-const TOUCH_SIDE = 44
 const WIDEST_CONTENT = 440
 
 function createStyles(design: Design) {

@@ -1,15 +1,14 @@
 import { describe, expect, test } from 'vitest'
-
+import { TOUCH_SIDE } from '../design/design'
 import {
   isTravelDone,
-  LEAST_TOUCH_SIZE,
   moveTravel,
   placeMenu,
   placeOnStage,
   readEdgeFades,
   readRowLight,
   type Travel,
-} from './menu-button-place'
+} from './menu-button-places'
 import { drawThread } from './menu-button-thread'
 
 const PHONE = { width: 390, height: 844 }
@@ -36,7 +35,7 @@ function openMenu({
   bottomInset = 0,
 }: TestedMenu) {
   const place = placeMenu({
-    button: { left, top, width: LEAST_TOUCH_SIZE, height: LEAST_TOUCH_SIZE },
+    button: { left, top, width: TOUCH_SIDE, height: TOUCH_SIDE },
     stage,
     iconSize,
     gap: 12,

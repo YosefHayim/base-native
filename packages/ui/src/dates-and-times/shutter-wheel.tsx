@@ -11,12 +11,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { SHADE } from '../design/light-and-shade'
 import {
   type Design,
   prepareStyles,
   useStyles,
   useVibration,
 } from '../design/touchmade'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { keepBetween } from '../device/keep-between'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
@@ -553,16 +555,12 @@ const CHOSEN_WITHIN_DEGREES = 8
 
 const PRESSED_SCALE = 0.93
 const PRESSED_SHADE = 0.18
-// The shade of a pressed button is the same in every design.
-const SHADE = '#000000'
 const ICON_SHARE = 0.15
 
 // The number fills this much of the button, and a digit is this wide.
 const NUMBER_ROOM = 0.68
 const LARGEST_NUMBER = 0.32
 const LETTER_WIDTH = 0.58
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 // Down it stops hard, on its way up it swings once.
 function pickButtonSpring(depth: number) {

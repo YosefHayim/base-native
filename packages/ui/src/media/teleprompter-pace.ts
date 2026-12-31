@@ -1,3 +1,4 @@
+import { SECONDS_IN_MINUTE } from '../dates-and-times/time-units'
 import { countSpokenWords } from './teleprompter-word-count'
 
 export interface PromptParagraph {
@@ -50,7 +51,6 @@ interface PlaceKey {
   isRightToLeft: boolean
 }
 
-const SECONDS_IN_MINUTE = 60
 const WORDS_PER_KEY = 5
 const WORDS_PER_PAGE_KEY = 50
 const MEASURING_ROOM = 1

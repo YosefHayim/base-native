@@ -11,7 +11,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { watchHeldClicks } from '../buttons/thumb-menu-page'
+import { watchHeldClicks } from '../buttons/thumb-menu-page-events'
 import type { SomeWords } from '../design/language'
 import {
   type Design,

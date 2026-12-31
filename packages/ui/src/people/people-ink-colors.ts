@@ -125,5 +125,4 @@ export const FRAME_COLOR = '#1c1b1b'
 export const IRIS_EDGE = '#2a1b14'
 export const EARRING_COLOR = '#c9a25e'
 export const DAYLIGHT = '#fffaf0'
-export const LIGHT = '#ffffff'
 export const MOUTH_COLORS = { inside: '#54221f', tongue: '#b0605a' }

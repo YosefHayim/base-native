@@ -1,5 +1,5 @@
 import { Circle, Ellipse, G, Path } from 'react-native-svg'
-import { COVER_EDGES, HAIR_EDGES } from './people-soft-edges'
+import { COVER_EDGES, HAIR_EDGES } from './people-soft-edge-drawing'
 import {
   APRON,
   APRON_SEAMS,

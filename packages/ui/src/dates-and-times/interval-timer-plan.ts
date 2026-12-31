@@ -1,3 +1,5 @@
+import { MILLISECONDS_IN_SECOND } from './time-units'
+
 export type IntervalKind = 'prepare' | 'work' | 'rest'
 
 export interface IntervalStep {
@@ -37,8 +39,6 @@ interface RoundPlan {
   rest: number
   rounds: number
 }
-
-const SECOND = 1000
 
 // Within these seconds "back" means the step before, and later the start of
 // this one.
@@ -105,7 +105,8 @@ export function readPassedSeconds(run: IntervalRun, now: number): number {
   }
 
   // A clock that was set back must not turn the timer back.
-  const secondsSinceStart = Math.max(0, now - run.startedAt) / SECOND
+  const secondsSinceStart =
+    Math.max(0, now - run.startedAt) / MILLISECONDS_IN_SECOND
 
   return run.seconds + secondsSinceStart
 }
@@ -186,7 +187,10 @@ export function listIntervalStarts(
 
   for (const step of [...steps, undefined]) {
     if (startsAt > run.seconds) {
-      starts.push({ step, at: startedAt + (startsAt - run.seconds) * SECOND })
+      starts.push({
+        step,
+        at: startedAt + (startsAt - run.seconds) * MILLISECONDS_IN_SECOND,
+      })
     }
 
     startsAt += step?.seconds ?? 0
@@ -199,7 +203,7 @@ export function listIntervalStarts(
 export function readMillisecondsToNextSecond(secondsLeft: number): number {
   const nextWholeSecond = Math.ceil(secondsLeft) - 1
 
-  return (secondsLeft - nextWholeSecond) * SECOND
+  return (secondsLeft - nextWholeSecond) * MILLISECONDS_IN_SECOND
 }
 
 // Work empties the ring and rest fills it again, so one step runs into the

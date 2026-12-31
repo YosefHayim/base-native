@@ -13,11 +13,9 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import { type DoseLook, type PillShape, pickTear } from './pill-pack-rules'
 
-// Light and shade on foil and plastic are white and black in every design.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 const TABLET_WHITE = '#fdfcf8'
 
 export const BLISTER_WIDTH = 48

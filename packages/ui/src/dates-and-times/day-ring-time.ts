@@ -1,4 +1,6 @@
+import { FULL_TURN_DEGREES } from '../motion/angles'
 import type { DayRingWords } from './day-ring-words'
+import { MINUTES_IN_DAY } from './time-units'
 
 // A time is minutes after midnight. An angle is degrees clockwise from the top
 // of the ring, where midnight is.
@@ -21,13 +23,10 @@ interface RangeMove {
   limits: DayRingLimits
 }
 
-export const DAY_MINUTES = 1440
-const FULL_CIRCLE = 360
-
 export function wrapTime(minute: number): number {
-  const remainder = minute % DAY_MINUTES
+  const remainder = minute % MINUTES_IN_DAY
 
-  return (remainder + DAY_MINUTES) % DAY_MINUTES
+  return (remainder + MINUTES_IN_DAY) % MINUTES_IN_DAY
 }
 
 export function readLength(range: DayRange): number {
@@ -36,7 +35,7 @@ export function readLength(range: DayRange): number {
 
 function keepLength(length: number, limits: DayRingLimits): number {
   // Two ends on one time would read as no time at all.
-  const longest = Math.min(limits.longest, DAY_MINUTES - 1)
+  const longest = Math.min(limits.longest, MINUTES_IN_DAY - 1)
   const notTooShort = Math.max(length, limits.shortest, 1)
 
   return Math.min(notTooShort, longest)
@@ -88,7 +87,7 @@ export function moveRange(range: DayRange, move: RangeMove): DayRange {
 // when the times are too close for both signs to be seen.
 export function spreadEnds(range: DayRange, apart: number): DayRange {
   const length = readLength(range)
-  const gap = Math.min(length, DAY_MINUTES - length)
+  const gap = Math.min(length, MINUTES_IN_DAY - length)
 
   if (gap >= apart) {
     return range
@@ -97,7 +96,7 @@ export function spreadEnds(range: DayRange, apart: number): DayRange {
   let push = (apart - gap) / 2
 
   // Almost a whole day: the end comes round to the start from behind.
-  if (length > DAY_MINUTES / 2) {
+  if (length > MINUTES_IN_DAY / 2) {
     push = -push
   }
 
@@ -108,12 +107,12 @@ export function spreadEnds(range: DayRange, apart: number): DayRange {
 }
 
 export function readAngleOfTime(minute: number): number {
-  return (minute / DAY_MINUTES) * FULL_CIRCLE
+  return (minute / MINUTES_IN_DAY) * FULL_TURN_DEGREES
 }
 
 export function readTimeAtPoint(across: number, down: number): number {
   const radians = Math.atan2(across, -down)
-  const minute = (radians / (Math.PI * 2)) * DAY_MINUTES
+  const minute = (radians / (Math.PI * 2)) * MINUTES_IN_DAY
 
   return wrapTime(minute)
 }
@@ -122,8 +121,8 @@ export function readTimeAtPoint(across: number, down: number): number {
 export function readTimeChange(from: number, to: number): number {
   const change = wrapTime(to - from)
 
-  if (change > DAY_MINUTES / 2) {
-    return change - DAY_MINUTES
+  if (change > MINUTES_IN_DAY / 2) {
+    return change - MINUTES_IN_DAY
   }
 
   return change

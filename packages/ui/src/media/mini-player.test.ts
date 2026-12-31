@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { describeShape, readGrowth, shouldBeOpen } from './mini-player-shape'
+import { describeShape, readGrowth, shouldBeOpen } from './mini-player-places'
 
 const phone = {
   stage: { width: 390, height: 800 },

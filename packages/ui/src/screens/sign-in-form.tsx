@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 import { drawInsideRing } from '../design/inside-ring'
 import {
   type Design,
@@ -61,8 +62,6 @@ export function SignInForm(settings: SignInFormProps) {
     </View>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

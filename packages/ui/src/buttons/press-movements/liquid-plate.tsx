@@ -7,7 +7,7 @@ import {
   type LiquidBox,
   type LiquidDent,
 } from '../../motion/liquid-body'
-import { readSize } from './liquid-pose'
+import { readSize } from './liquid-places'
 
 interface LiquidPlateProps {
   // Where the plate is now, and the width of the button it belongs to.

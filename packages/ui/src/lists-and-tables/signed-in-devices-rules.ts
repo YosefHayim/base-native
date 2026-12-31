@@ -1,3 +1,7 @@
+import {
+  MILLISECONDS_IN_MINUTE,
+  MINUTES_IN_HOUR,
+} from '../dates-and-times/time-units'
 import type { IconName } from '../icons/icon'
 import {
   countDaysAgo,
@@ -33,9 +37,7 @@ interface LastActiveSettings {
   words: LastActiveWords
 }
 
-const MINUTE_MILLISECONDS = 60_000
 const MINUTES_THAT_ARE_NOW = 2
-const MINUTES_IN_AN_HOUR = 60
 
 function readTime(device: SignedInDevice): number | null {
   const milliseconds = device.lastActiveAt?.getTime() ?? Number.NaN
@@ -86,21 +88,21 @@ export function writeLastActive(
     return words.unknownTime
   }
 
-  const minutes = Math.floor((now.getTime() - time) / MINUTE_MILLISECONDS)
+  const minutes = Math.floor((now.getTime() - time) / MILLISECONDS_IN_MINUTE)
 
   // The clock of a server can be a little ahead of the phone.
   if (minutes < MINUTES_THAT_ARE_NOW) {
     return words.activeNow
   }
 
-  if (minutes < MINUTES_IN_AN_HOUR) {
+  if (minutes < MINUTES_IN_HOUR) {
     return words.minutesAgo(minutes)
   }
 
   const day = new Date(time)
 
   if (countDaysAgo(day, now) == 0) {
-    return words.hoursAgo(Math.floor(minutes / MINUTES_IN_AN_HOUR))
+    return words.hoursAgo(Math.floor(minutes / MINUTES_IN_HOUR))
   }
 
   const dayName = writeNotificationDay(day, {

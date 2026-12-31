@@ -1,5 +1,7 @@
+import { MINUTES_IN_DAY, MINUTES_IN_HOUR } from '../dates-and-times/time-units'
 import type { Direction } from '../design/direction'
 import { keepBetween } from '../device/keep-between'
+import { FULL_TURN } from '../motion/angles'
 
 export interface SunPathMark {
   minute: number
@@ -48,15 +50,12 @@ interface SunKey {
   direction: Direction
 }
 
-export const MINUTES_IN_DAY = 1440
 export const LAST_MINUTE = MINUTES_IN_DAY - 1
 
 const LABEL_GAP = 8
-const MINUTES_IN_HOUR = 60
 const SIDE_ROOM = 16
 const TOP_ROOM = 44
 const BOTTOM_ROOM = 18
-const FULL_TURN = Math.PI * 2
 const MOON_FADE_DISTANCE = 5
 const SPOT_FADE_DISTANCE = 4
 

@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { SHADE } from '../design/light-and-shade'
 import {
   CARD,
   CHECK,
@@ -13,7 +14,7 @@ import {
   STAMP_SIDE,
   STAMP_TOP,
 } from './illustration-done-outlines'
-import { Glow, GroundShadow, SHADE, Surface } from './illustration-light'
+import { Glow, GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readShare,

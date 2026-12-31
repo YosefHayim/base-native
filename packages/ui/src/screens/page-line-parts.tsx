@@ -5,7 +5,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import type { WelcomeTurns } from './welcome-pages-parts'
 
@@ -60,7 +60,7 @@ export function PageLineTrack({
 
   return (
     <View
-      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={spokenLabel}
       accessibilityRole="adjustable"
       aria-valuemin={1}

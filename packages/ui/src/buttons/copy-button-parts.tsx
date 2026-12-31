@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-
+import { TOUCH_SIDE } from '../design/design'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { type CopyForApp, copyText } from '../device/copy-text'
@@ -288,7 +288,7 @@ function readCheckProgress(isCopied: boolean): number {
 }
 
 function readTouchMargin(plateHeight: number): number {
-  const missingHeight = COMFORTABLE_TOUCH_HEIGHT - plateHeight
+  const missingHeight = TOUCH_SIDE - plateHeight
 
   return Math.max(missingHeight / 2, 0)
 }
@@ -299,4 +299,3 @@ const HIDDEN = 0
 const SHOWN = 1
 const SMALL_CHECK_SCALE = 0.5
 const GLYPH_STROKE_WIDTH = 1.5
-const COMFORTABLE_TOUCH_HEIGHT = 44

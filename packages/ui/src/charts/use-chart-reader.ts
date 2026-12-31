@@ -4,7 +4,7 @@ import {
   type KeyDownEvent,
   Platform,
 } from 'react-native'
-
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { readKeySlot } from './chart-frame'
 
 interface ReaderRequest {
@@ -75,7 +75,7 @@ export function useChartReader({
     slot,
     setSlot: setReadSlot,
     readerProps: {
-      accessibilityActions: READING_ACTIONS,
+      accessibilityActions: ADJUST_ACTIONS,
       accessibilityLabel: label,
       ...describeSpokenPlace({
         place: spokenSlot,
@@ -92,8 +92,6 @@ export function useChartReader({
     } as const,
   }
 }
-
-export const READING_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 interface SpokenPlace {
   place: number

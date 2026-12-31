@@ -33,7 +33,7 @@ import {
   readMarkBox,
   readTripStart,
   type StopFrame,
-} from './travelling-mark-shape'
+} from './travelling-mark-places'
 
 type NodeRef = RefObject<ComponentRef<typeof View> | null>
 

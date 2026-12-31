@@ -11,6 +11,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   findFilledShare,
   findSurfaceY,
@@ -18,10 +19,6 @@ import {
   SHEET_HEIGHT,
   SHEET_WIDTH,
 } from './savings-jar-level'
-
-// Light and shade on glass are white and black in every design.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const JAR_OUTLINE =
   'M66 34 V47 C66 62 28 64 28 96 V246 C28 263 37 271 54 272 ' +

@@ -8,7 +8,7 @@ import {
   readSize,
   showAfter,
   standAt,
-} from './press-movements/liquid-pose'
+} from './press-movements/liquid-places'
 
 export type ButtonStatus = 'idle' | 'loading' | 'done' | 'failed'
 

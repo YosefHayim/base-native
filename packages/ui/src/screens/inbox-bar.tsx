@@ -5,7 +5,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon, type IconName } from '../icons/icon'
@@ -68,8 +68,6 @@ export function InboxBar({
     </View>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles() {
   const styles = StyleSheet.create({

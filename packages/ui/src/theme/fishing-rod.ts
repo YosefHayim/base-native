@@ -1,3 +1,4 @@
+import { RADIANS_IN_DEGREE } from '../motion/angles'
 import {
   drawLine,
   drawOval,
@@ -42,8 +43,6 @@ const KNOB_RADIUS = 1.8
 const LINE_WIDTH = 1.5
 const ORANGE = '#d4683f'
 
-const TO_RADIANS = Math.PI / 180
-
 // A rod bends more towards its thin end, and never gets longer.
 export function bendRod({ grip, angle, bend, length }: FishingRod): Point[] {
   const points = [grip]
@@ -62,7 +61,7 @@ export function bendRod({ grip, angle, bend, length }: FishingRod): Point[] {
 
 function stepAlongRod(from: Point, angle: number, distance: number): Point {
   // Straight down is 0 for a limb, and straight up is 0 for a rod.
-  return moveAlongAngle(from, (angle - 180) * TO_RADIANS, distance)
+  return moveAlongAngle(from, (angle - 180) * RADIANS_IN_DEGREE, distance)
 }
 
 export function findRodTip(rod: FishingRod): Point {

@@ -8,6 +8,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   type DialScale,
   listTicks,
@@ -201,11 +202,6 @@ const WAVE_WIDTH = 13
 
 export const KNOB_SHARE = (KNOB_RADIUS * 2) / VIEW_SIDE
 export const FACE_SHARE = (FACE_RADIUS * 2) / VIEW_SIDE
-
-// Light and shade are the same in every design: they only make its colors
-// lighter or darker.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const KNOB_GROOVES = writeGrooves()
 

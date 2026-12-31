@@ -25,7 +25,7 @@ import {
   openOnPhone,
   opensBesidePage,
 } from './menu-button-link'
-import { readScale, readTouchSize } from './menu-button-place'
+import { readScale, readTouchSize } from './menu-button-places'
 import { drawClosedThread, readPenWidth } from './menu-button-thread'
 import { MenuWindow } from './menu-button-window'
 

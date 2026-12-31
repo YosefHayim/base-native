@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { MINUTES_IN_DAY } from './time-units'
 import {
   findDayBefore,
-  MINUTES_IN_DAY,
   readDayHours,
   readOpenMinutes,
   type WeekDay,
