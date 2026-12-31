@@ -65,7 +65,7 @@ export function readLicenseCopy(isOnSale: boolean) {
     },
     booking: {
       ...license.booking,
-      line: 'This counts for every paid template and paid component, also the later ones. Booking is the first.',
+      line: 'This counts for every paid template and paid component, also the later ones.',
     },
   }
 }
@@ -79,7 +79,7 @@ export function readPrivacyCopy(isOnSale: boolean) {
     if (point.name == 'Why') {
       return {
         ...point,
-        text: 'To write to you when you join. After that the newsletter brings new components, app templates and your code for 20% off lifetime access. If you joined the waiting list, we tell you the day you can buy the booking app. We don’t use the address for anything else.',
+        text: 'To write to you when you join. After that the newsletter brings new components, app templates and your code for 20% off lifetime access. If you joined the waiting list, we tell you the day you can buy lifetime access. We don’t use the address for anything else.',
       }
     }
 
@@ -90,7 +90,7 @@ export function readPrivacyCopy(isOnSale: boolean) {
     ...privacy,
     waitingList: {
       ...privacy.waitingList,
-      line: 'Only if you type your address: on the front page or at the end of a page for the newsletter. The waiting list of the booking app takes no new addresses. Our own server keeps both lists.',
+      line: 'Only if you type your address: on the front page or at the end of a page for the newsletter. The waiting list for lifetime access takes no new addresses. Our own server keeps both lists.',
       points,
     },
   }

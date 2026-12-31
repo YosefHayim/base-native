@@ -1,15 +1,14 @@
 {
   "title": "Pricing",
-  "description": "Lifetime access for {launchPrice}: a finished booking app, {paidCount} premium components for React Native and Expo, and every paid one we add later.",
-  "claim": "Lifetime access for {launchPrice}",
-  "claimLine": "A finished booking app and {paidCount} premium components, with every paid one we add later. You pay once and keep the code",
-  "claimPrice": "{launchPrice} launch price",
+  "description": "Get everything premium for {launchPrice}: the React Native and Expo apps and components that aren’t in the free library. Pay once, use them for life.",
+  "claim": "Get everything premium for {launchPrice}",
+  "claimLine": "The apps and components that aren’t in the free library. Pay once, use them for life",
   "tellMe": "Tell me when it is ready",
   "waitingList": {
     "join": "Tell me when it is ready",
     "emailLabel": "Your email",
     "emailExample": "you@company.com",
-    "listLine": "Selling is not switched on yet. You get three emails: one to confirm your address, one when you are on the list, and one the day you can buy it.",
+    "listLine": "We’ll write to you the day premium opens.",
     "sending": "Sending",
     "tryAgain": "Try again",
     "problems": {
@@ -23,7 +22,7 @@
     "otherEmail": "Use another address"
   },
   "shelf": {
-    "title": "{businessCount} tools a business asks for",
+    "title": "The hard parts, already built",
     "line": "Press a name to see it",
     "pause": "Pause the films",
     "play": "Play the films",
@@ -180,8 +179,8 @@
     ]
   },
   "booking": {
-    "title": "A booking app, finished",
-    "line": "For a salon, a studio or anyone who sells time. Clients book and move their visits, the owner runs the day",
+    "title": "A complete booking app",
+    "line": "Change the name and the colors, and it’s yours",
     "films": [
       {
         "slug": "booking-first-visit",
@@ -201,8 +200,8 @@
     ]
   },
   "pieces": {
-    "title": "{pieceCount} pieces people want to touch",
-    "line": "For the moments where an app should feel like a thing in your hand. The switch wall will be free for everyone",
+    "title": "The parts people show their friends",
+    "line": "Tap, pull and swipe",
     "free": "Will be free",
     "list": [
       {
@@ -243,71 +242,50 @@
     }
   },
   "buy": {
-    "title": "What {launchPrice} holds",
-    "holds": [
-      { "what": "The Booking app", "how": "1 app" },
-      { "what": "Premium business components", "how": "{businessCount}" },
-      { "what": "Playful pieces", "how": "{pieceCount}" },
-      {
-        "what": "Paid templates and components we add later",
-        "how": "Included"
-      },
-      {
-        "what": "The source code in TypeScript, yours to change",
-        "how": "Included"
-      },
-      {
-        "what": "Use in as many client projects as you like",
-        "how": "Included"
-      },
-      { "what": "A server. You connect your own", "how": "Not included" }
-    ],
-    "promise": "We don’t promise how many we add, or when",
-    "free": "{components} components stay free for everyone, under the MIT license",
     "once": "once",
-    "who": "For one person. Each developer buys their own access",
-    "later": "A launch price that goes up later. Buy at it and you keep your access",
-    "refund": "Your money back in the first {refundDays} days, no reason needed",
+    "holds": [
+      "Everything premium, new releases included",
+      "All the source code",
+      "Unlimited apps, for clients too",
+      "Your money back within {refundDays} days"
+    ],
+    "conditions": "Launch price. For one developer. Works with your own server",
     "currency": "In US dollars, plus tax where your country asks for it",
     "legalPages": "Before you buy"
   },
   "questionsTitle": "Questions",
   "questions": [
     {
-      "question": "Is this what I get?",
-      "answer": "Yes. The films are recorded from the running app and components, on sample data."
-    },
-    {
-      "question": "Will my app look like everyone else’s who bought it?",
-      "answer": "Every buyer gets the same parts. The name, color, corners, pictures and all the code are yours to change."
+      "question": "When can I buy it?",
+      "answer": "Soon. Leave your email and we’ll write to you the day premium opens."
     },
     {
       "question": "Can my whole team use one purchase?",
-      "answer": "No. One purchase covers one person, so a second developer on the same project needs their own access. You can make as many apps as you like, for clients too."
+      "answer": "One purchase is for one developer. Everybody else on the team who works with the code gets their own."
     },
     {
-      "question": "What does my client get?",
-      "answer": "Your finished app, which they may keep and run with its code. They may not take our parts out to use in other apps."
+      "question": "Can I use it for clients?",
+      "answer": "Yes, for as many as you like. They keep the app you made and its code. They just can’t take our parts out for other apps."
+    },
+    {
+      "question": "Can I put it in the app stores?",
+      "answer": "Yes. Make it your own first, and send in a client’s app from their own Apple developer account. Apple asks for that."
     },
     {
       "question": "Does it come with a server?",
       "answer": "No, you connect your own."
     },
     {
-      "question": "When can I buy it?",
-      "answer": "There is no date yet. Leave your email and we write to you the day it is ready."
+      "question": "Can I see the code before I pay?",
+      "answer": "Add any free component to your project and read it."
     },
     {
-      "question": "Can I put the Booking app in the stores as it is?",
-      "answer": "No, make it your own first. Apple wants an app made from a bought template sent in by the business it belongs to, from their own Apple developer account (guideline 4.2.6)."
-    },
-    {
-      "question": "How do I check the code before I pay?",
-      "answer": "Many components are free. Add one to your project today and read it."
+      "question": "What if I change my mind?",
+      "answer": "Write to us within {refundDays} days and you get your money back. You don’t have to say why."
     },
     {
       "question": "Who sends me the invoice?",
-      "answer": "Polar. It will take the payment and add tax where your country asks for it."
+      "answer": "Polar. They take the payment and add tax where your country asks for it."
     }
   ]
 }

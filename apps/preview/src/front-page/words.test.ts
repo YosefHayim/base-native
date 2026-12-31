@@ -14,9 +14,7 @@ test('the offer names the price from the same facts as the pricing page', functi
 
   expect(offerText).not.toContain('$')
   expect(offeredPrice).toBe(launchPrice)
-  expect(writeFacts(pricing.claimPrice)).toContain(launchPrice)
-  expect(words.access.priceLine).toContain('goes up later')
-  expect(words.access.priceLine).toContain('keep your access')
+  expect(writeFacts(pricing.claim)).toContain(launchPrice)
 })
 
 test('every price of somebody else has its own page and the day it was read', function namesSources() {
@@ -30,19 +28,14 @@ test('every price of somebody else has its own page and the day it was read', fu
 })
 
 test('the offer never says that something is on sale', function saysTheTruth() {
-  expect(words.access.state).toContain('Nothing is on sale yet')
+  expect(words.access.state).toContain('Opening soon')
   expect(words.access.button).toBe(pricing.tellMe)
 })
 
-test('the offer promises no number of later releases', function promisesNoNumber() {
-  expect(words.access.promise).toContain('don’t promise how many')
-})
-
-test('the questions say that the finished booking app is not for sale yet, and name the same price', function answersTruthfully() {
+test('the questions say that the components stay free and premium is bought apart', function answersTruthfully() {
   const answers = JSON.stringify(words.questions)
 
-  expect(answers).toContain('finished but not for sale yet')
+  expect(answers).toContain('is free, and stays free')
+  expect(answers).toContain('Premium is a separate one-time purchase')
   expect(answers).not.toContain('$')
-  expect(writeFacts(answers)).toContain(`${legalFacts.launchPrice} at launch`)
-  expect(answers).toContain('keeps their access')
 })

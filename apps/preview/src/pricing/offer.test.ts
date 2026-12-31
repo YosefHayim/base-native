@@ -1,63 +1,69 @@
 import { describe, expect, it } from 'vitest'
 
+import license from '@/copy/license.json'
 import words from '@/copy/pricing.json'
 import terms from '@/copy/terms.json'
+import frontPage from '@/front-page/words.json'
 import { legalFacts, writeFacts } from '@/legal/facts'
 
-import { writeOffer } from './offer-words'
-
-const { booking, buy, claim, claimLine, claimPrice, description } = words
-const { pieces, questions, shelf, waitingList } = words
-const offerText = JSON.stringify({
-  booking,
-  buy,
-  claim,
-  claimLine,
-  claimPrice,
-  description,
-  pieces,
-  questions,
-  shelf,
-})
+const { claim, claimLine, buy, questions, waitingList } = words
+const offerText = JSON.stringify(words)
+const shownTerms = writeFacts(JSON.stringify(terms.buying))
 
 describe('the offer on the pricing page', function describeOffer() {
   it('takes the price and the days from the same facts as the legal pages', function checkFacts() {
     expect(offerText).not.toContain('$')
     expect(offerText).not.toContain(`${legalFacts.refundDays} days`)
+    expect(writeFacts(claim)).toBe('Get everything premium for $29.99')
+    expect(writeFacts(JSON.stringify(buy))).toContain(
+      'Your money back within 14 days',
+    )
+    expect(shownTerms).toContain('within 14 days')
   })
 
-  it('leaves no place for a price or a count empty', function checkPlaces() {
-    // The count of free components comes from the kit, on the page itself.
-    const shownOffer = writeOffer(offerText).replaceAll('{components}', '')
+  it('leaves no place for a price or the days empty', function checkPlaces() {
+    const shownOffer = writeFacts(JSON.stringify([claim, buy, questions]))
 
-    expect(shownOffer).toContain('Lifetime access for $29.99')
-    expect(shownOffer).toContain('in the first 14 days')
-    expect(shownOffer).not.toContain('Count}')
-    expect(shownOffer).not.toContain('Price}')
-    expect(shownOffer).not.toContain('Days}')
+    expect(shownOffer).not.toContain('{launchPrice}')
+    expect(shownOffer).not.toContain('{refundDays}')
   })
 
-  it('counts the paid parts that it names, and never the free one', function checkCounts() {
-    expect(writeOffer('{businessCount}')).toBe('25')
-    expect(writeOffer('{pieceCount}')).toBe('6')
-    expect(writeOffer('{paidCount}')).toBe('31')
+  it('counts nothing and speaks of no plans', function checkSelling() {
+    const { title, line, state } = frontPage.access
+    const sellingTexts = JSON.stringify([
+      claim,
+      claimLine,
+      buy,
+      waitingList.listLine,
+      title,
+      line,
+      state,
+    ])
+
+    expect(sellingTexts).not.toContain('template')
+    expect(sellingTexts).not.toContain('later')
+    expect(sellingTexts).not.toContain('promise')
+    expect(sellingTexts).not.toContain('first')
+    expect(sellingTexts).not.toContain('Count}')
   })
 
-  it('says that no server is included and promises no number of later releases', function checkLimits() {
-    const holdings = JSON.stringify(buy)
-
-    expect(holdings).toContain('A server. You connect your own')
-    expect(holdings).toContain('Not included')
-    expect(buy.promise).toContain('don’t promise how many')
+  it('says that new releases are included, and the terms promise no number or date', function checkLimits() {
+    expect(JSON.stringify(buy)).toContain('new releases included')
+    expect(shownTerms).toContain('that we release later')
+    expect(shownTerms).toContain(
+      'We don’t promise how many there will be, or when',
+    )
+    expect(license.booking.line).toContain('also the later ones')
   })
 
-  it('says beside the price and in the terms that it goes up and early buyers keep their access', function checkLaunchPrice() {
-    const shownPrice = writeFacts(claimPrice)
-    const shownTerms = writeFacts(JSON.stringify(terms.buying))
+  it('says that a purchase is for one developer and that a server is their own', function checkConditions() {
+    expect(buy.conditions).toContain('For one developer')
+    expect(buy.conditions).toContain('your own server')
+    expect(shownTerms).toContain('One purchase covers one person')
+  })
 
-    expect(shownPrice).toBe('$29.99 launch price')
-    expect(buy.later).toContain('goes up later')
-    expect(buy.later).toContain('keep your access')
+  it('calls the price a launch price, and the terms say that it goes up and early buyers keep their access', function checkLaunchPrice() {
+    expect(buy.conditions).toContain('Launch price')
     expect(shownTerms).toContain('$29.99, in US dollars')
     expect(shownTerms).toContain('goes up later')
     expect(shownTerms).toContain('keep your access')
@@ -82,8 +88,7 @@ describe('the offer on the pricing page', function describeOffer() {
     expect(offerText).toContain('from their own Apple developer account')
   })
 
-  it('says that nothing is on sale yet and names all three emails of the waiting list', function checkEmails() {
-    expect(waitingList.listLine).toContain('Selling is not switched on yet')
-    expect(waitingList.listLine).toContain('three emails')
+  it('says that premium isn’t open yet', function checkNotOpen() {
+    expect(waitingList.listLine).toContain('the day premium opens')
   })
 })

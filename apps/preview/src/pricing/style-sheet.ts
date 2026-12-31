@@ -15,7 +15,7 @@ export const pricingStyleSheet = `
 
 #pricing-claim{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-top:92px}
 #pricing-claim h1{font-size:clamp(34px,4.4vw,58px);font-weight:600;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
-#pricing-claim p{max-width:640px}
+#pricing-claim p{max-width:720px}
 #pricing-claim>button{display:flex;flex:none;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--tm-foreground);color:var(--tm-background);font-size:16px;font-weight:600}
 #pricing-claim>.buy{width:auto;flex:none}
 
@@ -61,20 +61,14 @@ export const pricingStyleSheet = `
 #pricing-bench [data-piece=switch-wall]{grid-column:3/span 8;margin-top:24px}
 #pricing-bench figcaption span{padding:1px 9px;border:${HAIRLINE};border-radius:99px;font-size:12px;font-weight:600;line-height:18px}
 
-#pricing-buy{display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:start;gap:80px;max-width:1160px;padding-top:144px}
-#pricing-holds dl{margin-top:28px}
-#pricing-holds dl>div{display:flex;justify-content:space-between;gap:24px;padding:15px 0;border-bottom:${HAIRLINE};font-size:17px;line-height:25px}
-#pricing-holds dd{flex:none;font-variant-numeric:tabular-nums;font-weight:600}
-#pricing-holds dl>div:last-child{color:var(--tm-mutedForeground)}
-#pricing-holds>p{margin-top:16px;color:var(--tm-mutedForeground);font-size:15px;line-height:22px}
-#pricing-price{scroll-margin-top:88px;padding:32px;border-radius:24px;background:var(--tm-background);box-shadow:0 0 0 ${'1px'} color-mix(in oklab,var(--tm-foreground) 9%,transparent),${LIFT}}
-#pricing-amount{display:flex;align-items:baseline;gap:12px}
-#pricing-amount span{font-size:76px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.06em;line-height:1}
-#pricing-amount b{font-size:18px;font-weight:600}
-#pricing-price>p{margin-top:12px;color:var(--tm-mutedForeground);font-size:14px;line-height:20px}
-#pricing-price #pricing-who{color:var(--tm-foreground);font-size:15px;font-weight:600}
-#pricing-price #pricing-later{margin-bottom:22px;color:var(--tm-foreground);font-size:15px}
-#pricing-legal{margin-top:18px}
+#pricing-buy{max-width:1120px;padding-top:144px}
+#pricing-price{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:center;gap:72px;scroll-margin-top:88px;padding:48px 56px;border-radius:32px;background:var(--tm-background);box-shadow:0 0 0 ${'1px'} color-mix(in oklab,var(--tm-foreground) 9%,transparent),${LIFT}}
+#pricing-page #pricing-buy-title{display:flex;align-items:baseline;gap:14px;font-size:24px;letter-spacing:-.02em;line-height:1}
+#pricing-buy-title strong{font-size:88px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+#pricing-price ul{margin-top:28px;list-style:none}
+#pricing-price li{padding:15px 0;border-top:${HAIRLINE};font-size:18px;line-height:26px}
+#pricing-ask>p{margin-top:8px;color:var(--tm-mutedForeground);font-size:14px;line-height:20px}
+#pricing-ask nav{margin-top:12px}
 #pricing-questions{max-width:860px;padding-top:144px;padding-bottom:96px}
 #pricing-questions>div{margin-top:28px}
 
@@ -84,7 +78,8 @@ export const pricingStyleSheet = `
 .shelf-side{align-content:start}
 .shelf-side button{min-height:44px}
 #pricing-phones{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));padding:28px 20px}
-#pricing-buy{grid-template-columns:minmax(0,1fr);gap:40px;max-width:680px}
+#pricing-buy{max-width:680px}
+#pricing-price{grid-template-columns:minmax(0,1fr);gap:32px}
 }
 
 @media (max-width: 700px){
@@ -105,8 +100,8 @@ export const pricingStyleSheet = `
 #pricing-bench{gap:32px}
 #pricing-page #pricing-bench figure{grid-column:1/-1;margin-top:0}
 #pricing-buy{padding-top:96px}
-#pricing-price{padding:22px}
-#pricing-amount span{font-size:64px}
+#pricing-price{padding:28px 22px;border-radius:24px}
+#pricing-buy-title strong{font-size:64px}
 #pricing-questions{padding-top:88px}
 }
 
