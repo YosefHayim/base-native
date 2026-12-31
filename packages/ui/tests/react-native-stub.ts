@@ -110,6 +110,22 @@ export const Platform = {
   OS: 'web',
 }
 
+export const NativeModules: Record<string, unknown> = {}
+
+export const Keyboard = {
+  addListener() {
+    return { remove() {} }
+  },
+}
+
+export const Dimensions = {
+  get() {
+    return { width: 1000, height: 800 }
+  },
+}
+
+export const StatusBar = {}
+
 export const Image = Host
 export const Modal = Host
 export const Pressable = Host
