@@ -1,6 +1,5 @@
 import { type ReactNode, use, useState, useSyncExternalStore } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
-import { BrandMark } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
 import { Text } from 'touchmade/text'
 
@@ -121,9 +120,14 @@ function PictureFrame({
     <View id={`picture-${pictureName}`} style={styles.picture}>
       <View style={styles.words}>
         <View style={styles.brand}>
-          <View style={styles.mark}>
-            <BrandMark />
-          </View>
+          <img
+            alt=""
+            className="picture-brand-icon"
+            height={BRAND_ICON_SIZE}
+            src="/apple-touch-icon.png"
+            style={brandIconStyle}
+            width={BRAND_ICON_SIZE}
+          />
           <Text style={styles.brandName}>{en.productName}</Text>
         </View>
 
@@ -156,6 +160,8 @@ function readNoComponent() {
 
 const LARGEST_SCALE = 2.2
 const TALLEST_SAMPLE = 540
+const BRAND_ICON_SIZE = 56
+const brandIconStyle = { borderRadius: 13 }
 
 const styles = StyleSheet.create({
   // The size that WhatsApp, Slack and X ask for.
@@ -177,10 +183,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 20,
-  },
-  mark: {
-    transform: [{ scale: 1.6 }],
-    marginStart: 8,
   },
   brandName: {
     color: design.foreground,
