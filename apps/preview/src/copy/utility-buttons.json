@@ -57,7 +57,7 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Names the icon button for screen readers. Default: the name of its action, such as \"Copy\"."
+      "notes": "Names the icon button for screen readers. Default: the name of its action, such as \"Copy\". Write your own when the same button stands there more than once: \"Edit\" on every row sounds the same, \"Edit the bread order\" does not."
     },
     {
       "name": "variant",

@@ -4,6 +4,10 @@ import { Text } from '../text/text'
 import { CodeBlockLine } from './code-block'
 import { readCodeText } from './code-to-copy'
 
+function LineOfAnApp() {
+  return null
+}
+
 describe('the text that a code block copies', function describeCopiedText() {
   test('is the code as it was written, with an empty last line', function keepText() {
     expect(readCodeText('pnpm install\n\npnpm dev\n')).toBe(
@@ -18,6 +22,10 @@ describe('the text that a code block copies', function describeCopiedText() {
 
     expect(readCodeText(lines)).toBe('pnpm install\n\npnpm dev')
     expect(readCodeText(<>{lines}</>)).toBe('pnpm install\n\npnpm dev')
+  })
+
+  test('is unknown when a line is drawn by a component of the app', function refuseLine() {
+    expect(readCodeText(['pnpm install', <LineOfAnApp key="own" />])).toBeNull()
   })
 
   test('keeps a line whole when some of its words have a color', function joinWords() {

@@ -254,6 +254,16 @@ export function CopyPressable({
   )
 
   async function handleCopyPress() {
+    if (code == null || code == '') {
+      const mistake = new Error(
+        'CodeBlockCopyButton found no code in a CodeBlock around it, or a line drawn by your own component. Pass it as value.',
+      )
+
+      console.error(mistake)
+
+      return
+    }
+
     const didCopy = await copyText(code, onCopy)
 
     if (didCopy) {
@@ -271,7 +281,7 @@ export function CopyPressable({
     <Pressable
       accessibilityLabel={shownLabel}
       accessibilityRole="button"
-      aria-valuetext={code}
+      aria-valuetext={code ?? undefined}
       onPress={handleCopyPress}
       style={style}
     >

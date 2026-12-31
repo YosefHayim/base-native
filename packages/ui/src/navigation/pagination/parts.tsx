@@ -441,7 +441,7 @@ export function readLeadingLabels({
 }
 
 // Only numbered pages can be counted through. Other names stay as they are.
-function canCountPages(
+export function canCountPages(
   currentLabel: string,
   pageLabels: readonly string[],
 ): boolean {

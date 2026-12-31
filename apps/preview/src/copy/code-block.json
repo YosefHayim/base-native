@@ -88,7 +88,7 @@
     {
       "name": "CodeBlockCopyButton value",
       "kind": "string",
-      "notes": "The text that gets copied. Default: the code of the block around it."
+      "notes": "The text that gets copied. Default: the code of the block around it, as text or as CodeBlockLine rows. Needed outside a block, and when your own component draws a line."
     },
     {
       "name": "CodeBlockCopyButton label",

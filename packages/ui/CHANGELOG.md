@@ -38,9 +38,9 @@
 - `TabsTrigger` takes a `label` for screen readers. A tab that shows more than words, such as an icon, needs one.
 - A `DatePicker` for only a time names the same time that it saves when there is an earliest or latest one.
 - Eleven components need fewer props, because they now work out the rest by themselves. What you already pass still wins, apart from the next two lines.
-  - `Pagination` keeps its own page when you pass no `currentLabel`, starts on the first page or on `defaultCurrentLabel`, and says "Previous", "Next" and "Page 2 of 10" itself. Leave out `framed`, `showBreak` and `centered` when they are `false`.
+  - `Pagination` keeps its own page when you pass no `currentLabel`, starts on the first page or on `defaultCurrentLabel`, and says "Previous", "Next" and "Page 2 of 10" itself. When the list gets shorter and its page is gone, it goes to the last one. Leave out `framed`, `showBreak` and `centered` when they are `false`.
   - `ProgressSteps`, `HeaderNavigation`, `FileUpload`, `SpeedDial`, `UtilityButton`, `UtilityCloseButton` and `CodeBlockCopyButton` bring their own words, and say them in the language of your app.
-  - `CodeBlockCopyButton` without `value` copies the code of the block it stands in.
+  - `CodeBlockCopyButton` without `value` copies the code of the block it stands in. Pass `value` when your own component draws a line, or when the button stands outside a block: without any code it copies nothing, and the console says so.
   - `Metric`, `TreeView`, `TabBar`, `AppBar`, the steps of `ProgressSteps` and the links of `HeaderNavigation` need no `null`, `false` or empty list for what they don't have.
 - Remove `id` from the buttons of a `SpeedDial` and `name` from the commands of an `AppBar`. The label tells them apart, so each one needs its own.
 - A command of an `AppBar` without a press has no `onPress`. Write that in place of `onPress: null`.

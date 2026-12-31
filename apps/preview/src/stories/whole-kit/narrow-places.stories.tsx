@@ -79,27 +79,14 @@ function PagesOnAPhone() {
     <View style={styles.phoneStage} testID="stage">
       <PaginationNumbered
         currentLabel="1"
-        framed={false}
         nextLabel=""
         onPageChange={fn()}
         pageLabels={['1', '2', '3', '4', '5', '10']}
         previousLabel=""
         showBreak={true}
       />
-      <PaginationMinimal
-        align="center"
-        caption="Page 1 of 10"
-        framed={false}
-        nextLabel="Next"
-        previousLabel="Previous"
-      />
-      <PaginationButtonGroup
-        align="center"
-        currentLabel="1"
-        nextLabel="Newer"
-        pageLabels={['1', '2', '3']}
-        previousLabel="Previous"
-      />
+      <PaginationMinimal caption="Page 1 of 10" />
+      <PaginationButtonGroup nextLabel="Newer" pageLabels={['1', '2', '3']} />
     </View>
   )
 }
