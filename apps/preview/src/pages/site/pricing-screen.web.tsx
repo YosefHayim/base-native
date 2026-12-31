@@ -1,53 +1,29 @@
-import { type CSSProperties, useMemo } from 'react'
-import { createDesign } from 'touchmade/design'
-import words from '@/copy/pricing.json'
-import { ShownDesign } from '@/home/shown-design'
-import { Assemble } from '@/pricing/assemble'
+import { BookingShow } from '@/pricing/booking-show'
 import { Buy } from '@/pricing/buy'
-import { Compare } from '@/pricing/compare'
-import { pitchStyleSheet } from '@/pricing/pitch-style-sheet'
+import { Claim } from '@/pricing/claim'
+import { PiecesShow } from '@/pricing/pieces-show'
 import { Questions } from '@/pricing/questions'
-import { Stage } from '@/pricing/row/stage'
-import { ScreenChoices } from '@/pricing/screen-choices'
+import { Shelf } from '@/pricing/shelf'
 import { pricingStyleSheet } from '@/pricing/style-sheet'
-import { useOwnBusiness } from '@/pricing/use-own-business'
-import { WithAssistant } from '@/pricing/with-assistant'
+import { useFilmsMotion } from '@/pricing/use-films-motion'
 
-// Every screen of the app goes by, in the name and the color of the visitor's
-// client. Below it: why a designed app is worth it, and how to get it.
+// What lifetime access holds: every paid part at work, then the price.
 export function PricingScreen() {
-  const own = useOwnBusiness()
-  const { color } = own.business
-
-  const ownDesign = useMemo(
-    function makeOwnDesign() {
-      return createDesign({ brand: color, density: 'roomy' })
-    },
-    [color],
-  )
+  const motion = useFilmsMotion()
 
   return (
-    <div id="pricing-page" style={{ '--yours': color } as CSSProperties}>
+    <div id="pricing-page">
       <style>{pricingStyleSheet}</style>
-      <style>{pitchStyleSheet}</style>
-      <ShownDesign design={ownDesign}>
-        <Stage own={own} />
-        <Compare business={own.business} />
-        <Assemble business={own.business} />
-        <ScreenChoices
-          business={own.business}
-          copy={words.hand}
-          id="pricing-hand"
-        />
-        <ScreenChoices
-          business={own.business}
-          copy={words.moments}
-          id="pricing-moments"
-        />
-        <WithAssistant />
-        <Buy />
-        <Questions />
-      </ShownDesign>
+      <Claim />
+      <Shelf
+        canMove={motion.canMove}
+        isPaused={motion.isPaused}
+        onPauseToggle={motion.handlePauseToggle}
+      />
+      <BookingShow canMove={motion.canMove} />
+      <PiecesShow canMove={motion.canMove} />
+      <Buy />
+      <Questions />
     </div>
   )
 }

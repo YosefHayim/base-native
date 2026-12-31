@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Avatar } from 'touchmade/avatar'
 import { design } from 'touchmade/design'
 import { Icon, type IconName } from 'touchmade/icon'
 import { ScreenFrame } from 'touchmade/screen-frame'
@@ -13,27 +12,16 @@ export const PAGE_WIDTH = 282
 
 interface AppPageProps {
   title: string
-  line?: string
   footer?: ReactNode
-  action?: ReactNode
   children: ReactNode
   onBack?: () => void
 }
 
-export function AppPage({
-  title,
-  line,
-  footer,
-  action,
-  children,
-  onBack,
-}: AppPageProps) {
+export function AppPage({ title, footer, children, onBack }: AppPageProps) {
   return (
     <ScreenFrame
-      action={action}
       footer={footer}
       insets={phoneInsets}
-      line={line}
       title={title}
       onBack={onBack}
     >
@@ -70,19 +58,9 @@ export function SheetLine() {
   return <View style={styles.sheetLine} />
 }
 
-export function PersonSign({ name }: { name: string }) {
-  return <Avatar entrance="none" name={name} size="md" />
-}
-
 export function RowSign({ icon }: { icon: IconName }) {
   return <Icon color={design.primaryInk} height={21} name={icon} width={21} />
 }
-
-// Seven days are a little wider than the text of a screen.
-export const calendarLook = {
-  alignSelf: 'center',
-  marginHorizontal: -10,
-} as const
 
 const styles = StyleSheet.create({
   content: {

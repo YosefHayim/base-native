@@ -3,18 +3,13 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { legalFacts } from '../src/legal/facts.ts'
-import { PROJECT_KEY } from '../src/statistics/settings.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
 const laptop = { width: 1440, height: 900 }
-const shortPhone = { width: 390, height: 664 }
 const tallPhone = { width: 390, height: 844 }
 // Long enough for something that should not happen.
 const QUIET_MILLISECONDS = 1000
 const OUR_BACKEND = 'https://api.touchmade.dev/**'
-const BUILT_KEY = `<meta content="${PROJECT_KEY}" name="statistics-project-key"/>`
-const TEST_KEY =
-  '<meta content="phc_made_up_for_this_test" name="statistics-project-key"/>'
 const ownWebsite = { 'Access-Control-Allow-Origin': '*' }
 
 let site
@@ -65,14 +60,6 @@ async function openPricing(viewport) {
   return page
 }
 
-// A phone changes from its picture to the live screen. Its place stays, and the
-// row never stands still for a usual press.
-async function pressTheFirstPhone(page) {
-  await page
-    .locator('.pricing-place', { hasText: 'Book your visit in a minute' })
-    .click({ force: true })
-}
-
 function readFocusedId(page) {
   return async function readId() {
     return page.evaluate(function readFocused() {
@@ -81,28 +68,11 @@ function readFocusedId(page) {
   }
 }
 
-async function readFocusedLabel(page) {
-  return page.evaluate(function readFocused() {
-    return document.activeElement.getAttribute('aria-label')
-  })
-}
-
-// The name below the phone that holds the keyboard.
-function readFocusedPhone(page) {
-  return async function readName() {
-    return page.evaluate(function readFocused() {
-      const place = document.activeElement.closest('.pricing-place')
-
-      return place?.querySelector('.pricing-name').textContent
-    })
-  }
-}
-
 function describePricing() {
   beforeAll(openSite)
   afterAll(closeSite)
 
-  test('without scripts it shows the price and the first phones on the first screen', async function showsFirstScreen() {
+  test('without scripts it shows the price and names every part on the page', async function showsEverything() {
     const context = await site.browser.newContext({
       javaScriptEnabled: false,
       viewport: laptop,
@@ -112,12 +82,14 @@ function describePricing() {
     await page.goto(`${site.address}/pricing`)
 
     const claim = page.locator('#pricing-claim')
-    const firstPhone = page.getByText('Book your visit in a minute')
 
     expect(await claim.textContent()).toContain(legalFacts.launchPrice)
-    expect(await claim.textContent()).toContain('36 screens')
-    expect(await claim.textContent()).toContain('still making it')
-    expect((await firstPhone.boundingBox()).y).toBeLessThan(laptop.height)
+    expect(await page.locator('.shelf-side button').count()).toBe(25)
+    expect(await page.locator('#pricing-bench figure').count()).toBe(7)
+    expect(await page.locator('#pricing-phones figure').count()).toBe(3)
+    expect((await page.locator('#pricing-shelf').boundingBox()).y).toBeLessThan(
+      laptop.height,
+    )
     await context.close()
   }, 30000)
 
@@ -129,122 +101,76 @@ function describePricing() {
     expect(waitingList).toContain('noindex')
   })
 
-  test('the front page loads neither the screens nor the words of the booking app', async function loadsOnlyHere() {
-    const page = await site.browser.newPage()
+  test('pressing a name shows that part on the screen', async function showsPart() {
+    const page = await openPricing(laptop)
+    const name = page.getByRole('button', { name: 'Billing and usage' })
 
-    async function readScripts(path) {
-      await page.goto(`${site.address}${path}`)
-
-      // At once: the scripts that come after the page leave no element behind.
-      const addresses = await page.evaluate(function listAddresses() {
-        return [...document.querySelectorAll('script[src]')].map(
-          function readAddress(script) {
-            return script.getAttribute('src')
-          },
-        )
+    await name.press('Enter')
+    await expect
+      .poll(function readPressed() {
+        return name.getAttribute('aria-pressed')
       })
-      const ownAddresses = addresses.filter(function isOwn(address) {
-        return address.startsWith('/_expo/')
-      })
+      .toBe('true')
 
-      return ownAddresses
-        .map(function readScript(address) {
-          return readFileSync(`${builtFolder}${address}`, 'utf8')
-        })
-        .join('\n')
-    }
+    const shown = page.locator('#pricing-shelf-stage img')
 
-    const pricing = await readScripts('/pricing')
-    const frontPage = await readScripts('/')
-
-    for (const part of ['pricing-stage', 'What clients see']) {
-      expect(pricing.includes(part), part).toBe(true)
-      expect(frontPage.includes(part), part).toBe(false)
-    }
-
+    expect(await shown.getAttribute('src')).toBe('/media/pricing/billing.webp')
     await page.close()
   }, 30000)
 
-  test.each([shortPhone, tallPhone, laptop])(
-    'on a screen of $width by $height the name of the business can be typed without scrolling',
-    async function showsNameBar(viewport) {
-      const page = await openPricing(viewport)
-      const nameBar = await page.locator('#pricing-bar').boundingBox()
+  test('a film runs only while it is seen', async function playsWhatIsSeen() {
+    const page = await openPricing(laptop)
 
-      expect(nameBar.y + nameBar.height).toBeLessThan(viewport.height)
-      await page.close()
-    },
-    30000,
-  )
+    await page.locator('#pricing-shelf-stage video').waitFor()
 
-  test('the question about cookies leaves the name of the business free', async function keepsBarsApart() {
-    const page = await site.browser.newPage({ viewport: laptop })
+    expect(await page.locator('#pricing-bench video').count()).toBe(0)
+    await page.close()
+  }, 30000)
 
-    await page.route('**/*', async function answerRequest(route) {
-      const address = route.request().url()
-
-      if (address.startsWith(site.address) == false) {
-        await route.abort()
-
-        return
-      }
-
-      if (address.endsWith('/pricing') == false) {
-        await route.continue()
-
-        return
-      }
-
-      const answer = await route.fetch()
-      const html = await answer.text()
-
-      await route.fulfill({
-        response: answer,
-        body: html.replace(BUILT_KEY, TEST_KEY),
-      })
+  test('for somebody who asks for less motion every film is a still picture', async function staysStill() {
+    const page = await site.browser.newPage({
+      viewport: laptop,
+      reducedMotion: 'reduce',
     })
+
     await page.goto(`${site.address}/pricing`)
+    await page.locator('#pricing-bench').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(QUIET_MILLISECONDS)
 
-    const question = page.locator('.consent-card')
-    const nameBar = page.locator('#pricing-bar')
+    expect(await page.locator('#pricing-page video').count()).toBe(0)
+    await page.close()
+  }, 30000)
 
-    await question.waitFor()
+  test('on a phone nothing sticks out sideways', async function fitsPhone() {
+    const page = await openPricing(tallPhone)
+
+    const spill = await page.evaluate(function measure() {
+      const scroller = document.getElementById('docs-scroller')
+
+      return scroller.scrollWidth - scroller.clientWidth
+    })
+
+    expect(spill).toBe(0)
+    await page.close()
+  }, 30000)
+
+  test('the key under the claim takes the keyboard to the email field', async function asksAtOnce() {
+    const page = await openPricing(laptop)
+
+    await page
+      .locator('#pricing-claim')
+      .getByRole('button', { name: 'Tell me when it is ready' })
+      .click()
+
     await expect
-      .poll(async function isApart() {
-        const questionPlace = await question.boundingBox()
-        const namePlace = await nameBar.boundingBox()
-
-        return namePlace.y + namePlace.height < questionPlace.y
+      .poll(function readFocused() {
+        return page.evaluate(function readType() {
+          return document.activeElement.closest('#pricing-price') != null
+        })
       })
       .toBe(true)
     await page.close()
   }, 30000)
-
-  test('the service that a client chooses is the one that the owner sees', async function carriesChoice() {
-    const page = await openPricing(laptop)
-    const openPhone = page.locator('.pricing-place[data-open=true]')
-    const next = page.getByRole('button', { name: 'Next screen' })
-
-    async function walkTo(screenName) {
-      while (
-        (await page.locator('#pricing-walk-name b').textContent()) != screenName
-      ) {
-        await next.click()
-      }
-    }
-
-    await pressTheFirstPhone(page)
-    await walkTo('Choose a service')
-    await openPhone.getByRole('button', { name: 'Color and cut' }).click()
-    await walkTo('Confirm and pay')
-
-    expect(await openPhone.textContent()).toContain('$120')
-
-    await walkTo('A visit')
-
-    expect(await openPhone.textContent()).toContain('Color and cut')
-    await page.close()
-  }, 60000)
 
   test('an address that is not complete is never sent', async function keepsWrongAddress() {
     const page = await openPricing(laptop)
@@ -387,73 +313,6 @@ function describePricing() {
     },
     30000,
   )
-
-  test('a finger can stop the row and let it go on', async function stopsRow() {
-    const context = await site.browser.newContext({
-      hasTouch: true,
-      isMobile: true,
-      viewport: tallPhone,
-    })
-    const page = await context.newPage()
-
-    await page.goto(`${site.address}/pricing`)
-
-    async function moves() {
-      const track = page.locator('#pricing-track')
-      const before = await track.boundingBox()
-
-      await page.waitForTimeout(QUIET_MILLISECONDS)
-
-      const after = await track.boundingBox()
-
-      return before.x != after.x
-    }
-
-    // On a slow computer the page takes a moment to wake up.
-    await expect.poll(moves).toBe(true)
-
-    await page.getByRole('button', { name: 'Stop the row' }).tap()
-    await expect.poll(moves).toBe(false)
-
-    await page.getByRole('button', { name: 'Let the row move' }).tap()
-    await expect.poll(moves).toBe(true)
-    await context.close()
-  }, 30000)
-
-  test('the arrow keys choose a color, and Tab stops at the colors once', async function choosesColor() {
-    const page = await openPricing(laptop)
-
-    await page.getByRole('radio', { name: 'Blue' }).focus()
-    await page.keyboard.press('ArrowRight')
-
-    const green = page.getByRole('radio', { name: 'Green' })
-
-    expect(await green.getAttribute('aria-checked')).toBe('true')
-    expect(await readFocusedLabel(page)).toBe('Green')
-
-    await page.keyboard.press('ArrowLeft')
-    await page.keyboard.press('ArrowLeft')
-    expect(await readFocusedLabel(page)).toBe('Coffee')
-
-    await page.keyboard.press('Tab')
-    expect(await page.locator('[role=radio]:focus').count()).toBe(0)
-    await page.close()
-  }, 30000)
-
-  test('Continue inside a phone takes the keyboard to the next phone', async function keepsFocus() {
-    const page = await openPricing(laptop)
-
-    await pressTheFirstPhone(page)
-    await page
-      .locator('.pricing-place[data-open=true]')
-      .getByRole('button', { name: 'Book a visit' })
-      .press('Enter')
-    await expect.poll(readFocusedPhone(page)).toBe('What it does')
-
-    await page.keyboard.press('Tab')
-    expect(await readFocusedPhone(page)()).toBe('What it does')
-    await page.close()
-  }, 30000)
 
   test('beside the price stand the currency, the tax and what happens with the address', async function namesConditions() {
     const page = await openPricing(laptop)
