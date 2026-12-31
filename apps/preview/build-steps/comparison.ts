@@ -38,8 +38,14 @@ function writeLink(text: string | number, address: string) {
 }
 
 function writeRow(library: ComparedLibrary) {
+  let name = writeLink(library.name, library.website)
+
+  if (library.note != null) {
+    name = `${name} (${library.note})`
+  }
+
   const cells = [
-    writeLink(library.name, library.website),
+    name,
     writeLink(library.components, library.componentsSource),
     library.packages,
     writeLink(library.code, library.codeSource),

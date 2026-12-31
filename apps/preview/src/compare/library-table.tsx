@@ -93,17 +93,13 @@ interface LibraryRowProps {
 }
 
 function LibraryRow({ library, isOurs, isHidden }: LibraryRowProps) {
-  let { note } = library
-
-  if (isOurs) {
-    note = writeWithNumbers(table.ownNote)
-  }
-
   return (
     <tr data-hidden={isHidden} data-ours={isOurs}>
       <th scope="row">
         <a href={library.website}>{library.name}</a>
-        {note != null && <small>{note}</small>}
+        {library.note != null && (
+          <small>{writeWithNumbers(library.note)}</small>
+        )}
       </th>
       <td className="compare-number">
         <a href={library.componentsSource}>{library.components}</a>

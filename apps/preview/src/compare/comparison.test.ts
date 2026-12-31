@@ -1,18 +1,22 @@
 import { readFileSync } from 'node:fs'
 
 import { describe, expect, test } from 'vitest'
+import kit from '../../../../packages/ui/package.json'
 import { writeComparisonText } from '../../build-steps/comparison.ts'
 import {
   copiedButtonFile,
   writeCopiedButton,
 } from '../../build-steps/copied-button.ts'
 import { componentGroups } from '../docs/catalogue/component-groups'
-import { comparison, writeWithNumbers } from './comparison'
+import { comparison } from './comparison'
 import facts from './library-facts.json'
 import { columnsOfParts } from './twelve-parts'
 import words from './words.json'
 
 const DIGITS = '0123456789'
+
+// These differ for each library, so the page fills them in where it draws one.
+const FILLED_BY_THE_PAGE = ['package', 'library', 'count']
 
 function listNumbers(text: string) {
   const onlyNumbers = [...text].map(function keepDigit(letter) {
@@ -31,22 +35,60 @@ function listNumbers(text: string) {
     })
 }
 
+// Every text in a list of words, however deep it lies.
+function listTexts(entry: unknown): string[] {
+  if (typeof entry == 'string') {
+    return [entry]
+  }
+
+  if (typeof entry == 'object' && entry != null) {
+    return Object.values(entry).flatMap(listTexts)
+  }
+
+  return []
+}
+
 function describeComparison() {
   test('no text of the page types a number of its own', function readsNumbersFromFacts() {
     expect(listNumbers(JSON.stringify(words))).toEqual([])
   })
 
   test('every number that a text asks for is in the facts', function fillsEveryNumber() {
-    const { packages, parts, ...otherWords } = words
-    const filledText = writeWithNumbers(JSON.stringify(otherWords))
-    const filledTitles = writeWithNumbers(packages.title + parts.ourPackages)
+    const knownNames = [
+      ...Object.keys(comparison.numbers),
+      ...FILLED_BY_THE_PAGE,
+    ]
 
-    // JSON has brackets of its own. A number that is missing keeps its name.
-    for (const name of Object.keys(comparison.numbers)) {
-      expect(filledText + filledTitles).not.toContain(`{${name}}`)
+    for (const text of listTexts(words)) {
+      const [, ...startsWithName] = text.split('{')
+
+      for (const start of startsWithName) {
+        const [name] = start.split('}')
+
+        expect(knownNames, text).toContain(name)
+      }
     }
+  })
 
-    expect(filledTitles).not.toContain('{')
+  // Failed? Count the packages again: the kit needs another one now.
+  test('our packages name everything that the kit needs beside React Native', function namesOurNeeds() {
+    const neededPackages = Object.keys(kit.peerDependencies).filter(
+      function isExtra(name) {
+        return name != 'react' && name != 'react-native'
+      },
+    )
+
+    expect(kit).not.toHaveProperty('dependencies')
+
+    for (const neededPackage of [kit.name, ...neededPackages]) {
+      const isNamed = facts.touchmade.packageNames.some(
+        function isThisPackage(packageName) {
+          return packageName.startsWith(`${neededPackage}@`)
+        },
+      )
+
+      expect(isNamed, neededPackage).toBe(true)
+    }
   })
 
   test('our own components and screens are the ones of the kit', function countsTheKit() {
@@ -111,7 +153,8 @@ function describeComparison() {
       components,
       packages,
     } of comparison.libraries) {
-      expect(text).toContain(`| [${name}](${website}) | [${components}](`)
+      expect(text).toContain(`| [${name}](${website})`)
+      expect(text).toContain(` | [${components}](`)
       expect(text).toContain(`) | ${packages} | [`)
     }
 

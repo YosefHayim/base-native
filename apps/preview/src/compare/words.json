@@ -59,13 +59,12 @@
   },
   "table": {
     "title": "Beside {otherLibraries} other libraries",
-    "line": "Only free components are counted, for every library. The answers link to where we read them on {checkedOn}",
+    "line": "Only free components are counted, for every library. Press a number of components or an answer to see where we read it on {checkedOn}",
     "library": "Library",
     "components": "Components",
     "packages": "Packages it adds",
     "code": "You get",
     "web": "Web",
-    "ownNote": "Without our {screens} screens",
     "yes": "Yes",
     "partly": "Partly",
     "noAnswer": "–",
@@ -77,7 +76,7 @@
     "answers": [
       {
         "name": "Packages",
-        "text": "are what a new Expo {appExpo} app has more of afterwards: the library, everything its own guide installs, and everything those bring. We compared the lockfile before and after, the same way for all. The app is the one that create-expo-app makes. It has {appPackages} packages, among them Reanimated, Gesture Handler and Expo UI. Tools for linting and tests aren't counted."
+        "text": "are what a new Expo {appExpo} app has more of afterwards: the library, everything its own guide installs, and everything those bring. We compared the lockfile before and after, the same way for all, and counted what npm installs on a Mac. The app is the one that create-expo-app makes. It has {appPackages} packages, among them Reanimated, Gesture Handler and Expo UI. Tools for linting and tests aren't counted."
       },
       {
         "name": "Components",
@@ -85,7 +84,7 @@
       },
       {
         "name": "The twelve libraries",
-        "text": "are each among the most downloaded on npm for their part. Ours does the main job of each. Some of them can do more: victory-native also zooms and draws shapes of your own, @gorhom/bottom-sheet also moves with the list inside it, and react-native-signature-canvas also erases and saves PNG and JPEG."
+        "text": "each make one part that many apps need. Ours does the main job of each. Some of them can do more: victory-native also zooms and draws shapes of your own, @gorhom/bottom-sheet also moves with the list inside it, and react-native-signature-canvas also has an eraser and saves PNG and JPEG."
       },
       {
         "name": "Smaller sets we also read",

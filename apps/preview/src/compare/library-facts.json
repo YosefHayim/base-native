@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-31",
-  "countedWith": "The lockfile of a new Expo app before and after, from npm install --package-lock-only",
+  "countedWith": "The lockfile of a new Expo app before and after, from npm install --package-lock-only. Only what lands on a Mac counts",
   "newApp": {
     "expo": 58,
     "packages": 547,
@@ -26,6 +26,7 @@
   "touchmade": {
     "name": "Touchmade",
     "website": "https://touchmade.dev",
+    "note": "Without our {screens} screens",
     "expoVersions": "58 and 59",
     "packages": 13,
     "packageNames": [
