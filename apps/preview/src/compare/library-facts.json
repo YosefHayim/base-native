@@ -298,6 +298,7 @@
     {
       "name": "gluestack-ui",
       "website": "https://gluestack.io",
+      "note": "Its AI chat brings 41 of the packages",
       "components": 47,
       "componentsSource": "https://github.com/gluestack/gluestack-ui/tree/main/apps/website/app/ui/docs/components",
       "packages": 150,
@@ -892,7 +893,7 @@
       "name": "React Native Material",
       "website": "https://rn-material.js.org",
       "notice": {
-        "text": "“Currently unable to actively maintain this library”",
+        "text": "“I am currently unable to actively maintain this library”",
         "source": "https://github.com/yamankatby/react-native-material#readme"
       },
       "components": 27,

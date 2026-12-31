@@ -89,16 +89,26 @@ function describeCompare() {
           })
         })
 
-      expect(await row.isVisible(), library.name).toBe(true)
-      expect(await row.locator('th a').textContent()).toBe(library.name)
-      expect(await cells.nth(0).textContent()).toBe(String(library.components))
-      expect(await cells.nth(1).textContent()).toBe(String(library.packages))
-      expect(sources).toEqual([
-        library.website,
+      const name = row.getByRole('link', { name: library.name, exact: true })
+      const expectedSources = [library.website]
+
+      if (library.notice != null) {
+        expect(await row.locator('th').textContent()).toContain(
+          library.notice.text,
+        )
+        expectedSources.push(library.notice.source)
+      }
+
+      expectedSources.push(
         library.componentsSource,
         library.codeSource,
         library.webSource,
-      ])
+      )
+
+      expect(await name.isVisible(), library.name).toBe(true)
+      expect(await cells.nth(0).textContent()).toBe(String(library.components))
+      expect(await cells.nth(1).textContent()).toBe(String(library.packages))
+      expect(sources).toEqual(expectedSources)
     }
 
     expect(await page.locator('#compare-show-all').isVisible()).toBe(false)
