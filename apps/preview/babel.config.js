@@ -1,3 +1,4 @@
+/** @param {{ cache: (isKept: boolean) => void }} api */
 module.exports = function configureBabel(api) {
   api.cache(true)
 

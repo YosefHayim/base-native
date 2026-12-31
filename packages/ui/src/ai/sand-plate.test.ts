@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { playFrames } from '../../play-frames'
+import { playFrames } from '../../tests/play-frames'
 import { readFigureHeight } from './sand-plate-figures'
 import { createSand, moveSand, type Sand } from './sand-plate-grains'
 import { drawSand, SHEET_SIDE } from './sand-plate-picture'

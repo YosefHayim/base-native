@@ -15,7 +15,7 @@ Music (make_music.py, instruments.py)
   encoder of macOS and writes how loud every eighth of a second is into
   src/sound/track-levels.json. The waves on the website are drawn from that.
 
-Films (make-films.mjs, films.glsl, films-choreography.mjs)
+Films (make-films.ts, films.glsl, films-choreography.ts)
   marble.mp4   15 s, 960 x 540
   sea.mp4       8 s, 540 x 960, repeats without a seam
   train.mp4     8 s, 540 x 960, repeats without a seam
@@ -24,17 +24,17 @@ Films (make-films.mjs, films.glsl, films-choreography.mjs)
   ffmpeg. The sounds come from make_music.py. The .jpg files are pictures of
   the films themselves.
 
-Land of the map and the globe (make-land.mjs)
+Land of the map and the globe (make-land.ts)
   ../../../packages/ui/src/maps-and-places/land-outlines.ts, 14 KB, or 7 KB packed
   Made with Natural Earth 5.1.2, "Land" at 1:110 million. Natural Earth is in
   the public domain and asks for no permission and no credit:
   https://www.naturalearthdata.com/about/terms-of-use/
   The file ne_110m_land.geojson comes from
   https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson
-  node make-land.mjs <folder>/ne_110m_land.geojson
+  node make-land.ts <folder>/ne_110m_land.geojson
 
 Make them again
   python3 make_music.py <folder>
   python3 save_tracks.py <folder>
-  node make-films.mjs <folder>
+  node make-films.ts <folder>
   This needs Python with numpy and scipy, ffmpeg and a Mac.

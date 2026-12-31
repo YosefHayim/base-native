@@ -57,5 +57,6 @@
       ]
     }
   },
-  "include": ["src", "whole-kit"]
+  "include": ["src"],
+  "exclude": ["node_modules", "src/**/*.test.ts", "src/**/*.test.tsx"]
 }

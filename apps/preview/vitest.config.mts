@@ -11,8 +11,11 @@ const soundFolder = fileURLToPath(new URL('./src/sound', import.meta.url))
 const kitFolder = fileURLToPath(
   new URL('../../packages/ui/src', import.meta.url),
 )
+const commandFolder = fileURLToPath(
+  new URL('../../packages/ui/command', import.meta.url),
+)
 const svgStub = fileURLToPath(
-  new URL('../../packages/ui/react-native-svg-stub.ts', import.meta.url),
+  new URL('../../packages/ui/tests/react-native-svg-stub.ts', import.meta.url),
 )
 
 // The kit has a folder for each kind of component, and the website leaves the
@@ -61,12 +64,14 @@ export default defineConfig({
             { find: 'react-native', replacement: 'react-native-web' },
             { find: 'react-native-svg', replacement: svgStub },
             { find: '@', replacement: sourceFolder },
+            // The npx command. "touchmade/command" is a component of the kit.
+            { find: 'touchmade-command', replacement: commandFolder },
             ...listKitAliases(),
           ],
         },
         test: {
           name: 'unit',
-          include: ['src/**/*.test.{ts,tsx,mjs}'],
+          include: ['src/**/*.test.{ts,tsx}'],
         },
       },
       {

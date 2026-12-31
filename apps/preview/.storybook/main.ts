@@ -81,10 +81,10 @@ const config: StorybookConfig = {
   },
   async viteFinal(builtConfig) {
     const shimPath = fileURLToPath(
-      new URL('./react-native-web-shim.mjs', import.meta.url),
+      new URL('./react-native-web-shim.ts', import.meta.url),
     )
     const assetsRegistryPath = fileURLToPath(
-      new URL('./assets-registry-shim.mjs', import.meta.url),
+      new URL('./assets-registry-shim.ts', import.meta.url),
     )
     const kept = listAliases(builtConfig.resolve?.alias).filter(
       dropReactNativeAlias,

@@ -14,7 +14,7 @@ interface CopiedFiles {
   sourceFile: string
 }
 
-// Counted from the kit by built-site/component-facts.mjs, never typed in.
+// Counted from the kit by build-steps/component-facts.ts, never typed in.
 const factsByCommand: Readonly<Record<string, CopiedFiles>> =
   componentFacts.byInstallCommand
 

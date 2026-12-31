@@ -7,7 +7,7 @@ export const LIVE_DEMO_HOST = ''
 
 const FILM_FOLDER = '/media/pricing'
 
-// The files carry a hash of their content. See name-films.mjs.
+// The files carry a hash of their content. See scripts/name-films.ts.
 const contentNames: Record<string, string> = filmNames
 
 export function readFilmAddresses(slug: string) {

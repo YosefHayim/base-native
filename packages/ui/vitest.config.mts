@@ -1,12 +1,13 @@
-import { fileURLToPath } from 'node:url'
+// The URL of Node, because React Native declares another one.
+import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vitest/config'
 
 const reactNativeStub = fileURLToPath(
-  new URL('./react-native-stub.ts', import.meta.url),
+  new URL('./tests/react-native-stub.ts', import.meta.url),
 )
 const reactNativeSvgStub = fileURLToPath(
-  new URL('./react-native-svg-stub.ts', import.meta.url),
+  new URL('./tests/react-native-svg-stub.ts', import.meta.url),
 )
 
 export default defineConfig({
@@ -17,6 +18,6 @@ export default defineConfig({
     },
   },
   test: {
-    setupFiles: ['./default-design.ts'],
+    setupFiles: ['./tests/default-design.ts'],
   },
 })

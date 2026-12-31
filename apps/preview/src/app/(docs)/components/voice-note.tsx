@@ -1,4 +1,4 @@
-// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/voice-note.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { voiceNotePlayground } from '@/docs/playgrounds/chat/voice-note'
