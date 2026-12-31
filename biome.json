@@ -12,7 +12,8 @@
       "!apps/preview/src/docs/catalogue/card-picture-loaders.ts",
       "!apps/preview/src/docs/catalogue/catalogue-card-pictures.ts",
       "!apps/preview/src/docs/catalogue/catalogue-playgrounds.ts",
-      "!apps/preview/src/front-page/wall-loaders.ts"
+      "!apps/preview/src/front-page/wall-loaders.ts",
+      "!eslint-suppressions.json"
     ]
   },
   "vcs": {

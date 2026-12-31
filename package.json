@@ -25,6 +25,7 @@
     "dev": "pnpm --filter preview dev",
     "lint": "biome check . --error-on-warnings",
     "lint:eslint": "eslint .",
+    "lint:eslint:moved": "node apps/preview/scripts/move-suppressions.ts && eslint . --prune-suppressions",
     "prepare": "husky",
     "storybook": "pnpm --filter preview storybook",
     "test": "pnpm -r --if-present test",
