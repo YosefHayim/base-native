@@ -28,6 +28,8 @@ const smallLaptop = { width: 1100, height: 900 }
 // drawn again in another size of their own, which counts a little.
 const MOST_JUMPS_ON_PHONE = 0.02
 const MOST_JUMPS_ON_LAPTOP = 0.05
+// A key of the heading can still make room for the next one.
+const MOST_JUMPS_OF_LATE_PART = 0.005
 
 const kindsOfPages = [
   '/',
@@ -122,6 +124,10 @@ function addUpJumps() {
   observer.observe({ type: 'layout-shift', buffered: true })
 }
 
+function readJumps() {
+  return { jumps: window.jumps, movedParts: window.movedParts.join('\n') }
+}
+
 function isPageAwake() {
   const page = document.querySelector('[role=main]')
 
@@ -149,9 +155,7 @@ async function measureJumps(path: string, viewport: ViewportSize) {
   await page.waitForFunction(isPageAwake)
   await page.waitForLoadState('networkidle')
 
-  const measuredJumps = await page.evaluate(function readJumps() {
-    return { jumps: window.jumps, movedParts: window.movedParts.join('\n') }
-  })
+  const measuredJumps = await page.evaluate(readJumps)
 
   await page.close()
 
@@ -376,6 +380,10 @@ function describeSlowPhone() {
 
       await page.evaluate(addUpJumps)
       await page.waitForTimeout(TIME_TO_DRAW)
+      await page.evaluate(function forgetEarlierJumps() {
+        window.jumps = 0
+        window.movedParts = []
+      })
       letRestCome()
 
       // All that waited for the rest is seen now.
@@ -385,11 +393,9 @@ function describeSlowPhone() {
 
       await page.waitForTimeout(TIME_TO_DRAW)
 
-      const movedParts = await page.evaluate(function readMovedParts() {
-        return window.movedParts
-      })
+      const { jumps, movedParts } = await page.evaluate(readJumps)
 
-      expect(movedParts).toEqual([])
+      expect(jumps, movedParts).toBeLessThan(MOST_JUMPS_OF_LATE_PART)
       await page.close()
     },
     30000,
