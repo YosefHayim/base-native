@@ -1,17 +1,12 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
 import { QrCode } from 'touchmade/qr-code'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/qr-code.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
-
-interface Network {
-  place: string
-  networkName: string
-  password: string
-}
 
 export function QrCodeShowcase() {
   const [chosenPlace, setChosenPlace] = useState('Dining room')
@@ -20,19 +15,11 @@ export function QrCodeShowcase() {
     return candidate.place == chosenPlace
   })
 
-  function showPlace(candidate: Network) {
-    return (
-      <Button
-        key={candidate.place}
-        entrance="none"
-        label={candidate.place}
-        onPress={function choosePlace() {
-          setChosenPlace(candidate.place)
-        }}
-        size="sm"
-        variant={pickChoiceVariant(candidate.place == chosenPlace)}
-      />
-    )
+  // Pressing the chosen place again leaves it chosen.
+  function handlePlaceChange(nextPlace: string) {
+    if (nextPlace != '') {
+      setChosenPlace(nextPlace)
+    }
   }
 
   if (network == null) {
@@ -43,48 +30,57 @@ export function QrCodeShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={styles.choices}>{copy.showcaseNetworks.map(showPlace)}</View>
+      <ToggleGroup
+        entrance="none"
+        label={copy.showcaseGroupLabel}
+        onValueChange={handlePlaceChange}
+        spacing={8}
+        style={styles.choices}
+        type="single"
+        value={chosenPlace}
+      >
+        {copy.showcaseNetworks.map(function showPlace({ place }) {
+          return (
+            <ToggleGroupItem key={place} value={place}>
+              {place}
+            </ToggleGroupItem>
+          )
+        })}
+      </ToggleGroup>
 
       <View style={styles.code}>
         <QrCode entrance="none" size="xl" text={joinText} />
       </View>
 
       <View style={styles.words}>
-        <Text style={styles.label}>{network.networkName}</Text>
+        <CrossFade name={network.networkName}>
+          <Text style={styles.label}>{network.networkName}</Text>
+        </CrossFade>
         <Text style={styles.line}>{copy.showcaseLine}</Text>
       </View>
     </ShowcaseSheet>
   )
 }
 
-function pickChoiceVariant(isChosen: boolean) {
-  if (isChosen) {
-    return 'secondary'
-  }
-
-  return 'ghost'
-}
-
 const styles = StyleSheet.create({
   choices: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 8,
+    alignSelf: 'center',
   },
   code: {
     alignItems: 'center',
   },
   words: {
-    alignItems: 'center',
     gap: 2,
   },
   label: {
     color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
+    textAlign: 'center',
   },
   line: {
     color: design.mutedForeground,
     fontSize: 13,
+    textAlign: 'center',
   },
 })

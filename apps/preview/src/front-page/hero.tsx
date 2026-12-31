@@ -11,10 +11,16 @@ interface HeroProps {
   onLookChange: (look: BenchLook) => void
 }
 
+// The space keeps the two halves apart where they share a line.
+const titleStart = `${words.titleStart} `
+
 export function Hero({ look, onLookChange }: HeroProps) {
   return (
     <header id="front-hero">
-      <h1>{words.title}</h1>
+      <h1>
+        {titleStart}
+        <span>{words.titleEnd}</span>
+      </h1>
       <p id="front-introduction">{writeWithKitCounts(words.introduction)}</p>
 
       <div id="front-actions">

@@ -1,5 +1,6 @@
 {
-  "title": "React Native components you copy into your app",
+  "titleStart": "React Native components",
+  "titleEnd": "you copy into your app",
   "introduction": "{components} free, open source components and screens for Expo. Press anything below",
   "browse": "Browse components",
   "command": "npx touchmade add button",

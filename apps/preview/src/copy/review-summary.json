@@ -142,7 +142,7 @@
     {
       "name": "color",
       "kind": "string",
-      "notes": "The color of the stars. Default: the text color of the design."
+      "notes": "The color of the stars. Default: gold with a darker edge, like RatingStars."
     },
     {
       "name": "locale",

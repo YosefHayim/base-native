@@ -23,6 +23,11 @@
 - `DirectionProvider` turns the layout on phones too, not only on the web.
 - On Android, hidden measuring texts no longer show as black text.
 - Some files under `touchmade/parts/` have new names, such as `status-button-places` in place of `status-button-pose`, and some no longer export a value that is now shared, such as `PRESS_AREA`. If a copied component no longer finds one, add it again with `--overwrite`. That replaces your changes in that file, so save them first.
+- The slides of a `Carousel` no longer touch while they move. There is a gap between them, and a slide at rest still fills its place. With more than one in view the gap is wider than before. It is `slideGap` in `carousel.tsx`. **Add it again:** `npx touchmade add carousel --overwrite`. Without that, TypeScript refuses the file you copied, because `peekTrackStyle` is gone. It still runs, with the old gap of 8.
+- When the `text` of a `QrCode` changes, its squares slide to their new places. Codes of another size fade.
+- A right code in `InputOTP` lets a green light run through its boxes and ends in a check. A wrong one shakes once and shows a cross, also when the code before it was wrong too. On the web a screen reader hears that the field is invalid. On a phone, say it with a text of your own. A file that you copied earlier needs `--overwrite` to show the light and the signs.
+- `RatingStars` are gold with a darker edge, also under the mouse. Given stars answer one after the other. With a `color` of your own the color stays: `color={design.foreground}` brings the black stars back. **Add it again:** `npx touchmade add rating-stars --overwrite`. Without that, TypeScript refuses the file you copied, because `edgeColor` is missing. It still runs, with black stars.
+- The stars of a `ReviewSummary` are gold too. A file that you copied earlier keeps them black until `npx touchmade add review-summary --overwrite`.
 - A carousel can lose slides while a later one is open. It goes to the last one that is left, and no longer crashes.
 - Right to left, a carousel moves its slides with its dots, and its arrows point the way the slides go.
 - Charts draw losses below a zero line, in every type and also sideways. Stacked losses stack down from zero.

@@ -163,7 +163,9 @@ function Brand({ row }: { row: PriceRow }) {
       href={row.link}
       {...(row.isOurs == false && { rel: 'noreferrer', target: '_blank' })}
     >
-      <img alt="" height={28} src={row.logo} width={28} />
+      {/* Far below the first window. Without this, a browser loads them before
+          the scripts that make the page answer. */}
+      <img alt="" height={28} loading="lazy" src={row.logo} width={28} />
       <span>{row.name}</span>
     </a>
   )
