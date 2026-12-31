@@ -7,8 +7,6 @@ import {
   useSyncExternalStore,
 } from 'react'
 import { Appearance, Platform } from 'react-native'
-// Every component needs this file, so every component gets these types too.
-import type {} from '../device/older-react-native'
 import { followSpaceKey } from '../device/space-press'
 import { DesignColorSheet } from './design/color-sheet'
 import {
