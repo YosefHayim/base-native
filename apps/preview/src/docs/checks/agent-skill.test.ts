@@ -186,7 +186,8 @@ test('every copied file the skill names is in the same group of the kit', functi
   })
 
   // An import leaves out the ending, and a command doesn't. An app has a copied
-  // file without its folder, and app-design.tsx is written by init.
+  // file without its folder, and app-design.tsx is written by init. The originals
+  // are those of 5.0.0 and before, which had the folders of an app from version 4.
   const missingPaths = copiedPaths.filter(function isMissing(path) {
     const [place = ''] = path.split('.')
     const name = basename(place)

@@ -30,7 +30,7 @@
 - `TabsTrigger` takes a `label` for screen readers. A tab that shows more than words, such as an icon, needs one.
 - A `DatePicker` for only a time names the same time that it saves when there is an earliest or latest one.
 - In an app with whole folders, `design/design.ts` needs `TOUCH_SIDE` for components that you add from now on. `--overwrite` brings it.
-- Inside the package, each component with several files has its own folder, such as `src/buttons/copy-button/parts.tsx`. Every import from `touchmade` stays as it is. In some copied files, `--diff` shows import lines in another order.
+- Inside the package, each component with several files has its own folder, such as `src/buttons/copy-button/parts.tsx`. Every import from `touchmade` stays as it is. In about a third of the copied files the import lines have another order. `npx touchmade info` lists those as changed although nobody changed them, and `--diff` shows it. Your copy keeps working as it is, and `--overwrite` brings the new order.
 
 ## 5.0.0
 
