@@ -47,7 +47,7 @@
     {
       "name": "onCheckedChange",
       "kind": "(checked: boolean) => void",
-      "notes": "Runs with the new checked state when someone presses it."
+      "notes": "Runs with the new checked state when someone presses it. Leave it out in a row that you press as a whole: the box then only shows its state."
     },
     {
       "name": "disabled",

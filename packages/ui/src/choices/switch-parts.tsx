@@ -23,6 +23,7 @@ import {
   readHeldGoal,
   readRestingGoal,
 } from '../motion/moving-marker-shape'
+import { ONLY_SHOWN } from './only-shown'
 import {
   readSwitchPlaces,
   readSwitchShare,
@@ -38,7 +39,9 @@ export interface SwitchProps {
   // Only for a Label outside a Field, which has the same htmlFor.
   id?: string
   checked: boolean
-  onCheckedChange: (nextIsOn: boolean) => void
+  // Without it the switch only shows its state, and a press goes to the row
+  // around it.
+  onCheckedChange?: (nextIsOn: boolean) => void
   disabled?: boolean
   size?: SwitchSize
   style?: StyleProp<ViewStyle>
@@ -93,6 +96,7 @@ export function SwitchTrack({
   const spokenLabel = useSpokenLabel(label)
   const isRightToLeft = useRightToLeft()
   const isLiquid = useSelectionMotion() == 'liquid'
+  const isOnlyShown = onCheckedChange == null
   const [isPressed, setIsPressed] = useState(false)
 
   const places = readSwitchPlaces({
@@ -139,12 +143,12 @@ export function SwitchTrack({
 
     if (isDroppedOn != isOn) {
       vibrate('tick')
-      onCheckedChange(isDroppedOn)
+      onCheckedChange?.(isDroppedOn)
     }
   }
 
   function handlePress() {
-    if (isDisabled || hasJustDropped()) {
+    if (isDisabled || onCheckedChange == null || hasJustDropped()) {
       return
     }
 
@@ -162,7 +166,7 @@ export function SwitchTrack({
 
   return (
     <Entrance preset={entrance} style={[sizeStyle, style]}>
-      <View {...(isLiquid && touches)}>
+      <View {...(isLiquid && isOnlyShown == false && touches)}>
         <Pressable
           accessibilityLabel={spokenLabel}
           accessibilityRole="switch"
@@ -176,6 +180,7 @@ export function SwitchTrack({
           onPressIn={liftThumb}
           onPressOut={lowerThumb}
           style={[trackStyle, isLiquid && scrollsUpAndDown]}
+          {...(isOnlyShown && ONLY_SHOWN)}
         >
           {isLiquid && (
             <LiquidThumb

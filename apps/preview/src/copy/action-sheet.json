@@ -108,7 +108,7 @@
     {
       "name": "ActionSheetGroup children",
       "kind": "ReactNode",
-      "notes": "The choices in the top card."
+      "notes": "The choices in the top card. When there are too many for the screen they scroll, and the cancel choice stays."
     },
     {
       "name": "ActionSheetGroup title",

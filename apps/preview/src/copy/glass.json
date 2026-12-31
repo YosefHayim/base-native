@@ -1,6 +1,6 @@
 {
   "title": "Glass",
-  "description": "A bar or a card that lets the screen behind it shine through. Words on it stay readable on any picture.",
+  "description": "A bar or a card that lets the screen behind it shine through. On regular glass, words in the main text color stay readable on any picture.",
   "showcaseTitle": "Madeira",
   "showcaseCount": "3 walks",
   "showcaseLabel": "Walks on Madeira",
@@ -17,7 +17,7 @@
   "sampleTitle": "Pico Ruivo",
   "sampleLine": "1,862 m, clear",
   "variantTitle": "Variant",
-  "variantNote": "variant is regular, clear or solid. A phone that asks for less transparency always gets solid.",
+  "variantNote": "variant is regular, clear or solid. Gray words need solid. A phone that asks for less transparency always gets solid.",
   "regularName": "Regular",
   "regularApi": "variant=\"regular\"",
   "clearName": "Clear, for a picture you know",
@@ -58,7 +58,7 @@
     {
       "name": "variant",
       "kind": "regular | clear | solid",
-      "notes": "How much shines through. Default regular, readable on any picture."
+      "notes": "How much shines through. Default regular, where the main text color stays readable on any picture. Gray words need solid."
     },
     {
       "name": "style",

@@ -2208,7 +2208,7 @@
     "name": "glass",
     "title": "Glass",
     "group": "Layout",
-    "description": "A bar or a card that lets the screen behind it shine through. Words on it stay readable on any picture.",
+    "description": "A bar or a card that lets the screen behind it shine through. On regular glass, words in the main text color stay readable on any picture.",
     "page": "https://touchmade.dev/components/glass"
   },
   {

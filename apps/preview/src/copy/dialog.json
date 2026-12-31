@@ -38,7 +38,7 @@
     {
       "name": "description",
       "kind": "string",
-      "notes": "Text under the title. Required."
+      "notes": "Text under the title. A long one scrolls, and the buttons stay on the screen. Required."
     },
     {
       "name": "closeLabel",
