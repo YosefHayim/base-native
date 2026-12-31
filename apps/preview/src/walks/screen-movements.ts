@@ -1,5 +1,6 @@
 import { Animated, Easing, Platform } from 'react-native'
 import type { ScreenInsets } from 'touchmade/parts/screen-insets'
+import { DIALOG_HEIGHT, DIALOG_SHARE, DIALOG_WIDTH } from './dialog-size'
 
 // Every device moves its screens in its own way.
 export type MovesLike = 'iphone' | 'android' | 'web'
@@ -266,8 +267,6 @@ export function pickShade(
 }
 
 const NARROWEST_WIDE_ROOM = 700
-const DIALOG_WIDTH = 540
-const DIALOG_HEIGHT = 680
 const SHEET_BELOW_SIGNS = 12
 
 // A sheet leaves a part of the screen below in sight. In a wide room it stands
@@ -278,7 +277,7 @@ export function placeSheet(
   movesLike: MovesLike,
 ) {
   if (room.width >= NARROWEST_WIDE_ROOM) {
-    const height = Math.min(DIALOG_HEIGHT, room.height * 0.86)
+    const height = Math.min(DIALOG_HEIGHT, room.height * DIALOG_SHARE)
 
     return {
       box: {

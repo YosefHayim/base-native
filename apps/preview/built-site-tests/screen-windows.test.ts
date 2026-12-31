@@ -50,7 +50,18 @@ function measureScreen(page: Page) {
       )
     })
 
-    const hiddenHeights = [screen, ...mainScrollers].map(
+    const hiddenInScrollers = mainScrollers.map(function readHiddenWords(part) {
+      // The box of the words, so that a ring that swells around a caller for
+      // a moment doesn't count.
+      const content = part.firstElementChild
+
+      if (content == null) {
+        return 0
+      }
+
+      return content.clientHeight - part.clientHeight
+    })
+    const hiddenOfScreen = [screen, ...screen.children].map(
       function readHiddenHeight(part) {
         return part.scrollHeight - part.clientHeight
       },
@@ -59,7 +70,7 @@ function measureScreen(page: Page) {
     return {
       screenHeight: screen.clientHeight,
       partCount: parts.length,
-      hiddenHeight: Math.max(...hiddenHeights),
+      hiddenHeight: Math.max(...hiddenOfScreen, ...hiddenInScrollers),
     }
   })
 }
@@ -135,14 +146,51 @@ function readUnreachableWords(page: Page) {
   })
 }
 
+// Notes each height that the screen in the window is drawn with, frame by frame.
+function noteHeights() {
+  const heights: number[] = []
+
+  function noteFrame() {
+    const screen = document.querySelector('[data-testid=app-screen]')
+    // The built page draws a phone first. Only the window of a browser counts.
+    const isInWindow = document.querySelector('[data-testid=tab-sign]') != null
+
+    if (isInWindow && screen != null && screen.clientHeight != heights.at(-1)) {
+      heights.push(screen.clientHeight)
+    }
+
+    requestAnimationFrame(noteFrame)
+  }
+
+  requestAnimationFrame(noteFrame)
+  Object.assign(window, { drawnHeights: heights })
+}
+
+function readHeights(page: Page) {
+  return page.evaluate<number[]>('window.drawnHeights')
+}
+
 async function expectEverythingInReach(browser: Browser, name: string) {
   const page = await browser.newPage({
     viewport: { width: 1190, height: 770 },
   })
 
+  await page.addInitScript(noteHeights)
   await page.goto(`${site.address}/components/${name}?device=web`)
   await page.locator('[data-testid=app-screen] *').first().waitFor()
   await waitUntilSettled(page)
+  // Some screens ask or show something by themselves a few seconds in.
+  await page.waitForTimeout(3000)
+
+  const settledHeights = await readHeights(page)
+
+  await page.waitForTimeout(2000)
+
+  const laterHeights = await readHeights(page)
+
+  // The first drawing, and at most one step from it. Then it keeps still.
+  expect(laterHeights.length).toBeLessThanOrEqual(2)
+  expect(laterHeights).toEqual(settledHeights)
 
   const { screenHeight, hiddenHeight } = await measureScreen(page)
 
@@ -161,7 +209,7 @@ function describeScreenWindows() {
   afterAll(closeSite)
 
   test.each(screenNames)(
-    '%s can be read to its end in the desktop view',
+    '%s takes its height in one step and can be read to its end',
     { timeout: PAGE_MILLISECONDS },
     async function showsWholeScreen(name) {
       await expectEverythingInReach(site.browser, name)
