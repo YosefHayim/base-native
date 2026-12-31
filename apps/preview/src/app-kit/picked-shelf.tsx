@@ -45,6 +45,7 @@ export function PickedShelf({
   const pickedScreens = screens.filter(isPicked)
 
   function handleRemove(name: string) {
+    // In the order in which they stand on the shelf.
     const shownNames = [...pickedPieces, ...pickedScreens].map(
       function readName(part) {
         return part.name
@@ -128,8 +129,9 @@ export function PickedShelf({
   )
 }
 
-// The cross that was pressed goes away, so the keys move on to the next one.
-// After the last one they go back to the one before it.
+// Called while the pressed cross is still there. It goes away right after, and
+// somebody on the keyboard would lose their place, so the keys move on to the
+// next cross. From the last one they go back to the one before it.
 function focusNeighbor(shelf: unknown, place: number) {
   if (Platform.OS != 'web' || shelf instanceof HTMLElement == false) {
     return

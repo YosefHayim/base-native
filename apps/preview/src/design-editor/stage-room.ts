@@ -13,16 +13,24 @@ export const TOOLS_WIDTH = 232
 const TABS_HEIGHT = 48
 const ROOM_BELOW_PHONE = 24
 
-// As large as the stage has room for. On a wide stage the phone stands beside
-// the tabs and gets the whole height.
+// The phone is as large as the stage has room for, so what is being designed is
+// always the largest thing on the page.
 export function measurePhoneWidth(stage: StageSize, isWide: boolean) {
-  const aroundStage = STAGE_GAP * 3
-  let freeWidth = (stage.width - aroundStage) / 2
+  const leftGap = STAGE_GAP
+  const middleGap = STAGE_GAP
+  const rightGap = STAGE_GAP
+  const widthWithoutGaps = stage.width - leftGap - middleGap - rightGap
+
+  // On a small screen the buttons beside the phone take the other half, and the
+  // phone stands below the tabs.
+  let freeWidth = widthWithoutGaps / 2
   let freeHeight = stage.height - TABS_HEIGHT - ROOM_BELOW_PHONE
 
+  // On a wide one the tabs end before the phone, so it gets their height too,
+  // with the same room above it as below.
   if (isWide) {
-    freeWidth = stage.width - aroundStage - TOOLS_WIDTH
-    freeHeight = stage.height - ROOM_BELOW_PHONE * 2
+    freeWidth = widthWithoutGaps - TOOLS_WIDTH
+    freeHeight = stage.height - ROOM_BELOW_PHONE - ROOM_BELOW_PHONE
   }
 
   const widthOfFreeHeight = (freeHeight / PHONE_HEIGHT) * PHONE_WIDTH
