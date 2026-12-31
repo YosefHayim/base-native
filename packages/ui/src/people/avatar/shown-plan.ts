@@ -70,12 +70,17 @@ export function useShownPlan({
 }
 
 // The place of a plan in the app's list decides, so no avatar has to say it.
-// After four plans the drawings start again.
+// After the last drawing they start again.
 export function pickPlanPattern(
   plan: string,
   { names = [] }: AppPlans,
 ): PlanPattern {
-  const placeInList = Math.max(0, names.indexOf(plan))
+  // An app with one plan writes no list, and gets the first drawing.
+  if (names.includes(plan) == false) {
+    return 'rays'
+  }
+
+  const placeInList = names.indexOf(plan)
 
   return planPatterns[placeInList % planPatterns.length] ?? 'rays'
 }

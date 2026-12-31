@@ -36,8 +36,8 @@ const FEW_STRANDS: Readonly<Record<PlanPattern, Strands>> = {
 
 const POINTS_PER_WAVE = 14
 
-// The lines of a plan in two paths. They turn against each other while the
-// weave settles.
+// The lines of a plan as two drawings, because the component turns one to the
+// left and one to the right when a large picture arrives.
 export function weaveLines(weave: Weave) {
   const strands = listStrands(weave)
 

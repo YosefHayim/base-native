@@ -185,7 +185,9 @@ function listTurns({ from, to, step }: TurnRange) {
   })
 }
 
-// The crescent is thickest in the middle, and gets thinner to both points.
+// How far the disc stands out from behind the picture, seen from the middle of
+// the picture in one direction. It stands out most where it rises to, and not at
+// all on the other side.
 export function measureThickness(crescent: Crescent, turn: number) {
   const { rise, discRadius, pictureRadius } = crescent
   const sideways = rise * Math.sin(turn)
