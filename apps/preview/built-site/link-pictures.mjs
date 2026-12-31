@@ -12,6 +12,8 @@ async function savePicture(page, pictureName) {
   const picture = page.locator(`#picture-${pictureName}`)
 
   await picture.waitFor()
+  // The brand icon is a file of its own, so it can arrive after the words.
+  await picture.locator('.picture-brand-icon').evaluate(decodeImage)
   await page.waitForTimeout(SETTLE_MILLISECONDS)
   await page.waitForFunction(hasAllLetters)
 
@@ -19,6 +21,10 @@ async function savePicture(page, pictureName) {
     path: `${builtFolder}/pictures/${pictureName}.jpg`,
     quality: 90,
   })
+}
+
+function decodeImage(image) {
+  return image.decode()
 }
 
 function hasAllLetters() {
