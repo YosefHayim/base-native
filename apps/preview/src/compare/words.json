@@ -59,7 +59,7 @@
   },
   "table": {
     "title": "Beside {otherLibraries} other libraries",
-    "line": "Only free components are counted, for every library. Press a number of components or an answer to see where we read it on {checkedOn}",
+    "line": "Only free components are counted, for every library. Press a number or an answer to see where we read it on {checkedOn}",
     "library": "Library",
     "components": "Components",
     "packages": "Packages it adds",
@@ -76,7 +76,7 @@
     "answers": [
       {
         "name": "Packages",
-        "text": "are what a new Expo {appExpo} app has more of afterwards: the library, everything its own guide installs, everything the files of its free components import, and everything those bring. One rule for all, ours too. We compared the lockfile before and after, and counted each name and version that npm installs on a Mac once. The app is the one that create-expo-app makes, so Reanimated, Gesture Handler and Expo UI are already in it. Tools that only help a developer, such as lint and tests, aren't counted."
+        "text": "are what a new Expo {appExpo} app has more of afterwards. One rule for all, ours too: a package counts when the library's own guide tells everybody to install it, or when its components don't work without it. What a guide calls optional doesn't count. What gluestack-ui needs only for its AI chat stands beside its name. Everything that these packages bring counts too. We compared the lockfile before and after, and counted each name and version that npm installs on a Mac once. The app is the one that create-expo-app makes, so Reanimated, Gesture Handler and Expo UI are already in it. Tools that only help a developer, such as lint and tests, aren't counted."
       },
       {
         "name": "Components",

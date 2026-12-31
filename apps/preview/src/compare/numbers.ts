@@ -13,8 +13,8 @@ export interface ComparedLibrary {
   components: number
   componentsSource: string
   packages: number
-  // Where we read what copied code needs. A library from npm names it itself.
-  packagesSource?: string
+  // Where we read which packages everybody needs.
+  packagesSource: string
   packageNames?: string[]
   code: string
   codeSource: string

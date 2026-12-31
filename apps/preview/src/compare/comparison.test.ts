@@ -103,11 +103,13 @@ function describeComparison() {
 
   test('every library says where its numbers and answers were read', function namesSources() {
     for (const library of comparison.libraries) {
-      const { name, website, componentsSource, codeSource, webSource } = library
+      const { name, website, componentsSource, packagesSource } = library
+      const { codeSource, webSource } = library
 
       for (const address of [
         website,
         componentsSource,
+        packagesSource,
         codeSource,
         webSource,
       ]) {
@@ -121,22 +123,6 @@ function describeComparison() {
 
     expect(comparison.numbers.checkedOn).toBe('31 December 2026')
     expect(comparison.numbers.countedIn).toBe('December 2026')
-  })
-
-  // A guide often names only the first packages. The rest is imported by the
-  // copied files, so those have to be read too.
-  test('a library that copies code says where we read what its files need', function namesWhatFilesNeed() {
-    const copyingLibraries = facts.otherLibraries.filter(function copiesCode({
-      code,
-    }) {
-      return code.startsWith('Copied code')
-    })
-
-    expect(copyingLibraries.length).toBeGreaterThan(1)
-
-    for (const { name, packagesSource } of copyingLibraries) {
-      expect(packagesSource?.startsWith('https://'), name).toBe(true)
-    }
   })
 
   test('a library that ends or rests says so in its own words', function showsNotices() {
@@ -191,7 +177,7 @@ function describeComparison() {
     } of comparison.libraries) {
       expect(text).toContain(`| [${name}](${website})`)
       expect(text).toContain(` | [${components}](`)
-      expect(text).toContain(`) | ${packages} | [`)
+      expect(text).toContain(`) | [${packages}](`)
     }
 
     expect(text).not.toContain('{')

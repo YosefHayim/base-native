@@ -101,6 +101,7 @@ function describeCompare() {
 
       expectedSources.push(
         library.componentsSource,
+        library.packagesSource,
         library.codeSource,
         library.webSource,
       )

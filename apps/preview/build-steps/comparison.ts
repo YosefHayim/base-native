@@ -51,7 +51,7 @@ function writeRow(library: ComparedLibrary) {
   const cells = [
     name,
     writeLink(library.components, library.componentsSource),
-    library.packages,
+    writeLink(library.packages, library.packagesSource),
     writeLink(library.code, library.codeSource),
     writeLink(writeWebAnswer(library.web), library.webSource),
   ]

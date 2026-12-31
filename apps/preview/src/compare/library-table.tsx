@@ -109,7 +109,9 @@ function LibraryRow({ library, isOurs, isHidden }: LibraryRowProps) {
       <td className="compare-number">
         <a href={library.componentsSource}>{library.components}</a>
       </td>
-      <td className="compare-number">{library.packages}</td>
+      <td className="compare-number">
+        <a href={library.packagesSource}>{library.packages}</a>
+      </td>
       <td>
         <a href={library.codeSource}>{library.code}</a>
       </td>
