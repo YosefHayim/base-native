@@ -1,75 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Animated } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
 import { createDesign } from 'touchmade/design'
-import { DesignProvider, useDesign } from 'touchmade/design-provider'
+import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
-import { Icon, type IconName } from 'touchmade/icon'
+import type { IconName } from 'touchmade/icon'
 
 import { MovingIconBoard } from '@/examples/icons/moving-icon-board'
 import { movingIcons } from '@/examples/icons/moving-icon-list'
+import {
+  ICON_SIZES,
+  MovingIconRows,
+  OTHER_HALVES,
+} from '@/stories/steps/moving-icon-rows'
 
-const ICON_SIZES = [16, 24, 48]
-
-// What a pair turns into, or for the first three, that they are filled.
 const FILLED_ICONS: readonly IconName[] = ['heart', 'star', 'bookmark']
-const OTHER_HALVES: Partial<Record<IconName, IconName>> = {
-  lock: 'unlock',
-  eye: 'eye-off',
-  play: 'pause',
-  volume: 'mute',
-}
-
-function MovingIconRows() {
-  const design = useDesign()
-  const [presses, setPresses] = useState(0)
-
-  function handlePress() {
-    setPresses(presses + 1)
-  }
-
-  return (
-    <View style={styles.page}>
-      <Pressable accessibilityRole="button" onPress={handlePress}>
-        <Text style={{ color: design.foreground }}>Move the icons</Text>
-      </Pressable>
-      {ICON_SIZES.map(function drawRow(size) {
-        return (
-          <View key={size} style={styles.row} testID={`row-${size}`}>
-            {movingIcons.map(function drawIcon({ draw, name }) {
-              return (
-                <View key={name} testID={`${name}-${size}`}>
-                  {draw({
-                    isChanged: presses % 2 == 1,
-                    look: { size },
-                    presses,
-                  })}
-                </View>
-              )
-            })}
-          </View>
-        )
-      })}
-      <View style={styles.row}>
-        {movingIcons.map(function drawStillIcon({ name }) {
-          return (
-            <View key={name} testID={`still-${name}`}>
-              <Icon name={name} />
-            </View>
-          )
-        })}
-        {Object.values(OTHER_HALVES).map(function drawOtherHalf(name) {
-          return (
-            <View key={name} testID={`still-${name}`}>
-              <Icon name={name} />
-            </View>
-          )
-        })}
-      </View>
-    </View>
-  )
-}
 
 const meta = {
   title: 'Moving icons',
@@ -120,15 +65,10 @@ function readPicture(icon: HTMLElement) {
     })
     const drawing = shape.getAttribute('d') ?? shape.tagName
 
-    // A drawing that a moving icon has in two parts is one path in a still one.
-    for (const part of drawing.split('M')) {
-      if (part != '') {
-        lines.push(`${part} at ${writtenPlace.join(' ')}`)
-      }
-    }
+    lines.push(`${drawing} at ${writtenPlace.join(' ')}`)
   }
 
-  return lines.toSorted()
+  return lines
 }
 
 function readFill(icon: HTMLElement) {
@@ -168,10 +108,22 @@ async function fillsWhatIsChosen(step: PlayStep) {
   }
 }
 
+function stopMovementsBeforeTheFirstPicture() {
+  stopMovementsAt(0.3)
+}
+
+async function doesNotMoveByItself({ canvas }: PlayStep) {
+  const bell = canvas.getByTestId('bell-24')
+
+  await expect(Animated.timing).not.toHaveBeenCalled()
+  await expect(readPicture(bell)).toEqual(
+    readPicture(canvas.getByTestId('still-bell')),
+  )
+}
+
 async function movesOnlyAfterAPress(step: PlayStep) {
-  const { canvas } = step
   const movements = stopMovementsAt(0.3)
-  const eye = canvas.getByTestId('eye-24')
+  const eye = step.canvas.getByTestId('eye-24')
   const openEye = readPicture(eye)
 
   await step.userEvent.hover(eye)
@@ -260,19 +212,6 @@ export const HeartStarAndBookmarkFill: Story = {
   play: fillsWhatIsChosen,
 }
 
-function stopMovementsBeforeTheFirstPicture() {
-  stopMovementsAt(0.3)
-}
-
-async function doesNotMoveByItself({ canvas }: PlayStep) {
-  const bell = canvas.getByTestId('bell-24')
-
-  await expect(Animated.timing).not.toHaveBeenCalled()
-  await expect(readPicture(bell)).toEqual(
-    readPicture(canvas.getByTestId('still-bell')),
-  )
-}
-
 export const TheFirstPictureDoesNotMove: Story = {
   beforeEach: stopMovementsBeforeTheFirstPicture,
   play: doesNotMoveByItself,
@@ -300,16 +239,3 @@ export const APressMovesOneIcon: Story = {
   render: showBoard,
   play: movesOnlyThePressedIcon,
 }
-
-const styles = StyleSheet.create({
-  page: {
-    gap: 16,
-    padding: 16,
-  },
-  row: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-})
