@@ -6,20 +6,31 @@ import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
 import { createLanguage } from 'touchmade/language'
+import { MessageList } from 'touchmade/message-list'
+import { PictureButton } from 'touchmade/picture-button'
 import { eclipsePlans } from 'touchmade/plan-eclipse'
+import { ProfileTop } from 'touchmade/profile-top'
+import { UnlockScreen } from 'touchmade/unlock-screen'
+import { ItemPiece } from 'touchmade-source/kit/pieces/item'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 // React Native Web leaves accessible out of the page, so it is written down here.
 vi.mock('react-native', async function keepAccessible(importReactNative) {
+  const { createContext, useContext } = await import('react')
   const reactNative = await importReactNative<typeof import('react-native')>()
+  const HiddenFromReader = createContext(false)
 
   function View({ accessible, ...props }: ViewProps) {
-    const shownProps = {
-      ...props,
-      dataSet: { accessible: String(accessible == true) },
-    }
+    const isInHiddenPart = useContext(HiddenFromReader)
+    const isHidden = isInHiddenPart || props['aria-hidden'] == true
+    const isStop = accessible == true && isHidden == false
+    const shownProps = { ...props, dataSet: { accessible: String(isStop) } }
 
-    return createElement(reactNative.View, shownProps)
+    return (
+      <HiddenFromReader value={isHidden}>
+        {createElement(reactNative.View, shownProps)}
+      </HiddenFromReader>
+    )
   }
 
   return { ...reactNative, View }
@@ -66,6 +77,22 @@ function countStops(children: ReactNode) {
   return page.split(STOP_FOR_VOICE_OVER).length - 1
 }
 
+const maya = { name: 'Maya Cohen' }
+
+function doNothing() {}
+
+async function unlock() {}
+
+const emptyConversation = (
+  <MessageList messages={[]} person={maya} onAnswer={doNothing} />
+)
+
+const unlockScreen = <UnlockScreen kind="pin" person={maya} onUnlock={unlock} />
+
+const profileTop = <ProfileTop person={maya} />
+
+const editedPicture = <PictureButton name="Maya Cohen" />
+
 afterEach(function putTheWebBack() {
   vi.restoreAllMocks()
 })
@@ -91,6 +118,21 @@ describe('a screen reader on an iPhone', function onIPhone() {
     )
 
     expect(countStops(group)).toBe(2)
+  })
+
+  test.each([
+    ['a conversation without messages', emptyConversation],
+    ['the unlock screen', unlockScreen],
+    ['the top of a profile', profileTop],
+    ['a profile that is edited', editedPicture],
+    ['a row with a message', <ItemPiece key="row" />],
+  ])('hears a name once in %s', function hearsNameOnce(_place, screen) {
+    vi.spyOn(Platform, 'OS', 'get').mockReturnValue('ios')
+
+    const page = renderToStaticMarkup(screen)
+
+    expect(page).toContain('aria-label="Maya Cohen"')
+    expect(countStops(screen)).toBe(0)
   })
 })
 

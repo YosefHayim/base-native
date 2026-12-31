@@ -1182,6 +1182,7 @@
     "./parts/mercury-rings": "./src/ai/mercury/rings.ts",
     "./parts/message-align": "./src/chat/message/align.ts",
     "./parts/message-list-parts": "./src/screens/message-list/parts.tsx",
+    "./parts/message-list-person-picture": "./src/screens/message-list/person-picture.tsx",
     "./parts/message-scroller-list-parts": "./src/chat/message-scroller/list-parts.tsx",
     "./parts/message-scroller-parts": "./src/chat/message-scroller/parts.tsx",
     "./parts/metric-drawing": "./src/charts/metric/drawing.tsx",

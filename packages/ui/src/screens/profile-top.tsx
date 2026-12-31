@@ -66,7 +66,12 @@ export function ProfilePicture({
   )
 
   if (onOpenPicture == null) {
-    return <View style={[styles.picture, style]}>{roundPicture}</View>
+    // The title beside it says the name.
+    return (
+      <View aria-hidden={true} style={[styles.picture, style]}>
+        {roundPicture}
+      </View>
+    )
   }
 
   return (
