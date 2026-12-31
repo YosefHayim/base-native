@@ -1,12 +1,13 @@
 import { StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design/design'
-import { useDesign } from '../design/design-provider'
-import { Text } from '../words-and-labels/text/text'
-import { measureEdgeFromCorner } from './avatar/mark-places'
-import { pickReadableInk, planColors } from './avatar/plan-colors'
-import type { PlanDrawingProps, PlanLook } from './avatar/plan-look'
-import { PlanMark } from './plan-mark/plan-mark'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { measureEdgeFromCorner } from '../avatar/mark-places'
+import { pickReadableInk, planColors } from '../avatar/plan-colors'
+import type { PlanDrawingProps, PlanLook } from '../avatar/plan-look'
+import { PlanMark } from '../plan-mark/plan-mark'
+import { fitsOnPicture } from './word-width'
 
 const LABEL_SIZES = {
   md: { height: 12, fontSize: 8 },
@@ -14,8 +15,6 @@ const LABEL_SIZES = {
   xl: { height: 21, fontSize: 13 },
 }
 
-// A long word may stand out on both sides, and is cut off after that.
-const LONGEST_LABEL_SHARE = 1.7
 // How much of the height of a label lies outside the edge, sideways.
 const LABEL_SHARE_OUTSIDE = 0.7
 
@@ -35,6 +34,12 @@ function PlanLabel(props: PlanDrawingProps) {
   }
 
   const { height, fontSize } = LABEL_SIZES[size]
+  const sidePadding = height / 3
+
+  if (fitsOnPicture({ label, fontSize, sidePadding, avatarSide }) == false) {
+    return <PlanMark {...props} />
+  }
+
   const { plate, line, ink } = pickLabelColors(props, design)
   const edgeFromCorner = measureEdgeFromCorner(avatarSide)
   const outerHeight = height + haloWidth * 2
@@ -48,7 +53,7 @@ function PlanLabel(props: PlanDrawingProps) {
         {
           top: labelMiddle - outerHeight / 2,
           [corner]: edgeFromCorner - outerHeight * LABEL_SHARE_OUTSIDE,
-          width: avatarSide * LONGEST_LABEL_SHARE,
+          width: avatarSide + haloWidth * 2,
         },
       ]}
     >
@@ -71,7 +76,7 @@ function PlanLabel(props: PlanDrawingProps) {
               borderColor: line,
               borderRadius: height / 2,
               height,
-              paddingHorizontal: height / 3,
+              paddingHorizontal: sidePadding,
             },
           ]}
         >

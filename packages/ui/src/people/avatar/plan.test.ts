@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import { readContrast } from '../../design/brand-colors'
 import { canStandOnCurve, fitCurvedWord } from '../plan-eclipse/curved-word'
+import { fitsOnPicture } from '../plan-label/word-width'
 import { planSeals } from '../plan-mark/seals'
 import { findShownPlan, type PlanState, sayPlan, writePlanLabel } from './plan'
 import { pickReadableInk, planColors } from './plan-colors'
@@ -117,6 +118,23 @@ test.each([...Object.values(planColors), '#fde047', '#111827'])(
     expect(contrast).toBeGreaterThanOrEqual(4.5)
   },
 )
+
+describe('a label', function aLabel() {
+  const smallPicture = { fontSize: 8, sidePadding: 4, avatarSide: 32 }
+  const largePicture = { fontSize: 13, sidePadding: 7, avatarSide: 80 }
+
+  test('writes the plan when it is no wider than the picture', function writesPlan() {
+    expect(fitsOnPicture({ ...smallPicture, label: 'Team' })).toBe(true)
+    expect(fitsOnPicture({ ...largePicture, label: 'Business' })).toBe(true)
+  })
+
+  test('gives way to the mark before it covers the next person', function givesWay() {
+    expect(fitsOnPicture({ ...smallPicture, label: 'Business' })).toBe(false)
+    expect(fitsOnPicture({ ...largePicture, label: 'Professional' })).toBe(
+      false,
+    )
+  })
+})
 
 describe('the plan on the curve of an eclipse', function onTheCurve() {
   const curve = { letterSize: 6, curveRadius: 45 }

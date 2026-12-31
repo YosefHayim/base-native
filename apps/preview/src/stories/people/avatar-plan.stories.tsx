@@ -32,7 +32,6 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const EVERY_SIZE = ['sm', 'md', 'lg', 'xl'] as const
 // The three looks that lie in the upper corner. The others go around.
 const CORNER_LOOKS: readonly PlanLook[] = [markPlans, ringPlans, labelPlans]
-const LONG_PLAN = 'Professional teacher'
 const UNREAD_NUMBER = '3'
 
 function showPlansToHear() {
@@ -91,7 +90,7 @@ function showPaidAndOnline() {
               entrance="none"
               key={size}
               name={`${planLook.name} ${size}`}
-              plan={LONG_PLAN}
+              plan="Team"
               planLook={planLook}
               presence="online"
               size={size}

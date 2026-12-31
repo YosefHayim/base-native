@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Avatar, type PlanLook, type PlanState } from 'touchmade/avatar'
 import { createDesign } from 'touchmade/design'
@@ -11,6 +12,11 @@ import { ringPlans } from 'touchmade/plan-ring'
 
 import copy from '@/copy/avatar.json'
 import { ExampleCase, ExampleGroup } from '@/docs/component-page/example-case'
+import {
+  readBuiltPageTheme,
+  readThemeMode,
+  subscribeToTheme,
+} from '@/docs/theme/theme-document'
 
 interface PayingPerson {
   name: string
@@ -56,9 +62,30 @@ function showPayingPerson({ name, plan }: PayingPerson) {
   return <Avatar entrance="none" key={plan} name={name} plan={plan} size="xl" />
 }
 
-function showPlanLook({ look, written, name }: PlanLookExample) {
-  const plans = { look, names: PLAN_NAMES }
+interface PeopleWithPlansProps {
+  look: PlanLook
+}
 
+// The outermost design colors the whole web page. This one repeats the docs' own
+// colors, so the look stays inside its example.
+function PeopleWithPlans({ look }: PeopleWithPlansProps) {
+  const docsMode = useSyncExternalStore(
+    subscribeToTheme,
+    readThemeMode,
+    readBuiltPageTheme,
+  )
+  const design = createDesign({ plans: { look, names: PLAN_NAMES } })
+
+  return (
+    <DesignProvider colorMode="system">
+      <DesignProvider colorMode={docsMode} design={design}>
+        <View style={styles.people}>{PAYING_PEOPLE.map(showPayingPerson)}</View>
+      </DesignProvider>
+    </DesignProvider>
+  )
+}
+
+function showPlanLook({ look, written, name }: PlanLookExample) {
   return (
     <ExampleCase
       api={`plans: { look: ${written} }`}
@@ -66,9 +93,7 @@ function showPlanLook({ look, written, name }: PlanLookExample) {
       name={name}
       span="half"
     >
-      <DesignProvider design={createDesign({ plans })}>
-        <View style={styles.people}>{PAYING_PEOPLE.map(showPayingPerson)}</View>
-      </DesignProvider>
+      <PeopleWithPlans look={look} />
     </ExampleCase>
   )
 }

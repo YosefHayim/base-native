@@ -73,7 +73,7 @@
   "presenceSizesName": "Every size",
   "presenceSizesApi": "presence=\"busy\"\nsize",
   "planTitle": "Paid plans",
-  "planNote": "Choose the look once for the whole app: createDesign({ plans: { look: eclipsePlans, names: ['Plus', 'Pro', 'Team', 'Business'] } }). After that, plan=\"Pro\" is enough. Each plan in the list gets its own drawing, up to four. A group of avatars shows no plan, and a ring looks like a story that nobody opened yet, so never show both on one screen.",
+  "planNote": "Choose the look once for the whole app: createDesign({ plans: { look: eclipsePlans, names: ['Plus', 'Pro', 'Team', 'Business'] } }). After that, plan=\"Pro\" is enough. Each plan in the list gets its own drawing, up to four. A group of avatars shows no plan, and a ring looks like a story that nobody opened yet, so never show both on one screen. A label that is wider than the picture shows as the mark. Eclipse draws no Hebrew or Arabic plan names on its curve: only a screen reader says them.",
   "eclipseName": "Eclipse: enamel behind the picture",
   "bezelName": "Bezel: set in worked metal",
   "banknoteName": "Banknote: woven in fine ink",
