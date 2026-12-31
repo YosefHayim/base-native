@@ -26,7 +26,7 @@ export function MovingStar({ isStarred, size = 24, ...look }: MovingStarProps) {
         motion={{
           transform: [{ rotate: turn }, { scale: swell }],
           // The middle of its points is a little below the middle of the icon.
-          transformOrigin: '50% 53.1%',
+          transformOrigin: ['50%', '53.1%', 0],
         }}
       >
         <DrawnIcon

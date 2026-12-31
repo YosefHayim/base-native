@@ -47,11 +47,11 @@ interface EntranceProps {
 type Move =
   | {
       property: 'translateX' | 'translateY' | 'scale' | 'scaleY' | 'perspective'
-      amounts: readonly number[]
+      amounts: number[]
     }
   | {
       property: 'rotate' | 'rotateX' | 'rotateY'
-      amounts: readonly string[]
+      amounts: string[]
     }
 
 interface Movement {
@@ -59,7 +59,7 @@ interface Movement {
   easing: EasingFunction
   moves: readonly Move[]
   // Shares of the whole movement, one for every amount. Usually start and end.
-  stops?: readonly number[]
+  stops?: number[]
   // The share at which it is no longer see-through. Usually the end.
   solidAt?: number
   origin?: 'top'
@@ -277,10 +277,36 @@ export function describeMoment({
       outputRange: readAmounts(move, isRightToLeft),
     })
 
-    return { [move.property]: amount }
+    return createTransform(move.property, amount)
   })
 
   return { opacity, transform, transformOrigin: origin }
+}
+
+// Each name is written out, because React Native in Expo 57 refuses the type of
+// { [property]: amount }.
+function createTransform(
+  property: Move['property'],
+  amount: Animated.AnimatedInterpolation<number | string>,
+) {
+  switch (property) {
+    case 'translateX':
+      return { translateX: amount }
+    case 'translateY':
+      return { translateY: amount }
+    case 'scale':
+      return { scale: amount }
+    case 'scaleY':
+      return { scaleY: amount }
+    case 'perspective':
+      return { perspective: amount }
+    case 'rotate':
+      return { rotate: amount }
+    case 'rotateX':
+      return { rotateX: amount }
+    case 'rotateY':
+      return { rotateY: amount }
+  }
 }
 
 export function readAmounts(move: Move, isRightToLeft: boolean) {

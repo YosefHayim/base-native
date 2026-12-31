@@ -28,7 +28,6 @@ import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
 import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   describeField,
-  readTypedCaret,
   TypedFieldFrame,
   type TypedFieldProps,
   useNumberAlign,
@@ -214,7 +213,7 @@ function usePhoneState(settings: PhoneFieldProps) {
   } = settings
   const words = useWords('phoneField', englishPhoneFieldWords, settings.words)
   const noteId = useId()
-  const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
+  const { caretPlace, readCaret, placeCaret, letCaretGo } = useTypedCaret()
 
   const frameRef = useRef<ViewInstance>(null)
   const buttonRef = useRef<ViewInstance>(null)
@@ -275,7 +274,7 @@ function usePhoneState(settings: PhoneFieldProps) {
     const typed = typePhone(
       {
         text: event.nativeEvent.text,
-        caret: readTypedCaret(event),
+        caret: readCaret(event, shownText),
         previousText: shownText,
       },
       phone.country,

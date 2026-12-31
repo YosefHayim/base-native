@@ -1,14 +1,10 @@
-import {
-  type ComponentRef,
-  type ReactNode,
-  useLayoutEffect,
-  useRef,
-} from 'react'
+import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   ScrollView,
+  type ScrollViewInstance,
   type StyleProp,
   TextInput,
   View,
@@ -41,7 +37,7 @@ export function SheetBodyArea({
 }: SheetBodyAreaProps) {
   const { bodyInset, isKeyboardUp, tellHasBody } = useSheetPanel()
 
-  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
+  const scrollRef = useRef<ScrollViewInstance>(null)
   const scrolledByRef = useRef(0)
 
   useLayoutEffect(
