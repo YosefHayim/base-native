@@ -5,6 +5,8 @@ import { openBuiltSite } from '../build-steps/open-built-site.ts'
 import words from '../src/front-page/words.json' with { type: 'json' }
 
 const phone = { width: 412, height: 823 }
+const iphone17Pro = { width: 402, height: 874 }
+const iphone15 = { width: 393, height: 852 }
 const laptop = { width: 1440, height: 900 }
 
 const { bench, signInScreen } = words
@@ -86,25 +88,29 @@ describe('the first window of the front page', function describeFirstWindow() {
     await page.close()
   }, 30_000)
 
-  test('the title keeps its lines when its letters arrive late', async function keepsLines() {
-    const page = await site.browser.newPage({ viewport: phone })
-    const letters = Promise.withResolvers<void>()
-    const title = page.getByRole('heading', { level: 1 })
+  test.each([phone, iphone17Pro, iphone15])(
+    'on a phone $width wide, the title keeps its lines when its letters arrive late',
+    async function keepsLines(viewport) {
+      const page = await site.browser.newPage({ viewport })
+      const letters = Promise.withResolvers<void>()
+      const title = page.getByRole('heading', { level: 1 })
 
-    await page.route('**/*.woff2', async function holdBack(route) {
-      await letters.promise
-      await route.continue()
-    })
-    await page.goto(site.address, { waitUntil: 'commit' })
-    await title.waitFor()
+      await page.route('**/*.woff2', async function holdBack(route) {
+        await letters.promise
+        await route.continue()
+      })
+      await page.goto(site.address, { waitUntil: 'commit' })
+      await title.waitFor()
 
-    const placeBefore = await title.boundingBox()
+      const placeBefore = await title.boundingBox()
 
-    letters.resolve()
-    await page.waitForFunction(function haveLettersArrived() {
-      return document.fonts.check('400 36px Site')
-    })
-    expect(await title.boundingBox()).toEqual(placeBefore)
-    await page.close()
-  }, 30_000)
+      letters.resolve()
+      await page.waitForFunction(function haveLettersArrived() {
+        return document.fonts.check('400 36px Site')
+      })
+      expect(await title.boundingBox()).toEqual(placeBefore)
+      await page.close()
+    },
+    30_000,
+  )
 })
