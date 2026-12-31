@@ -1,1 +1,9 @@
 pnpm exec biome check --staged --files-ignore-unknown=true --no-errors-on-unmatched --error-on-warnings
+
+# The code rules, for the files of this commit only. "-r" runs nothing without one.
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.js' '*.jsx' '*.mjs' '*.cjs' '*.ts' '*.tsx' |
+  xargs -0 -r pnpm exec eslint --no-warn-ignored
+
+# No file in a wrong folder.
+pnpm --filter touchmade exec vitest run tests/folders.test.ts
+pnpm --filter preview exec vitest run --project=unit src/docs/checks/main-folders.test.ts

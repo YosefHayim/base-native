@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 import { componentGroups } from '../src/docs/catalogue/component-groups.ts'
+import { writeAnswerProps } from './answer-props.ts'
 import {
   cardPictures,
   examples,
@@ -171,28 +172,6 @@ function writeWallLoaders(componentNames: readonly string[]) {
     '}',
     '',
   ].join('\n')
-}
-
-// A component page shows "When to use" and "Questions" only when the words of the
-// component have them. The words of the prompt suggestions have "answers" too,
-// those of an assistant, so "When to use" counts only with its goodFor text.
-function writeAnswerProps(componentName: string) {
-  const copyFile = `${websiteFolder}/copy/${componentName}.json`
-  const copyText = readFileSync(copyFile, 'utf8')
-  const copy: { answers?: { goodFor?: unknown }; askedQuestions?: unknown } =
-    JSON.parse(copyText)
-
-  let answerProps = ''
-
-  if (copy.answers?.goodFor != null) {
-    answerProps += '\n      answers={copy.answers}'
-  }
-
-  if (copy.askedQuestions != null) {
-    answerProps += '\n      askedQuestions={copy.askedQuestions}'
-  }
-
-  return answerProps
 }
 
 // On one line when it fits, as Biome wants it.

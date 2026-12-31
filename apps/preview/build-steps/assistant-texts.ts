@@ -7,6 +7,7 @@ import type homeWords from '../src/copy/home.json'
 import type withAiWords from '../src/copy/with-ai.json'
 import { githubUrl, siteUrl } from '../src/docs/shell/docs-urls.ts'
 import type englishWords from '../src/en.json'
+import { writeAnswerSection } from './answer-texts.ts'
 import { listPagesForSearch } from './built-pages.ts'
 import { writeComparisonText } from './comparison.ts'
 import { readGuide, writeGuideText } from './guide-texts.ts'
@@ -22,8 +23,6 @@ const COMPARISON_PAGE = '/compare'
 type ListedGroup = ReturnType<typeof readGroups>[number]
 type ListedComponent = ListedGroup['components'][number]
 type ComponentPage = ReturnType<typeof readComponent>
-type Answer = ComponentPage['answers'][number]
-type AnswerPiece = Answer['pieces'][number]
 type Setting = ComponentPage['settings'][number]
 
 // A page that isn't about one component, as the overview lists it.
@@ -197,35 +196,6 @@ function writeInstallStep(component: ComponentPage) {
     writeCode(command, 'sh'),
     writeCode(sample, 'tsx'),
   ]
-}
-
-function writeAnswerPiece({ words, address }: AnswerPiece) {
-  if (address == '') {
-    return words
-  }
-
-  const fullAddress = new URL(address, siteUrl)
-
-  return `[${words}](${fullAddress})`
-}
-
-function writeAnswer({ title, pieces, code }: Answer) {
-  const paragraphs = [`### ${title}`, pieces.map(writeAnswerPiece).join('')]
-
-  if (code != '') {
-    paragraphs.push(writeCode(code, 'tsx'))
-  }
-
-  return paragraphs.join('\n\n')
-}
-
-// Nothing when the page doesn't have this part.
-function writeAnswerSection(title: string, answers: Answer[]) {
-  if (answers.length == 0) {
-    return []
-  }
-
-  return [`## ${title}`, ...answers.map(writeAnswer)]
 }
 
 function writeComponentText(component: ComponentPage, fileName: string) {
