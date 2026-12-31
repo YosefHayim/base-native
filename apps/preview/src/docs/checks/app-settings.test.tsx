@@ -194,7 +194,7 @@ function keepsTheNamedColors() {
     </DesignProvider>,
   )
 
-  expect(inside).toContain('var(--tm-foreground)')
+  expect(inside).toContain('var(--tm-foreground, ')
 }
 
 function PageColor() {

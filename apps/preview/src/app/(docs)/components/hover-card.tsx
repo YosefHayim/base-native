@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/hover-card.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { hoverCardPlayground } from '@/docs/playgrounds/overlays/hover-card'
