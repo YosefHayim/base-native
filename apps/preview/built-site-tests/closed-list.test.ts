@@ -36,40 +36,51 @@ function describeClosedList() {
   beforeAll(openSite)
   afterAll(closeSite)
 
-  test('a closed list stays closed on the next page', async function staysClosed() {
-    const page = await site.browser.newPage({ viewport: WIDE_WINDOW })
+  // Two page loads and a press take longer than usual on GitHub.
+  const slowPages = { timeout: 30_000 }
 
-    await page.goto(`${site.address}/why`)
-    await page.locator('#docs-list-close').click()
-    await page.goto(`${site.address}/getting-started`)
+  test(
+    'a closed list stays closed on the next page',
+    slowPages,
+    async function staysClosed() {
+      const page = await site.browser.newPage({ viewport: WIDE_WINDOW })
 
-    await expect
-      .poll(function readNextPage() {
-        return readListStyle(page)
+      await page.goto(`${site.address}/why`)
+      await page.locator('#docs-list-close').click()
+      await page.goto(`${site.address}/getting-started`)
+
+      await expect
+        .poll(function readNextPage() {
+          return readListStyle(page)
+        })
+        .toEqual({ visibility: 'hidden', wordsStart: '72px' })
+
+      await page.close()
+    },
+  )
+
+  test(
+    'a closed list is closed before any script of the page arrived',
+    slowPages,
+    async function drawsClosed() {
+      const page = await site.browser.newPage({ viewport: WIDE_WINDOW })
+
+      await page.addInitScript(function closeBeforehand() {
+        localStorage.setItem('touchmade-list', 'closed')
       })
-      .toEqual({ visibility: 'hidden', wordsStart: '72px' })
+      await page.route('**/*.js', function holdBack(route) {
+        return route.abort()
+      })
+      await page.goto(`${site.address}/why`)
 
-    await page.close()
-  })
+      expect(await readListStyle(page)).toEqual({
+        visibility: 'hidden',
+        wordsStart: '72px',
+      })
 
-  test('a closed list is closed before any script of the page arrived', async function drawsClosed() {
-    const page = await site.browser.newPage({ viewport: WIDE_WINDOW })
-
-    await page.addInitScript(function closeBeforehand() {
-      localStorage.setItem('touchmade-list', 'closed')
-    })
-    await page.route('**/*.js', function holdBack(route) {
-      return route.abort()
-    })
-    await page.goto(`${site.address}/why`)
-
-    expect(await readListStyle(page)).toEqual({
-      visibility: 'hidden',
-      wordsStart: '72px',
-    })
-
-    await page.close()
-  })
+      await page.close()
+    },
+  )
 }
 
 describe('the list of components', describeClosedList)

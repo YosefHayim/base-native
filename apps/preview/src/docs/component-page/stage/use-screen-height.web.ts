@@ -30,6 +30,7 @@ export function useScreenHeight() {
     }
 
     // Another step of the screen, or its script that arrives, brings new parts.
+    // A step that covers another marks it inert, which changes what counts.
     const partsWatcher = new MutationObserver(grow)
     const sizeWatcher = new ResizeObserver(grow)
 

@@ -20,7 +20,7 @@ import { LIST_BUTTON_SIDE } from './list-rules'
 
 // Stands where a closed list was. Style rules show it only then.
 export function ListOpenButton() {
-  useEffect(toggleListWithKey, [])
+  useEffect(listenForListKey, [])
 
   return (
     <Pressable
@@ -35,7 +35,8 @@ export function ListOpenButton() {
   )
 }
 
-function toggleListWithKey() {
+// The key [ closes and opens the list, as the two buttons do.
+function listenForListKey() {
   if (typeof document == 'undefined') {
     return
   }
@@ -45,7 +46,8 @@ function toggleListWithKey() {
       return
     }
 
-    // Right after a press, the keyboard stands on one of the two buttons.
+    // Keys on a button are left to the button. These two are the exception,
+    // because after a press the keyboard stands on one of them.
     const isOnListButton =
       document.activeElement?.id == OPEN_LIST_ID ||
       document.activeElement?.id == CLOSE_LIST_ID
