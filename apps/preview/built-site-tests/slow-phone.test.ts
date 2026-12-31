@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { openBuiltSite } from '../build-steps/open-built-site.ts'
+import en from '../src/en.json' with { type: 'json' }
 
 // What the browser notes when a part of the page jumps to another place.
 interface LayoutShift extends PerformanceEntry {
@@ -24,8 +25,8 @@ declare global {
 const SCRIPT_FILES = '**/_expo/static/js/web/*'
 const phone = { width: 412, height: 823 }
 const smallLaptop = { width: 1100, height: 900 }
-// Google calls up to 0.1 good. On a laptop the phones keep their place, but are
-// drawn again in another size of their own, which counts a little.
+// Google calls up to 0.1 good. On a laptop the page still moves a little when it
+// wakes up.
 const MOST_JUMPS_ON_PHONE = 0.02
 const MOST_JUMPS_ON_LAPTOP = 0.05
 // A key of the heading can still make room for the next one.
@@ -47,6 +48,10 @@ const TIME_TO_DRAW = 300
 
 // The first line of the script in early-fit.web.tsx.
 const SCRIPT_THAT_FITS_PHONES = 'const heightAroundPhones'
+
+// The switch above the phones: iPhone, Android or both.
+const PHONE_CHOICE = `aria-label="${en.stagePhones}"`
+const SECOND_PHONE_CHOICE = `>${en.stageAndroid}<`
 
 let site: BuiltSite
 
@@ -372,6 +377,36 @@ function describeSlowPhone() {
       path: '/components/button',
       viewport: phone,
       lateWords: 'Needs react-native-svg',
+    },
+    {
+      latePart: 'the command to add it, beside the title',
+      path: '/components/button',
+      viewport: smallLaptop,
+      lateWords: 'data-testid="code"',
+    },
+    {
+      latePart: 'the choice of phones on a phone',
+      path: '/components/button',
+      viewport: phone,
+      lateWords: PHONE_CHOICE,
+    },
+    {
+      latePart: 'the second half of that choice',
+      path: '/components/button',
+      viewport: phone,
+      lateWords: SECOND_PHONE_CHOICE,
+    },
+    {
+      latePart: 'the choice of phones on a small laptop',
+      path: '/components/icon',
+      viewport: smallLaptop,
+      lateWords: PHONE_CHOICE,
+    },
+    {
+      latePart: 'the choice of phones above a whole screen',
+      path: '/components/cart-screen',
+      viewport: phone,
+      lateWords: PHONE_CHOICE,
     },
   ])(
     'nothing jumps when $latePart arrives late',
