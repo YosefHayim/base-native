@@ -16,6 +16,7 @@ import {
   type CommandWordsProps,
 } from './command-parts'
 import { drawRowRing } from './panel-looks'
+import { giveWay, giveWayFirst, WindowWords } from './window-words'
 
 export { CommandInput } from './command-parts'
 
@@ -55,13 +56,15 @@ export function CommandDialog({
   }
 
   const heading = (
-    <View style={styles.dialogHeading}>
-      <View style={styles.dialogCopy}>
-        <Text accessibilityRole="header" style={styles.dialogTitle}>
-          {title}
-        </Text>
-        <Text style={styles.dialogDescription}>{description}</Text>
-      </View>
+    <View style={[giveWay, styles.dialogHeading]}>
+      <WindowWords style={styles.dialogCopyRoom}>
+        <View style={styles.dialogCopy}>
+          <Text accessibilityRole="header" style={styles.dialogTitle}>
+            {title}
+          </Text>
+          <Text style={styles.dialogDescription}>{description}</Text>
+        </View>
+      </WindowWords>
 
       {showCloseButton && (
         <CommandCloser
@@ -84,7 +87,7 @@ export function CommandDialog({
       scrimStyle={styles.scrim}
       cardStyle={[styles.dialogCard, style]}
     >
-      <Command>{children}</Command>
+      <Command style={giveWayFirst}>{children}</Command>
     </CommandWindow>
   )
 }
@@ -186,8 +189,11 @@ function createStyles(design: Design) {
       justifyContent: 'space-between',
       gap: design.actionGap,
     },
+    // Never higher than the heading, so long words scroll in it.
+    dialogCopyRoom: {
+      alignSelf: 'stretch',
+    },
     dialogCopy: {
-      flexShrink: 1,
       gap: design.captionGap,
     },
     dialogTitle: {

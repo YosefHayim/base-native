@@ -79,7 +79,7 @@ export interface SizeNumbers {
 }
 
 interface ButtonLooks {
-  pressed: ViewStyle
+  pressed: StyleProp<ViewStyle>
   disabled: ViewStyle
   outside: ViewStyle
   drainedLabel: TextStyle

@@ -30,6 +30,7 @@ import { useModalRoom } from './use-modal-room'
 import { WindowBackdrop } from './window-backdrop'
 import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
+import { giveWay, WindowWords } from './window-words'
 
 export interface DialogProps {
   open: boolean
@@ -228,6 +229,7 @@ export function DialogWindow({
               ref={focusWindow}
               tabIndex={-1}
               style={[
+                giveWay,
                 cardStyle,
                 { opacity: fade, transform: [{ scale: cardScale }] },
                 style,
@@ -247,7 +249,7 @@ export function DialogHeading({ style, children }: DialogPartProps) {
   const { measureHeading } = useDialog()
 
   return (
-    <View style={style} onLayout={measureHeading}>
+    <View style={[giveWay, style]} onLayout={measureHeading}>
       {children}
     </View>
   )
@@ -255,9 +257,11 @@ export function DialogHeading({ style, children }: DialogPartProps) {
 
 export function DialogTitle({ style, children }: DialogTitleProps) {
   return (
-    <Text accessibilityRole="header" style={style}>
-      {children}
-    </Text>
+    <WindowWords style={styles.titleRoom} contentStyle={styles.titleInMiddle}>
+      <Text accessibilityRole="header" style={style}>
+        {children}
+      </Text>
+    </WindowWords>
   )
 }
 
@@ -300,5 +304,13 @@ function readLine(event: LayoutChangeEvent): Line {
 const styles = StyleSheet.create({
   scrimPress: {
     flex: 1,
+  },
+  // As high as the close button beside it, and never higher than the heading.
+  titleRoom: {
+    alignSelf: 'stretch',
+  },
+  titleInMiddle: {
+    flexGrow: 1,
+    justifyContent: 'center',
   },
 })

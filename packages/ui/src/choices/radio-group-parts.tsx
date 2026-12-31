@@ -16,6 +16,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
 import { Text } from '../words-and-labels/text'
+import { ONLY_SHOWN } from './only-shown'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -24,6 +25,8 @@ export interface RadioGroupProps {
   label?: string
   value?: string
   defaultValue?: string
+  // With a value and without this the group only shows it, and a press goes to
+  // the row around it.
   onValueChange?: (selected: string) => void
   disabled?: boolean
   orientation?: RadioGroupOrientation
@@ -60,6 +63,7 @@ interface RadioWordsProps {
 
 interface RadioGroupSelection {
   isGroupDisabled: boolean
+  isOnlyShown: boolean
   pickChoice: (choice: string) => void
   selectedChoice: string | null
 }
@@ -87,9 +91,10 @@ export function RadioGroupBox({
     defaultValue ?? null,
     onValueChange,
   )
+  const isOnlyShown = value != null && onValueChange == null
   const groupRef = useRef<ViewInstance | null>(null)
 
-  useArrowKeys({ groupRef, stopRole: 'radio', axis: 'both' })
+  useArrowKeys({ groupRef, stopRole: 'radio', axis: 'both', isOnlyShown })
 
   function pickChoice(choice: string) {
     if (choice != selectedChoice) {
@@ -101,6 +106,7 @@ export function RadioGroupBox({
 
   const selection: RadioGroupSelection = {
     isGroupDisabled: disabled,
+    isOnlyShown,
     pickChoice,
     selectedChoice,
   }
@@ -159,6 +165,7 @@ export function RadioChoice({
       disabled={isChoiceBlocked}
       style={[choiceStyle, isChoiceBlocked && blockedStyle, style]}
       onPress={handleChoicePress}
+      {...(selection.isOnlyShown && ONLY_SHOWN)}
     >
       <SharedIsSelected value={isSelected}>{children}</SharedIsSelected>
     </Pressable>
