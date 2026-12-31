@@ -21,7 +21,8 @@ const svgStub = fileURLToPath(
 
 type PublishedFile = string | { 'react-native': string }
 
-// These tests take the file for phones, where a name has a second one for the web.
+// Most names have one file. A few have one for phones and one for the web, and the
+// tests of the website always took the one for phones.
 function readFileForPhones(publishedFile: PublishedFile) {
   if (typeof publishedFile == 'string') {
     return publishedFile
@@ -38,10 +39,12 @@ function listKitAliases() {
   )
 
   const aliases = publishedFiles
-    .filter(function hasOneName([name]) {
+    .filter(function isOneFile([name]) {
+      // "." is the whole package, and "./icons/*" stands for many files.
       return name != '.' && name.includes('*') == false
     })
     .map(function addAlias([name, publishedFile]) {
+      // "./button" is what people import as "touchmade/button".
       return {
         find: name.replace('.', 'touchmade'),
         replacement: join(kitFolder, '..', readFileForPhones(publishedFile)),

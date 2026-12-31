@@ -192,6 +192,11 @@ test('every copied file the skill names is in the same group of the kit', functi
     const name = basename(place)
     const isInAGroup = place != name
 
+    // The skill also names a whole group: "components/ui/design/".
+    if (place.endsWith('/')) {
+      return existsSync(`${kitFolder}${place}`) == false
+    }
+
     if (isInAGroup) {
       return findPlaceInOldApp(name) != place
     }

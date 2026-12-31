@@ -128,7 +128,7 @@ function planEveryPart({
 function connectToGroups(original: string) {
   const folderInApp = dirname(findPlaceInGroup(original))
 
-  return connectImports(original, function writeWay(importedFile) {
+  return connectImports(original, function findWayInApp(importedFile) {
     const way = relative(folderInApp, findPlaceInGroup(importedFile))
     const wayWithSlashes = way.split(sep).join('/')
 
@@ -140,10 +140,11 @@ function connectToGroups(original: string) {
   })
 }
 
-// Every line that imports a file of the kit gets the import that fits the app.
+// A copy lies in another folder than the original, so "../button/button" would
+// find nothing there. Every such line gets the import path that fits the app.
 function connectImports(
   original: string,
-  writeImport: (importedFile: string) => string,
+  findPathInApp: (importedFile: string) => string,
 ) {
   const lines = readFileSync(original, 'utf8')
     .split('\n')
@@ -155,8 +156,9 @@ function connectImports(
       }
 
       const importedFile = join(dirname(original), importPath)
+      const pathInApp = findPathInApp(importedFile)
 
-      return line.replace(`'${importPath}'`, `'${writeImport(importedFile)}'`)
+      return line.replace(`'${importPath}'`, `'${pathInApp}'`)
     })
 
   return lines.join('\n')
@@ -210,7 +212,7 @@ function connectToPackage(
   original: string,
   isInApp: (name: string) => boolean,
 ) {
-  return connectImports(original, function writeImport(importedFile) {
+  return connectImports(original, function findCopyOrPackage(importedFile) {
     const name = readWholeName(importedFile)
 
     if (isInApp(name)) {

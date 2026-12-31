@@ -214,7 +214,8 @@ function findPlaceOfComponent({ path, importName, copies }: ImportedComponent) {
 
   // The button lies in components/ui/buttons, the group it has in the kit.
   if (copies.copiesEveryPart) {
-    const group = basename(dirname(findPlaceInGroup(componentFile)))
+    const placeInGroup = findPlaceInGroup(componentFile)
+    const group = basename(dirname(placeInGroup))
 
     return `${wayToComponents}/${group}/${name}`
   }
