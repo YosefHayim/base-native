@@ -14,7 +14,7 @@ import {
   writePlanLabel,
 } from './plan'
 import { measurePlanMark, PlanMark, PlanRing } from './plan-drawing'
-import { type PlanShape, pickLabelInk, planDrawings } from './plan-shapes'
+import { type PlanShape, pickReadableInk, planDrawings } from './plan-shapes'
 import type { AvatarSize } from './size'
 import { englishAvatarWords } from './words'
 
@@ -114,13 +114,15 @@ export function PlanLayer({
   labelHeight,
   labelFontSize,
 }: PlanLayerProps) {
-  // The middle lies on the edge of the circle, halfway between its highest
-  // point and its side.
+  // How far the round edge is from the corner of the square around it, where
+  // the middle of the mark lies: 12 points on a picture of 80.
   const edgeFromCorner = (avatarSide / 2) * (1 - Math.SQRT1_2)
   const markPlace = edgeFromCorner - measurePlanMark(markSide, haloWidth) / 2
 
   if (plan.form == 'label') {
     const outerHeight = labelHeight + haloWidth * 2
+    // Higher than a mark, because a wide word would cover the face.
+    const labelMiddle = edgeFromCorner / 3
 
     return (
       <View
@@ -128,9 +130,7 @@ export function PlanLayer({
           styles.labelRoom,
           plan.corner == 'start' && styles.labelRoomAtStart,
           {
-            // Higher than a mark, because a word is wide and would lie on the
-            // face.
-            top: edgeFromCorner / 3 - outerHeight / 2,
+            top: labelMiddle - outerHeight / 2,
             [plan.corner]: edgeFromCorner - outerHeight * LABEL_SHARE_OUTSIDE,
             width: avatarSide * LONGEST_LABEL_SHARE,
           },
@@ -229,7 +229,7 @@ function pickLabelColors({ state, color }: ShownPlanLook, design: Design) {
   switch (state) {
     case 'active':
     case 'team': {
-      const { ink, facet } = pickLabelInk(color)
+      const { ink, facet } = pickReadableInk(color)
 
       return { plate: color, ink, facet }
     }

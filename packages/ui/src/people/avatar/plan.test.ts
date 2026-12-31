@@ -8,7 +8,7 @@ import {
   sayPlan,
   writePlanLabel,
 } from './plan'
-import { pickLabelInk, planDrawings, planShapes } from './plan-shapes'
+import { pickReadableInk, planDrawings, planShapes } from './plan-shapes'
 import { englishAvatarWords } from './words'
 
 interface Looking {
@@ -110,7 +110,7 @@ test.each([
   '#fde047',
   '#111827',
 ])('the word on a label in %s can be read', function readsTheLabel(planColor) {
-  const contrast = readContrast(pickLabelInk(planColor).ink, planColor)
+  const contrast = readContrast(pickReadableInk(planColor).ink, planColor)
 
   expect(contrast).toBeGreaterThanOrEqual(4.5)
 })

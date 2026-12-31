@@ -97,7 +97,20 @@ function showPresenceSize(size: (typeof AVATAR_SIZES)[number]) {
 }
 
 const PLAN_FORMS: readonly PlanForm[] = ['mark', 'ring', 'label']
-const PLAN_SHAPES: readonly PlanShape[] = ['gem', 'star', 'crown', 'bolt']
+
+interface PayingPerson {
+  name: string
+  plan: string
+  planShape: PlanShape
+}
+
+const PAYING_PEOPLE: readonly PayingPerson[] = [
+  { name: 'Maya Levin', plan: 'Pro', planShape: 'gem' },
+  { name: 'Omar Haddad', plan: 'Team', planShape: 'star' },
+  { name: 'Elena Rossi', plan: 'Business', planShape: 'crown' },
+  { name: 'Noa Kim', plan: 'Plus', planShape: 'bolt' },
+]
+
 const OWN_PLAN_STATES: readonly PlanState[] = [
   'team',
   'trial',
@@ -118,15 +131,13 @@ function showPlanForm(planForm: PlanForm) {
   )
 }
 
-function showPlanShape(planShape: PlanShape, place: number) {
-  const person = copy.plans[place]
-
+function showPlanShape({ name, plan, planShape }: PayingPerson) {
   return (
     <Avatar
       entrance="none"
       key={planShape}
-      name={person?.name}
-      plan={person?.plan}
+      name={name}
+      plan={plan}
       planShape={planShape}
       size="lg"
     />
@@ -180,7 +191,7 @@ function PlanExamples() {
         span="half"
       >
         <View style={[styles.people, styles.plans]}>
-          {PLAN_SHAPES.map(showPlanShape)}
+          {PAYING_PEOPLE.map(showPlanShape)}
         </View>
       </ExampleCase>
 

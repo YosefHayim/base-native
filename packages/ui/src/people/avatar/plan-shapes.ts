@@ -74,14 +74,15 @@ export const planDrawings: Readonly<Record<PlanShape, PlanDrawing>> = {
 
 const READABLE_CONTRAST = 4.5
 
-const LIGHT_WORDS = { ink: '#ffffff', facet: 'rgba(0, 0, 0, 0.18)' }
-const DARK_WORDS = { ink: '#18181b', facet: 'rgba(255, 255, 255, 0.24)' }
+// The color of the word, and of the cut end of the label behind it.
+const LIGHT_INK = { ink: '#ffffff', facet: 'rgba(0, 0, 0, 0.18)' }
+const DARK_INK = { ink: '#18181b', facet: 'rgba(255, 255, 255, 0.24)' }
 
-// For the word on a label in the color of the plan.
-export function pickLabelInk(planColor: string) {
-  if (readContrast(LIGHT_WORDS.ink, planColor) >= READABLE_CONTRAST) {
-    return LIGHT_WORDS
+// An app may choose any color for a plan, and the word on it stays readable.
+export function pickReadableInk(planColor: string) {
+  if (readContrast(LIGHT_INK.ink, planColor) >= READABLE_CONTRAST) {
+    return LIGHT_INK
   }
 
-  return DARK_WORDS
+  return DARK_INK
 }

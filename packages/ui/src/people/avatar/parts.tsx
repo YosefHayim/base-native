@@ -233,21 +233,19 @@ interface AvatarPlanProps extends PlanSizes {
 
 export function AvatarPlan({ style, ...sizes }: AvatarPlanProps) {
   const { name, shownPlan } = useContext(SharedAvatarShown)
-  const [wasThereAtFirst] = useState(shownPlan != null)
-  let entrance: EntrancePreset = 'fade'
-
-  if (wasThereAtFirst) {
-    entrance = 'none'
-  }
+  // The app often knows the name before it knows the plan.
+  const [cameWithTheAvatar] = useState(shownPlan != null)
+  const arrival = pickPlanArrival(cameWithTheAvatar)
 
   if (shownPlan == null) {
     return null
   }
 
-  // Without a name, nothing else says the plan.
+  // A picture with a name says "Maya Cohen, Pro" by itself. Without one, a
+  // screen reader has to hear the plan here.
   if (name == null) {
     return (
-      <Entrance pointerEvents="none" preset={entrance} style={style}>
+      <Entrance pointerEvents="none" preset={arrival} style={style}>
         <View
           accessible={true}
           aria-label={shownPlan.spokenPlan}
@@ -261,12 +259,21 @@ export function AvatarPlan({ style, ...sizes }: AvatarPlanProps) {
   }
 
   return (
-    <Entrance pointerEvents="none" preset={entrance} style={style}>
+    <Entrance pointerEvents="none" preset={arrival} style={style}>
       <View aria-hidden={true} style={style}>
         <PlanLayer {...sizes} plan={shownPlan} />
       </View>
     </Entrance>
   )
+}
+
+// A plan that the app hears about later fades in, so it doesn't jump into view.
+function pickPlanArrival(cameWithTheAvatar: boolean): EntrancePreset {
+  if (cameWithTheAvatar) {
+    return 'none'
+  }
+
+  return 'fade'
 }
 
 interface AvatarPhotoProps extends AvatarImageProps {

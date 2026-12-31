@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import {
   Avatar,
+  AvatarBadge,
   AvatarFallback,
   AvatarGroup,
   AvatarImage,
@@ -29,6 +30,21 @@ const PICTURE_THAT_LOADS =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 const LONGEST_WAIT_FOR_A_BLINK = 8000
+
+const UNREAD_NUMBER = '3'
+
+const styles = StyleSheet.create({
+  everySize: {
+    gap: 40,
+    padding: 40,
+  },
+  unreadNumber: {
+    top: 0,
+  },
+  avatarBesideButton: {
+    flexDirection: 'row',
+  },
+})
 
 function showShowcase() {
   return <AvatarShowcase />
@@ -246,7 +262,7 @@ const LONG_PLAN = 'Professional teacher'
 
 function showPaidAndOnline() {
   return (
-    <View style={{ gap: 40, padding: 40 }}>
+    <View style={styles.everySize}>
       {EVERY_FORM.map(function showForm(planForm) {
         return EVERY_SIZE.map(function showSize(size) {
           return (
@@ -303,6 +319,35 @@ export const PaidAndOnlineRightToLeft: Story = {
   play: findBothMarks,
 }
 
+function showUnreadNumber() {
+  return (
+    <Avatar
+      entrance="none"
+      name="Maya Levin"
+      plan="Pro"
+      planCorner="start"
+      size="lg"
+    >
+      <AvatarBadge style={styles.unreadNumber}>{UNREAD_NUMBER}</AvatarBadge>
+    </Avatar>
+  )
+}
+
+async function findThePlanInTheOtherCorner({ canvas }: PlayStep) {
+  const avatar = canvas.getByRole('img', { name: 'Maya Levin, Pro' })
+  const mark = avatar.lastElementChild?.querySelector('svg')
+  const number = canvas.getByText(UNREAD_NUMBER)
+
+  await expect(mark?.getBoundingClientRect().right).toBeLessThanOrEqual(
+    number.getBoundingClientRect().left,
+  )
+}
+
+export const PlanLeavesTheCornerToAnUnreadNumber: Story = {
+  render: showUnreadNumber,
+  play: findThePlanInTheOtherCorner,
+}
+
 function PlanThatArrivesLater() {
   const [plan, setPlan] = useState<string>()
 
@@ -311,7 +356,7 @@ function PlanThatArrivesLater() {
   }
 
   return (
-    <View style={{ flexDirection: 'row' }}>
+    <View style={styles.avatarBesideButton}>
       <Avatar entrance="none" name="Maya Levin" plan={plan} planForm="ring" />
       <Pressable accessibilityRole="button" onPress={receivePlan}>
         <Text>Load the plan</Text>

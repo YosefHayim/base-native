@@ -17,16 +17,20 @@ interface ShownPlan {
   state: PlanState
 }
 
-// Other people see that somebody has a plan, or nothing. What is wrong with it
-// and who pays for it is only for the person themselves.
+// Whose payment failed, whose plan ended and whose team pays is private. The
+// person sees it on their own picture, and others see a running plan or nothing.
 export function findShownPlan({
   plan,
   planState,
   ownPicture,
   isInGroup,
 }: WrittenPlan): ShownPlan | undefined {
-  // The next picture of a group would cover the mark.
-  if (plan == null || plan == '' || isInGroup) {
+  if (plan == null || plan == '') {
+    return undefined
+  }
+
+  // Pictures of a group overlap, so the one beside it would cover the mark.
+  if (isInGroup) {
     return undefined
   }
 
@@ -34,6 +38,7 @@ export function findShownPlan({
     return { name: plan, state: planState }
   }
 
+  // Others don't learn that a team pays: they see it as any running plan.
   if (planState == 'active' || planState == 'team') {
     return { name: plan, state: 'active' }
   }

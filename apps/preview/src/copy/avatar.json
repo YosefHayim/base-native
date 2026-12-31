@@ -83,24 +83,6 @@
   "planStatesName": "Only on your own picture",
   "planStatesApi": "ownPicture\nplanState=\"trial\"",
   "plan": "Pro",
-  "plans": [
-    {
-      "name": "Maya Levin",
-      "plan": "Pro"
-    },
-    {
-      "name": "Omar Haddad",
-      "plan": "Team"
-    },
-    {
-      "name": "Elena Rossi",
-      "plan": "Business"
-    },
-    {
-      "name": "Noa Kim",
-      "plan": "Plus"
-    }
-  ],
   "installCommand": "npx touchmade add avatar",
   "manualImport": "import { Avatar } from 'touchmade/avatar'",
   "codeSample": "import { Avatar, AvatarImage } from 'touchmade/avatar'\n\nexport function MemberPicture() {\n  return (\n    <Avatar name=\"Maya Levin\" size=\"lg\">\n      <AvatarImage src=\"https://example.com/maya.jpg\" />\n    </Avatar>\n  )\n}",
