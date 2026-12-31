@@ -1,10 +1,9 @@
 import { writeWithKitCounts } from '@/docs/catalogue/kit-counts'
 import { ActionLink } from '@/docs/shell/action-link'
-import { WakingPart } from '@/docs/window/waking-part'
 import { CopyCommand } from '@/home/copy-command'
 
+import { AssistantMarquee } from './assistant-marquee'
 import { Bench, type BenchLook } from './bench'
-import { lateSections } from './late-sections'
 import words from './words.json'
 
 interface HeroProps {
@@ -23,12 +22,7 @@ export function Hero({ look, onLookChange }: HeroProps) {
         <CopyCommand command={words.command} />
       </div>
 
-      <WakingPart
-        name="assistants"
-        partProps={{}}
-        parts={lateSections}
-        placeId="front-assistants"
-      />
+      <AssistantMarquee />
       <Bench look={look} onLookChange={onLookChange} />
     </header>
   )

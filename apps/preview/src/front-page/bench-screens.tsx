@@ -2,9 +2,8 @@ import { lazy, Suspense, useEffect } from 'react'
 import type { PressMovement } from 'touchmade/parts/press-movement'
 
 import { waitUntilIdle } from '@/docs/window/wait-until-idle'
-import { WakingPart } from '@/docs/window/waking-part'
 
-import { firstScreens } from './late-sections'
+import { SignInTry } from './sign-in-try'
 import words from './words.json'
 
 const { bench } = words
@@ -33,8 +32,8 @@ interface BenchScreensProps {
   onSignIn: () => void
 }
 
-// What the phone on the bench shows. The controls around the phone need none of
-// these screens, so their scripts come later and the controls answer sooner.
+// What the phone on the bench shows. The login is seen at once, so it answers
+// together with the controls around the phone. The other screens come later.
 export function BenchScreens({
   isPaid,
   chosenTab,
@@ -68,12 +67,5 @@ export function BenchScreens({
     )
   }
 
-  return (
-    <WakingPart
-      name="signIn"
-      partProps={{ movement }}
-      parts={firstScreens}
-      placeId="front-sign-in"
-    />
-  )
+  return <SignInTry movement={movement} />
 }

@@ -7,7 +7,7 @@ import words from '../src/front-page/words.json' with { type: 'json' }
 const phone = { width: 412, height: 823 }
 const laptop = { width: 1440, height: 900 }
 
-const { bench } = words
+const { bench, signInScreen } = words
 
 let site: BuiltSite
 
@@ -20,24 +20,56 @@ describe('the first window of the front page', function describeFirstWindow() {
     await site.close()
   })
 
-  test('a press on a login in the phone, before that screen is awake, still signs in', async function keepsEarlyLogin() {
+  test('the login on the phone answers together with the controls around it', async function answersTogether() {
     const page = await site.browser.newPage({ viewport: phone })
-    const screenScript = Promise.withResolvers<void>()
 
-    await page.route('**/sign-in-try-*', async function holdBack(route) {
-      await screenScript.promise
+    await page.goto(site.address, { waitUntil: 'commit' })
+
+    const wakesTogether = await page.waitForFunction(
+      function areBothAwake(loginName) {
+        const corner = document.querySelector('#front-finish button')
+        const login = document.querySelector(`[aria-label="${loginName}"]`)
+
+        // React leaves its marks on every element that it looks after.
+        function isAwake(element: Element) {
+          return Object.keys(element).some(function isMark(name) {
+            return name.startsWith('__reactProps')
+          })
+        }
+
+        if (corner == null || login == null || isAwake(corner) == false) {
+          return null
+        }
+
+        return { isLoginAwake: isAwake(login) }
+      },
+      signInScreen.apple,
+      { polling: 'raf' },
+    )
+
+    expect(await wakesTogether.jsonValue()).toEqual({ isLoginAwake: true })
+    await page.close()
+  }, 30_000)
+
+  test('early presses on a corner and then on a login both count', async function keepsBothPresses() {
+    const page = await site.browser.newPage({ viewport: phone })
+    const scripts = Promise.withResolvers<void>()
+
+    await page.route('**/_expo/static/js/web/*', async function hold(route) {
+      await scripts.promise
       await route.continue()
     })
-    await page.goto(site.address)
-    // The page around the phone is alive once it has named its cursors.
-    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+    await page.goto(site.address, { waitUntil: 'commit' })
 
-    const login = page.locator('#front-sign-in').getByRole('button').first()
+    const corner = page.getByRole('button', { name: 'Round', exact: true })
+    const login = page.getByRole('button', { name: signInScreen.apple })
 
+    await corner.click()
     await login.click()
-    expect(await login.getAttribute('aria-busy')).not.toBe('true')
-    screenScript.resolve()
-    await page.locator('#front-sign-in [aria-busy=true]').waitFor()
+    expect(await corner.getAttribute('aria-pressed')).not.toBe('true')
+    scripts.resolve()
+    await page.locator('#front-phone [aria-busy=true]').waitFor()
+    expect(await corner.getAttribute('aria-pressed')).toBe('true')
     await page.close()
   }, 30_000)
 

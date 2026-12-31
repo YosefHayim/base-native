@@ -66,7 +66,7 @@ function LoginButton({ platform, label }: LoginWay) {
   )
 }
 
-export interface SignInTryProps {
+interface SignInTryProps {
   movement: PressMovement
 }
 
@@ -74,7 +74,7 @@ export function SignInTry({ movement }: SignInTryProps) {
   const [email, setEmail] = useState('')
 
   return (
-    <View id="front-sign-in" style={styles.screen}>
+    <View style={styles.screen}>
       <View style={styles.heading}>
         <View style={styles.mark}>
           <Text style={styles.markLetter}>{signInScreen.mark}</Text>

@@ -10,7 +10,7 @@ const phone = { width: 390, height: 844 }
 // Before each page loaded only its own parts, this was 2,588 KB for all of them.
 const MOST_KILOBYTES_OF_SCRIPTS = 590
 // The phone at the top of a screen page is a small app of up to 12 screens, and
-// it can be used at once.
+// it can be used at once. The design page shows a whole studio at work.
 const MOST_KILOBYTES_WITH_AN_APP = 790
 const SCREEN_PAGE_ENDING = '-screen'
 
@@ -151,13 +151,13 @@ function describePageWeight() {
   }, 60000)
 
   test.each([
-    ['index', 470],
+    ['index', 500],
     ['components', MOST_KILOBYTES_OF_SCRIPTS],
     ['why', MOST_KILOBYTES_OF_SCRIPTS],
     ['pricing', MOST_KILOBYTES_OF_SCRIPTS],
     ['compare', MOST_KILOBYTES_OF_SCRIPTS],
     ['getting-started', MOST_KILOBYTES_OF_SCRIPTS],
-    ['design', MOST_KILOBYTES_OF_SCRIPTS],
+    ['design', MOST_KILOBYTES_WITH_AN_APP],
   ])(
     'the page %s stays below its limit of %i KB too',
     async function staysLight(path, limit) {
