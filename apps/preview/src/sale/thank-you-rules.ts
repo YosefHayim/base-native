@@ -8,6 +8,7 @@ export const thankYouRules = [
   '#thank-you h1{margin:0;font-size:72px;font-weight:600;letter-spacing:-.055em;line-height:1}',
   '.thank-words p{margin:0;font-size:19px;line-height:29px;color:#d4d9f2;text-wrap:balance}',
   '.thank-words small{font-size:13px;line-height:19px;color:#9aa1c4}',
+  '.thank-words form{display:contents}',
   '.thank-open,.thank-name button{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:600 16px var(--site-font);color:#fff;text-decoration:none}',
   '.thank-open{min-height:56px;min-width:250px;margin-top:4px;border-radius:16px;background:linear-gradient(#3d63f0,#2447d8);box-shadow:inset 0 1px 0 #ffffff66,0 6px 0 #14278a,0 18px 30px -14px #000}',
   '.thank-open:active{transform:translateY(5px);box-shadow:0 1px 0 #14278a}',
