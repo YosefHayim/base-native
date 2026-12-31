@@ -1,5 +1,6 @@
 The logos in src/icons/brand-icon/svgs.ts and src/screens/sign-in-logos.ts are
-trademarks of their companies. They are here so an app can name the service it works with, and no company endorses Touchmade.
+trademarks of their companies. They are here so an app can name the service it
+works with, and no company endorses Touchmade.
 Follow each company's own brand rules when you use its logo.
 
 In the public domain under CC0 1.0:
