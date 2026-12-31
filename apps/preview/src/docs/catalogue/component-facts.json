@@ -303,7 +303,7 @@
     },
     "npx touchmade add code-block": {
       "files": 1,
-      "kilobytes": 9,
+      "kilobytes": 10,
       "needsSvg": false,
       "sourceFile": "words-and-labels/code-block/code-block.tsx"
     },
@@ -639,7 +639,7 @@
     },
     "npx touchmade add file-upload": {
       "files": 1,
-      "kilobytes": 6,
+      "kilobytes": 7,
       "needsSvg": true,
       "sourceFile": "media/file-upload/file-upload.tsx"
     },
@@ -1281,7 +1281,7 @@
     },
     "npx touchmade add pagination": {
       "files": 1,
-      "kilobytes": 20,
+      "kilobytes": 19,
       "needsSvg": true,
       "sourceFile": "navigation/pagination/pagination.tsx"
     },

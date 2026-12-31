@@ -8,5 +8,5 @@ export const utilityButtonsPlayground = createPlayground({
   control: UtilityButton,
   apiRows: copy.api,
   importsByPath: { 'touchmade/utility-buttons': { UtilityButton } },
-  start: <UtilityButton action="copy" label={copy.copy} />,
+  start: <UtilityButton action="copy" />,
 })

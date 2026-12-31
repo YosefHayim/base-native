@@ -1,3 +1,4 @@
+import { View } from 'react-native'
 import { Avatar } from 'touchmade/avatar'
 import {
   Item,
@@ -13,7 +14,9 @@ export function ItemPiece() {
   return (
     <Item variant="outline">
       <ItemMedia>
-        <Avatar name={message.sender} />
+        <View aria-hidden={true}>
+          <Avatar name={message.sender} />
+        </View>
       </ItemMedia>
       <ItemContent>
         <ItemTitle>{message.sender}</ItemTitle>

@@ -21,10 +21,9 @@ const styles = StyleSheet.create({
 })
 
 const barTabs = [
-  { count: null, hasDot: false, icon: 'home', label: 'Home', name: 'Home' },
-  { count: 4, hasDot: false, icon: 'search', label: 'Search', name: 'Search' },
+  { icon: 'home', label: 'Home', name: 'Home' },
+  { count: 4, icon: 'search', label: 'Search', name: 'Search' },
   {
-    count: null,
     hasDot: true,
     icon: 'person',
     label: 'Profile',

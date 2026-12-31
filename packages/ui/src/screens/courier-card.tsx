@@ -66,7 +66,9 @@ export function CourierCard({
   return (
     <View style={[styles.courier, style]}>
       {picture ?? (
-        <Avatar entrance="none" name={name} person={person} size="lg" />
+        <View aria-hidden={true}>
+          <Avatar entrance="none" name={name} person={person} size="lg" />
+        </View>
       )}
 
       <View style={styles.courierWords}>

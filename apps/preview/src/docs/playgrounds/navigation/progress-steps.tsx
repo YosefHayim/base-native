@@ -14,14 +14,7 @@ export const progressStepsPlayground = createPlayground({
   control: ProgressSteps,
   apiRows: copy.api,
   importsByPath: { 'touchmade/progress-steps': { ProgressSteps } },
-  start: (
-    <ProgressSteps
-      currentLead={copy.currentLead}
-      layout="horizontal"
-      defaultValue={copy.startingId}
-      steps={steps}
-    />
-  ),
+  start: <ProgressSteps defaultValue={copy.startingId} steps={steps} />,
   leavesOut: ['value'],
   kinds: { defaultValue: { type: 'choice', choices: stepIds } },
   isWide: true,

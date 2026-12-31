@@ -164,7 +164,8 @@ export function UnlockRing({
         </Animated.View>
       )}
 
-      {children}
+      {/* The title under the ring says the name. */}
+      <View aria-hidden={true}>{children}</View>
     </Animated.View>
   )
 }

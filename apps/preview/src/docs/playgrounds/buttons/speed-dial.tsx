@@ -18,12 +18,10 @@ export const speedDialPlayground = createPlayground({
   start: (
     <SpeedDial
       buttons={[
-        { id: 'search', icon: 'search', label: copy.search },
-        { id: 'add', icon: 'plus', label: copy.add },
+        { icon: 'search', label: copy.search },
+        { icon: 'plus', label: copy.add },
       ]}
-      closeLabel={copy.shutLabel}
       open={false}
-      openLabel={copy.openLabel}
       style={looks.dial}
       onOpenChange={changesSetting('open')}
     />

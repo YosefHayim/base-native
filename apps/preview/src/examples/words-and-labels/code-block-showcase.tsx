@@ -59,10 +59,7 @@ export function CodeBlockShowcase() {
             <CodeBlockActions>
               <CodeBlockCopyButton
                 key={sample.language}
-                copiedLabel={copy.copiedWord}
-                label={copy.copyWord}
                 onCopy={copyOnDevice}
-                value={sample.code}
               />
             </CodeBlockActions>
           </CodeBlockHeader>

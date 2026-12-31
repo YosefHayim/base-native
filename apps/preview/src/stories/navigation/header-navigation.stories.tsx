@@ -26,10 +26,7 @@ const harborLinks = [
 ]
 
 const harborHeader = {
-  closeMenuLabel: copy.closeMenu,
-  currentCaption: copy.currentCaption,
   links: harborLinks,
-  menuLabel: copy.menu,
   primaryAction: copy.newNote,
   productName: copy.productName,
   secondaryAction: copy.invite,

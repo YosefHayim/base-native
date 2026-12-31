@@ -1,7 +1,7 @@
 import { Platform } from 'react-native'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
 import type { NumberEffect } from '../../motion/moving-number/piece'
-import type { PeopleLook } from '../../people/people-look'
+import type { AppPlans, PeopleLook } from '../../people/people-look'
 import { pickBrandColors } from '../brand-colors'
 
 // React Native Web understands these, and React Native's own types leave them out.
@@ -357,6 +357,7 @@ export type Design = DesignColors &
     motion: DesignMotion
     // Null until the app chooses: people-default then says which look it is.
     people: PeopleLook | null
+    plans: AppPlans
   }
 
 export interface DesignChoices {
@@ -368,6 +369,8 @@ export interface DesignChoices {
   motion?: Partial<DesignMotion>
   // How people without a photo are drawn, such as softPeople from people-soft.
   people?: PeopleLook
+  // The paid plans of the app and how an avatar shows them.
+  plans?: AppPlans
   light?: Partial<DesignColors>
   dark?: Partial<DesignColors>
 }
@@ -392,6 +395,7 @@ export function createDesign(choices: DesignChoices = {}): AppDesign {
     shadows = 'soft',
     motion = {},
     people = null,
+    plans = {},
     light,
     dark,
   } = choices
@@ -403,6 +407,7 @@ export function createDesign(choices: DesignChoices = {}): AppDesign {
     ...fixedSizes,
     font,
     people,
+    plans,
     motion: {
       entrance: motion.entrance ?? usualMotion.entrance,
       numbers: motion.numbers ?? usualMotion.numbers,

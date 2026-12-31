@@ -12,9 +12,7 @@ export function ProgressStepsCardPicture() {
       cardPictureWidth={design.dialogMaxWidth}
     >
       <ProgressSteps
-        currentLead={copy.currentLead}
         entrance="none"
-        layout="horizontal"
         defaultValue={copy.startingId}
         steps={copy.steps.slice(0, shownStepCount)}
       />

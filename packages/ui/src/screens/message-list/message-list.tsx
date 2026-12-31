@@ -11,7 +11,6 @@ import { Skeleton } from '../../feedback/skeleton/skeleton'
 import { ArrowDownIcon } from '../../icons/single/arrow-down-glyph'
 import { EllipsisIcon } from '../../icons/single/ellipsis-glyph'
 import { Entrance } from '../../motion/entrance/entrance'
-import { Avatar, AvatarImage } from '../../people/avatar/avatar'
 import { Text } from '../../words-and-labels/text/text'
 import type { ConversationLine } from '../conversation-lines'
 import { ConversationMessageRow } from '../conversation-screen/message'
@@ -20,6 +19,7 @@ import { pickReadingOrderScroll } from '../reading-order-scroll'
 import { ScreenButton } from '../screen-button'
 import { ScreenMoment } from '../screen-moment'
 import { type MessageListProps, useMessageList } from './parts'
+import { PersonPicture } from './person-picture'
 
 const FIRST_DRAWN_LINES = 20
 // Some browsers hold the place too, and then it would move twice.
@@ -146,16 +146,7 @@ export function MessageList(settings: MessageListProps) {
         >
           <ScreenMoment
             line={words.emptyLine}
-            picture={
-              <Avatar
-                entrance="none"
-                name={person.name}
-                person={person.person}
-                size="xl"
-              >
-                {person.photo != null && <AvatarImage src={person.photo} />}
-              </Avatar>
-            }
+            picture={<PersonPicture person={person} />}
             size="small"
             title={words.emptyTitle(person.name)}
           />

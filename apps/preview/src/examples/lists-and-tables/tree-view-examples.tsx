@@ -16,12 +16,10 @@ const workshopBranches = [
       {
         label: copy.clay,
         mark: copy.clayMark,
-        children: [],
       },
       {
         label: copy.glaze,
         mark: copy.glazeMark,
-        children: [],
       },
     ],
   },
@@ -36,7 +34,6 @@ export function TreeViewExamples() {
             branches={workshopBranches}
             size="sm"
             entrance="none"
-            showConnectors={false}
             showMarks={false}
             style={styles.tree}
           />

@@ -19,7 +19,6 @@ interface ProgressStepsStoryProps {
 function ProgressStepsStory({ layout }: ProgressStepsStoryProps) {
   return (
     <ProgressSteps
-      currentLead={copy.currentLead}
       layout={layout}
       defaultValue={copy.startingId}
       steps={sampleSteps}
@@ -33,7 +32,6 @@ function StepsOfAnApp() {
   return (
     <View>
       <ProgressSteps
-        currentLead={copy.currentLead}
         defaultValue={copy.startingId}
         layout="vertical"
         onValueChange={setHeardStep}
@@ -47,7 +45,6 @@ function StepsOfAnApp() {
 function StepTheAppDecides() {
   return (
     <ProgressSteps
-      currentLead={copy.currentLead}
       layout="vertical"
       steps={sampleSteps}
       value={copy.startingId}
@@ -141,7 +138,6 @@ function ProgressStepsInARow() {
   return (
     <View style={styles.row} testID="row">
       <ProgressSteps
-        currentLead={copy.currentLead}
         entrance="none"
         layout="vertical"
         defaultValue={copy.startingId}

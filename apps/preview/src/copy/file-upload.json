@@ -6,9 +6,7 @@
   "imagesOnlyHint": "Images only",
   "retry": "Try again",
   "retrying": "Retrying",
-  "uploading": "Uploading",
   "complete": "Complete",
-  "failed": "Failed",
   "notes": "notes.pdf",
   "photo": "photo.png",
   "sampleImage": "harbor.png",
@@ -31,32 +29,32 @@
   "showcaseSent": "Sent to Noa Levi",
   "installCommand": "npx touchmade add file-upload",
   "manualImport": "import { FileUpload } from 'touchmade/file-upload'",
-  "codeSample": "import { FileUpload } from 'touchmade/file-upload'\n\nfunction handlePress() {}\nfunction handleRemove() {}\nfunction handleRetry() {}\n\nexport function FileUploadSample() {\n  return (\n    <FileUpload\n      prompt=\"Add a receipt\"\n      hint=\"PDF up to 10 MB\"\n      retryLabel=\"Try again\"\n      files={[{\n          id: \"train\",\n          name: \"train-porto.pdf\",\n          kind: \"pdf\",\n          byteCount: 188416,\n          progress: 40,\n          status: \"uploading\",\n          statusLabel: \"Uploading\"\n        }]}\n      onPress={handlePress}\n      onRemove={handleRemove}\n      onRetry={handleRetry}\n    />\n  )\n}",
+  "codeSample": "import { FileUpload } from 'touchmade/file-upload'\n\nfunction handlePress() {}\nfunction handleRemove() {}\nfunction handleRetry() {}\n\nexport function FileUploadSample() {\n  return (\n    <FileUpload\n      files={[\n        {\n          id: 'train',\n          name: 'train-porto.pdf',\n          kind: 'pdf',\n          byteCount: 188416,\n          progress: 40,\n          status: 'uploading',\n        },\n      ]}\n      onPress={handlePress}\n      onRemove={handleRemove}\n      onRetry={handleRetry}\n    />\n  )\n}",
   "api": [
     {
       "name": "prompt",
       "kind": "string",
-      "notes": "Main words inside the upload area. Required."
+      "notes": "Main words inside the upload area. Default \"Add a file\"."
     },
     {
       "name": "hint",
       "kind": "string",
-      "notes": "Smaller line under the main words. Required."
+      "notes": "Smaller line under the main words. Without it, nothing shows there."
     },
     {
       "name": "retryLabel",
       "kind": "string",
-      "notes": "Words on the retry link for a failed file. Required."
+      "notes": "Words on the retry link for a failed file. Default \"Try again\"."
     },
     {
       "name": "words",
       "kind": "Partial<FileUploadWords>",
-      "notes": "Replace only the words you want: removeFile. The others stay English."
+      "notes": "Replace only the words you want: addFile, uploading, complete, failed, tryAgain and removeFile. The others stay English."
     },
     {
       "name": "files",
       "kind": "readonly UploadFile[]",
-      "notes": "Files listed under the upload area, with their progress. Required."
+      "notes": "Files listed under the upload area, with their progress. The words under a file follow its status, or are its own statusLabel. Required."
     },
     {
       "name": "onPress",

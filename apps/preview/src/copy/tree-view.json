@@ -5,21 +5,15 @@
   "showcaseFolders": [
     {
       "label": "Weddings",
-      "mark": null,
       "children": [
         {
           "label": "Ava and Noam",
-          "mark": null,
           "children": [
             {
-              "label": "Contract.pdf",
-              "mark": null,
-              "children": []
+              "label": "Contract.pdf"
             },
             {
-              "label": "Shot list.pdf",
-              "mark": null,
-              "children": []
+              "label": "Shot list.pdf"
             }
           ]
         }
@@ -27,12 +21,9 @@
     },
     {
       "label": "Portraits",
-      "mark": null,
       "children": [
         {
-          "label": "Price list.pdf",
-          "mark": null,
-          "children": []
+          "label": "Price list.pdf"
         }
       ]
     }
@@ -42,14 +33,25 @@
       "label": "Weddings",
       "mark": "W",
       "children": [
-        { "label": "Contract.pdf", "mark": "C", "children": [] },
-        { "label": "Shot list.pdf", "mark": "S", "children": [] }
+        {
+          "label": "Contract.pdf",
+          "mark": "C"
+        },
+        {
+          "label": "Shot list.pdf",
+          "mark": "S"
+        }
       ]
     },
     {
       "label": "Portraits",
       "mark": "P",
-      "children": [{ "label": "Price list.pdf", "mark": "L", "children": [] }]
+      "children": [
+        {
+          "label": "Price list.pdf",
+          "mark": "L"
+        }
+      ]
     }
   ],
   "description": "A nested list. A branch starts closed. Press it to show what sits under it. A leaf does not open.",
@@ -62,30 +64,30 @@
   "casesTitle": "Cases",
   "casesNote": "size is sm. Connectors and marks stay off, and a branch starts closed.",
   "simpleName": "Simple",
-  "simpleApi": "size=\"sm\"\nshowConnectors={false}\nshowMarks={false}",
+  "simpleApi": "size=\"sm\"\nshowMarks={false}",
   "installCommand": "npx touchmade add tree-view",
   "manualImport": "import { TreeView } from 'touchmade/tree-view'",
-  "codeSample": "import { TreeView } from 'touchmade/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"N\"\n        }]}\n      size=\"sm\"\n      showConnectors={true}\n      showMarks={true}\n    />\n  )\n}",
+  "codeSample": "import { TreeView } from 'touchmade/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{ label: 'Weddings', children: [{ label: 'Contract.pdf' }] }]}\n    />\n  )\n}",
   "api": [
     {
       "name": "branches",
       "kind": "readonly TreeBranch[]",
-      "notes": "Rows of the tree, each with its own nested rows. Required."
+      "notes": "Rows of the tree. Each has a label, and can have a mark and its own nested rows as children. Required."
     },
     {
       "name": "size",
       "kind": "sm | md",
-      "notes": "Row height: simple is shorter than medium. Required."
+      "notes": "Default md. Small rows are shorter."
     },
     {
       "name": "showConnectors",
       "kind": "boolean",
-      "notes": "Draws a line beside nested rows. Required."
+      "notes": "Draws a line beside nested rows. Default false."
     },
     {
       "name": "showMarks",
       "kind": "boolean",
-      "notes": "Shows each row's small letter badge. Required."
+      "notes": "Shows each row's small letter badge. Default true."
     },
     {
       "name": "defaultOpen",

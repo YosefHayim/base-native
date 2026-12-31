@@ -11,8 +11,6 @@ const HOME: TabBarTab = {
   name: 'home',
   label: 'Home',
   icon: 'home',
-  count: null,
-  hasDot: false,
 }
 const TABS = [HOME, { ...HOME, name: 'search', label: 'Search' }]
 const FAR_TEXT = 'Far below'

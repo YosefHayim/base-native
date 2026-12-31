@@ -17,28 +17,22 @@ const ALERT_COUNT = Number(copy.alertCount)
 
 const TAB_BAR_TABS: readonly TabBarTab[] = [
   {
-    count: null,
-    hasDot: false,
     icon: 'menu',
     label: copy.homeLabel,
     name: copy.homeName,
   },
   {
-    count: null,
-    hasDot: false,
     icon: 'search',
     label: copy.searchLabel,
     name: copy.searchName,
   },
   {
     count: ALERT_COUNT,
-    hasDot: false,
     icon: 'warning',
     label: copy.alertsLabel,
     name: copy.alertsName,
   },
   {
-    count: null,
     hasDot: true,
     icon: 'ellipsis',
     label: copy.moreLabel,
@@ -107,20 +101,16 @@ function MovingCountExample() {
   const tabs: readonly TabBarTab[] = [
     {
       count: unreadCount,
-      hasDot: false,
       icon: 'mail',
       label: copy.inboxLabel,
       name: 'inbox',
     },
     {
-      count: null,
-      hasDot: false,
       icon: 'search',
       label: copy.searchLabel,
       name: copy.searchName,
     },
     {
-      count: null,
       hasDot: true,
       icon: 'ellipsis',
       label: copy.moreLabel,

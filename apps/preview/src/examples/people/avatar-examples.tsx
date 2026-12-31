@@ -20,6 +20,7 @@ import {
   ExampleGroup,
 } from '@/docs/component-page/example-case'
 import { PeopleRow } from '@/docs/example-apps/people-row'
+import { AvatarPlanExamples } from './avatar-plan-examples'
 
 interface FamilyExampleProps {
   drawing: AvatarDrawingFamily
@@ -187,6 +188,8 @@ export function AvatarExamples() {
           </View>
         </ExampleCase>
       </ExampleGroup>
+
+      <AvatarPlanExamples />
     </ExampleBoard>
   )
 }
