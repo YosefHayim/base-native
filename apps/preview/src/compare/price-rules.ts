@@ -16,6 +16,8 @@ export const priceRules = `
 /* From right to left, "$99 a year" would begin with its last word. */
 .price-table a{color:inherit;direction:ltr;text-decoration:none;unicode-bidi:isolate}
 .price-table a:hover{text-decoration:underline;text-underline-offset:3px}
+/* The usual ring of the keyboard can't be seen on the color of our own row. */
+.price-table tr[data-ours=true]{--tm-focusRing:var(--price-ours-text)}
 .price-table tr[data-ours=true]>*{border-color:transparent;background:var(--price-ours);color:var(--price-ours-text)}
 .price-table tr[data-ours=true] small{color:inherit;opacity:.85}
 .price-table tr[data-ours=true]>:first-child{border-start-start-radius:14px;border-end-start-radius:14px}

@@ -87,6 +87,27 @@ function describePrices() {
     expect(place?.y).toBeLessThan(phone.height)
   })
 
+  test.each(['/compare', '/pricing'])(
+    'on %s, the ring of the keyboard is as readable as the words of our own row',
+    async function showsRing(address) {
+      await page.goto(`${site.address}${address}`)
+
+      const ourPrice = page.locator('.price-table [data-ours=true] a')
+
+      await ourPrice.focus()
+
+      const { ring, words } = await ourPrice.evaluate(
+        function readColors(link) {
+          const { outlineColor, color } = getComputedStyle(link)
+
+          return { ring: outlineColor, words: color }
+        },
+      )
+
+      expect(ring).toBe(words)
+    },
+  )
+
   test.each([320, 390, 768, 1440])(
     'at %i wide, no price is cut off at the side, also from right to left',
     async function fits(width) {
