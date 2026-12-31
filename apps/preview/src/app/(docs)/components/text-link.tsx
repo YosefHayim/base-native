@@ -1,4 +1,4 @@
-// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/text-link.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { textLinkPlayground } from '@/docs/playgrounds/words-and-labels/text-link'

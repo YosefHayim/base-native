@@ -1,4 +1,4 @@
-// Written by built-site/catalogue-files.mjs, never by hand.
+// Written by `pnpm --filter preview facts`, never by hand.
 import type { ComponentType } from 'react'
 import { AccordionCardPicture } from '@/docs/card-pictures/layout/accordion-card-picture'
 import { AccountSwitcherCardPicture } from '@/docs/card-pictures/people/account-switcher-card-picture'

@@ -3,7 +3,7 @@
 import { Component, type ReactNode } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 
-// eslint-disable-next-line import/no-unresolved -- fill-new-app.mjs writes it.
+// eslint-disable-next-line import/no-unresolved -- fill-new-app.ts writes it.
 import { showcases } from './showcases'
 
 interface ProblemEdgeProps {

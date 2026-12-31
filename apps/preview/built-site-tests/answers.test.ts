@@ -1,0 +1,170 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import type { Page } from 'playwright'
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+
+import { listPagesForSearch } from '../build-steps/built-pages.ts'
+import type { BuiltSite } from '../build-steps/open-built-site.ts'
+import { builtFolder, openBuiltSite } from '../build-steps/open-built-site.ts'
+
+const copyFolder = fileURLToPath(new URL('../src/copy', import.meta.url))
+const NAME_MARK = '`'
+const COUNTED_WORD = ' components'
+
+interface ComponentAnswers {
+  goodFor: string
+  betterElsewhere: string
+  realData: string
+  realDataCode?: string
+  links: Record<string, string>
+}
+
+interface AnsweredComponent {
+  name: string
+  answers: ComponentAnswers
+}
+
+let site: BuiltSite
+let page: Page
+
+async function openSite() {
+  site = await openBuiltSite()
+
+  const context = await site.browser.newContext({ javaScriptEnabled: false })
+  page = await context.newPage()
+}
+
+async function closeSite() {
+  await site.close()
+}
+
+function listAnsweredComponents() {
+  const answered: AnsweredComponent[] = []
+
+  for (const fileName of readdirSync(copyFolder)) {
+    const copy: { answers?: ComponentAnswers } = JSON.parse(
+      readFileSync(`${copyFolder}/${fileName}`, 'utf8'),
+    )
+
+    // Some components have answers of their own, such as those of a chat.
+    if (copy.answers?.goodFor != null) {
+      answered.push({
+        name: fileName.replace('.json', ''),
+        answers: copy.answers,
+      })
+    }
+  }
+
+  return answered
+}
+
+// The marks around a name are for the page, it does not show them.
+function writeAsShown(answer: string) {
+  return answer.replaceAll(NAME_MARK, '')
+}
+
+// The numbers in front of the word "components".
+function listWrittenCounts(text: string) {
+  const textsBeforeWord = text.split(COUNTED_WORD).slice(0, -1)
+
+  return textsBeforeWord
+    .map(function readLastWord(textBefore) {
+      const lastWord = textBefore.replaceAll('\n', ' ').split(' ').at(-1)
+
+      return Number(lastWord)
+    })
+    .filter(function isCount(writtenCount) {
+      return writtenCount > 0
+    })
+}
+
+function describeAnswers() {
+  beforeAll(openSite)
+  afterAll(closeSite)
+
+  test('a component with answers shows them to everybody who opens its page, also without scripts', async function showsAnswers() {
+    for (const { name, answers } of listAnsweredComponents()) {
+      const { goodFor, betterElsewhere, realData, realDataCode } = answers
+
+      await page.goto(`${site.address}/components/${name}`)
+
+      const shownWords = await page.getByTestId('answer-words').allInnerTexts()
+
+      expect(shownWords, name).toEqual(
+        [goodFor, betterElsewhere, realData].map(writeAsShown),
+      )
+
+      if (realDataCode != null) {
+        const code = page.getByTestId('answer').getByTestId('code')
+
+        expect(await code.textContent(), name).toBe(realDataCode)
+      }
+    }
+  })
+
+  test('a component without answers shows no empty part for them', async function leavesPartOut() {
+    await page.goto(`${site.address}/components/button`)
+
+    expect(await page.locator('#answers').count()).toBe(0)
+  })
+
+  test('the text for assistants has the answers of its page', function tellsAssistants() {
+    for (const { name, answers } of listAnsweredComponents()) {
+      const { goodFor, betterElsewhere, realData, realDataCode } = answers
+      const text = readFileSync(`${builtFolder}/components/${name}.md`, 'utf8')
+
+      if (realDataCode != null) {
+        expect(text, name).toContain(realDataCode)
+      }
+
+      for (const answer of [goodFor, betterElsewhere, realData]) {
+        for (const words of answer.split(NAME_MARK)) {
+          expect(text, name).toContain(words)
+        }
+      }
+
+      for (const linkedName of Object.keys(answers.links)) {
+        expect(text, name).toContain(`[${linkedName}](https://`)
+      }
+    }
+  })
+
+  test('the site says one number of components everywhere', async function saysOneNumber() {
+    const assistantTexts = readdirSync(`${builtFolder}/components`).filter(
+      function isAssistantText(fileName) {
+        return fileName.endsWith('.md')
+      },
+    )
+    const texts = [readFileSync(`${builtFolder}/llms.txt`, 'utf8')]
+
+    const pagesForSearch = await listPagesForSearch()
+    const pagesAboutTheKit = pagesForSearch.filter(function isAboutTheKit({
+      address,
+    }) {
+      return address.startsWith('/components/') == false
+    })
+
+    for (const { address } of pagesAboutTheKit) {
+      await page.goto(`${site.address}${address}`)
+
+      const description = page.locator('meta[name="description"]')
+
+      texts.push(await page.locator('body').innerText())
+
+      const descriptionText = await description.getAttribute('content')
+
+      if (descriptionText == null) {
+        throw new Error(`The page ${address} has no description`)
+      }
+
+      texts.push(descriptionText)
+    }
+
+    const writtenCounts = texts.flatMap(listWrittenCounts)
+
+    expect(writtenCounts.length).toBeGreaterThan(0)
+    expect([...new Set(writtenCounts)]).toEqual([assistantTexts.length])
+  })
+}
+
+describe('what a page answers', { timeout: 60_000 }, describeAnswers)

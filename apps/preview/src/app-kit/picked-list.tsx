@@ -4,7 +4,7 @@ import { Button } from 'touchmade/button'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Icon, type IconName } from 'touchmade/icon'
-import { kitComponents, kitScreens } from 'touchmade/kit-command/kit-list.mjs'
+import { kitComponents, kitScreens } from 'touchmade-command/kit-list.mjs'
 
 import copy from '@/copy/app-kit.json'
 import { docsColors } from '@/docs/theme/docs-colors'

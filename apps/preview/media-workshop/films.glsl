@@ -8,7 +8,7 @@ uniform vec2 pictureSize;
 uniform float time;
 uniform int film;
 
-// The marble film only: worked out for each picture in films-choreography.mjs.
+// The marble film only: worked out for each picture in films-choreography.ts.
 uniform vec3 marble;
 uniform float marbleSquash;
 uniform float marbleTurn;

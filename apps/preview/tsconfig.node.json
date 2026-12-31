@@ -1,0 +1,33 @@
+{
+  // What runs in Node: the build steps, the tools and the tests.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    // Node runs these files by removing the types, so no syntax may need more.
+    "erasableSyntaxOnly": true,
+    // Metro and Babel only read plain JavaScript, so those scripts stay .js.
+    "checkJs": true
+  },
+  "include": [
+    "metro.config.js",
+    "babel.config.js",
+    "metro-helpers",
+    "build-steps",
+    "built-site-tests",
+    "scripts",
+    "new-app/**/*.ts",
+    "new-app/**/*.mts",
+    "media-workshop",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.d.ts",
+    "vitest.config.mts",
+    "environment.d.ts",
+    // TypeScript passes over a folder that starts with a dot, unless it is named
+    // with its files.
+    ".storybook/**/*.ts",
+    ".rnstorybook/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}
