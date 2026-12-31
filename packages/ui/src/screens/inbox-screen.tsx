@@ -7,7 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { SearchBar } from '../fields/search-bar'
@@ -183,8 +183,6 @@ export function InboxScreen({
     </KeyboardAvoidingView>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

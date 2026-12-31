@@ -1,6 +1,7 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
-import { GroundShadow, SHADE, Surface } from './illustration-light'
+import { SHADE } from '../design/light-and-shade'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readJump,

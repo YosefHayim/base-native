@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   breathingLongFlap,
   breathingShortFlap,
@@ -35,7 +36,7 @@ import {
   TAG_TEXT,
   TAPE,
 } from './illustration-box-outlines'
-import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   Drawing,
   type IllustrationScene,

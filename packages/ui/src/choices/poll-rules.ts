@@ -1,3 +1,4 @@
+import { SECONDS_IN_MINUTE } from '../dates-and-times/time-units'
 import type { DrawnPerson } from '../people/people-description'
 import type { PollWords } from './poll-words'
 
@@ -39,8 +40,7 @@ interface UnroundedShare {
   leftover: number
 }
 
-const MINUTE = 60
-const HOUR = 60 * MINUTE
+const HOUR = 60 * SECONDS_IN_MINUTE
 const DAY = 24 * HOUR
 
 export function chooseOption({
@@ -159,8 +159,8 @@ export function formatTimeLeft(
     return words.hoursLeft(hoursLeft)
   }
 
-  if (secondsLeft >= MINUTE) {
-    const minutesLeft = Math.floor(secondsLeft / MINUTE)
+  if (secondsLeft >= SECONDS_IN_MINUTE) {
+    const minutesLeft = Math.floor(secondsLeft / SECONDS_IN_MINUTE)
 
     return words.minutesLeft(minutesLeft)
   }

@@ -1,3 +1,5 @@
+import { FULL_TURN } from '../motion/angles'
+
 export interface Point {
   x: number
   y: number
@@ -17,8 +19,6 @@ export interface Disc extends Point {
 interface RoundedBox extends Box {
   corner: number
 }
-
-const FULL_TURN = Math.PI * 2
 
 // How far a curve's handle stands from its end, so that four curves make a circle.
 const CIRCLE_HANDLE = 0.5523

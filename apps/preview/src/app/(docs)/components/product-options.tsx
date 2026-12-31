@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/product-options.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { productOptionsPlayground } from '@/docs/playgrounds/shop/product-options'

@@ -1,3 +1,5 @@
+import { FULL_TURN } from '../motion/angles'
+
 interface OutlinePlace {
   share: number
   width: number
@@ -9,8 +11,6 @@ interface Stretch {
   from: number
   to: number
 }
-
-const FULL_TURN = 2 * Math.PI
 
 // Keeps the part after the whole turns: 1.25 and -0.75 are both 0.25.
 export function wrapShare(share: number): number {

@@ -1,6 +1,7 @@
 import type { CalendarSpan } from './calendar-days'
 import { isPeriodAllowed } from './calendar-periods'
 import { findClosestTime, listAllowedTimes } from './time-picker-rules'
+import { MINUTES_IN_HOUR } from './time-units'
 
 export interface DateLimits {
   minDate?: Date
@@ -11,7 +12,6 @@ export interface MomentLimits extends DateLimits {
   minuteStep: number
 }
 
-const MINUTES_IN_HOUR = 60
 const MIDNIGHT = 0
 
 export function readTimeOfDay(moment: Date): number {

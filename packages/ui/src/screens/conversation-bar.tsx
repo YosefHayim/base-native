@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -103,8 +103,6 @@ function BarButton({ icon, label, onPress }: BarButtonProps) {
     </Pressable>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

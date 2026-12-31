@@ -1,5 +1,5 @@
-import type { PossibleCutter } from './button-note-edges'
-import type { MeasuredView } from './button-note-room'
+import type { PossibleCutter } from './button-note-cutter-rules'
+import type { MeasuredView } from './button-note-room-places'
 
 declare const document: { body: MeasuredView; documentElement: MeasuredView }
 

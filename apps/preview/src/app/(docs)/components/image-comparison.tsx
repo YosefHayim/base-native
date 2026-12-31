@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/image-comparison.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { imageComparisonPlayground } from '@/docs/playgrounds/media/image-comparison'

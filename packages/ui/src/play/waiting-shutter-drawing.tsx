@@ -12,6 +12,7 @@ import Svg, {
 
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 
 // The metal slats, from the box at the top down to the bar with the grip.
 export function ShutterSlats() {
@@ -118,10 +119,6 @@ export const BAR_HEIGHT = 20
 
 const SLAT_HEIGHT = 22
 
-// Light and shade are the same in every design: they only make its colors
-// lighter or darker.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 const BAR_EDGE = 'rgba(0, 0, 0, 0.3)'
 
 function createStyles(design: Design) {

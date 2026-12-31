@@ -7,6 +7,7 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
+import { LIGHT } from '../design/light-and-shade'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
@@ -151,7 +152,6 @@ export function Gloss({ sway }: GlossProps) {
 // The surface of an instant print is the same in a light and a dark app.
 export const CHEMISTRY = '#8b978f'
 const PALE_CHEMISTRY = '#a3ada4'
-const LIGHT = '#ffffff'
 const NO_COLOR = '#808080'
 const WARM_CAST = '#ffd3a1'
 const WANDER_MILLISECONDS = 2600

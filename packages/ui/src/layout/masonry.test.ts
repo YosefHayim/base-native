@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isNearWindow, placeBlocks, readColumnCount } from './masonry-layout'
+import { isNearWindow, placeBlocks, readColumnCount } from './masonry-places'
 
 const grid = { columnCount: 2, columnWidth: 100, gap: 10 }
 const blocks = [

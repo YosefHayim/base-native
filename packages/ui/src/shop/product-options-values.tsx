@@ -7,6 +7,7 @@ import {
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRadioKeys } from '../hooks/use-radio-keys'
@@ -96,7 +97,6 @@ interface RowRoom {
 
 // A phone, before the real width is known.
 const WIDTH_BEFORE_MEASURED = 320
-const TOUCH_SIZE = 44
 const CHIP_GAP = 8
 const SWATCH_GAP = 4
 const LETTER_WIDTH = 9
@@ -104,7 +104,7 @@ const CHIP_PADDING = 8
 
 function readMostInARow({ width, layout, values }: RowRoom): number {
   if (layout == 'swatches') {
-    return Math.floor((width + SWATCH_GAP) / (TOUCH_SIZE + SWATCH_GAP))
+    return Math.floor((width + SWATCH_GAP) / (TOUCH_SIDE + SWATCH_GAP))
   }
 
   let mostLetters = 0
@@ -114,7 +114,7 @@ function readMostInARow({ width, layout, values }: RowRoom): number {
   }
 
   const chipWidth = Math.max(
-    TOUCH_SIZE,
+    TOUCH_SIDE,
     mostLetters * LETTER_WIDTH + CHIP_PADDING * 2,
   )
 
@@ -317,23 +317,23 @@ function createStyles(design: Design) {
     swatchRow: {
       alignSelf: 'flex-start',
       gap: SWATCH_GAP,
-      marginStart: -(TOUCH_SIZE - SWATCH_SIZE) / 2,
+      marginStart: -(TOUCH_SIDE - SWATCH_SIZE) / 2,
     },
     place: {
       flex: 1,
       minWidth: 0,
       maxWidth: 132,
-      height: Math.max(TOUCH_SIZE, design.controlHeight),
+      height: Math.max(TOUCH_SIDE, design.controlHeight),
       borderRadius: design.radiusMedium,
     },
     swatchPlace: {
       flexGrow: 0,
       flexShrink: 0,
-      flexBasis: TOUCH_SIZE,
-      height: TOUCH_SIZE,
+      flexBasis: TOUCH_SIDE,
+      height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: TOUCH_SIZE / 2,
+      borderRadius: TOUCH_SIDE / 2,
     },
     swatch: {
       width: SWATCH_SIZE,

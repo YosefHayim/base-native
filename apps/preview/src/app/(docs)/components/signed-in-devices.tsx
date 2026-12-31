@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/signed-in-devices.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { signedInDevicesPlayground } from '@/docs/playgrounds/lists-and-tables/signed-in-devices'

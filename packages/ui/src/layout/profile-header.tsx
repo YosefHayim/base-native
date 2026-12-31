@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import { StatusButton } from '../buttons/status-button'
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -270,7 +271,6 @@ function ignorePress() {}
 const NO_ACTIONS: readonly ProfileHeaderAction[] = []
 const TRACK = { stepWidth: 11, gap: 3 }
 const TRACK_THICKNESS = 4
-const TOUCH_HEIGHT = 44
 // With less room than this, the button moves below the title.
 const WORDS_COMFORT_WIDTH = 124
 const PANEL_WIDTH = 248
@@ -297,7 +297,7 @@ function createStyles(design: Design) {
       flexShrink: 1,
     },
     state: {
-      minHeight: TOUCH_HEIGHT,
+      minHeight: TOUCH_SIDE,
       flexDirection: 'row',
       alignItems: 'center',
       gap: design.actionGap,
@@ -421,8 +421,8 @@ function createStyles(design: Design) {
       marginEnd: 2,
     },
     more: {
-      width: TOUCH_HEIGHT,
-      minHeight: TOUCH_HEIGHT,
+      width: TOUCH_SIDE,
+      minHeight: TOUCH_SIDE,
       alignItems: 'flex-end',
     },
   })

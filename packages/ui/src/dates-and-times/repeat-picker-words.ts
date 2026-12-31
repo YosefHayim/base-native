@@ -6,7 +6,7 @@ import {
   readWeekDay,
   readWeekdayPlace,
 } from './repeat-picker-rules'
-import { DAYS_IN_WEEK } from './week-strip-days'
+import { DAYS_IN_WEEK } from './time-units'
 import { WEEK_DAYS, type WeekDay } from './weekly-hours-rules'
 
 // The app's list of words knows the words of the controls it uses, and no others.

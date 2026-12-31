@@ -1,6 +1,5 @@
 import { Image, StyleSheet, View } from 'react-native'
-
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing, TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -140,11 +139,10 @@ function AttachedFile({
   )
 }
 
-const SMALLEST_TOUCH_AREA = 44
 const PANEL_PADDING = 4
 
 function readTouchArea(design: Design): number {
-  return Math.max(SMALLEST_TOUCH_AREA, design.controlHeight)
+  return Math.max(TOUCH_SIDE, design.controlHeight)
 }
 
 function readLineHeight(design: Design): number {

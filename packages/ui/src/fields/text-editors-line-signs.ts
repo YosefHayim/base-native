@@ -1,3 +1,5 @@
+import { DIGITS } from '../words-and-labels/characters'
+
 export type EditorLineFormat =
   'heading' | 'bulletList' | 'orderedList' | 'quote'
 
@@ -20,7 +22,6 @@ interface FoundSign {
   count: number
 }
 
-const DIGITS = '0123456789'
 const BULLETS = ['- ', '* ', '+ ']
 const OPEN_TASK = '[ ] '
 const DONE_TASKS = ['[x] ', '[X] ']

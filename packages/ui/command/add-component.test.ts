@@ -80,8 +80,8 @@ function listsTheButtonAndItsLocalImports() {
 function listsTheWebVersionOfAFile() {
   const fileNames = listFileNames('thumb-menu')
 
-  expect(fileNames).toContain('thumb-menu-page.ts')
-  expect(fileNames).toContain('thumb-menu-page.web.ts')
+  expect(fileNames).toContain('thumb-menu-page-events.ts')
+  expect(fileNames).toContain('thumb-menu-page-events.web.ts')
 }
 
 function copiesTheButtonIntoTheDestination() {

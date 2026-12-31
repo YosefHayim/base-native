@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { G, Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
-import { Glow, GroundShadow, LIGHT, Surface } from './illustration-light'
+import { LIGHT } from '../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from './illustration-light'
 import {
   failingGrille,
   failingTap,

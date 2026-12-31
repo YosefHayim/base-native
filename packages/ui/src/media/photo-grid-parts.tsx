@@ -37,6 +37,7 @@ import { Text } from '../words-and-labels/text'
 import { useWheel } from './image-cropper-wheel'
 import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
 import { PhotoLayer } from './photo-grid-layer'
+import { useGridPinch } from './photo-grid-pinch'
 import {
   findDayAt,
   findNearestPhoto,
@@ -44,8 +45,7 @@ import {
   type PlacedDay,
   placePhotos,
   walkPhotos,
-} from './photo-grid-layout'
-import { useGridPinch } from './photo-grid-pinch'
+} from './photo-grid-places'
 import type { PhotoGridToolbar } from './photo-grid-toolbar'
 import { englishPhotoGridWords, type PhotoGridWords } from './photo-grid-words'
 import { pickNextColumns } from './photo-grid-zoom'

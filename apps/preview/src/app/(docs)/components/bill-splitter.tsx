@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/bill-splitter.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { billSplitterPlayground } from '@/docs/playgrounds/shop/bill-splitter'

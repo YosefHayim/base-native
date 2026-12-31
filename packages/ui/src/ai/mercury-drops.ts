@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { FULL_TURN } from '../motion/angles'
 import {
   type Drop,
   drawMetal,
@@ -40,7 +41,6 @@ export interface Puddle {
 export const SHEET_SIDE = 2600
 
 const MIDDLE = SHEET_SIDE / 2
-const FULL_TURN = Math.PI * 2
 // The moment that shows each state best when nothing may move.
 const STILL_SECONDS = { idle: 1, listening: 1.16, thinking: 3.6, speaking: 1 }
 const STILL_LEVEL = 0.6

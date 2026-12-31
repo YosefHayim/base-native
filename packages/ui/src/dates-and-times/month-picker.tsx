@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native'
-
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing, TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { CHOICE_HEIGHT } from './month-picker-grid'
 import { SharedMonthPickerLooks } from './month-picker-looks'
@@ -19,8 +18,6 @@ export function MonthPicker(settings: MonthPickerProps) {
     </SharedMonthPickerLooks.Provider>
   )
 }
-
-const TOUCH_SIDE = 44
 
 // The pieces of the picker read these looks by their names.
 /* eslint-disable react-native/no-unused-styles */

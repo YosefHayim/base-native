@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import { PEG_ACROSS, PEG_DOWN, type RopeShape } from './price-tug-rope'
 
 export interface DyedPart {
@@ -180,10 +181,6 @@ function Knot({ across, down, color }: KnotProps) {
 const ROPE_WIDTH = 6.5
 const COIL_RADIUS = 10.5
 const PEG_RADIUS = 5
-
-// Light and shade on a real rope stay white and black in both themes.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const STRANDS = [
   { down: -2, dashOffset: 0 },

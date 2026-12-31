@@ -1,6 +1,6 @@
+import { DAYS_IN_WEEK } from '../dates-and-times/time-units'
 import {
   addDays,
-  DAYS_IN_WEEK,
   readDayKey,
   startOfWeek,
 } from '../dates-and-times/week-strip-days'

@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/scatter-chart.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { scatterChartPlayground } from '@/docs/playgrounds/charts/scatter-chart'
