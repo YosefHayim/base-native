@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { FieldError } from 'touchmade/field'
@@ -9,6 +9,7 @@ import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/keyboard-form.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
+import { useWidthOfScreen } from '@/docs/window/width-of-screen'
 
 const POSTCODE_LENGTH = 8
 const WIDEST_PHONE = 640
@@ -119,9 +120,9 @@ function pickSaveLabel(isSaved: boolean) {
 
 // A computer has no keyboard on the screen, so the page draws one.
 function DrawnKeyboard({ isShown }: { isShown: boolean }) {
-  const { width } = useWindowDimensions()
+  const screenWidth = useWidthOfScreen()
 
-  if (isShown == false || width < WIDEST_PHONE) {
+  if (isShown == false || screenWidth < WIDEST_PHONE) {
     return null
   }
 
