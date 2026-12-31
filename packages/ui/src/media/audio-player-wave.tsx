@@ -16,6 +16,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -323,64 +324,66 @@ export function AudioPlayerWave({
   }
 
   return (
-    <View {...frameTouches}>
-      <View
-        {...pictureTouches}
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        aria-disabled={disabled}
-        accessible={true}
-        aria-valuemax={Math.round(seconds)}
-        aria-valuemin={0}
-        aria-valuenow={Math.round(position)}
-        aria-valuetext={valueText}
-        onAccessibilityAction={seekByScreenReader}
-        onBlur={hideFocus}
-        onFocus={showFocus}
-        onKeyDown={seekByKey}
-        onLayout={rememberWidth}
-        style={[styles.track, isFocused && styles.focused]}
-        tabIndex={0}
-      >
-        <View aria-hidden={true} pointerEvents="none" style={styles.drawing}>
-          <WaveBars
-            barWidth={sizes.barWidth}
-            color={design.switchTrack}
-            outline={outline}
-            width={width}
-          />
-
-          <View style={[styles.played, { width: playedWidth }]}>
+    <BackSwipeHold disabled={disabled}>
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          accessible={true}
+          aria-valuemax={Math.round(seconds)}
+          aria-valuemin={0}
+          aria-valuenow={Math.round(position)}
+          aria-valuetext={valueText}
+          onAccessibilityAction={seekByScreenReader}
+          onBlur={hideFocus}
+          onFocus={showFocus}
+          onKeyDown={seekByKey}
+          onLayout={rememberWidth}
+          style={[styles.track, isFocused && styles.focused]}
+          tabIndex={0}
+        >
+          <View aria-hidden={true} pointerEvents="none" style={styles.drawing}>
             <WaveBars
               barWidth={sizes.barWidth}
-              color={design.primary}
+              color={design.switchTrack}
               outline={outline}
               width={width}
             />
-          </View>
 
-          {width > 0 && (
-            <View
-              style={[
-                styles.head,
-                scrub != null && styles.heldHead,
-                { start: playedWidth },
-              ]}
-            />
-          )}
-
-          {chapters.map(function markChapter(chapter) {
-            return (
-              <ChapterMark
-                key={chapter.id}
-                place={findChapterPlace(chapter, view, width)}
+            <View style={[styles.played, { width: playedWidth }]}>
+              <WaveBars
+                barWidth={sizes.barWidth}
+                color={design.primary}
+                outline={outline}
+                width={width}
               />
-            )
-          })}
+            </View>
+
+            {width > 0 && (
+              <View
+                style={[
+                  styles.head,
+                  scrub != null && styles.heldHead,
+                  { start: playedWidth },
+                ]}
+              />
+            )}
+
+            {chapters.map(function markChapter(chapter) {
+              return (
+                <ChapterMark
+                  key={chapter.id}
+                  place={findChapterPlace(chapter, view, width)}
+                />
+              )
+            })}
+          </View>
         </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 

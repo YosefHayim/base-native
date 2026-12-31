@@ -20,6 +20,7 @@ import {
   type IncomingCallWords,
   useIncomingCallWords,
 } from './incoming-call-screen-words'
+import { useKeyboardFit } from './keyboard-fit'
 import { QuickReplies } from './quick-replies'
 import { ScreenButton } from './screen-button'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
@@ -87,6 +88,7 @@ function OneIncomingCall({
   const [ownReply, setOwnReply] = useState('')
   const [sentReply, setSentReply] = useState<string | null>(null)
   const [callerHeight, setCallerHeight] = useState<number | null>(null)
+  const { keyboardOffset, bottomRoom } = useKeyboardFit(insets.bottom)
   // On a small phone half a face over the answers would only be in the way.
   const hasRoomForFace =
     callerHeight == null || callerHeight >= HEIGHT_WITH_FACE
@@ -166,7 +168,7 @@ function OneIncomingCall({
     <KeyboardAvoidingView
       behavior="padding"
       // The keyboard covers the home line, so its room isn't kept twice.
-      keyboardVerticalOffset={-insets.bottom}
+      keyboardVerticalOffset={keyboardOffset}
       style={[
         styles.screen,
         hasPicture && styles.darkRoom,
@@ -222,7 +224,7 @@ function OneIncomingCall({
         )}
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + 20 }]}>
+      <View style={[styles.footer, { paddingBottom: bottomRoom + 20 }]}>
         {problem != null && (
           <Text
             role="alert"

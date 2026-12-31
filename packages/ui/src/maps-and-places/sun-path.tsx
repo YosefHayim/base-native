@@ -12,6 +12,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { type Direction, useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useGlidingMinute } from '../hooks/use-gliding-minute'
 import { useMinuteSlider } from '../hooks/use-minute-slider'
@@ -171,50 +172,54 @@ export function SunPath({
   } as const
 
   return (
-    <View style={[styles.root, style]} {...frameTouches}>
-      <View
-        accessible
-        onLayout={rememberWidth}
-        style={[styles.sky, { height }, isDraggable && styles.skyWithDrag]}
-        {...(isDraggable && sliderSettings)}
-        {...(isDraggable == false && pictureSettings)}
-      >
-        <View style={[styles.still, direction == 'rtl' && styles.mirrored]}>
-          <SunPathSky
-            marks={allMarks}
-            minute={shownMinute}
-            plan={plan}
-            sunRadius={sunRadius}
-          />
-        </View>
-
+    <BackSwipeHold disabled={isDraggable == false}>
+      <View style={[styles.root, style]} {...frameTouches}>
         <View
-          style={[
-            styles.time,
-            { start: placeTimeStart(placeAcross(shownMinute, width), width) },
-          ]}
+          accessible
+          onLayout={rememberWidth}
+          style={[styles.sky, { height }, isDraggable && styles.skyWithDrag]}
+          {...(isDraggable && sliderSettings)}
+          {...(isDraggable == false && pictureSettings)}
         >
-          <MovingNumber
-            effect={numberEffect}
-            numberOfLines={1}
+          <View style={[styles.still, direction == 'rtl' && styles.mirrored]}>
+            <SunPathSky
+              marks={allMarks}
+              minute={shownMinute}
+              plan={plan}
+              sunRadius={sunRadius}
+            />
+          </View>
+
+          <View
             style={[
-              styles.timeWords,
-              { color: pickSkyLight(measureSunHeight(shownMinute, plan)).ink },
+              styles.time,
+              { start: placeTimeStart(placeAcross(shownMinute, width), width) },
             ]}
           >
-            {formatTime(pickWrittenMinute())}
-          </MovingNumber>
+            <MovingNumber
+              effect={numberEffect}
+              numberOfLines={1}
+              style={[
+                styles.timeWords,
+                {
+                  color: pickSkyLight(measureSunHeight(shownMinute, plan)).ink,
+                },
+              ]}
+            >
+              {formatTime(pickWrittenMinute())}
+            </MovingNumber>
+          </View>
         </View>
-      </View>
 
-      <MarkLabels
-        direction={direction}
-        formatTime={formatTime}
-        marks={allMarks}
-        minute={minute}
-        width={width}
-      />
-    </View>
+        <MarkLabels
+          direction={direction}
+          formatTime={formatTime}
+          marks={allMarks}
+          minute={minute}
+          width={width}
+        />
+      </View>
+    </BackSwipeHold>
   )
 }
 

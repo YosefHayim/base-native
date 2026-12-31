@@ -34,6 +34,7 @@ import {
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
+import { readStoryTopRoom, useViewerRoom } from '../overlays/use-viewer-room'
 import { WindowTop } from '../overlays/window-top'
 import { Text } from '../words-and-labels/text'
 import { useIsWatched, useSlideClock } from './story-viewer-clock'
@@ -304,6 +305,9 @@ export function StoryStage({
   const isTurning = touch == 'turn' || isSettling
   const freeCard = pickCardSize(stageSize)
   const isFreeCard = stage == 'screen' && freeCard != null
+  const room = useViewerRoom()
+  const fillsScreen = stage == 'screen' && isFreeCard == false
+  const topRoom = readStoryTopRoom(fillsScreen, room.top)
 
   const progress = useSlideClock({
     slideKey: `${startCount} ${shownStory.id} ${slideId}`,
@@ -747,6 +751,7 @@ export function StoryStage({
                   place={storyPlace}
                   slide={pickOpenSlide(story, openSlides, seenBefore)}
                   story={story}
+                  topRoom={topRoom}
                   turn={turn}
                 />
               )
@@ -760,6 +765,7 @@ export function StoryStage({
                 progress={pickLineProgress()}
                 slide={shownSlide}
                 story={story}
+                topRoom={topRoom}
                 turn={turn}
                 wordsOpacity={wordsOpacity}
               />
@@ -768,7 +774,9 @@ export function StoryStage({
         </View>
 
         {/* Outside the faces: a face that turns away would take the focus. */}
-        <Animated.View style={[buttonsStyle, { opacity: wordsOpacity }]}>
+        <Animated.View
+          style={[buttonsStyle, { opacity: wordsOpacity, marginTop: topRoom }]}
+        >
           {renderButtons({
             words,
             canPause: isMotionReduced == false,

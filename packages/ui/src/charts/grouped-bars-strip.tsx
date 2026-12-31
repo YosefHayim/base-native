@@ -12,6 +12,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
+import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { CHANGE_MILLISECONDS, glideEase } from '../hooks/use-glide'
@@ -245,58 +246,60 @@ export function GroupedBarsStrip({
   const frameWidth = Animated.subtract(endPlace, startPlace)
 
   return (
-    <View {...frameTouches}>
-      <View {...pictureTouches} style={[styles.strip, { width }]}>
-        <View aria-hidden={true} style={[styles.bars, styles.quietBars]}>
-          <StripBars
-            color={design.mutedForeground}
-            isRightToLeft={isRightToLeft}
-            path={barsPath}
-            width={width}
-          />
-        </View>
-
-        <Animated.View
-          pointerEvents={FRAME_TOUCHES}
-          style={[styles.frame, { start: startPlace, width: frameWidth }]}
-        >
-          <View aria-hidden={true} style={styles.lens}>
-            <Animated.View
-              style={[
-                styles.shownBars,
-                { width, start: Animated.multiply(startPlace, -1) },
-              ]}
-            >
-              <StripBars
-                color={design.primaryInk}
-                isRightToLeft={isRightToLeft}
-                path={barsPath}
-                width={width}
-              />
-            </Animated.View>
+    <BackSwipeHold>
+      <View {...frameTouches}>
+        <View {...pictureTouches} style={[styles.strip, { width }]}>
+          <View aria-hidden={true} style={[styles.bars, styles.quietBars]}>
+            <StripBars
+              color={design.mutedForeground}
+              isRightToLeft={isRightToLeft}
+              path={barsPath}
+              width={width}
+            />
           </View>
 
-          {drawGrip({
-            part: 'both',
-            name: words.span,
-            slot: span.first,
-            written: `${firstLabel} - ${lastLabel}`,
-          })}
-          {drawGrip({
-            part: 'first',
-            name: words.spanStart,
-            slot: span.first,
-            written: firstLabel,
-          })}
-          {drawGrip({
-            part: 'last',
-            name: words.spanEnd,
-            slot: span.last,
-            written: lastLabel,
-          })}
-        </Animated.View>
+          <Animated.View
+            pointerEvents={FRAME_TOUCHES}
+            style={[styles.frame, { start: startPlace, width: frameWidth }]}
+          >
+            <View aria-hidden={true} style={styles.lens}>
+              <Animated.View
+                style={[
+                  styles.shownBars,
+                  { width, start: Animated.multiply(startPlace, -1) },
+                ]}
+              >
+                <StripBars
+                  color={design.primaryInk}
+                  isRightToLeft={isRightToLeft}
+                  path={barsPath}
+                  width={width}
+                />
+              </Animated.View>
+            </View>
+
+            {drawGrip({
+              part: 'both',
+              name: words.span,
+              slot: span.first,
+              written: `${firstLabel} - ${lastLabel}`,
+            })}
+            {drawGrip({
+              part: 'first',
+              name: words.spanStart,
+              slot: span.first,
+              written: firstLabel,
+            })}
+            {drawGrip({
+              part: 'last',
+              name: words.spanEnd,
+              slot: span.last,
+              written: lastLabel,
+            })}
+          </Animated.View>
+        </View>
       </View>
-    </View>
+    </BackSwipeHold>
   )
 }
 
