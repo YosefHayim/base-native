@@ -20,6 +20,7 @@
 - `TooltipTrigger` and `ContextMenuTrigger` take `asChild`, to go around a button or a row without a button of their own.
 - `style` on `Tooltip` now styles the box around the trigger. Style the bubble on `TooltipContent`.
 - `AvatarImage` shows a photo of the app too: `src={require('./maya.webp')}`.
+- `Avatar` shows that a person pays: `plan="Pro"` with a mark, a ring or a label. A trial, a failed payment and an ended plan show only with `ownPicture`. An avatar that you copied before needs `npx touchmade add avatar --overwrite` to draw it.
 - `DirectionProvider` turns the layout on phones too, not only on the web.
 - On Android, hidden measuring texts no longer show as black text.
 - Some files under `touchmade/parts/` have new names, such as `status-button-places` in place of `status-button-pose`, and some no longer export a value that is now shared, such as `PRESS_AREA`. If a copied component no longer finds one, add it again with `--overwrite`. That replaces your changes in that file, so save them first.

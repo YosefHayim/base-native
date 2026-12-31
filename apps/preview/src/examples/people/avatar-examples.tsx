@@ -7,6 +7,9 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
+  type PlanForm,
+  type PlanShape,
+  type PlanState,
   type Presence,
 } from 'touchmade/avatar'
 import { cutPeople } from 'touchmade/people-cut'
@@ -90,6 +93,117 @@ function showPresenceSize(size: (typeof AVATAR_SIZES)[number]) {
       presence="busy"
       size={size}
     />
+  )
+}
+
+const PLAN_FORMS: readonly PlanForm[] = ['mark', 'ring', 'label']
+const PLAN_SHAPES: readonly PlanShape[] = ['gem', 'star', 'crown', 'bolt']
+const OWN_PLAN_STATES: readonly PlanState[] = [
+  'team',
+  'trial',
+  'paymentFailed',
+  'ended',
+]
+
+function showPlanForm(planForm: PlanForm) {
+  return (
+    <Avatar
+      entrance="none"
+      key={planForm}
+      name="Maya Levin"
+      plan={copy.plan}
+      planForm={planForm}
+      size="xl"
+    />
+  )
+}
+
+function showPlanShape(planShape: PlanShape, place: number) {
+  const person = copy.plans[place]
+
+  return (
+    <Avatar
+      entrance="none"
+      key={planShape}
+      name={person?.name}
+      plan={person?.plan}
+      planShape={planShape}
+      size="lg"
+    />
+  )
+}
+
+function showPlanSize(size: (typeof AVATAR_SIZES)[number]) {
+  return (
+    <Avatar
+      entrance="none"
+      key={size}
+      name={copy.badgePerson}
+      plan={copy.plan}
+      planShape="star"
+      presence="online"
+      size={size}
+    />
+  )
+}
+
+function showOwnPlanState(planState: PlanState) {
+  return (
+    <Avatar
+      entrance="none"
+      key={planState}
+      name="Noa Kim"
+      ownPicture
+      plan={copy.plan}
+      planState={planState}
+      size="lg"
+    />
+  )
+}
+
+function PlanExamples() {
+  return (
+    <ExampleGroup note={copy.planNote} title={copy.planTitle}>
+      <ExampleCase
+        api={copy.planFormsApi}
+        name={copy.planFormsName}
+        span="half"
+      >
+        <View style={[styles.people, styles.plans]}>
+          {PLAN_FORMS.map(showPlanForm)}
+        </View>
+      </ExampleCase>
+
+      <ExampleCase
+        api={copy.planShapesApi}
+        name={copy.planShapesName}
+        span="half"
+      >
+        <View style={[styles.people, styles.plans]}>
+          {PLAN_SHAPES.map(showPlanShape)}
+        </View>
+      </ExampleCase>
+
+      <ExampleCase
+        api={copy.planSizesApi}
+        name={copy.planSizesName}
+        span="half"
+      >
+        <View style={[styles.people, styles.sizes]}>
+          {AVATAR_SIZES.map(showPlanSize)}
+        </View>
+      </ExampleCase>
+
+      <ExampleCase
+        api={copy.planStatesApi}
+        name={copy.planStatesName}
+        span="half"
+      >
+        <View style={[styles.people, styles.plans]}>
+          {OWN_PLAN_STATES.map(showOwnPlanState)}
+        </View>
+      </ExampleCase>
+    </ExampleGroup>
   )
 }
 
@@ -187,6 +301,8 @@ export function AvatarExamples() {
           </View>
         </ExampleCase>
       </ExampleGroup>
+
+      <PlanExamples />
     </ExampleBoard>
   )
 }
@@ -194,6 +310,10 @@ export function AvatarExamples() {
 const styles = StyleSheet.create({
   sizes: {
     alignItems: 'center',
+  },
+  // Room for a mark or a label that stands out of the circle.
+  plans: {
+    gap: 16,
   },
   people: {
     flexDirection: 'row',

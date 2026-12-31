@@ -23,9 +23,17 @@ import type { DrawnPerson } from '../people-description'
 import type { PeopleLook } from '../people-look'
 import { type Presence, PresenceMark, usePresenceWords } from '../presence-mark'
 import { AvatarDrawing, type AvatarDrawingFamily } from './drawing'
+import {
+  type AvatarPlanSettings,
+  PlanLayer,
+  type PlanSizes,
+  SharedIsInGroup,
+  type ShownPlanLook,
+  useShownPlan,
+} from './plan-layer'
 import { type AvatarSize, SharedAvatarSize } from './size'
 
-export interface AvatarProps {
+export interface AvatarProps extends AvatarPlanSettings {
   name?: string
   drawing?: AvatarDrawingFamily
   // How they look, such as the hair they chose. A name only gives a neutral face.
@@ -69,6 +77,8 @@ interface AvatarShown {
   presence: Presence | undefined
   // What the mark says by itself, when there is no name to say it after.
   markLabel: string | undefined
+  // Only when this person has one and the one who looks may see it.
+  shownPlan: ShownPlanLook | undefined
 }
 
 const SharedAvatarShown = createContext<AvatarShown>({
@@ -79,6 +89,7 @@ const SharedAvatarShown = createContext<AvatarShown>({
   blinks: true,
   presence: undefined,
   markLabel: undefined,
+  shownPlan: undefined,
 })
 
 export function AvatarCircle({
@@ -94,8 +105,10 @@ export function AvatarCircle({
   presence,
   presenceLabel,
   entrance,
+  ...planSettings
 }: AvatarCircleProps) {
   const design = useDesign()
+  const shownPlan = useShownPlan(planSettings, size)
   const presenceWords = usePresenceWords()
   const chosenEntrance = entrance ?? design.motion.entrance
   let avatarRole: 'img' | undefined
@@ -111,8 +124,12 @@ export function AvatarCircle({
     markLabel = presenceLabel ?? presenceWords[presence]
   }
 
+  if (name != null && shownPlan != null) {
+    spokenName = `${name}, ${shownPlan.spokenPlan}`
+  }
+
   if (name != null && markLabel != null) {
-    spokenName = `${name}, ${markLabel}`
+    spokenName = `${spokenName}, ${markLabel}`
     markLabel = undefined
   }
 
@@ -124,6 +141,7 @@ export function AvatarCircle({
     blinks,
     presence,
     markLabel,
+    shownPlan,
   }
 
   return (
@@ -206,6 +224,51 @@ export function AvatarPresence({
   )
 }
 
+interface AvatarPlanProps extends PlanSizes {
+  avatarSide: number
+  // The gap between the mark and the picture it lies on.
+  haloWidth: number
+  style: StyleProp<ViewStyle>
+}
+
+export function AvatarPlan({ style, ...sizes }: AvatarPlanProps) {
+  const { name, shownPlan } = useContext(SharedAvatarShown)
+  const [wasThereAtFirst] = useState(shownPlan != null)
+  let entrance: EntrancePreset = 'fade'
+
+  if (wasThereAtFirst) {
+    entrance = 'none'
+  }
+
+  if (shownPlan == null) {
+    return null
+  }
+
+  // Without a name, nothing else says the plan.
+  if (name == null) {
+    return (
+      <Entrance pointerEvents="none" preset={entrance} style={style}>
+        <View
+          accessible={true}
+          aria-label={shownPlan.spokenPlan}
+          role="img"
+          style={style}
+        >
+          <PlanLayer {...sizes} plan={shownPlan} />
+        </View>
+      </Entrance>
+    )
+  }
+
+  return (
+    <Entrance pointerEvents="none" preset={entrance} style={style}>
+      <View aria-hidden={true} style={style}>
+        <PlanLayer {...sizes} plan={shownPlan} />
+      </View>
+    </Entrance>
+  )
+}
+
 interface AvatarPhotoProps extends AvatarImageProps {
   // Added until the picture is there.
   loadingStyle: StyleProp<ImageStyle>
@@ -272,11 +335,15 @@ export function AvatarOverlapped({
   children: ReactNode
   overlapStyle: StyleProp<ViewStyle>
 }) {
-  return Children.map(children, function shiftLaterAvatar(child, index) {
-    if (index == 0) {
-      return child
-    }
+  return (
+    <SharedIsInGroup value={true}>
+      {Children.map(children, function shiftLaterAvatar(child, index) {
+        if (index == 0) {
+          return child
+        }
 
-    return <View style={overlapStyle}>{child}</View>
-  })
+        return <View style={overlapStyle}>{child}</View>
+      })}
+    </SharedIsInGroup>
+  )
 }

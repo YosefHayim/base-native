@@ -14,16 +14,20 @@ import {
   AvatarOverlapped,
   AvatarPerson,
   AvatarPhoto,
+  AvatarPlan,
   AvatarPresence,
   type AvatarProps,
   useAvatarSize,
 } from './parts'
+import type { PlanSizes } from './plan-layer'
 import type { AvatarSize } from './size'
 
 export type { DrawnPerson } from '../people-description'
 export type { PeopleLook } from '../people-look'
 export type { Presence } from '../presence-mark'
 export type { AvatarDrawingFamily } from './drawing'
+export type { PlanForm, PlanState } from './plan'
+export type { PlanShape } from './plan-shapes'
 
 interface AvatarFallbackProps {
   children: ReactNode
@@ -68,6 +72,12 @@ export function Avatar({ children, size = 'md', ...settings }: AvatarProps) {
       />
       {children}
       <View style={styles.ring} />
+      <AvatarPlan
+        {...pickPlanSizes(size)}
+        avatarSide={pickAvatarSize(size, design)}
+        haloWidth={design.switchInset}
+        style={styles.plan}
+      />
       <AvatarPresence
         ringWidth={design.switchInset}
         side={readPresenceSide(size)}
@@ -162,6 +172,23 @@ export function pickAvatarSize(size: AvatarSize, design: Design): number {
 
     case 'xl':
       return design.controlHeightLarge * 2
+  }
+}
+
+// The smallest picture shows the mark in place of a label.
+function pickPlanSizes(size: AvatarSize): PlanSizes {
+  switch (size) {
+    case 'sm':
+      return { markSide: 10, labelHeight: 0, labelFontSize: 0 }
+
+    case 'md':
+      return { markSide: 12, labelHeight: 12, labelFontSize: 8 }
+
+    case 'lg':
+      return { markSide: 15, labelHeight: 14, labelFontSize: 9 }
+
+    case 'xl':
+      return { markSide: 24, labelHeight: 21, labelFontSize: 13 }
   }
 }
 
@@ -292,6 +319,11 @@ function createStyles(design: Design) {
       backgroundColor: design.primary,
       borderColor: design.background,
       borderWidth: design.switchInset,
+    },
+    // Below a badge and the presence, so they lie on top of its ring.
+    plan: {
+      ...StyleSheet.absoluteFill,
+      zIndex: RING_LAYER,
     },
     presence: {
       position: 'absolute',

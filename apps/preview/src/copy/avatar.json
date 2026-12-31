@@ -72,6 +72,35 @@
   "presenceApi": "presence=\"online\"",
   "presenceSizesName": "Every size",
   "presenceSizesApi": "presence=\"busy\"\nsize",
+  "planTitle": "Paid plans",
+  "planNote": "Use one form in the whole app. A ring looks like a story that nobody opened yet, so never show both on one screen. There is no check among the shapes, because people read it as verified. A group of avatars shows no plan.",
+  "planFormsName": "A mark, a ring or a label",
+  "planFormsApi": "plan=\"Pro\"\nplanForm=\"ring\"",
+  "planShapesName": "A shape for each plan",
+  "planShapesApi": "planShape=\"crown\"",
+  "planSizesName": "Every size, with presence",
+  "planSizesApi": "plan=\"Pro\"\npresence=\"online\"\nsize",
+  "planStatesName": "Only on your own picture",
+  "planStatesApi": "ownPicture\nplanState=\"trial\"",
+  "plan": "Pro",
+  "plans": [
+    {
+      "name": "Maya Levin",
+      "plan": "Pro"
+    },
+    {
+      "name": "Omar Haddad",
+      "plan": "Team"
+    },
+    {
+      "name": "Elena Rossi",
+      "plan": "Business"
+    },
+    {
+      "name": "Noa Kim",
+      "plan": "Plus"
+    }
+  ],
   "installCommand": "npx touchmade add avatar",
   "manualImport": "import { Avatar } from 'touchmade/avatar'",
   "codeSample": "import { Avatar, AvatarImage } from 'touchmade/avatar'\n\nexport function MemberPicture() {\n  return (\n    <Avatar name=\"Maya Levin\" size=\"lg\">\n      <AvatarImage src=\"https://example.com/maya.jpg\" />\n    </Avatar>\n  )\n}",
@@ -125,6 +154,41 @@
       "name": "Avatar presenceLabel",
       "kind": "string",
       "notes": "Words a screen reader says after the name, in place of the English word."
+    },
+    {
+      "name": "Avatar plan",
+      "kind": "string",
+      "notes": "The plan the person pays for, such as Pro. A screen reader says it after the name. Leave it out until the app knows it: the mark then fades in and nothing moves. Touchmade doesn't ask the store or a server."
+    },
+    {
+      "name": "Avatar planForm",
+      "kind": "mark | ring | label",
+      "notes": "Default mark. A label shows as a mark on the smallest avatar, and a label that is too long is cut off."
+    },
+    {
+      "name": "Avatar planShape",
+      "kind": "gem | star | crown | bolt",
+      "notes": "Default gem. Give each plan its own shape, so nobody needs the color to tell them apart."
+    },
+    {
+      "name": "Avatar planColor",
+      "kind": "string",
+      "notes": "In place of the color of the shape. Write it like #6d4fe6."
+    },
+    {
+      "name": "Avatar planState",
+      "kind": "active | team | trial | paymentFailed | ended",
+      "notes": "Default active. Other people see an active plan or nothing. That somebody's team pays is heard only on their own picture."
+    },
+    {
+      "name": "Avatar ownPicture",
+      "kind": "boolean",
+      "notes": "Default false. True when the person looks at their own picture. Only then a trial, a failed payment and an ended plan show."
+    },
+    {
+      "name": "Avatar planCorner",
+      "kind": "start | end",
+      "notes": "Default end. The upper corner of the plan. Choose the start when an unread number has the end."
     },
     {
       "name": "Avatar entrance",

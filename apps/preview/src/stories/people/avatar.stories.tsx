@@ -2,7 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
-import { Avatar, AvatarFallback, AvatarImage } from 'touchmade/avatar'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarImage,
+} from 'touchmade/avatar'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/avatar.json'
 import { AvatarExamples } from '@/examples/people/avatar-examples'
@@ -186,6 +192,177 @@ async function hearPresence({ canvas }: PlayStep) {
 export const PresenceIsSaidOnce: Story = {
   render: showPresence,
   play: hearPresence,
+}
+
+function showPlansToHear() {
+  return (
+    <View>
+      <Avatar
+        entrance="none"
+        name="Maya Cohen"
+        plan="Pro"
+        presence="online"
+        size="sm"
+      />
+      <Avatar
+        entrance="none"
+        name="Omar Haddad"
+        plan="Pro"
+        planState="paymentFailed"
+      />
+      <Avatar
+        entrance="none"
+        name="Noa Kim"
+        ownPicture
+        plan="Pro"
+        planState="paymentFailed"
+      />
+      <Avatar entrance="none" plan="Pro">
+        <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
+      </Avatar>
+    </View>
+  )
+}
+
+async function hearPlans({ canvas }: PlayStep) {
+  await expect(
+    canvas.getByRole('img', { name: 'Maya Cohen, Pro, Online' }),
+  ).toBeVisible()
+  await expect(canvas.getByRole('img', { name: 'Omar Haddad' })).toBeVisible()
+  await expect(
+    canvas.getByRole('img', { name: 'Noa Kim, Pro, payment failed' }),
+  ).toBeVisible()
+  await expect(canvas.getByRole('img', { name: 'Pro' })).toBeVisible()
+}
+
+export const PlanIsSaidWithNameAndPresence: Story = {
+  render: showPlansToHear,
+  play: hearPlans,
+}
+
+const EVERY_SIZE = ['sm', 'md', 'lg', 'xl'] as const
+const EVERY_FORM = ['mark', 'ring', 'label'] as const
+const LONG_PLAN = 'Professional teacher'
+
+function showPaidAndOnline() {
+  return (
+    <View style={{ gap: 40, padding: 40 }}>
+      {EVERY_FORM.map(function showForm(planForm) {
+        return EVERY_SIZE.map(function showSize(size) {
+          return (
+            <Avatar
+              entrance="none"
+              key={size}
+              name={`${planForm} ${size}`}
+              plan={LONG_PLAN}
+              planForm={planForm}
+              presence="online"
+              size={size}
+            />
+          )
+        })
+      })}
+    </View>
+  )
+}
+
+function showPaidAndOnlineRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      {showPaidAndOnline()}
+    </DirectionProvider>
+  )
+}
+
+// The presence is the last drawing, and the plan lies in the layer before it.
+async function findBothMarks({ canvas }: PlayStep) {
+  const avatars = canvas.getAllByRole('img')
+
+  await expect(avatars).toHaveLength(EVERY_FORM.length * EVERY_SIZE.length)
+
+  for (const avatar of avatars) {
+    const presenceBox = avatar.lastElementChild?.getBoundingClientRect()
+    const planLayer = avatar.lastElementChild?.previousElementSibling
+    const planBox =
+      planLayer?.firstElementChild?.lastElementChild?.getBoundingClientRect()
+    const avatarHeight = avatar.getBoundingClientRect().height
+
+    await expect(planBox?.width).toBeGreaterThan(0)
+    await expect(planBox?.bottom).toBeLessThanOrEqual(presenceBox?.top ?? 0)
+    await expect(planBox?.height).toBeLessThan(avatarHeight)
+  }
+}
+
+export const PaidAndOnlineNeverCoverEachOther: Story = {
+  render: showPaidAndOnline,
+  play: findBothMarks,
+}
+
+export const PaidAndOnlineRightToLeft: Story = {
+  render: showPaidAndOnlineRightToLeft,
+  play: findBothMarks,
+}
+
+function PlanThatArrivesLater() {
+  const [plan, setPlan] = useState<string>()
+
+  function receivePlan() {
+    setPlan('Pro')
+  }
+
+  return (
+    <View style={{ flexDirection: 'row' }}>
+      <Avatar entrance="none" name="Maya Levin" plan={plan} planForm="ring" />
+      <Pressable accessibilityRole="button" onPress={receivePlan}>
+        <Text>Load the plan</Text>
+      </Pressable>
+    </View>
+  )
+}
+
+function showLatePlan() {
+  return <PlanThatArrivesLater />
+}
+
+async function receivePlanWithoutAJump({ canvas, userEvent }: PlayStep) {
+  const button = canvas.getByRole('button', { name: 'Load the plan' })
+  const avatar = canvas.getByRole('img', { name: 'Maya Levin' })
+  const buttonPlace = button.getBoundingClientRect()
+  const avatarPlace = avatar.getBoundingClientRect()
+  const partsBefore = avatar.children.length
+
+  await userEvent.click(button)
+
+  await waitFor(async function planIsThere() {
+    await expect(avatar).toHaveAccessibleName('Maya Levin, Pro')
+    await expect(avatar.children.length).toBe(partsBefore + 1)
+  })
+  await expect(button.getBoundingClientRect()).toEqual(buttonPlace)
+  await expect(avatar.getBoundingClientRect()).toEqual(avatarPlace)
+}
+
+export const NothingMovesWhenThePlanArrives: Story = {
+  render: showLatePlan,
+  play: receivePlanWithoutAJump,
+}
+
+function showGroupOfPayers() {
+  return (
+    <AvatarGroup>
+      <Avatar entrance="none" name="Maya Levin" plan="Pro" />
+      <Avatar entrance="none" name="Omar Haddad" plan="Pro" />
+    </AvatarGroup>
+  )
+}
+
+async function findNoPlanInGroup({ canvas }: PlayStep) {
+  await expect(canvas.getByRole('img', { name: 'Maya Levin' })).toBeVisible()
+  await expect(canvas.getByRole('img', { name: 'Omar Haddad' })).toBeVisible()
+}
+
+export const GroupShowsNoPlan: Story = {
+  render: showGroupOfPayers,
+  play: findNoPlanInGroup,
 }
 
 function NewPhotoAfterBrokenOne() {
