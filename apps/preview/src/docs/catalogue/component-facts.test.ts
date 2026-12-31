@@ -28,7 +28,7 @@ import facts from './component-facts.json'
 
 const addCommand = fileURLToPath(
   new URL(
-    '../../../../../packages/ui/command/add-component.mjs',
+    '../../../../../packages/ui/command/add-component.ts',
     import.meta.url,
   ),
 )

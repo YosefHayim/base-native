@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import {
   settingsOfEmptyCode,
   writeKitCode,
-} from '../../../packages/ui/command/kit-code.mjs'
+} from '../../../packages/ui/command/kit-code.ts'
 import type kitPackage from '../../../packages/ui/package.json'
 import type illustrationWords from '../src/copy/illustrations.json'
 import {

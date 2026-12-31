@@ -3,7 +3,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "types": ["node"],
-    "allowImportingTsExtensions": true,
     // Node runs these files by removing the types, so no syntax may need more.
     "erasableSyntaxOnly": true,
     // Metro and Babel only read plain JavaScript, so those scripts stay .js.

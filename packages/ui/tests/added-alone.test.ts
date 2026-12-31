@@ -2,7 +2,7 @@ import { createRequire } from 'node:module'
 import { URL } from 'node:url'
 import { expect, test } from 'vitest'
 
-import { listPublishedNames } from '../command/component-copies.mjs'
+import { listPublishedNames } from '../command/component-copies.ts'
 import { kitFolder } from './kit-files.ts'
 import { findTypeMistakes } from './type-check-alone.ts'
 

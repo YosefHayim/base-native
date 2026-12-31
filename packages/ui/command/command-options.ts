@@ -1,44 +1,37 @@
+import type { ParseArgsOptionsConfig } from 'node:util'
 import { parseArgs } from 'node:util'
 
-/**
- * @typedef {object} KnownOptions
- * @property {string} [cwd]
- * @property {string} [path]
- * @property {string} [kit]
- * @property {string} [limit]
- * @property {string} [offset]
- * @property {string} [query]
- * @property {boolean} [silent]
- * @property {boolean} [no-install]
- * @property {boolean} [force]
- * @property {boolean} [yes]
- * @property {boolean} [all]
- * @property {boolean} [diff]
- * @property {boolean} [dry-run]
- * @property {boolean} [overwrite]
- * @property {boolean} [view]
- * @property {boolean} [json]
- */
+// The options that were typed, by their long name.
+export interface CommandOptions {
+  cwd?: string
+  path?: string
+  kit?: string
+  limit?: string
+  offset?: string
+  query?: string
+  silent?: boolean
+  'no-install'?: boolean
+  force?: boolean
+  yes?: boolean
+  all?: boolean
+  diff?: boolean
+  'dry-run'?: boolean
+  overwrite?: boolean
+  view?: boolean
+  json?: boolean
+  [optionName: string]: string | boolean | undefined
+}
 
-/**
- * The options that were typed, by their long name.
- *
- * @typedef {KnownOptions & { [optionName: string]: string | boolean | undefined }} CommandOptions
- */
+type TypedCommand =
+  | { names: string[]; options: CommandOptions; problem?: undefined }
+  | { names?: undefined; options?: undefined; problem: string }
 
-/**
- * @typedef {{ names: string[], options: CommandOptions, problem?: undefined }
- *   | { names?: undefined, options?: undefined, problem: string }} TypedCommand
- */
-
-/** @satisfies {import('node:util').ParseArgsOptionsConfig} */
 const FOR_EVERY_COMMAND = {
   cwd: { type: 'string', short: 'c' },
   silent: { type: 'boolean', short: 's' },
-}
+} satisfies ParseArgsOptionsConfig
 
 // The names and the short letters are the ones of shadcn, where it has them.
-/** @satisfies {{ [command: string]: import('node:util').ParseArgsOptionsConfig }} */
 export const OPTIONS_OF_COMMANDS = {
   init: {
     ...FOR_EVERY_COMMAND,
@@ -74,31 +67,24 @@ export const OPTIONS_OF_COMMANDS = {
   view: FOR_EVERY_COMMAND,
   docs: { ...FOR_EVERY_COMMAND, json: { type: 'boolean' } },
   info: { ...FOR_EVERY_COMMAND, json: { type: 'boolean' } },
-}
+} satisfies { [command: string]: ParseArgsOptionsConfig }
 
-/**
- * @typedef {keyof typeof OPTIONS_OF_COMMANDS} CommandName
- */
+export type CommandName = keyof typeof OPTIONS_OF_COMMANDS
 
-/**
- * @param {string | undefined} typedCommand
- * @returns {typedCommand is CommandName}
- */
-export function isCommandName(typedCommand) {
+export function isCommandName(
+  typedCommand: string | undefined,
+): typedCommand is CommandName {
   return (
     typedCommand != null && Object.hasOwn(OPTIONS_OF_COMMANDS, typedCommand)
   )
 }
 
 // Reads the words after a command: { names, options }, or { problem }.
-/**
- * @param {CommandName} command
- * @param {string[]} words
- * @returns {TypedCommand}
- */
-export function readCommandOptions(command, words) {
-  /** @type {import('node:util').ParseArgsOptionsConfig} */
-  const knownOptions = OPTIONS_OF_COMMANDS[command]
+export function readCommandOptions(
+  command: CommandName,
+  words: string[],
+): TypedCommand {
+  const knownOptions: ParseArgsOptionsConfig = OPTIONS_OF_COMMANDS[command]
   const { tokens } = parseArgs({
     args: words,
     options: knownOptions,
@@ -107,9 +93,8 @@ export function readCommandOptions(command, words) {
     tokens: true,
   })
 
-  const names = []
-  /** @type {CommandOptions} */
-  const options = {}
+  const names: string[] = []
+  const options: CommandOptions = {}
 
   for (const token of tokens) {
     if (token.kind == 'positional') {

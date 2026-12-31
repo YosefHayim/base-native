@@ -7,93 +7,79 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { hasInstalledPackages, readPackagesOfApp } from './app-packages.mjs'
+import { fileURLToPath, URL } from 'node:url'
+import type { PackageList } from './app-files.ts'
+import type { CommandWords } from './app-packages.ts'
+import { hasInstalledPackages, readPackagesOfApp } from './app-packages.ts'
 import {
   copyComponents,
   hasEveryPart,
   listDestinations,
   planComponentCopies,
   readCopyState,
-} from './component-copies.mjs'
-import { pickComponentFile } from './component-files.mjs'
-import { findWriteProblem } from './components-place.mjs'
-import { readKitCode } from './kit-code.mjs'
+} from './component-copies.ts'
+import { pickComponentFile } from './component-files.ts'
+import { findWriteProblem } from './components-place.ts'
+import type { Kit, ReadKitCode } from './kit-code.ts'
+import { readKitCode } from './kit-code.ts'
+import type { ComponentsOfApp, KitPlan } from './kit-files.ts'
 import {
   COMPONENTS_FOLDER,
   DESIGN_FILE,
   isUntouchedDesign,
   PICKED_FILE,
   planKitFiles,
-} from './kit-files.mjs'
-import { listNewAppFiles } from './new-app-files.mjs'
-import { joinPickedFile } from './picked-file.mjs'
+} from './kit-files.ts'
+import { listNewAppFiles } from './new-app-files.ts'
+import { joinPickedFile } from './picked-file.ts'
 
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))
 
-/**
- * @import { PackageList } from './app-files.mjs'
- * @import { CommandWords } from './app-packages.mjs'
- * @import { ReadKitCode, Kit } from './kit-code.mjs'
- * @import { ComponentsOfApp, KitPlan } from './kit-files.mjs'
- */
+interface Refusal {
+  problem: string
+}
 
-/**
- * @typedef {object} Refusal
- * @property {string} problem
- */
+export type KeptDesign = 'edited' | 'untouched' | null
 
-/**
- * @typedef {'edited' | 'untouched' | null} KeptDesign
- */
+interface WrittenFiles {
+  written: string[]
+  kept: string[]
+  keptData: string[]
+}
 
-/**
- * @typedef {object} WrittenFiles
- * @property {string[]} written
- * @property {string[]} kept
- * @property {string[]} keptData
- */
+interface AddedKit extends WrittenFiles {
+  problem: null
+  missingLines: string[]
+  keptDesign: KeptDesign
+  designFile: string
+  needsInstall: boolean
+  pickedFile: string
+  hasRoutes: boolean
+  isKitTheApp: boolean
+  picksWithoutExample: string[]
+  missingPackages: string[]
+}
 
-/**
- * @typedef {object} AddingOutcome
- * @property {null} problem
- * @property {string[]} missingLines
- * @property {KeptDesign} keptDesign
- * @property {string} designFile
- * @property {boolean} needsInstall
- * @property {string} pickedFile
- * @property {boolean} hasRoutes
- * @property {boolean} isKitTheApp
- * @property {string[]} picksWithoutExample
- * @property {string[]} missingPackages
- */
+interface CreatedApp {
+  problem: null
+  picksWithoutExample: string[]
+}
 
-/**
- * @typedef {WrittenFiles & AddingOutcome} AddedKit
- */
-
-/**
- * @typedef {object} CreatedApp
- * @property {null} problem
- * @property {string[]} picksWithoutExample
- */
+interface KitToAdd {
+  code: string
+  appFolder: string
+  destinationDirectory: string
+  isReplacing: boolean
+}
 
 // Puts a kit into the app in this folder. Gives { problem } when nothing could
 // be written, or else what was written, what was kept and how to go on.
-/**
- * @param {object} adding
- * @param {string} adding.code
- * @param {string} adding.appFolder
- * @param {string} adding.destinationDirectory
- * @param {boolean} adding.isReplacing
- * @returns {Refusal | AddedKit}
- */
 export function addKitToApp({
   code,
   appFolder,
   destinationDirectory,
   isReplacing,
-}) {
+}: KitToAdd): Refusal | AddedKit {
   const { kit, problem } = readKitForThisVersion(code)
 
   if (problem != null) {
@@ -189,17 +175,21 @@ export function addKitToApp({
   }
 }
 
+interface DesignsToCompare {
+  plan: KitPlan
+  appFolder: string
+  copies: ComponentsOfApp
+  isReplacing: boolean
+}
+
 // Null when the design of the kit can be written. Otherwise the app keeps its
 // own: 'edited' by a person, or 'untouched' since an earlier kit.
-/**
- * @param {object} designs
- * @param {KitPlan} designs.plan
- * @param {string} designs.appFolder
- * @param {ComponentsOfApp} designs.copies
- * @param {boolean} designs.isReplacing
- * @returns {KeptDesign}
- */
-function readKeptDesign({ plan, appFolder, copies, isReplacing }) {
+function readKeptDesign({
+  plan,
+  appFolder,
+  copies,
+  isReplacing,
+}: DesignsToCompare): KeptDesign {
   const designFile = join(appFolder, DESIGN_FILE)
 
   if (existsSync(designFile) == false) {
@@ -226,14 +216,14 @@ function readKeptDesign({ plan, appFolder, copies, isReplacing }) {
   return 'untouched'
 }
 
+interface PicksToJoin {
+  plan: KitPlan
+  kit: Kit
+  appFolder: string
+}
+
 // An app shows what it had before and the new picks.
-/**
- * @param {object} picking
- * @param {KitPlan} picking.plan
- * @param {Kit} picking.kit
- * @param {string} picking.appFolder
- */
-function joinEarlierPicks({ plan, kit, appFolder }) {
+function joinEarlierPicks({ plan, kit, appFolder }: PicksToJoin) {
   const pickedFile = join(appFolder, PICKED_FILE)
 
   if (existsSync(pickedFile) == false) {
@@ -258,15 +248,18 @@ function joinEarlierPicks({ plan, kit, appFolder }) {
   }
 }
 
+interface AppToCreate {
+  code: string
+  appFolder: string
+  packageManager: CommandWords[0]
+}
+
 // Makes a new app with a kit in it. Its packages are not installed yet.
-/**
- * @param {object} creating
- * @param {string} creating.code
- * @param {string} creating.appFolder
- * @param {CommandWords[0]} creating.packageManager
- * @returns {Refusal | CreatedApp}
- */
-export function createAppWithKit({ code, appFolder, packageManager }) {
+export function createAppWithKit({
+  code,
+  appFolder,
+  packageManager,
+}: AppToCreate): Refusal | CreatedApp {
   const { kit, problem } = readKitForThisVersion(code)
 
   if (problem != null) {
@@ -329,11 +322,7 @@ const FILES_OF_OTHER_TOOLS = [
 
 // Files that this command wrote before it was interrupted don't count, so the
 // same command goes on where it stopped.
-/**
- * @param {string} appFolder
- * @param {KitPlan} plan
- */
-function hasOtherFiles(appFolder, plan) {
+function hasOtherFiles(appFolder: string, plan: KitPlan) {
   if (existsSync(appFolder) == false) {
     return false
   }
@@ -368,8 +357,7 @@ function hasOtherFiles(appFolder, plan) {
   })
 }
 
-/** @param {string} path */
-function listFilesIn(path) {
+function listFilesIn(path: string) {
   if (statSync(path).isDirectory() == false) {
     return [path]
   }
@@ -384,11 +372,7 @@ function listFilesIn(path) {
 }
 
 // A choice keeps its place in every code, also when its component is gone.
-/**
- * @param {string} code
- * @returns {ReadKitCode}
- */
-function readKitForThisVersion(code) {
+function readKitForThisVersion(code: string): ReadKitCode {
   const { kit, problem } = readKitCode(code)
 
   if (problem != null) {
@@ -413,11 +397,7 @@ function readKitForThisVersion(code) {
 }
 
 // Null for an app without Expo Router.
-/**
- * @param {string} appFolder
- * @param {PackageList} packages
- */
-function findRoutesFolder(appFolder, packages) {
+function findRoutesFolder(appFolder: string, packages: PackageList) {
   if (packages['expo-router'] == null) {
     return null
   }
@@ -430,11 +410,7 @@ function findRoutesFolder(appFolder, packages) {
 }
 
 // An app from `touchmade create` opens with its kit, not under /kit.
-/**
- * @param {string} appFolder
- * @param {string | null} routesFolder
- */
-function startsWithKit(appFolder, routesFolder) {
+function startsWithKit(appFolder: string, routesFolder: string | null) {
   if (routesFolder == null) {
     return false
   }
@@ -447,21 +423,22 @@ function startsWithKit(appFolder, routesFolder) {
   )
 }
 
-/**
- * @param {object} writing
- * @param {KitPlan} writing.plan
- * @param {string} writing.appFolder
- * @param {string} writing.destinationDirectory
- * @param {boolean} writing.isReplacing
- * @returns {WrittenFiles}
- */
-function writeKit({ plan, appFolder, destinationDirectory, isReplacing }) {
-  /** @type {string[]} */
-  const written = []
-  /** @type {string[]} */
-  const kept = []
-  /** @type {string[]} */
-  const keptData = []
+interface KitToWrite {
+  plan: KitPlan
+  appFolder: string
+  destinationDirectory: string
+  isReplacing: boolean
+}
+
+function writeKit({
+  plan,
+  appFolder,
+  destinationDirectory,
+  isReplacing,
+}: KitToWrite): WrittenFiles {
+  const written: string[] = []
+  const kept: string[] = []
+  const keptData: string[] = []
 
   for (const { path, content, isJoined } of plan.files) {
     const destination = join(appFolder, ...path.split('/'))

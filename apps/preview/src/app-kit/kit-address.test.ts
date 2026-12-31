@@ -1,5 +1,5 @@
-import { settingsOfEmptyCode } from 'touchmade-command/kit-code.mjs'
-import { kitComponents, kitScreens } from 'touchmade-command/kit-list.mjs'
+import { settingsOfEmptyCode } from 'touchmade-command/kit-code'
+import { kitComponents, kitScreens } from 'touchmade-command/kit-list'
 import { describe, expect, test } from 'vitest'
 
 import {

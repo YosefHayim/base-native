@@ -11,22 +11,18 @@ import {
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, URL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
-import { settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
-import { kitComponents, kitRoles, kitScreens, kitTopics } from './kit-list.mjs'
+import type { PackageList } from './app-files.ts'
+import type { KitSettings } from './kit-code.ts'
+import { settingsOfEmptyCode, writeKitCode } from './kit-code.ts'
+import { kitComponents, kitRoles, kitScreens, kitTopics } from './kit-list.ts'
 
 const require = createRequire(import.meta.url)
 
-/**
- * @import { PackageList } from './app-files.mjs'
- * @import { KitSettings } from './kit-code.mjs'
- */
-
 // Node finds a file of this package the way an app does.
-/** @param {string} importName */
-function isPublished(importName) {
+function isPublished(importName: string) {
   try {
     require.resolve(importName)
 
@@ -37,7 +33,7 @@ function isPublished(importName) {
 }
 
 const commandFile = fileURLToPath(
-  new URL('./add-component.mjs', import.meta.url),
+  new URL('./add-component.ts', import.meta.url),
 )
 
 let workFolder = ''
@@ -50,8 +46,7 @@ afterEach(function removeWorkFolder() {
   rmSync(workFolder, { recursive: true, force: true })
 })
 
-/** @param {readonly string[]} words */
-function runTouchmade(words, folder = workFolder) {
+function runTouchmade(words: readonly string[], folder = workFolder) {
   return spawnSync(process.execPath, [commandFile, ...words], {
     cwd: folder,
     encoding: 'utf8',
@@ -59,24 +54,23 @@ function runTouchmade(words, folder = workFolder) {
   })
 }
 
-/**
- * @param {readonly string[]} picks
- * @param {Partial<KitSettings>} [settings]
- */
-function writeCode(picks, settings = {}) {
+function writeCode(
+  picks: readonly string[],
+  settings: Partial<KitSettings> = {},
+) {
   return writeKitCode({
     picks,
     settings: { ...settingsOfEmptyCode, ...settings },
   })
 }
 
+interface ExistingApp {
+  dependencies: PackageList
+  folders?: string[]
+}
+
 // An app somebody already has, with the packages and folders it needs.
-/**
- * @param {object} existing
- * @param {PackageList} existing.dependencies
- * @param {string[]} [existing.folders]
- */
-function makeExistingApp({ dependencies, folders = [] }) {
+function makeExistingApp({ dependencies, folders = [] }: ExistingApp) {
   const appFolder = join(workFolder, 'existing')
 
   mkdirSync(appFolder)
@@ -92,8 +86,7 @@ function makeExistingApp({ dependencies, folders = [] }) {
   return appFolder
 }
 
-/** @param {string} folder */
-function listCodeFiles(folder) {
+function listCodeFiles(folder: string) {
   return readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter(function isCode(entry) {
       return entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')
@@ -104,8 +97,7 @@ function listCodeFiles(folder) {
 }
 
 // Every import of a file next to it, and whether that file is there.
-/** @param {string} appFolder */
-function findBrokenImports(appFolder) {
+function findBrokenImports(appFolder: string) {
   return listCodeFiles(appFolder).flatMap(function checkFile(filePath) {
     return readFileSync(filePath, 'utf8')
       .split(" from '")
@@ -136,8 +128,7 @@ function findBrokenImports(appFolder) {
   })
 }
 
-/** @param {{ name: string }} choice */
-function readName({ name }) {
+function readName({ name }: { name: string }) {
   return name
 }
 

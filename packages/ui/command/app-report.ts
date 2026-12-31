@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs'
 
-import { findAppRoot } from './app-files.mjs'
-import { readPackagesOfApp } from './app-packages.mjs'
-import { listDestinations, planComponentCopies } from './component-copies.mjs'
-import { readComponentList } from './component-list.mjs'
-import { findSettingsFile } from './components-place.mjs'
+import { findAppRoot } from './app-files.ts'
+import { readPackagesOfApp } from './app-packages.ts'
+import { listDestinations, planComponentCopies } from './component-copies.ts'
+import { readComponentList } from './component-list.ts'
+import { findSettingsFile } from './components-place.ts'
 
 const PACKAGES_THAT_MATTER = [
   'touchmade',
@@ -16,28 +16,31 @@ const PACKAGES_THAT_MATTER = [
 
 const FACT_NAME_WIDTH = 18
 
-/**
- * @typedef {object} AppReport
- * @property {string} touchmade
- * @property {string} app
- * @property {string | null} settingsFile
- * @property {string} componentsFolder
- * @property {{ [packageName: string]: unknown }} packages
- * @property {string[]} components
- * @property {string[]} changedFiles
- */
+interface AppReport {
+  touchmade: string
+  app: string
+  settingsFile: string | null
+  componentsFolder: string
+  packages: { [packageName: string]: unknown }
+  components: string[]
+  changedFiles: string[]
+}
+
+interface AppToReport {
+  folder: string
+  place: string
+  sourceDirectory: string
+  kitVersion: string
+}
 
 // What this app has of Touchmade. Every version is null when the app doesn't
 // name that package.
-/**
- * @param {object} appToReport
- * @param {string} appToReport.folder
- * @param {string} appToReport.place
- * @param {string} appToReport.sourceDirectory
- * @param {string} appToReport.kitVersion
- * @returns {AppReport}
- */
-export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
+export function reportOnApp({
+  folder,
+  place,
+  sourceDirectory,
+  kitVersion,
+}: AppToReport): AppReport {
   const appRoot = findAppRoot(folder)
   const packages = readPackagesOfApp(appRoot)
 
@@ -68,28 +71,25 @@ export function reportOnApp({ folder, place, sourceDirectory, kitVersion }) {
       return path
     })
 
-  const versions = PACKAGES_THAT_MATTER.map(
-    /** @returns {[string, unknown]} */
-    function readVersion(name) {
-      return [name, packages?.[name] ?? null]
-    },
-  )
+  const versions: { [packageName: string]: unknown } = {}
+
+  for (const name of PACKAGES_THAT_MATTER) {
+    versions[name] = packages?.[name] ?? null
+  }
 
   return {
     touchmade: kitVersion,
     app: appRoot,
     settingsFile: findSettingsFile(folder),
     componentsFolder: place,
-    packages: Object.fromEntries(versions),
+    packages: versions,
     components: componentNames,
     changedFiles,
   }
 }
 
-/** @param {AppReport} report */
-export function printReport(report) {
-  /** @type {[string, unknown][]} */
-  const facts = [
+export function printReport(report: AppReport) {
+  const facts: [string, unknown][] = [
     ['This command', report.touchmade],
     ['App', report.app],
     ['Components', report.componentsFolder],

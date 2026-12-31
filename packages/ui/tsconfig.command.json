@@ -1,16 +1,21 @@
 {
-  // The npx command stays JavaScript, because Node refuses TypeScript inside
-  // node_modules. Its types are written in JSDoc comments and checked here.
+  // Compiles the npx command into dist before the package is packed, because
+  // Node refuses TypeScript inside node_modules.
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "resolveJsonModule": true,
     "types": ["node"],
-    "allowImportingTsExtensions": true
+    "erasableSyntaxOnly": true,
+    // An import of ./app-files.ts becomes one of ./app-files.js.
+    "rewriteRelativeImportExtensions": true,
+    // TypeScript copies the JSON files beside the code too.
+    "resolveJsonModule": true,
+    "noEmit": false,
+    "noEmitOnError": true,
+    "rootDir": "command",
+    "outDir": "dist"
   },
-  "include": ["command/**/*.mjs", "environment.d.ts"],
-  "exclude": ["node_modules"]
+  "include": ["command/*.ts", "command/*.json", "environment.d.ts"],
+  "exclude": ["command/*.test.ts"]
 }

@@ -15,12 +15,11 @@ import {
   isInside,
   listFoldersUpwards,
   readJson,
-} from './app-files.mjs'
+} from './app-files.ts'
 
-/**
- * @typedef {{ place: string, problem?: undefined }
- *   | { place?: undefined, problem: string }} FoundPlace
- */
+type FoundPlace =
+  | { place: string; problem?: undefined }
+  | { place?: undefined; problem: string }
 
 export const SETTINGS_FILE = 'touchmade.json'
 
@@ -44,8 +43,7 @@ const BUILT_FOLDERS_OF_AN_APP = ['ios', 'android', 'dist']
 
 // Every components/ui of the app that has copies already. The one in this folder
 // counts before all others.
-/** @param {string} folder */
-export function listPlacesOfCopies(folder) {
+export function listPlacesOfCopies(folder: string) {
   const placeHere = join(folder, USUAL_PLACE)
 
   if (holdsCopies(placeHere)) {
@@ -70,8 +68,7 @@ export function listPlacesOfCopies(folder) {
   return [...new Set(places)]
 }
 
-/** @param {string} componentsFolder */
-function holdsCopies(componentsFolder) {
+function holdsCopies(componentsFolder: string) {
   return ['.', 'design'].some(function hasDesign(folder) {
     return existsSync(join(componentsFolder, folder, DESIGN_FILE))
   })
@@ -79,12 +76,7 @@ function holdsCopies(componentsFolder) {
 
 // The design files of this app. Links and other packages of a repository are not
 // part of it.
-/**
- * @param {string} folder
- * @param {string} appRoot
- * @returns {string[]}
- */
-function listDesignFiles(folder, appRoot) {
+function listDesignFiles(folder: string, appRoot: string): string[] {
   const entries = readdirSync(folder, { withFileTypes: true })
   const isPackage = entries.some(function isPackageFile({ name }) {
     return name == 'package.json'
@@ -115,14 +107,16 @@ function listDesignFiles(folder, appRoot) {
   })
 }
 
+interface PlaceSearch {
+  folder: string
+  typedPath?: string | undefined
+}
+
 // Gives { place }, or { problem } when nobody can know which folder is meant.
-/**
- * @param {object} search
- * @param {string} search.folder
- * @param {string | undefined} [search.typedPath]
- * @returns {FoundPlace}
- */
-export function findComponentsPlace({ folder, typedPath }) {
+export function findComponentsPlace({
+  folder,
+  typedPath,
+}: PlaceSearch): FoundPlace {
   if (typedPath != null) {
     return checkPlace(folder, resolve(folder, typedPath))
   }
@@ -154,8 +148,7 @@ export function findComponentsPlace({ folder, typedPath }) {
   )
 }
 
-/** @param {string} folder */
-export function findSettingsFile(folder) {
+export function findSettingsFile(folder: string) {
   const appRoot = findAppRoot(folder)
   const foldersOfTheApp = listFoldersUpwards(folder).filter(
     function isInTheApp(above) {
@@ -174,12 +167,7 @@ export function findSettingsFile(folder) {
   return join(folderWithSettings, SETTINGS_FILE)
 }
 
-/**
- * @param {string} folder
- * @param {string} settingsFile
- * @returns {FoundPlace}
- */
-function readPlaceInSettings(folder, settingsFile) {
+function readPlaceInSettings(folder: string, settingsFile: string): FoundPlace {
   const componentsFolder = readJson(settingsFile)?.componentsFolder
 
   if (typeof componentsFolder != 'string' || componentsFolder == '') {
@@ -195,12 +183,7 @@ function readPlaceInSettings(folder, settingsFile) {
 }
 
 // A link can lead out of the app too, so the nearest real folder counts.
-/**
- * @param {string} folder
- * @param {string} place
- * @returns {FoundPlace}
- */
-function checkPlace(folder, place) {
+function checkPlace(folder: string, place: string): FoundPlace {
   const appRoot = realpathSync(findAppRoot(folder))
   const existingFolder = listFoldersUpwards(place).find(existsSync)
 
@@ -232,11 +215,10 @@ function checkPlace(folder, place) {
 
 // A folder inside the components can be a link too, and so can a single file.
 // Gives the first problem, or null when every file can be written.
-/**
- * @param {string} folder
- * @param {readonly string[]} destinations
- */
-export function findWriteProblem(folder, destinations) {
+export function findWriteProblem(
+  folder: string,
+  destinations: readonly string[],
+) {
   for (const destination of destinations) {
     const { problem } = checkPlace(folder, dirname(destination))
 
@@ -260,18 +242,13 @@ export function findWriteProblem(folder, destinations) {
   return null
 }
 
-/** @param {string} path */
-function isDeadLink(path) {
+function isDeadLink(path: string) {
   const entry = lstatSync(path, { throwIfNoEntry: false })
 
   return entry?.isSymbolicLink() && existsSync(path) == false
 }
 
-/**
- * @param {string} folder
- * @param {string} destination
- */
-function findFileProblem(folder, destination) {
+function findFileProblem(folder: string, destination: string) {
   if (existsSync(destination) == false) {
     return null
   }
@@ -291,8 +268,7 @@ function findFileProblem(folder, destination) {
 }
 
 // A new Expo app keeps its code in src, an older one beside its package.json.
-/** @param {string} appRoot */
-export function pickPlaceForNewApp(appRoot) {
+export function pickPlaceForNewApp(appRoot: string) {
   const placeInSource = join(appRoot, 'src', USUAL_PLACE)
   const placeInRoot = join(appRoot, USUAL_PLACE)
 
@@ -307,12 +283,12 @@ export function pickPlaceForNewApp(appRoot) {
   return placeInSource
 }
 
-/**
- * @param {object} saved
- * @param {string} saved.appRoot
- * @param {string} saved.place
- */
-export function writeSettingsFile({ appRoot, place }) {
+interface SavedPlace {
+  appRoot: string
+  place: string
+}
+
+export function writeSettingsFile({ appRoot, place }: SavedPlace) {
   const settingsFile = join(appRoot, SETTINGS_FILE)
   const pathInApp = relative(appRoot, place).split(sep).join('/')
   // The folder of the app itself has no path in it.

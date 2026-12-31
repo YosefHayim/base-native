@@ -12,18 +12,15 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, URL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
-import { settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
-import { compareLines } from './line-differences.mjs'
-
-/**
- * @import { ComparedLine } from './line-differences.mjs'
- */
+import { settingsOfEmptyCode, writeKitCode } from './kit-code.ts'
+import type { ComparedLine } from './line-differences.ts'
+import { compareLines } from './line-differences.ts'
 
 const commandFile = fileURLToPath(
-  new URL('./add-component.mjs', import.meta.url),
+  new URL('./add-component.ts', import.meta.url),
 )
 
 let workFolder = ''
@@ -43,24 +40,18 @@ afterEach(function removeWorkFolder() {
   rmSync(workFolder, { recursive: true, force: true })
 })
 
-/**
- * @param {string} path
- * @param {string} content
- */
-function writeAppFile(path, content) {
+function writeAppFile(path: string, content: string) {
   const file = join(app, path)
 
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, content)
 }
 
-/** @param {string} path */
-function readAppFile(path) {
+function readAppFile(path: string) {
   return readFileSync(join(app, path), 'utf8')
 }
 
-/** @param {readonly string[]} words */
-function run(words, folder = app) {
+function run(words: readonly string[], folder = app) {
   return spawnSync(process.execPath, [commandFile, ...words], {
     cwd: folder,
     encoding: 'utf8',
@@ -68,8 +59,7 @@ function run(words, folder = app) {
   })
 }
 
-/** @param {ComparedLine | undefined} comparedLine */
-function listStrongWords(comparedLine) {
+function listStrongWords(comparedLine: ComparedLine | undefined) {
   return comparedLine?.parts
     .filter(function isStrong({ isChanged }) {
       return isChanged
@@ -483,12 +473,9 @@ describe('finding out', function describeFindingOut() {
 
   test('search takes the start of a word, not the middle of one', function takesStart() {
     const { components } = JSON.parse(run(['search', 'ring', '--json']).stdout)
-    const names = components.map(
-      /** @param {{ name: string }} component */
-      function readName({ name }) {
-        return name
-      },
-    )
+    const names = components.map(function readName({ name }: { name: string }) {
+      return name
+    })
 
     expect(names).toContain('day-ring')
     // Its text says "brings back".

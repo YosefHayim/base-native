@@ -1,3 +1,4 @@
+import type { SpawnSyncReturns } from 'node:child_process'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
   existsSync,
@@ -11,31 +12,23 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, URL } from 'node:url'
 import { describe, expect, test } from 'vitest'
-
 import packageDetails from '../package.json' with { type: 'json' }
-import { copyComponents, listPublishedNames } from './component-copies.mjs'
+import { copyComponents, listPublishedNames } from './component-copies.ts'
 import {
   listKnownComponentFiles,
   pickComponentFile,
-} from './component-files.mjs'
+} from './component-files.ts'
 
-/**
- * @import { SpawnSyncReturns } from 'node:child_process'
- */
-
-/**
- * What a test looks at after the command ran.
- *
- * @callback CheckApp
- * @param {SpawnSyncReturns<string>} outcome
- * @param {string} copiedFolder
- * @returns {void}
- */
+// What a test looks at after the command ran.
+type CheckApp = (
+  outcome: SpawnSyncReturns<string>,
+  copiedFolder: string,
+) => void
 
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))
-const cliPath = fileURLToPath(new URL('./add-component.mjs', import.meta.url))
+const cliPath = fileURLToPath(new URL('./add-component.ts', import.meta.url))
 
 // The names people add. The parts of the package are not among them.
 const publishedNames = listPublishedNames()
@@ -50,8 +43,7 @@ function makeAppOfVersion4() {
   return destinationDirectory
 }
 
-/** @param {string} controlName */
-function listFileNames(controlName) {
+function listFileNames(controlName: string) {
   return listKnownComponentFiles(sourceDirectory, controlName).map(
     function readFileName(filePath) {
       return basename(filePath)
@@ -152,8 +144,7 @@ const scenesWithTheirOwnFile = publishedNames.filter(
   },
 )
 
-/** @param {string} controlName */
-function listCopiedScenes(controlName) {
+function listCopiedScenes(controlName: string) {
   const fileNames = listFileNames(controlName)
 
   return scenesWithTheirOwnFile.filter(function isCopied(sceneName) {
@@ -175,8 +166,7 @@ function bringsOnlyTheTwelve() {
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
-/** @param {string} controlName */
-function listFilesThatPlayScenes(controlName) {
+function listFilesThatPlayScenes(controlName: string) {
   return listFileNames(controlName).filter(function isPartOfScenes(fileName) {
     return fileName.startsWith('theme-scene') || fileName.includes('-scene.')
   })
@@ -187,8 +177,7 @@ function bringsOnlyTheThemeSceneYouPick() {
     return controlName.endsWith('-scene')
   })
 
-  /** @param {string} controlName */
-  function listCopiedThemeScenes(controlName) {
+  function listCopiedThemeScenes(controlName: string) {
     const fileNames = listFileNames(controlName)
 
     return themeScenes.filter(function isCopied(sceneName) {
@@ -510,11 +499,7 @@ function saysAKeptFileCanBeFromAnOlderVersion() {
   }
 }
 
-/**
- * @param {readonly string[]} cliWords
- * @param {CheckApp} checkApp
- */
-function runCliInANewApp(cliWords, checkApp) {
+function runCliInANewApp(cliWords: readonly string[], checkApp: CheckApp) {
   const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
 
   try {
@@ -662,8 +647,7 @@ describe('CLI', function describeCli() {
 })
 
 // The lines of the list start with their group in bold.
-/** @param {string} readmeFile */
-function listNamesInReadme(readmeFile) {
+function listNamesInReadme(readmeFile: string) {
   const readme = readFileSync(new URL(readmeFile, import.meta.url), 'utf8')
   const groupLines = readme.split('\n').filter(function isGroupLine(line) {
     return line.startsWith('**') && line.includes('/components/')

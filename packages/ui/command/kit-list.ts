@@ -2,40 +2,40 @@
 // kit/pieces, and every screen has a page in kit/screens and its data in
 // kit/data.
 
-/**
- * @typedef {'number' | 'choice' | 'typing' | 'content' | 'action'} KitRole
- */
+type KitRole = 'number' | 'choice' | 'typing' | 'content' | 'action'
 
-/**
- * @typedef {'money' | 'health' | 'shop' | 'chat' | 'plans'} KitTopic
- */
+type KitTopic = 'money' | 'health' | 'shop' | 'chat' | 'plans'
 
-/**
- * @typedef {object} KitListScreen
- * @property {string} name The name of the component, such as cart-screen.
- * @property {string} title
- */
+interface KitListScreen {
+  // The name of the component, such as cart-screen.
+  name: string
+  title: string
+}
 
-/**
- * @typedef {object} ComponentPlace
- * @property {KitRole} role
- * @property {readonly KitTopic[]} topics Where it fits, so a mix from Random
- *   belongs together.
- */
-
-/**
- * @typedef {KitListScreen & ComponentPlace} KitListComponent
- */
+export interface KitListComponent extends KitListScreen {
+  role: KitRole
+  // Where it fits, so a mix from Random belongs together.
+  topics: readonly KitTopic[]
+}
 
 // A mix from Random takes one component of every role, from top to bottom.
-/** @type {readonly KitRole[]} */
-export const kitRoles = ['number', 'choice', 'typing', 'content', 'action']
+export const kitRoles: readonly KitRole[] = [
+  'number',
+  'choice',
+  'typing',
+  'content',
+  'action',
+]
 
-/** @type {readonly KitTopic[]} */
-export const kitTopics = ['money', 'health', 'shop', 'chat', 'plans']
+export const kitTopics: readonly KitTopic[] = [
+  'money',
+  'health',
+  'shop',
+  'chat',
+  'plans',
+]
 
-/** @type {readonly KitListComponent[]} */
-export const kitComponents = [
+export const kitComponents: readonly KitListComponent[] = [
   number('metric', 'Metric', ['money', 'shop']),
   number('chart', 'Chart', ['money', 'health']),
   number('pie-chart', 'Pie chart', ['money']),
@@ -96,8 +96,7 @@ export const kitComponents = [
 ]
 
 // In the order people meet them: first days, every day, buying, talking.
-/** @type {readonly KitListScreen[]} */
-export const kitScreens = [
+export const kitScreens: readonly KitListScreen[] = [
   { name: 'welcome-screen', title: 'Welcome' },
   { name: 'sign-in-screen', title: 'Sign in' },
   { name: 'sign-up-screen', title: 'Sign up' },
@@ -124,52 +123,42 @@ export const kitScreens = [
   { name: 'conversation-screen', title: 'Conversation' },
 ]
 
-/**
- * @param {string} name
- * @param {string} title
- * @param {KitTopic[]} topics
- * @returns {KitListComponent}
- */
-function number(name, title, topics) {
+function number(
+  name: string,
+  title: string,
+  topics: KitTopic[],
+): KitListComponent {
   return { name, title, topics, role: 'number' }
 }
 
-/**
- * @param {string} name
- * @param {string} title
- * @param {KitTopic[]} topics
- * @returns {KitListComponent}
- */
-function choice(name, title, topics) {
+function choice(
+  name: string,
+  title: string,
+  topics: KitTopic[],
+): KitListComponent {
   return { name, title, topics, role: 'choice' }
 }
 
-/**
- * @param {string} name
- * @param {string} title
- * @param {KitTopic[]} topics
- * @returns {KitListComponent}
- */
-function typing(name, title, topics) {
+function typing(
+  name: string,
+  title: string,
+  topics: KitTopic[],
+): KitListComponent {
   return { name, title, topics, role: 'typing' }
 }
 
-/**
- * @param {string} name
- * @param {string} title
- * @param {KitTopic[]} topics
- * @returns {KitListComponent}
- */
-function content(name, title, topics) {
+function content(
+  name: string,
+  title: string,
+  topics: KitTopic[],
+): KitListComponent {
   return { name, title, topics, role: 'content' }
 }
 
-/**
- * @param {string} name
- * @param {string} title
- * @param {KitTopic[]} topics
- * @returns {KitListComponent}
- */
-function action(name, title, topics) {
+function action(
+  name: string,
+  title: string,
+  topics: KitTopic[],
+): KitListComponent {
   return { name, title, topics, role: 'action' }
 }

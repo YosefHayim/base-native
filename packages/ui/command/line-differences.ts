@@ -1,40 +1,31 @@
 const LINES_AROUND_A_CHANGE = 3
 const MOST_WORDS_TO_COMPARE = 1000
 
-/**
- * @typedef {'same' | 'removed' | 'added'} LineChange
- */
+type LineChange = 'same' | 'removed' | 'added'
 
-/**
- * @typedef {object} ComparedPiece
- * @property {LineChange} change
- * @property {string} text
- */
+interface ComparedPiece {
+  change: LineChange
+  text: string
+}
 
-/**
- * @typedef {object} LinePart
- * @property {string} text
- * @property {boolean} isChanged
- */
+interface LinePart {
+  text: string
+  isChanged: boolean
+}
 
-/**
- * @typedef {ComparedPiece & { parts: LinePart[] }} ComparedLine
- */
+export interface ComparedLine extends ComparedPiece {
+  parts: LinePart[]
+}
 
-/**
- * @typedef {object} ChangedBlock
- * @property {number} firstLine
- * @property {ComparedLine[]} lines
- */
+interface ChangedBlock {
+  firstLine: number
+  lines: ComparedLine[]
+}
 
 // The lines of two files as one list: { change, text, parts }. A change is 'same',
 // 'removed' (only in the first file) or 'added' (only in the second). The parts
 // are the text again, and say which words of the line are different.
-/**
- * @param {string} firstContent
- * @param {string} secondContent
- */
-export function compareLines(firstContent, secondContent) {
+export function compareLines(firstContent: string, secondContent: string) {
   const firstLines = splitLines(firstContent)
   const secondLines = splitLines(secondContent)
   const lines = comparePieces(firstLines, secondLines)
@@ -43,15 +34,13 @@ export function compareLines(firstContent, secondContent) {
 }
 
 // Compares two lists of texts: the lines of a file, or the words of a line.
-/**
- * @param {readonly string[]} firstPieces
- * @param {readonly string[]} secondPieces
- */
-function comparePieces(firstPieces, secondPieces) {
+function comparePieces(
+  firstPieces: readonly string[],
+  secondPieces: readonly string[],
+) {
   const sameAfter = countSamePiecesAfter(firstPieces, secondPieces)
 
-  /** @type {ComparedPiece[]} */
-  const pieces = []
+  const pieces: ComparedPiece[] = []
   let first = 0
   let second = 0
 
@@ -84,18 +73,16 @@ function comparePieces(firstPieces, secondPieces) {
 }
 
 // Windows ends its lines in another way, which is no change of a person.
-/** @param {string} content */
-function splitLines(content) {
+function splitLines(content: string) {
   return content.replaceAll('\r\n', '\n').split('\n')
 }
 
 // sameAfter[first][second] is how many pieces the rest of both lists can share,
 // from these two on. It is filled from the end to the start.
-/**
- * @param {readonly string[]} firstPieces
- * @param {readonly string[]} secondPieces
- */
-function countSamePiecesAfter(firstPieces, secondPieces) {
+function countSamePiecesAfter(
+  firstPieces: readonly string[],
+  secondPieces: readonly string[],
+) {
   // After the last piece nothing can be shared.
   let rowBelow = new Uint32Array(secondPieces.length + 1)
   const rowsFromTheEnd = [rowBelow]
@@ -120,16 +107,13 @@ function countSamePiecesAfter(firstPieces, secondPieces) {
 
 // A line that changed is a removed line and an added one. The first removed line
 // belongs to the first added one after it, the second to the second, and so on.
-/** @param {readonly ComparedPiece[]} lines */
-function markChangedWords(lines) {
+function markChangedWords(lines: readonly ComparedPiece[]) {
   const markedLines = lines.map(function addWholeText(line) {
     return { ...line, parts: [{ text: line.text, isChanged: false }] }
   })
 
-  /** @type {ComparedLine[]} */
-  let removedLines = []
-  /** @type {ComparedLine[]} */
-  let addedLines = []
+  let removedLines: ComparedLine[] = []
+  let addedLines: ComparedLine[] = []
 
   for (const line of markedLines) {
     if (line.change != 'added' && addedLines.length > 0) {
@@ -152,11 +136,10 @@ function markChangedWords(lines) {
   return markedLines
 }
 
-/**
- * @param {readonly ComparedLine[]} removedLines
- * @param {readonly ComparedLine[]} addedLines
- */
-function markPairs(removedLines, addedLines) {
+function markPairs(
+  removedLines: readonly ComparedLine[],
+  addedLines: readonly ComparedLine[],
+) {
   for (const [position, removedLine] of removedLines.entries()) {
     const addedLine = addedLines[position]
 
@@ -173,14 +156,19 @@ function markPairs(removedLines, addedLines) {
   }
 }
 
-/**
- * @param {object} pair
- * @param {ComparedLine} pair.removedLine
- * @param {ComparedLine} pair.addedLine
- * @param {readonly string[]} pair.removedWords
- * @param {readonly string[]} pair.addedWords
- */
-function markWordsOfPair({ removedLine, addedLine, removedWords, addedWords }) {
+interface ChangedPair {
+  removedLine: ComparedLine
+  addedLine: ComparedLine
+  removedWords: readonly string[]
+  addedWords: readonly string[]
+}
+
+function markWordsOfPair({
+  removedLine,
+  addedLine,
+  removedWords,
+  addedWords,
+}: ChangedPair) {
   const words = comparePieces(removedWords, addedWords)
 
   // Two lines without a word in common are two lines, and not one that changed.
@@ -190,16 +178,11 @@ function markWordsOfPair({ removedLine, addedLine, removedWords, addedWords }) {
   }
 }
 
-/** @param {ComparedPiece} word */
-function isSharedWord({ change, text }) {
+function isSharedWord({ change, text }: ComparedPiece) {
   return change == 'same' && isPartOfWord(text.charAt(0))
 }
 
-/**
- * @param {readonly ComparedPiece[]} words
- * @param {LineChange} change
- */
-function listParts(words, change) {
+function listParts(words: readonly ComparedPiece[], change: LineChange) {
   return words
     .filter(function isInThisLine(word) {
       return word.change == 'same' || word.change == change
@@ -209,8 +192,7 @@ function listParts(words, change) {
     })
 }
 
-/** @param {string} sign */
-function isPartOfWord(sign) {
+function isPartOfWord(sign: string) {
   const isLetter = sign.toLowerCase() != sign.toUpperCase()
   const isDigit = '0123456789'.includes(sign)
 
@@ -218,10 +200,8 @@ function isPartOfWord(sign) {
 }
 
 // "height: 56," becomes "height", ":", " ", "56" and ",".
-/** @param {string} text */
-function splitWords(text) {
-  /** @type {string[]} */
-  const words = []
+function splitWords(text: string) {
+  const words: string[] = []
   let isInsideWord = false
 
   for (const sign of text) {
@@ -243,13 +223,10 @@ function splitWords(text) {
 
 // Only the changes and three lines around each, in blocks. Every block starts
 // with the number of its first line in the first file.
-/** @param {readonly ComparedLine[]} lines */
-export function listChangedBlocks(lines) {
-  /** @type {ChangedBlock[]} */
-  const blocks = []
+export function listChangedBlocks(lines: readonly ComparedLine[]) {
+  const blocks: ChangedBlock[] = []
   let lineNumber = 1
-  /** @type {number | null} */
-  let lastShown = null
+  let lastShown: number | null = null
 
   for (const [position, line] of lines.entries()) {
     if (isNearAChange(lines, position)) {
@@ -269,11 +246,7 @@ export function listChangedBlocks(lines) {
   return blocks
 }
 
-/**
- * @param {readonly ComparedLine[]} lines
- * @param {number} position
- */
-function isNearAChange(lines, position) {
+function isNearAChange(lines: readonly ComparedLine[], position: number) {
   const start = Math.max(0, position - LINES_AROUND_A_CHANGE)
   const linesAround = lines.slice(start, position + LINES_AROUND_A_CHANGE + 1)
 

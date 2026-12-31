@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { pickComponentFile } from '../../../packages/ui/command/component-files.mjs'
+import { pickComponentFile } from '../../../packages/ui/command/component-files.ts'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.ts'
 import { COMMIT_MARK, readChangeDays } from './change-days.ts'

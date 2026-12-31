@@ -3,8 +3,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "types": ["node"],
-    // The tests and tools read the types of the command from its JSDoc.
-    "allowJs": true,
     "allowImportingTsExtensions": true,
     // Node runs these files by removing the types, so no syntax may need more.
     "erasableSyntaxOnly": true
@@ -12,6 +10,8 @@
   "include": [
     "tests",
     "scripts",
+    "command",
+    "environment.d.ts",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
     "vitest.config.mts"

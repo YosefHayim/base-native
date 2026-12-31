@@ -1,4 +1,4 @@
-import { kitChoices } from './kit-choices.mjs'
+import { kitChoices } from './kit-choices.ts'
 
 // A kit code holds everything somebody picked on touchmade.dev/design, so it is
 // read without a server. "1-2563eb-01041g-k7" is the version of the format, the
@@ -17,39 +17,34 @@ const CHECK_SIZE = 1021
 
 const DESIGN_PAGE = 'https://touchmade.dev/design'
 
-/**
- * @typedef {object} KitSettings
- * @property {string | null} brand Six digits after a #, or null for black and
- *   white.
- * @property {string} corners
- * @property {string} density
- * @property {string} colorMode
- * @property {string} font
- * @property {string} shadows
- * @property {string} people
- * @property {string} entrance
- * @property {string} numbers
- * @property {string} selection
- * @property {string} speed
- * @property {string} language
- * @property {string} vibration
- */
+export interface KitSettings {
+  // Six digits after a #, or null for black and white.
+  brand: string | null
+  corners: string
+  density: string
+  colorMode: string
+  font: string
+  shadows: string
+  people: string
+  entrance: string
+  numbers: string
+  selection: string
+  speed: string
+  language: string
+  vibration: string
+}
 
-/**
- * @typedef {object} Kit
- * @property {KitSettings} settings
- * @property {string[]} picks The names of components and screens, such as button
- *   and cart-screen.
- */
+export interface Kit {
+  settings: KitSettings
+  // The names of components and screens, such as button and cart-screen.
+  picks: string[]
+}
 
-/**
- * @typedef {{ kit: Kit, problem: null }
- *   | { kit: null, problem: string }} ReadKitCode
- */
+export type ReadKitCode =
+  { kit: Kit; problem: null } | { kit: null; problem: string }
 
 // What a code leaves out. These never change, or an old code would change too.
-/** @type {KitSettings} */
-export const settingsOfEmptyCode = {
+export const settingsOfEmptyCode: KitSettings = {
   brand: null,
   corners: 'soft',
   density: 'regular',
@@ -80,12 +75,12 @@ const EMPTY_CODE = [
   `Pick a component or a screen on ${DESIGN_PAGE}`,
 ].join('\n')
 
-/**
- * @param {object} kit
- * @param {KitSettings} kit.settings
- * @param {readonly string[]} kit.picks
- */
-export function writeKitCode({ settings, picks }) {
+interface ChosenKit {
+  settings: KitSettings
+  picks: readonly string[]
+}
+
+export function writeKitCode({ settings, picks }: ChosenKit) {
   const { brand, ...otherSettings } = settings
   const emptyChoices = new Map(Object.entries(settingsOfEmptyCode))
 
@@ -111,27 +106,24 @@ export function writeKitCode({ settings, picks }) {
   return `${codeWithoutCheck}-${writeCheckLetters(codeWithoutCheck)}`
 }
 
-/** @param {string} choice */
-function writeChoice(choice) {
+function writeChoice(choice: string) {
   const place = kitChoices.indexOf(choice)
 
   if (place == -1) {
-    throw new Error(`"${choice}" has no place in kit-choices.mjs`)
+    throw new Error(`"${choice}" has no place in kit-choices.ts`)
   }
 
   return writeTwoLetters(place)
 }
 
-/** @param {number} number */
-function writeTwoLetters(number) {
+function writeTwoLetters(number: number) {
   const firstPlace = Math.floor(number / CODE_LETTERS.length)
   const secondPlace = number % CODE_LETTERS.length
 
   return `${CODE_LETTERS[firstPlace]}${CODE_LETTERS[secondPlace]}`
 }
 
-/** @param {string} pair */
-function readTwoLetters(pair) {
+function readTwoLetters(pair: string) {
   const first = pair.charAt(0)
   const second = pair.charAt(1)
 
@@ -142,8 +134,7 @@ function readTwoLetters(pair) {
 }
 
 // Every letter counts by its place, so two that changed places are noticed.
-/** @param {string} codeWithoutCheck */
-function writeCheckLetters(codeWithoutCheck) {
+function writeCheckLetters(codeWithoutCheck: string) {
   let sum = 0
 
   for (const [position, letter] of [...codeWithoutCheck].entries()) {
@@ -154,11 +145,7 @@ function writeCheckLetters(codeWithoutCheck) {
 }
 
 // Gives { kit, problem }. One of the two is always null.
-/**
- * @param {string} typedCode
- * @returns {ReadKitCode}
- */
-export function readKitCode(typedCode) {
+export function readKitCode(typedCode: string): ReadKitCode {
   const code = typedCode.trim().toLowerCase()
   const parts = code.split('-')
   const [version, ...partsAfterVersion] = parts
@@ -219,8 +206,7 @@ export function readKitCode(typedCode) {
     return refuse(EMPTY_CODE)
   }
 
-  /** @type {KitSettings} */
-  const settings = {
+  const settings: KitSettings = {
     ...settingsOfEmptyCode,
     ...Object.fromEntries(chosenSettings),
   }
@@ -232,31 +218,21 @@ export function readKitCode(typedCode) {
   return { kit: { settings, picks }, problem: null }
 }
 
-/**
- * @param {string} problem
- * @returns {ReadKitCode}
- */
-function refuse(problem) {
+function refuse(problem: string): ReadKitCode {
   return { kit: null, problem }
 }
 
-/** @param {string} letters */
-function isBrand(letters) {
+function isBrand(letters: string) {
   return letters.length == BRAND_LENGTH && isEveryLetterIn(letters, HEX_LETTERS)
 }
 
-/**
- * @param {string} letters
- * @param {string} allowedLetters
- */
-function isEveryLetterIn(letters, allowedLetters) {
+function isEveryLetterIn(letters: string, allowedLetters: string) {
   return [...letters].every(function isAllowed(letter) {
     return allowedLetters.includes(letter)
   })
 }
 
-/** @param {string} letters */
-function listPairs(letters) {
+function listPairs(letters: string) {
   const everyLetter = [...letters]
 
   return everyLetter
@@ -269,17 +245,12 @@ function listPairs(letters) {
 }
 
 // A setting has its name in front, such as corners:round.
-/** @param {string} choice */
-function isSetting(choice) {
+function isSetting(choice: string) {
   return choice.includes(':')
 }
 
 // corners:round becomes corners and round.
-/**
- * @param {string} setting
- * @returns {[string, string]}
- */
-function splitSetting(setting) {
+function splitSetting(setting: string): [string, string] {
   const colonPosition = setting.indexOf(':')
   const name = setting.slice(0, colonPosition)
   const choice = setting.slice(colonPosition + 1)
@@ -287,7 +258,6 @@ function splitSetting(setting) {
   return [name, choice]
 }
 
-/** @param {readonly string[]} names */
-function hasTwice(names) {
+function hasTwice(names: readonly string[]) {
   return new Set(names).size != names.length
 }
