@@ -42,6 +42,7 @@ export function readRefundsCopy(isOnSale: boolean) {
 
   return {
     ...refunds,
+    changed: 'Last changed on 31 December 2026',
     searchDescription:
       'Write to us within {refundDays} days and you get all your money back, without giving a reason.',
     description:
@@ -57,6 +58,8 @@ export function readLicenseCopy(isOnSale: boolean) {
 
   return {
     ...license,
+    searchDescription:
+      'Use the free components anywhere, in paid work too. What lifetime access to the paid templates and components covers, and what you may not pass on.',
     description:
       'Use the free components anywhere, in paid work too. One purchase of lifetime access covers one person and as many apps as you like, but you may not pass the paid code on.',
     uses: {
@@ -79,7 +82,7 @@ export function readPrivacyCopy(isOnSale: boolean) {
     if (point.name == 'Why') {
       return {
         ...point,
-        text: 'To write to you when you join. After that the newsletter brings new components, app templates and your code for 20% off lifetime access. If you joined the waiting list, we tell you the day you can buy lifetime access. We don’t use the address for anything else.',
+        text: 'To write to you when you join. After that the newsletter brings new components, app templates and your code for 20% off lifetime access. If you joined the waiting list, we tell you once that you can buy lifetime access. We don’t use the address for anything else.',
       }
     }
 
@@ -107,6 +110,10 @@ export const buyingPrivacy = {
     {
       name: 'What you type there',
       text: 'It goes to Polar, which sells you the access, takes the payment and gives you the invoice. We see your email address and your order, so that we can give you the code and help you. We never see your card number.',
+    },
+    {
+      name: 'Your order',
+      text: 'Our own server keeps the numbers Polar gave to your order, your checkout and you as a customer, with the amount, the dates and whether it was paid or given back. No email address and no card stand beside them. We keep these for as long as we need them for our accounts and for your access.',
     },
     {
       name: 'Your first name',
