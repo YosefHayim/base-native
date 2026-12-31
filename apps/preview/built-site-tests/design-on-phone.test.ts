@@ -48,11 +48,19 @@ function readKeyboardStop(): KeyboardStop {
   }
 
   const { left, top, width, height } = focused.getBoundingClientRect()
-  const center = left + width / 2
-  const seenAtTop = document.elementFromPoint(center, top + 4)
-  const seenInMiddle = document.elementFromPoint(center, top + height / 2)
 
-  if (focused.contains(seenAtTop) && focused.contains(seenInMiddle)) {
+  // The words for a screen reader stand in one pixel, and that hides nothing.
+  function isSeenAt(pixelsFromTop: number) {
+    const [topmost] = document
+      .elementsFromPoint(left + width / 2, top + pixelsFromTop)
+      .filter(function canHide(element) {
+        return element.getBoundingClientRect().width > 1
+      })
+
+    return topmost != null && focused?.contains(topmost) == true
+  }
+
+  if (isSeenAt(4) && isSeenAt(height / 2)) {
     return { name, place: 'seen' }
   }
 
@@ -132,9 +140,7 @@ describe('the Design page on a phone', function describeDesignOnPhone() {
     expect(place.x + place.width).toBeLessThanOrEqual(NARROWEST_PHONE)
 
     await reset.click()
-    expect(await corners.getByRole('radio', { name: 'Soft' }).isChecked()).toBe(
-      true,
-    )
+    await corners.getByRole('radio', { name: 'Soft', checked: true }).waitFor()
     await page.close()
   }, 60000)
 })
