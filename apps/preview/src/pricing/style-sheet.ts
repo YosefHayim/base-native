@@ -72,6 +72,7 @@ export const pricingStyleSheet = `
 #pricing-amount span{font-size:76px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.06em;line-height:1}
 #pricing-amount b{font-size:18px;font-weight:600}
 #pricing-price>p{margin-top:12px;color:var(--tm-mutedForeground);font-size:14px;line-height:20px}
+#pricing-price #pricing-who{color:var(--tm-foreground);font-size:15px;font-weight:600}
 #pricing-price #pricing-later{margin-bottom:22px;color:var(--tm-foreground);font-size:15px}
 #pricing-legal{margin-top:18px}
 #pricing-questions{max-width:860px;padding-top:144px;padding-bottom:96px}

@@ -38,6 +38,7 @@ export function Buy() {
           <span>{legalFacts.launchPrice}</span>
           <b>{copy.once}</b>
         </div>
+        <p id="pricing-who">{copy.who}</p>
         <p id="pricing-later">{copy.later}</p>
         <FailedNote />
         {isOnSale && <BuyButton />}

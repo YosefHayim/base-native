@@ -265,6 +265,7 @@
     "promise": "We don’t promise how many we add, or when",
     "free": "{components} components stay free for everyone, under the MIT license",
     "once": "once",
+    "who": "For one person. Each developer buys their own access",
     "later": "A launch price that goes up later. Buy at it and you keep your access",
     "refund": "Your money back in the first {refundDays} days, no reason needed",
     "currency": "In US dollars, plus tax where your country asks for it",
@@ -279,6 +280,14 @@
     {
       "question": "Will my app look like everyone else’s who bought it?",
       "answer": "Every buyer gets the same parts. The name, color, corners, pictures and all the code are yours to change."
+    },
+    {
+      "question": "Can my whole team use one purchase?",
+      "answer": "No. One purchase covers one person, so a second developer on the same project needs their own access. You can make as many apps as you like, for clients too."
+    },
+    {
+      "question": "What does my client get?",
+      "answer": "Your finished app, which they may keep and run with its code. They may not take our parts out to use in other apps."
     },
     {
       "question": "Does it come with a server?",

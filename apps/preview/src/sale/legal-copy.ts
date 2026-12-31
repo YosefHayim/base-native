@@ -58,7 +58,7 @@ export function readLicenseCopy(isOnSale: boolean) {
   return {
     ...license,
     description:
-      'Use the free components anywhere, in paid work too. Lifetime access covers as many apps as you like, but you may not pass the paid code on.',
+      'Use the free components anywhere, in paid work too. One purchase of lifetime access covers one person and as many apps as you like, but you may not pass the paid code on.',
     uses: {
       ...license.uses,
       line: 'The last column shows what you may do with paid code once you have bought lifetime access.',
