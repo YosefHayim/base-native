@@ -36,6 +36,14 @@ describe('glass', function describeGlass() {
   })
 
   it('keeps gray words readable when it is solid', function readableGray() {
+    const solidOpacity = pickTintOpacity({
+      variant: 'solid',
+      hasBlur: true,
+      isTransparencyReduced: false,
+    })
+
+    expect(solidOpacity).toBe(1)
+
     for (const { background, mutedForeground } of [
       defaultDesign.light,
       defaultDesign.dark,

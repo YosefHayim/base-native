@@ -454,6 +454,48 @@ export const CommandsOnAPhoneOnItsSide: Story = {
   play: everyCommandIsReached,
 }
 
+export const LongDialogWithAPlateOnAPhone: Story = {
+  args: { layout: 'horizontal' },
+  globals: { viewport: { value: 'phone' } },
+  play: dialogButtonsStay,
+}
+
+export const LongBottomSheetAboveTheKeyboard: Story = {
+  render: LongBottomSheet,
+  globals: { viewport: { value: 'smallPhoneAboveKeyboard' } },
+  play: dialogButtonsStay,
+}
+
+export const LongBottomSheetInLargeWords: Story = {
+  beforeEach: drawTextTwiceAsLarge,
+  render: LongBottomSheet,
+  play: dialogButtonsStay,
+}
+
+export const ManyChoicesAboveTheKeyboard: Story = {
+  render: ActionSheetWithManyChoices,
+  globals: { viewport: { value: 'smallPhoneAboveKeyboard' } },
+  play: everyChoiceIsReached,
+}
+
+export const ManyChoicesInLargeWords: Story = {
+  beforeEach: drawTextTwiceAsLarge,
+  render: ActionSheetWithManyChoices,
+  play: everyChoiceIsReached,
+}
+
+export const CommandsAboveTheKeyboard: Story = {
+  render: CommandsInAWindow,
+  globals: { viewport: { value: 'smallPhoneAboveKeyboard' } },
+  play: everyCommandIsReached,
+}
+
+export const CommandsInLargeWords: Story = {
+  beforeEach: drawTextTwiceAsLarge,
+  render: CommandsInAWindow,
+  play: everyCommandIsReached,
+}
+
 function LongTray({ words }: LongWordsProps) {
   return (
     <StepTray
