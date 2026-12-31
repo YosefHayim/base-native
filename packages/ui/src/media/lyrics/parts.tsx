@@ -21,22 +21,22 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import { usePlayingPosition } from './audio-player-clock'
+import type { SomeWords } from '../../design/language'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance } from '../../motion/entrance/entrance'
+import { usePlayingPosition } from '../audio-player/clock'
 import {
   findRowMiddle,
   findRowNumber,
   type LyricsLine,
   listRows,
   pickRowLight,
-} from './lyrics-lines'
-import { LyricsRowView, type LyricsSize } from './lyrics-row'
-import { englishLyricsWords, type LyricsWords } from './lyrics-words'
+} from './lines'
+import { LyricsRowView, type LyricsSize } from './row'
+import { englishLyricsWords, type LyricsWords } from './words'
 
 export interface LyricsProps {
   lines: readonly LyricsLine[]

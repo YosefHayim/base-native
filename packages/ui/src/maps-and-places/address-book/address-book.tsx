@@ -1,22 +1,25 @@
 import { StyleSheet, View } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { SavedCardsRemovedRow, UndoTime } from '../shop/saved-cards-removed-row'
-import { Text } from '../words-and-labels/text'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import {
+  SavedCardsRemovedRow,
+  UndoTime,
+} from '../../shop/saved-cards/removed-row'
+import { Text } from '../../words-and-labels/text/text'
 import {
   AddAddressButton,
   type AddressBookProps,
   useAddressBook,
-} from './address-book-parts'
-import { AddressBookRow } from './address-book-row'
-import type { SavedAddress } from './address-book-rules'
+} from './parts'
+import { AddressBookRow } from './row'
+import type { SavedAddress } from './rules'
 
-export type { SavedAddress } from './address-book-rules'
-export type { AddressBookWords } from './address-book-words'
+export type { SavedAddress } from './rules'
+export type { AddressBookWords } from './words'
 
 export function AddressBook(settings: AddressBookProps) {
   const { onAddPress, style, entrance } = settings

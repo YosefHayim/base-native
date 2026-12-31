@@ -1,9 +1,13 @@
 import { type ReactNode, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { ChartAmount, countMostLetters } from './chart-details'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { ChartAmount, countMostLetters } from './details'
 
 export interface HeadingFigure {
   name: string

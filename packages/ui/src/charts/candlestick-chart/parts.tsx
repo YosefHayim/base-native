@@ -8,12 +8,29 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useDesign } from '../design/touchmade'
-import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import type { EntrancePreset } from '../motion/entrance'
+import { useDesign } from '../../design/touchmade'
+import { CHANGE_MILLISECONDS, useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeKnownAmount } from '../chart/amounts'
+import {
+  LevelLines,
+  PLOT_PAD,
+  SIDE_COLUMN_WIDTH,
+  TickColumn,
+} from '../chart/axis'
+import {
+  mixRangeScales,
+  writeRangeTick,
+  writeShortAmount,
+} from '../chart/range'
+import { type FormatValue, ReadingArea } from '../chart/reading'
+import { type PlotSize, readAmountY, readSlotCenter } from '../chart/scale'
+import { describeWindowView, mixWindowViews } from '../chart/window'
+import { ChartWindowLabels } from '../chart/window-labels'
+import { useChartReader } from '../use-chart-reader'
 import {
   type CandleDay,
   describePriceScale,
@@ -28,21 +45,8 @@ import {
   toCandle,
   writeCandlePaths,
   writeChange,
-} from './candlestick-chart-candles'
-import { type CandlestickWords, englishWords } from './candlestick-chart-words'
-import { writeKnownAmount } from './chart-amounts'
-import {
-  LevelLines,
-  PLOT_PAD,
-  SIDE_COLUMN_WIDTH,
-  TickColumn,
-} from './chart-axis'
-import { mixRangeScales, writeRangeTick, writeShortAmount } from './chart-range'
-import { type FormatValue, ReadingArea } from './chart-reading'
-import { type PlotSize, readAmountY, readSlotCenter } from './chart-scale'
-import { describeWindowView, mixWindowViews } from './chart-window'
-import { ChartWindowLabels } from './chart-window-labels'
-import { useChartReader } from './use-chart-reader'
+} from './candles'
+import { type CandlestickWords, englishWords } from './words'
 
 export interface CandlestickChartProps {
   label: string

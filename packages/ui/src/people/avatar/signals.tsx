@@ -1,7 +1,7 @@
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
 
-import type { AvatarColors } from './avatar-drawing-colors'
-import { pickTrait } from './avatar-traits'
+import type { AvatarColors } from './drawing-colors'
+import { pickTrait } from './traits'
 
 interface SignalDrawingProps {
   personName: string

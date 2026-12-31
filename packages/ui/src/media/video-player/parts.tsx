@@ -9,15 +9,11 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { writeDuration } from '../dates-and-times/duration-text'
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import type { PlayMarkKind } from './play-button'
-import {
-  englishVideoPlayerWords,
-  type VideoPlayerWords,
-} from './video-player-words'
+import { writeDuration } from '../../dates-and-times/duration-text'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { PlayMarkKind } from '../play-button'
 import {
   type SeekDirection,
   type VideoClock,
@@ -25,7 +21,8 @@ import {
   VideoSurface,
   type VideoSurfaceProps,
   type VolumeDirection,
-} from './video-surface'
+} from '../video-surface'
+import { englishVideoPlayerWords, type VideoPlayerWords } from './words'
 
 type PlaybackRate = 1 | 1.5 | 2
 export type VideoPlayerSize = 'sm' | 'md' | 'lg'

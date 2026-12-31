@@ -8,7 +8,7 @@ import {
   isSameLine,
   pairLines,
   readLineText,
-} from './text-changes'
+} from '../text/changes'
 
 function writeLines(lines: readonly ComparedLine[]) {
   return lines.map(function writeLine(line) {

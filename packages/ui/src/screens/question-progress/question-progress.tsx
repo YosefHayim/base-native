@@ -1,11 +1,11 @@
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { QuestionProgressPieces } from './question-progress-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   type QuestionsWords,
   useQuestionsWords,
-} from './questions-screen-words'
+} from '../questions-screen/words'
+import { QuestionProgressPieces } from './parts'
 
 interface QuestionProgressProps {
   questions: readonly { id: string }[]

@@ -6,14 +6,14 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { FloatingPanel } from '../overlays/floating-panel'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
 import {
   type WheelChoice,
   type WheelColumn,
   WheelPicker,
-} from '../sliders/wheel-picker'
+} from '../../sliders/wheel-picker/wheel-picker'
 import {
   type DayHalf,
   findClosestTime,
@@ -24,14 +24,14 @@ import {
   readMinute,
   readTwelveHour,
   type TimeLimits,
-} from './time-picker-rules'
+} from './rules'
 import {
   isDayHalfFirst,
   readTimeNow,
   type TimeFormat,
   type TimePickerWords,
   writeDayHalf,
-} from './time-picker-words'
+} from './words'
 
 interface TimeWheelsProps {
   anchorRef: RefObject<ViewInstance | null>

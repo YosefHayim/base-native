@@ -1,20 +1,20 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readShare,
   readSoftShare,
   readSwing,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   BOARD,
   BOARD_EDGE,
@@ -27,7 +27,7 @@ import {
   STICK_EDGE,
   STICK_STRIPES,
   WORDS,
-} from './illustration-video-outlines'
+} from './outlines'
 
 const HINGE = { x: 81.6, y: 79.6 }
 const BOARD_FOOT = { x: 128, y: 172 }

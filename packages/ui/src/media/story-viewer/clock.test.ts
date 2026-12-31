@@ -2,10 +2,10 @@ import { isValidElement, type ReactNode } from 'react'
 import { StyleSheet } from 'react-native'
 import { expect, test, vi } from 'vitest'
 
-import { StoryStage } from './story-viewer-parts'
+import { StoryStage } from './parts'
 
-vi.mock('../overlays/use-viewer-room', async function readPhone(readRoom) {
-  const room = await readRoom<typeof import('../overlays/use-viewer-room')>()
+vi.mock('../../overlays/use-viewer-room', async function readPhone(readRoom) {
+  const room = await readRoom<typeof import('../../overlays/use-viewer-room')>()
 
   return {
     ...room,

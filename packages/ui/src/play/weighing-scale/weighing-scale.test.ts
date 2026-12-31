@@ -11,7 +11,7 @@ import {
   type ScaleWeight,
   stackPiles,
   sumSides,
-} from './weighing-scale-rules'
+} from './rules'
 
 function weigh(id: string, weight: number, side: ScaleSide): ScaleWeight {
   return { id, label: id, weight, side }

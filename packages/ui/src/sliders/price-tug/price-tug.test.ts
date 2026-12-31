@@ -6,7 +6,7 @@ import {
   readPriceAtPlace,
   snapPrice,
   writeGap,
-} from './price-tug-prices'
+} from './prices'
 import {
   createRestingPose,
   isAtRest,
@@ -15,7 +15,7 @@ import {
   type RopePose,
   resistPull,
   shapeRope,
-} from './price-tug-rope'
+} from './rope'
 
 const bike = { yourPrice: 340, theirPrice: 420, step: 5 }
 const sale = { yourPrice: 420, theirPrice: 340, step: 5 }

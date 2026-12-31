@@ -5,9 +5,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { NAME_HEIGHT, NAME_WIDTH } from './thumb-menu-arc'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { NAME_HEIGHT, NAME_WIDTH } from './arc'
 import {
   ThumbMenuBox,
   ThumbMenuFan,
@@ -15,9 +15,9 @@ import {
   ThumbMenuList,
   ThumbMenuOpen,
   type ThumbMenuProps,
-} from './thumb-menu-parts'
+} from './parts'
 
-export type { ThumbMenuAction } from './thumb-menu-disc'
+export type { ThumbMenuAction } from './disc'
 
 export function ThumbMenu(settings: ThumbMenuProps) {
   const styles = useStyles(createStyles)

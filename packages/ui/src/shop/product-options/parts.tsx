@@ -1,14 +1,14 @@
 import { type ReactNode, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
-import type { Choice } from '../choices/choice-card'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { writeMoney } from './money-text'
-import type { ProductGuide } from './product-options-guide'
+import type { Choice } from '../../choices/choice-card/choice-card'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeMoney } from '../money-text'
+import type { ProductGuide } from './guide'
 import {
   findWayOut,
   listMissingOptions,
@@ -21,12 +21,9 @@ import {
   readValueState,
   type ValueState,
   writeChoice,
-} from './product-options-rules'
-import type { ShownValue } from './product-options-values'
-import {
-  englishProductOptionsWords,
-  type ProductOptionsWords,
-} from './product-options-words'
+} from './rules'
+import type { ShownValue } from './values'
+import { englishProductOptionsWords, type ProductOptionsWords } from './words'
 
 export type ProductOptionLayout = 'swatches' | 'chips' | 'cards'
 

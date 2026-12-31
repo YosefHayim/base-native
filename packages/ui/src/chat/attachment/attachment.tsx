@@ -8,15 +8,15 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type AttachmentSize,
   type AttachmentStatus,
   SharedAttachment,
-} from './attachment-share'
+} from './share'
 
 type AttachmentOrientation = 'horizontal' | 'vertical'
 

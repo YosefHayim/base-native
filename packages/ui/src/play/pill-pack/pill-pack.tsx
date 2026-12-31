@@ -7,16 +7,16 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { Blister, DOME_GAP } from './pill-pack-blister'
-import { FoilSurface } from './pill-pack-drawing'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { Blister, DOME_GAP } from './blister'
+import { FoilSurface } from './drawing'
 import {
   canTakeDose,
   listPackRows,
@@ -24,13 +24,13 @@ import {
   putDoseBack,
   readDoseLook,
   walkPack,
-} from './pill-pack-rules'
+} from './rules'
 
-export type { PillDose, PillDoseState, PillShape } from './pill-pack-rules'
+export type { PillDose, PillDoseState, PillShape } from './rules'
 export type PillPackSize = 'sm' | 'md' | 'lg'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     pillPack: PillPackWords
   }

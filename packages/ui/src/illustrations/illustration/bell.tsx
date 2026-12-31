@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   BODY,
   COLLAR,
@@ -9,15 +9,15 @@ import {
   HANDLE,
   LIP,
   SHADOW,
-} from './illustration-bell-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import { type Moves, readSwing } from './illustration-motion'
+} from './bell-outlines'
+import { GroundShadow, Surface } from './light'
+import { type Moves, readSwing } from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const BELL_FOOT = { x: 140, y: 181 }
 const HALF_RIM = 38

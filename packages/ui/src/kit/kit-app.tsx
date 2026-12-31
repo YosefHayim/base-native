@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BackHandler, Platform } from 'react-native'
-import { NO_INSETS, type ScreenInsets } from 'touchmade/screen-insets'
+import { NO_INSETS, type ScreenInsets } from 'touchmade/parts/screen-insets'
 import { KitHome } from './kit-home'
 import type { KitPiece, KitScreen } from './kit-types'
 import { MissingScreen } from './missing-screen'

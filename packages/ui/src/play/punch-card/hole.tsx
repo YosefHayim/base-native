@@ -1,19 +1,18 @@
 import { useEffect, useId } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { GiftIcon } from '../icons/single/gift-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  FALL_MOMENTS,
-  type PunchHole,
-  placeHole,
-  planDotFall,
-} from './punch-card-rules'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { GiftIcon } from '../../icons/single/gift-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { FALL_MOMENTS, type PunchHole, placeHole, planDotFall } from './rules'
 
 interface CardHoleProps {
   hole: number

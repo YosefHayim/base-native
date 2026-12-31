@@ -6,15 +6,23 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { keepBetween } from '../device/keep-between'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { type LiftedAnswer, useLiftedChange } from '../hooks/use-lifted-change'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { type FrameTime, useVisibleFrames } from '../hooks/use-visible-frames'
-import { BALL_SHARE, DotGlobePicture } from './dot-globe-picture'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { keepBetween } from '../../device/keep-between'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import {
+  type LiftedAnswer,
+  useLiftedChange,
+} from '../../hooks/use-lifted-change'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import {
+  type FrameTime,
+  useVisibleFrames,
+} from '../../hooks/use-visible-frames'
+import type { MapPlace } from '../places-map/groups'
+import { isBrowserShortcut } from '../places-map/keys'
+import { BALL_SHARE, DotGlobePicture } from './picture'
 import {
   approachPlace,
   findPlaceAt,
@@ -24,9 +32,7 @@ import {
   type GlobeTurn,
   pushTurn,
   readKeyTurn,
-} from './dot-globe-sphere'
-import type { MapPlace } from './places-map-groups'
-import { isBrowserShortcut } from './places-map-keys'
+} from './sphere'
 
 interface DotGlobeStageProps {
   places: readonly MapPlace[]

@@ -1,13 +1,9 @@
-import type { SharedWords } from '../design/language'
-import { countDaysBetween } from './event-calendar-times'
-import {
-  countTaskDays,
-  readTaskEnd,
-  type TimelineTask,
-} from './project-timeline-tasks'
+import type { SharedWords } from '../../design/language'
+import { countDaysBetween } from '../event-calendar/times'
+import { countTaskDays, readTaskEnd, type TimelineTask } from './tasks'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     projectTimeline: ProjectTimelineWords
   }

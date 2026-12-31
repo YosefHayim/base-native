@@ -18,22 +18,15 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text, TextInput } from '../words-and-labels/text'
-import {
-  type PasswordRule,
-  readStrength,
-  STRENGTH_PARTS,
-} from './password-field-strength'
-import {
-  englishPasswordFieldWords,
-  type PasswordFieldWords,
-} from './password-field-words'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { type PasswordRule, readStrength, STRENGTH_PARTS } from './strength'
+import { englishPasswordFieldWords, type PasswordFieldWords } from './words'
 
 export type { PasswordRule }
 

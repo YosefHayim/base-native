@@ -1,14 +1,17 @@
 import type { ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { ListOfChanges, type WhatsNewChange } from './list-of-changes'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { useWhatsNewWords, type WhatsNewWords } from './whats-new-screen-words'
+import {
+  ListOfChanges,
+  type WhatsNewChange,
+} from '../list-of-changes/list-of-changes'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { useWhatsNewWords, type WhatsNewWords } from './words'
 
-export type { WhatsNewChange } from './list-of-changes'
-export type { WhatsNewWords } from './whats-new-screen-words'
+export type { WhatsNewChange } from '../list-of-changes/list-of-changes'
+export type { WhatsNewWords } from './words'
 
 interface WhatsNewScreenProps {
   version: string

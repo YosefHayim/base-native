@@ -5,9 +5,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   NativeSelectList,
   type NativeSelectOptGroupProps,
@@ -15,9 +15,9 @@ import {
   type NativeSelectProps,
   NativeSelectRow,
   type NativeSelectSize,
-} from './native-select-parts'
+} from './parts'
 
-export type { NativeSelectSize } from './native-select-parts'
+export type { NativeSelectSize } from './parts'
 
 export function NativeSelect({ size = 'md', ...settings }: NativeSelectProps) {
   const styles = useStyles(createStyles)

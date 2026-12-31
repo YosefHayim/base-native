@@ -1,8 +1,8 @@
 import { Platform } from 'react-native'
-import type { EntrancePreset } from '../motion/entrance'
-import type { NumberEffect } from '../motion/moving-number-piece'
-import type { PeopleLook } from '../people/people-look'
-import { pickBrandColors } from './brand-colors'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { NumberEffect } from '../../motion/moving-number/piece'
+import type { PeopleLook } from '../../people/people-look'
+import { pickBrandColors } from '../brand-colors'
 
 // React Native Web understands these, and React Native's own types leave them out.
 // They are here because this file is copied with every control that draws.

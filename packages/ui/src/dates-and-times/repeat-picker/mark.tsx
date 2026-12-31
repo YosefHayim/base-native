@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { Animated, type StyleProp, type ViewStyle } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 
 interface RepeatMarkProps {
   isOn: boolean

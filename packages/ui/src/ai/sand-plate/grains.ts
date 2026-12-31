@@ -1,12 +1,12 @@
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
 import {
   type Figure,
   findStillPlace,
   keepOnPlate,
   type PlatePlace,
   readFigureHeight,
-} from './sand-plate-figures'
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+} from './figures'
 
 // Heights use the same measure as places on the plate.
 interface Grain extends PlatePlace {

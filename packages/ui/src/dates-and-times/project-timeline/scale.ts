@@ -1,5 +1,5 @@
-import { countDaysBetween } from './event-calendar-times'
-import { addDays, startOfWeek } from './week-strip-days'
+import { countDaysBetween } from '../event-calendar/times'
+import { addDays, startOfWeek } from '../week-strip/days'
 
 export type TimelineZoom = 'days' | 'weeks' | 'months'
 

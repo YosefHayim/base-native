@@ -1,6 +1,6 @@
-import { keepBetween } from '../device/keep-between'
-import { mix, mixPoints } from './scene-motion'
-import type { Point } from './spread-outlines'
+import { keepBetween } from '../../device/keep-between'
+import { mix, mixPoints } from '../scene-motion'
+import type { Point } from '../spread-outlines'
 import {
   drawScene,
   FIRST_STEPS_SECONDS,

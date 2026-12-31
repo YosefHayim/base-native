@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 // The figures that sand makes on a plate that sounds, found by Ernst Chladni.
 

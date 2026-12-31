@@ -8,21 +8,27 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
-import { HeadedPart } from './dashboard-headed-part'
-import { DashboardNumbers } from './dashboard-numbers'
-import { ChartLine, PeriodChart, usePeriod } from './dashboard-screen-lines'
-import { FailedLine, StaleLine } from './dashboard-screen-notices'
+} from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { CrossFade } from '../../motion/cross-fade'
+import { Text } from '../../words-and-labels/text/text'
+import { HeadedPart } from '../dashboard-headed-part'
+import { DashboardNumbers } from '../dashboard-numbers'
+import { DashboardTasks } from '../dashboard-tasks/dashboard-tasks'
+import { type SaveTask, useDoneTasks } from '../dashboard-tasks/parts'
+import { LeadingFigure } from '../leading-figure'
+import { ScreenButton } from '../screen-button'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { ScreenMoment } from '../screen-moment'
+import { ChartLine, PeriodChart, usePeriod } from './lines'
+import { FailedLine, StaleLine } from './notices'
 import {
   type DashboardChart,
   type DashboardDay,
@@ -31,18 +37,9 @@ import {
   listAllTasks,
   listFilledParts,
   readDay,
-} from './dashboard-screen-parts'
-import type { FinishTask } from './dashboard-screen-tasks'
-import {
-  type DashboardWords,
-  useDashboardWords,
-} from './dashboard-screen-words'
-import { DashboardTasks } from './dashboard-tasks'
-import { type SaveTask, useDoneTasks } from './dashboard-tasks-parts'
-import { LeadingFigure } from './leading-figure'
-import { ScreenButton } from './screen-button'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenMoment } from './screen-moment'
+} from './parts'
+import type { FinishTask } from './tasks'
+import { type DashboardWords, useDashboardWords } from './words'
 
 export type {
   DashboardChange,
@@ -50,8 +47,8 @@ export type {
   DashboardPart,
   DashboardPeriod,
   DashboardTask,
-} from './dashboard-screen-parts'
-export type { DashboardWords } from './dashboard-screen-words'
+} from './parts'
+export type { DashboardWords } from './words'
 
 interface DashboardScreenProps {
   // Such as Good morning, Noa. Your app knows the time and the name.

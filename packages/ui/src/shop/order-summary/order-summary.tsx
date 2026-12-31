@@ -1,42 +1,41 @@
 import { Platform, StyleSheet, View } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { OrderSummaryFold } from './order-summary-fold'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { OrderSummaryFold } from './fold'
 import {
   OrderSummaryHeading,
   type OrderSummaryPriceWords,
   type OrderSummaryProps,
   useOrderSummary,
-} from './order-summary-parts'
-import {
-  type OrderLine,
-  type OrderPart,
-  readLineCents,
-} from './order-summary-sums'
+} from './parts'
+import { type OrderLine, type OrderPart, readLineCents } from './sums'
 
-export { writeMoney } from './money-text'
+export { writeMoney } from '../money-text'
 export type {
   OrderSummaryFolding,
   OrderSummaryPriceWords,
   OrderSummaryVariant,
-} from './order-summary-parts'
+} from './parts'
 export type {
   OrderAmounts,
   OrderDiscount,
   OrderLine,
-} from './order-summary-sums'
-export { readOrderTotal } from './order-summary-sums'
+} from './sums'
+export { readOrderTotal } from './sums'
 
 export function OrderSummary(settings: OrderSummaryProps) {
   const { variant = 'outline', numberEffect, children } = settings

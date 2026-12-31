@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { HintFrame, type HintProps } from './hint-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { HintFrame, type HintProps } from './parts'
 
-export { type HintPressPlace, isHintClosedByTap } from './hint-parts'
+export { type HintPressPlace, isHintClosedByTap } from './parts'
 
 // A short message above a control, with a tail that points at it.
 export function Hint({ style, ...settings }: HintProps) {

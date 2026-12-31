@@ -9,7 +9,7 @@ import {
   readLineCents,
   readOrderTotal,
   readPartsTotal,
-} from './order-summary-sums'
+} from './sums'
 
 const shirt = { id: 'shirt', title: 'Linen shirt', price: 6900 }
 const socks = { id: 'socks', title: 'Wool socks', price: 1490, quantity: 3 }

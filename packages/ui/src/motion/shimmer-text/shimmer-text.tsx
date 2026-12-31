@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { type ShimmerTextProps, ShimmerTextRoot } from './shimmer-text-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { type ShimmerTextProps, ShimmerTextRoot } from './parts'
 
-export { planLightPath, type ShimmerTextSize } from './shimmer-text-parts'
+export { planLightPath, type ShimmerTextSize } from './parts'
 
 export function ShimmerText(settings: ShimmerTextProps) {
   const styles = useStyles(createStyles)

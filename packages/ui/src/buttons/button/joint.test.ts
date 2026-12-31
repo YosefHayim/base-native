@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { design } from '../design/design'
-import { readJoinedLook } from './button-joint'
+import { design } from '../../design/design/design'
+import { readJoinedLook } from './joint'
 
 function roundsOnlyTheOutsideOfARow() {
   const look = readJoinedLook(

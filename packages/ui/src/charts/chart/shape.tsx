@@ -10,16 +10,16 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { useGlide } from '../hooks/use-glide'
-import { type ChartPoint, splitAtGaps, writeCurvePath } from './chart-curve'
+import { useDesign } from '../../design/design-provider'
+import { useGlide } from '../../hooks/use-glide'
+import { type ChartPoint, splitAtGaps, writeCurvePath } from './curve'
 import {
   type ChartMoment,
   describeEmptyMoment,
   describeMoment,
   mixMoments,
   type PartMoment,
-} from './chart-moment'
+} from './moment'
 import {
   type ChartDot,
   closeAreaPath,
@@ -29,7 +29,7 @@ import {
   placePoints,
   writeLinePath,
   writeStepsPath,
-} from './chart-places'
+} from './places'
 import {
   type ChartAxis,
   type ChartType,
@@ -37,14 +37,14 @@ import {
   readAmountY,
   type SeriesAmounts,
   type SeriesColors,
-} from './chart-scale'
-import { SeriesBox } from './chart-series-box'
+} from './scale'
+import { SeriesBox } from './series-box'
 import {
   readLineDash,
   readSeriesColor,
   readSeriesForm,
   SOFT_STRENGTH,
-} from './chart-series-look'
+} from './series-look'
 
 interface ChartShapeProps {
   amounts: SeriesAmounts

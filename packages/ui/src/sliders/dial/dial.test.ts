@@ -12,7 +12,7 @@ import {
   readTurnOfValue,
   readValueAfterKey,
   readValueAtTurn,
-} from './dial-turn'
+} from './turn'
 
 const heater: DialScale = { min: 5, max: 30, step: 0.5, sweep: 270 }
 const ovenTimer: DialScale = { min: 0, max: 60, step: 1, sweep: 360 }

@@ -1,7 +1,11 @@
 import { keepBetween } from '../device/keep-between'
 import { drawOval, mix, mixPoints, round, writePoint } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneColor, SceneScreen, SceneShape } from './theme-scene'
+import type {
+  SceneColor,
+  SceneScreen,
+  SceneShape,
+} from './theme-scene/theme-scene'
 
 interface TaperedLimb {
   // From the shoulder to the tip.

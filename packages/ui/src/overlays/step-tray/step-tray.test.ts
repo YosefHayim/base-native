@@ -7,7 +7,7 @@ import {
   pickEarlierStepId,
   pickNextStepId,
   readTrayShift,
-} from './step-tray-rules'
+} from './rules'
 
 const steps = [{ id: 'amount' }, { id: 'person' }, { id: 'check' }]
 

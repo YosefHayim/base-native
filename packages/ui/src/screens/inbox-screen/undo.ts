@@ -1,7 +1,7 @@
 // The way back after archiving: which conversation just left, and for how long.
 import { useCallback, useEffect, useState } from 'react'
 
-import type { InboxConversation } from './inbox-conversations'
+import type { InboxConversation } from '../inbox-conversations'
 
 const UNDO_MILLISECONDS = 6000
 

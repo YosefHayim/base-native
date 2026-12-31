@@ -1,20 +1,20 @@
 import { useMemo } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 import { View } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { readBlocks, switchTask } from './markdown-blocks'
-import { MarkdownBlocks } from './markdown-parts'
-import { type MarkdownSize, SharedReading } from './markdown-reading'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { readBlocks, switchTask } from './blocks'
+import { MarkdownBlocks } from './parts'
+import { type MarkdownSize, SharedReading } from './reading'
 
-export type { MarkdownSize } from './markdown-reading'
+export type { MarkdownSize } from './reading'
 
 interface MarkdownWords {
   copyCode: string
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     markdown: MarkdownWords
   }

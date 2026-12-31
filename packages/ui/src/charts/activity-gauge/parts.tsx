@@ -10,11 +10,15 @@ import {
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 
-import { listZeros, mixAmounts, useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import { listZeros, mixAmounts, useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { fitValueSize } from '../gauge/dial'
 import {
   type ActivityGaugeRing,
   readInnerWidth,
@@ -24,8 +28,7 @@ import {
   writeAmount,
   writeRingDash,
   writeSpokenGauge,
-} from './activity-gauge-rules'
-import { fitValueSize } from './gauge-dial'
+} from './rules'
 
 export type ActivityGaugeSize = 'xs' | 'sm' | 'md' | 'lg'
 

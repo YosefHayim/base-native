@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickTrendTone, readTrend, writeTrendShare } from './trend-line-rules'
+import { pickTrendTone, readTrend, writeTrendShare } from './rules'
 
 describe('the trend of a line', function describeTrend() {
   test('compares the last amount with the first one', function compare() {

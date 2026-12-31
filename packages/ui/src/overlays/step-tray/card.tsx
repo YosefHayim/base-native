@@ -9,17 +9,21 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
-import { StatusButton } from '../buttons/status-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
+import { StatusButton } from '../../buttons/status-button/status-button'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Text } from '../../words-and-labels/text/text'
 
 export interface StepTrayStep {
   id: string

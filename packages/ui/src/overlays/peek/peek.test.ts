@@ -5,7 +5,7 @@ import {
   readLensFocus,
   readWordsDirection,
   splitIntoLines,
-} from './peek-words'
+} from './words'
 
 const blockSize = { width: 200, height: 72 }
 const lineHeight = 24

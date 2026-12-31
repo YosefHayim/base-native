@@ -22,11 +22,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
-import { useHeldFinger } from '../hooks/use-held-finger'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import type { SomeWords } from '../../design/language'
+import {
+  readStatusBarHeight,
+  useModalSize,
+} from '../../device/status-bar-height'
+import { useHeldFinger } from '../../hooks/use-held-finger'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type Arc,
   DISC_SIZE,
@@ -35,22 +38,17 @@ import {
   pickSlot,
   placeArc,
   placeName,
-} from './thumb-menu-arc'
-import { FanDisc, type ThumbMenuAction } from './thumb-menu-disc'
-import {
-  ActionList,
-  LIST_PADDING,
-  LIST_ROW_HEIGHT,
-  LIST_WIDTH,
-} from './thumb-menu-list'
+} from './arc'
+import { FanDisc, type ThumbMenuAction } from './disc'
+import { ActionList, LIST_PADDING, LIST_ROW_HEIGHT, LIST_WIDTH } from './list'
 import {
   holdBackPresses,
   holdPageStill,
   readPageScroll,
   readStyleLeft,
   watchHeldClicks,
-} from './thumb-menu-page-events'
-import { englishThumbMenuWords, type ThumbMenuWords } from './thumb-menu-words'
+} from './page-events'
+import { englishThumbMenuWords, type ThumbMenuWords } from './words'
 
 interface Place {
   x: number

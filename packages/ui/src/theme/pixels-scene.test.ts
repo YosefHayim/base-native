@@ -14,7 +14,7 @@ import {
   type PageSquare,
   RESTING_PROMISE,
   type SceneScreen,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const FRAME_SECONDS = 1 / 60
 const SCENE_SECONDS = pixelsScene.secondsToDark

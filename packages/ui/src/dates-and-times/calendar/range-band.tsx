@@ -1,8 +1,8 @@
 import { type ReactNode, useLayoutEffect } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useCalendarLooks } from './calendar-looks'
+import { useDesign } from '../../design/design-provider'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useCalendarLooks } from './looks'
 import {
   createRestingRange,
   isRangeStill,
@@ -12,7 +12,7 @@ import {
   type RangeStretch,
   splitIntoWeeks,
   type WeekPiece,
-} from './calendar-range-places'
+} from './range-places'
 
 interface CalendarRangeBandProps {
   goal: RangeStretch

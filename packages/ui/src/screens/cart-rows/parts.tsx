@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-import { useOwnValue } from '../hooks/use-own-value'
+import { useOwnValue } from '../../hooks/use-own-value'
 import {
   type CartItem,
   changeItem,
   placeRemovedItems,
   removeItem,
-} from './cart-items'
-import { type CartWords, useCartWords } from './cart-screen-words'
+} from '../cart-items'
+import { type CartWords, useCartWords } from '../cart-screen/words'
 
 export interface CartRowsRequest {
   items?: readonly CartItem[] | undefined

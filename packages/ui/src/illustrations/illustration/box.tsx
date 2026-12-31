@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   breathingLongFlap,
   breathingShortFlap,
@@ -8,7 +8,7 @@ import {
   fadingShadow,
   hoppingBox,
   swingingFlap,
-} from './illustration-box-moves'
+} from './box-moves'
 import {
   BACK_FLAP,
   BACK_FLAP_EDGE,
@@ -35,14 +35,14 @@ import {
   TAG_STRING,
   TAG_TEXT,
   TAPE,
-} from './illustration-box-outlines'
-import { GroundShadow, Surface } from './illustration-light'
+} from './box-outlines'
+import { GroundShadow, Surface } from './light'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const BOX_FOOT = { x: 142, y: 198 }
 const TAG_MIDDLE = { x: 142, y: 46 }

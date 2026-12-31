@@ -19,16 +19,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { AnimatedText } from '../words-and-labels/text'
-import { listShownActions } from './selection-bar-actions'
-import { englishWords, type SelectionBarWords } from './selection-bar-words'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { listShownActions } from './actions'
+import { englishWords, type SelectionBarWords } from './words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.

@@ -1,19 +1,19 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   type FileIconColors,
   type FileIconTone,
   readFileArtwork,
-} from './file-icon-registry'
+} from './registry'
 
 export type FileIconVariant = FileIconTone
 export type FileIconSize = 'sm' | 'md' | 'lg' | 'xl'
 
-export { listFileIconKinds, readFileArtwork } from './file-icon-registry'
+export { listFileIconKinds, readFileArtwork } from './registry'
 
 interface FileIconProps {
   kind: string

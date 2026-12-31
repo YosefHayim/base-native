@@ -1,10 +1,6 @@
-import {
-  type EditorWriting,
-  listLines,
-  readWaitingSigns,
-} from './text-editors-changes'
-import { type LetterLook, readLetters } from './text-editors-letters'
-import { type EditorLine, readLine } from './text-editors-line-signs'
+import { type EditorWriting, listLines, readWaitingSigns } from './changes'
+import { type LetterLook, readLetters } from './letters'
+import { type EditorLine, readLine } from './line-signs'
 
 // A run of letters in the field that all look the same.
 export interface FieldPiece extends LetterLook {

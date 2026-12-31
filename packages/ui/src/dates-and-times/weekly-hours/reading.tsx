@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { TimeFormat } from './time-picker-words'
-import { WeeklyHoursRibbon } from './weekly-hours-ribbon'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { TimeFormat } from '../time-picker/words'
+import { WeeklyHoursRibbon } from './ribbon'
 import {
   readDayHours,
   readOpenStatus,
@@ -11,13 +11,13 @@ import {
   type WeekDay,
   type WeekHours,
   type WeekMoment,
-} from './weekly-hours-rules'
+} from './rules'
 import {
   type WeeklyHoursWords,
   writeDayName,
   writeHours,
   writeStatus,
-} from './weekly-hours-words'
+} from './words'
 
 interface WeeklyHoursReadingProps {
   weekHours: WeekHours

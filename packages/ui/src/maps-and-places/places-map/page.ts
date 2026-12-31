@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import { Platform } from 'react-native'
 
-import { canPageScroll } from '../lists-and-tables/reorder-list-page'
+import { canPageScroll } from '../../lists-and-tables/reorder-list/page'
 
 // The little of a browser element that a phone's type list leaves out.
 interface PageTouch {

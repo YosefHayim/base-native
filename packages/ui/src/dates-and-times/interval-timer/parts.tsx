@@ -6,19 +6,20 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import type { NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { formatClockTime } from './candle-timer-clock'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import type { NumberEffect } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { formatClockTime } from '../candle-timer/clock'
+import { useIntervalRun } from '../use-interval-run'
+import { IntervalTimerBar } from './bar'
+import { IntervalTimerFace } from './face'
 import type { createStyles } from './interval-timer'
-import { IntervalTimerBar } from './interval-timer-bar'
-import { IntervalTimerFace } from './interval-timer-face'
 import {
   countRounds,
   findEarlierStart,
@@ -28,12 +29,8 @@ import {
   type IntervalStep,
   keepStepsWithTime,
   planRounds,
-} from './interval-timer-plan'
-import {
-  englishIntervalTimerWords,
-  type IntervalTimerWords,
-} from './interval-timer-words'
-import { useIntervalRun } from './use-interval-run'
+} from './plan'
+import { englishIntervalTimerWords, type IntervalTimerWords } from './words'
 
 export type IntervalTimerSize = 'sm' | 'md' | 'lg'
 

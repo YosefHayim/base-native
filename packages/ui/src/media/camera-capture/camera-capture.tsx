@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { RefreshIcon } from '../icons/single/refresh-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { RefreshIcon } from '../../icons/single/refresh-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   Blink,
   type CameraCaptureProps,
@@ -16,14 +16,14 @@ import {
   GridSwitch,
   ModeRow,
   useCameraCapture,
-} from './camera-capture-parts'
-import { CameraShutter, SHUTTER_SIDE } from './camera-capture-shutter'
-import { formatFilmedTime } from './camera-capture-zoom'
-import { CameraZoomBar } from './camera-capture-zoom-bar'
+} from './parts'
+import { CameraShutter, SHUTTER_SIDE } from './shutter'
+import { formatFilmedTime } from './zoom'
+import { CameraZoomBar } from './zoom-bar'
 
-export type { CameraCaptureMode } from './camera-capture-parts'
-export type { CameraCaptureWords } from './camera-capture-words'
-export type { CameraZoomStep } from './camera-capture-zoom'
+export type { CameraCaptureMode } from './parts'
+export type { CameraCaptureWords } from './words'
+export type { CameraZoomStep } from './zoom'
 
 export function CameraCapture(settings: CameraCaptureProps) {
   const {

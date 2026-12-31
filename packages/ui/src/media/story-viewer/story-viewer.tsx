@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
-import { Icon } from '../icons/icon'
-import { HEADING_TOP } from './story-viewer-face'
+} from '../../design/touchmade'
+import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
+import { Icon } from '../../icons/icon/icon'
+import { HEADING_TOP } from './face'
 import {
   type StoryButtonsState,
   StoryFaceButton,
@@ -18,11 +18,11 @@ import {
   type StoryStepState,
   type StoryViewerProps,
   useStoryViewer,
-} from './story-viewer-parts'
+} from './parts'
 
-export type { StoryViewerStage } from './story-viewer-parts'
-export { StoryRings, type StoryRingsSize } from './story-viewer-rings'
-export type { StoryViewerWords } from './story-viewer-words'
+export type { StoryViewerStage } from './parts'
+export { StoryRings, type StoryRingsSize } from './rings'
+export type { StoryViewerWords } from './words'
 
 export function StoryViewer(settings: StoryViewerProps) {
   const viewer = useStoryViewer(settings)

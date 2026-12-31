@@ -7,7 +7,7 @@ import {
   pickCellAt,
   placeCells,
   stepInGrid,
-} from './sortable-grid-rules'
+} from './rules'
 
 const PHOTOS = ['lake', 'hut', 'boat', 'stars', 'road', 'pines'].map(
   function createPhoto(name) {

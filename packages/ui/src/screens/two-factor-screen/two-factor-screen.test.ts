@@ -6,7 +6,7 @@ import {
   mayBeTheClock,
   pickStepAfterCheck,
   splitKey,
-} from './two-factor-rules'
+} from '../two-factor-rules'
 
 function offersTheSafestFirst() {
   expect(listTwoFactorWays({ text: true, app: true, passkey: true })).toEqual([

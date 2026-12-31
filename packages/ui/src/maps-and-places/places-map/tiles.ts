@@ -4,7 +4,7 @@ import {
   type MapSize,
   measureWorld,
   TILE_SIDE,
-} from './places-map-camera'
+} from './camera'
 
 // Map pictures from a service that you chose. Read its rules first: most of them
 // need a key, and all of them want their name on the map.

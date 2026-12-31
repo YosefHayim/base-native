@@ -14,12 +14,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { CommentRow } from './comment-thread-comment'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useMovedRowGuard } from '../../hooks/use-moved-row-guard'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { CommentRow } from './comment'
 import {
   type CommentAuthor,
   type CommentChange,
@@ -30,11 +30,8 @@ import {
   foldThread,
   hasWords,
   type ThreadComment,
-} from './comment-thread-rules'
-import {
-  type CommentThreadWords,
-  englishCommentWords,
-} from './comment-thread-words'
+} from './rules'
+import { type CommentThreadWords, englishCommentWords } from './words'
 
 export interface CommentThreadProps {
   // Oldest first. The first one is the question, the others are its answers.

@@ -1,24 +1,24 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { PersonRow, type SettingsPerson } from './person-row'
-import type { ScreenInsets } from './screen-insets'
-import { ScreenMoment } from './screen-moment'
-import { ScreenPage } from './screen-page'
-import { SettingsGroup } from './settings-group'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { PersonRow, type SettingsPerson } from '../person-row'
+import type { ScreenInsets } from '../screen-insets'
+import { ScreenMoment } from '../screen-moment'
+import { ScreenPage } from '../screen-page'
+import { SettingsGroup } from '../settings-group'
 import {
   countSettings,
   findSettings,
   type SettingsGroup as SettingsOfGroup,
-} from './settings-rows'
-import { type SettingsWords, useSettingsWords } from './settings-screen-words'
-import { SettingsSearch } from './settings-search'
+} from '../settings-rows'
+import { SettingsSearch } from '../settings-search/settings-search'
+import { type SettingsWords, useSettingsWords } from './words'
 
-export type { SettingsPerson } from './person-row'
-export type { SettingsGroup, SettingsRow } from './settings-rows'
-export type { SettingsWords } from './settings-screen-words'
+export type { SettingsPerson } from '../person-row'
+export type { SettingsGroup, SettingsRow } from '../settings-rows'
+export type { SettingsWords } from './words'
 
 interface SettingsScreenProps {
   groups: readonly SettingsOfGroup[]

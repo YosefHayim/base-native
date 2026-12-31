@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { type TimePickerProps, TimePickerRoot } from './time-picker-parts'
+import { drawFocusRing } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { type TimePickerProps, TimePickerRoot } from './parts'
 
 export function TimePicker(settings: TimePickerProps) {
   const styles = useStyles(createTimePickerStyles)

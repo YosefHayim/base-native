@@ -1,28 +1,28 @@
 import { StyleSheet, View } from 'react-native'
 
-import { StatusButton } from '../buttons/status-button'
-import { TOUCH_SIDE } from '../design/design'
+import { StatusButton } from '../../buttons/status-button/status-button'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { Icon } from '../icons/icon'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { Icon } from '../../icons/icon/icon'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { EllipsisIcon } from '../../icons/single/ellipsis-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '../overlays/dropdown-menu'
-import { Text } from '../words-and-labels/text'
+} from '../../overlays/dropdown-menu/dropdown-menu'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ProfileHeaderAction,
   type ProfileHeaderProps,
@@ -30,13 +30,13 @@ import {
   ProfileStateRow,
   ProfileTrack,
   useProfileHeader,
-} from './profile-header-parts'
+} from './parts'
 
 export type {
   ProfileHeaderAction,
   ProfileHeaderState,
-} from './profile-header-parts'
-export { englishWords } from './profile-header-words'
+} from './parts'
+export { englishWords } from './words'
 
 // The state leads. It stands above the title, one press moves it on, and the
 // same words open every other state and the rest of the actions.

@@ -1,4 +1,4 @@
-import type { PanelKeys, SidewaysStep } from './panel-keys'
+import type { PanelKeys, SidewaysStep } from '../panel-keys'
 
 export interface WindowPoint {
   left: number

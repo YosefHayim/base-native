@@ -9,11 +9,11 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
-import type { DayRange } from './day-ring-time'
-import { readAngleOfTime, readLength } from './day-ring-time'
-import { MINUTES_IN_DAY } from './time-units'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { MINUTES_IN_DAY } from '../time-units'
+import type { DayRange } from './time'
+import { readAngleOfTime, readLength } from './time'
 
 interface DayRingDrawingProps {
   range: DayRange

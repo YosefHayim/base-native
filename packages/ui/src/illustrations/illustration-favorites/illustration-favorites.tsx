@@ -1,6 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
+import {
+  type Moves,
+  readJump,
+  readSwing,
+  readVisit,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BASE_SIDE,
   BASE_TOP,
@@ -17,20 +30,7 @@ import {
   PLATE,
   PLATE_SIDE,
   SHADOW,
-} from './illustration-favorites-outlines'
-import { Glow, GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readSwing,
-  readVisit,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const HEART_MIDDLE = { x: 134, y: 114 }
 

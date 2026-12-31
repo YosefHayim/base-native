@@ -1,10 +1,10 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Defs, G, LinearGradient, Rect, Stop } from 'react-native-svg'
 
-import { useBlinking } from './people-blink'
-import { ClosedLids, Eyes } from './people-ink-eyes'
-import { BehindHead, Glasses, OverHead } from './people-ink-head-top'
-import { readBlinkLooks } from './people-ink-motion'
+import { useBlinking } from '../people-blink'
+import { ClosedLids, Eyes } from './eyes'
+import { BehindHead, Glasses, OverHead } from './head-top'
+import { readBlinkLooks } from './motion'
 import {
   Beard,
   Body,
@@ -14,9 +14,9 @@ import {
   NoseAndBrows,
   type PartProps,
   useSafeId,
-} from './people-ink-parts'
-import type { Detail } from './people-ink-pen'
-import type { InkPerson } from './people-ink-person'
+} from './parts'
+import type { Detail } from './pen'
+import type { InkPerson } from './person'
 
 // The square of the drawing that a picture shows.
 interface PictureFrame {

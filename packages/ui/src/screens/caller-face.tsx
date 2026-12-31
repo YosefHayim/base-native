@@ -7,9 +7,9 @@ import {
   useDesign,
   useStyles,
 } from '../design/touchmade'
-import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar'
+import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar/avatar'
 import type { DrawnPerson } from '../people/people-description'
-import { CallRings } from './call-rings'
+import { CallRings } from './call-rings/call-rings'
 
 export interface CallPerson {
   name: string

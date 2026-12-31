@@ -8,9 +8,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { Entrance } from '../motion/entrance'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../text/text'
 import {
   type CodeBlockContentProps,
   type CodeBlockCopyButtonProps,
@@ -22,8 +23,7 @@ import {
   CodeScroller,
   CopyPressable,
   useCodeBlockReading,
-} from './code-block-parts'
-import { Text } from './text'
+} from './parts'
 
 interface CodeBlockHeaderProps {
   children: ReactNode

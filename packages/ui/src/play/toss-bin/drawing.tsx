@@ -8,15 +8,15 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   BALL_SIDE,
   BIN_HEIGHT,
   BIN_WIDTH,
   MOUTH_TOP,
   type Place,
-} from './toss-bin-flight'
+} from './flight'
 
 interface PaperBallProps {
   // Balls that are turned differently don't look like copies of each other.

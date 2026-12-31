@@ -8,7 +8,7 @@ import {
   listPhrases,
   removeFilter,
   removeOptionalFilters,
-} from './filter-bar-rules'
+} from './rules'
 
 const month: Filter = {
   id: 'month',

@@ -5,17 +5,17 @@ import {
   readButtonHeight,
   useButtonPlate,
   usePressMovement,
-} from './button'
-import { joinableControls } from './button-joint'
+} from '../button/button'
+import { joinableControls } from '../button/joint'
 import {
   StatusButtonBox,
   type StatusButtonProps,
   useStatusButton,
-} from './status-button-parts'
+} from './parts'
 
-export type { StatusButtonProps } from './status-button-parts'
-export type { ButtonStatus } from './status-button-places'
-export type { StatusButtonWords } from './status-button-words'
+export type { StatusButtonProps } from './parts'
+export type { ButtonStatus } from './places'
+export type { StatusButtonWords } from './words'
 
 // A button that says what its press is doing: it works, it is done, or it failed
 // and why. It also says why it can't be pressed yet. Its width never changes.

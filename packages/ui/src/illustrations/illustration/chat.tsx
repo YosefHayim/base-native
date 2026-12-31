@@ -1,4 +1,4 @@
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
 import {
   FIRST_DOT,
   LAST_DOT,
@@ -10,15 +10,15 @@ import {
   YOUR_BUBBLE,
   YOUR_BUBBLE_EDGE,
   YOUR_SHADOW,
-} from './illustration-chat-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import { type Moves, readJump, readSwing } from './illustration-motion'
+} from './chat-outlines'
+import { GroundShadow, Surface } from './light'
+import { type Moves, readJump, readSwing } from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const TAIL_TIP = { x: 168.6, y: 198 }
 

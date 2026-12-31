@@ -6,17 +6,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { useRowHeight } from '../hooks/use-row-height'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+} from '../../design/touchmade'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -26,16 +26,16 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '../overlays/dropdown-menu'
-import { Text } from '../words-and-labels/text'
+} from '../../overlays/dropdown-menu/dropdown-menu'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type FilterBarProps,
   useFilterPhrase,
   useFilterSentence,
-} from './filter-bar-parts'
-import type { Filter, FilterPhrase } from './filter-bar-rules'
+} from './parts'
+import type { Filter, FilterPhrase } from './rules'
 
-export type { Filter, FilterChoices, FilterOption } from './filter-bar-rules'
+export type { Filter, FilterChoices, FilterOption } from './rules'
 
 // The filters are one sentence, and every choice in it is a word to press.
 export function FilterBar(props: FilterBarProps) {

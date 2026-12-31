@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  drawGlowOutline,
-  planGlowStrokes,
-  readRoundTime,
-} from './glow-border-outline'
+import { drawGlowOutline, planGlowStrokes, readRoundTime } from './outline'
 
 describe('the line the light runs on', function describeLine() {
   test('a square box is as long as its four sides', function measuresSides() {

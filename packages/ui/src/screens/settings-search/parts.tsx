@@ -2,9 +2,9 @@
 // How it looks is in settings-search.tsx.
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { useFieldFocus } from '../hooks/use-field-focus'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { type SettingsWords, useSettingsWords } from './settings-screen-words'
+import { useFieldFocus } from '../../hooks/use-field-focus'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { type SettingsWords, useSettingsWords } from '../settings-screen/words'
 
 export interface SettingsSearchProps {
   searched: string

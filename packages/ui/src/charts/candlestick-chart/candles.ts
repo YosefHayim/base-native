@@ -1,15 +1,15 @@
-import { type GlideChange, mixNumbers } from '../hooks/use-glide'
-import { MISSING_AMOUNT } from './chart-amounts'
-import { type DrawnBox, writeBox, writeHole } from './chart-boxes'
-import { readBarGrowth } from './chart-places'
-import { describeCloseScale } from './chart-range'
-import { type PlotSize, readAmountY } from './chart-scale'
+import { type GlideChange, mixNumbers } from '../../hooks/use-glide'
+import { MISSING_AMOUNT } from '../chart/amounts'
+import { type DrawnBox, writeBox, writeHole } from '../chart/boxes'
+import { readBarGrowth } from '../chart/places'
+import { describeCloseScale } from '../chart/range'
+import { type PlotSize, readAmountY } from '../chart/scale'
 import {
   type ChartWindow,
   guessWidth,
   isSlotInSight,
   readCenterInWindow,
-} from './chart-window'
+} from '../chart/window'
 
 export interface CandleDay {
   label: string

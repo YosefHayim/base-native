@@ -1,13 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readShare,
   readSwing,
-} from './illustration-motion'
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BALL,
   CHECK,
@@ -19,13 +25,7 @@ import {
   SHIELD_SIDE,
   STAND_SIDE,
   STAND_TOP,
-} from './illustration-shield-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const SHIELD_FOOT = { x: 136, y: 174 }
 

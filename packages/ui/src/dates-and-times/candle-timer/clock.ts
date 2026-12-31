@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { keepBetween } from '../device/keep-between'
-import type { CandleTimerWords } from './candle-timer-words'
-import { writeDuration } from './duration-text'
-import { MILLISECONDS_IN_SECOND, SECONDS_IN_MINUTE } from './time-units'
+import { keepBetween } from '../../device/keep-between'
+import { writeDuration } from '../duration-text'
+import { MILLISECONDS_IN_SECOND, SECONDS_IN_MINUTE } from '../time-units'
+import type { CandleTimerWords } from './words'
 
 export interface CandleMark {
   secondsLeft: number

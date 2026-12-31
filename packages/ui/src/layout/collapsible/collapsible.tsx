@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   CollapsibleBox,
   CollapsibleButton,
@@ -8,7 +8,7 @@ import {
   CollapsiblePanel,
   type CollapsibleProps,
   type CollapsibleTriggerProps,
-} from './collapsible-parts'
+} from './parts'
 
 export function Collapsible({ style, ...settings }: CollapsibleProps) {
   const styles = useStyles(createStyles)

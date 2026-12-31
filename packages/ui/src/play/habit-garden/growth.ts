@@ -1,4 +1,4 @@
-import type { PlantBloom, PlantDesign, PlantLeaf } from './habit-garden-plants'
+import type { PlantBloom, PlantDesign, PlantLeaf } from './plants'
 
 export type HabitStage = 'seed' | 'sprout' | 'leaf' | 'bud' | 'flower'
 

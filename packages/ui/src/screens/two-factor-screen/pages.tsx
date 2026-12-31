@@ -5,27 +5,31 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { CopyForApp } from '../device/copy-text'
-import { PhoneField } from '../fields/phone-field'
-import { Icon, type IconName } from '../icons/icon'
-import { doneScene } from '../illustrations/illustration-done'
-import { Text } from '../words-and-labels/text'
-import { keepCodeDigits } from './email-code-digits'
-import { EmailCodeField } from './email-code-field'
-import { OrderPicture, ProblemLine } from './order-screen-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenChoices } from './screen-choices'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { ScreenOfflineNote } from './screen-offline-note'
-import { ScreenRow, ScreenRowGroup } from './screen-row'
-import { ScreenSendAgain } from './screen-send-again'
-import { mayBeTheClock, type TwoFactorWay } from './two-factor-rules'
-import { KeyPlate, KeySquare } from './two-factor-screen-key'
-import type { TwoFactorWords } from './two-factor-screen-words'
-import { useResendWait } from './use-resend-wait'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { CopyForApp } from '../../device/copy-text'
+import { PhoneField } from '../../fields/phone-field/phone-field'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { doneScene } from '../../illustrations/illustration/done'
+import { Text } from '../../words-and-labels/text/text'
+import { keepCodeDigits } from '../email-code-digits'
+import { EmailCodeField } from '../email-code-field'
+import { OrderPicture, ProblemLine } from '../order-screen-parts'
+import { ScreenButton } from '../screen-button'
+import { ScreenChoices } from '../screen-choices'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { ScreenOfflineNote } from '../screen-offline-note'
+import { ScreenRow, ScreenRowGroup } from '../screen-row'
+import { ScreenSendAgain } from '../screen-send-again'
+import { mayBeTheClock, type TwoFactorWay } from '../two-factor-rules'
+import { useResendWait } from '../use-resend-wait'
+import { KeyPlate, KeySquare } from './key'
+import type { TwoFactorWords } from './words'
 
 export interface TwoFactorKey {
   // What the square holds: otpauth://totp/…

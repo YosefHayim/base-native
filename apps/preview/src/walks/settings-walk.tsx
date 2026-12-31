@@ -7,7 +7,6 @@ import {
   useState,
 } from 'react'
 import { StyleSheet } from 'react-native'
-import { copyText } from 'touchmade/copy-text'
 import {
   DeleteAccountScreen,
   type LeavingReason,
@@ -23,8 +22,9 @@ import { InviteScreen } from 'touchmade/invite-screen'
 import { LegalScreen } from 'touchmade/legal-screen'
 import { NewPasswordScreen } from 'touchmade/new-password-screen'
 import { NotificationsScreen } from 'touchmade/notifications-screen'
+import { copyText } from 'touchmade/parts/copy-text'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 import { PrivacyChoicesScreen } from 'touchmade/privacy-choices-screen'
-import type { ScreenInsets } from 'touchmade/screen-insets'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 import { Toaster, toast } from 'touchmade/toast'

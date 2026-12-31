@@ -3,7 +3,7 @@ import {
   moveItem,
   type ReorderListItem,
   stepIndex,
-} from '../lists-and-tables/reorder-list-rules'
+} from '../../lists-and-tables/reorder-list/rules'
 
 // What the first place is: two columns and rows with a sign, a sign only, or a
 // place like any other.

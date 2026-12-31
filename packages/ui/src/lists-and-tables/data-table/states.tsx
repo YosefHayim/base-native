@@ -1,18 +1,14 @@
 import { StyleSheet, View } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Skeleton } from '../feedback/skeleton'
-import { Icon, type IconName } from '../icons/icon'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Text } from '../words-and-labels/text'
-import { DataTableSlot } from './data-table-scroller'
-import {
-  CHECK_COLUMN_WIDTH,
-  type ShownColumn,
-  useDataTable,
-} from './data-table-state'
-import type { DataTableWords } from './data-table-words'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { DataTableSlot } from './scroller'
+import { CHECK_COLUMN_WIDTH, type ShownColumn, useDataTable } from './state'
+import type { DataTableWords } from './words'
 
 type MessageView = 'error' | 'empty' | 'no-match'
 

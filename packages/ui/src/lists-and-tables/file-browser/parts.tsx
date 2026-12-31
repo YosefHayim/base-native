@@ -5,15 +5,15 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SelectionBarAction } from '../buttons/selection-bar'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { readByteLabel } from '../media/file-upload'
-import { CrossFade } from '../motion/cross-fade'
-import type { EntryAnswers, FileLayout, PressKind } from './file-browser-entry'
+import type { SelectionBarAction } from '../../buttons/selection-bar/selection-bar'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { readByteLabel } from '../../media/file-upload/file-upload'
+import { CrossFade } from '../../motion/cross-fade'
+import type { EntryAnswers, FileLayout, PressKind } from './entry'
 import {
   type BrowserEntry,
   type EntriesByFolder,
@@ -24,11 +24,8 @@ import {
   listRange,
   orderEntries,
   readPath,
-} from './file-browser-rules'
-import {
-  englishFileBrowserWords,
-  type FileBrowserAllWords,
-} from './file-browser-words'
+} from './rules'
+import { englishFileBrowserWords, type FileBrowserAllWords } from './words'
 
 export interface FileAction {
   id: string

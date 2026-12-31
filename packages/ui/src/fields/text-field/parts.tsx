@@ -15,11 +15,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text, TextInput } from '../words-and-labels/text'
-import { splitFieldLook } from './android-field-look'
-import { useSpokenLabel } from './field-words'
+import { useDesign } from '../../design/design-provider'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { splitFieldLook } from '../android-field-look'
+import { useSpokenLabel } from '../field/words'
 
 export type FieldKind =
   'text' | 'email' | 'password' | 'number' | 'telephone' | 'url'

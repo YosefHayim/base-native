@@ -1,4 +1,4 @@
-import { BRAND_ICON_SVGS } from './brand-icon-svgs'
+import { BRAND_ICON_SVGS } from './svgs'
 
 const BRAND_ICON_NAMES = [
   'amazon',

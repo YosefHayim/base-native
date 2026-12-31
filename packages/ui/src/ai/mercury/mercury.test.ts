@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { playFrames } from '../../tests/play-frames'
+import { playFrames } from '../../../tests/play-frames'
+import type { VoiceOrbState } from '../voice-orb/motion'
 import {
   collectDrops,
   createPuddle,
@@ -7,8 +8,7 @@ import {
   movePuddle,
   type Puddle,
   SHEET_SIDE,
-} from './mercury-drops'
-import type { VoiceOrbState } from './voice-orb-motion'
+} from './drops'
 
 const states: readonly VoiceOrbState[] = [
   'idle',

@@ -12,13 +12,13 @@ import {
   readTeamColor,
   readTeamLetters,
   readWinner,
-} from './match-score-rules'
+} from './rules'
 import {
   englishMatchScoreWords,
   pickTeamName,
   writeSpokenMatch,
   writeStatus,
-} from './match-score-words'
+} from './words'
 
 const harbor = { id: 'harbor', name: 'Harbor City' }
 const kestrels = { id: 'kestrels', name: 'Kestrels' }

@@ -12,19 +12,15 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
-import {
-  type ButtonNotePlace,
-  GAP_BELOW,
-  placeButtonNote,
-} from './button-note-places'
-import { readRoomEdges } from './button-note-room-places'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
+import { type ButtonNotePlace, GAP_BELOW, placeButtonNote } from './note-places'
+import { readRoomEdges } from './note-room-places'
 
 interface ButtonNoteProps {
   words: string

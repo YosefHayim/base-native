@@ -21,12 +21,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { Text } from '../words-and-labels/text'
+import { useVibration } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { Text } from '../../words-and-labels/text/text'
 
 type RefreshCall = () => void | Promise<void>
 

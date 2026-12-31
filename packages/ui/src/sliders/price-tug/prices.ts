@@ -1,5 +1,5 @@
-import type { Direction } from '../design/direction'
-import { keepBetween } from '../device/keep-between'
+import type { Direction } from '../../design/direction'
+import { keepBetween } from '../../device/keep-between'
 
 interface TwoPrices {
   yourPrice: number

@@ -7,12 +7,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
-import type { IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useFadeScale, useTimeScale } from '../../hooks/use-reduced-motion'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 
 export type SpeedDialTap = 'round' | 'labeled' | 'scrim'
 

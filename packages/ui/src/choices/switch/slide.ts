@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { Animated } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import type { SwitchPlaces } from './switch-places'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import type { SwitchPlaces } from './places'
 
 // The thumb of the classic switch slides by the clock, without a spring.
 // `onShare` runs from 0, off, to 1, on.

@@ -1,10 +1,14 @@
 import { useId } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { AnimatedText } from '../words-and-labels/text'
-import { POCKET_HEIGHT } from './card-wallet-places'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { POCKET_HEIGHT } from './places'
 
 export type CardWalletVariant = 'secondary' | 'primary'
 

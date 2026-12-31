@@ -5,12 +5,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import type { LoaderShape } from './shape-loader-outlines'
-import { ShapeBox, type ShapeLoaderProps } from './shape-loader-parts'
+} from '../../design/touchmade'
+import type { LoaderShape } from './outlines'
+import { ShapeBox, type ShapeLoaderProps } from './parts'
 
-export type { LoaderShape } from './shape-loader-outlines'
-export type { ShapeLoaderSize } from './shape-loader-parts'
+export type { LoaderShape } from './outlines'
+export type { ShapeLoaderSize } from './parts'
 
 export function ShapeLoader({
   shapes = USUAL_SHAPES,

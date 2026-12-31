@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { pickTileWidth, readInitials } from './share-sheet-rules'
+import { pickTileWidth, readInitials } from './rules'
 
 describe('share sheet', function describeShareSheet() {
   it('writes the first letters of the first two names', function initials() {

@@ -6,7 +6,7 @@ import {
   planToastArrival,
   planToastReturn,
   type ToastOpening,
-} from './toast-flight-plan'
+} from './flight-plan'
 
 const buttonBelow: FlightRoute = {
   button: { left: 20, top: 200, width: 96, height: 44, radius: 8 },

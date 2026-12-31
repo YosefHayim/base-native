@@ -8,18 +8,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { TeamBadge, TeamLines } from './match-score-lines'
-import { MatchParts, ShootoutKicks } from './match-score-parts'
-import { ScoredRing } from './match-score-ring'
+import { drawInsideRing } from '../../design/inside-ring'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { TeamBadge, TeamLines } from './lines'
+import { MatchParts, ShootoutKicks } from './parts'
+import { ScoredRing } from './ring'
 import {
   listPartsInRow,
   type Match,
@@ -31,7 +31,7 @@ import {
   readShownScore,
   readWinner,
   type ScoreSize,
-} from './match-score-rules'
+} from './rules'
 import {
   englishMatchScoreWords,
   type MatchScoreWords,
@@ -42,7 +42,7 @@ import {
   writeSpokenScore,
   writeStart,
   writeStatus,
-} from './match-score-words'
+} from './words'
 
 export type {
   Match,
@@ -52,8 +52,8 @@ export type {
   MatchSide,
   MatchStatus,
   MatchTeam,
-} from './match-score-rules'
-export { readWinner } from './match-score-rules'
+} from './rules'
+export { readWinner } from './rules'
 
 export type MatchScoreLayout = 'card' | 'row'
 

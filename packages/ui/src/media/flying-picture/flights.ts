@@ -1,6 +1,6 @@
 import type { ReactNode, RefObject } from 'react'
 import { Animated, type ViewInstance } from 'react-native'
-import { measurePlaces } from './flying-picture-measure'
+import { measurePlaces } from './measure'
 import {
   isInSight,
   type MeasuredPlaces,
@@ -8,7 +8,7 @@ import {
   readPlaceAtRest,
   readPlaceOnWay,
   readSeenPlace,
-} from './flying-picture-way'
+} from './way'
 
 export type ViewPlace = RefObject<ViewInstance | null>
 

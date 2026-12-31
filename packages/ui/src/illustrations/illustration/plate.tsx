@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { Glow, Surface } from './illustration-light'
-import { type Moves, readJump, readSwing } from './illustration-motion'
-import { Drawing, Moving } from './illustration-stage'
+import { useDesign } from '../../design/design-provider'
+import { Glow, Surface } from './light'
+import { type Moves, readJump, readSwing } from './motion'
+import { Drawing, Moving } from './stage'
 
 export const PLATE_ROUND_SECONDS = 8
 

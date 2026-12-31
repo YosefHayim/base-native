@@ -9,12 +9,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { usePointedAt } from '../hooks/use-pointed-at'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { usePointedAt } from '../../hooks/use-pointed-at'
+import { useRadioKeys } from '../../hooks/use-radio-keys'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type BodyMeasure,
   type GuideSize,
@@ -26,12 +26,8 @@ import {
   type SizeUnit,
   writeAmount,
   writeRange,
-} from './size-guide-rules'
-import {
-  fillWords,
-  type SizeGuideWords,
-  writeUnitInFull,
-} from './size-guide-words'
+} from './rules'
+import { fillWords, type SizeGuideWords, writeUnitInFull } from './words'
 
 interface SizeTableProps {
   label: string

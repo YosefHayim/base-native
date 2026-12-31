@@ -1,4 +1,4 @@
-import { EMOJI_LISTS, TONEABLE_EMOJI } from './emoji-picker-data'
+import { EMOJI_LISTS, TONEABLE_EMOJI } from './data'
 
 export type EmojiSkinTone =
   'none' | 'light' | 'mediumLight' | 'medium' | 'mediumDark' | 'dark'

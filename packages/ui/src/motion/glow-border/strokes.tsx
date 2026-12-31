@@ -6,7 +6,7 @@ import {
   type GlowOutline,
   type GlowStroke,
   planGlowStrokes,
-} from './glow-border-outline'
+} from './outline'
 
 // Room for the soft shine beside the line. A phone cuts a drawing at its edge.
 export const SHINE_ROOM = 8

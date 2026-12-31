@@ -16,18 +16,18 @@ import {
 } from 'react-native'
 import Svg, { Line, Path } from 'react-native-svg'
 
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { type GlideChange, mixNumbers, useGlide } from '../hooks/use-glide'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { type PlotSize, readAmountY } from './chart-scale'
-import { ChartShape } from './chart-shape'
-import { readShares } from './metric-drawing'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { type GlideChange, mixNumbers, useGlide } from '../../hooks/use-glide'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type PlotSize, readAmountY } from '../chart/scale'
+import { ChartShape } from '../chart/shape'
+import { readShares } from '../metric/drawing'
 import {
   type GoodDirection,
   pickTrendTone,
@@ -35,8 +35,8 @@ import {
   type TrendDirection,
   type TrendTone,
   writeTrendShare,
-} from './trend-line-rules'
-import { englishWords, type TrendLineWords } from './trend-line-words'
+} from './rules'
+import { englishWords, type TrendLineWords } from './words'
 
 export type TrendLineSize = 'sm' | 'md' | 'lg'
 

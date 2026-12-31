@@ -1,17 +1,14 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  type CalendarChoice,
-  listShownCalendars,
-} from './add-to-calendar-choices'
+import { type CalendarChoice, listShownCalendars } from './choices'
 import {
   canBeSaved,
   type EventForCalendar,
   writeCalendarFile,
   writeFileName,
-} from './add-to-calendar-file'
-import { type OnlineCalendar, writeCalendarLink } from './add-to-calendar-links'
-import { englishAddToCalendarWords } from './add-to-calendar-words'
+} from './file'
+import { type OnlineCalendar, writeCalendarLink } from './links'
+import { englishAddToCalendarWords } from './words'
 
 const WRITTEN_AT = new Date('2026-12-29T10:00:00Z')
 

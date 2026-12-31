@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
-import { Entrance } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { TravellingMarkRoom } from '../motion/travelling-mark'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { EllipsisIcon } from '../../icons/single/ellipsis-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { TravellingMarkRoom } from '../../motion/travelling-mark/travelling-mark'
+import { Text } from '../../words-and-labels/text/text'
 import {
   GroupPageButton,
   GroupStepButton,
@@ -33,9 +33,9 @@ import {
   useHasStepArrow,
   useStepSize,
   useStepSizeBesidePages,
-} from './pagination-parts'
+} from './parts'
 
-export { readLeadingLabels } from './pagination-parts'
+export { readLeadingLabels } from './parts'
 
 // Pages stand on a line, and the ink on it runs as far as the person has come.
 export function Pagination({ children, style, entrance }: PaginationProps) {

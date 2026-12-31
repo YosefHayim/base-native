@@ -1,19 +1,20 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { RatingSize } from '../choices/rating-stars'
-import { keepRatingInRange } from '../choices/rating-stars-rules'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
+import type { RatingSize } from '../../choices/rating-stars/rating-stars'
+import { keepRatingInRange } from '../../choices/rating-stars/rules'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { mixNumbers, useGlide } from '../hooks/use-glide'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
+} from '../../design/touchmade'
+import { mixNumbers, useGlide } from '../../hooks/use-glide'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../text/text'
 import {
   BRANCH_HEIGHT,
   BRANCH_WIDTH,
@@ -21,13 +22,12 @@ import {
   listLeaves,
   readLeafLight,
   type WreathLeaf,
-} from './rating-badge-leaves'
-import { Text } from './text'
+} from './leaves'
 
 export type RatingBadgeVariant = 'dark' | 'light'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     ratingBadge: RatingBadgeWords
   }

@@ -10,14 +10,18 @@ import {
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { slideWhileFilming } from './camera-capture-zoom'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { slideWhileFilming } from './zoom'
 
 interface CameraShutterProps {
   label: string

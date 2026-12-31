@@ -7,7 +7,7 @@ import {
   type GlowLine,
   GlowSheet,
   listGlowLines,
-} from './glow-border-strokes'
+} from './strokes'
 
 interface BrowserMovement {
   currentTime: number | null

@@ -1,14 +1,17 @@
 import { describe, expect, test } from 'vitest'
+import { readShares } from '../metric/drawing'
+import { readBoxSpan as readPieSpan } from '../pie-chart/pie-chart'
+import { readBoxSpan as readRadarSpan } from '../radar-chart/radar-chart'
 import { readBoxSpan as readChartSpan } from './chart'
-import { readSlopes, sampleCurve } from './chart-curve'
-import { readKeySlot } from './chart-frame'
-import { describeEmptyMoment, describeMoment, mixMoments } from './chart-moment'
+import { readSlopes, sampleCurve } from './curve'
+import { readKeySlot } from './frame'
+import { describeEmptyMoment, describeMoment, mixMoments } from './moment'
 import {
   placeBars,
   placeBesideLine,
   readBarGrowth,
   readDotGrowth,
-} from './chart-places'
+} from './places'
 import {
   describeScale,
   fadeBeyondPlot,
@@ -17,11 +20,8 @@ import {
   readAmountY,
   readPeak,
   readSlotAt,
-} from './chart-scale'
-import { readLabelStep } from './chart-window'
-import { readShares } from './metric-drawing'
-import { readBoxSpan as readPieSpan } from './pie-chart'
-import { readBoxSpan as readRadarSpan } from './radar-chart'
+} from './scale'
+import { readLabelStep } from './window'
 
 const widest = 312
 const spanReaders = [readChartSpan, readPieSpan, readRadarSpan]

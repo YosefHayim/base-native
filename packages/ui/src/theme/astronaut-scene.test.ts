@@ -12,7 +12,7 @@ import {
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import type { Point } from './spread-outlines'
 import { findStickJoints } from './stick-figure'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 const PICTURES_PER_SECOND = 120
 

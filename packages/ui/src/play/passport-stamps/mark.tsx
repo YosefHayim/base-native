@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing, Pressable, StyleSheet } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { mixInk, StampInk } from './passport-stamps-ink'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { mixInk, StampInk } from './ink'
 import {
   describeStamp,
   type PassportStamp,
   pickInk,
   pickShape,
   readStampLie,
-} from './passport-stamps-rules'
-import { StampTool } from './passport-stamps-tool'
+} from './rules'
+import { StampTool } from './tool'
 
 interface StampMarkProps {
   stamp: PassportStamp

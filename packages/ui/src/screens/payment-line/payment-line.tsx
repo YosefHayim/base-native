@@ -5,17 +5,13 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { BellIcon } from '../icons/single/bell-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  listTrialDays,
-  type PaymentLineProps,
-  usePaymentDays,
-} from './payment-line-parts'
+} from '../../design/touchmade'
+import { BellIcon } from '../../icons/single/bell-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { listTrialDays, type PaymentLineProps, usePaymentDays } from './parts'
 
-export type { PaywallPaymentWords } from './payment-line-parts'
+export type { PaywallPaymentWords } from './parts'
 
 // Answers the one question people have here: what do I pay, and on which day?
 export function PaymentLine({

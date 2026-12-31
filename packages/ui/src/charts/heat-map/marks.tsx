@@ -1,7 +1,7 @@
 import { Path, Rect } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { type DrawnBox, writeBox } from './chart-boxes'
-import { CELL_GAP, placeMark, readMarkStrength } from './heat-map-scale'
+import { useDesign } from '../../design/design-provider'
+import { type DrawnBox, writeBox } from '../chart/boxes'
+import { CELL_GAP, placeMark, readMarkStrength } from './scale'
 
 interface HeatMarkProps {
   heat: number

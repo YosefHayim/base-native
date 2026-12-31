@@ -6,7 +6,7 @@ import {
   writeDashedDate,
   writeDate,
   writeMoment,
-} from './add-to-calendar-file'
+} from './file'
 
 export type OnlineCalendar = 'google' | 'outlook' | 'outlook-work'
 

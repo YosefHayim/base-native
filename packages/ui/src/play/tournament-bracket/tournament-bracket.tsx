@@ -10,40 +10,35 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useWeekSwipe } from '../dates-and-times/week-strip-swipe'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
+import { useWeekSwipe } from '../../dates-and-times/week-strip/swipe'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
 import {
   type Design,
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { followSwipe, readSwipedCard } from '../layout/deep-carousel-places'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Tabs, TabsList, TabsTrigger } from '../navigation/tabs'
-import { Text } from '../words-and-labels/text'
-import type { Match } from './match-score-rules'
+} from '../../design/touchmade'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { followSwipe, readSwipedCard } from '../../layout/deep-carousel/places'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Tabs, TabsList, TabsTrigger } from '../../navigation/tabs/tabs'
+import { Text } from '../../words-and-labels/text/text'
+import type { Match } from '../match-score/rules'
 import {
   englishMatchScoreWords,
   type MatchScoreWords,
-} from './match-score-words'
-import {
-  BracketLines,
-  COLUMN_GAP,
-  LevelLine,
-  UprightLine,
-} from './tournament-bracket-lines'
-import { BracketMatch, type Down } from './tournament-bracket-match'
+} from '../match-score/words'
+import { BracketLines, COLUMN_GAP, LevelLine, UprightLine } from './lines'
+import { BracketMatch, type Down } from './match'
 import {
   type BracketRound,
   countShownRows,
@@ -55,13 +50,13 @@ import {
   placeWinners,
   readColumns,
   readMatchMiddle,
-} from './tournament-bracket-rules'
+} from './rules'
 import {
   englishTournamentBracketWords,
   type TournamentBracketWords,
   writeRoundName,
   writeUnknownTeams,
-} from './tournament-bracket-words'
+} from './words'
 
 export type {
   Match,
@@ -71,9 +66,9 @@ export type {
   MatchSide,
   MatchStatus,
   MatchTeam,
-} from './match-score-rules'
-export type { BracketRound } from './tournament-bracket-rules'
-export { createBracket, placeWinners } from './tournament-bracket-rules'
+} from '../match-score/rules'
+export type { BracketRound } from './rules'
+export { createBracket, placeWinners } from './rules'
 
 interface TournamentBracketProps {
   // Such as "Summer cup".

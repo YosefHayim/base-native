@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 
 interface LoadingClockPlan {
   milliseconds: number

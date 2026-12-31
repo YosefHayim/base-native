@@ -10,7 +10,7 @@ import {
 } from './scene-motion'
 import { BEAR_SIZE_ON_PHONE, type BearPose } from './skater-bear'
 import type { Point } from './spread-outlines'
-import type { SceneMoment, SceneScreen } from './theme-scene'
+import type { SceneMoment, SceneScreen } from './theme-scene/theme-scene'
 
 interface CutCurve {
   start: Point

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { ScreenButton } from 'touchmade/screen-button'
-import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenButton } from 'touchmade/parts/screen-button'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
 
 import copy from '@/copy/whats-new-screen.json'
 import { ScreenPhone } from '@/docs/stages/screen-phone'

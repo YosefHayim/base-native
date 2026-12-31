@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { LABEL_LINE_HEIGHT } from './chart-axis'
-import { GroupSwatch } from './scatter-chart-marks'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { LABEL_LINE_HEIGHT } from '../chart/axis'
+import { GroupSwatch } from './marks'
 import {
   listAcrossTicks,
   type ScatterChartProps,
@@ -17,11 +17,11 @@ import {
   usePointLabel,
   useScatterChart,
   useScatterWords,
-} from './scatter-chart-parts'
-import { type PlacedPoint, SCATTER_PAD } from './scatter-chart-points'
+} from './parts'
+import { type PlacedPoint, SCATTER_PAD } from './points'
 
-export type { ScatterGroup, ScatterPoint } from './scatter-chart-points'
-export type { ScatterChartWords } from './scatter-chart-words'
+export type { ScatterGroup, ScatterPoint } from './points'
+export type { ScatterChartWords } from './words'
 
 const SCATTER_HEIGHT = 220
 // Before the width is known.

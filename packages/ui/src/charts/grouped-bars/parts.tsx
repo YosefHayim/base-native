@@ -8,29 +8,29 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 
-import { useDesign } from '../design/touchmade'
-import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { keepKnownAmounts } from './chart-amounts'
+import { useDesign } from '../../design/touchmade'
+import { CHANGE_MILLISECONDS, useGlide } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { keepKnownAmounts } from '../chart/amounts'
 import {
   LevelLines,
   PLOT_HEIGHT,
   PLOT_PAD,
   SIDE_COLUMN_WIDTH,
   TickColumn,
-} from './chart-axis'
-import { mixRangeScales, writeRangeTick } from './chart-range'
+} from '../chart/axis'
+import { mixRangeScales, writeRangeTick } from '../chart/range'
 import {
   ChartReadingMark,
   type FormatValue,
   ReadingArea,
   writeReading,
-} from './chart-reading'
+} from '../chart/reading'
 import {
   type ChartSeries,
   listAmounts,
@@ -39,17 +39,18 @@ import {
   type PlotSize,
   readAmountY,
   type SeriesAmounts,
-} from './chart-scale'
-import { SeriesBox } from './chart-series-box'
-import { readSeriesColor } from './chart-series-look'
+} from '../chart/scale'
+import { SeriesBox } from '../chart/series-box'
+import { readSeriesColor } from '../chart/series-look'
 import {
   type ChartWindow,
   describeWindowView,
   mixWindowViews,
   readCenterInWindow,
-} from './chart-window'
-import { ChartWindowLabels } from './chart-window-labels'
-import { GroupedBarsLegend } from './grouped-bars-legend'
+} from '../chart/window'
+import { ChartWindowLabels } from '../chart/window-labels'
+import { useChartReader } from '../use-chart-reader'
+import { GroupedBarsLegend } from './legend'
 import {
   type BarsMoment,
   describeBarsScale,
@@ -59,11 +60,10 @@ import {
   mixBarsMoments,
   placeGroupedBars,
   readBarsRange,
-} from './grouped-bars-places'
-import { type BarsSpan, keepSpan, toWindow } from './grouped-bars-span'
-import { GroupedBarsStrip } from './grouped-bars-strip'
-import { englishWords, type GroupedBarsWords } from './grouped-bars-words'
-import { useChartReader } from './use-chart-reader'
+} from './places'
+import { type BarsSpan, keepSpan, toWindow } from './span'
+import { GroupedBarsStrip } from './strip'
+import { englishWords, type GroupedBarsWords } from './words'
 
 export type GroupedBarsLayout = 'grouped' | 'stacked'
 

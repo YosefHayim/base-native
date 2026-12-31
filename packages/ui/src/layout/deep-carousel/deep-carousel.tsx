@@ -1,16 +1,16 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   DeepCarouselBox,
   type DeepCarouselControlsProps,
   type DeepCarouselProps,
-} from './deep-carousel-parts'
+} from './parts'
 
-export { DeepCarouselCard } from './deep-carousel-card'
+export { DeepCarouselCard } from './card'
 
 export function DeepCarousel(settings: DeepCarouselProps) {
   const styles = useStyles(createStyles)

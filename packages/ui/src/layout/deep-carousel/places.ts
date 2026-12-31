@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import { readSidewaysStep } from '../overlays/panel-keys'
+import { keepBetween } from '../../device/keep-between'
+import { readSidewaysStep } from '../../overlays/panel-keys'
 
 export interface CarouselRoom {
   frameWidth: number

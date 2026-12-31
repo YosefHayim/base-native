@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 
-import type { DrawnIconProps } from '../icon-shapes'
+import type { DrawnIconProps } from '../icon/shapes'
 
 // What every moving icon takes beside the thing that makes it move.
 export interface MovingIconLook

@@ -5,7 +5,7 @@ import {
   type PressableProps,
 } from 'react-native'
 
-import type { ScreenPlace } from './thumb-menu-arc'
+import type { ScreenPlace } from './arc'
 
 interface PressFlag {
   current: boolean

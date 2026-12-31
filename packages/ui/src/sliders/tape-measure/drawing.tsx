@@ -13,7 +13,7 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg'
 
-import { listNearTicks, readTickValue } from './tape-measure-scale'
+import { listNearTicks, readTickValue } from './scale'
 
 export type TapeMeasureLayout = 'horizontal' | 'vertical'
 

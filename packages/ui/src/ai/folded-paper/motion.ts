@@ -1,7 +1,7 @@
-import { findPlaceInForm } from './folded-paper-forms'
-import { createSheet, type Sheet } from './folded-paper-sheet'
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
+import { findPlaceInForm } from './forms'
+import { createSheet, type Sheet } from './sheet'
 
 interface Spring {
   value: number

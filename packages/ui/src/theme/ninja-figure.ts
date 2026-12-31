@@ -15,7 +15,7 @@ import {
   type StickPose,
 } from './stick-figure'
 import { drawTail } from './stick-parts'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export interface Ninja extends KidPlace {
   stance: KidStance

@@ -1,4 +1,4 @@
-import { drawOutlines, MOST_NET_POINTS, type Net } from './mercury-outline'
+import { drawOutlines, MOST_NET_POINTS, type Net } from './outline'
 
 // One drop as the eye sees it, on a sheet of 2,600 units.
 export interface Drop {

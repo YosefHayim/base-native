@@ -5,17 +5,17 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   drawBrackets,
   drawOutline,
   findMiddle,
   type ScannedCode,
-} from './code-scanner-corners'
+} from './corners'
 import {
   type CodeScannerProps,
   type CodeScannerStatus,
@@ -25,11 +25,11 @@ import {
   useBreath,
   useCodeScanner,
   useMovingFrame,
-} from './code-scanner-parts'
+} from './parts'
 
-export type { ScannedCode } from './code-scanner-corners'
-export type { CodeScannerStatus } from './code-scanner-parts'
-export type { CodeScannerWords } from './code-scanner-words'
+export type { ScannedCode } from './corners'
+export type { CodeScannerStatus } from './parts'
+export type { CodeScannerWords } from './words'
 
 export function CodeScanner(settings: CodeScannerProps) {
   const { children, onTorchChange, onTypePress, style, entrance } = settings

@@ -1,14 +1,20 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   ARM,
   ARM_HEAD,
@@ -32,13 +38,7 @@ import {
   SHADOW,
   SHEEN,
   WEIGHT,
-} from './illustration-music-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const ARM_PIVOT = { x: 196.7, y: 104.3 }
 

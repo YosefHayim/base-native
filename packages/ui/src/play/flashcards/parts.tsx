@@ -7,28 +7,28 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { mixAmounts, useGlide } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import type { Flashcard } from './flashcards-card'
-import { FlashcardsDeck } from './flashcards-deck'
-import { FlashcardsFinish } from './flashcards-finish'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { mixAmounts, useGlide } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import type { Flashcard } from './card'
+import { FlashcardsDeck } from './deck'
+import { FlashcardsFinish } from './finish'
 import {
   dropLastAnswer,
   type FlashcardAnswer,
   type FlashcardProgress,
   listCardsLeft,
   readProgress,
-} from './flashcards-rules'
-import {
-  englishFlashcardsWords,
-  type FlashcardsWords,
-} from './flashcards-words'
+} from './rules'
+import { englishFlashcardsWords, type FlashcardsWords } from './words'
 
 export interface FlashcardsProps {
   cards: readonly Flashcard[]

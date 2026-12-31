@@ -8,7 +8,7 @@ import {
   findSurfaceY,
   GOAL_Y,
   listMarkAmounts,
-} from './savings-jar-level'
+} from './level'
 
 test('the jar is as full as the saved part of the goal', function followsValue() {
   expect(findFilledShare(500, 2000)).toBe(0.25)

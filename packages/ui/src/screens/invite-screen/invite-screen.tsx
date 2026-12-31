@@ -5,22 +5,22 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { ShareIcon } from '../icons/single/share-glyph'
-import { Text } from '../words-and-labels/text'
-import { InviteLink } from './invite-link'
-import { type InviteGuest, InviteTable } from './invite-screen-table'
-import { type InviteWords, useInviteWords } from './invite-screen-words'
-import { type InvitedFriend, InvitedPeople } from './invited-people'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { ShareIcon } from '../../icons/single/share-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { InviteLink } from '../invite-link'
+import { type InvitedFriend, InvitedPeople } from '../invited-people'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { type InviteGuest, InviteTable } from './table'
+import { type InviteWords, useInviteWords } from './words'
 
-export type { InviteGuest } from './invite-screen-table'
-export type { InviteWords } from './invite-screen-words'
-export type { InvitedFriend } from './invited-people'
+export type { InvitedFriend } from '../invited-people'
+export type { InviteGuest } from './table'
+export type { InviteWords } from './words'
 
 interface InviteScreenProps {
   // Who invites. They stand first at the table.

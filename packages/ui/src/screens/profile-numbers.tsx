@@ -6,10 +6,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../motion/moving-number/moving-number'
+import { Text } from '../words-and-labels/text/text'
 
 export interface ProfileNumber {
   id: string

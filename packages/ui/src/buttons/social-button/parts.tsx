@@ -8,25 +8,25 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useWords } from '../hooks/use-words'
-import { BrandIcon } from '../icons/brand-icon'
-import { readBrandIconDefinition } from '../icons/brand-icon-registry'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { DoneCheck, FailureRing, FailureShake } from './social-button-answer'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useWords } from '../../hooks/use-words'
+import { BrandIcon } from '../../icons/brand-icon/brand-icon'
+import { readBrandIconDefinition } from '../../icons/brand-icon/registry'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { DoneCheck, FailureRing, FailureShake } from './answer'
 import {
   pickLoadingPaint,
   pickSocialColors,
   type SocialButtonVariant,
-} from './social-button-colors'
-import type { AskedGlow } from './social-button-glow'
-import { LoadingLayer, pickPlatformEffect } from './social-button-loading'
-import type { SocialPlatform } from './social-button-platforms'
-import { pickSocialSizes } from './social-button-sizes'
-import { canPressAgain, useFade, useShownStatus } from './social-button-status'
+} from './colors'
+import type { AskedGlow } from './glow'
+import { LoadingLayer, pickPlatformEffect } from './loading'
+import type { SocialPlatform } from './platforms'
+import { pickSocialSizes } from './sizes'
+import { canPressAgain, useFade, useShownStatus } from './status'
 import {
   englishSocialButtonWords,
   pickShownWidth,
@@ -34,7 +34,7 @@ import {
   SocialWords,
   usePhoneDirection,
   type WordsWidths,
-} from './social-button-words'
+} from './words'
 
 export type SocialButtonSize = 'md' | 'lg'
 export type SocialButtonStatus = 'idle' | 'loading' | 'done' | 'failed'

@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { PANEL_GAP } from '../overlays/floating-panel-rules'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelWords } from '../overlays/panel-row'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { PANEL_GAP } from '../../overlays/floating-panel/rules'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { PanelWords } from '../../overlays/panel-row'
 import {
   MenubarButton,
   type MenubarContentProps,
@@ -13,7 +13,7 @@ import {
   MenubarRow,
   MenubarSlot,
   type MenubarTriggerProps,
-} from './menubar-parts'
+} from './parts'
 
 export {
   MenuCheckboxItem as MenubarCheckboxItem,
@@ -27,7 +27,7 @@ export {
   MenuSub as MenubarSub,
   MenuSubContent as MenubarSubContent,
   MenuSubTrigger as MenubarSubTrigger,
-} from '../overlays/panel-menu'
+} from '../../overlays/panel-menu'
 
 export function Menubar({ style, ...settings }: MenubarProps) {
   const styles = useStyles(createStyles)

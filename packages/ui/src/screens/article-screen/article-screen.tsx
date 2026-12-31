@@ -1,25 +1,25 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { MovingNumber } from '../motion/moving-number'
-import { useArticleReading } from './article-reading-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { useArticleReading } from '../article-reading-parts'
+import { type ArticlePart, ArticleText } from '../article-text'
+import { type ArticleAuthor, ArticleTop } from '../article-top'
+import { LetterSize, LetterSizeButton } from '../letter-size'
+import { NextArticle } from '../next-article'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { ScreenReadingFrame } from '../screen-reading-frame'
 import {
   type ArticleLetterSize,
   type ArticleWords,
   useArticleWords,
-} from './article-screen-words'
-import { type ArticlePart, ArticleText } from './article-text'
-import { type ArticleAuthor, ArticleTop } from './article-top'
-import { LetterSize, LetterSizeButton } from './letter-size'
-import { NextArticle } from './next-article'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenReadingFrame } from './screen-reading-frame'
+} from './words'
 
-export type { ArticleLetterSize, ArticleWords } from './article-screen-words'
-export type { ArticlePart } from './article-text'
-export type { ArticleAuthor } from './article-top'
-export type { NextArticle } from './next-article'
+export type { ArticlePart } from '../article-text'
+export type { ArticleAuthor } from '../article-top'
+export type { NextArticle } from '../next-article'
+export type { ArticleLetterSize, ArticleWords } from './words'
 
 interface ArticleScreenProps {
   title: string

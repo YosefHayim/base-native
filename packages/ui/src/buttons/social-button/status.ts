@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 import type { SocialButtonStatus } from './social-button'
 
 interface StatusMoment {

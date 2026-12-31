@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { ScreenPlace } from './thumb-menu-arc'
+import type { ScreenPlace } from './arc'
 
 interface PageTouch {
   preventDefault: () => void

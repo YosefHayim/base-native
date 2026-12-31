@@ -1,15 +1,12 @@
 // How the foot of a list works. How it looks is in list-footer.tsx.
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import type { ListFooterStatus } from './list-footer-next-page'
-import {
-  englishListFooterWords,
-  type ListFooterWords,
-} from './list-footer-words'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { ListFooterStatus } from './next-page'
+import { englishListFooterWords, type ListFooterWords } from './words'
 
 export interface ListFooterProps {
   status: ListFooterStatus

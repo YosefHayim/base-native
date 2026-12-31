@@ -6,24 +6,24 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useGlidingPlace } from '../hooks/use-gliding-place'
-import { useWords } from '../hooks/use-words'
-import { LeaderboardPodium } from './leaderboard-podium'
-import { LeaderboardRow, PlayerLine } from './leaderboard-row'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useGlidingPlace } from '../../hooks/use-gliding-place'
+import { useWords } from '../../hooks/use-words'
+import { LeaderboardPodium } from './podium'
+import { LeaderboardRow, PlayerLine } from './row'
 import {
   type LeaderboardPlayer,
   PODIUM_PLACES,
   type RankedPlayer,
   ROW_HEIGHT,
   rankPlayers,
-} from './leaderboard-rules'
+} from './rules'
 
-export type { LeaderboardPlayer, RankedPlayer } from './leaderboard-rules'
+export type { LeaderboardPlayer, RankedPlayer } from './rules'
 
 export type LeaderboardLayout = 'podium' | 'list'
 
@@ -276,7 +276,7 @@ interface LeaderboardWords {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     leaderboard: LeaderboardWords
   }

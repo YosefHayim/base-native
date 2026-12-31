@@ -2,17 +2,17 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import type { NumberEffect } from '../motion/moving-number'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import type { NumberEffect } from '../../motion/moving-number/moving-number'
+import { MILLISECONDS_IN_SECOND } from '../time-units'
 import {
   type CountdownUnit,
   type CountdownUnitWords,
   type CountdownWords,
   englishWords,
-} from './countdown-words'
-import { MILLISECONDS_IN_SECOND } from './time-units'
+} from './words'
 
 export type CountdownVariant = 'boxes' | 'line'
 export type CountdownSize = 'sm' | 'md' | 'lg'

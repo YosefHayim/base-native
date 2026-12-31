@@ -9,13 +9,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { PasswordRule } from '../fields/password-field-strength'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
+import type { PasswordRule } from '../../fields/password-field/strength'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
 import {
   type NewPasswordWords,
   useNewPasswordWords,
-} from './new-password-screen-words'
-import { describeLengthRule, isEveryRuleMet } from './screen-new-password-field'
+} from '../new-password-screen/words'
+import {
+  describeLengthRule,
+  isEveryRuleMet,
+} from '../screen-new-password-field'
 
 export interface NewPasswordFormProps {
   // Return nothing when it is saved, or the problem to show. With the field

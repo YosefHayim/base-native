@@ -9,8 +9,8 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { createFerns, FROST_SIZE } from './frozen-card-ferns'
-import { type FrostPose, readGrownShare } from './frozen-card-rules'
+import { createFerns, FROST_SIZE } from './ferns'
+import { type FrostPose, readGrownShare } from './rules'
 
 interface FrostProps {
   pose: FrostPose

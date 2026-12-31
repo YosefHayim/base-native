@@ -9,24 +9,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
 import type {
   ApprovalChange,
   ApprovalRisk,
   ApprovalValue,
   ApprovalWords,
-} from './approval-card-rules'
-import {
-  type ApprovalCardWords,
-  englishApprovalCardWords,
-} from './approval-card-words'
+} from './rules'
+import { type ApprovalCardWords, englishApprovalCardWords } from './words'
 
 export interface ApprovalCardProps {
   title: string

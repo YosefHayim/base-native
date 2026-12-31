@@ -1,10 +1,10 @@
 import { describe, expect, test, vi } from 'vitest'
 
-import { readAddress, toggleMark } from './text-editors-changes'
-import { readLetters } from './text-editors-letters'
-import { readLine } from './text-editors-line-signs'
-import { readPictureAddress } from './text-editors-pictures'
-import { listFieldPieces } from './text-editors-pieces'
+import { readAddress, toggleMark } from './changes'
+import { readLetters } from './letters'
+import { readLine } from './line-signs'
+import { readPictureAddress } from './pictures'
+import { listFieldPieces } from './pieces'
 
 // Text from strangers: much too long, or with addresses that do harm.
 

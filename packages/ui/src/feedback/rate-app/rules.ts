@@ -1,5 +1,5 @@
-import type { MobileAppStore } from '../buttons/mobile-app-store-registry'
-import { MILLISECONDS_IN_DAY } from '../dates-and-times/time-units'
+import type { MobileAppStore } from '../../buttons/mobile-app-store-registry'
+import { MILLISECONDS_IN_DAY } from '../../dates-and-times/time-units'
 
 // What your app remembers about asking. Plain text and numbers, so it can go
 // into any storage as JSON.

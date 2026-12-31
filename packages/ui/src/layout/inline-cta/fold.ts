@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Animated } from 'react-native'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 
 export interface FoldHeights {
   // Null until it was on the screen once.

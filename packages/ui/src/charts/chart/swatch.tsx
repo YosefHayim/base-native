@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
 import {
   readSeriesColor,
   readSeriesForm,
   type SeriesForm,
   SOFT_STRENGTH,
-} from './chart-series-look'
+} from './series-look'
 
 interface ChartSwatchProps {
   seriesIndex: number

@@ -8,16 +8,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign, useVibration } from '../design/design-provider'
-import { writeLabelId } from '../design/spoken-name'
-import { FingerRoom, readFingerMargin } from '../device/finger-room'
-import { useSpokenLabel } from '../fields/field-words'
-import { CheckSign, MinusSign } from '../icons/signs'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { CheckboxFill } from './checkbox-fill'
-import { ONLY_SHOWN } from './only-shown'
-import { type CheckboxChecked, useCheckboxSign } from './use-checkbox-sign'
+import { useDesign, useVibration } from '../../design/design-provider'
+import { writeLabelId } from '../../design/spoken-name'
+import { FingerRoom, readFingerMargin } from '../../device/finger-room'
+import { useSpokenLabel } from '../../fields/field/words'
+import { CheckSign, MinusSign } from '../../icons/signs'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { ONLY_SHOWN } from '../only-shown'
+import { type CheckboxChecked, useCheckboxSign } from '../use-checkbox-sign'
+import { CheckboxFill } from './fill'
 
 export interface CheckboxProps {
   // What a screen reader says. In a Field, its label is said by itself.

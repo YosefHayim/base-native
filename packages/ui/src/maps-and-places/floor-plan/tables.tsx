@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native'
 import Svg, { Circle, Ellipse, G, Rect } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import type { Area, FloorItem, FloorPoint } from './floor-plan-geometry'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import type { Area, FloorItem, FloorPoint } from './geometry'
 
 interface PlanTablesProps {
   plan: Area

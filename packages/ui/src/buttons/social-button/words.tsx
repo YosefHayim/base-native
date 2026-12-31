@@ -7,15 +7,15 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import type { SharedWords } from '../design/language'
-import { Text } from '../words-and-labels/text'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import type { SharedWords } from '../../design/language'
+import { Text } from '../../words-and-labels/text/text'
 import type { SocialButtonStatus } from './social-button'
-import { useFade } from './social-button-status'
+import { useFade } from './status'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     socialButton: SocialButtonWords
   }

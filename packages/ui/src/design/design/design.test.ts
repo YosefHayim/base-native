@@ -1,7 +1,7 @@
 import { Platform } from 'react-native'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { readContrast } from './brand-colors'
+import { readContrast } from '../brand-colors'
 import {
   createDesign,
   createDesignStyleSheet,

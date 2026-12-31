@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { canPay, readGiftCard, writeCodeInGroups } from './gift-card-rules'
+import { canPay, readGiftCard, writeCodeInGroups } from './rules'
 
 const today = new Date(2027, 2, 9)
 

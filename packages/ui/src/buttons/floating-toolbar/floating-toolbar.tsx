@@ -1,27 +1,27 @@
 import { StyleSheet, View } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   FloatingToolbarBox,
   FloatingToolbarMore,
   type FloatingToolbarProps,
   FloatingToolbarRow,
   FloatingToolbarUnfold,
-} from './floating-toolbar-parts'
+} from './parts'
 import {
   DIVIDER_ROOM,
   MORE_PADDING,
   PILL_HEIGHT,
   PILL_PADDING,
   TOOL_SIDE,
-} from './floating-toolbar-places'
-import { readToolbarRadius } from './floating-toolbar-tool'
+} from './places'
+import { readToolbarRadius } from './tool'
 
 export {
   type FloatingToolGroup,
   useToolbarFold,
-} from './floating-toolbar-parts'
-export type { FloatingTool } from './floating-toolbar-tool'
+} from './parts'
+export type { FloatingTool } from './tool'
 
 export function FloatingToolbar(settings: FloatingToolbarProps) {
   const styles = useStyles(createStyles)

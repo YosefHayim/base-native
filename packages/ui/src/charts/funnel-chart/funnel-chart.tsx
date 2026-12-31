@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Badge } from '../words-and-labels/badge'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Badge } from '../../words-and-labels/badge'
+import { Text } from '../../words-and-labels/text/text'
 import {
   FunnelBands,
   type FunnelChartProps,
@@ -17,10 +17,10 @@ import {
   FunnelPlate,
   FunnelStepPress,
   useFunnelChart,
-} from './funnel-chart-parts'
-import { type MeasuredStep, writeShare } from './funnel-chart-steps'
+} from './parts'
+import { type MeasuredStep, writeShare } from './steps'
 
-export type { FunnelStep } from './funnel-chart-steps'
+export type { FunnelStep } from './steps'
 
 const STEP_HEIGHT = 48
 const GAP_HEIGHT = 22

@@ -6,12 +6,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { type GoalBarProps, GoalBarRoot } from './goal-bar-parts'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { type GoalBarProps, GoalBarRoot } from './parts'
 
-export type { Goal } from './goal-bar-measures'
-export type { GoalBarWords } from './goal-bar-words'
+export type { Goal } from './measures'
+export type { GoalBarWords } from './words'
 
 const CAPTION_HEIGHT = 18
 const BAR_HEIGHT = 12

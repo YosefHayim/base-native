@@ -5,7 +5,7 @@ import {
   readZoomAtPlace,
   readZoomPlace,
   slideWhileFilming,
-} from './camera-capture-zoom'
+} from './zoom'
 
 const steps = [
   { value: 1, label: '1×' },

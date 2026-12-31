@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
-import { Button } from '../buttons/button'
-import { ChipGroup } from '../choices/chip-group'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { CopyIcon } from '../icons/single/copy-glyph'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { WEEK_DAYS, type WeekDay } from './weekly-hours-rules'
-import { type WeeklyHoursWords, writeShortDayName } from './weekly-hours-words'
+import { Button } from '../../buttons/button/button'
+import { ChipGroup } from '../../choices/chip-group/chip-group'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { CopyIcon } from '../../icons/single/copy-glyph'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { WEEK_DAYS, type WeekDay } from './rules'
+import { type WeeklyHoursWords, writeShortDayName } from './words'
 
 interface WeeklyHoursCopyProps {
   dayName: string

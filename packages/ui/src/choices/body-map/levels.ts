@@ -1,5 +1,5 @@
-import type { BodyAreaId } from './body-map-areas'
-import type { BodyMapWords } from './body-map-words'
+import type { BodyAreaId } from './areas'
+import type { BodyMapWords } from './words'
 
 export type BodyMapLevels = 1 | 2 | 3
 

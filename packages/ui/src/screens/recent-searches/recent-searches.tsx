@@ -4,21 +4,18 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ClockIcon } from '../icons/single/clock-glyph'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { Text } from '../words-and-labels/text'
-import {
-  type RecentSearchesProps,
-  useRecentSearches,
-} from './recent-searches-parts'
-import { ScreenMoment } from './screen-moment'
+} from '../../design/touchmade'
+import { ClockIcon } from '../../icons/single/clock-glyph'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenMoment } from '../screen-moment'
+import { type RecentSearchesProps, useRecentSearches } from './parts'
 
 // What was searched before, and searches worth a try.
 export function RecentSearches(settings: RecentSearchesProps) {

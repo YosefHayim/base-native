@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { moveFrost, readGrownShare } from './frozen-card-rules'
+import { moveFrost, readGrownShare } from './rules'
 
 const frozen = { growth: 1, rub: 0 }
 const clear = { growth: 0, rub: 0 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickShownGlow } from './social-button-glow'
+import { pickShownGlow } from './glow'
 
 const usualGlow = { opacity: 0.4, blur: 13, spread: 0 }
 

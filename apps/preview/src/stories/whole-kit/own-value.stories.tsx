@@ -6,10 +6,10 @@ import { Button } from 'touchmade/button'
 import { DayRing } from 'touchmade/day-ring'
 import { design } from 'touchmade/design'
 import { ImageCropper } from 'touchmade/image-cropper'
+import { useOwnValue } from 'touchmade/parts/use-own-value'
 import { RadioTuner } from 'touchmade/radio-tuner'
 import { TapeMeasure } from 'touchmade/tape-measure'
 import { TaskToHour } from 'touchmade/task-to-hour'
-import { useOwnValue } from 'touchmade/use-own-value'
 
 import { waitForFirstLayout } from '@/stories/steps/wait'
 

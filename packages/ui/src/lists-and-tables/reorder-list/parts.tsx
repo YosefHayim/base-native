@@ -20,24 +20,20 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { KEEP_FINGER, keepFinger } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  readFingerOnScreen,
-  readTopOnScreen,
-  useStillPage,
-} from './reorder-list-page'
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { KEEP_FINGER, keepFinger } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { readFingerOnScreen, readTopOnScreen, useStillPage } from './page'
 import {
   ReorderGap,
   type ReorderListLayout,
@@ -45,7 +41,7 @@ import {
   type ReorderRowActions,
   type ReorderRowInks,
   type ReorderRowStyles,
-} from './reorder-list-row'
+} from './row'
 import {
   measureTops,
   measureTotalHeight,
@@ -56,9 +52,9 @@ import {
   type RowHeights,
   readHeight,
   stepIndex,
-} from './reorder-list-rules'
-import { useListScroll } from './reorder-list-scroll'
-import { englishReorderListWords, type ReorderMove } from './reorder-list-words'
+} from './rules'
+import { useListScroll } from './scroll'
+import { englishReorderListWords, type ReorderMove } from './words'
 
 export type { ReorderListItem, ReorderListLayout, ReorderMove }
 

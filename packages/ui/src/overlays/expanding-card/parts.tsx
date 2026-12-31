@@ -19,12 +19,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SharedWords, SomeWords } from '../design/language'
-import { readStatusBarHeight } from '../device/status-bar-height'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useSharedWords } from '../hooks/use-words'
-import { ExpandingCardPage } from './expanding-card-page'
-import type { CardParts, Frame } from './expanding-card-travel'
+import type { SharedWords, SomeWords } from '../../design/language'
+import { readStatusBarHeight } from '../../device/status-bar-height'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useSharedWords } from '../../hooks/use-words'
+import { ExpandingCardPage } from './page'
+import type { CardParts, Frame } from './travel'
 
 export type ExpandingCardLayout = 'column' | 'row'
 

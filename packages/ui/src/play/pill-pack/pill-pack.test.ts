@@ -6,7 +6,7 @@ import {
   putDoseBack,
   readDoseLook,
   walkPack,
-} from './pill-pack-rules'
+} from './rules'
 
 const missedDose = { id: 'sat', label: 'Sat', state: 'missed' } as const
 

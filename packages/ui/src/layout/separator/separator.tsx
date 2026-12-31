@@ -5,9 +5,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   JumpDetail,
   JumpLine,
@@ -16,12 +16,12 @@ import {
   type JumpSeparatorProps,
   SeparatorLine,
   type SeparatorProps,
-} from './separator-parts'
+} from './parts'
 
 export type {
   JumpPlace,
   SeparatorOrientation,
-} from './separator-parts'
+} from './parts'
 
 export function Separator({
   orientation = 'horizontal',

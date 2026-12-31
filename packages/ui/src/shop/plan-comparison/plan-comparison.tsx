@@ -1,15 +1,15 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
 
-import { Toggle } from '../choices/toggle'
+import { Toggle } from '../../choices/toggle/toggle'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ComparedPlan,
   PlanButton,
@@ -19,11 +19,11 @@ import {
   PlanTable,
   PlanValueRoom,
   usePlanComparison,
-} from './plan-comparison-parts'
-import type { PlanValue } from './plan-comparison-rules'
+} from './parts'
+import type { PlanValue } from './rules'
 
-export type { ComparedPlan } from './plan-comparison-parts'
-export type { PlanFeature, PlanValue } from './plan-comparison-rules'
+export type { ComparedPlan } from './parts'
+export type { PlanFeature, PlanValue } from './rules'
 
 export function PlanComparison(settings: PlanComparisonProps) {
   const { label, plans, features } = settings

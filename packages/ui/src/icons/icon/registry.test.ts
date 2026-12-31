@@ -5,7 +5,7 @@ import {
   listIconGroups,
   listIconNames,
   readIconDefinition,
-} from './icon-registry'
+} from './registry'
 
 const NAMES_FROM_VERSION_2 = [
   'arrow-down',

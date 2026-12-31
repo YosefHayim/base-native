@@ -12,45 +12,42 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import type { CopyForApp } from '../device/copy-text'
-import { Skeleton } from '../feedback/skeleton'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { Icon, type IconName } from '../icons/icon'
-import { RefreshIcon } from '../icons/single/refresh-glyph'
-import { parcelScene } from '../illustrations/illustration-parcel'
-import { Timeline } from '../lists-and-tables/timeline'
-import { Text } from '../words-and-labels/text'
-import { ArrivalTime, type OrderArrival } from './arrival-time'
-import { CourierCard, type OrderCourier } from './courier-card'
-import { DeliveryRoad } from './delivery-road'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import type { CopyForApp } from '../../device/copy-text'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { RefreshIcon } from '../../icons/single/refresh-glyph'
+import { parcelScene } from '../../illustrations/illustration-parcel/illustration-parcel'
+import { Timeline } from '../../lists-and-tables/timeline'
+import { Text } from '../../words-and-labels/text/text'
+import { ArrivalTime, type OrderArrival } from '../arrival-time'
+import { CourierCard, type OrderCourier } from '../courier-card'
+import { DeliveryRoad } from '../delivery-road'
 import {
   LoadFailed,
   type OrderScreenStatus,
   ProblemLine,
-} from './order-screen-parts'
-import {
-  type OrderTrackingWords,
-  useTrackingWords,
-} from './order-tracking-screen-words'
+} from '../order-screen-parts'
 import {
   findCurrentPlace,
   isDelivered,
   listTrackingMoments,
   type TrackingStop,
-} from './order-tracking-stops'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { ScreenRow, ScreenRowGroup } from './screen-row'
-import { ThingsInOrder, type TrackedThing } from './things-in-order'
+} from '../order-tracking-stops'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { ScreenRow, ScreenRowGroup } from '../screen-row'
+import { ThingsInOrder, type TrackedThing } from '../things-in-order'
+import { type OrderTrackingWords, useTrackingWords } from './words'
 
-export type { OrderArrival } from './arrival-time'
-export type { OrderCourier } from './courier-card'
-export type { OrderTrackingWords } from './order-tracking-screen-words'
-export type { TrackingStop } from './order-tracking-stops'
-export type { TrackedThing } from './things-in-order'
+export type { OrderArrival } from '../arrival-time'
+export type { OrderCourier } from '../courier-card'
+export type { TrackingStop } from '../order-tracking-stops'
+export type { TrackedThing } from '../things-in-order'
+export type { OrderTrackingWords } from './words'
 
 export interface OrderAttention {
   title: string

@@ -21,14 +21,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { useViewerRoom } from '../overlays/use-viewer-room'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useFadeScale, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { useViewerRoom } from '../../overlays/use-viewer-room'
 import {
   clampPicturePlace,
   clampPictureShift,
@@ -45,11 +45,8 @@ import {
   stepPicturePlace,
   type WellSize,
   type ZoomApplier,
-} from './image-viewer-gestures'
-import {
-  englishImageViewerWords,
-  type ImageViewerWords,
-} from './image-viewer-words'
+} from './gestures'
+import { englishImageViewerWords, type ImageViewerWords } from './words'
 
 // Over everything, in a frame on the page, or filling the box around it, such as
 // a screen of your own.

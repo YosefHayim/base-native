@@ -11,25 +11,25 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { SHADE } from '../design/light-and-shade'
+import { SHADE } from '../../design/light-and-shade'
 import {
   type Design,
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { keepBetween } from '../device/keep-between'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
-import { canUseNativeDriver } from '../device/native-driver'
-import { neverScrolls } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useSprungNumber } from '../hooks/use-sprung-number'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
+} from '../../design/touchmade'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { keepBetween } from '../../device/keep-between'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { neverScrolls } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useSprungNumber } from '../../hooks/use-sprung-number'
+import { useWords } from '../../hooks/use-words'
+import { Icon, type IconName } from '../../icons/icon/icon'
 import {
   countDecimals,
   feelTurn,
@@ -40,30 +40,30 @@ import {
   readTurnOfValue,
   readValueAfterKey,
   readValueAtTurn,
-} from '../sliders/dial-turn'
+} from '../../sliders/dial/turn'
 import {
   keepRecentMoves,
   readFlickSpeed,
   type WheelMove,
-} from '../sliders/wheel-picker-roll'
-import { Text } from '../words-and-labels/text'
+} from '../../sliders/wheel-picker/roll'
+import { Text } from '../../words-and-labels/text/text'
 import {
   BUTTON_SHARE,
   MARK_SHARE,
   ShutterButtonDrawing,
   ShutterWheelDrawing,
-} from './shutter-wheel-drawing'
+} from './drawing'
 import {
   createWheelScale,
   listWheelMarks,
   readRestingValue,
   type WheelMark,
-} from './shutter-wheel-turn'
+} from './turn'
 
 export type ShutterWheelSize = 'sm' | 'md' | 'lg'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     shutterWheel: ShutterWheelWords
   }

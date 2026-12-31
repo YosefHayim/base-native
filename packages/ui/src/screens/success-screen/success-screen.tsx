@@ -1,20 +1,20 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import type { CopyForApp } from '../device/copy-text'
-import { Illustration } from '../illustrations/illustration'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { SuccessButtons } from './success-buttons'
-import { type SuccessFact, SuccessFacts } from './success-facts'
-import { useNewsAfterArriving } from './success-screen-parts'
-import type { SuccessWords } from './success-screen-words'
-import { useScreenHeight } from './use-screen-height'
+import { prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import type { CopyForApp } from '../../device/copy-text'
+import { Illustration } from '../../illustrations/illustration/illustration'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { SuccessButtons } from '../success-buttons'
+import { type SuccessFact, SuccessFacts } from '../success-facts'
+import { useScreenHeight } from '../use-screen-height'
+import { useNewsAfterArriving } from './parts'
+import type { SuccessWords } from './words'
 
-export type { SuccessFact } from './success-facts'
-export type { SuccessWords } from './success-screen-words'
+export type { SuccessFact } from '../success-facts'
+export type { SuccessWords } from './words'
 
 interface SuccessScreenProps {
   // What worked, such as "Your table is booked".

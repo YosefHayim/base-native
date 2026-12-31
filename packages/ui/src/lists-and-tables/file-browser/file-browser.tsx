@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { SelectionBar } from '../buttons/selection-bar'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { Text } from '../words-and-labels/text'
-import { OrderBar, PathBar } from './file-browser-bars'
-import { EntryView } from './file-browser-entry'
-import { FolderPicture } from './file-browser-folder'
+import { Button } from '../../buttons/button/button'
+import { SelectionBar } from '../../buttons/selection-bar/selection-bar'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { Text } from '../../words-and-labels/text/text'
+import { OrderBar, PathBar } from './bars'
+import { EntryView } from './entry'
+import { FolderPicture } from './folder'
 import {
   EntryList,
   EntryListItem,
@@ -17,13 +17,13 @@ import {
   FolderView,
   LoadingBox,
   type OpenBrowser,
-} from './file-browser-parts'
-import type { BrowserEntry } from './file-browser-rules'
+} from './parts'
+import type { BrowserEntry } from './rules'
 
-export type { FileLayout } from './file-browser-entry'
-export type { FileAction } from './file-browser-parts'
-export type { BrowserEntry, FileOrder } from './file-browser-rules'
-export type { FileBrowserAllWords } from './file-browser-words'
+export type { FileLayout } from './entry'
+export type { FileAction } from './parts'
+export type { BrowserEntry, FileOrder } from './rules'
+export type { FileBrowserAllWords } from './words'
 
 export function FileBrowser({ onRetry, style, ...settings }: FileBrowserProps) {
   const styles = useStyles(createStyles)

@@ -7,11 +7,11 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 
 export const entrancePresets = [
   'none',

@@ -8,19 +8,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import {
-  type Crumb,
-  EARLIER_PAGES_WIDTH,
-  EarlierPages,
-} from './breadcrumb-earlier'
-import { countFoldedCrumbs, guessFoldedCrumbs } from './breadcrumb-fold'
-import {
-  type BreadcrumbWords,
-  englishBreadcrumbWords,
-} from './breadcrumb-words'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { type Crumb, EARLIER_PAGES_WIDTH, EarlierPages } from './earlier'
+import { countFoldedCrumbs, guessFoldedCrumbs } from './fold'
+import { type BreadcrumbWords, englishBreadcrumbWords } from './words'
 
 export interface BreadcrumbProps {
   // From the first page to this one, so the last is where people are.

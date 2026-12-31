@@ -1,33 +1,33 @@
 import { StyleSheet, View } from 'react-native'
 
-import { RatingStars } from '../choices/rating-stars'
+import { RatingStars } from '../../choices/rating-stars/rating-stars'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { StarBars } from './review-summary-bars'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { StarBars } from './bars'
 import {
   ReviewAverage,
   ReviewShowAll,
   type ReviewSummaryProps,
   useReviewSummary,
-} from './review-summary-parts'
-import { HelpfulReview } from './review-summary-review'
-import { TopicChips } from './review-summary-topics'
+} from './parts'
+import { HelpfulReview } from './review'
+import { TopicChips } from './topics'
 
-export type { Review } from './review-summary-review'
+export type { Review } from './review'
 export type {
   ReviewCounts,
   ReviewFilter,
   ReviewTopic,
   StarCount,
-} from './review-summary-rules'
+} from './rules'
 
 export function ReviewSummary(settings: ReviewSummaryProps) {
   const design = useDesign()

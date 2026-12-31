@@ -7,10 +7,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { type MessageAlign, SharedMessageAlign } from './message-align'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type MessageAlign, SharedMessageAlign } from './align'
 
 type MessageDirection = Styles['rowStart'] | Styles['rowEnd']
 

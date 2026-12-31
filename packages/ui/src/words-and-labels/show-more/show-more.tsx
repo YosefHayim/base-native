@@ -5,16 +5,16 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
 import {
   ShowMoreBox,
   ShowMoreButton,
   type ShowMoreProps,
   ShowMoreWindow,
-} from './show-more-parts'
+} from './parts'
 
-export { isContentCut, readShortHeight } from './show-more-parts'
+export { isContentCut, readShortHeight } from './parts'
 
 export function ShowMore({ children, fadeColor, ...settings }: ShowMoreProps) {
   const styles = useStyles(createStyles)

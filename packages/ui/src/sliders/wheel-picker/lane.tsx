@@ -20,25 +20,25 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import { useVibration } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
 import {
   clampChoicePlace,
   clampWheelTravel,
   pickLastPlace,
   pickWheelRest,
   type WheelChoice,
-} from './wheel-picker-choices'
+} from './choices'
 import {
   keepRecentMoves,
   readFlickSpeed,
   readRollDistance,
   readRollMilliseconds,
   type WheelMove,
-} from './wheel-picker-roll'
-import { useScrollTurns } from './wheel-picker-scroll'
+} from './roll'
+import { useScrollTurns } from './scroll'
 
 const SNAP_MILLISECONDS = 200
 // A turned mouse wheel sends its steps closer together than this.

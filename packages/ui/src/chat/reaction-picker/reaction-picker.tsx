@@ -19,26 +19,29 @@ import {
   readPageScroll,
   readStyleLeft,
   watchHeldClicks,
-} from '../buttons/thumb-menu-page-events'
-import { EmojiPicker } from '../choices/emoji-picker'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
-import { useHeldFinger } from '../hooks/use-held-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { SmileIcon } from '../icons/single/smile-glyph'
-import { Entrance } from '../motion/entrance'
-import { ReactionCounts } from './reaction-picker-counts'
+} from '../../buttons/thumb-menu/page-events'
+import { EmojiPicker } from '../../choices/emoji-picker/emoji-picker'
+import type { Design } from '../../design/design/design'
 import {
-  FlyingReaction,
-  type ReactionChoice,
-  ReactionRow,
-} from './reaction-picker-row'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import {
+  readStatusBarHeight,
+  useModalSize,
+} from '../../device/status-bar-height'
+import { useHeldFinger } from '../../hooks/use-held-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { SmileIcon } from '../../icons/single/smile-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { ReactionCounts } from './counts'
+import { FlyingReaction, type ReactionChoice, ReactionRow } from './row'
 import {
   giveReaction,
   pickSlot,
@@ -49,11 +52,8 @@ import {
   readSlotMiddle,
   SCREEN_MARGIN,
   SLOT_SIZE,
-} from './reaction-picker-rules'
-import {
-  englishReactionWords,
-  listUsualReactions,
-} from './reaction-picker-words'
+} from './rules'
+import { englishReactionWords, listUsualReactions } from './words'
 
 export type { ReactionChoice, ReactionCount }
 // The package only shares this file, and an app counts reactions of its own.

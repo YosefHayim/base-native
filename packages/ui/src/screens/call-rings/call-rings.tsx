@@ -6,15 +6,15 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
   RING_GROWTH,
   RING_MILLISECONDS,
   RING_NUMBERS,
   RING_OPACITY,
-} from './call-rings-plan'
+} from './plan'
 
 export interface CallRingsProps {
   // How wide the picture is that the rings come from.

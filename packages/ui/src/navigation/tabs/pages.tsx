@@ -19,8 +19,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { pickImportance } from '../device/screen-reader-reach'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
   choosePage,
   isOnWholePage,
@@ -29,7 +29,7 @@ import {
   readPagePosition,
   readScrollOfPage,
   writeTabId,
-} from './tabs-page-rules'
+} from './page-rules'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // so the Tab key and a screen reader skip the pages beside the selected one.

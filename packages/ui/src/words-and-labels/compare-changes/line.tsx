@@ -1,11 +1,15 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { MinusIcon } from '../icons/single/minus-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import type { CompareChangesWords } from './compare-changes-words'
-import { Text } from './text'
-import { type ComparedLine, readLineText } from './text-changes'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { MinusIcon } from '../../icons/single/minus-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { type ComparedLine, readLineText } from '../text/changes'
+import { Text } from '../text/text'
+import type { CompareChangesWords } from './words'
 
 interface ChangedLineProps {
   // Null is the empty place next to a line that only the other version has.

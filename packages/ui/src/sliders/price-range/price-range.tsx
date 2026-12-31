@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { scrollsUpAndDown } from '../device/web-touches'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { scrollsUpAndDown } from '../../device/web-touches'
 import {
   PriceRangeBars,
   PriceRangeFields,
@@ -10,9 +10,9 @@ import {
   type PriceRangeProps,
   PriceRangeRoot,
   PriceRangeTrack,
-} from './price-range-parts'
+} from './parts'
 
-export { countInRange, type PriceRangeValue } from './price-range-rules'
+export { countInRange, type PriceRangeValue } from './rules'
 
 export function PriceRange(settings: PriceRangeProps) {
   const styles = useStyles(createStyles)

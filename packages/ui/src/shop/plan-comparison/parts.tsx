@@ -18,26 +18,23 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   isDifferent,
   measureColumns,
   type PlanFeature,
   type PlanValue,
   scrollToColumn,
-} from './plan-comparison-rules'
-import {
-  englishPlanComparisonWords,
-  type PlanComparisonWords,
-} from './plan-comparison-words'
+} from './rules'
+import { englishPlanComparisonWords, type PlanComparisonWords } from './words'
 
 // React Native's styles leave out scroll snapping. React Native Web gives it to
 // the browser, so a swipe rests on whole plans there too.

@@ -12,12 +12,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { InfoIcon } from '../icons/single/info-glyph'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Spinner } from './spinner'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { InfoIcon } from '../../icons/single/info-glyph'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Spinner } from '../spinner/spinner'
 import {
   SelectableToastWords,
   ToastActionButton,
@@ -36,11 +36,11 @@ import {
   ToastWordsBox,
   useToastCard,
   useToastVariant,
-} from './toast-parts'
-import type { ToastVariant } from './toast-shelf'
+} from './parts'
+import type { ToastVariant } from './shelf'
 
-export { type ToastPosition, useToast } from './toast-parts'
-export { type ToastVariant, toast } from './toast-shelf'
+export { type ToastPosition, useToast } from './parts'
+export { type ToastVariant, toast } from './shelf'
 
 interface ToastProgressProps {
   label: string | null

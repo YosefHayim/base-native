@@ -1,10 +1,5 @@
-import type { Clothes, HeadCovering } from './people-description'
-import {
-  combStrands,
-  combThrough,
-  drawShape,
-  type PenLine,
-} from './people-ink-pen'
+import type { Clothes, HeadCovering } from '../people-description'
+import { combStrands, combThrough, drawShape, type PenLine } from './pen'
 
 interface ClothShape {
   mass: string

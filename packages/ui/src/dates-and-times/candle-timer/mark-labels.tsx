@@ -1,18 +1,9 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import {
-  type CandleMark,
-  measureShareLeft,
-  spreadLabels,
-} from './candle-timer-clock'
-import {
-  findWaxTop,
-  STAGE_HEIGHT,
-  STAGE_WIDTH,
-  WAX_RADIUS,
-} from './candle-timer-drawing'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { type CandleMark, measureShareLeft, spreadLabels } from './clock'
+import { findWaxTop, STAGE_HEIGHT, STAGE_WIDTH, WAX_RADIUS } from './drawing'
 
 interface CandleMarkLabelsProps {
   marks: readonly CandleMark[]

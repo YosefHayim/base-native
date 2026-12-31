@@ -6,7 +6,7 @@ import {
   LARGEST_CONFETTI_COUNT,
   limitConfettiCount,
   planConfettiFlights,
-} from './confetti-flight'
+} from './flight'
 
 const STAGE_WIDTH = 760
 const STAGE_HEIGHT = 420

@@ -18,19 +18,19 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { useIsOnScreen } from '../illustrations/illustration-on-screen'
-import type { EntrancePreset } from '../motion/entrance'
-import { ClipPage, type FeedClip } from './video-feed-clip'
-import { isNearClip, pickClipIndex } from './video-feed-rules'
-import { englishVideoFeedWords, type VideoFeedWords } from './video-feed-words'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { useIsOnScreen } from '../../illustrations/illustration/on-screen'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { ClipPage, type FeedClip } from './clip'
+import { isNearClip, pickClipIndex } from './rules'
+import { englishVideoFeedWords, type VideoFeedWords } from './words'
 
 export interface ClipState {
   // Only the clip in sight ever plays.

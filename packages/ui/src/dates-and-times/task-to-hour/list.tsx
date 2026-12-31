@@ -6,15 +6,15 @@ import {
   useRef,
 } from 'react'
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
-import type { useAgendaDrag } from './day-agenda-drag'
-import type { HourTask } from './task-to-hour-rules'
-import { slipSize, TaskSlip } from './task-to-hour-slip'
-import type { TaskToHourWords } from './task-to-hour-words'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
+import type { useAgendaDrag } from '../day-agenda/drag'
+import type { HourTask } from './rules'
+import { slipSize, TaskSlip } from './slip'
+import type { TaskToHourWords } from './words'
 
 type ListDrag = ReturnType<typeof useAgendaDrag>
 

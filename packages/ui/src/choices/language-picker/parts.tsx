@@ -2,23 +2,20 @@
 import { useMemo } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import type { ScreenInsets } from '../screens/screen-insets'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { ScreenInsets } from '../../screens/screen-insets'
 import {
   describeLanguages,
   findPhoneLanguage,
   type PickerLanguage,
-} from './language-picker-rules'
-import {
-  englishLanguagePickerWords,
-  type LanguagePickerWords,
-} from './language-picker-words'
+} from './rules'
+import { englishLanguagePickerWords, type LanguagePickerWords } from './words'
 
 export interface LanguagePickerProps {
   // Codes such as de or pt-BR, or your own names for a language.

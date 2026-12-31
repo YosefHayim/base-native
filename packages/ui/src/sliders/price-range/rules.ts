@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import { DIGITS } from '../words-and-labels/characters'
+import { keepBetween } from '../../device/keep-between'
+import { DIGITS } from '../../words-and-labels/characters'
 
 // The lowest price somebody pays, then the highest.
 export type PriceRangeValue = readonly [number, number]

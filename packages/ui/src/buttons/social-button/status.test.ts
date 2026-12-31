@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
-import { readContrast } from '../design/brand-colors'
+import { readContrast } from '../../design/brand-colors'
+import { pickPlatformEffect } from './loading'
+import { placeOnOutline, wrapShare } from './path'
 import { listSocialPlatforms } from './social-button'
-import { pickPlatformEffect } from './social-button-loading'
-import { placeOnOutline, wrapShare } from './social-button-path'
-import { planDaySquares, WORK_GREEN } from './social-button-squares'
-import { canPressAgain, pickShownStatus } from './social-button-status'
+import { planDaySquares, WORK_GREEN } from './squares'
+import { canPressAgain, pickShownStatus } from './status'
 
 describe('what the button shows', function describeShownStatus() {
   test('a fast answer never shows the waiting', function staysIdleAtFirst() {

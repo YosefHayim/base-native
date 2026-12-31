@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { ChartAmount } from './chart-details'
-import { ChartHeading } from './chart-heading'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { ChartAmount } from '../chart/details'
+import { ChartHeading } from '../chart/heading'
 import {
   useWaterfallChart,
   useWaterfallWords,
@@ -12,11 +12,11 @@ import {
   type WaterfallChartProps,
   WaterfallReader,
   WaterfallTouch,
-} from './waterfall-chart-parts'
-import type { WaterfallRowKind } from './waterfall-chart-steps'
+} from './parts'
+import type { WaterfallRowKind } from './steps'
 
-export type { WaterfallStart, WaterfallStep } from './waterfall-chart-steps'
-export type { WaterfallWords } from './waterfall-chart-words'
+export type { WaterfallStart, WaterfallStep } from './steps'
+export type { WaterfallWords } from './words'
 
 const ROW_HEIGHT = 44
 const BAR_HEIGHT = 22

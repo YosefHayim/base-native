@@ -8,7 +8,7 @@ import {
   moveBeginning,
   pickBeginning,
   pickDropZone,
-} from './task-to-hour-rules'
+} from './rules'
 
 const day = { from: 540, to: 720 }
 const list = { left: 0, top: 0, width: 200, height: 400 }

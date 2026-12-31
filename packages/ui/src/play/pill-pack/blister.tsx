@@ -8,17 +8,17 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
 import {
   BLISTER_WIDTH,
   DomeDent,
@@ -27,8 +27,8 @@ import {
   readBlisterHeight,
   Socket,
   TornFoil,
-} from './pill-pack-drawing'
-import type { DoseLook, PillDose } from './pill-pack-rules'
+} from './drawing'
+import type { DoseLook, PillDose } from './rules'
 
 interface BlisterProps {
   dose: PillDose

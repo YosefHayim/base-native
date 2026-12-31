@@ -1,30 +1,34 @@
 import { memo, useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import { Bubble, BubbleContent } from '../chat/bubble'
-import { MessageStatus } from '../chat/message'
-import { ReactionCounts } from '../chat/reaction-picker-counts'
-import type { ReactionCount } from '../chat/reaction-picker-rules'
+import { Bubble, BubbleContent } from '../../chat/bubble/bubble'
+import { MessageStatus } from '../../chat/message/message'
+import { ReactionCounts } from '../../chat/reaction-picker/counts'
+import type { ReactionCount } from '../../chat/reaction-picker/rules'
 import {
   englishReactionWords,
   listUsualReactions,
-} from '../chat/reaction-picker-words'
-import { SwipeReply } from '../chat/swipe-reply'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Avatar, AvatarImage } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
+} from '../../chat/reaction-picker/words'
+import { SwipeReply } from '../../chat/swipe-reply/swipe-reply'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { useWords } from '../../hooks/use-words'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Avatar, AvatarImage } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ConversationMessage,
   type MessageLine,
   readMessageWords,
-} from './conversation-lines'
-import type { ConversationWords } from './conversation-screen-words'
+} from '../conversation-lines'
+import type { ConversationWords } from './words'
 
 export interface MessageActions {
   onChoose: (messageId: string) => void

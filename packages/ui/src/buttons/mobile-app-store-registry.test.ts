@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readBrandIconDefinition } from '../icons/brand-icon-registry'
+import { readBrandIconDefinition } from '../icons/brand-icon/registry'
 import {
   type MobileAppStore,
   readStoreBrand,

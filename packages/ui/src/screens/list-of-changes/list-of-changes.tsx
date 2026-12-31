@@ -12,13 +12,13 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import type { IconName } from '../icons/icon-registry'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
-import { useOpenChange } from './list-of-changes-parts'
-import { useWhatsNewWords, type WhatsNewWords } from './whats-new-screen-words'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import type { IconName } from '../../icons/icon/registry'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { useWhatsNewWords, type WhatsNewWords } from '../whats-new-screen/words'
+import { useOpenChange } from './parts'
 
 export interface WhatsNewChange {
   title: string

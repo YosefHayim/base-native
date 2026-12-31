@@ -7,17 +7,17 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
 } from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import type { HelpWords } from './help-screen-words'
+import { Icon } from '../icons/icon/icon'
+import { Entrance } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
+import type { HelpWords } from './help-screen/words'
 import { findSentence, type HelpQuestion, markFoundWords } from './help-search'
 
 interface QuestionProps {

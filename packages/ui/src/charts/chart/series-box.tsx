@@ -1,7 +1,7 @@
 import { G, Line, Rect } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { type DrawnBox, pickOutline } from './chart-boxes'
-import { readSeriesForm, SOFT_STRENGTH } from './chart-series-look'
+import { useDesign } from '../../design/design-provider'
+import { type DrawnBox, pickOutline } from './boxes'
+import { readSeriesForm, SOFT_STRENGTH } from './series-look'
 
 interface SeriesBoxProps {
   box: DrawnBox

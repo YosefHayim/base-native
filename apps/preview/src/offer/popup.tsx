@@ -10,11 +10,11 @@ import {
 import { StyleSheet } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
 import { useDirection } from 'touchmade/direction'
-import { hasEmailShape } from 'touchmade/email-address'
-import { suggestEmail } from 'touchmade/email-typo'
 import { Icon } from 'touchmade/icon'
 import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
+import { hasEmailShape } from 'touchmade-source/screens/email-address'
+import { suggestEmail } from 'touchmade-source/screens/email-typo'
 
 import { isPageBusy } from './busy-page'
 import { Engraving } from './engraving'

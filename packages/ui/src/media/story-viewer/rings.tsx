@@ -8,21 +8,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { StoryAvatar } from './story-viewer-face'
+import type { Design } from '../../design/design/design'
 import {
-  isStorySeen,
-  listStoriesWithSlides,
-  type Story,
-} from './story-viewer-rules'
-import {
-  englishStoryViewerWords,
-  type StoryViewerWords,
-} from './story-viewer-words'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { StoryAvatar } from './face'
+import { isStorySeen, listStoriesWithSlides, type Story } from './rules'
+import { englishStoryViewerWords, type StoryViewerWords } from './words'
 
 export type StoryRingsSize = 'sm' | 'md' | 'lg'
 

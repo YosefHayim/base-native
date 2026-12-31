@@ -6,7 +6,7 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   AvatarCircle,
   type AvatarImageProps,
@@ -17,13 +17,13 @@ import {
   AvatarPresence,
   type AvatarProps,
   useAvatarSize,
-} from './avatar-parts'
-import type { AvatarSize } from './avatar-size'
+} from './parts'
+import type { AvatarSize } from './size'
 
-export type { AvatarDrawingFamily } from './avatar-drawing'
-export type { DrawnPerson } from './people-description'
-export type { PeopleLook } from './people-look'
-export type { Presence } from './presence-mark'
+export type { DrawnPerson } from '../people-description'
+export type { PeopleLook } from '../people-look'
+export type { Presence } from '../presence-mark'
+export type { AvatarDrawingFamily } from './drawing'
 
 interface AvatarFallbackProps {
   children: ReactNode

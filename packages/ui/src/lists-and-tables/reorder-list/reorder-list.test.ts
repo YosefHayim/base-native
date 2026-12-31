@@ -9,7 +9,7 @@ import {
   pickScrollToShow,
   type ReorderListItem,
   stepIndex,
-} from './reorder-list-rules'
+} from './rules'
 
 const stops: readonly ReorderListItem[] = [
   { id: 'load', label: 'Load the van', disabled: true },

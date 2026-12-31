@@ -1,4 +1,4 @@
-import { readWeekdayNumber } from '../dates-and-times/calendar-days'
+import { readWeekdayNumber } from '../dates-and-times/calendar/days'
 import { useLanguage } from '../design/design-provider'
 
 // The first day of a week strip or a streak map: the control's own, or the one

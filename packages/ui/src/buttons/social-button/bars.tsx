@@ -1,8 +1,8 @@
 import { Animated, StyleSheet, View } from 'react-native'
 
-import { followClock, useLoadingClock } from './social-button-clock'
-import { type LoadingSceneProps, PlateSurface } from './social-button-light'
-import { swing } from './social-button-path'
+import { followClock, useLoadingClock } from './clock'
+import { type LoadingSceneProps, PlateSurface } from './light'
+import { swing } from './path'
 
 // Equaliser bars play a quiet song along the bottom.
 export function BarsEffect({

@@ -8,22 +8,26 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { type Direction, useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useGlidingMinute } from '../hooks/use-gliding-minute'
-import { useMinuteSlider } from '../hooks/use-minute-slider'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { type Direction, useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useGlidingMinute } from '../../hooks/use-gliding-minute'
+import { useMinuteSlider } from '../../hooks/use-minute-slider'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
 import {
   MovingNumber,
   type NumberEffect,
   useNumberEffect,
-} from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   keepInDay,
   measureSunHeight,
@@ -32,14 +36,14 @@ import {
   placeLabels,
   type SunPathMark,
   writeTime,
-} from './sun-path-day'
-import { pickSkyLight } from './sun-path-light'
-import { SunPathSky } from './sun-path-sky'
+} from './day'
+import { pickSkyLight } from './light'
+import { SunPathSky } from './sky'
 
 export type { SunPathMark }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     sunPath: SunPathWords
   }

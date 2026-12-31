@@ -6,15 +6,23 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing, TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { Spinner } from '../feedback/spinner'
-import { useFieldFocus } from '../hooks/use-field-focus'
-import { Icon, type IconName } from '../icons/icon'
-import { Text, TextInput } from '../words-and-labels/text'
-import { readTypedPage } from './document-viewer-rules'
-import type { DocumentViewerWords } from './document-viewer-words'
+import {
+  type Design,
+  drawFocusRing,
+  TOUCH_SIDE,
+} from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { useFieldFocus } from '../../hooks/use-field-focus'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { readTypedPage } from './rules'
+import type { DocumentViewerWords } from './words'
 
 interface TitleBarProps {
   title: string

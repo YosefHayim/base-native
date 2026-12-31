@@ -1,8 +1,14 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
-import { type Moves, readSwing, readVisit } from './illustration-motion'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
+import { type Moves, readSwing, readVisit } from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BACK_PICTURE,
   BACK_PRINT,
@@ -18,13 +24,7 @@ import {
   SHADOW,
   SKY,
   SUN,
-} from './illustration-photos-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 // Each print stands on the corner it tips over.
 const FRONT_CORNER = { x: 87.9, y: 168.2 }

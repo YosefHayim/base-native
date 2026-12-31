@@ -22,28 +22,24 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { FirstFrameRules } from '../device/first-frame-rules'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { focusFirstButton } from '../device/undo-focus'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { SplitViewDivider } from './split-view-divider'
-import { giveFocusBack, readFocusedElement } from './split-view-focus'
-import {
-  closesDetail,
-  hasRoomForBoth,
-  limitListWidth,
-} from './split-view-sizes'
-import { englishSplitViewWords, type SplitViewWords } from './split-view-words'
+import { FirstFrameRules } from '../../device/first-frame-rules'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { focusFirstButton } from '../../device/undo-focus'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { glideEase } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { SplitViewDivider } from './divider'
+import { giveFocusBack, readFocusedElement } from './focus'
+import { closesDetail, hasRoomForBoth, limitListWidth } from './sizes'
+import { englishSplitViewWords, type SplitViewWords } from './words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.

@@ -7,9 +7,13 @@ import {
 } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   drawNeck,
   drawRoundTip,
@@ -17,23 +21,23 @@ import {
   putAcross,
   readDent,
   readFade,
-} from '../motion/liquid-body'
-import { Text } from '../words-and-labels/text'
-import type { ButtonTouch } from './button-touch'
+} from '../../motion/liquid-body'
+import { Text } from '../../words-and-labels/text/text'
+import type { ButtonTouch } from '../button/touch'
+import {
+  type ButtonBox,
+  readCorner,
+  readSize,
+} from '../press-movements/liquid/places'
+import { LiquidPicture, LiquidPlate } from '../press-movements/liquid/plate'
+import type { ButtonPlate } from '../press-movements/press-movement'
 import {
   type AnswerPlaces,
   type AnswersPose,
   findAnswerNeck,
   placeAnswers,
   readAnswersBody,
-} from './confirm-button-places'
-import {
-  type ButtonBox,
-  readCorner,
-  readSize,
-} from './press-movements/liquid-places'
-import { LiquidPicture, LiquidPlate } from './press-movements/liquid-plate'
-import type { ButtonPlate } from './press-movements/press-movement'
+} from './places'
 
 interface AnswerBodiesProps {
   pose: AnswersPose

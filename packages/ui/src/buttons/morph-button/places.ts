@@ -1,14 +1,17 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 import {
   type GrowingPose,
   mix,
   readFade,
   readGrowingFrame,
   type ShapeFrame,
-} from '../motion/growing-shape'
-import { type MarkerStrength, moveSpring } from '../motion/moving-marker-shape'
-import type { PanelAlign, PanelSize } from '../overlays/floating-panel-rules'
-import { WINDOW_MARGIN } from '../overlays/floating-panel-rules'
+} from '../../motion/growing-shape'
+import {
+  type MarkerStrength,
+  moveSpring,
+} from '../../motion/moving-marker-shape'
+import type { PanelAlign, PanelSize } from '../../overlays/floating-panel/rules'
+import { WINDOW_MARGIN } from '../../overlays/floating-panel/rules'
 
 interface MorphPlace {
   button: ShapeFrame

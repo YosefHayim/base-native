@@ -1,6 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
+import {
+  type Moves,
+  readJump,
+  readSwing,
+  readVisit,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BEAN,
   BEAN_LINE,
@@ -19,20 +32,7 @@ import {
   SHADOW,
   SLEEVE,
   SLEEVE_EDGE,
-} from './illustration-coffee-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readSwing,
-  readVisit,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const CUP_FOOT_MIDDLE = { x: 136, y: 182 }
 const LID_HINGE = { x: 99, y: 84 }

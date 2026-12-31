@@ -12,9 +12,9 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { type DoseLook, type PillShape, pickTear } from './pill-pack-rules'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { type DoseLook, type PillShape, pickTear } from './rules'
 
 const TABLET_WHITE = '#fdfcf8'
 

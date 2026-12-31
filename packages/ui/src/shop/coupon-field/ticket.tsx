@@ -5,13 +5,17 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { PercentIcon } from '../icons/single/percent-glyph'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { PercentIcon } from '../../icons/single/percent-glyph'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Text } from '../../words-and-labels/text/text'
 
 interface CouponTicketProps {
   code: string

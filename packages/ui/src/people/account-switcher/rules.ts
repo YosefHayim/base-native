@@ -1,4 +1,4 @@
-import type { DrawnPerson } from './people-description'
+import type { DrawnPerson } from '../people-description'
 
 export interface SwitcherAccount {
   id: string

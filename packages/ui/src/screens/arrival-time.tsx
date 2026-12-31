@@ -8,11 +8,11 @@ import {
 } from '../design/touchmade'
 import { InfoIcon } from '../icons/single/info-glyph'
 import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   type OrderTrackingWords,
   useTrackingWords,
-} from './order-tracking-screen-words'
+} from './order-tracking-screen/words'
 
 export interface OrderArrival {
   // Large, such as Thursday, 14 January.

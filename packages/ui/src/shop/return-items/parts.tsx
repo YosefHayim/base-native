@@ -1,14 +1,16 @@
 import { type ReactNode, useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import type { ButtonStatus } from '../buttons/status-button'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { writeMoney } from './money-text'
-import type { PhotoActions } from './return-items-questions'
+import type { ButtonStatus } from '../../buttons/status-button/status-button'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeMoney } from '../money-text'
+import { useToday } from '../use-today'
+import { isSameDay, writeDay } from '../valid-days'
+import type { PhotoActions } from './questions'
 import {
   findLineProblem,
   fitRequest,
@@ -21,13 +23,8 @@ import {
   type ReturnShop,
   readItemAnswer,
   writeSentRequest,
-} from './return-items-rules'
-import {
-  englishReturnItemsWords,
-  type ReturnItemsWords,
-} from './return-items-words'
-import { useToday } from './use-today'
-import { isSameDay, writeDay } from './valid-days'
+} from './rules'
+import { englishReturnItemsWords, type ReturnItemsWords } from './words'
 
 export interface ReturnItemsProps extends PhotoActions {
   items: readonly ReturnableItem[]

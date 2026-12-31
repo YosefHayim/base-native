@@ -4,7 +4,7 @@ import {
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 
 // The glass turns over while its sand lies still. Halfway it is drawn from the
 // other side, so the light keeps coming from the upper left.

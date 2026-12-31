@@ -7,9 +7,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { listZeros, mixAmounts, useGlide } from '../hooks/use-glide'
-import type { EntrancePreset } from '../motion/entrance'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { listZeros, mixAmounts, useGlide } from '../../hooks/use-glide'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
 import {
   DRAWING_WIDTH,
   describeGaugeBox,
@@ -24,8 +27,8 @@ import {
   readDialPoint,
   readRingRoom,
   readValueShare,
-} from './gauge-dial'
-import { AREA_GROWTH, GaugeDrawing, RAIL_ROOM } from './gauge-drawing'
+} from './dial'
+import { AREA_GROWTH, GaugeDrawing, RAIL_ROOM } from './drawing'
 
 export type GaugeSize = 'sm' | 'md' | 'lg'
 

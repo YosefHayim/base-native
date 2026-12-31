@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { forgetSearch } from './search-screen-rules'
-import { type SearchWords, useSearchWords } from './search-screen-words'
+import { forgetSearch } from '../search-screen/rules'
+import { type SearchWords, useSearchWords } from '../search-screen/words'
 
 export interface RecentSearchesProps {
   recent: readonly string[]

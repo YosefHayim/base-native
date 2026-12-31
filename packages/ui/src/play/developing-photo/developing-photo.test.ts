@@ -11,7 +11,7 @@ import {
   readGoal,
   readPercent,
   startShakeTrack,
-} from './developing-photo-time'
+} from './time'
 
 function countShakes(fingerPlaces: number[]) {
   let track = startShakeTrack(0)

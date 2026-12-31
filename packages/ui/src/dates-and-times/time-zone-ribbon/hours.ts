@@ -1,5 +1,5 @@
-import type { Direction } from '../design/direction'
-import { MINUTES_IN_DAY } from './time-units'
+import type { Direction } from '../../design/direction'
+import { MINUTES_IN_DAY } from '../time-units'
 
 const USUAL_WORK_START = 9 * 60
 const USUAL_WORK_END = 18 * 60

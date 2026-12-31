@@ -1,20 +1,20 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import type { PlacedMessage } from '../screens/conversation-lines'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { ArrowDownIcon } from '../../icons/single/arrow-down-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import type { PlacedMessage } from '../../screens/conversation-lines'
 import {
   MessageScrollerListBox,
   type MessageScrollerListProps,
-} from './message-scroller-list-parts'
+} from './list-parts'
 import {
   type MessageScrollerButtonProps,
   MessageScrollerPress,
   MessageScrollerViewportBox,
-} from './message-scroller-parts'
+} from './parts'
 
 export {
   MessageScrollerItem,
@@ -22,7 +22,7 @@ export {
   useMessageScroller,
   useMessageScrollerScrollable,
   useMessageScrollerVisibility,
-} from './message-scroller-parts'
+} from './parts'
 
 interface MessageScrollerProps {
   children: ReactNode

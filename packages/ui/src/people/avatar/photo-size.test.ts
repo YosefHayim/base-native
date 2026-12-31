@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { expect, test, vi } from 'vitest'
 
-import { AvatarPhoto } from './avatar-parts'
+import { AvatarPhoto } from './parts'
 
 vi.mock('react', async function keepStateStill(readReact) {
   const react = await readReact<typeof import('react')>()

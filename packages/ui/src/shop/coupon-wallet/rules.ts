@@ -1,4 +1,4 @@
-import { readValidDays } from './valid-days'
+import { readValidDays } from '../valid-days'
 
 export type CouponSavings =
   | { percent: number }

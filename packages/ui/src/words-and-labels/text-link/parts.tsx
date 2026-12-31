@@ -7,12 +7,12 @@ import {
   type TextStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { openOnPhone, opensBesidePage } from '../navigation/menu-button-link'
-import { Text } from './text'
-import { type LinkPlace, readLinkPlace } from './text-link-address'
-import { englishTextLinkWords, type TextLinkWords } from './text-link-words'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { openOnPhone, opensBesidePage } from '../../navigation/menu-button/link'
+import { Text } from '../text/text'
+import { type LinkPlace, readLinkPlace } from './address'
+import { englishTextLinkWords, type TextLinkWords } from './words'
 
 export interface TextLinkProps {
   // The words of the link. It stands inside a Text, between other words.

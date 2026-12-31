@@ -7,12 +7,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { SightColumn } from './permission-preview-lines'
+import type { SomeWords } from '../../design/language'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   CameraPicture,
   ContactsPicture,
@@ -21,11 +20,12 @@ import {
   NotificationsPicture,
   type PreviewContact,
   type PreviewMessage,
-} from './permission-preview-picture'
+} from '../permission-preview-picture'
+import { SightColumn } from './lines'
 import {
   englishPermissionPreviewWords,
   type PermissionPreviewWords,
-} from './permission-preview-words'
+} from './words'
 
 export type { LocationPrecision, PreviewContact, PreviewMessage }
 

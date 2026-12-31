@@ -9,14 +9,14 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   findDarkSide,
   type Hemisphere,
   roundForPath,
   writeShadow,
-} from './moon-dial-shadow'
+} from './shadow'
 
 interface MoonDialDrawingProps {
   side: number

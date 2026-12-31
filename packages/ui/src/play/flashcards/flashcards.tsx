@@ -1,19 +1,19 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { UndoIcon } from '../icons/single/undo-glyph'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { UndoIcon } from '../../icons/single/undo-glyph'
 import {
   FlashcardsCount,
   FlashcardsKnownBar,
   type FlashcardsProps,
   FlashcardsRoot,
   useUndoButton,
-} from './flashcards-parts'
+} from './parts'
 
-export type { Flashcard } from './flashcards-card'
-export type { FlashcardAnswer, FlashcardProgress } from './flashcards-rules'
-export { listCardsLeft, readProgress } from './flashcards-rules'
+export type { Flashcard } from './card'
+export type { FlashcardAnswer, FlashcardProgress } from './rules'
+export { listCardsLeft, readProgress } from './rules'
 
 export function Flashcards(settings: FlashcardsProps) {
   const styles = useStyles(createStyles)

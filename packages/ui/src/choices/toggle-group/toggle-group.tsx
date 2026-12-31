@@ -1,14 +1,14 @@
 /* eslint-disable react-native/no-unused-styles -- the parts read these by name */
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Toggle } from './toggle'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Toggle } from '../toggle/toggle'
 import {
   ToggleGroupBox,
   ToggleGroupChoice,
   type ToggleGroupItemProps,
   type ToggleGroupProps,
-} from './toggle-group-parts'
+} from './parts'
 
 export function ToggleGroup(groupProps: ToggleGroupProps) {
   const looks = useStyles(createStyles)

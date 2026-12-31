@@ -1,20 +1,20 @@
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { drawInsideRing } from '../design/inside-ring'
+import { Button } from '../../buttons/button/button'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { NAME_PADDING, type PlacedPart } from './treemap-areas'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { NAME_PADDING, type PlacedPart } from './areas'
 import {
   listTiles,
   readNameFit,
@@ -24,10 +24,10 @@ import {
   TreemapTiles,
   useTreemap,
   writeShare,
-} from './treemap-parts'
+} from './parts'
 
-export type { TreemapPart } from './treemap-areas'
-export type { TreemapWords } from './treemap-words'
+export type { TreemapPart } from './areas'
+export type { TreemapWords } from './words'
 
 const MAP_HEIGHT = 264
 // How strong the colour of an area is, plain and chosen.

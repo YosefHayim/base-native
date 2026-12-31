@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { drawFocusRing } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   EmojiGrid,
   EmojiGroupTabs,
@@ -10,9 +10,9 @@ import {
   EmojiSearch,
   EmojiToneButton,
   EmojiToneChoices,
-} from './emoji-picker-parts'
+} from './parts'
 
-export type { EmojiGroup, EmojiSkinTone } from './emoji-picker-parts'
+export type { EmojiGroup, EmojiSkinTone } from './parts'
 
 export function EmojiPicker({ style, ...settings }: EmojiPickerProps) {
   const styles = useStyles(createStyles)

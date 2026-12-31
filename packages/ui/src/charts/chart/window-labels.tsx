@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { LABEL_LINE_HEIGHT } from './chart-axis'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { LABEL_LINE_HEIGHT } from './axis'
 import {
   fadeBesideWindow,
   guessWidth,
   readCenterInWindow,
   type WindowView,
-} from './chart-window'
+} from './window'
 
 interface ChartWindowLabelsProps {
   labels: readonly string[]

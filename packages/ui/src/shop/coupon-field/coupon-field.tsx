@@ -1,23 +1,19 @@
 import { StyleSheet } from 'react-native'
 
-import { StatusButton } from '../buttons/status-button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { TagIcon } from '../icons/single/tag-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { ScreenField } from '../screens/screen-field'
-import { Text } from '../words-and-labels/text'
-import {
-  CouponAddLine,
-  type CouponFieldProps,
-  useCouponField,
-} from './coupon-field-parts'
-import { CouponTicket } from './coupon-field-ticket'
+import { StatusButton } from '../../buttons/status-button/status-button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { TagIcon } from '../../icons/single/tag-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { ScreenField } from '../../screens/screen-field'
+import { Text } from '../../words-and-labels/text/text'
+import { CouponAddLine, type CouponFieldProps, useCouponField } from './parts'
+import { CouponTicket } from './ticket'
 
-export type { CouponFieldWords } from './coupon-field-parts'
-export type { Coupon, CouponAnswer } from './coupon-field-rules'
+export type { CouponFieldWords } from './parts'
+export type { Coupon, CouponAnswer } from './rules'
 
 export function CouponField(settings: CouponFieldProps) {
   const styles = useStyles(createStyles)

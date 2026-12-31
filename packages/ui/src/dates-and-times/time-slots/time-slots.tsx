@@ -1,18 +1,18 @@
 import { StyleSheet } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { SharedTimeSlotsLooks } from './time-slots-looks'
+import { Button } from '../../buttons/button/button'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { SharedTimeSlotsLooks } from './looks'
 import {
   type TimeSlotsButton,
   type TimeSlotsProps,
   TimeSlotsRoot,
-} from './time-slots-parts'
-import { DAY_GAP } from './time-slots-rules'
+} from './parts'
+import { DAY_GAP } from './rules'
 
-export type { TimeSlot } from './time-slots-rules'
-export type { SlotTimeZone } from './time-slots-zone'
+export type { TimeSlot } from './rules'
+export type { SlotTimeZone } from './zone'
 
 export function TimeSlots(settings: TimeSlotsProps) {
   const styles = useStyles(createStyles)

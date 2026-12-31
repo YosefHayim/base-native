@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CardWords } from './kanban-board-card'
-import { KanbanBoardFrame, type KanbanBoardProps } from './kanban-board-parts'
-import { COLUMN_GAP, type KanbanCard } from './kanban-board-rules'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CardWords } from './card'
+import { KanbanBoardFrame, type KanbanBoardProps } from './parts'
+import { COLUMN_GAP, type KanbanCard } from './rules'
 
-export type { KanbanCard, KanbanColumn, KanbanMove } from './kanban-board-rules'
+export type { KanbanCard, KanbanColumn, KanbanMove } from './rules'
 
 export function KanbanBoard<Card extends KanbanCard>({
   renderCard = showCardWords,

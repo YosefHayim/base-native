@@ -2,7 +2,11 @@ import { keepBetween } from '../device/keep-between'
 import { followKeys, type MotionKeys } from './scene-keys'
 import { mix, mixPoints, readShare, shake, smoothen } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { PageBoard, PageName, SceneScreen } from './theme-scene'
+import type {
+  PageBoard,
+  PageName,
+  SceneScreen,
+} from './theme-scene/theme-scene'
 
 // The page as a thick plate, with the old page on its front and the new one on
 // its back. Depth 0 is the middle of the plate, and more is nearer to the eye.

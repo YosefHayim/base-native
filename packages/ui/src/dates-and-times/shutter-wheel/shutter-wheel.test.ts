@@ -1,11 +1,7 @@
 import { expect, test } from 'vitest'
 
-import { readTurnOfValue, readValueAtTurn } from '../sliders/dial-turn'
-import {
-  createWheelScale,
-  listWheelMarks,
-  readRestingValue,
-} from './shutter-wheel-turn'
+import { readTurnOfValue, readValueAtTurn } from '../../sliders/dial/turn'
+import { createWheelScale, listWheelMarks, readRestingValue } from './turn'
 
 const minutes = createWheelScale({ min: 5, max: 90, step: 5 }, 2)
 

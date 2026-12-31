@@ -1,17 +1,17 @@
-import { isSpace, isWordLetter } from './text-editors-letter-kinds'
+import { isSpace, isWordLetter } from './letter-kinds'
 import {
   type EditorLetter,
   type EditorMark,
   type EditorPicture,
   readLetters,
-} from './text-editors-letters'
-import { writeLetters } from './text-editors-letters-writer'
+} from './letters'
+import { writeLetters } from './letters-writer'
 import {
   type EditorLineFormat,
   readLine,
   writeLineSign,
   writeNextLineSign,
-} from './text-editors-line-signs'
+} from './line-signs'
 
 export type EditorFormat = EditorMark | EditorLineFormat | 'link'
 

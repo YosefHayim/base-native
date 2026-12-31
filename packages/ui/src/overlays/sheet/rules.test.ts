@@ -19,7 +19,7 @@ import {
   pickTallestHeight,
   readOpeningSpeed,
   readPlaceTowardEdge,
-} from './sheet-rules'
+} from './rules'
 
 const STOPS = [0.3, 0.6, 0.9]
 

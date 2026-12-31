@@ -1,4 +1,4 @@
-import type { DrawnPerson, Hair } from './people-description'
+import type { DrawnPerson, Hair } from '../people-description'
 import {
   CLOTH_TONES,
   type ClothTone,
@@ -9,7 +9,7 @@ import {
   type PaperTone,
   SKIN_TONES,
   type SkinTone,
-} from './people-ink-colors'
+} from './colors'
 
 // Flat hair is what is left to see under a cap.
 export type InkHair = Hair | 'flat'

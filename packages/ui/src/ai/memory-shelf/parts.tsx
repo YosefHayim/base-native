@@ -7,10 +7,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { MemoryEditor } from './memory-shelf-editor'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { MemoryEditor } from './editor'
 import {
   countNotesPerShelf,
   type Memory,
@@ -19,12 +19,9 @@ import {
   restoreMemory,
   rewordMemory,
   toggleMemoryPause,
-} from './memory-shelf-list'
-import { MemoryNote } from './memory-shelf-note'
-import {
-  englishMemoryShelfWords,
-  type MemoryShelfWords,
-} from './memory-shelf-words'
+} from './list'
+import { MemoryNote } from './note'
+import { englishMemoryShelfWords, type MemoryShelfWords } from './words'
 
 export interface MemoryShelfProps {
   value?: Memory[]

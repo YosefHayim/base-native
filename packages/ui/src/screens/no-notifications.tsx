@@ -1,14 +1,14 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { bellScene } from '../illustrations/illustration-bell'
-import { Text } from '../words-and-labels/text'
+import { bellScene } from '../illustrations/illustration/bell'
+import { Text } from '../words-and-labels/text/text'
 import type { NotificationKind } from './notifications-rules'
-import { NOTIFICATION_SIDE_GAP } from './notifications-screen-row'
+import { NOTIFICATION_SIDE_GAP } from './notifications-screen/row'
 import {
   type NotificationsWords,
   useNotificationsWords,
-} from './notifications-screen-words'
+} from './notifications-screen/words'
 import { OrderPicture } from './order-screen-parts'
 import { ScreenButton } from './screen-button'
 

@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 const SHORTEST_HOLD_MILLISECONDS = 350
 const SENTENCE_ENDS = ['.', '!', '?']

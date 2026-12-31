@@ -1,5 +1,5 @@
-import { type GlideChange, mixNumbers } from '../hooks/use-glide'
-import { readDrawnRange } from './chart-stack'
+import { type GlideChange, mixNumbers } from '../../hooks/use-glide'
+import { readDrawnRange } from './stack'
 
 export interface ChartReading {
   label: string

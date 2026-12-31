@@ -6,8 +6,8 @@ import {
   putDownward,
   putUpward,
   readFade,
-} from '../motion/liquid-body'
-import { isSpringStill, moveSpring } from '../motion/moving-marker-shape'
+} from '../../motion/liquid-body'
+import { isSpringStill, moveSpring } from '../../motion/moving-marker-shape'
 
 // How a toast opens at its place. An even one opens to both sides at once. An
 // uneven one opens one side after the other and sways. A heavy one falls flat

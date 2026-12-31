@@ -1,14 +1,14 @@
 import type { RefObject } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { BrandIcon } from '../icons/brand-icon'
-import { CalendarIcon } from '../icons/single/calendar-glyph'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelRow } from '../overlays/panel-row'
-import { Text } from '../words-and-labels/text'
-import type { CalendarLogo, ShownCalendar } from './add-to-calendar-choices'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { BrandIcon } from '../../icons/brand-icon/brand-icon'
+import { CalendarIcon } from '../../icons/single/calendar-glyph'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { PanelRow } from '../../overlays/panel-row'
+import { Text } from '../../words-and-labels/text/text'
+import type { CalendarLogo, ShownCalendar } from './choices'
 
 interface CalendarMenuProps {
   calendars: readonly ShownCalendar[]

@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'vitest'
-
+import { readDayKey } from '../week-strip/days'
 import {
   countMonths,
   isInReach,
   pickNextSpan,
   readPointedSpan,
   readSpanPlace,
-} from './month-picker-rules'
-import { readDayKey } from './week-strip-days'
+} from './rules'
 
 const march = new Date(2027, 2, 14)
 const may = new Date(2027, 4, 1)

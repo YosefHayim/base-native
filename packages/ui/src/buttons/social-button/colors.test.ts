@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { createDesign } from '../design/design'
-import { pickSocialColors } from './social-button-colors'
+import { createDesign } from '../../design/design/design'
+import { pickSocialColors } from './colors'
 
 const { light, dark } = createDesign({})
 const colorful = createDesign({

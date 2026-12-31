@@ -13,20 +13,24 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { HeartIcon } from '../icons/single/heart-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
-import { useTappedHearts } from './double-tap-like-touches'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { HeartIcon } from '../../icons/single/heart-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FlyingHeart, HEART_RED, HeartPicture } from './heart'
+import { useTappedHearts } from './touches'
 
 export type DoubleTapLikeSize = 'sm' | 'md' | 'lg'
 export type LikeButtonPlace = 'corner' | 'none'
@@ -59,7 +63,7 @@ interface LikeButtonProps {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     doubleTapLike: DoubleTapLikeWords
   }

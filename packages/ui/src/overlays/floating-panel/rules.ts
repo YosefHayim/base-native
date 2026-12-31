@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 export type PanelSide = 'top' | 'right' | 'bottom' | 'left'
 export type PanelAlign = 'start' | 'center' | 'end'

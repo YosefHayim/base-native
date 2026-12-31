@@ -1,13 +1,17 @@
 import { StyleSheet, View } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { RefreshIcon } from '../icons/single/refresh-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
-import type { GuideSize, SizeUnit } from './size-guide-rules'
-import type { SizeGuideWords } from './size-guide-words'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { RefreshIcon } from '../../icons/single/refresh-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Text } from '../../words-and-labels/text/text'
+import type { GuideSize, SizeUnit } from './rules'
+import type { SizeGuideWords } from './words'
 
 interface SizeAnswerProps {
   title: string

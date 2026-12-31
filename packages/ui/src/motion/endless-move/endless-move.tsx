@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, type LayoutChangeEvent } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
 import {
   completeStop,
   type EndlessMoveProps,
@@ -10,7 +10,7 @@ import {
   namesOpacity,
   namesTransform,
   readRoundMilliseconds,
-} from './endless-move-stops'
+} from './stops'
 
 interface MovingLook {
   clock: Animated.Value

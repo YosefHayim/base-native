@@ -4,9 +4,9 @@ import type { AvatarDrawingFamily } from 'touchmade/avatar'
 import { useDesign } from 'touchmade/design-provider'
 import { FlyingPicture } from 'touchmade/flying-picture'
 import { ImageViewer } from 'touchmade/image-viewer'
-import type { ScreenInsets } from 'touchmade/screen-insets'
-import { ScreenPicture } from 'touchmade/screen-picture'
-import { useScreenHeight } from 'touchmade/use-screen-height'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
+import { ScreenPicture } from 'touchmade/parts/screen-picture'
+import { useScreenHeight } from 'touchmade/parts/use-screen-height'
 
 import { type Person, pictureWords } from './messages-data'
 

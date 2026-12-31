@@ -1,12 +1,7 @@
 import { describe, expect, test } from 'vitest'
-
+import type { ThinkingStepState } from './sign'
+import { measureStack, pickStackPlace, type ThinkingStep } from './step'
 import { readTrailProgress } from './thinking-trail'
-import type { ThinkingStepState } from './thinking-trail-sign'
-import {
-  measureStack,
-  pickStackPlace,
-  type ThinkingStep,
-} from './thinking-trail-step'
 
 function listSteps(...states: ThinkingStepState[]): ThinkingStep[] {
   return states.map(function toStep(state, stepPosition) {

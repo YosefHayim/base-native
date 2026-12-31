@@ -7,7 +7,7 @@ import {
   hasEveryOption,
   toggleEveryOption,
   toggleOption,
-} from './multi-select-rules'
+} from './rules'
 
 const toppings = [
   { value: 'basil', label: 'Basil', group: 'Fresh' },

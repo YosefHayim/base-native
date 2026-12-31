@@ -5,23 +5,27 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { Chart } from '../charts/chart'
-import { MetricDrawing } from '../charts/metric-drawing'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import { Chart } from '../../charts/chart/chart'
+import { MetricDrawing } from '../../charts/metric/drawing'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Entrance } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenRowArrow } from '../screen-row'
 import {
   type DashboardChange,
   type DashboardChart,
   type DashboardNumber,
   type DashboardPeriod,
   writeSpokenNumber,
-} from './dashboard-screen-parts'
-import { ScreenRowArrow } from './screen-row'
+} from './parts'
 
 interface ChangeLineProps {
   change: DashboardChange

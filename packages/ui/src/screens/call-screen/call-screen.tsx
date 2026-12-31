@@ -7,23 +7,23 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { drawInsideRing } from '../design/inside-ring'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useBackButton } from '../hooks/use-back-button'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { Text } from '../words-and-labels/text'
-import { CallButtons } from './call-buttons'
-import { CallFloatingTile } from './call-floating-tile'
-import { CallPicture } from './call-picture'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { CallButtons } from '../call-buttons'
+import { CallFloatingTile } from '../call-floating-tile'
+import { CallPicture } from '../call-picture'
 import {
   type CallConnection,
   type CallWarning,
@@ -31,7 +31,12 @@ import {
   type TileCorner,
   type TileRoom,
   writeCallTime,
-} from './call-rules'
+} from '../call-rules'
+import { CallShade } from '../call-shade'
+import { ScreenButton } from '../screen-button'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { useCallSeconds } from '../use-call-seconds'
+import { YourPicture } from '../your-picture'
 import {
   type CallPerson,
   describeWarning,
@@ -39,17 +44,12 @@ import {
   ShrinkingRoom,
   SmallCall,
   WarningBar,
-} from './call-screen-parts'
-import { type CallWords, useCallWords } from './call-screen-words'
-import { CallShade } from './call-shade'
-import { ScreenButton } from './screen-button'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { useCallSeconds } from './use-call-seconds'
-import { YourPicture } from './your-picture'
+} from './parts'
+import { type CallWords, useCallWords } from './words'
 
-export type { CallConnection } from './call-rules'
-export type { CallPerson } from './call-screen-parts'
-export type { CallWords } from './call-screen-words'
+export type { CallConnection } from '../call-rules'
+export type { CallPerson } from './parts'
+export type { CallWords } from './words'
 
 export type CallStatus = 'calling' | 'connected' | 'ended'
 

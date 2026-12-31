@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { LockSign } from './lock-sign'
-import type { ButtonPlate } from './press-movements/press-movement'
+import { useDesign } from '../../design/design-provider'
+import { LockSign } from '../lock-sign'
+import type { ButtonPlate } from '../press-movements/press-movement'
 
 interface ButtonIconProps {
   icon: ReactNode

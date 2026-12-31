@@ -5,7 +5,7 @@ import {
   keepLargerSize,
   type PictureSize,
   pickPixelSize,
-} from './picture-rules'
+} from './picture/rules'
 
 // An address, or a function that writes one for the pixels that are needed.
 export type PictureSource =

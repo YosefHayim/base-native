@@ -18,11 +18,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useConversationPlace } from '../hooks/use-conversation-place'
-import type { PlacedMessage } from '../screens/conversation-lines'
-import { pickReadingOrderScroll } from '../screens/reading-order-scroll'
-import { createRowPlaces } from './message-row-places'
-import { useScrollerShare } from './message-scroller-parts'
+import { useConversationPlace } from '../../hooks/use-conversation-place'
+import type { PlacedMessage } from '../../screens/conversation-lines'
+import { pickReadingOrderScroll } from '../../screens/reading-order-scroll'
+import { createRowPlaces } from '../message/row-places'
+import { useScrollerShare } from './parts'
 
 export interface MessageScrollerListProps<Message extends PlacedMessage> {
   // The oldest first. One that is yours comes into sight when you send it.

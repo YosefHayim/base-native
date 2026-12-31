@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { canUseNativeDriver } from 'touchmade/native-driver'
-import { useAnimatedValue } from 'touchmade/use-animated-value'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
+import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/home.json'

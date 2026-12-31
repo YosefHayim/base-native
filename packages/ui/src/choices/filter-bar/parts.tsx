@@ -2,10 +2,10 @@
 import { useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   chooseOption,
   type Filter,
@@ -16,8 +16,8 @@ import {
   listPhrases,
   removeFilter,
   removeOptionalFilters,
-} from './filter-bar-rules'
-import { englishFilterBarWords, type FilterBarWords } from './filter-bar-words'
+} from './rules'
+import { englishFilterBarWords, type FilterBarWords } from './words'
 
 export interface FilterBarProps {
   // What the sentence is about, such as "Expenses".

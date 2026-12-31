@@ -6,7 +6,7 @@ import {
   pickCoinWidth,
   placeOnFoil,
   readScratchedShare,
-} from './scratch-card-grid'
+} from './grid'
 
 const cardSize = { width: 240, height: 120 }
 

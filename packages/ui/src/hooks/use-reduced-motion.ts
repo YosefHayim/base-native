@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { AccessibilityInfo } from 'react-native'
 
-import type { MotionSpeed } from '../design/design'
+import type { MotionSpeed } from '../design/design/design'
 import { useDesign } from '../design/design-provider'
 
 // One answer for the whole app, so many controls ask the phone only once.

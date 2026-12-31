@@ -1,10 +1,14 @@
 import { type ComponentProps, useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { usePointedAt } from '../hooks/use-pointed-at'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { ScanIcon } from '../icons/single/scan-glyph'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { usePointedAt } from '../../hooks/use-pointed-at'
+import { useRadioKeys } from '../../hooks/use-radio-keys'
+import { ScanIcon } from '../../icons/single/scan-glyph'
 import {
   Popover,
   PopoverContent,
@@ -12,8 +16,8 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from '../overlays/popover'
-import { Text } from '../words-and-labels/text'
+} from '../../overlays/popover/popover'
+import { Text } from '../../words-and-labels/text/text'
 
 export interface ProductGuideRow {
   // The value that a press on this row chooses.

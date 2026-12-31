@@ -7,21 +7,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { ButtonStatus } from '../buttons/status-button'
-import type { SomeWords } from '../design/language'
-import { focusFirstButton } from '../device/undo-focus'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useShare } from '../hooks/use-spring'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import type { EntrancePreset } from '../motion/entrance'
+import type { ButtonStatus } from '../../buttons/status-button/status-button'
+import type { SomeWords } from '../../design/language'
+import { focusFirstButton } from '../../device/undo-focus'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { useShare } from '../../hooks/use-spring'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   listChangeIds,
   pickFooterView,
   type SectionFooterChange,
-} from './section-footer-changes'
-import { englishWords, type SectionFooterWords } from './section-footer-words'
+} from './changes'
+import { englishWords, type SectionFooterWords } from './words'
 
 export type { SectionFooterChange }
 

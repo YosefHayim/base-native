@@ -7,8 +7,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 
 interface EmptyProps {
   children: ReactNode

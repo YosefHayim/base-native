@@ -5,18 +5,18 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type BreadcrumbProps,
   BreadcrumbTrail,
   CrumbHere,
   CrumbLink,
   type CrumbPlace,
-} from './breadcrumb-parts'
+} from './parts'
 
 export function Breadcrumb({ style, ...settings }: BreadcrumbProps) {
   const styles = useStyles(createStyles)

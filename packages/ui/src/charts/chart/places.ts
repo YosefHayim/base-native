@@ -1,7 +1,7 @@
-import { keepBetween } from '../device/keep-between'
-import { mixNumbers } from '../hooks/use-glide'
-import { type ChartPoint, hasKnownHeight, splitAtGaps } from './chart-curve'
-import type { ChartMoment } from './chart-moment'
+import { keepBetween } from '../../device/keep-between'
+import { mixNumbers } from '../../hooks/use-glide'
+import { type ChartPoint, hasKnownHeight, splitAtGaps } from './curve'
+import type { ChartMoment } from './moment'
 import {
   type ChartAxis,
   type PlotSize,
@@ -9,8 +9,8 @@ import {
   readAmountY,
   readSlotCenter,
   type SeriesAmounts,
-} from './chart-scale'
-import { readStackStart } from './chart-stack'
+} from './scale'
+import { readStackStart } from './stack'
 
 interface PointsRequest {
   amounts: readonly number[]

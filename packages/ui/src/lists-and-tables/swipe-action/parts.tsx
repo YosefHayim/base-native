@@ -24,18 +24,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { closeOtherOpenRow, forgetOpenRow } from './swipe-action-open-row'
-import {
-  isFullPull,
-  pickSwipeRest,
-  type SwipeRest,
-  stretchPull,
-} from './swipe-action-pull'
+import { useVibration } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { closeOtherOpenRow, forgetOpenRow } from './open-row'
+import { isFullPull, pickSwipeRest, type SwipeRest, stretchPull } from './pull'
 
 export type { SwipeRest }
 

@@ -7,14 +7,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { PlanGround, PlanWalls, RoomLight } from './floor-plan-drawing'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { PlanGround, PlanWalls, RoomLight } from './drawing'
 import {
   type Area,
   type FloorDoor,
@@ -28,8 +28,8 @@ import {
   placeRoom,
   readLightLevel,
   sortForReading,
-} from './floor-plan-geometry'
-import { PlanTables } from './floor-plan-tables'
+} from './geometry'
+import { PlanTables } from './tables'
 
 // React Native's View types omit dir. React Native Web forwards it to the element.
 declare module 'react-native' {
@@ -46,7 +46,7 @@ export type {
   FloorPoint,
   FloorRoom,
   FloorState,
-} from './floor-plan-geometry'
+} from './geometry'
 
 // How bright each room is by its id: 0 is dark, 1 is full light.
 export type FloorLights = Record<string, number>
@@ -91,7 +91,7 @@ interface ItemPlaceProps extends PressPlaceProps {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     floorPlan: FloorPlanWords
   }

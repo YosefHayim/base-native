@@ -1,5 +1,5 @@
 import { type GestureResponderEvent, Platform } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 
 // Where a finger touches a button, from the side where reading starts, and how
 // far down as a share of its height.

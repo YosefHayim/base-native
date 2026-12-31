@@ -1,22 +1,22 @@
 import { StyleSheet } from 'react-native'
 
-import { useDesign } from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { CopyIcon } from '../icons/single/copy-glyph'
-import { RefreshIcon } from '../icons/single/refresh-glyph'
-import { ShareIcon } from '../icons/single/share-glyph'
-import { ActionButton } from './reply-actions-button'
+import { useDesign } from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { CopyIcon } from '../../icons/single/copy-glyph'
+import { RefreshIcon } from '../../icons/single/refresh-glyph'
+import { ShareIcon } from '../../icons/single/share-glyph'
+import { ActionButton } from './button'
 import {
   CopyAction,
   ReplyActionsBox,
   type ReplyActionsProps,
   ReplyActionsRow,
   useReplyActions,
-} from './reply-actions-parts'
-import { Reasons } from './reply-actions-reasons'
-import { Thumb } from './reply-actions-thumb'
+} from './parts'
+import { Reasons } from './reasons'
+import { Thumb } from './thumb'
 
-export type { ReplyVote } from './reply-actions-thumb'
+export type { ReplyVote } from './thumb'
 
 export function ReplyActions(settings: ReplyActionsProps) {
   const { text, children, onCopy, onRetry, onShare, onVoteChange } = settings

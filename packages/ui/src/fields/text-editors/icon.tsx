@@ -1,7 +1,7 @@
 import Svg, { Path } from 'react-native-svg'
 
-import { Icon, type IconName } from '../icons/icon'
-import type { EditorFormat } from './text-editors-changes'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import type { EditorFormat } from './changes'
 
 export type EditorButtonName =
   EditorFormat | 'image' | 'undo' | 'redo' | 'read' | 'write'

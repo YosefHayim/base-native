@@ -1,7 +1,7 @@
 import Svg, { Circle, Path } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
 import {
   DRAWING_WIDTH,
   type GaugeBox,
@@ -12,7 +12,7 @@ import {
   writeArcPath,
   writeNeedlePath,
   writeSectorPath,
-} from './gauge-dial'
+} from './dial'
 
 interface GaugeDrawingProps {
   layout: GaugeLayout

@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 // How a horizontal ScrollView counts how far it is scrolled. Right to left, a
 // browser starts at zero and counts below it, and a phone starts at the far

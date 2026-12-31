@@ -14,30 +14,30 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+} from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   isSpringStill,
   moveSpring,
   type Spring,
-} from '../motion/moving-marker-shape'
+} from '../../motion/moving-marker-shape'
 import {
   readKeyTarget,
   resistAtEnds,
   settleOnStep,
   type TapeScale,
-} from '../sliders/tape-measure-scale'
+} from '../../sliders/tape-measure/scale'
 
 interface ThumbWheelProps {
   value: number

@@ -7,7 +7,7 @@ import {
 } from './figure-parts'
 import { followCurve, mix, writePoint } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export interface CatPose {
   figure: Figure

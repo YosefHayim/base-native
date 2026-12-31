@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 
-import { useDesign } from '../design/touchmade'
-import { ScrollFadeBox, type ScrollFadeProps } from './scroll-fade-parts'
+import { useDesign } from '../../design/touchmade'
+import { ScrollFadeBox, type ScrollFadeProps } from './parts'
 
 export {
   type ScrollFadeColors,
@@ -9,7 +9,7 @@ export {
   type ScrollFadeOrientation,
   type ScrollFadeTrack,
   useScrollFade,
-} from './scroll-fade-parts'
+} from './parts'
 
 const DEFAULT_FADE_SIZE = 40
 

@@ -19,22 +19,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useWords } from '../hooks/use-words'
-import { followPageMoves } from '../overlays/feature-tour-page'
-import { Text } from '../words-and-labels/text'
-import { type PeekSource, SourcePeekCard } from './source-peek-card'
+import type { SomeWords } from '../../design/language'
 import {
-  isOnScreen,
-  type PeekPlace,
-  type ScreenSize,
-} from './source-peek-rules'
-import {
-  englishSourcePeekWords,
-  type SourcePeekWords,
-} from './source-peek-words'
+  readStatusBarHeight,
+  useModalSize,
+} from '../../device/status-bar-height'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useWords } from '../../hooks/use-words'
+import { followPageMoves } from '../../overlays/feature-tour/page'
+import { Text } from '../../words-and-labels/text/text'
+import { type PeekSource, SourcePeekCard } from './card'
+import { isOnScreen, type PeekPlace, type ScreenSize } from './rules'
+import { englishSourcePeekWords, type SourcePeekWords } from './words'
 
 export interface SourcePeekProps {
   label: string

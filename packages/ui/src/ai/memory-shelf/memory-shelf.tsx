@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { ShelfButton } from './memory-shelf-editor'
-import { groupByTopic, type Memory, splitIntoRows } from './memory-shelf-list'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { ShelfButton } from './editor'
+import { groupByTopic, type Memory, splitIntoRows } from './list'
 import {
   type MemoryShelfProps,
   type MemoryShelfState,
@@ -12,9 +12,9 @@ import {
   ShelfNote,
   ShelfTopic,
   useMemoryShelf,
-} from './memory-shelf-parts'
+} from './parts'
 
-export type { Memory } from './memory-shelf-list'
+export type { Memory } from './list'
 
 export function MemoryShelf(settings: MemoryShelfProps) {
   const { title, style } = settings

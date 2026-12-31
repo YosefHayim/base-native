@@ -19,13 +19,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useStyles } from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelRow } from '../overlays/panel-row'
-import { Text } from '../words-and-labels/text'
+import { useStyles } from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { PanelRow } from '../../overlays/panel-row'
+import { Text } from '../../words-and-labels/text/text'
 
 export type SeparatorOrientation = 'horizontal' | 'vertical'
 

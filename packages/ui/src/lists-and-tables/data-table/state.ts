@@ -7,12 +7,13 @@ import {
   useState,
 } from 'react'
 import { Dimensions, Platform } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import type { ListFooterStatus } from '../list-footer/next-page'
 import {
   addIds,
   changeFilter,
@@ -33,9 +34,8 @@ import {
   sortLines,
   toggleRow,
   writeDayInWords,
-} from './data-table-rules'
-import { type DataTableWords, englishDataTableWords } from './data-table-words'
-import type { ListFooterStatus } from './list-footer-next-page'
+} from './rules'
+import { type DataTableWords, englishDataTableWords } from './words'
 
 // A date is written as 2027-05-01, with or without a time behind it.
 export type DataTableColumnKind = 'text' | 'number' | 'date' | 'choice'

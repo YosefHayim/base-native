@@ -8,18 +8,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type Crumb,
   EARLIER_PAGES_WIDTH,
   EarlierPages,
-} from './breadcrumb-earlier'
-import { PageHeaderPicture } from './page-header-picture'
+} from '../breadcrumb/earlier'
+import { PageHeaderPicture } from './picture'
 import {
   describePictureJourney,
   describeSeating,
@@ -28,7 +28,7 @@ import {
   type PicturePlace,
   readLeavingDistance,
   SEATED_PICTURE_HEIGHT,
-} from './page-header-seats'
+} from './seats'
 
 export interface PageHeaderAction {
   label: string

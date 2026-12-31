@@ -1,33 +1,36 @@
 import { StyleSheet } from 'react-native'
 
-import { UnreadCount } from '../buttons/unread-count'
+import { UnreadCount } from '../../buttons/unread-count/unread-count'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { areOnlyWords, readPlainWords } from '../words-and-labels/plain-words'
-import { Text } from '../words-and-labels/text'
-import { TabButton, useTabPlace } from './tabs-button'
-import { type TabsListVariant, UNDERLINE_WIDTH } from './tabs-marker'
-import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
-import { TabPanel } from './tabs-panel'
+} from '../../design/touchmade'
+import {
+  areOnlyWords,
+  readPlainWords,
+} from '../../words-and-labels/plain-words'
+import { Text } from '../../words-and-labels/text/text'
+import { TabButton, useTabPlace } from './button'
+import { type TabsListVariant, UNDERLINE_WIDTH } from './marker'
+import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './open-tab'
+import { TabPanel } from './panel'
 import {
   type TabsContentProps,
   type TabsListProps,
   type TabsProps,
   type TabsTriggerProps,
   useIsInColumn,
-} from './tabs-parts'
-import { TabsRoot } from './tabs-root'
-import { TabsRow } from './tabs-row'
+} from './parts'
+import { TabsRoot } from './root'
+import { TabsRow } from './row'
 
 export {
   isTriggerSelected,
   type TabsListState,
   type TabsState,
-} from './tabs-parts'
+} from './parts'
 
 export function Tabs({
   style,

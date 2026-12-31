@@ -5,12 +5,16 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CheckMark } from '../icons/check-mark'
-import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
-import type { ReturnableItem } from './return-items-rules'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CheckMark } from '../../icons/check-mark'
+import { CrossFade } from '../../motion/cross-fade'
+import { Text } from '../../words-and-labels/text/text'
+import type { ReturnableItem } from './rules'
 
 interface ItemCardProps {
   item: ReturnableItem

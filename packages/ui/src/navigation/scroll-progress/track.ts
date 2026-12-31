@@ -14,7 +14,7 @@ import {
   type ReadSection,
   readScrollShare,
   type SectionPlace,
-} from './scroll-progress-rules'
+} from './rules'
 
 export interface ReadingNow {
   // False until the text is on the screen. No sections means nothing yet.

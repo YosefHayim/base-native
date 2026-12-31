@@ -8,7 +8,7 @@ import {
   readTideMovement,
   readTideScale,
   type TideReading,
-} from './tide-chart-heights'
+} from './heights'
 
 const SEVEN_HOURS = 420
 

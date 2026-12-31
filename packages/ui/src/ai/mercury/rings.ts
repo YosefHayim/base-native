@@ -1,4 +1,4 @@
-import { type Drop, squashDrop, writeOval } from './mercury-metal'
+import { type Drop, squashDrop, writeOval } from './metal'
 
 export interface VoiceRing {
   // The lit side of the wave, and the shaded side just below it.

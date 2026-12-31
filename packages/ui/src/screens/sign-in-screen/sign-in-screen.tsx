@@ -1,16 +1,16 @@
 import { type ReactNode, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { OtherWaysToSignIn } from './other-ways-to-sign-in'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import type { OtherWaysProps } from './screen-other-ways'
-import { ScreenPage } from './screen-page'
-import { SignInForm } from './sign-in-form'
-import type { SignInFormProps } from './sign-in-form-parts'
-import { type SignInWords, useSignInWords } from './sign-in-screen-words'
-import { SignUpLink } from './sign-up-link'
+import { OtherWaysToSignIn } from '../other-ways-to-sign-in'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import type { OtherWaysProps } from '../screen-other-ways'
+import { ScreenPage } from '../screen-page'
+import type { SignInFormProps } from '../sign-in-form/parts'
+import { SignInForm } from '../sign-in-form/sign-in-form'
+import { SignUpLink } from '../sign-up-link'
+import { type SignInWords, useSignInWords } from './words'
 
-export type { SignInWords } from './sign-in-screen-words'
+export type { SignInWords } from './words'
 
 interface SignInScreenProps {
   defaultEmail?: string

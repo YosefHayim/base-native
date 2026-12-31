@@ -1,20 +1,20 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readShare,
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   BACK_BOARD,
   BACK_LEG,
@@ -36,7 +36,7 @@ import {
   SMALL_RING,
   UPPER_FLIGHT,
   WIDE_RING,
-} from './illustration-target-outlines'
+} from './outlines'
 
 const DART_TIP = { x: 146, y: 112 }
 const BOARD_FOOT = { x: 142, y: 178 }

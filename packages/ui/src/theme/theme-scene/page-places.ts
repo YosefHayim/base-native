@@ -1,8 +1,8 @@
 import type { ViewStyle } from 'react-native'
 
-import type { Point } from './spread-outlines'
+import type { Point } from '../spread-outlines'
+import { turnPoint } from './looks'
 import type { PageBoard, PageCut, PagePiece } from './theme-scene'
-import { turnPoint } from './theme-scene-looks'
 
 interface PageSize {
   width: number

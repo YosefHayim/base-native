@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react'
 import { isValidElement } from 'react'
 import { describe, expect, test, vi } from 'vitest'
-
+import { ProgressBar } from './parts'
 import { Progress } from './progress'
-import { ProgressBar } from './progress-parts'
 
 // Runs the component as a plain function, without a renderer.
 vi.mock('react', async function replaceHooks(importOriginal) {

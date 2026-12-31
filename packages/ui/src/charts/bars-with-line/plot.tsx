@@ -1,8 +1,22 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, G, Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useGlide } from '../hooks/use-glide'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useGlide } from '../../hooks/use-glide'
+import {
+  LevelLines,
+  PLOT_PAD,
+  SIDE_COLUMN_WIDTH,
+  TickColumn,
+} from '../chart/axis'
+import { mixRangeScales, type RangeScale, writeRangeTick } from '../chart/range'
+import { ReadingArea } from '../chart/reading'
+import { type PlotSize, readAmountY, readSlotCenter } from '../chart/scale'
+import { SeriesBox } from '../chart/series-box'
 import {
   type BarsAndLineMoment,
   drawLine,
@@ -10,17 +24,7 @@ import {
   mixBarsAndLine,
   placeBar,
   placeLineDots,
-} from './bars-with-line-places'
-import {
-  LevelLines,
-  PLOT_PAD,
-  SIDE_COLUMN_WIDTH,
-  TickColumn,
-} from './chart-axis'
-import { mixRangeScales, type RangeScale, writeRangeTick } from './chart-range'
-import { ReadingArea } from './chart-reading'
-import { type PlotSize, readAmountY, readSlotCenter } from './chart-scale'
-import { SeriesBox } from './chart-series-box'
+} from './places'
 
 export interface PlotDrawing {
   // A field with only a line has no bars, and the other way round.

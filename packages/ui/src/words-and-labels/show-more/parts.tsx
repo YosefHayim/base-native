@@ -21,15 +21,15 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
-import type { SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { areOnlyWords } from './plain-words'
-import { englishShowMoreWords, type ShowMoreWords } from './show-more-words'
-import { Text } from './text'
+import type { SomeWords } from '../../design/language'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { areOnlyWords } from '../plain-words'
+import { Text } from '../text/text'
+import { englishShowMoreWords, type ShowMoreWords } from './words'
 
 export interface ShowMoreProps {
   children: ReactNode

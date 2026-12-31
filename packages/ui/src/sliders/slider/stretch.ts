@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Animated } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { LONGEST_STRETCH, readStretch, THINNING } from './slider-stretch-moves'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { LONGEST_STRETCH, readStretch, THINNING } from './stretch-moves'
 
 interface TrackStretch {
   orientation: 'horizontal' | 'vertical'

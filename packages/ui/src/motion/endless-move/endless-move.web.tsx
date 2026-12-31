@@ -10,7 +10,7 @@ import {
   namesOpacity,
   namesTransform,
   readRoundMilliseconds,
-} from './endless-move-stops'
+} from './stops'
 
 interface MoveKeyframe {
   offset: number

@@ -7,20 +7,24 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
 import {
   BEAD_SIZE,
   type OutboxItem,
   type OutboxState,
   placeBead,
   readShownState,
-} from './offline-outbox-state'
+} from './state'
 
 interface OutboxLineProps {
   items: OutboxItem[]

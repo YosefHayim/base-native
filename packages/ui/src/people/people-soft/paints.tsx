@@ -8,8 +8,8 @@ import {
   Stop,
 } from 'react-native-svg'
 
-import { EYE_WHITES, HEAD_OUTLINES } from './people-soft-face'
-import type { SoftPerson } from './people-soft-person'
+import { EYE_WHITES, HEAD_OUTLINES } from './face'
+import type { SoftPerson } from './person'
 
 const PAINT_NAMES = [
   'backdrop',

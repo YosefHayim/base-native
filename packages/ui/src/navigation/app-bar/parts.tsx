@@ -9,12 +9,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale } from '../hooks/use-reduced-motion'
-import type { IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useFadeScale } from '../../hooks/use-reduced-motion'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 
 export type AppBarSide = 'top' | 'bottom'
 

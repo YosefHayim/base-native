@@ -8,7 +8,7 @@ import {
   readWordOpacity,
   splitWords,
   type WordFlow,
-} from './streaming-text-pace'
+} from './pace'
 
 const FRAME_SECONDS = 1 / 60
 const START: WordFlow = { front: 0, speed: 0, ages: [] }

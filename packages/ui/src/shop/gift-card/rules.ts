@@ -1,4 +1,4 @@
-import { readValidDays } from './valid-days'
+import { readValidDays } from '../valid-days'
 
 export interface GiftCardMoney {
   // The cents it was bought for.

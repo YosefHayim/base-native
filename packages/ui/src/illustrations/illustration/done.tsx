@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
 import {
   CARD,
   CHECK,
@@ -13,21 +13,21 @@ import {
   STAMP_HANDLE,
   STAMP_SIDE,
   STAMP_TOP,
-} from './illustration-done-outlines'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+} from './done-outlines'
+import { Glow, GroundShadow, Surface } from './light'
 import {
   type Moves,
   readShare,
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const STACK_FOOT = { x: 128, y: 199 }
 const HEIGHT_OVER_THE_CARD = 52

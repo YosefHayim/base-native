@@ -19,23 +19,23 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { SomeWords } from '../design/language'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { SomeWords } from '../../design/language'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { neverScrolls } from '../device/web-touches'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { neverScrolls } from '../../device/web-touches'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   bendPoint,
   listBend,
@@ -53,12 +53,12 @@ import {
   turnPoint,
   writeHoles,
   writePath,
-} from './tear-ticket-paper'
+} from './paper'
 
 export type TearTicketLayout = 'horizontal' | 'vertical'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     tearTicket: TearTicketWords
   }

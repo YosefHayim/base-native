@@ -8,7 +8,7 @@ import {
   readTimeLimits,
   writeLongDay,
   writeSpokenDay,
-} from './date-picker-rules'
+} from './rules'
 
 const opening = new Date(2027, 2, 8, 10, 30)
 const closing = new Date(2027, 2, 12, 16, 0)

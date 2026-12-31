@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { WEEK_GAP } from './calendar-day-grid'
-import { SharedCalendarLooks } from './calendar-looks'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { WEEK_GAP } from './day-grid'
+import { SharedCalendarLooks } from './looks'
 import {
   CalendarDay,
   type CalendarDayButtonProps,
@@ -11,7 +11,7 @@ import {
   type CalendarProps,
   CalendarRoot,
   CalendarTodayButton,
-} from './calendar-parts'
+} from './parts'
 
 export {
   isSameCalendarDay,
@@ -21,8 +21,8 @@ export {
   readMonthStart,
   readOpeningMonth,
   shiftMonth,
-} from './calendar-days'
-export type { CalendarWords } from './calendar-words'
+} from './days'
+export type { CalendarWords } from './words'
 
 export function Calendar(settings: CalendarProps) {
   const styles = useStyles(createStyles)

@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { Pressable, type StyleProp, View, type ViewStyle } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import type { Review } from './review-summary-review'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { Review } from './review'
 import {
   countFiltered,
   isFiltering,
@@ -19,11 +19,8 @@ import {
   sumReviews,
   toggleStars,
   toggleTopic,
-} from './review-summary-rules'
-import {
-  englishReviewSummaryWords,
-  type ReviewSummaryWords,
-} from './review-summary-words'
+} from './rules'
+import { englishReviewSummaryWords, type ReviewSummaryWords } from './words'
 
 export interface ReviewSummaryProps {
   // How many people gave each number of stars: { 5: 214, 4: 61, … }.

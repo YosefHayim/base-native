@@ -8,23 +8,23 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
-import type { IconName } from '../icons/icon-registry'
-import { measurePlaces } from '../media/flying-picture-measure'
-import { isInSight, readSeenPlace } from '../media/flying-picture-way'
-import { BrokenRing, ProgressRing, RING_SIDE } from './flying-progress-ring'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Icon } from '../../icons/icon/icon'
+import type { IconName } from '../../icons/icon/registry'
+import { measurePlaces } from '../../media/flying-picture/measure'
+import { isInSight, readSeenPlace } from '../../media/flying-picture/way'
+import { BrokenRing, ProgressRing, RING_SIDE } from './ring'
 import {
   FLIGHT_MOMENTS,
   type FlightEnds,
   type ProgressJob,
   planFlight,
   readPercentOfJob,
-} from './flying-progress-rules'
+} from './rules'
 
 export interface FlightViews {
   room: ViewInstance | null

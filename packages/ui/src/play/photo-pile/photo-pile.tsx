@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
-import { type PhotoPileProps, PhotoPileStage } from './photo-pile-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
+import { type PhotoPileProps, PhotoPileStage } from './parts'
 
-export type { PhotoPileSize } from './photo-pile-parts'
-export type { PhotoPileItem } from './photo-pile-print'
+export type { PhotoPileSize } from './parts'
+export type { PhotoPileItem } from './print'
 
 export function PhotoPile(settings: PhotoPileProps) {
   const styles = useStyles(createStyles)

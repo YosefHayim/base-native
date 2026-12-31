@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
 import {
   DROP_START_Y,
   FLOOR_Y,
@@ -13,7 +13,7 @@ import {
   findLandingY,
   findSurfaceY,
   SHEET_WIDTH,
-} from './savings-jar-level'
+} from './level'
 
 interface JarLiquidProps {
   liquid: LiquidMotion

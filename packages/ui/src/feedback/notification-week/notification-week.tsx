@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { useArrivedNotifications } from './notification-week-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { useArrivedNotifications } from './parts'
 
 export interface WeekNotification {
   title: string

@@ -17,54 +17,50 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useLanguage,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords, WeekStart } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Tabs, TabsList, TabsTrigger } from '../navigation/tabs'
-import { Text } from '../words-and-labels/text'
-import { readWeekdayNumber } from './calendar-days'
-import { countDaysBetween } from './event-calendar-times'
-import { pickWeekStart } from './event-calendar-week'
-import { type Carry, type CarryScroller, useCarry } from './event-carry'
-import { MovedNotice, type MovedNoticeAction } from './moved-notice'
+} from '../../design/design-provider'
+import type { SomeWords, WeekStart } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Tabs, TabsList, TabsTrigger } from '../../navigation/tabs/tabs'
+import { Text } from '../../words-and-labels/text/text'
+import { readWeekdayNumber } from '../calendar/days'
+import { countDaysBetween } from '../event-calendar/times'
+import { pickWeekStart } from '../event-calendar/week'
+import { type Carry, type CarryScroller, useCarry } from '../event-carry'
+import { MovedNotice, type MovedNoticeAction } from '../moved-notice'
 import {
   BAR_HEIGHT,
   type BarPlace,
   TimelineBar,
   type TimelineTools,
-} from './project-timeline-bar'
+} from './bar'
 import {
   mirror,
   type TaskLine,
   TimelineBack,
   TimelineHead,
   TimelineLines,
-} from './project-timeline-grid'
-import {
-  GROUP_HEIGHT,
-  NARROW_NAME_HEIGHT,
-  TimelineNames,
-} from './project-timeline-names'
+} from './grid'
+import { GROUP_HEIGHT, NARROW_NAME_HEIGHT, TimelineNames } from './names'
 import {
   createScale,
   readDayStart,
   type TimelineScale,
   type TimelineZoom,
-} from './project-timeline-scale'
+} from './scale'
 import {
   countDaysTooEarly,
   countTaskDays,
@@ -81,17 +77,17 @@ import {
   type TimelineRow,
   type TimelineTask,
   takeBackDays,
-} from './project-timeline-tasks'
+} from './tasks'
 import {
   createTimelineWriter,
   englishProjectTimelineWords,
   type ProjectTimelineWords,
   writeSpanWithDays,
-} from './project-timeline-words'
+} from './words'
 
-export type { TimelineZoom } from './project-timeline-scale'
-export type { TimelineTask } from './project-timeline-tasks'
-export type { ProjectTimelineWords } from './project-timeline-words'
+export type { TimelineZoom } from './scale'
+export type { TimelineTask } from './tasks'
+export type { ProjectTimelineWords } from './words'
 
 interface ProjectTimelineProps {
   tasks?: readonly TimelineTask[]

@@ -1,16 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type FeatureTourProps,
   type TourCardProps,
   TourReadingArea,
   TourWindow,
-} from './feature-tour-parts'
+} from './parts'
 
-export { type FeatureTourStep, placeTourCard } from './feature-tour-parts'
+export { type FeatureTourStep, placeTourCard } from './parts'
 
 export function FeatureTour(settings: FeatureTourProps) {
   const styles = useStyles(createStyles)

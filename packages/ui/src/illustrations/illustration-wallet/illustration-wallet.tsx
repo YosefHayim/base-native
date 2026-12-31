@@ -1,19 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   BACK,
   BACK_EDGE,
@@ -31,7 +31,7 @@ import {
   STRAP,
   STRAP_SHADE,
   STRAP_SIDE,
-} from './illustration-wallet-outlines'
+} from './outlines'
 
 const WALLET_FOOT = { x: 136, y: 180 }
 const NOTE_IN_THE_POCKET = { x: 136, y: 118 }

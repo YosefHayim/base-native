@@ -9,18 +9,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { Text } from '../../words-and-labels/text/text'
 import {
   findNeighborLetter,
   findUsedLetter,
   readLetterPlace,
   readLetterStep,
-} from './index-bar-letters'
+} from './letters'
 
 interface IndexBarRailProps {
   label: string

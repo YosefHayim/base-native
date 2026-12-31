@@ -1,24 +1,24 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { DataTableGrid } from './data-table-grid'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { DataTableGrid } from './grid'
 import {
   type DataTableRow,
   type DataTableSettings,
   SharedDataTable,
   useDataTable,
   useDataTableState,
-} from './data-table-state'
+} from './state'
 import {
   DataTableFilterChips,
   DataTableToolbar,
   ToolButton,
   writeCount,
-} from './data-table-toolbar'
+} from './toolbar'
 
-export { DataTableGrid } from './data-table-grid'
+export { DataTableGrid } from './grid'
 export type {
   DataTableChoiceFilter,
   DataTableDateFilter,
@@ -27,7 +27,7 @@ export type {
   DataTableSort,
   DataTableTextFilter,
   SortDirection,
-} from './data-table-rules'
+} from './rules'
 export type {
   ColumnWidths,
   DataTableAction,
@@ -37,9 +37,9 @@ export type {
   DataTableRow,
   DataTableSize,
   DataTableStatus,
-} from './data-table-state'
-export { DataTableFilterChips, DataTableToolbar } from './data-table-toolbar'
-export type { DataTableWords } from './data-table-words'
+} from './state'
+export { DataTableFilterChips, DataTableToolbar } from './toolbar'
+export type { DataTableWords } from './words'
 
 interface DataTableProps<Row extends DataTableRow>
   extends DataTableSettings<Row> {

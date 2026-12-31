@@ -1,19 +1,16 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { FlyingPicture } from '../media/flying-picture'
-import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
-import {
-  type ConversationBarProps,
-  useConversationBar,
-} from './conversation-bar-parts'
+} from '../../design/touchmade'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { FlyingPicture } from '../../media/flying-picture/flying-picture'
+import { Avatar, AvatarImage, pickAvatarSize } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import { type ConversationBarProps, useConversationBar } from './parts'
 
 // The way back, who you write with, and the calls.
 export function ConversationBar(settings: ConversationBarProps) {

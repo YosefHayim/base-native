@@ -6,7 +6,7 @@ import {
   measureLetterPath,
   openingMoments,
   VISIBLE_POCKET_SHARE,
-} from './envelope-timeline'
+} from './timeline'
 
 const STAGE_WIDTH = 300
 const ENVELOPE_HEIGHT = STAGE_WIDTH * ENVELOPE_HEIGHT_SHARE

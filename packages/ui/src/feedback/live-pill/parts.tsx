@@ -9,17 +9,21 @@ import {
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-import { type ColorToken, type Design, readDesignColor } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import {
+  type ColorToken,
+  type Design,
+  readDesignColor,
+} from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 import {
   MovingNumber,
   type NumberEffect,
   useNumberEffect,
-} from '../motion/moving-number'
-import { AnimatedText } from '../words-and-labels/text'
-import { keepProgressInRange } from './live-pill-size'
+} from '../../motion/moving-number/moving-number'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { keepProgressInRange } from './size'
 
 interface ChangingWordsProps {
   words: string

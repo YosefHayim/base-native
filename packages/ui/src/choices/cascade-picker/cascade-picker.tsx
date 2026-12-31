@@ -6,27 +6,32 @@ import {
   View,
 } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { useRowHeight } from '../hooks/use-row-height'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '../overlays/sheet'
-import { Text, TextInput } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from '../../overlays/sheet/sheet'
+import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   type CascadePickerProps,
   Chevron,
   OptionRow,
   SlidingColumn,
   useCascadePicker,
-} from './cascade-picker-parts'
-import { type CascadeOption, opensNextStep } from './cascade-picker-tree'
+} from './parts'
+import { type CascadeOption, opensNextStep } from './tree'
 
-export type { CascadePickerLayout } from './cascade-picker-parts'
+export type { CascadePickerLayout } from './parts'
 export type { CascadeOption }
 
 export function CascadePicker(settings: CascadePickerProps) {

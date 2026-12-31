@@ -8,27 +8,27 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import type { NumberEffect } from '../motion/moving-number'
-import type { AvatarDrawingFamily } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
-import { type ProfileNumber, ProfileNumbers } from './profile-numbers'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import type { NumberEffect } from '../../motion/moving-number/moving-number'
+import type { AvatarDrawingFamily } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import { type ProfileNumber, ProfileNumbers } from '../profile-numbers'
+import { type ProfilePerson, ProfilePicture, ProfileTop } from '../profile-top'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
 import {
   BAR_HEIGHT,
   PICTURE_DROP,
   ProfileBar,
   SIDE_GAP,
   TravellingPicture,
-} from './profile-screen-bar'
-import { type ProfileWords, useProfileWords } from './profile-screen-words'
-import { type ProfilePerson, ProfilePicture, ProfileTop } from './profile-top'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+} from './bar'
+import { type ProfileWords, useProfileWords } from './words'
 
-export type { ProfileNumber } from './profile-numbers'
-export type { ProfileWords } from './profile-screen-words'
-export type { ProfilePerson } from './profile-top'
+export type { ProfileNumber } from '../profile-numbers'
+export type { ProfilePerson } from '../profile-top'
+export type { ProfileWords } from './words'
 
 export interface ProfileSection {
   id: string

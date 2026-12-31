@@ -1,7 +1,7 @@
 import {
   DAYS_IN_WEEK,
   MILLISECONDS_IN_DAY,
-} from '../dates-and-times/time-units'
+} from '../../dates-and-times/time-units'
 
 export type PaymentStatus =
   'open' | 'processing' | 'failed' | 'paid' | 'refunded'

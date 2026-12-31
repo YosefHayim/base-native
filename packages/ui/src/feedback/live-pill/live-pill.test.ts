@@ -6,7 +6,7 @@ import {
   readPillHeight,
   readPillWidth,
   readWordsRoom,
-} from './live-pill-size'
+} from './size'
 
 const uploadParts = {
   startWidth: 36,

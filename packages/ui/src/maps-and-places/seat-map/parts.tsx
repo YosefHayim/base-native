@@ -8,10 +8,10 @@ import {
   type View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { keepFinger } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
+import type { SomeWords } from '../../design/language'
+import { keepFinger } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
 import {
   chooseSeat,
   keepFreeIds,
@@ -23,9 +23,9 @@ import {
   type SeatMapLayout,
   type SeatRow,
   walkSeats,
-} from './seat-map-rules'
-import type { SeatLook } from './seat-map-seat'
-import { englishSeatMapWords, type SeatMapWords } from './seat-map-words'
+} from './rules'
+import type { SeatLook } from './seat'
+import { englishSeatMapWords, type SeatMapWords } from './words'
 
 export interface SeatMapProps {
   rows: readonly SeatRow[]

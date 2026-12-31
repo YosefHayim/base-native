@@ -7,8 +7,8 @@ import {
   orderStops,
   pickSheetEnd,
   planStops,
-} from './map-stops-times'
-import { englishMapStopsWords } from './map-stops-words'
+} from './times'
+import { englishMapStopsWords } from './words'
 
 const bakery: MapStop = { id: 'bakery', label: 'Bakery', stay: 20 }
 const museum: MapStop = {

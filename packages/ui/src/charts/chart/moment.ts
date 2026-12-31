@@ -1,6 +1,6 @@
-import { type GlideChange, mixAmounts, mixNumbers } from '../hooks/use-glide'
-import { sampleCurve } from './chart-curve'
-import type { ChartType, SeriesAmounts } from './chart-scale'
+import { type GlideChange, mixAmounts, mixNumbers } from '../../hooks/use-glide'
+import { sampleCurve } from './curve'
+import type { ChartType, SeriesAmounts } from './scale'
 
 type ChartPart = 'line' | 'area' | 'steps' | 'dots' | 'bars'
 

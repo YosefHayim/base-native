@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import type { PlotSize } from './chart-scale'
+import type { PlotSize } from '../chart/scale'
 import {
   countLaterPoints,
   findNearestPoint,
@@ -20,7 +20,7 @@ import {
   splitAtGaps,
   thinOut,
   writeTilePaths,
-} from './live-chart-line'
+} from './line'
 
 const ruler: LiveRuler = { plotWidth: 300, span: 60_000, gapAfter: 3000 }
 const size: PlotSize = { width: 300, height: 144, pad: 8, floor: 0, peak: 100 }

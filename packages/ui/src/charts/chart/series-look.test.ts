@@ -1,12 +1,8 @@
 import { describe, expect, test } from 'vitest'
-import { design } from '../design/design'
+import { design } from '../../design/design/design'
+import { pickOutline } from './boxes'
 import { readConfigColor } from './chart'
-import { pickOutline } from './chart-boxes'
-import {
-  readLineDash,
-  readSeriesColor,
-  readSeriesForm,
-} from './chart-series-look'
+import { readLineDash, readSeriesColor, readSeriesForm } from './series-look'
 
 const fourSeries = [0, 1, 2, 3]
 

@@ -1,12 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 
-import { useLoadingClock } from './social-button-clock'
-import {
-  type LoadingSceneProps,
-  PlateCover,
-  PlateSurface,
-} from './social-button-light'
-import { LightRibbon } from './social-button-ribbon'
+import { useLoadingClock } from './clock'
+import { type LoadingSceneProps, PlateCover, PlateSurface } from './light'
+import { LightRibbon } from './ribbon'
 
 // One light travels around a fine line that is laid into the button. It stands
 // inside the plate, so it shows on a white page as well as on a dark one.

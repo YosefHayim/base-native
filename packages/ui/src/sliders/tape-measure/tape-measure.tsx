@@ -1,21 +1,21 @@
 import { StyleSheet } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
-import { CASE_LONG, STAGE_ACROSS } from './tape-measure-drawing'
+} from '../../design/touchmade'
+import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
+import { CASE_LONG, STAGE_ACROSS } from './drawing'
 import {
   type TapeMeasureProps,
   TapeMeasureReadout,
   TapeMeasureRoot,
   TapeMeasureTape,
-} from './tape-measure-parts'
+} from './parts'
 
-export type { TapeMeasureLayout } from './tape-measure-drawing'
+export type { TapeMeasureLayout } from './drawing'
 
 export function TapeMeasure(settings: TapeMeasureProps) {
   const design = useDesign()

@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest'
-import { formatSeconds } from '../chat/voice-note-rules'
-import { formatClock } from '../maps-and-places/run-splits-route'
-import { formatPlayTime } from '../media/audio-player-rules'
-import { formatFilmedTime } from '../media/camera-capture-zoom'
-import { writeClock } from '../media/video-feed-rules'
-import { readClockLabel } from '../media/video-player'
+import { formatSeconds } from '../chat/voice-note/rules'
+import { formatClock } from '../maps-and-places/run-splits/route'
+import { formatPlayTime } from '../media/audio-player/rules'
+import { formatFilmedTime } from '../media/camera-capture/zoom'
+import { writeClock } from '../media/video-feed/rules'
+import { readClockLabel } from '../media/video-player/video-player'
 import { writeCallTime } from '../screens/call-rules'
 import { writeSecondsLeft } from '../screens/use-resend-wait'
-import { formatClockTime } from './candle-timer-clock'
+import { formatClockTime } from './candle-timer/clock'
 
 const SEVENTY_FIVE_MINUTES = 75 * 60
 

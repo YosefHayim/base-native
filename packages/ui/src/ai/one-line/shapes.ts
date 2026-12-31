@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import { FULL_TURN } from '../motion/angles'
+import { keepBetween } from '../../device/keep-between'
+import { FULL_TURN } from '../../motion/angles'
 
 // The shapes the line can take. `along` goes from 0 at the start of the line to
 // 1 at its end. The room goes from -1 to 1, and `depth` says which part is on top.

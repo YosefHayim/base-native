@@ -1,5 +1,5 @@
-import type { Cut } from './people-cut-colors'
-import type { Clothes } from './people-description'
+import type { Clothes } from '../people-description'
+import type { Cut } from './colors'
 
 const SHOULDERS =
   'C150 176 172 180 187 188C205 197 211 214 215 240L222 340L-20 340L-13 240C-9 214 -1 197 17 189C34 181 62 177 74 168'

@@ -10,10 +10,10 @@ import {
   View,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { tellLoadedSize } from './loaded-picture-size'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { tellLoadedSize } from '../loaded-picture-size'
 import {
   hasSize,
   type PictureFit,
@@ -21,7 +21,7 @@ import {
   type PictureSize,
   pickArrivalMilliseconds,
   placePicture,
-} from './picture-rules'
+} from './rules'
 
 // Fits every image component, and a plain View as well.
 type ImagePlace = Pick<

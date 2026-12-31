@@ -1,5 +1,9 @@
-import { DIGITS } from '../words-and-labels/characters'
-import { groupDigits, keepDigits, type NumberSigns } from './number-field-rules'
+import { DIGITS } from '../../words-and-labels/characters'
+import {
+  groupDigits,
+  keepDigits,
+  type NumberSigns,
+} from '../number-field/rules'
 
 export interface CurrencyLook {
   symbol: string

@@ -3,12 +3,12 @@
 import { type ReactNode, useRef, useState } from 'react'
 import type { StyleProp, TextInputInstance, ViewStyle } from 'react-native'
 
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { suggestEmail } from './email-typo'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { suggestEmail } from '../email-typo'
 import {
   type ForgotPasswordWords,
   useForgotPasswordWords,
-} from './forgot-password-screen-words'
+} from '../forgot-password-screen/words'
 
 export interface ForgotPasswordFormProps {
   defaultEmail?: string | undefined

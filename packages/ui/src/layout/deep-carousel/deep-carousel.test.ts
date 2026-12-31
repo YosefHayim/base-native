@@ -6,7 +6,7 @@ import {
   readCardWidth,
   readKeyedCard,
   readSwipedCard,
-} from './deep-carousel-places'
+} from './places'
 
 const cardCount = 5
 const phone = { frameWidth: 340, cardWidth: readCardWidth(260, 340) }

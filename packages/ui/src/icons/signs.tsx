@@ -1,5 +1,5 @@
 import { DrawingLineSign } from './drawing-line-sign'
-import { LineSign } from './line-sign'
+import { LineSign } from './line-sign/line-sign'
 
 interface SignProps {
   color: string

@@ -1,21 +1,17 @@
 import { Component, useEffect, useId } from 'react'
 import { Animated } from 'react-native'
 import { ClipPath, Defs, G, Path, Svg } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { BODY_AREAS, type BodyAreaId } from './body-map-areas'
+import { useDesign } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { BODY_AREAS, type BodyAreaId } from './areas'
 import {
   BODY_DETAILS,
   BODY_OUTLINES,
   type BodySide,
   FIGURE_BOX,
-} from './body-map-drawing'
-import {
-  type BodyMapLevels,
-  type BodyMapValue,
-  readLevel,
-} from './body-map-levels'
+} from './drawing'
+import { type BodyMapLevels, type BodyMapValue, readLevel } from './levels'
 
 interface BodyMapFigureProps {
   side: BodySide

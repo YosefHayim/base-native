@@ -1,4 +1,4 @@
-import { type Match, type MatchTeam, readWinner } from './match-score-rules'
+import { type Match, type MatchTeam, readWinner } from '../match-score/rules'
 
 export interface BracketRound {
   // Such as "Group finals". Without one it is named after its size.

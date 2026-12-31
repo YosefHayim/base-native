@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 
-import type { AvatarColors } from './avatar-drawing-colors'
-import { readFormsChoices } from './avatar-forms-choices'
+import type { AvatarColors } from './drawing-colors'
+import { readFormsChoices } from './forms-choices'
 
 interface FormsDrawingProps {
   personName: string

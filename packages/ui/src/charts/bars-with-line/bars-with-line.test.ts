@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-
+import type { PlotSize } from '../chart/scale'
 import {
   describeBarScale,
   describeLineScale,
@@ -8,8 +8,7 @@ import {
   matchLineToBars,
   placeBar,
   readAmounts,
-} from './bars-with-line-places'
-import type { PlotSize } from './chart-scale'
+} from './places'
 
 const sales = [
   { label: 'Mon', amount: 1200 },

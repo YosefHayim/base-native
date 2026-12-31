@@ -1,8 +1,14 @@
 import type { ReactNode } from 'react'
 import { G, Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   failingGrille,
   failingTap,
@@ -12,7 +18,7 @@ import {
   listeningHead,
   saggingHead,
   tappedHead,
-} from './illustration-microphone-moves'
+} from './moves'
 import {
   BASE,
   BASE_SIDE,
@@ -27,13 +33,7 @@ import {
   STEM,
   YOKE,
   YOKE_SHINE,
-} from './illustration-microphone-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const JOINT_MIDDLE = { x: 134, y: 143 }
 

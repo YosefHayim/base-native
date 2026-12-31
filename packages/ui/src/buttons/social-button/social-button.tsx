@@ -5,25 +5,25 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   SocialButtonLogo,
   SocialButtonPlate,
   type SocialButtonProps,
   SocialButtonTitle,
-} from './social-button-parts'
+} from './parts'
 
-export type { SocialButtonVariant } from './social-button-colors'
-export type { SocialButtonGlow } from './social-button-glow'
+export type { SocialButtonVariant } from './colors'
+export type { SocialButtonGlow } from './glow'
 export type {
   SocialButtonLoadingEffect,
   SocialButtonSize,
   SocialButtonStatus,
-} from './social-button-parts'
+} from './parts'
 export {
   listSocialPlatforms,
   type SocialPlatform,
-} from './social-button-platforms'
+} from './platforms'
 
 // The logo has a place of its own at the start, and the words begin beside it. So under each other, all logos stand on one line and all words on another.
 export function SocialButton(settings: SocialButtonProps) {

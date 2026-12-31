@@ -5,16 +5,16 @@ import {
   StyleSheet,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { MarkerChoices } from '../hooks/use-marker-choices'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  MORE_ROW_HEIGHT,
-  PILL_PADDING,
-  TOOL_SIDE,
-} from './floating-toolbar-places'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { MarkerChoices } from '../../hooks/use-marker-choices'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { MORE_ROW_HEIGHT, PILL_PADDING, TOOL_SIDE } from './places'
 
 export interface FloatingTool {
   id: string

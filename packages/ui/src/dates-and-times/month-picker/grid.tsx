@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import { useLocale } from '../design/locale'
-import { Text } from '../words-and-labels/text'
-import { CalendarCell, type CellKeyboard } from './calendar-cell'
-import type { CalendarSpan } from './calendar-days'
+import { useLocale } from '../../design/locale'
+import { Text } from '../../words-and-labels/text/text'
+import { CalendarCell, type CellKeyboard } from '../calendar/cell'
+import type { CalendarSpan } from '../calendar/days'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -12,16 +12,20 @@ import {
   isPeriodSame,
   listPageDates,
   writePeriodKey,
-} from './calendar-periods'
-import { writeMonthAndYear, writeShortMonth, writeYear } from './calendar-words'
-import { useMonthPickerLooks } from './month-picker-looks'
+} from '../calendar/periods'
+import {
+  writeMonthAndYear,
+  writeShortMonth,
+  writeYear,
+} from '../calendar/words'
+import { useMonthPickerLooks } from './looks'
 import {
   isHalfChosen,
   isInReach,
   readPointedSpan,
   readSpanPlace,
   type SpanPlace,
-} from './month-picker-rules'
+} from './rules'
 
 export const CHOICE_HEIGHT = 48
 export const GRID_HEIGHT = CHOICE_HEIGHT * 4

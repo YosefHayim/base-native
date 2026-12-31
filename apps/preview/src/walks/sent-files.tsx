@@ -10,7 +10,7 @@ import {
 import { design } from 'touchmade/design'
 import { FileIcon } from 'touchmade/file-icon'
 import { Icon } from 'touchmade/icon'
-import { drawInsideRing } from 'touchmade/inside-ring'
+import { drawInsideRing } from 'touchmade/parts/inside-ring'
 import { PhotoGrid } from 'touchmade/photo-grid'
 
 import {

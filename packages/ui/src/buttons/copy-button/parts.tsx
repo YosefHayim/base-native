@@ -16,17 +16,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-import { TOUCH_SIDE } from '../design/design'
-import type { SharedWords, SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { type CopyForApp, copyText } from '../device/copy-text'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useSharedWords } from '../hooks/use-words'
-import { CheckMark } from '../icons/check-mark'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { TOUCH_SIDE } from '../../design/design/design'
+import type { SharedWords, SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { type CopyForApp, copyText } from '../../device/copy-text'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useSharedWords } from '../../hooks/use-words'
+import { CheckMark } from '../../icons/check-mark'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 
 export interface CopyButtonSettings {
   text: string

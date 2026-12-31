@@ -3,7 +3,7 @@ import {
   type PicturePlace,
   type RoomSize,
   readPlaceOnWay,
-} from '../media/flying-picture-way'
+} from '../../media/flying-picture/way'
 
 export interface ProgressJob {
   id: string

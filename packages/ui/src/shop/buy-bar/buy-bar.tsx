@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { MovingNumber } from '../motion/moving-number'
-import { Stepper } from '../navigation/stepper'
-import { ScreenButton } from '../screens/screen-button'
-import { Text } from '../words-and-labels/text'
-import { BuyBarFrame, type BuyBarProps, useBuyBar } from './buy-bar-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Stepper } from '../../navigation/stepper/stepper'
+import { ScreenButton } from '../../screens/screen-button'
+import { Text } from '../../words-and-labels/text/text'
+import { BuyBarFrame, type BuyBarProps, useBuyBar } from './parts'
 
-export type { BuyBarWords } from './buy-bar-parts'
+export type { BuyBarWords } from './parts'
 
 export function BuyBar(settings: BuyBarProps) {
   const styles = useStyles(createStyles)

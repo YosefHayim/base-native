@@ -7,36 +7,36 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { ChatFile, ChatInputInstance } from '../chat/chat-input'
+import type {
+  ChatFile,
+  ChatInputInstance,
+} from '../../chat/chat-input/chat-input'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CloudIcon } from '../icons/single/cloud-glyph'
-import { Text } from '../words-and-labels/text'
-import { AnswerBar } from './answer-bar'
-import { ConversationBar } from './conversation-bar'
-import type { ConversationBarProps } from './conversation-bar-parts'
-import type { ConversationMessage } from './conversation-lines'
-import { DraftField, type ShowFieldActions } from './conversation-screen-draft'
-import {
-  type ConversationWords,
-  useConversationWords,
-} from './conversation-screen-words'
-import { useKeyboardFit } from './keyboard-fit'
-import { MessageList } from './message-list'
-import type { MessageListProps } from './message-list-parts'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+} from '../../design/touchmade'
+import { CloudIcon } from '../../icons/single/cloud-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { AnswerBar } from '../answer-bar'
+import { ConversationBar } from '../conversation-bar/conversation-bar'
+import type { ConversationBarProps } from '../conversation-bar/parts'
+import type { ConversationMessage } from '../conversation-lines'
+import { useKeyboardFit } from '../keyboard-fit'
+import { MessageList } from '../message-list/message-list'
+import type { MessageListProps } from '../message-list/parts'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { DraftField, type ShowFieldActions } from './draft'
+import { type ConversationWords, useConversationWords } from './words'
 
-export type { ChatFile } from '../chat/chat-input'
-export type { ConversationPerson } from './conversation-bar-parts'
-export type { ConversationMessage } from './conversation-lines'
-export type { FieldDraft } from './conversation-screen-draft'
-export type { MessageTool } from './conversation-screen-message'
-export type { ConversationWords } from './conversation-screen-words'
-export type { ConversationStatus } from './message-list-parts'
+export type { ChatFile } from '../../chat/chat-input/chat-input'
+export type { ConversationPerson } from '../conversation-bar/parts'
+export type { ConversationMessage } from '../conversation-lines'
+export type { ConversationStatus } from '../message-list/parts'
+export type { FieldDraft } from './draft'
+export type { MessageTool } from './message'
+export type { ConversationWords } from './words'
 
 export interface WrittenMessage {
   text: string

@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ShimmerText } from '../motion/shimmer-text'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ShimmerText } from '../../motion/shimmer-text/shimmer-text'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ThinkingTrailProps,
   type ThinkingTrailState,
@@ -19,12 +19,12 @@ import {
   TrailSignRoom,
   TrailSteps,
   useThinkingTrail,
-} from './thinking-trail-parts'
-import { readHeadingHeight } from './thinking-trail-step'
+} from './parts'
+import { readHeadingHeight } from './step'
 
-export { readTrailProgress } from './thinking-trail-parts'
-export type { ThinkingStepKind, ThinkingStepState } from './thinking-trail-sign'
-export type { ThinkingStep } from './thinking-trail-step'
+export { readTrailProgress } from './parts'
+export type { ThinkingStepKind, ThinkingStepState } from './sign'
+export type { ThinkingStep } from './step'
 
 export function ThinkingTrail({ style, ...settings }: ThinkingTrailProps) {
   const design = useDesign()

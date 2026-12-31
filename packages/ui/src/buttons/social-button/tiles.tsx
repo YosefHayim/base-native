@@ -1,14 +1,14 @@
 import { Animated, StyleSheet } from 'react-native'
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg'
 
-import { followClock, useLoadingClock } from './social-button-clock'
+import { followClock, useLoadingClock } from './clock'
 import {
   type LoadingSceneProps,
   PlateSurface,
   pickLight,
   usePaintId,
-} from './social-button-light'
-import { easeShare, wrapShare } from './social-button-path'
+} from './light'
+import { easeShare, wrapShare } from './path'
 
 interface WindowTile {
   corner: 'top-left' | 'top-right' | 'bottom-right' | 'bottom-left'

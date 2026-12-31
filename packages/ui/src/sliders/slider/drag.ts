@@ -2,18 +2,18 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { GestureResponderEvent, LayoutChangeEvent } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useSliderStretch } from './slider-stretch'
+import { useVibration } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useSliderStretch } from './stretch'
 import {
   readDragPulledPast,
   readThumbDrag,
   readTrackLength,
   type SliderOrientation,
   type TrackLayout,
-} from './slider-values'
+} from './values'
 
 interface SliderDrag {
   isRightToLeft: boolean

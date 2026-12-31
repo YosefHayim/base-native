@@ -6,15 +6,19 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { Text } from '../../words-and-labels/text/text'
 
 interface CommentMarkProps {
   number: number

@@ -5,7 +5,7 @@ import {
   pickSweepScroll,
   sweepPhotos,
   toggleDay,
-} from './photo-grid-choice'
+} from './choice'
 import {
   DAY_HEIGHT,
   findDayAt,
@@ -14,13 +14,8 @@ import {
   type PhotoGridPhoto,
   placePhotos,
   walkPhotos,
-} from './photo-grid-places'
-import {
-  pickNextColumns,
-  planZoom,
-  readZoomShare,
-  resistGrowth,
-} from './photo-grid-zoom'
+} from './places'
+import { pickNextColumns, planZoom, readZoomShare, resistGrowth } from './zoom'
 
 function createDay(day: string, count: number): PhotoGridPhoto[] {
   return Array.from({ length: count }, function createPhoto(_nothing, index) {

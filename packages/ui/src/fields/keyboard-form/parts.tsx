@@ -14,24 +14,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import type { SomeWords } from '../../design/language'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../../icons/single/chevron-up-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type FormElement,
   findFieldBlock,
   listTypedFields,
   pickScrollChange,
-} from './keyboard-form-fields'
-import { readFocusedField, useKeyboardTop } from './keyboard-form-top'
-import {
-  englishKeyboardFormWords,
-  type KeyboardFormWords,
-} from './keyboard-form-words'
+} from './fields'
+import { readFocusedField, useKeyboardTop } from './top'
+import { englishKeyboardFormWords, type KeyboardFormWords } from './words'
 
 export interface KeyboardFormProps {
   children: ReactNode

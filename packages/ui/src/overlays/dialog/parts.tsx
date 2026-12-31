@@ -19,18 +19,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { ToastWindow } from '../feedback/toast-window'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { useModalRoom } from './use-modal-room'
-import { WindowBackdrop } from './window-backdrop'
-import { focusWindow } from './window-focus'
-import { WindowTop } from './window-top'
-import { giveWay, WindowWords } from './window-words'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { ToastWindow } from '../../feedback/toast/window'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { useModalRoom } from '../use-modal-room'
+import { WindowBackdrop } from '../window-backdrop'
+import { focusWindow } from '../window-focus'
+import { WindowTop } from '../window-top'
+import { giveWay, WindowWords } from '../window-words'
 
 export interface DialogProps {
   open: boolean

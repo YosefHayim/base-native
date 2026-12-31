@@ -7,7 +7,7 @@ import {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 
 type LightDirection = 'slant' | 'down' | 'across' | 'round'
 

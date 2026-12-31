@@ -1,7 +1,7 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from './light'
 import {
   BODY_FRONT,
   BODY_SIDE,
@@ -16,19 +16,14 @@ import {
   SHACKLE_SHADE,
   SHACKLE_SHINE,
   SHADOW,
-} from './illustration-lock-outlines'
-import {
-  type Moves,
-  readJump,
-  readSwing,
-  readVisit,
-} from './illustration-motion'
+} from './lock-outlines'
+import { type Moves, readJump, readSwing, readVisit } from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const DIAL_MIDDLE = { x: 132, y: 140 }
 const LOCK_FOOT = { x: 134, y: 187 }

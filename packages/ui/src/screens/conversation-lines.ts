@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { ReactionCount } from '../chat/reaction-picker-rules'
+import type { ReactionCount } from '../chat/reaction-picker/rules'
 import type { DrawnPerson } from '../people/people-description'
 
 export type ConversationMessageStatus = 'sending' | 'sent' | 'read' | 'failed'

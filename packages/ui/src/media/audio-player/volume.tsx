@@ -1,10 +1,14 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon, type IconName } from '../icons/icon'
-import { Slider } from '../sliders/slider'
-import { BUTTON_SIDE, SIDE_REACH } from './audio-player-rules'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Slider } from '../../sliders/slider/slider'
+import { BUTTON_SIDE, SIDE_REACH } from './rules'
 
 interface AudioPlayerVolumeProps {
   // From 0, muted, to 1.

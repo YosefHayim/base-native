@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
 
 interface PinnedShadeProps {
   pinnedWidth: number

@@ -1,10 +1,10 @@
-import { useMovingPose } from '../hooks/use-moving-pose'
+import { useMovingPose } from '../../hooks/use-moving-pose'
 import {
   isSpringStill,
   moveSpring,
   type Spring,
-} from '../motion/moving-marker-shape'
-import type { BoxPoint, Thread } from './gradient-picker-beads'
+} from '../../motion/moving-marker-shape'
+import type { BoxPoint, Thread } from './beads'
 
 interface MovingPoint {
   x: Spring

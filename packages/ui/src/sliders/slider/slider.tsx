@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   type SliderProps,
   SliderRange,
   SliderRoot,
   SliderThumbs,
   SliderTrack,
-} from './slider-parts'
+} from './parts'
 
 export {
   clampThumb,
@@ -17,7 +17,7 @@ export {
   readThumbAfterKey,
   readThumbDrag,
   replaceThumb,
-} from './slider-values'
+} from './values'
 
 export function Slider(settings: SliderProps) {
   const styles = useStyles(createStyles)

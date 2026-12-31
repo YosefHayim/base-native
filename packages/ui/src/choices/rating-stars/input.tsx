@@ -10,14 +10,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
+import { useVibration } from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
 import {
   keepRatingInRange,
   type RatingStep,
@@ -25,8 +25,8 @@ import {
   readStarFill,
   readTouchedRating,
   STAR_INDEXES,
-} from './rating-stars-rules'
-import { RatingStar } from './rating-stars-star'
+} from './rules'
+import { RatingStar } from './star'
 
 interface RatingInputProps {
   rating: number

@@ -6,11 +6,11 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { TreeBranchRow } from './tree-view-parts'
+} from '../../design/touchmade'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { TreeBranchRow } from './parts'
 
 export interface TreeBranch {
   children: readonly TreeBranch[]

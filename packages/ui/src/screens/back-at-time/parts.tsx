@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
-import { useLocale } from '../design/locale'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { countMinutesLeft, isSameDay } from './problem-screen-waits'
+import { MILLISECONDS_IN_SECOND } from '../../dates-and-times/time-units'
+import { useLocale } from '../../design/locale'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { countMinutesLeft, isSameDay } from '../problem-screen/waits'
 
 interface BackAtClockOptions {
   backAt: Date

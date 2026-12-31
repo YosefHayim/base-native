@@ -6,7 +6,7 @@ import type {
   FacialHair,
   Glasses,
   Nose,
-} from './people-description'
+} from '../people-description'
 
 // All drawn on a square of 200. The light comes from the upper left, and every
 // head is turned a little towards it, so the near side lies in shadow.

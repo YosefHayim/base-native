@@ -10,7 +10,7 @@ import Svg, { Path, Rect } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {

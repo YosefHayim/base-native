@@ -7,12 +7,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { FormMessageWords, useFormField } from './form-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { FormMessageWords, useFormField } from './parts'
 
-export { FormControl, FormField, useFormField } from './form-parts'
+export { FormControl, FormField, useFormField } from './parts'
 
 interface FormProps {
   children: ReactNode

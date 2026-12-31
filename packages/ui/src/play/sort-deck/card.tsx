@@ -15,20 +15,16 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { Direction } from '../design/direction'
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { Text } from '../words-and-labels/text'
-import {
-  readThrownSide,
-  type SortDeckSide,
-  type SortDeckSides,
-} from './sort-deck-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { Direction } from '../../design/direction'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { Text } from '../../words-and-labels/text/text'
+import { readThrownSide, type SortDeckSide, type SortDeckSides } from './rules'
 
 interface SortDeckCardProps {
   content: ReactNode

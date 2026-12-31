@@ -1,25 +1,25 @@
 import { StyleSheet, View } from 'react-native'
 
-import { CopyButton } from '../buttons/copy-button'
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { GiftIcon } from '../icons/single/gift-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { ScratchCard } from '../play/scratch-card'
-import { Text } from '../words-and-labels/text'
+import { CopyButton } from '../../buttons/copy-button/copy-button'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { GiftIcon } from '../../icons/single/gift-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { ScratchCard } from '../../play/scratch-card/scratch-card'
+import { Text } from '../../words-and-labels/text/text'
 import {
   GiftCardFace,
   GiftCardOpenButton,
   type GiftCardProps,
   GiftCardWrapping,
   useGiftCard,
-} from './gift-card-parts'
-import { GiftCardRibbon } from './gift-card-ribbon'
-import { writeCodeInGroups } from './gift-card-rules'
+} from './parts'
+import { GiftCardRibbon } from './ribbon'
+import { writeCodeInGroups } from './rules'
 
-export type { GiftCardWords } from './gift-card-parts'
+export type { GiftCardWords } from './parts'
 
 export function GiftCard(settings: GiftCardProps) {
   const { to, from, message, code, onCodeShow } = settings

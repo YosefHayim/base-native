@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { WIDEST_CHART } from './chart-frame'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { WIDEST_CHART } from './frame'
 import {
   type ChartBarsProps,
   type ChartContainerProps,
@@ -16,11 +16,11 @@ import {
   readBoxSpan,
   readConfigColor,
   useChartConfig,
-} from './chart-parts'
-import { ChartSwatch } from './chart-swatch'
+} from './parts'
+import { ChartSwatch } from './swatch'
 
-export { type ChartConfig, readBoxSpan, readConfigColor } from './chart-parts'
-export type { ChartReading, ChartSeries, ChartType } from './chart-scale'
+export { type ChartConfig, readBoxSpan, readConfigColor } from './parts'
+export type { ChartReading, ChartSeries, ChartType } from './scale'
 
 type ChartIndicator = 'line' | 'dot' | 'dashed'
 

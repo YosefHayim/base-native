@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   adviseSize,
   type BodyMeasure,
@@ -17,13 +17,13 @@ import {
   type SizeUnit,
   takeOtherUnit,
   toCentimeters,
-} from './size-guide-rules'
+} from './rules'
 import {
   englishSizeGuideWords,
   type SizeGuideWords,
   writeAdvice,
   writeUnit,
-} from './size-guide-words'
+} from './words'
 
 export interface SizeGuideProps {
   // Such as "Shirt sizes".

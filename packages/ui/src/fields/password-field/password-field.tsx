@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   PasswordBox,
   PasswordCapsLockNote,
@@ -17,9 +17,9 @@ import {
   PasswordRules,
   PasswordShell,
   PasswordStrength,
-} from './password-field-parts'
+} from './parts'
 
-export type { PasswordRule } from './password-field-parts'
+export type { PasswordRule } from './parts'
 
 export function PasswordField(settings: PasswordFieldProps) {
   const styles = useStyles(createStyles)

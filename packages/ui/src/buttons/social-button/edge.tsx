@@ -1,13 +1,9 @@
 import { type Animated, StyleSheet, View } from 'react-native'
 
-import { useLoadingClock } from './social-button-clock'
-import { pickShownGlow, type ShownGlow } from './social-button-glow'
-import {
-  type BrandLights,
-  type LoadingSceneProps,
-  PlateCover,
-} from './social-button-light'
-import { LightRibbon } from './social-button-ribbon'
+import { useLoadingClock } from './clock'
+import { pickShownGlow, type ShownGlow } from './glow'
+import { type BrandLights, type LoadingSceneProps, PlateCover } from './light'
+import { LightRibbon } from './ribbon'
 
 interface EdgeGlowProps {
   clock: Animated.Value

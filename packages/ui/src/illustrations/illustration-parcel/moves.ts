@@ -4,7 +4,7 @@ import {
   readShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 
 // How much further down the van is after going one step to the right.
 const SLOPE_OF_THE_ROAD = 0.284

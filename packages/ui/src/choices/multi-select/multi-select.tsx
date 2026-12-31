@@ -1,13 +1,13 @@
 import { StyleSheet, View } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
 import {
   MultiSelectBox,
   MultiSelectCaption,
@@ -16,7 +16,7 @@ import {
   MultiSelectList,
   type MultiSelectProps,
   MultiSelectRoot,
-} from './multi-select-parts'
+} from './parts'
 
 export function MultiSelect({ style, ...settings }: MultiSelectProps) {
   const styles = useStyles(createStyles)

@@ -7,14 +7,14 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useVibration } from '../design/touchmade'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import type { CategoryTreeRowSettings } from './category-tree-row'
+import type { SomeWords } from '../../design/language'
+import { useVibration } from '../../design/touchmade'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import type { CategoryTreeRowSettings } from './row'
 import {
   type Category,
   type CategoryRow,
@@ -24,11 +24,8 @@ import {
   pressCategory,
   readPickedPart,
   readTreeMove,
-} from './category-tree-rules'
-import {
-  type CategoryTreeWords,
-  englishCategoryTreeWords,
-} from './category-tree-words'
+} from './rules'
+import { type CategoryTreeWords, englishCategoryTreeWords } from './words'
 
 export interface CategoryTreeProps {
   // What a screen reader calls the tree. Nothing is shown.

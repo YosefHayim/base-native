@@ -10,13 +10,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { AnimatedText, Text } from '../words-and-labels/text'
-import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { AnimatedText, Text } from '../../words-and-labels/text/text'
+import { describeTitleInBar, type LargeTitle } from './large-title'
 
 export type NavBarTitlePlace = 'full' | 'inset'
 

@@ -5,7 +5,7 @@ import {
   readGapOfWait,
   readSecondsLeft,
   readStatusAfterPull,
-} from './waiting-shutter-lift'
+} from './lift'
 
 describe('the wait', () => {
   test('the shutter lifts a bit more with every second', () => {

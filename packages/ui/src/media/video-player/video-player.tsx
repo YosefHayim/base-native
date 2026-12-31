@@ -5,12 +5,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { AspectRatio } from '../layout/aspect-ratio'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { LoadingMark } from './audio-player-marks'
-import { PlayButton } from './play-button'
+} from '../../design/touchmade'
+import { AspectRatio } from '../../layout/aspect-ratio'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { LoadingMark } from '../audio-player/marks'
+import { PlayButton } from '../play-button'
 import {
   FullscreenMark,
   readClockLabel,
@@ -21,10 +21,10 @@ import {
   VideoPicture,
   type VideoPlayerProps,
   VolumeMark,
-} from './video-player-parts'
+} from './parts'
 
-export { readClockLabel, readNextPlaybackRate } from './video-player-parts'
-export type { VideoSurfaceProps } from './video-surface'
+export type { VideoSurfaceProps } from '../video-surface'
+export { readClockLabel, readNextPlaybackRate } from './parts'
 
 export function VideoPlayer(settings: VideoPlayerProps) {
   const {

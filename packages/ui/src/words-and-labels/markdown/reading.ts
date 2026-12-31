@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react'
 import { Platform } from 'react-native'
 
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
 
 export type MarkdownSize = 'sm' | 'md' | 'lg'
 

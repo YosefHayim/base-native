@@ -10,21 +10,21 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SharedWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { SearchLine } from '../fields/search-line'
-import { useRowHeight } from '../hooks/use-row-height'
-import { CheckMark } from '../icons/check-mark'
-import { drawRowRing } from '../overlays/panel-looks'
-import { HighlightText } from '../words-and-labels/highlight-text'
-import { Text } from '../words-and-labels/text'
+} from '../../design/design-provider'
+import type { SharedWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { SearchLine } from '../../fields/search-line'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { CheckMark } from '../../icons/check-mark'
+import { drawRowRing } from '../../overlays/panel-looks'
+import { HighlightText } from '../../words-and-labels/highlight-text/highlight-text'
+import { Text } from '../../words-and-labels/text/text'
 import {
   findOptions,
   groupOptions,
@@ -32,7 +32,7 @@ import {
   type MultiSelectOption,
   toggleEveryOption,
   toggleOption,
-} from './multi-select-rules'
+} from './rules'
 
 export interface MultiSelectWords extends Pick<SharedWords, 'search'> {
   selectAll: string

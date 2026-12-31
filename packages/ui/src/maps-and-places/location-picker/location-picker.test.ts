@@ -5,7 +5,7 @@ import {
   isSamePlace,
   measureMetersBetween,
   movePoint,
-} from './location-picker-points'
+} from './points'
 
 const lisbon = { latitude: 38.7123, longitude: -9.1452 }
 

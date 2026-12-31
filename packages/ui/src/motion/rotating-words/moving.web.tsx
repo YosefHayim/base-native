@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { View, type ViewInstance } from 'react-native'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { GLIDE, type WordLook, type WordMoveProps } from './rotating-words-move'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { GLIDE, type WordLook, type WordMoveProps } from './move'
 
 interface BrowserLook {
   opacity: number

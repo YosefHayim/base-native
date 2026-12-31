@@ -1,4 +1,4 @@
-import { type Moves, readSwing, readVisit } from './illustration-motion'
+import { type Moves, readSwing, readVisit } from '../illustration/motion'
 
 // It turns to the other side to hear someone there, and comes back.
 export const listeningHead: Moves = {

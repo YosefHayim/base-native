@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { BODY_AREAS, findBodyArea } from './body-map-areas'
-import { raiseLevel, readLevel } from './body-map-levels'
-import { englishBodyMapWords } from './body-map-words'
+import { BODY_AREAS, findBodyArea } from './areas'
+import { raiseLevel, readLevel } from './levels'
+import { englishBodyMapWords } from './words'
 
 describe('finding the touched area', function describeFinding() {
   it("takes left and right as the person's own on both sides", function checkOwnSides() {

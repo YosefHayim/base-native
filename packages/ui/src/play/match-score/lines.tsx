@@ -1,9 +1,13 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { TrophyIcon } from '../icons/single/trophy-glyph'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { TrophyIcon } from '../../icons/single/trophy-glyph'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   listPartsInRow,
   type Match,
@@ -16,12 +20,8 @@ import {
   readTeamColor,
   readTeamLetters,
   readWinner,
-} from './match-score-rules'
-import {
-  pickTeamName,
-  type UnknownTeams,
-  writePoints,
-} from './match-score-words'
+} from './rules'
+import { pickTeamName, type UnknownTeams, writePoints } from './words'
 
 interface TeamBadgeProps {
   team: MatchTeam | null

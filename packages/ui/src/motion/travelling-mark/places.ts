@@ -9,7 +9,7 @@ import {
   readMarkerBox,
   readRestingGoal,
   type Spring,
-} from './moving-marker-shape'
+} from '../moving-marker-shape'
 
 // A place inside the room, counted from its top left corner.
 export interface StopFrame {

@@ -8,7 +8,7 @@ import {
   listWeekCells,
   readDayStart,
   readGripOverhang,
-} from './project-timeline-scale'
+} from './scale'
 import {
   countTaskDays,
   isStillAsLeft,
@@ -18,7 +18,7 @@ import {
   moveTask,
   type TimelineTask,
   takeBackDays,
-} from './project-timeline-tasks'
+} from './tasks'
 
 function onMarch(date: number) {
   return new Date(2027, 2, date)

@@ -10,7 +10,7 @@ import {
   planFlight,
   readBreakPercent,
   readPercent,
-} from './flying-progress-rules'
+} from './rules'
 
 const film: ProgressJob = {
   id: 'film',

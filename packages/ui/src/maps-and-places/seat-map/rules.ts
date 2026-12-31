@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 export type SeatState = 'free' | 'taken'
 export type SeatKind = 'legroom' | 'wheelchair'

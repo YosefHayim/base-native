@@ -1,15 +1,19 @@
 import { Pressable, StyleSheet } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { EllipsisIcon } from '../../icons/single/ellipsis-glyph'
 import {
   ActionSheet,
   ActionSheetCancel,
   ActionSheetChoice,
   ActionSheetGroup,
   ActionSheetPanel,
-} from '../overlays/action-sheet'
-import type { CardSpot } from './kanban-board-rules'
+} from '../../overlays/action-sheet/action-sheet'
+import type { CardSpot } from './rules'
 
 export interface CardMoveChoice {
   name: string

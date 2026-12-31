@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickAvatarColors } from './avatar-drawing-colors'
-import { readFormsChoices } from './avatar-forms-choices'
+import { pickAvatarColors } from './drawing-colors'
+import { readFormsChoices } from './forms-choices'
 
 function tellsPeopleApart() {
   const looks = new Set<string>()

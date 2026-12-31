@@ -1,5 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
+import {
+  type Moves,
+  readJump,
+  readShare,
+  readSoftShare,
+  readSwing,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   ARROW_FRONT,
   ARROW_SIDE,
@@ -8,21 +22,7 @@ import {
   TRAY_INSIDE,
   TRAY_RIM,
   TRAY_SIDE,
-} from './illustration-download-outlines'
-import { Glow, GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readShare,
-  readSoftShare,
-  readSwing,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const TRAY_FOOT = { x: 140, y: 192 }
 const ARROW_MIDDLE = { x: 136, y: 100 }

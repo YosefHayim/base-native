@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 
-import type { IntervalTimerLooks } from './interval-timer-parts'
-import type { IntervalPlace, IntervalStep } from './interval-timer-plan'
+import type { IntervalTimerLooks } from './parts'
+import type { IntervalPlace, IntervalStep } from './plan'
 
 interface IntervalTimerBarProps {
   steps: readonly IntervalStep[]

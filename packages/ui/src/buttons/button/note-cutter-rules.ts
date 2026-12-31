@@ -1,4 +1,4 @@
-import type { MeasuredView, NoteFrame } from './button-note-room-places'
+import type { MeasuredView, NoteFrame } from './note-room-places'
 
 export interface PossibleCutter {
   parent: MeasuredView

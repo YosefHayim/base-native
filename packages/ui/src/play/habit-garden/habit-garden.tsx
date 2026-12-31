@@ -9,39 +9,38 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type HabitGardenVariant,
   PlantAboveGround,
   PlantBelowGround,
   pickPlantInks,
-} from './habit-garden-drawing'
-import {
-  type HabitStage,
-  measureGrowth,
-  pickStage,
-} from './habit-garden-growth'
-import {
-  type HabitPlantKind,
-  pickPlantDesign,
-  pickPlantKind,
-} from './habit-garden-plants'
+} from './drawing'
+import { type HabitStage, measureGrowth, pickStage } from './growth'
+import { type HabitPlantKind, pickPlantDesign, pickPlantKind } from './plants'
 
-export type { HabitGardenVariant } from './habit-garden-drawing'
-export type { HabitStage } from './habit-garden-growth'
-export type { HabitPlantKind } from './habit-garden-plants'
+export type { HabitGardenVariant } from './drawing'
+export type { HabitStage } from './growth'
+export type { HabitPlantKind } from './plants'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     habitGarden: HabitGardenWords
   }

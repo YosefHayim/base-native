@@ -27,30 +27,39 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { PressedButton } from '../buttons/pressed-button'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { useSharedWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { type LeaveTimer, startLeaveTimer } from './leave-timer'
-import { ToastFlight } from './toast-flight'
-import type { ToastOpening } from './toast-flight-plan'
+import type { PressedButton } from '../../buttons/pressed-button'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import type { SharedWords, SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { useSharedWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type LeaveTimer, startLeaveTimer } from '../leave-timer'
+import { usePilePlace } from '../use-pile-place'
+import { usePileSpread } from '../use-pile-spread'
+import {
+  swipePlateLook,
+  swipeWordsLook,
+  type ToastEdge,
+  useSwipeAway,
+} from '../use-swipe-away'
+import { useToastFlight } from '../use-toast-flight'
+import { ToastFlight } from './flight'
+import type { ToastOpening } from './flight-plan'
 import {
   findFrontToast,
   type PilePlace,
   placeToasts,
   readSpreadHeight,
-} from './toast-pile-places'
-import { pickToastPlace } from './toast-places'
-import { readRoute } from './toast-route'
-import { SharedEdge, type SharedToast, SharedToastContext } from './toast-share'
+} from './pile-places'
+import { pickToastPlace } from './places'
+import { readRoute } from './route'
+import { SharedEdge, type SharedToast, SharedToastContext } from './share'
 import {
   pickStayMilliseconds,
   type ShownToast,
@@ -58,22 +67,13 @@ import {
   type ToastVariant,
   toast,
   toastShelf,
-} from './toast-shelf'
+} from './shelf'
 import {
   MovedToaster,
   useDialogPlaces,
   useToastFloor,
   useToastWindow,
-} from './toast-window'
-import { usePilePlace } from './use-pile-place'
-import { usePileSpread } from './use-pile-spread'
-import {
-  swipePlateLook,
-  swipeWordsLook,
-  type ToastEdge,
-  useSwipeAway,
-} from './use-swipe-away'
-import { useToastFlight } from './use-toast-flight'
+} from './window'
 
 export type ToastPosition =
   | 'top-left'

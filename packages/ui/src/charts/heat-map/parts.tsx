@@ -10,20 +10,21 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 
-import type { SomeWords } from '../design/language'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { SIDE_COLUMN_WIDTH } from './chart-axis'
-import { readBarGrowth } from './chart-places'
-import { type FormatValue, ReadingArea } from './chart-reading'
-import { describeWindowView } from './chart-window'
-import { ChartWindowLabels } from './chart-window-labels'
-import { HeatMapLegend } from './heat-map-legend'
-import { HeatMark, HeatPlates } from './heat-map-marks'
+import type { SomeWords } from '../../design/language'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { CHANGE_MILLISECONDS, useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { SIDE_COLUMN_WIDTH } from '../chart/axis'
+import { readBarGrowth } from '../chart/places'
+import { type FormatValue, ReadingArea } from '../chart/reading'
+import { describeWindowView } from '../chart/window'
+import { ChartWindowLabels } from '../chart/window-labels'
+import { describeSpokenPlace } from '../use-chart-reader'
+import { HeatMapLegend } from './legend'
+import { HeatMark, HeatPlates } from './marks'
 import {
   describeHeatMoment,
   describeHeatScale,
@@ -36,9 +37,8 @@ import {
   moveCell,
   readHeat,
   stepThroughCells,
-} from './heat-map-scale'
-import { englishWords, type HeatMapWords } from './heat-map-words'
-import { describeSpokenPlace } from './use-chart-reader'
+} from './scale'
+import { englishWords, type HeatMapWords } from './words'
 
 export interface HeatMapProps {
   label: string

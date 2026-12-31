@@ -1,8 +1,4 @@
-import {
-  type CoverStyle,
-  drawStrands,
-  type HairStyle,
-} from './people-soft-hair'
+import { type CoverStyle, drawStrands, type HairStyle } from './hair'
 
 const EDGE_THICKNESS = 1.5
 

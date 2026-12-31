@@ -6,7 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useMarkerStrength } from '../hooks/use-selection-motion'

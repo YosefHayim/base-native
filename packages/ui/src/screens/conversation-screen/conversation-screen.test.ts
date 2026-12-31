@@ -13,7 +13,7 @@ import {
   pickKeptPlace,
   pickKeyScroll,
   wereOnlyLoaded,
-} from './conversation-lines'
+} from '../conversation-lines'
 
 const question: ConversationMessage = {
   id: 'question',

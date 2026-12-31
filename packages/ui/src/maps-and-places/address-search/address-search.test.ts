@@ -8,7 +8,7 @@ import {
   listMissingParts,
   readNextRow,
   splitTypedUnit,
-} from './address-search-rules'
+} from './rules'
 
 const unitWords = ['apt', 'floor']
 

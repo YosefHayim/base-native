@@ -29,7 +29,7 @@ import {
   type SceneScreen,
   type SceneShape,
   type UpperPage,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 interface OctopusStory {
   // 0 waits behind the button, 1 is all out.

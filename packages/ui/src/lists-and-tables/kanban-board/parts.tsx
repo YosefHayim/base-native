@@ -22,32 +22,34 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { SomeWords } from '../design/language'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { SomeWords } from '../../design/language'
 import {
   type Design,
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { keepFinger } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { keepFinger } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import {
+  readFingerOnScreen,
+  readTopOnScreen,
+  useStillPage,
+} from '../reorder-list/page'
+import { useListScroll } from '../reorder-list/scroll'
 import {
   type KanbanCardActions,
   KanbanCardFrame,
   KanbanGap,
   PlainCardStack,
-} from './kanban-board-card'
-import { KanbanColumnPlate } from './kanban-board-column'
-import {
-  type CardMoveChoice,
-  KanbanMoveButton,
-  KanbanMoveSheet,
-} from './kanban-board-menu'
+} from './card'
+import { KanbanColumnPlate } from './column'
+import { type CardMoveChoice, KanbanMoveButton, KanbanMoveSheet } from './menu'
 import {
   type CardHeights,
   type CardPlace,
@@ -70,17 +72,8 @@ import {
   pickTurn,
   readCardHeight,
   stepSpot,
-} from './kanban-board-rules'
-import {
-  englishKanbanBoardWords,
-  type KanbanBoardWords,
-} from './kanban-board-words'
-import {
-  readFingerOnScreen,
-  readTopOnScreen,
-  useStillPage,
-} from './reorder-list-page'
-import { useListScroll } from './reorder-list-scroll'
+} from './rules'
+import { englishKanbanBoardWords, type KanbanBoardWords } from './words'
 
 export interface KanbanBoardProps<Card extends KanbanCard> {
   label: string

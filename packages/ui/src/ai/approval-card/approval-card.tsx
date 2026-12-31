@@ -1,23 +1,23 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { Button } from '../buttons/button'
+import { Button } from '../../buttons/button/button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { ApprovalAnswer } from './approval-card-answer'
-import { ChangeRow, HoldLine } from './approval-card-change-row'
-import { HoldButton, pickHoldColors } from './approval-card-hold-button'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { ApprovalAnswer } from './answer'
+import { ChangeRow, HoldLine } from './change-row'
+import { HoldButton, pickHoldColors } from './hold-button'
 import {
   ApprovalBox,
   type ApprovalCardProps,
   ApprovalFooter,
   useApprovalCard,
-} from './approval-card-parts'
+} from './parts'
 import {
   type ApprovalChange,
   type ApprovalRisk,
@@ -26,7 +26,7 @@ import {
   countRiskBars,
   RAIL_GAP,
   RAIL_WIDTH,
-} from './approval-card-rules'
+} from './rules'
 
 export type { ApprovalChange, ApprovalRisk, ApprovalValue, ApprovalWords }
 

@@ -1,13 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   DROP,
   DROP_SHINE,
@@ -32,13 +38,7 @@ import {
   SOIL_CRUMBS,
   STEM,
   STEM_SHINE,
-} from './illustration-plant-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const STEM_FOOT = { x: 139, y: 125 }
 const LEFT_LEAF_FOOT = { x: 138, y: 90 }

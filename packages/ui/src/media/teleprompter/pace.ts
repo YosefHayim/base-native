@@ -1,5 +1,5 @@
-import { SECONDS_IN_MINUTE } from '../dates-and-times/time-units'
-import { countSpokenWords } from './teleprompter-word-count'
+import { SECONDS_IN_MINUTE } from '../../dates-and-times/time-units'
+import { countSpokenWords } from './word-count'
 
 export interface PromptParagraph {
   id: string

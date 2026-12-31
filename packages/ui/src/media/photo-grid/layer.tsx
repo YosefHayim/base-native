@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
-import { PhotoCell } from './photo-grid-cell'
-import { isWholeDayChosen } from './photo-grid-choice'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { PhotoCell } from './cell'
+import { isWholeDayChosen } from './choice'
 import {
   DAY_HEIGHT,
   type GridLayout,
@@ -13,8 +17,8 @@ import {
   listPhotosInWindow,
   type PhotoGridPhoto,
   type PlacedDay,
-} from './photo-grid-places'
-import type { GridZoom, LayerMove } from './photo-grid-zoom'
+} from './places'
+import type { GridZoom, LayerMove } from './zoom'
 
 export interface LayerPart<Photo extends PhotoGridPhoto> {
   chosenIds: ReadonlySet<string>

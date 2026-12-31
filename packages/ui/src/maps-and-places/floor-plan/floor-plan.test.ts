@@ -8,7 +8,7 @@ import {
   placeRoom,
   readLightLevel,
   sortForReading,
-} from './floor-plan-geometry'
+} from './geometry'
 
 const cornerRoom: FloorRoom = {
   id: 'corner',

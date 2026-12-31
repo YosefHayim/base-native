@@ -1,7 +1,7 @@
-import { writeYear } from './calendar-words'
+import { writeYear } from '../calendar/words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     monthPicker: MonthPickerWords
   }

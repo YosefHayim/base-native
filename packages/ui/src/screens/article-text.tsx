@@ -8,9 +8,9 @@ import {
 } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { LETTER_LOOKS, READING_LETTERS } from './article-letters'
-import type { ArticleLetterSize } from './article-screen-words'
+import type { ArticleLetterSize } from './article-screen/words'
 
 export type ArticlePart =
   | { kind: 'paragraph' | 'heading' | 'quote'; text: string }

@@ -1,6 +1,6 @@
-import { SECONDS_IN_MINUTE } from '../dates-and-times/time-units'
-import type { DrawnPerson } from '../people/people-description'
-import type { PollWords } from './poll-words'
+import { SECONDS_IN_MINUTE } from '../../dates-and-times/time-units'
+import type { DrawnPerson } from '../../people/people-description'
+import type { PollWords } from './words'
 
 export interface PollOption {
   id: string

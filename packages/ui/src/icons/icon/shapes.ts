@@ -1,4 +1,4 @@
-import type { ColorToken } from '../design/design'
+import type { ColorToken } from '../../design/design/design'
 
 // What every icon takes, however it is imported.
 export interface DrawnIconProps {

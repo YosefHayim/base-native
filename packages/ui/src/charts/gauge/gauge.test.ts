@@ -8,7 +8,7 @@ import {
   readDialPoint,
   readRingRoom,
   readValueShare,
-} from './gauge-dial'
+} from './dial'
 
 const range = { min: 0, max: 200 }
 

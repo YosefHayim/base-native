@@ -5,8 +5,8 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { GripIcon } from '../icons/single/grip-glyph'
+} from '../../design/touchmade'
+import { GripIcon } from '../../icons/single/grip-glyph'
 import {
   ResizableGroupBox,
   type ResizableHandleProps,
@@ -14,7 +14,7 @@ import {
   type ResizablePanelGroupProps,
   type ResizablePanelProps,
   ResizableSplitter,
-} from './resizable-parts'
+} from './parts'
 
 export function ResizablePanelGroup(settings: ResizablePanelGroupProps) {
   const styles = useStyles(createStyles)

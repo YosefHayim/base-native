@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { pickUtilityCloseColors } from '../buttons/utility-buttons'
-import { readContrast } from './brand-colors'
+import { pickUtilityCloseColors } from '../../buttons/utility-buttons'
+import { readContrast } from '../brand-colors'
 import {
   type ColorToken,
   createDesign,

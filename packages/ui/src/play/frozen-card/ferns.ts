@@ -1,4 +1,4 @@
-import type { ScratchCardSize } from './scratch-card-grid'
+import type { ScratchCardSize } from '../scratch-card/grid'
 
 // All lines of one group are as long as each other, so one number says how far
 // they have grown.

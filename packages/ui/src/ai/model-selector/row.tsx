@@ -1,19 +1,19 @@
 import type { ComponentProps } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { usePointedAt } from '../hooks/use-pointed-at'
-import { CheckMark } from '../icons/check-mark'
-import { Icon, type IconName } from '../icons/icon'
-import { ClockIcon } from '../icons/single/clock-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  type AiModel,
-  MOST_SCORE,
-  type ModelScore,
-} from './model-selector-rules'
-import type { ModelSelectorWords } from './model-selector-words'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { usePointedAt } from '../../hooks/use-pointed-at'
+import { CheckMark } from '../../icons/check-mark'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { ClockIcon } from '../../icons/single/clock-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { type AiModel, MOST_SCORE, type ModelScore } from './rules'
+import type { ModelSelectorWords } from './words'
 
 interface ModelRowProps extends ComponentProps<typeof Pressable> {
   model: AiModel

@@ -3,7 +3,7 @@ import {
   readJump,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 
 const FLIGHT = {
   leaves: { start: 2.6, end: 4.2 },

@@ -1,4 +1,4 @@
-import { straightLines } from '../icon-shapes'
+import { straightLines } from '../icon/shapes'
 
 // The still download is one line. Here it is in two, so the arrow can fall into
 // the tray. A test keeps them equal to the still icon.

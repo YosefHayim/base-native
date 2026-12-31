@@ -6,13 +6,21 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing, TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useFieldFocus } from '../hooks/use-field-focus'
-import { Icon, type IconName } from '../icons/icon'
-import { Text, TextInput } from '../words-and-labels/text'
-import { readAddress, readChosenLink } from './text-editors-changes'
-import { useEditorShare } from './text-editors-share'
+import {
+  type Design,
+  drawFocusRing,
+  TOUCH_SIDE,
+} from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useFieldFocus } from '../../hooks/use-field-focus'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { readAddress, readChosenLink } from './changes'
+import { useEditorShare } from './share'
 
 interface FormButtonProps {
   icon: IconName

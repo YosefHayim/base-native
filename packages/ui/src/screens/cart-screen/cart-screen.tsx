@@ -1,45 +1,48 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { useLocale } from '../design/locale'
-import { prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { SkeletonGroup } from '../feedback/skeleton-group'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { cartScene } from '../illustrations/illustration-cart'
-import { CouponField, type CouponFieldWords } from '../shop/coupon-field'
-import type { Coupon } from '../shop/coupon-field-rules'
-import { writeMoney } from '../shop/money-text'
+import { useLocale } from '../../design/locale'
+import { prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { SkeletonGroup } from '../../feedback/skeleton-group'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { cartScene } from '../../illustrations/illustration-cart/illustration-cart'
+import {
+  CouponField,
+  type CouponFieldWords,
+} from '../../shop/coupon-field/coupon-field'
+import type { Coupon } from '../../shop/coupon-field/rules'
+import { writeMoney } from '../../shop/money-text'
 import {
   listOrderParts,
   type OrderDiscount,
   readPartsTotal,
-} from '../shop/order-summary-sums'
+} from '../../shop/order-summary/sums'
 import {
   type CartDelivery,
   type CartItem,
   listCartLines,
   readBuyableQuantity,
   readCartDelivery,
-} from './cart-items'
-import { CartRows } from './cart-rows'
-import { useCartRows } from './cart-rows-parts'
-import { LoadingCartRows } from './cart-screen-loading'
-import { CartSums } from './cart-screen-sums'
-import { type CartWords, useCartWords } from './cart-screen-words'
-import { CartTotal } from './cart-total'
+} from '../cart-items'
+import { CartRows } from '../cart-rows/cart-rows'
+import { useCartRows } from '../cart-rows/parts'
+import { CartTotal } from '../cart-total'
 import {
   LoadFailed,
   OrderPicture,
   type OrderScreenStatus,
   ProblemLine,
-} from './order-screen-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { type CheckCoupon, useCartCoupon } from './use-cart-coupon'
+} from '../order-screen-parts'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { type CheckCoupon, useCartCoupon } from '../use-cart-coupon'
+import { LoadingCartRows } from './loading'
+import { CartSums } from './sums'
+import { type CartWords, useCartWords } from './words'
 
-export type { Coupon, CouponAnswer } from '../shop/coupon-field-rules'
-export type { CartItem } from './cart-items'
-export type { CartWords } from './cart-screen-words'
+export type { Coupon, CouponAnswer } from '../../shop/coupon-field/rules'
+export type { CartItem } from '../cart-items'
+export type { CartWords } from './words'
 
 export interface CheckedOutCart {
   // Without what is sold out or saved for later.

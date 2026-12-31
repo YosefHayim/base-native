@@ -13,18 +13,18 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useKeyboardTop } from '../hooks/use-keyboard-top'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { StepTrayCard, type StepTrayCardProps } from './step-tray-card'
-import { isPulledAway, readTrayShift } from './step-tray-rules'
-import { useModalRoom } from './use-modal-room'
-import { WindowBackdrop } from './window-backdrop'
-import { WindowTop } from './window-top'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useKeyboardTop } from '../../hooks/use-keyboard-top'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useModalRoom } from '../use-modal-room'
+import { WindowBackdrop } from '../window-backdrop'
+import { WindowTop } from '../window-top'
+import { StepTrayCard, type StepTrayCardProps } from './card'
+import { isPulledAway, readTrayShift } from './rules'
 
 interface StepTrayWindowProps {
   isOpen: boolean

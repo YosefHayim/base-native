@@ -1,15 +1,15 @@
 import { StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { readDayKey } from '../dates-and-times/week-strip-days'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { readDayKey } from '../../dates-and-times/week-strip/days'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   StreakDayPress,
   type StreakMapProps,
   StreakMapReader,
   useStreakMap,
-} from './streak-map-parts'
-import { pickStep } from './streak-map-weeks'
+} from './parts'
+import { pickStep } from './weeks'
 
 const SQUARE_SIDES = { sm: 10, md: 14, lg: 18 }
 const GAP = 3

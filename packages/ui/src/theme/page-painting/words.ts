@@ -6,7 +6,7 @@ import {
   type PartLook,
   type WordLook,
 } from './page-painting'
-import { readLength } from './page-painting-signs'
+import { readLength } from './signs'
 
 interface TextRange {
   setStart: (text: PagePart, place: number) => void

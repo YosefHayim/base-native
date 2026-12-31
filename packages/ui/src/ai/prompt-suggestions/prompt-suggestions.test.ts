@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { hasMoreToShow, pickNextOffset } from './prompt-suggestions-scroll'
+import { hasMoreToShow, pickNextOffset } from './scroll'
 
 describe('the button that shows more questions', () => {
   it('is there only while questions are hidden at the end', () => {

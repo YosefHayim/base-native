@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type TextStyle, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   CellFrame,
   TableBodyRows,
@@ -15,9 +15,9 @@ import {
   type TableRowProps,
   useIsSmallTable,
   useIsTableFooter,
-} from './table-parts'
+} from './parts'
 
-export { pickRowLooks } from './table-parts'
+export { pickRowLooks } from './parts'
 
 export function Table({ style, ...settings }: TableProps) {
   const styles = useStyles(createStyles)

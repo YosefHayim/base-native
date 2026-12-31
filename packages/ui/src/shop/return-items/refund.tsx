@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
-import { ChoiceCardGroup } from '../choices/choice-card'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { Problem } from './return-items-questions'
+import { ChoiceCardGroup } from '../../choices/choice-card/choice-card'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { Problem } from './questions'
 import {
   findById,
   type RefundChoice,
@@ -12,8 +12,8 @@ import {
   type ReturnableItem,
   type ReturnRequest,
   readRefundSums,
-} from './return-items-rules'
-import type { ReturnItemsWords } from './return-items-words'
+} from './rules'
+import type { ReturnItemsWords } from './words'
 
 interface RefundPartProps {
   request: ReturnRequest

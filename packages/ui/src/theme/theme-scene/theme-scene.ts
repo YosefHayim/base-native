@@ -1,4 +1,4 @@
-import { type Box, drawBox, drawPolygon, type Point } from './spread-outlines'
+import { type Box, drawBox, drawPolygon, type Point } from '../spread-outlines'
 
 type SceneTheme = 'light' | 'dark'
 

@@ -10,19 +10,20 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-import type { SomeWords } from '../design/language'
+import type { SomeWords } from '../../design/language'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { ArrowUpIcon } from '../../icons/single/arrow-up-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { PickerButton, ROOM_AROUND_PLATE } from '../picker-button'
 import {
   type BoxPoint,
   colorBead,
@@ -40,22 +41,21 @@ import {
   readTurn,
   removeBead,
   TURN_STEP,
-} from './gradient-picker-beads'
-import { GradientDrawing } from './gradient-picker-fill'
-import { useSpringyPull, useSwingingThread } from './gradient-picker-swing'
-import { Bead, BeadThread, type PulledBead } from './gradient-picker-thread'
-import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
+} from './beads'
+import { GradientDrawing } from './fill'
+import { useSpringyPull, useSwingingThread } from './swing'
+import { Bead, BeadThread, type PulledBead } from './thread'
 
 export type {
   Gradient,
   GradientBead,
   GradientShape,
-} from './gradient-picker-beads'
-export { writeCssGradient } from './gradient-picker-beads'
-export { GradientFill } from './gradient-picker-fill'
+} from './beads'
+export { writeCssGradient } from './beads'
+export { GradientFill } from './fill'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     gradientPicker: GradientPickerWords
   }

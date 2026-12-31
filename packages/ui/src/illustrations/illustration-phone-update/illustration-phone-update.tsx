@@ -1,14 +1,20 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readShare,
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   EMPTY_PLACE,
   PHONE_FRONT,
@@ -23,13 +29,7 @@ import {
   TILE_CROSS,
   TILE_FRONT,
   TILE_SIDE,
-} from './illustration-phone-update-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const PHONE_FOOT = { x: 142, y: 172 }
 const PROGRESS_START = { x: 121.2, y: 127.2 }

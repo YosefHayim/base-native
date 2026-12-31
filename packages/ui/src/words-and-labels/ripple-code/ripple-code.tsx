@@ -10,27 +10,27 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { readFrameSeconds } from '../hooks/use-moving-pose'
-import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+} from '../../design/touchmade'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { readFrameSeconds } from '../../hooks/use-moving-pose'
+import { useFadeScale, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
 import {
   type QrCodeSize,
   QUIET_MODULES,
   readQrCodeSide,
   readQrModules,
-} from '../media/qr-code'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+} from '../../media/qr-code'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   ageRipples,
   type CodePlace,
@@ -38,10 +38,10 @@ import {
   listDarkPlaces,
   type Ripple,
   writeSquares,
-} from './ripple-code-water'
+} from './water'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     rippleCode: RippleCodeWords
   }

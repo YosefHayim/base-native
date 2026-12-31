@@ -5,31 +5,31 @@ import {
   View,
 } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { drawFocusRing } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { Icon } from '../icons/icon'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
-import { Entrance } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { Icon } from '../../icons/icon/icon'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { SearchIcon } from '../../icons/single/search-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ActionFit,
   SearchFieldBox,
   type SectionHeaderAction,
   type SectionHeaderProps,
   useSectionHeader,
-} from './section-header-parts'
+} from './parts'
 
-export type { SectionHeaderAction } from './section-header-parts'
-export { englishWords } from './section-header-words'
+export type { SectionHeaderAction } from './parts'
+export { englishWords } from './words'
 
 // The title never leaves. It steps back into one small line, above the search or
 // at the top of the list, and what comes takes its place.

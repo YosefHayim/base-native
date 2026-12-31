@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
-import { createRestingGrowth } from '../motion/growing-shape'
+import { createRestingGrowth } from '../../motion/growing-shape'
 import {
   canTitleTravel,
   moveMorph,
   placeMorph,
   readMorphPicture,
   readTitlePicture,
-} from './morph-button-places'
+} from './places'
 
 const window = { width: 390, height: 800 }
 const panel = { width: 260, height: 200 }

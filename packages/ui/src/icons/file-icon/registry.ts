@@ -1,5 +1,5 @@
-import { drawWord } from './file-icon-letters'
-import { type FileSign, fileSigns } from './file-icon-signs'
+import { drawWord } from './letters'
+import { type FileSign, fileSigns } from './signs'
 
 export type FileIconTone = 'default' | 'gray' | 'solid'
 

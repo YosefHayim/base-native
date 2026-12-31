@@ -1,5 +1,5 @@
+import type { LoosePart } from '../theme-scene/theme-scene'
 import type { PageBrush, PagePart, PartBox } from './page-painting'
-import type { LoosePart } from './theme-scene'
 
 // Where the loose parts go, and the box outside of which nobody sees them.
 export interface LooseNotes {

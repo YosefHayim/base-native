@@ -4,13 +4,17 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import type { ZoomStep } from './photo-grid-zoom'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import type { ZoomStep } from './zoom'
 
 interface PhotoGridToolbarProps {
   words: string | undefined

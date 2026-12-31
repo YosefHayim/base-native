@@ -5,17 +5,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import {
-  type RotatingWordsProps,
-  RotatingWordsRoot,
-} from './rotating-words-parts'
+} from '../../design/touchmade'
+import { type RotatingWordsProps, RotatingWordsRoot } from './parts'
 
 export type {
   RotatingWordsAlign,
   RotatingWordsEffect,
   RotatingWordsSize,
-} from './rotating-words-parts'
+} from './parts'
 
 export function RotatingWords(settings: RotatingWordsProps) {
   const design = useDesign()

@@ -19,18 +19,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { runStrip } from './radio-tuner-run'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { runStrip } from './run'
 import {
   findNearestStation,
   findTunedStation,
@@ -42,14 +42,9 @@ import {
   type TunerScale,
   type TunerStation,
   walkStations,
-} from './radio-tuner-scale'
-import {
-  LINE_GAP,
-  NoisyName,
-  TunerLamp,
-  TunerStrip,
-} from './radio-tuner-window'
-import { englishWords } from './radio-tuner-words'
+} from './scale'
+import { LINE_GAP, NoisyName, TunerLamp, TunerStrip } from './window'
+import { englishWords } from './words'
 
 export type RadioTunerOption = TunerStation
 

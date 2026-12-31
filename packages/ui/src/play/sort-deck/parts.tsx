@@ -17,22 +17,25 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { Direction } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { isFlippedByPhone, SortDeckCard } from './sort-deck-card'
+import { useVibration } from '../../design/design-provider'
+import type { Direction } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { isFlippedByPhone, SortDeckCard } from './card'
 import {
   findLastUndoable,
   listWaitingItems,
   type SortDeckDecision,
   type SortDeckSide,
   type SortDeckSides,
-} from './sort-deck-rules'
-import { englishWords, type SortDeckWords } from './sort-deck-words'
+} from './rules'
+import { englishWords, type SortDeckWords } from './words'
 
 export interface SortDeckItem {
   id: string

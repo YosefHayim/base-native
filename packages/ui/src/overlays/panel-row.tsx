@@ -20,9 +20,9 @@ import {
 import { useStyles } from '../design/design-provider'
 import { useRowHeight } from '../hooks/use-row-height'
 import { areOnlyWords } from '../words-and-labels/plain-words'
-import { Text } from '../words-and-labels/text'
-import { SharedMarkedRow } from './floating-panel'
-import { nameRole } from './floating-panel-page'
+import { Text } from '../words-and-labels/text/text'
+import { SharedMarkedRow } from './floating-panel/floating-panel'
+import { nameRole } from './floating-panel/page'
 import { describePanelLooks } from './panel-looks'
 
 export type PanelRowRole =

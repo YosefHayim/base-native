@@ -1,13 +1,13 @@
-import { type GlideChange, mixAmounts, mixNumbers } from '../hooks/use-glide'
-import type { DrawnBox } from './chart-boxes'
-import { placePoints, readBarGrowth } from './chart-places'
-import { describeRangeScale, type RangeScale } from './chart-range'
+import { type GlideChange, mixAmounts, mixNumbers } from '../../hooks/use-glide'
+import type { DrawnBox } from '../chart/boxes'
+import { placePoints, readBarGrowth } from '../chart/places'
+import { describeRangeScale, type RangeScale } from '../chart/range'
 import {
   type ChartReading,
   type PlotSize,
   readAmountY,
   readSlotCenter,
-} from './chart-scale'
+} from '../chart/scale'
 
 // A place without a number, such as the average order of a day without orders.
 export type LineAmount = number | null

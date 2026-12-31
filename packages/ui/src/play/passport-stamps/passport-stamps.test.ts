@@ -5,7 +5,7 @@ import {
   listStampsOnPage,
   type OpenBook,
   receiveStamps,
-} from './passport-stamps-book'
+} from './book'
 import {
   canStandInRing,
   countPages,
@@ -17,7 +17,7 @@ import {
   pickInk,
   pickShape,
   readStampLie,
-} from './passport-stamps-rules'
+} from './rules'
 
 function makeStamps(count: number): PassportStamp[] {
   return [...Array(count).keys()].map(function makeStamp(index) {

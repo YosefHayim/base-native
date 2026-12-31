@@ -14,18 +14,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import type { SomeWords } from '../../design/language'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type OutboxItem,
   type OutboxOverview,
   readOverview,
   readShownState,
-} from './offline-outbox-state'
-import { englishWords, type OutboxWords } from './offline-outbox-words'
+} from './state'
+import { englishWords, type OutboxWords } from './words'
 
 export interface OfflineOutboxProps {
   words?: SomeWords<OutboxWords>

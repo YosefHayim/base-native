@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { EntrancePreset } from '../motion/entrance'
-import type { useSheetMovement } from './sheet-movement'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { useSheetMovement } from './movement'
 
 interface SharedSheet {
   isOpen: boolean

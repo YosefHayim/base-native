@@ -1,4 +1,4 @@
-import type { DrawnPerson } from '../people/people-description'
+import type { DrawnPerson } from '../../people/people-description'
 
 export interface CommentAuthor {
   id: string

@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ImageViewerProps,
   PictureWell,
@@ -16,11 +16,11 @@ import {
   useImageViewer,
   ViewerButton,
   ViewerShell,
-} from './image-viewer-parts'
+} from './parts'
 
-export { type PictureStep, stepPicturePlace } from './image-viewer-gestures'
-export type { ImageViewerStage, ViewerPicture } from './image-viewer-parts'
-export type { ImageViewerWords } from './image-viewer-words'
+export { type PictureStep, stepPicturePlace } from './gestures'
+export type { ImageViewerStage, ViewerPicture } from './parts'
+export type { ImageViewerWords } from './words'
 
 export function ImageViewer(settings: ImageViewerProps) {
   const { stage = 'screen', style, entrance } = settings

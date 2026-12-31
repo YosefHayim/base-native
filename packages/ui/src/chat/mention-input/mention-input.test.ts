@@ -8,7 +8,7 @@ import {
   listPieces,
   type MentionMessage,
   trimMessage,
-} from './mention-input-rules'
+} from './rules'
 
 const noa = { id: 'noa', name: 'Noa Levi' }
 const jose = { id: 'jose', name: 'José Prat' }

@@ -1,5 +1,5 @@
 import Svg, { G, Rect } from 'react-native-svg'
-import { PersonPaints, paintWith, usePaints } from './people-soft-paints'
+import { PersonPaints, paintWith, usePaints } from './paints'
 import {
   AgeLines,
   Beard,
@@ -19,9 +19,9 @@ import {
   Neck,
   Nose,
   Skull,
-} from './people-soft-parts'
-import type { SoftPerson } from './people-soft-person'
-import { listUsedPaints } from './people-soft-used-paints'
+} from './parts'
+import type { SoftPerson } from './person'
+import { listUsedPaints } from './used-paints'
 
 export interface SoftPersonPictureProps {
   person: SoftPerson

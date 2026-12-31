@@ -1,8 +1,14 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
-import type { Moves } from './illustration-motion'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
+import type { Moves } from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   bumpedParcel,
   drivingVan,
@@ -12,7 +18,7 @@ import {
   stutteringVan,
   thrownParcel,
   wobblingParcel,
-} from './illustration-parcel-moves'
+} from './moves'
 import {
   BUMPER,
   CREASE,
@@ -39,13 +45,7 @@ import {
   UNDERSIDE,
   WHEEL_ARCHES,
   WINDSHIELD,
-} from './illustration-parcel-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const VAN_FOOT = { x: 140, y: 174 }
 const PARCEL_FOOT = { x: 118, y: 106 }

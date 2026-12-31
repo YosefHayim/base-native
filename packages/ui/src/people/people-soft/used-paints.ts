@@ -1,7 +1,7 @@
-import { HAIR_OUTLINES } from './people-soft-hair'
-import type { PaintName } from './people-soft-paints'
-import type { Detail } from './people-soft-parts'
-import type { SoftPerson } from './people-soft-person'
+import { HAIR_OUTLINES } from './hair'
+import type { PaintName } from './paints'
+import type { Detail } from './parts'
+import type { SoftPerson } from './person'
 
 const PAINTS_OF_EVERY_FACE: readonly PaintName[] = [
   'backdrop',

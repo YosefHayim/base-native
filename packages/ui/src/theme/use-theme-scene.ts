@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { GestureResponderEvent } from 'react-native'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import type { SceneControls, ScenePlayerProps } from './scene-choice'
-import type { ThemeScene } from './theme-scene'
-import { createScenePlayer, type ScenePlayer } from './theme-scene-player'
-import { useSceneTheatre } from './theme-scene-stage'
+import { createScenePlayer, type ScenePlayer } from './theme-scene/player'
+import { useSceneTheatre } from './theme-scene/stage'
+import type { ThemeScene } from './theme-scene/theme-scene'
 import type { ThemeMode } from './use-theme-spread'
 
 interface ThemeSceneSettings extends Omit<ScenePlayerProps, 'controlsRef'> {

@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { Entrance } from '../motion/entrance'
-import { GuestAge } from './guest-picker-age'
-import { type GuestPickerProps, useGuestPicker } from './guest-picker-parts'
-import { GuestRow } from './guest-picker-row'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { Entrance } from '../../motion/entrance/entrance'
+import { GuestAge } from './age'
+import { type GuestPickerProps, useGuestPicker } from './parts'
+import { GuestRow } from './row'
 
-export type { Guests } from './guest-picker-rules'
-export { hasMissingAge } from './guest-picker-rules'
-export { useGuestSummary } from './guest-picker-words'
+export type { Guests } from './rules'
+export { hasMissingAge } from './rules'
+export { useGuestSummary } from './words'
 
 export function GuestPicker(props: GuestPickerProps) {
   const {

@@ -1,16 +1,17 @@
 import { StyleSheet, View } from 'react-native'
 
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { LinkIcon } from '../icons/single/link-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { LinkIcon } from '../../icons/single/link-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { Fold } from '../swipe-reply/fold'
 import {
   LinkPreviewBox,
   LinkPreviewPress,
@@ -18,10 +19,9 @@ import {
   LinkPreviewRemove,
   PreviewPicture,
   useLinkPreview,
-} from './link-preview-parts'
-import { Fold } from './swipe-reply-fold'
+} from './parts'
 
-export type { LinkPreviewLayout } from './link-preview-parts'
+export type { LinkPreviewLayout } from './parts'
 
 export function LinkPreview(settings: LinkPreviewProps) {
   const {

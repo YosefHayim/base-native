@@ -15,14 +15,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance } from '../motion/entrance'
-import { type TabPage, TabsPages } from './tabs-pages'
-import { showWords } from './tabs-panel'
-import type { TabsContentProps, TabsOrientation, TabsProps } from './tabs-parts'
-import { SharedTabs } from './tabs-share'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance } from '../../motion/entrance/entrance'
+import { type TabPage, TabsPages } from './pages'
+import { showWords } from './panel'
+import type { TabsContentProps, TabsOrientation, TabsProps } from './parts'
+import { SharedTabs } from './share'
 
 interface TabsRootProps extends TabsProps {
   orientation: TabsOrientation

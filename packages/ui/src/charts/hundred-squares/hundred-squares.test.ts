@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
-import { writeExactShare } from './chart-share'
+import { writeExactShare } from '../chart/share'
 import {
   countParts,
   findPartOfSquare,
   findSquareAt,
   type SquaresPart,
   shareSquares,
-} from './hundred-squares-rules'
+} from './rules'
 
 function writeOthers(count: number) {
   return `${count} others`

@@ -1,19 +1,19 @@
 import { G, Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   FRONT_CHAIR,
   SHADOW,
@@ -23,7 +23,7 @@ import {
   TABLE_FOOT_TOP,
   TABLE_POST,
   TABLE_TOP,
-} from './illustration-team-outlines'
+} from './outlines'
 
 const FREE_CHAIR_FOOT = { x: 109, y: 187 }
 

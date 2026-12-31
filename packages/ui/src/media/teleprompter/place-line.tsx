@@ -7,13 +7,13 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { keepInText, readPlaceAfterKey } from './teleprompter-pace'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { keepInText, readPlaceAfterKey } from './pace'
 
 interface PlaceLineProps {
   place: number

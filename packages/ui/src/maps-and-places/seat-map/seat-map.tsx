@@ -5,12 +5,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
-import { Text } from '../words-and-labels/text'
-import { type SeatMapProps, useSeatMap, ZoomButton } from './seat-map-parts'
-import { NAME_WIDTH, SEAT_SIDE, type SeatPlan } from './seat-map-rules'
-import { SeatButton, SeatMark } from './seat-map-seat'
+} from '../../design/touchmade'
+import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
+import { Text } from '../../words-and-labels/text/text'
+import { type SeatMapProps, useSeatMap, ZoomButton } from './parts'
+import { NAME_WIDTH, SEAT_SIDE, type SeatPlan } from './rules'
+import { SeatButton, SeatMark } from './seat'
 
 export type {
   Seat,
@@ -18,7 +18,7 @@ export type {
   SeatMapLayout,
   SeatRow,
   SeatState,
-} from './seat-map-rules'
+} from './rules'
 
 interface OverviewProps {
   plan: SeatPlan

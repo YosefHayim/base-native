@@ -7,20 +7,19 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  ROW_HEIGHT,
-  ROW_PADDING,
-  type RowPlace,
-  SLOT_SIZE,
-} from './reaction-picker-rules'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { ROW_HEIGHT, ROW_PADDING, type RowPlace, SLOT_SIZE } from './rules'
 
 export interface ReactionChoice {
   emoji: string

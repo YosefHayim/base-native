@@ -1,5 +1,5 @@
-import { DIGITS } from './characters'
-import { countSameLetters } from './markdown-words'
+import { DIGITS } from '../characters'
+import { countSameLetters } from './words'
 
 export type ColumnSide = 'start' | 'center' | 'end'
 export type TaskState = 'open' | 'done'

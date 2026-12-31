@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { writeKnownAmount } from './chart-amounts'
-import { SIDE_COLUMN_WIDTH } from './chart-axis'
-import type { FormatValue } from './chart-reading'
-import type { ChartSeries } from './chart-scale'
-import { ChartSwatch } from './chart-swatch'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { writeKnownAmount } from '../chart/amounts'
+import { SIDE_COLUMN_WIDTH } from '../chart/axis'
+import type { FormatValue } from '../chart/reading'
+import type { ChartSeries } from '../chart/scale'
+import { ChartSwatch } from '../chart/swatch'
 
 interface GroupedBarsLegendProps {
   series: readonly ChartSeries[]

@@ -1,16 +1,16 @@
 import { StyleSheet } from 'react-native'
 
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   SourcePeekChip,
   SourcePeekInSentence,
   type SourcePeekProps,
   useSourcePeek,
-} from './source-peek-parts'
+} from './parts'
 
-export type { PeekSource } from './source-peek-card'
+export type { PeekSource } from './card'
 
 export function SourcePeek(settings: SourcePeekProps) {
   const { label, style } = settings

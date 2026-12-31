@@ -34,7 +34,7 @@ import {
   type PagePiece,
   type SceneScreen,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 interface Glance {
   // As a share of the screen.

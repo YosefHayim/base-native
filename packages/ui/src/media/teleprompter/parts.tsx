@@ -15,13 +15,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { writeDuration } from '../dates-and-times/duration-text'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { readFrameSeconds } from '../hooks/use-moving-pose'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import { writeDuration } from '../../dates-and-times/duration-text'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { readFrameSeconds } from '../../hooks/use-moving-pose'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   countAllWords,
   countSecondsLeft,
@@ -33,11 +33,8 @@ import {
   readPlaceAtOffset,
   splitParagraphs,
   stopAtLine,
-} from './teleprompter-pace'
-import {
-  englishTeleprompterWords,
-  type TeleprompterWords,
-} from './teleprompter-words'
+} from './pace'
+import { englishTeleprompterWords, type TeleprompterWords } from './words'
 
 export type TeleprompterSize = 'sm' | 'md' | 'lg'
 

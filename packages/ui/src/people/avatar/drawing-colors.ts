@@ -1,4 +1,4 @@
-import { pickTrait } from './avatar-traits'
+import { pickTrait } from './traits'
 
 // The colors of one drawing. Ground lies behind, main and second carry the
 // large shapes, ink draws the lines and light is for the brightest spots.

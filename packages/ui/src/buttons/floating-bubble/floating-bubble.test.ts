@@ -13,7 +13,7 @@ import {
   readFingerSpeed,
   readRestingCorner,
   readStretch,
-} from './floating-bubble-rules'
+} from './rules'
 
 const phone = { width: 390, height: 800 }
 const bars = { top: 50, bottom: 80 }

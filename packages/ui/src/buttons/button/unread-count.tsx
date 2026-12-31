@@ -6,13 +6,17 @@ import {
   useState,
 } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ButtonCountDrop, type CountDropWay } from './button-count-drop'
-import { UnreadCount } from './unread-count'
-import { hasRoomBeside, readCountOverhang } from './unread-count-places'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { hasRoomBeside, readCountOverhang } from '../unread-count/places'
+import { UnreadCount } from '../unread-count/unread-count'
+import { ButtonCountDrop, type CountDropWay } from './count-drop'
 
 interface ButtonUnreadCountProps {
   count: number | null

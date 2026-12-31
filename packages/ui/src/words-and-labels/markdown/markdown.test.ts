@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { type MarkdownBlock, readBlocks, switchTask } from './markdown-blocks'
-import { readCodePieces } from './markdown-code'
-import { isSafeLink, readPhrases, softenLastWords } from './markdown-words'
+import { type MarkdownBlock, readBlocks, switchTask } from './blocks'
+import { readCodePieces } from './code'
+import { isSafeLink, readPhrases, softenLastWords } from './words'
 
 const ANSWER = [
   '## Risotto for **four**',

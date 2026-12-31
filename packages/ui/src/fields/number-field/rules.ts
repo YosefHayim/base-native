@@ -1,4 +1,4 @@
-import { DIGITS } from '../words-and-labels/characters'
+import { DIGITS } from '../../words-and-labels/characters'
 
 export interface NumberSigns {
   decimal: string

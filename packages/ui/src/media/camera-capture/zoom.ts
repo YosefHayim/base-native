@@ -1,4 +1,4 @@
-import { writeDuration } from '../dates-and-times/duration-text'
+import { writeDuration } from '../../dates-and-times/duration-text'
 
 export interface CameraZoomStep {
   // What the camera of the app takes. Expo's camera counts from 0 to 1.

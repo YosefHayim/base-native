@@ -14,11 +14,11 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
 import {
   CARD_GAP,
   type CardHeights,
@@ -26,7 +26,7 @@ import {
   type CardSize,
   COLUMN_PADDING,
   type KanbanCard,
-} from './kanban-board-rules'
+} from './rules'
 
 export interface KanbanCardActions {
   followFinger: (place: CardPlace, lean: number) => void

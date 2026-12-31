@@ -1,6 +1,6 @@
-import { prepareStyles, useStyles } from '../design/design-provider'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { type TimeFieldProps, TimeInput } from './input'
 import { createTimePickerStyles } from './time-picker'
-import { type TimeFieldProps, TimeInput } from './time-picker-input'
 
 // The time field as the time picker draws it, for other controls of the kit.
 export function TimeField(settings: TimeFieldProps) {

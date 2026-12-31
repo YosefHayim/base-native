@@ -1,11 +1,7 @@
 import { expect, test } from 'vitest'
 
-import { readCenteredOffset } from './centered-offset'
-import {
-  type ChipGroupChip,
-  listFoldedChips,
-  pressOneOfSeveral,
-} from './chip-group-rules'
+import { readCenteredOffset } from '../centered-offset'
+import { type ChipGroupChip, listFoldedChips, pressOneOfSeveral } from './rules'
 
 const chips: ChipGroupChip[] = [
   { value: 'wifi', label: 'Wi-Fi' },

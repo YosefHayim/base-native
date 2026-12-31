@@ -1,9 +1,9 @@
 import { type ReactNode, useEffect } from 'react'
 import { Animated, StyleSheet } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 
 interface BlinkingEyesProps {
   // How far down the drawing the eyes are, from 0 to 96.

@@ -8,29 +8,24 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { useLocale } from '../design/locale'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
+} from '../../design/design-provider'
+import { useLocale } from '../../design/locale'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
 import {
   isSpringStill,
   moveSpring,
   type Spring,
-} from '../motion/moving-marker-shape'
-import { Text } from '../words-and-labels/text'
-import { WeightBlock } from './weighing-scale-block'
-import {
-  PAN_HEIGHT,
-  PAN_TRAVEL,
-  readPanDown,
-  ScaleDrawing,
-} from './weighing-scale-drawing'
+} from '../../motion/moving-marker-shape'
+import { Text } from '../../words-and-labels/text/text'
+import { WeightBlock } from './block'
+import { PAN_HEIGHT, PAN_TRAVEL, readPanDown, ScaleDrawing } from './drawing'
 import {
   findHeavierSide,
   moveWeight,
@@ -44,9 +39,9 @@ import {
   type SideTotals,
   stackPiles,
   sumSides,
-} from './weighing-scale-rules'
+} from './rules'
 
-export type { ScaleSide, ScaleWeight } from './weighing-scale-rules'
+export type { ScaleSide, ScaleWeight } from './rules'
 
 interface BlockWords {
   label: string
@@ -65,7 +60,7 @@ interface WeighingScaleWords {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     weighingScale: WeighingScaleWords
   }

@@ -1,20 +1,20 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Icon } from '../icons/icon'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
 import {
   AppBarCommandButton,
   AppBarFrame,
   type AppBarProps,
   AppBarTitle,
   keepAppBarCommands,
-} from './app-bar-parts'
+} from './parts'
 
 export {
   type AppBarCommand,
   type AppBarSide,
   keepAppBarCommands,
-} from './app-bar-parts'
+} from './parts'
 
 export function AppBar({
   commands,

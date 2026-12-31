@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { Icon } from 'touchmade/icon'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 import {
   type ProfilePerson,
   ProfileScreen,
   type ProfileWords,
 } from 'touchmade/profile-screen'
-import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { StreakMap } from 'touchmade/streak-map'
 

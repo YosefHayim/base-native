@@ -6,9 +6,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { BeadFace, OutboxLine } from './offline-outbox-line'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { BeadFace, OutboxLine } from './line'
 import {
   type OfflineOutboxProps,
   OutboxBeadSlot,
@@ -18,9 +18,9 @@ import {
   OutboxPress,
   OutboxRow,
   useOutbox,
-} from './offline-outbox-parts'
+} from './parts'
 
-export type { OutboxItem, OutboxState } from './offline-outbox-state'
+export type { OutboxItem, OutboxState } from './state'
 
 export function OfflineOutbox(settings: OfflineOutboxProps) {
   const { items, online, layout = 'list', style } = settings

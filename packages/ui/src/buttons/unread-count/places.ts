@@ -1,4 +1,4 @@
-import { writeUnreadCount } from './unread-count-words'
+import { writeUnreadCount } from './words'
 
 interface CountRoom {
   left: number

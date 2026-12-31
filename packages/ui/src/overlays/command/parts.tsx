@@ -19,19 +19,24 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SharedWords, SomeWords } from '../design/language'
-import { useDesign } from '../design/touchmade'
+import type { SharedWords, SomeWords } from '../../design/language'
+import { useDesign } from '../../design/touchmade'
 import {
   readCardPlaces,
   ToastWindow,
   UNKNOWN_CARD,
-} from '../feedback/toast-window'
-import { SearchLine } from '../fields/search-line'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useSharedWords } from '../hooks/use-words'
-import { CloseIcon } from '../icons/single/close-glyph'
-import type { EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../feedback/toast/window'
+import { SearchLine } from '../../fields/search-line'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useSharedWords } from '../../hooks/use-words'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { useModalRoom } from '../use-modal-room'
+import { WindowBackdrop } from '../window-backdrop'
+import { focusWindow } from '../window-focus'
+import { WindowTop } from '../window-top'
+import { giveWay } from '../window-words'
 import {
   commandLabelContainsQuery,
   dropNotedCommand,
@@ -39,12 +44,7 @@ import {
   readHighlightedCommandId,
   replaceNotedCommand,
   shouldShowCommandEmpty,
-} from './command-rules'
-import { useModalRoom } from './use-modal-room'
-import { WindowBackdrop } from './window-backdrop'
-import { focusWindow } from './window-focus'
-import { WindowTop } from './window-top'
-import { giveWay } from './window-words'
+} from './rules'
 
 interface CommandWriters {
   forgetCommand: (commandId: string) => void

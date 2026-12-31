@@ -8,11 +8,8 @@ import {
   useState,
 } from 'react'
 
-import { EdgeShade, PinnedShade } from './data-table-edge'
-import type {
-  DataTableScrollerProps,
-  DataTableSlotProps,
-} from './data-table-scroller'
+import { EdgeShade, PinnedShade } from './edge'
+import type { DataTableScrollerProps, DataTableSlotProps } from './scroller'
 
 // The little of a browser element that this file reads.
 interface ScrollingElement {

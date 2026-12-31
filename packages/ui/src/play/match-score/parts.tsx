@@ -1,10 +1,10 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { LINE_HEIGHT, PartPoints } from './match-score-lines'
-import { type Match, type MatchTeam, readShownScore } from './match-score-rules'
-import { type MatchScoreWords, readPartLabel } from './match-score-words'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { LINE_HEIGHT, PartPoints } from './lines'
+import { type Match, type MatchTeam, readShownScore } from './rules'
+import { type MatchScoreWords, readPartLabel } from './words'
 
 interface MatchPartsProps {
   match: Match

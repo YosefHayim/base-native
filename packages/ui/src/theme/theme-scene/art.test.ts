@@ -1,11 +1,11 @@
 import { Children, isValidElement, type ReactNode } from 'react'
 import { expect, test } from 'vitest'
 
-import { design } from '../design/design'
+import { design } from '../../design/design/design'
+import { THEME_SCENES } from '../theme-scenes'
+import { SceneArtLayer, SceneButton } from './art'
+import { pickSceneColors } from './looks'
 import { drawScene, RESTING_PROMISE, type SceneShape } from './theme-scene'
-import { SceneArtLayer, SceneButton } from './theme-scene-art'
-import { pickSceneColors } from './theme-scene-looks'
-import { THEME_SCENES } from './theme-scenes'
 
 interface DrawnProps {
   children?: ReactNode

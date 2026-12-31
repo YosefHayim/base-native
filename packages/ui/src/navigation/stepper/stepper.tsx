@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   StepperAmount,
   StepperBox,
   StepperButton,
   type StepperProps,
-} from './stepper-parts'
+} from './parts'
 
-export { clampStepperAmount, readNextAmount } from './stepper-parts'
+export { clampStepperAmount, readNextAmount } from './parts'
 
 const MINUS_MARK = '−'
 const PLUS_MARK = '+'

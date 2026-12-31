@@ -5,9 +5,9 @@ import {
   type AnimalShape,
   pickAnimalLook,
   type ShapeColor,
-} from './avatar-animals-parts'
-import { BlinkingEyes } from './avatar-blinking-eyes'
-import type { AvatarColors } from './avatar-drawing-colors'
+} from './animals-parts'
+import { BlinkingEyes } from './blinking-eyes'
+import type { AvatarColors } from './drawing-colors'
 
 interface AnimalDrawingProps {
   personName: string

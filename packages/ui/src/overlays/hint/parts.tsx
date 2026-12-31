@@ -17,11 +17,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { focusWindow } from './window-focus'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { focusWindow } from '../window-focus'
 
 export type HintPressPlace = 'page' | 'control' | 'callout'
 

@@ -5,15 +5,15 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
 import {
   NumberBox,
   type NumberFieldProps,
   NumberInput,
   NumberStep,
   NumberUnit,
-} from './number-field-parts'
+} from './parts'
 
 export function NumberField(settings: NumberFieldProps) {
   const styles = useStyles(createStyles)

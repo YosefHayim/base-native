@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon, type IconName } from 'touchmade/icon'
-import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
 
 // Room for the time and the camera above, and for the home line below.
 export const phoneInsets = { top: 58, bottom: 26 }

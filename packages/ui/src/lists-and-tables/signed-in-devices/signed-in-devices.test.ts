@@ -7,8 +7,8 @@ import {
   type SignedInDevice,
   writeAppAndPlace,
   writeLastActive,
-} from './signed-in-devices-rules'
-import { englishSignedInDevicesWords } from './signed-in-devices-words'
+} from './rules'
+import { englishSignedInDevicesWords } from './words'
 
 // A Tuesday, half past two in the afternoon.
 const now = new Date(2027, 0, 12, 14, 30)

@@ -8,15 +8,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useMarkerStrength } from '../hooks/use-selection-motion'
-import { useMarkerPose } from '../motion/moving-marker'
+import { useMarkerStrength } from '../../hooks/use-selection-motion'
+import { useMarkerPose } from '../../motion/moving-marker'
 import {
   type MarkerGoal,
   readMarkerBox,
   readRestingGoal,
-} from '../motion/moving-marker-shape'
-import type { useSliderStretch } from './slider-stretch'
-import { RANGE_END_PERCENT, type SliderOrientation } from './slider-values'
+} from '../../motion/moving-marker-shape'
+import type { useSliderStretch } from './stretch'
+import { RANGE_END_PERCENT, type SliderOrientation } from './values'
 
 interface SlidingThumbProps extends ViewProps {
   isHeld: boolean

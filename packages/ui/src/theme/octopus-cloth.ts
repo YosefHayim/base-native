@@ -2,7 +2,11 @@ import { keepBetween } from '../device/keep-between'
 import { FULL_TURN } from '../motion/angles'
 import { mix, mixPoints, smoothen, writePoint } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { PageCut, SceneScreen, SceneShape } from './theme-scene'
+import type {
+  PageCut,
+  SceneScreen,
+  SceneShape,
+} from './theme-scene/theme-scene'
 
 // The hem between two arms, clockwise.
 interface HemPart {

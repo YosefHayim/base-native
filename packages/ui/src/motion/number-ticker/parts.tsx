@@ -9,14 +9,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useLocale } from '../design/locale'
-import { Text } from '../words-and-labels/text'
-import { DigitReel } from './digit-reel'
+import { useLocale } from '../../design/locale'
+import { Text } from '../../words-and-labels/text/text'
+import { DigitReel } from '../digit-reel'
 import {
   MovingNumber,
   type NumberEffect,
   pickPhoneDirection,
-} from './moving-number'
+} from '../moving-number/moving-number'
 
 export type NumberTickerSize = 'sm' | 'md' | 'lg'
 

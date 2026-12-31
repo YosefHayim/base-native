@@ -21,27 +21,23 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { SomeWords } from '../design/language'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { keepBetween } from '../device/keep-between'
-import { canUseNativeDriver } from '../device/native-driver'
-import { Spinner } from '../feedback/spinner'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { readFingerOnScreen } from '../lists-and-tables/reorder-list-page'
-import { Text } from '../words-and-labels/text'
-import {
-  FootBar,
-  SearchRow,
-  TitleBar,
-  ViewerButton,
-} from './document-viewer-bars'
-import { PageSheet, type RenderPage } from './document-viewer-page'
-import { useKeepsPageSize, usePinch } from './document-viewer-pinch'
-import { DocumentRail } from './document-viewer-rail'
+import { Button } from '../../buttons/button/button'
+import type { SomeWords } from '../../design/language'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { keepBetween } from '../../device/keep-between'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { readFingerOnScreen } from '../../lists-and-tables/reorder-list/page'
+import { Text } from '../../words-and-labels/text/text'
+import { useWheel, type WheelTurn } from '../image-cropper/wheel'
+import { FootBar, SearchRow, TitleBar, ViewerButton } from './bars'
+import { PageSheet, type RenderPage } from './page'
+import { useKeepsPageSize, usePinch } from './pinch'
+import { DocumentRail } from './rail'
 import {
   type DeskPoint,
   type DocumentHit,
@@ -59,17 +55,13 @@ import {
   readShownPage,
   stepHit,
   stepZoom,
-} from './document-viewer-rules'
-import { SmallPages } from './document-viewer-small-pages'
-import {
-  type DocumentViewerWords,
-  englishDocumentViewerWords,
-} from './document-viewer-words'
-import { useWheel, type WheelTurn } from './image-cropper-wheel'
+} from './rules'
+import { SmallPages } from './small-pages'
+import { type DocumentViewerWords, englishDocumentViewerWords } from './words'
 
-export type { DrawnPage, RenderPage } from './document-viewer-page'
-export type { DocumentHit, DocumentPage } from './document-viewer-rules'
-export type { DocumentViewerWords } from './document-viewer-words'
+export type { DrawnPage, RenderPage } from './page'
+export type { DocumentHit, DocumentPage } from './rules'
+export type { DocumentViewerWords } from './words'
 
 interface DocumentViewerProps {
   title: string

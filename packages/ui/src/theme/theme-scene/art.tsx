@@ -7,7 +7,9 @@ import Svg, {
   Path,
   Stop,
 } from 'react-native-svg'
-import { drawBox, drawPolygon } from './spread-outlines'
+import { drawBox, drawPolygon } from '../spread-outlines'
+import { pickColor, type SceneColors, type ThemeColors } from './looks'
+import type { SceneFrame } from './player'
 import {
   drawArtOutline,
   drawPageOutline,
@@ -16,12 +18,6 @@ import {
   type SceneArt,
   type SceneShape,
 } from './theme-scene'
-import {
-  pickColor,
-  type SceneColors,
-  type ThemeColors,
-} from './theme-scene-looks'
-import type { SceneFrame } from './theme-scene-player'
 
 interface SceneArtLayerProps {
   frame: SceneFrame

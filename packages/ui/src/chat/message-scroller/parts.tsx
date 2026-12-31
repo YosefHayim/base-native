@@ -21,13 +21,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import {
-  englishMessageScrollerWords,
-  type MessageScrollerWords,
-} from './message-scroller-words'
+import type { SomeWords } from '../../design/language'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { englishMessageScrollerWords, type MessageScrollerWords } from './words'
 
 export type MessageScrollerDirection = 'start' | 'end'
 

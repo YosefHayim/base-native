@@ -1,37 +1,37 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ChartAmount,
   ChartDetails,
   ChartEmpty,
   countMostLetters,
-} from './chart-details'
+} from '../chart/details'
 import {
   type FlowEntry,
   type FlowSide,
   type PlacedBand,
   WHOLE_THICKNESS,
-} from './money-flow-bands'
+} from './bands'
 import {
   FlowBands,
   FlowSlotPress,
   type MoneyFlowProps,
   type MoneyFlowState,
   useMoneyFlow,
-} from './money-flow-parts'
+} from './parts'
 
-export type { FlowPart, FlowSide } from './money-flow-bands'
-export type { MoneyFlowWords } from './money-flow-words'
+export type { FlowPart, FlowSide } from './bands'
+export type { MoneyFlowWords } from './words'
 
 const TOTAL_GAP = 12
 const MIDDLE_WIDTH = 6

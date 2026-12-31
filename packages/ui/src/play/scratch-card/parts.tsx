@@ -18,20 +18,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign, useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { FallingFlakes, useFlakes } from './scratch-card-flakes'
-import {
-  pickFoilColors,
-  type ScratchCardVariant,
-  ScratchFoil,
-} from './scratch-card-foil'
+import { useDesign, useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { FallingFlakes, useFlakes } from './flakes'
+import { pickFoilColors, type ScratchCardVariant, ScratchFoil } from './foil'
 import {
   findScratchedCells,
   pickCoinWidth,
@@ -40,8 +36,8 @@ import {
   readScratchedShare,
   type ScratchCardSize,
   type ScratchPoint,
-} from './scratch-card-grid'
-import { englishWords } from './scratch-card-words'
+} from './grid'
+import { englishWords } from './words'
 
 // React Native's types leave out inert, which keeps the keyboard out. React
 // Native Web gives it to the browser.

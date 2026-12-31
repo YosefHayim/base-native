@@ -1,17 +1,17 @@
 import { useId } from 'react'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-import { useDesign } from '../design/touchmade'
-import { createSand, moveSand } from './sand-plate-grains'
-import { drawSand, SHEET_SIDE } from './sand-plate-picture'
-import { useLivingPicture } from './use-living-picture'
+import { useDesign } from '../../design/touchmade'
+import { useLivingPicture } from '../use-living-picture'
 import {
   type DrawingProps,
   VoiceDrawingFrame,
   type VoiceDrawingProps,
-} from './voice-drawing'
+} from '../voice-drawing'
+import { createSand, moveSand } from './grains'
+import { drawSand, SHEET_SIDE } from './picture'
 
-export type { VoiceOrbSize } from './voice-drawing'
-export type { VoiceOrbState } from './voice-orb-motion'
+export type { VoiceOrbSize } from '../voice-drawing'
+export type { VoiceOrbState } from '../voice-orb/motion'
 
 const sandDrawing = {
   createScene: createSand,

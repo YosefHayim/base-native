@@ -6,10 +6,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/touchmade'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import { useDesign } from '../../design/touchmade'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { MISSING_AMOUNT } from '../chart/amounts'
+import { countMostLetters } from '../chart/details'
+import type { FormatValue } from '../chart/reading'
+import { type ChartSeries, listLabels } from '../chart/scale'
+import { describeWindowView } from '../chart/window'
+import { ChartWindowLabels } from '../chart/window-labels'
+import { useChartReader } from '../use-chart-reader'
 import {
   describeBarScale,
   describeLineScale,
@@ -18,16 +25,9 @@ import {
   matchLineToBars,
   placeMissingAtZero,
   readAmounts,
-} from './bars-with-line-places'
-import { BarsWithLinePlot, type PlotDrawing } from './bars-with-line-plot'
-import { type BarsWithLineWords, englishWords } from './bars-with-line-words'
-import { MISSING_AMOUNT } from './chart-amounts'
-import { countMostLetters } from './chart-details'
-import type { FormatValue } from './chart-reading'
-import { type ChartSeries, listLabels } from './chart-scale'
-import { describeWindowView } from './chart-window'
-import { ChartWindowLabels } from './chart-window-labels'
-import { useChartReader } from './use-chart-reader'
+} from './places'
+import { BarsWithLinePlot, type PlotDrawing } from './plot'
+import { type BarsWithLineWords, englishWords } from './words'
 
 // "own" is for two different units: the line gets a field of its own above the
 // bars, so nothing seems to cross. "shared" is for one unit, such as sales and

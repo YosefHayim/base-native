@@ -9,7 +9,7 @@ import {
   suggestMoreHours,
   type WeekDay,
   type WeekHours,
-} from './weekly-hours-rules'
+} from './rules'
 
 const morning = { opens: '09:00', closes: '13:00' }
 const afternoon = { opens: '14:00', closes: '18:00' }

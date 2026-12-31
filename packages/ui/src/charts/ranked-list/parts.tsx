@@ -10,23 +10,23 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { useLocale } from '../design/locale'
-import { mixAmounts, useGlide } from '../hooks/use-glide'
-import { useGlidingPlace } from '../hooks/use-gliding-place'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { writeKnownAmount } from './chart-amounts'
+import { useDesign } from '../../design/design-provider'
+import { useLocale } from '../../design/locale'
+import { mixAmounts, useGlide } from '../../hooks/use-glide'
+import { useGlidingPlace } from '../../hooks/use-gliding-place'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { writeKnownAmount } from '../chart/amounts'
 import {
   ChartAmount,
   ChartDetails,
   ChartEmpty,
   type ChartFigure,
   countMostLetters,
-} from './chart-details'
-import type { FormatValue } from './chart-reading'
-import { writeExactShare } from './chart-share'
+} from '../chart/details'
+import type { FormatValue } from '../chart/reading'
+import { writeExactShare } from '../chart/share'
 import {
   type BarScale,
   describeBarScale,
@@ -34,8 +34,8 @@ import {
   placeBar,
   placeRows,
   type RankedListRow,
-} from './ranked-list-rules'
-import { englishWords, type RankedListWords } from './ranked-list-words'
+} from './rules'
+import { englishWords, type RankedListWords } from './words'
 
 export interface RankedListProps {
   label: string

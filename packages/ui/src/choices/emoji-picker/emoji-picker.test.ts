@@ -8,7 +8,7 @@ import {
   rememberEmoji,
   removeSkinTone,
   searchEmoji,
-} from './emoji-picker-grid'
+} from './grid'
 
 const sections = [
   { id: 'first', title: 'First', entries: readEntries('a a|b b|c c|d d') },

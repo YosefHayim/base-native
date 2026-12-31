@@ -8,13 +8,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { type Direction, useDirection } from '../design/direction'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { keepBetween } from '../device/keep-between'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import type { EntrancePreset } from '../motion/entrance'
+import { type Direction, useDirection } from '../../design/direction'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { keepBetween } from '../../device/keep-between'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 
 export interface ImageComparisonProps {
   before: ReactNode

@@ -1,20 +1,23 @@
 import { useEffect } from 'react'
 import { Animated, View } from 'react-native'
 import Svg, { Circle, G } from 'react-native-svg'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { formatClockTime } from './candle-timer-clock'
-import { IntervalTimerArc } from './interval-timer-arc'
-import type { IntervalTimerLooks } from './interval-timer-parts'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { formatClockTime } from '../candle-timer/clock'
+import { SECONDS_IN_MINUTE } from '../time-units'
+import { IntervalTimerArc } from './arc'
+import type { IntervalTimerLooks } from './parts'
 import {
   type IntervalPlace,
   readMillisecondsToNextSecond,
   readRingShare,
-} from './interval-timer-plan'
-import { SECONDS_IN_MINUTE } from './time-units'
+} from './plan'
 
 interface IntervalTimerFaceProps {
   side: number

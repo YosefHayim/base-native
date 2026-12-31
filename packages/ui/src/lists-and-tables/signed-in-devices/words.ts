@@ -1,8 +1,8 @@
-import type { SharedWords } from '../design/language'
-import type { LastActiveWords } from './signed-in-devices-rules'
+import type { SharedWords } from '../../design/language'
+import type { LastActiveWords } from './rules'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     signedInDevices: SignedInDevicesWords
   }

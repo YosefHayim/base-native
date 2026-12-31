@@ -6,20 +6,20 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
-import { useLocale } from '../design/locale'
-import { useVibration } from '../design/touchmade'
-import { useGlidingMinute } from '../hooks/use-gliding-minute'
-import { useMinuteSlider } from '../hooks/use-minute-slider'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
+import { MINUTES_IN_DAY } from '../../dates-and-times/time-units'
+import { useLocale } from '../../design/locale'
+import { useVibration } from '../../design/touchmade'
+import { useGlidingMinute } from '../../hooks/use-gliding-minute'
+import { useMinuteSlider } from '../../hooks/use-minute-slider'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
 import {
   keepInDay,
   measureSunHeight,
   writeTime,
-} from '../maps-and-places/sun-path-day'
-import { pickSkyLight } from '../maps-and-places/sun-path-light'
+} from '../../maps-and-places/sun-path/day'
+import { pickSkyLight } from '../../maps-and-places/sun-path/light'
 import {
   findNextTurn,
   listStretches,
@@ -29,14 +29,9 @@ import {
   readTideScale,
   type TideReading,
   type TideTurn,
-} from './tide-chart-heights'
-import {
-  DAY_MARGIN,
-  STAFF_ROOM,
-  TideScene,
-  type TideSceneSize,
-} from './tide-chart-scene'
-import { englishWords, type TideChartWords } from './tide-chart-words'
+} from './heights'
+import { DAY_MARGIN, STAFF_ROOM, TideScene, type TideSceneSize } from './scene'
+import { englishWords, type TideChartWords } from './words'
 
 export type TideChartSize = 'sm' | 'md' | 'lg'
 

@@ -21,29 +21,29 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { ColorToken } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { NumberEffect } from '../motion/moving-number'
+import type { ColorToken } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { NumberEffect } from '../../motion/moving-number/moving-number'
 import {
   CARD_SHIFT,
   describeMoves,
   HEADER_DROP,
   springTo,
   WORDS_GAP,
-} from './live-pill-moves'
-import { ChangingWords, ProgressRing } from './live-pill-parts'
+} from './moves'
+import { ChangingWords, ProgressRing } from './parts'
 import {
   type LivePillLayout,
   readPillHeight,
   readPillWidth,
   readWordsRoom,
-} from './live-pill-size'
-import { englishWords, type LivePillSpokenWords } from './live-pill-words'
+} from './size'
+import { englishWords, type LivePillSpokenWords } from './words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.

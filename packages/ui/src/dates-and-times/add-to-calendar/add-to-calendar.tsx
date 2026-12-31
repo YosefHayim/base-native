@@ -1,22 +1,22 @@
-import { StatusButton } from '../buttons/status-button'
-import type { ColorToken } from '../design/design'
-import { Icon } from '../icons/icon'
+import { StatusButton } from '../../buttons/status-button/status-button'
+import type { ColorToken } from '../../design/design/design'
+import { Icon } from '../../icons/icon/icon'
 import {
   type AddToCalendarProps,
   AddToCalendarRoot,
   type AddToCalendarVariant,
   type CalendarButtonSettings,
-} from './add-to-calendar-parts'
+} from './parts'
 
-export type { CalendarChoice } from './add-to-calendar-choices'
-export type { EventForCalendar } from './add-to-calendar-file'
-export { writeCalendarFile } from './add-to-calendar-file'
-export { writeCalendarLink } from './add-to-calendar-links'
+export type { CalendarChoice } from './choices'
+export type { EventForCalendar } from './file'
+export { writeCalendarFile } from './file'
+export { writeCalendarLink } from './links'
 export type {
   AddToCalendarSize,
   AddToCalendarVariant,
   AddToPhone,
-} from './add-to-calendar-parts'
+} from './parts'
 
 const ICON_SIZE = 18
 

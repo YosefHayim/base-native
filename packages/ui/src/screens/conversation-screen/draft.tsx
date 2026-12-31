@@ -4,8 +4,8 @@ import {
   type ChatFile,
   ChatInput,
   type ChatInputInstance,
-} from '../chat/chat-input'
-import type { ConversationWords } from './conversation-screen-words'
+} from '../../chat/chat-input/chat-input'
+import type { ConversationWords } from './words'
 
 export interface FieldDraft {
   text: string

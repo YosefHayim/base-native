@@ -17,30 +17,30 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import { type Carry, useCarry } from '../dates-and-times/event-carry'
-import type { Design } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import { type Carry, useCarry } from '../../dates-and-times/event-carry'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useBackButton } from '../hooks/use-back-button'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { focusOn } from '../navigation/menu-button-focus'
-import { Text } from '../words-and-labels/text'
+} from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { focusOn } from '../../navigation/menu-button/focus'
+import { Text } from '../../words-and-labels/text/text'
 import {
   countTicks,
   isShreddedWhenReleased,
   POINT_OF_NO_RETURN,
   readFedLength,
   readPulledWay,
-} from './shredder-rules'
-import { Strips } from './shredder-strips'
+} from './rules'
+import { Strips } from './strips'
 
 const englishWords = {
   hint: 'Hold it, then pull it into the slot',
@@ -52,7 +52,7 @@ const englishWords = {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     shredder: typeof englishWords
   }

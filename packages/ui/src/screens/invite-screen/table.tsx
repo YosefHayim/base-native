@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Entrance } from '../motion/entrance'
-import { Avatar, pickAvatarSize } from '../people/avatar'
-import type { DrawnPerson } from '../people/people-description'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Avatar, pickAvatarSize } from '../../people/avatar/avatar'
+import type { DrawnPerson } from '../../people/people-description'
+import { Text } from '../../words-and-labels/text/text'
 
 // Who sits at the table. Without a picture, they get their own drawing.
 export interface InviteGuest {

@@ -1,4 +1,4 @@
-import type { SelectionMotion } from '../design/design'
+import type { SelectionMotion } from '../design/design/design'
 import { useDesign } from '../design/design-provider'
 import type { MarkerStrength } from '../motion/moving-marker-shape'
 

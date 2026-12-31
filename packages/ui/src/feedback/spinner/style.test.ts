@@ -26,8 +26,8 @@ vi.mock('react', async function replaceHooks(importOriginal) {
 
 // The spinner is called here as a plain function, so nothing can hand it the
 // app's words. It gets the English ones.
-vi.mock('../hooks/use-words', async function readEnglishWords() {
-  const { englishSharedWords } = await import('../design/language')
+vi.mock('../../hooks/use-words', async function readEnglishWords() {
+  const { englishSharedWords } = await import('../../design/language')
 
   return {
     useSharedWords: function readSharedWords() {

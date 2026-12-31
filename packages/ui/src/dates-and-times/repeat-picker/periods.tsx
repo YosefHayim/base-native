@@ -1,18 +1,14 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useLocale } from '../design/locale'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useLocale } from '../../design/locale'
+import { Text } from '../../words-and-labels/text/text'
 
-import { writeShortMonth, writeYear } from './calendar-words'
-import { RepeatMark } from './repeat-picker-mark'
-import {
-  listRepeatPeriods,
-  type RepeatPeriod,
-  type RepeatRule,
-} from './repeat-picker-rules'
-import { writeDate } from './repeat-picker-words'
-import { MONTHS_IN_YEAR } from './time-units'
+import { writeShortMonth, writeYear } from '../calendar/words'
+import { MONTHS_IN_YEAR } from '../time-units'
+import { RepeatMark } from './mark'
+import { listRepeatPeriods, type RepeatPeriod, type RepeatRule } from './rules'
+import { writeDate } from './words'
 
 interface RepeatPeriodsProps {
   rule: RepeatRule

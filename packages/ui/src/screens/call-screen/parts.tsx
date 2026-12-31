@@ -1,24 +1,28 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Icon, type IconName } from '../icons/icon'
-import { FlyingPicture } from '../media/flying-picture'
-import { Entrance } from '../motion/entrance'
-import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar'
-import type { DrawnPerson } from '../people/people-description'
-import { Text } from '../words-and-labels/text'
-import { CallRings } from './call-rings'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { FlyingPicture } from '../../media/flying-picture/flying-picture'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Avatar, AvatarImage, pickAvatarSize } from '../../people/avatar/avatar'
+import type { DrawnPerson } from '../../people/people-description'
+import { Text } from '../../words-and-labels/text/text'
+import { CallRings } from '../call-rings/call-rings'
 import {
   type CallWarning,
   placeInCorner,
   type TileCorner,
   type TileRoom,
-} from './call-rules'
-import type { CallWords } from './call-screen-words'
+} from '../call-rules'
+import type { CallWords } from './words'
 
 export interface CallPerson {
   name: string

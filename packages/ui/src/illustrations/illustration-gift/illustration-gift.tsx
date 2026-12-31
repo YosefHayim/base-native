@@ -1,6 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
+import {
+  type Moves,
+  readJump,
+  readSwing,
+  readVisit,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   CORNER,
   FRONT,
@@ -25,20 +38,7 @@ import {
   SIDE,
   SIDE_BAND,
   SIDE_SHADE,
-} from './illustration-gift-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readSwing,
-  readVisit,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const GIFT_FOOT = { x: 138, y: 167 }
 const LID_MIDDLE = { x: 138, y: 120 }

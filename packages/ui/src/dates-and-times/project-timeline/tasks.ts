@@ -1,5 +1,5 @@
-import { countDaysBetween } from './event-calendar-times'
-import { addDays } from './week-strip-days'
+import { countDaysBetween } from '../event-calendar/times'
+import { addDays } from '../week-strip/days'
 
 export interface TimelineTask {
   id: string

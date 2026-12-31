@@ -1,4 +1,4 @@
-import { writeDuration } from '../dates-and-times/duration-text'
+import { writeDuration } from '../../dates-and-times/duration-text'
 
 export interface RunPoint {
   latitude: number

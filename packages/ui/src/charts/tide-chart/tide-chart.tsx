@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { Text } from '../words-and-labels/text'
-import type { TideTurn } from './tide-chart-heights'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { Text } from '../../words-and-labels/text/text'
+import type { TideTurn } from './heights'
 import {
   pickSkyInk,
   placeTime,
@@ -13,12 +13,12 @@ import {
   TurnPress,
   useTideChart,
   writeShownTime,
-} from './tide-chart-parts'
-import { DAY_MARGIN, STAFF_ROOM } from './tide-chart-scene'
+} from './parts'
+import { DAY_MARGIN, STAFF_ROOM } from './scene'
 
-export type { TideReading, TideTurnKind } from './tide-chart-heights'
-export type { TideChartSize } from './tide-chart-parts'
-export type { TideChartWords } from './tide-chart-words'
+export type { TideReading, TideTurnKind } from './heights'
+export type { TideChartSize } from './parts'
+export type { TideChartWords } from './words'
 
 const TIME_WIDTH = 72
 

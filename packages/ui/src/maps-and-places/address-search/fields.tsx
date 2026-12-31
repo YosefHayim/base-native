@@ -5,8 +5,8 @@ import {
   type TextInputProps,
   View,
 } from 'react-native'
-import { ScreenField } from '../screens/screen-field'
-import type { Address, AddressField, AddressPart } from './address-search-rules'
+import { ScreenField } from '../../screens/screen-field'
+import type { Address, AddressField, AddressPart } from './rules'
 
 interface AddressSearchFieldsProps {
   address: Address

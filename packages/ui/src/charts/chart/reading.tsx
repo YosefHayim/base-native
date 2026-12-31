@@ -8,24 +8,24 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import { writeKnownAmount } from './chart-amounts'
-import { placeBesideLine, readRoom } from './chart-places'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import { writeKnownAmount } from './amounts'
+import { placeBesideLine, readRoom } from './places'
 import {
   type ChartAxis,
   type ChartSeries,
   type PlotSize,
   readSlotAt,
   readSlotCenter,
-} from './chart-scale'
-import { ChartSwatch } from './chart-swatch'
+} from './scale'
+import { ChartSwatch } from './swatch'
 
 export type FormatValue = (amount: number) => string
 

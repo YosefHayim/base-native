@@ -18,13 +18,13 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useVibration } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { readNeighborId, toggleChoice } from './choice-card-order'
+import { useVibration } from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { readNeighborId, toggleChoice } from './order'
 
 export interface Choice {
   id: string

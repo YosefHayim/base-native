@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 
-import { MailIcon } from '../icons/single/mail-glyph'
-import { StarIcon } from '../icons/single/star-glyph'
+import { MailIcon } from '../../icons/single/mail-glyph'
+import { StarIcon } from '../../icons/single/star-glyph'
 
 export type RateDoor = 'store' | 'team'
 

@@ -9,21 +9,21 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { usePointedAt } from '../hooks/use-pointed-at'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import type { CarryHandle, CarryTouches } from './event-carry'
-import { GRIP_WIDTH, readGripOverhang } from './project-timeline-scale'
-import type { TaskMove, TimelineTask } from './project-timeline-tasks'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { usePointedAt } from '../../hooks/use-pointed-at'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import type { CarryHandle, CarryTouches } from '../event-carry'
+import { GRIP_WIDTH, readGripOverhang } from './scale'
+import type { TaskMove, TimelineTask } from './tasks'
 import {
   type ProjectTimelineWords,
   type TimelineWriter,
   writeSpanWithDays,
-} from './project-timeline-words'
+} from './words'
 
 export interface TimelineTools {
   words: ProjectTimelineWords

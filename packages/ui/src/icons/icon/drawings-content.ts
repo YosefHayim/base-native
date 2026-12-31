@@ -6,7 +6,7 @@ import {
   type IconDrawings,
   line,
   straightLines,
-} from './icon-shapes'
+} from './shapes'
 
 const personOnTheLeft = [
   circle(9.5, 8, 3.75),

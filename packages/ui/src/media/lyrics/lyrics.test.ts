@@ -8,7 +8,7 @@ import {
   pickRowLight,
   readLetterLight,
   readSungShare,
-} from './lyrics-lines'
+} from './lines'
 
 const lines: LyricsLine[] = [
   { id: 'one', text: 'Rain on the tram', start: 2, end: 4 },

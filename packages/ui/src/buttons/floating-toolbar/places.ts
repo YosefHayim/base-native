@@ -1,12 +1,12 @@
-import type { GrowingPose } from '../motion/growing-shape'
-import { mix, readFade } from '../motion/growing-shape'
+import type { GrowingPose } from '../../motion/growing-shape'
+import { mix, readFade } from '../../motion/growing-shape'
 import {
   isSpringStill,
   type MarkerStrength,
   moveSpring,
   pickMarkerFeel,
   type Spring,
-} from '../motion/moving-marker-shape'
+} from '../../motion/moving-marker-shape'
 
 export const TOOL_SIDE = 44
 export const PILL_PADDING = 4

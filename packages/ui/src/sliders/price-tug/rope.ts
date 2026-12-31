@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 
 interface Spring {
   at: number

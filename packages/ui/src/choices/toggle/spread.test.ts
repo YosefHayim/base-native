@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readFarthestCorner } from './toggle-spread'
+import { readFarthestCorner } from './spread'
 
 function reachesTheFarCorner() {
   const touchedAtTheStart = { start: 0, top: 0, width: 80, height: 60 }

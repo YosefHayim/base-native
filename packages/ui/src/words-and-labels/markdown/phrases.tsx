@@ -7,21 +7,21 @@ import {
   StyleSheet,
   type TextStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../text/text'
 import {
   CODE_FONT,
   LINE_HEIGHT_SHARE,
   SharedReading,
   useLetterSize,
-} from './markdown-reading'
+} from './reading'
 import {
   isSafeLink,
   readPhrases,
   type SoftPhrase,
   softenLastWords,
-} from './markdown-words'
-import { Text } from './text'
+} from './words'
 
 interface MarkdownPhrasesProps {
   words: string

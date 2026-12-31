@@ -19,22 +19,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  type ActionSheetOpen,
-  SharedActionSheetOpen,
-} from './action-sheet-open'
-import { useModalRoom } from './use-modal-room'
-import { WindowBackdrop } from './window-backdrop'
-import { focusWindow } from './window-focus'
-import { WindowTop } from './window-top'
-import { giveWay } from './window-words'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { useModalRoom } from '../use-modal-room'
+import { WindowBackdrop } from '../window-backdrop'
+import { focusWindow } from '../window-focus'
+import { WindowTop } from '../window-top'
+import { giveWay } from '../window-words'
+import { type ActionSheetOpen, SharedActionSheetOpen } from './open'
 
 export type ActionSheetPress = 'cancel' | 'enabled' | 'disabled'
 

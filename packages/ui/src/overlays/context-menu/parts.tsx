@@ -20,17 +20,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from './floating-panel'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../floating-panel/floating-panel'
 import {
   followContextMenu,
   readWindowPoint,
   type WindowPoint,
-} from './floating-panel-page'
-import { LEAST_MENU_WIDTH } from './panel-looks'
-import { SharedCloseMenu } from './panel-menu'
-import { PanelWords } from './panel-row'
+} from '../floating-panel/page'
+import { LEAST_MENU_WIDTH } from '../panel-looks'
+import { SharedCloseMenu } from '../panel-menu'
+import { PanelWords } from '../panel-row'
 
 export interface ContextMenuContentProps {
   children: ReactNode

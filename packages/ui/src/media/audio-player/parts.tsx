@@ -9,14 +9,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { keepBetween } from '../device/keep-between'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { usePlayingPosition } from './audio-player-clock'
+import type { SomeWords } from '../../design/language'
+import { keepBetween } from '../../device/keep-between'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { usePlayingPosition } from './clock'
 import {
   type AudioChapter,
   BUTTON_SIDE,
@@ -24,12 +24,9 @@ import {
   needsLowerRow,
   pickNextSpeed,
   readTimeLeft,
-} from './audio-player-rules'
-import { describePlace, type Scrub } from './audio-player-wave'
-import {
-  type AudioPlayerWords,
-  englishAudioPlayerWords,
-} from './audio-player-words'
+} from './rules'
+import { describePlace, type Scrub } from './wave'
+import { type AudioPlayerWords, englishAudioPlayerWords } from './words'
 
 export interface AudioPlayerProps {
   levels: readonly number[]

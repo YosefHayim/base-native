@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { Text } from '../words-and-labels/text'
-import { type NoResultsProps, useNoResults } from './no-results-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenMoment } from './screen-moment'
-import { ScreenRow, ScreenRowGroup } from './screen-row'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenButton } from '../screen-button'
+import { ScreenMoment } from '../screen-moment'
+import { ScreenRow, ScreenRowGroup } from '../screen-row'
+import { type NoResultsProps, useNoResults } from './parts'
 
 // Says that nothing was found, and offers ways on. Every way was tried before
 // it is offered, so none leads to nothing again.

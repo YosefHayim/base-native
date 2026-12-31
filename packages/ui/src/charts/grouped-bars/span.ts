@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import type { ChartWindow } from './chart-window'
+import { keepBetween } from '../../device/keep-between'
+import type { ChartWindow } from '../chart/window'
 
 // The first and the last place that is shown, counted from 0.
 export interface BarsSpan {

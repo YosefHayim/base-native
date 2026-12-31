@@ -1,5 +1,5 @@
 import { MILLISECONDS_IN_DAY } from '../dates-and-times/time-units'
-import type { IconName } from '../icons/icon'
+import type { IconName } from '../icons/icon/icon'
 
 export interface NotificationPerson {
   name: string

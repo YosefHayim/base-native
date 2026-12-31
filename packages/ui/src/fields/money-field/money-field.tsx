@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   MoneyBox,
   type MoneyFieldProps,
   MoneyInput,
   MoneySymbol,
-} from './money-field-parts'
+} from './parts'
 
 export function MoneyField(settings: MoneyFieldProps) {
   const styles = useStyles(createStyles)

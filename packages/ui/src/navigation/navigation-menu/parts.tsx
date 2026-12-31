@@ -18,16 +18,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useRowHeight } from '../hooks/use-row-height'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from '../overlays/floating-panel'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import {
+  CAN_LEAVE_PAGE_ALIVE,
+  FloatingPanel,
+} from '../../overlays/floating-panel/floating-panel'
 import {
   followTriggerKeys,
   type WindowPoint,
-} from '../overlays/floating-panel-page'
-import { findPressedButton } from '../overlays/floating-panel-rules'
+} from '../../overlays/floating-panel/page'
+import { findPressedButton } from '../../overlays/floating-panel/rules'
 
 export interface NavigationMenuProps {
   children: ReactNode

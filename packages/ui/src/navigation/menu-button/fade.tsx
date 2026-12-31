@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { MENU_CORNER } from './menu-button-thread'
+import { useDesign } from '../../design/design-provider'
+import { MENU_CORNER } from './thread'
 
 interface MenuFadeProps {
   side: 'top' | 'bottom'

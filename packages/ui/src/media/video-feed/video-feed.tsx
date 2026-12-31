@@ -1,24 +1,24 @@
 import { StyleSheet, View } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import type { FeedClip } from './video-feed-clip'
+} from '../../design/touchmade'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Entrance } from '../../motion/entrance/entrance'
+import type { FeedClip } from './clip'
 import {
   ClipPages,
   FeedArrowButton,
   type FeedArrowsState,
   type VideoFeedProps,
-} from './video-feed-parts'
+} from './parts'
 
-export type { FeedAction, FeedClip } from './video-feed-clip'
-export type { ClipState } from './video-feed-parts'
-export type { VideoFeedWords } from './video-feed-words'
+export type { FeedAction, FeedClip } from './clip'
+export type { ClipState } from './parts'
+export type { VideoFeedWords } from './words'
 
 interface ArrowButtonProps {
   icon: IconName

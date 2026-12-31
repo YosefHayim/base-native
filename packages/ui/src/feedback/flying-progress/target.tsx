@@ -8,26 +8,22 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
-import type { IconName } from '../icons/icon-registry'
-import { Text } from '../words-and-labels/text'
-import { useProgressRoom } from './flying-progress-parts'
-import { BrokenRing, ProgressRing, RING_SIDE } from './flying-progress-ring'
-import {
-  countJobs,
-  readBreakPercent,
-  readPercent,
-} from './flying-progress-rules'
-import { FinishedSeal, JobCountPlate } from './flying-progress-signs'
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Icon } from '../../icons/icon/icon'
+import type { IconName } from '../../icons/icon/registry'
+import { Text } from '../../words-and-labels/text/text'
+import { useProgressRoom } from './parts'
+import { BrokenRing, ProgressRing, RING_SIDE } from './ring'
+import { countJobs, readBreakPercent, readPercent } from './rules'
+import { FinishedSeal, JobCountPlate } from './signs'
 
 interface FlyingProgressTargetProps {
   // Where the result will be, such as "Downloads".

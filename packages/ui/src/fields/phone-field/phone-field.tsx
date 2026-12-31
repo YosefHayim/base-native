@@ -5,14 +5,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   PhoneBox,
   PhoneCountries,
   PhoneCountryButton,
   type PhoneFieldProps,
   PhoneInput,
-} from './phone-field-parts'
+} from './parts'
 
 export function PhoneField(settings: PhoneFieldProps) {
   const styles = useStyles(createStyles)

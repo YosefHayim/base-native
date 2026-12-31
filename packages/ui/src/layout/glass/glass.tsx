@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { GlassBox, type GlassProps } from './glass-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { GlassBox, type GlassProps } from './parts'
 
-export type { GlassLayout, GlassVariant } from './glass-parts'
+export type { GlassLayout, GlassVariant } from './parts'
 
 export function Glass({
   layout = 'card',

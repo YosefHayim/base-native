@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { TextareaInput, type TextareaProps } from './textarea-parts'
+import { drawFocusRing } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { TextareaInput, type TextareaProps } from './parts'
 
 export function Textarea(settings: TextareaProps) {
   const styles = useStyles(createStyles)

@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest'
-import { playFrames } from '../../tests/play-frames'
+import { playFrames } from '../../../tests/play-frames'
+import type { VoiceOrbState } from '../voice-orb/motion'
 import {
   createNeedleField,
   moveNeedles,
   type NeedleField,
   readRestingTurn,
-} from './compass-field-needles'
-import { drawNeedles, SHEET_SIDE } from './compass-field-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+} from './needles'
+import { drawNeedles, SHEET_SIDE } from './picture'
 
 const states: readonly VoiceOrbState[] = [
   'idle',

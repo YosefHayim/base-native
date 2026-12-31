@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'vitest'
 
-import { splitAtGaps } from './chart-curve'
-import { describeMoment } from './chart-moment'
+import { splitAtGaps } from './curve'
+import { describeMoment } from './moment'
 import {
   placeBars,
   placeDots,
   placePoints,
   writeLinePath,
   writeStepsPath,
-} from './chart-places'
-import { describeChartScale } from './chart-range'
+} from './places'
+import { describeChartScale } from './range'
 import {
   type ChartAxis,
   type ChartSeries,
@@ -19,7 +19,7 @@ import {
   readAmountX,
   readAmountY,
   type SeriesAmounts,
-} from './chart-scale'
+} from './scale'
 
 const size: PlotSize = {
   width: 240,

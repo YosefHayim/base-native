@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
-import { drawFocusRing, TOUCH_SIDE } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CHOICE_HEIGHT } from './month-picker-grid'
-import { SharedMonthPickerLooks } from './month-picker-looks'
-import { type MonthPickerProps, MonthPickerRoot } from './month-picker-parts'
+import { drawFocusRing, TOUCH_SIDE } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CHOICE_HEIGHT } from './grid'
+import { SharedMonthPickerLooks } from './looks'
+import { type MonthPickerProps, MonthPickerRoot } from './parts'
 
-export type { CalendarSpan } from './calendar-days'
-export type { MonthPickerMode } from './month-picker-words'
+export type { CalendarSpan } from '../calendar/days'
+export type { MonthPickerMode } from './words'
 
 export function MonthPicker(settings: MonthPickerProps) {
   const styles = useStyles(createStyles)

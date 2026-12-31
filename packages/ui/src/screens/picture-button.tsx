@@ -9,13 +9,13 @@ import {
 } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { FlyingPicture } from '../media/flying-picture'
+import { FlyingPicture } from '../media/flying-picture/flying-picture'
 import type { DrawnPerson } from '../people/people-description'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   type EditProfileWords,
   useEditProfileWords,
-} from './edit-profile-screen-words'
+} from './edit-profile-screen/words'
 import { ScreenPicture } from './screen-picture'
 
 interface PictureButtonProps {

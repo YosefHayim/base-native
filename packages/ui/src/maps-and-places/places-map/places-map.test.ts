@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { findLandSpans, isOnLand } from './land-spans'
+import { findLandSpans, isOnLand } from '../land-spans'
 import {
   dragCamera,
   findPoint,
@@ -13,7 +13,7 @@ import {
   projectPoint,
   type WorldPoint,
   zoomCamera,
-} from './places-map-camera'
+} from './camera'
 import {
   canGroupOpen,
   findPlacesInView,
@@ -21,8 +21,8 @@ import {
   type MapPlace,
   placeMarks,
   projectPlaces,
-} from './places-map-groups'
-import { listTiles } from './places-map-tiles'
+} from './groups'
+import { listTiles } from './tiles'
 
 const phone = { width: 390, height: 520 }
 const tiles = {

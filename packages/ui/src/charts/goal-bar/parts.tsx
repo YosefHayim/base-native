@@ -9,18 +9,19 @@ import {
 } from 'react-native'
 import Svg, { G } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import { listZeros, useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { MISSING_AMOUNT, writeKnownAmount } from './chart-amounts'
-import { ChartHeading } from './chart-heading'
-import { ReadingArea } from './chart-reading'
-import { type PlotSize, readAmountX } from './chart-scale'
-import { ChartSwatch } from './chart-swatch'
-import { guessWidth } from './chart-window'
+import { useDesign } from '../../design/design-provider'
+import { listZeros, useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { MISSING_AMOUNT, writeKnownAmount } from '../chart/amounts'
+import { ChartHeading } from '../chart/heading'
+import { ReadingArea } from '../chart/reading'
+import { type PlotSize, readAmountX } from '../chart/scale'
+import { ChartSwatch } from '../chart/swatch'
+import { guessWidth } from '../chart/window'
+import { useChartReader } from '../use-chart-reader'
 import {
   describeGoalMoment,
   type Goal,
@@ -29,9 +30,8 @@ import {
   mixGoalMoments,
   placeGoalBar,
   writeGoalShare,
-} from './goal-bar-measures'
-import { englishWords, type GoalBarWords } from './goal-bar-words'
-import { useChartReader } from './use-chart-reader'
+} from './measures'
+import { englishWords, type GoalBarWords } from './words'
 
 export interface GoalBarProps {
   label: string

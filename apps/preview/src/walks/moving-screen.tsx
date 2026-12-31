@@ -7,9 +7,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from 'touchmade/design-provider'
-import { canUseNativeDriver } from 'touchmade/native-driver'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
+import { useRightToLeft } from 'touchmade/parts/use-right-to-left'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
-import { useRightToLeft } from 'touchmade/use-right-to-left'
 
 import { focusScreen } from './screen-focus'
 import {

@@ -5,17 +5,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { ButtonStatus } from '../buttons/status-button'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useVibration } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { useDevicesNow } from './signed-in-devices-now'
+import type { ButtonStatus } from '../../buttons/status-button/status-button'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useVibration } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useMovedRowGuard } from '../../hooks/use-moved-row-guard'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type SignOutTarget, useDeviceSignOut } from '../use-device-sign-out'
+import { useDevicesNow } from './now'
 import {
   findDevice,
   hasKnownPlace,
@@ -23,12 +24,8 @@ import {
   type SignedInDevice,
   writeAppAndPlace,
   writeLastActive,
-} from './signed-in-devices-rules'
-import {
-  englishSignedInDevicesWords,
-  type SignedInDevicesWords,
-} from './signed-in-devices-words'
-import { type SignOutTarget, useDeviceSignOut } from './use-device-sign-out'
+} from './rules'
+import { englishSignedInDevicesWords, type SignedInDevicesWords } from './words'
 
 export interface SignedInDevicesProps {
   devices: readonly SignedInDevice[]

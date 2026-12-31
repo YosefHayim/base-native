@@ -1,21 +1,21 @@
 import { useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SharedWords } from '../design/language'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { StepTrayCard, type StepTrayStep } from './step-tray-card'
+import { useVibration } from '../../design/design-provider'
+import type { SharedWords } from '../../design/language'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { StepTrayCard, type StepTrayStep } from './card'
 import {
   findStepIndex,
   isSecondTap,
   pickEarlierStepId,
   pickNextStepId,
-} from './step-tray-rules'
-import { StepTrayWindow } from './step-tray-window'
+} from './rules'
+import { StepTrayWindow } from './window'
 
-export type { StepTrayStep } from './step-tray-card'
+export type { StepTrayStep } from './card'
 
 // Over the app, or standing in the page like any other card.
 export type StepTrayLayout = 'window' | 'page'
@@ -37,7 +37,7 @@ const englishWords = {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     stepTray: StepTrayWords
   }

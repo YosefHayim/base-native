@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import type { MapPoint } from './location-picker-points'
+import { keepBetween } from '../../device/keep-between'
+import type { MapPoint } from '../location-picker/points'
 
 // The whole world is one square, from 0 to 1 in both directions. This is Web
 // Mercator, the drawing that nearly all map pictures use.

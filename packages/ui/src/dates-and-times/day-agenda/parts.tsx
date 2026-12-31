@@ -9,19 +9,19 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { Announcement } from '../device/announcement'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { AgendaBlock, readKeySteps } from './day-agenda-block'
+import type { SomeWords } from '../../design/language'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { Announcement } from '../../device/announcement'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { AgendaBlock, readKeySteps } from './block'
 import {
   type EventCarry,
   type EventDrag,
   type EventHandle,
   useAgendaDrag,
-} from './day-agenda-drag'
-import { useDayAgendaLooks } from './day-agenda-looks'
+} from './drag'
+import { useDayAgendaLooks } from './looks'
 import {
   type AgendaEvent,
   type AgendaTimes,
@@ -38,8 +38,8 @@ import {
   readPressedTime,
   readSlotEnd,
   writeTime,
-} from './day-agenda-places'
-import { type AgendaWords, englishWords } from './day-agenda-words'
+} from './places'
+import { type AgendaWords, englishWords } from './words'
 
 export type DayAgendaSize = 'sm' | 'md' | 'lg'
 

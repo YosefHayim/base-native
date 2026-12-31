@@ -2,24 +2,24 @@
 import { type ReactNode, useContext, useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import type { ButtonStatus } from '../buttons/status-button'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useSpring } from '../hooks/use-spring'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import type { EntrancePreset } from '../motion/entrance'
-import { SharedCloseMenu } from '../overlays/panel-menu'
-import { PanelRow } from '../overlays/panel-row'
+import type { ButtonStatus } from '../../buttons/status-button/status-button'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { useSpring } from '../../hooks/use-spring'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { SharedCloseMenu } from '../../overlays/panel-menu'
+import { PanelRow } from '../../overlays/panel-row'
 import {
   findNextState,
   findStatePlace,
   type ProfileHeaderState,
   readStepFill,
   readTrackEnd,
-} from './profile-header-states'
-import { englishWords, type ProfileHeaderWords } from './profile-header-words'
+} from './states'
+import { englishWords, type ProfileHeaderWords } from './words'
 
 export type { ProfileHeaderState }
 

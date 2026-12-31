@@ -10,17 +10,17 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Direction } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { SharedDirection } from '../design/shared-direction'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { AnimatedText, Text } from '../words-and-labels/text'
-import { Phrase } from './confidence-text-phrase'
+import { Button } from '../../buttons/button/button'
+import type { Direction } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { SharedDirection } from '../../design/shared-direction'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { AnimatedText, Text } from '../../words-and-labels/text/text'
+import { Phrase } from './phrase'
 import {
   readConfidence,
   readTextDirection,
@@ -28,10 +28,10 @@ import {
   Thread,
   ThreadLayer,
   useMovingNumber,
-} from './confidence-text-threads'
+} from './threads'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     confidenceText: ConfidenceTextWords
   }

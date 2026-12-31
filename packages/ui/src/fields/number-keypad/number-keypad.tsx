@@ -5,7 +5,7 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   BottomStartKey,
   DeleteKey,
@@ -13,7 +13,7 @@ import {
   KeypadBox,
   KeypadRow,
   type NumberKeypadProps,
-} from './number-keypad-parts'
+} from './parts'
 
 export {
   type KeypadExtraKey,
@@ -21,7 +21,7 @@ export {
   type KeypadRules,
   type KeypadSize,
   typeOnKeypad,
-} from './number-keypad-parts'
+} from './parts'
 
 export function NumberKeypad(settings: NumberKeypadProps) {
   const styles = useStyles(createStyles)

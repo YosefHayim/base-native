@@ -5,16 +5,16 @@ import {
   View,
 } from 'react-native'
 
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
 import {
   describeWebLink,
   openOnPhone,
   opensBesidePage,
-} from '../navigation/menu-button-link'
-import { Text } from '../words-and-labels/text'
-import type { MapTiles } from './places-map-tiles'
+} from '../../navigation/menu-button/link'
+import { Text } from '../../words-and-labels/text/text'
+import type { MapTiles } from './tiles'
 
 interface PlacesMapCreditProps {
   tiles: MapTiles

@@ -1,8 +1,8 @@
 import Svg, { Path } from 'react-native-svg'
-import { mixAmounts, useGlide } from '../hooks/use-glide'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
+import { mixAmounts, useGlide } from '../../hooks/use-glide'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
 
 interface PlayPauseMarkProps {
   playing: boolean

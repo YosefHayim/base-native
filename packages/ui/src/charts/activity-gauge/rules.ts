@@ -1,4 +1,4 @@
-import { writeKnownAmount } from './chart-amounts'
+import { writeKnownAmount } from '../chart/amounts'
 
 export interface ActivityGaugeRing {
   amount: number

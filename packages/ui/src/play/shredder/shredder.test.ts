@@ -6,7 +6,7 @@ import {
   isShreddedWhenReleased,
   readFedLength,
   readPulledWay,
-} from './shredder-rules'
+} from './rules'
 
 const DOCUMENT_HEIGHT = 200
 

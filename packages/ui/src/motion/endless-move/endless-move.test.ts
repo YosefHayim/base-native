@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { EndlessMove } from './endless-move'
-import type { MoveStop } from './endless-move-stops'
+import type { MoveStop } from './stops'
 
 const phone = vi.hoisted(function createPhone() {
   return {

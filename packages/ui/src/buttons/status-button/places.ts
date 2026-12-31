@@ -1,5 +1,5 @@
-import { LIQUID_FEEL, type LiquidBox } from '../motion/liquid-body'
-import { moveSpring, type Spring } from '../motion/moving-marker-shape'
+import { LIQUID_FEEL, type LiquidBox } from '../../motion/liquid-body'
+import { moveSpring, type Spring } from '../../motion/moving-marker-shape'
 import {
   type ButtonBox,
   isSpringThere,
@@ -8,7 +8,7 @@ import {
   readSize,
   showAfter,
   standAt,
-} from './press-movements/liquid-places'
+} from '../press-movements/liquid/places'
 
 export type ButtonStatus = 'idle' | 'loading' | 'done' | 'failed'
 

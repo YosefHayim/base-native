@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readSwitchPlaces, readSwitchShare } from './switch-places'
+import { readSwitchPlaces, readSwitchShare } from './places'
 
 const track = { trackWidth: 36, thumbSide: 16, inset: 2 }
 

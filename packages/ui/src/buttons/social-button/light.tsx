@@ -9,7 +9,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import type { AskedGlow } from './social-button-glow'
+import type { AskedGlow } from './glow'
 
 export type BrandLights = readonly [string, ...string[]]
 

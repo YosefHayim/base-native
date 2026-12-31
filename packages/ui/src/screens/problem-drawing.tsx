@@ -1,12 +1,12 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 
 import { useDesign } from '../design/touchmade'
-import { Icon } from '../icons/icon'
+import { Icon } from '../icons/icon/icon'
 import {
   Illustration,
   type IllustrationSubject,
-} from '../illustrations/illustration'
-import type { ProblemKind } from './problem-screen-words'
+} from '../illustrations/illustration/illustration'
+import type { ProblemKind } from './problem-screen/words'
 
 interface ProblemDrawingProps {
   kind: ProblemKind

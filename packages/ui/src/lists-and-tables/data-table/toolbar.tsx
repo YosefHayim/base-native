@@ -8,31 +8,23 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { FilterClause } from '../choices/filter-bar'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { SearchBar } from '../fields/search-bar'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import {
-  ChoiceLine,
-  ColumnFilter,
-  findFilter,
-} from './data-table-column-filter'
-import { PanelLine, TablePanel } from './data-table-panel'
-import {
-  countChosen,
-  type DataTableFilter,
-  writeDayInWords,
-} from './data-table-rules'
+import { FilterClause } from '../../choices/filter-bar/filter-bar'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { SearchBar } from '../../fields/search-bar/search-bar'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { ChoiceLine, ColumnFilter, findFilter } from './column-filter'
+import { PanelLine, TablePanel } from './panel'
+import { countChosen, type DataTableFilter, writeDayInWords } from './rules'
 import {
   type DataTableAction,
   type DataTableState,
   readId,
   useDataTable,
-} from './data-table-state'
-import { sayFilter } from './data-table-words'
+} from './state'
+import { sayFilter } from './words'
 
 interface TablePartProps {
   style?: StyleProp<ViewStyle>

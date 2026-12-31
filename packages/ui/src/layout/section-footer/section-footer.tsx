@@ -6,20 +6,20 @@ import {
   View,
 } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { StatusButton } from '../buttons/status-button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
-import { UndoIcon } from '../icons/single/undo-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { RisingWindow } from './rising-window'
-import { listChangeLabels } from './section-footer-changes'
+import { Button } from '../../buttons/button/button'
+import { StatusButton } from '../../buttons/status-button/status-button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { CheckMark } from '../../icons/check-mark'
+import { Icon } from '../../icons/icon/icon'
+import { ChevronUpIcon } from '../../icons/single/chevron-up-glyph'
+import { UndoIcon } from '../../icons/single/undo-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { RisingWindow } from '../rising-window'
+import { listChangeLabels } from './changes'
 import {
   type SectionFooterChange,
   type SectionFooterProps,
@@ -27,10 +27,10 @@ import {
   useReadingArrow,
   useSectionFooter,
   useSectionFooterWords,
-} from './section-footer-parts'
+} from './parts'
 
-export type { SectionFooterChange } from './section-footer-parts'
-export { englishWords } from './section-footer-words'
+export type { SectionFooterChange } from './parts'
+export { englishWords } from './words'
 
 // Nobody has to remember what they touched: the bar rises with the first change,
 // shows it from old to new, and takes back any one of them.

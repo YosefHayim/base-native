@@ -6,23 +6,23 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { Spinner } from '../feedback/spinner'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
-import { ScreenField } from '../screens/screen-field'
-import { Text } from '../words-and-labels/text'
-import { type AddressRowElement, AddressSearchRow } from './address-search-row'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { SearchIcon } from '../../icons/single/search-glyph'
+import { ScreenField } from '../../screens/screen-field'
+import { Text } from '../../words-and-labels/text/text'
+import { type AddressRowElement, AddressSearchRow } from './row'
 import {
   type Address,
   type AddressSuggestion,
   fillAddress,
   readNextRow,
   splitTypedUnit,
-} from './address-search-rules'
+} from './rules'
 
 export interface AddressSearchBoxWords {
   byHand: string

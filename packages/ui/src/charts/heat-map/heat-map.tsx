@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from '../chart/axis'
 import {
   HeatMapColumnNames,
   HeatMapGrid,
@@ -15,9 +15,9 @@ import {
   HeatMapTouch,
   HeatSwatch,
   type ReadCell,
-} from './heat-map-parts'
+} from './parts'
 
-export type { HeatValue } from './heat-map-scale'
+export type { HeatValue } from './scale'
 
 // A row is as high as a cell is wide, between these two.
 const LOWEST_ROW = 20

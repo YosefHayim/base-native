@@ -9,15 +9,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign, useVibration } from '../design/design-provider'
-import { useSpokenLabel } from '../fields/field-words'
-import { useArrowKeys } from '../hooks/use-arrow-keys'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
-import { Text } from '../words-and-labels/text'
-import { ONLY_SHOWN } from './only-shown'
+import { useDesign, useVibration } from '../../design/design-provider'
+import { useSpokenLabel } from '../../fields/field/words'
+import { useArrowKeys } from '../../hooks/use-arrow-keys'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import {
+  TravellingMarkRoom,
+  useMarkStop,
+} from '../../motion/travelling-mark/travelling-mark'
+import { Text } from '../../words-and-labels/text/text'
+import { ONLY_SHOWN } from '../only-shown'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 

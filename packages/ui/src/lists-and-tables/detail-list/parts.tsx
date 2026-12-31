@@ -9,17 +9,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { copyText } from '../device/copy-text'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { readTextDirection } from '../motion/moving-number-text'
-import { Text } from '../words-and-labels/text'
-import {
-  type DetailListWords,
-  englishDetailListWords,
-} from './detail-list-words'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { copyText } from '../../device/copy-text'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { readTextDirection } from '../../motion/moving-number/text'
+import { Text } from '../../words-and-labels/text/text'
+import { type DetailListWords, englishDetailListWords } from './words'
 
 export interface Detail {
   label: string

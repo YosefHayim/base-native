@@ -4,7 +4,7 @@ import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { CouponField } from 'touchmade/coupon-field'
-import { ScreenField } from 'touchmade/screen-field'
+import { ScreenField } from 'touchmade/parts/screen-field'
 
 import copy from '@/copy/coupon-field.json'
 import { CouponFieldExamples } from '@/examples/shop/coupon-field-examples'

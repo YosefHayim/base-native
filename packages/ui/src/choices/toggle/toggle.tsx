@@ -1,15 +1,15 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   ToggleButton,
   ToggleLabel,
   type ToggleProps,
   type ToggleSize,
   type ToggleVariant,
-} from './toggle-parts'
+} from './parts'
 
-export { pickTogglePressed, type ToggleFace } from './toggle-parts'
+export { pickTogglePressed, type ToggleFace } from './parts'
 
 export function Toggle({
   variant = 'default',

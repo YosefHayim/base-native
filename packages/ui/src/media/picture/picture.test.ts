@@ -5,7 +5,7 @@ import {
   pickArrivalMilliseconds,
   pickPixelSize,
   placePicture,
-} from './picture-rules'
+} from './rules'
 
 const MIDDLE = { x: 0.5, y: 0.5 }
 

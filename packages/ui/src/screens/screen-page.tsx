@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { ScreenFrame, type ScreenFrameProps } from './screen-frame'
 
 // A whole page that starts at its top: the way back, a title and your areas.

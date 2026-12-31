@@ -12,7 +12,7 @@ import {
   readFirstYearOnPage,
   readPageMovement,
   turnPage,
-} from './calendar-periods'
+} from './periods'
 
 const may = new Date(2027, 4, 1)
 const mayDays: CalendarPage = { view: 'days', month: may }

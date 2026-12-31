@@ -5,14 +5,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { type BackupCodesProps, useBackupCodes } from './backup-codes-parts'
-import { ProblemLine } from './order-screen-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import { RecoveryCodes } from './two-factor-screen-key'
+} from '../../design/touchmade'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { ProblemLine } from '../order-screen-parts'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import { RecoveryCodes } from '../two-factor-screen/key'
+import { type BackupCodesProps, useBackupCodes } from './parts'
 
 // The page with the codes that are shown once: copy them, save them, go on.
 export function BackupCodes(settings: BackupCodesProps) {

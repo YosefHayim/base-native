@@ -1,8 +1,8 @@
 import { Animated, StyleSheet, View } from 'react-native'
 
-import { followClock, useLoadingClock } from './social-button-clock'
-import { type LoadingSceneProps, PlateSurface } from './social-button-light'
-import { easeShare, measurePassed } from './social-button-path'
+import { followClock, useLoadingClock } from './clock'
+import { type LoadingSceneProps, PlateSurface } from './light'
+import { easeShare, measurePassed } from './path'
 
 // The two strokes of the letter X: one drawn as an outline, one as a line. They
 // come from both sides and cross in the middle.

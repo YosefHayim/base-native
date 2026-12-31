@@ -5,7 +5,7 @@ import {
   placeFlags,
   placeSegments,
   readInitials,
-} from './bill-splitter-places'
+} from './places'
 import {
   fitShares,
   isSplitEvenly,
@@ -16,7 +16,7 @@ import {
   splitEvenly,
   sumOf,
   writeSharesById,
-} from './bill-splitter-shares'
+} from './shares'
 
 const dinner = [5240, 4480, 4820, 4100]
 

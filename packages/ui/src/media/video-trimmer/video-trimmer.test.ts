@@ -9,7 +9,7 @@ import {
   pickPlayStart,
   readFineness,
   writeTime,
-} from './video-trimmer-rules'
+} from './rules'
 
 const LIMITS = { duration: 30, frameRate: 30, minLength: 2, maxLength: 15 }
 const RANGE = { start: 5, end: 12 }

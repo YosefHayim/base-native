@@ -8,10 +8,10 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
+import { type Design, drawFocusRing } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { WarningIcon } from '../icons/single/warning-glyph'
-import { Text, TextInput } from '../words-and-labels/text'
+import { Text, TextInput } from '../words-and-labels/text/text'
 
 interface ScreenFieldProps extends TextInputProps {
   label: string

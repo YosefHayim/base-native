@@ -6,10 +6,14 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { countFittingChips, type MultiSelectOption } from './multi-select-rules'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { countFittingChips, type MultiSelectOption } from './rules'
 
 interface ChosenChipsProps {
   chosenOptions: readonly MultiSelectOption[]

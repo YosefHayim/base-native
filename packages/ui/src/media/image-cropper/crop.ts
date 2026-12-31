@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 // Turn the photo by `turn` degrees first. The other four are shares of the
 // turned photo: 0.25 is a quarter of its width or height.

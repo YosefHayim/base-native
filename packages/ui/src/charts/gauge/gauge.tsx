@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { readAreaColor, readAreaStep } from './gauge-drawing'
+} from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { readAreaColor, readAreaStep } from './drawing'
 import {
   GaugeFace,
   GaugeMeter,
@@ -18,10 +18,10 @@ import {
   GaugeValue,
   placeReading,
   useGauge,
-} from './gauge-parts'
+} from './parts'
 
-export type { GaugeArea, GaugeLayout, GaugeVariant } from './gauge-dial'
-export type { GaugeMark, GaugeSize } from './gauge-parts'
+export type { GaugeArea, GaugeLayout, GaugeVariant } from './dial'
+export type { GaugeMark, GaugeSize } from './parts'
 
 // The numbers at the ends of a whole dial reach lower than its ring.
 const SIZES = {

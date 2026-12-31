@@ -1,4 +1,4 @@
-import { MILLISECONDS_IN_DAY, MINUTES_IN_DAY } from './time-units'
+import { MILLISECONDS_IN_DAY, MINUTES_IN_DAY } from '../time-units'
 
 export type CalendarEventVariant = 'default' | 'primary' | 'outline'
 

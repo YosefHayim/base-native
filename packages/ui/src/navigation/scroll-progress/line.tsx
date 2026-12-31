@@ -5,17 +5,14 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { placePieces, type ReadSection } from './scroll-progress-rules'
-import {
-  type ScrollProgressTrack,
-  useReadingNow,
-} from './scroll-progress-track'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { placePieces, type ReadSection } from './rules'
+import { type ScrollProgressTrack, useReadingNow } from './track'
 
 interface ScrollProgressLineProps {
   track: ScrollProgressTrack

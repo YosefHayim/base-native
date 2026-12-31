@@ -1,18 +1,22 @@
 import { StyleSheet } from 'react-native'
 
-import { useDesign } from '../design/touchmade'
-import { readButtonHeight, useButtonPlate, usePressMovement } from './button'
-import { joinableControls } from './button-joint'
+import { useDesign } from '../../design/touchmade'
+import {
+  readButtonHeight,
+  useButtonPlate,
+  usePressMovement,
+} from '../button/button'
+import { joinableControls } from '../button/joint'
+import { StatusButton } from '../status-button/status-button'
 import {
   ConfirmAnswers,
   ConfirmButtonBox,
   type ConfirmButtonProps,
   useConfirmButton,
   WaitingButton,
-} from './confirm-button-parts'
-import { StatusButton } from './status-button'
+} from './parts'
 
-export type { ConfirmButtonWords } from './confirm-button-words'
+export type { ConfirmButtonWords } from './words'
 
 // A button that asks once more before it runs. A yes nearly always starts some
 // work, so it stands on StatusButton and can show how that goes.

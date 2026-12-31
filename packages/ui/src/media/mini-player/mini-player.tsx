@@ -11,32 +11,26 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
+import { drawInsideRing } from '../../design/inside-ring'
+import type { SomeWords } from '../../design/language'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { PlayPauseMark, TrackMark } from './audio-player-marks'
-import { PlayingDirection } from './audio-player-wave'
-import {
-  BarProgress,
-  FocusEdge,
-  focusOn,
-  Glow,
-  PanelButton,
-} from './mini-player-parts'
+} from '../../design/touchmade'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { PlayPauseMark, TrackMark } from '../audio-player/marks'
+import { PlayingDirection } from '../audio-player/wave'
+import { BarProgress, FocusEdge, focusOn, Glow, PanelButton } from './parts'
 import {
   BAR_BUTTONS_WIDTH,
   BAR_HEIGHT,
@@ -45,7 +39,7 @@ import {
   readGrowth,
   type StageSize,
   shouldBeOpen,
-} from './mini-player-places'
+} from './places'
 
 interface MiniPlayerWords {
   lyrics: string
@@ -57,7 +51,7 @@ interface MiniPlayerWords {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     miniPlayer: MiniPlayerWords
   }

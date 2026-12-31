@@ -7,7 +7,7 @@ import {
   readPiecePlace,
   splitSentence,
   writeSpokenSentence,
-} from './rotating-words-sentence'
+} from './sentence'
 
 describe('the sentence', function describeSentence() {
   test('it can break between any two words', function splitsWords() {

@@ -1,21 +1,21 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type SavedCardsProps,
   SavedCardsUndoTimes,
   useSavedCards,
-} from './saved-cards-parts'
-import { SavedCardsRemovedRow } from './saved-cards-removed-row'
-import { SavedCardsAddRow, SavedCardsRow } from './saved-cards-row'
+} from './parts'
+import { SavedCardsRemovedRow } from './removed-row'
+import { SavedCardsAddRow, SavedCardsRow } from './row'
 
-export type { SavedCardsWords } from './saved-cards-parts'
-export type { SavedCard } from './saved-cards-rules'
+export type { SavedCardsWords } from './parts'
+export type { SavedCard } from './rules'
 
 export function SavedCards(settings: SavedCardsProps) {
   const styles = useStyles(createStyles)

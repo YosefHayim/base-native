@@ -10,9 +10,9 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import { FOIL_SIZE } from './scratch-card-grid'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import { FOIL_SIZE } from './grid'
 
 export type ScratchCardVariant = 'secondary' | 'primary'
 

@@ -4,7 +4,7 @@ import {
   describeWriters,
   englishTypingDotsWords,
   listDotMoments,
-} from './typing-dots-words'
+} from './words'
 
 describe('typing dots', function typingDotsRules() {
   it('names up to two people and counts the others', function names() {

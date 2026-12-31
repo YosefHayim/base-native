@@ -13,15 +13,15 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import { readCenteredOffset } from '../choices/centered-offset'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { readCenteredOffset } from '../../choices/centered-offset'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   type MarkerFrame,
   readFrameCenter,
-} from '../motion/moving-marker-shape'
+} from '../../motion/moving-marker-shape'
 
 interface TabsLaneProps {
   children: ReactNode

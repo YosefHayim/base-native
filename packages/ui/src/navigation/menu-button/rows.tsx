@@ -8,17 +8,17 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Direction } from '../design/direction'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { EDGE_ROOM, MenuFade } from './menu-button-fade'
+import type { Direction } from '../../design/direction'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { EDGE_ROOM, MenuFade } from './fade'
 import {
   type MenuPlace,
   placeOnStage,
   ROWS_PADDING,
   readEdgeFades,
   readRowLight,
-} from './menu-button-places'
-import { glide, MENU_CORNER, type ThreadPicture } from './menu-button-thread'
+} from './places'
+import { glide, MENU_CORNER, type ThreadPicture } from './thread'
 
 export type RowHeights = Readonly<Record<number, number>>
 

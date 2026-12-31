@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
-import { useAnimatedValue } from '../hooks/use-animated-value'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { MovingPath } from '../moving-drawing'
 import {
   type GlowLightProps,
   type GlowLine,
   GlowSheet,
   listGlowLines,
-} from './glow-border-strokes'
-import { MovingPath } from './moving-drawing'
+} from './strokes'
 
 export function GlowLight({
   box,

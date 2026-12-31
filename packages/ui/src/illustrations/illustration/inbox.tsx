@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   BARREL,
   DOOR,
@@ -16,21 +16,21 @@ import {
   POST_SHADE,
   POST_SIDE,
   SHADOW,
-} from './illustration-inbox-outlines'
-import { GroundShadow, Surface } from './illustration-light'
+} from './inbox-outlines'
+import { GroundShadow, Surface } from './light'
 import {
   type Moves,
   readShare,
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const FLAG_PIN = { x: 162.8, y: 121 }
 const DOOR_FOLD = { x: 112.4, y: 154.9 }

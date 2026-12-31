@@ -6,7 +6,7 @@ import {
   pressCategory,
   readPickedPart,
   readTreeMove,
-} from './category-tree-rules'
+} from './rules'
 
 const shoes: Category = {
   id: 'shoes',

@@ -7,7 +7,7 @@ import {
   listStickyChildren,
   readHeaderPush,
   readSectionLetter,
-} from './section-list-places'
+} from './places'
 
 const sections = [
   { id: 'a', title: 'A', rows: [{ id: '1', title: 'Amara' }] },

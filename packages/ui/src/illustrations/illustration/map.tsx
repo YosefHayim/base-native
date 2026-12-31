@@ -1,7 +1,7 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from './light'
 import {
   FOLD_LINES,
   LIT_FOLDS,
@@ -15,19 +15,14 @@ import {
   SHADED_FOLDS,
   SHADOW,
   SIDE_ROADS,
-} from './illustration-map-outlines'
-import {
-  type Moves,
-  readJump,
-  readShare,
-  readSwing,
-} from './illustration-motion'
+} from './map-outlines'
+import { type Moves, readJump, readShare, readSwing } from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const PIN_TIP = { x: 150.8, y: 146.6 }
 const MAP_FOOT = { x: 131, y: 188 }

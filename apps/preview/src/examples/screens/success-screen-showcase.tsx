@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ScreenButton } from 'touchmade/screen-button'
-import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenButton } from 'touchmade/parts/screen-button'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
 import { SuccessScreen } from 'touchmade/success-screen'
 
 import copy from '@/copy/success-screen.json'

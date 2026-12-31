@@ -6,9 +6,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Slider } from '../sliders/slider'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Slider } from '../../sliders/slider/slider'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ColorFormatLabels,
   ColorPickerBox,
@@ -19,14 +19,14 @@ import {
   SwatchButtons,
   useAlphaSlider,
   useHueSlider,
-} from './color-picker-parts'
+} from './parts'
 
 export {
   type ColorChannels,
   type ColorSwatch,
   formatColor,
   readRgbFromHsl,
-} from './color-picker-parts'
+} from './parts'
 
 interface ColorPickerFieldProps {
   style?: StyleProp<ViewStyle>

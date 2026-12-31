@@ -8,28 +8,28 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign, useVibration } from '../design/design-provider'
-import { writeLabelId } from '../design/spoken-name'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useSpokenLabel } from '../fields/field-words'
-import { useMarkerDrag } from '../hooks/use-marker-drag'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MarkerLane, MarkerPlate, useMarkerPose } from '../motion/moving-marker'
+import { useDesign, useVibration } from '../../design/design-provider'
+import { writeLabelId } from '../../design/spoken-name'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useSpokenLabel } from '../../fields/field/words'
+import { useMarkerDrag } from '../../hooks/use-marker-drag'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import {
+  MarkerLane,
+  MarkerPlate,
+  useMarkerPose,
+} from '../../motion/moving-marker'
 import {
   type MarkerGoal,
   readFrameCenter,
   readHeldGoal,
   readRestingGoal,
-} from '../motion/moving-marker-shape'
-import { ONLY_SHOWN } from './only-shown'
-import {
-  readSwitchPlaces,
-  readSwitchShare,
-  type SwitchPlaces,
-} from './switch-places'
-import { useThumbSlide } from './switch-slide'
+} from '../../motion/moving-marker-shape'
+import { ONLY_SHOWN } from '../only-shown'
+import { readSwitchPlaces, readSwitchShare, type SwitchPlaces } from './places'
+import { useThumbSlide } from './slide'
 
 export type SwitchSize = 'md' | 'sm'
 

@@ -2,8 +2,8 @@
 import { useLayoutEffect, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { EntrancePreset } from '../motion/entrance'
-import type { FieldKind } from './text-field'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { FieldKind } from '../text-field/text-field'
 
 export type MaskKind = 'phone' | 'date' | 'card'
 

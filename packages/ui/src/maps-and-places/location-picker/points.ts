@@ -1,4 +1,4 @@
-import { FULL_TURN_DEGREES } from '../motion/angles'
+import { FULL_TURN_DEGREES } from '../../motion/angles'
 
 export interface MapPoint {
   latitude: number

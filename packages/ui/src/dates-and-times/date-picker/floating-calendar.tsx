@@ -1,9 +1,9 @@
 import type { ReactNode, RefObject } from 'react'
 import type { ViewInstance } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { readDayGridSize } from './calendar-day-grid'
-import { useDatePickerLooks } from './date-picker-looks'
+import { useDesign } from '../../design/design-provider'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { readDayGridSize } from '../calendar/day-grid'
+import { useDatePickerLooks } from './looks'
 
 interface FloatingCalendarProps {
   anchorRef: RefObject<ViewInstance | null>

@@ -1,7 +1,7 @@
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { splitSearchedText } from './highlight-text-rules'
-import { Text } from './text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../text/text'
+import { splitSearchedText } from './rules'
 
 export type HighlightVariant = 'marker' | 'quiet'
 

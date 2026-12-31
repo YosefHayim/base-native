@@ -1,6 +1,6 @@
-import type { Design } from '../design/design'
-import { mixColors } from '../design/mix-colors'
-import { BACK_TONES, FRONT_TONES } from './folded-paper-picture'
+import type { Design } from '../../design/design/design'
+import { mixColors } from '../../design/mix-colors'
+import { BACK_TONES, FRONT_TONES } from './picture'
 
 interface PaperTone {
   paper: string

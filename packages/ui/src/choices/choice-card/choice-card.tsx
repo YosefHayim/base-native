@@ -5,8 +5,8 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ChoiceCardBox,
   ChoiceCardEdge,
@@ -14,9 +14,9 @@ import {
   ChoiceCardList,
   ChoiceCardMark,
   type ChoiceCardProps,
-} from './choice-card-parts'
+} from './parts'
 
-export type { Choice } from './choice-card-parts'
+export type { Choice } from './parts'
 
 export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
   const styles = useStyles(createStyles)

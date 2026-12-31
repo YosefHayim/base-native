@@ -1,8 +1,8 @@
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
 
-import type { AvatarColors } from './avatar-drawing-colors'
-import { WORLD_PLACES, type WorldLand } from './avatar-worlds-drawing'
-import { chooseWorld, findSunPlace } from './avatar-worlds-scene'
+import type { AvatarColors } from './drawing-colors'
+import { WORLD_PLACES, type WorldLand } from './worlds-drawing'
+import { chooseWorld, findSunPlace } from './worlds-scene'
 
 interface WorldDrawingProps {
   personName: string

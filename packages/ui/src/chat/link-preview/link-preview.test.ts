@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { canOpenAddress, readSiteName } from './link-preview-address'
+import { canOpenAddress, readSiteName } from './address'
 
 describe('the site a link leads to', function siteOfLink() {
   it('is the short name without the rest of the address', function short() {

@@ -16,31 +16,28 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useWeekSwipe } from '../dates-and-times/week-strip-swipe'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { CardInDepth } from './deep-carousel-card'
+import { useWeekSwipe } from '../../dates-and-times/week-strip/swipe'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { CardInDepth } from './card'
 import {
   followSwipe,
   keepInCards,
   readCardWidth,
   readKeyedCard,
   readSwipedCard,
-} from './deep-carousel-places'
-import {
-  type DeepCarouselWords,
-  englishDeepCarouselWords,
-} from './deep-carousel-words'
+} from './places'
+import { type DeepCarouselWords, englishDeepCarouselWords } from './words'
 
 export interface DeepCarouselProps {
   label: string

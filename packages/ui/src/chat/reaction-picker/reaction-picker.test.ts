@@ -7,7 +7,7 @@ import {
   placeRow,
   ROW_HEIGHT,
   readSlotMiddle,
-} from './reaction-picker-rules'
+} from './rules'
 
 const screen = { width: 390, height: 800 }
 const message = { x: 16, y: 400, width: 358, height: 60 }

@@ -9,12 +9,16 @@ import {
   View,
 } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { Direction } from '../design/direction'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { Direction } from '../../design/direction'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
 import type { Confidence, ConfidencePart } from './confidence-text'
 
 export interface TextLine {

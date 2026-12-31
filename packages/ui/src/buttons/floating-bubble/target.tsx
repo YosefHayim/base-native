@@ -1,15 +1,15 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { mix } from '../motion/growing-shape'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { mix } from '../../motion/growing-shape'
 import {
   isSpringStill,
   moveSpring,
   type Spring,
-} from '../motion/moving-marker-shape'
-import type { BubblePoint } from './floating-bubble-rules'
+} from '../../motion/moving-marker-shape'
+import type { BubblePoint } from './rules'
 
 interface FloatingBubbleTargetProps {
   isShown: boolean

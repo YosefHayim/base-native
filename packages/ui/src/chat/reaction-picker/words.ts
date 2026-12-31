@@ -1,4 +1,4 @@
-import type { ReactionChoice } from './reaction-picker-row'
+import type { ReactionChoice } from './row'
 
 export const englishReactionWords = {
   // Only heard, with a screen reader.
@@ -14,7 +14,7 @@ export const englishReactionWords = {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     reactionPicker: typeof englishReactionWords
   }

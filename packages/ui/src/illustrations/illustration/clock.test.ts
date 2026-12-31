@@ -5,7 +5,7 @@ import { Illustration, IllustrationIcon } from './illustration'
 
 const person = { wantsLessMotion: false, hasScrolledAway: false }
 
-vi.mock('../hooks/use-reduced-motion', function answerForThePerson() {
+vi.mock('../../hooks/use-reduced-motion', function answerForThePerson() {
   return {
     useReducedMotion: function readChoice() {
       return person.wantsLessMotion
@@ -13,7 +13,7 @@ vi.mock('../hooks/use-reduced-motion', function answerForThePerson() {
   }
 })
 
-vi.mock('./illustration-on-screen', function answerForThePage() {
+vi.mock('./on-screen', function answerForThePage() {
   return {
     useIsOnScreen: function readPlace() {
       return person.hasScrolledAway == false

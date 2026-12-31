@@ -1,5 +1,5 @@
-import { MINUTES_IN_HOUR } from './time-units'
-import { addDays, readDayKey } from './week-strip-days'
+import { MINUTES_IN_HOUR } from '../time-units'
+import { addDays, readDayKey } from '../week-strip/days'
 
 export interface TimeSlot {
   // The moment itself, so every time zone shows it right.

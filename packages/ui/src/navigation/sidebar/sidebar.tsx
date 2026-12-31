@@ -13,9 +13,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { MenuIcon } from '../icons/single/menu-glyph'
-import { Text, TextInput } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { MenuIcon } from '../../icons/single/menu-glyph'
+import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   ColumnEdge,
   DeeperRows,
@@ -30,9 +30,9 @@ import {
   SmallButton,
   ToggleButton,
   useRowPlace,
-} from './sidebar-parts'
+} from './parts'
 
-export { useSidebar } from './sidebar-parts'
+export { useSidebar } from './parts'
 
 export function SidebarProvider({ style, ...settings }: SidebarProviderProps) {
   const styles = useStyles(createStyles)

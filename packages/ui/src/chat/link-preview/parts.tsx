@@ -10,14 +10,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { canOpenAddress, readSiteName } from './link-preview-address'
-import {
-  englishLinkPreviewWords,
-  type LinkPreviewWords,
-} from './link-preview-words'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { canOpenAddress, readSiteName } from './address'
+import { englishLinkPreviewWords, type LinkPreviewWords } from './words'
 
 export type LinkPreviewLayout = 'wide' | 'small'
 

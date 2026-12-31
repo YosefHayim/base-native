@@ -5,7 +5,7 @@ import {
   type Place,
   placeInSheet,
   SPINE_START,
-} from './folded-paper-sheet'
+} from './sheet'
 
 // How far each fold has gone.
 export interface Folds {

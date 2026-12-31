@@ -1,15 +1,15 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
+import { Button } from '../../buttons/button/button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ModelButton,
   ModelList,
@@ -19,9 +19,9 @@ import {
   type ModelSelectorState,
   ModelThinkingChoice,
   useModelSelector,
-} from './model-selector-parts'
-import { type AiModel, findSubstitute } from './model-selector-rules'
-import { ThinkingBars } from './model-selector-thinking'
+} from './parts'
+import { type AiModel, findSubstitute } from './rules'
+import { ThinkingBars } from './thinking'
 
 export type {
   AiModel,
@@ -29,7 +29,7 @@ export type {
   ModelScore,
   ModelThinking,
   ThinkingLevel,
-} from './model-selector-rules'
+} from './rules'
 
 export function ModelSelector(settings: ModelSelectorProps) {
   const {

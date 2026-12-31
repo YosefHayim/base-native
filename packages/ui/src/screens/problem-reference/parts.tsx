@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AccessibilityInfo } from 'react-native'
 
-import { copyText } from '../device/copy-text'
+import { copyText } from '../../device/copy-text'
 
 interface CopyReferenceOptions {
   reference: string

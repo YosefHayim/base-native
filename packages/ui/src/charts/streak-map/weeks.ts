@@ -1,9 +1,9 @@
-import { DAYS_IN_WEEK } from '../dates-and-times/time-units'
+import { DAYS_IN_WEEK } from '../../dates-and-times/time-units'
 import {
   addDays,
   readDayKey,
   startOfWeek,
-} from '../dates-and-times/week-strip-days'
+} from '../../dates-and-times/week-strip/days'
 
 interface MapRange {
   from: Date

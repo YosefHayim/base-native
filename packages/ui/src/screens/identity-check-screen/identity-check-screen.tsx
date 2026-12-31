@@ -12,19 +12,19 @@ import {
   type ScreenAnswer,
   type ScreenProblem,
   useScreenSend,
-} from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { IdentityCapture } from './identity-check-capture'
-import { PictureCover } from './identity-check-cover'
+} from '../../hooks/use-screen-send'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { IdentityCapture } from '../identity-check-capture'
+import { PictureCover } from '../identity-check-cover'
 import {
   AnswerPage,
   DocumentPage,
   type IdentityPictureUse,
   ReadyPage,
   WhyPage,
-} from './identity-check-pages'
-import type { FramedPicture, IdentityPicture } from './identity-check-piece'
+} from '../identity-check-pages'
+import type { FramedPicture, IdentityPicture } from '../identity-check-piece'
 import {
   findNextShot,
   findReason,
@@ -33,23 +33,20 @@ import {
   type IdentityShot,
   listShotsToTake,
   writeReviewKey,
-} from './identity-check-rules'
-import {
-  englishIdentityCheckWords,
-  type IdentityCheckWords,
-} from './identity-check-screen-words'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { useIdentityPictures } from './use-identity-pictures'
+} from '../identity-check-rules'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { useIdentityPictures } from '../use-identity-pictures'
+import { englishIdentityCheckWords, type IdentityCheckWords } from './words'
 
-export type { IdentityPictureUse } from './identity-check-pages'
-export type { IdentityPicture } from './identity-check-piece'
+export type { IdentityPictureUse } from '../identity-check-pages'
+export type { IdentityPicture } from '../identity-check-piece'
 export type {
   IdentityDocument,
   IdentityProblem,
   IdentityReview,
   IdentityShot,
-} from './identity-check-rules'
-export type { IdentityCheckWords } from './identity-check-screen-words'
+} from '../identity-check-rules'
+export type { IdentityCheckWords } from './words'
 
 export interface SentIdentity {
   documentId: string

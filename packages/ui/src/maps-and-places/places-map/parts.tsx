@@ -18,20 +18,22 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useLanguage } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { useWheel } from '../media/image-cropper-wheel'
-import type { EntrancePreset } from '../motion/entrance'
-import type { MapPoint } from './location-picker-points'
+import { useLanguage } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { useWheel } from '../../media/image-cropper/wheel'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { MapPoint } from '../location-picker/points'
+import { usePlacesMapCamera } from '../use-places-map-camera'
+import { usePlacesMapTouch } from '../use-places-map-touch'
 import {
   findLeastZoom,
   findPoint,
   fitCamera,
   type MapCamera,
   projectPoint,
-} from './places-map-camera'
+} from './camera'
 import {
   canGroupOpen,
   findPlacesInView,
@@ -39,15 +41,13 @@ import {
   type MapPlace,
   type PlacesGroup,
   projectPlaces,
-} from './places-map-groups'
-import { useShortHint } from './places-map-hint'
-import { isBrowserShortcut, readKeyWay, readZoomKey } from './places-map-keys'
-import { PANEL_WIDTH, type ShowAll } from './places-map-list'
-import { usePageFinger } from './places-map-page'
-import type { MapTiles } from './places-map-tiles'
-import { englishPlacesMapWords, type PlacesMapWords } from './places-map-words'
-import { usePlacesMapCamera } from './use-places-map-camera'
-import { usePlacesMapTouch } from './use-places-map-touch'
+} from './groups'
+import { useShortHint } from './hint'
+import { isBrowserShortcut, readKeyWay, readZoomKey } from './keys'
+import { PANEL_WIDTH, type ShowAll } from './list'
+import { usePageFinger } from './page'
+import type { MapTiles } from './tiles'
+import { englishPlacesMapWords, type PlacesMapWords } from './words'
 
 export interface MapView extends MapPoint {
   // 0 is the whole world, about 11 a city and 16 a street.

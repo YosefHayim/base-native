@@ -6,8 +6,8 @@ import {
   type PanResponderGestureState,
 } from 'react-native'
 
-import { keepBetween } from '../device/keep-between'
-import { canUseNativeDriver } from '../device/native-driver'
+import { keepBetween } from '../../device/keep-between'
+import { canUseNativeDriver } from '../../device/native-driver'
 
 export type PictureStep = 'earlier' | 'later'
 

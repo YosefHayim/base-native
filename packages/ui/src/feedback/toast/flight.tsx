@@ -2,11 +2,7 @@ import { useMemo } from 'react'
 import { Animated, Platform, StyleSheet, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
 
-import {
-  type FlightFrame,
-  type FlightPlan,
-  NECK_PICTURE,
-} from './toast-flight-plan'
+import { type FlightFrame, type FlightPlan, NECK_PICTURE } from './flight-plan'
 
 export interface FlightColors {
   button: string

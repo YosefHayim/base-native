@@ -17,13 +17,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+import type { SomeWords } from '../../design/language'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
 import {
   type CardPlace,
   isPutBack,
@@ -33,9 +33,9 @@ import {
   placeOpenCard,
   readPull,
   TOP_ROOM,
-} from './card-wallet-places'
-import { CardWalletPocket, type CardWalletVariant } from './card-wallet-pocket'
-import { type CardWalletWords, englishWords } from './card-wallet-words'
+} from './places'
+import { CardWalletPocket, type CardWalletVariant } from './pocket'
+import { type CardWalletWords, englishWords } from './words'
 
 export interface CardWalletCard {
   id: string

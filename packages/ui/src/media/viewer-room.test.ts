@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { NativeModules, Platform } from '../../tests/react-native-stub'
-import { ViewerShell } from './image-viewer-parts'
+import { ViewerShell } from './image-viewer/parts'
 
 const stored = vi.hoisted(function createStore() {
   return { state: null as unknown }

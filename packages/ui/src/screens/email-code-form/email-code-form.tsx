@@ -1,14 +1,11 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { EmailCodeField } from './email-code-field'
-import {
-  type EmailCodeFormProps,
-  useEmailCodeForm,
-} from './email-code-form-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenSendAgain } from './screen-send-again'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { EmailCodeField } from '../email-code-field'
+import { ScreenButton } from '../screen-button'
+import { ScreenSendAgain } from '../screen-send-again'
+import { type EmailCodeFormProps, useEmailCodeForm } from './parts'
 
 // The boxes for the code, what is said about it, "Send a new code" and the
 // Continue button.

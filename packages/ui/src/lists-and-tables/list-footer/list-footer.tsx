@@ -1,24 +1,24 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
+import { Button } from '../../buttons/button/button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Spinner } from '../feedback/spinner'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ListFooterAnnouncement,
   type ListFooterProps,
   useListFooterWords,
-} from './list-footer-parts'
+} from './parts'
 
-export { type ListFooterStatus, useNextPage } from './list-footer-next-page'
-export { createEndReached } from './list-footer-parts'
+export { type ListFooterStatus, useNextPage } from './next-page'
+export { createEndReached } from './parts'
 
 export function ListFooter({
   status,

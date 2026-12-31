@@ -8,13 +8,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CrossFade } from '../motion/cross-fade'
-import { writeKnownAmount } from './chart-amounts'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { CHANGE_MILLISECONDS, useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { CrossFade } from '../../motion/cross-fade'
+import { writeKnownAmount } from './amounts'
 import {
   ChartLegendRow,
   LABEL_LINE_HEIGHT,
@@ -28,15 +28,15 @@ import {
   TickRow,
   UprightLines,
   ZeroLine,
-} from './chart-axis'
-import type { ChartDrawingLook } from './chart-parts'
-import { describeChartScale } from './chart-range'
+} from './axis'
+import type { ChartDrawingLook } from './parts'
+import { describeChartScale } from './range'
 import {
   ChartReadingMark,
   type FormatValue,
   ReadingArea,
   writeReading,
-} from './chart-reading'
+} from './reading'
 import {
   type ChartAxis,
   type ChartSeries,
@@ -47,9 +47,9 @@ import {
   mixScales,
   type PlotSize,
   writeTick,
-} from './chart-scale'
-import { isDrawnAsLine } from './chart-series-look'
-import { ChartShape } from './chart-shape'
+} from './scale'
+import { isDrawnAsLine } from './series-look'
+import { ChartShape } from './shape'
 
 interface ChartFrameProps {
   series: readonly ChartSeries[]

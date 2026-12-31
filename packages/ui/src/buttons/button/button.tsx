@@ -5,8 +5,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { joinableControls } from './button-joint'
+} from '../../design/touchmade'
+import { Liquid } from '../press-movements/liquid/liquid'
+import type {
+  ButtonPlate,
+  PressMovement,
+} from '../press-movements/press-movement'
+import { useMovementOfButton } from '../use-press-movement'
+import { joinableControls } from './joint'
 import {
   ButtonBox,
   ButtonFaceIcon,
@@ -15,15 +21,9 @@ import {
   ButtonRow,
   type SizeNumbers,
   type VariantColors,
-} from './button-parts'
-import { Liquid } from './press-movements/liquid'
-import type {
-  ButtonPlate,
-  PressMovement,
-} from './press-movements/press-movement'
-import { useMovementOfButton } from './use-press-movement'
+} from './parts'
 
-export type { ButtonProps } from './button-parts'
+export type { ButtonProps } from './parts'
 
 // How every button of the app moves when it is pressed. For another movement in
 // the whole app, change this one word.

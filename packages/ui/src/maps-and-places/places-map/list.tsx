@@ -9,11 +9,15 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { MapPlace } from './places-map-groups'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { MapPlace } from './groups'
 
 export interface ShowAll {
   label: string

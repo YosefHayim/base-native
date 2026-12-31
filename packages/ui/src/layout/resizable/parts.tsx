@@ -24,10 +24,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   createPanelSizes,
   type GroupLayout,
@@ -38,15 +38,15 @@ import {
   readSplitReach,
   reshareSizes,
   slideSplit,
-} from './resizable-shares'
+} from './shares'
 import {
   describeSplitSize,
   type ResizableOrientation,
   readKeyPercent,
   readPressPercent,
   STEP_PERCENT,
-} from './resizable-steps'
-import { englishWords, type ResizableWords } from './resizable-words'
+} from './steps'
+import { englishWords, type ResizableWords } from './words'
 
 export interface ResizablePanelGroupProps {
   children: ReactNode

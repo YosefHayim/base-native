@@ -1,23 +1,19 @@
 import { type ComponentRef, type Ref, useState } from 'react'
 import { Pressable, View } from 'react-native'
-import { useLocale } from '../design/locale'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
-import { Text } from '../words-and-labels/text'
-import { useCalendarLooks } from './calendar-looks'
+import { useLocale } from '../../design/locale'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { ChevronUpIcon } from '../../icons/single/chevron-up-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { useCalendarLooks } from './looks'
 import {
   type CalendarLimits,
   type CalendarPage,
   canTurnPage,
   type PageStep,
-} from './calendar-periods'
-import {
-  type CalendarWords,
-  readPageWords,
-  writePageTitle,
-} from './calendar-words'
+} from './periods'
+import { type CalendarWords, readPageWords, writePageTitle } from './words'
 
 export type CalendarCaptionLayout = 'label' | 'dropdown'
 export type CalendarButtonVariant = 'ghost' | 'default'

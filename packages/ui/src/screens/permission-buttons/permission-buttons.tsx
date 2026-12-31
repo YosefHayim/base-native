@@ -1,14 +1,14 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import type { ScreenAnswer } from '../hooks/use-screen-send'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import type { ScreenAnswer } from '../../hooks/use-screen-send'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type AskPermissionWords,
   useAskPermissionWords,
-} from './ask-permission-screen-words'
-import { useAskPhone } from './permission-buttons-parts'
-import { ScreenButton } from './screen-button'
+} from '../ask-permission-screen/words'
+import { ScreenButton } from '../screen-button'
+import { useAskPhone } from './parts'
 
 interface PermissionButtonsProps {
   // Opens the phone's own question. Your app shows the next screen after it.

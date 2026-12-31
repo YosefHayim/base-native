@@ -2,7 +2,7 @@ import { type ReactNode, useId } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg'
 
-import { type Point, readFold } from './sticker-peel-rules'
+import { type Point, readFold } from './rules'
 
 interface StickerFigureProps {
   children: ReactNode

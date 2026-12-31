@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   isTravelDone,
   moveTravel,
@@ -8,8 +8,8 @@ import {
   readEdgeFades,
   readRowLight,
   type Travel,
-} from './menu-button-places'
-import { drawThread } from './menu-button-thread'
+} from './places'
+import { drawThread } from './thread'
 
 const PHONE = { width: 390, height: 844 }
 const DESKTOP = { width: 1280, height: 900 }

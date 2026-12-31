@@ -1,4 +1,4 @@
-import { sumOf } from './bill-splitter-shares'
+import { sumOf } from './shares'
 
 export const BORDER_WIDTH = 12
 // Even a person who pays nothing keeps a sliver, so every border can be taken.

@@ -1,17 +1,17 @@
 import { StyleSheet, View } from 'react-native'
 
-import { UnreadCount } from '../buttons/unread-count'
+import { UnreadCount } from '../../buttons/unread-count/unread-count'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Spinner } from '../feedback/spinner'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { Text } from '../../words-and-labels/text/text'
 import {
   AccountButton,
   AccountPanel,
@@ -19,10 +19,10 @@ import {
   AccountSwitcherBox,
   type AccountSwitcherProps,
   AddAccountRow,
-} from './account-switcher-parts'
-import { AccountPicture } from './account-switcher-picture'
+} from './parts'
+import { AccountPicture } from './picture'
 
-export type { SwitcherAccount } from './account-switcher-rules'
+export type { SwitcherAccount } from './rules'
 
 export function AccountSwitcher({ style, ...settings }: AccountSwitcherProps) {
   const design = useDesign()

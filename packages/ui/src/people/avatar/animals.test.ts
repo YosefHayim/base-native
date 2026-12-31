@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { ANIMALS, pickAnimalLook } from './avatar-animals-parts'
-import { pickAvatarColors } from './avatar-drawing-colors'
+import { ANIMALS, pickAnimalLook } from './animals-parts'
+import { pickAvatarColors } from './drawing-colors'
 
 const FIRST_NAMES = [
   'Maya',

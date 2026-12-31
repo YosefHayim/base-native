@@ -11,7 +11,7 @@ import {
   snapToStep,
   writeHourMark,
   writeTime,
-} from './time-zone-ribbon-hours'
+} from './hours'
 
 const telAviv = { name: 'Tel Aviv', offset: 120 }
 const lisbon = { name: 'Lisbon', offset: 0 }

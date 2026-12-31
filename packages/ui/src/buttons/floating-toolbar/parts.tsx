@@ -18,22 +18,22 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { nameWithChoice } from '../design/spoken-name'
-import { useBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useMarkerChoices } from '../hooks/use-marker-choices'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useMarkerStrength } from '../hooks/use-selection-motion'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { ToolIcon } from '../icons/single/tool-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MovingMarker } from '../motion/moving-marker'
-import { pickPhoneDirection } from '../motion/moving-number'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { nameWithChoice } from '../../design/spoken-name'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useMarkerChoices } from '../../hooks/use-marker-choices'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useMarkerStrength } from '../../hooks/use-selection-motion'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { ToolIcon } from '../../icons/single/tool-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { MovingMarker } from '../../motion/moving-marker'
+import { pickPhoneDirection } from '../../motion/moving-number/moving-number'
 import {
   createRestingToolbar,
   followScroll,
@@ -51,12 +51,9 @@ import {
   splitTools,
   type ToolbarPose,
   type ToolGroup,
-} from './floating-toolbar-places'
-import { type FloatingTool, MoreTool, RowTool } from './floating-toolbar-tool'
-import {
-  englishFloatingToolbarWords,
-  type FloatingToolbarWords,
-} from './floating-toolbar-words'
+} from './places'
+import { type FloatingTool, MoreTool, RowTool } from './tool'
+import { englishFloatingToolbarWords, type FloatingToolbarWords } from './words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.

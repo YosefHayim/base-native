@@ -7,17 +7,17 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { GiftIcon } from '../icons/single/gift-glyph'
-import { Text } from '../words-and-labels/text'
-import { TicketSeam } from './coupon-field-ticket'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { GiftIcon } from '../../icons/single/gift-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { TicketSeam } from '../coupon-field/ticket'
 
 interface CouponWalletTicketProps {
   title: string

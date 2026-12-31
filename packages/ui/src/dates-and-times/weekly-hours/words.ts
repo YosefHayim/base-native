@@ -1,6 +1,6 @@
-import type { SharedWords } from '../design/language'
-import { type TimeFormat, writeTime } from './time-picker-words'
-import { MINUTES_IN_DAY } from './time-units'
+import type { SharedWords } from '../../design/language'
+import { type TimeFormat, writeTime } from '../time-picker/words'
+import { MINUTES_IN_DAY } from '../time-units'
 import {
   isWholeDay,
   type OpenHours,
@@ -8,10 +8,10 @@ import {
   readOpenMinutes,
   WEEK_DAYS,
   type WeekDay,
-} from './weekly-hours-rules'
+} from './rules'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     weeklyHours: WeeklyHoursWords
   }

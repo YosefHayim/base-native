@@ -10,7 +10,7 @@ import {
   readPassedSeconds,
   readRingShare,
   sumSeconds,
-} from './interval-timer-plan'
+} from './plan'
 
 const steps = planRounds({ prepare: 10, work: 40, rest: 20, rounds: 3 })
 

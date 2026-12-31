@@ -2,7 +2,7 @@ import { isValidElement, type ReactNode } from 'react'
 import type { ViewStyle } from 'react-native'
 import { expect, test } from 'vitest'
 
-import { PageLayer } from './theme-scene-page-layer'
+import { PageLayer } from './page-layer'
 
 interface DrawnView {
   children?: ReactNode

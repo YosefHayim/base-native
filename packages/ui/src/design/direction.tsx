@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 import { SharedDirection } from './shared-direction'
 
 export type Direction = 'ltr' | 'rtl'

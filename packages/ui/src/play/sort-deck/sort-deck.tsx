@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   SortDeckButtons,
   SortDeckCount,
@@ -8,14 +8,14 @@ import {
   SortDeckRoot,
   SortDeckStage,
   SortDeckUndo,
-} from './sort-deck-parts'
+} from './parts'
 
-export type { SortDeckItem } from './sort-deck-parts'
+export type { SortDeckItem } from './parts'
 export type {
   SortDeckDecision,
   SortDeckSide,
   SortDeckSides,
-} from './sort-deck-rules'
+} from './rules'
 
 export function SortDeck(settings: SortDeckProps) {
   const styles = useStyles(createStyles)

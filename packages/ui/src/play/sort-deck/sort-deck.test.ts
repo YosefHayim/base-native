@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  findLastUndoable,
-  listWaitingItems,
-  readThrownSide,
-} from './sort-deck-rules'
+import { findLastUndoable, listWaitingItems, readThrownSide } from './rules'
 
 const stillHand = {
   movedRight: 0,

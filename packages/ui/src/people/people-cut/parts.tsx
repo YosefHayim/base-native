@@ -1,6 +1,6 @@
 import { Circle, G, Path } from 'react-native-svg'
 
-import type { Cut, SkinTones, Tones } from './people-cut-colors'
+import type { Cut, SkinTones, Tones } from './colors'
 import {
   AGE_LINES,
   CLOSED_EYES,
@@ -17,8 +17,8 @@ import {
   SMALL_EYES,
   SMALL_MOUTHS,
   STUBBLE,
-} from './people-cut-face'
-import type { CutPerson } from './people-cut-person'
+} from './face'
+import type { CutPerson } from './person'
 
 export interface PartProps {
   person: CutPerson

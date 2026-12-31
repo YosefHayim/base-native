@@ -9,7 +9,7 @@ import {
 } from './ball-plate'
 import { drawOval, round } from './scene-motion'
 import { drawPolygon, type Point } from './spread-outlines'
-import type { SceneColor, SceneShape } from './theme-scene'
+import type { SceneColor, SceneShape } from './theme-scene/theme-scene'
 
 // The side of the plate: everything between its two faces that the front one
 // leaves free.

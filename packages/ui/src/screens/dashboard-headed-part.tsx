@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { prepareStyles, useStyles } from '../design/touchmade'
-import { PartHeading } from './dashboard-screen-lines'
+import { PartHeading } from './dashboard-screen/lines'
 
 interface HeadedPartProps {
   // Without it, the lines stand on their own.

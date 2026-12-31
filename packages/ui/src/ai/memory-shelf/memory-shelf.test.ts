@@ -9,7 +9,7 @@ import {
   rewordMemory,
   splitIntoRows,
   toggleMemoryPause,
-} from './memory-shelf-list'
+} from './list'
 
 const vegetarian: Memory = {
   id: 'food',

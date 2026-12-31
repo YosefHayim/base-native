@@ -1,4 +1,4 @@
-import type { AddToCalendarWords } from './add-to-calendar-words'
+import type { AddToCalendarWords } from './words'
 
 // 'other' is a file for any calendar, such as Proton or Thunderbird.
 export type CalendarChoice =

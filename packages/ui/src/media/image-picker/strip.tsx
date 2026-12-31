@@ -8,18 +8,18 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 import {
   BAND_AMOUNTS,
   type PhotoAmounts,
   type PhotoTool,
   writeAmount,
-} from './image-picker-amounts'
-import { AdjustedPhoto } from './image-picker-photo'
+} from './amounts'
+import { AdjustedPhoto } from './photo'
 
 interface PhotoStripProps {
   source: ImageSourcePropType

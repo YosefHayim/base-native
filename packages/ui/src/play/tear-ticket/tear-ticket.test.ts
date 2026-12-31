@@ -14,7 +14,7 @@ import {
   readTear,
   readTurnDegrees,
   turnPoint,
-} from './tear-ticket-paper'
+} from './paper'
 
 const paper = { width: 90, length: 120 }
 

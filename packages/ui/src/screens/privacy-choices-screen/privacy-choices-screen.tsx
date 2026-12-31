@@ -1,22 +1,22 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { useLocale } from '../design/locale'
+import { useLocale } from '../../design/locale'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { shieldScene } from '../illustrations/illustration-shield'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { DataReceivers } from './data-receivers'
-import { LoadFailed, ProblemLine } from './order-screen-parts'
-import { PolicyLink } from './policy-link'
+} from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { shieldScene } from '../../illustrations/illustration-shield/illustration-shield'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { DataReceivers } from '../data-receivers'
+import { LoadFailed, ProblemLine } from '../order-screen-parts'
+import { PolicyLink } from '../policy-link'
 import {
   hasSameIds,
   keepOfferedIds,
@@ -24,19 +24,16 @@ import {
   listReceivers,
   type PrivacyPurpose,
   switchPurpose,
-} from './privacy-choices-rules'
-import {
-  type PrivacyChoicesWords,
-  usePrivacyChoicesWords,
-} from './privacy-choices-screen-words'
-import { PrivacySwitches } from './privacy-switches'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { ScreenOfflineNote } from './screen-offline-note'
+} from '../privacy-choices-rules'
+import { PrivacySwitches } from '../privacy-switches'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { ScreenOfflineNote } from '../screen-offline-note'
+import { type PrivacyChoicesWords, usePrivacyChoicesWords } from './words'
 
-export type { PrivacyPurpose } from './privacy-choices-rules'
-export type { PrivacyChoicesWords } from './privacy-choices-screen-words'
+export type { PrivacyPurpose } from '../privacy-choices-rules'
+export type { PrivacyChoicesWords } from './words'
 
 export type PrivacyChoicesStatus = 'ready' | 'loading' | 'offline' | 'failed'
 

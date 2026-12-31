@@ -2,12 +2,16 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { TextInput } from '../words-and-labels/text'
-import { useSpokenLabel } from './field-words'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { TextInput } from '../../words-and-labels/text/text'
+import { useSpokenLabel } from '../field/words'
 
 // React Native's TextInput types omit aria-required. Web still reads it.
 declare module 'react-native' {

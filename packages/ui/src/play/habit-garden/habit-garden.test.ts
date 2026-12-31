@@ -7,8 +7,8 @@ import {
   measureGrowth,
   measureHeight,
   pickStage,
-} from './habit-garden-growth'
-import { pickPlantDesign, pickPlantKind } from './habit-garden-plants'
+} from './growth'
+import { pickPlantDesign, pickPlantKind } from './plants'
 
 const poppy = pickPlantDesign('poppy')
 const daysToFlower = 12

@@ -1,12 +1,12 @@
-import { readDesignColor } from '../design/design'
+import { readDesignColor } from '../design/design/design'
 import { useDesign } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
   type DrawnIconProps,
   ICON_STROKE_WIDTH,
   type StraightShape,
-} from './icon-shapes'
-import { StraightLines } from './straight-lines'
+} from './icon/shapes'
+import { StraightLines } from './straight-lines/straight-lines'
 
 interface LineIconProps extends DrawnIconProps {
   shapes: readonly StraightShape[]

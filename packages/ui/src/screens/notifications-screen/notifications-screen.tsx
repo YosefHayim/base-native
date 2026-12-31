@@ -1,47 +1,41 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   Toast,
   ToastAction,
   ToastTitle,
   ToastViewport,
-} from '../feedback/toast'
-import type { ScreenAnswer } from '../hooks/use-screen-send'
-import { bellScene } from '../illustrations/illustration-bell'
-import { Text } from '../words-and-labels/text'
-import { NoNotifications } from './no-notifications'
-import { NotificationRows } from './notification-rows'
-import { useRowMemory } from './notification-rows-parts'
-import { NotificationsBar } from './notifications-bar'
+} from '../../feedback/toast/toast'
+import type { ScreenAnswer } from '../../hooks/use-screen-send'
+import { bellScene } from '../../illustrations/illustration/bell'
+import { Text } from '../../words-and-labels/text/text'
+import { NoNotifications } from '../no-notifications'
+import { NotificationRows } from '../notification-rows/notification-rows'
+import { useRowMemory } from '../notification-rows/parts'
+import { NotificationsBar } from '../notifications-bar'
 import {
   type AppNotification,
   filterNotifications,
   listUnreadIds,
   type NotificationKind,
   waitsForAnswer,
-} from './notifications-rules'
-import {
-  type AnswerNotification,
-  NOTIFICATION_SIDE_GAP,
-} from './notifications-screen-row'
-import {
-  type NotificationsWords,
-  useNotificationsWords,
-} from './notifications-screen-words'
-import { LoadFailed } from './order-screen-parts'
-import { type ScreenChoice, ScreenChoices } from './screen-choices'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenOfflineNote } from './screen-offline-note'
+} from '../notifications-rules'
+import { LoadFailed } from '../order-screen-parts'
+import { type ScreenChoice, ScreenChoices } from '../screen-choices'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { ScreenOfflineNote } from '../screen-offline-note'
+import { type AnswerNotification, NOTIFICATION_SIDE_GAP } from './row'
+import { type NotificationsWords, useNotificationsWords } from './words'
 
 export type {
   AppNotification,
   NotificationAction,
   NotificationKind,
   NotificationPerson,
-} from './notifications-rules'
-export type { NotificationsWords } from './notifications-screen-words'
+} from '../notifications-rules'
+export type { NotificationsWords } from './words'
 
 export type NotificationsStatus = 'ready' | 'loading' | 'offline' | 'failed'
 

@@ -1,15 +1,12 @@
 import { useId } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import {
-  type BrandIconName,
-  readBrandIconDefinition,
-} from './brand-icon-registry'
-import { BRAND_SHADE_ID } from './brand-icon-svgs'
+import { useDesign } from '../../design/design-provider'
+import { type BrandIconName, readBrandIconDefinition } from './registry'
+import { BRAND_SHADE_ID } from './svgs'
 
-export type { BrandIconDefinition, BrandIconName } from './brand-icon-registry'
-export { listBrandIconNames } from './brand-icon-registry'
+export type { BrandIconDefinition, BrandIconName } from './registry'
+export { listBrandIconNames } from './registry'
 
 export interface BrandIconProps {
   color?: string

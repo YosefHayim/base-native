@@ -6,7 +6,7 @@ import {
   listTrackingMoments,
   readRoadShare,
   type TrackingStop,
-} from './order-tracking-stops'
+} from '../order-tracking-stops'
 
 const stops: TrackingStop[] = [
   { id: 'packed', title: 'Packed' },

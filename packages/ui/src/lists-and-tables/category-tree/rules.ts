@@ -3,7 +3,7 @@ import {
   isLetter,
   readNextRow,
   readSidewaysStep,
-} from '../overlays/panel-keys'
+} from '../../overlays/panel-keys'
 
 export interface Category {
   // Different for every category of the tree.

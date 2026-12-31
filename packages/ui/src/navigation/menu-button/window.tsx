@@ -19,18 +19,18 @@ import {
   type ViewInstance,
 } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { readStatusBarHeight } from '../device/status-bar-height'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useMovingPose } from '../hooks/use-moving-pose'
+import { useDesign } from '../../design/design-provider'
+import { readStatusBarHeight } from '../../device/status-bar-height'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useMovingPose } from '../../hooks/use-moving-pose'
 import {
   type AnchorFrame,
   isAnchorGone,
   type PanelSize,
-} from '../overlays/floating-panel-rules'
-import { useModalRoom } from '../overlays/use-modal-room'
-import { WindowTop } from '../overlays/window-top'
-import { focusOn, holdFocusInMenu, letPageHaveFocus } from './menu-button-focus'
+} from '../../overlays/floating-panel/rules'
+import { useModalRoom } from '../../overlays/use-modal-room'
+import { WindowTop } from '../../overlays/window-top'
+import { focusOn, holdFocusInMenu, letPageHaveFocus } from './focus'
 import {
   isTravelDone,
   type MenuPlace,
@@ -38,18 +38,14 @@ import {
   placeMenu,
   readTouchSize,
   type Travel,
-} from './menu-button-places'
+} from './places'
 import {
   addRowHeights,
   describePhoneDirection,
   MenuRows,
   type RowHeights,
-} from './menu-button-rows'
-import {
-  drawThread,
-  readPenWidth,
-  type ThreadPicture,
-} from './menu-button-thread'
+} from './rows'
+import { drawThread, readPenWidth, type ThreadPicture } from './thread'
 
 interface MenuWindowProps {
   label: string

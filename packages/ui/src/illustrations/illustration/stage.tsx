@@ -9,8 +9,8 @@ import {
 import { Animated, StyleSheet } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
 
-import { ANSWER_SECONDS } from './illustration-clock'
-import { type Motion, type Moves, sampleMotion } from './illustration-motion'
+import { ANSWER_SECONDS } from './clock'
+import { type Motion, type Moves, sampleMotion } from './motion'
 
 // Every scene is drawn on this sheet, whatever size it is shown at.
 export const SHEET_WIDTH = 280

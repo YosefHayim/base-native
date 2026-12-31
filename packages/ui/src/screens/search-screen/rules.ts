@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { IconName } from '../icons/icon'
+import type { IconName } from '../../icons/icon/icon'
 
 // What someone looks for: the typed words and the filters that are on.
 export interface SearchQuestion {

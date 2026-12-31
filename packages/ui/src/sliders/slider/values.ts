@@ -1,6 +1,6 @@
 // The sums of a slider: which number a finger or a key asks for, and where
 // that number lies on the track.
-import { readPulledPast } from './slider-stretch-moves'
+import { readPulledPast } from './stretch-moves'
 
 export type SliderOrientation = 'horizontal' | 'vertical'
 

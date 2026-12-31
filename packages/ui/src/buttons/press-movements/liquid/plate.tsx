@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
-import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useRightToLeft } from '../../../hooks/use-right-to-left'
 import {
   drawLiquidBody,
   type LiquidBox,
   type LiquidDent,
-} from '../../motion/liquid-body'
-import { readSize } from './liquid-places'
+} from '../../../motion/liquid-body'
+import { readSize } from './places'
 
 interface LiquidPlateProps {
   // Where the plate is now, and the width of the button it belongs to.

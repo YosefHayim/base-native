@@ -10,33 +10,33 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { keepBetween } from '../device/keep-between'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
-import { canUseNativeDriver } from '../device/native-driver'
-import { neverScrolls } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { readFlickSpeed } from '../sliders/wheel-picker-roll'
-import { Text } from '../words-and-labels/text'
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { keepBetween } from '../../device/keep-between'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { neverScrolls } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { readFlickSpeed } from '../../sliders/wheel-picker/roll'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type AirThing,
   AirThingPicture,
   type ThingSize,
   useAirThing,
-} from './toss-bin-air'
-import { BinBack, BinFront, PaperBall, readBallTurn } from './toss-bin-drawing'
+} from './air'
+import { BinBack, BinFront, PaperBall, readBallTurn } from './drawing'
 import {
   BALL_SIDE,
   BIN_HEIGHT,
@@ -52,8 +52,8 @@ import {
   type Place,
   type Pose,
   readCrumpleInHand,
-} from './toss-bin-flight'
-import { CELL_GAP, TossBinSlot } from './toss-bin-slot'
+} from './flight'
+import { CELL_GAP, TossBinSlot } from './slot'
 
 export interface TossBinThing {
   id: string
@@ -62,7 +62,7 @@ export interface TossBinThing {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     tossBin: TossBinWords
   }

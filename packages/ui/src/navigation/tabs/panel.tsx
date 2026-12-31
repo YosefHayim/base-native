@@ -7,11 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useFadeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import { writeTabId } from './tabs-page-rules'
-import { isTriggerSelected, type TabsContentProps, useTabs } from './tabs-parts'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useFadeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import { writeTabId } from './page-rules'
+import { isTriggerSelected, type TabsContentProps, useTabs } from './parts'
 
 const FADE_MILLISECONDS = 180
 

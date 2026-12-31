@@ -5,7 +5,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import {
   type Design,
   prepareStyles,
@@ -13,17 +13,17 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { CloseIcon } from '../icons/single/close-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { Entrance } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 import {
   type ConversationMessage,
   readMessageWords,
 } from './conversation-lines'
-import { readAuthorName } from './conversation-screen-message'
+import { readAuthorName } from './conversation-screen/message'
 import {
   type ConversationWords,
   useConversationWords,
-} from './conversation-screen-words'
+} from './conversation-screen/words'
 
 interface AnswerBarProps {
   // The message that is being answered. Without one, nothing is shown.

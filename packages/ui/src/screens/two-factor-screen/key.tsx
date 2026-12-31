@@ -1,13 +1,13 @@
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
-import { CopyButton } from '../buttons/copy-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { type CopyForApp, canCopyText } from '../device/copy-text'
-import { Skeleton } from '../feedback/skeleton'
-import { QrCode } from '../media/qr-code'
-import { Text } from '../words-and-labels/text'
-import { splitKey } from './two-factor-rules'
-import type { TwoFactorWords } from './two-factor-screen-words'
+import { CopyButton } from '../../buttons/copy-button/copy-button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { type CopyForApp, canCopyText } from '../../device/copy-text'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { QrCode } from '../../media/qr-code'
+import { Text } from '../../words-and-labels/text/text'
+import { splitKey } from '../two-factor-rules'
+import type { TwoFactorWords } from './words'
 
 // A key and a code are read from the left in every language. A phone reads this
 // from the style, a browser from dir.

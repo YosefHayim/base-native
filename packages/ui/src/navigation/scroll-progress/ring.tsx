@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, G } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import type { ReadSection } from './scroll-progress-rules'
-import {
-  type ScrollProgressTrack,
-  useReadingNow,
-} from './scroll-progress-track'
+import { useDesign } from '../../design/design-provider'
+import type { ReadSection } from './rules'
+import { type ScrollProgressTrack, useReadingNow } from './track'
 
 interface ScrollProgressRingProps {
   track: ScrollProgressTrack

@@ -1,20 +1,20 @@
 import { StyleSheet, View } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type SwipeActionProps,
   SwipeActionRow,
   SwipeActionWords,
   type SwipeButton,
   SwipeButtonPress,
-} from './swipe-action-parts'
+} from './parts'
 
 export type {
   SwipeButton,
   SwipeButtonVariant,
   SwipeRest,
-} from './swipe-action-parts'
+} from './parts'
 
 export function SwipeAction({
   title,

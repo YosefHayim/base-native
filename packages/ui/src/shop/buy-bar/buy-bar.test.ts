@@ -6,7 +6,7 @@ import {
   readBuyAnswer,
   readMostAmount,
   readOldPrice,
-} from './buy-bar-rules'
+} from './rules'
 
 describe('how many somebody can add', function describeMostAmount() {
   test('is what the shop has when that is less than the limit', function staysInStock() {

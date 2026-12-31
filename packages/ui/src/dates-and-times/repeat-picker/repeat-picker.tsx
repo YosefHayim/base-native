@@ -1,27 +1,28 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Switch } from '../choices/switch'
-import type { Design } from '../design/design'
+import { Switch } from '../../choices/switch/switch'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useLanguage,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords, WeekStart } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Stepper } from '../navigation/stepper'
-import { isSameDay } from '../shop/valid-days'
-import { Text } from '../words-and-labels/text'
-import { RepeatChoice } from './repeat-picker-choice'
-import { RepeatEnds } from './repeat-picker-end'
-import { RepeatLine } from './repeat-picker-line'
-import { RepeatPeriods } from './repeat-picker-periods'
+} from '../../design/design-provider'
+import type { SomeWords, WeekStart } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Stepper } from '../../navigation/stepper/stepper'
+import { isSameDay } from '../../shop/valid-days'
+import { Text } from '../../words-and-labels/text/text'
+import type { WeekDay } from '../weekly-hours/rules'
+import { RepeatChoice } from './choice'
+import { RepeatEnds } from './end'
+import { RepeatLine } from './line'
+import { RepeatPeriods } from './periods'
 import {
   createRepeatRule,
   emptyMemory,
@@ -35,25 +36,24 @@ import {
   rememberChoices,
   skipsAnyTurn,
   toggleWeekday,
-} from './repeat-picker-rules'
-import { RepeatWeeks } from './repeat-picker-weeks'
+} from './rules'
+import { RepeatWeeks } from './weeks'
 import {
   englishRepeatPickerWords,
   type RepeatPickerWords,
   writeFirstDay,
   writePlace,
   writeRepeatSentence,
-} from './repeat-picker-words'
-import type { WeekDay } from './weekly-hours-rules'
+} from './words'
 
-export { readRepeatRule, writeRepeatRule } from './repeat-picker-rrule'
+export { readRepeatRule, writeRepeatRule } from './rrule'
 export type {
   RepeatEnd,
   RepeatPlace,
   RepeatRule,
   RepeatUnit,
-} from './repeat-picker-rules'
-export { hasRepeatProblem, listRepeatDays } from './repeat-picker-rules'
+} from './rules'
+export { hasRepeatProblem, listRepeatDays } from './rules'
 
 interface RepeatPickerProps {
   // The day of the event. It says what "the second Friday" and "day 31" are.

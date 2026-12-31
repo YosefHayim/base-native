@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { readDayKey } from '../dates-and-times/week-strip-days'
+import { readDayKey } from '../../dates-and-times/week-strip/days'
 import {
   listMapWeeks,
   listMonthStarts,
   pickStep,
   readDayUnderFinger,
   spreadLevels,
-} from './streak-map-weeks'
+} from './weeks'
 
 const range = {
   from: new Date(2027, 0, 6),

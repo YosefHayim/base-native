@@ -1,12 +1,12 @@
 import { type ReactNode, useContext } from 'react'
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { SharedPlateLight } from './skeleton-shared-light'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { SharedPlateLight } from './shared-light'
 
 interface SkeletonProps {
   children?: ReactNode

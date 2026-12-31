@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { AccessibilityInfo, Platform } from 'react-native'
 
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
 
 interface AskPhoneOptions {
   failedWords: string

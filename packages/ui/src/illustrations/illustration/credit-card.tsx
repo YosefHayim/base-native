@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   CARD,
   CARD_EDGE,
@@ -23,21 +23,21 @@ import {
   SCREEN,
   SHADOW,
   SLOT,
-} from './illustration-credit-card-outlines'
-import { GroundShadow, Surface } from './illustration-light'
+} from './credit-card-outlines'
+import { GroundShadow, Surface } from './light'
 import {
   type Moves,
   readShare,
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const LINE_START = { x: 90.8, y: 139.8 }
 const LINE_TILT = 105.8

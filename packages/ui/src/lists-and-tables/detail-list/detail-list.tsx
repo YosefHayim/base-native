@@ -1,26 +1,26 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { splitIntoColumns } from './detail-list-columns'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { splitIntoColumns } from './columns'
 import {
   type Detail,
   type DetailListProps,
   DetailRowFrame,
   DetailValue,
   useDetailListWords,
-} from './detail-list-parts'
+} from './parts'
 
-export type { Detail, DetailListColumns } from './detail-list-parts'
+export type { Detail, DetailListColumns } from './parts'
 
 export function DetailList({
   details,

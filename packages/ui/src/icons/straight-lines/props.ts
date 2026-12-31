@@ -1,4 +1,4 @@
-import type { Corner } from './icon-shapes'
+import type { Corner } from '../icon/shapes'
 
 export interface StraightLinesProps {
   lines: readonly (readonly Corner[])[]

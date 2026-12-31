@@ -1,4 +1,4 @@
-import { pickTrait } from './avatar-traits'
+import { pickTrait } from './traits'
 
 // Every shape is drawn around a middle line at x 0; y runs from 0 to 96.
 export type ShapeColor = 'coat' | 'marking' | 'pale' | 'ink' | 'light'

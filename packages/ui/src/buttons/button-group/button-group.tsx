@@ -6,18 +6,18 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { Text } from '../../words-and-labels/text/text'
 import {
   areAllGroupParts,
   type ButtonGroupOrientation,
   joinChildren,
   useJoinedText,
-} from './button-group-parts'
+} from './parts'
 
-export type { ButtonGroupOrientation } from './button-group-parts'
+export type { ButtonGroupOrientation } from './parts'
 
 interface ButtonGroupProps {
   children: ReactNode

@@ -5,21 +5,21 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ReorderListFrame,
   type ReorderListProps,
   type ReorderPlace,
-} from './reorder-list-parts'
-import type { ReorderListItem } from './reorder-list-rules'
+} from './parts'
+import type { ReorderListItem } from './rules'
 
 export type {
   ReorderListItem,
   ReorderListLayout,
   ReorderMove,
   ReorderPlace,
-} from './reorder-list-parts'
+} from './parts'
 
 export function ReorderList<Item extends ReorderListItem>({
   renderItem,

@@ -1,15 +1,15 @@
 import { StyleSheet } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { drawFocusRing } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   TextFieldBox,
   TextFieldCaption,
   TextFieldInput,
   type TextFieldProps,
-} from './text-field-parts'
+} from './parts'
 
-export type { FieldKind } from './text-field-parts'
+export type { FieldKind } from './parts'
 
 export function TextField(settings: TextFieldProps) {
   const styles = useStyles(createStyles)

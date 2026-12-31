@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { StyleSheet } from 'react-native'
 import { Avatar, type AvatarDrawingFamily } from 'touchmade/avatar'
-import { writeCallTime } from 'touchmade/call-rules'
 import {
   FlyingPictureRoom,
   FlyingPictureScreen,
@@ -11,8 +10,9 @@ import {
   type CallKind,
   IncomingCallScreen,
 } from 'touchmade/incoming-call-screen'
-import { ScreenFrame } from 'touchmade/screen-frame'
-import type { ScreenInsets } from 'touchmade/screen-insets'
+import { writeCallTime } from 'touchmade/parts/call-rules'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import { silenceSounds } from '@/sound/one-at-a-time'

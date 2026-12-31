@@ -11,22 +11,22 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
-import { measureSunHeight } from '../maps-and-places/sun-path-day'
+import { MINUTES_IN_DAY } from '../../dates-and-times/time-units'
+import { measureSunHeight } from '../../maps-and-places/sun-path/day'
 import {
   NIGHT_INK,
   pickSkyLight,
   SKY_WHITE,
   type SkyLight,
-} from '../maps-and-places/sun-path-light'
-import { Text } from '../words-and-labels/text'
+} from '../../maps-and-places/sun-path/light'
+import { Text } from '../../words-and-labels/text/text'
 import {
   readTideHeight,
   readTideMovement,
   type TideScale,
   type TideStretch,
   type TideTurn,
-} from './tide-chart-heights'
+} from './heights'
 
 export interface TideSceneSize {
   height: number

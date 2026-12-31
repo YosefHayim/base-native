@@ -1,5 +1,6 @@
-import type { Design } from '../design/design'
-import { drawBox, drawPolygon, type Point } from './spread-outlines'
+import type { Design } from '../../design/design/design'
+import { drawBox, drawPolygon, type Point } from '../spread-outlines'
+import type { PageLook } from '../theme-spread-looks'
 import {
   drawArtOutline,
   drawPageOutline,
@@ -12,7 +13,6 @@ import {
   type ScenePicture,
   type SceneShape,
 } from './theme-scene'
-import type { PageLook } from './theme-spread-looks'
 
 export type SceneColors = Record<'ink' | 'page' | 'rim' | 'fill', string>
 

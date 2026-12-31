@@ -26,16 +26,16 @@ import {
   readCardPlaces,
   ToastWindow,
   UNKNOWN_CARD,
-} from '../feedback/toast-window'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { describeButton, silenceWindow } from './floating-panel-page'
-import { useModalRoom } from './use-modal-room'
-import { focusWindow } from './window-focus'
-import { WindowTop } from './window-top'
-import { giveWay, WindowWords } from './window-words'
+} from '../../feedback/toast/window'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { describeButton, silenceWindow } from '../floating-panel/page'
+import { useModalRoom } from '../use-modal-room'
+import { focusWindow } from '../window-focus'
+import { WindowTop } from '../window-top'
+import { giveWay, WindowWords } from '../window-words'
 
 export type AlertDialogChoiceVariant =
   'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'

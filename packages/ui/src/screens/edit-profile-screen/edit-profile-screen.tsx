@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { DrawnPerson } from '../people/people-description'
-import type { EditProfileWords } from './edit-profile-screen-words'
-import { PictureButton } from './picture-button'
-import { ProfileFields, ProfileFormEnd } from './profile-form'
-import { type ProfileFormProps, useProfileForm } from './profile-form-parts'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
+import type { DrawnPerson } from '../../people/people-description'
+import { PictureButton } from '../picture-button'
+import { type ProfileFormProps, useProfileForm } from '../profile-form/parts'
+import { ProfileFields, ProfileFormEnd } from '../profile-form/profile-form'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import type { EditProfileWords } from './words'
 
-export type { DrawnPerson } from '../people/people-description'
-export type { EditProfileWords } from './edit-profile-screen-words'
-export type { EditedProfile } from './profile-form-parts'
-export type { UserNameCheck } from './use-user-name-check'
+export type { DrawnPerson } from '../../people/people-description'
+export type { EditedProfile } from '../profile-form/parts'
+export type { UserNameCheck } from '../use-user-name-check'
+export type { EditProfileWords } from './words'
 
 interface EditProfileScreenProps {
   defaultProfile?: ProfileFormProps['defaultProfile']

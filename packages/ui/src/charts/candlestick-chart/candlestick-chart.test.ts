@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest'
-
+import { describeCloseScale, writeRangeTick } from '../chart/range'
+import { type PlotSize, readAmountY } from '../chart/scale'
+import {
+  describeWindowView,
+  mixWindowViews,
+  readLabelStep,
+} from '../chart/window'
 import {
   type CandleDay,
   describePriceScale,
@@ -15,14 +21,7 @@ import {
   toCandle,
   writeCandlePaths,
   writeChange,
-} from './candlestick-chart-candles'
-import { describeCloseScale, writeRangeTick } from './chart-range'
-import { type PlotSize, readAmountY } from './chart-scale'
-import {
-  describeWindowView,
-  mixWindowViews,
-  readLabelStep,
-} from './chart-window'
+} from './candles'
 
 const size: PlotSize = {
   width: 240,

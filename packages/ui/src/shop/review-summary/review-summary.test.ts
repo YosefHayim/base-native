@@ -10,7 +10,7 @@ import {
   sumReviews,
   toggleStars,
   toggleTopic,
-} from './review-summary-rules'
+} from './rules'
 
 const counts = { 5: 6, 4: 2, 3: 1, 2: 0, 1: 1 }
 const glaze = { id: 'glaze', label: 'glaze', count: 8, happyCount: 6 }

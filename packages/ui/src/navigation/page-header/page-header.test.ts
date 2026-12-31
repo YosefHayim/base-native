@@ -5,7 +5,7 @@ import {
   hasRoomForPicture,
   isSeated,
   readLeavingDistance,
-} from './page-header-seats'
+} from './seats'
 
 const barHeight = 52
 

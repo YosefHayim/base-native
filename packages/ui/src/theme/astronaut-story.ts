@@ -15,7 +15,7 @@ import {
 import { findNeck } from './skeleton-kid'
 import type { Point } from './spread-outlines'
 import { findStickJoints, type StickPose } from './stick-figure'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 interface EclipseStory {
   // Which way it pushes: 1 is to the right, -1 to the left.

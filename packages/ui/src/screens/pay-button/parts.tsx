@@ -1,8 +1,8 @@
 import type { RefObject } from 'react'
 import type { StyleProp, ViewInstance, ViewStyle } from 'react-native'
 
-import type { CheckoutPayment } from './checkout-payment'
-import type { CheckoutWords } from './checkout-screen-words'
+import type { CheckoutPayment } from '../checkout-payment'
+import type { CheckoutWords } from '../checkout-screen/words'
 
 export interface PayButtonProps {
   // Already written, such as $84.20.

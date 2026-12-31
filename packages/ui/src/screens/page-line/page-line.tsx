@@ -1,9 +1,9 @@
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { PageLineTrack } from './page-line-parts'
-import type { WelcomeTurns } from './welcome-pages-parts'
-import { useWelcomeWords, type WelcomeWords } from './welcome-screen-words'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import type { WelcomeTurns } from '../welcome-pages/parts'
+import { useWelcomeWords, type WelcomeWords } from '../welcome-screen/words'
+import { PageLineTrack } from './parts'
 
 interface PageLineProps {
   pageCount: number

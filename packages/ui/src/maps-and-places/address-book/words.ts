@@ -1,4 +1,4 @@
-import type { AddressBookRowWords } from './address-book-row'
+import type { AddressBookRowWords } from './row'
 
 export interface AddressBookWords extends AddressBookRowWords {
   // Over the addresses, unless they have their own label.
@@ -13,7 +13,7 @@ export interface AddressBookWords extends AddressBookRowWords {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     addressBook: AddressBookWords
   }

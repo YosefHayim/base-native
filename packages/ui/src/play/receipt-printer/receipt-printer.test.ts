@@ -6,7 +6,7 @@ import {
   keepsPrintedLines,
   listCodeBars,
   writeReceiptText,
-} from './receipt-printer-paper'
+} from './paper'
 
 describe('receipt printer paper', function describePaper() {
   it('reads every printed line with its amount, without the rules', function readsLines() {

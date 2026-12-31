@@ -15,12 +15,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { readLayerShift } from './tilt-card-lean'
-import { CardLight } from './tilt-card-light'
-import { type ListenToPhone, useTilt } from './tilt-card-movement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { readLayerShift } from './lean'
+import { CardLight } from './light'
+import { type ListenToPhone, useTilt } from './movement'
 
 export interface TiltCardProps {
   children: ReactNode

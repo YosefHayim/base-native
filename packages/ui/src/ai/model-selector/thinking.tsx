@@ -1,20 +1,24 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useMarkerChoices } from '../hooks/use-marker-choices'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { MovingMarker } from '../motion/moving-marker'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useMarkerChoices } from '../../hooks/use-marker-choices'
+import { useRadioKeys } from '../../hooks/use-radio-keys'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { MovingMarker } from '../../motion/moving-marker'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type AiModel,
   LEVELS_BY_LENGTH,
   type ModelThinking,
   type ThinkingLevel,
-} from './model-selector-rules'
-import type { ModelSelectorWords } from './model-selector-words'
+} from './rules'
+import type { ModelSelectorWords } from './words'
 
 interface ThinkingBarsProps {
   level: ThinkingLevel

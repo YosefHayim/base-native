@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { readNeighborId, toggleChoice } from './choice-card-order'
+import { readNeighborId, toggleChoice } from './order'
 
 const choices = [
   { id: 'light' },

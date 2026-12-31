@@ -1,7 +1,7 @@
 // How a week of notifications works. How it looks is in notification-week.tsx.
 import { useEffect, useState } from 'react'
 
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 
 interface Arrivals<Arriving> {
   notifications: readonly Arriving[]

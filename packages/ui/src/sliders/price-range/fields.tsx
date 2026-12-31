@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text, TextInput } from '../words-and-labels/text'
-import { type PriceHandle, readTypedPrice } from './price-range-rules'
+import { type Design, drawFocusRing } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { type PriceHandle, readTypedPrice } from './rules'
 
 interface PriceFieldProps {
   handle: PriceHandle

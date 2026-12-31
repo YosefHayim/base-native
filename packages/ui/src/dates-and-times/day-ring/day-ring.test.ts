@@ -9,8 +9,8 @@ import {
   spreadEnds,
   writeLength,
   writeTime,
-} from './day-ring-time'
-import { englishDayRingWords } from './day-ring-words'
+} from './time'
+import { englishDayRingWords } from './words'
 
 const limits = { step: 15, shortest: 60, longest: 720 }
 const night = { start: 1395, end: 420 }

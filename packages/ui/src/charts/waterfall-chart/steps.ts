@@ -1,8 +1,8 @@
-import { type GlideChange, mixAmounts, mixNumbers } from '../hooks/use-glide'
-import { MISSING_AMOUNT, sumAmounts } from './chart-amounts'
-import type { DrawnBox } from './chart-boxes'
-import { readBarGrowth } from './chart-places'
-import { type PlotSize, readAmountX } from './chart-scale'
+import { type GlideChange, mixAmounts, mixNumbers } from '../../hooks/use-glide'
+import { MISSING_AMOUNT, sumAmounts } from '../chart/amounts'
+import type { DrawnBox } from '../chart/boxes'
+import { readBarGrowth } from '../chart/places'
+import { type PlotSize, readAmountX } from '../chart/scale'
 
 export interface WaterfallStart {
   name: string

@@ -7,9 +7,9 @@ import {
   type ViewInstance,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
   FLAT,
   type Lean,
@@ -17,7 +17,7 @@ import {
   readLeanAt,
   readPhoneLean,
   settleRestingAngle,
-} from './tilt-card-lean'
+} from './lean'
 
 // The app passes what the phone's sensor says on to the card, and gives back
 // how to stop it.

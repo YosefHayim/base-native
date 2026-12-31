@@ -14,13 +14,13 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   makeRoomAround,
   placeRestingFrame,
@@ -28,11 +28,8 @@ import {
   type ScannedCode,
   type ScannerFrame,
   stepFrame,
-} from './code-scanner-corners'
-import {
-  type CodeScannerWords,
-  englishCodeScannerWords,
-} from './code-scanner-words'
+} from './corners'
+import { type CodeScannerWords, englishCodeScannerWords } from './words'
 
 export type CodeScannerStatus = 'searching' | 'found' | 'invalid'
 

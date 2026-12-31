@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { type TabsListVariant, UNDERLINE_WIDTH } from './tabs-marker'
-import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { type TabsListVariant, UNDERLINE_WIDTH } from './marker'
+import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './open-tab'
 
 interface StillMarkerProps {
   variant: TabsListVariant

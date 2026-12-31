@@ -1,17 +1,17 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useScreenSend } from '../hooks/use-screen-send'
-import { Icon } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { ScreenRow } from './screen-row'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useScreenSend } from '../../hooks/use-screen-send'
+import { Icon } from '../../icons/icon/icon'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenRow } from '../screen-row'
 import type {
   SettingsChoiceRow,
   SettingsRow,
   SettingsSwitchRow,
-} from './settings-rows'
+} from '../settings-rows'
 
 interface SettingsScreenRowProps {
   row: SettingsRow

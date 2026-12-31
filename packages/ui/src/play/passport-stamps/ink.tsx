@@ -12,10 +12,10 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { useDesign, useLanguage } from '../design/design-provider'
-import { mixColors } from '../design/mix-colors'
-import { readTraitShare } from '../people/avatar-traits'
+import type { Design } from '../../design/design/design'
+import { useDesign, useLanguage } from '../../design/design-provider'
+import { mixColors } from '../../design/mix-colors'
+import { readTraitShare } from '../../people/avatar/traits'
 import {
   drawBareSpecks,
   drawRingDots,
@@ -25,7 +25,7 @@ import {
   RING_FONT_SIZE,
   STAMP_FORMS,
   STAMP_SHEET,
-} from './passport-stamps-drawing'
+} from './drawing'
 import {
   canStandInRing,
   fitWords,
@@ -34,7 +34,7 @@ import {
   type PassportStamp,
   pickInk,
   pickShape,
-} from './passport-stamps-rules'
+} from './rules'
 
 interface StampInkProps {
   stamp: PassportStamp

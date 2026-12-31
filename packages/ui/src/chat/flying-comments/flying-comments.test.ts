@@ -5,7 +5,7 @@ import {
   createTraffic,
   type FlyingComment,
   followTraffic,
-} from './flying-comments-traffic'
+} from './traffic'
 
 function writeComments(count: number, firstNumber = 1): FlyingComment[] {
   return Array.from({ length: count }, function writeComment(_, place) {

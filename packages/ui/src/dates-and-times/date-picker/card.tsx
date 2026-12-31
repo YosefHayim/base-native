@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { ScrollView, View } from 'react-native'
-import type { Design } from '../design/design'
-import { readDayGridSize } from './calendar-day-grid'
-import { useDatePickerLooks } from './date-picker-looks'
+import type { Design } from '../../design/design/design'
+import { readDayGridSize } from '../calendar/day-grid'
+import { useDatePickerLooks } from './looks'
 
 interface MonthCardProps {
   children: ReactNode

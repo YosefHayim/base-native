@@ -8,18 +8,18 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
-import { AnimatedText, Text } from '../words-and-labels/text'
-import type { ProfileWords } from './profile-screen-words'
-import { PROFILE_PICTURE_SIDE } from './profile-top'
+} from '../../design/touchmade'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { AnimatedText, Text } from '../../words-and-labels/text/text'
+import { PROFILE_PICTURE_SIDE } from '../profile-top'
+import type { ProfileWords } from './words'
 
 export const SIDE_GAP = 24
 export const BAR_HEIGHT = 52

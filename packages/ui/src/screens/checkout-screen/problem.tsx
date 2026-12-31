@@ -1,8 +1,12 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Text } from '../../words-and-labels/text/text'
 
 interface CheckoutProblemProps {
   message: string

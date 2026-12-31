@@ -1,9 +1,9 @@
 import { processColor, StyleSheet, View } from 'react-native'
 
-import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
-import { listStrokes } from './line-sign-strokes'
-import { splitColorNumber } from './split-color'
-import type { StraightLinesProps } from './straight-lines-props'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
+import { listStrokes } from '../line-sign/strokes'
+import { splitColorNumber } from '../split-color'
+import type { StraightLinesProps } from './props'
 
 // On a phone each line is a thin view that is turned, so it needs no drawing
 // library.

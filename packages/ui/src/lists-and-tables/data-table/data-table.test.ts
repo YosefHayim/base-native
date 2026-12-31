@@ -19,8 +19,8 @@ import {
   sortLines,
   writeDay,
   writeDayInWords,
-} from './data-table-rules'
-import { englishDataTableWords, sayFilter } from './data-table-words'
+} from './rules'
+import { englishDataTableWords, sayFilter } from './words'
 
 const englishDays = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 

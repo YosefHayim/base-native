@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, type StyleProp, type ViewStyle } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 
 export interface SlideProps {
   children: ReactNode

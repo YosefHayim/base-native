@@ -1,9 +1,5 @@
-import { isSpace, isWordLetter } from './text-editors-letter-kinds'
-import {
-  type EditorLetter,
-  type EditorMark,
-  readLetters,
-} from './text-editors-letters'
+import { isSpace, isWordLetter } from './letter-kinds'
+import { type EditorLetter, type EditorMark, readLetters } from './letters'
 
 type ItalicSign = '*' | '_'
 

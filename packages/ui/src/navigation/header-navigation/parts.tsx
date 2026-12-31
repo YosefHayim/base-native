@@ -8,13 +8,16 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { ButtonVariant } from '../buttons/button'
-import { useStyles } from '../design/touchmade'
-import { useOwnValue } from '../hooks/use-own-value'
-import type { EntrancePreset } from '../motion/entrance'
-import { useMarkStop } from '../motion/travelling-mark'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { describePanelLooks, LEAST_MENU_WIDTH } from '../overlays/panel-looks'
+import type { ButtonVariant } from '../../buttons/button/button'
+import { useStyles } from '../../design/touchmade'
+import { useOwnValue } from '../../hooks/use-own-value'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { useMarkStop } from '../../motion/travelling-mark/travelling-mark'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import {
+  describePanelLooks,
+  LEAST_MENU_WIDTH,
+} from '../../overlays/panel-looks'
 
 export interface HeaderNavigationLink {
   name: string

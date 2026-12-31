@@ -8,27 +8,27 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Button } from '../../buttons/button/button'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   DEEPEST,
   EDGES_HEIGHT,
   type Flashcard,
   FlashcardsCard,
   type FlashcardThrow,
-} from './flashcards-card'
+} from './card'
 import {
   countMisses,
   type FlashcardAnswer,
   joinSentences,
   listCardsLeft,
   readKnewFromSide,
-} from './flashcards-rules'
-import type { FlashcardsWords } from './flashcards-words'
+} from './rules'
+import type { FlashcardsWords } from './words'
 
 interface FlashcardsDeckProps {
   cards: readonly Flashcard[]

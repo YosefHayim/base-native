@@ -5,9 +5,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import type { WelcomeTurns } from './welcome-pages-parts'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import type { WelcomeTurns } from '../welcome-pages/parts'
 
 interface PageLineTrackProps {
   label: string

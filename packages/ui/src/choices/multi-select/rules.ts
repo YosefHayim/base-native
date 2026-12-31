@@ -1,4 +1,4 @@
-import { hasEverySearchedWord } from '../words-and-labels/highlight-text-rules'
+import { hasEverySearchedWord } from '../../words-and-labels/highlight-text/rules'
 
 export interface MultiSelectOption {
   value: string

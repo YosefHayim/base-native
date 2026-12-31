@@ -16,24 +16,17 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  type CameraCaptureWords,
-  englishCameraCaptureWords,
-} from './camera-capture-words'
-import {
-  type CameraZoomStep,
-  readZoomAtPlace,
-  readZoomPlace,
-} from './camera-capture-zoom'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type CameraCaptureWords, englishCameraCaptureWords } from './words'
+import { type CameraZoomStep, readZoomAtPlace, readZoomPlace } from './zoom'
 
 export interface CameraCaptureMode {
   id: string

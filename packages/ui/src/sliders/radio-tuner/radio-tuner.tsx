@@ -1,16 +1,16 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { scrollsUpAndDown } from '../device/web-touches'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { scrollsUpAndDown } from '../../device/web-touches'
 import {
   RadioTunerLamp,
   type RadioTunerProps,
   RadioTunerReadout,
   RadioTunerRoot,
   RadioTunerStrip,
-} from './radio-tuner-parts'
+} from './parts'
 
-export type { RadioTunerOption, RadioTunerProps } from './radio-tuner-parts'
+export type { RadioTunerOption, RadioTunerProps } from './parts'
 
 export function RadioTuner(settings: RadioTunerProps) {
   const styles = useStyles(createStyles)

@@ -1,4 +1,4 @@
-import { type GlideChange, mixNumbers } from '../hooks/use-glide'
+import { type GlideChange, mixNumbers } from '../../hooks/use-glide'
 
 export interface StackedMeterPart {
   id: string

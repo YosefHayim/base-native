@@ -5,7 +5,7 @@ import {
   findFieldBlock,
   listTypedFields,
   pickScrollChange,
-} from './keyboard-form-fields'
+} from './fields'
 
 interface DrawnElement extends FormElement {
   type?: string

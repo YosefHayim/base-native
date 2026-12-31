@@ -6,7 +6,7 @@ import {
   listNewHoles,
   pickColumns,
   punchNext,
-} from './punch-card-rules'
+} from './rules'
 
 describe('punching a card', () => {
   it('says how many punches are left', () => {

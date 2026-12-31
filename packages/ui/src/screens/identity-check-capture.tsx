@@ -9,8 +9,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
+import type { Design } from '../design/design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import {
   prepareStyles,
   useDesign,
@@ -23,9 +23,9 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import type { ScreenProblem } from '../hooks/use-screen-send'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon, type IconName } from '../icons/icon/icon'
 import { CameraIcon } from '../icons/single/camera-glyph'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { CameraFrame } from './identity-check-frame'
 import {
   type FramedPicture,
@@ -46,7 +46,7 @@ import {
 import {
   type IdentityCheckWords,
   pickCaptureWords,
-} from './identity-check-screen-words'
+} from './identity-check-screen/words'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-insets'
 import type { IdentityPictures } from './use-identity-pictures'

@@ -8,28 +8,28 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import { readContrast } from '../design/brand-colors'
-import type { Design } from '../design/design'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import { readContrast } from '../../design/brand-colors'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
+} from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import { Icon, type IconName } from '../../icons/icon/icon'
 import {
   isSpringStill,
   moveSpring,
   type Spring,
-} from '../motion/moving-marker-shape'
-import { Text } from '../words-and-labels/text'
-import { GroundShadow, Metal, readFace } from './turning-medal-metal'
+} from '../../motion/moving-marker-shape'
+import { Text } from '../../words-and-labels/text/text'
+import { GroundShadow, Metal, readFace } from './metal'
 import {
   type MedalSide,
   moveSpin,
@@ -39,9 +39,9 @@ import {
   readSide,
   readVisibleSide,
   SPIN_BURST,
-} from './turning-medal-rules'
+} from './rules'
 
-export type { MedalSide } from './turning-medal-rules'
+export type { MedalSide } from './rules'
 
 const englishWords = {
   // Only heard, with a screen reader.
@@ -49,7 +49,7 @@ const englishWords = {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     turningMedal: typeof englishWords
   }

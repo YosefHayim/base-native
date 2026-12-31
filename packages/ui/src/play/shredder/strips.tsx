@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 
-import { cutStrips } from './shredder-rules'
+import { cutStrips } from './rules'
 
 interface DocumentSize {
   width: number

@@ -3,14 +3,14 @@
 import { useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { type CopyForApp, canCopyText, copyText } from '../device/copy-text'
-import { useBackButton } from '../hooks/use-back-button'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import type { ScreenInsets } from './screen-insets'
+import { type CopyForApp, canCopyText, copyText } from '../../device/copy-text'
+import { useBackButton } from '../../hooks/use-back-button'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import type { ScreenInsets } from '../screen-insets'
 import {
   type TwoFactorWords,
   useTwoFactorWords,
-} from './two-factor-screen-words'
+} from '../two-factor-screen/words'
 
 export type SaveRecoveryCodes = (
   codes: readonly string[],

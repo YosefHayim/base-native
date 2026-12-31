@@ -1,11 +1,11 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   type AskPermissionWords,
   useAskPermissionWords,
-} from './ask-permission-screen-words'
+} from './ask-permission-screen/words'
 
 interface SettingsStepsProps {
   // The way to the switch, one press each: "Notifications", "Kiln".

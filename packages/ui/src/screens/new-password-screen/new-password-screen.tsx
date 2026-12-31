@@ -1,17 +1,14 @@
 import { type ReactNode, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { NewPasswordForm } from './new-password-form'
-import type { NewPasswordFormProps } from './new-password-form-parts'
-import {
-  type NewPasswordWords,
-  useNewPasswordWords,
-} from './new-password-screen-words'
-import { PasswordSaved } from './password-saved'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import { NewPasswordForm } from '../new-password-form/new-password-form'
+import type { NewPasswordFormProps } from '../new-password-form/parts'
+import { PasswordSaved } from '../password-saved'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { type NewPasswordWords, useNewPasswordWords } from './words'
 
-export type { NewPasswordWords } from './new-password-screen-words'
+export type { NewPasswordWords } from './words'
 
 interface NewPasswordScreenProps {
   // Return nothing when it is saved, or the problem to show. With the field

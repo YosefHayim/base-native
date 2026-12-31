@@ -1,5 +1,5 @@
-import { pickTrait } from './avatar-traits'
-import { WORLD_PLACES } from './avatar-worlds-drawing'
+import { pickTrait } from './traits'
+import { WORLD_PLACES } from './worlds-drawing'
 
 const SUN_PLACES = [
   { x: 27, y: 29 },

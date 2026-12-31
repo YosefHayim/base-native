@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
-import { Text } from '../words-and-labels/text'
-import { type BubblePlace, SWAY_DISTANCE } from './bubble-choice-places'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
+import { Text } from '../../words-and-labels/text/text'
+import { type BubblePlace, SWAY_DISTANCE } from './places'
 
 interface BubbleProps {
   label: string

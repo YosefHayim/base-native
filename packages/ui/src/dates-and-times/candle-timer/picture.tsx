@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
   BASE_Y,
   CandleBody,
@@ -20,7 +20,7 @@ import {
   SMOKE_HEIGHT,
   WaxGlow,
   WICK_HEIGHT,
-} from './candle-timer-drawing'
+} from './drawing'
 
 interface CandlePictureProps {
   isBurning: boolean

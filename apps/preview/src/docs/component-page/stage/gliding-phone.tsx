@@ -1,6 +1,6 @@
 import { type ReactNode, useLayoutEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet } from 'react-native'
-import { canUseNativeDriver } from 'touchmade/native-driver'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import type { PhonePlace } from './phone-places'

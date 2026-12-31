@@ -17,11 +17,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useDesign } from '../design/touchmade'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import { useDesign } from '../../design/touchmade'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ConfettiFlight,
   type ConfettiOrigin,
@@ -30,9 +30,9 @@ import {
   FLIGHT_MOMENTS,
   planConfettiFlights,
   readConfettiMilliseconds,
-} from './confetti-flight'
+} from './flight'
 
-export type { ConfettiOrigin, ConfettiPattern } from './confetti-flight'
+export type { ConfettiOrigin, ConfettiPattern } from './flight'
 
 export interface ConfettiHandle {
   fire: () => void

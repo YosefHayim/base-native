@@ -8,7 +8,7 @@ import {
   type IconDrawings,
   line,
   straightLines,
-} from './icon-shapes'
+} from './shapes'
 
 // Icons made only of dots need bigger ones, or they look pale at 16 px.
 function bigDot(cx: number, cy: number) {

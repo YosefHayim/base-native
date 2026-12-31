@@ -1,7 +1,7 @@
-import { keepBetween } from '../device/keep-between'
-import { FULL_TURN } from '../motion/angles'
-import { writeLine } from '../words-and-labels/path-text'
-import { type Mind, measureBlink, type Place } from './listener-mind'
+import { keepBetween } from '../../device/keep-between'
+import { FULL_TURN } from '../../motion/angles'
+import { writeLine } from '../../words-and-labels/path-text'
+import { type Mind, measureBlink, type Place } from './mind'
 
 interface Direction extends Place {
   z: number

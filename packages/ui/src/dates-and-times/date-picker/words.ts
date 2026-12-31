@@ -1,9 +1,9 @@
-import type { SharedWords, SomeWords } from '../design/language'
-import type { CalendarWords } from './calendar-words'
-import type { TimePickerWords } from './time-picker-words'
+import type { SharedWords, SomeWords } from '../../design/language'
+import type { CalendarWords } from '../calendar/words'
+import type { TimePickerWords } from '../time-picker/words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     datePicker: DatePickerWords
   }

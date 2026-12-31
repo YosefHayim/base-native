@@ -7,18 +7,22 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useRowHeight } from '../hooks/use-row-height'
-import { CheckMark } from '../icons/check-mark'
-import { Flag, listFlagCodes } from '../icons/flag'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { Text } from '../words-and-labels/text'
-import type { PhoneCountry } from './phone-field-countries'
-import { searchPhoneCountries } from './phone-field-rules'
-import { SearchLine } from './search-line'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { CheckMark } from '../../icons/check-mark'
+import { Flag, listFlagCodes } from '../../icons/flag'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { Text } from '../../words-and-labels/text/text'
+import { SearchLine } from '../search-line'
+import type { PhoneCountry } from './countries'
+import { searchPhoneCountries } from './rules'
 
 interface CountryChoiceProps {
   countries: readonly PhoneCountry[]

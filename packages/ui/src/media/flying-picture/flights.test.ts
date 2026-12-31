@@ -1,12 +1,8 @@
 import type { ViewInstance } from 'react-native'
 import { beforeEach, describe, expect, test } from 'vitest'
 
-import {
-  createFlights,
-  type Flight,
-  type ShownPicture,
-} from './flying-picture-flights'
-import type { PicturePlace } from './flying-picture-way'
+import { createFlights, type Flight, type ShownPicture } from './flights'
+import type { PicturePlace } from './way'
 
 const PHONE: PicturePlace = { left: 0, top: 0, width: 400, height: 800 }
 const ROW: PicturePlace = { left: 20, top: 300, width: 50, height: 50 }

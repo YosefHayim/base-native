@@ -11,11 +11,11 @@ import {
 import { StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { EndlessMove } from '../motion/endless-move'
+import { useDesign } from '../../design/design-provider'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
 
 interface LitGroup {
   ref: RefObject<ComponentRef<typeof View> | null>

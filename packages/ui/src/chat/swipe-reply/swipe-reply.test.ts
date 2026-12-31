@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  isPullStart,
-  REPLY_DISTANCE,
-  readPull,
-  willReply,
-} from './swipe-reply-pull'
+import { isPullStart, REPLY_DISTANCE, readPull, willReply } from './pull'
 
 describe('pulling a message', function pulling() {
   it('follows the finger until it will be answered', function follow() {

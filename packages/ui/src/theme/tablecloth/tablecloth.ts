@@ -1,6 +1,10 @@
-import { mix, readShare, round, smoothen, writePoint } from './scene-motion'
-import { drawPolygon, type Point } from './spread-outlines'
-import type { PageCut, SceneScreen, SceneShape } from './theme-scene'
+import { mix, readShare, round, smoothen, writePoint } from '../scene-motion'
+import { drawPolygon, type Point } from '../spread-outlines'
+import type {
+  PageCut,
+  SceneScreen,
+  SceneShape,
+} from '../theme-scene/theme-scene'
 
 type Screen = Pick<SceneScreen, 'width' | 'height'>
 

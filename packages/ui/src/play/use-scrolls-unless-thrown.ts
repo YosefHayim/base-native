@@ -1,7 +1,7 @@
 import { type RefObject, useEffect } from 'react'
 import { Platform } from 'react-native'
 
-import { goesWithThePage, type Place } from './toss-bin-flight'
+import { goesWithThePage, type Place } from './toss-bin/flight'
 
 // The little of a browser element that a phone's type list leaves out.
 interface FingerEvent {

@@ -6,7 +6,7 @@ import {
   type IconDrawings,
   line,
   straightLines,
-} from './icon-shapes'
+} from './shapes'
 
 export const placeIcons = {
   calendar: [

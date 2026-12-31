@@ -5,20 +5,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { UnreadCount } from '../buttons/unread-count'
-import { englishUnreadCountWords } from '../buttons/unread-count-words'
-import { useDesign } from '../design/design-provider'
-import { Spinner } from '../feedback/spinner'
-import { useWords } from '../hooks/use-words'
-import { CheckMark } from '../icons/check-mark'
-import { PanelRow } from '../overlays/panel-row'
-import { Text } from '../words-and-labels/text'
-import {
-  AccountPicture,
-  type AccountPictureLooks,
-} from './account-switcher-picture'
-import { readUnreadCount, type SwitcherAccount } from './account-switcher-rules'
-import type { AccountSwitcherWords } from './account-switcher-words'
+import { UnreadCount } from '../../buttons/unread-count/unread-count'
+import { englishUnreadCountWords } from '../../buttons/unread-count/words'
+import { useDesign } from '../../design/design-provider'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { useWords } from '../../hooks/use-words'
+import { CheckMark } from '../../icons/check-mark'
+import { PanelRow } from '../../overlays/panel-row'
+import { Text } from '../../words-and-labels/text/text'
+import { AccountPicture, type AccountPictureLooks } from './picture'
+import { readUnreadCount, type SwitcherAccount } from './rules'
+import type { AccountSwitcherWords } from './words'
 
 export type AccountRowState = 'ready' | 'opening' | 'failed' | 'blocked'
 

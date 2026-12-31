@@ -11,7 +11,7 @@ import {
   readItemAnswer,
   readRefundSums,
   writeSentRequest,
-} from './return-items-rules'
+} from './rules'
 
 const today = new Date(2027, 2, 9)
 

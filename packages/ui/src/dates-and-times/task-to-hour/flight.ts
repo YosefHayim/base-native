@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Animated, Easing } from 'react-native'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import type { ScreenBox } from './day-agenda-drag'
-import type { FingerPoint } from './task-to-hour-rules'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import type { ScreenBox } from '../day-agenda/drag'
+import type { FingerPoint } from './rules'
 
 interface SlipSize {
   width: number

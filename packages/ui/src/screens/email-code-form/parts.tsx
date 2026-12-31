@@ -3,14 +3,14 @@
 import { type ReactNode, useRef, useState } from 'react'
 import type { StyleProp, TextInputInstance, ViewStyle } from 'react-native'
 
-import { useVibration } from '../design/touchmade'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { keepCodeDigits } from './email-code-digits'
+import { useVibration } from '../../design/touchmade'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { keepCodeDigits } from '../email-code-digits'
 import {
   type EmailCodeWords,
   useEmailCodeWords,
-} from './email-code-screen-words'
-import { useResendWait } from './use-resend-wait'
+} from '../email-code-screen/words'
+import { useResendWait } from '../use-resend-wait'
 
 export interface EmailCodeFormProps {
   codeLength?: number | undefined

@@ -1,23 +1,20 @@
 // How rating stars work. How they look is in rating-stars.tsx.
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { RatingInput } from './rating-stars-input'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { RatingInput } from './input'
 import {
   keepRatingInRange,
   type RatingStep,
   readStarFill,
   STAR_INDEXES,
-} from './rating-stars-rules'
-import { RatingStar } from './rating-stars-star'
-import {
-  englishRatingStarsWords,
-  type RatingStarsWords,
-} from './rating-stars-words'
+} from './rules'
+import { RatingStar } from './star'
+import { englishRatingStarsWords, type RatingStarsWords } from './words'
 
 export type RatingSize = 'sm' | 'md' | 'lg' | 'xl'
 

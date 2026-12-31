@@ -6,23 +6,29 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { type NumberEffect, useNumberEffect } from '../motion/moving-number'
-import { NumberTicker, useNumberWriter } from '../motion/number-ticker'
-import { Text } from '../words-and-labels/text'
-import { JarBack, JarFront, JarGlow, JarLid } from './savings-jar-glass'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import {
+  type NumberEffect,
+  useNumberEffect,
+} from '../../motion/moving-number/moving-number'
+import {
+  NumberTicker,
+  useNumberWriter,
+} from '../../motion/number-ticker/number-ticker'
+import { Text } from '../../words-and-labels/text/text'
+import { JarBack, JarFront, JarGlow, JarLid } from './glass'
 import {
   findFilledShare,
   GOAL_Y,
   listMarkAmounts,
   SHEET_HEIGHT,
   SHEET_WIDTH,
-} from './savings-jar-level'
-import { JarLiquid, useLiquidMotion } from './savings-jar-liquid'
+} from './level'
+import { JarLiquid, useLiquidMotion } from './liquid'
 
 export type SavingsJarSize = 'sm' | 'md' | 'lg'
 

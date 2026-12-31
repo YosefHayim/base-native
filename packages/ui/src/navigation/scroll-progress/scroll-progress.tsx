@@ -1,15 +1,15 @@
 import { StyleSheet } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ArrowUpIcon } from '../../icons/single/arrow-up-glyph'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   RingListButton,
   type ScrollProgressPartProps,
@@ -18,19 +18,19 @@ import {
   type SectionNow,
   SpokenProgressLine,
   useScrollProgressParts,
-} from './scroll-progress-parts'
-import { ScrollProgressRing } from './scroll-progress-ring'
+} from './parts'
+import { ScrollProgressRing } from './ring'
 
 export {
   ScrollProgressGroup,
   type ScrollProgressVariant,
   ScrollProgressView,
   ScrollSection,
-} from './scroll-progress-parts'
+} from './parts'
 export {
   type ScrollProgressTrack,
   useScrollProgress,
-} from './scroll-progress-track'
+} from './track'
 
 export function ScrollProgress(settings: ScrollProgressProps) {
   const { variant = 'line', style, entrance } = settings

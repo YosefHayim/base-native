@@ -8,7 +8,7 @@ import type {
   SceneArt,
   ScenePicture,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 import {
   type ClothHalf,
   findSeam,

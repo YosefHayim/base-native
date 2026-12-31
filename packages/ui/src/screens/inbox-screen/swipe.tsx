@@ -9,28 +9,28 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
+} from '../../design/design-provider'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
 import {
   isPulledToTheEnd,
   limitRowPull,
   pickSwipeEnd,
   readRowPull,
   START_ACTION_DISTANCE,
-} from './inbox-swipe'
+} from '../inbox-swipe'
 
 export interface InboxAction {
   label: string

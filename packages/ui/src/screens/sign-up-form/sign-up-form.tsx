@@ -1,12 +1,12 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { AgreementLine } from './agreement-line'
-import { ScreenButton } from './screen-button'
-import { ScreenField } from './screen-field'
-import { ScreenNewPasswordField } from './screen-new-password-field'
-import { type SignUpFormProps, useSignUpForm } from './sign-up-form-parts'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { AgreementLine } from '../agreement-line'
+import { ScreenButton } from '../screen-button'
+import { ScreenField } from '../screen-field'
+import { ScreenNewPasswordField } from '../screen-new-password-field'
+import { type SignUpFormProps, useSignUpForm } from './parts'
 
 // Name, email, a new password, the button and what you agree to.
 export function SignUpForm(settings: SignUpFormProps) {

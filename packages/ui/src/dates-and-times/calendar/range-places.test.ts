@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { listMonthWeeks } from './calendar-days'
+import { listMonthWeeks } from './days'
 import {
   canRangeGrow,
   createRestingRange,
@@ -9,7 +9,7 @@ import {
   readRangeStretch,
   readShownDays,
   splitIntoWeeks,
-} from './calendar-range-places'
+} from './range-places'
 
 // May 2027 starts on a Saturday, so it needs six weeks.
 const may = new Date(2027, 4, 1)

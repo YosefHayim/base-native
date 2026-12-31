@@ -1,4 +1,4 @@
-import type { KanbanBoardWords } from './kanban-board-words'
+import type { KanbanBoardWords } from './words'
 
 export interface KanbanCard {
   id: string

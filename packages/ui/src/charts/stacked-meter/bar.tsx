@@ -1,8 +1,12 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useGlide } from '../hooks/use-glide'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useGlide } from '../../hooks/use-glide'
 import {
   type DrawnPart,
   describeMeter,
@@ -10,7 +14,7 @@ import {
   mixMeters,
   readShareOfTotal,
   type StackedMeterPart,
-} from './stacked-meter-rules'
+} from './rules'
 
 export type MeterSize = 'sm' | 'md' | 'lg'
 

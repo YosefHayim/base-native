@@ -6,36 +6,45 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { useLocale } from '../design/locale'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import type { CopyForApp } from '../device/copy-text'
-import { Skeleton } from '../feedback/skeleton'
-import { useBackButton } from '../hooks/use-back-button'
-import type { ScreenAnswer } from '../hooks/use-screen-send'
-import { creditCardScene } from '../illustrations/illustration-credit-card'
-import { writeMoney } from '../shop/money-text'
-import { OrderSummary } from '../shop/order-summary'
-import { type OrderAmounts, readOrderTotal } from '../shop/order-summary-sums'
-import type { CheckoutChoice } from './checkout-choice-row'
-import type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
-import { focusLostByPressing } from './checkout-screen-focus'
-import { writeCheckoutNews } from './checkout-screen-news'
-import { type CheckoutWords, useCheckoutWords } from './checkout-screen-words'
-import { DeliveryChoice } from './delivery-choice'
-import { LoadFailed, type OrderScreenStatus } from './order-screen-parts'
-import { PayButton } from './pay-button'
-import { PaymentChoice } from './payment-choice'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { type SuccessFact, SuccessScreen } from './success-screen'
-import { type PaymentRequest, useCheckoutPayment } from './use-checkout-payment'
+import { useLocale } from '../../design/locale'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import type { CopyForApp } from '../../device/copy-text'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { useBackButton } from '../../hooks/use-back-button'
+import type { ScreenAnswer } from '../../hooks/use-screen-send'
+import { creditCardScene } from '../../illustrations/illustration/credit-card'
+import { writeMoney } from '../../shop/money-text'
+import { OrderSummary } from '../../shop/order-summary/order-summary'
+import {
+  type OrderAmounts,
+  readOrderTotal,
+} from '../../shop/order-summary/sums'
+import type { CheckoutChoice } from '../checkout-choice-row'
+import type { CheckoutPayment, PaymentAnswer } from '../checkout-payment'
+import { DeliveryChoice } from '../delivery-choice'
+import { LoadFailed, type OrderScreenStatus } from '../order-screen-parts'
+import { PayButton } from '../pay-button/pay-button'
+import { PaymentChoice } from '../payment-choice'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import {
+  type SuccessFact,
+  SuccessScreen,
+} from '../success-screen/success-screen'
+import {
+  type PaymentRequest,
+  useCheckoutPayment,
+} from '../use-checkout-payment'
+import { focusLostByPressing } from './focus'
+import { writeCheckoutNews } from './news'
+import { type CheckoutWords, useCheckoutWords } from './words'
 
-export type { OrderAmounts } from '../shop/order-summary-sums'
-export type { CheckoutChoice } from './checkout-choice-row'
-export type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
-export type { CheckoutWords } from './checkout-screen-words'
-export type { PaymentRequest } from './use-checkout-payment'
+export type { OrderAmounts } from '../../shop/order-summary/sums'
+export type { CheckoutChoice } from '../checkout-choice-row'
+export type { CheckoutPayment, PaymentAnswer } from '../checkout-payment'
+export type { PaymentRequest } from '../use-checkout-payment'
+export type { CheckoutWords } from './words'
 
 interface CheckoutScreenProps {
   // The same for every try to pay this order.

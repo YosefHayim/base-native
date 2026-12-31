@@ -1,8 +1,8 @@
 import { type ReactNode, useRef, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import { useDesign } from 'touchmade/design-provider'
-import type { ScreenInsets } from 'touchmade/screen-insets'
-import { useBackButton } from 'touchmade/use-back-button'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
+import { useBackButton } from 'touchmade/parts/use-back-button'
 
 import { MovingScreen } from './moving-screen'
 import { rememberPressed } from './screen-focus'

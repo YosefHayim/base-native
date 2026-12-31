@@ -8,7 +8,7 @@ import {
   readValueState,
   splitIntoRows,
   writeChoice,
-} from './product-options-rules'
+} from './rules'
 
 const options = [
   {

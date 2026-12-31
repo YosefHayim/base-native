@@ -1,11 +1,11 @@
 import { useContext } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
-import { CopyButton } from '../buttons/copy-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { type CodeTone, readCodePieces } from './markdown-code'
-import { CODE_FONT, SharedReading } from './markdown-reading'
-import { Text } from './text'
+import { CopyButton } from '../../buttons/copy-button/copy-button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../text/text'
+import { type CodeTone, readCodePieces } from './code'
+import { CODE_FONT, SharedReading } from './reading'
 
 interface MarkdownCodeProps {
   code: string

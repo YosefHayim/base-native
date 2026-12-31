@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { listFlagCodes } from '../icons/flag'
-import { PHONE_COUNTRIES } from './phone-field-countries'
+import { listFlagCodes } from '../../icons/flag'
+import { PHONE_COUNTRIES } from './countries'
 import {
   findPhoneCountry,
   formatPhoneDigits,
@@ -9,8 +9,8 @@ import {
   searchPhoneCountries,
   typePhone,
   writePhoneValue,
-} from './phone-field-rules'
-import { PHONE_SHAPES } from './phone-field-shapes'
+} from './rules'
+import { PHONE_SHAPES } from './shapes'
 
 const germany = findPhoneCountry('DE')
 const unitedStates = findPhoneCountry('US')

@@ -7,20 +7,16 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { EventBars, LANE_HEIGHT } from './event-calendar-bars'
-import { type EventTools, readArrowMove } from './event-calendar-handle'
-import { DayNumber } from './event-calendar-hours'
-import { limitBars, listEventsOfDay, placeBars } from './event-calendar-places'
-import {
-  type CalendarEvent,
-  countDaysBetween,
-  isDayLong,
-} from './event-calendar-times'
-import { DAYS_IN_WEEK } from './time-units'
-import { addDays } from './week-strip-days'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { DAYS_IN_WEEK } from '../time-units'
+import { addDays } from '../week-strip/days'
+import { EventBars, LANE_HEIGHT } from './bars'
+import { type EventTools, readArrowMove } from './handle'
+import { DayNumber } from './hours'
+import { limitBars, listEventsOfDay, placeBars } from './places'
+import { type CalendarEvent, countDaysBetween, isDayLong } from './times'
 
 interface EventMonthProps {
   weeks: readonly (readonly Date[])[]

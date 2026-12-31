@@ -12,7 +12,7 @@ import {
   readLifted,
   type StickerPlace,
   turnSticker,
-} from './sticker-peel-rules'
+} from './rules'
 
 const page = { x: 20, y: 100, width: 300, height: 200 }
 

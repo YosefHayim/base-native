@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   DAY_ROWS,
   FREE_DAY,
@@ -14,20 +14,15 @@ import {
   STAND_EDGE,
   STAND_GAP,
   STAND_LEG,
-} from './illustration-calendar-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readShare,
-  readSoftShare,
-  readVisit,
-} from './illustration-motion'
+} from './calendar-outlines'
+import { GroundShadow, Surface } from './light'
+import { type Moves, readShare, readSoftShare, readVisit } from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const RINGS_MIDDLE = { x: 133.9, y: 81.9 }
 const RINGS_TILT = 15.8

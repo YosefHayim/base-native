@@ -1,5 +1,5 @@
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
 
 // What the being pays attention to, and how its body follows with some delay.
 

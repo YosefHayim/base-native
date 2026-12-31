@@ -1,4 +1,4 @@
-import type { GridLayout, PhotoGridPhoto } from './photo-grid-places'
+import type { GridLayout, PhotoGridPhoto } from './places'
 
 export type ZoomStep = 'closer' | 'further'
 

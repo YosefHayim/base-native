@@ -1,16 +1,16 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenButton } from '../screen-button'
+import { ScreenField } from '../screen-field'
+import { ScreenTextArea } from '../screen-text-area'
+import { ScreenUserNameField } from '../screen-user-name-field'
 import {
   type ProfileFormProps,
   type ProfileFormState,
   useProfileForm,
-} from './profile-form-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenField } from './screen-field'
-import { ScreenTextArea } from './screen-text-area'
-import { ScreenUserNameField } from './screen-user-name-field'
+} from './parts'
 
 // Name, user name, a few words about you and the Save button.
 export function ProfileForm(settings: ProfileFormProps) {

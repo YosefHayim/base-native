@@ -20,24 +20,28 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { Direction } from '../design/direction'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { AnimatedText } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { Direction } from '../../design/direction'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { WindowTop } from '../window-top'
 import {
   type CardParts,
   describeTravel,
   type StageSize,
   shouldCloseAfterPull,
   type Travel,
-} from './expanding-card-travel'
-import { WindowTop } from './window-top'
+} from './travel'
 
 interface ExpandingCardPageProps {
   title: string

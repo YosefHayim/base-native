@@ -6,21 +6,17 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { neverScrolls } from '../device/web-touches'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import {
-  Speech,
-  type TeleprompterProps,
-  useTeleprompter,
-} from './teleprompter-parts'
-import { PlaceLine } from './teleprompter-place-line'
-import { ThumbWheel } from './teleprompter-wheel'
+} from '../../design/touchmade'
+import { neverScrolls } from '../../device/web-touches'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { Speech, type TeleprompterProps, useTeleprompter } from './parts'
+import { PlaceLine } from './place-line'
+import { ThumbWheel } from './wheel'
 
-export type { TeleprompterSize } from './teleprompter-parts'
-export type { TeleprompterWords } from './teleprompter-words'
+export type { TeleprompterSize } from './parts'
+export type { TeleprompterWords } from './words'
 
 export function Teleprompter(settings: TeleprompterProps) {
   const { size = 'md', mirrored = false, style } = settings

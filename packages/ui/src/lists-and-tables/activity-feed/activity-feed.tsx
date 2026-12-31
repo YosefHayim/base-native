@@ -5,9 +5,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { pickAvatarSize } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { pickAvatarSize } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ActivityChangeTime,
   ActivityEntryHead,
@@ -18,16 +18,12 @@ import {
   ActivityHistory,
   ActivityMoreButton,
   ActivityNewestChange,
-} from './activity-feed-parts'
-import {
-  readHeadHeight,
-  readLineHeight,
-  readTitleHeight,
-} from './activity-feed-pile'
-import type { ActivityChange, ActivityItem } from './activity-feed-rules'
+} from './parts'
+import { readHeadHeight, readLineHeight, readTitleHeight } from './pile'
+import type { ActivityChange, ActivityItem } from './rules'
 
-export type { ActivityChange, ActivityItem } from './activity-feed-rules'
-export type { ActivityFeedWords } from './activity-feed-words'
+export type { ActivityChange, ActivityItem } from './rules'
+export type { ActivityFeedWords } from './words'
 
 export function ActivityFeed({ style, ...settings }: ActivityFeedProps) {
   const styles = useStyles(createStyles)

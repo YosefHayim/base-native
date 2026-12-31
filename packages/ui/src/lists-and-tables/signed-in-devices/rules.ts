@@ -1,12 +1,12 @@
 import {
   MILLISECONDS_IN_MINUTE,
   MINUTES_IN_HOUR,
-} from '../dates-and-times/time-units'
-import type { IconName } from '../icons/icon'
+} from '../../dates-and-times/time-units'
+import type { IconName } from '../../icons/icon/icon'
 import {
   countDaysAgo,
   writeNotificationDay,
-} from '../screens/notifications-rules'
+} from '../../screens/notifications-rules'
 
 export interface SignedInDevice {
   // The id of the sign-in, so a phone that signs in again gets a new one.

@@ -1,10 +1,10 @@
 import { Dimensions, Platform } from 'react-native'
-import type { PressedButton } from '../buttons/pressed-button'
+import type { PressedButton } from '../../buttons/pressed-button'
 import {
   type AnchorFrame,
   isAnchorGone,
-} from '../overlays/floating-panel-rules'
-import type { FlightRoute, ToastOpening } from './toast-flight-plan'
+} from '../../overlays/floating-panel/rules'
+import type { FlightRoute, ToastOpening } from './flight-plan'
 
 // An element of the page or a view on a phone. Both answer the same questions.
 interface ScreenElement {

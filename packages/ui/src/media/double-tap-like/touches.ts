@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import type { GestureResponderEvent } from 'react-native'
 
-import type { TappedHeart } from './double-tap-like-heart'
+import type { TappedHeart } from './heart'
 import {
   AGAIN_MILLISECONDS,
   isTapAgain,
   type Place,
   pickHeartLean,
   type Tap,
-} from './double-tap-like-taps'
+} from './taps'
 
 interface TapAnswers {
   disabled: boolean

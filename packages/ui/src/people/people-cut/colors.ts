@@ -4,7 +4,7 @@ import type {
   HairColor,
   PersonBackground,
   Skin,
-} from './people-description'
+} from '../people-description'
 
 // Every surface has a few exact tones and nothing in between: what the window
 // lights, the surface itself, and what lies in shadow.

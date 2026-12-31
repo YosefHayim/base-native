@@ -5,19 +5,19 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { markFoundWords } from './help-search'
-import { ScreenRowArrow } from './screen-row'
-import type {
-  SearchAnswer,
-  SearchGroup,
-  SearchResult,
-} from './search-screen-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { markFoundWords } from '../help-search'
+import { ScreenRowArrow } from '../screen-row'
+import type { SearchAnswer, SearchGroup, SearchResult } from './rules'
 
 interface SearchResultsProps {
   answer: SearchAnswer

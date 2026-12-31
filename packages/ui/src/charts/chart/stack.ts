@@ -1,4 +1,4 @@
-import type { SeriesAmounts } from './chart-scale'
+import type { SeriesAmounts } from './scale'
 
 export interface AmountRange {
   lowest: number

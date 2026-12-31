@@ -1,6 +1,6 @@
 import { createElement } from 'react'
 
-import type { PhraseProps } from './confidence-text-phrase'
+import type { PhraseProps } from './phrase'
 
 interface PhraseKeyEvent {
   key: string

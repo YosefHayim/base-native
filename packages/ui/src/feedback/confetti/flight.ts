@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import { FULL_TURN } from '../motion/angles'
+import { keepBetween } from '../../device/keep-between'
+import { FULL_TURN } from '../../motion/angles'
 
 export type ConfettiPattern = 'burst' | 'cannons' | 'rain'
 

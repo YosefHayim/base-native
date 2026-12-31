@@ -1,10 +1,14 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Spinner } from '../feedback/spinner'
-import type { PlacesMapWords } from './places-map-words'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Spinner } from '../../feedback/spinner/spinner'
+import type { PlacesMapWords } from './words'
 
 interface PlacesMapButtonsProps {
   words: PlacesMapWords

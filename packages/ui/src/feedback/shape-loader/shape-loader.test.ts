@@ -6,7 +6,7 @@ import {
   mixOutlines,
   readLoaderMoment,
   readOutline,
-} from './shape-loader-outlines'
+} from './outlines'
 
 const everyShape: readonly LoaderShape[] = [
   'circle',

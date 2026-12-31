@@ -7,7 +7,7 @@ import {
   readHiddenLengths,
   readScrollRoom,
   writeFadeMask,
-} from './scroll-fade-rules'
+} from './rules'
 
 const longList = { contentLength: 1000, windowLength: 300 }
 

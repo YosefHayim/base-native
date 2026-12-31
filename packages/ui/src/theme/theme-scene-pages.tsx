@@ -16,22 +16,22 @@ import {
 } from 'react-native'
 import { DesignProvider, useAppDesign } from '../design/design-provider'
 import type { Point } from './spread-outlines'
+import { SceneArtLayer } from './theme-scene/art'
+import { waitForCopies } from './theme-scene/copies'
+import { pickBackdrop, pickSceneColors } from './theme-scene/looks'
+import { PageLayer, type PageSize } from './theme-scene/page-layer'
+import type {
+  SceneFrame,
+  ScenePlayer,
+  ThemeOfScene,
+} from './theme-scene/player'
+import type { SceneStageSettings, SceneTheatre } from './theme-scene/stage'
 import {
   type PageName,
   type PlacedPiece,
   placePieces,
   type SceneScreen,
-} from './theme-scene'
-import { SceneArtLayer } from './theme-scene-art'
-import { waitForCopies } from './theme-scene-copies'
-import { pickBackdrop, pickSceneColors } from './theme-scene-looks'
-import { PageLayer, type PageSize } from './theme-scene-page-layer'
-import type {
-  SceneFrame,
-  ScenePlayer,
-  ThemeOfScene,
-} from './theme-scene-player'
-import type { SceneStageSettings, SceneTheatre } from './theme-scene-stage'
+} from './theme-scene/theme-scene'
 
 interface ThemeScenePagesProps {
   children: ReactNode

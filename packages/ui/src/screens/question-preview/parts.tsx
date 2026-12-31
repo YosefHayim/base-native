@@ -9,9 +9,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { pickPreviewHeight } from './questions-screen-rules'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { pickPreviewHeight } from '../questions-screen/rules'
 
 // How high the picture may be on this screen. The screen reports its height with
 // rememberScreenHeight.

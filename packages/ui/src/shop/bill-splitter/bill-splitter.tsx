@@ -19,21 +19,28 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   BORDER_WIDTH,
   type PlacedFlag,
@@ -45,7 +52,7 @@ import {
   type SegmentPlace,
   type ShownWords,
   THINNEST_SEGMENT,
-} from './bill-splitter-places'
+} from './places'
 import {
   fitShares,
   holdsShares,
@@ -57,10 +64,10 @@ import {
   splitEvenly,
   writePlainAmount,
   writeSharesById,
-} from './bill-splitter-shares'
+} from './shares'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     billSplitter: BillSplitterWords
   }

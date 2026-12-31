@@ -1,11 +1,13 @@
 import { type ReactNode, useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import type { ButtonStatus } from '../buttons/status-button'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { writeMoney } from './money-text'
+import type { ButtonStatus } from '../../buttons/status-button/status-button'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeMoney } from '../money-text'
+import { useToday } from '../use-today'
+import { writeDay } from '../valid-days'
 import {
   findPaymentToPay,
   isSettled,
@@ -16,13 +18,8 @@ import {
   placePayments,
   readPaymentStatus,
   readPlanSums,
-} from './pay-in-parts-rules'
-import {
-  englishPayInPartsWords,
-  type PayInPartsWords,
-} from './pay-in-parts-words'
-import { useToday } from './use-today'
-import { writeDay } from './valid-days'
+} from './rules'
+import { englishPayInPartsWords, type PayInPartsWords } from './words'
 
 export type PayInPartsVariant = 'outline' | 'ghost'
 

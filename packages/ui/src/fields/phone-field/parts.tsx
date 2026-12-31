@@ -20,12 +20,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { Text, TextInput } from '../words-and-labels/text'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   describeField,
   readTypedCaret,
@@ -33,9 +33,9 @@ import {
   type TypedFieldProps,
   useNumberAlign,
   useTypedCaret,
-} from './number-field-frame'
-import { PHONE_COUNTRIES, type PhoneCountry } from './phone-field-countries'
-import { CountryFlag, PhoneCountryList } from './phone-field-country-list'
+} from '../number-field/frame'
+import { PHONE_COUNTRIES, type PhoneCountry } from './countries'
+import { CountryFlag, PhoneCountryList } from './country-list'
 import {
   findPhoneCountry,
   formatPhoneDigits,
@@ -43,11 +43,8 @@ import {
   readPhoneValue,
   typePhone,
   writePhoneValue,
-} from './phone-field-rules'
-import {
-  englishPhoneFieldWords,
-  type PhoneFieldWords,
-} from './phone-field-words'
+} from './rules'
+import { englishPhoneFieldWords, type PhoneFieldWords } from './words'
 
 export interface PhoneFieldProps extends TypedFieldProps {
   value?: string

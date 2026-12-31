@@ -1,10 +1,10 @@
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import type { EntrancePreset } from '../motion/entrance'
-import { ProgressBar } from './progress-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { ProgressBar } from './parts'
 
-export { clampProgress, readFillShift } from './progress-parts'
+export { clampProgress, readFillShift } from './parts'
 
 interface ProgressProps {
   // What a screen reader says. Nothing is shown.

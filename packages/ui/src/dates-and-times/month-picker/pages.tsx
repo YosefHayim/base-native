@@ -5,19 +5,19 @@ import {
   Pressable,
   View,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
-import { Text } from '../words-and-labels/text'
-import type { CellKeyboard } from './calendar-cell'
-import type { CalendarSpan } from './calendar-days'
-import { CalendarPageStack } from './calendar-page-stack'
+import { useVibration } from '../../design/design-provider'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { ChevronUpIcon } from '../../icons/single/chevron-up-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import type { CellKeyboard } from '../calendar/cell'
+import type { CalendarSpan } from '../calendar/days'
+import { CalendarPageStack } from '../calendar/page-stack'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -30,16 +30,16 @@ import {
   pickTabStop,
   readArrowKeyStep,
   turnPage,
-} from './calendar-periods'
-import { writePageTitle } from './calendar-words'
-import { GRID_HEIGHT, MonthPickerGrid } from './month-picker-grid'
-import { useMonthPickerLooks } from './month-picker-looks'
-import { countMonths, readFirstDay } from './month-picker-rules'
+} from '../calendar/periods'
+import { writePageTitle } from '../calendar/words'
+import { GRID_HEIGHT, MonthPickerGrid } from './grid'
+import { useMonthPickerLooks } from './looks'
+import { countMonths, readFirstDay } from './rules'
 import {
   type MonthPickerMode,
   type MonthPickerWords,
   writeChosenMonths,
-} from './month-picker-words'
+} from './words'
 
 export interface MonthPickerPagesProps {
   mode: MonthPickerMode

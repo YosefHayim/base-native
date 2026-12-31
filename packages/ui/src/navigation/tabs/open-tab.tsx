@@ -1,7 +1,11 @@
 import { StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
 import {
   type PageSide,
   pickOutline,
@@ -11,7 +15,7 @@ import {
   readListDepth,
   readListLength,
   type TabListSize,
-} from './tabs-opening'
+} from './opening'
 
 interface OpenTabProps {
   start: number

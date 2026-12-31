@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  drawDriftingLine,
-  drawGrain,
-  listOrbitPlaces,
-} from './moving-background-drawing'
+import { drawDriftingLine, drawGrain, listOrbitPlaces } from './drawing'
 
 function listHeights(line: string): number[] {
   return line

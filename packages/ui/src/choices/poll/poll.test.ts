@@ -6,8 +6,8 @@ import {
   formatTimeLeft,
   type PollOption,
   sumVotes,
-} from './poll-rules'
-import { englishPollWords } from './poll-words'
+} from './rules'
+import { englishPollWords } from './words'
 
 const cities: readonly PollOption[] = [
   { id: 'lisbon', label: 'Lisbon', votes: 4 },

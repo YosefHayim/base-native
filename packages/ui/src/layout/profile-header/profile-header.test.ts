@@ -6,7 +6,7 @@ import {
   findStatePlace,
   readStepFill,
   readTrackEnd,
-} from './profile-header-states'
+} from './states'
 
 const states = [
   { id: 'new', label: 'New', nextLabel: 'Start baking' },

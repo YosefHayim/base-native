@@ -8,13 +8,17 @@ import {
   type ViewInstance,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { usePlayingPosition } from './audio-player-clock'
-import { PlayingDirection } from './audio-player-wave'
-import { PANEL_BUTTON_HEIGHT } from './mini-player-places'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { usePlayingPosition } from '../audio-player/clock'
+import { PlayingDirection } from '../audio-player/wave'
+import { PANEL_BUTTON_HEIGHT } from './places'
 
 interface PanelButtonProps {
   isOpen: boolean

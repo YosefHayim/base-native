@@ -1,10 +1,10 @@
 import { G, Rect } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
 import {
   readSeriesColor,
   readSeriesForm,
   SOFT_STRENGTH,
-} from './chart-series-look'
+} from '../chart/series-look'
 
 interface SquareMarkProps {
   // Which part it belongs to, or null while there is nothing to share.

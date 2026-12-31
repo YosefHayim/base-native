@@ -4,7 +4,7 @@ import type {
   HairColor,
   PersonBackground,
   Skin,
-} from './people-description'
+} from '../people-description'
 
 export interface SkinTone {
   light: string

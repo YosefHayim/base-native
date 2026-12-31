@@ -15,7 +15,7 @@ import {
   takeAnswer,
   takeFailure,
   tidyText,
-} from './search-screen-rules'
+} from './rules'
 
 const askedMu: SearchQuestion = { text: 'mu', filterIds: [] }
 const askedMug: SearchQuestion = { text: 'mug', filterIds: [] }

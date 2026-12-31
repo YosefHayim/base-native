@@ -6,7 +6,7 @@ import {
   readTurnStep,
   takeTurn,
   WHOLE_GROUP_MILLISECONDS,
-} from './entrance-turns'
+} from './entrance/turns'
 
 const PHONE = { width: 320, height: 600 }
 

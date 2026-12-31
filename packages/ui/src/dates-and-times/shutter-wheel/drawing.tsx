@@ -8,8 +8,8 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 
 interface WheelDrawingProps {
   side: number

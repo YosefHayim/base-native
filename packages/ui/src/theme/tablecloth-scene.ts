@@ -19,13 +19,6 @@ import type { Point } from './spread-outlines'
 import { findStickJoints } from './stick-figure'
 import { drawStoryButton, pickThemes } from './story-button'
 import {
-  cutBehindHem,
-  drawHem,
-  drawUnfolding,
-  pullHem,
-  unfoldCloth,
-} from './tablecloth'
-import {
   findHatOnButton,
   findTable,
   HAT_ON_BUTTON_SCALE,
@@ -36,7 +29,14 @@ import {
   TABLECLOTH_TO_DARK,
   TABLECLOTH_TO_LIGHT,
   type TableclothStory,
-} from './tablecloth-story'
+} from './tablecloth/story'
+import {
+  cutBehindHem,
+  drawHem,
+  drawUnfolding,
+  pullHem,
+  unfoldCloth,
+} from './tablecloth/tablecloth'
 import { drawTeaTower } from './tea-tower'
 import {
   layPages,
@@ -45,7 +45,7 @@ import {
   type SceneArt,
   type ScenePicture,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // A magician pulls the page away like a tablecloth, and what stood on it still
 // stands. He brings the light back out of his empty hat.

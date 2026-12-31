@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 
-import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
-import { type LineSignProps, listStrokes } from './line-sign-strokes'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
+import { type LineSignProps, listStrokes } from './strokes'
 
 // A sign made of straight lines. On a phone each line is a thin view that is
 // turned, so it needs no drawing library.

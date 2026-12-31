@@ -1,19 +1,19 @@
 import { G, Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   BOLT,
   COG_DIP,
@@ -25,7 +25,7 @@ import {
   SHADOW,
   WRENCH,
   WRENCH_SHADE,
-} from './illustration-tools-outlines'
+} from './outlines'
 
 const BOLT_MIDDLE = { x: 112, y: 126 }
 const COG_FOOT = { x: 118, y: 182 }

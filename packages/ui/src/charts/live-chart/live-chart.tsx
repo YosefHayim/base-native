@@ -1,12 +1,12 @@
 import { StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { PauseIcon } from '../icons/single/pause-glyph'
-import { PlayIcon } from '../icons/single/play-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { PauseIcon } from '../../icons/single/pause-glyph'
+import { PlayIcon } from '../../icons/single/play-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from '../chart/axis'
 import {
   LiveChartFirstLine,
   LiveChartLevels,
@@ -20,10 +20,10 @@ import {
   LiveLostNews,
   type LiveStatus,
   useLiveChart,
-} from './live-chart-parts'
+} from './parts'
 
-export type { LivePoint } from './live-chart-line'
-export type { LiveChartWords } from './live-chart-words'
+export type { LivePoint } from './line'
+export type { LiveChartWords } from './words'
 
 const PLOT_HEIGHT = 168
 // Room beside the plot, so the dot at the end is never cut.

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { readOrderTotal } from '../shop/order-summary-sums'
+import { readOrderTotal } from '../shop/order-summary/sums'
 import {
   type CartItem,
   listCartLines,

@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from 'react'
 import { I18nManager, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { DocumentHit, DocumentPage } from './document-viewer-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { DocumentHit, DocumentPage } from './rules'
 
 export interface DrawnPage {
   page: DocumentPage

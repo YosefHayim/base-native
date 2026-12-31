@@ -6,13 +6,13 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { Spinner } from '../feedback/spinner'
-import { Icon, type IconName } from '../icons/icon'
-import { HighlightText } from '../words-and-labels/highlight-text'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { HighlightText } from '../../words-and-labels/highlight-text/highlight-text'
+import { Text } from '../../words-and-labels/text/text'
 
 export type AddressRowElement = ComponentRef<typeof Pressable>
 

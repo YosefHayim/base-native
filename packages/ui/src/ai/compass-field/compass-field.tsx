@@ -1,23 +1,22 @@
 import { createContext, useContext, useMemo } from 'react'
 import Svg, { Path } from 'react-native-svg'
-import { useDesign } from '../design/touchmade'
+import { useDesign } from '../../design/touchmade'
+import { type SceneMoment, useLivingPicture } from '../use-living-picture'
+import {
+  type DrawingProps,
+  VoiceDrawingFrame,
+  type VoiceDrawingProps,
+} from '../voice-drawing'
+import type { VoiceOrbState } from '../voice-orb/motion'
 import {
   createNeedleField,
   moveNeedles,
   type NeedleField,
   readRestingTurn,
-} from './compass-field-needles'
-import { drawNeedles, SHEET_SIDE } from './compass-field-picture'
-import { type SceneMoment, useLivingPicture } from './use-living-picture'
-import {
-  type DrawingProps,
-  VoiceDrawingFrame,
-  type VoiceDrawingProps,
-} from './voice-drawing'
+} from './needles'
+import { drawNeedles, SHEET_SIDE } from './picture'
 
-import type { VoiceOrbState } from './voice-orb-motion'
-
-export type { VoiceOrbSize } from './voice-drawing'
+export type { VoiceOrbSize } from '../voice-drawing'
 export type { VoiceOrbState }
 
 interface CompassFieldProps extends VoiceDrawingProps {

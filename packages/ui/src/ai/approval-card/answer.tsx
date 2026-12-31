@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { CheckMark } from '../icons/check-mark'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { Text } from '../words-and-labels/text'
-import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './approval-card-rules'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { CheckMark } from '../../icons/check-mark'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './rules'
 
 interface AnswerWordsProps {
   value: ApprovalValue

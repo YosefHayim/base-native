@@ -12,7 +12,7 @@ import {
   type PagePiece,
   RESTING_PROMISE,
   type SceneScreen,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const PICTURES_PER_SECOND = 120
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { planCoverStep } from './loading-cover-time'
+import { planCoverStep } from './loading-cover/time'
 
 // Waits before the sign of loading shows, and then keeps it long enough to be
 // seen.

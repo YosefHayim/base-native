@@ -1,26 +1,23 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useUndoSeconds } from '../hooks/use-undo-hold'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { UndoTime } from './saved-cards-removed-row'
-import type { CardRowElement } from './saved-cards-row'
+import type { SomeWords } from '../../design/language'
+import { useMovedRowGuard } from '../../hooks/use-moved-row-guard'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useUndoSeconds } from '../../hooks/use-undo-hold'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { useToday } from '../use-today'
+import { UndoTime } from './removed-row'
+import type { CardRowElement } from './row'
 import {
   keepLastDigits,
   readCardExpiry,
   readNeighborCard,
   type SavedCard,
-} from './saved-cards-rules'
-import {
-  englishSavedCardsWords,
-  type SavedCardsWords,
-} from './saved-cards-words'
-import { useToday } from './use-today'
+} from './rules'
+import { englishSavedCardsWords, type SavedCardsWords } from './words'
 
-export type { SavedCardsWords } from './saved-cards-words'
+export type { SavedCardsWords } from './words'
 
 export interface SavedCardsProps {
   cards: readonly SavedCard[]

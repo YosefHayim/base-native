@@ -5,15 +5,15 @@ import type {
   NativeSyntheticEvent,
   ScrollView,
 } from 'react-native'
-import { keepBetween } from '../device/keep-between'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { keepBetween } from '../../device/keep-between'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
   readPageElement,
   readPageWindow,
   readTopOnScreen,
   scrollPageBy,
-} from './reorder-list-page'
-import { pickScrollStep, pickScrollToShow } from './reorder-list-rules'
+} from './page'
+import { pickScrollStep, pickScrollToShow } from './rules'
 
 interface ListScrollOptions {
   frameRef: RefObject<unknown>

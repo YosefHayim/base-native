@@ -16,44 +16,48 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useKeyboardTop } from '../hooks/use-keyboard-top'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useMarkerStrength } from '../hooks/use-selection-motion'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useKeyboardTop } from '../../hooks/use-keyboard-top'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useMarkerStrength } from '../../hooks/use-selection-motion'
 import {
   createRestingGrowth,
   type GrowingPose,
   isGrowthStill,
   type ShapeFrame,
-} from '../motion/growing-shape'
-import { pickPhoneDirection } from '../motion/moving-number'
+} from '../../motion/growing-shape'
+import { pickPhoneDirection } from '../../motion/moving-number/moving-number'
 import {
   followPanelKeys,
   nameRole,
   silenceWindow,
-} from '../overlays/floating-panel-page'
+} from '../../overlays/floating-panel/page'
 import {
   type PanelAlign,
   WINDOW_MARGIN,
-} from '../overlays/floating-panel-rules'
-import { useWindowTop, WindowTop } from '../overlays/window-top'
+} from '../../overlays/floating-panel/rules'
+import { useWindowTop, WindowTop } from '../../overlays/window-top'
 import {
   MorphButtonFace,
   type MorphButtonLook,
   MorphTitleWords,
   pickInk,
   pickPlateColor,
-} from './morph-button-face'
+} from './face'
 import {
   canTitleTravel,
   moveMorph,
   placeMorph,
   readMorphPicture,
   readTitlePicture,
-} from './morph-button-places'
+} from './places'
 
 interface MorphButtonWindowProps {
   children: ReactNode

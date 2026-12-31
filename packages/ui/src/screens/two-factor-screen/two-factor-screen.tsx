@@ -1,25 +1,25 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { CopyForApp } from '../device/copy-text'
-import { useBackButton } from '../hooks/use-back-button'
+import { useVibration } from '../../design/design-provider'
+import type { CopyForApp } from '../../device/copy-text'
+import { useBackButton } from '../../hooks/use-back-button'
 import {
   type ScreenAnswer,
   type ScreenProblem,
   useScreenSend,
-} from '../hooks/use-screen-send'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { BackupCodes } from './backup-codes'
-import type { SaveRecoveryCodes } from './backup-codes-parts'
-import { PictureCover } from './identity-check-cover'
-import type { ScreenInsets } from './screen-insets'
+} from '../../hooks/use-screen-send'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { BackupCodes } from '../backup-codes/backup-codes'
+import type { SaveRecoveryCodes } from '../backup-codes/parts'
+import { PictureCover } from '../identity-check-cover'
+import type { ScreenInsets } from '../screen-insets'
 import {
   findStepBefore,
   listTwoFactorWays,
   pickStepAfterCheck,
   type TwoFactorStep,
   type TwoFactorWay,
-} from './two-factor-rules'
+} from '../two-factor-rules'
 import {
   CodePage,
   DonePage,
@@ -27,15 +27,12 @@ import {
   PhonePage,
   type TwoFactorKey,
   WaysPage,
-} from './two-factor-screen-pages'
-import {
-  type TwoFactorWords,
-  useTwoFactorWords,
-} from './two-factor-screen-words'
+} from './pages'
+import { type TwoFactorWords, useTwoFactorWords } from './words'
 
-export type { TwoFactorWay } from './two-factor-rules'
-export type { TwoFactorKey } from './two-factor-screen-pages'
-export type { TwoFactorWords } from './two-factor-screen-words'
+export type { TwoFactorWay } from '../two-factor-rules'
+export type { TwoFactorKey } from './pages'
+export type { TwoFactorWords } from './words'
 
 // What your server gives back once the second step is on.
 export interface TwoFactorOn {

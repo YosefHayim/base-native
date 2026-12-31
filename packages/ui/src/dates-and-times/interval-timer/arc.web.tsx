@@ -1,6 +1,6 @@
 import { Circle } from 'react-native-svg'
 
-import type { IntervalTimerArcProps } from './interval-timer-arc'
+import type { IntervalTimerArcProps } from './arc'
 
 // The browser moves the line by itself, so the page is drawn once a second and
 // not sixty times.

@@ -1,6 +1,6 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import { type FeedbackWords, useFeedbackWords } from './feedback-screen-words'
+import { type FeedbackWords, useFeedbackWords } from './feedback-screen/words'
 import { ScreenTextArea } from './screen-text-area'
 
 interface FeedbackTextProps {

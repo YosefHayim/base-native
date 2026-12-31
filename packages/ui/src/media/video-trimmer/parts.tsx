@@ -12,14 +12,14 @@ import type {
   StyleProp,
   ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { writePercent } from './video-trimmer-film'
-import { HANDLE_WIDTH } from './video-trimmer-handle'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writePercent } from './film'
+import { HANDLE_WIDTH } from './handle'
 import {
   fitRange,
   type GrabbedPart,
@@ -35,11 +35,8 @@ import {
   type TrimHandle,
   type TrimRange,
   type TrimStop,
-} from './video-trimmer-rules'
-import {
-  englishVideoTrimmerWords,
-  type VideoTrimmerWords,
-} from './video-trimmer-words'
+} from './rules'
+import { englishVideoTrimmerWords, type VideoTrimmerWords } from './words'
 
 export interface VideoTrimmerProps {
   label: string

@@ -1,19 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { ScreenButton } from '../screens/screen-button'
-import { ScreenFrame } from '../screens/screen-frame'
-import { Text } from '../words-and-labels/text'
-import { LanguagePickerList } from './language-picker-list'
-import { LanguagePage } from './language-picker-page'
-import {
-  type LanguagePickerProps,
-  useLanguagePicker,
-} from './language-picker-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { ScreenButton } from '../../screens/screen-button'
+import { ScreenFrame } from '../../screens/screen-frame'
+import { Text } from '../../words-and-labels/text/text'
+import { LanguagePickerList } from './list'
+import { LanguagePage } from './page'
+import { type LanguagePickerProps, useLanguagePicker } from './parts'
 
-export type { PickerLanguage } from './language-picker-rules'
-export { isRightToLeftLanguage } from './language-picker-rules'
+export type { PickerLanguage } from './rules'
+export { isRightToLeftLanguage } from './rules'
 
 export function LanguagePicker(settings: LanguagePickerProps) {
   const { insets, onBack, style, entrance } = settings

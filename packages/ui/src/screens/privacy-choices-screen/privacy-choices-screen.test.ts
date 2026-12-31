@@ -6,7 +6,7 @@ import {
   listReceivers,
   type PrivacyPurpose,
   switchPurpose,
-} from './privacy-choices-rules'
+} from '../privacy-choices-rules'
 
 const purposes: PrivacyPurpose[] = [
   {

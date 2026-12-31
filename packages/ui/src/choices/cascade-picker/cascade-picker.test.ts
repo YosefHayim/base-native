@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  type CascadeTree,
-  findOpenStep,
-  findPath,
-  searchTree,
-} from './cascade-picker-tree'
+import { type CascadeTree, findOpenStep, findPath, searchTree } from './tree'
 
 const tree: CascadeTree = {
   options: [

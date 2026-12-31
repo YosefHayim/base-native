@@ -1,8 +1,8 @@
-import type { SharedWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
+import type { SharedWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     conversationScreen: ConversationWords
   }

@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   CheckboxBox,
   CheckboxFilling,
   type CheckboxProps,
   CheckboxSign,
-} from './checkbox-parts'
+} from './parts'
 
 export function Checkbox({ children, ...settings }: CheckboxProps) {
   const styles = useStyles(createStyles)

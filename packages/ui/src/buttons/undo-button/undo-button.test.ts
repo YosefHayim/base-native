@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { drawHalfOutline, readHalfOutlineLength } from './undo-button-outline'
+import { drawHalfOutline, readHalfOutlineLength } from './outline'
 
 const squareButton = { width: 102, height: 42, cornerRadius: 0, lineWidth: 2 }
 const softButton = { width: 102, height: 42, cornerRadius: 11, lineWidth: 2 }

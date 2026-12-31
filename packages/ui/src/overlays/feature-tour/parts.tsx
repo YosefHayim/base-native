@@ -25,25 +25,22 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { keepBetween } from '../device/keep-between'
-import { readStatusBarHeight } from '../device/status-bar-height'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { keepBetween } from '../../device/keep-between'
+import { readStatusBarHeight } from '../../device/status-bar-height'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
 import {
   bringTargetIntoView,
   followPageMoves,
   keepReaderOnCard,
   moveReaderToCard,
-} from './feature-tour-page'
-import {
-  englishFeatureTourWords,
-  type FeatureTourWords,
-} from './feature-tour-words'
+} from './page'
+import { englishFeatureTourWords, type FeatureTourWords } from './words'
 
 export interface FeatureTourStep {
   target: RefObject<ViewInstance | null>

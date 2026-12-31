@@ -7,7 +7,7 @@ import {
   isPulledFarEnough,
   measurePile,
   readSpread,
-} from './photo-pile-places'
+} from './places'
 
 const phonePile = measurePile({
   stageWidth: 300,

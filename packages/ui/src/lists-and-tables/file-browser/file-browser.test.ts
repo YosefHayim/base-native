@@ -9,7 +9,7 @@ import {
   pickPeekingFiles,
   readByteCount,
   readPath,
-} from './file-browser-rules'
+} from './rules'
 
 const entries: readonly BrowserEntry[] = [
   { id: 'photo-10', name: 'Photo 10', kind: 'jpg', byteCount: 5, changedAt: 1 },

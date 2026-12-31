@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
 import type { Point } from './spread-outlines'
-import { drawScene, RESTING_PROMISE, type SceneScreen } from './theme-scene'
+import {
+  drawScene,
+  RESTING_PROMISE,
+  type SceneScreen,
+} from './theme-scene/theme-scene'
 import { type ClothHalf, findSeam, findZip, foldCloth } from './zip-cloth'
 import { listLooseTeeth, readZipParts } from './zip-parts'
 import { zipScene } from './zip-scene'

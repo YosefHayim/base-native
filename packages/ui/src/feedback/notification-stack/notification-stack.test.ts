@@ -1,11 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  HEADER_HEIGHT,
-  placeCard,
-  readStackHeight,
-  readTrail,
-} from './notification-stack-places'
+import { HEADER_HEIGHT, placeCard, readStackHeight, readTrail } from './places'
 
 const cardHeight = 80
 

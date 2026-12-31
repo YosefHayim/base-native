@@ -1,5 +1,5 @@
-import { writeDuration } from '../dates-and-times/duration-text'
-import { keepBetween } from '../device/keep-between'
+import { writeDuration } from '../../dates-and-times/duration-text'
+import { keepBetween } from '../../device/keep-between'
 
 export interface VoiceNoteTrim {
   start: number

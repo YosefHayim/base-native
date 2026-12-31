@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import type { ButtonSize } from './button'
 
 export interface ButtonJoint {

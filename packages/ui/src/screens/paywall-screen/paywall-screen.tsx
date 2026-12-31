@@ -9,22 +9,22 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { Text } from '../words-and-labels/text'
-import { PaymentLine } from './payment-line'
-import { PaywallLinks } from './paywall-links'
-import { type PaywallWords, usePaywallWords } from './paywall-screen-words'
-import { PlanChoice } from './plan-choice'
-import { findChosenPlan, type PaywallPlan } from './plan-choice-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { useScreenHeight } from './use-screen-height'
-import { WhatYouGet } from './what-you-get'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { Text } from '../../words-and-labels/text/text'
+import { PaymentLine } from '../payment-line/payment-line'
+import { PaywallLinks } from '../paywall-links'
+import { findChosenPlan, type PaywallPlan } from '../plan-choice/parts'
+import { PlanChoice } from '../plan-choice/plan-choice'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { useScreenHeight } from '../use-screen-height'
+import { WhatYouGet } from '../what-you-get'
+import { type PaywallWords, usePaywallWords } from './words'
 
-export type { PaywallWords } from './paywall-screen-words'
-export type { PaywallPlan } from './plan-choice-parts'
+export type { PaywallPlan } from '../plan-choice/parts'
+export type { PaywallWords } from './words'
 
 interface PaywallScreenProps {
   title: string

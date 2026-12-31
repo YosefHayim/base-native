@@ -11,7 +11,7 @@ import {
   pickNextTask,
   readDay,
   writeSpokenNumber,
-} from './dashboard-screen-parts'
+} from './parts'
 
 const answerDaniel: DashboardTask = { id: 'daniel', title: 'Answer Daniel' }
 const loadKiln: DashboardTask = { id: 'kiln', title: 'Load the kiln' }

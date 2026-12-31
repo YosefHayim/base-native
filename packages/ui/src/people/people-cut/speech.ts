@@ -1,4 +1,4 @@
-import type { MouthPiece } from './people-cut-face'
+import type { MouthPiece } from './face'
 
 // The mouth between two sounds has the person's own expression.
 export type SpokenSound = 'none' | 'small' | 'open' | 'round'

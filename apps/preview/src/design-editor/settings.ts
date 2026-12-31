@@ -10,7 +10,7 @@ import {
   type Shadows,
 } from 'touchmade/design'
 import type { EntrancePreset } from 'touchmade/entrance'
-import type { NumberEffect } from 'touchmade/moving-number'
+import type { NumberEffect } from 'touchmade/parts/moving-number'
 import { cutPeople } from 'touchmade/people-cut'
 import { inkPeople } from 'touchmade/people-ink'
 import type { PeopleLook } from 'touchmade/people-look'

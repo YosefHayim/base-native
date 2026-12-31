@@ -16,21 +16,28 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { keepBetween } from '../device/keep-between'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { neverScrolls } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { VoiceNoteButton, VoiceNoteMark } from './voice-note-parts'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { keepBetween } from '../../device/keep-between'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { neverScrolls } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { VoiceNoteButton, VoiceNoteMark } from './parts'
 import {
   CANCEL_DISTANCE,
   formatSeconds,
@@ -39,11 +46,11 @@ import {
   LOCK_DISTANCE,
   readHoldEnd,
   type VoiceNoteTrim,
-} from './voice-note-rules'
-import { VoiceNoteWave, VoiceNoteWaveTrack } from './voice-note-wave'
-import { englishVoiceNoteWords, type VoiceNoteWords } from './voice-note-words'
+} from './rules'
+import { VoiceNoteWave, VoiceNoteWaveTrack } from './wave'
+import { englishVoiceNoteWords, type VoiceNoteWords } from './words'
 
-export type { VoiceNoteTrim } from './voice-note-rules'
+export type { VoiceNoteTrim } from './rules'
 
 export type VoiceNoteState = 'idle' | 'holding' | 'locked' | 'review'
 

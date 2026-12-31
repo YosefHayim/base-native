@@ -4,8 +4,8 @@ import {
   LIQUID_FEEL,
   type LiquidBox,
   type LiquidNeck,
-} from '../motion/liquid-body'
-import { moveSpring, type Spring } from '../motion/moving-marker-shape'
+} from '../../motion/liquid-body'
+import { moveSpring, type Spring } from '../../motion/moving-marker-shape'
 import {
   type ButtonBox,
   isSpringThere,
@@ -13,7 +13,7 @@ import {
   readSize,
   showAfter,
   standAt,
-} from './press-movements/liquid-places'
+} from '../press-movements/liquid/places'
 
 // How a button comes apart into two answers, and becomes one again. All places
 // are measured in points from the side where reading starts.

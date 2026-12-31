@@ -1,9 +1,9 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { useLocale } from '../design/locale'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { type PaywallPeriod, planPayments } from './paywall-dates'
-import { type PaywallWords, usePaywallWords } from './paywall-screen-words'
+import { useLocale } from '../../design/locale'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { type PaywallPeriod, planPayments } from '../paywall-dates'
+import { type PaywallWords, usePaywallWords } from '../paywall-screen/words'
 
 export interface PaywallPaymentWords {
   today: string

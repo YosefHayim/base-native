@@ -6,8 +6,8 @@ import {
   ConversationScreen,
 } from 'touchmade/conversation-screen'
 import { InboxScreen, type InboxStatus } from 'touchmade/inbox-screen'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
 import { ProblemScreen } from 'touchmade/problem-screen'
-import { ScreenFrame } from 'touchmade/screen-frame'
 import { SearchScreen } from 'touchmade/search-screen'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 import { SuccessScreen } from 'touchmade/success-screen'

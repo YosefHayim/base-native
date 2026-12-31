@@ -1,19 +1,14 @@
 import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { keepBetween } from '../device/keep-between'
-import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { PaperBall } from './toss-bin-drawing'
-import {
-  BALL_SIDE,
-  type Flight,
-  type Pose,
-  readFlightPose,
-} from './toss-bin-flight'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { keepBetween } from '../../device/keep-between'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { PaperBall } from './drawing'
+import { BALL_SIDE, type Flight, type Pose, readFlightPose } from './flight'
 
 export interface ThingSize {
   width: number

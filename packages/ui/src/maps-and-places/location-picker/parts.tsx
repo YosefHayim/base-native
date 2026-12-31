@@ -8,26 +8,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import {
-  formatPoint,
-  isSamePlace,
-  type MapPoint,
-  movePoint,
-} from './location-picker-points'
-import {
-  englishLocationPickerWords,
-  type LocationPickerWords,
-} from './location-picker-words'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   type FindAddress,
   type PickedAddress,
   useFoundAddress,
-} from './use-found-address'
+} from '../use-found-address'
+import { formatPoint, isSamePlace, type MapPoint, movePoint } from './points'
+import { englishLocationPickerWords, type LocationPickerWords } from './words'
 
 // What the map of the app needs, and what it has to tell.
 export interface LocationPickerMap {

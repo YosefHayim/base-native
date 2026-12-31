@@ -1,4 +1,7 @@
-import { type PaywallPeriod, planPayments } from 'touchmade/paywall-dates'
+import {
+  type PaywallPeriod,
+  planPayments,
+} from 'touchmade-source/screens/paywall-dates'
 
 // Only the yearly plan starts with free days, as the paywall says.
 export const FREE_DAYS = { year: 7, month: 0, week: 0 }

@@ -9,17 +9,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { useIsOnScreen } from '../illustrations/illustration-on-screen'
-import { GlowLight } from './glow-border-light'
-import {
-  drawGlowOutline,
-  type GlowBox,
-  readRoundTime,
-} from './glow-border-outline'
-import { useGlow } from './glow-border-round'
-import { SHINE_ROOM, StillGlow } from './glow-border-strokes'
+import { useDesign } from '../../design/design-provider'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useIsOnScreen } from '../../illustrations/illustration/on-screen'
+import { GlowLight } from './light'
+import { drawGlowOutline, type GlowBox, readRoundTime } from './outline'
+import { useGlow } from './round'
+import { SHINE_ROOM, StillGlow } from './strokes'
 
 interface GlowBorderProps {
   // A card, a field, a button: anything with corners.

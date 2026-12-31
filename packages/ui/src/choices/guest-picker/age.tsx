@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native'
-import { GuestLine } from './guest-picker-row'
-import type { GuestPickerWords } from './guest-picker-words'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from './select'
+} from '../select/select'
+import { GuestLine } from './row'
+import type { GuestPickerWords } from './words'
 
 interface GuestAgeProps {
   // 1 is the first child.

@@ -7,29 +7,30 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
-import { useDesign } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import { MILLISECONDS_IN_SECOND } from '../../dates-and-times/time-units'
+import { useDesign } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   LevelLines,
   PLOT_PAD,
   SIDE_COLUMN_WIDTH,
   TickColumn,
-} from './chart-axis'
+} from '../chart/axis'
 import {
   describeRangeScale,
   mixRangeScales,
   type RangeScale,
   writeRangeTick,
-} from './chart-range'
-import { type FormatValue, ReadingArea } from './chart-reading'
-import { type PlotSize, readAmountY, readSlotCenter } from './chart-scale'
-import { LiveFirstPlot } from './live-chart-first-plot'
+} from '../chart/range'
+import { type FormatValue, ReadingArea } from '../chart/reading'
+import { type PlotSize, readAmountY, readSlotCenter } from '../chart/scale'
+import { useChartReader } from '../use-chart-reader'
+import { LiveFirstPlot } from './first-plot'
 import {
   countLaterPoints,
   keepCalmScale,
@@ -42,11 +43,10 @@ import {
   readStripPlace,
   readUsualGap,
   readValueAt,
-} from './live-chart-line'
-import { LiveChartSlide } from './live-chart-slide'
-import { LiveStrip } from './live-chart-strip'
-import { englishWords, type LiveChartWords } from './live-chart-words'
-import { useChartReader } from './use-chart-reader'
+} from './line'
+import { LiveChartSlide } from './slide'
+import { LiveStrip } from './strip'
+import { englishWords, type LiveChartWords } from './words'
 
 export interface LiveChartProps {
   label: string

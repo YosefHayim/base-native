@@ -1,17 +1,17 @@
 import { useEffect } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   prepareStyles,
   useLanguage,
   useStyles,
-} from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import type { PlacesGroup } from './places-map-groups'
+} from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import type { PlacesGroup } from './groups'
 
 interface PlacesMapPinProps {
   group: PlacesGroup

@@ -8,10 +8,10 @@ import {
   View,
 } from 'react-native'
 
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useScrollsUnlessThrown } from './use-scrolls-unless-thrown'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useScrollsUnlessThrown } from '../use-scrolls-unless-thrown'
 
 interface TossBinSlotProps {
   label: string

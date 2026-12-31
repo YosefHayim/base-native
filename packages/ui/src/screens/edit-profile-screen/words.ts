@@ -1,9 +1,9 @@
-import type { SharedWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import type { UserNameFieldWords } from './screen-user-name-field'
+import type { SharedWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import type { UserNameFieldWords } from '../screen-user-name-field'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     editProfileScreen: EditProfileWords
   }

@@ -1,5 +1,5 @@
 import { Animated } from 'react-native'
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 export type VoiceOrbState = 'idle' | 'listening' | 'thinking' | 'speaking'
 

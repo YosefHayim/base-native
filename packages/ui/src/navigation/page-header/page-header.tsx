@@ -1,24 +1,24 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { Breadcrumb } from './breadcrumb'
-import type { HeaderPlaces, PageHeaderAction } from './page-header-bar'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { Breadcrumb } from '../breadcrumb/breadcrumb'
+import type { HeaderPlaces, PageHeaderAction } from './bar'
 import {
   FoldingPage,
   type PageHeaderProps,
   pickAction,
   useFolding,
   useMeasuredPlaces,
-} from './page-header-parts'
+} from './parts'
 
 export {
   type PageHeaderScroll,
   PageHeaderTop,
   usePageHeaderScroll,
-} from './page-header-parts'
+} from './parts'
 
 export function PageHeader(header: PageHeaderProps) {
   const {

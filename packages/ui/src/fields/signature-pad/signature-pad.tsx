@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native'
 
-import { Button } from '../buttons/button'
+import { Button } from '../../buttons/button/button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { neverScrolls } from '../device/web-touches'
+} from '../../design/touchmade'
+import { neverScrolls } from '../../device/web-touches'
 import {
   SIGNATURE_HEIGHT,
   SIGNATURE_WIDTH,
@@ -17,7 +17,7 @@ import {
   SignatureGuide,
   type SignaturePadProps,
   SignatureSheet,
-} from './signature-pad-parts'
+} from './parts'
 
 export {
   isTooClose,
@@ -26,7 +26,7 @@ export {
   type SignatureStroke,
   writeSignatureSvg,
   writeStrokePath,
-} from './signature-pad-parts'
+} from './parts'
 
 export function SignaturePad(settings: SignaturePadProps) {
   const styles = useStyles(createStyles)

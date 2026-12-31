@@ -2,25 +2,22 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useWords } from '../hooks/use-words'
-import type { ButtonProps } from './button'
-import { ButtonNote } from './button-note'
-import { Liquid } from './press-movements/liquid'
-import { readFlatDepth } from './press-movements/liquid-places'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useWords } from '../../hooks/use-words'
+import type { ButtonProps } from '../button/button'
+import { ButtonNote } from '../button/note'
+import { Liquid } from '../press-movements/liquid/liquid'
+import { readFlatDepth } from '../press-movements/liquid/places'
 import type {
   ButtonPlate,
   PressMovement,
-} from './press-movements/press-movement'
-import { SharedButtonStatus, StatusLiquid } from './status-button-liquid'
-import { type ButtonStatus, pickPlateStatus } from './status-button-places'
-import { StatusButtonSign } from './status-button-sign'
-import {
-  englishStatusButtonWords,
-  type StatusButtonWords,
-} from './status-button-words'
-import { useShownStatus } from './use-shown-status'
+} from '../press-movements/press-movement'
+import { useShownStatus } from '../use-shown-status'
+import { SharedButtonStatus, StatusLiquid } from './liquid'
+import { type ButtonStatus, pickPlateStatus } from './places'
+import { StatusButtonSign } from './sign'
+import { englishStatusButtonWords, type StatusButtonWords } from './words'
 
 export interface StatusButtonProps
   extends Omit<ButtonProps, 'blocked' | 'onRefusedPress'> {

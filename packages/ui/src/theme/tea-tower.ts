@@ -2,7 +2,7 @@ import { drawStickerEdge } from './figure-parts'
 import { drawOval, round, toDegrees, writePoint } from './scene-motion'
 import { findBoneLine } from './skeleton-kid'
 import type { Point } from './spread-outlines'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export interface TeaTower {
   // The middle of its foot.

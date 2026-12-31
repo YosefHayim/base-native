@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { sumAmounts, writeKnownAmount } from './chart-amounts'
+import { sumAmounts, writeKnownAmount } from './amounts'
 
 function writeDollars(amount: number) {
   return `$${amount.toFixed(2)}`

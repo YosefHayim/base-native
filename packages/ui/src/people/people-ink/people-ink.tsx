@@ -1,7 +1,7 @@
-import { InkPersonOnCall } from './people-ink-call'
-import { type InkHair, readInkPerson } from './people-ink-person'
-import { InkPicture } from './people-ink-picture'
-import type { DrawnPersonProps, PeopleLook } from './people-look'
+import type { DrawnPersonProps, PeopleLook } from '../people-look'
+import { InkPersonOnCall } from './call'
+import { type InkHair, readInkPerson } from './person'
+import { InkPicture } from './picture'
 
 // Ink and tone: one pen line that swells and thins over quiet washes.
 export const inkPeople: PeopleLook = {

@@ -1,10 +1,10 @@
 import { Animated, StyleSheet } from 'react-native'
 
-import { followClock, useLoadingClock } from './social-button-clock'
-import { pickShownGlow, type ShownGlow } from './social-button-glow'
-import { type LoadingSceneProps, PlateCover } from './social-button-light'
-import { wrapShare } from './social-button-path'
-import { QuietEffect } from './social-button-quiet'
+import { followClock, useLoadingClock } from './clock'
+import { pickShownGlow, type ShownGlow } from './glow'
+import { type LoadingSceneProps, PlateCover } from './light'
+import { wrapShare } from './path'
+import { QuietEffect } from './quiet'
 
 interface VoiceRingsProps extends LoadingSceneProps {
   shownGlow: ShownGlow

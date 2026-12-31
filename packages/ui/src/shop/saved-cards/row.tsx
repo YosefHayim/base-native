@@ -6,29 +6,25 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { DeleteIcon } from '../icons/single/delete-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Text } from '../words-and-labels/text'
-import {
-  PICTURE_HEIGHT,
-  PICTURE_WIDTH,
-  SavedCardPicture,
-} from './saved-cards-picture'
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { DeleteIcon } from '../../icons/single/delete-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { PICTURE_HEIGHT, PICTURE_WIDTH, SavedCardPicture } from './picture'
 import {
   type CardExpiry,
   keepLastDigits,
   type SavedCard,
   writeExpiry,
-} from './saved-cards-rules'
+} from './rules'
 
 export type CardRowElement = ComponentRef<typeof Pressable>
 

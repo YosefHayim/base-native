@@ -1,9 +1,9 @@
-import type { SharedWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import type { PaywallPaymentWords } from './payment-line-parts'
+import type { SharedWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import type { PaywallPaymentWords } from '../payment-line/parts'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     paywallScreen: PaywallWords
   }

@@ -1,26 +1,23 @@
 import { StyleSheet, View } from 'react-native'
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { AddressSearchBox } from './address-search-box'
-import { AddressSearchFields } from './address-search-fields'
-import {
-  type AddressSearchProps,
-  useAddressSearch,
-} from './address-search-parts'
-import type { AddressField } from './address-search-rules'
-import { englishAddressSearchWords } from './address-search-words'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { AddressSearchBox } from './box'
+import { AddressSearchFields } from './fields'
+import { type AddressSearchProps, useAddressSearch } from './parts'
+import type { AddressField } from './rules'
+import { englishAddressSearchWords } from './words'
 
 export type {
   Address,
   AddressField,
   AddressPart,
   AddressSuggestion,
-} from './address-search-rules'
-export { listMissingParts } from './address-search-rules'
-export type { AddressSearchFieldWords } from './address-search-words'
+} from './rules'
+export { listMissingParts } from './rules'
+export type { AddressSearchFieldWords } from './words'
 
 export function AddressSearch(settings: AddressSearchProps) {
   const {

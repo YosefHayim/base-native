@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest'
 
-import { readQrModules } from '../media/qr-code'
+import { readQrModules } from '../../media/qr-code'
 import {
   ageRipples,
   floatSquare,
   listDarkPlaces,
   RIPPLE_SECONDS,
   type Ripple,
-} from './ripple-code-water'
+} from './water'
 
 const code = readQrModules('https://touchmade.dev')
 const darkPlaces = listDarkPlaces(code.dark)

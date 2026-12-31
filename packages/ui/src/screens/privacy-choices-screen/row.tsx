@@ -5,15 +5,19 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { LockIcon } from '../icons/single/lock-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import type { PrivacyPurpose } from './privacy-choices-rules'
-import type { PrivacyChoicesWords } from './privacy-choices-screen-words'
-import { ScreenRow, ScreenRowArrow } from './screen-row'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { LockIcon } from '../../icons/single/lock-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import type { PrivacyPurpose } from '../privacy-choices-rules'
+import { ScreenRow, ScreenRowArrow } from '../screen-row'
+import type { PrivacyChoicesWords } from './words'
 
 interface PurposeRowProps {
   purpose: PrivacyPurpose

@@ -5,7 +5,7 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   ActivityGaugeDrawing,
   ActivityGaugeNames,
@@ -13,10 +13,10 @@ import {
   ActivityGaugeRings,
   ActivityGaugeRoot,
   ActivityGaugeWords,
-} from './activity-gauge-parts'
+} from './parts'
 
-export type { ActivityGaugeSize } from './activity-gauge-parts'
-export type { ActivityGaugeRing } from './activity-gauge-rules'
+export type { ActivityGaugeSize } from './parts'
+export type { ActivityGaugeRing } from './rules'
 
 // How big the gauge wants to be, how thick a ring is, the height of the row of
 // a name, and the size of its letters.

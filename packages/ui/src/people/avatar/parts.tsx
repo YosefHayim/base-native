@@ -16,14 +16,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
-import { type AvatarSize, SharedAvatarSize } from './avatar-size'
-import type { DrawnPerson } from './people-description'
-import type { PeopleLook } from './people-look'
-import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
+import { useDesign } from '../../design/design-provider'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import type { DrawnPerson } from '../people-description'
+import type { PeopleLook } from '../people-look'
+import { type Presence, PresenceMark, usePresenceWords } from '../presence-mark'
+import { AvatarDrawing, type AvatarDrawingFamily } from './drawing'
+import { type AvatarSize, SharedAvatarSize } from './size'
 
 export interface AvatarProps {
   name?: string

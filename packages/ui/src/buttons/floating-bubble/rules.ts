@@ -2,7 +2,7 @@ import {
   isSpringStill,
   moveSpring,
   type Spring,
-} from '../motion/moving-marker-shape'
+} from '../../motion/moving-marker-shape'
 
 export type BubbleSide = 'start' | 'end'
 

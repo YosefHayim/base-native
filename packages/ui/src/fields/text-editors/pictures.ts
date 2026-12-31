@@ -1,4 +1,4 @@
-import type { EditorPicture } from './text-editors-letters'
+import type { EditorPicture } from './letters'
 
 export type CanShowPicture = (address: string) => boolean
 

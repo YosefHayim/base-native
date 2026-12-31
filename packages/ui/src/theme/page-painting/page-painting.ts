@@ -1,12 +1,7 @@
-import {
-  type LooseNotes,
-  narrowNotes,
-  noteCard,
-  noteContent,
-} from './page-painting-loose'
-import { paintSign, readLength, type SignElement } from './page-painting-signs'
-import { paintWords, paintWordsOfField } from './page-painting-words'
-import type { LoosePart } from './theme-scene'
+import type { LoosePart } from '../theme-scene/theme-scene'
+import { type LooseNotes, narrowNotes, noteCard, noteContent } from './loose'
+import { paintSign, readLength, type SignElement } from './signs'
+import { paintWords, paintWordsOfField } from './words'
 
 export interface PageCanvas {
   width: number

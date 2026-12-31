@@ -5,23 +5,23 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import { UndoButton } from '../buttons/undo-button'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { focusFirstButton } from '../device/undo-focus'
-import { useUndoHold, useUndoSeconds } from '../hooks/use-undo-hold'
-import { WarningIcon } from '../icons/single/warning-glyph'
-import { Avatar, AvatarImage } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
-import { CommentField } from './comment-thread-field'
+import { Button } from '../../buttons/button/button'
+import { UndoButton } from '../../buttons/undo-button/undo-button'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
-  type CommentAuthor,
-  hasWords,
-  type ThreadComment,
-} from './comment-thread-rules'
-import type { CommentThreadWords } from './comment-thread-words'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { focusFirstButton } from '../../device/undo-focus'
+import { useUndoHold, useUndoSeconds } from '../../hooks/use-undo-hold'
+import { WarningIcon } from '../../icons/single/warning-glyph'
+import { Avatar, AvatarImage } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import { CommentField } from './field'
+import { type CommentAuthor, hasWords, type ThreadComment } from './rules'
+import type { CommentThreadWords } from './words'
 
 interface CommentRowProps {
   comment: ThreadComment

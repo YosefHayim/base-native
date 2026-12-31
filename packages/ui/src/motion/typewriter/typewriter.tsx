@@ -1,15 +1,15 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { TypedText, type TypewriterProps } from './typewriter-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { TypedText, type TypewriterProps } from './parts'
 
-export type { TypewriterSize, TypewriterVariant } from './typewriter-parts'
+export type { TypewriterSize, TypewriterVariant } from './parts'
 export {
   countShownLetters,
   isLastStep,
   moveOn,
   typeFor,
-} from './typewriter-steps'
+} from './steps'
 
 export function Typewriter({
   size = 'md',

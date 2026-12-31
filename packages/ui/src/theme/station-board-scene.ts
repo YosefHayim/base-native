@@ -7,7 +7,7 @@ import type {
   PlacedSceneMoment,
   SceneArt,
   ScenePicture,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 import { showTiles } from './tile-moves'
 import {
   BOARD_SECONDS,

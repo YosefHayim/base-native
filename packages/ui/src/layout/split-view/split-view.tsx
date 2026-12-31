@@ -10,17 +10,17 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type SplitViewBackBarProps,
   SplitViewBox,
   type SplitViewEmptyProps,
   type SplitViewProps,
-} from './split-view-parts'
+} from './parts'
 
-export { useSplitView } from './split-view-parts'
+export { useSplitView } from './parts'
 
 export function SplitView(settings: SplitViewProps) {
   const styles = useStyles(createStyles)

@@ -7,17 +7,17 @@ import {
 } from 'react-native'
 import Svg, { G, Line } from 'react-native-svg'
 
-import { useDesign } from '../design/touchmade'
-import { useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { MISSING_AMOUNT } from './chart-amounts'
-import { countMostLetters } from './chart-details'
-import { type FormatValue, ReadingArea } from './chart-reading'
-import { type PlotSize, readAmountX } from './chart-scale'
-import { SeriesBox } from './chart-series-box'
-import { useChartReader } from './use-chart-reader'
+import { useDesign } from '../../design/touchmade'
+import { useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { MISSING_AMOUNT } from '../chart/amounts'
+import { countMostLetters } from '../chart/details'
+import { type FormatValue, ReadingArea } from '../chart/reading'
+import { type PlotSize, readAmountX } from '../chart/scale'
+import { SeriesBox } from '../chart/series-box'
+import { useChartReader } from '../use-chart-reader'
 import {
   describeWaterfallMoment,
   listWaterfallRows,
@@ -29,8 +29,8 @@ import {
   type WaterfallStart,
   type WaterfallStep,
   writeSignedAmount,
-} from './waterfall-chart-steps'
-import { englishWords, type WaterfallWords } from './waterfall-chart-words'
+} from './steps'
+import { englishWords, type WaterfallWords } from './words'
 
 export interface WaterfallChartProps {
   label: string

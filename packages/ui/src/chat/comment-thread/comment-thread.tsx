@@ -1,19 +1,19 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { TOUCH_SIDE } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckCircleIcon } from '../icons/single/check-circle-glyph'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
-import { CommentFace, QuietButton } from './comment-thread-comment'
-import { CommentField } from './comment-thread-field'
+} from '../../design/touchmade'
+import { CheckCircleIcon } from '../../icons/single/check-circle-glyph'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Text } from '../../words-and-labels/text/text'
+import { CommentFace, QuietButton } from './comment'
+import { CommentField } from './field'
 import {
   CommentThreadBox,
   type CommentThreadProps,
@@ -22,15 +22,15 @@ import {
   ResolvePress,
   ThreadAbout,
   useCommentThread,
-} from './comment-thread-parts'
+} from './parts'
 
-export { CommentMark } from './comment-thread-mark'
+export { CommentMark } from './mark'
 export type {
   CommentAuthor,
   CommentChange,
   ThreadComment,
-} from './comment-thread-rules'
-export type { CommentThreadWords } from './comment-thread-words'
+} from './rules'
+export type { CommentThreadWords } from './words'
 
 export function CommentThread({ style, ...settings }: CommentThreadProps) {
   const styles = useStyles(createStyles)

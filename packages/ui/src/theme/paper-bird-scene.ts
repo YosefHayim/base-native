@@ -26,7 +26,7 @@ import {
   type ScenePicture,
   type SceneScreen,
   type TileMove,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 import {
   joinMoves,
   moveAround,

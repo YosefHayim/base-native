@@ -1,18 +1,19 @@
 import { type ReactNode, useMemo, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { type Clock, useTimeFormat } from './time-picker-words'
-import { TimeSlotsDays } from './time-slots-days'
-import { useTimeSlotsLooks } from './time-slots-looks'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type Clock, useTimeFormat } from '../time-picker/words'
+import { readDayKey } from '../week-strip/days'
+import { TimeSlotsDays } from './days'
+import { useTimeSlotsLooks } from './looks'
 import {
   findNearestFree,
   isInComingWeek,
@@ -24,11 +25,10 @@ import {
   placeSlots,
   readDayFromKey,
   type TimeSlot,
-} from './time-slots-rules'
-import { TimeSlotsTimes, TimeSlotsWaiting } from './time-slots-times'
-import { englishTimeSlotsWords, type TimeSlotsWords } from './time-slots-words'
-import { type SlotTimeZone, TimeSlotsZone } from './time-slots-zone'
-import { readDayKey } from './week-strip-days'
+} from './rules'
+import { TimeSlotsTimes, TimeSlotsWaiting } from './times'
+import { englishTimeSlotsWords, type TimeSlotsWords } from './words'
+import { type SlotTimeZone, TimeSlotsZone } from './zone'
 
 // "Try again", and the way to the next free time.
 export interface TimeSlotsButton {

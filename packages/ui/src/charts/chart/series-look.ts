@@ -1,5 +1,5 @@
-import type { Design } from '../design/design'
-import type { ChartType } from './chart-scale'
+import type { Design } from '../../design/design/design'
+import type { ChartType } from './scale'
 
 // How the bars, dots and squares of one series are filled.
 export type SeriesForm = 'solid' | 'hollow' | 'soft' | 'striped'

@@ -1,22 +1,19 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { Text } from '../words-and-labels/text'
-import { ForgotPasswordForm } from './forgot-password-form'
-import {
-  type ForgotPasswordWords,
-  useForgotPasswordWords,
-} from './forgot-password-screen-words'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenSendAgain } from './screen-send-again'
-import { useResendWait } from './use-resend-wait'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { Text } from '../../words-and-labels/text/text'
+import { ForgotPasswordForm } from '../forgot-password-form/forgot-password-form'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { ScreenSendAgain } from '../screen-send-again'
+import { useResendWait } from '../use-resend-wait'
+import { type ForgotPasswordWords, useForgotPasswordWords } from './words'
 
-export type { ForgotPasswordWords } from './forgot-password-screen-words'
+export type { ForgotPasswordWords } from './words'
 
 interface ForgotPasswordScreenProps {
   defaultEmail?: string

@@ -17,16 +17,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { FloatingPanel } from './floating-panel'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { FloatingPanel } from '../floating-panel/floating-panel'
 import {
   PANEL_GAP,
   type PanelAlign,
   type PanelSide,
-} from './floating-panel-rules'
-import { type PopoverShared, SharedPopover } from './popover-share'
+} from '../floating-panel/rules'
+import { type PopoverShared, SharedPopover } from './share'
 
 export interface PopoverProps {
   open?: boolean

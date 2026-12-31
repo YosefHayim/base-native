@@ -4,31 +4,31 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Picture } from '../media/picture'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Picture } from '../../media/picture/picture'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type SortableGridAddFaceProps,
   SortableGridBox,
   type SortableGridItem,
   type SortableGridItemFaceProps,
   type SortableGridProps,
-} from './sortable-grid-parts'
+} from './parts'
 
 export type {
   GridPlace,
   SortableGridCover,
   SortableGridItem,
   SortableGridWords,
-} from './sortable-grid-parts'
+} from './parts'
 
 export function SortableGrid<Item extends SortableGridItem>(
   settings: SortableGridProps<Item>,

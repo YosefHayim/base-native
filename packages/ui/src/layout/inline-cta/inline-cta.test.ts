@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { readAnswerStart, readFoldedHeights } from './inline-cta-fold'
+import { readAnswerStart, readFoldedHeights } from './fold'
 
 test('the seal starts where the button stands, from the left', function readsFromTheLeft() {
   const start = readAnswerStart({

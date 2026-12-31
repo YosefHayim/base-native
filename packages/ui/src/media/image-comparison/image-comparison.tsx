@@ -5,21 +5,18 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  ComparisonFrame,
-  type ImageComparisonProps,
-} from './image-comparison-parts'
+} from '../../design/touchmade'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { ComparisonFrame, type ImageComparisonProps } from './parts'
 
 export {
   dragHandle,
   keepInRange,
   readKeyedPercent,
   readTappedPercent,
-} from './image-comparison-parts'
+} from './parts'
 
 interface CornerLabelProps {
   label: string | undefined

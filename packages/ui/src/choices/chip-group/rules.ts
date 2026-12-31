@@ -1,4 +1,4 @@
-import type { IconName } from '../icons/icon'
+import type { IconName } from '../../icons/icon/icon'
 
 export interface ChipGroupChip {
   value: string

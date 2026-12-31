@@ -1,7 +1,7 @@
 // Ticks at once, and takes the tick back when the app couldn't save it.
 import { useRef, useState } from 'react'
 
-import type { ScreenAnswer } from '../hooks/use-screen-send'
+import type { ScreenAnswer } from '../../hooks/use-screen-send'
 import {
   answerPress,
   type DashboardTask,
@@ -9,7 +9,7 @@ import {
   hearTheApp,
   listDoneTasks,
   type PressedTasks,
-} from './dashboard-screen-parts'
+} from '../dashboard-screen/parts'
 
 export type SaveTask = (
   taskId: string,

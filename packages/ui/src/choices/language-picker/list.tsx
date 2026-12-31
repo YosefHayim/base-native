@@ -7,14 +7,18 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { SearchBar } from '../fields/search-bar'
-import { CheckMark } from '../icons/check-mark'
-import { ArrowLeftIcon } from '../icons/single/arrow-left-glyph'
-import { Text } from '../words-and-labels/text'
-import { type ShownLanguage, searchLanguages } from './language-picker-rules'
-import type { LanguagePickerWords } from './language-picker-words'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { SearchBar } from '../../fields/search-bar/search-bar'
+import { CheckMark } from '../../icons/check-mark'
+import { ArrowLeftIcon } from '../../icons/single/arrow-left-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { type ShownLanguage, searchLanguages } from './rules'
+import type { LanguagePickerWords } from './words'
 
 interface LanguagePickerListProps {
   languages: readonly ShownLanguage[]

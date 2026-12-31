@@ -6,19 +6,20 @@ import {
   View,
 } from 'react-native'
 
-import { CopyButton } from '../buttons/copy-button'
-import { drawInsideRing } from '../design/inside-ring'
+import { CopyButton } from '../../buttons/copy-button/copy-button'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Icon } from '../icons/icon'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { PersonDrawing } from '../people/person-drawing'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Icon } from '../../icons/icon/icon'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { PersonDrawing } from '../../people/person-drawing'
+import { Text } from '../../words-and-labels/text/text'
+import { Sheet, SheetContent } from '../sheet/sheet'
 import {
   type SendState,
   ShareButton,
@@ -28,15 +29,14 @@ import {
   type ShareSheetProps,
   ShareTileRow,
   useShareSending,
-} from './share-sheet-parts'
-import { readInitials, TILE_WIDTH } from './share-sheet-rules'
-import { Sheet, SheetContent } from './sheet'
+} from './parts'
+import { readInitials, TILE_WIDTH } from './rules'
 
 export type {
   ShareAction,
   SharePerson,
   ShareTarget,
-} from './share-sheet-parts'
+} from './parts'
 
 export function ShareSheet({
   open,

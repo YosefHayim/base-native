@@ -8,17 +8,18 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import type { EntrancePreset } from '../motion/entrance'
-import { MISSING_AMOUNT, writeKnownAmount } from './chart-amounts'
-import { countMostLetters } from './chart-details'
-import type { FormatValue } from './chart-reading'
-import { writeExactShare } from './chart-share'
-import { SquareMark } from './hundred-squares-mark'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { MISSING_AMOUNT, writeKnownAmount } from '../chart/amounts'
+import { countMostLetters } from '../chart/details'
+import type { FormatValue } from '../chart/reading'
+import { writeExactShare } from '../chart/share'
+import { ScatterTouchArea } from '../scatter-chart/touch'
+import { SquareMark } from './mark'
 import {
   type CountedPart,
   countParts,
@@ -27,9 +28,8 @@ import {
   SQUARE_COUNT,
   SQUARES_IN_ROW,
   type SquaresPart,
-} from './hundred-squares-rules'
-import { englishWords, type HundredSquaresWords } from './hundred-squares-words'
-import { ScatterTouchArea } from './scatter-chart-touch'
+} from './rules'
+import { englishWords, type HundredSquaresWords } from './words'
 
 export interface HundredSquaresProps {
   label: string

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readKeyedRating, readTouchedRating } from './rating-stars-rules'
+import { readKeyedRating, readTouchedRating } from './rules'
 
 const stars = {
   starSide: 20,

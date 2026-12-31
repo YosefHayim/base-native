@@ -6,33 +6,30 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import type { ScreenAnswer } from '../hooks/use-screen-send'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { QuestionAnswerArea } from './question-answer-area'
-import { QuestionPreview } from './question-preview'
-import { usePreviewHeight } from './question-preview-parts'
-import { QuestionProgress } from './question-progress'
-import { useQuestionsFlow } from './questions-screen-parts'
-import type { Question, QuestionAnswers } from './questions-screen-rules'
-import {
-  type QuestionsWords,
-  useQuestionsWords,
-} from './questions-screen-words'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import type { ScreenAnswer } from '../../hooks/use-screen-send'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { QuestionAnswerArea } from '../question-answer-area'
+import { usePreviewHeight } from '../question-preview/parts'
+import { QuestionPreview } from '../question-preview/question-preview'
+import { QuestionProgress } from '../question-progress/question-progress'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { useQuestionsFlow } from './parts'
+import type { Question, QuestionAnswers } from './rules'
+import { type QuestionsWords, useQuestionsWords } from './words'
 
 export type {
   Question,
   QuestionAnswer,
   QuestionAnswers,
   QuestionChoice,
-} from './questions-screen-rules'
+} from './rules'
 
-export type { QuestionsWords } from './questions-screen-words'
+export type { QuestionsWords } from './words'
 
 interface QuestionsScreenProps {
   questions: readonly Question[]

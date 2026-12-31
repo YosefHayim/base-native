@@ -1,5 +1,5 @@
 import { Circle, Ellipse, G, Path } from 'react-native-svg'
-import { COVER_EDGES, HAIR_EDGES } from './people-soft-edge-drawing'
+import { COVER_EDGES, HAIR_EDGES } from './edge-drawing'
 import {
   APRON,
   APRON_SEAMS,
@@ -30,17 +30,17 @@ import {
   OLD_AGE_LINES,
   PLAIN_LASHES,
   SLIM_NECK,
-} from './people-soft-face'
+} from './face'
 import {
   BEARD_STRANDS,
   COVER_OUTLINES,
   HAIR_OUTLINES,
   HIJAB_BEHIND,
-} from './people-soft-hair'
-import { readLipStrength } from './people-soft-mouth'
-import { type Paints, paintWith } from './people-soft-paints'
-import type { SoftPerson } from './people-soft-person'
-import { hasVisibleEars } from './people-soft-used-paints'
+} from './hair'
+import { readLipStrength } from './mouth'
+import { type Paints, paintWith } from './paints'
+import type { SoftPerson } from './person'
+import { hasVisibleEars } from './used-paints'
 
 // On 24 points a crease or a lash is only dirt, so a small face leaves it out.
 // A list needs most, and only a large portrait shows all.

@@ -22,22 +22,22 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
+import type { SomeWords } from '../../design/language'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
 import {
   readFingerOnScreen,
   useStillPage,
-} from '../lists-and-tables/reorder-list-page'
-import type { EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { useWheel } from './image-cropper-wheel'
-import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
-import { PhotoLayer } from './photo-grid-layer'
-import { useGridPinch } from './photo-grid-pinch'
+} from '../../lists-and-tables/reorder-list/page'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { useWheel } from '../image-cropper/wheel'
+import { pickSweepScroll, sweepPhotos, toggleDay } from './choice'
+import { PhotoLayer } from './layer'
+import { useGridPinch } from './pinch'
 import {
   findDayAt,
   findNearestPhoto,
@@ -45,10 +45,10 @@ import {
   type PlacedDay,
   placePhotos,
   walkPhotos,
-} from './photo-grid-places'
-import type { PhotoGridToolbar } from './photo-grid-toolbar'
-import { englishPhotoGridWords, type PhotoGridWords } from './photo-grid-words'
-import { pickNextColumns } from './photo-grid-zoom'
+} from './places'
+import type { PhotoGridToolbar } from './toolbar'
+import { englishPhotoGridWords, type PhotoGridWords } from './words'
+import { pickNextColumns } from './zoom'
 
 export interface PhotoGridProps<Photo extends PhotoGridPhoto> {
   photos: readonly Photo[]

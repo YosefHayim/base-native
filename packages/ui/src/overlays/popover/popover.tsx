@@ -1,7 +1,7 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type PopoverContentProps,
   PopoverHeading,
@@ -11,9 +11,9 @@ import {
   PopoverState,
   type PopoverTriggerProps,
   type PopoverWordsProps,
-} from './popover-parts'
+} from './parts'
 
-export { PopoverAnchor } from './popover-parts'
+export { PopoverAnchor } from './parts'
 
 export function Popover({ children, style, ...settings }: PopoverProps) {
   const styles = useStyles(createStyles)

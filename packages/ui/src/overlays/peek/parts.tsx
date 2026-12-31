@@ -18,19 +18,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
-import type { SomeWords } from '../design/language'
-import { useDesign } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { readPoints } from '../device/read-points'
-import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { AnimatedText } from '../words-and-labels/text'
-import { PeekLens, pickLensDiameter, usePeekLens } from './peek-lens'
+import type { SomeWords } from '../../design/language'
+import { useDesign } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { readPoints } from '../../device/read-points'
+import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { PeekLens, pickLensDiameter, usePeekLens } from './lens'
 import {
   countWords,
   describeSoftShapes,
@@ -41,7 +41,7 @@ import {
   readWordsDirection,
   splitIntoLines,
   writeWordWithSpace,
-} from './peek-words'
+} from './words'
 
 export interface PeekProps {
   label: string

@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { type FrameTime, useVisibleFrames } from '../hooks/use-visible-frames'
 import { DRAWING_SIDES, type DrawingProps } from './voice-drawing'
-import { limitLevel, type VoiceOrbState } from './voice-orb-motion'
+import { limitLevel, type VoiceOrbState } from './voice-orb/motion'
 
 export interface SceneMoment extends FrameTime {
   state: VoiceOrbState

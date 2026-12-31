@@ -7,20 +7,20 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { createGlide } from '../hooks/use-gliding-place'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { MovingNumber } from '../motion/moving-number'
-import { Avatar } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  PODIUM_PLACES,
-  type RankedPlayer,
-  readPodiumStart,
-} from './leaderboard-rules'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { createGlide } from '../../hooks/use-gliding-place'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Avatar } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import { PODIUM_PLACES, type RankedPlayer, readPodiumStart } from './rules'
 
 interface LeaderboardPodiumProps {
   players: readonly RankedPlayer[]

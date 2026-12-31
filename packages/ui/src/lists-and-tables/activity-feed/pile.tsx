@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Avatar, AvatarImage, pickAvatarSize } from '../people/avatar'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Avatar, AvatarImage, pickAvatarSize } from '../../people/avatar/avatar'
 import {
   type ActivityChange,
   MOST_PEOPLE_IN_PILE,
   type PilePlace,
   placeInPile,
-} from './activity-feed-rules'
+} from './rules'
 
 interface ActivityPileProps {
   changes: readonly ActivityChange[]

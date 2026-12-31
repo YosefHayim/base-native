@@ -12,7 +12,7 @@ import {
   listMixLayers,
   type MixLayer,
   type SomePhotoAmounts,
-} from './image-picker-amounts'
+} from './amounts'
 
 interface AdjustedPhotoProps {
   source: ImageSourcePropType

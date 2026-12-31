@@ -9,7 +9,7 @@ import {
   readNumberSigns,
   stepNumber,
   typeNumber,
-} from './number-field-rules'
+} from './rules'
 
 const english = createRules('en-US')
 const german = createRules('de-DE')

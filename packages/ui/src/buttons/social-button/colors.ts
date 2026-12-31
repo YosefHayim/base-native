@@ -1,8 +1,8 @@
-import type { Design } from '../design/design'
-import { readBrandIconDefinition } from '../icons/brand-icon-registry'
-import type { LoadingPaint } from './social-button-light'
-import { readBrandLights } from './social-button-lights'
-import type { SocialPlatform } from './social-button-platforms'
+import type { Design } from '../../design/design/design'
+import { readBrandIconDefinition } from '../../icons/brand-icon/registry'
+import type { LoadingPaint } from './light'
+import { readBrandLights } from './lights'
+import type { SocialPlatform } from './platforms'
 
 export type SocialButtonVariant = 'brand' | 'color' | 'gray'
 

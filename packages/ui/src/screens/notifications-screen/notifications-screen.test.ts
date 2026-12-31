@@ -7,7 +7,7 @@ import {
   groupNotifications,
   listUnreadIds,
   writeNotificationDay,
-} from './notifications-rules'
+} from '../notifications-rules'
 
 const swap: AppNotification = {
   id: 'swap',

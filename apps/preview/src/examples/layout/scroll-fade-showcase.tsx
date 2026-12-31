@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { drawInsideRing } from 'touchmade/inside-ring'
+import { drawInsideRing } from 'touchmade/parts/inside-ring'
 import { ScrollFade } from 'touchmade/scroll-fade'
 import { Text } from 'touchmade/text'
 

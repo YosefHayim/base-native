@@ -6,7 +6,7 @@ import {
   pickCaptionDay,
   readDayKey,
   startOfWeek,
-} from './week-strip-days'
+} from './days'
 
 const wednesday = new Date(2027, 2, 10)
 

@@ -1,4 +1,4 @@
-import { MILLISECONDS_IN_MINUTE } from '../dates-and-times/time-units'
+import { MILLISECONDS_IN_MINUTE } from '../../dates-and-times/time-units'
 
 const FIRST_WAIT_SECONDS = 5
 const LONGEST_WAIT_SECONDS = 60

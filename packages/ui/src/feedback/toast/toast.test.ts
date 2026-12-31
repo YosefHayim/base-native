@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { pressedButton } from '../buttons/pressed-button'
-import { pickStayMilliseconds, toast, toastShelf } from './toast-shelf'
+import { pressedButton } from '../../buttons/pressed-button'
+import { pickStayMilliseconds, toast, toastShelf } from './shelf'
 
 function readTitles() {
   return toastShelf.readToasts().map(function readTitle(shownToast) {

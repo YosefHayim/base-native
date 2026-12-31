@@ -2,8 +2,8 @@
 // Algorithms" by Jean Meeus, chapters 25 and 47, with the terms that move the
 // moon by more than a hundredth of a degree. Tested against the tables of NASA.
 
-import { FULL_TURN_DEGREES } from '../motion/angles'
-import { MILLISECONDS_IN_DAY } from './time-units'
+import { FULL_TURN_DEGREES } from '../../motion/angles'
+import { MILLISECONDS_IN_DAY } from '../time-units'
 
 export type MoonPhase =
   | 'newMoon'

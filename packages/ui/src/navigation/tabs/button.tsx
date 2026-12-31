@@ -5,18 +5,18 @@ import { Pressable, type StyleProp, View, type ViewStyle } from 'react-native'
 import {
   englishUnreadCountWords,
   readUnreadLabel,
-} from '../buttons/unread-count-words'
-import { useWords } from '../hooks/use-words'
-import { writeTabId } from './tabs-page-rules'
+} from '../../buttons/unread-count/words'
+import { useWords } from '../../hooks/use-words'
+import { writeTabId } from './page-rules'
 import {
   isTriggerSelected,
   type TabSettings,
   useIsInColumn,
   useTabs,
   useTabsList,
-} from './tabs-parts'
-import { DrawnInDrop } from './tabs-share'
-import { StillMarker } from './tabs-still-marker'
+} from './parts'
+import { DrawnInDrop } from './share'
+import { StillMarker } from './still-marker'
 
 const FINGER_ROOM = { top: 4, bottom: 4 }
 

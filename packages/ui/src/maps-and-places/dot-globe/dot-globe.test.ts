@@ -11,7 +11,7 @@ import {
   placeOnBall,
   pushTurn,
   turnBall,
-} from './dot-globe-sphere'
+} from './sphere'
 
 const lisbon = { latitude: 38.72, longitude: -9.14 }
 const tokyo = { latitude: 35.68, longitude: 139.69 }

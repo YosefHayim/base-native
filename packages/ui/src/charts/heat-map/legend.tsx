@@ -1,17 +1,17 @@
 import { StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { FormatValue } from './chart-reading'
-import { HeatMark } from './heat-map-marks'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { FormatValue } from '../chart/reading'
+import { HeatMark } from './marks'
 import {
   type HeatScale,
   type HeatValue,
   listLegendValues,
   readHeat,
   readLegendPlace,
-} from './heat-map-scale'
+} from './scale'
 
 interface HeatMapLegendProps {
   scale: HeatScale

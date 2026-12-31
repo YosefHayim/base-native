@@ -1,11 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  formatClockTime,
-  type JourneyStop,
-  readRoute,
-} from './journey-line-route'
-import { englishJourneyLineWords } from './journey-line-words'
+import { formatClockTime, type JourneyStop, readRoute } from './route'
+import { englishJourneyLineWords } from './words'
 
 const porto = { id: 'porto', title: 'Porto', planned: 860 }
 const aveiro = { id: 'aveiro', title: 'Aveiro', planned: 900 }

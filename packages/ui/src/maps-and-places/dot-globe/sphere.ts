@@ -1,7 +1,7 @@
-import { keepBetween } from '../device/keep-between'
-import { RADIANS_IN_DEGREE } from '../motion/angles'
-import { findLandSpans } from './land-spans'
-import type { MapPoint } from './location-picker-points'
+import { keepBetween } from '../../device/keep-between'
+import { RADIANS_IN_DEGREE } from '../../motion/angles'
+import { findLandSpans } from '../land-spans'
+import type { MapPoint } from '../location-picker/points'
 
 // A point on a ball of radius 1. East is right, down is down, and near is toward
 // you: below zero it lies on the far side.

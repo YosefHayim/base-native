@@ -1,14 +1,14 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import type { IconName } from '../icons/icon'
+import type { IconName } from '../icons/icon/icon'
 import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { OrderRoad } from './order-tracking-road'
 import {
   type OrderTrackingWords,
   useTrackingWords,
-} from './order-tracking-screen-words'
+} from './order-tracking-screen/words'
 import {
   findCurrentPlace,
   isDelivered,

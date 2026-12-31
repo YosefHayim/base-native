@@ -9,11 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   clampChoicePlace,
   pickColumnIndexes,
@@ -22,9 +22,9 @@ import {
   pickInitialIds,
   replaceIndexAt,
   type WheelColumn,
-} from './wheel-picker-choices'
-import { WheelColumnLane, type WheelLaneLooks } from './wheel-picker-lane'
-import { englishWords, type WheelPickerWords } from './wheel-picker-words'
+} from './choices'
+import { WheelColumnLane, type WheelLaneLooks } from './lane'
+import { englishWords, type WheelPickerWords } from './words'
 
 export interface WheelPickerProps {
   columns: readonly WheelColumn[]

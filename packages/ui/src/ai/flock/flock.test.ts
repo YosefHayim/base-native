@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
-import { playFrames } from '../../tests/play-frames'
-import { createFlock, type FlockOfBirds, moveFlock } from './flock-birds'
-import { drawFlock } from './flock-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+import { playFrames } from '../../../tests/play-frames'
+import type { VoiceOrbState } from '../voice-orb/motion'
+import { createFlock, type FlockOfBirds, moveFlock } from './birds'
+import { drawFlock } from './picture'
 
 const states: readonly VoiceOrbState[] = [
   'idle',

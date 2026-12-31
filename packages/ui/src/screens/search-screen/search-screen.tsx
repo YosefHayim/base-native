@@ -10,40 +10,40 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Text } from '../words-and-labels/text'
-import { NoResults } from './no-results'
-import { RecentSearches } from './recent-searches'
-import { ScreenButton } from './screen-button'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenMoment } from './screen-moment'
-import { SearchResults } from './search-results'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { Text } from '../../words-and-labels/text/text'
+import { NoResults } from '../no-results/no-results'
+import { RecentSearches } from '../recent-searches/recent-searches'
+import { ScreenButton } from '../screen-button'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { ScreenMoment } from '../screen-moment'
+import { SearchResults } from '../search-results'
+import { type SearchCall, useSearchAnswers } from '../use-search-answers'
 import {
   SearchScreenField,
   SearchScreenFilters,
   useIsWaitingLong,
-} from './search-screen-field'
+} from './field'
 import {
   type CheckedWay,
   countResults,
   pressFilter,
   rememberSearch,
   type SearchFilter,
-} from './search-screen-rules'
-import { type SearchWords, useSearchWords } from './search-screen-words'
-import { type SearchCall, useSearchAnswers } from './use-search-answers'
+} from './rules'
+import { type SearchWords, useSearchWords } from './words'
 
+export type { SearchRequest } from '../use-search-answers'
 export type {
   SearchAnswer,
   SearchFilter,
   SearchGroup,
   SearchResult,
-} from './search-screen-rules'
-export type { SearchWords } from './search-screen-words'
-export type { SearchRequest } from './use-search-answers'
+} from './rules'
+export type { SearchWords } from './words'
 
 interface SearchScreenProps {
   // Every search, also while someone still types. Pass signal to fetch.

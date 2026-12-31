@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { readContrast } from '../design/brand-colors'
-import { defaultDesign } from '../design/design'
-import { pickTintOpacity, READABLE_TINT } from './glass-tint'
+import { readContrast } from '../../design/brand-colors'
+import { defaultDesign } from '../../design/design/design'
+import { pickTintOpacity, READABLE_TINT } from './tint'
 
 function mixChannel(tintChannel: number, behindChannel: number): string {
   const mixed =

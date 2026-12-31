@@ -5,23 +5,23 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useWords } from '../hooks/use-words'
-import { CalendarIcon } from '../icons/single/calendar-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { Text } from '../words-and-labels/text'
-import type { CalendarSpan } from './calendar-days'
-import { useMonthPickerLooks } from './month-picker-looks'
-import { MonthPickerPages } from './month-picker-pages'
-import { pickNextSpan, readFirstDay } from './month-picker-rules'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useWords } from '../../hooks/use-words'
+import { CalendarIcon } from '../../icons/single/calendar-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { Text } from '../../words-and-labels/text/text'
+import type { CalendarSpan } from '../calendar/days'
+import { useMonthPickerLooks } from './looks'
+import { MonthPickerPages } from './pages'
+import { pickNextSpan, readFirstDay } from './rules'
 import {
   englishMonthPickerWords,
   type MonthPickerMode,
   type MonthPickerWords,
   writeChosenMonths,
-} from './month-picker-words'
+} from './words'
 
 interface MonthPickerBaseProps {
   layout?: 'inline' | 'field'

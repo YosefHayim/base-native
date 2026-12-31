@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { readLinkPlace } from './text-link-address'
+import { readLinkPlace } from './address'
 
 test('a page of the app stays in the app', function staysInApp() {
   expect(readLinkPlace('/orders/12')).toBe('in-app')

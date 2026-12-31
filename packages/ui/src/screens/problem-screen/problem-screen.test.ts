@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  countMinutesLeft,
-  isSameDay,
-  pickSecondsUntilNextTry,
-} from './problem-screen-waits'
+import { countMinutesLeft, isSameDay, pickSecondsUntilNextTry } from './waits'
 
 const now = new Date(2026, 11, 27, 14, 0, 0)
 

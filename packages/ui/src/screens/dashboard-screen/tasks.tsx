@@ -5,22 +5,26 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { CheckCircleIcon } from '../icons/single/check-circle-glyph'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { CheckCircleIcon } from '../../icons/single/check-circle-glyph'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenButton } from '../screen-button'
+import { ScreenRowArrow } from '../screen-row'
 import {
   type DashboardTask,
   type DoneTasks,
   foldDoneTasks,
   isTaskDone,
   pickNextTask,
-} from './dashboard-screen-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenRowArrow } from './screen-row'
+} from './parts'
 
 export interface TaskWords {
   finishTask: string

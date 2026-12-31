@@ -1,9 +1,14 @@
 import { type ComponentRef, useLayoutEffect, useRef, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
-import { useDesign } from '../../design/design-provider'
-import { useMovingPose } from '../../hooks/use-moving-pose'
-import { useRightToLeft } from '../../hooks/use-right-to-left'
-import { keepShare, type LiquidDent, readDent } from '../../motion/liquid-body'
+import { useDesign } from '../../../design/design-provider'
+import { useMovingPose } from '../../../hooks/use-moving-pose'
+import { useRightToLeft } from '../../../hooks/use-right-to-left'
+import {
+  keepShare,
+  type LiquidDent,
+  readDent,
+} from '../../../motion/liquid-body'
+import type { ButtonPlate, PressMovementProps } from '../press-movement'
 import {
   createRestingPose,
   isLiquidStill,
@@ -12,9 +17,8 @@ import {
   moveLiquid,
   readLiquidBody,
   readSize,
-} from './liquid-places'
-import { LiquidPlate } from './liquid-plate'
-import type { ButtonPlate, PressMovementProps } from './press-movement'
+} from './places'
+import { LiquidPlate } from './plate'
 
 // The plate gives way under the finger like a liquid and swings back. Disabled,
 // its color runs out and it lies flat on the ground.

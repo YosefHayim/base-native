@@ -1,16 +1,13 @@
 import type { ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { EmailCodeForm } from './email-code-form'
-import type { EmailCodeFormProps } from './email-code-form-parts'
-import {
-  type EmailCodeWords,
-  useEmailCodeWords,
-} from './email-code-screen-words'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import { EmailCodeForm } from '../email-code-form/email-code-form'
+import type { EmailCodeFormProps } from '../email-code-form/parts'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { type EmailCodeWords, useEmailCodeWords } from './words'
 
-export type { EmailCodeWords } from './email-code-screen-words'
+export type { EmailCodeWords } from './words'
 
 interface EmailCodeScreenProps {
   email: string

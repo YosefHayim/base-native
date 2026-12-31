@@ -1,5 +1,5 @@
 import type { ScreenAnswer } from '../hooks/use-screen-send'
-import type { IconName } from '../icons/icon'
+import type { IconName } from '../icons/icon/icon'
 
 interface SettingsRowBase {
   id: string

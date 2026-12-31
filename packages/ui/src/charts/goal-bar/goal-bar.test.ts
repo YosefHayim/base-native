@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
-import type { PlotSize } from './chart-scale'
+import type { PlotSize } from '../chart/scale'
 import {
   describeGoalMoment,
   type Goal,
   measureGoals,
   placeGoalBar,
   writeGoalShare,
-} from './goal-bar-measures'
+} from './measures'
 
 function measureOne(goal: Omit<Goal, 'name'>) {
   const [measuredGoal] = measureGoals([{ name: 'Sales', ...goal }])

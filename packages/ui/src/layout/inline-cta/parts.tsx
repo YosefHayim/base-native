@@ -20,27 +20,27 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { keepFocusInNewSheet } from '../device/cross-fade-focus'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { AnimatedText } from '../words-and-labels/text'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { keepFocusInNewSheet } from '../../device/cross-fade-focus'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { AnimatedText } from '../../words-and-labels/text/text'
 import {
   type AnswerPlace,
   type FoldHeights,
   readAnswerStart,
   readFoldedHeights,
   useFold,
-} from './inline-cta-fold'
-import { englishWords, type InlineCtaWords } from './inline-cta-words'
+} from './fold'
+import { englishWords, type InlineCtaWords } from './words'
 
 export interface InlineCtaProps {
   title: string

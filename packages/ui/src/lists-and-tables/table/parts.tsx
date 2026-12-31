@@ -18,9 +18,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { placeCells, TableColumns, useTableColumn } from './table-columns'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { placeCells, TableColumns, useTableColumn } from './columns'
 
 type TableSize = 'md' | 'sm'
 type TableVariant = 'default' | 'divided' | 'striped'

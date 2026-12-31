@@ -1,4 +1,4 @@
-import { DAYS_IN_WEEK } from './time-units'
+import { DAYS_IN_WEEK } from '../time-units'
 
 export interface DayLimits {
   minDate?: Date | undefined

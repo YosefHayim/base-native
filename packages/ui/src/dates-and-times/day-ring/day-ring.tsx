@@ -17,26 +17,30 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-import type { SomeWords } from '../design/language'
+import type { SomeWords } from '../../design/language'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { MINUTES_IN_DAY } from '../time-units'
 import {
   BAND_WIDTH,
   DayRingDrawing,
   readBandRadius,
   readRingPlace,
-} from './day-ring-drawing'
+} from './drawing'
 import {
   type DayRange,
   type DayRingGrip,
@@ -50,11 +54,10 @@ import {
   wrapTime,
   writeLength,
   writeTime,
-} from './day-ring-time'
-import { type DayRingWords, englishDayRingWords } from './day-ring-words'
-import { MINUTES_IN_DAY } from './time-units'
+} from './time'
+import { type DayRingWords, englishDayRingWords } from './words'
 
-export type { DayRange } from './day-ring-time'
+export type { DayRange } from './time'
 
 export type DayRingSize = 'sm' | 'md' | 'lg'
 

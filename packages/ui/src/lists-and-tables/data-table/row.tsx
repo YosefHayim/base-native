@@ -17,14 +17,18 @@ import {
   type ViewInstance,
   type ViewProps,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CheckMark } from '../icons/check-mark'
-import { MinusIcon } from '../icons/single/minus-glyph'
-import { Text } from '../words-and-labels/text'
-import type { DataTableLine, HeaderCheck } from './data-table-rules'
-import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
-import { CHECK_COLUMN_WIDTH, type ShownColumn } from './data-table-state'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CheckMark } from '../../icons/check-mark'
+import { MinusIcon } from '../../icons/single/minus-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import type { DataTableLine, HeaderCheck } from './rules'
+import { DataTableSlot, useIsScrolledSideways } from './scroller'
+import { CHECK_COLUMN_WIDTH, type ShownColumn } from './state'
 
 export interface TableRowActions {
   onCheck: (rowId: string, isSpan: boolean) => void

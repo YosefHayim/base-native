@@ -11,34 +11,29 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { watchHeldClicks } from '../buttons/thumb-menu-page-events'
-import type { SomeWords } from '../design/language'
+import { watchHeldClicks } from '../../buttons/thumb-menu/page-events'
+import type { SomeWords } from '../../design/language'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { keepFinger } from '../device/keep-finger'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { UndoIcon } from '../icons/single/undo-glyph'
-import { Text } from '../words-and-labels/text'
-import { Fold } from './swipe-reply-fold'
-import {
-  isPullStart,
-  REPLY_DISTANCE,
-  readPull,
-  willReply,
-} from './swipe-reply-pull'
+} from '../../design/touchmade'
+import { keepFinger } from '../../device/keep-finger'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { UndoIcon } from '../../icons/single/undo-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { Fold } from './fold'
+import { isPullStart, REPLY_DISTANCE, readPull, willReply } from './pull'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     swipeReply: SwipeReplyWords
   }

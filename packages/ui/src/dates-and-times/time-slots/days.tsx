@@ -10,19 +10,20 @@ import {
   type ScrollViewInstance,
   View,
 } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import type { Direction } from '../design/direction'
-import { useLocale } from '../design/locale'
-import { FirstFrameRules } from '../device/first-frame-rules'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { MovingMarker } from '../motion/moving-marker'
-import { readRestingGoal } from '../motion/moving-marker-shape'
-import { Text } from '../words-and-labels/text'
-import { CalendarCell } from './calendar-cell'
-import { useTimeSlotsLooks } from './time-slots-looks'
+import { useDesign } from '../../design/design-provider'
+import type { Direction } from '../../design/direction'
+import { useLocale } from '../../design/locale'
+import { FirstFrameRules } from '../../device/first-frame-rules'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { MovingMarker } from '../../motion/moving-marker'
+import { readRestingGoal } from '../../motion/moving-marker-shape'
+import { Text } from '../../words-and-labels/text/text'
+import { CalendarCell } from '../calendar/cell'
+import { readDayKey } from '../week-strip/days'
+import { useTimeSlotsLooks } from './looks'
 import {
   DAY_GAP,
   type DayRoom,
@@ -31,9 +32,8 @@ import {
   readDayRooms,
   readDayStep,
   writeDayStepRules,
-} from './time-slots-rules'
-import type { TimeSlotsWords } from './time-slots-words'
-import { readDayKey } from './week-strip-days'
+} from './rules'
+import type { TimeSlotsWords } from './words'
 
 interface TimeSlotsDaysProps {
   days: readonly Date[]

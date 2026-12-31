@@ -1,14 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import {
-  findNearestPhoto,
-  type PhotoGridPhoto,
-  placePhotos,
-} from './photo-grid-places'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { findNearestPhoto, type PhotoGridPhoto, placePhotos } from './places'
 import {
   type GridZoom,
   pickNextColumns,
@@ -16,7 +12,7 @@ import {
   readZoomShare,
   resistGrowth,
   type ZoomStep,
-} from './photo-grid-zoom'
+} from './zoom'
 
 interface WindowPlace {
   x: number

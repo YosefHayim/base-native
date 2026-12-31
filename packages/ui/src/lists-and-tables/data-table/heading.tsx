@@ -10,22 +10,26 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
-import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { FilterIcon } from '../icons/single/filter-glyph'
-import { Text } from '../words-and-labels/text'
-import { ColumnFilter, findFilter } from './data-table-column-filter'
-import { PanelLine, TablePanel } from './data-table-panel'
-import { describeOnWeb, pickTabIndex, useCellFocus } from './data-table-row'
-import type { SortDirection } from './data-table-rules'
-import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
-import { type ShownColumn, useDataTable } from './data-table-state'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ArrowDownIcon } from '../../icons/single/arrow-down-glyph'
+import { ArrowUpIcon } from '../../icons/single/arrow-up-glyph'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { FilterIcon } from '../../icons/single/filter-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { ColumnFilter, findFilter } from './column-filter'
+import { PanelLine, TablePanel } from './panel'
+import { describeOnWeb, pickTabIndex, useCellFocus } from './row'
+import type { SortDirection } from './rules'
+import { DataTableSlot, useIsScrolledSideways } from './scroller'
+import { type ShownColumn, useDataTable } from './state'
 
 interface ColumnHeadingProps {
   column: ShownColumn

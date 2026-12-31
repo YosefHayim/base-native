@@ -1,5 +1,6 @@
 import type { Point } from './spread-outlines'
 import { pickThemes } from './story-button'
+import { turnPoint } from './theme-scene/looks'
 import type {
   PageBoard,
   PageName,
@@ -7,8 +8,7 @@ import type {
   PlacedSceneMoment,
   SceneArt,
   SceneShape,
-} from './theme-scene'
-import { turnPoint } from './theme-scene-looks'
+} from './theme-scene/theme-scene'
 
 // The same figure on every page that is seen, each time in the ink of that page.
 // So it changes its color exactly where the new theme passes behind it.

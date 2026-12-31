@@ -1,15 +1,15 @@
 import { useEffect, useEffectEvent } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useUndoHold } from '../hooks/use-undo-hold'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useUndoHold } from '../../hooks/use-undo-hold'
+import { Text } from '../../words-and-labels/text/text'
 
 interface SavedCardsRemovedRowProps {
   words: string

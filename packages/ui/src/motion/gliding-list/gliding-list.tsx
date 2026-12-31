@@ -1,8 +1,8 @@
 import { Children, isValidElement, type ReactNode, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import { keepLeavingRows } from './gliding-list-places'
-import { GlidingListRow } from './gliding-list-row'
+import { keepLeavingRows } from './places'
+import { GlidingListRow } from './row'
 
 const GLIDE_MILLISECONDS = 260
 const FADE_MILLISECONDS = 180

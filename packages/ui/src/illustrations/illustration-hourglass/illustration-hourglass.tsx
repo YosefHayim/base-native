@@ -1,7 +1,15 @@
 import type { ReactNode } from 'react'
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
+import type { Moves } from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   growingSand,
   growingTurnedSand,
@@ -12,7 +20,7 @@ import {
   tappedGlass,
   turningAwayGlass,
   turningBackGlass,
-} from './illustration-hourglass-moves'
+} from './moves'
 import {
   BACK_POST,
   GLASS,
@@ -31,15 +39,7 @@ import {
   UPPER_SAND,
   UPPER_SAND_TOP,
   UPPER_SHINE,
-} from './illustration-hourglass-outlines'
-import { Glow, GroundShadow, Surface } from './illustration-light'
-import type { Moves } from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const NECK = { x: 138, y: 107 }
 const GLASS_FLOOR = { x: 138, y: 164 }

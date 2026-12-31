@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { splitIntoColumns } from './detail-list-columns'
+import { splitIntoColumns } from './columns'
 
 describe('two columns of details', function describeColumns() {
   test('the reading order goes on in the second column', function keepsOrder() {

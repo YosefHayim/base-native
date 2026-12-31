@@ -5,7 +5,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import {
   type Design,
   prepareStyles,
@@ -13,15 +13,15 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon, type IconName } from '../icons/icon/icon'
 import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   findLongestWaiting,
   type InboxConversation,
   isWaiting,
 } from './inbox-conversations'
-import { type InboxWords, useInboxWords } from './inbox-screen-words'
+import { type InboxWords, useInboxWords } from './inbox-screen/words'
 
 interface WaitingLineProps {
   // Without any, nothing is shown.

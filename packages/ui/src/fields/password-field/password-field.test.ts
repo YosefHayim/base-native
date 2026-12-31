@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { type PasswordRule, readStrength } from './password-field-strength'
+import { type PasswordRule, readStrength } from './strength'
 
 const rules: PasswordRule[] = [
   { id: 'long', label: 'Long', check: isLong },

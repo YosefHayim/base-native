@@ -1,11 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { SearchIcon } from '../icons/single/search-glyph'
-import { TextInput } from '../words-and-labels/text'
+import { TextInput } from '../words-and-labels/text/text'
 
 interface SearchLineProps extends ComponentProps<typeof TextInput> {
   // Stands at the end of the line, such as a button that closes the list.

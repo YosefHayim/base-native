@@ -11,7 +11,7 @@ import {
   type QuestionAnswers,
   readTypedNumber,
   toggleChoice,
-} from './questions-screen-rules'
+} from './rules'
 
 function hasATeam({ people }: QuestionAnswers) {
   return Number(people) > 1

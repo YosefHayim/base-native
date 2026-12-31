@@ -1,4 +1,4 @@
-import { useWords } from '../hooks/use-words'
+import { useWords } from '../../hooks/use-words'
 
 export interface WelcomeWords {
   start: string
@@ -15,7 +15,7 @@ const englishWords = {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     welcomeScreen: WelcomeWords
   }

@@ -1,18 +1,18 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { StatusButton } from '../buttons/status-button'
+import { Button } from '../../buttons/button/button'
+import { StatusButton } from '../../buttons/status-button/status-button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
-import { Badge } from '../words-and-labels/badge'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { CheckMark } from '../../icons/check-mark'
+import { Icon } from '../../icons/icon/icon'
+import { Badge } from '../../words-and-labels/badge'
+import { Text } from '../../words-and-labels/text/text'
 import {
   AllOthersSheet,
   type AllOthersSignOut,
@@ -24,10 +24,10 @@ import {
   LoadingBox,
   SignedInDevicesFrame,
   type SignedInDevicesProps,
-} from './signed-in-devices-parts'
-import type { SignedInDevicesWords } from './signed-in-devices-words'
+} from './parts'
+import type { SignedInDevicesWords } from './words'
 
-export type { SignedInDevice } from './signed-in-devices-rules'
+export type { SignedInDevice } from './rules'
 
 export function SignedInDevices({
   onRetry,

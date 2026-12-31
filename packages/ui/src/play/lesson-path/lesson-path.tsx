@@ -1,12 +1,8 @@
 import { StyleSheet } from 'react-native'
 import { Circle, G, Path } from 'react-native-svg'
 
-import { useDesign } from '../design/touchmade'
-import {
-  type LessonPathProps,
-  LessonPathRoot,
-  useLessonPath,
-} from './lesson-path-parts'
+import { useDesign } from '../../design/touchmade'
+import { type LessonPathProps, LessonPathRoot, useLessonPath } from './parts'
 import {
   drawHillRing,
   drawTrail,
@@ -14,13 +10,13 @@ import {
   type LessonStep,
   placeStop,
   readTrailPoint,
-} from './lesson-path-trail'
+} from './trail'
 
 export type {
   LessonStep,
   LessonStepKind,
   LessonStepState,
-} from './lesson-path-trail'
+} from './trail'
 
 export function LessonPath(settings: LessonPathProps) {
   return (

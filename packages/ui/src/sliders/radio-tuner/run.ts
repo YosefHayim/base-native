@@ -1,7 +1,7 @@
 // How the strip of a radio tuner runs on by itself to where it comes to rest.
 import { Animated, Easing } from 'react-native'
 
-import { LINE_GAP } from './radio-tuner-window'
+import { LINE_GAP } from './window'
 
 interface StripRun {
   strip: Animated.Value

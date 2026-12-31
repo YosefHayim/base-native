@@ -6,10 +6,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { TagClose, type TagProps } from './tag-parts'
-import { Text } from './text'
+} from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../text/text'
+import { TagClose, type TagProps } from './parts'
 
 export function Tag({ label, onRemove, words, style, entrance }: TagProps) {
   const styles = useStyles(createStyles)

@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import type { CallRingsProps } from './call-rings'
 import {
   RING_GROWTH,
   RING_MILLISECONDS,
   RING_NUMBERS,
   RING_OPACITY,
-} from './call-rings-plan'
+} from './plan'
 
 interface RingMovement {
   duration: number

@@ -4,20 +4,16 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import type { useRadioKeys } from '../hooks/use-radio-keys'
-import { Icon, type IconName } from '../icons/icon'
-import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
-import { Badge } from '../words-and-labels/badge'
-import { Text } from '../words-and-labels/text'
-import {
-  canSendTo,
-  listWrittenLines,
-  type SavedAddress,
-} from './address-book-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import type { useRadioKeys } from '../../hooks/use-radio-keys'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { EllipsisIcon } from '../../icons/single/ellipsis-glyph'
+import { Badge } from '../../words-and-labels/badge'
+import { Text } from '../../words-and-labels/text/text'
+import { canSendTo, listWrittenLines, type SavedAddress } from './rules'
 
 export interface AddressBookRowWords {
   defaultAddress: string

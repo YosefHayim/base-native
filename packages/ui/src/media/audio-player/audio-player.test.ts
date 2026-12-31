@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { followReport, movePosition, readLimit } from './audio-player-clock'
+import { followReport, movePosition, readLimit } from './clock'
 import {
   findChapter,
   formatPlayTime,
@@ -12,7 +12,7 @@ import {
   pickZoom,
   readTimeLeft,
   readWaveBars,
-} from './audio-player-rules'
+} from './rules'
 
 const hour = { seconds: 3600, width: 300 }
 

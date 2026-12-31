@@ -11,7 +11,7 @@ import {
   readPlaceAtOffset,
   splitParagraphs,
   stopAtLine,
-} from './teleprompter-pace'
+} from './pace'
 
 const speech = splitParagraphs(
   'One two three four\n\nfive six\n   \nseven eight',

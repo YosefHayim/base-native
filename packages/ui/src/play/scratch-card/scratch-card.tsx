@@ -1,19 +1,19 @@
 import { StyleSheet } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { neverScrolls } from '../device/web-touches'
-import { FOIL_SIZE } from './scratch-card-grid'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { neverScrolls } from '../../device/web-touches'
+import { FOIL_SIZE } from './grid'
 import {
   ScratchCardContent,
   ScratchCardCover,
   type ScratchCardProps,
   ScratchCardRoot,
   useRevealButton,
-} from './scratch-card-parts'
+} from './parts'
 
-export type { ScratchCardVariant } from './scratch-card-foil'
-export type { ScratchPoint } from './scratch-card-grid'
+export type { ScratchCardVariant } from './foil'
+export type { ScratchPoint } from './grid'
 
 export function ScratchCard({ children, ...settings }: ScratchCardProps) {
   const styles = useStyles(createStyles)

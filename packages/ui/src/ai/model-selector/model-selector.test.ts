@@ -5,7 +5,7 @@ import {
   findSubstitute,
   type ModelScore,
   pickThinking,
-} from './model-selector-rules'
+} from './rules'
 
 function createModel(id: string, speed: ModelScore, cost: ModelScore): AiModel {
   return { id, name: id, description: 'For letters', speed, cost }

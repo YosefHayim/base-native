@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readIconDefinition } from '../icon-registry'
+import { readIconDefinition } from '../icon/registry'
 import { downloadArrowShapes, downloadTrayShapes } from './split-shapes'
 
 function joinsBackIntoTheStillDownload() {

@@ -5,11 +5,11 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   SpeedDialBox,
   type SpeedDialButton,
@@ -17,14 +17,14 @@ import {
   SpeedDialRound,
   SpeedDialScrim,
   SpeedDialStack,
-} from './speed-dial-parts'
+} from './parts'
 
 export {
   pickSpeedDialTap,
   type SpeedDialAfterTap,
   type SpeedDialButton,
   type SpeedDialTap,
-} from './speed-dial-parts'
+} from './parts'
 
 export function SpeedDial(settings: SpeedDialProps) {
   const styles = useStyles(createStyles)

@@ -1,9 +1,13 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { BAR_HEIGHT, type BarPlace } from './project-timeline-bar'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { BAR_HEIGHT, type BarPlace } from './bar'
 import {
   isWeekend,
   listDayCells,
@@ -14,8 +18,8 @@ import {
   type TimelineCell,
   type TimelineScale,
   writeRoundPath,
-} from './project-timeline-scale'
-import type { TimelineWriter } from './project-timeline-words'
+} from './scale'
+import type { TimelineWriter } from './words'
 
 export const HEAD_HEIGHT = 48
 

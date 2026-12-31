@@ -1,8 +1,8 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
 import {
   RateAppBox,
   RateAppProblem,
@@ -14,8 +14,9 @@ import {
   RateRowPress,
   type RateWay,
   RateWays,
-} from './rate-app-parts'
+} from './parts'
 
+export { useRatingMoment } from '../use-rating-moment'
 export {
   addGoodMoment,
   type RatingAnswer,
@@ -28,8 +29,7 @@ export {
   usualRatingRules,
   writeAppStoreReviewAddress,
   writeGooglePlayAddress,
-} from './rate-app-rules'
-export { useRatingMoment } from './use-rating-moment'
+} from './rules'
 
 // Put this in settings or help, where people go on their own. Both ways are
 // always there, for everybody and equally large. Don't open it by itself as a

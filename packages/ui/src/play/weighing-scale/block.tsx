@@ -6,20 +6,16 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { keepFinger } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { moveSpring, type Spring } from '../motion/moving-marker-shape'
-import { Text } from '../words-and-labels/text'
-import { PAN_HEIGHT, readPanDown } from './weighing-scale-drawing'
-import {
-  pickOtherSide,
-  readSideOfKey,
-  type ScaleSide,
-} from './weighing-scale-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { keepFinger } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { moveSpring, type Spring } from '../../motion/moving-marker-shape'
+import { Text } from '../../words-and-labels/text/text'
+import { PAN_HEIGHT, readPanDown } from './drawing'
+import { pickOtherSide, readSideOfKey, type ScaleSide } from './rules'
 
 interface WeightBlockProps {
   label: string

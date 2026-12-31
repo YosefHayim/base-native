@@ -8,9 +8,9 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { readKeySteps } from './day-agenda-block'
-import type { AgendaTimes } from './day-agenda-places'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { readKeySteps } from '../day-agenda/block'
+import type { AgendaTimes } from '../day-agenda/places'
 
 interface HourChoiceProps {
   label: string

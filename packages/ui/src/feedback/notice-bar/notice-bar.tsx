@@ -5,18 +5,18 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { CloseIcon } from '../icons/single/close-glyph'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { CloseIcon } from '../../icons/single/close-glyph'
 import {
   NoticeBarBox,
   type NoticeBarProps,
   NoticeClose,
   NoticeMessage,
   type NoticeVariant,
-} from './notice-bar-parts'
+} from './parts'
 
-export { type NoticeVariant, pickNoticeTravel } from './notice-bar-parts'
+export { type NoticeVariant, pickNoticeTravel } from './parts'
 
 export function NoticeBar({
   message,

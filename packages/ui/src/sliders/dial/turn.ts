@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import { FULL_TURN_DEGREES } from '../motion/angles'
+import { keepBetween } from '../../device/keep-between'
+import { FULL_TURN_DEGREES } from '../../motion/angles'
 
 // All angles are degrees. An angle is clockwise from the top of the dial. A turn
 // is how far the knob stands from where its scale begins.

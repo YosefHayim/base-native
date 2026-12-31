@@ -1,4 +1,4 @@
-import type { IconShape } from 'touchmade/icon-shapes'
+import type { IconShape } from 'touchmade/parts/icon-shapes'
 
 import type { Movement } from './movements'
 

@@ -1,17 +1,17 @@
 import { type ReactNode, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { ContactFooter } from './contact-footer'
-import { HelpQuestions } from './help-questions'
-import { NOTHING_TRIED } from './help-questions-parts'
-import { type HelpWords, useHelpWords } from './help-screen-words'
-import { findQuestions, type HelpQuestion } from './help-search'
-import { HelpSearchField } from './help-search-field'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import { ContactFooter } from '../contact-footer'
+import { HelpQuestions } from '../help-questions/help-questions'
+import { NOTHING_TRIED } from '../help-questions/parts'
+import { findQuestions, type HelpQuestion } from '../help-search'
+import { HelpSearchField } from '../help-search-field/help-search-field'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { type HelpWords, useHelpWords } from './words'
 
-export type { HelpWords } from './help-screen-words'
-export type { HelpQuestion } from './help-search'
+export type { HelpQuestion } from '../help-search'
+export type { HelpWords } from './words'
 
 // Everything this person already tried.
 export interface HelpTried {

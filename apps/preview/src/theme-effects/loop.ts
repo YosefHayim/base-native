@@ -1,4 +1,4 @@
-import type { ThemeScene } from 'touchmade/theme-scene'
+import type { ThemeScene } from 'touchmade/parts/theme-scene'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
 export interface EffectMoment {

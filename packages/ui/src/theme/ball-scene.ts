@@ -28,7 +28,7 @@ import type {
   SceneColor,
   ScenePicture,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 interface PlacedBallMoment extends PlacedSceneMoment {
   seconds: number

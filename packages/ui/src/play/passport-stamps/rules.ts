@@ -1,4 +1,4 @@
-import { pickTrait, readTraitShare } from '../people/avatar-traits'
+import { pickTrait, readTraitShare } from '../../people/avatar/traits'
 
 export type StampShape = 'circle' | 'oval' | 'box' | 'hexagon' | 'triangle'
 

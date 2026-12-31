@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { scrollsUpAndDown } from '../device/web-touches'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { scrollsUpAndDown } from '../../device/web-touches'
 import {
   type MoodSliderProps,
   MoodSliderRoot,
@@ -9,16 +9,16 @@ import {
   MoodSliderTrack,
   MoodSliderTray,
   MoodSliderWordRow,
-} from './mood-slider-parts'
+} from './parts'
 
-export type { MoodSliderSize, MoodSliderVariant } from './mood-slider-parts'
+export type { MoodSliderSize, MoodSliderVariant } from './parts'
 export {
   listRests,
   moveMood,
   readKeyedMood,
   readWordIndex,
   settleMood,
-} from './mood-slider-rules'
+} from './rules'
 
 export function MoodSlider(settings: MoodSliderProps) {
   const styles = useStyles(createStyles)

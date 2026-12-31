@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   DictationBox,
   type DictationButtonProps,
@@ -15,7 +15,7 @@ import {
   DictationPress,
   DictationVoice,
   DictationWaves,
-} from './dictation-button-parts'
+} from './parts'
 
 export function DictationButton(settings: DictationButtonProps) {
   const styles = useStyles(createStyles)

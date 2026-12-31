@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 // A time is minutes after midnight, so 9:30 is 570.
 export interface AgendaTimes {

@@ -17,10 +17,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { tieNoteToField } from './field-note'
-import { SharedFieldWords } from './field-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { tieNoteToField } from './note'
+import { SharedFieldWords } from './words'
 
 export interface FieldProps {
   children: ReactNode

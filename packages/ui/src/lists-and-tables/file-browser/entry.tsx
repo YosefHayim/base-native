@@ -9,22 +9,26 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Progress } from '../feedback/progress'
-import { CheckMark } from '../icons/check-mark'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { RefreshIcon } from '../icons/single/refresh-glyph'
-import { Text } from '../words-and-labels/text'
-import { FilePicture, FolderPicture } from './file-browser-folder'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Progress } from '../../feedback/progress/progress'
+import { CheckMark } from '../../icons/check-mark'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { RefreshIcon } from '../../icons/single/refresh-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { FilePicture, FolderPicture } from './folder'
 import {
   type BrowserEntry,
   type EntriesByFolder,
   isFolder,
   pickPeekingFiles,
-} from './file-browser-rules'
-import type { FileBrowserAllWords } from './file-browser-words'
+} from './rules'
+import type { FileBrowserAllWords } from './words'
 
 export type FileLayout = 'list' | 'grid'
 

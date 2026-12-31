@@ -1,6 +1,20 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
+import {
+  type Moves,
+  readJump,
+  readShare,
+  readSwing,
+  readVisit,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BARREL,
   BARREL_HOLLOW,
@@ -24,21 +38,7 @@ import {
   TUBE_SIDE,
   WHEEL,
   WHEEL_SIDE,
-} from './illustration-camera-outlines'
-import { Glow, GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readShare,
-  readSwing,
-  readVisit,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const CAMERA_FOOT = { x: 119, y: 167 }
 

@@ -1,7 +1,7 @@
 import { View } from 'react-native'
-import { useLocale } from '../design/locale'
-import { Text } from '../words-and-labels/text'
-import { useDatePickerLooks } from './date-picker-looks'
+import { useLocale } from '../../design/locale'
+import { Text } from '../../words-and-labels/text/text'
+import { useDatePickerLooks } from './looks'
 
 interface DayLeafProps {
   // Null is a small month, with every day still to choose from.

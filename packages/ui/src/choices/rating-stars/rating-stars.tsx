@@ -5,14 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import {
-  type RatingSize,
-  RatingStarsBox,
-  type RatingStarsProps,
-} from './rating-stars-parts'
+} from '../../design/touchmade'
+import { type RatingSize, RatingStarsBox, type RatingStarsProps } from './parts'
 
-export type { RatingSize } from './rating-stars-parts'
+export type { RatingSize } from './parts'
 
 export function RatingStars({
   color,

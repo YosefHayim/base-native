@@ -1,21 +1,21 @@
-import { keepBetween } from '../device/keep-between'
-import { type GlideChange, mixAmounts, mixNumbers } from '../hooks/use-glide'
-import type { DrawnBox } from './chart-boxes'
-import { readBarGrowth } from './chart-places'
-import { describeRangeScale } from './chart-range'
-import { type PlotSize, readAmountY, type SeriesAmounts } from './chart-scale'
+import { keepBetween } from '../../device/keep-between'
+import { type GlideChange, mixAmounts, mixNumbers } from '../../hooks/use-glide'
+import type { DrawnBox } from '../chart/boxes'
+import { readBarGrowth } from '../chart/places'
+import { describeRangeScale } from '../chart/range'
+import { type PlotSize, readAmountY, type SeriesAmounts } from '../chart/scale'
 import {
   type AmountRange,
   readDrawnRange,
   readStackStart,
   sumStack,
-} from './chart-stack'
+} from '../chart/stack'
 import {
   type ChartWindow,
   guessWidth,
   isSlotInSight,
   readCenterInWindow,
-} from './chart-window'
+} from '../chart/window'
 
 export interface BarsMoment {
   amounts: SeriesAmounts

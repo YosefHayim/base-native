@@ -1,11 +1,11 @@
-import type { SharedWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { type DayHalf, readHour, readMinute } from './time-picker-rules'
+import type { SharedWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { type DayHalf, readHour, readMinute } from './rules'
 
 export type Clock = 12 | 24
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     timePicker: TimePickerWords
   }

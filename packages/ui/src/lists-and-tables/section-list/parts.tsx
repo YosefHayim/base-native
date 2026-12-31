@@ -23,13 +23,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { Spinner } from '../feedback/spinner'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { IndexBarRail, RAIL_WIDTH } from '../navigation/index-bar-rail'
+import type { SomeWords } from '../../design/language'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { IndexBarRail, RAIL_WIDTH } from '../../navigation/index-bar/rail'
 import {
   describeSectionPlaces,
   findSectionAt,
@@ -40,11 +40,8 @@ import {
   listStickyChildren,
   readHeaderPush,
   readSectionLetter,
-} from './section-list-places'
-import {
-  englishSectionListWords,
-  type SectionListWords,
-} from './section-list-words'
+} from './places'
+import { englishSectionListWords, type SectionListWords } from './words'
 
 export interface SectionListControls {
   scrollToSection: (id: string) => void

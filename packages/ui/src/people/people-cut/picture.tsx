@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G, Path, Rect } from 'react-native-svg'
 
-import { useBlinking } from './people-blink'
+import { useBlinking } from '../people-blink'
 import {
   ClosedLids,
   EyeWhites,
@@ -21,8 +21,8 @@ import {
   WornClothes,
   WornGlasses,
   YearsAndFreckles,
-} from './people-cut-parts'
-import type { CutPerson } from './people-cut-person'
+} from './parts'
+import type { CutPerson } from './person'
 
 const WHOLE_BUST = '11 4 180 180'
 // Closer, so a face is large enough to be known on 24 points.

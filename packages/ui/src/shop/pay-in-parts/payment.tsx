@@ -1,12 +1,19 @@
 import { StyleSheet, View } from 'react-native'
-import { type ButtonStatus, StatusButton } from '../buttons/status-button'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CheckMark } from '../icons/check-mark'
-import { ClockIcon } from '../icons/single/clock-glyph'
-import { UndoIcon } from '../icons/single/undo-glyph'
-import { Text } from '../words-and-labels/text'
-import type { PaymentStage, PlacedPayment } from './pay-in-parts-rules'
+import {
+  type ButtonStatus,
+  StatusButton,
+} from '../../buttons/status-button/status-button'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CheckMark } from '../../icons/check-mark'
+import { ClockIcon } from '../../icons/single/clock-glyph'
+import { UndoIcon } from '../../icons/single/undo-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import type { PaymentStage, PlacedPayment } from './rules'
 
 interface PaymentRowProps {
   placedPayment: PlacedPayment

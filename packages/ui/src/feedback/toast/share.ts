@@ -1,8 +1,7 @@
 import { createContext } from 'react'
-
-import type { ToastVariant } from './toast-shelf'
-import type { ToastEdge } from './use-swipe-away'
-import type { FlightMoves } from './use-toast-flight'
+import type { ToastEdge } from '../use-swipe-away'
+import type { FlightMoves } from '../use-toast-flight'
+import type { ToastVariant } from './shelf'
 
 export interface SharedToast {
   variant: ToastVariant

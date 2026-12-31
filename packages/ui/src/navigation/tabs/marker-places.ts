@@ -1,8 +1,8 @@
-import { mix } from '../motion/growing-shape'
+import { mix } from '../../motion/growing-shape'
 import {
   type MarkerFrame,
   readFrameCenter,
-} from '../motion/moving-marker-shape'
+} from '../../motion/moving-marker-shape'
 
 // Page 0.5 is halfway between the first tab and the second.
 export function readCenterBetweenPages(

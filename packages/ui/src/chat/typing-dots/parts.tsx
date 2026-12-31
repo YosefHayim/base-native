@@ -8,20 +8,20 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { DrawnPerson } from '../people/people-description'
-import { Fold } from './swipe-reply-fold'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { DrawnPerson } from '../../people/people-description'
+import { Fold } from '../swipe-reply/fold'
 import {
   describeWriters,
   englishTypingDotsWords,
   listDotMoments,
   type TypingDotsWords,
-} from './typing-dots-words'
+} from './words'
 
 export type TypingDotsLayout = 'bubble' | 'line'
 

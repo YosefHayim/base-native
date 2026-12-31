@@ -1,15 +1,11 @@
 import type { ViewInstance } from 'react-native'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { createDesign } from '../design/design'
-import { pixelsScene } from './pixels-scene'
+import { createDesign } from '../../design/design/design'
+import { pixelsScene } from '../pixels-scene'
+import type { SceneFrame, ScenePlayer, ThemeOfScene } from './player'
+import { createTheatre } from './stage.web'
 import type { PagePainter, PageTile } from './theme-scene'
-import type {
-  SceneFrame,
-  ScenePlayer,
-  ThemeOfScene,
-} from './theme-scene-player'
-import { createTheatre } from './theme-scene-stage.web'
 
 const NO_COPIES = { old: 0, new: 0 }
 

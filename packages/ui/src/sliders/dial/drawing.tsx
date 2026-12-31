@@ -7,14 +7,14 @@ import Svg, {
   Path,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   type DialScale,
   listTicks,
   readAngleChange,
   readStartAngle,
-} from './dial-turn'
+} from './turn'
 
 interface DialDrawingProps {
   scale: DialScale

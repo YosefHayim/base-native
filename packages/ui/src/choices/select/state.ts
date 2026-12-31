@@ -11,9 +11,9 @@ import {
   useState,
 } from 'react'
 import type { ScrollViewInstance, ViewInstance } from 'react-native'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
-import { readScrollToRow } from '../overlays/floating-panel-rules'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { readScrollToRow } from '../../overlays/floating-panel/rules'
 
 // The chosen row, and how far down the visible list it stands.
 interface ChosenRow {

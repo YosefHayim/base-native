@@ -16,13 +16,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   findFanPlace,
   findNeighbour,
@@ -30,9 +30,9 @@ import {
   isPulledFarEnough,
   measurePile,
   readSpread,
-} from './photo-pile-places'
-import { type PhotoPileItem, PhotoPrint } from './photo-pile-print'
-import { englishWords, type PhotoPileWords } from './photo-pile-words'
+} from './places'
+import { type PhotoPileItem, PhotoPrint } from './print'
+import { englishWords, type PhotoPileWords } from './words'
 
 export type PhotoPileSize = 'sm' | 'md' | 'lg'
 

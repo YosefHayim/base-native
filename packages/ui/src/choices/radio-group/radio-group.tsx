@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   RadioChoice,
   RadioDot,
@@ -9,12 +9,12 @@ import {
   type RadioGroupOrientation,
   type RadioGroupProps,
   RadioWords,
-} from './radio-group-parts'
+} from './parts'
 
 export {
   isRadioSelected,
   type RadioGroupOrientation,
-} from './radio-group-parts'
+} from './parts'
 
 export function RadioGroup({
   orientation = 'vertical',

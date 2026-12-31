@@ -5,7 +5,7 @@ import {
   isWrittenByHand,
   limitLevel,
   willStopOnRelease,
-} from './dictation-button-rules'
+} from './rules'
 
 describe('pressing the microphone', function pressing() {
   it('keeps listening after a short tap', function tap() {

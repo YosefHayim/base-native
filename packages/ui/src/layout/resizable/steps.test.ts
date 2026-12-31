@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  describeSplitSize,
-  readKeyPercent,
-  readPressPercent,
-} from './resizable-steps'
+import { describeSplitSize, readKeyPercent, readPressPercent } from './steps'
 
 const reach = { percent: 50, smallest: 20, largest: 75 }
 

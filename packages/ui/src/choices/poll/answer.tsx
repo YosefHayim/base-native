@@ -7,17 +7,21 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CheckMark } from '../icons/check-mark'
-import { MovingNumber } from '../motion/moving-number'
-import { Avatar } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
-import type { PollCount, PollOption, PollVoter } from './poll-rules'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { CheckMark } from '../../icons/check-mark'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Avatar } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import type { PollCount, PollOption, PollVoter } from './rules'
 
 interface PollAnswerProps {
   option: PollOption

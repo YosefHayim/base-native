@@ -7,14 +7,14 @@ import {
 } from 'react'
 import { Platform, type StyleProp, View, type ViewStyle } from 'react-native'
 
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import type { ButtonSize } from './button'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import type { ButtonSize } from '../button/button'
 import {
   joinableControls,
   readJoinedLook,
   SharedButtonJoint,
-} from './button-joint'
+} from '../button/joint'
 
 export type ButtonGroupOrientation = 'horizontal' | 'vertical'
 

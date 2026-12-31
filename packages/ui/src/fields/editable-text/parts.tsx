@@ -17,21 +17,18 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { Spinner } from '../feedback/spinner'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { CheckMark } from '../icons/check-mark'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text, TextInput } from '../words-and-labels/text'
-import { readTextToSave } from './editable-text-rules'
-import {
-  type EditableTextWords,
-  englishEditableTextWords,
-} from './editable-text-words'
-import { useSpokenLabel } from './field-words'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { CheckMark } from '../../icons/check-mark'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { useSpokenLabel } from '../field/words'
+import { readTextToSave } from './rules'
+import { type EditableTextWords, englishEditableTextWords } from './words'
 
 export interface EditableTextProps {
   label: string

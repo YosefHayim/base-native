@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 
-import { createDesign } from '../design/design'
-import { pickSocialSizes } from './social-button-sizes'
+import { createDesign } from '../../design/design/design'
+import { pickSocialSizes } from './sizes'
 
 const { light: design } = createDesign({})
 

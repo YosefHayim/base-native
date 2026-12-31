@@ -1,4 +1,4 @@
-import { keepKnownAmounts } from './chart-amounts'
+import { keepKnownAmounts } from '../chart/amounts'
 
 export type TrendDirection = 'up' | 'down' | 'flat'
 

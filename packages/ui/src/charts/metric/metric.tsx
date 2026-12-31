@@ -1,15 +1,15 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { FeaturedIcon } from '../icons/featured-icon'
-import { Entrance } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { FeaturedIcon } from '../../icons/featured-icon'
+import { Entrance } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from '../overlays/dropdown-menu'
-import { Text } from '../words-and-labels/text'
+} from '../../overlays/dropdown-menu/dropdown-menu'
+import { Text } from '../../words-and-labels/text/text'
 import {
   MetricChangeFade,
   MetricLineDrawing,
@@ -17,9 +17,9 @@ import {
   type MetricProps,
   MetricTrendMark,
   pickChangeLook,
-} from './metric-parts'
+} from './parts'
 
-export type { MetricChartType } from './metric-drawing'
+export type { MetricChartType } from './drawing'
 
 const CARD_MAX_WIDTH = 320
 const TREND_ARROW_SIZE = 16

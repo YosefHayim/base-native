@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { readContrast } from '../design/brand-colors'
+import { readContrast } from '../../design/brand-colors'
 
 export type MatchSide = 'home' | 'away'
 

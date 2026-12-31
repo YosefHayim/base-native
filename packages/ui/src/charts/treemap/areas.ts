@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import { type GlideChange, mixNumbers } from '../hooks/use-glide'
+import { keepBetween } from '../../device/keep-between'
+import { type GlideChange, mixNumbers } from '../../hooks/use-glide'
 
 export interface TreemapPart {
   name: string

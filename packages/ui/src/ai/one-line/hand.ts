@@ -1,4 +1,6 @@
-import { drawLine } from './one-line-pen'
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
+import { drawLine } from './pen'
 import {
   bendCurl,
   blendPoints,
@@ -13,9 +15,7 @@ import {
   readStraightPoint,
   readWritingPoint,
   smoothShare,
-} from './one-line-shapes'
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+} from './shapes'
 
 // The hand that holds the line: which shape it makes, and how it gets there.
 export interface Hand {

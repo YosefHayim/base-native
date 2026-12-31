@@ -6,12 +6,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import type { SomeWords } from '../../design/language'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type CandleMark,
   describeMinutesLeft,
@@ -20,18 +20,11 @@ import {
   listQuarterMarks,
   measureShareLeft,
   useSecondsLeft,
-} from './candle-timer-clock'
-import {
-  type CandleVariant,
-  STAGE_HEIGHT,
-  STAGE_WIDTH,
-} from './candle-timer-drawing'
-import { CandleMarkLabels } from './candle-timer-mark-labels'
-import { CandlePicture } from './candle-timer-picture'
-import {
-  type CandleTimerWords,
-  englishCandleTimerWords,
-} from './candle-timer-words'
+} from './clock'
+import { type CandleVariant, STAGE_HEIGHT, STAGE_WIDTH } from './drawing'
+import { CandleMarkLabels } from './mark-labels'
+import { CandlePicture } from './picture'
+import { type CandleTimerWords, englishCandleTimerWords } from './words'
 
 export type { CandleMark, CandleVariant }
 export type CandleSize = 'sm' | 'md' | 'lg'

@@ -1,21 +1,21 @@
 import { StyleSheet } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   type WheelPickerAction,
   WheelPickerLanes,
   type WheelPickerProps,
   WheelPickerRoot,
   WheelPickerToolbar,
-} from './wheel-picker-parts'
+} from './parts'
 
 export {
   pickWheelRest,
   type WheelChoice,
   type WheelColumn,
-} from './wheel-picker-choices'
-export type { WheelPickerWords } from './wheel-picker-words'
+} from './choices'
+export type { WheelPickerWords } from './words'
 
 export function WheelPicker(settings: WheelPickerProps) {
   const styles = useStyles(createStyles)

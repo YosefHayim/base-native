@@ -4,7 +4,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../choices/select'
+} from '../../choices/select/select'
 
 interface RepeatChoiceProps<Choice extends string> {
   value: Choice

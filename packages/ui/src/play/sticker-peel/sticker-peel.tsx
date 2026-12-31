@@ -8,13 +8,17 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { StickerOutline } from './sticker-peel-figure'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { StickerOutline } from './figure'
 import {
   type Frame,
   findEmptiestPlace,
@@ -29,19 +33,15 @@ import {
   pickRestingAngle,
   type StickerPlace,
   turnSticker,
-} from './sticker-peel-rules'
-import {
-  LooseSticker,
-  type StickerArrival,
-  type StickerDrop,
-} from './sticker-peel-sticker'
+} from './rules'
+import { LooseSticker, type StickerArrival, type StickerDrop } from './sticker'
 import {
   englishStickerPeelWords,
   listPlaceWords,
   type StickerPeelWords,
-} from './sticker-peel-words'
+} from './words'
 
-export type { PlacedSticker, StickerPlace } from './sticker-peel-rules'
+export type { PlacedSticker, StickerPlace } from './rules'
 export type StickerPeelSize = 'sm' | 'md' | 'lg'
 
 export interface Sticker {

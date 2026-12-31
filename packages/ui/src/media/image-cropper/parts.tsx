@@ -18,10 +18,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
+import type { SomeWords } from '../../design/language'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { tellLoadedSize } from '../loaded-picture-size'
+import { hasSize } from '../picture/rules'
 import {
   type CropView,
   createWidestView,
@@ -39,17 +41,12 @@ import {
   turnView,
   zoomFromMiddle,
   zoomView,
-} from './image-cropper-crop'
-import { CropFrame } from './image-cropper-frame'
-import { CropPhoto, useGlidingView } from './image-cropper-photo'
-import { pickTabIndex } from './image-cropper-tools'
-import { useWheel } from './image-cropper-wheel'
-import {
-  englishImageCropperWords,
-  type ImageCropperWords,
-} from './image-cropper-words'
-import { tellLoadedSize } from './loaded-picture-size'
-import { hasSize } from './picture-rules'
+} from './crop'
+import { CropFrame } from './frame'
+import { CropPhoto, useGlidingView } from './photo'
+import { pickTabIndex } from './tools'
+import { useWheel } from './wheel'
+import { englishImageCropperWords, type ImageCropperWords } from './words'
 
 export type ImageCropperShape = 'rectangle' | 'circle'
 

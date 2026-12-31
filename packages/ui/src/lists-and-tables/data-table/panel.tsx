@@ -1,11 +1,11 @@
 import type { ReactNode, RefObject } from 'react'
 import { Pressable, type PressableInstance } from 'react-native'
-import { useStyles } from '../design/design-provider'
-import { useRowHeight } from '../hooks/use-row-height'
-import { Icon, type IconName } from '../icons/icon'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { Text } from '../words-and-labels/text'
+import { useStyles } from '../../design/design-provider'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { Text } from '../../words-and-labels/text/text'
 
 interface TablePanelProps {
   anchorRef: RefObject<PressableInstance | null>

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { isOnScreen, placeCard, splitQuote } from './source-peek-rules'
+import { isOnScreen, placeCard, splitQuote } from './rules'
 
 const phone = { width: 375, height: 700 }
 const desktop = { width: 1200, height: 800 }

@@ -6,18 +6,18 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
-import { Text, TextInput } from '../words-and-labels/text'
-import type { EditorWriting } from './text-editors-changes'
-import type { EditorButtonName } from './text-editors-icon'
+import type { Design } from '../../design/design/design'
 import {
-  type FieldPiece,
-  listFieldPieces,
-  showBullets,
-} from './text-editors-pieces'
-import { type EditorSize, useEditorShare } from './text-editors-share'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { ZERO_WIDTH_SPACE } from '../../words-and-labels/characters'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import type { EditorWriting } from './changes'
+import type { EditorButtonName } from './icon'
+import { type FieldPiece, listFieldPieces, showBullets } from './pieces'
+import { type EditorSize, useEditorShare } from './share'
 
 interface EditorFieldProps {
   style: StyleProp<TextStyle>

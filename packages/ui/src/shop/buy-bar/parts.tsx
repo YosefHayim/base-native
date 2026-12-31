@@ -12,15 +12,16 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useKeyboardTop } from '../fields/keyboard-form-top'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { useKeyboardTop } from '../../fields/keyboard-form/top'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { writeMoney } from '../money-text'
 import {
   type BuyAnswer,
   type BuyableStock,
@@ -29,11 +30,10 @@ import {
   readBuyAnswer,
   readMostAmount,
   readOldPrice,
-} from './buy-bar-rules'
-import { type BuyBarWords, englishBuyBarWords } from './buy-bar-words'
-import { writeMoney } from './money-text'
+} from './rules'
+import { type BuyBarWords, englishBuyBarWords } from './words'
 
-export type { BuyBarWords } from './buy-bar-words'
+export type { BuyBarWords } from './words'
 
 export interface BuyBarProps {
   // The cents of one.

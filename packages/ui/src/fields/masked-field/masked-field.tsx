@@ -1,7 +1,7 @@
-import { type MaskedFieldProps, useMask } from './masked-field-parts'
-import { TextField } from './text-field'
+import { TextField } from '../text-field/text-field'
+import { type MaskedFieldProps, useMask } from './parts'
 
-export { fillMask, type MaskKind } from './masked-field-parts'
+export { fillMask, type MaskKind } from './parts'
 
 export function MaskedField({
   kind,

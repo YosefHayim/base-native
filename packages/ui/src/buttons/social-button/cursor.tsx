@@ -1,9 +1,9 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { followClock, useLoadingClock } from './social-button-clock'
-import { type LoadingSceneProps, pickLight } from './social-button-light'
-import { easeShare, wrapShare } from './social-button-path'
+import { followClock, useLoadingClock } from './clock'
+import { type LoadingSceneProps, pickLight } from './light'
+import { easeShare, wrapShare } from './path'
 
 interface FrameCorner {
   across: number

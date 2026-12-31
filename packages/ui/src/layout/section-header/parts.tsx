@@ -13,20 +13,20 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { readButtonHeight } from '../buttons/button'
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { FirstFrameRules } from '../device/first-frame-rules'
-import { isCancelKey } from '../fields/search-bar'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useFieldFocus } from '../hooks/use-field-focus'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useShare } from '../hooks/use-spring'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import type { EntrancePreset } from '../motion/entrance'
-import { TextInput } from '../words-and-labels/text'
+import { readButtonHeight } from '../../buttons/button/button'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { FirstFrameRules } from '../../device/first-frame-rules'
+import { isCancelKey } from '../../fields/search-bar/search-bar'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useFieldFocus } from '../../hooks/use-field-focus'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useShare } from '../../hooks/use-spring'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { TextInput } from '../../words-and-labels/text/text'
 import {
   fadeEarly,
   fadeLate,
@@ -34,8 +34,8 @@ import {
   mix,
   placeOpenSearch,
   type SearchPlace,
-} from './section-header-places'
-import { englishWords, type SectionHeaderWords } from './section-header-words'
+} from './places'
+import { englishWords, type SectionHeaderWords } from './words'
 
 export interface SectionHeaderAction {
   label: string

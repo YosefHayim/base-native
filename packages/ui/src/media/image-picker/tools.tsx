@@ -1,21 +1,25 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { scrollsUpAndDown } from '../device/web-touches'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { scrollsUpAndDown } from '../../device/web-touches'
 import {
   type MarkerChoices,
   useMarkerChoices,
-} from '../hooks/use-marker-choices'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { MovingMarker } from '../motion/moving-marker'
-import { Text } from '../words-and-labels/text'
+} from '../../hooks/use-marker-choices'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { MovingMarker } from '../../motion/moving-marker'
+import { Text } from '../../words-and-labels/text/text'
 import {
   PHOTO_TOOLS,
   type PhotoAmounts,
   type PhotoTool,
   writeAmount,
-} from './image-picker-amounts'
+} from './amounts'
 
 interface PhotoToolsProps {
   tool: PhotoTool | null

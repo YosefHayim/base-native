@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { SectionListFrame, type SectionListProps } from './section-list-parts'
-import type { ListRow } from './section-list-places'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { SectionListFrame, type SectionListProps } from './parts'
+import type { ListRow } from './places'
 
-export type { SectionListControls } from './section-list-parts'
-export type { ListRow, ListSection } from './section-list-places'
+export type { SectionListControls } from './parts'
+export type { ListRow, ListSection } from './places'
 
 export function SectionList<Row extends ListRow = ListRow>({
   renderRow,

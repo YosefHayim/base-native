@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { Entrance } from '../motion/entrance'
-import { type PhotoGridProps, PhotoGridWindow } from './photo-grid-parts'
-import type { PhotoGridPhoto } from './photo-grid-places'
-import { PhotoGridToolbar } from './photo-grid-toolbar'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { Entrance } from '../../motion/entrance/entrance'
+import { type PhotoGridProps, PhotoGridWindow } from './parts'
+import type { PhotoGridPhoto } from './places'
+import { PhotoGridToolbar } from './toolbar'
 
-export type { PhotoGridPhoto } from './photo-grid-places'
-export type { PhotoGridWords } from './photo-grid-words'
+export type { PhotoGridPhoto } from './places'
+export type { PhotoGridWords } from './words'
 
 export function PhotoGrid<Photo extends PhotoGridPhoto>(
   settings: PhotoGridProps<Photo>,

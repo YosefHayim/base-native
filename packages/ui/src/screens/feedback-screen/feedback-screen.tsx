@@ -8,18 +8,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { MoodSlider } from '../sliders/mood-slider'
-import { Text } from '../words-and-labels/text'
-import { type FeedbackWords, useFeedbackWords } from './feedback-screen-words'
-import { FeedbackText } from './feedback-text'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { MoodSlider } from '../../sliders/mood-slider/mood-slider'
+import { Text } from '../../words-and-labels/text/text'
+import { FeedbackText } from '../feedback-text'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { type FeedbackWords, useFeedbackWords } from './words'
 
-export type { FeedbackWords } from './feedback-screen-words'
+export type { FeedbackWords } from './words'
 
 // Open this screen when people ask for it, in settings or help. To ask for a
 // rating, use the store's own prompt (expo-store-review): Apple allows no other.

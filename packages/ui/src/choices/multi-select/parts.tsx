@@ -17,16 +17,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { Text } from '../words-and-labels/text'
-import { ChosenChips } from './multi-select-chips'
-import { type MultiSelectWords, OptionList } from './multi-select-list'
-import type { MultiSelectOption } from './multi-select-rules'
-import { englishMultiSelectWords } from './multi-select-words'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { Text } from '../../words-and-labels/text/text'
+import { ChosenChips } from './chips'
+import { type MultiSelectWords, OptionList } from './list'
+import type { MultiSelectOption } from './rules'
+import { englishMultiSelectWords } from './words'
 
 export interface MultiSelectProps {
   label: string

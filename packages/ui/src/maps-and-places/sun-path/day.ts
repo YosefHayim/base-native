@@ -1,7 +1,10 @@
-import { MINUTES_IN_DAY, MINUTES_IN_HOUR } from '../dates-and-times/time-units'
-import type { Direction } from '../design/direction'
-import { keepBetween } from '../device/keep-between'
-import { FULL_TURN } from '../motion/angles'
+import {
+  MINUTES_IN_DAY,
+  MINUTES_IN_HOUR,
+} from '../../dates-and-times/time-units'
+import type { Direction } from '../../design/direction'
+import { keepBetween } from '../../device/keep-between'
+import { FULL_TURN } from '../../motion/angles'
 
 export interface SunPathMark {
   minute: number

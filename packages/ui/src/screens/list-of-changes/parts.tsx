@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import type { WhatsNewWords } from './whats-new-screen-words'
+import type { WhatsNewWords } from '../whats-new-screen/words'
 
 interface OpenChangeOptions {
   title: string

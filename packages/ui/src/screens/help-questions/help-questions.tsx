@@ -1,15 +1,12 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { Question } from './help-question'
-import {
-  type HelpQuestionsTried,
-  useHelpQuestions,
-} from './help-questions-parts'
-import { type HelpWords, useHelpWords } from './help-screen-words'
-import { findQuestions, groupByTopic, type HelpQuestion } from './help-search'
-import { ScreenMoment } from './screen-moment'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { Question } from '../help-question'
+import { type HelpWords, useHelpWords } from '../help-screen/words'
+import { findQuestions, groupByTopic, type HelpQuestion } from '../help-search'
+import { ScreenMoment } from '../screen-moment'
+import { type HelpQuestionsTried, useHelpQuestions } from './parts'
 
 interface HelpQuestionsProps {
   questions: readonly HelpQuestion[]

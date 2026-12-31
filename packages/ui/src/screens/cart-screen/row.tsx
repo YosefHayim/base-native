@@ -5,15 +5,19 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon, type IconName } from '../icons/icon'
-import { CrossFade } from '../motion/cross-fade'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { type CartItem, isSoldOut, readBuyableQuantity } from './cart-items'
-import type { CartWords } from './cart-screen-words'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { CrossFade } from '../../motion/cross-fade'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { type CartItem, isSoldOut, readBuyableQuantity } from '../cart-items'
+import type { CartWords } from './words'
 
 export interface CartRowActions {
   onQuantityChange: (item: CartItem, quantity: number) => void

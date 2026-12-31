@@ -1,19 +1,19 @@
 import { memo, useContext } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CheckMark } from '../icons/check-mark'
-import type { ListBlock, ListItem, MarkdownBlock } from './markdown-blocks'
-import { MarkdownCode } from './markdown-code-box'
-import { MarkdownPhrases } from './markdown-phrases'
+import type { Design } from '../../design/design/design'
 import {
-  LINE_HEIGHT_SHARE,
-  SharedReading,
-  useLetterSize,
-} from './markdown-reading'
-import { MarkdownTable } from './markdown-table'
-import { readPhrases } from './markdown-words'
-import { Text } from './text'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CheckMark } from '../../icons/check-mark'
+import { Text } from '../text/text'
+import type { ListBlock, ListItem, MarkdownBlock } from './blocks'
+import { MarkdownCode } from './code-box'
+import { MarkdownPhrases } from './phrases'
+import { LINE_HEIGHT_SHARE, SharedReading, useLetterSize } from './reading'
+import { MarkdownTable } from './table'
+import { readPhrases } from './words'
 
 interface MarkdownBlocksProps {
   blocks: readonly MarkdownBlock[]

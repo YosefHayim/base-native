@@ -3,7 +3,7 @@
 import { type ReactElement, type ReactNode, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { useLocale } from '../design/locale'
+import { useLocale } from '../../design/locale'
 import {
   type AppNotification,
   countDaysAgo,
@@ -11,12 +11,12 @@ import {
   type NotificationGroup,
   waitsForAnswer,
   writeNotificationDay,
-} from './notifications-rules'
-import type { AnswerNotification } from './notifications-screen-row'
+} from '../notifications-rules'
+import type { AnswerNotification } from '../notifications-screen/row'
 import {
   type NotificationsWords,
   useNotificationsWords,
-} from './notifications-screen-words'
+} from '../notifications-screen/words'
 
 export interface NotificationSection extends NotificationGroup {
   data: AppNotification[]

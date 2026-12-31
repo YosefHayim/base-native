@@ -1,20 +1,20 @@
 import { Animated, StyleSheet, View } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type IndexBarGroup,
   type IndexBarProps,
   IndexLetterButton,
   IndexRailArea,
   useIndexBar,
-} from './index-bar-parts'
-import { IndexBarRail } from './index-bar-rail'
+} from './parts'
+import { IndexBarRail } from './rail'
 
 export {
   type IndexBarGroup,
   placeLetterGroupFirst,
-} from './index-bar-parts'
+} from './parts'
 
 export function IndexBar(settings: IndexBarProps) {
   const { layout = 'list', letters: railLetters, style, entrance } = settings

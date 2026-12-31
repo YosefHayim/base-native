@@ -15,20 +15,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useWords } from '../hooks/use-words'
-import { useMovingNumber } from './thinking-trail-sign'
+import type { SomeWords } from '../../design/language'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useWords } from '../../hooks/use-words'
+import { useMovingNumber } from './sign'
 import {
   measureStack,
   pickStackPlace,
   type ThinkingStep,
   ThinkingTrailStep,
-} from './thinking-trail-step'
-import {
-  englishThinkingTrailWords,
-  type ThinkingTrailWords,
-} from './thinking-trail-words'
+} from './step'
+import { englishThinkingTrailWords, type ThinkingTrailWords } from './words'
 
 export type TrailProgress = 'working' | 'finished' | 'stopped'
 

@@ -9,20 +9,28 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { BellOffIcon } from '../icons/single/bell-off-glyph'
-import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
-import { PinIcon } from '../icons/single/pin-glyph'
-import { FlyingPicture } from '../media/flying-picture'
-import { Avatar, type AvatarDrawingFamily, AvatarImage } from '../people/avatar'
-import { HighlightText } from '../words-and-labels/highlight-text'
-import { Text } from '../words-and-labels/text'
-import { type InboxConversation, isUnread } from './inbox-conversations'
-import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
-import type { InboxWords } from './inbox-screen-words'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { BellOffIcon } from '../../icons/single/bell-off-glyph'
+import { EllipsisIcon } from '../../icons/single/ellipsis-glyph'
+import { PinIcon } from '../../icons/single/pin-glyph'
+import { FlyingPicture } from '../../media/flying-picture/flying-picture'
+import {
+  Avatar,
+  type AvatarDrawingFamily,
+  AvatarImage,
+} from '../../people/avatar/avatar'
+import { HighlightText } from '../../words-and-labels/highlight-text/highlight-text'
+import { Text } from '../../words-and-labels/text/text'
+import { type InboxConversation, isUnread } from '../inbox-conversations'
+import { type InboxAction, InboxSwipe } from './swipe'
+import type { InboxWords } from './words'
 
 // Every letter of a search reaches only the marked texts, not whole rows.
 export const InboxSearch = createContext('')

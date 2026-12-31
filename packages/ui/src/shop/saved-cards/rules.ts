@@ -1,5 +1,5 @@
-import { MONTHS_IN_YEAR } from '../dates-and-times/time-units'
-import { DIGITS } from '../words-and-labels/characters'
+import { MONTHS_IN_YEAR } from '../../dates-and-times/time-units'
+import { DIGITS } from '../../words-and-labels/characters'
 
 export interface SavedCard {
   id: string

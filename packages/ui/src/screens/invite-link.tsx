@@ -1,9 +1,9 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { CopyButton } from '../buttons/copy-button'
+import { CopyButton } from '../buttons/copy-button/copy-button'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { type InviteWords, useInviteWords } from './invite-screen-words'
+import { Text } from '../words-and-labels/text/text'
+import { type InviteWords, useInviteWords } from './invite-screen/words'
 
 interface InviteLinkProps {
   link: string

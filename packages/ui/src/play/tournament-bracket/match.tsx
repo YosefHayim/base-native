@@ -1,16 +1,16 @@
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../words-and-labels/text'
-import { TeamLines } from './match-score-lines'
-import type { Match } from './match-score-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { Text } from '../../words-and-labels/text/text'
+import { TeamLines } from '../match-score/lines'
+import type { Match } from '../match-score/rules'
 import {
   type MatchScoreWords,
   type UnknownTeams,
   writeSpokenMatch,
   writeStatus,
-} from './match-score-words'
+} from '../match-score/words'
 
 // How far down something stands. It moves while the bracket goes to another
 // round.

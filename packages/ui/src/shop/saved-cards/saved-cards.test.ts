@@ -6,7 +6,7 @@ import {
   readNeighborCard,
   type SavedCard,
   writeExpiry,
-} from './saved-cards-rules'
+} from './rules'
 
 const card: SavedCard = {
   id: 'daily',

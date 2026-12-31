@@ -11,7 +11,7 @@ import {
   resistAtEnds,
   settleOnStep,
   walkStations,
-} from './radio-tuner-scale'
+} from './scale'
 
 const sea = { id: 'sea', label: 'Sea', position: 90 }
 const night = { id: 'night', label: 'Night', position: 95 }

@@ -9,26 +9,23 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { Text } from '../words-and-labels/text'
-import { CallAnswerButtons } from './call-answer-buttons'
-import { CallShade } from './call-shade'
-import { CallerFace, type CallPerson } from './caller-face'
-import {
-  type IncomingCallWords,
-  useIncomingCallWords,
-} from './incoming-call-screen-words'
-import { useKeyboardFit } from './keyboard-fit'
-import { QuickReplies } from './quick-replies'
-import { ScreenButton } from './screen-button'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { Text } from '../../words-and-labels/text/text'
+import { CallAnswerButtons } from '../call-answer-buttons'
+import { CallShade } from '../call-shade'
+import { CallerFace, type CallPerson } from '../caller-face'
+import { useKeyboardFit } from '../keyboard-fit'
+import { QuickReplies } from '../quick-replies'
+import { ScreenButton } from '../screen-button'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { type IncomingCallWords, useIncomingCallWords } from './words'
 
 export type CallKind = 'voice' | 'video'
 
-export type { CallPerson } from './caller-face'
-export type { IncomingCallWords } from './incoming-call-screen-words'
+export type { CallPerson } from '../caller-face'
+export type { IncomingCallWords } from './words'
 
 interface IncomingCallScreenProps {
   // Another id starts the screen over, so nothing meant for one caller is

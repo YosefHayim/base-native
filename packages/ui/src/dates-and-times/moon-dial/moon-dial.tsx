@@ -8,30 +8,31 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useLocale } from '../design/locale'
+import { useLocale } from '../../design/locale'
 import {
   type Design,
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/touchmade'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
+} from '../../design/touchmade'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
 import {
   isSpringStill,
   moveSpring,
   type Spring,
-} from '../motion/moving-marker-shape'
-import { isSameDay } from '../shop/valid-days'
-import { readAngleChange, readFingerAngle } from '../sliders/dial-turn'
-import { Text } from '../words-and-labels/text'
-import { MoonDialDrawing } from './moon-dial-drawing'
-import type { Hemisphere } from './moon-dial-shadow'
+} from '../../motion/moving-marker-shape'
+import { isSameDay } from '../../shop/valid-days'
+import { readAngleChange, readFingerAngle } from '../../sliders/dial/turn'
+import { Text } from '../../words-and-labels/text/text'
+import { MILLISECONDS_IN_DAY } from '../time-units'
+import { MoonDialDrawing } from './drawing'
+import type { Hemisphere } from './shadow'
 import {
   addDays,
   DAYS_IN_MOON_MONTH,
@@ -42,10 +43,9 @@ import {
   readMoment,
   readMoonAngle,
   readPhaseOfDay,
-} from './moon-dial-sky'
-import { MILLISECONDS_IN_DAY } from './time-units'
+} from './sky'
 
-export type { Hemisphere } from './moon-dial-shadow'
+export type { Hemisphere } from './shadow'
 
 export type MoonDialSize = 'sm' | 'md' | 'lg'
 
@@ -57,7 +57,7 @@ interface MoonDialWords extends Record<MoonPhase, string> {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     moonDial: MoonDialWords
   }

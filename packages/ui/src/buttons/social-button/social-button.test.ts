@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { listBrandIconNames } from '../icons/brand-icon-registry'
+import { listBrandIconNames } from '../../icons/brand-icon/registry'
 import { listSocialPlatforms } from './social-button'
 
 const BRANDS_WITHOUT_ACCOUNTS: readonly string[] = [

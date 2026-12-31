@@ -6,7 +6,7 @@ import {
   measureRun,
   type RunPoint,
   readSplitUnderFinger,
-} from './run-splits-route'
+} from './route'
 
 const METERS_PER_DEGREE = 111_320
 

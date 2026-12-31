@@ -8,23 +8,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { MobileAppStore } from '../buttons/mobile-app-store-registry'
-import type { ColorToken } from '../design/design'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { DoorPicture, type RateDoor } from './rate-app-pictures'
-import { pickStoreOfPhone } from './rate-app-rules'
-import {
-  englishRateAppWords,
-  pickRateLabel,
-  type RateAppWords,
-} from './rate-app-words'
+import type { MobileAppStore } from '../../buttons/mobile-app-store-registry'
+import type { ColorToken } from '../../design/design/design'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useScreenSend } from '../../hooks/use-screen-send'
+import { useWords } from '../../hooks/use-words'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { DoorPicture, type RateDoor } from './pictures'
+import { pickStoreOfPhone } from './rules'
+import { englishRateAppWords, pickRateLabel, type RateAppWords } from './words'
 
 export interface RateAppProps {
   appName: string

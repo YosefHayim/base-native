@@ -27,20 +27,20 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { readPoints } from '../device/read-points'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useBackButton, useWindowBackButton } from '../hooks/use-back-button'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { readPoints } from '../../device/read-points'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useBackButton, useWindowBackButton } from '../../hooks/use-back-button'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   useMarkerStrength,
   useSelectionMotion,
-} from '../hooks/use-selection-motion'
+} from '../../hooks/use-selection-motion'
 import {
   createRestingGrowth,
   type GrowingPose,
@@ -48,11 +48,16 @@ import {
   moveGrowth,
   readPanelPicture,
   type ShapeFrame,
-} from '../motion/growing-shape'
+} from '../../motion/growing-shape'
 import {
   clearShrinkingPicture,
   shrinkPicture,
-} from '../motion/shrinking-picture'
+} from '../../motion/shrinking-picture'
+import type { PanelKeys, SidewaysStep } from '../panel-keys'
+import { describePanelLooks } from '../panel-looks'
+import { usePanelWindow } from '../use-panel-window'
+import { WindowBackdrop } from '../window-backdrop'
+import { useWindowTop, WindowTop } from '../window-top'
 import {
   describeButton,
   followPanelKeys,
@@ -62,7 +67,7 @@ import {
   readWindowPoint,
   silenceWindow,
   type WindowPoint,
-} from './floating-panel-page'
+} from './page'
 import {
   type AnchorFrame,
   isAnchorGone,
@@ -73,12 +78,7 @@ import {
   placePanel,
   readPanelWidths,
   WINDOW_MARGIN,
-} from './floating-panel-rules'
-import type { PanelKeys, SidewaysStep } from './panel-keys'
-import { describePanelLooks } from './panel-looks'
-import { usePanelWindow } from './use-panel-window'
-import { WindowBackdrop } from './window-backdrop'
-import { useWindowTop, WindowTop } from './window-top'
+} from './rules'
 
 type PanelRole = 'menu' | 'listbox' | 'tooltip'
 

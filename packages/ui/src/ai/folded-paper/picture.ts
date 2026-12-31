@@ -1,8 +1,8 @@
-import { keepBetween } from '../device/keep-between'
-import { layPanels, type SeenPoint } from './folded-paper-layers'
-import { type Paper, turnInRoom } from './folded-paper-motion'
-import { drawPlaneEdges } from './folded-paper-outline'
-import type { Corner, Panel, Place } from './folded-paper-sheet'
+import { keepBetween } from '../../device/keep-between'
+import { layPanels, type SeenPoint } from './layers'
+import { type Paper, turnInRoom } from './motion'
+import { drawPlaneEdges } from './outline'
+import type { Corner, Panel, Place } from './sheet'
 
 export interface PaintedLayer {
   // 0 is the brightest tone of its side.

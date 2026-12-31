@@ -1,20 +1,20 @@
 import { SectionList, StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { Text } from '../../words-and-labels/text/text'
+import type { AppNotification } from '../notifications-rules'
+import {
+  NOTIFICATION_SIDE_GAP,
+  NOTIFICATION_SIGN_SIDE,
+  NotificationRow,
+} from '../notifications-screen/row'
 import {
   type NotificationRowsProps,
   type NotificationSection,
   readNotificationId,
   useNotificationRows,
-} from './notification-rows-parts'
-import type { AppNotification } from './notifications-rules'
-import {
-  NOTIFICATION_SIDE_GAP,
-  NOTIFICATION_SIGN_SIDE,
-  NotificationRow,
-} from './notifications-screen-row'
+} from './parts'
 
 const ROWS_ON_ONE_SCREEN = 12
 const LOADING_WIDTHS = [218, 174, 236, 196, 152, 226, 182] as const

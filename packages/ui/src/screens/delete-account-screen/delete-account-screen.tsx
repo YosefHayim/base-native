@@ -6,31 +6,28 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useLocale } from '../design/locale'
+import { useLocale } from '../../design/locale'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { DownloadIcon } from '../icons/single/download-glyph'
-import { Text } from '../words-and-labels/text'
-import {
-  type DeleteAccountWords,
-  useDeleteAccountWords,
-} from './delete-account-screen-words'
-import { HoldToDelete } from './hold-to-delete'
-import type { HoldToDeleteProps } from './hold-to-delete-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenRow, ScreenRowGroup } from './screen-row'
-import { type AccountLoss, WhatYouLose } from './what-you-lose'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { DownloadIcon } from '../../icons/single/download-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { HoldToDelete } from '../hold-to-delete/hold-to-delete'
+import type { HoldToDeleteProps } from '../hold-to-delete/parts'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { ScreenRow, ScreenRowGroup } from '../screen-row'
+import { type AccountLoss, WhatYouLose } from '../what-you-lose/what-you-lose'
+import { type DeleteAccountWords, useDeleteAccountWords } from './words'
 
-export type { DeleteAccountWords } from './delete-account-screen-words'
-export type { AccountLoss } from './what-you-lose'
+export type { AccountLoss } from '../what-you-lose/what-you-lose'
+export type { DeleteAccountWords } from './words'
 
 export interface LeavingReason {
   id: string

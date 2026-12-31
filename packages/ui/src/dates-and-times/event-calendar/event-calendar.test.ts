@@ -1,14 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { createLanguage } from '../design/language'
-import {
-  cutIntoPieces,
-  limitBars,
-  placeBars,
-  placePieces,
-} from './event-calendar-places'
-import { type CalendarEvent, moveEvent } from './event-calendar-times'
-import { pickWeekStart, readCountryWeekStart } from './event-calendar-week'
-import { listWeekDays } from './week-strip-days'
+import { createLanguage } from '../../design/language'
+import { listWeekDays } from '../week-strip/days'
+import { cutIntoPieces, limitBars, placeBars, placePieces } from './places'
+import { type CalendarEvent, moveEvent } from './times'
+import { pickWeekStart, readCountryWeekStart } from './week'
 
 // Monday, March 8, 2027
 const monday = new Date(2027, 2, 8)

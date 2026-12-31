@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
-
+import { listShownActions } from './actions'
 import { englishWords } from './selection-bar'
-import { listShownActions } from './selection-bar-actions'
 
 describe('selection bar', function describeSelectionBar() {
   it('shows only the first four actions', function firstFour() {

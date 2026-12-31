@@ -10,11 +10,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { ScrollFadeEdges as FadedEdges } from './scroll-fade-edges'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { ScrollFadeEdges as FadedEdges } from './edges'
 import {
   type EdgePair,
   fitFadeSize,
@@ -22,7 +22,7 @@ import {
   readScrollRoom,
   type ScrollFadeEdges,
   type ScrollFadeOrientation,
-} from './scroll-fade-rules'
+} from './rules'
 
 export type { ScrollFadeEdges, ScrollFadeOrientation }
 

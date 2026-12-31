@@ -5,8 +5,8 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { FormScroller, type KeyboardFormProps } from './keyboard-form-parts'
+} from '../../design/touchmade'
+import { FormScroller, type KeyboardFormProps } from './parts'
 
 export type KeyboardFormBar = NonNullable<KeyboardFormProps['bar']>
 

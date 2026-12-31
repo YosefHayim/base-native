@@ -1,7 +1,7 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
@@ -9,7 +9,13 @@ import {
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BEVEL,
   BODY,
@@ -28,13 +34,7 @@ import {
   TOP_FRONT,
   TOTAL,
   TOTAL_LINES,
-} from './illustration-receipt-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const PRINTER_FOOT = { x: 140, y: 172 }
 const SLOT_MIDDLE = { x: 136, y: 131 }

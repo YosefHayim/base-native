@@ -1,23 +1,19 @@
 /* eslint-disable react-native/no-unused-styles -- the chips read these by name */
 import { StyleSheet, View } from 'react-native'
 
-import { drawInsideRing } from '../design/inside-ring'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { ChipLane, ChipRows } from './chip-group-layouts'
-import {
-  type ChipGroupProps,
-  ChipLimit,
-  useChipGroup,
-} from './chip-group-parts'
+} from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { ChipLane, ChipRows } from './layouts'
+import { type ChipGroupProps, ChipLimit, useChipGroup } from './parts'
 
-export type { ChipGroupChip, ChipGroupProps } from './chip-group-parts'
+export type { ChipGroupChip, ChipGroupProps } from './parts'
 
 export function ChipGroup(groupProps: ChipGroupProps) {
   const {

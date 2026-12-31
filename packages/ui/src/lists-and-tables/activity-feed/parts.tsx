@@ -15,32 +15,25 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useDesign } from '../design/touchmade'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRowHeight } from '../hooks/use-row-height'
-import { useWords } from '../hooks/use-words'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { pickAvatarSize } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
+import { useDesign } from '../../design/touchmade'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { useWords } from '../../hooks/use-words'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { pickAvatarSize } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ActivityPile,
   PILE_MILLISECONDS,
   readHeadHeight,
   readLineHeight,
-} from './activity-feed-pile'
-import {
-  type ActivityChange,
-  type ActivityItem,
-  listNewChanges,
-} from './activity-feed-rules'
-import {
-  type ActivityFeedWords,
-  englishActivityFeedWords,
-} from './activity-feed-words'
+} from './pile'
+import { type ActivityChange, type ActivityItem, listNewChanges } from './rules'
+import { type ActivityFeedWords, englishActivityFeedWords } from './words'
 
 export interface ActivityFeedProps {
   // One entry for each thing that changed, however many people changed it.

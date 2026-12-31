@@ -2,12 +2,12 @@
 // after a problem. How it looks is in hold-to-delete.tsx.
 import type { Animated, StyleProp, ViewStyle } from 'react-native'
 
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
 import {
   type DeleteAccountWords,
   useDeleteAccountWords,
-} from './delete-account-screen-words'
+} from '../delete-account-screen/words'
 
 export interface HoldToDeleteProps {
   // Why the person leaves, when they said.

@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import { DISC_SIZE, type Point } from './thumb-menu-arc'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import { DISC_SIZE, type Point } from './arc'
 
 export interface ThumbMenuAction {
   id: string

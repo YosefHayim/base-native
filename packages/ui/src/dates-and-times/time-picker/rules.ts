@@ -1,7 +1,7 @@
 // A time is counted in minutes since midnight: 14:30 is 870.
 
-import { DIGITS } from '../words-and-labels/characters'
-import { MINUTES_IN_DAY, MINUTES_IN_HOUR } from './time-units'
+import { DIGITS } from '../../words-and-labels/characters'
+import { MINUTES_IN_DAY, MINUTES_IN_HOUR } from '../time-units'
 
 export interface TimeLimits {
   minuteStep: number

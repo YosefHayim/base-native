@@ -1,13 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import {
-  type NewPasswordFormProps,
-  useNewPasswordForm,
-} from './new-password-form-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenNewPasswordField } from './screen-new-password-field'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenButton } from '../screen-button'
+import { ScreenNewPasswordField } from '../screen-new-password-field'
+import { type NewPasswordFormProps, useNewPasswordForm } from './parts'
 
 // The new password with its rules, and the Save button.
 export function NewPasswordForm(settings: NewPasswordFormProps) {

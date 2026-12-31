@@ -12,7 +12,7 @@ import {
 } from './scene-motion'
 import type { Point } from './spread-outlines'
 import { drawStickFigure, findStickJoints } from './stick-figure'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export interface Magician extends KidPlace {
   stance: KidStance

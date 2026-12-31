@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { UnreadCountMark, type UnreadCountProps } from './unread-count-parts'
+} from '../../design/touchmade'
+import { UnreadCountMark, type UnreadCountProps } from './parts'
 
-export type { UnreadCountVariant } from './unread-count-parts'
+export type { UnreadCountVariant } from './parts'
 
 export function UnreadCount(settings: UnreadCountProps) {
   const styles = useStyles(createStyles)

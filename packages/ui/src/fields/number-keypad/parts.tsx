@@ -18,16 +18,13 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  englishNumberKeypadWords,
-  type NumberKeypadWords,
-} from './number-keypad-words'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { englishNumberKeypadWords, type NumberKeypadWords } from './words'
 
 export type KeypadKind = 'amount' | 'code'
 export type KeypadSize = 'sm' | 'md' | 'lg'

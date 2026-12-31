@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { mixAmounts } from '../hooks/use-glide'
-import { readPortion, writeSpokenGauge } from './activity-gauge-rules'
+import { readPortion, writeSpokenGauge } from './activity-gauge/rules'
 import {
   type CandleDay,
   describePriceScale,
@@ -12,18 +12,18 @@ import {
   toCandle,
   writeCandlePaths,
   writeChange,
-} from './candlestick-chart-candles'
-import { findBiggestDrop, measureSteps, writeShare } from './funnel-chart-steps'
-import { listStackSums, placeGroupedBars } from './grouped-bars-places'
-import { readShares } from './metric-drawing'
+} from './candlestick-chart/candles'
+import { findBiggestDrop, measureSteps, writeShare } from './funnel-chart/steps'
+import { listStackSums, placeGroupedBars } from './grouped-bars/places'
+import { readShares } from './metric/drawing'
 import {
   describeScatterScales,
   keepPlacedPoints,
   placeScatterPoints,
-} from './scatter-chart-points'
-import { pickStep } from './streak-map-weeks'
-import { placeParts } from './treemap-areas'
-import { readTrend } from './trend-line-rules'
+} from './scatter-chart/points'
+import { pickStep } from './streak-map/weeks'
+import { placeParts } from './treemap/areas'
+import { readTrend } from './trend-line/rules'
 
 const UNKNOWN = Number.NaN
 const size = { width: 240, height: 176, pad: 8, floor: 40, peak: 60 }

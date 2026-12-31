@@ -3,24 +3,24 @@
 import { useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { DownloadRow } from './download-list-row'
+import type { SomeWords } from '../../design/language'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { DownloadRow } from './row'
 import {
   type Download,
   type DownloadAction,
   readDownloadAction,
   readDownloadsOverview,
   writeBytes,
-} from './download-list-rules'
+} from './rules'
 import {
   type DownloadListAllWords,
   englishDownloadListWords,
   keepSizeTogether,
   writeHeadline,
-} from './download-list-words'
+} from './words'
 
 export interface DownloadListProps {
   // Your app downloads the files. Pass a new object for each one that changed.

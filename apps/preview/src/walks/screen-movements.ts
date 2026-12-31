@@ -1,5 +1,5 @@
 import { Animated, Easing, Platform } from 'react-native'
-import type { ScreenInsets } from 'touchmade/screen-insets'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 
 // Every device moves its screens in its own way.
 export type MovesLike = 'iphone' | 'android' | 'web'

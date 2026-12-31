@@ -1,4 +1,4 @@
-import type { BodySide } from './body-map-drawing'
+import type { BodySide } from './drawing'
 import {
   drawClosed,
   type Line,
@@ -6,7 +6,7 @@ import {
   type Point,
   spreadLine,
   turnLine,
-} from './body-map-lines'
+} from './lines'
 
 type MiddleArea =
   'head' | 'neck' | 'chest' | 'belly' | 'upper-back' | 'lower-back'

@@ -6,7 +6,7 @@ import {
   keepTrimInside,
   readHoldEnd,
   readLatestLevels,
-} from './voice-note-rules'
+} from './rules'
 
 const still = { towardCancel: 0, upward: 0 }
 

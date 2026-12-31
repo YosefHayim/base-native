@@ -6,14 +6,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
 import {
   listFrameTimes,
   pickNearestPicture,
   readShare,
   type TrimRange,
-} from './video-trimmer-rules'
+} from './rules'
 
 interface FilmProps {
   duration: number

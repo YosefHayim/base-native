@@ -2,7 +2,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { prepareStyles, useStyles } from '../design/touchmade'
 import { CallButton } from './call-button'
-import { type CallWords, useCallWords } from './call-screen-words'
+import { type CallWords, useCallWords } from './call-screen/words'
 
 interface CallButtonsProps {
   // What the microphone, the speaker and the camera really do. A press only

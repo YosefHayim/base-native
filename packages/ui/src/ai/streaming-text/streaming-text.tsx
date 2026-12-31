@@ -1,17 +1,17 @@
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { readWordOpacity } from './streaming-text-pace'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { readWordOpacity } from './pace'
 import {
   StreamingTextBox,
   type StreamingTextProps,
   type StreamingTextSize,
   useStreamingText,
-} from './streaming-text-parts'
+} from './parts'
 
-export type { StreamingTextStatus } from './streaming-text-pace'
-export type { StreamingTextSize } from './streaming-text-parts'
+export type { StreamingTextStatus } from './pace'
+export type { StreamingTextSize } from './parts'
 
 interface SoftWordsProps {
   words: readonly string[]

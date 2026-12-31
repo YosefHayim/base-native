@@ -5,25 +5,25 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../../icons/single/chevron-up-glyph'
+import { Spinner } from '../spinner/spinner'
 import {
   PullBox,
   PullCue,
   PullMark,
   type PullToRefreshProps,
   PullWords,
-} from './pull-to-refresh-parts'
-import { Spinner } from './spinner'
+} from './parts'
 
 export {
   type PullCues,
   type PullGesture,
   type PullStatus,
   pickPullPhase,
-} from './pull-to-refresh-parts'
+} from './parts'
 
 export function PullToRefresh({ style, ...settings }: PullToRefreshProps) {
   const styles = useStyles(createStyles)

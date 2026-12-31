@@ -4,14 +4,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { type LyricsProps, LyricsScroll } from './lyrics-parts'
+} from '../../design/touchmade'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { type LyricsProps, LyricsScroll } from './parts'
 
-export type { LyricsLine } from './lyrics-lines'
-export type { LyricsSize } from './lyrics-row'
-export type { LyricsWords } from './lyrics-words'
+export type { LyricsLine } from './lines'
+export type { LyricsSize } from './row'
+export type { LyricsWords } from './words'
 
 export function Lyrics(settings: LyricsProps) {
   const styles = useStyles(createStyles)

@@ -8,18 +8,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { AnimatedText } from '../words-and-labels/text'
-import { SETTLE_MILLISECONDS, useBreath } from './breath-pacer-clock'
-import { BreathFlower, BreathRing } from './breath-pacer-flower'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { SETTLE_MILLISECONDS, useBreath } from './clock'
+import { BreathFlower, BreathRing } from './flower'
 import {
   type BreathParts,
   type BreathPattern,
@@ -28,13 +28,13 @@ import {
   describeWordLight,
   fitWordSize,
   listBreathParts,
-} from './breath-pacer-rhythm'
+} from './rhythm'
 
-export type { BreathPattern, BreathPhase } from './breath-pacer-rhythm'
+export type { BreathPattern, BreathPhase } from './rhythm'
 export type BreathPacerSize = 'sm' | 'md' | 'lg'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     breathPacer: BreathPacerWords
   }

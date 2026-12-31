@@ -1,6 +1,9 @@
-import { TOUCH_SIDE } from '../design/design'
-import type { AnchorFrame, PanelSize } from '../overlays/floating-panel-rules'
-import { glide, HALF_CROSS, type ThreadRoom } from './menu-button-thread'
+import { TOUCH_SIDE } from '../../design/design/design'
+import type {
+  AnchorFrame,
+  PanelSize,
+} from '../../overlays/floating-panel/rules'
+import { glide, HALF_CROSS, type ThreadRoom } from './thread'
 
 interface MenuSpace {
   button: AnchorFrame

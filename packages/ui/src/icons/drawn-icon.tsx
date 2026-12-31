@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from 'react-native'
 import { Circle, G, Path, Rect, Svg } from 'react-native-svg'
-import { readDesignColor } from '../design/design'
+import { readDesignColor } from '../design/design/design'
 import { useDesign } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
@@ -8,7 +8,7 @@ import {
   ICON_STROKE_WIDTH,
   ICON_VIEW_BOX,
   type IconShape,
-} from './icon-shapes'
+} from './icon/shapes'
 
 interface IconDrawingProps extends DrawnIconProps {
   isFilled?: boolean

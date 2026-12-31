@@ -1,4 +1,4 @@
-import type { AddressSearchBoxWords } from './address-search-box'
+import type { AddressSearchBoxWords } from './box'
 
 export interface AddressSearchFieldWords extends AddressSearchBoxWords {
   searchAgain: string
@@ -6,7 +6,7 @@ export interface AddressSearchFieldWords extends AddressSearchBoxWords {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     addressSearch: AddressSearchWords
   }

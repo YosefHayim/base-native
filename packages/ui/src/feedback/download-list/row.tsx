@@ -5,31 +5,35 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useLocale } from '../design/locale'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { FileIcon } from '../icons/file-icon'
-import { Icon, type IconName } from '../icons/icon'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useLocale } from '../../design/locale'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { FileIcon } from '../../icons/file-icon/file-icon'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
+import { Text } from '../../words-and-labels/text/text'
+import { Progress } from '../progress/progress'
 import {
   type Download,
   type DownloadAction,
   goesOn,
   readDownloadPercent,
-} from './download-list-rules'
+} from './rules'
 import {
   type DownloadListAllWords,
   writeActionLabel,
   writeAmount,
   writeReason,
-} from './download-list-words'
-import { Progress } from './progress'
+} from './words'
 
 interface DownloadRowProps {
   download: Download

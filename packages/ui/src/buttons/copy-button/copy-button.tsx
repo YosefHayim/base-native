@@ -5,14 +5,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   CopyButtonBox,
   type CopyButtonSettings,
   CopyGlyph,
   CopyLabel,
   WidthHolders,
-} from './copy-button-parts'
+} from './parts'
 
 export type CopyButtonVariant = 'words' | 'icon'
 export type CopyButtonSize = 'sm' | 'md' | 'lg'

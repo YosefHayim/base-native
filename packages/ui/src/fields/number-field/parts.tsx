@@ -20,12 +20,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Text, TextInput } from '../words-and-labels/text'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   describeField,
   readTypedCaret,
@@ -33,7 +33,7 @@ import {
   type TypedFieldProps,
   useNumberAlign,
   useTypedCaret,
-} from './number-field-frame'
+} from './frame'
 import {
   countDecimals,
   formatNumber,
@@ -42,11 +42,8 @@ import {
   readNumberSigns,
   stepNumber,
   typeNumber,
-} from './number-field-rules'
-import {
-  englishNumberFieldWords,
-  type NumberFieldWords,
-} from './number-field-words'
+} from './rules'
+import { englishNumberFieldWords, type NumberFieldWords } from './words'
 
 type StepDirection = 'up' | 'down'
 

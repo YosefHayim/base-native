@@ -1,11 +1,7 @@
-import { CutPersonOnCall } from './people-cut-call'
-import { readCutPerson } from './people-cut-person'
-import {
-  BlinkingPicture,
-  SmallPicture,
-  StillPicture,
-} from './people-cut-picture'
-import type { DrawnPersonProps, PeopleLook } from './people-look'
+import type { DrawnPersonProps, PeopleLook } from '../people-look'
+import { CutPersonOnCall } from './call'
+import { readCutPerson } from './person'
+import { BlinkingPicture, SmallPicture, StillPicture } from './picture'
 
 // Cut light: a few exact tones with sharp edges, as if cut out of paper, all
 // lit by one window on the upper left.

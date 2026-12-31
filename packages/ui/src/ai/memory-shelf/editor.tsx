@@ -7,15 +7,15 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text, TextInput } from '../words-and-labels/text'
-import type { Memory } from './memory-shelf-list'
-import { PaperLight } from './memory-shelf-note'
-import type { MemoryShelfWords } from './memory-shelf-words'
+import { type Design, drawFocusRing } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import type { Memory } from './list'
+import { PaperLight } from './note'
+import type { MemoryShelfWords } from './words'
 
 interface MemoryEditorProps {
   memory: Memory

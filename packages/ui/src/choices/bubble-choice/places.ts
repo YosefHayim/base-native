@@ -1,5 +1,5 @@
-import { keepBetween } from '../device/keep-between'
-import type { GlideChange } from '../hooks/use-glide'
+import { keepBetween } from '../../device/keep-between'
+import type { GlideChange } from '../../hooks/use-glide'
 
 // The middle of a bubble, from the top of the box and from the side where the
 // app starts to read. So the same places also fit a right-to-left app.

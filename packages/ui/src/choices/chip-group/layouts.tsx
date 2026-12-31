@@ -7,23 +7,18 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { useMarkerChoices } from '../hooks/use-marker-choices'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ScrollFade, useScrollFade } from '../layout/scroll-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MovingMarker } from '../motion/moving-marker'
-import { readCenteredOffset } from './centered-offset'
-import {
-  Chip,
-  type ChipLooks,
-  type ChipSize,
-  FoldChip,
-} from './chip-group-chip'
-import { type ChipGroupChip, listFoldedChips } from './chip-group-rules'
-import type { ChipGroupWords } from './chip-group-words'
+import { useDesign } from '../../design/design-provider'
+import { useMarkerChoices } from '../../hooks/use-marker-choices'
+import { useRadioKeys } from '../../hooks/use-radio-keys'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ScrollFade, useScrollFade } from '../../layout/scroll-fade/scroll-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { MovingMarker } from '../../motion/moving-marker'
+import { readCenteredOffset } from '../centered-offset'
+import { Chip, type ChipLooks, type ChipSize, FoldChip } from './chip'
+import { type ChipGroupChip, listFoldedChips } from './rules'
+import type { ChipGroupWords } from './words'
 
 interface ChipLayoutProps {
   looks: ChipLooks

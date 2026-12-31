@@ -7,17 +7,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { splitPlace } from '../motion/style-places'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { splitPlace } from '../../motion/style-places'
+import { Text } from '../../words-and-labels/text/text'
 import {
   AlertBox,
   type AlertProps,
   AlertSurface,
   type AlertVariant,
   useAlertVariant,
-} from './alert-parts'
+} from './parts'
 
 interface AlertColors {
   backgroundColor: string

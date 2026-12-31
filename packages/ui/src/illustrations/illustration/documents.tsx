@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
 import {
   BACK_EDGE,
   BACK_PANEL,
@@ -19,21 +19,15 @@ import {
   SHADOW,
   SHEET_TEXT,
   SHEET_TITLE,
-} from './illustration-documents-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readShare,
-  readSwing,
-  readVisit,
-} from './illustration-motion'
+} from './documents-outlines'
+import { GroundShadow, Surface } from './light'
+import { type Moves, readJump, readShare, readSwing, readVisit } from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const FRONT_SHEET_FOOT = { x: 125, y: 184 }
 const FRONT_PANEL_FOOT = { x: 127, y: 190 }

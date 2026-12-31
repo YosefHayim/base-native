@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 
-import { scrollsUpAndDown } from '../device/web-touches'
+import { scrollsUpAndDown } from '../../device/web-touches'
 
 interface TouchPlace {
   x: number

@@ -1,7 +1,7 @@
 import { type ComponentRef, useRef, useState } from 'react'
 import type { GestureResponderEvent, View } from 'react-native'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { type ButtonTouch, readButtonTouch } from './button-touch'
+import { type ButtonTouch, readButtonTouch } from './button/touch'
 import type { ButtonNudge, ButtonPlate } from './press-movements/press-movement'
 import { pressedButton } from './pressed-button'
 

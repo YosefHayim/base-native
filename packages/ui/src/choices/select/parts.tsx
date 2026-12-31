@@ -17,27 +17,27 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { nameWithChoice } from '../design/spoken-name'
-import { useSpokenLabel } from '../fields/field-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import type { PanelAlign } from '../overlays/floating-panel-rules'
-import { opensPanel } from '../overlays/panel-keys'
-import { PanelRow, PanelWords } from '../overlays/panel-row'
-import { readPlainWords } from '../words-and-labels/plain-words'
-import { Text } from '../words-and-labels/text'
+import { nameWithChoice } from '../../design/spoken-name'
+import { useSpokenLabel } from '../../fields/field/words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import type { PanelAlign } from '../../overlays/floating-panel/rules'
+import { opensPanel } from '../../overlays/panel-keys'
+import { PanelRow, PanelWords } from '../../overlays/panel-row'
+import { readPlainWords } from '../../words-and-labels/plain-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   SharedScrolling,
   useClaimedEdge,
   useSelectScrolling,
-} from './select-scrolling'
+} from './scrolling'
 import {
   SharedSelect,
   useSelect,
   useSelectName,
   useSelectRow,
   useSelectState,
-} from './select-state'
+} from './state'
 
 export type SelectPosition = 'item-aligned' | 'popper'
 export type SelectTriggerSize = 'sm' | 'md'

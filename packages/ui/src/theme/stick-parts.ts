@@ -1,7 +1,7 @@
 import { drawLine, moveAlongAngle, round } from './scene-motion'
 import type { Point } from './spread-outlines'
 import { findStickJoints, type StickPose } from './stick-figure'
-import type { SceneColor, SceneShape } from './theme-scene'
+import type { SceneColor, SceneShape } from './theme-scene/theme-scene'
 
 interface Tail {
   knot: Point

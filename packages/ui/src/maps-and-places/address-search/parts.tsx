@@ -1,20 +1,17 @@
 import { type ReactNode, useState } from 'react'
 import { Platform, type StyleProp, type ViewStyle } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   type Address,
   type AddressField,
   type AddressPart,
   type AddressSuggestion,
   ENGLISH_UNIT_WORDS,
-} from './address-search-rules'
-import {
-  type AddressSearchWords,
-  englishAddressSearchWords,
-} from './address-search-words'
+} from './rules'
+import { type AddressSearchWords, englishAddressSearchWords } from './words'
 
 export interface AddressSearchProps {
   // Asks your address service. An apartment in the typed words is left out.

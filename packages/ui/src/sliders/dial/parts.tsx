@@ -18,14 +18,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useSprungNumber } from '../hooks/use-sprung-number'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { DialDrawing, FACE_SHARE, KNOB_SHARE } from './dial-drawing'
+import { useVibration } from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useSprungNumber } from '../../hooks/use-sprung-number'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { DialDrawing, FACE_SHARE, KNOB_SHARE } from './drawing'
 import {
   countDecimals,
   type DialScale,
@@ -38,7 +41,7 @@ import {
   readTurnOfValue,
   readValueAfterKey,
   readValueAtTurn,
-} from './dial-turn'
+} from './turn'
 
 export type DialSize = 'sm' | 'md' | 'lg'
 

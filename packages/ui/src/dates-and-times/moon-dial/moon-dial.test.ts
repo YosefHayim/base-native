@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { findDarkSide, writeShadow } from './moon-dial-shadow'
+import { findDarkSide, writeShadow } from './shadow'
 import {
   addDays,
   findPhaseDay,
@@ -10,7 +10,7 @@ import {
   readLitShareOfDay,
   readMoonAngle,
   readPhaseOfDay,
-} from './moon-dial-sky'
+} from './sky'
 
 // Times in UTC from "Six Millennium Catalog of Phases of the Moon" by Fred
 // Espenak, NASA GSFC: https://eclipse.gsfc.nasa.gov/phase/phasecat.html

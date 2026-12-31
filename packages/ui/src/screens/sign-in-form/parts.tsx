@@ -9,9 +9,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { hasEmailShape } from './email-address'
-import { type SignInWords, useSignInWords } from './sign-in-screen-words'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { hasEmailShape } from '../email-address'
+import { type SignInWords, useSignInWords } from '../sign-in-screen/words'
 
 export interface SignInFormProps {
   defaultEmail?: string

@@ -12,14 +12,14 @@ import {
   type PointerEvent,
   type View,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import { keepFinger } from '../device/keep-finger'
+import { useVibration } from '../../design/design-provider'
+import { keepFinger } from '../../device/keep-finger'
 import {
   type AgendaEvent,
   type AgendaGrip,
   type AgendaTimes,
   isSameTimes,
-} from './day-agenda-places'
+} from './places'
 
 export interface EventHandle {
   id: string

@@ -8,12 +8,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import {
-  type Gradient,
-  layThread,
-  sortBeads,
-  type Thread,
-} from './gradient-picker-beads'
+import { type Gradient, layThread, sortBeads, type Thread } from './beads'
 
 interface GradientFillProps {
   value: Gradient

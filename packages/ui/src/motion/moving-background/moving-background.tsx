@@ -20,19 +20,23 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useIsOnScreen } from '../illustrations/illustration-on-screen'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useIsOnScreen } from '../../illustrations/illustration/on-screen'
 import {
   type BackgroundBox,
   drawDriftingLine,
   drawGrain,
   listOrbitMoments,
   listOrbitPlaces,
-} from './moving-background-drawing'
+} from './drawing'
 
 export type MovingBackgroundVariant = 'glow' | 'lines' | 'grain' | 'dots'
 

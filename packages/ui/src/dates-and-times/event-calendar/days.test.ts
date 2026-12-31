@@ -1,14 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { listMonthWeeks } from './calendar-days'
-import {
-  cutIntoPieces,
-  limitBars,
-  listEventsOfDay,
-  placeBars,
-} from './event-calendar-places'
-import { type CalendarEvent, isDayLong } from './event-calendar-times'
-import { listWeekDays, startOfWeek } from './week-strip-days'
+import { listMonthWeeks } from '../calendar/days'
+import { listWeekDays, startOfWeek } from '../week-strip/days'
+import { cutIntoPieces, limitBars, listEventsOfDay, placeBars } from './places'
+import { type CalendarEvent, isDayLong } from './times'
 
 interface ChangeOfClocks {
   zone: string

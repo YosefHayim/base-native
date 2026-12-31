@@ -1,23 +1,18 @@
 import { Fragment, useId } from 'react'
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
-import { useDesign } from '../design/touchmade'
-import {
-  createPuddle,
-  drawPuddle,
-  movePuddle,
-  SHEET_SIDE,
-} from './mercury-drops'
-import { SHADES } from './mercury-metal'
-import { VOICE_RING_COUNT } from './mercury-rings'
-import { useLivingPicture } from './use-living-picture'
+import { useDesign } from '../../design/touchmade'
+import { useLivingPicture } from '../use-living-picture'
 import {
   type DrawingProps,
   VoiceDrawingFrame,
   type VoiceDrawingProps,
-} from './voice-drawing'
+} from '../voice-drawing'
+import { createPuddle, drawPuddle, movePuddle, SHEET_SIDE } from './drops'
+import { SHADES } from './metal'
+import { VOICE_RING_COUNT } from './rings'
 
-export type { VoiceOrbSize } from './voice-drawing'
-export type { VoiceOrbState } from './voice-orb-motion'
+export type { VoiceOrbSize } from '../voice-drawing'
+export type { VoiceOrbState } from '../voice-orb/motion'
 
 const metalDrawing = {
   createScene: createPuddle,

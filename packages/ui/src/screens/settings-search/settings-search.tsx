@@ -1,19 +1,16 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
-import { TextInput } from '../words-and-labels/text'
-import {
-  type SettingsSearchProps,
-  useSettingsSearch,
-} from './settings-search-parts'
+} from '../../design/touchmade'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { SearchIcon } from '../../icons/single/search-glyph'
+import { TextInput } from '../../words-and-labels/text/text'
+import { type SettingsSearchProps, useSettingsSearch } from './parts'
 
 // The field above the settings that finds one of them.
 export function SettingsSearch(settings: SettingsSearchProps) {

@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { Button } from '../buttons/button'
-import { nameWithChoice } from '../design/spoken-name'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { TravellingMarkRoom } from '../motion/travelling-mark'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelRow } from '../overlays/panel-row'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import { nameWithChoice } from '../../design/spoken-name'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { TravellingMarkRoom } from '../../motion/travelling-mark/travelling-mark'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { PanelRow } from '../../overlays/panel-row'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type HeaderAction,
   HeaderLinkButton,
@@ -16,7 +16,7 @@ import {
   type HeaderNavigationProps,
   listActions,
   useHeaderNavigation,
-} from './header-navigation-parts'
+} from './parts'
 
 // The current link and the smaller links below it are one sheet, so a person
 // sees at once which of them belong together.

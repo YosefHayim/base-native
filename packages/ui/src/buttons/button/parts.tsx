@@ -10,19 +10,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import type { ButtonSize, ButtonVariant } from './button'
-import { ButtonIcon } from './button-icon'
-import { readJoinedButtonLook, SharedButtonJoint } from './button-joint'
-import { readTouchMargin } from './button-touch'
+import { useDesign } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import type {
   ButtonPlate,
   PressMovement,
-} from './press-movements/press-movement'
-import { useButtonPress } from './use-button-press'
+} from '../press-movements/press-movement'
+import { useButtonPress } from '../use-button-press'
+import type { ButtonSize, ButtonVariant } from './button'
+import { ButtonIcon } from './icon'
+import { readJoinedButtonLook, SharedButtonJoint } from './joint'
+import { readTouchMargin } from './touch'
 
 export interface ButtonProps
   extends Pick<

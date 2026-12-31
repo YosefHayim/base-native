@@ -1,17 +1,13 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { useLocale } from '../design/locale'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { writeMoney } from '../shop/money-text'
-import { Text } from '../words-and-labels/text'
-import type { CartItem } from './cart-items'
-import {
-  type CartRowsRequest,
-  type CartRowsState,
-  useCartRows,
-} from './cart-rows-parts'
-import { CartRow } from './cart-screen-row'
-import { useCartWords } from './cart-screen-words'
+import { useLocale } from '../../design/locale'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { writeMoney } from '../../shop/money-text'
+import { Text } from '../../words-and-labels/text/text'
+import type { CartItem } from '../cart-items'
+import { CartRow } from '../cart-screen/row'
+import { useCartWords } from '../cart-screen/words'
+import { type CartRowsRequest, type CartRowsState, useCartRows } from './parts'
 
 interface CartRowsProps extends CartRowsRequest {
   currency: string

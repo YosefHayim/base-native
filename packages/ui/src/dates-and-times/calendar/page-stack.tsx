@@ -6,15 +6,15 @@ import {
   useState,
 } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   type CalendarPage,
   type PageMovement,
   readPageMovement,
   writePageKey,
-} from './calendar-periods'
+} from './periods'
 
 interface CalendarPageStackProps {
   page: CalendarPage

@@ -8,11 +8,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
+import type { Design } from '../design/design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon, type IconName } from '../icons/icon/icon'
 import type { ScreenInsets } from './screen-insets'
 import type { ReadingPlace } from './use-reading-place'
 

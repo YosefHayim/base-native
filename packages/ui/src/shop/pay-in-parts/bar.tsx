@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import type { PlacedPayment, PlanSums } from './pay-in-parts-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import type { PlacedPayment, PlanSums } from './rules'
 
 interface PaymentBarProps {
   placedPayments: readonly PlacedPayment[]

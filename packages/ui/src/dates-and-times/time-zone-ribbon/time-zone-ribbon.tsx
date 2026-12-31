@@ -10,22 +10,22 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Direction } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { MINUTES_IN_DAY } from './time-units'
-import { RIBBON_HEIGHT, RibbonDay } from './time-zone-ribbon-day'
+import type { Direction } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { MINUTES_IN_DAY } from '../time-units'
+import { RIBBON_HEIGHT, RibbonDay } from './day'
 import {
   dragRibbon,
   type HourCycle,
@@ -40,10 +40,10 @@ import {
   snapToStep,
   type TimeZoneCity,
   writeTime,
-} from './time-zone-ribbon-hours'
+} from './hours'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     timeZoneRibbon: TimeZoneRibbonWords
   }

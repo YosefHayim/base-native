@@ -10,11 +10,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDirection } from '../design/direction'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import { EndlessMove } from './endless-move'
-import type { MoveStop } from './endless-move-stops'
+import { useDirection } from '../../design/direction'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import { EndlessMove } from '../endless-move/endless-move'
+import type { MoveStop } from '../endless-move/stops'
 
 export type ShimmerTextSize = 'sm' | 'md' | 'lg'
 

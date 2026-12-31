@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
+} from '../../design/touchmade'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
 import {
   CarouselBox,
   CarouselCaption,
@@ -22,7 +22,7 @@ import {
   type CarouselProps,
   CarouselScroller,
   CarouselSlide,
-} from './carousel-parts'
+} from './parts'
 
 export function Carousel(settings: CarouselProps) {
   const styles = useStyles(createStyles)

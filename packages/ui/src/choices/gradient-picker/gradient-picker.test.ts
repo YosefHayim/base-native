@@ -13,7 +13,7 @@ import {
   readTurn,
   removeBead,
   writeCssGradient,
-} from './gradient-picker-beads'
+} from './beads'
 
 const black: GradientBead = { id: 'bead-1', color: '#000000', place: 0 }
 const white: GradientBead = { id: 'bead-2', color: '#ffffff', place: 1 }

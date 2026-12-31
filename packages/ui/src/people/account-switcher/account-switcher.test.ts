@@ -6,7 +6,7 @@ import {
   hasSomethingToChoose,
   readUnreadCount,
   type SwitcherAccount,
-} from './account-switcher-rules'
+} from './rules'
 
 const noa: SwitcherAccount = { id: 'noa', name: 'Noa Levi', unreadCount: 4 }
 const studio: SwitcherAccount = {

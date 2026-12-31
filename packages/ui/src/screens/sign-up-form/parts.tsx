@@ -12,11 +12,14 @@ import {
   type ScreenAnswer,
   type ScreenProblem,
   useScreenSend,
-} from '../hooks/use-screen-send'
-import { hasEmailShape } from './email-address'
-import { suggestEmail } from './email-typo'
-import { describeLengthRule, isEveryRuleMet } from './screen-new-password-field'
-import { type SignUpWords, useSignUpWords } from './sign-up-screen-words'
+} from '../../hooks/use-screen-send'
+import { hasEmailShape } from '../email-address'
+import { suggestEmail } from '../email-typo'
+import {
+  describeLengthRule,
+  isEveryRuleMet,
+} from '../screen-new-password-field'
+import { type SignUpWords, useSignUpWords } from '../sign-up-screen/words'
 
 interface NewAccount {
   name: string

@@ -1,13 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import {
-  type ForgotPasswordFormProps,
-  useForgotPasswordForm,
-} from './forgot-password-form-parts'
-import { ScreenButton } from './screen-button'
-import { ScreenField } from './screen-field'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenButton } from '../screen-button'
+import { ScreenField } from '../screen-field'
+import { type ForgotPasswordFormProps, useForgotPasswordForm } from './parts'
 
 // The email, the button that sends the link and, for a mistyped address,
 // "Did you mean".

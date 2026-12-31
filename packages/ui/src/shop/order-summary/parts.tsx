@@ -9,16 +9,16 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import type { NumberEffect } from '../motion/moving-number'
-import { writeMoney } from './money-text'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { NumberEffect } from '../../motion/moving-number/moving-number'
+import { writeMoney } from '../money-text'
 import {
   countPieces,
   explainChange,
@@ -28,14 +28,14 @@ import {
   type OrderChange,
   type OrderPart,
   readPartsTotal,
-} from './order-summary-sums'
+} from './sums'
 import {
   englishOrderSummaryWords,
   type OrderSummaryPriceWords,
   type OrderSummaryWords,
-} from './order-summary-words'
+} from './words'
 
-export type { OrderSummaryPriceWords } from './order-summary-words'
+export type { OrderSummaryPriceWords } from './words'
 
 export type OrderSummaryFolding = 'phone' | 'always' | 'never'
 

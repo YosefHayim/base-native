@@ -1,13 +1,17 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { StatusButton } from '../buttons/status-button'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { RefreshIcon } from '../icons/single/refresh-glyph'
-import { Text } from '../words-and-labels/text'
-import type { PictureSize } from './picture-rules'
-import type { PictureWords } from './picture-words'
+import { StatusButton } from '../../buttons/status-button/status-button'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { RefreshIcon } from '../../icons/single/refresh-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import type { PictureSize } from './rules'
+import type { PictureWords } from './words'
 
 interface BrokenPictureProps {
   label: string

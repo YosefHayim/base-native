@@ -1,9 +1,9 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 
-import { followClock, useLoadingClock } from './social-button-clock'
-import { type LoadingSceneProps, PlateSurface } from './social-button-light'
-import { easeShare, measurePassed } from './social-button-path'
+import { followClock, useLoadingClock } from './clock'
+import { type LoadingSceneProps, PlateSurface } from './light'
+import { easeShare, measurePassed } from './path'
 
 interface DaySquare {
   id: string

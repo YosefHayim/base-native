@@ -6,12 +6,12 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   BAND_AMOUNTS,
   fillAmounts,
@@ -19,11 +19,8 @@ import {
   type PhotoAmounts,
   type PhotoTool,
   type SomePhotoAmounts,
-} from './image-picker-amounts'
-import {
-  englishImagePickerWords,
-  type ImagePickerWords,
-} from './image-picker-words'
+} from './amounts'
+import { englishImagePickerWords, type ImagePickerWords } from './words'
 
 export interface ImagePickerProps {
   // Nothing until the person has chosen a photo.

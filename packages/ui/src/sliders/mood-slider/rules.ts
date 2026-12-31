@@ -1,5 +1,5 @@
 // The sums behind a mood slider: where it rests and what a key or a drag does.
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 interface MoodMove {
   startMood: number

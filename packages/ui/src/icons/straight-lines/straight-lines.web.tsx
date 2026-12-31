@@ -1,4 +1,4 @@
-import type { StraightLinesProps } from './straight-lines-props'
+import type { StraightLinesProps } from './props'
 
 // A browser draws lines itself.
 export function StraightLines({

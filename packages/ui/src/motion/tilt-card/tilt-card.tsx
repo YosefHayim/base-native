@@ -5,12 +5,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { type TiltCardProps, TiltCardRoot } from './tilt-card-parts'
+} from '../../design/touchmade'
+import { type TiltCardProps, TiltCardRoot } from './parts'
 
-export type { PhoneAngle } from './tilt-card-lean'
-export type { ListenToPhone } from './tilt-card-movement'
-export { TiltLayer } from './tilt-card-parts'
+export type { PhoneAngle } from './lean'
+export type { ListenToPhone } from './movement'
+export { TiltLayer } from './parts'
 
 export function TiltCard(settings: TiltCardProps) {
   const design = useDesign()

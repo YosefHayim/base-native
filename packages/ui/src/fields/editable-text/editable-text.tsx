@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   EditableBox,
   EditableField,
@@ -14,9 +14,9 @@ import {
   EditableMark,
   EditableReason,
   type EditableTextProps,
-} from './editable-text-parts'
+} from './parts'
 
-export type { EditableTextWords } from './editable-text-words'
+export type { EditableTextWords } from './words'
 
 export function EditableText(settings: EditableTextProps) {
   const styles = useStyles(createStyles)

@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 import { splitPlace } from '../motion/style-places'
 
 type ScrollBarOrientation = 'vertical' | 'horizontal'

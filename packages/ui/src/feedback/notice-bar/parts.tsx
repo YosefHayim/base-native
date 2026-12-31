@@ -15,14 +15,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
-import { useDesign } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import type { IconName } from '../icons/icon'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { MILLISECONDS_IN_SECOND } from '../../dates-and-times/time-units'
+import { useDesign } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import type { IconName } from '../../icons/icon/icon'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 
 export type NoticeVariant =
   'default' | 'info' | 'success' | 'warning' | 'destructive'

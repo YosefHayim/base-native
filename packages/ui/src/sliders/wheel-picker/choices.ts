@@ -1,5 +1,5 @@
 // The sums of a wheel picker: where a wheel rests and which choice is there.
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 export interface WheelChoice {
   id: string

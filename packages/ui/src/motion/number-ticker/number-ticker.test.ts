@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { findNextTurn } from './digit-reel'
+import { findNextTurn } from '../digit-reel'
 import { splitIntoPieces, writeWithCommas } from './number-ticker'
 
 describe('the digits of a number ticker', function describeDigits() {

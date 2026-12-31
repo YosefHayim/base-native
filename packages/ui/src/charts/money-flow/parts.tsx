@@ -6,16 +6,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Path } from 'react-native-svg'
-import { useLocale } from '../design/locale'
-import { useDesign } from '../design/touchmade'
-import { mixAmounts, useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { MISSING_AMOUNT } from './chart-amounts'
-import { countMostLetters } from './chart-details'
-import type { FormatValue } from './chart-reading'
-import { writeExactShare } from './chart-share'
+import { useLocale } from '../../design/locale'
+import { useDesign } from '../../design/touchmade'
+import { mixAmounts, useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { MISSING_AMOUNT } from '../chart/amounts'
+import { countMostLetters } from '../chart/details'
+import type { FormatValue } from '../chart/reading'
+import { writeExactShare } from '../chart/share'
 import {
   describeFlow,
   type FlowEntry,
@@ -27,8 +27,8 @@ import {
   readFlowHeight,
   readShareOfWhole,
   writeBandPath,
-} from './money-flow-bands'
-import { englishWords, type MoneyFlowWords } from './money-flow-words'
+} from './bands'
+import { englishWords, type MoneyFlowWords } from './words'
 
 export interface MoneyFlowProps {
   label: string

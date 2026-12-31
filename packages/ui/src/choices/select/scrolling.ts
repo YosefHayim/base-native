@@ -13,8 +13,8 @@ import type {
   NativeScrollEvent,
   NativeSyntheticEvent,
 } from 'react-native'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useSelect } from './select-state'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useSelect } from './state'
 
 type ScrollEdge = 'up' | 'down'
 

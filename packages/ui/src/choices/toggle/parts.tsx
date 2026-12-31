@@ -19,16 +19,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { readButtonTouch } from '../buttons/button-touch'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { SharedToggleFillContext } from './toggle-fill'
-import { type SpreadPlace, ToggleSpread } from './toggle-spread'
+import { readButtonTouch } from '../../buttons/button/touch'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { SharedToggleFillContext } from './fill'
+import { type SpreadPlace, ToggleSpread } from './spread'
 
 export type ToggleVariant = 'default' | 'outline'
 

@@ -5,23 +5,23 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { Text } from '../words-and-labels/text'
-import { SuggestionButton } from './prompt-suggestions-button'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { SuggestionButton } from './button'
 import {
   type PromptSuggestionsProps,
   SuggestionList,
   SuggestionRow,
   SuggestionsBox,
   usePickedSuggestion,
-} from './prompt-suggestions-parts'
+} from './parts'
 
 export type {
   PromptSuggestion,
   PromptSuggestionsVariant,
-} from './prompt-suggestions-button'
-export type { PromptSuggestionsLayout } from './prompt-suggestions-parts'
+} from './button'
+export type { PromptSuggestionsLayout } from './parts'
 
 export function PromptSuggestions({
   suggestions,

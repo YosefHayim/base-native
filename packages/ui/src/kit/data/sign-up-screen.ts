@@ -1,4 +1,4 @@
-import type { ScreenAnswer } from 'touchmade/use-screen-send'
+import type { ScreenAnswer } from 'touchmade/parts/use-screen-send'
 
 export interface NewAccount {
   name: string

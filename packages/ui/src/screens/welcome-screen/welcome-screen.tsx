@@ -1,15 +1,15 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { PageLine } from './page-line'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { WelcomeButtons } from './welcome-buttons'
-import { WelcomePages } from './welcome-pages'
-import { useWelcomeTurns, type WelcomePage } from './welcome-pages-parts'
-import type { WelcomeWords } from './welcome-screen-words'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { PageLine } from '../page-line/page-line'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { WelcomeButtons } from '../welcome-buttons'
+import { useWelcomeTurns, type WelcomePage } from '../welcome-pages/parts'
+import { WelcomePages } from '../welcome-pages/welcome-pages'
+import type { WelcomeWords } from './words'
 
-export type { WelcomePage } from './welcome-pages-parts'
-export type { WelcomeWords } from './welcome-screen-words'
+export type { WelcomePage } from '../welcome-pages/parts'
+export type { WelcomeWords } from './words'
 
 interface WelcomeScreenProps {
   // One to four. Both buttons are there from the first one.

@@ -13,20 +13,23 @@ import {
 } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { scrollsUpAndDown } from '../device/web-touches'
+import { scrollsUpAndDown } from '../../device/web-touches'
 import {
   type MarkerChoices,
   useMarkerChoices,
-} from '../hooks/use-marker-choices'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MarkerPlate, useMarkerPose } from '../motion/moving-marker'
-import { isMarkerStill, type MarkerGoal } from '../motion/moving-marker-shape'
-import { splitPlace } from '../motion/style-places'
-import { SharedToggleFillContext } from './toggle-fill'
-import type { ToggleFace, ToggleSize, ToggleVariant } from './toggle-parts'
+} from '../../hooks/use-marker-choices'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { MarkerPlate, useMarkerPose } from '../../motion/moving-marker'
+import {
+  isMarkerStill,
+  type MarkerGoal,
+} from '../../motion/moving-marker-shape'
+import { splitPlace } from '../../motion/style-places'
+import { SharedToggleFillContext } from '../toggle/fill'
+import type { ToggleFace, ToggleSize, ToggleVariant } from '../toggle/parts'
 
 type ToggleGroupKind = 'single' | 'multiple'
 

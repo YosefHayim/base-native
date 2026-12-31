@@ -1,5 +1,5 @@
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
 
 // Places go from -1 to 1 inside a round field, left to right and top to bottom.
 interface FieldPlace {

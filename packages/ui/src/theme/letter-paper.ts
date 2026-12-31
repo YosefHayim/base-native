@@ -2,7 +2,7 @@ import { keepBetween } from '../device/keep-between'
 import { type Eye, type PointInSpace, seePoint, toRadians } from './scene-depth'
 import { drawLine, mix, mixPoints, readShare, round } from './scene-motion'
 import { type Box, drawPolygon, type Point } from './spread-outlines'
-import type { SceneGradient, SceneShape } from './theme-scene'
+import type { SceneGradient, SceneShape } from './theme-scene/theme-scene'
 
 type FoldDirection = 'up' | 'right'
 

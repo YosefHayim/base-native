@@ -1,19 +1,19 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G } from 'react-native-svg'
 
-import { useBlinking } from './people-blink'
-import type { DrawnPersonProps, PeopleLook } from './people-look'
-import { SoftPersonOnCall } from './people-soft-call'
-import { showClosedEyes } from './people-soft-motion'
-import { PersonPaints, usePaints } from './people-soft-paints'
-import { ClosedEyes } from './people-soft-parts'
-import { readSoftPerson } from './people-soft-person'
+import { useBlinking } from '../people-blink'
+import type { DrawnPersonProps, PeopleLook } from '../people-look'
+import { SoftPersonOnCall } from './call'
+import { showClosedEyes } from './motion'
+import { PersonPaints, usePaints } from './paints'
+import { ClosedEyes } from './parts'
+import { readSoftPerson } from './person'
 import {
   leanHead,
   SoftPersonPicture,
   type SoftPersonPictureProps,
   WHOLE_BUST,
-} from './people-soft-picture'
+} from './picture'
 
 // Soft light: heads with volume, all lit by one window on the left.
 export const softPeople: PeopleLook = {

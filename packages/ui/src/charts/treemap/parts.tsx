@@ -9,11 +9,11 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useGlide } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import { useGlide } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   type AreaBox,
   describeOpenView,
@@ -28,8 +28,8 @@ import {
   readPartAmount,
   type TreemapPart,
   writeTilePath,
-} from './treemap-areas'
-import { englishWords, type TreemapWords } from './treemap-words'
+} from './areas'
+import { englishWords, type TreemapWords } from './words'
 
 export interface TreemapProps {
   // The name of the whole, such as "Spending in March".

@@ -1,8 +1,8 @@
 import { Animated, StyleSheet } from 'react-native'
 
-import { followClock } from './social-button-clock'
-import { type BrandLights, pickLight, SoftSpot } from './social-button-light'
-import { placeOnOutline } from './social-button-path'
+import { followClock } from './clock'
+import { type BrandLights, pickLight, SoftSpot } from './light'
+import { placeOnOutline } from './path'
 
 interface RibbonProps {
   clock: Animated.Value

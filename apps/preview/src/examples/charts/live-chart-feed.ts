@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ViewInstance } from 'react-native'
-import { useIsOnScreen } from 'touchmade/illustration-on-screen'
 import type { LivePoint } from 'touchmade/live-chart'
+import { useIsOnScreen } from 'touchmade/parts/illustration-on-screen'
 
 interface Feed {
   readValue: (step: number) => number

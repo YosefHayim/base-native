@@ -5,7 +5,7 @@ import { CallButton } from './call-button'
 import {
   type IncomingCallWords,
   useIncomingCallWords,
-} from './incoming-call-screen-words'
+} from './incoming-call-screen/words'
 
 interface CallAnswerButtonsProps {
   kind?: 'voice' | 'video'

@@ -16,19 +16,19 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { readPoints } from '../device/read-points'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { readPoints } from '../../device/read-points'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type Letters,
   MovingPiece,
   type NumberEffect,
   type PieceEffect,
   SETTLE_MILLISECONDS,
-} from './moving-number-piece'
+} from './piece'
 import {
   readTextDirection,
   splitIntoParts,
@@ -37,9 +37,9 @@ import {
   type TextMovement,
   type TextPiece,
   writeTextBetween,
-} from './moving-number-text'
+} from './text'
 
-export type { NumberEffect } from './moving-number-piece'
+export type { NumberEffect } from './piece'
 
 // React Native's View types omit dir. React Native Web gives it to the element.
 declare module 'react-native' {

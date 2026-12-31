@@ -1,27 +1,23 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { Entrance } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { PaymentBar } from './pay-in-parts-bar'
-import {
-  type PayInPartsProps,
-  PaymentList,
-  usePayInParts,
-} from './pay-in-parts-parts'
-import { PaymentRow } from './pay-in-parts-payment'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { Entrance } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { PaymentBar } from './bar'
+import { type PayInPartsProps, PaymentList, usePayInParts } from './parts'
+import { PaymentRow } from './payment'
 
-export type { PayInPartsVariant } from './pay-in-parts-parts'
+export type { PayInPartsVariant } from './parts'
 export type {
   PaymentPace,
   PaymentSplit,
   PaymentStatus,
   PlanPayment,
-} from './pay-in-parts-rules'
-export { readPlanSums, splitPayments } from './pay-in-parts-rules'
+} from './rules'
+export { readPlanSums, splitPayments } from './rules'
 
 export function PayInParts(settings: PayInPartsProps) {
   const { variant = 'outline' } = settings

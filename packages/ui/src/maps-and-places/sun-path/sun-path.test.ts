@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
+import { MINUTES_IN_DAY } from '../../dates-and-times/time-units'
 import {
   dragSun,
   keepInDay,
@@ -14,8 +14,8 @@ import {
   readKeyedMinute,
   readTappedMinute,
   writeTime,
-} from './sun-path-day'
-import { pickSkyLight } from './sun-path-light'
+} from './day'
+import { pickSkyLight } from './light'
 
 const LISBON_IN_JUNE = { sunrise: 371, sunset: 1265 }
 const TROMSO_IN_MAY = { sunrise: 80, sunset: 20 }

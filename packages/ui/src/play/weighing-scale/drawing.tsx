@@ -10,9 +10,9 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 
 interface ScaleDrawingProps {
   // From -100, down on the start side, to 100.

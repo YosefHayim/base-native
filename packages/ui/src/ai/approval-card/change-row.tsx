@@ -1,8 +1,8 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ApprovalChange,
   type ApprovalValue,
@@ -13,7 +13,7 @@ import {
   RAIL_WIDTH,
   readLinePart,
   readTickPart,
-} from './approval-card-rules'
+} from './rules'
 
 interface HoldPlace {
   place: number

@@ -1,4 +1,5 @@
-import { APRON, CLOTHES } from './people-cut-clothes'
+import type { ClothColor, DrawnPerson, Hair } from '../people-description'
+import { APRON, CLOTHES } from './clothes'
 import {
   BACKDROPS,
   type Backdrop,
@@ -10,7 +11,7 @@ import {
   SKIN_TONES,
   type SkinTones,
   type Tones,
-} from './people-cut-colors'
+} from './colors'
 import {
   BEARDS,
   type BeardCut,
@@ -23,9 +24,8 @@ import {
   type GlassesCut,
   NOSES,
   type NoseCut,
-} from './people-cut-face'
-import { COVERINGS, HAIR, type HeadCuts } from './people-cut-hair'
-import type { ClothColor, DrawnPerson, Hair } from './people-description'
+} from './face'
+import { COVERINGS, HAIR, type HeadCuts } from './hair'
 
 // The described person in the shapes and tones of this look.
 export interface CutPerson {

@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { PEG_ACROSS, PEG_DOWN, type RopeShape } from './price-tug-rope'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { PEG_ACROSS, PEG_DOWN, type RopeShape } from './rope'
 
 export interface DyedPart {
   startShare: number

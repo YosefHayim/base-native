@@ -1,8 +1,10 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { drawRowRing } from '../panel-looks'
+import { giveWay, giveWayFirst, WindowWords } from '../window-words'
 import {
   type CommandBoxProps,
   CommandChoice,
@@ -14,11 +16,9 @@ import {
   CommandState,
   CommandWindow,
   type CommandWordsProps,
-} from './command-parts'
-import { drawRowRing } from './panel-looks'
-import { giveWay, giveWayFirst, WindowWords } from './window-words'
+} from './parts'
 
-export { CommandInput } from './command-parts'
+export { CommandInput } from './parts'
 
 export function Command({
   children,

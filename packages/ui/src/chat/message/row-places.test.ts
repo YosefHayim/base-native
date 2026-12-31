@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { createRowPlaces } from './message-row-places'
+import { createRowPlaces } from './row-places'
 
 const rows = [{ key: 'newest' }, { key: 'middle' }, { key: 'oldest' }]
 

@@ -18,11 +18,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Text, TextInput } from '../words-and-labels/text'
-import { formatCents, readCents, readCurrencyLook } from './money-field-rules'
+import { useDesign } from '../../design/design-provider'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   describeField,
   readTypedCaret,
@@ -30,8 +29,9 @@ import {
   type TypedFieldProps,
   useNumberAlign,
   useTypedCaret,
-} from './number-field-frame'
-import { readNumberSigns, typeNumber } from './number-field-rules'
+} from '../number-field/frame'
+import { readNumberSigns, typeNumber } from '../number-field/rules'
+import { formatCents, readCents, readCurrencyLook } from './rules'
 
 export interface MoneyFieldProps extends TypedFieldProps {
   currency: string

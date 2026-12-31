@@ -9,11 +9,11 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { type Design, drawFocusRing } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 
 // What the fields for numbers, money and phone numbers have in common.
 export interface TypedFieldProps {

@@ -6,7 +6,7 @@ import {
   placeStop,
   readStepState,
   readTrailPoint,
-} from './lesson-path-trail'
+} from './trail'
 
 const WIDTH = 300
 

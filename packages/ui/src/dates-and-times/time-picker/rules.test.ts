@@ -8,7 +8,7 @@ import {
   readTypedTime,
   stepTime,
   writeClockTime,
-} from './time-picker-rules'
+} from './rules'
 
 function readOnTwelveHours(typedText: string, chosenTime: string | null) {
   let time: number | null = null

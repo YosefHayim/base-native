@@ -7,7 +7,7 @@ import {
   placeSeats,
   type SeatRow,
   walkSeats,
-} from './seat-map-rules'
+} from './rules'
 
 const rows: SeatRow[] = [
   {

@@ -8,7 +8,7 @@ import {
   placePayments,
   readPlanSums,
   splitPayments,
-} from './pay-in-parts-rules'
+} from './rules'
 
 const today = new Date(2027, 2, 9)
 

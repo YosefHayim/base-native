@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { OrderLine } from '../shop/order-summary-sums'
+import type { OrderLine } from '../shop/order-summary/sums'
 
 export interface CartItem {
   id: string

@@ -13,20 +13,20 @@ import {
   type View,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { useGiftCardOpenness } from './gift-card-ribbon'
-import { canPay, type GiftCardState, readGiftCard } from './gift-card-rules'
-import { englishGiftCardWords, type GiftCardWords } from './gift-card-words'
-import { writeMoney } from './money-text'
-import { useToday } from './use-today'
-import { writeDay } from './valid-days'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeMoney } from '../money-text'
+import { useToday } from '../use-today'
+import { writeDay } from '../valid-days'
+import { useGiftCardOpenness } from './ribbon'
+import { canPay, type GiftCardState, readGiftCard } from './rules'
+import { englishGiftCardWords, type GiftCardWords } from './words'
 
-export type { GiftCardWords } from './gift-card-words'
+export type { GiftCardWords } from './words'
 
 export interface GiftCardProps {
   // The cents it was bought for.

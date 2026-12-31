@@ -19,24 +19,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   addHeardWords,
   isWrittenByHand,
   limitLevel,
   willStopOnRelease,
-} from './dictation-button-rules'
-import {
-  type DictationWords,
-  englishDictationWords,
-} from './dictation-button-words'
+} from './rules'
+import { type DictationWords, englishDictationWords } from './words'
 
 export interface DictationButtonProps {
   // The text of the field, and how to change it.

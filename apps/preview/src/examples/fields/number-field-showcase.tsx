@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { MovingNumber } from 'touchmade/moving-number'
 import { NumberField } from 'touchmade/number-field'
+import { MovingNumber } from 'touchmade/parts/moving-number'
 
 import copy from '@/copy/number-field.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'

@@ -5,25 +5,17 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-import type { ButtonStatus } from '../buttons/status-button'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import {
-  type Coupon,
-  type CouponAnswer,
-  readProblem,
-  tidyCode,
-} from './coupon-field-rules'
-import {
-  type CouponFieldWords,
-  englishCouponFieldWords,
-} from './coupon-field-words'
-import { writeMoney } from './money-text'
+import type { ButtonStatus } from '../../buttons/status-button/status-button'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeMoney } from '../money-text'
+import { type Coupon, type CouponAnswer, readProblem, tidyCode } from './rules'
+import { type CouponFieldWords, englishCouponFieldWords } from './words'
 
-export type { CouponFieldWords } from './coupon-field-words'
+export type { CouponFieldWords } from './words'
 
 export interface CouponFieldProps {
   // The three letters of the currency that is saved.

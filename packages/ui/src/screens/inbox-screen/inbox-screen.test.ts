@@ -4,8 +4,8 @@ import {
   arrangeInbox,
   findLongestWaiting,
   type InboxConversation,
-} from './inbox-conversations'
-import { limitRowPull, pickSwipeEnd, readRowPull } from './inbox-swipe'
+} from '../inbox-conversations'
+import { limitRowPull, pickSwipeEnd, readRowPull } from '../inbox-swipe'
 
 const noa: InboxConversation = {
   id: 'noa',

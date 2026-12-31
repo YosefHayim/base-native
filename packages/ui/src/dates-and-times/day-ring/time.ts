@@ -1,6 +1,6 @@
-import { FULL_TURN_DEGREES } from '../motion/angles'
-import type { DayRingWords } from './day-ring-words'
-import { MINUTES_IN_DAY } from './time-units'
+import { FULL_TURN_DEGREES } from '../../motion/angles'
+import { MINUTES_IN_DAY } from '../time-units'
+import type { DayRingWords } from './words'
 
 // A time is minutes after midnight. An angle is degrees clockwise from the top
 // of the ring, where midnight is.

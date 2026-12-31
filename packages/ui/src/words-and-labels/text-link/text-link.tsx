@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from './text'
-import { LinkText, type TextLinkProps } from './text-link-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../text/text'
+import { LinkText, type TextLinkProps } from './parts'
 
 export function TextLink({ children, ...settings }: TextLinkProps) {
   const styles = useStyles(createStyles)

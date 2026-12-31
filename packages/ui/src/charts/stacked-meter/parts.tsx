@@ -1,22 +1,15 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import { useLocale } from '../design/locale'
-import { useVibration } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { MeterBar, type MeterSize } from './stacked-meter-bar'
-import { MeterLegend } from './stacked-meter-legend'
-import {
-  keepPositive,
-  readMeterRoom,
-  type StackedMeterPart,
-} from './stacked-meter-rules'
-import {
-  englishStackedMeterWords,
-  type StackedMeterWords,
-} from './stacked-meter-words'
+import { useLocale } from '../../design/locale'
+import { useVibration } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { MeterBar, type MeterSize } from './bar'
+import { MeterLegend } from './legend'
+import { keepPositive, readMeterRoom, type StackedMeterPart } from './rules'
+import { englishStackedMeterWords, type StackedMeterWords } from './words'
 
 export interface StackedMeterProps {
   // The name of the whole, such as "Storage".

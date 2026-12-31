@@ -20,25 +20,25 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useOwnValue } from '../../hooks/use-own-value'
 import {
   useFadeScale,
   useReducedMotion,
   useTimeScale,
-} from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { readStoryTopRoom, useViewerRoom } from '../overlays/use-viewer-room'
-import { WindowTop } from '../overlays/window-top'
-import { Text } from '../words-and-labels/text'
-import { useIsWatched, useSlideClock } from './story-viewer-clock'
-import { type CardTurn, StoryFace } from './story-viewer-face'
+} from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import { readStoryTopRoom, useViewerRoom } from '../../overlays/use-viewer-room'
+import { WindowTop } from '../../overlays/window-top'
+import { Text } from '../../words-and-labels/text/text'
+import { useIsWatched, useSlideClock } from './clock'
+import { type CardTurn, StoryFace } from './face'
 import {
   type FilledStory,
   isFarEnough,
@@ -53,11 +53,8 @@ import {
   type Story,
   type StoryDrag,
   type StoryStep,
-} from './story-viewer-rules'
-import {
-  englishStoryViewerWords,
-  type StoryViewerWords,
-} from './story-viewer-words'
+} from './rules'
+import { englishStoryViewerWords, type StoryViewerWords } from './words'
 
 export type StoryViewerStage = 'screen' | 'frame'
 

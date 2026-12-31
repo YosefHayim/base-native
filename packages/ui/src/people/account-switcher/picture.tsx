@@ -6,10 +6,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { readInitials } from '../overlays/share-sheet-rules'
-import { Text } from '../words-and-labels/text'
-import type { SwitcherAccount } from './account-switcher-rules'
-import { Avatar, AvatarImage } from './avatar'
+import { readInitials } from '../../overlays/share-sheet/rules'
+import { Text } from '../../words-and-labels/text/text'
+import { Avatar, AvatarImage } from '../avatar/avatar'
+import type { SwitcherAccount } from './rules'
 
 export interface AccountPictureLooks {
   workspace: StyleProp<ViewStyle>

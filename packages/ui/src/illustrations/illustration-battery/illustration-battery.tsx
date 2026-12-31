@@ -1,6 +1,21 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
+import {
+  type Motion,
+  type Moves,
+  readJump,
+  readSoftShare,
+  readSwing,
+  readVisit,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BASE_DIP,
   BASE_SIDE,
@@ -16,22 +31,7 @@ import {
   POLE_SIDE,
   POLE_TOP,
   SHADOW,
-} from './illustration-battery-outlines'
-import { Glow, GroundShadow, Surface } from './illustration-light'
-import {
-  type Motion,
-  type Moves,
-  readJump,
-  readSoftShare,
-  readSwing,
-  readVisit,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const BATTERY_FOOT = { x: 134, y: 200 }
 const CHARGE_BOTTOM = { x: 134, y: 168.5 }

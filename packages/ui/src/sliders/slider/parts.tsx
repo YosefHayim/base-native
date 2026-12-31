@@ -10,14 +10,14 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
-import { useSpokenLabel } from '../fields/field-words'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { useSliderDrag } from './slider-drag'
-import { SlidingRange, SlidingThumb } from './slider-sliding'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
+import { useSpokenLabel } from '../../fields/field/words'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { useSliderDrag } from './drag'
+import { SlidingRange, SlidingThumb } from './sliding'
 import {
   listThumbSpots,
   readRangeEndPercent,
@@ -27,7 +27,7 @@ import {
   readThumbAfterKey,
   replaceThumb,
   type SliderOrientation,
-} from './slider-values'
+} from './values'
 
 // A slider with more than one thumb takes a name for each of them.
 type SliderLabel = string | readonly string[]

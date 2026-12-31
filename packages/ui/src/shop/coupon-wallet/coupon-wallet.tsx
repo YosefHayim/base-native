@@ -1,23 +1,19 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  CouponList,
-  type CouponWalletProps,
-  useCouponWallet,
-} from './coupon-wallet-parts'
-import type { WalletCoupon } from './coupon-wallet-rules'
-import { CouponWalletTicket } from './coupon-wallet-ticket'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { CouponList, type CouponWalletProps, useCouponWallet } from './parts'
+import type { WalletCoupon } from './rules'
+import { CouponWalletTicket } from './ticket'
 
-export type { CouponWalletWords } from './coupon-wallet-parts'
+export type { CouponWalletWords } from './parts'
 export type {
   CanCombine,
   CouponSavings,
   WalletCoupon,
-} from './coupon-wallet-rules'
+} from './rules'
 
 export function CouponWallet(settings: CouponWalletProps) {
   const styles = useStyles(createStyles)

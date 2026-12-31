@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import { design } from '../design/design'
-import { CheckboxBox, pickNextChecked } from './checkbox-parts'
+import { design } from '../../design/design/design'
+import { CheckboxBox, pickNextChecked } from './parts'
 
 // The box is called as a plain function, so React's hooks have no renderer.
 vi.mock('react', async function useStillHooks(importReact) {

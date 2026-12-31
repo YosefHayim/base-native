@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-
+import { readDayKey } from '../week-strip/days'
 import {
   findNearestFree,
   findSlotByKey,
@@ -12,8 +12,7 @@ import {
   readDayStep,
   splitIntoRows,
   type TimeSlot,
-} from './time-slots-rules'
-import { readDayKey } from './week-strip-days'
+} from './rules'
 
 const LONDON = 'Europe/London'
 

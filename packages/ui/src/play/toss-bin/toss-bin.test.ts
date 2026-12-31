@@ -8,7 +8,7 @@ import {
   isPulledOut,
   readCrumpleInHand,
   readFlightPose,
-} from './toss-bin-flight'
+} from './flight'
 
 const mouth = { x: 160, y: 300 }
 const farAway = { x: 80, y: 60 }

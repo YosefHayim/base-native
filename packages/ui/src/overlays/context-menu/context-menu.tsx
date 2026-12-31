@@ -1,11 +1,6 @@
-import { useStyles } from '../design/touchmade'
-import {
-  type ContextMenuContentProps,
-  ContextMenuPanel,
-} from './context-menu-parts'
-import { describePanelLooks } from './panel-looks'
-
-export { ContextMenu, ContextMenuTrigger } from './context-menu-parts'
+import { useStyles } from '../../design/touchmade'
+import { describePanelLooks } from '../panel-looks'
+import { type ContextMenuContentProps, ContextMenuPanel } from './parts'
 
 export {
   MenuCheckboxItem as ContextMenuCheckboxItem,
@@ -19,7 +14,8 @@ export {
   MenuSub as ContextMenuSub,
   MenuSubContent as ContextMenuSubContent,
   MenuSubTrigger as ContextMenuSubTrigger,
-} from './panel-menu'
+} from '../panel-menu'
+export { ContextMenu, ContextMenuTrigger } from './parts'
 
 export function ContextMenuContent({
   style,

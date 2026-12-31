@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readTextToSave } from './editable-text-rules'
+import { readTextToSave } from './rules'
 
 const title = {
   savedText: 'Kitchen remodel',

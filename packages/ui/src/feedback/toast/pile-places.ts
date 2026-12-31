@@ -1,4 +1,4 @@
-import type { ToastEdge } from './use-swipe-away'
+import type { ToastEdge } from '../use-swipe-away'
 
 interface PiledToast {
   id: string

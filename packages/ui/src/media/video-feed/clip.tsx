@@ -11,18 +11,22 @@ import {
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
-import { useTappedHearts } from './double-tap-like-touches'
-import { FilmLine } from './video-feed-line'
-import { writeShortCount } from './video-feed-rules'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useFadeScale, useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { FlyingHeart, HEART_RED, HeartPicture } from '../double-tap-like/heart'
+import { useTappedHearts } from '../double-tap-like/touches'
+import { FilmLine } from './line'
+import { writeShortCount } from './rules'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.

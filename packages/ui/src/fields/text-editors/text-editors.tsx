@@ -1,32 +1,32 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { drawFocusRing, TOUCH_SIDE } from '../design/design'
+import { drawFocusRing, TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { EditorField } from './text-editors-field'
-import type { EditorButtonName } from './text-editors-icon'
-import { EditorLinkForm } from './text-editors-link-form'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { EditorField } from './field'
+import type { EditorButtonName } from './icon'
+import { EditorLinkForm } from './link-form'
 import {
   EditorBox,
   EditorButton,
   type TextEditorProps,
   type TextEditorStyleProps,
-} from './text-editors-parts'
-import { TextEditorReading } from './text-editors-reading'
-import { type EditorLevel, useEditorShare } from './text-editors-share'
+} from './parts'
+import { TextEditorReading } from './reading'
+import { type EditorLevel, useEditorShare } from './share'
 
-export type { EditorPicture } from './text-editors-letters'
-export { TextEditorReading } from './text-editors-reading'
+export type { EditorPicture } from './letters'
+export { TextEditorReading } from './reading'
 export type {
   EditorLevel,
   EditorSize,
   EditorToolbarMode,
-} from './text-editors-share'
-export type { EditorWords } from './text-editors-words'
+} from './share'
+export type { EditorWords } from './words'
 
 interface TextEditorToolbarProps {
   style?: StyleProp<ViewStyle>

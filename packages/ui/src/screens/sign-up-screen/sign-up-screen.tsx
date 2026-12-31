@@ -6,18 +6,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { OtherWaysToSignIn } from './other-ways-to-sign-in'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import type { OtherWaysProps } from './screen-other-ways'
-import { SignUpForm } from './sign-up-form'
-import type { SignUpFormProps } from './sign-up-form-parts'
-import { type SignUpWords, useSignUpWords } from './sign-up-screen-words'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { OtherWaysToSignIn } from '../other-ways-to-sign-in'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import type { OtherWaysProps } from '../screen-other-ways'
+import type { SignUpFormProps } from '../sign-up-form/parts'
+import { SignUpForm } from '../sign-up-form/sign-up-form'
+import { type SignUpWords, useSignUpWords } from './words'
 
-export type { SignUpWords } from './sign-up-screen-words'
+export type { SignUpWords } from './words'
 
 interface SignUpScreenProps {
   // Return nothing when it worked, or the problem to show. Its field is

@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { GLIDE, type WordLook, type WordMoveProps } from './rotating-words-move'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { GLIDE, type WordLook, type WordMoveProps } from './move'
 
 export function WordMove({
   children,

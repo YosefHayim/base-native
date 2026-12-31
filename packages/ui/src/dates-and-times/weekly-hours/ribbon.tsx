@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { MINUTES_IN_DAY } from './time-units'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { MINUTES_IN_DAY } from '../time-units'
 import {
   findDayBefore,
   readDayHours,
   readOpenMinutes,
   type WeekDay,
   type WeekHours,
-} from './weekly-hours-rules'
+} from './rules'
 
 interface WeeklyHoursRibbonProps {
   day: WeekDay

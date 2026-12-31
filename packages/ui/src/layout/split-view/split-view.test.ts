@@ -8,7 +8,7 @@ import {
   readDividerPercent,
   readDraggedWidth,
   readKeyWidth,
-} from './split-view-sizes'
+} from './sizes'
 
 const tablet = { viewWidth: 1000, leastListWidth: 240, leastDetailWidth: 320 }
 

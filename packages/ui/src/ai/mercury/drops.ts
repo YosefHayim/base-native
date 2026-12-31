@@ -1,14 +1,9 @@
-import { keepBetween } from '../device/keep-between'
-import { FULL_TURN } from '../motion/angles'
-import {
-  type Drop,
-  drawMetal,
-  EYE_HEIGHT,
-  type MetalPicture,
-} from './mercury-metal'
-import { drawVoiceRings, type VoiceRing } from './mercury-rings'
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+import { keepBetween } from '../../device/keep-between'
+import { FULL_TURN } from '../../motion/angles'
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
+import { type Drop, drawMetal, EYE_HEIGHT, type MetalPicture } from './metal'
+import { drawVoiceRings, type VoiceRing } from './rings'
 
 // A bit of metal: where it lies on the table from the middle, how fast it
 // rolls and how much of all the metal it is.

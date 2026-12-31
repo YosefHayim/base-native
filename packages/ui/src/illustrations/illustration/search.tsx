@@ -1,8 +1,8 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
-import { type Moves, readSwing, readVisit } from './illustration-motion'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from './light'
+import { type Moves, readSwing, readVisit } from './motion'
 import {
   BOARD_SIDE,
   BOARD_TOP,
@@ -17,13 +17,13 @@ import {
   ROW_LINES,
   ROW_PICTURES,
   SHADOW,
-} from './illustration-search-outlines'
+} from './search-outlines'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const HAND = { x: 200, y: 158 }
 

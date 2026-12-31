@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  keepLeavingRows,
-  type RowPlace,
-  readStartingShift,
-} from './gliding-list-places'
+import { keepLeavingRows, type RowPlace, readStartingShift } from './places'
 
 const FIRST_PLACE: RowPlace = {
   left: 0,

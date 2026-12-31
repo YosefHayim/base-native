@@ -1,10 +1,6 @@
-import { moveSpring, type Spring } from '../motion/moving-marker-shape'
-import {
-  type CalendarSpan,
-  isSameCalendarDay,
-  type MonthCell,
-} from './calendar-days'
-import { DAYS_IN_WEEK, MILLISECONDS_IN_DAY } from './time-units'
+import { moveSpring, type Spring } from '../../motion/moving-marker-shape'
+import { DAYS_IN_WEEK, MILLISECONDS_IN_DAY } from '../time-units'
+import { type CalendarSpan, isSameCalendarDay, type MonthCell } from './days'
 
 // Counted in days from the first day of the grid. One day has the length 1.
 export interface RangeStretch {

@@ -2,21 +2,18 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, type StyleProp, View, type ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { copyText } from '../device/copy-text'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { ActionButton } from './reply-actions-button'
-import type { ReplyVote } from './reply-actions-thumb'
-import {
-  englishReplyActionsWords,
-  type ReplyActionsWords,
-} from './reply-actions-words'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { copyText } from '../../device/copy-text'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { ActionButton } from './button'
+import type { ReplyVote } from './thumb'
+import { englishReplyActionsWords, type ReplyActionsWords } from './words'
 
 type ReasonStep = 'closed' | 'asking' | 'answered'
 

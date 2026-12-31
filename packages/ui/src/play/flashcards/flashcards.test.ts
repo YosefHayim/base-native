@@ -6,7 +6,7 @@ import {
   listCardsLeft,
   readKnewFromSide,
   readProgress,
-} from './flashcards-rules'
+} from './rules'
 
 const cardIds = ['bread', 'milk', 'salt', 'egg', 'rice']
 

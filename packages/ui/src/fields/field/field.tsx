@@ -7,8 +7,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   FieldBox,
   FieldErrorNotes,
@@ -16,7 +16,7 @@ import {
   type FieldProps,
   useIsFieldInvalid,
   useNameTheControl,
-} from './field-parts'
+} from './parts'
 
 interface FieldSetProps {
   children: ReactNode

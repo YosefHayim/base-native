@@ -1,5 +1,5 @@
-import { type GlideChange, mixAmounts, mixNumbers } from '../hooks/use-glide'
-import type { DrawnBox } from './chart-boxes'
+import { type GlideChange, mixAmounts, mixNumbers } from '../../hooks/use-glide'
+import type { DrawnBox } from '../chart/boxes'
 
 // Null is a place without a value, which is something else than zero.
 export type HeatValue = number | null

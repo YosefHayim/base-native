@@ -1,4 +1,4 @@
-import type { Language, WeekStart } from '../design/language'
+import type { Language, WeekStart } from '../../design/language'
 
 // Taken from the Unicode week data. Every other country starts on Monday.
 const COUNTRIES_FROM_SUNDAY =

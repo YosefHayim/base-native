@@ -16,27 +16,27 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign, useLanguage, useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import {
+  useDesign,
+  useLanguage,
+  useVibration,
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type CalendarButtonVariant,
   CalendarCaption,
   type CalendarCaptionLayout,
-} from './calendar-caption'
-import type { CellKeyboard } from './calendar-cell'
-import {
-  CalendarDayGrid,
-  CalendarWeekdays,
-  readDayGridSize,
-} from './calendar-day-grid'
+} from './caption'
+import type { CellKeyboard } from './cell'
+import { CalendarDayGrid, CalendarWeekdays, readDayGridSize } from './day-grid'
 import {
   type CalendarMode,
   type CalendarSpan,
@@ -44,14 +44,14 @@ import {
   pickNextRange,
   readMonthStart,
   readOpeningMonth,
-} from './calendar-days'
+} from './days'
 import {
   type CalendarLooks,
   SharedCalendarLooks,
   useCalendarLooks,
-} from './calendar-looks'
-import { CalendarMonthChoices } from './calendar-month-choices'
-import { CalendarPageStack } from './calendar-page-stack'
+} from './looks'
+import { CalendarMonthChoices } from './month-choices'
+import { CalendarPageStack } from './page-stack'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -65,15 +65,15 @@ import {
   readArrowKeyStep,
   turnPage,
   writePageKey,
-} from './calendar-periods'
+} from './periods'
 import {
   type CalendarWords,
   englishCalendarWords,
   readPageWords,
   writePageTitle,
-} from './calendar-words'
+} from './words'
 
-export { CalendarDay, type CalendarDayButtonProps } from './calendar-day-grid'
+export { CalendarDay, type CalendarDayButtonProps } from './day-grid'
 
 interface CalendarBaseProps {
   month?: Date

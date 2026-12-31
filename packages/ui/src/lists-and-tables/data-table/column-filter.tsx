@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
-import { Calendar } from '../dates-and-times/calendar'
-import type { CalendarSpan } from '../dates-and-times/calendar-days'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { TextField } from '../fields/text-field'
-import { CheckMark } from '../icons/check-mark'
-import { Text } from '../words-and-labels/text'
-import { PanelLine, useLineLook } from './data-table-panel'
+import { Calendar } from '../../dates-and-times/calendar/calendar'
+import type { CalendarSpan } from '../../dates-and-times/calendar/days'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { TextField } from '../../fields/text-field/text-field'
+import { CheckMark } from '../../icons/check-mark'
+import { Text } from '../../words-and-labels/text/text'
+import { PanelLine, useLineLook } from './panel'
 import {
   addIds,
   countChoices,
@@ -18,8 +22,8 @@ import {
   readDay,
   removeIds,
   writeDay,
-} from './data-table-rules'
-import { type PreparedColumn, useDataTable } from './data-table-state'
+} from './rules'
+import { type PreparedColumn, useDataTable } from './state'
 
 interface ColumnFilterProps {
   column: PreparedColumn

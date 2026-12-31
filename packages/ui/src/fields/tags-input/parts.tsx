@@ -20,14 +20,14 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text, TextInput } from '../words-and-labels/text'
-import { englishTagsInputWords, type TagsInputWords } from './tags-input-words'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { englishTagsInputWords, type TagsInputWords } from './words'
 
 export interface TagsInputProps {
   label: string

@@ -10,17 +10,17 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { DAYS_IN_WEEK } from '../dates-and-times/time-units'
-import { addDays, readDayKey } from '../dates-and-times/week-strip-days'
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { keepFinger } from '../device/keep-finger'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWeekStart } from '../hooks/use-week-start'
-import { useWords } from '../hooks/use-words'
+import { DAYS_IN_WEEK } from '../../dates-and-times/time-units'
+import { addDays, readDayKey } from '../../dates-and-times/week-strip/days'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { keepFinger } from '../../device/keep-finger'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWeekStart } from '../../hooks/use-week-start'
+import { useWords } from '../../hooks/use-words'
 import {
   listMapWeeks,
   listMonthStarts,
@@ -28,8 +28,8 @@ import {
   readDayFromKey,
   readDayUnderFinger,
   spreadLevels,
-} from './streak-map-weeks'
-import { englishWords, type StreakMapWords } from './streak-map-words'
+} from './weeks'
+import { englishWords, type StreakMapWords } from './words'
 
 export type StreakMapSize = 'sm' | 'md' | 'lg'
 

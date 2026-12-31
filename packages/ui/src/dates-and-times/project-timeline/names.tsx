@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { HEAD_HEIGHT } from './project-timeline-grid'
-import type { TimelineRow, TimelineTask } from './project-timeline-tasks'
-import type { ProjectTimelineWords } from './project-timeline-words'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { HEAD_HEIGHT } from './grid'
+import type { TimelineRow, TimelineTask } from './tasks'
+import type { ProjectTimelineWords } from './words'
 
 export const GROUP_HEIGHT = 36
 export const NARROW_NAME_HEIGHT = 26

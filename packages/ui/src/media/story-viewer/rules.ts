@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { ImageSourcePropType } from 'react-native'
-import type { DrawnPerson } from '../people/people-description'
+import type { DrawnPerson } from '../../people/people-description'
 
 export interface StorySlide {
   id: string

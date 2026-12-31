@@ -9,21 +9,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign, useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useGlide } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { Bubble } from './bubble-choice-bubble'
-import { describeBubble, drawBubbles, mixBubbles } from './bubble-choice-places'
-import {
-  type BubbleChoiceWords,
-  englishBubbleChoiceWords,
-} from './bubble-choice-words'
-import { pressOneOfSeveral } from './chip-group-rules'
+import { useDesign, useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useGlide } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { pressOneOfSeveral } from '../chip-group/rules'
+import { Bubble } from './bubble'
+import { describeBubble, drawBubbles, mixBubbles } from './places'
+import { type BubbleChoiceWords, englishBubbleChoiceWords } from './words'
 
 export interface BubbleChoiceOption {
   value: string

@@ -6,24 +6,20 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/touchmade'
-import { mixPaperTones } from './folded-paper-colors'
-import { createPaper, movePaper } from './folded-paper-motion'
-import {
-  drawPaper,
-  MOST_LAYERS,
-  PAPER_SHEET_SIDE,
-} from './folded-paper-picture'
-import { useLivingPicture } from './use-living-picture'
+import { useDesign } from '../../design/touchmade'
+import { useLivingPicture } from '../use-living-picture'
 import {
   DRAWING_SIDES,
   type DrawingProps,
   VoiceDrawingFrame,
   type VoiceDrawingProps,
-} from './voice-drawing'
+} from '../voice-drawing'
+import { mixPaperTones } from './colors'
+import { createPaper, movePaper } from './motion'
+import { drawPaper, MOST_LAYERS, PAPER_SHEET_SIDE } from './picture'
 
-export type { VoiceOrbSize } from './voice-drawing'
-export type { VoiceOrbState } from './voice-orb-motion'
+export type { VoiceOrbSize } from '../voice-drawing'
+export type { VoiceOrbState } from '../voice-orb/motion'
 
 const paperDrawing = {
   createScene: createPaper,

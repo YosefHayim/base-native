@@ -1,10 +1,6 @@
 import { expect, test } from 'vitest'
 
-import {
-  type ActivityChange,
-  listNewChanges,
-  placeInPile,
-} from './activity-feed-rules'
+import { type ActivityChange, listNewChanges, placeInPile } from './rules'
 
 function makeChange(
   id: string,

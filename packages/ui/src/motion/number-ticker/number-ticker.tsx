@@ -5,15 +5,15 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { type NumberTickerProps, NumberTickerRoot } from './number-ticker-parts'
+} from '../../design/touchmade'
+import { type NumberTickerProps, NumberTickerRoot } from './parts'
 
 export {
   type NumberTickerSize,
   splitIntoPieces,
   useNumberWriter,
   writeWithCommas,
-} from './number-ticker-parts'
+} from './parts'
 
 export function NumberTicker({
   numberEffect = 'roll',

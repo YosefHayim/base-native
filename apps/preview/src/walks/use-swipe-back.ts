@@ -5,7 +5,7 @@ import {
   type GestureResponderEvent,
   type ViewInstance,
 } from 'react-native'
-import { canUseNativeDriver } from 'touchmade/native-driver'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
 
 import type { MovesLike, ScreenMotion } from './screen-movements'
 

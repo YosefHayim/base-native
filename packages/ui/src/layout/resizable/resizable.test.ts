@@ -1,8 +1,7 @@
 import { isValidElement, type ReactNode } from 'react'
 import { describe, expect, test, vi } from 'vitest'
-
+import { ResizableGroupBox } from './parts'
 import { ResizableHandle, ResizablePanel } from './resizable'
-import { ResizableGroupBox } from './resizable-parts'
 
 // The group is called as a plain function here, so state needs no renderer.
 vi.mock('react', async function keepReactWithPlainState(importOriginal) {

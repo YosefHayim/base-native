@@ -1,4 +1,4 @@
-import type { MapSpot } from './places-map-camera'
+import type { MapSpot } from './camera'
 
 const KEY_REACH = 90
 const KEY_REACH_WITH_SHIFT = 270

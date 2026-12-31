@@ -1,5 +1,5 @@
-import { type Bird, type FlockOfBirds, LEADER, SAG_ALONE } from './flock-birds'
-import { type Place, readWireY } from './flock-places'
+import { type Bird, type FlockOfBirds, LEADER, SAG_ALONE } from './birds'
+import { type Place, readWireY } from './places'
 
 // Draws every bird as one filled shape: two bent wings, a head and a tail.
 

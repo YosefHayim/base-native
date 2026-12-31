@@ -1,18 +1,14 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { BLOCK_GAP } from './day-agenda-block'
-import { SharedDayAgendaLooks } from './day-agenda-looks'
-import {
-  type DayAgendaProps,
-  DayAgendaRoot,
-  LABEL_HEIGHT,
-} from './day-agenda-parts'
-import { agendaFirstLineTop } from './day-agenda-places'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { BLOCK_GAP } from './block'
+import { SharedDayAgendaLooks } from './looks'
+import { type DayAgendaProps, DayAgendaRoot, LABEL_HEIGHT } from './parts'
+import { agendaFirstLineTop } from './places'
 
-export type { DayAgendaSize } from './day-agenda-parts'
-export type { AgendaEvent, AgendaVariant } from './day-agenda-places'
-export type { AgendaWords } from './day-agenda-words'
+export type { DayAgendaSize } from './parts'
+export type { AgendaEvent, AgendaVariant } from './places'
+export type { AgendaWords } from './words'
 
 export function DayAgenda(settings: DayAgendaProps) {
   const styles = useStyles(createStyles)

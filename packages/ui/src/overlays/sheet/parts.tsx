@@ -9,13 +9,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useToastRoom } from '../feedback/toast-window'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { WEB_DRAG_LOOK } from './sheet-content'
-import { SharedSheetContext, useSheet, useSheetPanel } from './sheet-shared'
-import { giveWay } from './window-words'
+import { useToastRoom } from '../../feedback/toast/window'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { giveWay } from '../window-words'
+import { WEB_DRAG_LOOK } from './content'
+import { SharedSheetContext, useSheet, useSheetPanel } from './shared'
 
 export interface SheetProps {
   open?: boolean

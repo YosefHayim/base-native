@@ -11,16 +11,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import type { DrawnPerson } from '../people/person-drawing'
-import { pickTileWidth, TILE_WIDTH } from './share-sheet-rules'
-import {
-  englishShareSheetWords,
-  type ShareSheetWords,
-} from './share-sheet-words'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import type { DrawnPerson } from '../../people/person-drawing'
+import { pickTileWidth, TILE_WIDTH } from './rules'
+import { englishShareSheetWords, type ShareSheetWords } from './words'
 
 export interface SharePerson {
   id: string

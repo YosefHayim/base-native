@@ -7,13 +7,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   formatClockTime,
   type JourneyRoute,
@@ -22,13 +22,10 @@ import {
   readArrival,
   readDelay,
   readRoute,
-} from './journey-line-route'
-import {
-  englishJourneyLineWords,
-  type JourneyLineWords,
-} from './journey-line-words'
+} from './route'
+import { englishJourneyLineWords, type JourneyLineWords } from './words'
 
-export type { JourneyStop } from './journey-line-route'
+export type { JourneyStop } from './route'
 
 const GLIDE_MILLISECONDS = 800
 const TIME_WIDTH = 46

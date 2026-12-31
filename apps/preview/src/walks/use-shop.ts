@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { Address } from 'touchmade/address-search'
 import type { CheckedOutCart, CouponAnswer } from 'touchmade/cart-screen'
-import type { CheckoutPayment } from 'touchmade/checkout-payment'
-import type { Coupon } from 'touchmade/coupon-field-rules'
-import type { OrderLine } from 'touchmade/order-summary-sums'
+import type { CheckoutPayment } from 'touchmade/parts/checkout-payment'
+import type { Coupon } from 'touchmade/parts/coupon-field-rules'
+import type { OrderLine } from 'touchmade/parts/order-summary-sums'
 
 import { waitLikeANetwork } from '@/docs/example-apps/example-app'
 

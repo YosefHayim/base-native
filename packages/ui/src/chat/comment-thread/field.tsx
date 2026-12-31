@@ -1,9 +1,13 @@
 import { type ReactNode, useState } from 'react'
 import { type KeyDownEvent, Platform, StyleSheet, View } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
-import { Text, TextInput } from '../words-and-labels/text'
+import { type Design, drawFocusRing } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { ZERO_WIDTH_SPACE } from '../../words-and-labels/characters'
+import { Text, TextInput } from '../../words-and-labels/text/text'
 
 interface CommentFieldProps {
   label: string

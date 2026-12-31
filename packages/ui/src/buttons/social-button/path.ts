@@ -1,4 +1,4 @@
-import { FULL_TURN } from '../motion/angles'
+import { FULL_TURN } from '../../motion/angles'
 
 interface OutlinePlace {
   share: number

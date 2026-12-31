@@ -1,14 +1,14 @@
 import { expect, test } from 'vitest'
 
 import { findHat } from './magician-figure'
-import { pullHem, unfoldCloth } from './tablecloth'
 import {
   findTable,
   pickTableclothStory,
   placeFlyingHat,
   placeMagician,
   placeTower,
-} from './tablecloth-story'
+} from './tablecloth/story'
+import { pullHem, unfoldCloth } from './tablecloth/tablecloth'
 import { findTowerTop } from './tea-tower'
 
 const SCREENS = [

@@ -1,4 +1,4 @@
-import type { LineSignProps } from './line-sign-strokes'
+import type { LineSignProps } from './strokes'
 
 // A browser draws lines itself.
 export function LineSign({ corners, thickness, size, color }: LineSignProps) {

@@ -10,7 +10,7 @@ import {
   startRatingHistory,
   writeAppStoreReviewAddress,
   writeGooglePlayAddress,
-} from './rate-app-rules'
+} from './rules'
 
 const FIRST_DAY = new Date('2027-01-04T09:00:00Z')
 

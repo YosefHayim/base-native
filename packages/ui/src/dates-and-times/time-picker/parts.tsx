@@ -5,19 +5,19 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { type TimeFieldLooks, TimeInput } from './time-picker-input'
-import { readClockTime, writeClockTime } from './time-picker-rules'
-import { TimeWheels } from './time-picker-wheels'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { type TimeFieldLooks, TimeInput } from './input'
+import { readClockTime, writeClockTime } from './rules'
+import { TimeWheels } from './wheels'
 import {
   type Clock,
   englishTimePickerWords,
   type TimePickerWords,
   useTimeFormat,
-} from './time-picker-words'
+} from './words'
 
 export interface TimePickerProps {
   label: string

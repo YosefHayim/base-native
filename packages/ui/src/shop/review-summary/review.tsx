@@ -1,11 +1,15 @@
 import { StyleSheet, View } from 'react-native'
-import { RatingStars } from '../choices/rating-stars'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { HighlightText } from '../words-and-labels/highlight-text'
-import { ShowMore } from '../words-and-labels/show-more'
-import { Text } from '../words-and-labels/text'
-import type { StarCount } from './review-summary-rules'
+import { RatingStars } from '../../choices/rating-stars/rating-stars'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { HighlightText } from '../../words-and-labels/highlight-text/highlight-text'
+import { ShowMore } from '../../words-and-labels/show-more/show-more'
+import { Text } from '../../words-and-labels/text/text'
+import type { StarCount } from './rules'
 
 export interface Review {
   id: string

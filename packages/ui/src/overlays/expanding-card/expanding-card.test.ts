@@ -6,7 +6,7 @@ import {
   pickOpenCard,
   pickWordGrowth,
   shouldCloseAfterPull,
-} from './expanding-card-travel'
+} from './travel'
 
 const phone = { width: 390, height: 844 }
 const desktop = { width: 1440, height: 900 }

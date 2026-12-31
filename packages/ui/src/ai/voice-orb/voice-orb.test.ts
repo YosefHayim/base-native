@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { pickStateAfterPress } from './voice-drawing'
+import { pickStateAfterPress } from '../voice-drawing'
 import {
   limitLevel,
   pickLevelMilliseconds,
@@ -10,7 +10,7 @@ import {
   pickShares,
   type VoiceOrbState,
   WOVEN_SIZE,
-} from './voice-orb-motion'
+} from './motion'
 
 const states: readonly VoiceOrbState[] = [
   'idle',

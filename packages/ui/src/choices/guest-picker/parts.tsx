@@ -2,10 +2,10 @@
 import { useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 import {
   type BroughtRooms,
   changeAge,
@@ -19,12 +19,12 @@ import {
   readChosenRooms,
   readGuestBounds,
   TWO_ADULTS,
-} from './guest-picker-rules'
+} from './rules'
 import {
   englishGuestPickerWords,
   type GuestPickerWords,
   writeGuestSummary,
-} from './guest-picker-words'
+} from './words'
 
 export interface GuestPickerProps {
   value?: Guests

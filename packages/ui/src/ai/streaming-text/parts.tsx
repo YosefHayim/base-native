@@ -2,7 +2,7 @@
 import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
   countReadyWords,
   moveFlow,
@@ -10,7 +10,7 @@ import {
   type StreamingTextStatus,
   splitWords,
   type WordFlow,
-} from './streaming-text-pace'
+} from './pace'
 
 export type StreamingTextSize = 'sm' | 'md' | 'lg'
 

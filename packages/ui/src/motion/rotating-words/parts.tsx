@@ -18,16 +18,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { SharedDirection } from '../design/shared-direction'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useIsOnScreen } from '../illustrations/illustration-on-screen'
-import { Text } from '../words-and-labels/text'
-import { pickPhoneDirection } from './moving-number'
-import { readTextDirection } from './moving-number-text'
-import { RESTING_LOOK } from './rotating-words-move'
-import { WordMove } from './rotating-words-moving'
+import { useDesign } from '../../design/design-provider'
+import { SharedDirection } from '../../design/shared-direction'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useIsOnScreen } from '../../illustrations/illustration/on-screen'
+import { Text } from '../../words-and-labels/text/text'
+import { pickPhoneDirection } from '../moving-number/moving-number'
+import { readTextDirection } from '../moving-number/text'
+import { RESTING_LOOK } from './move'
+import { WordMove } from './moving'
 import {
   type PiecePlace,
   pickNextWord,
@@ -37,7 +37,7 @@ import {
   type SentencePiece,
   splitSentence,
   writeSpokenSentence,
-} from './rotating-words-sentence'
+} from './sentence'
 
 export type RotatingWordsSize = 'sm' | 'md' | 'lg'
 export type RotatingWordsEffect = 'rise' | 'fade'

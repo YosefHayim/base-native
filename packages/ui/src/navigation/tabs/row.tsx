@@ -8,25 +8,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useArrowKeys } from '../hooks/use-arrow-keys'
+import { useArrowKeys } from '../../hooks/use-arrow-keys'
 import {
   type MarkerChoices,
   useMarkerChoices,
-} from '../hooks/use-marker-choices'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { MarkerLane } from '../motion/moving-marker'
-import type { MarkerFrame } from '../motion/moving-marker-shape'
-import { useIsDropShown } from './tab-drop'
-import { TabsLane } from './tabs-lane'
-import { pickLaneLook, pickTabsLook } from './tabs-list-look'
-import {
-  SwipedTabsMarker,
-  type TabsListVariant,
-  TabsMarker,
-} from './tabs-marker'
-import type { PageSide, TabListSize } from './tabs-opening'
-import { type TabsListProps, type TabsOrientation, useTabs } from './tabs-parts'
-import { DrawnInDrop, SharedTabsList } from './tabs-share'
+} from '../../hooks/use-marker-choices'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { MarkerLane } from '../../motion/moving-marker'
+import type { MarkerFrame } from '../../motion/moving-marker-shape'
+import { useIsDropShown } from '../tab-drop'
+import { TabsLane } from './lane'
+import { pickLaneLook, pickTabsLook } from './list-look'
+import { SwipedTabsMarker, type TabsListVariant, TabsMarker } from './marker'
+import type { PageSide, TabListSize } from './opening'
+import { type TabsListProps, type TabsOrientation, useTabs } from './parts'
+import { DrawnInDrop, SharedTabsList } from './share'
 
 interface TabsRowProps extends TabsListProps {
   variant: TabsListVariant

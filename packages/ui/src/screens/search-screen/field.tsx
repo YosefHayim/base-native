@@ -8,13 +8,21 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing, TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
-import { Text, TextInput } from '../words-and-labels/text'
-import type { SearchFilter } from './search-screen-rules'
+import {
+  type Design,
+  drawFocusRing,
+  TOUCH_SIDE,
+} from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { SearchIcon } from '../../icons/single/search-glyph'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import type { SearchFilter } from './rules'
 
 interface SearchScreenFieldProps {
   typed: string

@@ -1,9 +1,9 @@
-import { DrawnIcon } from './drawn-icon'
-import { type IconName, readIconDefinition } from './icon-registry'
-import type { DrawnIconProps } from './icon-shapes'
+import { DrawnIcon } from '../drawn-icon'
+import { type IconName, readIconDefinition } from './registry'
+import type { DrawnIconProps } from './shapes'
 
-export type { IconGroup, IconName } from './icon-registry'
-export { listIconGroups, listIconNames } from './icon-registry'
+export type { IconGroup, IconName } from './registry'
+export { listIconGroups, listIconNames } from './registry'
 
 export interface IconProps extends DrawnIconProps {
   name: IconName

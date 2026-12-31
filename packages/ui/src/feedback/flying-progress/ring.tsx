@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { StyleSheet } from 'react-native'
 import Svg, { Circle, G } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useSpring } from '../hooks/use-spring'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
+import { useDesign } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useSpring } from '../../hooks/use-spring'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
 
 interface ProgressRingProps {
   // From 0 to 100, or null while nobody knows.

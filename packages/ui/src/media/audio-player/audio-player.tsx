@@ -5,28 +5,28 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ListIcon } from '../icons/single/list-glyph'
-import { Text } from '../words-and-labels/text'
-import { AudioPlayerChapters } from './audio-player-chapters'
-import { PlayPauseMark, SkipMark, TrackMark } from './audio-player-marks'
+} from '../../design/touchmade'
+import { ListIcon } from '../../icons/single/list-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { AudioPlayerChapters } from './chapters'
+import { PlayPauseMark, SkipMark, TrackMark } from './marks'
 import {
   AudioButton,
   type AudioPlayerProps,
   TurningButton,
   useAudioPlayer,
-} from './audio-player-parts'
+} from './parts'
 import {
   BUTTON_GAP,
   BUTTON_SIDE,
   formatPlayTime,
   PLAY_SIDE,
   SIDE_REACH,
-} from './audio-player-rules'
-import { AudioPlayerVolume } from './audio-player-volume'
-import { AudioPlayerWave, PlayingDirection } from './audio-player-wave'
+} from './rules'
+import { AudioPlayerVolume } from './volume'
+import { AudioPlayerWave, PlayingDirection } from './wave'
 
-export type { AudioChapter } from './audio-player-rules'
+export type { AudioChapter } from './rules'
 
 export function AudioPlayer(settings: AudioPlayerProps) {
   const {

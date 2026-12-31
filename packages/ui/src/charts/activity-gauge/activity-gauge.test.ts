@@ -7,7 +7,7 @@ import {
   readRingRadius,
   writeRingDash,
   writeSpokenGauge,
-} from './activity-gauge-rules'
+} from './rules'
 
 const walk = { amount: 180, label: 'Walk', maximum: 240 }
 

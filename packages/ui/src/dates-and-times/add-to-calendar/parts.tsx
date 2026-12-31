@@ -8,28 +8,25 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { ButtonStatus } from '../buttons/status-button'
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { ButtonStatus } from '../../buttons/status-button/status-button'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   type CalendarChoice,
   listShownCalendars,
   type ShownCalendar,
-} from './add-to-calendar-choices'
+} from './choices'
 import {
   canBeSaved,
   type EventForCalendar,
   writeCalendarFile,
   writeFileName,
-} from './add-to-calendar-file'
-import { writeCalendarLink } from './add-to-calendar-links'
-import { CalendarMenu } from './add-to-calendar-menu'
-import { canOpenFile, openCalendarFile } from './add-to-calendar-open'
-import {
-  type AddToCalendarWords,
-  englishAddToCalendarWords,
-} from './add-to-calendar-words'
+} from './file'
+import { writeCalendarLink } from './links'
+import { CalendarMenu } from './menu'
+import { canOpenFile, openCalendarFile } from './open'
+import { type AddToCalendarWords, englishAddToCalendarWords } from './words'
 
 export type AddToCalendarVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
 export type AddToCalendarSize = 'sm' | 'md' | 'lg'

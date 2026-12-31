@@ -1,11 +1,11 @@
-import type { ScreenBox } from './day-agenda-drag'
+import type { ScreenBox } from '../day-agenda/drag'
 import {
   type AgendaEvent,
   type AgendaTimes,
   changeTimes,
   placeEvents,
   snapToStep,
-} from './day-agenda-places'
+} from '../day-agenda/places'
 
 export interface HourTask {
   id: string

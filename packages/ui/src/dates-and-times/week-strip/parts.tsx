@@ -17,23 +17,22 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWeekStart } from '../hooks/use-week-start'
-import { useWords } from '../hooks/use-words'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Text } from '../words-and-labels/text'
-import { DAYS_IN_WEEK } from './time-units'
-import type { createStyles } from './week-strip'
+import { useVibration } from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWeekStart } from '../../hooks/use-week-start'
+import { useWords } from '../../hooks/use-words'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { DAYS_IN_WEEK } from '../time-units'
 import {
   addDays,
   hasAllowedDay,
@@ -42,9 +41,10 @@ import {
   pickCaptionDay,
   readDayKey,
   startOfWeek,
-} from './week-strip-days'
-import { useWeekSwipe } from './week-strip-swipe'
-import { englishWords, type WeekStripWords } from './week-strip-words'
+} from './days'
+import { useWeekSwipe } from './swipe'
+import type { createStyles } from './week-strip'
+import { englishWords, type WeekStripWords } from './words'
 
 export interface WeekStripMark {
   date: Date

@@ -1,19 +1,19 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Button } from '../../buttons/button/button'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type RankedListProps,
   RankedListRoot,
   RankedRowAmount,
   RankedRowBar,
   RankedRowPress,
-} from './ranked-list-parts'
+} from './parts'
 
-export type { RankedListRow } from './ranked-list-rules'
-export type { RankedListWords } from './ranked-list-words'
+export type { RankedListRow } from './rules'
+export type { RankedListWords } from './words'
 
 // The name keeps its room, and longer amounts are written smaller.
 const WIDEST_AMOUNTS = 0.5

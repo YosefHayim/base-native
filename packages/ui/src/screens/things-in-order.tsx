@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { CopyButton } from '../buttons/copy-button'
+import { CopyButton } from '../buttons/copy-button/copy-button'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import type { CopyForApp } from '../device/copy-text'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   type OrderTrackingWords,
   useTrackingWords,
-} from './order-tracking-screen-words'
+} from './order-tracking-screen/words'
 
 export interface TrackedThing {
   id: string

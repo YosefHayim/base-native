@@ -8,8 +8,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
 import {
   type CropShapes,
   type CropView,
@@ -17,7 +17,7 @@ import {
   mixViews,
   placePhoto,
   readCoverShare,
-} from './image-cropper-crop'
+} from './crop'
 
 export interface CropPicture {
   source?: ImageSourcePropType | undefined

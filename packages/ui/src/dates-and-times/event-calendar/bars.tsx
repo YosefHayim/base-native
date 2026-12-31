@@ -7,11 +7,17 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { type EventTools, useEventHandle } from './event-calendar-handle'
-import { type EventBar, limitBars, placeBars } from './event-calendar-places'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import {
+  type Carry,
+  type CarryHandle,
+  type CarryTouches,
+  useCarry,
+} from '../event-carry'
+import { type EventTools, useEventHandle } from './handle'
+import { type EventBar, limitBars, placeBars } from './places'
 import {
   type CalendarEvent,
   countDaysBetween,
@@ -19,13 +25,7 @@ import {
   isDayLong,
   moveEvent,
   readLastDay,
-} from './event-calendar-times'
-import {
-  type Carry,
-  type CarryHandle,
-  type CarryTouches,
-  useCarry,
-} from './event-carry'
+} from './times'
 
 interface EventBarsProps {
   events: readonly CalendarEvent[]

@@ -1,6 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { describePanelLooks } from '../panel-looks'
+import { PanelWords } from '../panel-row'
 import {
   type DropdownMenuContentProps,
   DropdownMenuOpener,
@@ -8,9 +10,7 @@ import {
   type DropdownMenuProps,
   DropdownMenuState,
   type DropdownMenuTriggerProps,
-} from './dropdown-menu-parts'
-import { describePanelLooks } from './panel-looks'
-import { PanelWords } from './panel-row'
+} from './parts'
 
 export {
   MenuCheckboxItem as DropdownMenuCheckboxItem,
@@ -24,7 +24,7 @@ export {
   MenuSub as DropdownMenuSub,
   MenuSubContent as DropdownMenuSubContent,
   MenuSubTrigger as DropdownMenuSubTrigger,
-} from './panel-menu'
+} from '../panel-menu'
 
 export function DropdownMenu({
   children,

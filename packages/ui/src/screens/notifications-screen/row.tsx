@@ -8,31 +8,31 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { Icon } from '../icons/icon'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { EllipsisIcon } from '../icons/single/ellipsis-glyph'
-import { Entrance } from '../motion/entrance'
-import { Avatar, AvatarImage } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
-import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { Icon } from '../../icons/icon/icon'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { EllipsisIcon } from '../../icons/single/ellipsis-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Avatar, AvatarImage } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import { type InboxAction, InboxSwipe } from '../inbox-screen/swipe'
 import {
   type AppNotification,
   findAnswer,
   type NotificationAction,
   waitsForAnswer,
   writeNotificationTime,
-} from './notifications-rules'
-import type { NotificationsWords } from './notifications-screen-words'
+} from '../notifications-rules'
+import type { NotificationsWords } from './words'
 
 export type AnswerNotification = (
   notificationId: string,

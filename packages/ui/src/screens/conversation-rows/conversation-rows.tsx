@@ -1,19 +1,16 @@
 import { FlatList, ScrollView, StyleSheet, View } from 'react-native'
 
-import { prepareStyles, useStyles } from '../design/touchmade'
-import { Skeleton } from '../feedback/skeleton'
-import {
-  type ConversationRowsProps,
-  useConversationRows,
-} from './conversation-rows-parts'
-import type { InboxConversation } from './inbox-conversations'
+import { prepareStyles, useStyles } from '../../design/touchmade'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import type { InboxConversation } from '../inbox-conversations'
 import {
   INBOX_FACE_SIDE,
   INBOX_SIDE_GAP,
   InboxRow,
   InboxSearch,
-} from './inbox-screen-row'
-import { useInboxWords } from './inbox-screen-words'
+} from '../inbox-screen/row'
+import { useInboxWords } from '../inbox-screen/words'
+import { type ConversationRowsProps, useConversationRows } from './parts'
 
 const ROWS_ON_ONE_SCREEN = 12
 const LOADING_WIDTHS = [212, 168, 236, 190, 148, 224, 176] as const

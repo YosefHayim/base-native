@@ -1,7 +1,7 @@
 import { Path } from 'react-native-svg'
-import { LIGHT } from '../design/light-and-shade'
-import type { EyeShape } from './people-description'
-import { EYE_WHITE, IRIS_EDGE } from './people-ink-colors'
+import { LIGHT } from '../../design/light-and-shade'
+import type { EyeShape } from '../people-description'
+import { EYE_WHITE, IRIS_EDGE } from './colors'
 import {
   CLOSED_LID_LINES,
   type EyeDrawing,
@@ -9,8 +9,8 @@ import {
   fitToEye,
   LASHES,
   NEAR_EYE,
-} from './people-ink-face'
-import type { PartProps } from './people-ink-parts'
+} from './face'
+import type { PartProps } from './parts'
 import {
   drawCircle,
   drawPenLine,
@@ -18,7 +18,7 @@ import {
   drawShape,
   type PenLine,
   type Point,
-} from './people-ink-pen'
+} from './pen'
 
 export function Eyes(props: PartProps) {
   return (

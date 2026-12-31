@@ -1,4 +1,4 @@
-import { MISSING_AMOUNT } from './chart-amounts'
+import { MISSING_AMOUNT } from '../chart/amounts'
 
 export interface FunnelStep {
   name: string

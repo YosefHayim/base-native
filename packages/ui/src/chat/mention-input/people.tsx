@@ -10,14 +10,14 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { Avatar, AvatarImage } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
-import type { MentionPerson } from './mention-input-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { Avatar, AvatarImage } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import type { MentionPerson } from './rules'
 
 interface PeopleListProps {
   people: readonly MentionPerson[]

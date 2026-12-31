@@ -9,15 +9,15 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   type PriceHandle,
   type PriceRangeValue,
   readActionSteps,
-} from './price-range-rules'
+} from './rules'
 
 interface RangeHandleProps {
   handle: PriceHandle

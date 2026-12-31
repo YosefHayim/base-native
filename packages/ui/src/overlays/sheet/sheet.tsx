@@ -5,10 +5,11 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { Text } from '../words-and-labels/text'
-import { SheetBodyArea, type SheetBodyProps } from './sheet-body'
+} from '../../design/touchmade'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { giveWayFirst, WindowWords } from '../window-words'
+import { SheetBodyArea, type SheetBodyProps } from './body'
 import {
   type SheetCloseProps,
   SheetCloser,
@@ -16,7 +17,7 @@ import {
   SheetDimArea,
   type SheetOverlayProps,
   SheetWindow,
-} from './sheet-content'
+} from './content'
 import {
   SheetDragArea,
   SheetFooterArea,
@@ -25,10 +26,9 @@ import {
   type SheetPartProps,
   type SheetTriggerProps,
   type SheetWordsProps,
-} from './sheet-parts'
-import { giveWayFirst, WindowWords } from './window-words'
+} from './parts'
 
-export { Sheet } from './sheet-parts'
+export { Sheet } from './parts'
 
 export function SheetTrigger({ style, ...settings }: SheetTriggerProps) {
   const styles = useStyles(createStyles)

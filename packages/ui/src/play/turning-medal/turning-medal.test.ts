@@ -7,7 +7,7 @@ import {
   pickStopHalfTurns,
   readSide,
   readVisibleSide,
-} from './turning-medal-rules'
+} from './rules'
 
 function land(at: number, speed: number) {
   return pickLandingHalfTurns({ at, speed })

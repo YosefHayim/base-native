@@ -1,4 +1,4 @@
-import type { Direction } from '../design/direction'
+import type { Direction } from '../../design/direction'
 import type { BillShares } from './bill-splitter'
 
 // Every amount here is a whole number of cents, so no cent can get lost.

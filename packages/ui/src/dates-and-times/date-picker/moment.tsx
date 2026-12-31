@@ -1,24 +1,24 @@
 import { useRef, useState } from 'react'
 import { View, type ViewInstance } from 'react-native'
-import { useWords } from '../hooks/use-words'
-import { Calendar } from './calendar'
-import { DayField } from './date-picker-day-field'
-import { FloatingCalendar } from './date-picker-floating-calendar'
-import { useDatePickerLooks } from './date-picker-looks'
+import { useWords } from '../../hooks/use-words'
+import { Calendar } from '../calendar/calendar'
+import { TimeField } from '../time-picker/field'
+import { TimeWheels } from '../time-picker/wheels'
+import {
+  type Clock,
+  englishTimePickerWords,
+  useTimeFormat,
+} from '../time-picker/words'
+import { DayField } from './day-field'
+import { FloatingCalendar } from './floating-calendar'
+import { useDatePickerLooks } from './looks'
 import {
   type DateLimits,
   joinDayAndTime,
   readTimeLimits,
   readTimeOfDay,
-} from './date-picker-rules'
-import type { AllDatePickerWords } from './date-picker-words'
-import { TimeField } from './time-picker-field'
-import { TimeWheels } from './time-picker-wheels'
-import {
-  type Clock,
-  englishTimePickerWords,
-  useTimeFormat,
-} from './time-picker-words'
+} from './rules'
+import type { AllDatePickerWords } from './words'
 
 interface MomentFieldsProps {
   mode: 'time' | 'date-time'

@@ -5,7 +5,7 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   ConfirmSliderMark,
   ConfirmSliderPlate,
@@ -14,7 +14,7 @@ import {
   ConfirmSliderTrack,
   ConfirmSliderTrackWords,
   type ConfirmSliderVariant,
-} from './confirm-slider-parts'
+} from './parts'
 
 export {
   type ConfirmSliderGesture,
@@ -22,7 +22,7 @@ export {
   isFarEnough,
   isScreenReaderClick,
   readSlideProgress,
-} from './confirm-slider-parts'
+} from './parts'
 
 export function ConfirmSlider(settings: ConfirmSliderProps) {
   const design = useDesign()

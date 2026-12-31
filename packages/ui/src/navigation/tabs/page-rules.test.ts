@@ -6,7 +6,7 @@ import {
   listPagesToOpen,
   readPagePosition,
   readScrollOfPage,
-} from './tabs-page-rules'
+} from './page-rules'
 
 const leftToRight = { pageCount: 4, pageWidth: 300, isRightToLeft: false }
 const rightToLeft = { pageCount: 4, pageWidth: 300, isRightToLeft: true }

@@ -1,16 +1,20 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import { Button } from '../buttons/button'
-import { Switch } from '../choices/switch'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Text } from '../words-and-labels/text'
-import type { TimeFormat } from './time-picker-words'
-import { WeeklyHoursCopy } from './weekly-hours-copy'
-import { WeeklyHoursFields } from './weekly-hours-fields'
-import { WeeklyHoursRibbon } from './weekly-hours-ribbon'
+import { Button } from '../../buttons/button/button'
+import { Switch } from '../../choices/switch/switch'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../../icons/single/chevron-up-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import type { TimeFormat } from '../time-picker/words'
+import { WeeklyHoursCopy } from './copy'
+import { WeeklyHoursFields } from './fields'
+import { WeeklyHoursRibbon } from './ribbon'
 import {
   closesOnNextDay,
   findNextDay,
@@ -22,12 +26,8 @@ import {
   suggestMoreHours,
   type WeekDay,
   type WeekHours,
-} from './weekly-hours-rules'
-import {
-  type WeeklyHoursWords,
-  writeDayName,
-  writeHours,
-} from './weekly-hours-words'
+} from './rules'
+import { type WeeklyHoursWords, writeDayName, writeHours } from './words'
 
 interface WeeklyHoursDayProps {
   day: WeekDay

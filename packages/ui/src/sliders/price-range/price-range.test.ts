@@ -10,7 +10,7 @@ import {
   readNextPrice,
   readTypedPrice,
   settleRange,
-} from './price-range-rules'
+} from './rules'
 
 const scale = { min: 40, max: 440, step: 10 }
 

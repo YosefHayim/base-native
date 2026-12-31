@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { placeToasts, readSpreadHeight } from './toast-pile-places'
+import { placeToasts, readSpreadHeight } from './pile-places'
 
 const pile = {
   toasts: [

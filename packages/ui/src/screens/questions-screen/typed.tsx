@@ -5,16 +5,20 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Icon } from '../icons/icon'
-import { TextInput } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Icon } from '../../icons/icon/icon'
+import { TextInput } from '../../words-and-labels/text/text'
 import {
   keepInRange,
   type NumberQuestion,
   readTypedNumber,
   type TextQuestion,
-} from './questions-screen-rules'
+} from './rules'
 
 interface TextAnswerProps {
   question: TextQuestion

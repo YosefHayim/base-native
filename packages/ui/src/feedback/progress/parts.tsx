@@ -9,12 +9,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { keepBetween } from '../device/keep-between'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { keepBetween } from '../../device/keep-between'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 
 interface ProgressBarProps {
   label?: string

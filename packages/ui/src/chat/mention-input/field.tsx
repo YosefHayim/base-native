@@ -10,12 +10,16 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
-import { Text, TextInput } from '../words-and-labels/text'
-import { listPieces, type MentionMessage } from './mention-input-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { ZERO_WIDTH_SPACE } from '../../words-and-labels/characters'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { listPieces, type MentionMessage } from './rules'
 
 // React Native's styles leave out caretColor. React Native Web gives it to the
 // browser, so the cursor stays seen while the words are see-through.

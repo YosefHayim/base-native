@@ -1,4 +1,4 @@
-import type { SavedCardsRowWords } from './saved-cards-row'
+import type { SavedCardsRowWords } from './row'
 
 export interface SavedCardsWords extends SavedCardsRowWords {
   // Over the cards, unless they have their own label.
@@ -13,7 +13,7 @@ export interface SavedCardsWords extends SavedCardsRowWords {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     savedCards: SavedCardsWords
   }

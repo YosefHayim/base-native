@@ -14,19 +14,23 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { keepBetween } from '../device/keep-between'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { keepBetween } from '../../device/keep-between'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type PeekBlockSize,
   type PeekLine,
   type PeekPoint,
   readLensFocus,
   writeWordWithSpace,
-} from './peek-words'
+} from './words'
 
 interface LensRoom {
   blockSize: PeekBlockSize

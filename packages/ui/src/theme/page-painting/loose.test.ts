@@ -1,12 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-
+import { type LooseNotes, narrowNotes, noteCard, noteContent } from './loose'
 import type { PagePart, PartBox } from './page-painting'
-import {
-  type LooseNotes,
-  narrowNotes,
-  noteCard,
-  noteContent,
-} from './page-painting-loose'
 
 const WINDOW: PartBox = { left: 0, top: 0, width: 390, height: 844 }
 

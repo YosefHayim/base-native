@@ -1,9 +1,9 @@
 import { Ellipse, Path } from 'react-native-svg'
 
-import { MOUTH_OUTLINES } from './people-soft-face'
-import { paintWith } from './people-soft-paints'
-import type { PartProps } from './people-soft-parts'
-import type { SoftPerson } from './people-soft-person'
+import { MOUTH_OUTLINES } from './face'
+import { paintWith } from './paints'
+import type { PartProps } from './parts'
+import type { SoftPerson } from './person'
 
 // The mouth opens down from this line.
 export const MOUTH_LINE = 144

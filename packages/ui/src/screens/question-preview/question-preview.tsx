@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
-import { prepareStyles, useStyles } from '../design/touchmade'
-import { PreviewRoom } from './question-preview-parts'
+import { prepareStyles, useStyles } from '../../design/touchmade'
+import { PreviewRoom } from './parts'
 
 interface QuestionPreviewProps {
   // Your small picture of the app. Without it, nothing is shown.

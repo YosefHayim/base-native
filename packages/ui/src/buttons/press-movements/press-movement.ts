@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
-import type { ButtonTouch } from '../button-touch'
+import type { ButtonTouch } from '../button/touch'
 
 // What a button tells its movement. A movement is one component in one file: it
 // draws the plate, puts the icon and the label on it, and moves them. The button

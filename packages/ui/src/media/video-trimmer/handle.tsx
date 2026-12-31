@@ -9,19 +9,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { FILM_HEIGHT, writePercent } from './video-trimmer-film'
-import {
-  readShare,
-  type TrimHandle,
-  type TrimRange,
-  writeTime,
-} from './video-trimmer-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { FILM_HEIGHT, writePercent } from './film'
+import { readShare, type TrimHandle, type TrimRange, writeTime } from './rules'
 
 interface MovableProps {
   label: string

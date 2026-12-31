@@ -7,11 +7,11 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { LIGHT } from '../design/light-and-shade'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
-import { GLOSS_PACE, GLOSS_REACH } from './developing-photo-time'
+import { LIGHT } from '../../design/light-and-shade'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
+import { GLOSS_PACE, GLOSS_REACH } from './time'
 
 interface DevelopingLayersProps {
   // 0 while nothing has come up, 1 when the picture is finished.

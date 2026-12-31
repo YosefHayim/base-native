@@ -1,13 +1,17 @@
 import { useMemo, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { useDesign, useLanguage } from '../design/design-provider'
-import type { WeekStart } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
-import { Text } from '../words-and-labels/text'
-import { CalendarCell, type CellKeyboard } from './calendar-cell'
+import type { Design } from '../../design/design/design'
+import { useDesign, useLanguage } from '../../design/design-provider'
+import type { WeekStart } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import {
+  TravellingMarkRoom,
+  useMarkStop,
+} from '../../motion/travelling-mark/travelling-mark'
+import { Text } from '../../words-and-labels/text/text'
+import { DAYS_IN_WEEK } from '../time-units'
+import { CalendarCell, type CellKeyboard } from './cell'
 import {
   type CalendarDayFlags,
   type CalendarMode,
@@ -16,21 +20,16 @@ import {
   listMonthWeeks,
   type MonthCell,
   readCalendarDayFlags,
-} from './calendar-days'
-import { useCalendarLooks } from './calendar-looks'
-import {
-  type CalendarLimits,
-  isPeriodAllowed,
-  writePeriodKey,
-} from './calendar-periods'
-import { CalendarRangeBand } from './calendar-range-band'
+} from './days'
+import { useCalendarLooks } from './looks'
+import { type CalendarLimits, isPeriodAllowed, writePeriodKey } from './periods'
+import { CalendarRangeBand } from './range-band'
 import {
   canRangeGrow,
   type RangeStretch,
   readRangeStretch,
   readShownDays,
-} from './calendar-range-places'
-import { DAYS_IN_WEEK } from './time-units'
+} from './range-places'
 
 interface CalendarDayGridProps {
   month: Date

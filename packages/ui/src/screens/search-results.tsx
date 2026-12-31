@@ -14,11 +14,11 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { SearchIcon } from '../icons/single/search-glyph'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { markFoundWords } from './help-search'
-import { SearchResults as ResultGroups } from './search-screen-results'
-import { countResults, type SearchAnswer } from './search-screen-rules'
-import { type SearchWords, useSearchWords } from './search-screen-words'
+import { SearchResults as ResultGroups } from './search-screen/results'
+import { countResults, type SearchAnswer } from './search-screen/rules'
+import { type SearchWords, useSearchWords } from './search-screen/words'
 
 interface SearchResultsProps {
   answer: SearchAnswer

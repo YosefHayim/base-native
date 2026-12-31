@@ -8,7 +8,7 @@ import {
   readPlaceAtRest,
   readPlaceOnWay,
   readSeenPlace,
-} from './flying-picture-way'
+} from './way'
 
 const phone = { width: 400, height: 800 }
 

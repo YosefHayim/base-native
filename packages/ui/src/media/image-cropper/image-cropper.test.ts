@@ -15,7 +15,7 @@ import {
   turnView,
   zoomFromMiddle,
   zoomView,
-} from './image-cropper-crop'
+} from './crop'
 
 const squareOnWide = { photoRatio: 3 / 2, frameRatio: 1, maxZoom: 4 }
 const widest = createWidestView(squareOnWide)

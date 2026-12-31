@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   PunchCardHoles,
   PunchCardLeft,
@@ -8,10 +8,10 @@ import {
   PunchCardReward,
   PunchCardRoot,
   PunchCardTitle,
-} from './punch-card-parts'
+} from './parts'
 
-export type { PunchHole } from './punch-card-rules'
-export type { PunchCardWords } from './punch-card-words'
+export type { PunchHole } from './rules'
+export type { PunchCardWords } from './words'
 
 export function PunchCard(settings: PunchCardProps) {
   const styles = useStyles(createStyles)

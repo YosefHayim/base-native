@@ -9,24 +9,24 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import type { Design } from '../design/design'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
+} from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ApprovalRisk,
   type ApprovalWords,
   hasSlidAway,
   pickHoldMilliseconds,
-} from './approval-card-rules'
+} from './rules'
 
 interface HoldButtonProps {
   // Everything the card asks, in one text that changes when the words do.

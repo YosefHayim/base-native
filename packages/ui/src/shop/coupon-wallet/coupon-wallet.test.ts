@@ -5,7 +5,7 @@ import {
   readCouponAnswer,
   sortByEnd,
   type WalletCoupon,
-} from './coupon-wallet-rules'
+} from './rules'
 
 const today = new Date(2027, 2, 9)
 

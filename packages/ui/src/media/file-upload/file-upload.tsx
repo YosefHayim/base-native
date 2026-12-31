@@ -5,11 +5,11 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { FileIcon } from '../icons/file-icon'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { FileIcon } from '../../icons/file-icon/file-icon'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ArrivalLine,
   type FileUploadProps,
@@ -20,14 +20,14 @@ import {
   UploadRemoveButton,
   UploadRetryButton,
   UploadStatusText,
-} from './file-upload-parts'
+} from './parts'
 
 export {
   readByteLabel,
   readShownProgress,
   type UploadFile,
   type UploadStatus,
-} from './file-upload-parts'
+} from './parts'
 
 export function FileUpload({
   prompt,

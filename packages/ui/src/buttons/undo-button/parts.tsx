@@ -18,29 +18,29 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { readTickDelay, readTimeLeft } from '../dates-and-times/countdown'
-import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
-import { TOUCH_SIDE } from '../design/design'
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance } from '../motion/entrance'
+import {
+  readTickDelay,
+  readTimeLeft,
+} from '../../dates-and-times/countdown/countdown'
+import { MILLISECONDS_IN_SECOND } from '../../dates-and-times/time-units'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance } from '../../motion/entrance/entrance'
 import {
   MovingNumber,
   type NumberEffect,
   useNumberEffect,
-} from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { UndoButtonLine } from './undo-button-line'
-import {
-  englishUndoButtonWords,
-  type UndoButtonWords,
-} from './undo-button-words'
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { UndoButtonLine } from './line'
+import { englishUndoButtonWords, type UndoButtonWords } from './words'
 
 export type UndoButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary'

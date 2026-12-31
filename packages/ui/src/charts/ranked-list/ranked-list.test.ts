@@ -5,7 +5,7 @@ import {
   placeBar,
   placeRows,
   type RankedListRow,
-} from './ranked-list-rules'
+} from './rules'
 
 const mugs: RankedListRow[] = [
   { name: 'Plain', amount: 50 },

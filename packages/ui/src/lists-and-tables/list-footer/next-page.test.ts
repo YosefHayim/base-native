@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { shouldAskForNextPage } from './list-footer-next-page'
+import { shouldAskForNextPage } from './next-page'
 
 const nearTheEnd = {
   status: 'idle',

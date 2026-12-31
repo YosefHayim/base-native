@@ -15,7 +15,11 @@ import { SCENE_BUTTON_RADIUS } from './scene-button'
 import { drawOval } from './scene-motion'
 import type { Point } from './spread-outlines'
 import { drawSunAndMoon } from './sun-and-moon'
-import { drawScene, type PageBoard, RESTING_PROMISE } from './theme-scene'
+import {
+  drawScene,
+  type PageBoard,
+  RESTING_PROMISE,
+} from './theme-scene/theme-scene'
 
 const FRAME_SECONDS = 1 / 60
 const SCENE_SECONDS = 1.8

@@ -13,8 +13,8 @@ import {
   takeOtherUnit,
   toCentimeters,
   writeRange,
-} from './size-guide-rules'
-import { englishSizeGuideWords, writeAdvice } from './size-guide-words'
+} from './rules'
+import { englishSizeGuideWords, writeAdvice } from './words'
 
 const measures = [
   { id: 'chest', label: 'Chest' },

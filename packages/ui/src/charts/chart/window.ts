@@ -1,4 +1,4 @@
-import { type GlideChange, mixNumbers } from '../hooks/use-glide'
+import { type GlideChange, mixNumbers } from '../../hooks/use-glide'
 
 // The part of a long row of places that the plot shows. While it glides, both
 // numbers have decimals.

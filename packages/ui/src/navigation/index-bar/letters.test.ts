@@ -5,7 +5,7 @@ import {
   findUsedLetter,
   readLetterPlace,
   readLetterStep,
-} from './index-bar-letters'
+} from './letters'
 
 const letters = ['A', 'B', 'C', 'D']
 const usedLetters = ['A', 'C']

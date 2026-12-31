@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { LockIcon } from '../icons/single/lock-glyph'
-import { Text } from '../words-and-labels/text'
-import { COLUMN_HEADING, type KanbanColumn } from './kanban-board-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { LockIcon } from '../../icons/single/lock-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { COLUMN_HEADING, type KanbanColumn } from './rules'
 
 interface KanbanColumnPlateProps {
   column: KanbanColumn

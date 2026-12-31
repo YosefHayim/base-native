@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest'
-import { playFrames } from '../../tests/play-frames'
-import { readFigureHeight } from './sand-plate-figures'
-import { createSand, moveSand, type Sand } from './sand-plate-grains'
-import { drawSand, SHEET_SIDE } from './sand-plate-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+import { playFrames } from '../../../tests/play-frames'
+import type { VoiceOrbState } from '../voice-orb/motion'
+import { readFigureHeight } from './figures'
+import { createSand, moveSand, type Sand } from './grains'
+import { drawSand, SHEET_SIDE } from './picture'
 
 const states: readonly VoiceOrbState[] = [
   'idle',

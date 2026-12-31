@@ -16,11 +16,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { EndlessMove } from './endless-move'
-import type { MoveStop } from './endless-move-stops'
-import { MarqueeCopy } from './marquee-copy'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { EndlessMove } from '../endless-move/endless-move'
+import type { MoveStop } from '../endless-move/stops'
+import { MarqueeCopy } from './copy'
 
 export type MarqueeDirection = 'start' | 'end'
 

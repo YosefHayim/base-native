@@ -7,15 +7,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
 import {
   countShownLetters,
   isLastStep,
   pickPause,
   type TypingStep,
   typeFor,
-} from './typewriter-steps'
+} from './steps'
 
 export type TypewriterSize = 'sm' | 'md' | 'lg'
 export type TypewriterVariant = 'default' | 'muted'

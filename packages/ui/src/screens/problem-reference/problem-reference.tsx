@@ -4,17 +4,17 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { useCopyReference } from './problem-reference-parts'
-import { type ProblemWords, useProblemWords } from './problem-screen-words'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { type ProblemWords, useProblemWords } from '../problem-screen/words'
+import { useCopyReference } from './parts'
 
 interface ProblemReferenceProps {
   // What support needs to find this problem. Without it, nothing is shown.

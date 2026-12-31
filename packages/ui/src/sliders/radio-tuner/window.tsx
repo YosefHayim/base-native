@@ -9,16 +9,20 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   listNearLines,
   readLineValue,
   type TunerScale,
   type TunerStation,
-} from './radio-tuner-scale'
+} from './scale'
 
 export const LINE_GAP = 7
 

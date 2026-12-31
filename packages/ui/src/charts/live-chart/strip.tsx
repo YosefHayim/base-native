@@ -1,10 +1,10 @@
 import { memo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { PlotSize } from './chart-scale'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { PlotSize } from '../chart/scale'
 import {
   type LivePoint,
   type LiveRuler,
@@ -16,7 +16,7 @@ import {
   readStripPlace,
   TILE_WIDTH,
   writeTilePaths,
-} from './live-chart-line'
+} from './line'
 
 interface LiveStripProps {
   points: readonly LivePoint[]

@@ -6,7 +6,7 @@ import {
   readCodeCorners,
   type ScannerFrame,
   stepFrame,
-} from './code-scanner-corners'
+} from './corners'
 
 const topLeft = { x: 100, y: 100 }
 const topRight = { x: 200, y: 100 }

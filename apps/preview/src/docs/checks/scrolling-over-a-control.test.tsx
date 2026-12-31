@@ -6,8 +6,8 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
+import { useSidewaysDrag } from 'touchmade/parts/use-sideways-drag'
 import { RatingStars } from 'touchmade/rating-stars'
-import { useSidewaysDrag } from 'touchmade/use-sideways-drag'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 const drawnViews = vi.hoisted(function prepareList(): ViewProps[] {

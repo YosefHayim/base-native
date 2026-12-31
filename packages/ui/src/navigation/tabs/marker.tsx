@@ -1,25 +1,25 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { type Animated, StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useMarkerStrength } from '../hooks/use-selection-motion'
-import { useMarkerPose } from '../motion/moving-marker'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useMarkerStrength } from '../../hooks/use-selection-motion'
+import { useMarkerPose } from '../../motion/moving-marker'
 import {
   type MarkerFrame,
   type MarkerGoal,
   readHeldGoal,
   readMarkerBox,
   readRestingGoal,
-} from '../motion/moving-marker-shape'
-import { readCenterBetweenPages } from './tabs-marker-places'
-import { LineOverTab, OpenTab, TRAY_EDGE } from './tabs-open-tab'
+} from '../../motion/moving-marker-shape'
+import { readCenterBetweenPages } from './marker-places'
+import { LineOverTab, OpenTab, TRAY_EDGE } from './open-tab'
 import {
   type PageSide,
   placeInList,
   readListDepth,
   type TabListSize,
-} from './tabs-opening'
+} from './opening'
 
 export type TabsListVariant =
   'default' | 'line' | 'brand' | 'gray' | 'border' | 'minimal' | 'underline'

@@ -7,11 +7,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { useMarkBarrier, useMarkStop } from '../motion/travelling-mark'
-import { Text } from '../words-and-labels/text'
-import { englishPaginationWords } from './pagination-words'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import {
+  useMarkBarrier,
+  useMarkStop,
+} from '../../motion/travelling-mark/travelling-mark'
+import { Text } from '../../words-and-labels/text/text'
+import { englishPaginationWords } from './words'
 
 export type PaginationLinkSize = 'icon' | 'md'
 export type PaginationAlign = 'start' | 'center' | 'end'

@@ -1,15 +1,11 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { Text } from '../words-and-labels/text'
-import {
-  type Download,
-  listSpaceBlocks,
-  readDownloadSpace,
-} from './download-list-rules'
-import type { DownloadListAllWords } from './download-list-words'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { Text } from '../../words-and-labels/text/text'
+import { type Download, listSpaceBlocks, readDownloadSpace } from './rules'
+import type { DownloadListAllWords } from './words'
 
 interface SpaceProps {
   downloads: readonly Download[]

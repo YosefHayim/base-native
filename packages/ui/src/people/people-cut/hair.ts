@@ -1,5 +1,5 @@
-import type { Cut } from './people-cut-colors'
-import type { Hair, HeadCovering } from './people-description'
+import type { Hair, HeadCovering } from '../people-description'
+import type { Cut } from './colors'
 
 // Hair, a scarf or a hat.
 export interface HeadCuts {

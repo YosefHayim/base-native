@@ -8,7 +8,7 @@ import {
   fitWordSize,
   listBreathParts,
   readRoundLength,
-} from './breath-pacer-rhythm'
+} from './rhythm'
 
 const sleepParts = listBreathParts({ in: 4, holdFull: 7, out: 8 })
 

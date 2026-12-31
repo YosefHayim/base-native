@@ -12,14 +12,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useLocale } from '../design/locale'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import type { ChipGroupChip } from './chip-group-rules'
+import { useLocale } from '../../design/locale'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useFadeScale, useTimeScale } from '../../hooks/use-reduced-motion'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import type { ChipGroupChip } from './rules'
 
 export type ChipSize = 'sm' | 'md' | 'lg'
 

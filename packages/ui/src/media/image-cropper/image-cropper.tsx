@@ -13,27 +13,23 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
-import { UndoIcon } from '../icons/single/undo-glyph'
-import {
-  type ImageCrop,
-  readCropRatio,
-  readViewOfCrop,
-} from './image-cropper-crop'
+} from '../../design/touchmade'
+import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
+import { UndoIcon } from '../../icons/single/undo-glyph'
+import { type ImageCrop, readCropRatio, readViewOfCrop } from './crop'
 import {
   CropperStage,
   type CropperToolsState,
   type ImageCropperProps,
   type ImageCropperShape,
   usePhotoRatio,
-} from './image-cropper-parts'
-import { CropPhoto } from './image-cropper-photo'
-import { CropButton, TurnRuler, ZoomBar, ZoomSign } from './image-cropper-tools'
+} from './parts'
+import { CropPhoto } from './photo'
+import { CropButton, TurnRuler, ZoomBar, ZoomSign } from './tools'
 
-export type { ImageCrop } from './image-cropper-crop'
-export type { ImageCropperShape } from './image-cropper-parts'
-export type { ImageCropperWords } from './image-cropper-words'
+export type { ImageCrop } from './crop'
+export type { ImageCropperShape } from './parts'
+export type { ImageCropperWords } from './words'
 
 interface CroppedImageProps {
   source?: ImageSourcePropType

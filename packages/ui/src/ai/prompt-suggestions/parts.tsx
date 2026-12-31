@@ -16,22 +16,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import type {
-  PromptSuggestion,
-  PromptSuggestionsVariant,
-} from './prompt-suggestions-button'
-import { hasMoreToShow, pickNextOffset } from './prompt-suggestions-scroll'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import type { PromptSuggestion, PromptSuggestionsVariant } from './button'
+import { hasMoreToShow, pickNextOffset } from './scroll'
 import {
   englishPromptSuggestionsWords,
   type PromptSuggestionsWords,
-} from './prompt-suggestions-words'
+} from './words'
 
 export type PromptSuggestionsLayout = 'row' | 'wrap'
 

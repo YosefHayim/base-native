@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  readFlickSpeed,
-  readRollDistance,
-  readRollMilliseconds,
-} from './wheel-picker-roll'
+import { readFlickSpeed, readRollDistance, readRollMilliseconds } from './roll'
 
 const flick = [
   { at: 0, travel: 0 },

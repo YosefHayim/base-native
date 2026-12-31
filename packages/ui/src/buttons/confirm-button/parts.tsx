@@ -16,18 +16,23 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { ButtonNote } from './button-note'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { ButtonNote } from '../button/note'
 import {
   type ButtonTouch,
   readButtonTouch,
   readTouchMargin,
-} from './button-touch'
-import { AnswerBodies, AnswerWords } from './confirm-button-answers'
+} from '../button/touch'
+import type { ButtonPlate } from '../press-movements/press-movement'
+import { type PressedButton, pressedButton } from '../pressed-button'
+import type { StatusButtonProps } from '../status-button/parts'
+import type { StatusButtonWords } from '../status-button/words'
+import { useButtonQuestion } from '../use-button-question'
+import { AnswerBodies, AnswerWords } from './answers'
 import {
   type AnswerPlaces,
   type AnswersGoal,
@@ -36,16 +41,8 @@ import {
   createAnswersPose,
   isWhole,
   moveAnswers,
-} from './confirm-button-places'
-import {
-  type ConfirmButtonWords,
-  englishConfirmButtonWords,
-} from './confirm-button-words'
-import type { ButtonPlate } from './press-movements/press-movement'
-import { type PressedButton, pressedButton } from './pressed-button'
-import type { StatusButtonProps } from './status-button-parts'
-import type { StatusButtonWords } from './status-button-words'
-import { useButtonQuestion } from './use-button-question'
+} from './places'
+import { type ConfirmButtonWords, englishConfirmButtonWords } from './words'
 
 export interface ConfirmButtonProps
   extends Omit<StatusButtonProps, 'renderFace' | 'words'> {

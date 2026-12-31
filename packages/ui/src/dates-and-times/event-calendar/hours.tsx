@@ -10,24 +10,22 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { keepBetween } from '../device/keep-between'
-import { Text } from '../words-and-labels/text'
-import { EventBars, LANE_HEIGHT } from './event-calendar-bars'
-import {
-  EventBlock,
-  type EventBlockLook,
-  LOWEST_BLOCK,
-} from './event-calendar-block'
-import type { EventTools } from './event-calendar-handle'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { keepBetween } from '../../device/keep-between'
+import { Text } from '../../words-and-labels/text/text'
+import { type Carry, type CarryScroller, useCarry } from '../event-carry'
+import { MINUTES_IN_DAY } from '../time-units'
+import { EventBars, LANE_HEIGHT } from './bars'
+import { EventBlock, type EventBlockLook, LOWEST_BLOCK } from './block'
+import type { EventTools } from './handle'
 import {
   countLanes,
   cutIntoPieces,
   type PlacedPiece,
   placeBars,
   placePieces,
-} from './event-calendar-places'
+} from './places'
 import {
   type CalendarEvent,
   countDaysBetween,
@@ -37,9 +35,7 @@ import {
   readMinuteOfDay,
   readTimeOnDay,
   snapToStep,
-} from './event-calendar-times'
-import { type Carry, type CarryScroller, useCarry } from './event-carry'
-import { MINUTES_IN_DAY } from './time-units'
+} from './times'
 
 interface EventHoursProps {
   days: readonly Date[]

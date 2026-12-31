@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { PageEdge } from './art'
+import { placePiece } from './page-places'
 import type { PlacedPiece } from './theme-scene'
-import { PageEdge } from './theme-scene-art'
-import { placePiece } from './theme-scene-page-places'
 
 interface PageLayerProps {
   children: ReactNode

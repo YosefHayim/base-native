@@ -8,20 +8,20 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { Text } from '../words-and-labels/text'
-import { LegalContents, LegalContentsButton } from './legal-contents'
-import { type LegalWords, useLegalWords } from './legal-screen-words'
-import { type LegalSection, LegalSections } from './legal-sections'
-import { type LegalVersion, LegalVersions } from './legal-versions'
-import { ScreenButton } from './screen-button'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { ScreenReadingFrame } from './screen-reading-frame'
-import { useReadingPlace } from './use-reading-place'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { Text } from '../../words-and-labels/text/text'
+import { LegalContents, LegalContentsButton } from '../legal-contents'
+import { type LegalSection, LegalSections } from '../legal-sections'
+import { type LegalVersion, LegalVersions } from '../legal-versions'
+import { ScreenButton } from '../screen-button'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { ScreenReadingFrame } from '../screen-reading-frame'
+import { useReadingPlace } from '../use-reading-place'
+import { type LegalWords, useLegalWords } from './words'
 
-export type { LegalWords } from './legal-screen-words'
-export type { LegalSection } from './legal-sections'
+export type { LegalSection } from '../legal-sections'
+export type { LegalWords } from './words'
 
 interface LegalScreenProps {
   title: string

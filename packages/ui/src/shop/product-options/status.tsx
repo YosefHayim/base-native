@@ -1,13 +1,13 @@
 import { StyleSheet, View } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { CrossFade } from '../motion/cross-fade'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import type { ChoiceState } from './product-options-rules'
-import type { ProductOptionsWords } from './product-options-words'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { CrossFade } from '../../motion/cross-fade'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import type { ChoiceState } from './rules'
+import type { ProductOptionsWords } from './words'
 
 interface ChoiceStatusProps {
   words: ProductOptionsWords

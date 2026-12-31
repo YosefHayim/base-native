@@ -16,8 +16,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Text } from '../words-and-labels/text'
-import { tieNoteToField } from './field-note'
+import { Text } from '../../words-and-labels/text/text'
+import { tieNoteToField } from '../field/note'
 
 interface FormFieldShare {
   name: string

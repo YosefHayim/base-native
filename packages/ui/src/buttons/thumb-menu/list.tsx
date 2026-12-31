@@ -6,10 +6,14 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import { ActionIcon, type ThumbMenuAction } from './thumb-menu-disc'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import { ActionIcon, type ThumbMenuAction } from './disc'
 
 export const LIST_WIDTH = 208
 export const LIST_ROW_HEIGHT = 44

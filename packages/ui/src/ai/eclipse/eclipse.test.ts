@@ -1,12 +1,7 @@
 import { expect, test } from 'vitest'
-import { playFrames } from '../../tests/play-frames'
-import {
-  type Corona,
-  createCorona,
-  drawCorona,
-  moveCorona,
-} from './eclipse-corona'
-import type { VoiceOrbState } from './voice-orb-motion'
+import { playFrames } from '../../../tests/play-frames'
+import type { VoiceOrbState } from '../voice-orb/motion'
+import { type Corona, createCorona, drawCorona, moveCorona } from './corona'
 
 const states: readonly VoiceOrbState[] = [
   'idle',

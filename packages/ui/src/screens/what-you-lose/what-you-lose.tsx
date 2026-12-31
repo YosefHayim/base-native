@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native'
 
-import { useLocale } from '../design/locale'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { useCountDown, type WhatYouLoseProps } from './what-you-lose-parts'
+import { useLocale } from '../../design/locale'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { useCountDown, type WhatYouLoseProps } from './parts'
 
-export type { AccountLoss } from './what-you-lose-parts'
+export type { AccountLoss } from './parts'
 
 // One big number for each thing that goes with the account: "128 photos".
 export function WhatYouLose({

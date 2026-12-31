@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   Tags,
   TagsBox,
@@ -15,9 +15,9 @@ import {
   type TagsInputProps,
   TagsMessage,
   TagsTyping,
-} from './tags-input-parts'
+} from './parts'
 
-export { addTypedTags, isBackspaceHeld } from './tags-input-parts'
+export { addTypedTags, isBackspaceHeld } from './parts'
 
 export function TagsInput(settings: TagsInputProps) {
   const styles = useStyles(createStyles)

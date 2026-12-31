@@ -1,6 +1,6 @@
-import { keepBetween } from '../device/keep-between'
-import { type KidStance, readStance, type StanceStory } from './kid-stance'
-import type { HatPlace, Magician } from './magician-figure'
+import { keepBetween } from '../../device/keep-between'
+import { type KidStance, readStance, type StanceStory } from '../kid-stance'
+import type { HatPlace, Magician } from '../magician-figure'
 import {
   mix,
   mixPoints,
@@ -9,10 +9,10 @@ import {
   shake,
   smoothen,
   type Track,
-} from './scene-motion'
-import type { Point } from './spread-outlines'
-import type { TeaTower } from './tea-tower'
-import type { SceneScreen } from './theme-scene'
+} from '../scene-motion'
+import type { Point } from '../spread-outlines'
+import type { TeaTower } from '../tea-tower'
+import type { SceneScreen } from '../theme-scene/theme-scene'
 
 export interface TableclothStory {
   end: number

@@ -16,18 +16,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { useChosenRow } from './menu-button-chosen-row'
-import { focusOn, letPageHaveFocus } from './menu-button-focus'
-import {
-  describeWebLink,
-  openOnPhone,
-  opensBesidePage,
-} from './menu-button-link'
-import { readScale, readTouchSize } from './menu-button-places'
-import { drawClosedThread, readPenWidth } from './menu-button-thread'
-import { MenuWindow } from './menu-button-window'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { useChosenRow } from './chosen-row'
+import { focusOn, letPageHaveFocus } from './focus'
+import { describeWebLink, openOnPhone, opensBesidePage } from './link'
+import { readScale, readTouchSize } from './places'
+import { drawClosedThread, readPenWidth } from './thread'
+import { MenuWindow } from './window'
 
 export interface MenuButtonProps {
   // What a screen reader calls the button and the menu.

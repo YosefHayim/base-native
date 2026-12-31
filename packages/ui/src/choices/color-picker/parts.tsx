@@ -8,23 +8,23 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { nameWithChoice } from '../design/spoken-name'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { useDesign } from '../../design/design-provider'
+import { nameWithChoice } from '../../design/spoken-name'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ColorChannels,
   type ColorFormat,
   formatColor,
   readRgbFromHsl,
-} from './color-picker-math'
+} from './math'
 
 export {
   type ColorChannels,
   formatColor,
   readRgbFromHsl,
-} from './color-picker-math'
+} from './math'
 
 export interface ColorSwatch extends ColorChannels {
   name: string

@@ -1,8 +1,8 @@
 import { type ComponentRef, useLayoutEffect, useRef } from 'react'
 import { View } from 'react-native'
-import { mixNumbers } from '../hooks/use-glide'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import type { SlideProps } from './live-chart-slide'
+import { mixNumbers } from '../../hooks/use-glide'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import type { SlideProps } from './slide'
 
 interface Place {
   across: number

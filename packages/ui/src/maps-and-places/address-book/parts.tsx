@@ -5,25 +5,22 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useMovedRowGuard } from '../hooks/use-moved-row-guard'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useMovedRowGuard } from '../../hooks/use-moved-row-guard'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRadioKeys } from '../../hooks/use-radio-keys'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { useAddressBookNow, useDefaultAddress } from '../use-default-address'
+import { useUndoRemoval } from '../use-undo-removal'
 import {
   canSendTo,
   readDefaultAddress,
   readNextDefault,
   type SavedAddress,
-} from './address-book-rules'
-import {
-  type AddressBookWords,
-  englishAddressBookWords,
-} from './address-book-words'
-import { useAddressBookNow, useDefaultAddress } from './use-default-address'
-import { useUndoRemoval } from './use-undo-removal'
+} from './rules'
+import { type AddressBookWords, englishAddressBookWords } from './words'
 
 export interface AddressBookProps {
   addresses: readonly SavedAddress[]

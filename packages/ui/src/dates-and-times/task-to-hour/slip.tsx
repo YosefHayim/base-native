@@ -6,10 +6,10 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { HourTask } from './task-to-hour-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { HourTask } from './rules'
 
 export const slipSize = { width: 164, height: 76 }
 

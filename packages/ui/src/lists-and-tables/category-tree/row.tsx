@@ -9,7 +9,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { CategoryRow, PickedPart } from './category-tree-rules'
+import type { CategoryRow, PickedPart } from './rules'
 
 // What one row of the tree knows and does.
 export interface CategoryTreeRowSettings {

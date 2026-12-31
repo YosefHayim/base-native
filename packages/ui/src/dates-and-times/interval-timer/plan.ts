@@ -1,4 +1,4 @@
-import { MILLISECONDS_IN_SECOND } from './time-units'
+import { MILLISECONDS_IN_SECOND } from '../time-units'
 
 export type IntervalKind = 'prepare' | 'work' | 'rest'
 

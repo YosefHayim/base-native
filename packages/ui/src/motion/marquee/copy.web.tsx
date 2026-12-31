@@ -1,7 +1,7 @@
 import { type ComponentRef, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
-import type { MarqueeCopyProps } from './marquee-copy'
+import type { MarqueeCopyProps } from './copy'
 
 interface PressableElement {
   tabIndex: number

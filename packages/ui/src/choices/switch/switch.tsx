@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { type SwitchProps, type SwitchSize, SwitchTrack } from './switch-parts'
+} from '../../design/touchmade'
+import { type SwitchProps, type SwitchSize, SwitchTrack } from './parts'
 
-export type { SwitchSize } from './switch-parts'
+export type { SwitchSize } from './parts'
 
 export function Switch({ size = 'md', ...settings }: SwitchProps) {
   const styles = useStyles(createStyles)

@@ -1,8 +1,8 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 
 import { HeadedPart } from './dashboard-headed-part'
-import { NumberLines } from './dashboard-screen-lines'
-import type { DashboardNumber } from './dashboard-screen-parts'
+import { NumberLines } from './dashboard-screen/lines'
+import type { DashboardNumber } from './dashboard-screen/parts'
 
 interface DashboardNumbersProps {
   numbers: readonly DashboardNumber[]

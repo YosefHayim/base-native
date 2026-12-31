@@ -5,7 +5,7 @@ import {
   pickUnreadMark,
   readUnreadLabel,
   writeUnreadCount,
-} from './unread-count-words'
+} from './words'
 
 function sayAlerts(count: number | null, hasDot: boolean) {
   return readUnreadLabel({

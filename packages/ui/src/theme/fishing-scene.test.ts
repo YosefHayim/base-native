@@ -5,7 +5,11 @@ import { findHangingPoint, fishingScene } from './fishing-scene'
 import { type FishingPose, pickFishingStory, poseFisher } from './fishing-story'
 import type { Point } from './spread-outlines'
 import { findStickJoints } from './stick-figure'
-import { drawScene, RESTING_PROMISE, type SceneScreen } from './theme-scene'
+import {
+  drawScene,
+  RESTING_PROMISE,
+  type SceneScreen,
+} from './theme-scene/theme-scene'
 
 const PICTURES_PER_SECOND = 120
 const HOLDS_FROM = 0.4

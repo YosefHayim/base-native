@@ -1,6 +1,6 @@
 // What the calendar shows: the days of a month, the months of a year, or
 // twelve years.
-import { DAYS_IN_WEEK, MONTHS_IN_YEAR } from './time-units'
+import { DAYS_IN_WEEK, MONTHS_IN_YEAR } from '../time-units'
 
 export type CalendarView = 'days' | 'months' | 'years'
 

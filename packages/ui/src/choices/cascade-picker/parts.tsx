@@ -15,15 +15,15 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRowHeight } from '../hooks/use-row-height'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type CascadeOption,
   findOpenStep,
@@ -32,11 +32,8 @@ import {
   listChildren,
   opensNextStep,
   searchTree,
-} from './cascade-picker-tree'
-import {
-  type CascadePickerWords,
-  englishCascadePickerWords,
-} from './cascade-picker-words'
+} from './tree'
+import { type CascadePickerWords, englishCascadePickerWords } from './words'
 
 export type CascadePickerLayout = 'inline' | 'sheet'
 

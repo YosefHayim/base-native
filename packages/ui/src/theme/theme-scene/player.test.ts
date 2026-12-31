@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { skeletonScene } from './skeleton-scene'
+import { skeletonScene } from '../skeleton-scene'
+import { THEME_SCENES } from '../theme-scenes'
+import { createScenePlayer, type ThemeOfScene } from './player'
 import type { ScenePicture, ThemeScene } from './theme-scene'
-import { createScenePlayer, type ThemeOfScene } from './theme-scene-player'
-import { THEME_SCENES } from './theme-scenes'
 
 const FRAME_SECONDS = 1 / 60
 const SCREEN = { width: 390, height: 844, button: { x: 354, y: 60 } }

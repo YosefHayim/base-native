@@ -16,15 +16,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { CardHole } from './punch-card-hole'
+import { useVibration } from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { CardHole } from './hole'
 import {
   countPunchesLeft,
   keepHoleCount,
@@ -33,8 +33,8 @@ import {
   type PunchHole,
   pickColumns,
   punchNext,
-} from './punch-card-rules'
-import { englishWords, type PunchCardWords } from './punch-card-words'
+} from './rules'
+import { englishWords, type PunchCardWords } from './words'
 
 export interface PunchCardProps {
   title: string

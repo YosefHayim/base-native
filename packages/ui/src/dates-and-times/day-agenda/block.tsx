@@ -9,13 +9,13 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import type { EventHandle } from './day-agenda-drag'
-import { type DayAgendaLooks, useDayAgendaLooks } from './day-agenda-looks'
-import type { AgendaEvent, AgendaGrip } from './day-agenda-places'
-import type { AgendaWords } from './day-agenda-words'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import type { EventHandle } from './drag'
+import { type DayAgendaLooks, useDayAgendaLooks } from './looks'
+import type { AgendaEvent, AgendaGrip } from './places'
+import type { AgendaWords } from './words'
 
 interface BlockTouches {
   onStartShouldSetResponder: () => boolean

@@ -8,19 +8,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   usePageTurning,
   usePictureFit,
   useWelcomeTurns,
   type WelcomePage,
   type WelcomeTurns,
-} from './welcome-pages-parts'
+} from './parts'
 
-export type { WelcomePage, WelcomeTurns } from './welcome-pages-parts'
-export { useWelcomeTurns } from './welcome-pages-parts'
+export type { WelcomePage, WelcomeTurns } from './parts'
+export { useWelcomeTurns } from './parts'
 
 interface WelcomePagesProps {
   pages: readonly WelcomePage[]

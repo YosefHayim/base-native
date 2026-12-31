@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
 
 const HALF_A_MINUTE = 30_000
 

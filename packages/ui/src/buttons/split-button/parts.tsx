@@ -9,19 +9,16 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { type SplitButtonAction, SplitButtonMenu } from './split-button-menu'
-import {
-  englishSplitButtonWords,
-  type SplitButtonWords,
-} from './split-button-words'
+import { TOUCH_SIDE } from '../../design/design/design'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { type SplitButtonAction, SplitButtonMenu } from './menu'
+import { englishSplitButtonWords, type SplitButtonWords } from './words'
 
 export interface SplitButtonSettings {
   label: string

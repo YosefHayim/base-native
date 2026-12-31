@@ -18,15 +18,15 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
 import {
   isNearWindow,
   type MasonryColumns,
   type Place,
   placeBlocks,
   readColumnCount,
-} from './masonry-places'
+} from './places'
 
 export type { MasonryColumns }
 

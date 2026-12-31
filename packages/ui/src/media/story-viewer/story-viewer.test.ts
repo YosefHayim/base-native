@@ -10,7 +10,7 @@ import {
   pickOpenSlide,
   readDrag,
   readPressStep,
-} from './story-viewer-rules'
+} from './rules'
 
 const story: FilledStory = {
   id: 'ines',

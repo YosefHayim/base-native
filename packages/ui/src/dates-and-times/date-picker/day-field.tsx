@@ -1,10 +1,10 @@
 import { Pressable } from 'react-native'
-import { useLocale } from '../design/locale'
-import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../words-and-labels/text'
-import { DayLeaf } from './date-picker-leaf'
-import { useDatePickerLooks } from './date-picker-looks'
-import { writeLongDay, writeSpokenDay } from './date-picker-rules'
+import { useLocale } from '../../design/locale'
+import { nameWithChoice } from '../../design/spoken-name'
+import { Text } from '../../words-and-labels/text/text'
+import { DayLeaf } from './leaf'
+import { useDatePickerLooks } from './looks'
+import { writeLongDay, writeSpokenDay } from './rules'
 
 interface DayFieldWords {
   openCalendar: string

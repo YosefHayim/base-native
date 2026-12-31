@@ -1,11 +1,11 @@
 import { memo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, G, Line, Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import { mixNumbers, useGlide } from '../hooks/use-glide'
-import { readAmountX, readAmountY } from './chart-scale'
-import { readSeriesColor } from './chart-series-look'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import { mixNumbers, useGlide } from '../../hooks/use-glide'
+import { readAmountX, readAmountY } from '../chart/scale'
+import { readSeriesColor } from '../chart/series-look'
 import {
   cutTrend,
   describePlotSide,
@@ -16,7 +16,7 @@ import {
   type ScatterGroup,
   type ScatterScales,
   writeMarkPath,
-} from './scatter-chart-points'
+} from './points'
 
 interface ScatterMarksProps {
   groups: readonly ScatterGroup[]

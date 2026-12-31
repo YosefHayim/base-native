@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
-
-import { formatCents, readCents, readCurrencyLook } from './money-field-rules'
-import { readNumberSigns } from './number-field-rules'
+import { readNumberSigns } from '../number-field/rules'
+import { formatCents, readCents, readCurrencyLook } from './rules'
 
 const english = readNumberSigns('en-US')
 const german = readNumberSigns('de-DE')

@@ -1,13 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import {
-  CoverArrival,
-  LoadingCoverBox,
-  type LoadingCoverProps,
-} from './loading-cover-parts'
-import { Spinner } from './spinner'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { Spinner } from '../spinner/spinner'
+import { CoverArrival, LoadingCoverBox, type LoadingCoverProps } from './parts'
 
 export function LoadingCover(settings: LoadingCoverProps) {
   const styles = useStyles(createStyles)

@@ -6,7 +6,7 @@ import {
   readScrubShare,
   writeClock,
   writeShortCount,
-} from './video-feed-rules'
+} from './rules'
 
 describe('which clip plays', function describePlaying() {
   it('plays the next clip once more than half of it is in sight', function takeOver() {

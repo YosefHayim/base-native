@@ -1,15 +1,10 @@
-import type {
-  KeyboardPanel,
-  MenuButton,
-  TriggerBar,
-  WindowPoint,
-} from './floating-panel-page'
 import {
   findTypedRow,
   isLetter,
   readNextRow,
   readSidewaysStep,
-} from './panel-keys'
+} from '../panel-keys'
+import type { KeyboardPanel, MenuButton, TriggerBar, WindowPoint } from './page'
 
 interface PageElement {
   id: string

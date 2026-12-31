@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, type TextStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   TooltipBubble,
   type TooltipContentProps,
@@ -10,9 +10,9 @@ import {
   type TooltipProps,
   TooltipState,
   type TooltipTriggerProps,
-} from './tooltip-parts'
+} from './parts'
 
-export { TooltipProvider } from './tooltip-parts'
+export { TooltipProvider } from './parts'
 
 export function Tooltip(settings: TooltipProps) {
   const styles = useStyles(createStyles)

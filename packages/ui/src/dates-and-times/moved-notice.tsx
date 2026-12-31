@@ -1,11 +1,11 @@
 import { useLayoutEffect } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 
 export interface MovedNoticeAction {
   label: string

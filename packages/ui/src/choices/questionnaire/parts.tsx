@@ -17,13 +17,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
-import { CheckMark } from '../icons/check-mark'
-import { Text, TextInput } from '../words-and-labels/text'
-import { countSteps, SharedStepIndex } from './questionnaire-steps'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useFadeScale, useTimeScale } from '../../hooks/use-reduced-motion'
+import { CheckMark } from '../../icons/check-mark'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { countSteps, SharedStepIndex } from './steps'
 
 interface QuestionnaireShare {
   stepIndex: number

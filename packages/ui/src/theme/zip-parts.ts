@@ -9,7 +9,7 @@ import {
   writePoint,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { PlacedSceneMoment, SceneShape } from './theme-scene'
+import type { PlacedSceneMoment, SceneShape } from './theme-scene/theme-scene'
 import {
   type ClothHalf,
   measureBeyond,

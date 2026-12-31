@@ -13,7 +13,7 @@ import {
   measureWorld,
   mixCameras,
   zoomCamera,
-} from './places-map-camera'
+} from './places-map/camera'
 
 interface CameraSettings {
   // Shown until somebody moves the map.

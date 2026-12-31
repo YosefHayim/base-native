@@ -10,8 +10,8 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 
 export type SealPart = 'whole' | 'upperHalf' | 'lowerHalf'
 

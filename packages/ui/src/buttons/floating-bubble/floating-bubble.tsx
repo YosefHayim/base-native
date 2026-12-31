@@ -19,23 +19,29 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { keepFinger } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useKeyboardTop } from '../hooks/use-keyboard-top'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { pickPhoneDirection } from '../motion/moving-number'
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { keepFinger } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useKeyboardTop } from '../../hooks/use-keyboard-top'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { pickPhoneDirection } from '../../motion/moving-number/moving-number'
+import { UnreadCount } from '../unread-count/unread-count'
+import {
+  englishUnreadCountWords,
+  readUnreadLabel,
+  type UnreadCountWords,
+} from '../unread-count/words'
 import {
   type BubbleInsets,
   type BubblePlace,
@@ -55,16 +61,10 @@ import {
   readFingerSpeed,
   readRestingCorner,
   readStretch,
-} from './floating-bubble-rules'
-import { FloatingBubbleTarget } from './floating-bubble-target'
-import { UnreadCount } from './unread-count'
-import {
-  englishUnreadCountWords,
-  readUnreadLabel,
-  type UnreadCountWords,
-} from './unread-count-words'
+} from './rules'
+import { FloatingBubbleTarget } from './target'
 
-export type { BubblePlace } from './floating-bubble-rules'
+export type { BubblePlace } from './rules'
 
 interface FloatingBubbleWords {
   otherSide: string
@@ -74,7 +74,7 @@ interface FloatingBubbleWords {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     floatingBubble: FloatingBubbleWords
   }

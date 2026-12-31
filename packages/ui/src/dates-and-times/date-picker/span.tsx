@@ -1,23 +1,23 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import { useLocale } from '../design/locale'
-import { nameWithChoice } from '../design/spoken-name'
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { useOwnValue } from '../hooks/use-own-value'
-import { Text } from '../words-and-labels/text'
-import { Calendar } from './calendar'
-import type { CalendarSpan } from './calendar-days'
-import { MonthCard } from './date-picker-card'
-import { DayLeaf } from './date-picker-leaf'
-import { useDatePickerLooks } from './date-picker-looks'
+import { useLocale } from '../../design/locale'
+import { nameWithChoice } from '../../design/spoken-name'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { Text } from '../../words-and-labels/text/text'
+import { Calendar } from '../calendar/calendar'
+import type { CalendarSpan } from '../calendar/days'
+import { MonthCard } from './card'
+import { DayLeaf } from './leaf'
+import { useDatePickerLooks } from './looks'
 import {
   type DateLimits,
   isSameSpan,
   isSpanAllowed,
   readLastDays,
   writeLongDay,
-} from './date-picker-rules'
-import type { AllDatePickerWords } from './date-picker-words'
+} from './rules'
+import type { AllDatePickerWords } from './words'
 
 interface SpanPickerProps {
   words: AllDatePickerWords

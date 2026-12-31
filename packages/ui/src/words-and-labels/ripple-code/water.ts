@@ -1,5 +1,5 @@
 // The code lies on water. All places and lengths count in squares of the code.
-import { FULL_TURN } from '../motion/angles'
+import { FULL_TURN } from '../../motion/angles'
 
 export interface CodePlace {
   x: number

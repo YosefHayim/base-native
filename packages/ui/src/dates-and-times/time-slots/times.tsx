@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { type KeyDownEvent, type LayoutChangeEvent, View } from 'react-native'
-import { Skeleton } from '../feedback/skeleton'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
-import { CalendarCell } from './calendar-cell'
-import { type TimeFormat, writeTime } from './time-picker-words'
-import { useTimeSlotsLooks } from './time-slots-looks'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
+import { CalendarCell } from '../calendar/cell'
+import { type TimeFormat, writeTime } from '../time-picker/words'
+import { useTimeSlotsLooks } from './looks'
 import {
   DAY_PARTS,
   type DayPart,
@@ -14,8 +14,8 @@ import {
   isPlacedFree,
   type PlacedSlot,
   splitIntoRows,
-} from './time-slots-rules'
-import type { TimeSlotsWords } from './time-slots-words'
+} from './rules'
+import type { TimeSlotsWords } from './words'
 
 interface TimeSlotsTimesProps {
   slotsOfDay: readonly PlacedSlot[]

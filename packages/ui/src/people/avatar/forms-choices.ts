@@ -1,5 +1,5 @@
-import { FULL_TURN_DEGREES } from '../motion/angles'
-import { pickTrait } from './avatar-traits'
+import { FULL_TURN_DEGREES } from '../../motion/angles'
+import { pickTrait } from './traits'
 
 export const backForms = [
   'disc',

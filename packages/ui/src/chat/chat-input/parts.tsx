@@ -24,15 +24,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
-import { Text, TextInput } from '../words-and-labels/text'
-import { AttachmentGroup } from './attachment'
-import type { AttachmentStatus } from './attachment-share'
-import { type ChatInputWords, englishChatInputWords } from './chat-input-words'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { ZERO_WIDTH_SPACE } from '../../words-and-labels/characters'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { AttachmentGroup } from '../attachment/attachment'
+import type { AttachmentStatus } from '../attachment/share'
+import { type ChatInputWords, englishChatInputWords } from './words'
 
 export type ChatFileStatus = 'uploading' | 'complete' | 'failed'
 

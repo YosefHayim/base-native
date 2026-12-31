@@ -16,25 +16,25 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { useBackButton } from '../hooks/use-back-button'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { readFingerOnScreen } from '../lists-and-tables/reorder-list-page'
-import { useListScroll } from '../lists-and-tables/reorder-list-scroll'
-import { DayAgenda, type DayAgendaSize } from './day-agenda'
+} from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { readFingerOnScreen } from '../../lists-and-tables/reorder-list/page'
+import { useListScroll } from '../../lists-and-tables/reorder-list/scroll'
+import { DayAgenda, type DayAgendaSize } from '../day-agenda/day-agenda'
 import {
   type EventCarry,
   type ScreenBox,
   useAgendaDrag,
-} from './day-agenda-drag'
+} from '../day-agenda/drag'
 import {
   type AgendaEvent,
   agendaFirstLineTop,
@@ -43,10 +43,10 @@ import {
   readDay,
   readGutterWidth,
   writeTime,
-} from './day-agenda-places'
-import { HourChoice } from './task-to-hour-choice'
-import { useSlipFlight } from './task-to-hour-flight'
-import { TaskList } from './task-to-hour-list'
+} from '../day-agenda/places'
+import { HourChoice } from './choice'
+import { useSlipFlight } from './flight'
+import { TaskList } from './list'
 import {
   type DropZone,
   type FingerPoint,
@@ -59,12 +59,9 @@ import {
   pickBeginning,
   pickDropZone,
   readLandingBox,
-} from './task-to-hour-rules'
-import { SlipFace, slipSize } from './task-to-hour-slip'
-import {
-  englishTaskToHourWords,
-  type TaskToHourWords,
-} from './task-to-hour-words'
+} from './rules'
+import { SlipFace, slipSize } from './slip'
+import { englishTaskToHourWords, type TaskToHourWords } from './words'
 
 export type { HourTask, TaskToHourWords }
 

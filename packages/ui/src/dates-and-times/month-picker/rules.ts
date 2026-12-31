@@ -1,5 +1,5 @@
-import type { CalendarSpan } from './calendar-days'
-import { MONTHS_IN_YEAR } from './time-units'
+import type { CalendarSpan } from '../calendar/days'
+import { MONTHS_IN_YEAR } from '../time-units'
 
 // How one month looks in a span. The span also shows where it would end while
 // somebody points at a month and hasn't pressed it yet.

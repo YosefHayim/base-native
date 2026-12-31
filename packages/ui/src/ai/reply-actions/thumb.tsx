@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
 
 export type ReplyVote = 'good' | 'bad'
 

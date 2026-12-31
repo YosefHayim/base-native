@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { AccessibilityInfo } from 'react-native'
-import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { pickSecondsUntilNextTry } from './problem-screen-waits'
-import type {
-  ProblemKind,
-  ProblemScreenWords,
-  ProblemWords,
-} from './problem-screen-words'
+import { MILLISECONDS_IN_SECOND } from '../../dates-and-times/time-units'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { pickSecondsUntilNextTry } from './waits'
+import type { ProblemKind, ProblemScreenWords, ProblemWords } from './words'
 
 // The app's list holds all five problems. One screen shows the words of one.
 export function pickProblemWords(

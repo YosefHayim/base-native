@@ -1,4 +1,4 @@
-import { sumAmounts } from './chart-amounts'
+import { sumAmounts } from '../chart/amounts'
 
 export interface FlowPart {
   name: string

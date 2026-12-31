@@ -1,21 +1,21 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelRow, PanelWords } from '../overlays/panel-row'
-import { Text } from '../words-and-labels/text'
-import { Button } from './button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { PanelRow, PanelWords } from '../../overlays/panel-row'
+import { Text } from '../../words-and-labels/text/text'
+import { Button } from '../button/button'
 import {
   MorphButtonBox,
   type MorphButtonItem,
   type MorphButtonProps,
   type MorphMenuContents,
   type MorphPanelContents,
-} from './morph-button-parts'
-import { PANEL_PADDING } from './morph-button-window'
+} from './parts'
+import { PANEL_PADDING } from './window'
 
-export type { MorphButtonItem } from './morph-button-parts'
+export type { MorphButtonItem } from './parts'
 
 // The button itself becomes its menu, a small form or a question, and goes back
 // into its shape.

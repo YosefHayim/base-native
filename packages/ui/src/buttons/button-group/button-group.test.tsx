@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { describe, expect, test } from 'vitest'
 
-import { Button, type ButtonSize } from './button'
+import { Button, type ButtonSize } from '../button/button'
 import { ButtonGroup, ButtonGroupText } from './button-group'
 
 interface Branch {

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { DeleteHoldButton } from './delete-account-hold'
-import { type HoldToDeleteProps, useHoldToDelete } from './hold-to-delete-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { DeleteHoldButton } from '../delete-account-hold'
+import { type HoldToDeleteProps, useHoldToDelete } from './parts'
 
 // The button that has to be held, and above it why nothing was deleted.
 export function HoldToDelete(settings: HoldToDeleteProps) {

@@ -3,7 +3,7 @@ import {
   findPageOfStamp,
   type PassportStamp,
   STAMPS_ON_A_PAGE,
-} from './passport-stamps-rules'
+} from './rules'
 
 // The id of the stamp that lies there, or null where one was taken away.
 export type Seat = string | null

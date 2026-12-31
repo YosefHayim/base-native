@@ -8,27 +8,27 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Skeleton } from '../feedback/skeleton'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { BrokenPicture } from './picture-broken'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { type PictureSource, useAskedPicture } from '../use-asked-picture'
+import { BrokenPicture } from './broken'
 import {
   type PictureImage,
   PictureLayer,
   PreviewLayer,
   readSourceSize,
-} from './picture-layer'
+} from './layer'
 import {
   hasSize,
   type PictureFit,
   type PicturePoint,
   type PictureSize,
-} from './picture-rules'
-import { englishPictureWords, type PictureWords } from './picture-words'
-import { type PictureSource, useAskedPicture } from './use-asked-picture'
+} from './rules'
+import { englishPictureWords, type PictureWords } from './words'
 
 export type {
   PictureFit,

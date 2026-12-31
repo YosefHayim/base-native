@@ -1,4 +1,4 @@
-import type { MapPoint } from './location-picker-points'
+import type { MapPoint } from '../location-picker/points'
 import {
   findNearestCopy,
   type MapCamera,
@@ -6,7 +6,7 @@ import {
   measureWorld,
   projectPoint,
   type WorldPoint,
-} from './places-map-camera'
+} from './camera'
 
 export interface MapPlace extends MapPoint {
   id: string

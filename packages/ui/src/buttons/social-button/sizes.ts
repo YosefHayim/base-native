@@ -1,5 +1,5 @@
-import type { Design } from '../design/design'
-import type { SocialPlatform } from './social-button-platforms'
+import type { Design } from '../../design/design/design'
+import type { SocialPlatform } from './platforms'
 
 interface SocialSizeChoice {
   platform: SocialPlatform

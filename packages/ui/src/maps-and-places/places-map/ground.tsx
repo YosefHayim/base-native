@@ -1,16 +1,16 @@
 import { StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import { findLandSpans } from './land-spans'
+import { useDesign } from '../../design/design-provider'
+import { findLandSpans } from '../land-spans'
 import {
   findPoint,
   type MapCamera,
   type MapSize,
   measureWorld,
   projectPoint,
-} from './places-map-camera'
-import { listNumbers } from './places-map-tiles'
+} from './camera'
+import { listNumbers } from './tiles'
 
 interface PlacesMapGroundProps {
   camera: MapCamera

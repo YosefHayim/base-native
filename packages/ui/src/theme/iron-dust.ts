@@ -1,7 +1,7 @@
 import { keepBetween } from '../device/keep-between'
 import { mix, mixPoints, readShare, round, scatter } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 // The seconds in this file run towards the dark theme. For the light one the
 // same film runs backwards, and the pull becomes a push.

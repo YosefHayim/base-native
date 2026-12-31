@@ -1,6 +1,20 @@
 import { G, Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
+import {
+  type Moves,
+  readJump,
+  readShare,
+  readSoftShare,
+  readSwing,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BOARD_DIP,
   BOARD_FRONT,
@@ -16,21 +30,7 @@ import {
   PEG_HEAD,
   PEG_SHINE,
   SHADOW,
-} from './illustration-key-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readShare,
-  readSoftShare,
-  readSwing,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const PEG_TOP = { x: 119, y: 97 }
 const BOARD_FOOT = { x: 138, y: 190 }

@@ -7,30 +7,23 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { CommentIcon } from '../icons/single/comment-glyph'
-import { ListIcon } from '../icons/single/list-glyph'
-import { PauseIcon } from '../icons/single/pause-glyph'
-import { PlayIcon } from '../icons/single/play-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { countFittingLanes, FlyingLine } from './flying-comments-flight'
-import {
-  createTraffic,
-  type FlyingComment,
-  followTraffic,
-} from './flying-comments-traffic'
-import {
-  englishFlyingCommentsWords,
-  type FlyingCommentsWords,
-} from './flying-comments-words'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { CommentIcon } from '../../icons/single/comment-glyph'
+import { ListIcon } from '../../icons/single/list-glyph'
+import { PauseIcon } from '../../icons/single/pause-glyph'
+import { PlayIcon } from '../../icons/single/play-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { countFittingLanes, FlyingLine } from './flight'
+import { createTraffic, type FlyingComment, followTraffic } from './traffic'
+import { englishFlyingCommentsWords, type FlyingCommentsWords } from './words'
 
 export type { FlyingComment }
 

@@ -1,11 +1,11 @@
 import { Animated } from 'react-native'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { useFlakes } from './scratch-card-flakes'
+import { useFlakes } from './flakes'
 
 const person = { wantsLessMotion: false }
 
-vi.mock('../hooks/use-reduced-motion', function answerForThePerson() {
+vi.mock('../../hooks/use-reduced-motion', function answerForThePerson() {
   return {
     useReducedMotion: function readChoice() {
       return person.wantsLessMotion

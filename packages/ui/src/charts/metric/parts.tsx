@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native'
 
-import { useDesign } from '../design/touchmade'
-import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
-import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import type { EntrancePreset } from '../motion/entrance'
-import type { NumberEffect } from '../motion/moving-number'
-import { DropdownMenuItem } from '../overlays/dropdown-menu'
-import { type MetricChartType, MetricDrawing } from './metric-drawing'
+import { useDesign } from '../../design/touchmade'
+import { ArrowDownIcon } from '../../icons/single/arrow-down-glyph'
+import { ArrowUpIcon } from '../../icons/single/arrow-up-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { NumberEffect } from '../../motion/moving-number/moving-number'
+import { DropdownMenuItem } from '../../overlays/dropdown-menu/dropdown-menu'
+import { type MetricChartType, MetricDrawing } from './drawing'
 
 export type MetricTrend = 'positive' | 'negative'
 

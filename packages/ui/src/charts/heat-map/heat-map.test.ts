@@ -10,7 +10,7 @@ import {
   readHeat,
   readLegendPlace,
   stepThroughCells,
-} from './heat-map-scale'
+} from './scale'
 
 const grid = { rowCount: 3, columnCount: 4 }
 const middleCell = { row: 1, column: 2 }

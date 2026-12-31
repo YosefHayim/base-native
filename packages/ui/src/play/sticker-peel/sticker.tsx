@@ -18,12 +18,12 @@ import {
   View,
 } from 'react-native'
 
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { StickerFigure } from './sticker-peel-figure'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { StickerFigure } from './figure'
 import {
   isPulledFree,
   leanWhileCarried,
@@ -31,7 +31,7 @@ import {
   type Point,
   readLifted,
   turnPoint,
-} from './sticker-peel-rules'
+} from './rules'
 
 export interface StickerDrop {
   pull: Point

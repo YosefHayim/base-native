@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   type SearchBarProps,
   SearchBox,
@@ -14,9 +14,9 @@ import {
   SearchClearButton,
   SearchInput,
   SearchMark,
-} from './search-bar-parts'
+} from './parts'
 
-export { isCancelKey, type SearchBarSize } from './search-bar-parts'
+export { isCancelKey, type SearchBarSize } from './parts'
 
 export function SearchBar(settings: SearchBarProps) {
   const styles = useStyles(createStyles)

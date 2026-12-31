@@ -2,13 +2,13 @@ import { type ComponentRef, type RefObject, useRef } from 'react'
 import type { GestureResponderEvent, View } from 'react-native'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { type LiftedAnswer, useLiftedChange } from '../hooks/use-lifted-change'
-import { readFingerOnScreen } from '../lists-and-tables/reorder-list-page'
+import { readFingerOnScreen } from '../lists-and-tables/reorder-list/page'
 import {
   dragCamera,
   type MapCamera,
   type MapSize,
   type MapSpot,
-} from './places-map-camera'
+} from './places-map/camera'
 
 interface MapTouch {
   mapRef: RefObject<ComponentRef<typeof View> | null>

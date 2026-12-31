@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { useGlidingPlace } from '../hooks/use-gliding-place'
-import { MovingNumber } from '../motion/moving-number'
-import { Avatar } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
-import { type RankedPlayer, ROW_HEIGHT } from './leaderboard-rules'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { useGlidingPlace } from '../../hooks/use-gliding-place'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Avatar } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
+import { type RankedPlayer, ROW_HEIGHT } from './rules'
 
 interface PlayerLineProps {
   player: RankedPlayer

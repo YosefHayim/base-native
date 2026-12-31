@@ -5,7 +5,7 @@ import {
   BRANCH_WIDTH,
   listLeaves,
   readLeafLight,
-} from './rating-badge-leaves'
+} from './leaves'
 
 function countLitLeaves(rating: number) {
   const lights = listLeaves().map(function readLight(_leaf, leafNumber) {

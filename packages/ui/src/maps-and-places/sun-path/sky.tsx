@@ -11,7 +11,7 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
+import { MINUTES_IN_DAY } from '../../dates-and-times/time-units'
 import {
   measureMoonOpacity,
   measureSpotOpacity,
@@ -21,7 +21,7 @@ import {
   placeHorizon,
   type SkyPlan,
   type SunPathMark,
-} from './sun-path-day'
+} from './day'
 import {
   DUSK_GLOW,
   MOON_LIGHT,
@@ -29,7 +29,7 @@ import {
   pickSkyLight,
   SKY_WHITE,
   type SkyLight,
-} from './sun-path-light'
+} from './light'
 
 interface SunPathSkyProps {
   plan: SkyPlan

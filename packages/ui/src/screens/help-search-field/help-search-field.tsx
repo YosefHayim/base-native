@@ -6,18 +6,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { SearchIcon } from '../icons/single/search-glyph'
-import { TextInput } from '../words-and-labels/text'
-import { type HelpWords, useHelpWords } from './help-screen-words'
-import { useHelpSearchField } from './help-search-field-parts'
+} from '../../design/touchmade'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { SearchIcon } from '../../icons/single/search-glyph'
+import { TextInput } from '../../words-and-labels/text/text'
+import { type HelpWords, useHelpWords } from '../help-screen/words'
+import { useHelpSearchField } from './parts'
 
 interface HelpSearchFieldProps {
   typed: string

@@ -13,11 +13,8 @@ import {
   pickRoomsNote,
   readChosenRooms,
   readGuestBounds,
-} from './guest-picker-rules'
-import {
-  englishGuestPickerWords,
-  writeGuestSummary,
-} from './guest-picker-words'
+} from './rules'
+import { englishGuestPickerWords, writeGuestSummary } from './words'
 
 const HOTEL: GuestLimits = {
   maxRooms: 3,

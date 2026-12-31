@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { PERSON_DOT_RADIUS, placeArea } from './permission-preview-area'
+import { PERSON_DOT_RADIUS, placeArea } from './area'
 
 describe('the area on the location map', function describeArea() {
   test('the approximate area holds the whole dot of the person', function holdsThePerson() {

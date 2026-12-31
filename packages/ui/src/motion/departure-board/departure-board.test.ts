@@ -5,7 +5,7 @@ import {
   pickCellAlign,
   pickNextLetter,
   readsRightToLeft,
-} from './departure-board-drum'
+} from './drum'
 
 const TOO_MANY_FLIPS = 50
 

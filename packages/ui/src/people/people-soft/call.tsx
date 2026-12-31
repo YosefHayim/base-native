@@ -2,27 +2,23 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
 
-import { useBlinking } from './people-blink'
+import { useBlinking } from '../people-blink'
 import {
   PERSON_IN_PICTURE,
   type PersonFrame,
   usePersonFraming,
   writeViewBox,
-} from './people-framing'
-import type { CallFrame, PersonOnCallProps } from './people-look'
-import {
-  showClosedEyes,
-  showHalfClosedEyes,
-  useLiveMotion,
-} from './people-soft-motion'
+} from '../people-framing'
+import type { CallFrame, PersonOnCallProps } from '../people-look'
+import { showClosedEyes, showHalfClosedEyes, useLiveMotion } from './motion'
 import {
   LipGlint,
   MOUTH_LINE,
   OpenedMouth,
   TalkingLowerLip,
   TalkingUpperLip,
-} from './people-soft-mouth'
-import { type PaintName, PersonPaints, usePaints } from './people-soft-paints'
+} from './mouth'
+import { type PaintName, PersonPaints, usePaints } from './paints'
 import {
   AgeLines,
   Beard,
@@ -43,9 +39,9 @@ import {
   Nose,
   type PartProps,
   Skull,
-} from './people-soft-parts'
-import { readSoftPerson, type SoftPerson } from './people-soft-person'
-import { listUsedPaints } from './people-soft-used-paints'
+} from './parts'
+import { readSoftPerson, type SoftPerson } from './person'
+import { listUsedPaints } from './used-paints'
 
 const FRAMES: Record<CallFrame, PersonFrame> = {
   screen: { left: 30, top: -50, width: 190, height: 383 },

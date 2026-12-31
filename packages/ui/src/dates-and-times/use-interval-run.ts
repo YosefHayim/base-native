@@ -10,7 +10,7 @@ import {
   readMillisecondsToNextSecond,
   readPassedSeconds,
   sumSeconds,
-} from './interval-timer-plan'
+} from './interval-timer/plan'
 
 interface IntervalRunSettings {
   steps: readonly IntervalStep[]

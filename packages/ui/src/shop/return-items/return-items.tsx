@@ -1,27 +1,17 @@
 import { StyleSheet, View } from 'react-native'
 
-import { StatusButton } from '../buttons/status-button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  BOX_SIDE,
-  CARD_PADDING,
-  ItemCard,
-  ItemWords,
-  ROW_GAP,
-} from './return-items-item'
-import {
-  ReturnItemsList,
-  type ReturnItemsProps,
-  useReturnItems,
-} from './return-items-parts'
-import { ItemQuestions, Problem } from './return-items-questions'
-import { RefundPart } from './return-items-refund'
-import { readItemAnswer } from './return-items-rules'
-import { SentLine } from './return-items-sent'
+import { StatusButton } from '../../buttons/status-button/status-button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { BOX_SIDE, CARD_PADDING, ItemCard, ItemWords, ROW_GAP } from './item'
+import { ReturnItemsList, type ReturnItemsProps, useReturnItems } from './parts'
+import { ItemQuestions, Problem } from './questions'
+import { RefundPart } from './refund'
+import { readItemAnswer } from './rules'
+import { SentLine } from './sent'
 
 export type {
   RefundChoice,
@@ -30,7 +20,7 @@ export type {
   ReturnPhoto,
   ReturnReason,
   ReturnRequest,
-} from './return-items-rules'
+} from './rules'
 
 export function ReturnItems(settings: ReturnItemsProps) {
   const styles = useStyles(createStyles)

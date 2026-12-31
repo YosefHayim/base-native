@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { ChartSeries, ChartType } from '../charts/chart'
+import type { ChartSeries, ChartType } from '../../charts/chart/chart'
 
 // How a number moved, in words, such as 12% more than last week.
 export interface DashboardChange {

@@ -6,17 +6,17 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { isKeyboardFocus } from '../device/undo-focus'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { showResizeCursor } from './split-view-focus'
+} from '../../design/design-provider'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { isKeyboardFocus } from '../../device/undo-focus'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { showResizeCursor } from './focus'
 import {
   isInMiddle,
   limitListWidth,
@@ -25,8 +25,8 @@ import {
   readDraggedWidth,
   readKeyWidth,
   type SplitLimits,
-} from './split-view-sizes'
-import type { SplitViewWords } from './split-view-words'
+} from './sizes'
+import type { SplitViewWords } from './words'
 
 interface SplitViewDividerProps {
   listWidth: number

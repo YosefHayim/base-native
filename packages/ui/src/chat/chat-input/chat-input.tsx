@@ -1,16 +1,16 @@
 import { Image, StyleSheet, View } from 'react-native'
-import { drawFocusRing, TOUCH_SIDE } from '../design/design'
+import { drawFocusRing, TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Spinner } from '../feedback/spinner'
-import { FileIcon } from '../icons/file-icon'
-import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
+} from '../../design/touchmade'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { FileIcon } from '../../icons/file-icon/file-icon'
+import { ArrowUpIcon } from '../../icons/single/arrow-up-glyph'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
 import {
   Attachment,
   AttachmentAction,
@@ -18,7 +18,7 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from './attachment'
+} from '../attachment/attachment'
 import {
   ChatInputAttachButton,
   ChatInputBox,
@@ -27,14 +27,14 @@ import {
   type ChatInputProps,
   ChatInputSendOrStop,
   type ShownChatFile,
-} from './chat-input-parts'
+} from './parts'
 
 export type {
   ChatFile,
   ChatFileStatus,
   ChatInputInstance,
-} from './chat-input-parts'
-export { canSendMessage, isSendKey } from './chat-input-parts'
+} from './parts'
+export { canSendMessage, isSendKey } from './parts'
 
 export function ChatInput({ actions, style, ...settings }: ChatInputProps) {
   const styles = useStyles(createStyles)

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { Down } from './tournament-bracket-match'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { Down } from './match'
 
 export const COLUMN_GAP = 24
 

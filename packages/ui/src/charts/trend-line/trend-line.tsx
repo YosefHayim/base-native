@@ -5,15 +5,15 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   TrendLineChange,
   TrendLinePlot,
   type TrendLineProps,
   TrendLineRoot,
-} from './trend-line-parts'
+} from './parts'
 
-export type { TrendLineSize } from './trend-line-parts'
+export type { TrendLineSize } from './parts'
 
 const PLOTS = {
   sm: { width: 48, height: 18, pad: 3, peak: 1 },

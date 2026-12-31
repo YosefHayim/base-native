@@ -4,7 +4,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CallFloatingTile } from './call-floating-tile'
 import type { TileCorner, TileRoom, TileSize } from './call-rules'
-import { type CallWords, useCallWords } from './call-screen-words'
+import { type CallWords, useCallWords } from './call-screen/words'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 
 interface YourPictureProps {

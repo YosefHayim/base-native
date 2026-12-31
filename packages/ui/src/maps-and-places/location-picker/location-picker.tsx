@@ -1,33 +1,33 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-import { Button } from '../buttons/button'
+import { Button } from '../../buttons/button/button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { Skeleton } from '../feedback/skeleton'
-import { Spinner } from '../feedback/spinner'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { Skeleton } from '../../feedback/skeleton/skeleton'
+import { Spinner } from '../../feedback/spinner/spinner'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type LocationPickerProps,
   MapPinArea,
   MyPlaceButton,
   type PlaceWords,
   useLocationPicker,
-} from './location-picker-parts'
-import { LocationPickerPin } from './location-picker-pin'
+} from './parts'
+import { LocationPickerPin } from './pin'
 
+export type { FindAddress, PickedAddress } from '../use-found-address'
 export type {
   LocationPickerMap,
   PickedLocation,
-} from './location-picker-parts'
-export type { MapPoint } from './location-picker-points'
-export type { LocationPickerWords } from './location-picker-words'
-export type { FindAddress, PickedAddress } from './use-found-address'
+} from './parts'
+export type { MapPoint } from './points'
+export type { LocationPickerWords } from './words'
 
 interface PlaceLinesProps {
   place: PlaceWords | null

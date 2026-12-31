@@ -9,11 +9,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { type GlassVariant, pickTintOpacity } from './glass-tint'
-import { useReducedTransparency } from './glass-transparency'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { type GlassVariant, pickTintOpacity } from './tint'
+import { useReducedTransparency } from './transparency'
 
 export type { GlassVariant }
 export type GlassLayout = 'card' | 'pill' | 'top-bar' | 'bottom-bar'

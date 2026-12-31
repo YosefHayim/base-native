@@ -4,7 +4,7 @@ import {
   describePictureMove,
   readMeltDistance,
   resistHeaderPull,
-} from './parallax-header-moves'
+} from './moves'
 
 describe('parallax header', function describeParallaxHeader() {
   it('has melted when the picture is as high as the bar', function melted() {

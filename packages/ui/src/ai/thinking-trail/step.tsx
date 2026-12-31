@@ -7,19 +7,23 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import { canUseNativeDriver } from '../device/native-driver'
-import { ShimmerText } from '../motion/shimmer-text'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { ShimmerText } from '../../motion/shimmer-text/shimmer-text'
+import { Text } from '../../words-and-labels/text/text'
 import {
   SIGN_SIZE,
   type ThinkingStepKind,
   type ThinkingStepState,
   ThinkingTrailSign,
   useMovingNumber,
-} from './thinking-trail-sign'
+} from './sign'
 
 export interface ThinkingStep {
   id: string

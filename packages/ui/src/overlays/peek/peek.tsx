@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { PeekBlock, type PeekProps } from './peek-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { PeekBlock, type PeekProps } from './parts'
 
 // Hidden words. A lens shows a little of them, and a press shows them all.
 export function Peek(settings: PeekProps) {

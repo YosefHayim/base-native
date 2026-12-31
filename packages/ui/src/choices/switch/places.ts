@@ -1,7 +1,7 @@
 import {
   type MarkerFrame,
   readFrameCenter,
-} from '../motion/moving-marker-shape'
+} from '../../motion/moving-marker-shape'
 
 interface SwitchTrack {
   trackWidth: number

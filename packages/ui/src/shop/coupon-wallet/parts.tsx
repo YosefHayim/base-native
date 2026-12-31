@@ -1,11 +1,14 @@
 import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeMoney } from '../money-text'
+import { useToday } from '../use-today'
+import { isSameDay, writeDay } from '../valid-days'
 import {
   type CanCombine,
   type CouponAnswer,
@@ -13,16 +16,10 @@ import {
   readCouponAnswer,
   sortByEnd,
   type WalletCoupon,
-} from './coupon-wallet-rules'
-import {
-  type CouponWalletWords,
-  englishCouponWalletWords,
-} from './coupon-wallet-words'
-import { writeMoney } from './money-text'
-import { useToday } from './use-today'
-import { isSameDay, writeDay } from './valid-days'
+} from './rules'
+import { type CouponWalletWords, englishCouponWalletWords } from './words'
 
-export type { CouponWalletWords } from './coupon-wallet-words'
+export type { CouponWalletWords } from './words'
 
 export interface CouponWalletProps {
   coupons: readonly WalletCoupon[]

@@ -3,14 +3,14 @@ import {
   readChange,
   readLatinDigits,
   type TypedText,
-} from './number-field-rules'
-import { PHONE_COUNTRIES, type PhoneCountry } from './phone-field-countries'
+} from '../number-field/rules'
+import { PHONE_COUNTRIES, type PhoneCountry } from './countries'
 import {
   COUNTRIES_WITH_FIRST_ZERO,
   OTHER_FIRST_DIGITS,
   PHONE_SHAPES,
   type PhoneShape,
-} from './phone-field-shapes'
+} from './shapes'
 
 export interface PhoneNumber {
   country: PhoneCountry

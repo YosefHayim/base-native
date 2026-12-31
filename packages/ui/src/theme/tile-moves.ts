@@ -8,7 +8,7 @@ import type {
   SceneColor,
   SceneShape,
   TileMove,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 export const STAYS_IN_PLACE: TileMove = {
   acrossX: 1,

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import type { ViewInstance } from 'react-native'
-import type { JobBatch, ProgressJob } from './flying-progress-rules'
+import type { JobBatch, ProgressJob } from './rules'
 
 export interface FlyingProgressWords {
   running: (count: number) => string

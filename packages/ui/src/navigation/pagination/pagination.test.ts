@@ -23,7 +23,7 @@ vi.mock('react-native', async function readPhoneScreen(importOriginal) {
 
 // The parts are called here as plain functions, so nothing can hand them the
 // app's words. They get the English ones.
-vi.mock('../hooks/use-words', function readEnglishWords() {
+vi.mock('../../hooks/use-words', function readEnglishWords() {
   function useWords(_control: string, englishWords: object) {
     return englishWords
   }
@@ -33,7 +33,7 @@ vi.mock('../hooks/use-words', function readEnglishWords() {
 
 // For the same reason nothing glides here: every link draws its own mark.
 vi.mock(
-  '../motion/travelling-mark',
+  '../../motion/travelling-mark/travelling-mark',
   async function readRestingMark(importOriginal) {
     const travellingMark = await importOriginal<object>()
 

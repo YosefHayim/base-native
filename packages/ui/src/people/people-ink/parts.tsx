@@ -9,8 +9,8 @@ import {
   Stop,
 } from 'react-native-svg'
 
-import { CLOTHES } from './people-ink-clothes'
-import { EYE_WHITE } from './people-ink-colors'
+import { CLOTHES } from './clothes'
+import { EYE_WHITE } from './colors'
 import {
   AGE_LINES,
   BROWS,
@@ -29,16 +29,16 @@ import {
   readHead,
   readJawLines,
   SOCKET_WASHES,
-} from './people-ink-face'
-import { BEARDS } from './people-ink-hair'
+} from './face'
+import { BEARDS } from './hair'
 import {
   type Detail,
   drawCircle,
   drawPenLine,
   drawPenLines,
   drawShape,
-} from './people-ink-pen'
-import type { InkPerson } from './people-ink-person'
+} from './pen'
+import type { InkPerson } from './person'
 
 export interface PartProps {
   person: InkPerson

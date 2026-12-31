@@ -7,23 +7,23 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   isEveryStampSeated,
   listNewIds,
@@ -33,22 +33,18 @@ import {
   receiveStamps,
   TURN_MILLISECONDS,
   type TurningPage,
-} from './passport-stamps-book'
-import { PassportPage } from './passport-stamps-page'
-import {
-  countPages,
-  describeStamp,
-  type PassportStamp,
-} from './passport-stamps-rules'
+} from './book'
+import { PassportPage } from './page'
+import { countPages, describeStamp, type PassportStamp } from './rules'
 
 export type {
   InkColor,
   PassportStamp,
   StampShape,
-} from './passport-stamps-rules'
+} from './rules'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     passportStamps: PassportStampsWords
   }

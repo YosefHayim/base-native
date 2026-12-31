@@ -6,24 +6,20 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import type { ScreenAnswer } from '../hooks/use-screen-send'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
-import { BackAtTime } from './back-at-time'
-import { ProblemDrawing } from './problem-drawing'
-import { ProblemReference } from './problem-reference'
-import { pickProblemWords, useProblemRetry } from './problem-screen-parts'
-import {
-  type ProblemKind,
-  type ProblemWords,
-  useProblemWords,
-} from './problem-screen-words'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
+} from '../../design/touchmade'
+import type { ScreenAnswer } from '../../hooks/use-screen-send'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { BackAtTime } from '../back-at-time/back-at-time'
+import { ProblemDrawing } from '../problem-drawing'
+import { ProblemReference } from '../problem-reference/problem-reference'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { pickProblemWords, useProblemRetry } from './parts'
+import { type ProblemKind, type ProblemWords, useProblemWords } from './words'
 
-export type { ProblemKind, ProblemWords } from './problem-screen-words'
+export type { ProblemKind, ProblemWords } from './words'
 
 interface ProblemScreenProps {
   kind: ProblemKind

@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ComboboxChipProps,
   ComboboxChipsInputField,
@@ -44,9 +44,9 @@ import {
   useComboboxIsListEmpty,
   useComboboxIsOpen,
   useComboboxPickedLabel,
-} from './combobox-parts'
+} from './parts'
 
-export { useComboboxAnchor } from './combobox-parts'
+export { useComboboxAnchor } from './parts'
 
 export function Combobox(props: ComboboxProps) {
   const styles = useStyles(createStyles)

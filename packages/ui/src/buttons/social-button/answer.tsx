@@ -1,13 +1,13 @@
 import { type ReactNode, useEffect } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { CheckMark } from '../icons/check-mark'
-import { SoftSpot } from './social-button-light'
-import { LIGHT_LEAVES_MILLISECONDS, useFade } from './social-button-status'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { CheckMark } from '../../icons/check-mark'
+import { SoftSpot } from './light'
+import { LIGHT_LEAVES_MILLISECONDS, useFade } from './status'
 
 interface DoneCheckProps {
   ink: string

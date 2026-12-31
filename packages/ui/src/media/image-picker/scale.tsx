@@ -1,12 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { MovingMarker } from '../motion/moving-marker'
-import { readRestingGoal } from '../motion/moving-marker-shape'
-import { Text } from '../words-and-labels/text'
-import { MOST_AMOUNT, writeAmount } from './image-picker-amounts'
-import { listBandsFromTheLeft } from './image-picker-strip'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { MovingMarker } from '../../motion/moving-marker'
+import { readRestingGoal } from '../../motion/moving-marker-shape'
+import { Text } from '../../words-and-labels/text/text'
+import { MOST_AMOUNT, writeAmount } from './amounts'
+import { listBandsFromTheLeft } from './strip'
 
 interface PhotoScaleProps {
   // Nothing until a tool is chosen.

@@ -1,7 +1,7 @@
-import { type GlideChange, mixAmounts, mixNumbers } from '../hooks/use-glide'
-import { sumAmounts } from './chart-amounts'
-import type { DrawnBox } from './chart-boxes'
-import { type PlotSize, readAmountX } from './chart-scale'
+import { type GlideChange, mixAmounts, mixNumbers } from '../../hooks/use-glide'
+import { sumAmounts } from '../chart/amounts'
+import type { DrawnBox } from '../chart/boxes'
+import { type PlotSize, readAmountX } from '../chart/scale'
 
 export interface Goal {
   name: string

@@ -1,12 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 
-import type { ScrollFadeEdgesProps } from './scroll-fade-edges'
-import {
-  readFadeStrength,
-  readHiddenLengths,
-  writeFadeMask,
-} from './scroll-fade-rules'
+import type { ScrollFadeEdgesProps } from './edges'
+import { readFadeStrength, readHiddenLengths, writeFadeMask } from './rules'
 
 interface MaskedElement {
   style: { maskImage: string }

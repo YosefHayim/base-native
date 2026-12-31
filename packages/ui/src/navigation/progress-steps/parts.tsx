@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Pressable, type StyleProp, type ViewStyle } from 'react-native'
-import { useOwnValue } from '../hooks/use-own-value'
-import type { EntrancePreset } from '../motion/entrance'
+import { useOwnValue } from '../../hooks/use-own-value'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
 
 export interface ProgressStep {
   id: string

@@ -15,9 +15,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { copyText } from '../device/copy-text'
-import type { EntrancePreset } from '../motion/entrance'
-import { Text } from './text'
+import { copyText } from '../../device/copy-text'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../text/text'
 
 export type CodeBlockVariant = 'default' | 'destructive'
 export type CodeBlockSize = 'md' | 'sm'

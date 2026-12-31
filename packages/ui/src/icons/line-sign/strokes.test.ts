@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { listStrokes } from './line-sign-strokes'
+import { listStrokes } from './strokes'
 
 const look = { color: 'black', size: 16, thickness: 2 }
 

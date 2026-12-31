@@ -1,18 +1,18 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   StackedMeterBar,
   StackedMeterGroup,
   StackedMeterLegend,
   type StackedMeterProps,
   useStackedMeter,
-} from './stacked-meter-parts'
+} from './parts'
 
-export type { StackedMeterPart } from './stacked-meter-rules'
+export type { StackedMeterPart } from './rules'
 
 export function StackedMeter(settings: StackedMeterProps) {
   const styles = useStyles(createStyles)

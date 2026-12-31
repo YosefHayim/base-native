@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { pickSlot, placeArc } from './thumb-menu-arc'
+import { pickSlot, placeArc } from './arc'
 
 const screen = { width: 390, height: 800 }
 const middle = { x: 200, y: 500 }

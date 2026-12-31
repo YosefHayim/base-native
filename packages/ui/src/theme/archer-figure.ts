@@ -14,7 +14,7 @@ import {
   findStickJoints,
   type StickPose,
 } from './stick-figure'
-import type { SceneColor, SceneShape } from './theme-scene'
+import type { SceneColor, SceneShape } from './theme-scene/theme-scene'
 
 export interface Archer extends KidPlace {
   stance: KidStance

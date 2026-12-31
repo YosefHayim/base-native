@@ -4,10 +4,10 @@ import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useSharedWords } from '../hooks/use-words'
-import { EndlessMove } from '../motion/endless-move'
-import type { MoveStop } from '../motion/endless-move-stops'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useSharedWords } from '../../hooks/use-words'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import type { MoveStop } from '../../motion/endless-move/stops'
 
 interface SpinnerStatusProps {
   // Null says the word for loading in the language of the app.

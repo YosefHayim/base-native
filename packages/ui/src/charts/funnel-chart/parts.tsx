@@ -9,17 +9,22 @@ import {
 } from 'react-native'
 import Svg, { G, Path, Rect } from 'react-native-svg'
 
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase, listZeros, mixAmounts, useGlide } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { CrossFade } from '../motion/cross-fade'
-import type { EntrancePreset } from '../motion/entrance'
-import { writeKnownAmount } from './chart-amounts'
-import type { FormatValue } from './chart-reading'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import {
+  glideEase,
+  listZeros,
+  mixAmounts,
+  useGlide,
+} from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { CrossFade } from '../../motion/cross-fade'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeKnownAmount } from '../chart/amounts'
+import type { FormatValue } from '../chart/reading'
 import {
   type FunnelStep,
   findBiggestDrop,
@@ -27,8 +32,8 @@ import {
   measureSteps,
   writeNeckPath,
   writeShare,
-} from './funnel-chart-steps'
-import { englishWords, type FunnelChartWords } from './funnel-chart-words'
+} from './steps'
+import { englishWords, type FunnelChartWords } from './words'
 
 export interface FunnelChartProps {
   label: string

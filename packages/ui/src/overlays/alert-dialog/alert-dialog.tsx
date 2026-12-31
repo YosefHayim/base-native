@@ -6,8 +6,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { WindowWords } from '../window-words'
 import {
   type AlertDialogChoiceProps,
   AlertDialogCloser,
@@ -18,10 +19,9 @@ import {
   type AlertDialogTriggerProps,
   AlertDialogWindow,
   type AlertDialogWordsProps,
-} from './alert-dialog-parts'
-import { WindowWords } from './window-words'
+} from './parts'
 
-export { AlertDialog } from './alert-dialog-parts'
+export { AlertDialog } from './parts'
 
 interface AlertDialogOverlayProps {
   style?: StyleProp<ViewStyle>

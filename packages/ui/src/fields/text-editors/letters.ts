@@ -1,8 +1,4 @@
-import {
-  isPunctuation,
-  isSpace,
-  isWordLetter,
-} from './text-editors-letter-kinds'
+import { isPunctuation, isSpace, isWordLetter } from './letter-kinds'
 import {
   type ClosingSigns,
   findClosingSign,
@@ -10,7 +6,7 @@ import {
   mapClosingSigns,
   mapLine,
   readPlace,
-} from './text-editors-line-map'
+} from './line-map'
 
 export type EditorMark = 'bold' | 'italic' | 'strike' | 'code'
 

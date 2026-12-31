@@ -7,31 +7,28 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { Feeling } from '../design/vibration'
-import { Announcement } from '../device/announcement'
-import { NumberKeypad } from '../fields/number-keypad'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import { useWords } from '../hooks/use-words'
-import { FingerprintIcon } from '../icons/single/fingerprint-glyph'
-import { KeyIcon } from '../icons/single/key-glyph'
-import { Avatar } from '../people/avatar'
-import type { DrawnPerson } from '../people/people-description'
-import { Text } from '../words-and-labels/text'
-import { ScreenButton } from './screen-button'
-import { ScreenFrame } from './screen-frame'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { type UnlockMoment, UnlockRing } from './unlock-screen-ring'
-import {
-  englishUnlockScreenWords,
-  type UnlockWords,
-} from './unlock-screen-words'
+} from '../../design/design-provider'
+import type { Feeling } from '../../design/vibration'
+import { Announcement } from '../../device/announcement'
+import { NumberKeypad } from '../../fields/number-keypad/number-keypad'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import { useWords } from '../../hooks/use-words'
+import { FingerprintIcon } from '../../icons/single/fingerprint-glyph'
+import { KeyIcon } from '../../icons/single/key-glyph'
+import { Avatar } from '../../people/avatar/avatar'
+import type { DrawnPerson } from '../../people/people-description'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenButton } from '../screen-button'
+import { ScreenFrame } from '../screen-frame'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
+import { type UnlockMoment, UnlockRing } from './ring'
+import { englishUnlockScreenWords, type UnlockWords } from './words'
 
 export type UnlockKind = 'face' | 'fingerprint' | 'passkey' | 'pin'
 
@@ -43,7 +40,7 @@ export interface UnlockPerson {
   person?: Partial<DrawnPerson> | undefined
 }
 
-export type { UnlockWords } from './unlock-screen-words'
+export type { UnlockWords } from './words'
 
 interface UnlockScreenProps {
   person: UnlockPerson

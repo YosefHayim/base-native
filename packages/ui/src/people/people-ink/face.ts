@@ -4,8 +4,8 @@ import type {
   EyeShape,
   FaceShape,
   Nose,
-} from './people-description'
-import { combStrands, type PenLine, type Point } from './people-ink-pen'
+} from '../people-description'
+import { combStrands, type PenLine, type Point } from './pen'
 
 // Everybody sits on a sheet of 200 by 200, turned a little to the window on the
 // left, so the light falls on one side of the face and the other side lies in a

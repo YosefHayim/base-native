@@ -1,10 +1,10 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { ColumnSide, TableBlock } from './markdown-blocks'
-import { type ColumnWidth, measureColumns } from './markdown-columns'
-import { MarkdownPhrases } from './markdown-phrases'
-import { useLetterSize } from './markdown-reading'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { ColumnSide, TableBlock } from './blocks'
+import { type ColumnWidth, measureColumns } from './columns'
+import { MarkdownPhrases } from './phrases'
+import { useLetterSize } from './reading'
 
 interface MarkdownTableProps {
   table: TableBlock

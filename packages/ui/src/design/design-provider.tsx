@@ -8,14 +8,14 @@ import {
 } from 'react'
 import { Appearance, Platform } from 'react-native'
 import { followSpaceKey } from '../device/space-press'
+import { DesignColorSheet } from './design/color-sheet'
 import {
   type AppDesign,
   type ColorMode,
   type Design,
   defaultDesign,
   joinDesigns,
-} from './design'
-import { DesignColorSheet } from './design-color-sheet'
+} from './design/design'
 import { defaultLanguage, joinLanguages, type Language } from './language'
 import { type Feeling, type Vibrate, vibrateWithPauses } from './vibration'
 

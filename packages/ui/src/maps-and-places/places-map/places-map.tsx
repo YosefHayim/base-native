@@ -1,27 +1,27 @@
 import { StyleSheet, View } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { PlacesMapButtons } from './places-map-buttons'
-import { PlacesMapCard } from './places-map-card'
-import { PlacesMapCredit } from './places-map-credit'
-import { PlacesMapHint } from './places-map-hint'
-import { PlacesMapLayer } from './places-map-layer'
-import { PlacesMapList } from './places-map-list'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { PlacesMapButtons } from './buttons'
+import { PlacesMapCard } from './card'
+import { PlacesMapCredit } from './credit'
+import { PlacesMapHint } from './hint'
+import { PlacesMapLayer } from './layer'
+import { PlacesMapList } from './list'
 import {
   MapKeyTarget,
   MapListButton,
   type PlacesMapProps,
   usePlacesMap,
-} from './places-map-parts'
+} from './parts'
 
-export type { MapPoint } from './location-picker-points'
-export type { MapPlace } from './places-map-groups'
-export type { MapView } from './places-map-parts'
-export type { MapTiles } from './places-map-tiles'
+export type { MapPoint } from '../location-picker/points'
+export type { MapPlace } from './groups'
+export type { MapView } from './parts'
+export type { MapTiles } from './tiles'
 
 export function PlacesMap(settings: PlacesMapProps) {
   const { tiles, renderPlace, style, entrance } = settings

@@ -5,14 +5,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { LockIcon } from '../icons/single/lock-glyph'
-import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
-import { CheckoutProblem } from './checkout-screen-problem'
-import { useCheckoutWords } from './checkout-screen-words'
-import { type PayButtonProps, pickNewsName } from './pay-button-parts'
-import { ScreenButton } from './screen-button'
+} from '../../design/touchmade'
+import { LockIcon } from '../../icons/single/lock-glyph'
+import { CrossFade } from '../../motion/cross-fade'
+import { Text } from '../../words-and-labels/text/text'
+import { CheckoutProblem } from '../checkout-screen/problem'
+import { useCheckoutWords } from '../checkout-screen/words'
+import { ScreenButton } from '../screen-button'
+import { type PayButtonProps, pickNewsName } from './parts'
 
 // The bottom of a checkout. While nobody knows whether a payment arrived,
 // there is no pay button at all.

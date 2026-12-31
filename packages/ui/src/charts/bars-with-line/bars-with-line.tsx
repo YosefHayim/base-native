@@ -5,9 +5,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from '../chart/axis'
+import { ChartAmount } from '../chart/details'
+import { ChartSwatch } from '../chart/swatch'
 import {
   BarsWithLineField,
   BarsWithLineLabels,
@@ -16,13 +19,10 @@ import {
   type BarsWithLineState,
   useBarsWithLine,
   useBarsWithLineWords,
-} from './bars-with-line-parts'
-import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
-import { ChartAmount } from './chart-details'
-import { ChartSwatch } from './chart-swatch'
+} from './parts'
 
-export type { BarsWithLineScale } from './bars-with-line-parts'
-export type { BarsWithLineWords } from './bars-with-line-words'
+export type { BarsWithLineScale } from './parts'
+export type { BarsWithLineWords } from './words'
 
 const BARS_HEIGHT = 128
 const LINE_HEIGHT = 72

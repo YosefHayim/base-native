@@ -1,5 +1,5 @@
 // The sums of a resizable group: how much of the row each panel gets.
-import type { SplitReach } from './resizable-steps'
+import type { SplitReach } from './steps'
 
 export interface PanelAsk {
   defaultSize: number | null

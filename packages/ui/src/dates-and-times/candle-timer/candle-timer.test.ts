@@ -9,8 +9,8 @@ import {
   pickTickMilliseconds,
   readAgain,
   spreadLabels,
-} from './candle-timer-clock'
-import { englishCandleTimerWords } from './candle-timer-words'
+} from './clock'
+import { englishCandleTimerWords } from './words'
 
 const breadMarks = [
   { secondsLeft: 1200, label: 'Take off the lid' },

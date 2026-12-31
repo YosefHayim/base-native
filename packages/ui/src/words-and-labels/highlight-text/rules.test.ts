@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { hasEverySearchedWord, splitSearchedText } from './highlight-text-rules'
+import { hasEverySearchedWord, splitSearchedText } from './rules'
 
 // Shows the marks as brackets, so a test reads like the text on the screen.
 function showMarks(text: string, search: string | readonly string[]) {

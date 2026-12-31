@@ -6,15 +6,19 @@ import {
   View,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useMarkerChoices } from '../hooks/use-marker-choices'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { MovingMarker } from '../motion/moving-marker'
-import { Text } from '../words-and-labels/text'
-import { splitIntoRows, type ValueState } from './product-options-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useMarkerChoices } from '../../hooks/use-marker-choices'
+import { useRadioKeys } from '../../hooks/use-radio-keys'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { MovingMarker } from '../../motion/moving-marker'
+import { Text } from '../../words-and-labels/text/text'
+import { splitIntoRows, type ValueState } from './rules'
 
 export interface ShownValue {
   id: string

@@ -1,5 +1,5 @@
-import { describeRangeScale, type RangeScale } from './chart-range'
-import { type PlotSize, readAmountY } from './chart-scale'
+import { describeRangeScale, type RangeScale } from '../chart/range'
+import { type PlotSize, readAmountY } from '../chart/scale'
 
 export interface LivePoint {
   // Milliseconds, such as Date.now(). Every point is later than the one before.

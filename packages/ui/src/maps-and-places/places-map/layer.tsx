@@ -8,25 +8,25 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useLanguage,
   useStyles,
-} from '../design/design-provider'
-import type { MapPoint } from './location-picker-points'
-import { type MapCamera, type MapSize, projectPoint } from './places-map-camera'
-import { PlacesMapGround } from './places-map-ground'
+} from '../../design/design-provider'
+import type { MapPoint } from '../location-picker/points'
+import { DRAWN_MARGIN, type usePlacesMapCamera } from '../use-places-map-camera'
+import { type MapCamera, type MapSize, projectPoint } from './camera'
+import { PlacesMapGround } from './ground'
 import {
   groupPlaces,
   type PlacesGroup,
   type ProjectedPlace,
   placeMarks,
-} from './places-map-groups'
-import { PlacesMapPin } from './places-map-pin'
-import { listTiles, type MapTiles, type TileOnMap } from './places-map-tiles'
-import type { PlacesMapWords } from './places-map-words'
-import { DRAWN_MARGIN, type usePlacesMapCamera } from './use-places-map-camera'
+} from './groups'
+import { PlacesMapPin } from './pin'
+import { listTiles, type MapTiles, type TileOnMap } from './tiles'
+import type { PlacesMapWords } from './words'
 
 interface PlacesMapLayerProps {
   camera: MapCamera

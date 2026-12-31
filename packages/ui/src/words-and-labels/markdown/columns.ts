@@ -1,4 +1,4 @@
-import { readPhrases } from './markdown-words'
+import { readPhrases } from './words'
 
 export interface ColumnWidth {
   // What the longest cell would like to have on one line.

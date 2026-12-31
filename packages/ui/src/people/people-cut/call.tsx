@@ -2,8 +2,15 @@ import type { ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
 
-import { useBlinking } from './people-blink'
-import { useLivePose, useSpokenSound } from './people-cut-motion'
+import { useBlinking } from '../people-blink'
+import {
+  PERSON_IN_PICTURE,
+  type PersonFrame,
+  usePersonFraming,
+  writeViewBox,
+} from '../people-framing'
+import type { CallFrame, PersonOnCallProps } from '../people-look'
+import { useLivePose, useSpokenSound } from './motion'
 import {
   ClosedLids,
   EyeWhites,
@@ -20,17 +27,10 @@ import {
   WornClothes,
   WornGlasses,
   YearsAndFreckles,
-} from './people-cut-parts'
-import { type CutPerson, readCutPerson } from './people-cut-person'
-import { LeaningHead, TurnedFace } from './people-cut-picture'
-import { SPOKEN_MOUTHS, type SpokenSound } from './people-cut-speech'
-import {
-  PERSON_IN_PICTURE,
-  type PersonFrame,
-  usePersonFraming,
-  writeViewBox,
-} from './people-framing'
-import type { CallFrame, PersonOnCallProps } from './people-look'
+} from './parts'
+import { type CutPerson, readCutPerson } from './person'
+import { LeaningHead, TurnedFace } from './picture'
+import { SPOKEN_MOUTHS, type SpokenSound } from './speech'
 
 const FRAMES: Record<CallFrame, PersonFrame> = {
   screen: { left: 7, top: -60, width: 200, height: 350 },

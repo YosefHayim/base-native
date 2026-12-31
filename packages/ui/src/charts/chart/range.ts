@@ -1,4 +1,4 @@
-import type { GlideChange } from '../hooks/use-glide'
+import type { GlideChange } from '../../hooks/use-glide'
 import {
   type ChartScale,
   type ChartSeries,
@@ -7,8 +7,8 @@ import {
   listAmounts,
   mixScales,
   readPeak,
-} from './chart-scale'
-import { type AmountRange, readDrawnRange } from './chart-stack'
+} from './scale'
+import { type AmountRange, readDrawnRange } from './stack'
 
 // A scale that may start anywhere: below zero, or close under a price.
 export interface RangeScale extends ChartScale {

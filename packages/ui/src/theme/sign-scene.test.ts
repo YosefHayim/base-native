@@ -7,7 +7,7 @@ import {
   type PagePiece,
   type PlacedSceneMoment,
   RESTING_PROMISE,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const SCREENS = [
   { width: 320, height: 568, button: { x: 284, y: 36 } },

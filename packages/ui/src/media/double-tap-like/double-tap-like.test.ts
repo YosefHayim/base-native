@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isTapAgain, pickHeartLean, planFlight } from './double-tap-like-taps'
+import { isTapAgain, pickHeartLean, planFlight } from './taps'
 
 const firstTap = { x: 100, y: 200, time: 1000 }
 

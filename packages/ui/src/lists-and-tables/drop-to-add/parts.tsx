@@ -20,21 +20,22 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import { useVibration } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useBackButton } from '../hooks/use-back-button'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useTellWhileLifted } from '../hooks/use-tell-while-lifted'
-import { useWords } from '../hooks/use-words'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { focusOn } from '../navigation/menu-button-focus'
-import { Text } from '../words-and-labels/text'
-import { DropToAddRow, PLUS_SIZE, type PlusEdges } from './drop-to-add-row'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import { useVibration } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useTellWhileLifted } from '../../hooks/use-tell-while-lifted'
+import { useWords } from '../../hooks/use-words'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { focusOn } from '../../navigation/menu-button/focus'
+import { Text } from '../../words-and-labels/text/text'
+import { ReorderGap } from '../reorder-list/row'
+import { DropToAddRow, PLUS_SIZE, type PlusEdges } from './row'
 import {
   findGapIndex,
   findGapTop,
@@ -46,9 +47,8 @@ import {
   type RowPlace,
   stackRows,
   stepGap,
-} from './drop-to-add-rules'
-import { englishDropToAddWords } from './drop-to-add-words'
-import { ReorderGap } from './reorder-list-row'
+} from './rules'
+import { englishDropToAddWords } from './words'
 
 export interface DropToAddItem {
   id: string

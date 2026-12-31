@@ -20,16 +20,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { SharedDirection } from '../design/shared-direction'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
-import { pickBarsLook, useModalRoom } from '../overlays/use-modal-room'
-import { WindowTop } from '../overlays/window-top'
-import { englishSidebarWords } from './sidebar-words'
+import { SharedDirection } from '../../design/shared-direction'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import {
+  TravellingMarkRoom,
+  useMarkStop,
+} from '../../motion/travelling-mark/travelling-mark'
+import { pickBarsLook, useModalRoom } from '../../overlays/use-modal-room'
+import { WindowTop } from '../../overlays/window-top'
+import { englishSidebarWords } from './words'
 
 const PHONE_WIDTH = 768
 const SMALL_BUTTON_ROOM = { top: 8, bottom: 8, left: 8, right: 8 }

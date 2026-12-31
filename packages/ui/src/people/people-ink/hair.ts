@@ -1,4 +1,4 @@
-import type { FacialHair } from './people-description'
+import type { FacialHair } from '../people-description'
 import {
   combStrands,
   combThrough,
@@ -6,8 +6,8 @@ import {
   drawShape,
   type PenLine,
   type Point,
-} from './people-ink-pen'
-import type { InkHair } from './people-ink-person'
+} from './pen'
+import type { InkHair } from './person'
 
 interface HairShape {
   behind: string

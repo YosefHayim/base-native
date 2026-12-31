@@ -17,21 +17,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { FormatValue } from '../charts/chart-reading'
-import { ChartShape } from '../charts/chart-shape'
-import type { SomeWords } from '../design/language'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { PriceField } from './price-range-fields'
-import { RangeHandle } from './price-range-handle'
+import type { FormatValue } from '../../charts/chart/reading'
+import { ChartShape } from '../../charts/chart/shape'
+import type { SomeWords } from '../../design/language'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { PriceField } from './fields'
+import { RangeHandle } from './handle'
 import {
   countInRange,
   decidePart,
@@ -45,8 +45,8 @@ import {
   readNextPrice,
   readPriceShare,
   settleRange,
-} from './price-range-rules'
-import { englishWords } from './price-range-words'
+} from './rules'
+import { englishWords } from './words'
 
 export interface PriceRangeProps {
   label: string

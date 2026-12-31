@@ -6,12 +6,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ChevronUpIcon } from '../../icons/single/chevron-up-glyph'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { Text } from '../../words-and-labels/text/text'
 import {
   SelectBox,
   type SelectContentProps,
@@ -27,14 +27,14 @@ import {
   type SelectValueProps,
   SelectWords,
   searchItemLabel,
-} from './select-parts'
+} from './parts'
 
 export {
   type SelectPosition,
   SelectScrollDownButton,
   SelectScrollUpButton,
   type SelectTriggerSize,
-} from './select-parts'
+} from './parts'
 
 export function Select(settings: SelectProps) {
   return <SelectRoot {...settings} itemKind={SelectItem} />

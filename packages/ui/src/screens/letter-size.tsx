@@ -5,16 +5,16 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { Entrance } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 import { LETTER_LOOKS, READING_LETTERS } from './article-letters'
 import {
   type ArticleLetterSize,
   type ArticleWords,
   useArticleWords,
-} from './article-screen-words'
+} from './article-screen/words'
 
 interface LetterSizeButtonProps {
   open: boolean

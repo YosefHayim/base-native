@@ -6,30 +6,27 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { bellScene } from './illustration-bell'
-import { boxScene } from './illustration-box'
-import { calendarScene } from './illustration-calendar'
-import { chatScene } from './illustration-chat'
-import { useSceneClock } from './illustration-clock'
-import { cloudScene } from './illustration-cloud'
-import { creditCardScene } from './illustration-credit-card'
-import { documentsScene } from './illustration-documents'
-import { doneScene } from './illustration-done'
-import { inboxScene } from './illustration-inbox'
-import { lockScene } from './illustration-lock'
-import { mapScene } from './illustration-map'
-import { useIsOnScreen } from './illustration-on-screen'
-import { IllustrationPlate, PLATE_ROUND_SECONDS } from './illustration-plate'
-import {
-  type IllustrationSize,
-  readIllustrationDesign,
-} from './illustration-registry'
-import { searchScene } from './illustration-search'
-import { type IllustrationScene, SharedStage } from './illustration-stage'
+import type { Design } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { bellScene } from './bell'
+import { boxScene } from './box'
+import { calendarScene } from './calendar'
+import { chatScene } from './chat'
+import { useSceneClock } from './clock'
+import { cloudScene } from './cloud'
+import { creditCardScene } from './credit-card'
+import { documentsScene } from './documents'
+import { doneScene } from './done'
+import { inboxScene } from './inbox'
+import { lockScene } from './lock'
+import { mapScene } from './map'
+import { useIsOnScreen } from './on-screen'
+import { IllustrationPlate, PLATE_ROUND_SECONDS } from './plate'
+import { type IllustrationSize, readIllustrationDesign } from './registry'
+import { searchScene } from './search'
+import { type IllustrationScene, SharedStage } from './stage'
 
 export type IllustrationSubject =
   | 'bell'
@@ -51,8 +48,8 @@ export {
   type IllustrationDesign,
   type IllustrationSize,
   readIllustrationDesign,
-} from './illustration-registry'
-export type { IllustrationScene } from './illustration-stage'
+} from './registry'
+export type { IllustrationScene } from './stage'
 
 export const illustrationScenes: Record<
   IllustrationSubject,

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 // An id of a choice, the ids of many choices, typed words or a number.
 // Null is a question the person chose to skip.

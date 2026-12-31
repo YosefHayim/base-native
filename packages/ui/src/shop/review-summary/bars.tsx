@@ -1,17 +1,17 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import { RatingStar } from '../choices/rating-stars-star'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Progress } from '../feedback/progress'
-import { usePointedAt } from '../hooks/use-pointed-at'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
+import { RatingStar } from '../../choices/rating-stars/star'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Progress } from '../../feedback/progress/progress'
+import { usePointedAt } from '../../hooks/use-pointed-at'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ReviewCounts,
   readBarPercent,
   STAR_COUNTS,
   type StarCount,
-} from './review-summary-rules'
+} from './rules'
 
 interface StarBarsProps {
   counts: ReviewCounts

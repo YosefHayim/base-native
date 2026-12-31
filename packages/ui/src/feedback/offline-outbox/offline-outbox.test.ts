@@ -6,7 +6,7 @@ import {
   placeBead,
   readOverview,
   readShownState,
-} from './offline-outbox-state'
+} from './state'
 
 function change(state: OutboxItem['state']): OutboxItem {
   return { id: state, title: state, state }

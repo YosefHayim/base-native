@@ -16,14 +16,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import {
+  CAN_LEAVE_PAGE_ALIVE,
+  FloatingPanel,
+} from '../floating-panel/floating-panel'
 import {
   PANEL_GAP,
   type PanelAlign,
   type PanelSide,
-} from './floating-panel-rules'
+} from '../floating-panel/rules'
 
 type CardMove = 'open' | 'close'
 

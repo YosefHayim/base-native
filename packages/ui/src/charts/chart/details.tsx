@@ -6,11 +6,11 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { CrossFade } from '../motion/cross-fade'
-import { readTextDirection } from '../motion/moving-number-text'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { CrossFade } from '../../motion/cross-fade'
+import { readTextDirection } from '../../motion/moving-number/text'
+import { Text } from '../../words-and-labels/text/text'
 
 export interface ChartFigure {
   figure: string

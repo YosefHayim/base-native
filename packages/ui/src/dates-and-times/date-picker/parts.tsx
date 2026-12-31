@@ -5,26 +5,26 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Calendar } from './calendar'
-import type { CalendarSpan } from './calendar-days'
-import { MonthCard } from './date-picker-card'
-import { DayField } from './date-picker-day-field'
-import { FloatingCalendar } from './date-picker-floating-calendar'
-import { useDatePickerLooks } from './date-picker-looks'
-import { MomentFields } from './date-picker-moment'
-import type { DateLimits } from './date-picker-rules'
-import { SpanPicker } from './date-picker-span'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Calendar } from '../calendar/calendar'
+import type { CalendarSpan } from '../calendar/days'
+import type { Clock } from '../time-picker/words'
+import { MonthCard } from './card'
+import { DayField } from './day-field'
+import { FloatingCalendar } from './floating-calendar'
+import { useDatePickerLooks } from './looks'
+import { MomentFields } from './moment'
+import type { DateLimits } from './rules'
+import { SpanPicker } from './span'
 import {
   type AllDatePickerWords,
   type DatePickerWords,
   englishDatePickerWords,
   type InnerWords,
-} from './date-picker-words'
-import type { Clock } from './time-picker-words'
+} from './words'
 
 export type DatePickerMode = 'date' | 'time' | 'date-time'
 

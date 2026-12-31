@@ -1,6 +1,6 @@
 import type { ReactNode, RefObject } from 'react'
 
-import { type PressedButton, pressedButton } from '../buttons/pressed-button'
+import { type PressedButton, pressedButton } from '../../buttons/pressed-button'
 
 export type ToastVariant =
   | 'default'

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { pickAvatarColors } from './avatar-drawing-colors'
-import { readSignal } from './avatar-signals'
+import { pickAvatarColors } from './drawing-colors'
+import { readSignal } from './signals'
 
 describe('signal avatar drawings', function describeSignals() {
   it('gives nearly every one of 200 people their own drawing', function checkManyPeople() {

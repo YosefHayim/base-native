@@ -9,28 +9,25 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRadioKeys } from '../hooks/use-radio-keys'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import type { PanelAlign, PanelSide } from '../overlays/floating-panel-rules'
-import { ModelRow } from './model-selector-row'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRadioKeys } from '../../hooks/use-radio-keys'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import type { PanelAlign, PanelSide } from '../../overlays/floating-panel/rules'
+import { ModelRow } from './row'
 import {
   type AiModel,
   findModel,
   type ModelChoice,
   pickThinking,
   type ThinkingLevel,
-} from './model-selector-rules'
-import { ThinkingChoice } from './model-selector-thinking'
-import {
-  englishModelSelectorWords,
-  type ModelSelectorWords,
-} from './model-selector-words'
+} from './rules'
+import { ThinkingChoice } from './thinking'
+import { englishModelSelectorWords, type ModelSelectorWords } from './words'
 
 export interface ModelSelectorProps {
   models: readonly AiModel[]

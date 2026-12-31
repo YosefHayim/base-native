@@ -1,16 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ExpandingCardBox,
   ExpandingCardDescription,
   ExpandingCardPicture,
   type ExpandingCardProps,
   ExpandingCardTitle,
-} from './expanding-card-parts'
+} from './parts'
 
-export type { ExpandingCardLayout } from './expanding-card-parts'
+export type { ExpandingCardLayout } from './parts'
 
 export function ExpandingCard({
   layout = 'column',

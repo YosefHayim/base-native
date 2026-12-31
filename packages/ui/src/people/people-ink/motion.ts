@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 
 export interface Life {
   // From 0, breathed out, to 1.

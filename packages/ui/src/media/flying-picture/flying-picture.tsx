@@ -18,14 +18,10 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import {
-  createFlights,
-  type Flight,
-  type ViewPlace,
-} from './flying-picture-flights'
-import { describePlace } from './flying-picture-way'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { createFlights, type Flight, type ViewPlace } from './flights'
+import { describePlace } from './way'
 
 type Flights = ReturnType<typeof createFlights>
 

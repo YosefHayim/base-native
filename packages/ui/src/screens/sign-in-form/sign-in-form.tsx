@@ -1,21 +1,17 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { drawInsideRing } from '../design/inside-ring'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { drawInsideRing } from '../../design/inside-ring'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { ScreenButton } from './screen-button'
-import { ScreenField } from './screen-field'
-import {
-  PasswordEye,
-  type SignInFormProps,
-  useSignInForm,
-} from './sign-in-form-parts'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { ScreenButton } from '../screen-button'
+import { ScreenField } from '../screen-field'
+import { PasswordEye, type SignInFormProps, useSignInForm } from './parts'
 
 // Email, password, "Forgot password?" and the Sign in button.
 export function SignInForm(settings: SignInFormProps) {

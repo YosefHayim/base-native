@@ -1,11 +1,7 @@
-import { fileIcons, mediaIcons, peopleIcons } from './icon-drawings-content'
-import {
-  actionIcons,
-  navigationIcons,
-  stateIcons,
-} from './icon-drawings-interface'
-import { moneyIcons, placeIcons, worldIcons } from './icon-drawings-world'
-import { ICON_STROKE_WIDTH, ICON_VIEW_BOX, type IconShape } from './icon-shapes'
+import { fileIcons, mediaIcons, peopleIcons } from './drawings-content'
+import { actionIcons, navigationIcons, stateIcons } from './drawings-interface'
+import { moneyIcons, placeIcons, worldIcons } from './drawings-world'
+import { ICON_STROKE_WIDTH, ICON_VIEW_BOX, type IconShape } from './shapes'
 
 const drawings = {
   ...navigationIcons,

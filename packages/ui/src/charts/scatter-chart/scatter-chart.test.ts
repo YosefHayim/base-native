@@ -10,7 +10,7 @@ import {
   readMarkForm,
   type ScatterGroup,
   sortForReading,
-} from './scatter-chart-points'
+} from './points'
 
 const homes: readonly ScatterGroup[] = [
   {

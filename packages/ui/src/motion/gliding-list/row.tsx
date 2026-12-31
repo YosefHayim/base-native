@@ -8,17 +8,17 @@ import {
 } from 'react'
 import { Animated, Easing, type View } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useFadeScale, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   type Glide,
   isSamePlace,
   type RowPlace,
   readStartingShift,
-} from './gliding-list-places'
+} from './places'
 
 interface GlidingListRowProps {
   rowKey: string

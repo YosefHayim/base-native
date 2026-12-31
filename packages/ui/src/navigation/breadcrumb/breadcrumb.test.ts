@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { countFoldedCrumbs, guessFoldedCrumbs } from './breadcrumb-fold'
+import { countFoldedCrumbs, guessFoldedCrumbs } from './fold'
 
 const foldButtonWidth = 44
 

@@ -9,7 +9,7 @@ import {
   readGapOfWait,
   readRestingGap,
   type WaitingShutterStatus,
-} from './waiting-shutter-lift'
+} from './waiting-shutter/lift'
 
 interface ShutterMovement {
   status: WaitingShutterStatus

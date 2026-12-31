@@ -8,7 +8,7 @@ import {
   readPartAmount,
   seeThroughView,
   type TreemapPart,
-} from './treemap-areas'
+} from './areas'
 
 const room = { left: 0, top: 0, width: 300, height: 200 }
 

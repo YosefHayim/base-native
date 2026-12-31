@@ -1,5 +1,5 @@
-import type { CheckoutPayment } from './checkout-payment'
-import type { CheckoutWords } from './checkout-screen-words'
+import type { CheckoutPayment } from '../checkout-payment'
+import type { CheckoutWords } from './words'
 
 interface CheckoutNews {
   payment: CheckoutPayment

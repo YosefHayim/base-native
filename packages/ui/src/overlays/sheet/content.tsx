@@ -14,15 +14,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { ToastFloor } from '../feedback/toast-window'
-import { useWindowBackButton } from '../hooks/use-back-button'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { SheetHandle, SheetHandleBar } from './sheet-handle'
-import { useSheetMovement } from './sheet-movement'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { ToastFloor } from '../../feedback/toast/window'
+import { useWindowBackButton } from '../../hooks/use-back-button'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { useModalRoom } from '../use-modal-room'
+import { WindowBackdrop } from '../window-backdrop'
+import { WindowTop } from '../window-top'
+import { SheetHandle, SheetHandleBar } from './handle'
+import { useSheetMovement } from './movement'
 import {
   CLOSED_SHARE,
   pickBodyInset,
@@ -31,12 +34,9 @@ import {
   pickShownInset,
   pickTallestHeight,
   type SheetSide,
-} from './sheet-rules'
-import { SharedSheetPanelContext, useSheet } from './sheet-shared'
-import { englishSheetWords, type SheetWords } from './sheet-words'
-import { useModalRoom } from './use-modal-room'
-import { WindowBackdrop } from './window-backdrop'
-import { WindowTop } from './window-top'
+} from './rules'
+import { SharedSheetPanelContext, useSheet } from './shared'
+import { englishSheetWords, type SheetWords } from './words'
 
 type SheetSize = 'md' | 'sm'
 

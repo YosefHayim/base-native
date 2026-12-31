@@ -3,8 +3,8 @@ import {
   type BrandIconName,
   listBrandIconNames,
   readBrandIconDefinition,
-} from './brand-icon-registry'
-import { BRAND_ICON_PATHS, BRAND_ICON_SVGS } from './brand-icon-svgs'
+} from './registry'
+import { BRAND_ICON_PATHS, BRAND_ICON_SVGS } from './svgs'
 
 type BrandPathKey = keyof typeof BRAND_ICON_PATHS
 

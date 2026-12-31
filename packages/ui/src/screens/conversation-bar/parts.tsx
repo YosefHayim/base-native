@@ -2,14 +2,14 @@
 // How it looks is in conversation-bar.tsx.
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import type { IconName } from '../icons/icon'
-import type { AvatarDrawingFamily, Presence } from '../people/avatar'
-import type { DrawnPerson } from '../people/people-description'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import type { IconName } from '../../icons/icon/icon'
+import type { AvatarDrawingFamily, Presence } from '../../people/avatar/avatar'
+import type { DrawnPerson } from '../../people/people-description'
 import {
   type ConversationWords,
   useConversationWords,
-} from './conversation-screen-words'
+} from '../conversation-screen/words'
 
 export interface ConversationPerson {
   // The person, or the name of the group.

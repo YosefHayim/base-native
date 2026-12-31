@@ -5,23 +5,20 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { MinusIcon } from '../icons/single/minus-glyph'
-import { Text } from '../words-and-labels/text'
-import {
-  CategoryTreeFrame,
-  type CategoryTreeProps,
-} from './category-tree-parts'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { MinusIcon } from '../../icons/single/minus-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { CategoryTreeFrame, type CategoryTreeProps } from './parts'
 import {
   CategoryChevron,
   CategoryTreeRow,
   type CategoryTreeRowSettings,
-} from './category-tree-row'
+} from './row'
 
-export type { Category } from './category-tree-rules'
+export type { Category } from './rules'
 
 export function CategoryTree({ style, ...settings }: CategoryTreeProps) {
   const styles = useStyles(createStyles)

@@ -1,8 +1,8 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import type { GestureResponderEvent } from 'react-native'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { readPageElement } from '../lists-and-tables/reorder-list-page'
-import type { DeskPoint } from './document-viewer-rules'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { readPageElement } from '../../lists-and-tables/reorder-list/page'
+import type { DeskPoint } from './rules'
 
 // How far two fingers are apart, and the point between them.
 interface Fingers {

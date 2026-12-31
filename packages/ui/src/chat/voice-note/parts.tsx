@@ -7,8 +7,12 @@ import {
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
 
 export type VoiceNoteSign =
   'mic' | 'play' | 'pause' | 'stop' | 'send' | 'bin' | 'lock'

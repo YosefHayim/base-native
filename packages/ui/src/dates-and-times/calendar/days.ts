@@ -1,6 +1,6 @@
-import type { WeekStart } from '../design/language'
-import { readDayStamp } from './calendar-periods'
-import { DAYS_IN_WEEK } from './time-units'
+import type { WeekStart } from '../../design/language'
+import { DAYS_IN_WEEK } from '../time-units'
+import { readDayStamp } from './periods'
 
 export interface CalendarSpan {
   from: Date | null

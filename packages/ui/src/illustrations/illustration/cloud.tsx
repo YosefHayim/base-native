@@ -1,6 +1,6 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 import {
   CABLE,
   CABLE_SHINE,
@@ -17,21 +17,21 @@ import {
   SOCKET_RIM,
   SOCKET_SIDE,
   SOCKET_TOP,
-} from './illustration-cloud-outlines'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+} from './cloud-outlines'
+import { Glow, GroundShadow, Surface } from './light'
 import {
   type Moves,
   readRelease,
   readShare,
   readSoftShare,
   readSwing,
-} from './illustration-motion'
+} from './motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from './stage'
 
 const CABLE_TOP = { x: 119, y: 84 }
 const CABLE_END = { x: 119, y: 120 }

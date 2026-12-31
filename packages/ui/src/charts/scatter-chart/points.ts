@@ -1,5 +1,5 @@
-import { describeCloseScale, type RangeScale } from './chart-range'
-import { type PlotSize, readAmountX, readAmountY } from './chart-scale'
+import { describeCloseScale, type RangeScale } from '../chart/range'
+import { type PlotSize, readAmountX, readAmountY } from '../chart/scale'
 
 export interface ScatterPoint {
   name?: string

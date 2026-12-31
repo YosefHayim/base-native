@@ -7,7 +7,7 @@ import {
   foldThread,
   hasWords,
   type ThreadComment,
-} from './comment-thread-rules'
+} from './rules'
 
 const noa = { id: 'noa', name: 'Noa Peretz' }
 

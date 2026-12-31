@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 export interface BuyableStock {
   // How many the shop has. Without it there are enough.

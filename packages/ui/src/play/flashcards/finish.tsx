@@ -1,16 +1,12 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { Flashcard } from './flashcards-card'
-import {
-  countMisses,
-  type FlashcardAnswer,
-  readProgress,
-} from './flashcards-rules'
-import type { FlashcardsWords } from './flashcards-words'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { Flashcard } from './card'
+import { countMisses, type FlashcardAnswer, readProgress } from './rules'
+import type { FlashcardsWords } from './words'
 
 interface FlashcardsFinishProps {
   cards: readonly Flashcard[]

@@ -8,16 +8,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { SharedChart } from './chart-config'
-import { ChartFrame } from './chart-frame'
-import type { FormatValue } from './chart-reading'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { SharedChart } from './config'
+import { ChartFrame } from './frame'
+import type { FormatValue } from './reading'
 import {
   type ChartAxis,
   type ChartSeries,
   type ChartType,
   listLabels,
-} from './chart-scale'
+} from './scale'
 
 interface ChartSeriesLabel {
   label: string

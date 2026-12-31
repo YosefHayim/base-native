@@ -1,9 +1,9 @@
-import type { Match, MatchTeam } from './match-score-rules'
-import type { UnknownTeams } from './match-score-words'
-import { type BracketRound, leadsToNextRound } from './tournament-bracket-rules'
+import type { Match, MatchTeam } from '../match-score/rules'
+import type { UnknownTeams } from '../match-score/words'
+import { type BracketRound, leadsToNextRound } from './rules'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     tournamentBracket: TournamentBracketWords
   }

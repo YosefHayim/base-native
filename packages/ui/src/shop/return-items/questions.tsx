@@ -1,19 +1,19 @@
 import { StyleSheet, View } from 'react-native'
-import { ChipGroup } from '../choices/chip-group'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { NumberField } from '../fields/number-field'
-import { Textarea } from '../fields/textarea'
-import { FileUpload } from '../media/file-upload'
-import { Text } from '../words-and-labels/text'
+import { ChipGroup } from '../../choices/chip-group/chip-group'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { NumberField } from '../../fields/number-field/number-field'
+import { Textarea } from '../../fields/textarea/textarea'
+import { FileUpload } from '../../media/file-upload/file-upload'
+import { Text } from '../../words-and-labels/text/text'
 import {
   findById,
   type LineProblem,
   type ReturnLine,
   type ReturnPhoto,
   type ReturnReason,
-} from './return-items-rules'
-import type { ReturnItemsWords } from './return-items-words'
+} from './rules'
+import type { ReturnItemsWords } from './words'
 
 export interface PhotoActions {
   onAddPhoto?: ((itemId: string) => void) | undefined

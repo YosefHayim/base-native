@@ -1,15 +1,15 @@
 import { createContext, type ReactNode, useContext, useEffect } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   type CardPlace,
   type CarouselRoom,
   FURTHEST_DISTANCE,
   placeCard,
-} from './deep-carousel-places'
+} from './places'
 
 interface CardShare {
   isInFront: boolean

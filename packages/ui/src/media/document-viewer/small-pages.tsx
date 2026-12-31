@@ -9,17 +9,13 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import { PageSheet, type RenderPage } from './document-viewer-page'
-import {
-  countHitsByPage,
-  type DocumentHit,
-  type DocumentPage,
-} from './document-viewer-rules'
-import type { DocumentViewerWords } from './document-viewer-words'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import { PageSheet, type RenderPage } from './page'
+import { countHitsByPage, type DocumentHit, type DocumentPage } from './rules'
+import type { DocumentViewerWords } from './words'
 
 interface SmallPagesProps {
   pages: readonly DocumentPage[]

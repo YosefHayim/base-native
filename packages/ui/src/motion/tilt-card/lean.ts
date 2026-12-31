@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 // How far the card leans, from -1 to 1. Across is to the right, down is to the
 // bottom, and 0 is flat.

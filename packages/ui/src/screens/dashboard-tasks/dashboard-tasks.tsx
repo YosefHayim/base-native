@@ -1,12 +1,12 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { HeadedPart } from './dashboard-headed-part'
-import type { DashboardTask, DoneTasks } from './dashboard-screen-parts'
-import { type FinishTask, NextTask, TaskLines } from './dashboard-screen-tasks'
+import { HeadedPart } from '../dashboard-headed-part'
+import type { DashboardTask, DoneTasks } from '../dashboard-screen/parts'
+import { type FinishTask, NextTask, TaskLines } from '../dashboard-screen/tasks'
 import {
   type DashboardWords,
   useDashboardWords,
-} from './dashboard-screen-words'
+} from '../dashboard-screen/words'
 
 interface DashboardTasksProps {
   tasks: readonly DashboardTask[]

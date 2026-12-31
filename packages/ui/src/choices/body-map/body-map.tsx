@@ -11,38 +11,35 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { RefreshIcon } from '../icons/single/refresh-glyph'
-import { Text } from '../words-and-labels/text'
+import type { SomeWords } from '../../design/language'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { RefreshIcon } from '../../icons/single/refresh-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   BODY_AREAS,
   type BodyArea,
   type BodyAreaId,
   findBodyArea,
-} from './body-map-areas'
-import { type BodySide, FIGURE_BOX } from './body-map-drawing'
-import { BodyMapFigure } from './body-map-figure'
+} from './areas'
+import { type BodySide, FIGURE_BOX } from './drawing'
+import { BodyMapFigure } from './figure'
 import {
   type BodyMapLevels,
   type BodyMapValue,
   listLevelNames,
   raiseLevel,
   readLevel,
-} from './body-map-levels'
-import {
-  type BodyMapWords,
-  englishBodyMapWords as englishWords,
-} from './body-map-words'
+} from './levels'
+import { type BodyMapWords, englishBodyMapWords as englishWords } from './words'
 
-export type { BodyAreaId } from './body-map-areas'
-export type { BodySide } from './body-map-drawing'
-export type { BodyMapLevels, BodyMapValue } from './body-map-levels'
+export type { BodyAreaId } from './areas'
+export type { BodySide } from './drawing'
+export type { BodyMapLevels, BodyMapValue } from './levels'
 
 export type BodyMapSize = 'sm' | 'md' | 'lg'
 

@@ -1,13 +1,13 @@
 import { Animated, StyleSheet, View } from 'react-native'
 
-import { followClock, useLoadingClock } from './social-button-clock'
+import { followClock, useLoadingClock } from './clock'
 import {
   LightBand,
   type LightStop,
   type LoadingSceneProps,
   PlateCover,
-} from './social-button-light'
-import { easeShare, measurePassed, wrapShare } from './social-button-path'
+} from './light'
+import { easeShare, measurePassed, wrapShare } from './path'
 
 // Light bends through the plate, as if polished glass were slowly turned.
 export function GlassEffect({

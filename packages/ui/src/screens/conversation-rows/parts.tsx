@@ -3,9 +3,9 @@
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { arrangeInbox, type InboxConversation } from './inbox-conversations'
-import type { InboxWords } from './inbox-screen-words'
-import { NO_INSETS, type ScreenInsets } from './screen-insets'
+import { arrangeInbox, type InboxConversation } from '../inbox-conversations'
+import type { InboxWords } from '../inbox-screen/words'
+import { NO_INSETS, type ScreenInsets } from '../screen-insets'
 
 export type InboxStatus = 'ready' | 'loading' | 'offline' | 'failed'
 

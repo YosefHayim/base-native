@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
-import { WEEK_DAYS, type WeekMoment } from './weekly-hours-rules'
+import { useIsInBuiltPage } from '../../hooks/use-is-in-built-page'
+import { WEEK_DAYS, type WeekMoment } from './rules'
 
 const HALF_A_MINUTE = 30_000
 

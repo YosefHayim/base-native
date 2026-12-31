@@ -21,25 +21,25 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { isScreenReaderClick } from '../buttons/confirm-slider'
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { keepFinger } from '../device/keep-finger'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { keepFinger } from '../../device/keep-finger'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
 import {
   readFingerOnScreen,
   readTopOnScreen,
   useStillPage,
-} from '../lists-and-tables/reorder-list-page'
+} from '../../lists-and-tables/reorder-list/page'
 import {
   moveItem,
   type ReorderListItem,
-} from '../lists-and-tables/reorder-list-rules'
-import { useListScroll } from '../lists-and-tables/reorder-list-scroll'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+} from '../../lists-and-tables/reorder-list/rules'
+import { useListScroll } from '../../lists-and-tables/reorder-list/scroll'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   countInCells,
   countRows,
@@ -54,13 +54,13 @@ import {
   placeCells,
   readBox,
   stepInGrid,
-} from './sortable-grid-rules'
-import { GridSlot, GridTile, type GridTileActions } from './sortable-grid-tile'
+} from './rules'
+import { GridSlot, GridTile, type GridTileActions } from './tile'
 import {
   englishSortableGridWords,
   type GridMove,
   type SortableGridWords,
-} from './sortable-grid-words'
+} from './words'
 
 export type { SortableGridWords }
 export type SortableGridCover = GridCover

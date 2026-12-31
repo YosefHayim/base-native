@@ -7,15 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { AnimatedText } from '../words-and-labels/text'
-import {
-  pickUnreadMark,
-  type UnreadMark,
-  writeUnreadCount,
-} from './unread-count-words'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { pickUnreadMark, type UnreadMark, writeUnreadCount } from './words'
 
 export type UnreadCountVariant = 'alert' | 'quiet'
 

@@ -15,24 +15,24 @@ import {
   englishUnreadCountWords,
   readUnreadLabel,
   type UnreadCountWords,
-} from '../buttons/unread-count-words'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
+} from '../../buttons/unread-count/words'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
 import {
   type MarkerChoices,
   useMarkerChoices,
-} from '../hooks/use-marker-choices'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSelectionMotion } from '../hooks/use-selection-motion'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { MarkerLane, MovingMarker } from '../motion/moving-marker'
-import { type TabDrop, useIsDropShown } from './tab-drop'
+} from '../../hooks/use-marker-choices'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSelectionMotion } from '../../hooks/use-selection-motion'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { MarkerLane, MovingMarker } from '../../motion/moving-marker'
+import { type TabDrop, useIsDropShown } from '../tab-drop'
 
 export interface TabBarTab {
   count: number | null

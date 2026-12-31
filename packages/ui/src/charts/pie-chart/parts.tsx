@@ -9,15 +9,15 @@ import {
 } from 'react-native'
 import Svg, { G } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
 import {
   type GlideChange,
   mixAmounts,
   mixNumbers,
   useGlide,
-} from '../hooks/use-glide'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { writeKnownAmount } from './chart-amounts'
+} from '../../hooks/use-glide'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { writeKnownAmount } from '../chart/amounts'
 
 export interface PieSlice {
   amount: number

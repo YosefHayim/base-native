@@ -1,4 +1,4 @@
-import { isSpace, isWordLetter } from './text-editors-letter-kinds'
+import { isSpace, isWordLetter } from './letter-kinds'
 
 // Looking ahead from every sign would take minutes for a long text of a
 // stranger. So each line is walked once, from its end to its start, and every

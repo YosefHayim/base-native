@@ -24,7 +24,7 @@ import {
   type SceneScreen,
   type SceneShape,
   type UpperPage,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 interface Balloon {
   radius: number

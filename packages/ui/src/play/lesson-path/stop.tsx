@@ -1,21 +1,21 @@
 import { useEffect } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Icon, type IconName } from '../icons/icon'
-import { ArrowRightIcon } from '../icons/single/arrow-right-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { ArrowRightIcon } from '../../icons/single/arrow-right-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   isOnStartSide,
   type LessonStep,
   type LessonStepState,
   placeStop,
   STEP_HEIGHT,
-} from './lesson-path-trail'
+} from './trail'
 
 interface LessonPathStopProps {
   step: LessonStep

@@ -1,4 +1,4 @@
-import { NEEDLE_SPACING, type NeedleField } from './compass-field-needles'
+import { NEEDLE_SPACING, type NeedleField } from './needles'
 
 interface NeedlePicture {
   // The half of every needle that points, the half behind it, and the lit part.

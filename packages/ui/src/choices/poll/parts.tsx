@@ -2,18 +2,18 @@
 import { useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { usePollClock } from './poll-clock'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { usePollClock } from './clock'
 import {
   chooseOption,
   countVotes,
   formatTimeLeft,
   type PollOption,
   sumVotes,
-} from './poll-rules'
-import { englishPollWords, type PollWords } from './poll-words'
+} from './rules'
+import { englishPollWords, type PollWords } from './words'
 
 export type PollResults = 'after-vote' | 'always' | 'at-end'
 

@@ -8,16 +8,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type GlideChange, useGlide } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { writeKnownAmount } from './chart-amounts'
-import { LevelLines, TickColumn, UprightLines } from './chart-axis'
-import { mixRangeScales, type RangeScale, writeRangeTick } from './chart-range'
-import type { FormatValue } from './chart-reading'
-import { type PlotSize, readShare } from './chart-scale'
-import { ChosenRing, ScatterMarks, ScatterTrend } from './scatter-chart-marks'
+import { type GlideChange, useGlide } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { writeKnownAmount } from '../chart/amounts'
+import { LevelLines, TickColumn, UprightLines } from '../chart/axis'
+import { mixRangeScales, type RangeScale, writeRangeTick } from '../chart/range'
+import type { FormatValue } from '../chart/reading'
+import { type PlotSize, readShare } from '../chart/scale'
+import { useChartReader } from '../use-chart-reader'
+import { ChosenRing, ScatterMarks, ScatterTrend } from './marks'
 import {
   describePlotSide,
   describeScatterScales,
@@ -28,10 +29,9 @@ import {
   type ScatterGroup,
   type ScatterScales,
   sortForReading,
-} from './scatter-chart-points'
-import { ScatterTouchArea } from './scatter-chart-touch'
-import { englishWords, type ScatterChartWords } from './scatter-chart-words'
-import { useChartReader } from './use-chart-reader'
+} from './points'
+import { ScatterTouchArea } from './touch'
+import { englishWords, type ScatterChartWords } from './words'
 
 export interface ScatterChartProps {
   label: string

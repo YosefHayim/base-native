@@ -9,14 +9,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { type MenuOpen, SharedMenuOpen } from './dropdown-menu-open'
-import { FloatingPanel } from './floating-panel'
-import { PANEL_GAP } from './floating-panel-rules'
-import { opensPanel } from './panel-keys'
-import { LEAST_MENU_WIDTH } from './panel-looks'
-import { SharedCloseMenu } from './panel-menu'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../floating-panel/floating-panel'
+import { PANEL_GAP } from '../floating-panel/rules'
+import { opensPanel } from '../panel-keys'
+import { LEAST_MENU_WIDTH } from '../panel-looks'
+import { SharedCloseMenu } from '../panel-menu'
+import { type MenuOpen, SharedMenuOpen } from './open'
 
 export interface DropdownMenuProps {
   open?: boolean

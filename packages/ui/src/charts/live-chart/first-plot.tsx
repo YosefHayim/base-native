@@ -1,14 +1,14 @@
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { type PlotSize, readAmountY } from './chart-scale'
+import { type PlotSize, readAmountY } from '../chart/scale'
 import {
   type LivePoint,
   type LiveRuler,
   listTilePoints,
   writeTilePaths,
-} from './live-chart-line'
-import { AREA_STRENGTH, pickLineWidth } from './live-chart-strip'
+} from './line'
+import { AREA_STRENGTH, pickLineWidth } from './strip'
 
 interface LiveFirstPlotProps {
   points: readonly LivePoint[]

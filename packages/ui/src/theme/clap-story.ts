@@ -5,7 +5,7 @@ import { type MoonLook, type MoonPlace, placeOnMoon } from './moon-bed'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import { mix, mixPoints, readTrack, shake, type Track } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 interface ClapStory {
   // The two seconds the hands touch.

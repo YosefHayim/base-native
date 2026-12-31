@@ -5,18 +5,18 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   MainHalf,
   MenuHalf,
   OpenTurn,
   SplitButtonBox,
   type SplitButtonSettings,
-} from './split-button-parts'
+} from './parts'
 
-export type { SplitButtonAction } from './split-button-menu'
+export type { SplitButtonAction } from './menu'
 
 export type SplitButtonVariant =
   'primary' | 'secondary' | 'outline' | 'destructive'

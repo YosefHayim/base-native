@@ -6,18 +6,13 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { design } from '../design/design'
-import { useVibration } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import {
-  keepAmount,
-  MOST_AMOUNT,
-  slideAmount,
-  writeAmount,
-} from './image-picker-amounts'
+import { design } from '../../design/design/design'
+import { useVibration } from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { keepAmount, MOST_AMOUNT, slideAmount, writeAmount } from './amounts'
 
 interface PhotoSlideAreaProps {
   // Such as "Light". Nothing until a tool is chosen, and then only holding works.

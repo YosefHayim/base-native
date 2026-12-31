@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native'
 
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { type WeekStripProps, WeekStripRoot } from './week-strip-parts'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { type WeekStripProps, WeekStripRoot } from './parts'
 
-export type { WeekStripMark } from './week-strip-parts'
+export type { WeekStripMark } from './parts'
 
 export function WeekStrip(settings: WeekStripProps) {
   const styles = useStyles(createStyles)

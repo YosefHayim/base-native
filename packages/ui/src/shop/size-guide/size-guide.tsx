@@ -1,18 +1,14 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { NumberField } from '../fields/number-field'
-import { Entrance } from '../motion/entrance'
-import { Tabs, TabsList, TabsTrigger } from '../navigation/tabs'
-import { Text } from '../words-and-labels/text'
-import { SizeAnswer } from './size-guide-answer'
-import {
-  type SizeGuideProps,
-  SizeUnitChoice,
-  useSizeGuide,
-} from './size-guide-parts'
-import { SizeTable } from './size-guide-table'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { NumberField } from '../../fields/number-field/number-field'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Tabs, TabsList, TabsTrigger } from '../../navigation/tabs/tabs'
+import { Text } from '../../words-and-labels/text/text'
+import { SizeAnswer } from './answer'
+import { type SizeGuideProps, SizeUnitChoice, useSizeGuide } from './parts'
+import { SizeTable } from './table'
 
 export type {
   BodyMeasure,
@@ -21,8 +17,8 @@ export type {
   SizeAdvice,
   SizeRange,
   SizeUnit,
-} from './size-guide-rules'
-export { adviseSize } from './size-guide-rules'
+} from './rules'
+export { adviseSize } from './rules'
 
 export function SizeGuide(settings: SizeGuideProps) {
   const { label, measures, sizes } = settings

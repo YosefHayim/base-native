@@ -13,16 +13,16 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { FlipCard } from '../motion/flip-card'
-import { Text } from '../words-and-labels/text'
-import { readThrownSide } from './sort-deck-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { FlipCard } from '../../motion/flip-card/flip-card'
+import { Text } from '../../words-and-labels/text/text'
+import { readThrownSide } from '../sort-deck/rules'
 
 export interface Flashcard {
   id: string

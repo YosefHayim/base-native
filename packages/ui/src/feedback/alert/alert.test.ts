@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { design } from '../design/design'
+import { design } from '../../design/design/design'
 import { pickAlertColors } from './alert'
 
 describe('the words of an alert', function describeAlertWords() {

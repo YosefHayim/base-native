@@ -2,7 +2,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { prepareStyles, useStyles } from '../design/touchmade'
 import { ScreenButton } from './screen-button'
-import { useWelcomeWords, type WelcomeWords } from './welcome-screen-words'
+import { useWelcomeWords, type WelcomeWords } from './welcome-screen/words'
 
 interface WelcomeButtonsProps {
   words?: Partial<WelcomeWords> | undefined

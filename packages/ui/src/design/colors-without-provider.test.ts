@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { createDesign, defaultDesign } from './design'
+import { createDesign, defaultDesign } from './design/design'
 
 test('a web component without the app design has the usual colors', function hasUsualColors() {
   const shownColor = defaultDesign.page.primary

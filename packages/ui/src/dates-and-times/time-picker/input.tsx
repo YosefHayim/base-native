@@ -8,25 +8,25 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { Announcement } from '../device/announcement'
-import type { Corner } from '../icons/icon-shapes'
-import { StraightLines } from '../icons/straight-lines'
-import { Text, TextInput } from '../words-and-labels/text'
-import type { createTimePickerStyles } from './time-picker'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { Announcement } from '../../device/announcement'
+import type { Corner } from '../../icons/icon/shapes'
+import { StraightLines } from '../../icons/straight-lines/straight-lines'
+import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   findClosestTime,
   listAllowedTimes,
   readTypedTime,
   stepTime,
   type TimeLimits,
-} from './time-picker-rules'
+} from './rules'
+import type { createTimePickerStyles } from './time-picker'
 import {
   readTimeNow,
   type TimeFormat,
   type TimePickerWords,
   writeTime,
-} from './time-picker-words'
+} from './words'
 
 // The looks of time-picker.tsx that the field uses.
 export type TimeFieldLooks = ReturnType<typeof createTimePickerStyles>

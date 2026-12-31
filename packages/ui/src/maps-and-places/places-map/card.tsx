@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { MapPlace } from './places-map-groups'
-import { CloseButton, PANEL_WIDTH } from './places-map-list'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { MapPlace } from './groups'
+import { CloseButton, PANEL_WIDTH } from './list'
 
 interface PlacesMapCardProps {
   place: MapPlace

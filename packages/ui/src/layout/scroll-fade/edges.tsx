@@ -1,13 +1,13 @@
 import { type ReactNode, useId } from 'react'
 import { Animated, StyleSheet, type ViewStyle } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
 import {
   type EdgePair,
   FADE_STEPS,
   readScrollRoom,
   type ScrollFadeOrientation,
-} from './scroll-fade-rules'
+} from './rules'
 
 export interface ScrollFadeEdgesProps {
   children: ReactNode

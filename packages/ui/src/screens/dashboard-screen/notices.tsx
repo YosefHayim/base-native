@@ -6,17 +6,17 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CloudIcon } from '../icons/single/cloud-glyph'
-import { Text } from '../words-and-labels/text'
-import type { DashboardPart } from './dashboard-screen-parts'
-import type { DashboardWords } from './dashboard-screen-words'
+} from '../../design/touchmade'
+import { CloudIcon } from '../../icons/single/cloud-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import type { DashboardPart } from './parts'
+import type { DashboardWords } from './words'
 
 interface FailedLineProps {
   part: DashboardPart

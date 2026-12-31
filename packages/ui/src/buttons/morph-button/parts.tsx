@@ -7,15 +7,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import type { SharedWords, SomeWords } from '../design/language'
-import { useDesign } from '../design/touchmade'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useSharedWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import type { PanelAlign } from '../overlays/floating-panel-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import type { SharedWords, SomeWords } from '../../design/language'
+import { useDesign } from '../../design/touchmade'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useSharedWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import type { PanelAlign } from '../../overlays/floating-panel/rules'
 import {
   MorphButtonFace,
   type MorphButtonLayout,
@@ -23,8 +23,8 @@ import {
   type MorphButtonVariant,
   pickPlateColor,
   pickPressedColor,
-} from './morph-button-face'
-import { MorphButtonWindow } from './morph-button-window'
+} from './face'
+import { MorphButtonWindow } from './window'
 
 export interface MorphButtonItem {
   id: string

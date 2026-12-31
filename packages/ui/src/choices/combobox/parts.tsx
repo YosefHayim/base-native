@@ -27,24 +27,27 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { nameWithChoice } from '../design/spoken-name'
-import { useSpokenLabel } from '../fields/field-words'
-import { useBackButton } from '../hooks/use-back-button'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { nameWithChoice } from '../../design/spoken-name'
+import { useSpokenLabel } from '../../fields/field/words'
+import { useBackButton } from '../../hooks/use-back-button'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
 import {
   PANEL_GAP,
   type PanelAlign,
   type PanelSide,
-} from '../overlays/floating-panel-rules'
-import { opensPanel } from '../overlays/panel-keys'
-import { PanelRow, PanelWords } from '../overlays/panel-row'
-import { areOnlyWords, readPlainWords } from '../words-and-labels/plain-words'
-import { Text, TextInput } from '../words-and-labels/text'
-import { type ComboboxWords, englishComboboxWords } from './combobox-words'
+} from '../../overlays/floating-panel/rules'
+import { opensPanel } from '../../overlays/panel-keys'
+import { PanelRow, PanelWords } from '../../overlays/panel-row'
+import {
+  areOnlyWords,
+  readPlainWords,
+} from '../../words-and-labels/plain-words'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { type ComboboxWords, englishComboboxWords } from './words'
 
 export interface ComboboxProps {
   children: ReactNode

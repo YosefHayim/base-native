@@ -10,13 +10,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
 import {
   type EditProfileWords,
   useEditProfileWords,
-} from './edit-profile-screen-words'
-import { type UserNameCheck, useUserNameCheck } from './use-user-name-check'
-import { cleanUserName, SHORTEST_USER_NAME } from './user-name'
+} from '../edit-profile-screen/words'
+import { type UserNameCheck, useUserNameCheck } from '../use-user-name-check'
+import { cleanUserName, SHORTEST_USER_NAME } from '../user-name'
 
 export interface EditedProfile {
   name: string

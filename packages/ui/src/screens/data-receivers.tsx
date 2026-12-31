@@ -6,12 +6,12 @@ import {
   useDesign,
   useStyles,
 } from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
+import { Icon, type IconName } from '../icons/icon/icon'
+import { Text } from '../words-and-labels/text/text'
 import {
   type PrivacyChoicesWords,
   usePrivacyChoicesWords,
-} from './privacy-choices-screen-words'
+} from './privacy-choices-screen/words'
 
 interface DataReceiversProps {
   // The companies that get something. With none, it says so.

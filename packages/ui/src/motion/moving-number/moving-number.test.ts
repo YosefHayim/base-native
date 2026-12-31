@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickNextSwap, startSwap } from './moving-number-piece'
+import { pickNextSwap, startSwap } from './piece'
 import {
   isTextRising,
   readTextDirection,
@@ -8,7 +8,7 @@ import {
   splitIntoPieces,
   startTextMovement,
   writeTextBetween,
-} from './moving-number-text'
+} from './text'
 
 function listPieceIds(text: string): Map<string, string> {
   const pieces = splitIntoParts(text).flatMap(splitIntoPieces)

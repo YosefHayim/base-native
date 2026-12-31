@@ -4,7 +4,7 @@ import { Avatar } from 'touchmade/avatar'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { DoubleTapLike } from 'touchmade/double-tap-like'
-import { MovingNumber } from 'touchmade/moving-number'
+import { MovingNumber } from 'touchmade/parts/moving-number'
 
 import copy from '@/copy/double-tap-like.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'

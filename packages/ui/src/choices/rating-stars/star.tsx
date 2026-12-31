@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
 
 interface StarGlyphProps {
   color: string

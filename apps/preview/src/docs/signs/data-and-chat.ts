@@ -1,4 +1,4 @@
-import { box, circle, dot, line } from 'touchmade/icon-shapes'
+import { box, circle, dot, line } from 'touchmade/parts/icon-shapes'
 import { readKitShapes } from './kit-shapes'
 import type { ListSign } from './list-sign'
 import {

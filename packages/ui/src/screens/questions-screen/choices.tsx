@@ -1,11 +1,15 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import type { QuestionChoice, ScaleQuestion } from './questions-screen-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import type { QuestionChoice, ScaleQuestion } from './rules'
 
 interface OneChoiceProps {
   title: string

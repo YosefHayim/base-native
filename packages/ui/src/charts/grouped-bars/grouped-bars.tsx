@@ -1,8 +1,12 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { LABEL_LINE_HEIGHT, PLOT_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import {
+  LABEL_LINE_HEIGHT,
+  PLOT_HEIGHT,
+  SIDE_COLUMN_WIDTH,
+} from '../chart/axis'
 import {
   GroupedBarsDrawing,
   GroupedBarsPlot,
@@ -13,12 +17,12 @@ import {
   GroupedBarsTicks,
   GroupedBarsTouch,
   GroupedBarsZoom,
-} from './grouped-bars-parts'
+} from './parts'
 
-export type { ChartReading, ChartSeries } from './chart-scale'
-export type { GroupedBarsLayout } from './grouped-bars-parts'
-export type { BarsSpan } from './grouped-bars-span'
-export type { GroupedBarsWords } from './grouped-bars-words'
+export type { ChartReading, ChartSeries } from '../chart/scale'
+export type { GroupedBarsLayout } from './parts'
+export type { BarsSpan } from './span'
+export type { GroupedBarsWords } from './words'
 
 // Room for an amount above the highest bar.
 const NAME_HEIGHT = 18

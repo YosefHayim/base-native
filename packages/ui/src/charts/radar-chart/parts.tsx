@@ -14,11 +14,11 @@ import {
   listZeros,
   mixAmounts,
   useGlide,
-} from '../hooks/use-glide'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { writeKnownAmount } from './chart-amounts'
+} from '../../hooks/use-glide'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { writeKnownAmount } from '../chart/amounts'
 
 export interface RadarScore {
   label: string

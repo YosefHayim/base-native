@@ -1,13 +1,9 @@
-import type { SharedWords } from '../design/language'
-import type {
-  Download,
-  DownloadAction,
-  DownloadsOverview,
-} from './download-list-rules'
-import { readReceivedBytes, readTotalBytes } from './download-list-rules'
+import type { SharedWords } from '../../design/language'
+import type { Download, DownloadAction, DownloadsOverview } from './rules'
+import { readReceivedBytes, readTotalBytes } from './rules'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     downloadList: DownloadListWords
   }

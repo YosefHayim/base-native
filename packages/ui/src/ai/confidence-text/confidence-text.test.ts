@@ -5,7 +5,7 @@ import {
   readConfidence,
   readTextDirection,
   splitLinesIntoPieces,
-} from './confidence-text-threads'
+} from './threads'
 
 const ferryParts = [
   { text: 'The ferry leaves ' },

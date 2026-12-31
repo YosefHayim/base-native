@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import type { ScratchPoint } from './scratch-card-grid'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import type { ScratchPoint } from './grid'
 
 interface FlakePlan {
   key: string

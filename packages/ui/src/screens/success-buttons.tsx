@@ -2,7 +2,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { prepareStyles, useStyles } from '../design/touchmade'
 import { ScreenButton } from './screen-button'
-import { type SuccessWords, useSuccessWords } from './success-screen-words'
+import { type SuccessWords, useSuccessWords } from './success-screen/words'
 
 interface SuccessButtonsProps {
   onDone?: (() => void) | undefined

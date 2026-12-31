@@ -9,9 +9,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { useEditorWriting } from '../use-editor-writing'
 import {
   putLink,
   putPicture,
@@ -19,19 +20,18 @@ import {
   removeLink,
   toggleLineFormat,
   toggleMark,
-} from './text-editors-changes'
-import { type EditorButtonName, EditorIcon } from './text-editors-icon'
-import type { EditorPicture } from './text-editors-letters'
-import type { CanShowPicture } from './text-editors-pictures'
+} from './changes'
+import { type EditorButtonName, EditorIcon } from './icon'
+import type { EditorPicture } from './letters'
+import type { CanShowPicture } from './pictures'
 import {
   type EditorLevel,
   EditorShareContext,
   type EditorSize,
   type EditorToolbarMode,
   useEditorShare,
-} from './text-editors-share'
-import { type EditorWords, englishTextEditorsWords } from './text-editors-words'
-import { useEditorWriting } from './use-editor-writing'
+} from './share'
+import { type EditorWords, englishTextEditorsWords } from './words'
 
 export interface TextEditorProps {
   children: ReactNode

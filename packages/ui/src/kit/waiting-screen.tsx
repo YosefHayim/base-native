@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import { useDesign } from 'touchmade/design-provider'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 import { ProblemScreen } from 'touchmade/problem-screen'
-import type { ScreenInsets } from 'touchmade/screen-insets'
 import { Spinner } from 'touchmade/spinner'
 
 interface WaitingScreenProps {

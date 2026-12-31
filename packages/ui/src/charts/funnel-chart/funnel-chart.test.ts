@@ -5,7 +5,7 @@ import {
   measureSteps,
   writeNeckPath,
   writeShare,
-} from './funnel-chart-steps'
+} from './steps'
 
 const checkout = [
   { name: 'Shop', amount: 1000 },

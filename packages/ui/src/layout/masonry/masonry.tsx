@@ -1,14 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import {
-  MasonryBox,
-  type MasonryItem,
-  type MasonryProps,
-} from './masonry-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { MasonryBox, type MasonryItem, type MasonryProps } from './parts'
 
-export type { MasonryColumns, MasonryItem } from './masonry-parts'
+export type { MasonryColumns, MasonryItem } from './parts'
 
 export function Masonry<Item extends MasonryItem>(
   settings: MasonryProps<Item>,

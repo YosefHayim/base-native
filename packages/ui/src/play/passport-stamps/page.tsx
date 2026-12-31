@@ -8,22 +8,26 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
-import { mixColors } from '../design/mix-colors'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
-import type { SeatedStamp, StampLanding } from './passport-stamps-book'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { mixColors } from '../../design/mix-colors'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Text } from '../../words-and-labels/text/text'
+import type { SeatedStamp, StampLanding } from './book'
 import {
   drawPaperRosette,
   drawPaperWaves,
   PAPER_HEIGHT,
   PAPER_WIDTH,
-} from './passport-stamps-drawing'
-import { mixInk } from './passport-stamps-ink'
-import { StampMark } from './passport-stamps-mark'
-import type { PassportStamp } from './passport-stamps-rules'
+} from './drawing'
+import { mixInk } from './ink'
+import { StampMark } from './mark'
+import type { PassportStamp } from './rules'
 
 interface PassportPageProps {
   title: string

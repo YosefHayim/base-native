@@ -1,14 +1,14 @@
 import { useLayoutEffect } from 'react'
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { usePointedAt } from '../hooks/use-pointed-at'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
-import { type EventTools, useEventHandle } from './event-calendar-handle'
-import type { PlacedPiece } from './event-calendar-places'
-import type { CarryHandle, CarryTouches } from './event-carry'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { usePointedAt } from '../../hooks/use-pointed-at'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { Text } from '../../words-and-labels/text/text'
+import type { CarryHandle, CarryTouches } from '../event-carry'
+import { type EventTools, useEventHandle } from './handle'
+import type { PlacedPiece } from './places'
 
 interface EventBlockProps {
   piece: PlacedPiece

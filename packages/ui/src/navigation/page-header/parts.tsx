@@ -14,16 +14,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import type { Crumb } from './breadcrumb-earlier'
-import {
-  type HeaderPlaces,
-  type PageHeaderAction,
-  PageHeaderBar,
-} from './page-header-bar'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import type { Crumb } from '../breadcrumb/earlier'
+import { type HeaderPlaces, type PageHeaderAction, PageHeaderBar } from './bar'
 
 export interface PageHeaderScroll {
   scrolledDown: Animated.Value

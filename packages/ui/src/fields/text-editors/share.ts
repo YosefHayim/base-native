@@ -5,10 +5,10 @@ import type {
   TextInputSelectionChangeEvent,
 } from 'react-native'
 
-import type { EditorFormat, EditorWriting } from './text-editors-changes'
-import type { EditorButtonName } from './text-editors-icon'
-import type { CanShowPicture } from './text-editors-pictures'
-import type { EditorWords } from './text-editors-words'
+import type { EditorFormat, EditorWriting } from './changes'
+import type { EditorButtonName } from './icon'
+import type { CanShowPicture } from './pictures'
+import type { EditorWords } from './words'
 
 export type EditorSize = 'sm' | 'md'
 export type EditorLevel = 'basic' | 'advanced'

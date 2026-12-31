@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  type LeaderboardPlayer,
-  rankPlayers,
-  readPodiumStart,
-} from './leaderboard-rules'
+import { type LeaderboardPlayer, rankPlayers, readPodiumStart } from './rules'
 
 const runners: readonly LeaderboardPlayer[] = [
   { id: 'ines', name: 'Ines', points: 310 },

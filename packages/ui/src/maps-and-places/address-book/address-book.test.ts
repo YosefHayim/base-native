@@ -6,7 +6,7 @@ import {
   readDefaultAddress,
   readNextDefault,
   type SavedAddress,
-} from './address-book-rules'
+} from './rules'
 
 const home: SavedAddress = {
   id: 'home',

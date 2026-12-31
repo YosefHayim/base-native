@@ -7,7 +7,7 @@ import {
   pickNextCorner,
   placeInCorner,
   writeCallTime,
-} from './call-rules'
+} from '../call-rules'
 
 describe('what the call says when something is wrong', function describeWarnings() {
   test('says so when you talk and nobody can hear you', function saysMuted() {

@@ -1,7 +1,8 @@
 import { memo, useId, useMemo } from 'react'
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
+import { useDesign } from '../../design/design-provider'
+import type { MapPlace } from '../places-map/groups'
 import {
   ARC_HEIGHT,
   type BallPoint,
@@ -13,8 +14,7 @@ import {
   listLandDots,
   placeOnBall,
   turnBall,
-} from './dot-globe-sphere'
-import type { MapPlace } from './places-map-groups'
+} from './sphere'
 
 interface DotGlobePictureProps {
   turn: GlobeTurn

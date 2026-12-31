@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import type { PlotSize } from './chart-scale'
+import type { PlotSize } from '../chart/scale'
 import {
   describeWaterfallMoment,
   listWaterfallRows,
@@ -8,7 +8,7 @@ import {
   readChangeSinceStart,
   type WaterfallStep,
   writeSignedAmount,
-} from './waterfall-chart-steps'
+} from './steps'
 
 const start = { name: 'January', amount: 400 }
 const steps: readonly WaterfallStep[] = [

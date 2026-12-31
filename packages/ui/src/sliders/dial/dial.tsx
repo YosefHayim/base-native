@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { neverScrolls } from '../device/web-touches'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { neverScrolls } from '../../device/web-touches'
+import { Text } from '../../words-and-labels/text/text'
 import {
   DialFace,
   DialKnobShadow,
@@ -11,9 +11,9 @@ import {
   type DialProps,
   DialRoot,
   DialUnit,
-} from './dial-parts'
+} from './parts'
 
-export type { DialSize } from './dial-parts'
+export type { DialSize } from './parts'
 
 export function Dial(settings: DialProps) {
   const styles = useStyles(createStyles)

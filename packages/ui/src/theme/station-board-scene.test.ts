@@ -6,7 +6,7 @@ import {
   type PageTile,
   RESTING_PROMISE,
   type SceneScreen,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 import { listTileCorners, movePoint } from './tile-moves'
 import { measureBoard } from './turning-flaps'
 

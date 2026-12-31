@@ -1,4 +1,6 @@
-import { FULL_TURN } from '../motion/angles'
+import { FULL_TURN } from '../../motion/angles'
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
 import {
   type ArchedRay,
   MIDDLE,
@@ -7,9 +9,7 @@ import {
   SHEET_SIDE,
   writeArchedRay,
   writeOpenRay,
-} from './eclipse-rays'
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+} from './rays'
 
 export interface Corona {
   // How long each ray is and how fast that changes, in widths of the moon.

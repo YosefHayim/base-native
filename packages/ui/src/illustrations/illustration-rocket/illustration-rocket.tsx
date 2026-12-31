@@ -1,7 +1,13 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   burningFlame,
   flyingRocket,
@@ -11,7 +17,7 @@ import {
   nearingShade,
   rightSmoke,
   stuckRocket,
-} from './illustration-rocket-moves'
+} from './moves'
 import {
   BODY,
   FLAME,
@@ -35,13 +41,7 @@ import {
   WINDOW,
   WINDOW_RIM,
   WINDOW_SHINE,
-} from './illustration-rocket-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const ROCKET_FOOT = { x: 140, y: 172 }
 const FLAME_ROOT = { x: 140, y: 160 }

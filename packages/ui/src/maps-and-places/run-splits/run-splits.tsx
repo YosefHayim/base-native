@@ -12,20 +12,24 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { PlayIcon } from '../icons/single/play-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import { PlayIcon } from '../../icons/single/play-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   cutAtSeconds,
   drawLine,
@@ -36,9 +40,9 @@ import {
   type RunPoint,
   type RunSplit,
   readSplitUnderFinger,
-} from './run-splits-route'
+} from './route'
 
-export type { RunPoint } from './run-splits-route'
+export type { RunPoint } from './route'
 
 export interface RunSplitsWords {
   unit: string
@@ -65,7 +69,7 @@ interface RunSplitsProps {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     runSplits: RunSplitsWords
   }

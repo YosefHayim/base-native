@@ -5,7 +5,7 @@ import {
   readLastIndex,
   readSlideAt,
   readSlideOffset,
-} from './carousel-places'
+} from './places'
 
 const fourSlides = { stepLength: 300, lastIndex: 3 }
 

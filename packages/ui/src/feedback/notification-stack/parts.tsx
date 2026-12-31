@@ -23,32 +23,21 @@ import {
   useWindowDimensions,
   type ViewStyle,
 } from 'react-native'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { glideEase } from '../hooks/use-glide'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  placeCard,
-  readStackHeight,
-  readTrail,
-} from './notification-stack-places'
-import {
-  FLIGHT_DISTANCE,
-  flyAway,
-  useCardSwipe,
-} from './notification-stack-swipe'
-import {
-  englishWords,
-  type NotificationStackWords,
-} from './notification-stack-words'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { glideEase } from '../../hooks/use-glide'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { placeCard, readStackHeight, readTrail } from './places'
+import { FLIGHT_DISTANCE, flyAway, useCardSwipe } from './swipe'
+import { englishWords, type NotificationStackWords } from './words'
 
 export interface StackedNotification {
   // Its own name in the list, such as the id from your server.

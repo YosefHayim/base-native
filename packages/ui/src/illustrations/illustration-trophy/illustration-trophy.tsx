@@ -1,19 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   BOWL,
   FOOT,
@@ -38,7 +38,7 @@ import {
   RIM,
   SHADOW,
   STAR,
-} from './illustration-trophy-outlines'
+} from './outlines'
 
 const CUP_FOOT = { x: 140, y: 148 }
 

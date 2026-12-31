@@ -8,22 +8,19 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
-import { listLines, readAddress } from './text-editors-changes'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { CheckIcon } from '../../icons/single/check-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { listLines, readAddress } from './changes'
 import {
   type EditorLetter,
   type EditorPicture,
   type LetterLook,
   readLetters,
-} from './text-editors-letters'
-import { type EditorLine, readLine } from './text-editors-line-signs'
-import {
-  type CanShowPicture,
-  readPictureAddress,
-} from './text-editors-pictures'
+} from './letters'
+import { type EditorLine, readLine } from './line-signs'
+import { type CanShowPicture, readPictureAddress } from './pictures'
 
 interface TextEditorReadingProps {
   text: string

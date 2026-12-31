@@ -14,37 +14,29 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Announcement } from '../device/announcement'
-import { ColumnHeading } from './data-table-heading'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Announcement } from '../../device/announcement'
+import { ListFooter } from '../list-footer/list-footer'
+import { isNearTheEnd } from '../list-footer/next-page'
+import { ColumnHeading } from './heading'
 import {
   DataTableRowLine,
   describeOnWeb,
   RowCheck,
   SharedFocusWish,
   type TableRowActions,
-} from './data-table-row'
+} from './row'
 import {
   type ActiveCell,
   type DataTableLine,
   moveActiveCell,
   pickDrawnRows,
   readHeaderCheck,
-} from './data-table-rules'
-import {
-  DataTableScroller,
-  DataTableSlot,
-  type TablePlace,
-} from './data-table-scroller'
-import {
-  CHECK_COLUMN_WIDTH,
-  type DataTableState,
-  useDataTable,
-} from './data-table-state'
-import { OldRowsNotice, TableMessage, WaitingRows } from './data-table-states'
-import { ListFooter } from './list-footer'
-import { isNearTheEnd } from './list-footer-next-page'
+} from './rules'
+import { DataTableScroller, DataTableSlot, type TablePlace } from './scroller'
+import { CHECK_COLUMN_WIDTH, type DataTableState, useDataTable } from './state'
+import { OldRowsNotice, TableMessage, WaitingRows } from './states'
 
 interface DataTableGridProps {
   style?: StyleProp<ViewStyle>

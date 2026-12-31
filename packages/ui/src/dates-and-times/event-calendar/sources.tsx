@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { CalendarEvent, EventSource } from './event-calendar-times'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Text } from '../../words-and-labels/text/text'
+import type { CalendarEvent, EventSource } from './times'
 
 interface EventSourcesProps {
   sources: readonly EventSource[]

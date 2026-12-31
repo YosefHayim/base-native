@@ -6,7 +6,7 @@ import {
   measureSections,
   placePieces,
   readScrollShare,
-} from './scroll-progress-rules'
+} from './rules'
 
 const flour = { id: 'flour', title: 'Flour', top: 100, height: 300 }
 const dough = { id: 'dough', title: 'Dough', top: 400, height: 1200 }

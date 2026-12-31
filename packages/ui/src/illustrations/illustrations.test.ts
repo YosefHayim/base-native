@@ -2,8 +2,8 @@ import { createElement, isValidElement, type ReactNode } from 'react'
 import { expect, test } from 'vitest'
 
 import packageDetails from '../../package.json'
-import { illustrationScenes } from './illustration'
-import { ANSWER_SECONDS } from './illustration-clock'
+import { ANSWER_SECONDS } from './illustration/clock'
+import { illustrationScenes } from './illustration/illustration'
 import {
   type Motion,
   type Moves,
@@ -13,8 +13,8 @@ import {
   readSwing,
   readVisit,
   sampleMotion,
-} from './illustration-motion'
-import { Drawing, type IllustrationScene, Moving } from './illustration-stage'
+} from './illustration/motion'
+import { Drawing, type IllustrationScene, Moving } from './illustration/stage'
 import { type IllustrationSize, readIllustrationDesign } from './illustrations'
 
 const everyScene = await loadEveryScene()

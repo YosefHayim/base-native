@@ -1,20 +1,20 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useLanguage,
   useStyles,
-} from '../design/design-provider'
-import type { SomeWords, WeekStart } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { type Clock, useTimeFormat } from './time-picker-words'
-import { WeeklyHoursDay } from './weekly-hours-day'
-import { useWeekMoment } from './weekly-hours-now'
-import { WeeklyHoursReading } from './weekly-hours-reading'
+} from '../../design/design-provider'
+import type { SomeWords, WeekStart } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { type Clock, useTimeFormat } from '../time-picker/words'
+import { WeeklyHoursDay } from './day'
+import { useWeekMoment } from './now'
+import { WeeklyHoursReading } from './reading'
 import {
   copyDayHours,
   listDaysFrom,
@@ -23,15 +23,15 @@ import {
   readDayHours,
   type WeekDay,
   type WeekHours,
-} from './weekly-hours-rules'
+} from './rules'
 import {
   englishWeeklyHoursWords,
   type WeeklyHoursWords,
   writeDayName,
-} from './weekly-hours-words'
+} from './words'
 
-export type { OpenHours, WeekDay, WeekHours } from './weekly-hours-rules'
-export { hasHoursProblem } from './weekly-hours-rules'
+export type { OpenHours, WeekDay, WeekHours } from './rules'
+export { hasHoursProblem } from './rules'
 
 interface WeeklyHoursProps {
   // A day that is empty or left out is closed.

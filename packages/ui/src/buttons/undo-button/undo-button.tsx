@@ -5,9 +5,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { Text } from '../../words-and-labels/text/text'
 import {
   UndoButtonBorder,
   UndoButtonBox,
@@ -20,12 +20,12 @@ import {
   type UndoButtonSize,
   UndoButtonTimeLine,
   type UndoButtonVariant,
-} from './undo-button-parts'
+} from './parts'
 
 export type {
   UndoButtonSize,
   UndoButtonVariant,
-} from './undo-button-parts'
+} from './parts'
 
 export function UndoButton(settings: UndoButtonProps) {
   const styles = useStyles(createStyles)

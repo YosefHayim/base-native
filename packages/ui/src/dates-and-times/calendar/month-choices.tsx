@@ -1,9 +1,9 @@
 import { type ComponentRef, useRef } from 'react'
 import { View } from 'react-native'
-import { useLocale } from '../design/locale'
-import { Text } from '../words-and-labels/text'
-import { CalendarCell, type CellKeyboard } from './calendar-cell'
-import { useCalendarLooks } from './calendar-looks'
+import { useLocale } from '../../design/locale'
+import { Text } from '../../words-and-labels/text/text'
+import { CalendarCell, type CellKeyboard } from './cell'
+import { useCalendarLooks } from './looks'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -11,8 +11,8 @@ import {
   isPeriodAllowed,
   listPageDates,
   writePeriodKey,
-} from './calendar-periods'
-import { writeMonthAndYear, writeShortMonth, writeYear } from './calendar-words'
+} from './periods'
+import { writeMonthAndYear, writeShortMonth, writeYear } from './words'
 
 interface CalendarMonthChoicesProps {
   page: CalendarPage

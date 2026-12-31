@@ -1,8 +1,14 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
-import { type Moves, readSwing, readVisit } from './illustration-motion'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
+import { type Moves, readSwing, readVisit } from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   ACCENT_SCALLOPS,
   ACCENT_STRIPES,
@@ -34,13 +40,7 @@ import {
   WINDOW,
   WINDOW_FRAME,
   WINDOW_SHINE,
-} from './illustration-shop-outlines'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const RAIL_MIDDLE = { x: 123.2, y: 111.3 }
 const RAIL_TILT = 15.8

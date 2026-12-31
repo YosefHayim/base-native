@@ -9,7 +9,7 @@ import {
   pickHoldMilliseconds,
   readLinePart,
   readTickPart,
-} from './approval-card-rules'
+} from './rules'
 
 const words: ApprovalWords = {
   hold: 'Hold to approve',

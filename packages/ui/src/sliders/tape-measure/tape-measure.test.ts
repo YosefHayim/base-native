@@ -5,7 +5,7 @@ import {
   readKeyTarget,
   resistAtEnds,
   settleOnStep,
-} from './tape-measure-scale'
+} from './scale'
 
 const height = { min: 100, max: 230, step: 1 }
 const keys = { ...height, pageSteps: 10, isRightToLeft: false }

@@ -7,33 +7,35 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useLanguage,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords, WeekStart } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Tabs, TabsList, TabsTrigger } from '../navigation/tabs'
-import { Text } from '../words-and-labels/text'
-import { listMonthWeeks, readWeekdayNumber } from './calendar-days'
-import type { EventTools } from './event-calendar-handle'
-import { EventHours } from './event-calendar-hours'
-import { EventMonth } from './event-calendar-month'
-import { EventCalendarPage, EventDayStrip } from './event-calendar-parts'
-import { pickShownDays } from './event-calendar-places'
-import { EventSources, listSources } from './event-calendar-sources'
+} from '../../design/design-provider'
+import type { SomeWords, WeekStart } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Tabs, TabsList, TabsTrigger } from '../../navigation/tabs/tabs'
+import { Text } from '../../words-and-labels/text/text'
+import { listMonthWeeks, readWeekdayNumber } from '../calendar/days'
+import { MovedNotice } from '../moved-notice'
+import { addDays, listWeekDays, startOfWeek } from '../week-strip/days'
+import type { EventTools } from './handle'
+import { EventHours } from './hours'
+import { EventMonth } from './month'
+import { EventCalendarPage, EventDayStrip } from './parts'
+import { pickShownDays } from './places'
+import { EventSources, listSources } from './sources'
 import {
   type CalendarEvent,
   countDaysBetween,
@@ -41,22 +43,20 @@ import {
   isSameTime,
   moveEvent,
   readTimeOnDay,
-} from './event-calendar-times'
-import { pickWeekStart } from './event-calendar-week'
+} from './times'
+import { pickWeekStart } from './week'
 import {
   createCalendarWriter,
   type EventCalendarWords,
   englishEventCalendarWords,
-} from './event-calendar-words'
-import { MovedNotice } from './moved-notice'
-import { addDays, listWeekDays, startOfWeek } from './week-strip-days'
+} from './words'
 
 export type {
   CalendarEvent,
   CalendarEventVariant,
   EventSource,
-} from './event-calendar-times'
-export type { EventCalendarWords } from './event-calendar-words'
+} from './times'
+export type { EventCalendarWords } from './words'
 
 export type EventCalendarView = 'month' | 'week' | 'day'
 

@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   NavBarBack,
   NavBarControl,
@@ -10,14 +10,14 @@ import {
   type NavBarProps,
   NavBarTitle,
   NavBarTrailing,
-} from './nav-bar-parts'
+} from './parts'
 
-export { NavBarLargeTitle, useLargeTitle } from './nav-bar-large-title'
+export { NavBarLargeTitle, useLargeTitle } from './large-title'
 export {
   type NavBarLayout,
   type NavBarTitlePlace,
   pickNavBarLayout,
-} from './nav-bar-parts'
+} from './parts'
 
 export function NavBar({
   title,

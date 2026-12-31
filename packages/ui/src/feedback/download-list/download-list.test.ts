@@ -8,13 +8,13 @@ import {
   readDownloadSpace,
   readDownloadsOverview,
   writeBytes,
-} from './download-list-rules'
+} from './rules'
 import {
   englishDownloadListWords,
   keepSizeTogether,
   writeAmount,
   writeReason,
-} from './download-list-words'
+} from './words'
 
 const MEGABYTE = 1_000_000
 const words = {

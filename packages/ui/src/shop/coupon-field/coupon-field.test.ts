@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { readProblem, tidyCode } from './coupon-field-rules'
+import { readProblem, tidyCode } from './rules'
 
 const words = {
   wrongLabel: 'This code does not exist',

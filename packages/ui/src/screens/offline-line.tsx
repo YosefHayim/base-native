@@ -7,8 +7,8 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { CloudIcon } from '../icons/single/cloud-glyph'
-import { Text } from '../words-and-labels/text'
-import { type InboxWords, useInboxWords } from './inbox-screen-words'
+import { Text } from '../words-and-labels/text/text'
+import { type InboxWords, useInboxWords } from './inbox-screen/words'
 
 interface OfflineLineProps {
   words?: Partial<InboxWords> | undefined

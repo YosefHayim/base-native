@@ -5,16 +5,16 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { WeekStart } from '../design/language'
-import { useLocale } from '../design/locale'
-import { Text } from '../words-and-labels/text'
-import { RepeatMark } from './repeat-picker-mark'
-import { listRepeatWeeks, type RepeatRule } from './repeat-picker-rules'
-import { writeWeekDay, writeWeekStart } from './repeat-picker-words'
-import { listDaysFrom, type WeekDay } from './weekly-hours-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { WeekStart } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { Text } from '../../words-and-labels/text/text'
+import { listDaysFrom, type WeekDay } from '../weekly-hours/rules'
+import { RepeatMark } from './mark'
+import { listRepeatWeeks, type RepeatRule } from './rules'
+import { writeWeekDay, writeWeekStart } from './words'
 
 interface RepeatWeeksProps {
   rule: RepeatRule

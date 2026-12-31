@@ -9,7 +9,7 @@ import { mixPoints, round, writePoint } from './scene-motion'
 import { drawPolygon, type Point } from './spread-outlines'
 import { drawStickFigure, type StickPose } from './stick-figure'
 import { drawHeadband } from './stick-parts'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export interface Samurai extends KidPlace {
   stance: KidStance

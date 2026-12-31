@@ -4,14 +4,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   MenuButtonBox,
   type MenuButtonItemProps,
   type MenuButtonProps,
   MenuButtonRow,
-} from './menu-button-parts'
+} from './parts'
 
 // Three lines that are one thread. A press pulls it out: its loop becomes the
 // edge of the menu, and its two ends cross in the button.

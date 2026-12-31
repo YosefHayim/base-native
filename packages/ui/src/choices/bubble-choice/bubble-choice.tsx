@@ -1,16 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   BubbleBox,
   type BubbleChoiceProps,
   LimitWords,
   useBubbleChoice,
-} from './bubble-choice-parts'
+} from './parts'
 
-export type { BubbleChoiceOption } from './bubble-choice-parts'
+export type { BubbleChoiceOption } from './parts'
 
 export function BubbleChoice(settings: BubbleChoiceProps) {
   const {

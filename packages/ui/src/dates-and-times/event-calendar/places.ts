@@ -1,4 +1,5 @@
-import { placeEvents } from './day-agenda-places'
+import { placeEvents } from '../day-agenda/places'
+import { MINUTES_IN_DAY } from '../time-units'
 import {
   type CalendarEvent,
   countDaysBetween,
@@ -6,8 +7,7 @@ import {
   readLastDay,
   readLength,
   readMinuteOfDay,
-} from './event-calendar-times'
-import { MINUTES_IN_DAY } from './time-units'
+} from './times'
 
 // The part of an event that lies in one day. One over midnight has two.
 export interface EventPiece {

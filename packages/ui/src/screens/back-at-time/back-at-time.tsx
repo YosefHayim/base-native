@@ -1,9 +1,9 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { useBackAtClock } from './back-at-time-parts'
-import { type ProblemWords, useProblemWords } from './problem-screen-words'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { type ProblemWords, useProblemWords } from '../problem-screen/words'
+import { useBackAtClock } from './parts'
 
 interface BackAtTimeProps {
   // When the maintenance ends. Without it, nothing is shown.

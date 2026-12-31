@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { waitForCopies } from './theme-scene-copies'
+import { waitForCopies } from './copies'
 
 beforeEach(function stopTheClock() {
   vi.useFakeTimers()

@@ -1,10 +1,4 @@
-import {
-  drawClosed,
-  drawOpen,
-  type Line,
-  mirrorLine,
-  turnLine,
-} from './body-map-lines'
+import { drawClosed, drawOpen, type Line, mirrorLine, turnLine } from './lines'
 
 export type BodySide = 'front' | 'back'
 

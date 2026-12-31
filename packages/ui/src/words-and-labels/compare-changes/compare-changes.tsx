@@ -7,19 +7,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { drawInsideRing } from '../design/inside-ring'
-import type { SomeWords } from '../design/language'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { pickImportance } from '../device/screen-reader-reach'
-import { useWords } from '../hooks/use-words'
-import { PlusIcon } from '../icons/single/plus-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { ChangedLine } from './compare-changes-line'
-import {
-  type CompareChangesWords,
-  englishCompareChangesWords,
-} from './compare-changes-words'
-import { Text } from './text'
+import { drawInsideRing } from '../../design/inside-ring'
+import type { SomeWords } from '../../design/language'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { useWords } from '../../hooks/use-words'
+import { PlusIcon } from '../../icons/single/plus-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   type ComparedLine,
   compareTexts,
@@ -29,7 +23,10 @@ import {
   isSamePair,
   type LinePair,
   pairLines,
-} from './text-changes'
+} from '../text/changes'
+import { Text } from '../text/text'
+import { ChangedLine } from './line'
+import { type CompareChangesWords, englishCompareChangesWords } from './words'
 
 export type CompareChangesLayout = 'auto' | 'column' | 'beside'
 

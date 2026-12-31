@@ -1,6 +1,6 @@
-import { writeLine } from '../words-and-labels/path-text'
-import type { PlatePlace } from './sand-plate-figures'
-import { readRimSwing, type Sand } from './sand-plate-grains'
+import { writeLine } from '../../words-and-labels/path-text'
+import type { PlatePlace } from './figures'
+import { readRimSwing, type Sand } from './grains'
 
 interface SandPicture {
   rim: string

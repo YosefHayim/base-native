@@ -1,24 +1,24 @@
 import { StyleSheet } from 'react-native'
 
-import { Button } from '../buttons/button'
+import { Button } from '../../buttons/button/button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { neverScrolls } from '../device/web-touches'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { neverScrolls } from '../../device/web-touches'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type CancelButtonProps,
   type DropToAddItem,
   DropToAddList,
   type DropToAddProps,
-} from './drop-to-add-parts'
-import { PLUS_SIZE } from './drop-to-add-row'
-import { hasVeryLongWord, ROW_GAP } from './drop-to-add-rules'
+} from './parts'
+import { PLUS_SIZE } from './row'
+import { hasVeryLongWord, ROW_GAP } from './rules'
 
-export type { DropToAddItem, NewItemPlace } from './drop-to-add-parts'
+export type { DropToAddItem, NewItemPlace } from './parts'
 
 export function DropToAdd<Item extends DropToAddItem>({
   renderItem,

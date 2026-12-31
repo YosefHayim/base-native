@@ -6,7 +6,7 @@ import {
   type SwipePull,
   type SwipeRelease,
   stretchPull,
-} from './swipe-action-pull'
+} from './pull'
 
 const SLOW_RELEASE: SwipeRelease = {
   offset: 0,

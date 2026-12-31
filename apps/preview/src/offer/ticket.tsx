@@ -22,7 +22,7 @@ import {
   turnPoint,
   writeHoles,
   writePath,
-} from 'touchmade/tear-ticket-paper'
+} from 'touchmade/parts/tear-ticket-paper'
 
 import { type TearStage, useTear } from './use-tear'
 

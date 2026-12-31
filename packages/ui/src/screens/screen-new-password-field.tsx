@@ -6,20 +6,20 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import {
   type PasswordRule,
   readStrength,
   STRENGTH_PARTS,
-} from '../fields/password-field-strength'
+} from '../fields/password-field/strength'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Icon } from '../icons/icon'
+import { Icon } from '../icons/icon/icon'
 import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { ScreenField } from './screen-field'
 
 export interface NewPasswordFieldWords {

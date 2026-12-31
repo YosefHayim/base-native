@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readStarFill } from './rating-stars-rules'
+import { readStarFill } from './rules'
 
 function returnsEmptyBelowZero() {
   expect(readStarFill(-1, 0)).toBe(0)

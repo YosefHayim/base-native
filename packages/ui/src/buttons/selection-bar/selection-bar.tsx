@@ -5,10 +5,10 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type SelectionBarAction,
   SelectionBarActions,
@@ -16,10 +16,10 @@ import {
   SelectionBarClear,
   SelectionBarCount,
   type SelectionBarProps,
-} from './selection-bar-parts'
+} from './parts'
 
-export type { SelectionBarAction } from './selection-bar-parts'
-export { englishWords } from './selection-bar-words'
+export type { SelectionBarAction } from './parts'
+export { englishWords } from './words'
 
 export function SelectionBar(settings: SelectionBarProps) {
   const design = useDesign()

@@ -2,7 +2,7 @@ import {
   LANGUAGE_NAMES,
   SIMPLIFIED_CHINESE,
   TRADITIONAL_CHINESE,
-} from './language-picker-names'
+} from './names'
 
 export interface PickerLanguage {
   // Such as de, pt-BR or zh-Hant.

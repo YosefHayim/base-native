@@ -2,14 +2,14 @@
 import { type ReactNode, useContext } from 'react'
 import type { Animated, StyleProp, ViewStyle } from 'react-native'
 
-import type { UnreadCountWords } from '../buttons/unread-count-words'
-import type { SomeWords } from '../design/language'
-import type { MarkerChoices } from '../hooks/use-marker-choices'
-import type { EntrancePreset } from '../motion/entrance'
-import type { TabDrop } from './tab-drop'
-import type { TabsListVariant } from './tabs-marker'
-import type { PageSide } from './tabs-opening'
-import { SharedTabs, SharedTabsList } from './tabs-share'
+import type { UnreadCountWords } from '../../buttons/unread-count/words'
+import type { SomeWords } from '../../design/language'
+import type { MarkerChoices } from '../../hooks/use-marker-choices'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { TabDrop } from '../tab-drop'
+import type { TabsListVariant } from './marker'
+import type { PageSide } from './opening'
+import { SharedTabs, SharedTabsList } from './share'
 
 export type TabsOrientation = 'horizontal' | 'vertical'
 

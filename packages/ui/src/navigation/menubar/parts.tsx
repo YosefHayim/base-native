@@ -20,21 +20,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { FloatingPanel } from '../overlays/floating-panel'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
 import {
   followTriggerKeys,
   type WindowPoint,
-} from '../overlays/floating-panel-page'
+} from '../../overlays/floating-panel/page'
 import {
   findPressedButton,
   type PanelAlign,
-} from '../overlays/floating-panel-rules'
-import { opensPanel, type SidewaysStep } from '../overlays/panel-keys'
-import { LEAST_MENU_WIDTH } from '../overlays/panel-looks'
-import { SharedCloseMenu } from '../overlays/panel-menu'
+} from '../../overlays/floating-panel/rules'
+import { opensPanel, type SidewaysStep } from '../../overlays/panel-keys'
+import { LEAST_MENU_WIDTH } from '../../overlays/panel-looks'
+import { SharedCloseMenu } from '../../overlays/panel-menu'
 
 interface BarTrigger {
   menuKey: string

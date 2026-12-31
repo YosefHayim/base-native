@@ -9,17 +9,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import type { SomeWords } from '../design/language'
-import { keepBetween } from '../device/keep-between'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  englishFileUploadWords,
-  type FileUploadWords,
-} from './file-upload-words'
+import type { SomeWords } from '../../design/language'
+import { keepBetween } from '../../device/keep-between'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { englishFileUploadWords, type FileUploadWords } from './words'
 
 export type UploadStatus = 'uploading' | 'complete' | 'failed'
 

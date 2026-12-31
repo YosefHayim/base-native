@@ -19,15 +19,15 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { isKeyboardFocus } from '../device/undo-focus'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import type { GridBox, GridCell, GridPoint } from './sortable-grid-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { isKeyboardFocus } from '../../device/undo-focus'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import type { GridBox, GridCell, GridPoint } from './rules'
 
 export interface GridTileActions {
   followFinger: (point: GridPoint) => void

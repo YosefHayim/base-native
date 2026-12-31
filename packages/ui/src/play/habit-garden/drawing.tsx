@@ -1,5 +1,5 @@
 import { Circle, G, Path } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { Design } from '../../design/design/design'
 import {
   blend,
   type GrownBloom,
@@ -11,14 +11,14 @@ import {
   measureDroop,
   shareBetween,
   writeStemPath,
-} from './habit-garden-growth'
+} from './growth'
 import {
   type FlowerShape,
   type HabitPlantKind,
   type LeafShape,
   type PlantDesign,
   roundLeaf,
-} from './habit-garden-plants'
+} from './plants'
 
 export type HabitGardenVariant = 'natural' | 'ink'
 

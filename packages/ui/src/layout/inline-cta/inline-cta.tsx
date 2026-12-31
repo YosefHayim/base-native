@@ -1,24 +1,24 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button, readButtonHeight } from '../buttons/button'
-import { StatusButton } from '../buttons/status-button'
+import { Button, readButtonHeight } from '../../buttons/button/button'
+import { StatusButton } from '../../buttons/status-button/status-button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
 import {
   InlineCtaBox,
   type InlineCtaProps,
   type InlineCtaQuestionProps,
   type InlineCtaReceiptProps,
-} from './inline-cta-parts'
+} from './parts'
 
-export type { InlineCtaProps } from './inline-cta-parts'
+export type { InlineCtaProps } from './parts'
 
 // One question with one answer. The pressed button shrinks into the sign of a
 // line that says what happened, and the rest of the room goes back to the page.

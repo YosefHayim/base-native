@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { beforeEach, expect, test, vi } from 'vitest'
 
-import { SliderRoot } from './slider-parts'
+import { SliderRoot } from './parts'
 
 // Keeps the state of the slider between two renders, as React would.
 const { slots } = vi.hoisted(function createSlots() {
@@ -68,7 +68,7 @@ vi.mock('react-native', async function mapPanCallbacks(readReactNative) {
   }
 })
 
-vi.mock('../hooks/use-right-to-left', function readLeftToRight() {
+vi.mock('../../hooks/use-right-to-left', function readLeftToRight() {
   return {
     useRightToLeft() {
       return false
@@ -76,7 +76,7 @@ vi.mock('../hooks/use-right-to-left', function readLeftToRight() {
   }
 })
 
-vi.mock('../hooks/use-reduced-motion', function readMotion() {
+vi.mock('../../hooks/use-reduced-motion', function readMotion() {
   return {
     useReducedMotion() {
       return true
@@ -87,7 +87,7 @@ vi.mock('../hooks/use-reduced-motion', function readMotion() {
   }
 })
 
-vi.mock('../fields/field-words', function readNoFieldLabel() {
+vi.mock('../../fields/field/words', function readNoFieldLabel() {
   return {
     useSpokenLabel() {
       return undefined

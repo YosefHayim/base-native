@@ -17,18 +17,18 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 
-import type { SomeWords } from '../design/language'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { LessonPathStop } from './lesson-path-stop'
+import type { SomeWords } from '../../design/language'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import { LessonPathStop } from './stop'
 import {
   type LessonStep,
   type LessonStepState,
   readStepState,
   STEP_HEIGHT,
-} from './lesson-path-trail'
-import { englishWords, type LessonPathWords } from './lesson-path-words'
+} from './trail'
+import { englishWords, type LessonPathWords } from './words'
 
 export interface LessonPathProps {
   label: string

@@ -1,19 +1,20 @@
 import type { RefObject } from 'react'
 import { Animated, StyleSheet, View, type ViewInstance } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRowHeight } from '../hooks/use-row-height'
-import { UndoIcon } from '../icons/single/undo-glyph'
-import { FloatingPanel } from '../overlays/floating-panel'
-import { describePanelLooks } from '../overlays/panel-looks'
-import { PanelRow } from '../overlays/panel-row'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  type ScrollProgressTrack,
-  useReadingNow,
-} from './scroll-progress-track'
-import type { ScrollProgressWords } from './scroll-progress-words'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRowHeight } from '../../hooks/use-row-height'
+import { UndoIcon } from '../../icons/single/undo-glyph'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import { describePanelLooks } from '../../overlays/panel-looks'
+import { PanelRow } from '../../overlays/panel-row'
+import { Text } from '../../words-and-labels/text/text'
+import { type ScrollProgressTrack, useReadingNow } from './track'
+import type { ScrollProgressWords } from './words'
 
 interface ScrollProgressListProps {
   track: ScrollProgressTrack

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-
+import type { ButtonNudge } from '../press-movement'
 import {
   createRestingPose,
   isLiquidStill,
@@ -7,8 +7,7 @@ import {
   type LiquidPose,
   moveLiquid,
   readLiquidBody,
-} from './liquid-places'
-import type { ButtonNudge } from './press-movement'
+} from './places'
 
 const box = { width: 152, height: 44, corner: 14 }
 const atRest: LiquidGoal = {

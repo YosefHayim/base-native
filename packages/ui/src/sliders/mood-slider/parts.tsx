@@ -20,18 +20,18 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useVibration } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { useWords } from '../hooks/use-words'
-import { AnimatedText } from '../words-and-labels/text'
-import { MoodSliderFace } from './mood-slider-face'
+import { useVibration } from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { useWords } from '../../hooks/use-words'
+import { AnimatedText } from '../../words-and-labels/text/text'
+import { MoodSliderFace } from './face'
 import {
   keepInRange,
   listRests,
@@ -40,8 +40,8 @@ import {
   readStride,
   readWordIndex,
   settleMood,
-} from './mood-slider-rules'
-import { englishWords } from './mood-slider-words'
+} from './rules'
+import { englishWords } from './words'
 
 export type MoodSliderSize = 'sm' | 'md' | 'lg'
 export type MoodSliderVariant = 'mood' | 'primary'

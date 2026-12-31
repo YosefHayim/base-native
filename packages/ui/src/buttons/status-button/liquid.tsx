@@ -8,27 +8,31 @@ import {
 } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { EndlessMove } from '../motion/endless-move'
-import { keepShare, type LiquidBox, readFade } from '../motion/liquid-body'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { EndlessMove } from '../../motion/endless-move/endless-move'
+import { keepShare, type LiquidBox, readFade } from '../../motion/liquid-body'
+import { Text } from '../../words-and-labels/text/text'
 import {
   findDent,
   readPressedColor,
   useEmptyLook,
   useLiquidPress,
-} from './press-movements/liquid'
+} from '../press-movements/liquid/liquid'
 import {
   type ButtonBox,
   readLiquidBody,
   readSize,
-} from './press-movements/liquid-places'
-import { LiquidPlate } from './press-movements/liquid-plate'
-import type { PressMovementProps } from './press-movements/press-movement'
+} from '../press-movements/liquid/places'
+import { LiquidPlate } from '../press-movements/liquid/plate'
+import type { PressMovementProps } from '../press-movements/press-movement'
 import {
   addStatusToBody,
   type ButtonStatus,
@@ -36,7 +40,7 @@ import {
   isStatusStill,
   moveStatus,
   type StatusPose,
-} from './status-button-places'
+} from './places'
 
 interface StatusOnPlate {
   status: ButtonStatus

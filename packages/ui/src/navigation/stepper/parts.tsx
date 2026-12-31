@@ -8,20 +8,20 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useFadeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useFadeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import {
   MovingNumber,
   type NumberEffect,
   useNumberEffect,
-} from '../motion/moving-number'
-import { Text, TextInput } from '../words-and-labels/text'
-import { englishStepperWords, type StepperWords } from './stepper-words'
+} from '../../motion/moving-number/moving-number'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { englishStepperWords, type StepperWords } from './words'
 
 const MOST_AMOUNT = 10
 const DEFAULT_AMOUNT = 1

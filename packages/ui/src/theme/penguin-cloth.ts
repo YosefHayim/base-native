@@ -8,7 +8,11 @@ import {
   smoothen,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { PageCut, SceneScreen, SceneShape } from './theme-scene'
+import type {
+  PageCut,
+  SceneScreen,
+  SceneShape,
+} from './theme-scene/theme-scene'
 
 // The left edge of the cloth, from the top of the screen to the bottom.
 export type Hem = Point[]

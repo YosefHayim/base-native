@@ -1,16 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Avatar, AvatarGroup, AvatarImage } from '../people/avatar'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Avatar, AvatarGroup, AvatarImage } from '../../people/avatar/avatar'
+import { Text } from '../../words-and-labels/text/text'
 import {
   MovingDots,
   TypingDotsBox,
   type TypingDotsProps,
   type TypingPerson,
-} from './typing-dots-parts'
+} from './parts'
 
-export type { TypingDotsLayout, TypingPerson } from './typing-dots-parts'
+export type { TypingDotsLayout, TypingPerson } from './parts'
 
 export function TypingDots({
   people,

@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  LONGEST_STRETCH,
-  readPulledPast,
-  readStretch,
-} from './slider-stretch-moves'
+import { LONGEST_STRETCH, readPulledPast, readStretch } from './stretch-moves'
 
 function staysAsItIsOnTheTrack() {
   const pulledPast = readPulledPast({ along: 90, length: 200, fromEnd: false })

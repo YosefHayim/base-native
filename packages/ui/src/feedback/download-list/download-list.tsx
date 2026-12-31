@@ -1,18 +1,14 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Announcement } from '../device/announcement'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  type DownloadListProps,
-  DownloadRows,
-  useDownloadList,
-} from './download-list-parts'
-import { DownloadSpaceBar } from './download-list-space'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Announcement } from '../../device/announcement'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type DownloadListProps, DownloadRows, useDownloadList } from './parts'
+import { DownloadSpaceBar } from './space'
 
-export type { Download, DownloadState } from './download-list-rules'
+export type { Download, DownloadState } from './rules'
 
 export function DownloadList(settings: DownloadListProps) {
   const { downloads, freeBytes, style, entrance } = settings

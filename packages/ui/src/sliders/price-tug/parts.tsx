@@ -18,18 +18,21 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Direction } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { useLocale } from '../design/locale'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { MovingNumber, type NumberEffect } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { RopeDrawing } from './price-tug-drawing'
-import { useKnotGrip } from './price-tug-grip'
+import type { Direction } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { useLocale } from '../../design/locale'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { useWords } from '../../hooks/use-words'
+import {
+  MovingNumber,
+  type NumberEffect,
+} from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { RopeDrawing } from './drawing'
+import { useKnotGrip } from './grip'
 import {
   keepBetweenPrices,
   readKeyedPrice,
@@ -37,15 +40,15 @@ import {
   readPriceAtPlace,
   snapPrice,
   writeGap,
-} from './price-tug-prices'
+} from './prices'
 import {
   PEG_DOWN,
   type RopeShape,
   readShareOfWidth,
   shapeRope,
   useRopePose,
-} from './price-tug-rope'
-import { englishWords } from './price-tug-words'
+} from './rope'
+import { englishWords } from './words'
 
 export interface PriceTugProps {
   yourPrice: number

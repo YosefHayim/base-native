@@ -6,14 +6,9 @@ import {
   type View,
   type ViewProps,
 } from 'react-native'
-
-import {
-  type CalendarEvent,
-  type EventMove,
-  isDayLong,
-} from './event-calendar-times'
-import type { CalendarWriter, EventCalendarWords } from './event-calendar-words'
-import type { CarryTouches } from './event-carry'
+import type { CarryTouches } from '../event-carry'
+import { type CalendarEvent, type EventMove, isDayLong } from './times'
+import type { CalendarWriter, EventCalendarWords } from './words'
 
 // What every drawn event needs from the calendar it lies in.
 export interface EventTools {

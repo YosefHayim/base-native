@@ -1,14 +1,14 @@
-import type { WeekStart } from '../design/language'
-import { readWeekdayNumber } from './calendar-days'
-import { readDayStamp } from './calendar-periods'
-import { DAYS_IN_WEEK, MONTHS_IN_YEAR } from './time-units'
+import type { WeekStart } from '../../design/language'
+import { readWeekdayNumber } from '../calendar/days'
+import { readDayStamp } from '../calendar/periods'
+import { DAYS_IN_WEEK, MONTHS_IN_YEAR } from '../time-units'
 import {
   addDays,
   listWeekDays,
   readDayKey,
   startOfWeek,
-} from './week-strip-days'
-import { WEEK_DAYS, type WeekDay } from './weekly-hours-rules'
+} from '../week-strip/days'
+import { WEEK_DAYS, type WeekDay } from '../weekly-hours/rules'
 
 export type RepeatUnit = 'day' | 'week' | 'month' | 'year'
 

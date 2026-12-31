@@ -1,5 +1,5 @@
-import type { BrandIconName } from '../icons/brand-icon-registry'
-import type { BrandLights } from './social-button-light'
+import type { BrandIconName } from '../../icons/brand-icon/registry'
+import type { BrandLights } from './light'
 
 // The colors a logo is made of, clockwise as they stand in the logo. Null for a
 // logo that is only black or white.

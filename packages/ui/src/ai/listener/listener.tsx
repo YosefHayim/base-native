@@ -13,25 +13,25 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { useDesign } from '../design/touchmade'
-import { createMind, type Mind, moveMind, type Place } from './listener-mind'
+import { useDesign } from '../../design/touchmade'
+import { type SceneMoment, useLivingPicture } from '../use-living-picture'
+import {
+  DRAWING_SIDES,
+  type DrawingProps,
+  VoiceDrawingFrame,
+  type VoiceDrawingProps,
+} from '../voice-drawing'
+import { createMind, type Mind, moveMind, type Place } from './mind'
 import {
   BODY_SHARE,
   drawListener,
   EYES_CENTER,
   LISTENER_SHEET_SIDE,
   TRAIL_PARTS,
-} from './listener-picture'
-import { type SceneMoment, useLivingPicture } from './use-living-picture'
-import {
-  DRAWING_SIDES,
-  type DrawingProps,
-  VoiceDrawingFrame,
-  type VoiceDrawingProps,
-} from './voice-drawing'
+} from './picture'
 
-export type { VoiceOrbSize } from './voice-drawing'
-export type { VoiceOrbState } from './voice-orb-motion'
+export type { VoiceOrbSize } from '../voice-drawing'
+export type { VoiceOrbState } from '../voice-orb/motion'
 
 // Where the pointer or the finger is on the screen. Null when there is none.
 type PointedPlace = RefObject<Place | null>

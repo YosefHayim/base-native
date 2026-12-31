@@ -1,20 +1,20 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { Glow, GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { Glow, GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readShare,
   readSoftShare,
   readSwing,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   BIN,
   BIN_RIBS,
@@ -27,7 +27,7 @@ import {
   RIM_SIDE,
   RIM_TOP,
   SHADOW,
-} from './illustration-trash-outlines'
+} from './outlines'
 
 const LID_MIDDLE = { x: 134, y: 92 }
 const BIN_FOOT = { x: 134, y: 196 }

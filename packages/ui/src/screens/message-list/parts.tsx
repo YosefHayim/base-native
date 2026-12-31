@@ -4,26 +4,26 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { useConversationPlace } from '../hooks/use-conversation-place'
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
-import type { EntrancePreset } from '../motion/entrance'
-import type { ConversationPerson } from './conversation-bar-parts'
+import { useConversationPlace } from '../../hooks/use-conversation-place'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import type { ConversationPerson } from '../conversation-bar/parts'
 import {
   type ConversationMessage,
   listConversationLines,
   readMessageWords,
-} from './conversation-lines'
+} from '../conversation-lines'
 import {
   type MessageActions,
   type MessageTool,
   readAuthorName,
-} from './conversation-screen-message'
+} from '../conversation-screen/message'
 import {
   type ConversationWords,
   useConversationWords,
-} from './conversation-screen-words'
-import { useConversationNews } from './use-conversation-news'
-import { useConversationResend } from './use-conversation-resend'
+} from '../conversation-screen/words'
+import { useConversationNews } from '../use-conversation-news'
+import { useConversationResend } from '../use-conversation-resend'
 
 export type ConversationStatus = 'ready' | 'loading' | 'offline' | 'failed'
 

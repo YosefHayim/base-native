@@ -1,23 +1,23 @@
 import { useRef, useState } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Stepper } from '../navigation/stepper'
-import { Text } from '../words-and-labels/text'
-import { Calendar } from './calendar'
-import { createDatePickerStyles } from './date-picker'
-import { DayField } from './date-picker-day-field'
-import { FloatingCalendar } from './date-picker-floating-calendar'
-import { SharedDatePickerLooks } from './date-picker-looks'
-import { RepeatChoice } from './repeat-picker-choice'
-import { RepeatLine } from './repeat-picker-line'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Stepper } from '../../navigation/stepper/stepper'
+import { Text } from '../../words-and-labels/text/text'
+import { Calendar } from '../calendar/calendar'
+import { createDatePickerStyles } from '../date-picker/date-picker'
+import { DayField } from '../date-picker/day-field'
+import { FloatingCalendar } from '../date-picker/floating-calendar'
+import { SharedDatePickerLooks } from '../date-picker/looks'
+import { RepeatChoice } from './choice'
+import { RepeatLine } from './line'
 import {
   changeEndKind,
   listRepeatDays,
   type RepeatEnd,
   type RepeatRule,
-} from './repeat-picker-rules'
-import type { RepeatPickerWords } from './repeat-picker-words'
+} from './rules'
+import type { RepeatPickerWords } from './words'
 
 interface RepeatEndsProps {
   rule: RepeatRule

@@ -1,4 +1,4 @@
-import type { Spring } from '../motion/moving-marker-shape'
+import type { Spring } from '../../motion/moving-marker-shape'
 
 export type MedalSide = 'front' | 'back'
 

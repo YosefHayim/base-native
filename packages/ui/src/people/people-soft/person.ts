@@ -4,7 +4,7 @@ import type {
   Expression,
   Hair,
   HeadCovering,
-} from './people-description'
+} from '../people-description'
 import {
   BACKDROPS,
   type Backdrop,
@@ -14,7 +14,7 @@ import {
   type HairColor,
   SKIN_TONES,
   type SkinTone,
-} from './people-soft-colors'
+} from './colors'
 import type {
   BeardShape,
   BrowShape,
@@ -24,8 +24,8 @@ import type {
   HeadShape,
   MouthShape,
   NoseShape,
-} from './people-soft-face'
-import type { CoverStyle, HairStyle } from './people-soft-hair'
+} from './face'
+import type { CoverStyle, HairStyle } from './hair'
 
 // The described person in the shapes and colors of this look.
 export interface SoftPerson {

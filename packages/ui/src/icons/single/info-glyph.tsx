@@ -1,5 +1,5 @@
 // Written from the drawings by single-icons.test.ts. Do not change it here.
-import { type DrawnIconProps, circle, dot, line } from '../icon-shapes'
+import { type DrawnIconProps, circle, dot, line } from '../icon/shapes'
 import { DrawnIcon } from '../drawn-icon'
 
 export const infoShapes = [

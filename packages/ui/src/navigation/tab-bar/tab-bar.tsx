@@ -1,22 +1,18 @@
 import { StyleSheet, View } from 'react-native'
 
-import { UnreadCount } from '../buttons/unread-count'
-import type { ColorToken } from '../design/design'
+import { UnreadCount } from '../../buttons/unread-count/unread-count'
+import type { ColorToken } from '../../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import {
-  type TabBarProps,
-  TabBarRow,
-  type TabBarTabPlace,
-} from './tab-bar-parts'
+} from '../../design/touchmade'
+import { Icon } from '../../icons/icon/icon'
+import { Text } from '../../words-and-labels/text/text'
+import { type TabBarProps, TabBarRow, type TabBarTabPlace } from './parts'
 
-export type { TabBarTab } from './tab-bar-parts'
+export type { TabBarTab } from './parts'
 
 export function TabBar({ style, ...settings }: TabBarProps) {
   const styles = useStyles(createStyles)

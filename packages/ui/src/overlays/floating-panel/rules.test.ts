@@ -8,7 +8,7 @@ import {
   placePanel,
   readPanelWidths,
   readScrollToRow,
-} from './floating-panel-rules'
+} from './rules'
 
 const phone = { width: 390, height: 800 }
 const button = { left: 100, top: 300, width: 100, height: 36 }

@@ -9,18 +9,19 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { useBlinking } from './people-blink'
+import { useBlinking } from '../people-blink'
 import {
   PERSON_IN_PICTURE,
   type PersonFrame,
   usePersonFraming,
   writeViewBox,
-} from './people-framing'
-import { DAYLIGHT, EYE_WHITE, MOUTH_COLORS } from './people-ink-colors'
-import { ClosedLids, EyeWhites, Irises, Lids } from './people-ink-eyes'
-import { readHead } from './people-ink-face'
-import { BehindHead, Glasses, OverHead } from './people-ink-head-top'
-import { readBlinkLooks, useLife } from './people-ink-motion'
+} from '../people-framing'
+import type { CallFrame, PersonOnCallProps } from '../people-look'
+import { DAYLIGHT, EYE_WHITE, MOUTH_COLORS } from './colors'
+import { ClosedLids, EyeWhites, Irises, Lids } from './eyes'
+import { readHead } from './face'
+import { BehindHead, Glasses, OverHead } from './head-top'
+import { readBlinkLooks, useLife } from './motion'
 import {
   Beard,
   Body,
@@ -32,11 +33,10 @@ import {
   type PartProps,
   USUAL_BUILD,
   useSafeId,
-} from './people-ink-parts'
-import { drawPenLines, drawShape, type PenLine } from './people-ink-pen'
-import { type InkPerson, readInkPerson } from './people-ink-person'
-import { turnFace } from './people-ink-picture'
-import type { CallFrame, PersonOnCallProps } from './people-look'
+} from './parts'
+import { drawPenLines, drawShape, type PenLine } from './pen'
+import { type InkPerson, readInkPerson } from './person'
+import { turnFace } from './picture'
 
 interface InkFrame extends PersonFrame {
   boldness: number

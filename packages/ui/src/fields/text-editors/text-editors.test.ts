@@ -13,7 +13,7 @@ import {
   removeLink,
   toggleLineFormat,
   toggleMark,
-} from './text-editors-changes'
+} from './changes'
 import {
   type EditorHistory,
   followText,
@@ -22,15 +22,11 @@ import {
   redo,
   startHistory,
   undo,
-} from './text-editors-history'
-import { type EditorMark, readLetters } from './text-editors-letters'
-import { writeLetters } from './text-editors-letters-writer'
-import { readLine } from './text-editors-line-signs'
-import {
-  listFieldPieces,
-  readFieldText,
-  showBullets,
-} from './text-editors-pieces'
+} from './history'
+import { type EditorMark, readLetters } from './letters'
+import { writeLetters } from './letters-writer'
+import { readLine } from './line-signs'
+import { listFieldPieces, readFieldText, showBullets } from './pieces'
 
 const MARKS: readonly EditorMark[] = ['bold', 'italic', 'strike', 'code']
 

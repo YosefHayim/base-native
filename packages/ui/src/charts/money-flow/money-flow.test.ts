@@ -9,7 +9,7 @@ import {
   readFlowHeight,
   WHOLE_THICKNESS,
   writeBandPath,
-} from './money-flow-bands'
+} from './bands'
 
 const names = {
   leftOver: 'Left over',

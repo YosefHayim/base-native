@@ -20,28 +20,23 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { Direction } from '../design/direction'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useModalSize } from '../device/status-bar-height'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  followDismissals,
-  holdFocusInCard,
-  raiseAboveThePage,
-} from './source-peek-page'
-import {
-  type PeekPlace,
-  placeCard,
-  readCardWidth,
-  splitQuote,
-} from './source-peek-rules'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { Direction } from '../../design/direction'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useModalSize } from '../../device/status-bar-height'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { Text } from '../../words-and-labels/text/text'
+import { followDismissals, holdFocusInCard, raiseAboveThePage } from './page'
+import { type PeekPlace, placeCard, readCardWidth, splitQuote } from './rules'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.

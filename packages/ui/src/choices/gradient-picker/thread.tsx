@@ -7,12 +7,12 @@ import {
   View,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
-import { TOUCH_SIDE } from '../design/design'
-import { useDesign } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { CloseIcon } from '../icons/single/close-glyph'
+import { TOUCH_SIDE } from '../../design/design/design'
+import { useDesign } from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { CloseIcon } from '../../icons/single/close-glyph'
 import {
   type BoxPoint,
   type BoxSize,
@@ -20,7 +20,7 @@ import {
   readPointOnThread,
   sortBeads,
   type Thread,
-} from './gradient-picker-beads'
+} from './beads'
 
 export interface PulledBead {
   id: string

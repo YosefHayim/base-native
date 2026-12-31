@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest'
-
+import { fadeEarly, fadeLate, findLensLeft, placeOpenSearch } from './places'
 import { englishWords } from './section-header'
-import {
-  fadeEarly,
-  fadeLate,
-  findLensLeft,
-  placeOpenSearch,
-} from './section-header-places'
 
 const row = {
   rowHeight: 60,

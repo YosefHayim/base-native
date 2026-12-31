@@ -1,5 +1,5 @@
-import type { SharedWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
+import type { SharedWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
 
 export interface LegalWords extends Pick<SharedWords, 'back'> {
   contents: string
@@ -18,7 +18,7 @@ export interface LegalWords extends Pick<SharedWords, 'back'> {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     legalScreen: LegalWords
   }

@@ -16,21 +16,18 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { ScrollProgressLine } from './scroll-progress-line'
-import { ScrollProgressList } from './scroll-progress-list'
-import type { ReadSection } from './scroll-progress-rules'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { ScrollProgressLine } from './line'
+import { ScrollProgressList } from './list'
+import type { ReadSection } from './rules'
 import {
   type ScrollProgressTrack,
   useReadingNow,
   useScrollProgress,
-} from './scroll-progress-track'
-import {
-  englishScrollProgressWords,
-  type ScrollProgressWords,
-} from './scroll-progress-words'
+} from './track'
+import { englishScrollProgressWords, type ScrollProgressWords } from './words'
 
 export type ScrollProgressVariant = 'line' | 'bar' | 'ring'
 

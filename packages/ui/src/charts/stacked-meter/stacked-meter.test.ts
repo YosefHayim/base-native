@@ -6,7 +6,7 @@ import {
   readMeterRoom,
   readShade,
   readShareOfTotal,
-} from './stacked-meter-rules'
+} from './rules'
 
 const photos = { id: 'photos', label: 'Photos', amount: 60 }
 const apps = { id: 'apps', label: 'Apps', amount: 30 }

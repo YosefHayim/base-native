@@ -15,31 +15,28 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { FloatingPanel } from '../overlays/floating-panel'
-import type { PanelSide } from '../overlays/floating-panel-rules'
-import { PanelRow } from '../overlays/panel-row'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useControlledOpen } from '../../hooks/use-controlled-open'
+import { useWords } from '../../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
+import type { PanelSide } from '../../overlays/floating-panel/rules'
+import { PanelRow } from '../../overlays/panel-row'
+import { useAccountSwitch } from '../use-account-switch'
 import {
   type AccountRowLooks,
   type AccountRowState,
   AccountSwitcherRow,
-} from './account-switcher-row'
+} from './row'
 import {
   countUnreadElsewhere,
   findAccount,
   hasSomethingToChoose,
   type SwitcherAccount,
-} from './account-switcher-rules'
-import {
-  type AccountSwitcherWords,
-  englishAccountSwitcherWords,
-} from './account-switcher-words'
-import { useAccountSwitch } from './use-account-switch'
+} from './rules'
+import { type AccountSwitcherWords, englishAccountSwitcherWords } from './words'
 
 export interface AccountSwitcherProps {
   // Shown in this order. An account never changes its place by itself.

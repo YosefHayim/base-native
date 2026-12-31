@@ -7,10 +7,10 @@ import Svg, {
   Path,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
-import { STAMP_FORMS } from './passport-stamps-drawing'
-import type { StampShape } from './passport-stamps-rules'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { STAMP_FORMS } from './drawing'
+import type { StampShape } from './rules'
 
 interface StampToolProps {
   // 0 is high above the paper, 1 pressed on it and 2 high above it again.

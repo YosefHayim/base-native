@@ -22,7 +22,7 @@ import type {
   SceneArt,
   SceneColor,
   ScenePicture,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const SCENE_SECONDS = 1.55
 

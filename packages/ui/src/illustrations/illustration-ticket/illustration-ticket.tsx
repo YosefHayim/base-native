@@ -1,19 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
-import { GroundShadow, Surface } from './illustration-light'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
 import {
   type Moves,
   readJump,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from '../illustration/motion'
 import {
   Drawing,
   type IllustrationScene,
   Moving,
   type SceneProps,
-} from './illustration-stage'
+} from '../illustration/stage'
 import {
   BACK_TEAR_LINE,
   BACK_TICKET,
@@ -27,7 +27,7 @@ import {
   TICKET,
   TICKET_EDGE,
   TITLE,
-} from './illustration-ticket-outlines'
+} from './outlines'
 
 const TICKET_FOOT = { x: 115, y: 182 }
 const STUB_MIDDLE = { x: 183.6, y: 166.8 }

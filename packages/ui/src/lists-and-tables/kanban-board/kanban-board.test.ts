@@ -10,7 +10,7 @@ import {
   pickLandingSpot,
   pickTurn,
   stepSpot,
-} from './kanban-board-rules'
+} from './rules'
 
 const columns: readonly KanbanColumn[] = [
   { id: 'next', label: 'Next' },

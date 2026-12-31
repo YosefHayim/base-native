@@ -11,18 +11,22 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { isSendKey } from './chat-input'
-import { MentionField, readTouchArea } from './mention-input-field'
-import { PeopleList } from './mention-input-people'
+import { type Design, drawFocusRing } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import type { SharedWords, SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { ArrowUpIcon } from '../../icons/single/arrow-up-glyph'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { isSendKey } from '../chat-input/chat-input'
+import { MentionField, readTouchArea } from './field'
+import { PeopleList } from './people'
 import {
   addMention,
   applyTyping,
@@ -34,7 +38,7 @@ import {
   type MentionMessage,
   type MentionPerson,
   trimMessage,
-} from './mention-input-rules'
+} from './rules'
 
 export type { Mention, MentionMessage, MentionPerson }
 
@@ -45,7 +49,7 @@ interface MentionInputWords extends Pick<SharedWords, 'send'> {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     mentionInput: MentionInputWords
   }

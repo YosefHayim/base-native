@@ -18,24 +18,19 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { canUseNativeDriver } from '../device/native-driver'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import {
-  CHEMISTRY,
-  DevelopingLayers,
-  Gloss,
-  WaitingSurface,
-} from './developing-photo-layers'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SharedWords, SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { CHEMISTRY, DevelopingLayers, Gloss, WaitingSurface } from './layers'
 import {
   type DevelopingPhotoState,
   followShake,
@@ -46,9 +41,9 @@ import {
   readGoal,
   readPercent,
   startShakeTrack,
-} from './developing-photo-time'
+} from './time'
 
-export type { DevelopingPhotoState } from './developing-photo-time'
+export type { DevelopingPhotoState } from './time'
 
 export type DevelopingPhotoSize = 'sm' | 'md' | 'lg'
 
@@ -516,7 +511,7 @@ function namePicture(
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     developingPhoto: DevelopingPhotoWords
   }

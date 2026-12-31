@@ -8,7 +8,7 @@ import {
   pickGapHeight,
   stackRows,
   stepGap,
-} from './drop-to-add-rules'
+} from './rules'
 
 const threeRows = stackRows([50, 50, 50])
 

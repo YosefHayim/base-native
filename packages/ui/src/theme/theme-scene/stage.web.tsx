@@ -1,7 +1,22 @@
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
-import type { AppDesign } from '../design/design'
-import { useAppDesign } from '../design/design-provider'
-import type { Point } from './spread-outlines'
+import type { AppDesign } from '../../design/design/design'
+import { useAppDesign } from '../../design/design-provider'
+import type { Point } from '../spread-outlines'
+import type { PageLook } from '../theme-spread-looks'
+import {
+  describePiece,
+  HIDDEN_PAGE,
+  pickBackdrop,
+  pickSceneColors,
+  writeSceneMarkup,
+} from './looks'
+import type {
+  OpenPagesRequest,
+  SceneFrame,
+  ScenePlayer,
+  ThemeOfScene,
+} from './player'
+import type { SceneStageSettings, SceneTheatre } from './stage'
 import {
   type PagePainter,
   type PaintedPage,
@@ -10,21 +25,6 @@ import {
   type ScenePicture,
   type SceneScreen,
 } from './theme-scene'
-import {
-  describePiece,
-  HIDDEN_PAGE,
-  pickBackdrop,
-  pickSceneColors,
-  writeSceneMarkup,
-} from './theme-scene-looks'
-import type {
-  OpenPagesRequest,
-  SceneFrame,
-  ScenePlayer,
-  ThemeOfScene,
-} from './theme-scene-player'
-import type { SceneStageSettings, SceneTheatre } from './theme-scene-stage'
-import type { PageLook } from './theme-spread-looks'
 
 interface PageMovement {
   skipTransition: () => void

@@ -22,7 +22,7 @@ import type {
   SceneArt,
   ScenePicture,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // A ninja. To the dark, everybody looks at him while his stars change the page
 // behind the smoke. To the light, he pulls the night away and is caught.

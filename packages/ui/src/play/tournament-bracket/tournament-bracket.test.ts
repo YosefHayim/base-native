@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { Match } from './match-score-rules'
+import type { Match } from '../match-score/rules'
 import {
   type BracketRound,
   countShownRows,
@@ -12,12 +12,12 @@ import {
   placeWinners,
   readColumns,
   readMatchMiddle,
-} from './tournament-bracket-rules'
+} from './rules'
 import {
   englishTournamentBracketWords,
   writeRoundName,
   writeUnknownTeams,
-} from './tournament-bracket-words'
+} from './words'
 
 function createTeams(count: number) {
   return Array.from({ length: count }, function createTeam(_, place) {

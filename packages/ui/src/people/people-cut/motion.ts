@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { canUseNativeDriver } from '../device/native-driver'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import type { SpokenSound } from './people-cut-speech'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import type { SpokenSound } from './speech'
 
 const BREATH_MILLISECONDS = 2100
 const TURN_MILLISECONDS = 1500

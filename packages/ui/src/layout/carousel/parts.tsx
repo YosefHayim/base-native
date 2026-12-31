@@ -24,19 +24,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { nameWithChoice } from '../design/spoken-name'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { Text } from '../words-and-labels/text'
+import { nameWithChoice } from '../../design/spoken-name'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type CarouselTrack,
   pickScrollCount,
   readLastIndex,
   readSlideAt,
   readSlideOffset,
-} from './carousel-places'
+} from './places'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
 

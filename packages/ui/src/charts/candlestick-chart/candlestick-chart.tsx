@@ -5,11 +5,12 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { writeChange } from './candlestick-chart-candles'
+} from '../../design/touchmade'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from '../chart/axis'
+import { writeChange } from './candles'
 import {
   CandlestickCandles,
   type CandlestickChartProps,
@@ -21,11 +22,10 @@ import {
   CandlestickTouch,
   useCandlestickChart,
   useCandlestickWords,
-} from './candlestick-chart-parts'
-import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
+} from './parts'
 
-export type { CandleDay } from './candlestick-chart-candles'
-export type { CandlestickWords } from './candlestick-chart-words'
+export type { CandleDay } from './candles'
+export type { CandlestickWords } from './words'
 
 const PRICE_HEIGHT = 176
 const VOLUME_HEIGHT = 36

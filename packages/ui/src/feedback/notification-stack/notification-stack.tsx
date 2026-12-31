@@ -1,17 +1,17 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CloseIcon } from '../icons/single/close-glyph'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CloseIcon } from '../../icons/single/close-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type NotificationStackProps,
   StackBox,
   type StackedNotification,
   StackHeaderButton,
-} from './notification-stack-parts'
-import { HEADER_HEIGHT } from './notification-stack-places'
+} from './parts'
+import { HEADER_HEIGHT } from './places'
 
-export type { StackedNotification } from './notification-stack-parts'
+export type { StackedNotification } from './parts'
 
 export function NotificationStack({
   style,

@@ -1,13 +1,13 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
 import {
-  readPartShade,
-  readShareOfTotal,
-  type StackedMeterPart,
-} from './stacked-meter-rules'
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { readPartShade, readShareOfTotal, type StackedMeterPart } from './rules'
 
 interface MeterLegendProps {
   layout: 'list' | 'names'

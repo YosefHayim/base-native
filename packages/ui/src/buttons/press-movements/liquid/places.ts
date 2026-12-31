@@ -1,6 +1,6 @@
-import { LIQUID_FEEL, type LiquidBox } from '../../motion/liquid-body'
-import { moveSpring, type Spring } from '../../motion/moving-marker-shape'
-import type { ButtonNudge } from './press-movement'
+import { LIQUID_FEEL, type LiquidBox } from '../../../motion/liquid-body'
+import { moveSpring, type Spring } from '../../../motion/moving-marker-shape'
+import type { ButtonNudge } from '../press-movement'
 
 // How the plate of a button gives way like a liquid. All places are measured in
 // points from the side where reading starts, so right to left needs no numbers.

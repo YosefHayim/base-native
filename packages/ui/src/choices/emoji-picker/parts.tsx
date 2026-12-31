@@ -27,15 +27,15 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { useDirection } from '../design/direction'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text, TextInput } from '../words-and-labels/text'
-import { EMOJI_LISTS, type EmojiGroup } from './emoji-picker-data'
+import { useDesign } from '../../design/design-provider'
+import { useDirection } from '../../design/direction'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text, TextInput } from '../../words-and-labels/text/text'
+import { EMOJI_LISTS, type EmojiGroup } from './data'
 import {
   applySkinTone,
   EMOJI_HEIGHT,
@@ -53,11 +53,8 @@ import {
   SKIN_TONES,
   searchEmoji,
   takesSkinTone,
-} from './emoji-picker-grid'
-import {
-  type EmojiPickerWords,
-  englishEmojiPickerWords,
-} from './emoji-picker-words'
+} from './grid'
+import { type EmojiPickerWords, englishEmojiPickerWords } from './words'
 
 export type { EmojiGroup, EmojiSkinTone }
 

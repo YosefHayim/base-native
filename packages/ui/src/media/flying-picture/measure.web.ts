@@ -1,5 +1,5 @@
 import type { ViewInstance } from 'react-native'
-import type { MeasuredPlaces, PicturePlace } from './flying-picture-way'
+import type { MeasuredPlaces, PicturePlace } from './way'
 
 interface PictureViews {
   picture: ViewInstance

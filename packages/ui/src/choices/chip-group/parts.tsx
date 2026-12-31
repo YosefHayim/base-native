@@ -2,17 +2,17 @@
 import { useState } from 'react'
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native'
 
-import { useVibration } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { type ChipSize, useRefusalPulse } from './chip-group-chip'
-import { type ChipGroupChip, pressOneOfSeveral } from './chip-group-rules'
-import { type ChipGroupWords, englishChipGroupWords } from './chip-group-words'
+import { useVibration } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { type ChipSize, useRefusalPulse } from './chip'
+import { type ChipGroupChip, pressOneOfSeveral } from './rules'
+import { type ChipGroupWords, englishChipGroupWords } from './words'
 
 export type { ChipGroupChip }
 

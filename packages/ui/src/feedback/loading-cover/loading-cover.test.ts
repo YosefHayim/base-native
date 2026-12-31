@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { planCoverStep } from './loading-cover-time'
+import { planCoverStep } from './time'
 
 describe('when the cover comes and goes', function describeCover() {
   test('it comes only after the delay', function waits() {

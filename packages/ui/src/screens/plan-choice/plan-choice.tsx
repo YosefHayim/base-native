@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 
-import { prepareStyles, useStyles } from '../design/touchmade'
-import { PaywallPlanChoice } from './paywall-plan-choice'
-import { type PlanChoiceProps, usePlanChoice } from './plan-choice-parts'
+import { prepareStyles, useStyles } from '../../design/touchmade'
+import { PaywallPlanChoice } from '../paywall-plan-choice'
+import { type PlanChoiceProps, usePlanChoice } from './parts'
 
-export type { PaywallPlan } from './plan-choice-parts'
+export type { PaywallPlan } from './parts'
 
 // The plans, one of them chosen. One plan alone is in paywall-plan-choice.
 export function PlanChoice({

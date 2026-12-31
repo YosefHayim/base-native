@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   FlipCardPressArea,
   type FlipCardProps,
   FlipCardRoot,
   FlipCardSides,
-} from './flip-card-parts'
+} from './parts'
 
-export type { FlipDirection } from './flip-card-parts'
+export type { FlipDirection } from './parts'
 
 export function FlipCard(settings: FlipCardProps) {
   const styles = useStyles(createStyles)

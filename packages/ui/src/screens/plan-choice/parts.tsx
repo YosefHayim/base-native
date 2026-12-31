@@ -1,8 +1,8 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { useOwnValue } from '../hooks/use-own-value'
-import type { PaywallPeriod } from './paywall-dates'
-import { type PaywallWords, usePaywallWords } from './paywall-screen-words'
+import { useOwnValue } from '../../hooks/use-own-value'
+import type { PaywallPeriod } from '../paywall-dates'
+import { type PaywallWords, usePaywallWords } from '../paywall-screen/words'
 
 export interface PaywallPlan {
   id: string

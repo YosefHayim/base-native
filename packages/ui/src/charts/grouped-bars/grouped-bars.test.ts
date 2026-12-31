@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { type PlotSize, readAmountY } from './chart-scale'
+import { type PlotSize, readAmountY } from '../chart/scale'
 import {
   describeBarsScale,
   hasRoomForNames,
@@ -8,14 +8,14 @@ import {
   mixBarsMoments,
   placeGroupedBars,
   readBarsRange,
-} from './grouped-bars-places'
+} from './places'
 import {
   keepSpan,
   moveSpan,
   pickGrabbedPart,
   readKeyMove,
   roundSpan,
-} from './grouped-bars-span'
+} from './span'
 
 const amounts = [
   [-2400, 1800, 3200],

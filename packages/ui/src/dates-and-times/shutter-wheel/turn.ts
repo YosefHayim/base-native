@@ -2,8 +2,8 @@ import {
   type DialScale,
   readTurnOfValue,
   readValueAtTurn,
-} from '../sliders/dial-turn'
-import { readRollDistance } from '../sliders/wheel-picker-roll'
+} from '../../sliders/dial/turn'
+import { readRollDistance } from '../../sliders/wheel-picker/roll'
 
 interface WheelRange {
   min: number

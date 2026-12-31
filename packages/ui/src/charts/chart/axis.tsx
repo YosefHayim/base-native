@@ -1,10 +1,10 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { CHANGE_MILLISECONDS } from '../hooks/use-glide'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { CrossFade } from '../motion/cross-fade'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { CHANGE_MILLISECONDS } from '../../hooks/use-glide'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { CrossFade } from '../../motion/cross-fade'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type ChartAxis,
   type ChartScale,
@@ -15,8 +15,8 @@ import {
   readAmountY,
   readShare,
   writeTick,
-} from './chart-scale'
-import { ChartSwatch } from './chart-swatch'
+} from './scale'
+import { ChartSwatch } from './swatch'
 
 interface ChartLegendRowProps {
   series: readonly ChartSeries[]

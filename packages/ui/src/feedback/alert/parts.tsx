@@ -2,7 +2,7 @@
 import { createContext, type ReactNode, useContext } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 
 export type AlertVariant = 'default' | 'destructive'
 

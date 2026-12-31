@@ -8,9 +8,9 @@ import {
   type SearchAnswer,
   type SearchFilter,
   type SearchQuestion,
-} from './search-screen-rules'
-import { type SearchWords, useSearchWords } from './search-screen-words'
-import { type SearchCall, useWaysOn } from './use-search-answers'
+} from '../search-screen/rules'
+import { type SearchWords, useSearchWords } from '../search-screen/words'
+import { type SearchCall, useWaysOn } from '../use-search-answers'
 
 export interface NoResultsProps {
   // What was asked, and the answer to it. With results, nothing is shown.

@@ -14,7 +14,7 @@ import {
   writePoint,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export interface BearPose extends Point {
   size: number

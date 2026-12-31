@@ -1,18 +1,15 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import {
-  type IntervalTimerProps,
-  IntervalTimerRoot,
-} from './interval-timer-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { type IntervalTimerProps, IntervalTimerRoot } from './parts'
 
-export type { IntervalTimerSize } from './interval-timer-parts'
+export type { IntervalTimerSize } from './parts'
 export type {
   IntervalKind,
   IntervalRun,
   IntervalStep,
-} from './interval-timer-plan'
-export { listIntervalStarts, planRounds } from './interval-timer-plan'
+} from './plan'
+export { listIntervalStarts, planRounds } from './plan'
 
 export function IntervalTimer(settings: IntervalTimerProps) {
   const styles = useStyles(createStyles)

@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  isDifferent,
-  measureColumns,
-  scrollToColumn,
-} from './plan-comparison-rules'
+import { isDifferent, measureColumns, scrollToColumn } from './rules'
 
 describe('columns', function describeColumns() {
   test('all plans share the room when it is wide enough', function run() {

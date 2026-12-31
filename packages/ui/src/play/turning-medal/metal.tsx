@@ -11,8 +11,8 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { LIGHT, SHADE } from '../design/light-and-shade'
-import { readGlintPlace } from './turning-medal-rules'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
+import { readGlintPlace } from './rules'
 
 interface MetalProps {
   size: number

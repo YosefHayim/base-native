@@ -5,7 +5,7 @@ import {
   describeBubble,
   drawBubbles,
   mixBubbles,
-} from './bubble-choice-places'
+} from './places'
 
 const LABEL_SIZE = 14
 const SMALLEST_TOUCH_RADIUS = 22

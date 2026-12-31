@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   type HoverCardContentProps,
   HoverCardOpener,
@@ -8,7 +8,7 @@ import {
   type HoverCardProps,
   HoverCardState,
   type HoverCardTriggerProps,
-} from './hover-card-parts'
+} from './parts'
 
 export function HoverCard({
   openDelay = OPEN_DELAY,

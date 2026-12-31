@@ -13,10 +13,10 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 import {
   type Area,
   describeLightFan,
@@ -33,7 +33,7 @@ import {
   placeDoorEnd,
   readAcross,
   readMiddle,
-} from './floor-plan-geometry'
+} from './geometry'
 
 interface PlanProps {
   plan: Area

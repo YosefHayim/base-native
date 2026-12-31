@@ -6,12 +6,8 @@ import {
   useRef,
 } from 'react'
 import type { ViewInstance } from 'react-native'
-import { SharedScenePages } from './theme-scene-pages'
-import type {
-  ScenePlayer,
-  SceneStage,
-  ThemeOfScene,
-} from './theme-scene-player'
+import { SharedScenePages } from '../theme-scene-pages'
+import type { ScenePlayer, SceneStage, ThemeOfScene } from './player'
 
 export interface SceneStageSettings {
   buttonRef: RefObject<ViewInstance | null>

@@ -7,11 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { englishTagWords, type TagWords } from './tag-words'
+import { useDesign } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { englishTagWords, type TagWords } from './words'
 
 export interface TagProps {
   label: string

@@ -5,15 +5,15 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
+} from '../../design/touchmade'
 import {
   WaveBar,
   type WaveMeasures,
   type WaveProgressProps,
   type WaveProgressSize,
-} from './wave-progress-parts'
+} from './parts'
 
-export type { WaveProgressSize } from './wave-progress-parts'
+export type { WaveProgressSize } from './parts'
 
 export function WaveProgress({
   size = 'md',

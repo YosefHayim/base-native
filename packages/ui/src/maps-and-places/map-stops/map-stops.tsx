@@ -1,27 +1,27 @@
 import { StyleSheet, View } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { ReorderList } from '../lists-and-tables/reorder-list'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { ReorderList } from '../../lists-and-tables/reorder-list/reorder-list'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   DEFAULT_HEIGHT,
   type MapStopsProps,
   StopButton,
   useCarriedOrder,
   useMapStops,
-} from './map-stops-parts'
-import { MapStopPin } from './map-stops-pin'
-import { MapStopsSheet } from './map-stops-sheet'
+} from './parts'
+import { MapStopPin } from './pin'
+import { MapStopsSheet } from './sheet'
 import {
   formatDuration,
   type MapStop,
   measureTotalMinutes,
   type PlannedStop,
-} from './map-stops-times'
-import type { MapStopsWords } from './map-stops-words'
+} from './times'
+import type { MapStopsWords } from './words'
 
-export type { MapStopsView } from './map-stops-parts'
-export type { MapStop, PlannedStop } from './map-stops-times'
+export type { MapStopsView } from './parts'
+export type { MapStop, PlannedStop } from './times'
 export { MapStopPin }
 
 export function MapStops(settings: MapStopsProps) {

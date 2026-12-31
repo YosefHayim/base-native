@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickAvatarColors } from './avatar-drawing-colors'
-import { chooseWorld } from './avatar-worlds-scene'
+import { pickAvatarColors } from './drawing-colors'
+import { chooseWorld } from './worlds-scene'
 
 function tellsPeopleApart() {
   const worlds = new Set<string>()

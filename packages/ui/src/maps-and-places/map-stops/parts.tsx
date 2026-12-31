@@ -5,21 +5,21 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import type { ReorderMove } from '../lists-and-tables/reorder-list-words'
-import type { EntrancePreset } from '../motion/entrance'
-import { formatClockTime } from './journey-line-route'
-import { readCoveredBottom } from './map-stops-sheet'
+import type { SomeWords } from '../../design/language'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import type { ReorderMove } from '../../lists-and-tables/reorder-list/words'
+import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { formatClockTime } from '../journey-line/route'
+import { readCoveredBottom } from './sheet'
 import {
   type MapStop,
   orderStops,
   type PlannedStop,
   planStops,
   type ReadTravelMinutes,
-} from './map-stops-times'
-import { englishMapStopsWords, type MapStopsWords } from './map-stops-words'
+} from './times'
+import { englishMapStopsWords, type MapStopsWords } from './words'
 
 // What the map of the app needs to draw the same as the list.
 export interface MapStopsView {

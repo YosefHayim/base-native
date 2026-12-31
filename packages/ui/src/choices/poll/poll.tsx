@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native'
 
-import { Button } from '../buttons/button'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { PollAnswer } from './poll-answer'
-import { type PollProps, usePoll } from './poll-parts'
+import { Button } from '../../buttons/button/button'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
+import { PollAnswer } from './answer'
+import { type PollProps, usePoll } from './parts'
 
-export type { PollResults } from './poll-parts'
-export type { PollCount, PollOption } from './poll-rules'
+export type { PollResults } from './parts'
+export type { PollCount, PollOption } from './rules'
 
 export function Poll(settings: PollProps) {
   const { label, description, disabled = false, style } = settings

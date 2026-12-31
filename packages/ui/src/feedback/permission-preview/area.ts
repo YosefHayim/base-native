@@ -1,4 +1,4 @@
-import type { LocationPrecision } from './permission-preview-picture'
+import type { LocationPrecision } from '../permission-preview-picture'
 
 export const AREA_RADIUS = 58
 export const PERSON_DOT_RADIUS = 8

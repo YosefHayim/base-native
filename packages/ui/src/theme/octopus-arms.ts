@@ -3,7 +3,7 @@ import { drawTaperedLimb, FIGURE_LINE } from './figure-parts'
 import { findGripPlace } from './octopus-cloth'
 import { drawOval, mix, mixPoints, smoothen } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneScreen, SceneShape } from './theme-scene'
+import type { SceneScreen, SceneShape } from './theme-scene/theme-scene'
 
 export interface OctopusArm {
   position: number

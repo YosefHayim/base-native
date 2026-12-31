@@ -8,7 +8,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from 'touchmade/combobox'
-import { ScreenTextArea } from 'touchmade/screen-text-area'
+import { ScreenTextArea } from 'touchmade/parts/screen-text-area'
 
 const CITIES = ['Haifa', 'Jaffa', 'Eilat']
 

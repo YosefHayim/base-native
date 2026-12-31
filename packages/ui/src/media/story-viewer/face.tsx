@@ -1,13 +1,17 @@
 import { useId } from 'react'
 import { Animated, Image, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { pickImportance } from '../device/screen-reader-reach'
-import { AvatarDrawing } from '../people/avatar-drawing'
-import { Text } from '../words-and-labels/text'
-import type { Story, StorySlide } from './story-viewer-rules'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { pickImportance } from '../../device/screen-reader-reach'
+import { AvatarDrawing } from '../../people/avatar/drawing'
+import { Text } from '../../words-and-labels/text/text'
+import type { Story, StorySlide } from './rules'
 
 export interface CardTurn {
   // Counted in stories: 1.5 lies halfway between the second and the third.

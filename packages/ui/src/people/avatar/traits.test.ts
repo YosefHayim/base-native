@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickTrait, readTraitShare } from './avatar-traits'
+import { pickTrait, readTraitShare } from './traits'
 
 const FIRST_NAMES = [
   'Maya',

@@ -1,4 +1,4 @@
-import type { ToastEdge } from './use-swipe-away'
+import type { ToastEdge } from '../use-swipe-away'
 
 // Every place is a distance from the top of the window.
 export interface DialogPlaces {

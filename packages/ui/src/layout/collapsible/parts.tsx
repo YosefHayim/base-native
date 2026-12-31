@@ -2,10 +2,10 @@
 import { type ReactNode, useContext } from 'react'
 import { Pressable, type StyleProp, View, type ViewStyle } from 'react-native'
 
-import { useOwnValue } from '../hooks/use-own-value'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { type CollapsibleOpen, SharedCollapsibleOpen } from './collapsible-open'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { type CollapsibleOpen, SharedCollapsibleOpen } from './open'
 
 export interface CollapsibleProps {
   open?: boolean

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { design } from '../design/design'
+import { design } from '../../design/design/design'
 import { createStyles, pickRowLooks } from './table'
 
 function fillsASelectedFooterRow() {

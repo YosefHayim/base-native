@@ -5,7 +5,7 @@ import {
   limitDone,
   listOffsetsOfOneWave,
   pickWaveShare,
-} from './wave-progress-line'
+} from './line'
 
 describe('wave progress', function describeWaveProgress() {
   it('waves with its whole height in the middle of the work', function working() {

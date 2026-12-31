@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { isSamePlace, type MapPoint } from './location-picker-points'
+import { isSamePlace, type MapPoint } from './location-picker/points'
 
 export interface PickedAddress {
   // Such as the street and its number.

@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CARD_LINE, readMonthCardWidth } from './date-picker-card'
-import { SharedDatePickerLooks } from './date-picker-looks'
-import { type DatePickerProps, DatePickerRoot } from './date-picker-parts'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CARD_LINE, readMonthCardWidth } from './card'
+import { SharedDatePickerLooks } from './looks'
+import { type DatePickerProps, DatePickerRoot } from './parts'
 
-export type { DatePickerMode } from './date-picker-parts'
-export type { DatePickerWords } from './date-picker-words'
+export type { DatePickerMode } from './parts'
+export type { DatePickerWords } from './words'
 
 export function DatePicker(settings: DatePickerProps) {
   const styles = useStyles(createDatePickerStyles)

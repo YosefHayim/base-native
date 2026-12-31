@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-
-import { readRepeatRule, writeRepeatRule } from './repeat-picker-rrule'
+import { readDayKey } from '../week-strip/days'
+import type { WeekDay } from '../weekly-hours/rules'
+import { readRepeatRule, writeRepeatRule } from './rrule'
 import {
   changeEndKind,
   hasRepeatProblem,
@@ -13,13 +14,8 @@ import {
   type RepeatRule,
   skipsAnyTurn,
   toggleWeekday,
-} from './repeat-picker-rules'
-import {
-  englishRepeatPickerWords,
-  writeRepeatSentence,
-} from './repeat-picker-words'
-import { readDayKey } from './week-strip-days'
-import type { WeekDay } from './weekly-hours-rules'
+} from './rules'
+import { englishRepeatPickerWords, writeRepeatSentence } from './words'
 
 const never: RepeatEnd = { kind: 'never' }
 

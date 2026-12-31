@@ -1,5 +1,9 @@
-import { type PageCanvas, type PagePart, paintPage } from './page-painting'
-import type { PageToRead, ScenePicture } from './theme-scene'
+import {
+  type PageCanvas,
+  type PagePart,
+  paintPage,
+} from './page-painting/page-painting'
+import type { PageToRead, ScenePicture } from './theme-scene/theme-scene'
 
 export interface ReadablePage extends PageToRead {
   parts: readonly PagePart[]

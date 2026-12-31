@@ -8,14 +8,18 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { TOUCH_SIDE } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { drawInsideRing } from '../design/inside-ring'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
-import { PlusIcon } from '../icons/single/plus-glyph'
+import type { Design } from '../../design/design/design'
+import { TOUCH_SIDE } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { drawInsideRing } from '../../design/inside-ring'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { useRightToLeft } from '../../hooks/use-right-to-left'
+import { Icon, type IconName } from '../../icons/icon/icon'
+import { PlusIcon } from '../../icons/single/plus-glyph'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,11 +27,11 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '../overlays/dropdown-menu'
-import { Text } from '../words-and-labels/text'
-import type { FileLayout } from './file-browser-entry'
-import type { BrowserEntry, FileOrder } from './file-browser-rules'
-import type { FileBrowserAllWords } from './file-browser-words'
+} from '../../overlays/dropdown-menu/dropdown-menu'
+import { Text } from '../../words-and-labels/text/text'
+import type { FileLayout } from './entry'
+import type { BrowserEntry, FileOrder } from './rules'
+import type { FileBrowserAllWords } from './words'
 
 interface PathBarProps {
   path: readonly BrowserEntry[]

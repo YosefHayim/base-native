@@ -1,4 +1,4 @@
-import type { CalendarFile } from './add-to-calendar-open'
+import type { CalendarFile } from './open'
 
 interface PageLink {
   href: string

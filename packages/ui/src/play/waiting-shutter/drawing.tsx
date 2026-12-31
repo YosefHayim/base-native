@@ -10,9 +10,13 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 
 // The metal slats, from the box at the top down to the bar with the grip.
 export function ShutterSlats() {

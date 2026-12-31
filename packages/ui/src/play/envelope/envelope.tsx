@@ -9,15 +9,15 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
 import {
   ClosedFlapDrawing,
   EnvelopeInside,
@@ -27,7 +27,7 @@ import {
   PocketDrawing,
   SEAL_LETTER_FONT,
   SealDrawing,
-} from './envelope-drawing'
+} from './drawing'
 import {
   ENVELOPE_HEIGHT_SHARE,
   easeOverMoment,
@@ -36,7 +36,7 @@ import {
   measureLetterPath,
   openingMoments,
   VISIBLE_POCKET_SHARE,
-} from './envelope-timeline'
+} from './timeline'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -74,7 +74,7 @@ interface StageSize {
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     envelope: EnvelopeWords
   }

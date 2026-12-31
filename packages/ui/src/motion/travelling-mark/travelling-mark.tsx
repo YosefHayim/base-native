@@ -16,13 +16,13 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { useMovingPose } from '../hooks/use-moving-pose'
-import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useMovingPose } from '../../hooks/use-moving-pose'
+import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
   useMarkerStrength,
   useSelectionMotion,
-} from '../hooks/use-selection-motion'
-import { MarkerLane } from './moving-marker'
+} from '../../hooks/use-selection-motion'
+import { MarkerLane } from '../moving-marker'
 import {
   createRestingMark,
   isMarkStill,
@@ -33,7 +33,7 @@ import {
   readMarkBox,
   readTripStart,
   type StopFrame,
-} from './travelling-mark-places'
+} from './places'
 
 type NodeRef = RefObject<ComponentRef<typeof View> | null>
 

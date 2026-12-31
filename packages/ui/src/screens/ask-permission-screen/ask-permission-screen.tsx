@@ -1,17 +1,14 @@
 import type { ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import type { ScreenAnswer } from '../hooks/use-screen-send'
-import {
-  type AskPermissionWords,
-  useAskPermissionWords,
-} from './ask-permission-screen-words'
-import { PermissionButtons } from './permission-buttons'
-import { ScreenFrame } from './screen-frame'
-import type { ScreenInsets } from './screen-insets'
-import { SettingsSteps } from './settings-steps'
+import type { ScreenAnswer } from '../../hooks/use-screen-send'
+import { PermissionButtons } from '../permission-buttons/permission-buttons'
+import { ScreenFrame } from '../screen-frame'
+import type { ScreenInsets } from '../screen-insets'
+import { SettingsSteps } from '../settings-steps'
+import { type AskPermissionWords, useAskPermissionWords } from './words'
 
-export type { AskPermissionWords } from './ask-permission-screen-words'
+export type { AskPermissionWords } from './words'
 
 interface SharedProps {
   // What people get, in your own words: "Know when your kiln is cool".

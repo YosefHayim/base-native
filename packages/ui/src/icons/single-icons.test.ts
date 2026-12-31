@@ -6,8 +6,8 @@ import {
   type IconName,
   listIconNames,
   readIconDefinition,
-} from './icon-registry'
-import type { IconShape, StraightShape } from './icon-shapes'
+} from './icon/registry'
+import type { IconShape, StraightShape } from './icon/shapes'
 
 // The files in "single" are written from the drawings. After a change of a
 // drawing, write them again: pnpm exec vitest run single-icons -u

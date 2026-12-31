@@ -9,19 +9,24 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { CHANGE_MILLISECONDS, glideEase } from '../hooks/use-glide'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { writeBox } from './chart-boxes'
-import type { SeriesAmounts } from './chart-scale'
-import { listStacks } from './chart-stack'
-import { readBarsRange } from './grouped-bars-places'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
+import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { CHANGE_MILLISECONDS, glideEase } from '../../hooks/use-glide'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { writeBox } from '../chart/boxes'
+import type { SeriesAmounts } from '../chart/scale'
+import { listStacks } from '../chart/stack'
+import { describeSpokenPlace } from '../use-chart-reader'
+import { readBarsRange } from './places'
 import {
   type BarsSpan,
   moveSpan,
@@ -29,8 +34,7 @@ import {
   readKeyMove,
   roundSpan,
   type SpanPart,
-} from './grouped-bars-span'
-import { describeSpokenPlace } from './use-chart-reader'
+} from './span'
 
 export interface StripWords {
   span: string

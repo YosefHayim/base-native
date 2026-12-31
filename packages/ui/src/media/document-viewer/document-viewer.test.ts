@@ -16,7 +16,7 @@ import {
   readTypedPage,
   stepHit,
   stepZoom,
-} from './document-viewer-rules'
+} from './rules'
 
 function createPages(count: number): DocumentPage[] {
   return Array.from({ length: count }, function createPage(_empty, position) {

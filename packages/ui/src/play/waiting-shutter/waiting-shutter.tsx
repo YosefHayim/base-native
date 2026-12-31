@@ -8,33 +8,33 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
+import { Button } from '../../buttons/button/button'
+import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { Announcement } from '../device/announcement'
-import { KEEP_FINGER } from '../device/keep-finger'
-import { neverScrolls } from '../device/web-touches'
-import { useAppInFront } from '../hooks/use-app-in-front'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import { useShutterMovement } from './use-shutter-movement'
-import { BeadChain, ShutterSlats } from './waiting-shutter-drawing'
+} from '../../design/design-provider'
+import type { SomeWords } from '../../design/language'
+import { Announcement } from '../../device/announcement'
+import { KEEP_FINGER } from '../../device/keep-finger'
+import { neverScrolls } from '../../device/web-touches'
+import { useAppInFront } from '../../hooks/use-app-in-front'
+import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
+import { Text } from '../../words-and-labels/text/text'
+import { useShutterMovement } from '../use-shutter-movement'
+import { BeadChain, ShutterSlats } from './drawing'
 import {
   readSecondsLeft,
   readStatusAfterPull,
   type WaitingShutterStatus,
-} from './waiting-shutter-lift'
+} from './lift'
 
-export type { WaitingShutterStatus } from './waiting-shutter-lift'
+export type { WaitingShutterStatus } from './lift'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     waitingShutter: WaitingShutterWords
   }

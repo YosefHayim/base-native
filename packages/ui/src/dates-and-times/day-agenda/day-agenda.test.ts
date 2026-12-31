@@ -8,7 +8,7 @@ import {
   readPressedTime,
   readSlotEnd,
   writeTime,
-} from './day-agenda-places'
+} from './places'
 
 const day = { from: 540, to: 1080 }
 const limits = { step: 15, shortest: 15, day }

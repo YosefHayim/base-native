@@ -1,9 +1,9 @@
-import type { SharedWords } from '../design/language'
-import { useWords } from '../hooks/use-words'
-import type { DeleteHoldWords } from './delete-account-hold'
+import type { SharedWords } from '../../design/language'
+import { useWords } from '../../hooks/use-words'
+import type { DeleteHoldWords } from '../delete-account-hold'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     deleteAccountScreen: DeleteAccountWords
   }

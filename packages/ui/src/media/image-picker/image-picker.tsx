@@ -1,29 +1,25 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import { PickerButton, ROOM_AROUND_PLATE } from '../choices/picker-button'
+import { PickerButton, ROOM_AROUND_PLATE } from '../../choices/picker-button'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { EyeIcon } from '../icons/single/eye-glyph'
-import { PictureIcon } from '../icons/single/picture-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import {
-  type ImagePickerProps,
-  keepFromTheLeft,
-  useImagePicker,
-} from './image-picker-parts'
-import { AdjustedPhoto } from './image-picker-photo'
-import { PhotoScale } from './image-picker-scale'
-import { PhotoSlideArea } from './image-picker-slide'
-import { PhotoStrip, SpreadingBand } from './image-picker-strip'
-import { PhotoTools } from './image-picker-tools'
+} from '../../design/touchmade'
+import { EyeIcon } from '../../icons/single/eye-glyph'
+import { PictureIcon } from '../../icons/single/picture-glyph'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { type ImagePickerProps, keepFromTheLeft, useImagePicker } from './parts'
+import { AdjustedPhoto } from './photo'
+import { PhotoScale } from './scale'
+import { PhotoSlideArea } from './slide'
+import { PhotoStrip, SpreadingBand } from './strip'
+import { PhotoTools } from './tools'
 
-export type { PhotoAmounts, PhotoTool } from './image-picker-amounts'
-export { AdjustedPhoto } from './image-picker-photo'
-export type { ImagePickerWords } from './image-picker-words'
+export type { PhotoAmounts, PhotoTool } from './amounts'
+export { AdjustedPhoto } from './photo'
+export type { ImagePickerWords } from './words'
 
 interface EmptyFrameProps {
   label: string

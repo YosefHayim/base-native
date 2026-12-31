@@ -6,9 +6,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { writeKnownAmount } from './chart-amounts'
+} from '../../design/touchmade'
+import { Text } from '../../words-and-labels/text/text'
+import { writeKnownAmount } from '../chart/amounts'
 import {
   PieChartDrawing,
   PieChartLegend,
@@ -17,14 +17,14 @@ import {
   PieChartRoot,
   PieChartSlices,
   readBoxSpan,
-} from './pie-chart-parts'
+} from './parts'
 
 export {
   type PieChartLayout,
   type PieSlice,
   readBoxSpan,
   readSliceAngles,
-} from './pie-chart-parts'
+} from './parts'
 
 // Steps of one colour stay apart in light and dark, which design greys do not.
 const SLICE_STRENGTHS = [1, 0.64, 0.4, 0.2]

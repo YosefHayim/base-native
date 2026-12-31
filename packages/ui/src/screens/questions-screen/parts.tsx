@@ -7,7 +7,7 @@ import {
   type TextInputInstance,
 } from 'react-native'
 
-import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
+import { type ScreenAnswer, useScreenSend } from '../../hooks/use-screen-send'
 import {
   findFirstOpenQuestion,
   isAnswered,
@@ -17,8 +17,8 @@ import {
   type Question,
   type QuestionAnswer,
   type QuestionAnswers,
-} from './questions-screen-rules'
-import type { QuestionsWords } from './questions-screen-words'
+} from './rules'
+import type { QuestionsWords } from './words'
 
 // Where the person is. Without a question, they look at the finished preview.
 interface Place {

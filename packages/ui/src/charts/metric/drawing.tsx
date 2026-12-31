@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-
-import { keepKnownAmounts } from '../charts/chart-amounts'
-import type { ChartType, PlotSize } from '../charts/chart-scale'
-import { ChartShape } from '../charts/chart-shape'
-import { CHANGE_MILLISECONDS } from '../hooks/use-glide'
-import { CrossFade } from '../motion/cross-fade'
+import { CHANGE_MILLISECONDS } from '../../hooks/use-glide'
+import { CrossFade } from '../../motion/cross-fade'
+import { keepKnownAmounts } from '../chart/amounts'
+import type { ChartType, PlotSize } from '../chart/scale'
+import { ChartShape } from '../chart/shape'
 
 export type MetricChartType = Exclude<ChartType, 'stacked'>
 

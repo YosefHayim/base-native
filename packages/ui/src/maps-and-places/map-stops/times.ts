@@ -1,5 +1,5 @@
-import type { ReorderListItem } from '../lists-and-tables/reorder-list-rules'
-import type { MapStopsWords } from './map-stops-words'
+import type { ReorderListItem } from '../../lists-and-tables/reorder-list/rules'
+import type { MapStopsWords } from './words'
 
 export interface MapStop extends ReorderListItem {
   // Minutes spent there.

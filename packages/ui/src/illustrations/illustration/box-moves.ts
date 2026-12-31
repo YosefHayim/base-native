@@ -5,7 +5,7 @@ import {
   readSoftShare,
   readSwing,
   readVisit,
-} from './illustration-motion'
+} from './motion'
 
 const FALLS = { start: 2.2, end: 4.8 }
 const DEPTH_INSIDE = 112

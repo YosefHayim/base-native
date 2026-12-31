@@ -10,8 +10,8 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { useDesign } from '../design/design-provider'
-import { LIGHT, SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { LIGHT, SHADE } from '../../design/light-and-shade'
 
 export type CandleVariant = 'ivory' | 'brand'
 

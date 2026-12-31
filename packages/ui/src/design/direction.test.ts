@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native'
 import { expect, test } from 'vitest'
 
 import { Platform } from '../../tests/react-native-stub'
-import { defaultDesign } from './design'
+import { defaultDesign } from './design/design'
 import { DirectionProvider } from './direction'
 
 function readRootStyle() {

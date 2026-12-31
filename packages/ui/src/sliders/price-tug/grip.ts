@@ -1,12 +1,8 @@
 import { useState } from 'react'
 import type { GestureResponderEvent } from 'react-native'
-import { useSidewaysDrag } from '../hooks/use-sideways-drag'
-import { keepOnRope } from './price-tug-prices'
-import {
-  readPlaceAtShare,
-  readShareOfWidth,
-  resistPull,
-} from './price-tug-rope'
+import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
+import { keepOnRope } from './prices'
+import { readPlaceAtShare, readShareOfWidth, resistPull } from './rope'
 
 interface Grip {
   startX: number

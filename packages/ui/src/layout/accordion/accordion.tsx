@@ -5,9 +5,9 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
-import { Text } from '../words-and-labels/text'
+} from '../../design/touchmade'
+import { ChevronRightIcon } from '../../icons/single/chevron-right-glyph'
+import { Text } from '../../words-and-labels/text/text'
 import {
   AccordionBox,
   AccordionButton,
@@ -18,9 +18,9 @@ import {
   AccordionSectionBox,
   type AccordionTriggerProps,
   AccordionTurn,
-} from './accordion-parts'
+} from './parts'
 
-export { pickChevronTurn, pickNextAccordionValue } from './accordion-parts'
+export { pickChevronTurn, pickNextAccordionValue } from './parts'
 
 export function Accordion(settings: AccordionProps) {
   const styles = useStyles(createStyles)

@@ -12,14 +12,14 @@ import {
   placePieces,
   RESTING_PROMISE,
   type ThemeScene,
-} from 'touchmade/theme-scene'
+} from 'touchmade/parts/theme-scene'
 import {
   describePiece,
   HIDDEN_PAGE,
   pickBackdrop,
   pickSceneColors,
   writeSceneMarkup,
-} from 'touchmade/theme-scene-looks'
+} from 'touchmade/parts/theme-scene-looks'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 

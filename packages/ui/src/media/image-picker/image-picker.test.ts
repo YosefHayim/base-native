@@ -7,7 +7,7 @@ import {
   listMixLayers,
   slideAmount,
   writeAmount,
-} from './image-picker-amounts'
+} from './amounts'
 
 const slide = {
   startAmount: 0,

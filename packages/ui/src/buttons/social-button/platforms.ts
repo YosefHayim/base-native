@@ -1,4 +1,4 @@
-import type { BrandIconName } from '../icons/brand-icon-registry'
+import type { BrandIconName } from '../../icons/brand-icon/registry'
 
 const SOCIAL_PLATFORMS = [
   'google',

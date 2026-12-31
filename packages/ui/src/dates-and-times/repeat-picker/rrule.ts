@@ -1,5 +1,7 @@
-import type { WeekStart } from '../design/language'
-import { DIGITS } from '../words-and-labels/characters'
+import type { WeekStart } from '../../design/language'
+import { DIGITS } from '../../words-and-labels/characters'
+import { addDays } from '../week-strip/days'
+import { WEEK_DAYS, type WeekDay } from '../weekly-hours/rules'
 import {
   type RepeatEnd,
   type RepeatPlace,
@@ -7,9 +9,7 @@ import {
   type RepeatUnit,
   readWeekDay,
   readWeekdayPlace,
-} from './repeat-picker-rules'
-import { addDays } from './week-strip-days'
-import { WEEK_DAYS, type WeekDay } from './weekly-hours-rules'
+} from './rules'
 
 interface RuleTextChoices {
   // The event has a time and not only a day. Calendars then want the end as a

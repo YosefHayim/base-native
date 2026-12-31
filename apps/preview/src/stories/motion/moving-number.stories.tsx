@@ -5,7 +5,7 @@ import { expect, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { DirectionProvider } from 'touchmade/direction'
-import { MovingNumber, type NumberEffect } from 'touchmade/moving-number'
+import { MovingNumber, type NumberEffect } from 'touchmade/parts/moving-number'
 import { waitForFrame } from '@/stories/steps/wait'
 
 interface ChangingNumberProps {

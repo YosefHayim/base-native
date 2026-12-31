@@ -9,12 +9,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Announcement } from '../device/announcement'
-import { rememberFocus } from '../device/loading-cover-focus'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useCoverVisible } from './use-cover-visible'
+import { Announcement } from '../../device/announcement'
+import { rememberFocus } from '../../device/loading-cover-focus'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useCoverVisible } from '../use-cover-visible'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.

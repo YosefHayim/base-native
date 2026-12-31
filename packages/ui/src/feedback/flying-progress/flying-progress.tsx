@@ -13,20 +13,20 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { Announcement } from '../device/announcement'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useTimeScale } from '../hooks/use-reduced-motion'
-import { useWords } from '../hooks/use-words'
-import type { IconName } from '../icons/icon-registry'
-import { FlyingRing } from './flying-progress-flight'
+import { Announcement } from '../../device/announcement'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
+import type { IconName } from '../../icons/icon/registry'
+import { FlyingRing } from './flight'
 import {
   createProgressViews,
   type FlyingProgressWords,
   type ProgressRoom,
   SharedProgressRoom,
   useProgressRoom,
-} from './flying-progress-parts'
+} from './parts'
 import {
   followBatch,
   isOnlyFailedLeft,
@@ -34,14 +34,14 @@ import {
   listJobsToFly,
   listJustEnded,
   type ProgressJob,
-} from './flying-progress-rules'
+} from './rules'
 
-export type { FlyingProgressWords } from './flying-progress-parts'
-export type { ProgressJob } from './flying-progress-rules'
-export { FlyingProgressTarget } from './flying-progress-target'
+export type { FlyingProgressWords } from './parts'
+export type { ProgressJob } from './rules'
+export { FlyingProgressTarget } from './target'
 
 // The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
+declare module '../../design/language' {
   interface WordsOfControls {
     flyingProgress: FlyingProgressWords
   }

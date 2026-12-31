@@ -5,18 +5,14 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import {
-  type RadarChartProps,
-  RadarChartRoot,
-  readBoxSpan,
-} from './radar-chart-parts'
+} from '../../design/touchmade'
+import { type RadarChartProps, RadarChartRoot, readBoxSpan } from './parts'
 
 export {
   type RadarScore,
   readBoxSpan,
   readRadarPoint,
-} from './radar-chart-parts'
+} from './parts'
 
 const WIDEST_SIDE = 312
 const NARROW_SIDE = 220

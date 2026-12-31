@@ -1,4 +1,6 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
+import type { SceneMoment } from '../use-living-picture'
+import type { VoiceOrbState } from '../voice-orb/motion'
 import {
   listCloudSeats,
   listRibbonSeats,
@@ -12,9 +14,7 @@ import {
   readWayFromVoice,
   readWireY,
   type WireSeat,
-} from './flock-places'
-import type { SceneMoment } from './use-living-picture'
-import type { VoiceOrbState } from './voice-orb-motion'
+} from './places'
 
 // How the birds move: every one is pulled to its own place, and hears of a new
 // state a moment after its neighbor in the middle.

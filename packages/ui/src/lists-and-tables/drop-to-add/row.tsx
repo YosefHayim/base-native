@@ -13,9 +13,9 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useTimeScale } from '../hooks/use-reduced-motion'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useTimeScale } from '../../hooks/use-reduced-motion'
 
 // How far the plus stood from both sides of the list when it was let go. Start
 // and end, because a phone in a right to left language swaps left and right.

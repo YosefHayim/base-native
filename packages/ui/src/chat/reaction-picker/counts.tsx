@@ -6,11 +6,11 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import type { ReactionCount } from './reaction-picker-rules'
+import type { Design } from '../../design/design/design'
+import { prepareStyles, useStyles } from '../../design/design-provider'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import type { ReactionCount } from './rules'
 
 interface ReactionCountsProps {
   counts: readonly ReactionCount[]

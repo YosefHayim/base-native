@@ -1,5 +1,5 @@
-import { readClockTime, writeClockTime } from './time-picker-rules'
-import { MINUTES_IN_DAY } from './time-units'
+import { readClockTime, writeClockTime } from '../time-picker/rules'
+import { MINUTES_IN_DAY } from '../time-units'
 
 export type WeekDay =
   | 'sunday'

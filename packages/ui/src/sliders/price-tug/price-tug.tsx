@@ -6,8 +6,8 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { scrollsUpAndDown } from '../device/web-touches'
+} from '../../design/touchmade'
+import { scrollsUpAndDown } from '../../device/web-touches'
 import {
   PriceTugCaptions,
   PriceTugGaps,
@@ -16,7 +16,7 @@ import {
   PriceTugRope,
   PriceTugStage,
   PriceTugTag,
-} from './price-tug-parts'
+} from './parts'
 
 export function PriceTug(settings: PriceTugProps) {
   const design = useDesign()

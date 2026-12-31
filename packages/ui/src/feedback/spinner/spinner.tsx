@@ -5,11 +5,11 @@ import {
   prepareStyles,
   useDesign,
   useStyles,
-} from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { splitPlace } from '../motion/style-places'
-import { Text } from '../words-and-labels/text'
-import { SpinnerStatus, TurningArc } from './spinner-parts'
+} from '../../design/touchmade'
+import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { splitPlace } from '../../motion/style-places'
+import { Text } from '../../words-and-labels/text/text'
+import { SpinnerStatus, TurningArc } from './parts'
 
 export type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl'
 

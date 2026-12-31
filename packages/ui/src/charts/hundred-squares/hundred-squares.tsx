@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 
-import { drawInsideRing } from '../design/inside-ring'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { ChartAmount } from './chart-details'
+import { drawInsideRing } from '../../design/inside-ring'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { ChartAmount } from '../chart/details'
 import {
   type HundredSquaresProps,
   type HundredSquaresState,
@@ -13,11 +13,11 @@ import {
   SquaresGrid,
   useHundredSquares,
   usePartRow,
-} from './hundred-squares-parts'
-import type { CountedPart } from './hundred-squares-rules'
+} from './parts'
+import type { CountedPart } from './rules'
 
-export type { SquaresPart } from './hundred-squares-rules'
-export type { HundredSquaresWords } from './hundred-squares-words'
+export type { SquaresPart } from './rules'
+export type { HundredSquaresWords } from './words'
 
 // The name keeps its room, and longer amounts are written smaller.
 const WIDEST_AMOUNTS = 0.5

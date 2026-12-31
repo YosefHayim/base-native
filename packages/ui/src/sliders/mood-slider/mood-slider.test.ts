@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-
+import { readFaceShape } from './face'
 import {
   listRests,
   moveMood,
@@ -7,7 +7,6 @@ import {
   readWordIndex,
   settleMood,
 } from './mood-slider'
-import { readFaceShape } from './mood-slider-face'
 
 function dragRight(movedRight: number, isRightToLeft: boolean) {
   return moveMood({ startMood: 50, movedRight, travel: 200, isRightToLeft })

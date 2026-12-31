@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
-
+import { listChangeIds, listChangeLabels, pickFooterView } from './changes'
 import { englishWords } from './section-footer'
-import {
-  listChangeIds,
-  listChangeLabels,
-  pickFooterView,
-} from './section-footer-changes'
 
 const nothing = { changeCount: 0, isSaving: false, hasJustSaved: false }
 

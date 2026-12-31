@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import {
   LivePillBody,
   LivePillDescription,
@@ -14,8 +14,8 @@ import {
   LivePillTitle,
   LivePillTrailing,
   LivePillWords,
-} from './live-pill-frame'
-import { CARD_SHIFT, WORDS_GAP } from './live-pill-moves'
+} from './frame'
+import { CARD_SHIFT, WORDS_GAP } from './moves'
 
 export function LivePill(pill: LivePillProps) {
   const styles = useStyles(createStyles)

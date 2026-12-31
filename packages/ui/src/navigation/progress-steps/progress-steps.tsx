@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CheckMark } from '../icons/check-mark'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CheckMark } from '../../icons/check-mark'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
 import {
   isHorizontalLayout,
   type ProgressStep,
@@ -15,12 +15,12 @@ import {
   readStepStatus,
   type StepPlace,
   useCurrentStep,
-} from './progress-steps-parts'
+} from './parts'
 
 export type {
   ProgressStep,
   ProgressStepsLayout,
-} from './progress-steps-parts'
+} from './parts'
 
 export function ProgressSteps(settings: ProgressStepsProps) {
   const { currentLead, layout, steps, style, entrance } = settings

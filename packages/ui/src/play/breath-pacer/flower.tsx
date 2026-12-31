@@ -8,14 +8,18 @@ import Svg, {
   Path,
   Stop,
 } from 'react-native-svg'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import type { Design } from '../../design/design/design'
+import {
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/design-provider'
 import {
   type BreathPart,
   type BreathParts,
   type BreathPhase,
   readRoundLength,
-} from './breath-pacer-rhythm'
+} from './rhythm'
 
 interface BreathFlowerProps {
   // 0 is folded together, 1 is wide open.

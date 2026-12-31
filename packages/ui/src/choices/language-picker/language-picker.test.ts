@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
-import { LANGUAGE_NAMES } from './language-picker-names'
+import { LANGUAGE_NAMES } from './names'
 import {
   describeLanguages,
   findPhoneLanguage,
   isRightToLeftLanguage,
   type ShownLanguage,
   searchLanguages,
-} from './language-picker-rules'
+} from './rules'
 
 const languages = describeLanguages(
   ['de', 'en', 'fr', 'he', 'pt-BR', 'pt-PT', 'zh-Hans', 'zh-Hant'],

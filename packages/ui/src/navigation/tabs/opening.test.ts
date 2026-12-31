@@ -1,11 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  pickOutline,
-  pickRoundCorners,
-  placeInList,
-  readFeet,
-} from './tabs-opening'
+import { pickOutline, pickRoundCorners, placeInList, readFeet } from './opening'
 
 const column = { width: 120, height: 200 }
 

@@ -5,21 +5,21 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { BackSwipeHold } from '../device/back-swipe-hold'
-import { scrollsUpAndDown } from '../device/web-touches'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { PlayingDirection } from './audio-player-wave'
-import { PlayButton } from './play-button'
-import { FILM_HEIGHT, Film } from './video-trimmer-film'
-import { FilmHandle, HANDLE_WIDTH, Playhead } from './video-trimmer-handle'
-import { useVideoTrimmer, type VideoTrimmerProps } from './video-trimmer-parts'
-import { readShare, writeTime } from './video-trimmer-rules'
-import { FrameSteps } from './video-trimmer-steps'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { BackSwipeHold } from '../../device/back-swipe-hold'
+import { scrollsUpAndDown } from '../../device/web-touches'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { PlayingDirection } from '../audio-player/wave'
+import { PlayButton } from '../play-button'
+import { FILM_HEIGHT, Film } from './film'
+import { FilmHandle, HANDLE_WIDTH, Playhead } from './handle'
+import { useVideoTrimmer, type VideoTrimmerProps } from './parts'
+import { readShare, writeTime } from './rules'
+import { FrameSteps } from './steps'
 
-export type { TrimRange } from './video-trimmer-rules'
-export type { VideoTrimmerWords } from './video-trimmer-words'
+export type { TrimRange } from './rules'
+export type { VideoTrimmerWords } from './words'
 
 export function VideoTrimmer(settings: VideoTrimmerProps) {
   const {

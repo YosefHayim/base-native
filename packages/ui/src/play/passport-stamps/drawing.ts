@@ -1,6 +1,6 @@
-import { readTraitShare } from '../people/avatar-traits'
-import { writeLine } from '../words-and-labels/path-text'
-import type { StampShape } from './passport-stamps-rules'
+import { readTraitShare } from '../../people/avatar/traits'
+import { writeLine } from '../../words-and-labels/path-text'
+import type { StampShape } from './rules'
 
 // Every stamp is drawn on a sheet of 120 by 120, with its middle at 60, 60.
 export const STAMP_SHEET = 120

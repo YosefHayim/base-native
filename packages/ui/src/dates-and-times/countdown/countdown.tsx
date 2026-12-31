@@ -1,15 +1,15 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { MovingNumber } from '../../motion/moving-number/moving-number'
+import { Text } from '../../words-and-labels/text/text'
 import {
   type CountdownProps,
   CountdownRow,
   type CountdownSize,
   type CountdownVariant,
   type ShownCountdownPart,
-} from './countdown-parts'
+} from './parts'
 
 export {
   type CountdownPart,
@@ -19,12 +19,12 @@ export {
   readTimeLeft,
   sayTimeLeft,
   splitTimeLeft,
-} from './countdown-parts'
+} from './parts'
 export {
   type CountdownUnit,
   type CountdownUnitWords,
   englishWords,
-} from './countdown-words'
+} from './words'
 
 export function Countdown({
   variant = 'boxes',

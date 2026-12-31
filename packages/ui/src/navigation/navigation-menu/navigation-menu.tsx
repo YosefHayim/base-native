@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, type TextStyle, View } from 'react-native'
 
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
-import { describePanelLooks, drawRowRing } from '../overlays/panel-looks'
-import { Text } from '../words-and-labels/text'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { ChevronDownIcon } from '../../icons/single/chevron-down-glyph'
+import { describePanelLooks, drawRowRing } from '../../overlays/panel-looks'
+import { Text } from '../../words-and-labels/text/text'
 import {
   MenuIndicator,
   MenuLink,
@@ -19,7 +19,7 @@ import {
   type NavigationMenuViewportProps,
   SectionButton,
   SectionContent,
-} from './navigation-menu-parts'
+} from './parts'
 
 export function NavigationMenu({
   viewport = true,

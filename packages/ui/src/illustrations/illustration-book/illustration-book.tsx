@@ -1,6 +1,19 @@
 import { Path } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { SHADE } from '../design/light-and-shade'
+import { useDesign } from '../../design/design-provider'
+import { SHADE } from '../../design/light-and-shade'
+import { GroundShadow, Surface } from '../illustration/light'
+import {
+  type Moves,
+  readJump,
+  readShare,
+  readSwing,
+} from '../illustration/motion'
+import {
+  Drawing,
+  type IllustrationScene,
+  Moving,
+  type SceneProps,
+} from '../illustration/stage'
 import {
   BLOCK_SIDE,
   COVER,
@@ -17,20 +30,7 @@ import {
   RIGHT_PAGE,
   RIGHT_ROWS,
   SHADOW,
-} from './illustration-book-outlines'
-import { GroundShadow, Surface } from './illustration-light'
-import {
-  type Moves,
-  readJump,
-  readShare,
-  readSwing,
-} from './illustration-motion'
-import {
-  Drawing,
-  type IllustrationScene,
-  Moving,
-  type SceneProps,
-} from './illustration-stage'
+} from './outlines'
 
 const BOOK_FOOT = { x: 141, y: 160 }
 const RIBBON_FOLD = { x: 129, y: 138.7 }

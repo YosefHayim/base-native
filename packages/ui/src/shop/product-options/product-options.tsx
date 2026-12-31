@@ -1,11 +1,14 @@
 import { StyleSheet, View } from 'react-native'
 
-import { type Choice, ChoiceCardGroup } from '../choices/choice-card'
-import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { CrossFade } from '../motion/cross-fade'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { GuideButton } from './product-options-guide'
+import {
+  type Choice,
+  ChoiceCardGroup,
+} from '../../choices/choice-card/choice-card'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { CrossFade } from '../../motion/cross-fade'
+import { Entrance } from '../../motion/entrance/entrance'
+import { Text } from '../../words-and-labels/text/text'
+import { GuideButton } from './guide'
 import {
   describeShownValue,
   type ProductOption,
@@ -13,19 +16,19 @@ import {
   pickLayout,
   useProductOptions,
   writeChoiceCard,
-} from './product-options-parts'
-import type { ValueState } from './product-options-rules'
-import { ChoiceStatus } from './product-options-status'
-import { ValueRows } from './product-options-values'
-import type { ProductOptionsWords } from './product-options-words'
+} from './parts'
+import type { ValueState } from './rules'
+import { ChoiceStatus } from './status'
+import { ValueRows } from './values'
+import type { ProductOptionsWords } from './words'
 
-export type { ProductGuide, ProductGuideRow } from './product-options-guide'
+export type { ProductGuide, ProductGuideRow } from './guide'
 export type {
   ProductOption,
   ProductOptionLayout,
   ProductValue,
-} from './product-options-parts'
-export type { ProductChoice, ProductVariant } from './product-options-rules'
+} from './parts'
+export type { ProductChoice, ProductVariant } from './rules'
 
 export function ProductOptions(settings: ProductOptionsProps) {
   const styles = useStyles(createStyles)

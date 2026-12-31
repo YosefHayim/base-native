@@ -1,11 +1,11 @@
 import { type ReactNode, useEffect } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-import { useDesign } from '../design/design-provider'
-import { canUseNativeDriver } from '../device/native-driver'
-import { useAnimatedValue } from '../hooks/use-animated-value'
-import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import { pickAvatarSize } from '../people/avatar'
+import { useDesign } from '../../design/design-provider'
+import { canUseNativeDriver } from '../../device/native-driver'
+import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
+import { pickAvatarSize } from '../../people/avatar/avatar'
 
 export type UnlockMoment = 'resting' | 'checking' | 'wrong' | 'open'
 

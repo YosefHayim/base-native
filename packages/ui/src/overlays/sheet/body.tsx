@@ -14,8 +14,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { pickFieldScroll } from './sheet-rules'
-import { useSheetPanel } from './sheet-shared'
+import { pickFieldScroll } from './rules'
+import { useSheetPanel } from './shared'
 
 export interface SheetBodyProps {
   children: ReactNode

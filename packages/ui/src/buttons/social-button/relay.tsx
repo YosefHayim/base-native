@@ -1,12 +1,8 @@
 import { Animated, StyleSheet, View } from 'react-native'
 
-import { followClock, useLoadingClock } from './social-button-clock'
-import {
-  type LoadingSceneProps,
-  PlateCover,
-  pickLight,
-} from './social-button-light'
-import { easeShare, wrapShare } from './social-button-path'
+import { followClock, useLoadingClock } from './clock'
+import { type LoadingSceneProps, PlateCover, pickLight } from './light'
+import { easeShare, wrapShare } from './path'
 
 interface RelayPlace {
   share: number

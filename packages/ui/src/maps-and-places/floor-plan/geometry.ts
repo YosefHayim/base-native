@@ -1,4 +1,4 @@
-import { keepBetween } from '../device/keep-between'
+import { keepBetween } from '../../device/keep-between'
 
 // Left and top, in the plan's own units: meters, feet or anything else.
 export type FloorPoint = readonly [number, number]
