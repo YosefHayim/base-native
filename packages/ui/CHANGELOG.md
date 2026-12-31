@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- On the web, a component used without `<AppDesign>` has the usual light colors instead of none.
 - On the web, line signs, crossed out text, straight line icons and the skeleton light no longer show the red error "Invalid style property of direction".
 - The space bar ticks a checkbox, turns a switch and picks a choice on the web, also with react-native-web 0.21.
 - `TextField` takes `onSubmitEditing` and `autoFocus`.
