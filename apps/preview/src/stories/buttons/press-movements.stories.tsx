@@ -149,3 +149,30 @@ export const KeySinks: Story = {
     await userEvent.pointer({ keys: '[/MouseLeft]', target: button })
   },
 }
+
+// The whole button is see-through, so an edge would show through its plate.
+export const DisabledIconKeyHasNoEdge: Story = {
+  render: function showDisabledIconKey() {
+    return (
+      <Button
+        disabled
+        entrance="none"
+        icon={<View />}
+        label={en.buttonPrimary}
+        movement={Key}
+        size="icon"
+      />
+    )
+  },
+  play: async function looksUnderTheButton({ canvas }) {
+    const button = canvas.getByRole('button', { name: en.buttonPrimary })
+    const buttonBottom = button.getBoundingClientRect().bottom
+    const partsHangingBelow = [...button.querySelectorAll('*')].filter(
+      function hangsBelowTheButton(part) {
+        return part.getBoundingClientRect().bottom > buttonBottom + 1
+      },
+    )
+
+    await expect(partsHangingBelow).toHaveLength(0)
+  },
+}
