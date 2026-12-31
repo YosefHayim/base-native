@@ -33,7 +33,6 @@ export const listChoiceRules = [
   // No wait for visibility on the way back, so the list takes the keyboard.
   `${OPEN} ${COLUMN}{transition:opacity .24s ${MOVE},transform .3s ${MOVE}}`,
   `${CLOSED} ${COLUMN}{transform:translateX(calc(-1 * ${AWAY}));opacity:0;visibility:hidden}`,
-  `${CLOSED}[dir=rtl] ${COLUMN}{transform:translateX(${AWAY})}`,
   `${PARTS_BESIDE_LIST}{transition:padding-inline-start .3s ${MOVE}}`,
   `${BESIDE_CLOSED_LIST}{padding-inline-start:${START_WITHOUT_LIST}px}`,
   `${CLOSED} #stage-heading-beside{inset-inline-start:${START_WITHOUT_LIST}px}`,
