@@ -125,6 +125,8 @@ function readStarPaint(stars: HTMLElement) {
   }
 }
 
+const YELLOW_GOLD = '#ffc61a'
+
 export const StarsAreGoldAlsoUnderTheMouse: Story = {
   render: GivenStars,
   async play(step) {
@@ -135,7 +137,8 @@ export const StarsAreGoldAlsoUnderTheMouse: Story = {
 
     const gold = readStarPaint(stars)
 
-    await expect(gold.fill).not.toBe(empty.fill)
+    await expect(gold.fill).toBe(YELLOW_GOLD)
+    await expect(empty.fill).not.toBe(YELLOW_GOLD)
     // Gold alone can't be seen well on white, so it needs its edge.
     await expect(empty.edge).toBe('none')
     await expect(gold.edge).not.toBe('none')
