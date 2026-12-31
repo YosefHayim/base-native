@@ -6,6 +6,7 @@ const { dirname } = require('node:path')
 // that asks, so each entry names that folder. The build stops when a page needs
 // one of them for its first drawing. What only comes after a press is seen by the
 // tests of the built site.
+/** @type {Record<string, string[]>} */
 const LEFT_OUT_PARTS = {
   // Tabs and stacks of an app, with their headers. The website draws its own frame.
   '/expo-router/build': [
@@ -50,6 +51,7 @@ const LEFT_OUT_PARTS = {
 
 // Here a page needs one small thing of a large part, so it gets the file that
 // holds only this.
+/** @type {Record<string, Record<string, string>>} */
 const SMALLER_PARTS = {
   '/expo-router/build': {
     'react-native-screens': 'react-native-screens/lib/module/flags',
@@ -65,6 +67,11 @@ const SMALLER_PARTS = {
   },
 }
 
+/**
+ * @template Names
+ * @param {Record<string, Names>} parts
+ * @param {string} askingFile
+ */
 function findEntry(parts, askingFile) {
   const askingFolder = dirname(askingFile)
 
@@ -73,6 +80,7 @@ function findEntry(parts, askingFile) {
   })
 }
 
+/** @param {{ askingFile: string, moduleName: string }} asking */
 function pickSmallerPart({ askingFile, moduleName }) {
   const entry = findEntry(SMALLER_PARTS, askingFile)
 
@@ -85,6 +93,7 @@ function pickSmallerPart({ askingFile, moduleName }) {
   return smallerNames[moduleName] ?? moduleName
 }
 
+/** @param {{ askingFile: string, moduleName: string }} asking */
 function isLeftOut({ askingFile, moduleName }) {
   const entry = findEntry(LEFT_OUT_PARTS, askingFile)
 

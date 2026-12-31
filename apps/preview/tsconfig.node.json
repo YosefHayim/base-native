@@ -5,9 +5,14 @@
     "types": ["node"],
     "allowImportingTsExtensions": true,
     // Node runs these files by removing the types, so no syntax may need more.
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    // Metro and Babel only read plain JavaScript, so those scripts stay .js.
+    "checkJs": true
   },
   "include": [
+    "metro.config.js",
+    "babel.config.js",
+    "metro-helpers",
     "build-steps",
     "built-site-tests",
     "scripts",
