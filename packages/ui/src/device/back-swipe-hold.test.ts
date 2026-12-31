@@ -2,7 +2,7 @@ import { createElement, type ReactElement } from 'react'
 import { ScrollView, StyleSheet } from 'react-native'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { Platform } from '../../react-native-stub'
+import { Platform } from '../../tests/react-native-stub'
 import { BackSwipeHold } from './back-swipe-hold'
 
 vi.mock('react', async function keepStateStill(readReact) {
