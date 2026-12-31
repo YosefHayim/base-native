@@ -7,6 +7,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { canUseNativeDriver } from './native-driver'
+
 interface BackSwipeHoldProps {
   disabled?: boolean | undefined
   style?: StyleProp<ViewStyle>
@@ -51,7 +53,7 @@ export function BackSwipeHold({
 
   const followRow = Animated.event(
     [{ nativeEvent: { contentOffset: { x: scrolled } } }],
-    { useNativeDriver: true },
+    { useNativeDriver: canUseNativeDriver() },
   )
 
   return (

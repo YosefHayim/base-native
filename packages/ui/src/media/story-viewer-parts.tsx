@@ -34,7 +34,7 @@ import {
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
-import { readStoryTopRoom, useViewerRoom } from '../overlays/viewer-room'
+import { readStoryTopRoom, useViewerRoom } from '../overlays/use-viewer-room'
 import { WindowTop } from '../overlays/window-top'
 import { Text } from '../words-and-labels/text'
 import { useIsWatched, useSlideClock } from './story-viewer-clock'

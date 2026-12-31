@@ -5,6 +5,7 @@
 - On Android, an open keyboard no longer squashes a screen that has a field and a button under it.
 - On iPhone, the buttons of the story and image viewers stand below the clock.
 - On iPhone, dragging sideways on a slider, price range, picture comparison, video trimmer, sound wave and other such controls no longer goes back to the last screen.
+- Scrolling the page with a finger on a `Slider` no longer changes its value. A tap or a sideways drag sets it, so the value of a tap arrives when the finger lifts, and a press alone moves nothing.
 - On the web, a component used without `<AppDesign>` has the usual light colors instead of none.
 - On the web, line signs, crossed out text, straight line icons and the skeleton light no longer show the red error "Invalid style property of direction".
 - The space bar ticks a checkbox, turns a switch and picks a choice on the web, also with react-native-web 0.21.

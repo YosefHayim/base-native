@@ -28,7 +28,7 @@ import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
-import { useViewerRoom } from '../overlays/viewer-room'
+import { useViewerRoom } from '../overlays/use-viewer-room'
 import {
   clampPicturePlace,
   clampPictureShift,

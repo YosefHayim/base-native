@@ -136,7 +136,11 @@ export function useSliderDrag({
   }
 
   function endDrag(event: GestureResponderEvent) {
-    placeThumb(event)
+    // A tap sets the value here. A drag has set it on its way.
+    if (draggedThumbIndex.current == null) {
+      placeThumb(event)
+    }
+
     letGoOfThumb()
   }
 
