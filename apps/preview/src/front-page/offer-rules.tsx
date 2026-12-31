@@ -7,6 +7,7 @@ const rules = [
   '#front-below #front-other-prices h3{font-size:28px;font-weight:400;line-height:34px;color:var(--tm-foreground)}',
   '#front-below #front-other-prices p{margin-top:8px;font-size:15px;line-height:22px}',
   '#front-price-table{margin-top:20px;padding:8px 12px;border:1px solid var(--tm-border);border-radius:24px;box-shadow:0 30px 60px -45px rgba(0,0,0,.45);color:var(--tm-foreground)}',
+  '#front-more-prices{display:block;width:fit-content;margin-top:20px;color:var(--tm-foreground);font-family:var(--site-font);font-size:16px;line-height:24px;text-decoration:underline;text-underline-offset:4px}',
   '#front-price-table b{font-family:var(--site-font);font-size:19px;font-variant-numeric:tabular-nums}',
   '.front-price-brand{font-family:var(--site-font);display:flex;align-items:center;gap:12px;color:inherit;font-size:15px;font-weight:600;line-height:20px;text-decoration:none}',
   '.front-price-brand:hover span{text-decoration:underline;text-underline-offset:4px}',

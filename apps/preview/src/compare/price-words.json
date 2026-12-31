@@ -1,0 +1,40 @@
+{
+  "title": "What a React Native UI library costs",
+  "line": "Normal prices in US dollars, for one developer and before tax. Press a price to see where we read it on {checkedOn}",
+  "library": "Library",
+  "holds": "What you get",
+  "once": "Pay once",
+  "subscription": "Or subscribe",
+  "noSubscription": "–",
+  "noSubscriptionLabel": "No subscription",
+  "notPublished": "Not published",
+  "perMonth": "${price} a month",
+  "perQuarter": "${price} for three months",
+  "perYear": "${price} a year",
+  "or": " or ",
+  "templates": "App templates",
+  "ours": {
+    "name": "Touchmade",
+    "holds": "All premium apps and components",
+    "noteBeforeSale": "Launch price, opens soon",
+    "noteOnSale": "Launch price"
+  },
+  "free": {
+    "title": "Which React Native UI libraries are free",
+    "line": "Touchmade’s {components} components and {screens} screens, and these libraries, where we found nothing to buy for React Native"
+  },
+  "answers": [
+    {
+      "title": "When another library costs less",
+      "text": "A free library may already have all you need, and the paid ones that we compare give away components too. For one month, GlideUI, Lumio UI and Motionary cost less than Touchmade. For a single animation, so does Motionary. For everything at once, our launch price is the lowest one-time price in this table."
+    },
+    {
+      "title": "How we read the prices",
+      "text": "On each library’s own page. Offers end, so we show the normal price, and a page may ask for less today. Not published means that we found no price on the page. Of the smaller sets above, only OTF Kit and CraftReactNative sell something that we found."
+    }
+  ],
+  "pricing": {
+    "title": "What other React Native UI libraries cost",
+    "more": "See app templates and the free libraries too"
+  }
+}

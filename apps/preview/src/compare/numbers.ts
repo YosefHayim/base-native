@@ -112,7 +112,7 @@ export function fillNumbers(text: string, numbers: ComparisonNumbers) {
 }
 
 // "2026-12-31" becomes "31 December 2026", in every country.
-function writeDay(day: string) {
+export function writeDay(day: string) {
   return new Date(day).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',

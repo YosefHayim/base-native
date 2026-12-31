@@ -8,6 +8,8 @@ import {
 } from '../src/compare/numbers.ts'
 import type comparisonWords from '../src/compare/words.json'
 import { componentGroups } from '../src/docs/catalogue/component-groups.ts'
+import { writePriceParagraphs } from './price-paragraphs.ts'
+import { writeLink } from './written-link.ts'
 
 function readJson(fileName: string) {
   const file = new URL(`../src/compare/${fileName}`, import.meta.url)
@@ -30,11 +32,6 @@ function writeWebAnswer(web: string) {
   }
 
   return words.table.noAnswer
-}
-
-// Some addresses hold brackets, which would end the link too early.
-function writeLink(text: string | number, address: string) {
-  return `[${text}](${address.replace('(', '%28').replace(')', '%29')})`
 }
 
 function writeRow(library: ComparedLibrary) {
@@ -86,6 +83,7 @@ export function writeComparisonText(pageAddress: string) {
     rows.join('\n'),
     `## ${how.title}`,
     ...answers,
+    ...writePriceParagraphs(),
   ]
 
   const text = fillNumbers(paragraphs.join('\n\n'), comparison.numbers)

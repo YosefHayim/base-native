@@ -1,6 +1,6 @@
 {
-  "title": "Compare React Native component libraries",
-  "description": "Touchmade beside {otherLibraries} other React Native libraries. How many free components each one has, and how many packages it adds to your Expo app.",
+  "title": "Compare React Native UI libraries and prices",
+  "description": "Touchmade beside {otherLibraries} other React Native UI libraries: free components, packages each one adds to your Expo app, and prices, once or by the year.",
   "hero": {
     "title": "One library for your whole app",
     "line": "{components} free components and {screens} whole screens for React Native, copied into your app as your own code",

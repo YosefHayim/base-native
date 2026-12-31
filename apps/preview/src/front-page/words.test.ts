@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 
+import libraryPrices from '@/compare/library-prices.json'
 import pricing from '@/copy/pricing.json'
 import { legalFacts, writeFacts } from '@/legal/facts'
 
@@ -17,12 +18,19 @@ test('the offer names the price from the same facts as the pricing page', functi
   expect(writeFacts(pricing.claim)).toContain(launchPrice)
 })
 
-test('every price of somebody else has its own page and the day it was read', function namesSources() {
-  expect(otherPrices.checkedOn).not.toBe('')
+test('every price of somebody else is the one on Compare, with the day it was read', function readsPricesOfCompare() {
+  const comparedNames = [
+    ...libraryPrices.paidLibraries,
+    ...libraryPrices.templateShops,
+  ].map(function readName({ name }) {
+    return name
+  })
+
+  expect(JSON.stringify(otherPrices)).not.toContain('$')
   expect(words.access.elsewhere.line).toContain('{date}')
 
-  for (const { link, logoSource } of otherPrices.products) {
-    expect(link.startsWith('https://')).toBe(true)
+  for (const { library, logoSource } of otherPrices.products) {
+    expect(comparedNames).toContain(library)
     expect(logoSource.startsWith('https://')).toBe(true)
   }
 })

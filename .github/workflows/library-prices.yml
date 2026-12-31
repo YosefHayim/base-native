@@ -1,0 +1,51 @@
+name: Prices of other libraries
+
+# Prices get old on a day when nobody changed anything, so no pull request waits
+# for this. It opens one issue and is quiet until that issue is closed.
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+      timezone: UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-prices
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Remind when the prices are old
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Look at the day the prices were read
+        id: prices
+        run: echo "age=$(node apps/preview/scripts/price-age.ts)" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue, unless one is open
+        if: steps.prices.outputs.age == 'old'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: The prices of other libraries are older than three months
+        run: |
+          open_issues=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq length)
+
+          if [ "$open_issues" != "0" ]; then
+            echo "The reminder is open already"
+            exit 0
+          fi
+
+          gh issue create --title "$TITLE" --body "Compare and Pricing show them with the day they were read. Open every source in \`apps/preview/src/compare/library-prices.json\` again, correct what differs, and change \`checkedOn\`."

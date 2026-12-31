@@ -2,6 +2,7 @@ import { writeWithNumbers } from './comparison'
 import { LibraryTable } from './library-table'
 import { LivePart } from './live-part'
 import { Packages } from './packages'
+import { PriceSection } from './price-section'
 import { StartButtons } from './start-buttons'
 import { TwelveParts } from './twelve-parts'
 import words from './words.json'
@@ -28,6 +29,7 @@ export function Sections() {
       </section>
 
       <LibraryTable />
+      <PriceSection />
 
       <section id="compare-end">
         <h2>{end.title}</h2>
