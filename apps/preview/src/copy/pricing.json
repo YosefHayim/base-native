@@ -23,7 +23,7 @@
     "otherEmail": "Use another address"
   },
   "shelf": {
-    "title": "{businessCount} components a business asks for",
+    "title": "{businessCount} tools a business asks for",
     "line": "Press a name and watch it work",
     "pause": "Pause the films",
     "play": "Play the films",
