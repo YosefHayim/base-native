@@ -80,6 +80,8 @@ const stageRules = [
   '@media (scripting:enabled){#stage-object:has([data-testid=waiting-phones]),[data-testid=waiting-piece]{visibility:hidden}}',
   // The facts take one more line when their last words arrive, which also moves
   // the lower edge of the stage. So both are seen once what follows is there.
+  // Until then the stage itself fades out, because that moves nothing.
+  '#preview:not(:has(#stage-dock)){mask-image:linear-gradient(180deg,#000 calc(100% - 110px),transparent)}',
   '#stage-words:not(:has(~#stage-actions)) #facts-in-heading,#preview:not(:has(#stage-dock)) :is(#stage-floor,#stage-end){visibility:hidden}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
