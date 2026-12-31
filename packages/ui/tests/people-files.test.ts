@@ -40,3 +40,23 @@ test('the design carries no look, so an app only pays for its own', function che
 test('an avatar brings only the default look', function checkAvatar() {
   expect(listLooksIn('avatar')).toEqual(['people-soft'])
 })
+
+const planLooks = [
+  'plan-mark',
+  'plan-ring',
+  'plan-label',
+  'plan-bezel',
+  'plan-eclipse',
+  'plan-banknote',
+]
+
+test('an avatar brings only the small mark for a paid plan', function checkPlans() {
+  const files = listKnownComponentFiles(kitFolder, 'avatar')
+  const broughtLooks = planLooks.filter(function isBrought(look) {
+    return files.some(function belongsToLook(file: string) {
+      return file.includes(look)
+    })
+  })
+
+  expect(broughtLooks).toEqual(['plan-mark'])
+})

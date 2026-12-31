@@ -1,4 +1,4 @@
-import type { StyleProp, ViewStyle } from 'react-native'
+import { type StyleProp, View, type ViewStyle } from 'react-native'
 
 import { Avatar } from '../people/avatar/avatar'
 import type { InviteGuest } from './invite-screen/table'
@@ -45,7 +45,9 @@ export function InvitedPeople({
             line={friend.line ?? friendLine}
             sign={
               friend.picture ?? (
-                <Avatar name={friend.name} person={friend.person} size="md" />
+                <View aria-hidden={true}>
+                  <Avatar name={friend.name} person={friend.person} size="md" />
+                </View>
               )
             }
             title={friend.name}

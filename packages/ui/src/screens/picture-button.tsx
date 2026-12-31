@@ -61,7 +61,12 @@ export function PictureButton({
   )
 
   if (onPress == null) {
-    return <View style={style}>{roundPicture}</View>
+    // The field for the name says it.
+    return (
+      <View aria-hidden={true} style={style}>
+        {roundPicture}
+      </View>
+    )
   }
 
   function pickPictureLook({ pressed }: PressableStateCallbackType) {

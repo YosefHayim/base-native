@@ -181,6 +181,25 @@ export const language = createLanguage({
       mute: 'Mute',
       unmute: 'Unmute',
     },
+    avatar: {
+      // On the label of the person's own picture, in place of the plan. Keep them short.
+      trial: 'Trial',
+      unpaid: 'Unpaid',
+      ended: 'Ended',
+      // Only heard, with a screen reader, after the person's name.
+      planOnTrial(plan: string) {
+        return `${plan} trial`
+      },
+      planNotPaid(plan: string) {
+        return `${plan}, payment failed`
+      },
+      planEnded(plan: string) {
+        return `${plan}, ended`
+      },
+      planFromTeam(plan: string) {
+        return `${plan}, paid by your team`
+      },
+    },
     barsWithLine: {
       empty: 'No numbers yet',
       // Only heard, with a screen reader.
