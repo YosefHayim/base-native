@@ -3,7 +3,7 @@
 ## Unreleased
 
 - A disabled icon button with the `Key` movement has no edge any more, as other disabled keys. On Android the edge showed through the faded button.
-- A page with very many buttons stays quicker. When the words, the icon or the `onPress` of a button change, only these are drawn again, in about half the time. An app with its own `button.tsx` needs the new `useButtonPlate` in it: add the button again with `--overwrite`.
+- A page with very many buttons stays quicker. When the words, the icon or the `onPress` of a button change, only these are drawn again. New words take about half the time. An app with its own `button.tsx` needs the new `useButtonPlate` in it: add the button again with `--overwrite`.
 - On Android, an open keyboard no longer squashes a screen that has a field and a button under it.
 - On iPhone, the buttons of the story and image viewers stand below the clock.
 - On iPhone, dragging sideways on a slider, price range, picture comparison, video trimmer, sound wave and other such controls no longer goes back to the last screen.
