@@ -101,6 +101,56 @@ function describePricing() {
     expect(waitingList).toContain('noindex')
   })
 
+  test('the front page loads neither the films list nor the words of the pricing page', async function loadsOnlyHere() {
+    const page = await site.browser.newPage()
+
+    async function readScripts(path) {
+      await page.goto(`${site.address}${path}`)
+
+      // At once: the scripts that come after the page leave no element behind.
+      const addresses = await page.evaluate(function listAddresses() {
+        return [...document.querySelectorAll('script[src]')].map(
+          function readAddress(script) {
+            return script.getAttribute('src')
+          },
+        )
+      })
+      const ownAddresses = addresses.filter(function isOwn(address) {
+        return address.startsWith('/_expo/')
+      })
+
+      return ownAddresses
+        .map(function readScript(address) {
+          return readFileSync(`${builtFolder}${address}`, 'utf8')
+        })
+        .join('\n')
+    }
+
+    const pricing = await readScripts('/pricing')
+    const frontPage = await readScripts('/')
+
+    for (const part of ['pricing-shelf', 'A booking app, finished']) {
+      expect(pricing.includes(part), part).toBe(true)
+      expect(frontPage.includes(part), part).toBe(false)
+    }
+
+    await page.close()
+  }, 30000)
+
+  test('the keyboard shows which name it is on', async function showsFocus() {
+    const page = await openPricing(laptop)
+
+    await page.getByRole('button', { name: 'Dashboard', exact: true }).focus()
+    await page.keyboard.press('Tab')
+
+    const outline = await page.evaluate(function readOutline() {
+      return getComputedStyle(document.activeElement).outlineStyle
+    })
+
+    expect(outline).toBe('solid')
+    await page.close()
+  }, 30000)
+
   test('pressing a name shows that part on the screen', async function showsPart() {
     const page = await openPricing(laptop)
     const name = page.getByRole('button', { name: 'Billing and usage' })
