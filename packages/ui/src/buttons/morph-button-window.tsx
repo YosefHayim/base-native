@@ -53,7 +53,7 @@ import {
   placeMorph,
   readMorphPicture,
   readTitlePicture,
-} from './morph-button-shape'
+} from './morph-button-places'
 
 interface MorphButtonWindowProps {
   children: ReactNode

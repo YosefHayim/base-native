@@ -13,6 +13,7 @@ import {
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -23,13 +24,13 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
 import { Text } from '../words-and-labels/text'
+import { MINUTES_IN_DAY } from './time-units'
 import { RIBBON_HEIGHT, RibbonDay } from './time-zone-ribbon-day'
 import {
   dragRibbon,
   type HourCycle,
   isCityAtWork,
   listSharedHours,
-  MINUTES_IN_DAY,
   readCityMoment,
   readFirstMidnight,
   readKeyedValue,
@@ -500,8 +501,6 @@ const CUT_WIDTH = 8
 const HEADING_HEIGHT = 20
 const HEADING_GAP = 6
 const BAND_OVERHANG = 5
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 const LIGHT_ON_RIBBON =
   'inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -6px 10px -6px rgba(20, 18, 40, 0.28)'

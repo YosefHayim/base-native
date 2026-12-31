@@ -1,3 +1,5 @@
+import { DIGITS } from '../words-and-labels/characters'
+
 export interface TextPiece {
   id: string
   characters: string
@@ -30,7 +32,6 @@ interface TextMoment extends TextChange {
   share: number
 }
 
-const DIGITS = '0123456789'
 const MINUS_SIGNS = '-−'
 const NUMBER_SIGNS = `.,:+%°$€£¥₪₹${MINUS_SIGNS}`
 

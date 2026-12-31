@@ -1,4 +1,5 @@
 import type { MobileAppStore } from '../buttons/mobile-app-store-registry'
+import { MILLISECONDS_IN_DAY } from '../dates-and-times/time-units'
 
 // What your app remembers about asking. Plain text and numbers, so it can go
 // into any storage as JSON.
@@ -41,8 +42,6 @@ interface RatingMoment {
   appVersion: string
   rules?: Partial<RatingRules> | undefined
 }
-
-const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000
 
 export function startRatingHistory(now: Date): RatingHistory {
   return {
@@ -98,7 +97,7 @@ export function readRatingAnswer({
 function hasWaited(since: string, now: Date, days: number) {
   const waitedMilliseconds = now.getTime() - Date.parse(since)
 
-  return waitedMilliseconds >= days * MILLISECONDS_IN_A_DAY
+  return waitedMilliseconds >= days * MILLISECONDS_IN_DAY
 }
 
 export function addGoodMoment(history: RatingHistory): RatingHistory {

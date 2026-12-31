@@ -1,7 +1,7 @@
 import { createElement, isValidElement, type ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { holdBackPresses, readStyleLeft } from './thumb-menu-page'
+import { holdBackPresses, readStyleLeft } from './thumb-menu-page-events'
 
 const phoneLanguage = vi.hoisted(function chooseEnglish() {
   return { isRTL: false }

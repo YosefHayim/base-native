@@ -19,6 +19,8 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import { readTickDelay, readTimeLeft } from '../dates-and-times/countdown'
+import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
+import { TOUCH_SIDE } from '../design/design'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -473,14 +475,12 @@ export function UndoButtonSeconds({ style }: { style: StyleProp<TextStyle> }) {
 }
 
 const MIRRORED: ViewStyle = { transform: [{ scaleX: -1 }] }
-const SECOND = 1000
 const DONE_MILLISECONDS = 1800
 const DOUBLE_PRESS_MILLISECONDS = 400
 const OPEN_MILLISECONDS = 300
 const FACE_MILLISECONDS = 160
 const FACE_DELAY_MILLISECONDS = 110
 const FACE_LIFT = 6
-const COMFORTABLE_TOUCH_HEIGHT = 44
 
 // Counts by the clock, so a phone or a browser tab that slept is not late. When
 // the button leaves the screen the countdown stops and nothing runs.
@@ -498,7 +498,7 @@ function useSecondsLeft({ isCounting, seconds, onEnd }: UndoCountdown): number {
         return
       }
 
-      const endsAt = Date.now() + seconds * SECOND
+      const endsAt = Date.now() + seconds * MILLISECONDS_IN_SECOND
       let nextTick: ReturnType<typeof setTimeout>
 
       function tick() {
@@ -509,7 +509,7 @@ function useSecondsLeft({ isCounting, seconds, onEnd }: UndoCountdown): number {
           return
         }
 
-        setSecondsLeft(Math.ceil(timeLeft / SECOND))
+        setSecondsLeft(Math.ceil(timeLeft / MILLISECONDS_IN_SECOND))
         nextTick = setTimeout(tick, readTickDelay(timeLeft))
       }
 
@@ -575,7 +575,7 @@ function pickFaceDelay(isShown: boolean): number {
 }
 
 function readTouchMargin(height: number): number {
-  const missingHeight = COMFORTABLE_TOUCH_HEIGHT - height
+  const missingHeight = TOUCH_SIDE - height
 
   return Math.max(missingHeight / 2, 0)
 }

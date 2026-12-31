@@ -24,6 +24,7 @@ import {
 } from 'react-native'
 import { useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -576,8 +577,6 @@ export function TapeMeasureTape({
     </BackSwipeHold>
   )
 }
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function glide({ tape, target, timeScale, whenThere }: Glide) {
   const movement = Animated.timing(tape, {

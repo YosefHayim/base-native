@@ -1,4 +1,5 @@
 import { type GestureResponderEvent, Platform } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 
 // Where a finger touches a button, from the side where reading starts, and how
 // far down as a share of its height.
@@ -60,13 +61,11 @@ function readPageOffset(name: 'scrollX' | 'scrollY'): number {
   return 0
 }
 
-const COMFORTABLE_TOUCH_HEIGHT = 44
-
 // How far around a low button a finger still counts.
 export function readTouchMargin(buttonHeight: number) {
-  if (buttonHeight >= COMFORTABLE_TOUCH_HEIGHT) {
+  if (buttonHeight >= TOUCH_SIDE) {
     return 0
   }
 
-  return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
+  return (TOUCH_SIDE - buttonHeight) / 2
 }

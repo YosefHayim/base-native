@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -189,7 +190,7 @@ export function CameraZoomBar({
       <View {...frameTouches}>
         <View
           {...pictureTouches}
-          accessibilityActions={ZOOM_ACTIONS}
+          accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={label}
           accessibilityRole="adjustable"
           accessible={true}
@@ -219,7 +220,6 @@ const STEP_HEIGHT = 36
 const BAR_PADDING = 4
 const SMALLEST_MOVE = 5
 const THUMB_MILLISECONDS = 200
-const ZOOM_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function readThumbShift(place: number, isRightToLeft: boolean): number {
   if (isRightToLeft) {

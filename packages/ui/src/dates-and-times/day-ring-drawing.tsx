@@ -10,8 +10,10 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT } from '../design/light-and-shade'
 import type { DayRange } from './day-ring-time'
-import { DAY_MINUTES, readAngleOfTime, readLength } from './day-ring-time'
+import { readAngleOfTime, readLength } from './day-ring-time'
+import { MINUTES_IN_DAY } from './time-units'
 
 interface DayRingDrawingProps {
   range: DayRange
@@ -32,12 +34,11 @@ interface RingArc {
 
 // Light and shadow fall the same way whatever the design is.
 const SHADOW = '#000000'
-const LIGHT = '#ffffff'
 
 export const BAND_WIDTH = 40
 
 const QUARTER = 15
-const QUARTERS_PER_DAY = DAY_MINUTES / QUARTER
+const QUARTERS_PER_DAY = MINUTES_IN_DAY / QUARTER
 const HOUR_NUMBERS = [0, 6, 12, 18]
 
 // Drawn words in a browser fall back to a serif face, unlike the text around.
@@ -94,7 +95,7 @@ export function DayRingDrawing({ range, side }: DayRingDrawingProps) {
 
   const length = readLength(range)
   const gripTimes = quarters.filter(function isWellInside(minute) {
-    const fromStart = (minute - range.start + DAY_MINUTES) % DAY_MINUTES
+    const fromStart = (minute - range.start + MINUTES_IN_DAY) % MINUTES_IN_DAY
 
     return fromStart > 75 && fromStart < length - 75
   })

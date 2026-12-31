@@ -11,6 +11,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -28,7 +29,7 @@ import {
   roundSpan,
   type SpanPart,
 } from './grouped-bars-span'
-import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
+import { describeSpokenPlace } from './use-chart-reader'
 
 export interface StripWords {
   span: string
@@ -214,7 +215,7 @@ export function GroupedBarsStrip({
 
     return (
       <View
-        accessibilityActions={READING_ACTIONS}
+        accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={name}
         {...describeSpokenPlace({
           place: slot,

@@ -28,7 +28,7 @@ import {
   isAnchorGone,
   type PanelSize,
 } from '../overlays/floating-panel-rules'
-import { useModalRoom } from '../overlays/modal-room'
+import { useModalRoom } from '../overlays/use-modal-room'
 import { WindowTop } from '../overlays/window-top'
 import { focusOn, holdFocusInMenu, letPageHaveFocus } from './menu-button-focus'
 import {
@@ -38,7 +38,7 @@ import {
   placeMenu,
   readTouchSize,
   type Travel,
-} from './menu-button-place'
+} from './menu-button-places'
 import {
   addRowHeights,
   describePhoneDirection,

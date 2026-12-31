@@ -1,3 +1,4 @@
+import { RADIANS_IN_DEGREE } from '../motion/angles'
 import { type MoonPlace, placeOnMoon } from './moon-bed'
 import { moveAlongAngle } from './scene-motion'
 import { findNeck } from './skeleton-kid'
@@ -27,21 +28,19 @@ const CROSSED_KNEE = { x: 17.5, y: -5 }
 const SHIN = 11
 const SHIN_LEAN = 66
 
-const TO_RADIANS = Math.PI / 180
-
 export function lieDown(moon: MoonPlace, kid: LyingKid): StickPose {
   const { scale, rock } = moon
-  const lean = (BACK_LEAN - kid.backLift - rock) * TO_RADIANS
+  const lean = (BACK_LEAN - kid.backLift - rock) * RADIANS_IN_DEGREE
   const pelvis = placeOnMoon(moon, PELVIS)
 
   const crossedKnee = placeOnMoon(moon, CROSSED_KNEE)
-  const shinAngle = (SHIN_LEAN + kid.footSwing - rock) * TO_RADIANS
+  const shinAngle = (SHIN_LEAN + kid.footSwing - rock) * RADIANS_IN_DEGREE
 
   return {
     scale,
     lean,
     backBend: BACK_BEND,
-    headTilt: (HEAD_LEAN + kid.headLift + rock) * TO_RADIANS,
+    headTilt: (HEAD_LEAN + kid.headLift + rock) * RADIANS_IN_DEGREE,
     pelvis,
     neck: findNeck(pelvis, { lean, scale, torsoShare: 1 }),
     leftHand: placeOnMoon(moon, kid.leftHand),

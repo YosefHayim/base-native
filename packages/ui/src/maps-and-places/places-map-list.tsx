@@ -10,6 +10,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
 import type { MapPlace } from './places-map-groups'
@@ -198,7 +199,6 @@ export function CloseButton({ label, onPress, ref }: CloseButtonProps) {
   )
 }
 
-const TOUCH_SIDE = 44
 const ROW_PADDING = 16
 
 function createStyles(design: Design) {

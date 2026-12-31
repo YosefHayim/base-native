@@ -1,6 +1,5 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
-import { drawFocusRing } from '../design/design'
+import { drawFocusRing, TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -168,8 +167,6 @@ const LIST_BUTTONS: Record<EditorLevel, readonly EditorButtonName[]> = {
   advanced: ['bulletList', 'orderedList', 'quote'],
 }
 
-const TOUCH_SIZE = 44
-
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
     // Without overflow hidden: with it an iPhone rebuilds the view when the ring
@@ -226,8 +223,8 @@ function createStyles(design: Design) {
       flexDirection: 'row',
     },
     button: {
-      width: TOUCH_SIZE,
-      height: TOUCH_SIZE,
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
     },

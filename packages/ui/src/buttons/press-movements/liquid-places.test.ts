@@ -7,7 +7,7 @@ import {
   type LiquidPose,
   moveLiquid,
   readLiquidBody,
-} from './liquid-pose'
+} from './liquid-places'
 import type { ButtonNudge } from './press-movement'
 
 const box = { width: 152, height: 44, corner: 14 }

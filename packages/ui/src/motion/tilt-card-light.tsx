@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg'
-
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import { pickPhoneDirection } from './moving-number'
 import type { CardBox } from './tilt-card-lean'
 
@@ -64,10 +64,6 @@ export function CardLight({ box, across, down, strength }: CardLightProps) {
 
 // A finger is measured from the left in every language.
 const FROM_THE_LEFT = pickPhoneDirection('ltr')
-
-// Light and shade are the same in every design. The card under them isn't.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const styles = StyleSheet.create({
   layer: {

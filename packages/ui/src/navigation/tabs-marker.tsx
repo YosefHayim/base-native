@@ -12,7 +12,7 @@ import {
   readMarkerBox,
   readRestingGoal,
 } from '../motion/moving-marker-shape'
-import { readCenterBetweenPages } from './tabs-marker-place'
+import { readCenterBetweenPages } from './tabs-marker-places'
 import { LineOverTab, OpenTab, TRAY_EDGE } from './tabs-open-tab'
 import {
   type PageSide,

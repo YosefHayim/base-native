@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -457,7 +458,7 @@ function VoiceNoteSlider({
 
   return (
     <View
-      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
       accessible={true}

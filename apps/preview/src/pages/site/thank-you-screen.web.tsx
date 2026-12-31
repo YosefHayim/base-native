@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react'
 import { BrandWord } from 'touchmade/brand-mark'
 
+import { BACKEND_ADDRESS } from '@/backend-address'
 import copy from '@/copy/thank-you.json'
 import { writeFacts } from '@/legal/facts'
 import { beforeBuyingLinks } from '@/legal/link-addresses'
@@ -13,7 +14,8 @@ import { thankYouRules } from '@/sale/thank-you-rules'
 import { useCheckoutPayment } from '@/sale/use-checkout-payment'
 import { tidyName } from '@/sale/wall-words'
 
-const LIBRARY = 'https://polar.sh/touchmade/portal'
+// Our server sends the buyer on: to their library, or to Polar's sign-in.
+const LIBRARY = `${BACKEND_ADDRESS}/purchases/library`
 // A changed name stays for this tab only.
 const CHANGED_NAME_KEY = 'touchmade-thanked-name'
 
@@ -43,7 +45,12 @@ function readNothingYet() {
   return null
 }
 
-function ThanksForTheBuyer({ firstName }: { firstName: string }) {
+interface Buyer {
+  checkoutId: string
+  firstName: string
+}
+
+function ThanksForTheBuyer({ checkoutId, firstName }: Buyer) {
   const [typedName, setTypedName] = useState<string | null>(null)
   const date = useSyncExternalStore(watchNothing, readToday, readBeforeVisit)
   const changedName = useSyncExternalStore(
@@ -64,9 +71,13 @@ function ThanksForTheBuyer({ firstName }: { firstName: string }) {
         <div className="thank-words">
           <h1>{copy.title}</h1>
           <p>{copy.description}</p>
-          <a className="thank-open" href={LIBRARY}>
-            {copy.open}
-          </a>
+          {/* A form, so the checkout id is in no address. */}
+          <form action={LIBRARY} method="post">
+            <input name="checkoutId" type="hidden" value={checkoutId} />
+            <button className="thank-open" type="submit">
+              {copy.open}
+            </button>
+          </form>
           <small>{copy.inbox}</small>
         </div>
         <AccessCard date={date} name={tidyName(name)} />
@@ -90,8 +101,13 @@ function BeforeThanks() {
   )
   const payment = useCheckoutPayment(checkoutId)
 
-  if (payment.status == 'paid') {
-    return <ThanksForTheBuyer firstName={payment.firstName} />
+  if (payment.status == 'paid' && checkoutId != null) {
+    return (
+      <ThanksForTheBuyer
+        checkoutId={checkoutId}
+        firstName={payment.firstName}
+      />
+    )
   }
 
   // Without a checkout id the page leaves for pricing, so it shows nothing.

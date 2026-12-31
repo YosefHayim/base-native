@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -481,7 +482,6 @@ function ItemPlace({
 // The drawing never mirrors: a building looks the same in every language. The
 // browser takes this from dir and doesn't know the style.
 const NATIVE_DIRECTION: ViewStyle = { direction: 'ltr' }
-const SMALLEST_PRESS_SIDE = 44
 const TOP_ROOM_LAYER = 100
 const NAME_PADDING = 7
 
@@ -505,8 +505,8 @@ function createStyles(design: Design) {
     pressArea: {
       width: '100%',
       height: '100%',
-      minWidth: SMALLEST_PRESS_SIDE,
-      minHeight: SMALLEST_PRESS_SIDE,
+      minWidth: TOUCH_SIDE,
+      minHeight: TOUCH_SIDE,
       flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',

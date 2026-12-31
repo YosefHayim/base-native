@@ -6,7 +6,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
+import { type Design, drawFocusRing, TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
@@ -352,8 +352,6 @@ export function ViewerButton({
     </Pressable>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

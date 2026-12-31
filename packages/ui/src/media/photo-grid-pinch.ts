@@ -8,7 +8,7 @@ import {
   findNearestPhoto,
   type PhotoGridPhoto,
   placePhotos,
-} from './photo-grid-layout'
+} from './photo-grid-places'
 import {
   type GridZoom,
   pickNextColumns,

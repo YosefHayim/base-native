@@ -13,6 +13,7 @@ import {
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
@@ -61,7 +62,6 @@ const THUMB_SIDE = 20
 const TRACK_HEIGHT = 4
 const TICK_AREA_HEIGHT = 18
 const STILL_DISTANCE = 6
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const RULER_DEGREES = listRulerDegrees()
 
 export function TurnRuler({

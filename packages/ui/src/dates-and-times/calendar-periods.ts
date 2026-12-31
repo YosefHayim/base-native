@@ -1,5 +1,7 @@
 // What the calendar shows: the days of a month, the months of a year, or
 // twelve years.
+import { DAYS_IN_WEEK, MONTHS_IN_YEAR } from './time-units'
+
 export type CalendarView = 'days' | 'months' | 'years'
 
 export interface CalendarPage {
@@ -40,11 +42,9 @@ interface TabStopChoice {
 // 1 goes forward, -1 goes back.
 export type PageStep = 1 | -1
 
-export const MONTHS_IN_YEAR = 12
 export const YEARS_ON_PAGE = 12
 export const CHOICES_IN_ROW = 3
 
-const DAYS_IN_WEEK = 7
 const FIRST_PAGE_YEAR = 2020
 const VIEWS_FROM_NEAR_TO_FAR: readonly CalendarView[] = [
   'days',

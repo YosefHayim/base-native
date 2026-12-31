@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { type KeyDownEvent, Platform, StyleSheet, View } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { ZERO_WIDTH_SPACE } from '../words-and-labels/characters'
 import { Text, TextInput } from '../words-and-labels/text'
 
 interface CommentFieldProps {
@@ -81,8 +82,6 @@ export function CommentField({
     </View>
   )
 }
-
-const ZERO_WIDTH_SPACE = '\u200b'
 
 // A browser's field doesn't grow with its words, but a text does. So the same
 // words stand unseen behind the field and give it its height.

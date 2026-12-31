@@ -2,6 +2,7 @@ import { useId } from 'react'
 import { Animated, Image, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { pickImportance } from '../device/screen-reader-reach'
 import { AvatarDrawing } from '../people/avatar-drawing'
@@ -324,7 +325,6 @@ const SHADE_OVERFLOW = 44
 const EDGE_DISTANCE = 12
 const LINES_DISTANCE = 6
 
-export const PRESS_AREA = 44
 export const HEADING_TOP = EDGE_DISTANCE + LINE_HEIGHT + LINES_DISTANCE
 
 function createStyles(design: Design) {
@@ -370,8 +370,8 @@ function createStyles(design: Design) {
       transformOrigin: 'right center',
     },
     heading: {
-      height: PRESS_AREA,
-      marginEnd: PRESS_AREA * 2,
+      height: TOUCH_SIDE,
+      marginEnd: TOUCH_SIDE * 2,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,

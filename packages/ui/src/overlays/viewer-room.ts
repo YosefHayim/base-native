@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NativeModules, Platform, useWindowDimensions } from 'react-native'
 
-import { useModalRoom } from './modal-room'
+import { useModalRoom } from './use-modal-room'
 
 // The home bar takes this much on every iPhone with a camera cut into its
 // screen. Those without one have a status bar of 20 points.

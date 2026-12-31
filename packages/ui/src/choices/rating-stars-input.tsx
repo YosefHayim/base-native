@@ -11,6 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useVibration } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -279,8 +280,6 @@ function SwellingStar({
 const SHORTEST_SLIDE = 6
 const RESTING_SCALE = 1
 const FINGER_SCALE = 1.25
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function pickStarScale(isUnderFinger: boolean) {
   if (isUnderFinger) {

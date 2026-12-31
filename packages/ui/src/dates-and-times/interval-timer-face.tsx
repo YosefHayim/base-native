@@ -14,6 +14,7 @@ import {
   readMillisecondsToNextSecond,
   readRingShare,
 } from './interval-timer-plan'
+import { SECONDS_IN_MINUTE } from './time-units'
 
 interface IntervalTimerFaceProps {
   side: number
@@ -144,13 +145,12 @@ const LINE_SHARE = 0.05
 const GAP_SHARE = 0.03
 const FADE_MILLISECONDS = 220
 const SETTLE_MILLISECONDS = 160
-const MINUTE = 60
 
 // Under a minute the seconds stand alone, as large as they can be.
 function writeTime(secondsLeft: number): string {
   const wholeSeconds = Math.ceil(secondsLeft)
 
-  if (wholeSeconds < MINUTE) {
+  if (wholeSeconds < SECONDS_IN_MINUTE) {
     return String(wholeSeconds)
   }
 

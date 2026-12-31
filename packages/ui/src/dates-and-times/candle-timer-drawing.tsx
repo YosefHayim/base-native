@@ -11,6 +11,7 @@ import Svg, {
 } from 'react-native-svg'
 
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 
 export type CandleVariant = 'ivory' | 'brand'
 
@@ -32,8 +33,6 @@ const FULL_WAX_HEIGHT = 186
 const RIM = 7.5
 
 // Wax, fire and light look the same in every design.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 const IVORY = '#f4e9d8'
 const WICK = '#2b2320'
 const EMBER = '#ff7a2e'

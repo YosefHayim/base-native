@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -261,7 +262,6 @@ function pickActionIcon(download: Download, action: DownloadAction): IconName {
   }
 }
 
-const FINGER_SIDE = 44
 const PLATE_SIDE = 34
 const ACTION_ICON_SIDE = 16
 
@@ -282,7 +282,7 @@ function createStyles(design: Design) {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 12,
-      minHeight: FINGER_SIDE,
+      minHeight: TOUCH_SIDE,
       paddingEnd: 8,
     },
     words: {
@@ -327,8 +327,8 @@ function createStyles(design: Design) {
       backgroundColor: design.primary,
     },
     press: {
-      width: FINGER_SIDE,
-      height: FINGER_SIDE,
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
     },

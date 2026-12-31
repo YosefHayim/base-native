@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT } from '../design/light-and-shade'
 import {
   CORNER,
   FRONT,
@@ -25,7 +26,7 @@ import {
   SIDE_BAND,
   SIDE_SHADE,
 } from './illustration-gift-outlines'
-import { GroundShadow, LIGHT, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readJump,

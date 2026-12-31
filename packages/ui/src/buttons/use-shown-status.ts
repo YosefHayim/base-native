@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import type { ButtonStatus } from './status-button-pose'
+import type { ButtonStatus } from './status-button-places'
 
 interface FollowedStatus {
   status: ButtonStatus

@@ -14,6 +14,7 @@ import {
   useStyles,
   useVibration,
 } from '../design/design-provider'
+import { SHADE } from '../design/light-and-shade'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -516,8 +517,5 @@ function createStyles(design: Design) {
 
   return styles
 }
-
-// A shadow is dark in every design.
-const SHADE = '#000000'
 
 prepareStyles(createStyles)

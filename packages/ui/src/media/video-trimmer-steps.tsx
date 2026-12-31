@@ -6,6 +6,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { MovingMarker } from '../motion/moving-marker'
@@ -167,7 +168,6 @@ function StepButton({ direction, label, disabled, onPress }: StepButtonProps) {
   )
 }
 
-const TOUCH_SIDE = 44
 const PLATE_RADIUS = 9
 
 function createStyles(design: Design) {

@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { DIGITS } from '../words-and-labels/characters'
 
 // The lowest price somebody pays, then the highest.
 export type PriceRangeValue = readonly [number, number]
@@ -227,8 +228,6 @@ export function placeTypedPrice(
 
   return [Math.min(lowest, typedHighest - scale.step), typedHighest]
 }
-
-const DIGITS = '0123456789'
 
 export function readTypedPrice(typedText: string): number | null {
   const characters = Array.from(typedText)

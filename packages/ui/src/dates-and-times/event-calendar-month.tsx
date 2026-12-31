@@ -19,6 +19,7 @@ import {
   countDaysBetween,
   isDayLong,
 } from './event-calendar-times'
+import { DAYS_IN_WEEK } from './time-units'
 import { addDays } from './week-strip-days'
 
 interface EventMonthProps {
@@ -48,7 +49,6 @@ const SHOWN_LANES = 3
 const WIDE_ROW_HEIGHT = NUMBER_HEIGHT + SHOWN_LANES * LANE_HEIGHT + 6
 const NARROW_ROW_HEIGHT = 58
 const MARK_LANE_HEIGHT = 5
-const DAYS_IN_WEEK = 7
 
 export function EventMonth({
   weeks,

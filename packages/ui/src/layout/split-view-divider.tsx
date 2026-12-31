@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import {
   prepareStyles,
   useStyles,
@@ -166,7 +167,7 @@ export function SplitViewDivider({
       aria-valuenow={percent}
       focusable
       pointerEvents="box-none"
-      style={[styles.divider, { start: listWidth - TOUCH_WIDTH / 2 }]}
+      style={[styles.divider, { start: listWidth - TOUCH_SIDE / 2 }]}
       tabIndex={0}
       onAccessibilityAction={moveByScreenReader}
       onBlur={function loseFocus() {
@@ -218,7 +219,6 @@ function keepTouch() {
   return false
 }
 
-const TOUCH_WIDTH = 44
 const LINE_ZONE = 14
 const GRIP_ZONE_HEIGHT = 88
 const GRIP_HEIGHT = 36
@@ -233,7 +233,7 @@ function createStyles(design: Design) {
       zIndex: 2,
       top: 0,
       bottom: 0,
-      width: TOUCH_WIDTH,
+      width: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
       outlineWidth: 0,
@@ -254,7 +254,7 @@ function createStyles(design: Design) {
       backgroundColor: design.ring,
     },
     gripZone: {
-      width: TOUCH_WIDTH,
+      width: TOUCH_SIDE,
       height: GRIP_ZONE_HEIGHT,
       alignItems: 'center',
       justifyContent: 'center',

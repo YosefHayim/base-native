@@ -8,7 +8,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -23,7 +23,6 @@ import { PROFILE_PICTURE_SIDE } from './profile-top'
 
 export const SIDE_GAP = 24
 export const BAR_HEIGHT = 52
-const TOUCH_SIDE = 44
 const SMALL_PICTURE_SIDE = 32
 const SMALL_PICTURE_START_AFTER_BACK = 58
 

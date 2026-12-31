@@ -1,3 +1,4 @@
+import { MILLISECONDS_IN_DAY } from '../dates-and-times/time-units'
 import type { IconName } from '../icons/icon'
 
 export interface NotificationPerson {
@@ -50,7 +51,6 @@ interface GroupSettings {
 }
 
 const WAITING_GROUP_ID = 'waiting'
-const DAY_MILLISECONDS = 86_400_000
 
 export function waitsForAnswer({ actions, answer }: AppNotification) {
   return actions != null && actions.length > 0 && answer == null
@@ -147,7 +147,7 @@ export function countDaysAgo(day: Date, now: Date) {
   const dayStart = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())
   const todayStart = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
 
-  return (todayStart - dayStart) / DAY_MILLISECONDS
+  return (todayStart - dayStart) / MILLISECONDS_IN_DAY
 }
 
 interface DayWriting {

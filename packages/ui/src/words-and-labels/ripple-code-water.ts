@@ -1,4 +1,6 @@
 // The code lies on water. All places and lengths count in squares of the code.
+import { FULL_TURN } from '../motion/angles'
+
 export interface CodePlace {
   x: number
   y: number
@@ -27,8 +29,6 @@ const WAVE_LENGTH = 7
 const WAVE_FADES_WITHIN = 11
 const FARTHEST_PUSH = 0.75
 const STRONGEST_SQUEEZE = 0.42
-
-const FULL_CIRCLE = Math.PI * 2
 
 export function listDarkPlaces(
   darkLines: readonly (readonly boolean[])[],
@@ -111,7 +111,7 @@ function readWaveHeight({ age, distance, codeSide }: WavePlace): number {
     return 0
   }
 
-  const swing = Math.sin((behindFront / WAVE_LENGTH) * FULL_CIRCLE)
+  const swing = Math.sin((behindFront / WAVE_LENGTH) * FULL_TURN)
   const fading = Math.exp(-behindFront / WAVE_FADES_WITHIN)
   const spread = 1 / (1 + distance / codeSide)
   const calming = 1 - age / RIPPLE_SECONDS

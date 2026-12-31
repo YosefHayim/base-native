@@ -14,7 +14,7 @@ import {
   PILL_HEIGHT,
   PILL_PADDING,
   TOOL_SIDE,
-} from './floating-toolbar-shape'
+} from './floating-toolbar-places'
 import { readToolbarRadius } from './floating-toolbar-tool'
 
 export {

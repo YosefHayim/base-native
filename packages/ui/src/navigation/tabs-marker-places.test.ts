@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readCenterBetweenPages } from './tabs-marker-place'
+import { readCenterBetweenPages } from './tabs-marker-places'
 
 const inbox = { left: 0, width: 40 }
 const news = { left: 50, width: 60 }

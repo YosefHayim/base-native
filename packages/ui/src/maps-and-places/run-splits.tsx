@@ -15,6 +15,7 @@ import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { BackSwipeHold } from '../device/back-swipe-hold'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -584,7 +585,7 @@ function SplitBars({
     <BackSwipeHold>
       <View {...frameTouches}>
         <View
-          accessibilityActions={BAR_ACTIONS}
+          accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={words.bars}
           accessibilityRole="adjustable"
           accessible={true}
@@ -688,7 +689,6 @@ const HIGHEST_BAR = 64
 const MOST_SPLITS_WITH_PACES = 9
 const MOST_NUMBERS = 14
 const SMALLEST_MOVE = 5
-const BAR_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function describeDifference(
   split: RunSplit,
