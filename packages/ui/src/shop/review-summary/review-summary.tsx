@@ -1,12 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import { RatingStars } from '../../choices/rating-stars/rating-stars'
-import {
-  type Design,
-  prepareStyles,
-  useDesign,
-  useStyles,
-} from '../../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import { Announcement } from '../../device/announcement'
 import { CrossFade } from '../../motion/cross-fade'
 import { Entrance } from '../../motion/entrance/entrance'
@@ -30,10 +25,8 @@ export type {
 } from './rules'
 
 export function ReviewSummary(settings: ReviewSummaryProps) {
-  const design = useDesign()
   const styles = useStyles(createStyles)
   const summary = useReviewSummary(settings)
-  const starColor = settings.color ?? design.foreground
   const whole = [styles.outside, settings.style]
 
   if (summary.total == 0) {
@@ -58,7 +51,7 @@ export function ReviewSummary(settings: ReviewSummaryProps) {
           <Text style={styles.averageNumber}>{summary.shownAverage}</Text>
           <View style={styles.underAverage}>
             <RatingStars
-              color={starColor}
+              color={settings.color}
               entrance="none"
               size="md"
               value={summary.average}
@@ -68,7 +61,7 @@ export function ReviewSummary(settings: ReviewSummaryProps) {
         </ReviewAverage>
 
         <View style={styles.bars}>
-          <StarBars {...summary.starBars} color={starColor} />
+          <StarBars {...summary.starBars} color={settings.color} />
         </View>
       </View>
 
@@ -106,7 +99,7 @@ export function ReviewSummary(settings: ReviewSummaryProps) {
           return (
             <HelpfulReview
               {...helpful}
-              color={starColor}
+              color={settings.color}
               key={helpful.review.id}
             />
           )

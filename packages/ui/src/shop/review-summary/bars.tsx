@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native'
+import { pickStarColors } from '../../choices/rating-stars/colors'
 import { RatingStar } from '../../choices/rating-stars/star'
 import type { Design } from '../../design/design/design'
 import { prepareStyles, useStyles } from '../../design/design-provider'
@@ -17,7 +18,7 @@ interface StarBarsProps {
   counts: ReviewCounts
   total: number
   chosenStars: StarCount | null
-  color: string
+  color: string | undefined
   writeCount: (count: number) => string
   describeRow: (stars: StarCount) => string
   onPress: (stars: StarCount) => void
@@ -59,7 +60,7 @@ interface StarBarProps {
   stars: StarCount
   count: string
   percent: number
-  color: string
+  color: string | undefined
   spokenLabel: string
   isChosen: boolean
   // Another row is chosen.
@@ -104,7 +105,7 @@ function StarBar({
       <Text style={[styles.stars, isQuiet && styles.quietWords]}>{stars}</Text>
       <View style={isQuiet && styles.quiet}>
         <RatingStar
-          color={color}
+          {...pickStarColors(color)}
           fill={1}
           isRightToLeft={isRightToLeft}
           side={13}

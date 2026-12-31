@@ -1,6 +1,12 @@
 // How a code field works. How it looks is in input-otp.tsx.
-import { createContext, type ReactNode, useContext, useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type ReactNode, useState } from 'react'
+import {
+  Animated,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import type { Design } from '../../design/design/design'
 import {
@@ -12,6 +18,12 @@ import { useOwnValue } from '../../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { TextInput } from '../../words-and-labels/text/text'
 import { useSpokenLabel } from '../field/words'
+import { readShake, readSlotLight, useCodeAnswer } from './answer'
+import {
+  type CodeFieldShared,
+  SharedCodeField,
+  useSharedCode,
+} from './shared-code'
 
 // React Native's TextInput types omit aria-required. Web still reads it.
 declare module 'react-native' {
@@ -40,16 +52,6 @@ interface CodeFieldProps extends InputOTPProps {
   slotsStyle: StyleProp<ViewStyle>
 }
 
-interface CodeFieldShared {
-  code: string
-  isFocused: boolean
-  maxLength: number
-  isInvalid: boolean
-  isSuccess: boolean
-}
-
-const SharedCodeField = createContext<CodeFieldShared | null>(null)
-
 // One hidden text field takes the whole code, and the slots show it.
 export function CodeField({
   label,
@@ -71,6 +73,19 @@ export function CodeField({
   const spokenLabel = useSpokenLabel(label)
   const [shownCode, changeCode] = useOwnValue(value, '', onChangeText)
   const [isFocused, setIsFocused] = useState(false)
+  const rightAnswer = useCodeAnswer({
+    isGiven: success,
+    milliseconds: 640,
+    millisecondsBack: 160,
+  })
+  const [codesTriedAgain, setCodesTriedAgain] = useState(0)
+  const wrongAnswer = useCodeAnswer({
+    isGiven: invalid,
+    codesTriedAgain,
+    milliseconds: 420,
+    // Going back slowly would shake the code again.
+    millisecondsBack: 0,
+  })
 
   function handleFocus() {
     setIsFocused(true)
@@ -82,6 +97,12 @@ export function CodeField({
 
   function handleType(typed: string) {
     const nextCode = clipTypedCode(typed, maxLength)
+    const isAnotherCode = nextCode != shownCode && nextCode.length == maxLength
+
+    // Pasted over a wrong code, a second wrong one would get no answer.
+    if (invalid && isAnotherCode) {
+      setCodesTriedAgain(codesTriedAgain + 1)
+    }
 
     changeCode(nextCode)
   }
@@ -92,6 +113,8 @@ export function CodeField({
     maxLength,
     isInvalid: invalid,
     isSuccess: success,
+    rightAnswer,
+    wrongAnswer,
   }
 
   return (
@@ -101,6 +124,7 @@ export function CodeField({
           <TextInput
             accessibilityLabel={spokenLabel}
             aria-disabled={disabled}
+            aria-invalid={invalid}
             aria-required={required}
             autoCapitalize="none"
             autoComplete="one-time-code"
@@ -120,9 +144,13 @@ export function CodeField({
           />
 
           {/* Slots ignore taps so the hidden field behind them can take the code. */}
-          <View accessible={false} pointerEvents="none" style={slotsStyle}>
+          <Animated.View
+            accessible={false}
+            pointerEvents="none"
+            style={[slotsStyle, readShake(wrongAnswer)]}
+          >
             {children}
-          </View>
+          </Animated.View>
         </View>
       </SharedCodeField>
     </Entrance>
@@ -131,12 +159,7 @@ export function CodeField({
 
 // What the slot at this place shows.
 export function useCodeSlot(index: number) {
-  const shared = useContext(SharedCodeField)
-
-  if (shared == null) {
-    throw new Error('InputOTPSlot must sit inside InputOTP')
-  }
-
+  const shared = useSharedCode()
   const character = readSlotCharacter(shared.code, index)
   const caretIndex = readCaretIndex(shared.code, shared.maxLength)
   const isActive = shared.isFocused && index == caretIndex
@@ -147,6 +170,10 @@ export function useCodeSlot(index: number) {
     showsCaret: isActive && character == null,
     isInvalid: shared.isInvalid,
     isSuccess: shared.isSuccess,
+    light: readSlotLight(shared.rightAnswer, {
+      index,
+      slotCount: shared.maxLength,
+    }),
   }
 }
 
