@@ -319,6 +319,12 @@ jobs:
           NEW_APP: ${{ runner.temp }}/browser-app
         run: pnpm exec vitest run --config new-app/vitest.config.mts new-app.test
 
+      - name: The npx command works from the packed kit
+        working-directory: apps/preview
+        run: |
+          export TOUCHMADE_PACKAGE=$(ls "$RUNNER_TEMP"/touchmade-*.tgz)
+          pnpm exec vitest run --config new-app/vitest.config.mts packed-command.test
+
       - name: The commands and code of "Getting started" make an app that runs
         working-directory: apps/preview
         run: |

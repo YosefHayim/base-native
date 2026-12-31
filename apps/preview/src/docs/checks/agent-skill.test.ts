@@ -6,7 +6,7 @@ import { expect, test } from 'vitest'
 import {
   findComponentFile,
   pickComponentFile,
-} from '../../../../../packages/ui/command/component-files.mjs'
+} from '../../../../../packages/ui/command/component-files.ts'
 import copy from '../../copy/with-ai.json'
 import { catalogueEntries } from '../catalogue/catalogue'
 import { componentGroups } from '../catalogue/component-groups'

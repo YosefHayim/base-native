@@ -11,6 +11,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path'
+import { URL } from 'node:url'
 
 import {
   findComponentFile,
@@ -19,47 +20,42 @@ import {
   needsSvg,
   readComponentName,
   readRelativeImport,
-} from './component-files.mjs'
+} from './component-files.ts'
 
-/**
- * @typedef {object} CopyRequest
- * @property {readonly string[]} names
- * @property {string} sourceDirectory
- * @property {string} destinationDirectory
- */
+export interface CopyRequest {
+  names: readonly string[]
+  sourceDirectory: string
+  destinationDirectory: string
+}
 
-/**
- * @typedef {'missing' | 'same' | 'changed'} CopyState
- */
+export type CopyState = 'missing' | 'same' | 'changed'
 
-/**
- * @typedef {object} ComponentCopy
- * @property {string} path
- * @property {string} destination
- * @property {string} content
- * @property {CopyState} copyState
- */
+export interface ComponentCopy {
+  path: string
+  destination: string
+  content: string
+  copyState: CopyState
+}
 
 const PACKAGE = 'touchmade'
 const PACKAGE_FILE = new URL('../package.json', import.meta.url)
-/** @type {{ exports: { [path: string]: unknown } }} */
-const packageDetails = JSON.parse(readFileSync(PACKAGE_FILE, 'utf8'))
+const packageDetails: { exports: { [path: string]: unknown } } = JSON.parse(
+  readFileSync(PACKAGE_FILE, 'utf8'),
+)
 const publishedPaths = Object.keys(packageDetails.exports)
 
-/** @param {string} componentsFolder */
-export function hasEveryPart(componentsFolder) {
+export function hasEveryPart(componentsFolder: string) {
   return ['design.ts', 'design-provider.tsx'].some(function isThere(fileName) {
     return existsSync(join(componentsFolder, 'design', fileName))
   })
 }
 
 // Where the files of these components go in the app.
-/** @param {CopyRequest} copyRequest */
 export function listDestinations({
   names,
   sourceDirectory,
   destinationDirectory,
-}) {
+}: CopyRequest) {
   const copiesEveryPart = hasEveryPart(destinationDirectory)
   const destinations = names.flatMap(function listForName(name) {
     if (copiesEveryPart) {
@@ -80,11 +76,7 @@ export function listDestinations({
 
 // Every file that these components bring, with its code, its place in the app and
 // how the file there compares with it. Writes nothing.
-/**
- * @param {CopyRequest} copyRequest
- * @returns {ComponentCopy[]}
- */
-export function planComponentCopies(copyRequest) {
+export function planComponentCopies(copyRequest: CopyRequest): ComponentCopy[] {
   if (hasEveryPart(copyRequest.destinationDirectory)) {
     return planEveryPart(copyRequest)
   }
@@ -92,8 +84,11 @@ export function planComponentCopies(copyRequest) {
   return planOneFileEach(copyRequest)
 }
 
-/** @param {CopyRequest} copyRequest */
-function planEveryPart({ names, sourceDirectory, destinationDirectory }) {
+function planEveryPart({
+  names,
+  sourceDirectory,
+  destinationDirectory,
+}: CopyRequest) {
   const originals = names.flatMap(function listFiles(name) {
     return listKnownComponentFiles(sourceDirectory, name)
   })
@@ -112,14 +107,12 @@ function planEveryPart({ names, sourceDirectory, destinationDirectory }) {
   })
 }
 
-/** @param {CopyRequest} copyRequest */
 export function planOneFileEach({
   names,
   sourceDirectory,
   destinationDirectory,
-}) {
-  /** @param {string} name */
-  function isInApp(name) {
+}: CopyRequest) {
+  function isInApp(name: string) {
     const ownCopy = findOwnCopy(name, destinationDirectory)
 
     if (ownCopy == null) {
@@ -150,19 +143,14 @@ export function planOneFileEach({
 
 // Says to people whose file it is. The command also knows its own copies by it,
 // because some of them import nothing from the package.
-/** @param {string} original */
-function writeFirstLine(original) {
+function writeFirstLine(original: string) {
   const name = readComponentName(original)
 
   return `// From '${PACKAGE}/${name}'. This file is yours to change.`
 }
 
 // One file, and its version for the web in the rare case that it has one.
-/**
- * @param {string} sourceDirectory
- * @param {string} name
- */
-function listOwnFiles(sourceDirectory, name) {
+function listOwnFiles(sourceDirectory: string, name: string) {
   const folder = dirname(findComponentFile(name, sourceDirectory))
 
   return listVersions(folder, name)
@@ -170,11 +158,7 @@ function listOwnFiles(sourceDirectory, name) {
 
 // An app that has its own button sees that button everywhere, also inside the
 // other components it added.
-/**
- * @param {string} code
- * @param {(name: string) => boolean} isInApp
- */
-function connectToPackage(code, isInApp) {
+function connectToPackage(code: string, isInApp: (name: string) => boolean) {
   const lines = code.split('\n').map(function connectLine(line) {
     const importPath = readRelativeImport(line)
 
@@ -206,8 +190,7 @@ export const PRESS_MOVEMENTS = ['liquid', 'jelly', 'key', 'ink', 'magnet']
 // What people use by name is touchmade/button, and a single icon is
 // touchmade/icons/bell. What only belongs to a component is
 // touchmade/parts/button-pose.
-/** @param {string} importPath */
-export function writePackagePath(importPath) {
+export function writePackagePath(importPath: string) {
   const name = basename(importPath)
 
   if (
@@ -254,12 +237,11 @@ export function listPublishedNames() {
 }
 
 // The packages that these components need in the app.
-/** @param {CopyRequest} copyRequest */
 export function listNeededPackages({
   names,
   sourceDirectory,
   destinationDirectory,
-}) {
+}: CopyRequest) {
   const neededPackages = []
 
   if (hasEveryPart(destinationDirectory) == false) {
@@ -277,11 +259,7 @@ export function listNeededPackages({
   return neededPackages
 }
 
-/**
- * @param {string} name
- * @param {string} componentsFolder
- */
-function findOwnCopy(name, componentsFolder) {
+function findOwnCopy(name: string, componentsFolder: string) {
   const places = [
     join(componentsFolder, `${name}.tsx`),
     join(componentsFolder, `${name}.ts`),
@@ -292,20 +270,14 @@ function findOwnCopy(name, componentsFolder) {
 
 // Since version 5 every copy imports from the package. The app can also have a
 // button of its own that has nothing to do with this kit.
-/** @param {string} filePath */
-export function isCopyOfComponent(filePath) {
+export function isCopyOfComponent(filePath: string) {
   const code = readFileSync(filePath, 'utf8')
 
   return code.includes(`'${PACKAGE}/`) || code.includes(`"${PACKAGE}/`)
 }
 
 // How a file in the app compares with the code that would be written there.
-/**
- * @param {string} destination
- * @param {string} content
- * @returns {CopyState}
- */
-export function readCopyState(destination, content) {
+export function readCopyState(destination: string, content: string): CopyState {
   if (existsSync(destination) == false) {
     return 'missing'
   }
@@ -317,12 +289,13 @@ export function readCopyState(destination, content) {
   return 'changed'
 }
 
-/** @param {CopyRequest & { isReplacing?: boolean }} copying */
-export function copyComponents({ isReplacing, ...copyRequest }) {
-  /** @type {string[]} */
-  const written = []
-  /** @type {string[]} */
-  const kept = []
+interface CopiesToWrite extends CopyRequest {
+  isReplacing?: boolean
+}
+
+export function copyComponents({ isReplacing, ...copyRequest }: CopiesToWrite) {
+  const written: string[] = []
+  const kept: string[] = []
 
   for (const copy of planComponentCopies(copyRequest)) {
     if (copy.copyState == 'same') {
@@ -344,8 +317,7 @@ export function copyComponents({ isReplacing, ...copyRequest }) {
 
 // A component that was added earlier took the button from the package. Now that
 // the app has its own, that component uses it too. Gives the changed files.
-/** @param {CopyRequest} copyRequest */
-function connectOwnCopies({ destinationDirectory }) {
+function connectOwnCopies({ destinationDirectory }: CopyRequest) {
   if (
     hasEveryPart(destinationDirectory) ||
     existsSync(destinationDirectory) == false
@@ -363,8 +335,7 @@ function connectOwnCopies({ destinationDirectory }) {
     .filter(isCopyOfComponent)
 
   const namesInApp = copies.map(readComponentName)
-  /** @type {string[]} */
-  const connected = []
+  const connected: string[] = []
 
   for (const filePath of copies) {
     const code = readFileSync(filePath, 'utf8')

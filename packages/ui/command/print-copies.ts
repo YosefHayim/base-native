@@ -1,43 +1,32 @@
 // What people see before anything is written: --dry-run, --diff and --view.
 import { readFileSync } from 'node:fs'
 import { styleText } from 'node:util'
+import type { ComponentCopy, CopyState } from './component-copies.ts'
+import type { ComparedLine } from './line-differences.ts'
+import { compareLines, listChangedBlocks } from './line-differences.ts'
+import { isSameCode } from './same-code.ts'
 
-import { compareLines, listChangedBlocks } from './line-differences.mjs'
-import { isSameCode } from './same-code.mjs'
+type TextStyle = Parameters<typeof styleText>[0]
 
-/**
- * @import { ComponentCopy, CopyState } from './component-copies.mjs'
- * @import { ComparedLine } from './line-differences.mjs'
- */
+interface ChangeLook {
+  sign: string
+  line: TextStyle
+  word: TextStyle
+}
 
-/**
- * @typedef {Parameters<typeof styleText>[0]} TextStyle
- */
-
-/**
- * @typedef {object} ChangeLook
- * @property {string} sign
- * @property {TextStyle} line
- * @property {TextStyle} word
- */
-
-/**
- * @param {readonly ComponentCopy[]} copies
- * @param {CopyState} copyState
- */
-function pickCopies(copies, copyState) {
+function pickCopies(copies: readonly ComponentCopy[], copyState: CopyState) {
   return copies.filter(function hasState(copy) {
     return copy.copyState == copyState
   })
 }
 
-/**
- * @param {object} places
- * @param {string} places.title
- * @param {readonly ComponentCopy[]} places.copies
- * @param {TextStyle} places.color
- */
-function printPlaces({ title, copies, color }) {
+interface ListedCopies {
+  title: string
+  copies: readonly ComponentCopy[]
+  color: TextStyle
+}
+
+function printPlaces({ title, copies, color }: ListedCopies) {
   if (copies.length == 0) {
     return
   }
@@ -48,12 +37,12 @@ function printPlaces({ title, copies, color }) {
   })
 }
 
-/**
- * @param {object} plan
- * @param {readonly ComponentCopy[]} plan.copies
- * @param {boolean} plan.isReplacing
- */
-export function printPlan({ copies, isReplacing }) {
+interface PlanToPrint {
+  copies: readonly ComponentCopy[]
+  isReplacing: boolean
+}
+
+export function printPlan({ copies, isReplacing }: PlanToPrint) {
   const newCopies = pickCopies(copies, 'missing')
   const changedCopies = pickCopies(copies, 'changed')
   const sameCopies = pickCopies(copies, 'same')
@@ -85,8 +74,7 @@ export function printPlan({ copies, isReplacing }) {
 }
 
 // Compares the files of the app with this version, and writes nothing.
-/** @param {readonly ComponentCopy[]} copies */
-export function printDifferences(copies) {
+export function printDifferences(copies: readonly ComponentCopy[]) {
   const changedCopies = pickCopies(copies, 'changed')
   const newCopies = pickCopies(copies, 'missing')
   const formattedCopies = changedCopies.filter(isOnlyFormatted)
@@ -121,15 +109,13 @@ export function printDifferences(copies) {
   console.log('\nNothing was written.')
 }
 
-/** @param {ComponentCopy} copy */
-function isOnlyFormatted({ content, destination }) {
+function isOnlyFormatted({ content, destination }: ComponentCopy) {
   const appCode = readFileSync(destination, 'utf8')
 
   return isSameCode(appCode, content)
 }
 
-/** @param {ComponentCopy} copy */
-function printChangedFile({ content, destination }) {
+function printChangedFile({ content, destination }: ComponentCopy) {
   const appCode = readFileSync(destination, 'utf8')
   const lines = compareLines(appCode, content)
 
@@ -141,8 +127,7 @@ function printChangedFile({ content, destination }) {
   }
 }
 
-/** @type {{ removed: ChangeLook, added: ChangeLook }} */
-const LOOKS_OF_CHANGES = {
+const LOOKS_OF_CHANGES: { removed: ChangeLook; added: ChangeLook } = {
   removed: {
     sign: '-',
     line: 'red',
@@ -157,8 +142,7 @@ const LOOKS_OF_CHANGES = {
 
 // A changed line is red or green, and the words that changed in it are stronger.
 // The sign says the same without any color.
-/** @param {ComparedLine} comparedLine */
-function printLine({ change, text, parts }) {
+function printLine({ change, text, parts }: ComparedLine) {
   if (change == 'same') {
     console.log(`  ${text}`)
     return
@@ -177,8 +161,7 @@ function printLine({ change, text, parts }) {
   console.log(`${sign}${words.join('')}`)
 }
 
-/** @param {readonly ComponentCopy[]} copies */
-export function printCode(copies) {
+export function printCode(copies: readonly ComponentCopy[]) {
   for (const { path, content } of copies) {
     console.log(`// ${path}`)
     console.log(content)

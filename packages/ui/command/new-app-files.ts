@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { URL } from 'node:url'
+import type { KitSettings } from './kit-code.ts'
 
 // What a new app needs besides its kit. The versions belong together: they are
 // the ones that Expo 58 asks for, so change them together.
@@ -30,26 +32,25 @@ const DEV_DEPENDENCIES = {
   typescript: '~6.0.3',
 }
 
-/**
- * @import { KitSettings } from './kit-code.mjs'
- */
-
-/** @type {{ version: string }} */
-const kitPackage = JSON.parse(
+const kitPackage: { version: string } = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 )
 
-/**
- * @param {object} newApp
- * @param {string} newApp.appName
- * @param {string} newApp.code
- * @param {KitSettings} newApp.settings
- * @param {string} newApp.packageManager
- */
-export function listNewAppFiles({ appName, code, settings, packageManager }) {
+interface NewApp {
+  appName: string
+  code: string
+  settings: KitSettings
+  packageManager: string
+}
+
+export function listNewAppFiles({
+  appName,
+  code,
+  settings,
+  packageManager,
+}: NewApp) {
   const slug = writeSlug(appName)
-  /** @type {{ [packageName: string]: string }} */
-  const dependencies = {
+  const dependencies: { [packageName: string]: string } = {
     ...DEPENDENCIES,
     touchmade: `^${kitPackage.version}`,
   }
@@ -115,8 +116,7 @@ export function listNewAppFiles({ appName, code, settings, packageManager }) {
 const SLUG_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789'
 
 // "My Shop" becomes my-shop. A name without one of these letters gets my-app.
-/** @param {string} appName */
-export function writeSlug(appName) {
+export function writeSlug(appName: string) {
   const letters = [...appName.toLowerCase()].map(function keepLetter(letter) {
     if (SLUG_LETTERS.includes(letter)) {
       return letter
@@ -145,8 +145,7 @@ export function writeSlug(appName) {
   return words.join('-')
 }
 
-/** @param {{ [field: string]: unknown }} details */
-function writeJson(details) {
+function writeJson(details: { [field: string]: unknown }) {
   return `${JSON.stringify(details, null, 2)}\n`
 }
 
@@ -160,11 +159,7 @@ expo-env.d.ts
 .DS_Store
 `
 
-/**
- * @param {string} appName
- * @param {string} code
- */
-function writeReadme(appName, code) {
+function writeReadme(appName: string, code: string) {
   return `# ${appName}
 
 Made with [Touchmade](https://touchmade.dev). Start it with \`npx expo start\`.

@@ -14,6 +14,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
+    // The files of the npx command import each other this way, as Node needs it.
+    "allowImportingTsExtensions": true,
     "paths": {
       "@/*": ["./src/*"],
       "touchmade-command/*": ["../../packages/ui/command/*"],

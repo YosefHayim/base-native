@@ -11,12 +11,12 @@ import {
   listPublishedNames,
   PRESS_MOVEMENTS,
   writePackagePath,
-} from '../command/component-copies.mjs'
+} from '../command/component-copies.ts'
 import {
   findComponentFile,
   listRelativeImports,
   listVersions,
-} from '../command/component-files.mjs'
+} from '../command/component-files.ts'
 
 const kitFolder = fileURLToPath(new URL('..', import.meta.url))
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))

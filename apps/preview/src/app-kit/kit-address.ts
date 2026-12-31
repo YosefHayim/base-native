@@ -1,9 +1,9 @@
-import { kitChoices } from 'touchmade-command/kit-choices.mjs'
+import { kitChoices } from 'touchmade-command/kit-choices'
 import {
   type KitSettings,
   readKitCode,
   writeKitCode,
-} from 'touchmade-command/kit-code.mjs'
+} from 'touchmade-command/kit-code'
 
 import {
   type DesignAddress,

@@ -2,22 +2,14 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import type { PackageList } from './app-files.ts'
+import { listFoldersUpwards, readJson } from './app-files.ts'
 
-import { listFoldersUpwards, readJson } from './app-files.mjs'
-
-/**
- * @import { PackageList } from './app-files.mjs'
- */
-
-/**
- * A program and what comes after it, such as npm install.
- *
- * @typedef {[string, ...string[]]} CommandWords
- */
+// A program and what comes after it, such as npm install.
+export type CommandWords = [string, ...string[]]
 
 // Null when the folder has no readable package.json.
-/** @param {string} appFolder */
-export function readPackagesOfApp(appFolder) {
+export function readPackagesOfApp(appFolder: string) {
   const details = readJson(join(appFolder, 'package.json'))
 
   if (details == null) {
@@ -28,11 +20,7 @@ export function readPackagesOfApp(appFolder) {
 }
 
 // An app in a bigger repository can have its packages in a folder above it.
-/**
- * @param {string} appFolder
- * @returns {boolean}
- */
-export function hasInstalledPackages(appFolder) {
+export function hasInstalledPackages(appFolder: string): boolean {
   if (existsSync(join(appFolder, 'node_modules'))) {
     return true
   }
@@ -42,14 +30,14 @@ export function hasInstalledPackages(appFolder) {
   return folderAbove != appFolder && hasInstalledPackages(folderAbove)
 }
 
+interface WantedPackage {
+  appFolder: string
+  name: string
+  version: string
+}
+
 // A new component can need a part that an older package doesn't have yet.
-/**
- * @param {object} installed
- * @param {string} installed.appFolder
- * @param {string} installed.name
- * @param {string} installed.version
- */
-export function hasOlderPackage({ appFolder, name, version }) {
+export function hasOlderPackage({ appFolder, name, version }: WantedPackage) {
   const installedFile = listFoldersUpwards(appFolder)
     .map(function addPath(folder) {
       return join(folder, 'node_modules', name, 'package.json')
@@ -82,12 +70,10 @@ export function readPackageManager() {
 
 // Expo picks the version of a package that fits the app, and uses the package
 // manager of the app.
-/**
- * @param {PackageList | null} packages
- * @param {readonly string[]} packageNames
- * @returns {CommandWords}
- */
-export function writeInstallCommand(packages, packageNames) {
+export function writeInstallCommand(
+  packages: PackageList | null,
+  packageNames: readonly string[],
+): CommandWords {
   if (packages?.expo == null) {
     return [readPackageManager(), 'add', ...packageNames]
   }
@@ -95,15 +81,19 @@ export function writeInstallCommand(packages, packageNames) {
   return ['npx', 'expo', 'install', ...packageNames]
 }
 
+interface Installation {
+  packages: PackageList | null
+  packageNames: readonly string[]
+  appRoot: string
+}
+
 // npx hands settings on that npm refuses inside an app, so the Expo of the app is
 // started without it.
-/**
- * @param {object} installation
- * @param {PackageList | null} installation.packages
- * @param {readonly string[]} installation.packageNames
- * @param {string} installation.appRoot
- */
-export function installPackages({ packages, packageNames, appRoot }) {
+export function installPackages({
+  packages,
+  packageNames,
+  appRoot,
+}: Installation) {
   const [program, ...words] = writeInstallCommand(packages, packageNames)
   const expoFile = listFoldersUpwards(appRoot)
     .map(function addPath(folder) {
@@ -119,11 +109,10 @@ export function installPackages({ packages, packageNames, appRoot }) {
 }
 
 // Gives whether it worked.
-/**
- * @param {CommandWords} command
- * @param {string} appFolder
- */
-export function runInAppFolder([program, ...words], appFolder) {
+export function runInAppFolder(
+  [program, ...words]: CommandWords,
+  appFolder: string,
+) {
   const outcome = spawnSync(program, words, {
     cwd: appFolder,
     env: readEnvironmentWithoutNpx(),

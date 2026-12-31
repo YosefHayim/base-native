@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
-import { kitScreens } from 'touchmade-command/kit-list.mjs'
+import { kitScreens } from 'touchmade-command/kit-list'
 
 import copy from '@/copy/app-kit.json'
 import { StickyBox } from '@/design-editor/sticky-box'

@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import {
   listKnownComponentFiles,
   pickComponentFile,
-} from '../command/component-files.mjs'
+} from '../command/component-files.ts'
 import { kitFolder } from './kit-files.ts'
 
 // The parts of a look start with its name, such as people-soft-hair.

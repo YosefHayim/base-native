@@ -1,17 +1,14 @@
-import { kitComponents, kitScreens } from './kit-list.mjs'
-import { isSameCode } from './same-code.mjs'
+import { kitComponents, kitScreens } from './kit-list.ts'
+import { isSameCode } from './same-code.ts'
 
-/**
- * The two lines of kit/picked.ts that one pick needs.
- *
- * @typedef {object} PickLines
- * @property {string} importLine
- * @property {string} entryLine
- */
+// The two lines of kit/picked.ts that one pick needs.
+interface PickLines {
+  importLine: string
+  entryLine: string
+}
 
 // Writes kit/picked.ts: the components and screens that the app shows.
-/** @param {readonly string[]} names */
-export function writePickedFile(names) {
+export function writePickedFile(names: readonly string[]) {
   const { pieces, screens } = describePicks(names)
 
   return [
@@ -33,14 +30,14 @@ export function writePickedFile(names) {
   ].join('\n')
 }
 
+interface EarlierPicks {
+  earlierContent: string
+  names: readonly string[]
+}
+
 // Adds new picks to the list an app already has. A list that somebody changed
 // stays as it is, and missingLines says what belongs into it.
-/**
- * @param {object} joining
- * @param {string} joining.earlierContent
- * @param {readonly string[]} joining.names
- */
-export function joinPickedFile({ earlierContent, names }) {
+export function joinPickedFile({ earlierContent, names }: EarlierPicks) {
   const earlierNames = [...kitComponents, ...kitScreens]
     .map(readName)
     .filter(function isInEarlierFile(name) {
@@ -75,13 +72,11 @@ export function joinPickedFile({ earlierContent, names }) {
   }
 }
 
-/** @param {readonly string[]} names */
-function describePicks(names) {
+function describePicks(names: readonly string[]) {
   const pickedComponents = kitComponents.filter(isPicked)
   const pickedScreens = kitScreens.filter(isPicked)
 
-  /** @param {{ name: string }} choice */
-  function isPicked({ name }) {
+  function isPicked({ name }: { name: string }) {
     return names.includes(name)
   }
 
@@ -105,26 +100,19 @@ function describePicks(names) {
   }
 }
 
-/** @param {{ name: string }} choice */
-function readName({ name }) {
+function readName({ name }: { name: string }) {
   return name
 }
 
-/** @param {PickLines} pick */
-function readImportLine({ importLine }) {
+function readImportLine({ importLine }: PickLines) {
   return importLine
 }
 
-/** @param {PickLines} pick */
-function readEntryLine({ entryLine }) {
+function readEntryLine({ entryLine }: PickLines) {
   return entryLine
 }
 
-/**
- * @param {string} start
- * @param {readonly string[]} lines
- */
-function writeList(start, lines) {
+function writeList(start: string, lines: readonly string[]) {
   if (lines.length == 0) {
     return [`${start} []`]
   }
@@ -133,8 +121,7 @@ function writeList(start, lines) {
 }
 
 // order-summary becomes OrderSummary.
-/** @param {string} name */
-function writeComponentName(name) {
+function writeComponentName(name: string) {
   return name
     .split('-')
     .map(function writeCapital(word) {

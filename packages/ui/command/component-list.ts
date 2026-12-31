@@ -1,29 +1,29 @@
 import { readFileSync } from 'node:fs'
+import { URL } from 'node:url'
 
 // Every component with its { name, title, group, description, page }. The website
 // writes this file: pnpm --filter preview facts
 const LIST_FILE = new URL('./component-list.json', import.meta.url)
 
-/**
- * @typedef {object} ComponentFacts
- * @property {string} name
- * @property {string} title
- * @property {string} group
- * @property {string} description
- * @property {string} page
- */
+interface ComponentFacts {
+  name: string
+  title: string
+  group: string
+  description: string
+  page: string
+}
 
 export function readComponentList() {
-  /** @type {ComponentFacts[]} */
-  const components = JSON.parse(readFileSync(LIST_FILE, 'utf8'))
+  const components: ComponentFacts[] = JSON.parse(
+    readFileSync(LIST_FILE, 'utf8'),
+  )
 
   return components
 }
 
 const BETWEEN_WORDS = ['-', ',', '.', ':', '(', ')', '/']
 
-/** @param {string} text */
-function splitWords(text) {
+function splitWords(text: string) {
   let words = text.toLowerCase()
 
   for (const sign of BETWEEN_WORDS) {
@@ -34,19 +34,14 @@ function splitWords(text) {
 }
 
 // "ring" finds "rings" and not "brings".
-/**
- * @param {string} text
- * @param {string} searchedWord
- */
-function hasWord(text, searchedWord) {
+function hasWord(text: string, searchedWord: string) {
   return splitWords(text).some(function startsTheSame(word) {
     return word.startsWith(searchedWord)
   })
 }
 
 // The components that have every word, first the ones with a word in the name.
-/** @param {string} query */
-export function searchComponents(query) {
+export function searchComponents(query: string) {
   const searchedWords = splitWords(query)
 
   const found = readComponentList().filter(function hasEveryWord(component) {
@@ -58,8 +53,7 @@ export function searchComponents(query) {
     })
   })
 
-  /** @param {ComponentFacts} component */
-  function hasWordInName({ name }) {
+  function hasWordInName({ name }: ComponentFacts) {
     return searchedWords.some(function isInName(word) {
       return hasWord(name, word)
     })

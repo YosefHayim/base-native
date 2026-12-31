@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { parentPort, Worker, workerData } from 'node:worker_threads'
 import ts from 'typescript'
 
-import { listKnownComponentFiles } from '../command/component-files.mjs'
+import { listKnownComponentFiles } from '../command/component-files.ts'
 
 interface TypeCheckSetup {
   copiesFolder: string

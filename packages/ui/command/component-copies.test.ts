@@ -12,7 +12,7 @@ import {
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, URL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import packageDetails from '../package.json' with { type: 'json' }
 import { listExports } from '../scripts/package-exports.ts'
@@ -20,24 +20,23 @@ import {
   copyComponents,
   listPublishedNames,
   planComponentCopies,
-} from './component-copies.mjs'
+} from './component-copies.ts'
 import {
   findComponentFile,
   listKnownComponentFiles,
   listVersions,
-} from './component-files.mjs'
+} from './component-files.ts'
 
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))
 const commandFile = fileURLToPath(
-  new URL('./add-component.mjs', import.meta.url),
+  new URL('./add-component.ts', import.meta.url),
 )
 
 const publishedNames = listPublishedNames()
 const require = createRequire(import.meta.url)
 
 // Node finds a file of this package the way an app does.
-/** @param {string} importName */
-function isPublished(importName) {
+function isPublished(importName: string) {
   try {
     require.resolve(importName)
 
@@ -60,24 +59,18 @@ afterEach(function removeApp() {
   rmSync(app, { recursive: true, force: true })
 })
 
-/**
- * @param {string} path
- * @param {string} content
- */
-function writeAppFile(path, content) {
+function writeAppFile(path: string, content: string) {
   const file = join(app, path)
 
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, content)
 }
 
-/** @param {string} fileName */
-function readComponent(fileName) {
+function readComponent(fileName: string) {
   return readFileSync(join(componentsFolder, fileName), 'utf8')
 }
 
-/** @param {...string} names */
-function add(...names) {
+function add(...names: string[]) {
   return copyComponents({
     names,
     sourceDirectory,
@@ -85,8 +78,7 @@ function add(...names) {
   })
 }
 
-/** @param {...string} words */
-function runTouchmade(...words) {
+function runTouchmade(...words: string[]) {
   return spawnSync(process.execPath, [commandFile, ...words], {
     cwd: app,
     encoding: 'utf8',
@@ -94,8 +86,7 @@ function runTouchmade(...words) {
 }
 
 // A component and its versions for one platform.
-/** @param {string} name */
-function listOwnFileNames(name) {
+function listOwnFileNames(name: string) {
   const folder = dirname(findComponentFile(name, sourceDirectory))
 
   return listVersions(folder, name).map(function readFileName(filePath) {
@@ -103,8 +94,7 @@ function listOwnFileNames(name) {
   })
 }
 
-/** @param {string} code */
-function listImportsOfPackage(code) {
+function listImportsOfPackage(code: string) {
   return code
     .split(" from '")
     .slice(1)
@@ -116,8 +106,7 @@ function listImportsOfPackage(code) {
     })
 }
 
-/** @param {string} name */
-function listCopies(name) {
+function listCopies(name: string) {
   return planComponentCopies({
     names: [name],
     sourceDirectory,

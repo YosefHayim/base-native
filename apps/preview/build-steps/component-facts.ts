@@ -3,11 +3,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { planOneFileEach } from '../../../packages/ui/command/component-copies.mjs'
+import { planOneFileEach } from '../../../packages/ui/command/component-copies.ts'
 import {
   needsSvg,
   pickComponentFile,
-} from '../../../packages/ui/command/component-files.mjs'
+} from '../../../packages/ui/command/component-files.ts'
 import type kitPackage from '../../../packages/ui/package.json'
 
 export const ADD_COMMAND = 'npx touchmade add '

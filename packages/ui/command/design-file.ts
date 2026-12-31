@@ -1,18 +1,11 @@
-import { readKitCode, settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
+import type { KitSettings } from './kit-code.ts'
+import { readKitCode, settingsOfEmptyCode, writeKitCode } from './kit-code.ts'
 
-/**
- * @import { KitSettings } from './kit-code.mjs'
- */
-
-/** @type {readonly ('corners' | 'density' | 'shadows')[]} */
-const LOOK_SETTINGS = ['corners', 'density', 'shadows']
-
-/** @type {readonly ('entrance' | 'numbers' | 'selection' | 'speed')[]} */
-const MOTION_SETTINGS = ['entrance', 'numbers', 'selection', 'speed']
+const LOOK_SETTINGS = ['corners', 'density', 'shadows'] as const
+const MOTION_SETTINGS = ['entrance', 'numbers', 'selection', 'speed'] as const
 
 // Writes kit/app-design.tsx: the design somebody chose, around the whole app.
-/** @param {KitSettings} settings */
-export function writeDesignFile(settings) {
+export function writeDesignFile(settings: KitSettings) {
   const imports = [
     "import type { ReactNode } from 'react'",
     "import { DesignProvider } from 'touchmade/design-provider'",
@@ -81,8 +74,7 @@ export function writeDesignFile(settings) {
 }
 
 // Only what isn't the usual look, so the file stays short.
-/** @param {KitSettings} settings */
-function listDesignLines(settings) {
+function listDesignLines(settings: KitSettings) {
   const { brand, font } = settings
   const lines = []
 
@@ -117,8 +109,7 @@ function listDesignLines(settings) {
 }
 
 // The settings that a design file was written for, or null.
-/** @param {string} designContent */
-export function readFirstSettings(designContent) {
+export function readFirstSettings(designContent: string) {
   const codeLine = designContent.split('\n').find(function hasCode(line) {
     return line.startsWith(DESIGN_CODE_NOTE)
   })
@@ -137,8 +128,7 @@ const DESIGN_CODE_NOTE = '// Made from the code '
 // A code needs a pick. With the same one, the same design has the same file.
 const ONLY_PICK = 'button'
 
-/** @type {readonly string[]} */
-export const HAPTICS_IMPORTS = [
+export const HAPTICS_IMPORTS: readonly string[] = [
   "import type { Feeling } from 'touchmade/vibration'",
   "import * as Haptics from 'expo-haptics'",
 ]

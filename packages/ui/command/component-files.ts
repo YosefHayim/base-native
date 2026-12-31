@@ -7,8 +7,7 @@ import { basename, dirname, join } from 'node:path'
 const FOLDER_OF_THE_APP_START = 'kit'
 
 // Also the folders inside others, such as buttons/press-movements.
-/** @param {string} sourceDirectory */
-export function listComponentFolders(sourceDirectory) {
+export function listComponentFolders(sourceDirectory: string) {
   return listFolders(sourceDirectory)
     .filter(function hasComponents(folder) {
       return folder != FOLDER_OF_THE_APP_START
@@ -24,8 +23,7 @@ export function listComponentFolders(sourceDirectory) {
     })
 }
 
-/** @param {string} directory */
-function listFolders(directory) {
+function listFolders(directory: string) {
   return readdirSync(directory, { withFileTypes: true })
     .filter(function isFolder(entry) {
       return entry.isDirectory()
@@ -36,11 +34,7 @@ function listFolders(directory) {
 }
 
 // No two components share a name, so the name finds the folder.
-/**
- * @param {string} name
- * @param {string} sourceDirectory
- */
-export function pickComponentFile(name, sourceDirectory) {
+export function pickComponentFile(name: string, sourceDirectory: string) {
   // A dot is only in the names of tests, web versions and paths. A Mac would
   // find "Button" too, and other computers would not.
   if (name.includes('.') || name != name.toLowerCase()) {
@@ -60,11 +54,7 @@ export function pickComponentFile(name, sourceDirectory) {
 }
 
 // For a name that has to be a component, such as one that was checked before.
-/**
- * @param {string} name
- * @param {string} sourceDirectory
- */
-export function findComponentFile(name, sourceDirectory) {
+export function findComponentFile(name: string, sourceDirectory: string) {
   const componentFile = pickComponentFile(name, sourceDirectory)
 
   if (componentFile == null) {
@@ -75,11 +65,7 @@ export function findComponentFile(name, sourceDirectory) {
 }
 
 // A file and its versions for one platform.
-/**
- * @param {string} directory
- * @param {string} importPath
- */
-export function listVersions(directory, importPath) {
+export function listVersions(directory: string, importPath: string) {
   const candidates = [
     join(directory, `${importPath}.tsx`),
     join(directory, `${importPath}.ts`),
@@ -96,8 +82,7 @@ const WORDS_BEFORE_A_PATH = ["from '", "declare module '"]
 
 // "import { Button } from '../buttons/button'" gives "../buttons/button", and a
 // line that names no other file of the kit gives null.
-/** @param {string} line */
-export function readRelativeImport(line) {
+export function readRelativeImport(line: string) {
   const wordsBefore = WORDS_BEFORE_A_PATH.find(function isInLine(words) {
     return line.includes(`${words}.`)
   })
@@ -117,8 +102,7 @@ export function readRelativeImport(line) {
   return importPath ?? null
 }
 
-/** @param {string} filePath */
-export function listRelativeImports(filePath) {
+export function listRelativeImports(filePath: string) {
   const lines = readFileSync(filePath, 'utf8').split('\n')
 
   return lines.map(readRelativeImport).filter(function isImport(importPath) {
@@ -127,11 +111,7 @@ export function listRelativeImports(filePath) {
 }
 
 // The file of a component and every file it needs. Null for an unknown name.
-/**
- * @param {string} sourceDirectory
- * @param {string} name
- */
-export function listComponentFiles(sourceDirectory, name) {
+export function listComponentFiles(sourceDirectory: string, name: string) {
   const firstFile = pickComponentFile(name, sourceDirectory)
 
   if (firstFile == null) {
@@ -155,11 +135,7 @@ export function listComponentFiles(sourceDirectory, name) {
 }
 
 // The same files, for a name that has to be a component.
-/**
- * @param {string} sourceDirectory
- * @param {string} name
- */
-export function listKnownComponentFiles(sourceDirectory, name) {
+export function listKnownComponentFiles(sourceDirectory: string, name: string) {
   const files = listComponentFiles(sourceDirectory, name)
 
   if (files == null) {
@@ -169,11 +145,7 @@ export function listKnownComponentFiles(sourceDirectory, name) {
   return files
 }
 
-/**
- * @param {string} sourceDirectory
- * @param {string} name
- */
-export function needsSvg(sourceDirectory, name) {
+export function needsSvg(sourceDirectory: string, name: string) {
   const files = listKnownComponentFiles(sourceDirectory, name)
 
   return files.some(function drawsWithSvg(filePath) {
@@ -181,8 +153,7 @@ export function needsSvg(sourceDirectory, name) {
   })
 }
 
-/** @param {string} path */
-export function readComponentName(path) {
+export function readComponentName(path: string) {
   const [componentName] = basename(path).split('.')
 
   return componentName ?? ''

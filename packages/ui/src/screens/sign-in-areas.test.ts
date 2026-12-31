@@ -13,7 +13,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 
 const commandFile = fileURLToPath(
-  new URL('../../command/add-component.mjs', import.meta.url),
+  new URL('../../command/add-component.ts', import.meta.url),
 )
 
 let app = ''

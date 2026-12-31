@@ -1,7 +1,6 @@
 // Every choice a kit code can hold. A code only holds the place of a choice in
 // this list, so a line never moves and never goes away. New ones go to the end.
-/** @type {readonly string[]} */
-export const kitChoices = [
+export const kitChoices: readonly string[] = [
   'corners:square',
   'corners:round',
   'density:compact',

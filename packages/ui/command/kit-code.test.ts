@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, test } from 'vitest'
 
-import { listPublishedNames } from './component-copies.mjs'
-import { kitChoices } from './kit-choices.mjs'
-import { readKitCode, settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
+import { listPublishedNames } from './component-copies.ts'
+import { kitChoices } from './kit-choices.ts'
+import { readKitCode, settingsOfEmptyCode, writeKitCode } from './kit-code.ts'
 
 const shopKit = {
   settings: {
@@ -41,7 +41,7 @@ function hasAPlaceForEveryComponent() {
     },
   )
 
-  // A new component? Add it to the end of kit-choices.mjs.
+  // A new component? Add it to the end of kit-choices.ts.
   expect(namesWithoutPlace).toEqual([])
 }
 

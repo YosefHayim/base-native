@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
+import { URL } from 'node:url'
 import { expect, test } from 'vitest'
 
-import { isSameCode } from './same-code.mjs'
+import { isSameCode } from './same-code.ts'
 
 const kitButton = new URL('../src/buttons/button.tsx', import.meta.url)
 

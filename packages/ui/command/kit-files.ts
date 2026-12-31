@@ -1,14 +1,15 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, posix } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, URL } from 'node:url'
 
-import { writePackagePath } from './component-copies.mjs'
-import { findComponentFile } from './component-files.mjs'
-import { readFirstSettings, writeDesignFile } from './design-file.mjs'
-import { kitComponents, kitScreens } from './kit-list.mjs'
-import { writePickedFile } from './picked-file.mjs'
-import { listRouteFiles } from './route-files.mjs'
-import { isSameCode } from './same-code.mjs'
+import { writePackagePath } from './component-copies.ts'
+import { findComponentFile } from './component-files.ts'
+import { readFirstSettings, writeDesignFile } from './design-file.ts'
+import type { Kit } from './kit-code.ts'
+import { kitComponents, kitScreens } from './kit-list.ts'
+import { writePickedFile } from './picked-file.ts'
+import { listRouteFiles } from './route-files.ts'
+import { isSameCode } from './same-code.ts'
 
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))
 const templateFolder = join(sourceDirectory, 'kit')
@@ -19,55 +20,44 @@ const KIT_FOLDER = 'kit'
 export const DESIGN_FILE = 'kit/app-design.tsx'
 export const PICKED_FILE = 'kit/picked.ts'
 
-/**
- * @import { Kit } from './kit-code.mjs'
- */
+interface KitFile {
+  path: string
+  content: string
+  // The list of picks that also holds what was there before.
+  isJoined?: boolean
+}
 
-/**
- * @typedef {object} KitFile
- * @property {string} path
- * @property {string} content
- * @property {boolean} [isJoined] The list of picks that also holds what was
- *   there before.
- */
+export interface KitPlan {
+  files: KitFile[]
+  componentNames: string[]
+  picksWithoutExample: string[]
+}
 
-/**
- * @typedef {object} KitPlan
- * @property {KitFile[]} files
- * @property {string[]} componentNames
- * @property {string[]} picksWithoutExample
- */
+// Where an app keeps the components.
+export interface ComponentsOfApp {
+  componentsFolder: string
+  copiesEveryPart: boolean
+}
 
-/**
- * Where an app keeps the components.
- *
- * @typedef {object} ComponentsOfApp
- * @property {string} componentsFolder
- * @property {boolean} copiesEveryPart
- */
+interface CopiedComponents extends ComponentsOfApp {
+  copiedNames: readonly string[]
+}
 
-/**
- * @typedef {ComponentsOfApp & { copiedNames: readonly string[] }} CopiedComponents
- */
+interface KitToPlan extends ComponentsOfApp {
+  kit: Kit
+  routesFolder: string | null
+  isNewApp: boolean
+}
 
 // Everything a kit adds to an app, as { path, content }, and the names of the
 // components those files need. Nothing is written here.
-/**
- * @param {object} planned
- * @param {Kit} planned.kit
- * @param {string | null} planned.routesFolder
- * @param {boolean} planned.isNewApp
- * @param {string} planned.componentsFolder
- * @param {boolean} planned.copiesEveryPart
- * @returns {KitPlan}
- */
 export function planKitFiles({
   kit,
   routesFolder,
   isNewApp,
   componentsFolder,
   copiesEveryPart,
-}) {
+}: KitToPlan): KitPlan {
   const files = [
     { path: DESIGN_FILE, content: writeDesignFile(kit.settings) },
     { path: PICKED_FILE, content: writePickedFile(kit.picks) },
@@ -114,8 +104,7 @@ export function planKitFiles({
 }
 
 // The files of the kit import each other, and each one is added once.
-/** @param {readonly KitFile[]} firstFiles */
-function addTemplates(firstFiles) {
+function addTemplates(firstFiles: readonly KitFile[]) {
   const files = [...firstFiles]
 
   // Files that are added on the way are visited too.
@@ -134,8 +123,7 @@ function addTemplates(firstFiles) {
   return files
 }
 
-/** @param {KitFile} file */
-function listImportedKitFiles({ path, content }) {
+function listImportedKitFiles({ path, content }: KitFile) {
   return listImports(content)
     .map(function readPath(importName) {
       if (importName.startsWith('#kit/')) {
@@ -154,8 +142,7 @@ function listImportedKitFiles({ path, content }) {
     .map(addFileEnding)
 }
 
-/** @param {string} importedPath */
-function addFileEnding(importedPath) {
+function addFileEnding(importedPath: string) {
   // The command writes these two itself, so they are no template.
   if (importedPath == 'kit/picked') {
     return PICKED_FILE
@@ -172,19 +159,16 @@ function addFileEnding(importedPath) {
   return `${importedPath}.ts`
 }
 
-/** @param {string} path */
-function findTemplate(path) {
+function findTemplate(path: string) {
   return join(templateFolder, path.replace(`${KIT_FOLDER}/`, ''))
 }
 
-/** @param {string} path */
-function readTemplate(path) {
+function readTemplate(path: string) {
   return readFileSync(findTemplate(path), 'utf8')
 }
 
 // The kit writes every import with single quotes: from 'touchmade/button'
-/** @param {string} content */
-function listImports(content) {
+function listImports(content: string) {
   const partsAfterFrom = content.split(" from '").slice(1)
 
   return partsAfterFrom.map(function readImportName(part) {
@@ -192,18 +176,13 @@ function listImports(content) {
   })
 }
 
-/** @param {string} importName */
-function isKitComponent(importName) {
+function isKitComponent(importName: string) {
   return importName.startsWith('touchmade/')
 }
 
 // The templates import touchmade/button and #kit/picked. In the app a copied
 // component is a file, and every import says the way to it.
-/**
- * @param {KitFile} file
- * @param {CopiedComponents} copies
- */
-function connectImports({ path, content }, copies) {
+function connectImports({ path, content }: KitFile, copies: CopiedComponents) {
   const kitFolder = writeWay(path, KIT_FOLDER)
   let connectedContent = content.replaceAll(
     " from '#kit/",
@@ -222,13 +201,13 @@ function connectImports({ path, content }, copies) {
   return { path, content: connectedContent }
 }
 
-/**
- * @param {object} imported
- * @param {string} imported.path
- * @param {string} imported.importName
- * @param {CopiedComponents} imported.copies
- */
-function findPlaceOfComponent({ path, importName, copies }) {
+interface ImportedComponent {
+  path: string
+  importName: string
+  copies: CopiedComponents
+}
+
+function findPlaceOfComponent({ path, importName, copies }: ImportedComponent) {
   const name = importName.replace('touchmade/', '')
   const wayToComponents = writeWay(path, copies.componentsFolder)
 
@@ -248,11 +227,10 @@ function findPlaceOfComponent({ path, importName, copies }) {
 }
 
 // Whether a design file is still what the command wrote, for whatever code.
-/**
- * @param {string} designContent
- * @param {ComponentsOfApp} copies
- */
-export function isUntouchedDesign(designContent, copies) {
+export function isUntouchedDesign(
+  designContent: string,
+  copies: ComponentsOfApp,
+) {
   const firstSettings = readFirstSettings(designContent)
 
   if (firstSettings == null) {
@@ -267,11 +245,7 @@ export function isUntouchedDesign(designContent, copies) {
   return isSameCode(designContent, firstFile.content)
 }
 
-/**
- * @param {string} path
- * @param {string} folder
- */
-function writeWay(path, folder) {
+function writeWay(path: string, folder: string) {
   const way = posix.relative(posix.dirname(path), folder)
 
   if (way.startsWith('.')) {

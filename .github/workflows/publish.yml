@@ -59,6 +59,13 @@ jobs:
 
       - run: pnpm test
 
+      # Packing compiles the npx command, and so does publishing.
+      - name: The npx command works from the packed kit
+        run: |
+          npm pack ./packages/ui --pack-destination "$RUNNER_TEMP"
+          export TOUCHMADE_PACKAGE=$(ls "$RUNNER_TEMP"/touchmade-*.tgz)
+          pnpm --filter preview exec vitest run --config new-app/vitest.config.mts packed-command.test
+
       - name: Publish touchmade
         working-directory: packages/ui
         run: npm publish --access public
