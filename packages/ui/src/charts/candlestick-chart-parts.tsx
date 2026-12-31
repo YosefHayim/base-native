@@ -30,6 +30,7 @@ import {
   writeChange,
 } from './candlestick-chart-candles'
 import { type CandlestickWords, englishWords } from './candlestick-chart-words'
+import { writeKnownAmount } from './chart-amounts'
 import {
   LevelLines,
   PLOT_PAD,
@@ -71,8 +72,8 @@ export function useCandlestickChart(
     label,
     days,
     span,
-    formatValue = String,
-    formatVolume = writeShortAmount,
+    formatValue: formatPrice = String,
+    formatVolume: formatSoldAmount = writeShortAmount,
     risingColor,
     fallingColor,
   } = settings
@@ -107,6 +108,14 @@ export function useCandlestickChart(
     pad: PLOT_PAD,
     peak: scale.peak,
     floor: scale.floor,
+  }
+
+  function formatValue(price: number) {
+    return writeKnownAmount(price, formatPrice)
+  }
+
+  function formatVolume(volume: number) {
+    return writeKnownAmount(volume, formatSoldAmount)
   }
 
   function writeDay(slot: number) {
@@ -363,12 +372,13 @@ export function CandlestickReadingLines({
     start: Math.floor(center),
     height: size.height + chart.volumeHeight,
   }
+  const hasLevel = Number.isFinite(shownDay.close)
   const level = { top: readAmountY(shownDay.close, size) }
 
   return (
     <View aria-hidden={true} style={[StyleSheet.absoluteFill, style]}>
       <View style={[uprightStyle, upright]} />
-      <View style={[levelStyle, level]} />
+      {hasLevel && <View style={[levelStyle, level]} />}
     </View>
   )
 }

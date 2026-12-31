@@ -22,6 +22,7 @@ export interface AlertProps {
 interface AlertBoxProps {
   variant: AlertVariant
   entrance: EntrancePreset | undefined
+  place: StyleProp<ViewStyle>
   children: ReactNode
 }
 
@@ -33,9 +34,14 @@ interface AlertSurfaceProps {
 // A View does not pass color down to its text.
 const SharedAlertVariant = createContext<AlertVariant>('default')
 
-export function AlertBox({ variant, entrance, children }: AlertBoxProps) {
+export function AlertBox({
+  variant,
+  entrance,
+  place,
+  children,
+}: AlertBoxProps) {
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedAlertVariant value={variant}>{children}</SharedAlertVariant>
     </Entrance>
   )

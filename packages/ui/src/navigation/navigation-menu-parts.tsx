@@ -21,6 +21,7 @@ import {
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useRowHeight } from '../hooks/use-row-height'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from '../overlays/floating-panel'
 import {
   followTriggerKeys,
@@ -181,10 +182,12 @@ export function MenuRoot({
     toggleSection,
   }
 
+  const { place, look } = splitPlace(style)
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedNavigationMenu value={sharedMenu}>
-        <View style={style}>
+        <View style={look}>
           {children}
           {viewport && viewportPanel}
         </View>

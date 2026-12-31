@@ -1,3 +1,5 @@
+import { writeKnownAmount } from './chart-amounts'
+
 export interface ActivityGaugeRing {
   amount: number
   label: string
@@ -23,7 +25,7 @@ const TURN_OF_A_FULL_RING = 0.75
 
 // 0 is nothing yet, and 1 is reached. More than reached stays 1.
 export function readPortion({ amount, maximum }: ActivityGaugeRing): number {
-  if (maximum <= 0) {
+  if (maximum <= 0 || Number.isFinite(amount) == false) {
     return 0
   }
 
@@ -72,7 +74,7 @@ export function writeRingDash(radius: number, portion: number): string {
 }
 
 export function writeAmount({ amount, maximum }: ActivityGaugeRing): string {
-  return `${amount} / ${maximum}`
+  return `${writeKnownAmount(amount, String)} / ${maximum}`
 }
 
 // A screen reader hears the gauge as one picture with all its numbers.

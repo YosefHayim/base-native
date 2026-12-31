@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from './text'
 
 interface KbdProps {
@@ -28,9 +29,11 @@ function KbdLabel({ children }: KbdProps) {
 export function Kbd({ children, style, entrance }: KbdProps) {
   const styles = useStyles(createStyles)
 
+  const { place, look } = splitPlace(style, styles.keycap)
+
   return (
-    <Entrance preset={entrance}>
-      <View style={[styles.keycap, style]}>
+    <Entrance preset={entrance} style={place}>
+      <View style={look}>
         <KbdLabel>{children}</KbdLabel>
       </View>
     </Entrance>

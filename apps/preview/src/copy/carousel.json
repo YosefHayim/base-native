@@ -82,7 +82,7 @@
     {
       "name": "CarouselDots labels",
       "kind": "readonly string[]",
-      "notes": "One name per slide; the open one is shown. Required."
+      "notes": "One name per slide; the open one is shown. Two slides may have the same name. Required."
     },
     {
       "name": "CarouselDots style",

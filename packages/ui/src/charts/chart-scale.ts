@@ -1,4 +1,5 @@
 import { type GlideChange, mixNumbers } from '../hooks/use-glide'
+import { readDrawnRange } from './chart-stack'
 
 export interface ChartReading {
   label: string
@@ -38,6 +39,8 @@ export interface ChartTick {
 }
 
 export interface ChartScale {
+  // Below zero when something was lost.
+  floor: number
   peak: number
   ticks: readonly ChartTick[]
 }
@@ -81,42 +84,18 @@ export function listAmounts(series: readonly ChartSeries[]): number[][] {
   })
 }
 
-export function sumOfSlot(amounts: SeriesAmounts, slot: number): number {
-  let sum = 0
-
-  for (const seriesAmounts of amounts) {
-    sum += seriesAmounts[slot] ?? 0
-  }
-
-  return sum
-}
-
 export function readPeak(
   series: readonly ChartSeries[],
   type: ChartType,
 ): number {
-  const amounts = listAmounts(series)
-  let tops = amounts.flat()
-
-  if (type == 'stacked') {
-    tops = listLabels(series).map(function addUpSlot(_label, slot) {
-      return sumOfSlot(amounts, slot)
-    })
-  }
-
-  let peak = 0
-
-  // Math.max(...tops) fails with a very long history.
-  for (const top of tops) {
-    peak = Math.max(peak, top)
-  }
+  const { highest } = readDrawnRange(listAmounts(series), type == 'stacked')
 
   // A chart full of zeros still needs a scale.
-  if (peak == 0) {
+  if (highest == 0) {
     return 1
   }
 
-  return peak
+  return highest
 }
 
 export function describeScale(peak: number): ChartScale {
@@ -126,7 +105,7 @@ export function describeScale(peak: number): ChartScale {
     return { amount, strength: 1 }
   })
 
-  return { peak, ticks }
+  return { floor: 0, peak, ticks }
 }
 
 // Old numbers move with the scale and fade, new ones arrive with it.
@@ -154,6 +133,7 @@ export function mixScales({
     })
 
   return {
+    floor: mixNumbers({ from: from.floor, to: to.floor, share }),
     peak: mixNumbers({ from: from.peak, to: to.peak, share }),
     ticks: [...knownTicks, ...arrivingTicks],
   }

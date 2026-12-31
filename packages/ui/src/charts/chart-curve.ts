@@ -3,6 +3,31 @@ export interface ChartPoint {
   y: number
 }
 
+export function hasKnownHeight({ y }: ChartPoint): boolean {
+  return Number.isFinite(y)
+}
+
+// A line ends before an amount that nobody knows, and starts again after it.
+export function splitAtGaps(points: readonly ChartPoint[]): ChartPoint[][] {
+  const pieces: ChartPoint[][] = []
+  let piece: ChartPoint[] = []
+
+  for (const point of points) {
+    if (hasKnownHeight(point)) {
+      piece.push(point)
+    } else {
+      pieces.push(piece)
+      piece = []
+    }
+  }
+
+  pieces.push(piece)
+
+  return pieces.filter(function hasPoints({ length }) {
+    return length > 0
+  })
+}
+
 // The slope of the curve at every amount, when the amounts stand one step
 // apart. It never swings past a true amount: at a peak the curve lies flat.
 export function readSlopes(amounts: readonly number[]): number[] {

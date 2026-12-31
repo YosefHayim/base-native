@@ -5,6 +5,12 @@ import { readBarGrowth } from './chart-places'
 import { describeRangeScale } from './chart-range'
 import { type PlotSize, readAmountY, type SeriesAmounts } from './chart-scale'
 import {
+  type AmountRange,
+  readDrawnRange,
+  readStackStart,
+  sumStack,
+} from './chart-stack'
+import {
   type ChartWindow,
   guessWidth,
   isSlotInSight,
@@ -45,11 +51,6 @@ export interface GroupBar extends DrawnBox {
   slot: number
 }
 
-export interface BarsRange {
-  lowest: number
-  highest: number
-}
-
 interface RangeRequest {
   amounts: SeriesAmounts
   shownWindow: ChartWindow
@@ -76,7 +77,7 @@ export function readBarsRange({
   amounts,
   shownWindow,
   isStacked,
-}: RangeRequest): BarsRange {
+}: RangeRequest): AmountRange {
   const shownAmounts = amounts.map(function keepShown(seriesAmounts) {
     return seriesAmounts.slice(
       shownWindow.first,
@@ -84,30 +85,11 @@ export function readBarsRange({
     )
   })
 
-  let ends = shownAmounts.flat()
-
-  if (isStacked) {
-    ends = listStacks(shownAmounts, shownWindow.count).flatMap(
-      function readStackEnds({ above, below }) {
-        return [above, below]
-      },
-    )
-  }
-
-  let lowest = 0
-  let highest = 0
-
-  // Math.min(...ends) fails with a very long list.
-  for (const end of ends) {
-    lowest = Math.min(lowest, end)
-    highest = Math.max(highest, end)
-  }
-
-  return { lowest, highest }
+  return readDrawnRange(shownAmounts, isStacked)
 }
 
 export function describeBarsScale(
-  { lowest, highest }: BarsRange,
+  { lowest, highest }: AmountRange,
   isNamed: boolean,
 ) {
   // A chart full of zeros still needs a scale.
@@ -125,34 +107,6 @@ export function describeBarsScale(
   return describeRangeScale({ lowest, highest })
 }
 
-interface Stack {
-  above: number
-  below: number
-}
-
-// What was earned stacks up from zero, what was lost stacks down from it.
-export function sumStack(amounts: SeriesAmounts, slot: number): Stack {
-  let above = 0
-  let below = 0
-
-  for (const seriesAmounts of amounts) {
-    const amount = seriesAmounts[slot] ?? 0
-
-    above += Math.max(0, amount)
-    below += Math.min(0, amount)
-  }
-
-  return { above, below }
-}
-
-export function listStacks(amounts: SeriesAmounts, slotCount: number): Stack[] {
-  const slots = Array.from({ length: slotCount }).keys()
-
-  return Array.from(slots, function sumSlot(slot) {
-    return sumStack(amounts, slot)
-  })
-}
-
 interface StackSum {
   side: 'above' | 'below'
   amount: number
@@ -163,6 +117,13 @@ interface StackSum {
 export function listStackSums(amounts: SeriesAmounts, slot: number) {
   const { above, below } = sumStack(amounts, slot)
   const sums: StackSum[] = []
+  const hasKnownAmount = amounts.some(function isKnown(seriesAmounts) {
+    return Number.isFinite(seriesAmounts[slot])
+  })
+
+  if (hasKnownAmount == false) {
+    return sums
+  }
 
   if (above > 0 || below == 0) {
     sums.push({ side: 'above', amount: above })
@@ -242,7 +203,10 @@ export function placeGroupedBars({
     const bars: GroupBar[] = []
 
     for (const [slot, amount] of seriesAmounts.entries()) {
-      if (isSlotInSight(slot, shownWindow) == false) {
+      const isDrawn =
+        isSlotInSight(slot, shownWindow) && Number.isFinite(amount)
+
+      if (isDrawn == false) {
         continue
       }
 
@@ -272,20 +236,6 @@ export function placeGroupedBars({
 
     return bars
   })
-}
-
-function readStackStart(
-  seriesBelow: SeriesAmounts,
-  slot: number,
-  amount: number,
-): number {
-  const { above, below } = sumStack(seriesBelow, slot)
-
-  if (amount < 0) {
-    return below
-  }
-
-  return above
 }
 
 // Only when the longest amount fits over every bar.

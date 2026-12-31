@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
+import { writeKnownAmount } from './chart-amounts'
 import { SIDE_COLUMN_WIDTH } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { ChartSeries } from './chart-scale'
@@ -46,7 +47,7 @@ export function GroupedBarsLegend({
 
               {reading != null && (
                 <Text numberOfLines={1} style={styles.amount}>
-                  {formatValue(reading.amount)}
+                  {writeKnownAmount(reading.amount, formatValue)}
                 </Text>
               )}
             </View>

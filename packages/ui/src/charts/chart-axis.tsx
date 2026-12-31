@@ -6,6 +6,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CrossFade } from '../motion/cross-fade'
 import { Text } from '../words-and-labels/text'
 import {
+  type ChartAxis,
   type ChartScale,
   type ChartSeries,
   type ChartTick,
@@ -43,6 +44,11 @@ interface AxisProps {
 interface GridProps extends AxisProps {
   // Instead of the grid line of the kit.
   lineStyle?: StyleProp<ViewStyle>
+}
+
+interface ZeroLineProps {
+  axis: ChartAxis
+  size: PlotSize
 }
 
 interface LabelsProps {
@@ -152,6 +158,27 @@ export function UprightLines({ scale, size, lineStyle }: GridProps) {
   )
 }
 
+// Where gains and losses part.
+export function ZeroLine({ axis, size }: ZeroLineProps) {
+  const styles = useStyles(createStyles)
+
+  if (axis == 'horizontal') {
+    const start = writePercent(readShare(0, size))
+
+    return (
+      <View style={styles.insidePads}>
+        <View style={[styles.uprightLine, styles.zeroLine, { start }]} />
+      </View>
+    )
+  }
+
+  return (
+    <View
+      style={[styles.levelLine, styles.zeroLine, { top: readAmountY(0, size) }]}
+    />
+  )
+}
+
 export function TickRow({ scale, size }: AxisProps) {
   const styles = useStyles(createStyles)
 
@@ -206,9 +233,10 @@ export function LabelRow({ labels, plotWidth }: LabelsProps) {
       {labels.map(function showLabel(label, slot) {
         // A narrow plot names every second place, each across two slots.
         const isNamed = isCrowded == false || slot % 2 == 0
+        const slotName = `slot-${slot}`
 
         return (
-          <View key={label} style={styles.labelSlot}>
+          <View key={slotName} style={styles.labelSlot}>
             {isNamed && (
               <Text
                 style={[
@@ -236,9 +264,11 @@ export function SideLabels({ labels }: Pick<LabelsProps, 'labels'>) {
       style={styles.sideColumn}
     >
       <View style={styles.sideLabels}>
-        {labels.map(function showLabel(label) {
+        {labels.map(function showLabel(label, slot) {
+          const slotName = `slot-${slot}`
+
           return (
-            <View key={label} style={styles.sideLabelSlot}>
+            <View key={slotName} style={styles.sideLabelSlot}>
               <Text style={styles.sideLabel}>{label}</Text>
             </View>
           )
@@ -308,6 +338,9 @@ function createStyles(design: Design) {
       bottom: 0,
       width: 1,
       backgroundColor: design.border,
+    },
+    zeroLine: {
+      backgroundColor: design.mutedForeground,
     },
     labelRow: {
       flexDirection: 'row',

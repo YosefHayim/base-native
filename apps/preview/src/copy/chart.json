@@ -296,7 +296,7 @@
     {
       "name": "Chart series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Named sets of labelled amounts. All of them share the labels of the first. Each may have its own color. Required."
+      "notes": "Named sets of labelled amounts. All of them share the labels of the first. Each may have its own color. An amount below zero hangs below a zero line, and NaN leaves a gap. Required."
     },
     {
       "name": "Chart type",

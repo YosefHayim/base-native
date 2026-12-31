@@ -14,6 +14,7 @@ import { useSpokenLabel } from '../fields/field-words'
 import { useArrowKeys } from '../hooks/use-arrow-keys'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
 import { Text } from '../words-and-labels/text'
 import { ONLY_SHOWN } from './only-shown'
@@ -111,8 +112,10 @@ export function RadioGroupBox({
     selectedChoice,
   }
 
+  const { place, look } = splitPlace(style)
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedSelection value={selection}>
         <TravellingMarkRoom
           accessibilityLabel={spokenLabel}
@@ -123,7 +126,7 @@ export function RadioGroupBox({
           markStyle={travellingDotStyle}
           radius={design.switchThumb / 4}
           ref={groupRef}
-          style={style}
+          style={look}
         >
           {children}
         </TravellingMarkRoom>

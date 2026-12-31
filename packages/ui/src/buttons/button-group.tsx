@@ -8,6 +8,7 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 import {
   areAllGroupParts,
@@ -56,9 +57,11 @@ export function ButtonGroup({
   })
 
   if (isJoinable == false) {
+    const { place, look } = splitPlace(style, direction)
+
     return (
-      <Entrance preset={entrance}>
-        <View style={[direction, style]}>{children}</View>
+      <Entrance preset={entrance} style={place}>
+        <View style={look}>{children}</View>
       </Entrance>
     )
   }
@@ -73,9 +76,11 @@ export function ButtonGroup({
     lineAboveStyle: styles.lineAbove,
   })
 
+  const { place, look } = splitPlace(style, [styles.group, direction])
+
   return (
-    <Entrance preset={entrance}>
-      <View style={[styles.group, direction, style]}>{joinedChildren}</View>
+    <Entrance preset={entrance} style={place}>
+      <View style={look}>{joinedChildren}</View>
     </Entrance>
   )
 }

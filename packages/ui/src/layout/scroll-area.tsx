@@ -10,6 +10,7 @@ import {
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 
 type ScrollBarOrientation = 'vertical' | 'horizontal'
 
@@ -35,9 +36,11 @@ export function ScrollArea({
 }: ScrollAreaProps) {
   const styles = useStyles(createStyles)
 
+  const { place, look } = splitPlace(style, styles.row)
+
   return (
-    <Entrance preset={entrance}>
-      <View style={[styles.row, style]}>
+    <Entrance preset={entrance} style={place}>
+      <View style={look}>
         <ScrollView
           keyboardShouldPersistTaps={keyboardShouldPersistTaps}
           showsVerticalScrollIndicator

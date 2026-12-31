@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
+import { keepKnownAmounts } from '../charts/chart-amounts'
 import type { ChartType, PlotSize } from '../charts/chart-scale'
 import { ChartShape } from '../charts/chart-shape'
 import { CHANGE_MILLISECONDS } from '../hooks/use-glide'
@@ -80,10 +81,15 @@ export function readShares(
   amounts: readonly number[],
   type: MetricChartType,
 ): number[] {
-  const lowest = Math.min(...amounts)
-  const span = Math.max(...amounts) - lowest
+  const knownAmounts = keepKnownAmounts(amounts)
+  const lowest = Math.min(...knownAmounts)
+  const span = Math.max(...knownAmounts) - lowest
 
   return amounts.map(function readShare(amount) {
+    if (Number.isFinite(amount) == false) {
+      return Number.NaN
+    }
+
     if (span == 0) {
       return 0.5
     }

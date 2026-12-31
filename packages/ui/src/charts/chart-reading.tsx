@@ -16,6 +16,7 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
+import { writeKnownAmount } from './chart-amounts'
 import { placeBesideLine, readRoom } from './chart-places'
 import {
   type ChartAxis,
@@ -240,7 +241,7 @@ export function ChartReadingMark({
                   {oneSeries.name}
                 </Text>
                 <Text numberOfLines={1} style={styles.amount}>
-                  {formatValue(reading.amount)}
+                  {writeKnownAmount(reading.amount, formatValue)}
                 </Text>
               </View>
             )
@@ -268,7 +269,9 @@ export function writeReading(
     const reading = oneSeries.readings[slot]
 
     if (reading != null) {
-      amounts.push(`${oneSeries.name} ${formatValue(reading.amount)}`)
+      amounts.push(
+        `${oneSeries.name} ${writeKnownAmount(reading.amount, formatValue)}`,
+      )
     }
   }
 

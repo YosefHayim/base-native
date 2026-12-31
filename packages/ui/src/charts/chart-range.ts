@@ -1,15 +1,18 @@
-import { type GlideChange, mixNumbers } from '../hooks/use-glide'
-import { type ChartScale, mixScales } from './chart-scale'
+import type { GlideChange } from '../hooks/use-glide'
+import {
+  type ChartScale,
+  type ChartSeries,
+  type ChartType,
+  describeScale,
+  listAmounts,
+  mixScales,
+  readPeak,
+} from './chart-scale'
+import { type AmountRange, readDrawnRange } from './chart-stack'
 
 // A scale that may start anywhere: below zero, or close under a price.
 export interface RangeScale extends ChartScale {
-  floor: number
   step: number
-}
-
-interface AmountRange {
-  lowest: number
-  highest: number
 }
 
 interface AmountUnit {
@@ -33,6 +36,21 @@ const AMOUNT_UNITS: readonly AmountUnit[] = [
 ]
 
 const PLAIN_UNIT: AmountUnit = { size: 1, sign: '', startsAt: 0 }
+
+// From zero to the highest amount. When something was lost, the scale starts at
+// a round number below zero.
+export function describeChartScale(
+  series: readonly ChartSeries[],
+  type: ChartType,
+): ChartScale {
+  const drawnRange = readDrawnRange(listAmounts(series), type == 'stacked')
+
+  if (drawnRange.lowest < 0) {
+    return describeRangeScale(drawnRange)
+  }
+
+  return describeScale(readPeak(series, type))
+}
 
 // Ends on round numbers that enclose every amount.
 export function describeRangeScale(range: AmountRange): RangeScale {
@@ -106,11 +124,7 @@ export function mixRangeScales({
 }: GlideChange<RangeScale>): RangeScale {
   const mixedScale = mixScales({ from, to, share })
 
-  return {
-    ...mixedScale,
-    floor: mixNumbers({ from: from.floor, to: to.floor, share }),
-    step: to.step,
-  }
+  return { ...mixedScale, step: to.step }
 }
 
 // Every number beside a plot has the same unit and the same decimals.

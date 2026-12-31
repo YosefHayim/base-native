@@ -33,7 +33,8 @@ export function PullToRefresh({ style, ...settings }: PullToRefreshProps) {
     <PullBox
       {...settings}
       readyDistance={PULL_READY_DISTANCE}
-      boxStyle={[styles.clip, style]}
+      boxStyle={styles.clip}
+      style={style}
       columnStyle={styles.column}
       openColumnStyle={styles.columnOpen}
       header={

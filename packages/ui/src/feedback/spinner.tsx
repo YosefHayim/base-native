@@ -7,6 +7,7 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 import { SpinnerStatus, TurningArc } from './spinner-parts'
 
@@ -46,9 +47,11 @@ export function Spinner({
     )
   }
 
+  const { place, look } = splitPlace(style, styles.beside)
+
   return (
-    <Entrance preset={entrance}>
-      <SpinnerStatus label={label} style={[styles.beside, style]}>
+    <Entrance preset={entrance} style={place}>
+      <SpinnerStatus label={label} style={look}>
         {arc}
         <Text style={styles.label}>{label}</Text>
       </SpinnerStatus>
