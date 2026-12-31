@@ -56,10 +56,21 @@ export function QrSquares({
   const timeScale = useTimeScale()
   const [restingCode, setRestingCode] = useState<ShownCode>({ text, modules })
   const [move, setMove] = useState<CodeMove | null>(null)
-  const goal = move?.goal ?? restingCode
 
-  if (goal.text != text) {
-    setMove(startMove(move, goal, { text, modules }))
+  if (move == null && restingCode.text != text) {
+    setMove(startMove(restingCode, { text, modules }))
+  }
+
+  // Dining room, Garden and quickly Dining room again: the squares turn around
+  // where they are. A third code has to wait until they rest, or they would jump.
+  if (move != null && move.goal.text != text) {
+    const turnedGoal = [move.from, move.to].find(function isChosen(code) {
+      return code.text == text
+    })
+
+    if (turnedGoal != null) {
+      setMove({ ...move, goal: turnedGoal })
+    }
   }
 
   useEffect(
@@ -182,25 +193,11 @@ function SquarePicture({
   )
 }
 
-// Dining room, Garden and quickly Dining room again: the squares turn around
-// where they are, and with one more press they turn around once more.
-function startMove(
-  lastMove: CodeMove | null,
-  shownCode: ShownCode,
-  nextCode: ShownCode,
-): CodeMove {
-  if (lastMove != null && lastMove.from.text == nextCode.text) {
-    return { ...lastMove, goal: lastMove.from }
-  }
-
-  if (lastMove != null && lastMove.to.text == nextCode.text) {
-    return { ...lastMove, goal: lastMove.to }
-  }
-
+function startMove(restingCode: ShownCode, nextCode: ShownCode): CodeMove {
   return {
-    from: shownCode,
+    from: restingCode,
     to: nextCode,
-    change: planQrChange(shownCode.modules, nextCode.modules),
+    change: planQrChange(restingCode.modules, nextCode.modules),
     goal: nextCode,
     progress: new Animated.Value(0),
   }

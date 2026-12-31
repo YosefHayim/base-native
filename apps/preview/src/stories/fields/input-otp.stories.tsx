@@ -5,6 +5,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import copy from '@/copy/input-otp.json'
 import { InputOTPExamples } from '@/examples/fields/input-otp-examples'
 import { InputOTPShowcase } from '@/examples/fields/input-otp-showcase'
+import { holdMovements } from '@/stories/steps/held-movements'
 
 const meta = {
   title: 'Input OTP',
@@ -70,7 +71,8 @@ export const RightAndWrongDifferByMoreThanColor: Story = {
 
     await typeCode(step, '482917')
     await expect(field).toBeInvalid()
-    await expect(step.canvas.getByText(copy.showcaseWrong)).toBeVisible()
+    // Once to read, and once for a screen reader.
+    await expect(step.canvas.getAllByText(copy.showcaseWrong)).toHaveLength(2)
 
     const wrongBox = readLastBox(step, '7')
 
@@ -80,7 +82,7 @@ export const RightAndWrongDifferByMoreThanColor: Story = {
 
     await typeCode(step, '482913')
     await expect(field).toBeValid()
-    await expect(step.canvas.getByText(copy.showcaseSent)).toBeVisible()
+    await expect(step.canvas.getAllByText(copy.showcaseSent)).toHaveLength(2)
 
     const rightBox = readLastBox(step, '3')
     const check = rightBox.lastElementChild?.innerHTML
@@ -123,6 +125,29 @@ export const TheSignGoesAwayWithTheNextDigit: Story = {
     await step.userEvent.type(field, '{Backspace}')
     await expect(field).toBeValid()
     await expect(step.canvas.queryByText(copy.showcaseWrong)).toBeNull()
+  },
+}
+
+export const ASecondWrongCodeIsAnsweredAgain: Story = {
+  render: InputOTPShowcase,
+  async play(step) {
+    const field = await typeCode(step, '482917')
+    const firstCross = readLastBox(step, '7').lastElementChild
+
+    await expect(firstCross).toHaveStyle({ opacity: '1' })
+
+    const movements = holdMovements()
+
+    await step.userEvent.tripleClick(field)
+    await step.userEvent.paste('111115')
+    await expect(field).toHaveValue('111115')
+
+    // The code is wrong all the time, so only the movement tells it again.
+    const nextCross = readLastBox(step, '5').lastElementChild
+
+    await expect(nextCross).toHaveStyle({ opacity: '0' })
+    await movements.endMovements()
+    await expect(nextCross).toHaveStyle({ opacity: '1' })
   },
 }
 

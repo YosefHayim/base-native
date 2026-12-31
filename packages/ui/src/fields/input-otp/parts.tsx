@@ -78,8 +78,10 @@ export function CodeField({
     milliseconds: 640,
     millisecondsBack: 160,
   })
+  const [codesTriedAgain, setCodesTriedAgain] = useState(0)
   const wrongAnswer = useCodeAnswer({
     isGiven: invalid,
+    codesTriedAgain,
     milliseconds: 420,
     // Going back slowly would shake the code again.
     millisecondsBack: 0,
@@ -95,6 +97,12 @@ export function CodeField({
 
   function handleType(typed: string) {
     const nextCode = clipTypedCode(typed, maxLength)
+    const isAnotherCode = nextCode != shownCode && nextCode.length == maxLength
+
+    // Pasted over a wrong code, a second wrong one would get no answer.
+    if (invalid && isAnotherCode) {
+      setCodesTriedAgain(codesTriedAgain + 1)
+    }
 
     changeCode(nextCode)
   }

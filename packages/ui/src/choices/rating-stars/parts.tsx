@@ -27,7 +27,7 @@ export interface RatingStarsProps {
   label?: string
   words?: SomeWords<RatingStarsWords>
   disabled?: boolean
-  color?: string
+  color?: string | undefined
   size?: RatingSize
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset

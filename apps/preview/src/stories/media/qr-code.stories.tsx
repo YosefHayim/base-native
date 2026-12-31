@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { QrCode } from 'touchmade/qr-code'
 
 import { QrCodeExamples } from '@/examples/media/qr-code-examples'
 import { QrCodeShowcase } from '@/examples/media/qr-code-showcase'
@@ -48,6 +52,55 @@ export const TheSquaresRestAsOneNewCode: Story = {
       expect(drawings).toHaveLength(1)
       expect(drawings[0]).not.toBe(diningRoom)
     })
+  },
+}
+
+const THREE_ROOMS = ['Kitchen', 'Terrace', 'Library']
+
+function ThreeRooms() {
+  const [chosenRoom, setChosenRoom] = useState('Kitchen')
+
+  return (
+    <View>
+      {THREE_ROOMS.map(function showRoom(room) {
+        return (
+          <Button
+            key={room}
+            label={room}
+            onPress={function chooseRoom() {
+              setChosenRoom(room)
+            }}
+          />
+        )
+      })}
+      <QrCode text={chosenRoom} />
+    </View>
+  )
+}
+
+export const AThirdCodeWaitsUntilTheSquaresRest: Story = {
+  render: ThreeRooms,
+  async play(step) {
+    const movements = holdMovements()
+
+    await choosePlace(step, 'Terrace')
+
+    const onTheirWayToTerrace = readDrawings(step)
+
+    await choosePlace(step, 'Library')
+    await expect(readDrawings(step)).toEqual(onTheirWayToTerrace)
+
+    await movements.endMovements()
+    await movements.endMovements()
+
+    const library = readDrawings(step)
+
+    await expect(library).toHaveLength(1)
+    await choosePlace(step, 'Kitchen')
+    await movements.endMovements()
+    await choosePlace(step, 'Library')
+    await movements.endMovements()
+    await expect(readDrawings(step)).toEqual(library)
   },
 }
 

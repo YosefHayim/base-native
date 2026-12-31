@@ -7,6 +7,8 @@ import { useTimeScale } from '../../hooks/use-reduced-motion'
 
 interface CodeAnswer {
   isGiven: boolean
+  // How many codes came while this answer was still shown.
+  codesTriedAgain?: number
   milliseconds: number
   // How long it takes to go away when somebody types again.
   millisecondsBack: number
@@ -20,6 +22,7 @@ interface SlotInCode {
 // 0 is no answer and 1 is an answer that has been shown completely.
 export function useCodeAnswer({
   isGiven,
+  codesTriedAgain = 0,
   milliseconds,
   millisecondsBack,
 }: CodeAnswer): Animated.Value {
@@ -32,6 +35,11 @@ export function useCodeAnswer({
 
       if (isGiven) {
         duration = milliseconds
+      }
+
+      // Another code gets its own answer, also when it is the same answer.
+      if (isGiven && codesTriedAgain > 0) {
+        answer.setValue(0)
       }
 
       const playing = Animated.timing(answer, {
@@ -47,7 +55,14 @@ export function useCodeAnswer({
         playing.stop()
       }
     },
-    [answer, isGiven, milliseconds, millisecondsBack, timeScale],
+    [
+      answer,
+      codesTriedAgain,
+      isGiven,
+      milliseconds,
+      millisecondsBack,
+      timeScale,
+    ],
   )
 
   return answer

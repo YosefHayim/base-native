@@ -1377,6 +1377,7 @@
     "./parts/rate-app-parts": "./src/feedback/rate-app/parts.tsx",
     "./parts/rate-app-rules": "./src/feedback/rate-app/rules.ts",
     "./parts/rating-badge-leaves": "./src/words-and-labels/rating-badge/leaves.ts",
+    "./parts/rating-stars-colors": "./src/choices/rating-stars/colors.ts",
     "./parts/rating-stars-parts": "./src/choices/rating-stars/parts.tsx",
     "./parts/rating-stars-rules": "./src/choices/rating-stars/rules.ts",
     "./parts/reaction-picker-counts": "./src/chat/reaction-picker/counts.tsx",

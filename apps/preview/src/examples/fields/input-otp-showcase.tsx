@@ -8,6 +8,7 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
 } from 'touchmade/input-otp'
+import { Announcement } from 'touchmade/parts/announcement'
 
 import copy from '@/copy/input-otp.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
@@ -52,7 +53,8 @@ export function InputOTPShowcase() {
         </InputOTP>
       </View>
 
-      <View accessibilityLiveRegion="polite" style={styles.answer}>
+      <Announcement words={readAnswer(isCorrect, isWrong)} />
+      <View style={styles.answer}>
         {isCorrect && <Text style={styles.sent}>{copy.showcaseSent}</Text>}
 
         {isWrong && <Text style={styles.error}>{copy.showcaseWrong}</Text>}
@@ -71,6 +73,18 @@ export function InputOTPShowcase() {
       />
     </ShowcaseSheet>
   )
+}
+
+function readAnswer(isCorrect: boolean, isWrong: boolean) {
+  if (isCorrect) {
+    return copy.showcaseSent
+  }
+
+  if (isWrong) {
+    return copy.showcaseWrong
+  }
+
+  return ''
 }
 
 const styles = StyleSheet.create({
