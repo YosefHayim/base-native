@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
@@ -6,6 +6,7 @@ import { Spinner } from 'touchmade/spinner'
 
 import copy from '@/copy/app-kit.json'
 import { useReplay } from '@/design-editor/choices/use-replay'
+import { defaultSettings } from '@/design-editor/settings'
 import { SettingsScope } from '@/design-editor/settings-scope'
 import { PhoneStage } from '@/docs/stages/phone-stage'
 
@@ -45,27 +46,38 @@ export function KitPhone({
     setFeelCount(feelCount + 1)
   }
 
+  // The phone around the app wears its colors too. It reads from left to right
+  // like the page, whatever language the app speaks.
+  const phoneSettings = useMemo(
+    function createPhoneSettings() {
+      return { ...kit.settings, language: defaultSettings.language }
+    },
+    [kit.settings],
+  )
+
   return (
     <Animated.View
       aria-label={copy.phone}
       role="region"
       style={{ transform: [{ translateX }] }}
     >
-      <PhoneStage device="iphone" isFull={true} width={width}>
-        <SettingsScope
-          fillsRoom={true}
-          settings={kit.settings}
-          onFeel={handleFeel}
-        >
-          <Suspense fallback={<WaitingGlass />}>
-            <KitPhoneApp
-              key={`${startCount} ${kit.settings.entrance} ${kit.settings.speed}`}
-              pickedName={pickedName}
-              picks={kit.picks}
-            />
-          </Suspense>
-        </SettingsScope>
-      </PhoneStage>
+      <SettingsScope settings={phoneSettings}>
+        <PhoneStage device="iphone" isFull={true} width={width}>
+          <SettingsScope
+            fillsRoom={true}
+            settings={kit.settings}
+            onFeel={handleFeel}
+          >
+            <Suspense fallback={<WaitingGlass />}>
+              <KitPhoneApp
+                key={`${startCount} ${kit.settings.entrance} ${kit.settings.speed}`}
+                pickedName={pickedName}
+                picks={kit.picks}
+              />
+            </Suspense>
+          </SettingsScope>
+        </PhoneStage>
+      </SettingsScope>
     </Animated.View>
   )
 }

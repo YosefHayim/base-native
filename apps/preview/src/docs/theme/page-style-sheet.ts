@@ -8,6 +8,7 @@ import { headerMenuRules } from '@/docs/header-menu/header-menu-rules'
 import { liquidRules } from '@/docs/list-liquid/liquid-rules'
 import { newsRules } from '@/docs/news/news-rules'
 import { pageTurnRules } from '@/docs/page-turn/page-turn-rules'
+import { listChoiceRules } from '@/docs/shell/list-rules'
 import { signRules } from '@/docs/signs/sign-rules'
 import { scrollRules } from '@/docs/window/scroll-rules'
 import { createFontStyleSheet } from '@/site-font/style-sheet'
@@ -89,6 +90,7 @@ function createDocsStyleSheet(): string {
     ...scrollRules,
     ...headerMenuRules,
     ...newsRules,
+    ...listChoiceRules,
     // Three boxes a row, or two when three would be narrower than 150 pixels.
     '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',

@@ -28,6 +28,7 @@
     "dev": "expo start --host localhost --port 8090",
     "dev:web": "expo start --web --host localhost --port 8090",
     "facts": "node build-steps/save-catalogue-files.ts && node build-steps/save-component-facts.ts && node build-steps/save-assistant-facts.ts && node build-steps/save-readme-pictures.ts",
+    "screen-heights": "pnpm build:pages && node scripts/measure-screen-heights.ts",
     "lint": "pnpm -w exec eslint .",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1",
     "storybook:native": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",

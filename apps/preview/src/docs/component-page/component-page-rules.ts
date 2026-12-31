@@ -71,6 +71,8 @@ const stageRules = [
   // page, and say that a page nobody waits for appears late.
   `#stage-light::after{content:"";position:absolute;inset:0;border:0 solid;border-image:url("data:image/svg+xml,${encodeURIComponent(GRAIN)}") 0 fill/0 repeat;mix-blend-mode:overlay;opacity:.07}`,
   '#stage-description{text-wrap:pretty}',
+  // A window narrower than the measured one wraps more lines, and then scrolls.
+  '#stage-window-screen{overflow:auto}',
   // Room for three lines, so the phone below stands at the same place on almost
   // every page.
   '@media (width < 960px){#stage-description{min-height:3lh}}',

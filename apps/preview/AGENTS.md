@@ -33,6 +33,7 @@ Then `pnpm --filter preview facts` writes the page and the lists. It names a fil
 
 - Look at a change in the browser: light and dark, 390 and 1440 wide, and right to left when the layout changes.
 - `pnpm test` doesn't open the finished website. After a change to pages, addresses, `build-steps/` or how a page loads, run `pnpm --filter preview test:built-site`. It builds the whole site first. After a change to how the website moves, run `pnpm --filter preview test:movement`: GitHub never does.
+- The desktop window of a whole screen is as tall as the number in `screen-heights.json`. After a screen was added or changed, run `pnpm --filter preview screen-heights` and commit what it writes.
 - A story that waits a fixed time fails on a slow computer. Wait for what a person would see, with `waitFor` or `src/stories/steps/wait.ts`.
 - Dates and time zones in a test are set by the test. Others run it in another country and another year.
 

@@ -23,3 +23,12 @@ export const pageSideLooks: WindowLook[] = [
   { below: narrowestWindowWithList, look: { paddingInlineStart: pageSide } },
   { below: narrowestWindowWithRow, look: { paddingInline: 16 } },
 ]
+
+// The pages that are words: more room above and below them than on a phone.
+export const pagePaddingLooks: WindowLook[] = [
+  { below: narrowestWindowWithList, look: { paddingInlineStart: pageSide } },
+  {
+    below: narrowestWindowWithRow,
+    look: { paddingInline: 16, paddingTop: 32, paddingBottom: 56 },
+  },
+]

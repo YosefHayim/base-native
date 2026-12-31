@@ -1,17 +1,16 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
-import { design } from 'touchmade/design'
+import { Animated, Easing, StyleSheet, View } from 'react-native'
+import { useDesign } from 'touchmade/design-provider'
 import { canUseNativeDriver } from 'touchmade/parts/native-driver'
 import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
-import copy from '@/copy/home.json'
 import { CameraLens } from '@/devices/camera-lens'
 import { DeviceBody } from '@/devices/device-body'
 import { aluminium, titanium } from '@/devices/device-colors'
 import { type DeviceDrawing, DeviceSideLayer } from '@/devices/device-frame'
 import { DeviceShadow } from '@/devices/device-shadow'
-import { AndroidSigns, IphoneSigns } from '@/devices/phone-signs'
+import { PhoneHomeLine, PhoneStatus } from '@/devices/phone-bars'
 
 interface PhoneDeviceProps {
   // Seen from the front, without a visible side.
@@ -89,6 +88,8 @@ export function IphoneDevice({
   hasLightSigns = false,
   children,
 }: PhoneDeviceProps) {
+  const bars = { kind: 'iphone', isOverApp: isFull, hasLightSigns } as const
+
   return (
     <PhoneBody
       drawing={iphone}
@@ -96,30 +97,13 @@ export function IphoneDevice({
       scale={scale}
       turnDirection={1}
     >
-      <View
-        style={[
-          styles.status,
-          styles.iphoneStatus,
-          isFull && styles.statusOverApp,
-        ]}
-      >
-        <Text style={[styles.iphoneTime, hasLightSigns && styles.lightTime]}>
-          {copy.deviceTime}
-        </Text>
-        <IphoneSigns color={pickSignColor(hasLightSigns)} />
-      </View>
+      <PhoneStatus {...bars} />
       <View style={styles.island}>
         <CameraLens side={12} />
       </View>
 
       {children}
-      <View
-        style={[
-          styles.homeLine,
-          isFull && styles.homeLineOverApp,
-          hasLightSigns && styles.lightHomeLine,
-        ]}
-      />
+      <PhoneHomeLine {...bars} />
     </PhoneBody>
   )
 }
@@ -131,6 +115,8 @@ export function AndroidDevice({
   hasLightSigns = false,
   children,
 }: PhoneDeviceProps) {
+  const bars = { kind: 'android', isOverApp: isFull, hasLightSigns } as const
+
   return (
     <PhoneBody
       drawing={android}
@@ -138,41 +124,15 @@ export function AndroidDevice({
       scale={scale}
       turnDirection={-1}
     >
-      <View
-        style={[
-          styles.status,
-          styles.androidStatus,
-          isFull && styles.statusOverApp,
-        ]}
-      >
-        <Text style={[styles.androidTime, hasLightSigns && styles.lightTime]}>
-          {copy.deviceTime}
-        </Text>
-        <AndroidSigns color={pickSignColor(hasLightSigns)} />
-      </View>
+      <PhoneStatus {...bars} />
       <View style={styles.lens}>
         <CameraLens side={12} />
       </View>
 
       {children}
-      <View
-        style={[
-          styles.homeLine,
-          styles.androidHomeLine,
-          isFull && styles.homeLineOverApp,
-          hasLightSigns && styles.lightHomeLine,
-        ]}
-      />
+      <PhoneHomeLine {...bars} />
     </PhoneBody>
   )
-}
-
-function pickSignColor(hasLightSigns: boolean) {
-  if (hasLightSigns) {
-    return design.destructiveForeground
-  }
-
-  return design.foreground
 }
 
 function PhoneBody({
@@ -185,6 +145,7 @@ function PhoneBody({
   const [isUsed, setIsUsed] = useState(false)
   const facing = useFacing(isUsed, isStraight)
   const { width, height, radius } = drawing.shape
+  const { background } = useDesign()
 
   const turn = facing.interpolate({
     inputRange: [0, 1],
@@ -245,7 +206,12 @@ function PhoneBody({
           })}
 
         <DeviceBody drawing={drawing} scale={scale}>
-          <View style={styles.screen}>{children}</View>
+          <View
+            style={[styles.screen, { backgroundColor: background }]}
+            testID="phone-ground"
+          >
+            {children}
+          </View>
         </DeviceBody>
       </Animated.View>
     </View>
@@ -284,54 +250,6 @@ const styles = StyleSheet.create({
   },
   screen: {
     flex: 1,
-    backgroundColor: design.background,
-  },
-  status: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingEnd: 20,
-    paddingTop: 2,
-  },
-  iphoneStatus: {
-    height: 48,
-    paddingStart: 34,
-  },
-  androidStatus: {
-    height: 40,
-    paddingStart: 24,
-  },
-  statusOverApp: {
-    position: 'absolute',
-    top: 0,
-    start: 0,
-    end: 0,
-    zIndex: 1,
-    pointerEvents: 'none',
-  },
-  homeLineOverApp: {
-    position: 'absolute',
-    bottom: 7,
-    zIndex: 1,
-    margin: 0,
-    pointerEvents: 'none',
-  },
-  lightTime: {
-    color: design.destructiveForeground,
-  },
-  lightHomeLine: {
-    backgroundColor: design.destructiveForeground,
-  },
-  iphoneTime: {
-    color: design.foreground,
-    fontSize: 14.5,
-    fontWeight: '600',
-    letterSpacing: -0.15,
-  },
-  androidTime: {
-    color: design.foreground,
-    fontSize: 13,
-    fontWeight: '500',
   },
   island: {
     position: 'absolute',
@@ -357,19 +275,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 9,
     backgroundColor: HOLE_BLACK,
-  },
-  homeLine: {
-    width: 104,
-    height: 4,
-    alignSelf: 'center',
-    marginTop: 6,
-    marginBottom: 7,
-    borderRadius: 2,
-    backgroundColor: design.foreground,
-  },
-  androidHomeLine: {
-    width: 84,
-    height: 3,
-    opacity: 0.75,
   },
 })

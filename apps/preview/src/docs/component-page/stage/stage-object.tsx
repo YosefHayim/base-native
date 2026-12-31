@@ -1,7 +1,6 @@
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 
-import { BrowserDevice } from '@/devices/browser-device'
 import { TabletDevice, tabletDrawings } from '@/devices/tablet-device'
 import type { Playground } from '@/docs/playground-section/playground'
 import {
@@ -18,6 +17,7 @@ import { FittedPiece } from './fitted-piece'
 import type { PhoneChoice } from './phone-choice'
 import { Phones } from './phones'
 import { ShownPiece } from './shown-piece'
+import { StageBrowser } from './stage-browser'
 import {
   FILLED_PART,
   GUESSED_ROOM,
@@ -26,12 +26,7 @@ import {
   LOWEST_ROOM,
   MOST_TIMES_FREE,
 } from './stage-sizes'
-import {
-  ScreenGroundContext,
-  type StageDevice,
-  type StageRoom,
-  type StageState,
-} from './stage-state'
+import type { StageDevice, StageRoom, StageState } from './stage-state'
 import { useDrawnSize } from './use-drawn-size'
 
 interface StageObjectProps {
@@ -53,10 +48,11 @@ const ROOM_FOR_SHADOW = 16
 const GAP_ABOVE_NOTE = 24
 
 export function StageObject(props: StageObjectProps) {
-  const { playground, device } = props
+  const { device } = props
   const { size: measuredRoom, viewRef, measure } = useDrawnSize()
 
-  const isOnDevice = device != 'web' || playground?.isScreen == true
+  // A window of a browser is as tall as its screen, and the stage grows with it.
+  const isOnDevice = device != 'web'
 
   return (
     <WindowBox
@@ -161,9 +157,13 @@ function Piece({
   if (playground?.isScreen == true) {
     return (
       <View style={styles.windowWithNote}>
-        <Browser room={windowRoom} title={title} onNoteChange={setNote}>
+        <StageBrowser
+          title={title}
+          width={Math.min(980, room.width)}
+          onNoteChange={setNote}
+        >
           {piece}
-        </Browser>
+        </StageBrowser>
 
         {note != null && <WalkNote {...note} />}
       </View>
@@ -180,40 +180,6 @@ function Piece({
 interface DrawnDeviceProps {
   room: StageRoom
   children: ReactNode
-}
-
-interface BrowserProps extends DrawnDeviceProps {
-  title: string
-  onNoteChange: (note: WalkNoteWords | null) => void
-}
-
-// Its back button leads back through the app in it.
-function Browser({ room, title, onNoteChange, children }: BrowserProps) {
-  const [way, setWay] = useState<{ goBack: (() => void) | null }>({
-    goBack: null,
-  })
-
-  return (
-    <ScreenGroundContext
-      value={{
-        kind: 'window',
-        device: 'web',
-        onBackChange(goBack) {
-          setWay({ goBack })
-        },
-        onNoteChange,
-      }}
-    >
-      <BrowserDevice
-        height={Math.min(640, room.height - ROOM_FOR_SHADOW)}
-        title={title}
-        width={Math.min(980, room.width)}
-        onBack={way.goBack}
-      >
-        {children}
-      </BrowserDevice>
-    </ScreenGroundContext>
-  )
 }
 
 interface FreePieceProps extends DrawnDeviceProps {

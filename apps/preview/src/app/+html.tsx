@@ -9,6 +9,7 @@ import { loadedCardPictures } from '@/docs/catalogue/loaded-card-pictures'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
 import { addBuiltWakingParts } from '@/docs/shell/built-waking-parts'
 import { siteUrl } from '@/docs/shell/docs-urls'
+import { applyListChoiceEarly } from '@/docs/shell/list-choice'
 import {
   LostScriptsMessage,
   watchScriptsEarly,
@@ -66,6 +67,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
           type="font/woff2"
         />
         <script>{applyStoredThemeEarly}</script>
+        <script>{applyListChoiceEarly}</script>
         <script>{showNewsEarly}</script>
       </head>
       <body {...bodyAttributes}>
