@@ -3,9 +3,9 @@ import { useContext, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import type { PlanLook } from '../people-look'
 import { PresenceMark } from '../presence-mark'
 import { placeMark } from './mark-places'
-import type { PlanLook } from './plan-look'
 import { SharedAvatarShown } from './shown'
 import { SharedAvatarSize } from './size'
 

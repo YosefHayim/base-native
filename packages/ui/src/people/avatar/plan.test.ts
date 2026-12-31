@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
 import { readContrast } from '../../design/brand-colors'
+import type { PlanState } from '../people-look'
 import { canStandOnCurve, fitCurvedWord } from '../plan-eclipse/curved-word'
 import { fitsOnPicture } from '../plan-label/word-width'
 import { planSeals } from '../plan-mark/seals'
-import { findShownPlan, type PlanState, sayPlan, writePlanLabel } from './plan'
+import { findShownPlan, sayPlan, writePlanLabel } from './plan'
 import { pickReadableInk, planColors } from './plan-colors'
-import { planPatterns } from './plan-look'
-import { pickPlanPattern } from './shown-plan'
+import { pickPlanPattern, planPatterns } from './shown-plan'
 import { englishAvatarWords } from './words'
 
 interface Looking {

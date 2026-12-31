@@ -6,13 +6,9 @@ import type { Design } from '../../design/design/design'
 import { useDesign } from '../../design/design-provider'
 import { mixColors } from '../../design/mix-colors'
 import { usePlanArrival } from '../avatar/plan-arrival'
-import type {
-  PlanDrawingProps,
-  PlanLook,
-  PlanPattern,
-} from '../avatar/plan-look'
 import { drawRim } from '../avatar/plan-rim'
 import { PlanWarning } from '../avatar/plan-warning'
+import type { PlanDrawingProps, PlanLook, PlanPattern } from '../people-look'
 import { weaveLines } from './weaves'
 
 // The edge of the picture is printed in fine crossing lines, like money.

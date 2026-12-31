@@ -4,8 +4,8 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design/design'
 import { useDesign } from '../design/design-provider'
 import { planColors } from './avatar/plan-colors'
-import type { PlanDrawingProps, PlanLook } from './avatar/plan-look'
 import { drawRim } from './avatar/plan-rim'
+import type { PlanDrawingProps, PlanLook } from './people-look'
 import { PlanMark } from './plan-mark/plan-mark'
 
 // A line around the picture, with the small plate on it, so two plans never

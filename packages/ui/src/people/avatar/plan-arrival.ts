@@ -4,7 +4,7 @@ import { Animated, Easing } from 'react-native'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useTimeScale } from '../../hooks/use-reduced-motion'
-import type { AvatarSize } from './size'
+import type { AvatarSize } from '../people-look'
 
 const ARRIVAL_MILLISECONDS = 1100
 const glide = Easing.bezier(0.2, 0.7, 0.1, 1)

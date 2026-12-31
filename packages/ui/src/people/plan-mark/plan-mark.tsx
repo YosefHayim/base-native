@@ -5,8 +5,8 @@ import { useDesign } from '../../design/design-provider'
 import { mixColors } from '../../design/mix-colors'
 import { placeMark } from '../avatar/mark-places'
 import { pickReadableInk, planColors } from '../avatar/plan-colors'
-import type { PlanDrawingProps, PlanLook } from '../avatar/plan-look'
 import { PlanWarning } from '../avatar/plan-warning'
+import type { PlanDrawingProps, PlanLook } from '../people-look'
 import { planSeals } from './seals'
 
 const DRAWING_SIDE = 24

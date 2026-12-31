@@ -1,8 +1,7 @@
 import { Platform } from 'react-native'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
 import type { NumberEffect } from '../../motion/moving-number/piece'
-import type { AppPlans } from '../../people/avatar/plan-look'
-import type { PeopleLook } from '../../people/people-look'
+import type { AppPlans, PeopleLook } from '../../people/people-look'
 import { pickBrandColors } from '../brand-colors'
 
 // React Native Web understands these, and React Native's own types leave them out.

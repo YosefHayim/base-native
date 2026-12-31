@@ -1,5 +1,5 @@
-import type { PlanPattern } from '../avatar/plan-look'
 import { placeOnTurn } from '../avatar/plan-rim'
+import type { PlanPattern } from '../people-look'
 
 export interface Crescent {
   // The middle of the picture, on the square of the disc.

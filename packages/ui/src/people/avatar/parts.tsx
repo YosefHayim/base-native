@@ -14,7 +14,7 @@ import { useDesign } from '../../design/design-provider'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../../words-and-labels/text/text'
 import type { DrawnPerson } from '../people-description'
-import type { PeopleLook } from '../people-look'
+import type { AvatarSize, PeopleLook } from '../people-look'
 import { type Presence, usePresenceWords } from '../presence-mark'
 import { AvatarDrawing, type AvatarDrawingFamily } from './drawing'
 import { SharedAvatarShown } from './shown'
@@ -23,7 +23,7 @@ import {
   SharedIsInGroup,
   useShownPlan,
 } from './shown-plan'
-import { type AvatarSize, SharedAvatarSize } from './size'
+import { SharedAvatarSize } from './size'
 
 export interface AvatarProps extends AvatarPlanSettings {
   name?: string

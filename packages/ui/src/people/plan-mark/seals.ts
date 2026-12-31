@@ -1,4 +1,4 @@
-import type { PlanPattern } from '../avatar/plan-look'
+import type { PlanPattern } from '../people-look'
 
 interface PlanSeal {
   outline: string

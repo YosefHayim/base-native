@@ -1,5 +1,5 @@
 import { readContrast } from '../../design/brand-colors'
-import type { PlanPattern } from './plan-look'
+import type { PlanPattern } from '../people-look'
 
 // The usual color of each plan. Deep and quiet, and away from the red, green
 // and gold of a card table. Each can be seen on white and on black.

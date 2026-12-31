@@ -2,8 +2,8 @@ import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 
 import { useDesign } from '../../design/design-provider'
+import type { PlanDrawingProps } from '../people-look'
 import { placeMark } from './mark-places'
-import type { PlanDrawingProps } from './plan-look'
 
 const TRIANGLE = 'M12 2.5L22.6 21H1.4Z'
 const ROUNDED_LINE = 3

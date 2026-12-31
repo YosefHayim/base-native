@@ -2,15 +2,22 @@ import { createContext, useContext } from 'react'
 
 import { useDesign } from '../../design/design-provider'
 import { useWords } from '../../hooks/use-words'
-import { findShownPlan, type PlanState, sayPlan, writePlanLabel } from './plan'
-import {
-  type AppPlans,
-  type PlanCorner,
-  type PlanLook,
-  type PlanPattern,
-  planPatterns,
-} from './plan-look'
+import type {
+  AppPlans,
+  PlanCorner,
+  PlanLook,
+  PlanPattern,
+  PlanState,
+} from '../people-look'
+import { findShownPlan, sayPlan, writePlanLabel } from './plan'
 import { englishAvatarWords } from './words'
+
+export const planPatterns: readonly PlanPattern[] = [
+  'rays',
+  'lines',
+  'waves',
+  'marks',
+]
 
 export interface AvatarPlanSettings {
   // The plan the person pays for, such as "Pro". A screen reader says it after

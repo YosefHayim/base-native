@@ -7,6 +7,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/touchmade'
+import type { AvatarSize } from '../people-look'
 import { markPlans } from '../plan-mark/plan-mark'
 import { AvatarPlan, AvatarPlanBehind, AvatarPresence } from './marks'
 import {
@@ -19,14 +20,11 @@ import {
   type AvatarProps,
   useAvatarSize,
 } from './parts'
-import type { AvatarSize } from './size'
 
 export type { DrawnPerson } from '../people-description'
-export type { PeopleLook } from '../people-look'
+export type { PeopleLook, PlanLook, PlanState } from '../people-look'
 export type { Presence } from '../presence-mark'
 export type { AvatarDrawingFamily } from './drawing'
-export type { PlanState } from './plan'
-export type { PlanLook } from './plan-look'
 
 interface AvatarFallbackProps {
   children: ReactNode

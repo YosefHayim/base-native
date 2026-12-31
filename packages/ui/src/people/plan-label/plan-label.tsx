@@ -5,7 +5,7 @@ import { useDesign } from '../../design/design-provider'
 import { Text } from '../../words-and-labels/text/text'
 import { measureEdgeFromCorner } from '../avatar/mark-places'
 import { pickReadableInk, planColors } from '../avatar/plan-colors'
-import type { PlanDrawingProps, PlanLook } from '../avatar/plan-look'
+import type { PlanDrawingProps, PlanLook } from '../people-look'
 import { PlanMark } from '../plan-mark/plan-mark'
 import { fitsOnPicture } from './word-width'
 

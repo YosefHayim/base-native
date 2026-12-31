@@ -1,5 +1,5 @@
 import { createContext } from 'react'
 
-export type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
+import type { AvatarSize } from '../people-look'
 
 export const SharedAvatarSize = createContext<AvatarSize>('md')

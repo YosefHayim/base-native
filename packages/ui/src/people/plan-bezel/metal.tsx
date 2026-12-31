@@ -1,8 +1,7 @@
 import { useId } from 'react'
 import { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-
-import type { PlanPattern } from '../avatar/plan-look'
 import { drawRim } from '../avatar/plan-rim'
+import type { PlanPattern } from '../people-look'
 import { listCuts } from './cuts'
 
 interface Metal {

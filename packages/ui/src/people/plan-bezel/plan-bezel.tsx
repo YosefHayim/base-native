@@ -3,9 +3,9 @@ import Svg, { Path } from 'react-native-svg'
 
 import { useDesign } from '../../design/design-provider'
 import { usePlanArrival } from '../avatar/plan-arrival'
-import type { PlanDrawingProps, PlanLook } from '../avatar/plan-look'
 import { drawRim } from '../avatar/plan-rim'
 import { PlanWarning } from '../avatar/plan-warning'
+import type { PlanDrawingProps, PlanLook } from '../people-look'
 import { MetalBody, MetalCut, MetalEdges, MetalLight, metals } from './metal'
 
 // The picture is set in worked metal, like the glass of a fine instrument.

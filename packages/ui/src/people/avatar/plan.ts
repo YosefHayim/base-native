@@ -1,6 +1,5 @@
+import type { PlanState } from '../people-look'
 import type { AvatarWords } from './words'
-
-export type PlanState = 'active' | 'team' | 'trial' | 'paymentFailed' | 'ended'
 
 interface WrittenPlan {
   plan: string | undefined

@@ -1,6 +1,6 @@
 import { FULL_TURN } from '../../motion/angles'
-import type { PlanPattern } from '../avatar/plan-look'
 import { drawRim, placeOnTurn } from '../avatar/plan-rim'
+import type { PlanPattern } from '../people-look'
 
 interface CutRim {
   // Half of the picture's width.

@@ -15,13 +15,9 @@ import { useDesign } from '../../design/design-provider'
 import { mixColors } from '../../design/mix-colors'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
 import { usePlanArrival } from '../avatar/plan-arrival'
-import type {
-  PlanDrawingProps,
-  PlanLook,
-  PlanPattern,
-} from '../avatar/plan-look'
 import { placeOnTurn } from '../avatar/plan-rim'
 import { PlanWarning } from '../avatar/plan-warning'
+import type { PlanDrawingProps, PlanLook, PlanPattern } from '../people-look'
 import { canStandOnCurve, fitCurvedWord } from './curved-word'
 import { type Crescent, engraveCrescent, measureThickness } from './engravings'
 import { WORD_FONT } from './word-font'
