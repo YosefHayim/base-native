@@ -3,14 +3,13 @@ import { Pressable, StyleSheet } from 'react-native'
 import { Icon } from 'touchmade/icon'
 
 import { docsColors } from '@/docs/theme/docs-colors'
-import { isForThePage } from '@/docs/window/page-keys'
 import { listMargin } from '@/docs/window/window-widths'
 import en from '@/en.json'
 
 import {
-  CLOSE_LIST_ID,
   closeList,
   hasListColumn,
+  isKeyForList,
   isListClosed,
   LIST_KEY,
   OPEN_LIST_ID,
@@ -46,13 +45,7 @@ function listenForListKey() {
       return
     }
 
-    // Keys on a button are left to the button. These two are the exception,
-    // because after a press the keyboard stands on one of them.
-    const isOnListButton =
-      document.activeElement?.id == OPEN_LIST_ID ||
-      document.activeElement?.id == CLOSE_LIST_ID
-
-    if (isForThePage(event) == false && isOnListButton == false) {
+    if (isKeyForList(event) == false) {
       return
     }
 

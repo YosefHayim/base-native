@@ -1,4 +1,5 @@
 import { createRememberedChoice } from '@/docs/theme/remembered-choice'
+import { isForThePage } from '@/docs/window/page-keys'
 import { narrowestWindowWithList } from '@/docs/window/window-widths'
 
 export const CLOSE_LIST_ID = 'docs-list-close'
@@ -35,9 +36,26 @@ export function openList() {
   focusOnceShown(CLOSE_LIST_ID)
 }
 
-// For a list that was closed. A drawer has its own button, so it stays as it is.
+// A key for the list counts while nothing has the focus, and on the list's own
+// two buttons, because after a press the keyboard stands on one of them. With
+// Command or Control it is the browser's key: Command and [ goes back.
+export function isKeyForList(event: KeyboardEvent) {
+  if (event.metaKey || event.ctrlKey || event.altKey) {
+    return false
+  }
+
+  const focusedId = document.activeElement?.id
+  const isOnListButton = focusedId == OPEN_LIST_ID || focusedId == CLOSE_LIST_ID
+
+  return isOnListButton || isForThePage(event)
+}
+
+// For a list that was closed. Only a page with a list beside its words has the
+// button that opens it: a drawer, and a page without a list, keep the choice.
 export function showList() {
-  if (isListClosed() && hasListColumn()) {
+  const hasOpenButton = document.getElementById(OPEN_LIST_ID) != null
+
+  if (isListClosed() && hasListColumn() && hasOpenButton) {
     openList()
   }
 }

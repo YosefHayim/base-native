@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native'
 import { BROWSER_BARS_HEIGHT, BrowserDevice } from '@/devices/browser-device'
 import type { WalkNoteWords } from '@/docs/stages/walk-note'
 
+import { TALLEST_SCREEN } from './screen-height'
 import { ScreenGroundContext } from './stage-state'
 import { useScreenHeight } from './use-screen-height'
 
@@ -44,7 +45,14 @@ export function StageBrowser({
         width={width}
         onBack={way.goBack}
       >
-        <View ref={screenRef} style={styles.screen}>
+        {/* A screen longer than the tallest window scrolls, as in a browser. */}
+        <View
+          ref={screenRef}
+          style={[
+            styles.screen,
+            screenHeight == TALLEST_SCREEN && styles.screenThatScrolls,
+          ]}
+        >
           {children}
         </View>
       </BrowserDevice>
@@ -57,5 +65,8 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 0,
     overflow: 'hidden',
+  },
+  screenThatScrolls: {
+    overflow: 'scroll',
   },
 })

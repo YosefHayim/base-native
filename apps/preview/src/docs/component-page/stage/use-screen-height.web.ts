@@ -3,6 +3,8 @@ import type { View } from 'react-native'
 
 import { SHORTEST_SCREEN, TALLEST_SCREEN } from './screen-height'
 
+const LOOK_AGAIN_MILLISECONDS = 250
+
 // The height for the screen in the window of a browser: as tall as what it
 // shows, so nothing is cut off. It only grows, so the window never jumps back
 // and forth while somebody uses the screen.
@@ -22,7 +24,8 @@ export function useScreenHeight() {
     function grow() {
       const missingHeight = readMissingHeight(screen)
 
-      if (missingHeight > 0) {
+      // One pixel is rounding. Growing for it would never end.
+      if (missingHeight > 1) {
         const neededHeight = screen.clientHeight + missingHeight
 
         setScreenHeight(Math.min(TALLEST_SCREEN, neededHeight))
@@ -32,18 +35,23 @@ export function useScreenHeight() {
     // Another step of the screen, or its script that arrives, brings new parts.
     // A step that covers another marks it inert, which changes what counts.
     const partsWatcher = new MutationObserver(grow)
-    const sizeWatcher = new ResizeObserver(grow)
 
     partsWatcher.observe(screen, {
       attributeFilter: ['inert'],
       childList: true,
       subtree: true,
     })
-    sizeWatcher.observe(screen)
+
+    // What grows by its style alone, such as a part that unfolds, brings no new
+    // parts, so the screen is also looked at a few times a second.
+    const lookAgain = setInterval(grow, LOOK_AGAIN_MILLISECONDS)
+
+    // Parts that are there already are measured before the first drawing.
+    grow()
 
     return function stopWatching() {
       partsWatcher.disconnect()
-      sizeWatcher.disconnect()
+      clearInterval(lookAgain)
     }
   }, [])
 

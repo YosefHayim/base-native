@@ -28,7 +28,7 @@ async function closeSite() {
   await site.close()
 }
 
-// How much of the screen in the window can't be seen without scrolling.
+// The size of the screen in the window, and of what it has to show.
 function measureScreen(page: Page) {
   return page.evaluate(function readScreen() {
     const screen = document.querySelector('[data-testid=app-screen]')
@@ -58,26 +58,100 @@ function measureScreen(page: Page) {
 
     return {
       screenHeight: screen.clientHeight,
+      partCount: parts.length,
       hiddenHeight: Math.max(...hiddenHeights),
     }
   })
 }
 
-async function isWholeOrAsTallAsAllowed(browser: Browser, name: string) {
+// A screen brings its parts, and the window grows, after the first drawing.
+async function waitUntilSettled(page: Page) {
+  let earlierSize = ''
+
+  await expect
+    .poll(
+      async function hasStoppedChanging() {
+        const size = await measureScreen(page)
+        const currentSize = JSON.stringify(size)
+        const isSame = currentSize == earlierSize
+
+        earlierSize = currentSize
+
+        return isSame
+      },
+      { interval: 700, timeout: 20_000 },
+    )
+    .toBe(true)
+}
+
+// Scrolls as far down as a person can, then names each word and control that
+// is still under the bottom of the window.
+function readUnreachableWords(page: Page) {
+  return page.evaluate(function scrollAndRead() {
+    const screen = document.querySelector('[data-testid=app-screen]')
+
+    if (screen == null) {
+      throw new Error('There is no window with a screen')
+    }
+
+    const parts = [...screen.querySelectorAll<HTMLElement>('*')]
+
+    for (const part of parts) {
+      const { overflowY } = getComputedStyle(part)
+
+      if (overflowY == 'auto' || overflowY == 'scroll') {
+        part.scrollTop = part.scrollHeight
+      }
+    }
+
+    const screenPlace = screen.getBoundingClientRect()
+
+    const unreachableParts = parts.filter(function isUnreachable(part) {
+      const hasWords = [...part.childNodes].some(function isWord(child) {
+        return child.nodeType == Node.TEXT_NODE && child.textContent != ''
+      })
+      const isControl = part.matches('input, textarea, button, [role=button]')
+
+      // A walk keeps the screens underneath, and marks them as out of reach.
+      if ((!hasWords && !isControl) || part.closest('[inert]') != null) {
+        return false
+      }
+
+      const place = part.getBoundingClientRect()
+      const isShown = part.checkVisibility({
+        opacityProperty: true,
+        visibilityProperty: true,
+      })
+      // A page of a carousel waits at the side.
+      const isBeside =
+        place.right <= screenPlace.left || place.left >= screenPlace.right
+
+      return isShown && !isBeside && place.bottom > screenPlace.bottom + 1
+    })
+
+    return unreachableParts.map(function readWords(part) {
+      return part.textContent.slice(0, 40)
+    })
+  })
+}
+
+async function expectEverythingInReach(browser: Browser, name: string) {
   const page = await browser.newPage({
     viewport: { width: 1190, height: 770 },
   })
 
   await page.goto(`${site.address}/components/${name}?device=web`)
   await page.locator('[data-testid=app-screen] *').first().waitFor()
+  await waitUntilSettled(page)
 
-  await expect
-    .poll(async function readWhatIsLeft() {
-      const { screenHeight, hiddenHeight } = await measureScreen(page)
+  const { screenHeight, hiddenHeight } = await measureScreen(page)
 
-      return hiddenHeight <= 1 || screenHeight == TALLEST_SCREEN
-    })
-    .toBe(true)
+  // Only a screen longer than the tallest window has to be scrolled.
+  expect(hiddenHeight <= 1 || screenHeight >= TALLEST_SCREEN - 1).toBe(true)
+
+  const unreachableWords = await readUnreachableWords(page)
+
+  expect(unreachableWords).toEqual([])
 
   await page.close()
 }
@@ -87,10 +161,10 @@ function describeScreenWindows() {
   afterAll(closeSite)
 
   test.each(screenNames)(
-    '%s can be seen whole in the desktop view, or is longer than the tallest window',
+    '%s can be read to its end in the desktop view',
     { timeout: PAGE_MILLISECONDS },
     async function showsWholeScreen(name) {
-      await isWholeOrAsTallAsAllowed(site.browser, name)
+      await expectEverythingInReach(site.browser, name)
     },
   )
 }

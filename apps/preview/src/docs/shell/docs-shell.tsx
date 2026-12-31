@@ -126,6 +126,10 @@ function WebsiteFrame({ children }: DocsShellProps) {
           />
 
           <View style={styles.belowTopBar}>
+            {/* Before the words: the style rules that make room for it have to
+                match while the rest of a slow page is still on its way. */}
+            {isWidePage == false && <ListOpenButton />}
+
             {isFrontPage && (
               <ScrollView id="front-page" role="main" style={styles.frontPage}>
                 {children}
@@ -193,8 +197,6 @@ function WebsiteFrame({ children }: DocsShellProps) {
                 placeId="docs-list"
               />
             </View>
-
-            {isWidePage == false && <ListOpenButton />}
 
             <View style={styles.overPage}>
               <PageWait

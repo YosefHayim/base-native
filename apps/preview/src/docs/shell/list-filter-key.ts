@@ -1,6 +1,4 @@
-import { isForThePage } from '@/docs/window/page-keys'
-
-import { showList } from './list-choice'
+import { isKeyForList, showList } from './list-choice'
 
 export const FILTER_ID = 'docs-list-filter'
 
@@ -16,7 +14,7 @@ export function filterWithSlash() {
   }
 
   function handleKey(event: KeyboardEvent) {
-    if (event.key == '/' && isForThePage(event)) {
+    if (event.key == '/' && isKeyForList(event)) {
       event.preventDefault()
       // A closed list comes back, or there would be no field to type in.
       showList()
