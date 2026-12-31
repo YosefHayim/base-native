@@ -177,7 +177,7 @@ const trapLook = {
 const styles = StyleSheet.create({
   // Every state is as tall as the form, so nothing around it moves.
   form: {
-    minHeight: 204,
+    minHeight: 160,
   },
   button: {
     alignSelf: 'stretch',

@@ -13,7 +13,7 @@ import {
   readRefundsCopy,
   readTermsCopy,
 } from './legal-copy'
-import { readFrontQuestions, readPricingQuestions } from './words'
+import { readPricingQuestions } from './words'
 
 const MADE_UP_LINK = 'https://buy.polar.sh/polar_cl_made_up_for_this_test'
 
@@ -60,7 +60,7 @@ test.each([
     expect(offer).toContain(legalFacts.launchPrice)
     expect(offer).toContain(`href="${MADE_UP_LINK}"`)
     expect(offer).toContain('Get lifetime access')
-    expect(offer).not.toContain('Nothing is on sale yet')
+    expect(offer).not.toContain('Opening soon')
     expect(offer).not.toContain('Tell me when it is ready')
   },
 )
@@ -71,12 +71,10 @@ test('once on sale, no legal page or answer says that nothing is for sale', func
     readRefundsCopy(true),
     readLicenseCopy(true),
     readPrivacyCopy(true),
-    readFrontQuestions(true),
     readPricingQuestions(true),
   ])
 
   expect(shownTexts).not.toContain('for sale yet')
   expect(shownTexts).not.toContain('goes on sale')
-  expect(shownTexts).not.toContain('There is no date yet')
-  expect(shownTexts).not.toContain('Later we will sell')
+  expect(shownTexts).not.toContain('premium opens')
 })

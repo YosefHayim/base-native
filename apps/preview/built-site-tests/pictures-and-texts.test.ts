@@ -182,7 +182,7 @@ function describePicturesAndTexts() {
 
   test('the list for assistants says that paid work may not be copied, and what to offer instead', function explainsPaidWork() {
     const list = readBuiltFile('/llms.txt')
-    const [, afterTitle] = list.split('### Paid templates and components\n')
+    const [, afterTitle] = list.split('### Premium apps and components\n')
 
     if (afterTitle == undefined) {
       throw new Error('The list for assistants says nothing about paid work')

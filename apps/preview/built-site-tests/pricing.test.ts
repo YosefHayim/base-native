@@ -137,7 +137,7 @@ function describePricing() {
     const pricing = await readScripts('/pricing')
     const frontPage = await readScripts('/')
 
-    for (const part of ['pricing-shelf', 'A booking app, finished']) {
+    for (const part of ['pricing-shelf', 'A complete booking app']) {
       expect(pricing.includes(part), part).toBe(true)
       expect(frontPage.includes(part), part).toBe(false)
     }

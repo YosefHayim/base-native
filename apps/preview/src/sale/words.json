@@ -6,8 +6,6 @@
   "failed": "The checkout didn’t open here.",
   "offline": "You appear to be offline. Reconnect to the internet and press the button again.",
   "openInstead": "Open the checkout on Polar’s own page",
-  "footerNewsLine": "We email you when new components come out. Subscribers also get 20% off lifetime access, with a code by email",
-  "frontState": "The Booking app is finished and part of lifetime access",
-  "frontFreeAnswer": "Yes, the components are free. We also sell lifetime access to our paid templates and components for {launchPrice}. The first template is Booking, a finished booking app. The price goes up later, and whoever buys at the launch price keeps their access.",
-  "pricingWhenAnswer": "Lifetime access is on sale now."
+  "frontState": "Launch price",
+  "pricingWhenAnswer": "Now. Press “Get lifetime access” and it’s yours."
 }
