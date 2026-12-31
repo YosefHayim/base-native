@@ -105,7 +105,7 @@
     },
     "npx touchmade add avatar": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "people/avatar/avatar.tsx"
     },

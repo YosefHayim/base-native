@@ -7,7 +7,8 @@ import {
   useDesign,
   useStyles,
 } from '../../design/touchmade'
-import { AvatarPlan, AvatarPresence } from './marks'
+import { markPlans } from '../plan-mark/plan-mark'
+import { AvatarPlan, AvatarPlanBehind, AvatarPresence } from './marks'
 import {
   AvatarCircle,
   type AvatarImageProps,
@@ -24,8 +25,8 @@ export type { DrawnPerson } from '../people-description'
 export type { PeopleLook } from '../people-look'
 export type { Presence } from '../presence-mark'
 export type { AvatarDrawingFamily } from './drawing'
-export type { PlanForm, PlanState } from './plan'
-export type { PlanShape } from './plan-shapes'
+export type { PlanState } from './plan'
+export type { PlanLook } from './plan-look'
 
 interface AvatarFallbackProps {
   children: ReactNode
@@ -57,6 +58,13 @@ export function Avatar({ children, size = 'md', ...settings }: AvatarProps) {
     lg: styles.sizeLarge,
     xl: styles.sizeExtraLarge,
   }
+  const planPlace = {
+    avatarSide,
+    haloWidth: design.switchInset,
+    // For createDesign({ plans }) without a look. If your app uses another
+    // one, import that here, and the small mark leaves your app.
+    usualLook: markPlans,
+  }
 
   return (
     <AvatarCircle
@@ -64,11 +72,12 @@ export function Avatar({ children, size = 'md', ...settings }: AvatarProps) {
       size={size}
       sizeStyle={[styles.avatar, sizeStyles[size]]}
     >
+      <AvatarPlanBehind {...planPlace} />
       {/* At the bottom, so a photo or letters cover the drawing. */}
       <AvatarPerson style={styles.drawing} pixels={avatarSide} />
       {children}
       <View style={styles.ring} />
-      <AvatarPlan avatarSide={avatarSide} haloWidth={design.switchInset} />
+      <AvatarPlan {...planPlace} />
       <AvatarPresence
         avatarSide={avatarSide}
         ringWidth={design.switchInset}

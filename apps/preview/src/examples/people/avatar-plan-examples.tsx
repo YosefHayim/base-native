@@ -1,10 +1,13 @@
 import { StyleSheet, View } from 'react-native'
-import {
-  Avatar,
-  type PlanForm,
-  type PlanShape,
-  type PlanState,
-} from 'touchmade/avatar'
+import { Avatar, type PlanLook, type PlanState } from 'touchmade/avatar'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { banknotePlans } from 'touchmade/plan-banknote'
+import { bezelPlans } from 'touchmade/plan-bezel'
+import { eclipsePlans } from 'touchmade/plan-eclipse'
+import { labelPlans } from 'touchmade/plan-label'
+import { markPlans } from 'touchmade/plan-mark'
+import { ringPlans } from 'touchmade/plan-ring'
 
 import copy from '@/copy/avatar.json'
 import { ExampleCase, ExampleGroup } from '@/docs/component-page/example-case'
@@ -12,17 +15,35 @@ import { ExampleCase, ExampleGroup } from '@/docs/component-page/example-case'
 interface PayingPerson {
   name: string
   plan: string
-  planShape: PlanShape
 }
 
 const PAYING_PEOPLE: readonly PayingPerson[] = [
-  { name: 'Maya Levin', plan: 'Pro', planShape: 'gem' },
-  { name: 'Omar Haddad', plan: 'Team', planShape: 'star' },
-  { name: 'Elena Rossi', plan: 'Business', planShape: 'crown' },
-  { name: 'Noa Kim', plan: 'Plus', planShape: 'bolt' },
+  { name: 'Maya Levin', plan: 'Plus' },
+  { name: 'Omar Haddad', plan: 'Pro' },
+  { name: 'Elena Rossi', plan: 'Team' },
+  { name: 'Noa Kim', plan: 'Business' },
 ]
 
-const PLAN_FORMS: readonly PlanForm[] = ['mark', 'ring', 'label']
+const PLAN_NAMES = PAYING_PEOPLE.map(function readPlan({ plan }) {
+  return plan
+})
+
+interface PlanLookExample {
+  look: PlanLook
+  // As it stands in the code.
+  written: string
+  name: string
+}
+
+const PLAN_LOOKS: readonly PlanLookExample[] = [
+  { look: eclipsePlans, written: 'eclipsePlans', name: copy.eclipseName },
+  { look: bezelPlans, written: 'bezelPlans', name: copy.bezelName },
+  { look: banknotePlans, written: 'banknotePlans', name: copy.banknoteName },
+  { look: markPlans, written: 'markPlans', name: copy.markName },
+  { look: ringPlans, written: 'ringPlans', name: copy.ringName },
+  { look: labelPlans, written: 'labelPlans', name: copy.labelName },
+]
+
 const AVATAR_SIZES = ['sm', 'md', 'lg', 'xl'] as const
 const OWN_PLAN_STATES: readonly PlanState[] = [
   'team',
@@ -31,29 +52,24 @@ const OWN_PLAN_STATES: readonly PlanState[] = [
   'ended',
 ]
 
-function showPlanForm(planForm: PlanForm) {
-  return (
-    <Avatar
-      entrance="none"
-      key={planForm}
-      name="Maya Levin"
-      plan={copy.plan}
-      planForm={planForm}
-      size="xl"
-    />
-  )
+function showPayingPerson({ name, plan }: PayingPerson) {
+  return <Avatar entrance="none" key={plan} name={name} plan={plan} size="xl" />
 }
 
-function showPlanShape({ name, plan, planShape }: PayingPerson) {
+function showPlanLook({ look, written, name }: PlanLookExample) {
+  const plans = { look, names: PLAN_NAMES }
+
   return (
-    <Avatar
-      entrance="none"
-      key={planShape}
+    <ExampleCase
+      api={`plans: { look: ${written} }`}
+      key={written}
       name={name}
-      plan={plan}
-      planShape={planShape}
-      size="lg"
-    />
+      span="half"
+    >
+      <DesignProvider design={createDesign({ plans })}>
+        <View style={styles.people}>{PAYING_PEOPLE.map(showPayingPerson)}</View>
+      </DesignProvider>
+    </ExampleCase>
   )
 }
 
@@ -64,7 +80,7 @@ function showPlanSize(size: (typeof AVATAR_SIZES)[number]) {
       key={size}
       name={copy.badgePerson}
       plan={copy.plan}
-      planShape="star"
+      planLook={eclipsePlans}
       presence="online"
       size={size}
     />
@@ -79,8 +95,9 @@ function showOwnPlanState(planState: PlanState) {
       name="Noa Kim"
       ownPicture
       plan={copy.plan}
+      planLook={eclipsePlans}
       planState={planState}
-      size="lg"
+      size="xl"
     />
   )
 }
@@ -88,21 +105,7 @@ function showOwnPlanState(planState: PlanState) {
 export function AvatarPlanExamples() {
   return (
     <ExampleGroup note={copy.planNote} title={copy.planTitle}>
-      <ExampleCase
-        api={copy.planFormsApi}
-        name={copy.planFormsName}
-        span="half"
-      >
-        <View style={styles.people}>{PLAN_FORMS.map(showPlanForm)}</View>
-      </ExampleCase>
-
-      <ExampleCase
-        api={copy.planShapesApi}
-        name={copy.planShapesName}
-        span="half"
-      >
-        <View style={styles.people}>{PAYING_PEOPLE.map(showPlanShape)}</View>
-      </ExampleCase>
+      {PLAN_LOOKS.map(showPlanLook)}
 
       <ExampleCase
         api={copy.planSizesApi}
@@ -126,12 +129,12 @@ export function AvatarPlanExamples() {
 }
 
 const styles = StyleSheet.create({
-  // Room for a mark or a label that stands out of the circle.
+  // Room for what stands out of the circle.
   people: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 16,
+    gap: 28,
   },
 })

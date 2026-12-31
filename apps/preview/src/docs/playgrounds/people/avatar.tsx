@@ -10,12 +10,8 @@ export const avatarPlayground = createPlayground({
   importsByPath: {
     'touchmade/avatar': { Avatar, AvatarBadge },
   },
-  // Half a typed color is no color, so there are a few to choose from.
-  kinds: {
-    planColor: { type: 'choice', choices: ['#be185d', '#0369a1', '#fde047'] },
-  },
   start: (
-    <Avatar name={copy.badgePerson} plan={copy.plan} size="xl">
+    <Avatar name={copy.badgePerson} size="xl">
       <AvatarBadge />
     </Avatar>
   ),

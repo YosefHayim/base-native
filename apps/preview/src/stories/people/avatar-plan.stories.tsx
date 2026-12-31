@@ -7,8 +7,13 @@ import {
   AvatarBadge,
   AvatarFallback,
   AvatarGroup,
+  type PlanLook,
 } from 'touchmade/avatar'
 import { DirectionProvider } from 'touchmade/direction'
+import { eclipsePlans } from 'touchmade/plan-eclipse'
+import { labelPlans } from 'touchmade/plan-label'
+import { markPlans } from 'touchmade/plan-mark'
+import { ringPlans } from 'touchmade/plan-ring'
 
 import copy from '@/copy/avatar.json'
 import { AvatarPlanExamples } from '@/examples/people/avatar-plan-examples'
@@ -25,7 +30,8 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const EVERY_SIZE = ['sm', 'md', 'lg', 'xl'] as const
-const EVERY_FORM = ['mark', 'ring', 'label'] as const
+// The three looks that lie in the upper corner. The others go around.
+const CORNER_LOOKS: readonly PlanLook[] = [markPlans, ringPlans, labelPlans]
 const LONG_PLAN = 'Professional teacher'
 const UNREAD_NUMBER = '3'
 
@@ -78,15 +84,15 @@ export const PlanIsSaidWithNameAndPresence: Story = {
 function showPaidAndOnline() {
   return (
     <View style={styles.everySize}>
-      {EVERY_FORM.map(function showForm(planForm) {
+      {CORNER_LOOKS.map(function showLook(planLook) {
         return EVERY_SIZE.map(function showSize(size) {
           return (
             <Avatar
               entrance="none"
               key={size}
-              name={`${planForm} ${size}`}
+              name={`${planLook.name} ${size}`}
               plan={LONG_PLAN}
-              planForm={planForm}
+              planLook={planLook}
               presence="online"
               size={size}
             />
@@ -109,7 +115,7 @@ function showPaidAndOnlineRightToLeft() {
 async function findBothMarks({ canvas }: PlayStep) {
   const avatars = canvas.getAllByRole('img')
 
-  await expect(avatars).toHaveLength(EVERY_FORM.length * EVERY_SIZE.length)
+  await expect(avatars).toHaveLength(CORNER_LOOKS.length * EVERY_SIZE.length)
 
   for (const avatar of avatars) {
     const presenceBox = avatar.lastElementChild?.getBoundingClientRect()
@@ -172,7 +178,13 @@ function PlanThatArrivesLater() {
 
   return (
     <View style={styles.avatarBesideButton}>
-      <Avatar entrance="none" name="Maya Levin" plan={plan} planForm="ring" />
+      <Avatar
+        entrance="none"
+        name="Maya Levin"
+        plan={plan}
+        planLook={eclipsePlans}
+        size="xl"
+      />
       <Pressable accessibilityRole="button" onPress={receivePlan}>
         <Text>Load the plan</Text>
       </Pressable>

@@ -1,7 +1,4 @@
-import type { AvatarSize } from './size'
 import type { AvatarWords } from './words'
-
-export type PlanForm = 'mark' | 'ring' | 'label'
 
 export type PlanState = 'active' | 'team' | 'trial' | 'paymentFailed' | 'ended'
 
@@ -81,13 +78,4 @@ export function writePlanLabel({ name, state }: ShownPlan, words: AvatarWords) {
     case 'ended':
       return words.ended
   }
-}
-
-// No word can be read on the smallest picture.
-export function pickPlanForm(form: PlanForm, size: AvatarSize): PlanForm {
-  if (form == 'label' && size == 'sm') {
-    return 'mark'
-  }
-
-  return form
 }

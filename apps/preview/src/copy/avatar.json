@@ -73,11 +73,13 @@
   "presenceSizesName": "Every size",
   "presenceSizesApi": "presence=\"busy\"\nsize",
   "planTitle": "Paid plans",
-  "planNote": "Use one form in the whole app. A ring looks like a story that nobody opened yet, so never show both on one screen. There is no check among the shapes, because people read it as verified. A group of avatars shows no plan.",
-  "planFormsName": "A mark, a ring or a label",
-  "planFormsApi": "plan=\"Pro\"\nplanForm=\"ring\"",
-  "planShapesName": "A shape for each plan",
-  "planShapesApi": "planShape=\"crown\"",
+  "planNote": "Choose the look once for the whole app: createDesign({ plans: { look: eclipsePlans, names: ['Plus', 'Pro', 'Team', 'Business'] } }). After that, plan=\"Pro\" is enough. Each plan in the list gets its own drawing, up to four. A group of avatars shows no plan, and a ring looks like a story that nobody opened yet, so never show both on one screen.",
+  "eclipseName": "Eclipse: enamel behind the picture",
+  "bezelName": "Bezel: set in worked metal",
+  "banknoteName": "Banknote: woven in fine ink",
+  "markName": "Mark: a small engraved plate",
+  "ringName": "Ring: the plate on a fine line",
+  "labelName": "Label: the plan in words",
   "planSizesName": "Every size, with presence",
   "planSizesApi": "plan=\"Pro\"\npresence=\"online\"\nsize",
   "planStatesName": "Only on your own picture",
@@ -140,22 +142,12 @@
     {
       "name": "Avatar plan",
       "kind": "string",
-      "notes": "The plan the person pays for, such as Pro. A screen reader says it after the name. Leave it out until the app knows it: the mark then fades in and nothing moves. Touchmade doesn't ask the store or a server."
+      "notes": "The plan the person pays for, such as Pro. A screen reader says it after the name. Leave it out until the app knows it: the plan then fades in and nothing else moves. Touchmade doesn't ask the store or a server."
     },
     {
-      "name": "Avatar planForm",
-      "kind": "mark | ring | label",
-      "notes": "Default mark. A label shows as a mark on the smallest avatar, and a label that is too long is cut off."
-    },
-    {
-      "name": "Avatar planShape",
-      "kind": "gem | star | crown | bolt",
-      "notes": "Default gem. Give each plan its own shape, so nobody needs the color to tell them apart."
-    },
-    {
-      "name": "Avatar planColor",
-      "kind": "string",
-      "notes": "In place of the color of the shape. Write it like #6d4fe6."
+      "name": "Avatar planLook",
+      "kind": "PlanLook",
+      "notes": "Default: the look in createDesign({ plans }), or else markPlans. The others are ringPlans, labelPlans, bezelPlans, eclipsePlans and banknotePlans, and your app only gets the ones it imports. To leave the mark out too, change its import in your avatar.tsx. plans also takes colors: { Pro: '#6d4fe6' }."
     },
     {
       "name": "Avatar planState",

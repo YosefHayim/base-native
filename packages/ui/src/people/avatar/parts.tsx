@@ -76,7 +76,7 @@ export function AvatarCircle({
   ...planSettings
 }: AvatarCircleProps) {
   const design = useDesign()
-  const shownPlan = useShownPlan(planSettings, size)
+  const shownPlan = useShownPlan(planSettings)
   const presenceWords = usePresenceWords()
   const chosenEntrance = entrance ?? design.motion.entrance
   let avatarRole: 'img' | undefined

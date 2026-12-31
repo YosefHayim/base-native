@@ -1,14 +1,12 @@
 import { describe, expect, test } from 'vitest'
 
 import { readContrast } from '../../design/brand-colors'
-import {
-  findShownPlan,
-  type PlanState,
-  pickPlanForm,
-  sayPlan,
-  writePlanLabel,
-} from './plan'
-import { pickReadableInk, planDrawings, planShapes } from './plan-shapes'
+import { canStandOnCurve, fitCurvedWord } from '../plan-eclipse/curved-word'
+import { planSeals } from '../plan-mark/seals'
+import { findShownPlan, type PlanState, sayPlan, writePlanLabel } from './plan'
+import { pickReadableInk, planColors } from './plan-colors'
+import { planPatterns } from './plan-look'
+import { pickPlanPattern } from './shown-plan'
 import { englishAvatarWords } from './words'
 
 interface Looking {
@@ -89,28 +87,59 @@ test('a group of avatars shows no plan', function hidesInGroup() {
   expect(lookAt({ isInGroup: true, ownPicture: true })).toBeUndefined()
 })
 
-test('the smallest avatar shows a mark in place of a word', function swapsTheLabel() {
-  expect(pickPlanForm('label', 'sm')).toBe('mark')
-  expect(pickPlanForm('ring', 'sm')).toBe('ring')
-  expect(pickPlanForm('label', 'md')).toBe('label')
-})
-
-test('no two plans have the same outline, so nobody needs the color', function differsByShape() {
-  const outlines = planShapes.map(function readOutline(planShape) {
-    return planDrawings[planShape].outline
+test('the four plans of an app get four different drawings', function differsByPlan() {
+  const names = ['Plus', 'Pro', 'Team', 'Business']
+  const patterns = names.map(function pickOne(name) {
+    return pickPlanPattern(name, { names })
   })
 
-  expect(new Set(outlines).size).toBe(planShapes.length)
+  expect(new Set(patterns).size).toBe(names.length)
 })
 
-test.each([
-  ...planShapes.map(function readColor(planShape) {
-    return planDrawings[planShape].color
-  }),
-  '#fde047',
-  '#111827',
-])('the word on a label in %s can be read', function readsTheLabel(planColor) {
-  const contrast = readContrast(pickReadableInk(planColor).ink, planColor)
+test('a plan that is missing in the list still gets a drawing', function drawsUnknownPlan() {
+  expect(pickPlanPattern('Pro', {})).toBe('rays')
+  expect(pickPlanPattern('Pro', { names: ['Plus'] })).toBe('rays')
+})
 
-  expect(contrast).toBeGreaterThanOrEqual(4.5)
+test('no two small marks have the same outline, so nobody needs the color', function differsByShape() {
+  const outlines = planPatterns.map(function readOutline(pattern) {
+    return planSeals[pattern].outline
+  })
+
+  expect(new Set(outlines).size).toBe(planPatterns.length)
+})
+
+test.each([...Object.values(planColors), '#fde047', '#111827'])(
+  'what is written on the color %s can be read',
+  function readsTheLabel(planColor) {
+    const contrast = readContrast(pickReadableInk(planColor), planColor)
+
+    expect(contrast).toBeGreaterThanOrEqual(4.5)
+  },
+)
+
+describe('the plan on the curve of an eclipse', function onTheCurve() {
+  const curve = { letterSize: 6, curveRadius: 45 }
+
+  test('stays whole when it is short', function keepsShortWord() {
+    const { shownWord } = fitCurvedWord({ ...curve, word: 'BUSINESS' })
+
+    expect(shownWord).toBe('BUSINESS')
+  })
+
+  test('is cut off before it runs around the picture', function cutsLongWord() {
+    const { shownWord, halfTurn } = fitCurvedWord({
+      ...curve,
+      word: 'PROFESSIONAL TEACHER OF THE YEAR',
+    })
+
+    expect(shownWord.endsWith('…')).toBe(true)
+    expect(halfTurn).toBeLessThan(Math.PI / 2)
+  })
+
+  test('is left out in Hebrew and Arabic, where it would read wrong', function leavesOut() {
+    expect(canStandOnCurve('PRO')).toBe(true)
+    expect(canStandOnCurve('מקצועי')).toBe(false)
+    expect(canStandOnCurve('محترف')).toBe(false)
+  })
 })

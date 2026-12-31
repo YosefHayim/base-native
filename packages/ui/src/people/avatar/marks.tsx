@@ -1,11 +1,11 @@
-// The marks on the edge of an avatar: the paid plan above, the presence below.
+// What lies on the edge of an avatar: the paid plan and the presence.
 import { useContext, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { PresenceMark } from '../presence-mark'
 import { placeMark } from './mark-places'
-import { PlanLayer } from './plan-layer'
+import type { PlanLook } from './plan-look'
 import { SharedAvatarShown } from './shown'
 import { SharedAvatarSize } from './size'
 
@@ -42,58 +42,85 @@ export function AvatarPresence({
 
 interface AvatarPlanProps {
   avatarSide: number
-  // The gap between the mark and the picture it lies on.
+  // The gap between a drawing and the picture it lies on.
   haloWidth: number
+  // For an app whose design names no look.
+  usualLook: PlanLook
 }
 
-export function AvatarPlan({ avatarSide, haloWidth }: AvatarPlanProps) {
+// The part of a plan that lies on the picture.
+export function AvatarPlan(props: AvatarPlanProps) {
   const { name, shownPlan } = useContext(SharedAvatarShown)
   const size = useContext(SharedAvatarSize)
-  // The app often knows the name before it knows the plan.
-  const [cameWithTheAvatar] = useState(shownPlan != null)
-  const arrival = pickPlanArrival(cameWithTheAvatar)
+  const arrival = usePlanEntrance()
 
   if (shownPlan == null) {
     return null
   }
 
-  const drawnPlan = (
-    <PlanLayer
-      avatarSide={avatarSide}
-      haloWidth={haloWidth}
-      plan={shownPlan}
-      size={size}
-    />
-  )
+  const { look, spokenPlan, ...plan } = shownPlan
+  const { usualLook, ...sizes } = props
+  const { Above } = look ?? usualLook
 
   // A picture with a name says "Maya Cohen, Pro" by itself. Without one, a
   // screen reader has to hear the plan here.
   if (name == null) {
     return (
-      <Entrance pointerEvents="none" preset={arrival} style={styles.plan}>
+      <Entrance pointerEvents="none" preset={arrival} style={styles.above}>
         <View
           accessible={true}
-          aria-label={shownPlan.spokenPlan}
+          aria-label={spokenPlan}
           role="img"
-          style={styles.plan}
+          style={styles.above}
         >
-          {drawnPlan}
+          <Above {...plan} {...sizes} size={size} />
         </View>
       </Entrance>
     )
   }
 
   return (
-    <Entrance pointerEvents="none" preset={arrival} style={styles.plan}>
-      <View aria-hidden={true} style={styles.plan}>
-        {drawnPlan}
+    <Entrance pointerEvents="none" preset={arrival} style={styles.above}>
+      <View aria-hidden={true} style={styles.above}>
+        <Above {...plan} {...sizes} size={size} />
       </View>
     </Entrance>
   )
 }
 
-// A plan that the app hears about later fades in, so it doesn't jump into view.
-function pickPlanArrival(cameWithTheAvatar: boolean): EntrancePreset {
+// The part that comes out from behind the picture. Most looks have none.
+export function AvatarPlanBehind(props: AvatarPlanProps) {
+  const { shownPlan } = useContext(SharedAvatarShown)
+  const size = useContext(SharedAvatarSize)
+  const arrival = usePlanEntrance()
+
+  if (shownPlan == null) {
+    return null
+  }
+
+  const { look, spokenPlan: _, ...plan } = shownPlan
+  const { usualLook, ...sizes } = props
+  const { Behind } = look ?? usualLook
+
+  if (Behind == null) {
+    return null
+  }
+
+  return (
+    <Entrance pointerEvents="none" preset={arrival} style={styles.behind}>
+      <View aria-hidden={true} style={styles.behind}>
+        <Behind {...plan} {...sizes} size={size} />
+      </View>
+    </Entrance>
+  )
+}
+
+// The app often knows the name before it knows the plan. Such a late plan fades
+// in, so it doesn't jump into view.
+function usePlanEntrance(): EntrancePreset {
+  const { shownPlan } = useContext(SharedAvatarShown)
+  const [cameWithTheAvatar] = useState(shownPlan != null)
+
   if (cameWithTheAvatar) {
     return 'none'
   }
@@ -102,12 +129,13 @@ function pickPlanArrival(cameWithTheAvatar: boolean): EntrancePreset {
 }
 
 // Above the photo, and below a badge and the presence, so these two lie on top
-// of the ring of a plan.
+// of a plan.
 const PLAN_LAYER = 2
 
 const styles = StyleSheet.create({
-  plan: {
+  above: {
     ...StyleSheet.absoluteFill,
     zIndex: PLAN_LAYER,
   },
+  behind: StyleSheet.absoluteFill,
 })

@@ -2,63 +2,53 @@ import { createContext, useContext } from 'react'
 
 import { useDesign } from '../../design/design-provider'
 import { useWords } from '../../hooks/use-words'
+import { findShownPlan, type PlanState, sayPlan, writePlanLabel } from './plan'
 import {
-  findShownPlan,
-  type PlanForm,
-  type PlanState,
-  pickPlanForm,
-  sayPlan,
-  writePlanLabel,
-} from './plan'
-import { type PlanShape, planDrawings } from './plan-shapes'
-import type { AvatarSize } from './size'
+  type AppPlans,
+  type PlanCorner,
+  type PlanLook,
+  type PlanPattern,
+  planPatterns,
+} from './plan-look'
 import { englishAvatarWords } from './words'
-
-type PlanCorner = 'start' | 'end'
 
 export interface AvatarPlanSettings {
   // The plan the person pays for, such as "Pro". A screen reader says it after
   // the name. Leave it out while the app doesn't know it yet.
   plan?: string | undefined
-  planForm?: PlanForm
-  planShape?: PlanShape
-  // Written like #6d4fe6, in place of the color of the shape.
-  planColor?: string | undefined
   planState?: PlanState
-  // The upper corner it lies in. Choose the start when an unread number has the
-  // end.
-  planCorner?: PlanCorner
   // The picture of the person who looks at it. Only they see a trial, a failed
   // payment and an ended plan.
   ownPicture?: boolean
+  // The upper corner it lies in. Choose the start when an unread number has the
+  // end.
+  planCorner?: PlanCorner
+  // Another look than createDesign({ plans }).
+  planLook?: PlanLook | undefined
 }
 
 export interface ShownPlanLook {
-  shape: PlanShape
-  form: PlanForm
+  // Undefined when neither the avatar nor the design names one.
+  look: PlanLook | undefined
+  pattern: PlanPattern
   state: PlanState
-  color: string
+  color: string | undefined
   corner: PlanCorner
-  labelText: string
+  label: string
   spokenPlan: string
 }
 
 // The next picture of a group would cover the mark, so a group shows none.
 export const SharedIsInGroup = createContext(false)
 
-export function useShownPlan(
-  {
-    plan,
-    planForm = 'mark',
-    planShape = 'gem',
-    planColor,
-    planState = 'active',
-    planCorner = 'end',
-    ownPicture = false,
-  }: AvatarPlanSettings,
-  avatarSize: AvatarSize,
-): ShownPlanLook | undefined {
-  const design = useDesign()
+export function useShownPlan({
+  plan,
+  planState = 'active',
+  ownPicture = false,
+  planCorner = 'end',
+  planLook,
+}: AvatarPlanSettings): ShownPlanLook | undefined {
+  const { plans } = useDesign()
   const words = useWords('avatar', englishAvatarWords)
   const isInGroup = useContext(SharedIsInGroup)
 
@@ -68,23 +58,24 @@ export function useShownPlan(
     return undefined
   }
 
-  let color = planColor ?? planDrawings[planShape].color
-
-  if (shownPlan.state == 'paymentFailed') {
-    color = design.destructive
-  }
-
-  if (shownPlan.state == 'ended') {
-    color = design.mutedForeground
-  }
-
   return {
-    shape: planShape,
-    form: pickPlanForm(planForm, avatarSize),
+    look: planLook ?? plans.look,
+    pattern: pickPlanPattern(shownPlan.name, plans),
     state: shownPlan.state,
-    color,
+    color: plans.colors?.[shownPlan.name],
     corner: planCorner,
-    labelText: writePlanLabel(shownPlan, words),
+    label: writePlanLabel(shownPlan, words),
     spokenPlan: sayPlan(shownPlan, words),
   }
+}
+
+// The place of a plan in the app's list decides, so no avatar has to say it.
+// After four plans the drawings start again.
+export function pickPlanPattern(
+  plan: string,
+  { names = [] }: AppPlans,
+): PlanPattern {
+  const placeInList = Math.max(0, names.indexOf(plan))
+
+  return planPatterns[placeInList % planPatterns.length] ?? 'rays'
 }
