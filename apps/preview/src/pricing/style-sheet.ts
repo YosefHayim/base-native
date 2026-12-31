@@ -90,10 +90,10 @@ export const pricingStyleSheet = `
 #pricing-claim,#pricing-shelf,#pricing-booking,#pricing-pieces,#pricing-buy,#pricing-questions{padding-inline:18px}
 #pricing-claim{display:grid;gap:20px;padding-top:84px}
 #pricing-claim>button,#pricing-claim>.buy{width:100%}
-.film[data-shape=screen]{aspect-ratio:390/470}
+.film[data-shape=screen]{aspect-ratio:390/560;width:auto;height:min(560px,56svh);margin-inline:auto}
 #pricing-shelf>header{justify-content:flex-start}
 #pricing-shelf-room{column-gap:10px}
-#pricing-shelf-stage .film{width:100%;max-height:36svh}
+#pricing-shelf-stage .film{height:min(560px,48svh)}
 #pricing-shelf-stage .film img,#pricing-shelf-stage .film video{object-position:top}
 #pricing-shelf-stage figcaption span{display:block;font-size:13px;line-height:18px}
 #pricing-shelf-stage figcaption p{min-height:40px}

@@ -123,10 +123,6 @@
         "text": "The name of the AI assistant you last chose for a page, so it stands first in the list, until you remove it."
       },
       {
-        "name": "The booking app you try",
-        "text": "The business name and the color you give it on the pricing page, until you remove it."
-      },
-      {
         "name": "Your location",
         "text": "Only after you press Use my location and your browser asks you. The place, rounded to about 100 meters, how exact it is, and when. It counts for 30 days, and Forget my location removes it at once."
       },

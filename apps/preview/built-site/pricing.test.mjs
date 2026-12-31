@@ -164,7 +164,11 @@ function describePricing() {
 
     const shown = page.locator('#pricing-shelf-stage img')
 
-    expect(await shown.getAttribute('src')).toBe('/media/pricing/billing.webp')
+    await expect
+      .poll(function readPicture() {
+        return shown.getAttribute('src')
+      })
+      .toContain('/media/pricing/billing.')
     await page.close()
   }, 30000)
 

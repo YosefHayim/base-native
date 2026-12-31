@@ -399,7 +399,7 @@
     "priceLine": "once. A launch price that goes up later, and you keep your access",
     "elsewhere": {
       "title": "What others charge",
-      "line": "React Native, before tax. Read on their own pages on {date}. What each one holds differs, and most of our paid parts don’t exist yet",
+      "line": "React Native, before tax. Read on their own pages on {date}. What each one holds differs,",
       "ours": "Touchmade lifetime access",
       "columns": {
         "name": "Library",
@@ -417,7 +417,7 @@
       {
         "icon": "mobile",
         "name": "The Booking app",
-        "line": "The first one inside, still being made"
+        "line": "The first one inside, a finished app"
       },
       {
         "icon": "grid",
@@ -517,7 +517,7 @@
       },
       {
         "question": "Is it really free?",
-        "answer": "Yes, the components are free. Later we will sell full apps built with them. The first one is Booking, and we are still making it. It will cost {launchPrice} at launch. The price goes up later, and whoever buys at the launch price keeps their access."
+        "answer": "Yes, the components are free. Later we will sell full apps built with them. The first one is Booking, which is finished but not for sale yet. It will cost {launchPrice} at launch. The price goes up later, and whoever buys at the launch price keeps their access."
       },
       {
         "question": "What do I have to install?",

@@ -16,7 +16,11 @@ interface FilmProps {
   onEnd?: (() => void) | undefined
 }
 
-// A muted film of a part at work. It loads and plays only while it is seen.
+// How far below or above the screen a film starts to load.
+const NEAR_MARGIN = '300px 0px'
+
+// A muted film of a part at work. Its picture loads when the reader comes near,
+// and the film plays only while it is seen.
 export function Film({
   slug,
   title,
@@ -26,6 +30,8 @@ export function Film({
   onEnd,
 }: FilmProps) {
   const [isSeen, setIsSeen] = useState(false)
+  const [isNear, setIsNear] = useState(false)
+  const [isPageLoaded, setIsPageLoaded] = useState(false)
   const [isNarrow, setIsNarrow] = useState(false)
   const frame = useRef<HTMLDivElement>(null)
 
@@ -44,6 +50,44 @@ export function Film({
 
     return function stopFollowing() {
       narrowWindow.removeEventListener('change', readWidth)
+    }
+  }, [])
+
+  useEffect(function waitForThePage() {
+    function markLoaded() {
+      setIsPageLoaded(true)
+    }
+
+    if (document.readyState == 'complete') {
+      markLoaded()
+    }
+
+    window.addEventListener('load', markLoaded)
+
+    return function stopWaiting() {
+      window.removeEventListener('load', markLoaded)
+    }
+  }, [])
+
+  useEffect(function followNearness() {
+    const watcher = new IntersectionObserver(
+      function readNearness([sight]) {
+        if (sight?.isIntersecting) {
+          setIsNear(true)
+        }
+      },
+      {
+        root: document.getElementById('docs-scroller'),
+        rootMargin: NEAR_MARGIN,
+      },
+    )
+
+    if (frame.current != null) {
+      watcher.observe(frame.current)
+    }
+
+    return function stopWatching() {
+      watcher.disconnect()
     }
   }, [])
 
@@ -70,10 +114,12 @@ export function Film({
     filmAddress = addresses.phoneFilm
   }
 
-  let pictureLoading: 'eager' | 'lazy' = 'lazy'
+  const showsPicture = onFirstScreen == true || isNear
+
+  let pictureUrgency: 'high' | 'auto' = 'auto'
 
   if (onFirstScreen) {
-    pictureLoading = 'eager'
+    pictureUrgency = 'high'
   }
 
   const isLive = LIVE_DEMO_HOST != ''
@@ -81,7 +127,7 @@ export function Film({
   return (
     <div className="film" data-shape={shape} ref={frame}>
       {isLive && isSeen && <iframe src={addresses.liveDemo} title={title} />}
-      {isLive == false && (
+      {isLive == false && showsPicture && (
         <picture>
           {hasPhoneFilm && (
             <source media={PHONE_WINDOW} srcSet={addresses.phonePoster} />
@@ -89,12 +135,12 @@ export function Film({
           <img
             alt={title}
             decoding="async"
-            loading={pictureLoading}
+            fetchPriority={pictureUrgency}
             src={addresses.poster}
           />
         </picture>
       )}
-      {isLive == false && isSeen && canMove && (
+      {isLive == false && isSeen && isPageLoaded && canMove && (
         <video
           autoPlay={true}
           key={filmAddress}
