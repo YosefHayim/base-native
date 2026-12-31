@@ -150,8 +150,6 @@ export function ButtonBox({
   const saysWhyDisabled = isDisabled && onRefusedPress != null
   // The color of an icon can't change with the plate. It only gets paler.
   const losesItsColor = isDisabled && Movement != null && isIconOnly == false
-  // The color of an icon can't run out, so the whole button fades instead.
-  const isFadedWhole = isDisabled && isIconOnly
 
   // A button that says why it is disabled still takes the press. A false here
   // would tell a phone that it is not disabled, so it says nothing instead.
@@ -205,7 +203,7 @@ export function ButtonBox({
     return [
       looks.outside,
       { width: plate.width },
-      isFadedWhole && looks.disabled,
+      isDisabled && isIconOnly && looks.disabled,
       ringLook,
     ]
   }
@@ -238,7 +236,7 @@ export function ButtonBox({
       <Movement
         isDisabled={losesItsColor}
         isPressed={isGivingWay(state)}
-        isSeeThrough={isFadedWhole}
+        isSeeThrough={isDisabled && isIconOnly}
         nudge={nudge}
         plate={plate}
         touch={touch}
