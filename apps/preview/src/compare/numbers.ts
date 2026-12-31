@@ -121,6 +121,15 @@ export function writeDay(day: string) {
   })
 }
 
+// "2026-12-31" becomes "31 December", beside a text that names the year.
+export function writeDayWithoutYear(day: string) {
+  return new Date(day).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  })
+}
+
 // "2026-12-31" becomes "December 2026".
 function writeMonth(day: string) {
   return new Date(day).toLocaleDateString('en-GB', {

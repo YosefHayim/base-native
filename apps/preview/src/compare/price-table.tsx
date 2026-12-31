@@ -55,6 +55,7 @@ function Row({ row, isOurs }: { row: PriceRow; isOurs: boolean }) {
       </th>
       <td>
         <a href={row.source}>{row.once}</a>
+        {row.offer != null && <small>{row.offer}</small>}
         {row.onceNote != null && <small>{row.onceNote}</small>}
       </td>
       <td>

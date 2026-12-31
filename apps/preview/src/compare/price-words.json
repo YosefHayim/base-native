@@ -1,13 +1,14 @@
 {
   "title": "What a React Native UI library costs",
-  "line": "Normal prices in US dollars, for one developer and before tax. Press a price to see where we read it on {checkedOn}",
+  "line": "In US dollars, for one developer and before tax. Ours is a launch price. The others are normal prices, and an offer stands below. Press a price to see where we read it on {checkedOn}",
   "library": "Library",
   "holds": "What you get",
   "once": "Pay once",
   "subscription": "Or subscribe",
   "noSubscription": "–",
   "noSubscriptionLabel": "No subscription",
-  "notPublished": "Not published",
+  "noPriceOnce": "None on its page",
+  "offer": "Offer on {day}: ${price}",
   "perMonth": "${price} a month",
   "perQuarter": "${price} for three months",
   "perYear": "${price} a year",
@@ -21,16 +22,16 @@
   },
   "free": {
     "title": "Which React Native UI libraries are free",
-    "line": "Touchmade’s {components} components and {screens} screens, and these libraries, where we found nothing to buy for React Native"
+    "line": "Touchmade’s {components} components and {screens} screens, and these libraries. Press a name to read its license"
   },
   "answers": [
     {
       "title": "When another library costs less",
-      "text": "A free library may already have all you need, and the paid ones that we compare give away components too. For one month, GlideUI, Lumio UI and Motionary cost less than Touchmade. For a single animation, so does Motionary. For everything at once, our launch price is the lowest one-time price in this table."
+      "text": "A free library may already have all you need, and many paid ones give away components too. For one month, GlideUI, Lumio UI, Motionary and the pass of Creative Tim cost less than Touchmade. For a single animation, so does Motionary. Offers can cost less too: ExpoKit had a pass for six months, without its screens. Of the prices in this table that you pay once and for good, our launch price is the lowest, also beside the offers that we saw."
     },
     {
       "title": "How we read the prices",
-      "text": "On each library’s own page. Offers end, so we show the normal price, and a page may ask for less today. Not published means that we found no price on the page. Of the smaller sets above, only OTF Kit and CraftReactNative sell something that we found."
+      "text": "On each library’s own page. Offers end, so each one stands below the normal price, with the day that we saw it. The page may ask for something else today. Of the smaller sets above, only OTF Kit and CraftReactNative are named here."
     }
   ],
   "pricing": {

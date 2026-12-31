@@ -1,17 +1,19 @@
 {
   "checkedOn": "2026-12-31",
-  "readAs": "The normal price in US dollars for one developer, before tax. Never the price of an offer",
+  "readAs": "The normal price in US dollars for one developer, before tax. What the page asked for less on the day of checkedOn is its offer",
   "paidLibraries": [
     {
       "name": "SwipeUI",
       "holds": "Components and app kits",
       "once": 79,
+      "offer": 39.5,
       "source": "https://swipeui.app/pricing"
     },
     {
       "name": "ExpoKit",
       "holds": "Components, charts and screens",
       "once": 79,
+      "offer": 49,
       "source": "https://expokit.in/pricing"
     },
     {
@@ -25,18 +27,21 @@
       "name": "beUI",
       "holds": "Screens and animated blocks",
       "once": 149,
+      "offer": 119.2,
       "source": "https://pro.beui.dev/mobile"
     },
     {
       "name": "GoodUI",
       "holds": "A web kit with screens and apps for React Native",
       "once": 149,
+      "offer": 99,
       "source": "https://goodui.dev/"
     },
     {
       "name": "Patine",
       "holds": "Signature pieces, blocks and apps. Not on sale yet",
       "once": 199,
+      "offer": 99,
       "perYear": 129,
       "source": "https://patine.dev/pricing"
     },
@@ -52,6 +57,7 @@
       "name": "Arc Native",
       "holds": "Components, screens and templates",
       "once": 199,
+      "offer": 119,
       "source": "https://uiarc.dev/pricing"
     },
     {
@@ -59,6 +65,7 @@
       "holds": "Whole apps for phone and web",
       "once": 199,
       "onceNote": "One app is $99",
+      "offer": 149,
       "source": "https://otf-kit.dev/pricing"
     },
     {
@@ -98,15 +105,16 @@
       "holds": "Screen templates",
       "once": 349,
       "onceNote": "Half of them are $199",
+      "offer": 249,
       "source": "https://pro.aniui.dev/"
     }
   ],
   "templateShops": [
     {
-      "name": "NativeBase",
-      "holds": "Whole apps, sold on the gluestack market",
+      "name": "gluestack market",
+      "holds": "Whole apps",
       "once": 99,
-      "onceNote": "Each",
+      "onceNote": "Each. One is free",
       "source": "https://market.gluestack.io/"
     },
     {
@@ -124,13 +132,11 @@
       "source": "https://dopebase.com/pricing"
     },
     {
-      "name": "CraftReactNative",
-      "holds": "App templates",
-      "source": "https://craftreactnative.vercel.app/license"
-    },
-    {
       "name": "Argon PRO",
       "holds": "An app template by Creative Tim",
+      "perMonth": 29,
+      "perYear": 199,
+      "subscriptionNote": "The smallest pass on its page",
       "source": "https://www.creative-tim.com/product/argon-pro-react-native"
     }
   ],
@@ -193,6 +199,11 @@
       "source": "https://github.com/rootnative/ui/blob/main/LICENSE"
     },
     {
+      "name": "NativeBase",
+      "note": "its shop is now the gluestack market",
+      "source": "https://github.com/GeekyAnts/NativeBase/blob/master/LICENSE"
+    },
+    {
       "name": "Tamagui",
       "source": "https://github.com/tamagui/tamagui/blob/main/LICENSE"
     },
@@ -244,6 +255,11 @@
     {
       "name": "Fluent UI React Native",
       "source": "https://github.com/microsoft/fluentui-react-native/blob/main/LICENSE"
+    },
+    {
+      "name": "CraftReactNative",
+      "note": "its app templates are free too",
+      "source": "https://craftreactnative.vercel.app/license"
     }
   ]
 }

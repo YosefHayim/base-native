@@ -40,5 +40,5 @@ Then `pnpm --filter preview facts` writes the page and the lists. It names a fil
 
 - Every page is built before anybody visits. The first drawing in the browser has to be the same: no clock, no random number, no window size. Nothing may jump when the rest arrives.
 - A page loads only what it shows. Never import `catalogue-card-pictures.ts` or `catalogue-playgrounds.ts` in a page: they hold every component.
-- A price is written once: ours in `src/legal/facts.ts`, where texts name it as `{launchPrice}`, and those of other libraries in `src/compare/library-prices.json`. That is the normal price on their own page, never an offer. Read one again? Read them all, and change `checkedOn`.
+- A price is written once: ours in `src/legal/facts.ts`, where texts name it as `{launchPrice}`, and those of other libraries in `src/compare/library-prices.json`. `once` is the normal price on their own page, and `offer` is what it asked for less that day. Read one again? Read them all, and change `checkedOn`.
 - Never write how many paid apps or components there are, or which one comes next.

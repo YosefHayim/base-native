@@ -45,7 +45,7 @@ function writeRow(row: PriceRow) {
   const cells = [
     row.name,
     row.holds,
-    `${once}${writeNote(row.onceNote)}`,
+    `${once}${writeNote(row.offer)}${writeNote(row.onceNote)}`,
     `${subscription}${writeNote(row.subscriptionNote)}`,
   ]
 

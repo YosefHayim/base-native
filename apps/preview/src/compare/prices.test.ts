@@ -4,6 +4,7 @@ import { writePriceParagraphs } from '../../build-steps/price-paragraphs.ts'
 import { legalFacts } from '../legal/facts'
 import { comparison } from './comparison'
 import prices from './library-prices.json'
+import { writeDay } from './numbers'
 import { arePricesOld } from './price-age'
 import { priceList } from './price-list'
 import words from './price-words.json'
@@ -42,7 +43,28 @@ function describePrices() {
     }
 
     expect(words.line).toContain('{checkedOn}')
-    expect(priceList.checkedOn).toBe('31 December 2026')
+    expect(priceList.checkedOn).toBe(writeDay(prices.checkedOn))
+  })
+
+  test('an offer never replaces the normal price, and names the day it was seen', function datesOffers() {
+    const onOffer = {
+      name: 'A library',
+      holds: 'Components',
+      once: 80,
+      offer: 39.5,
+      source: 'https://example.com',
+    }
+    const [, row] = readPriceList({
+      prices: { ...prices, checkedOn: '2027-02-03', paidLibraries: [onOffer] },
+      words,
+      launchPrice: '$12.50',
+      isOnSale: true,
+    }).libraryRows
+
+    expect(row).toMatchObject({
+      once: '$80',
+      offer: 'Offer on 3 February: $39.50',
+    })
   })
 
   test('our price is the one of the pricing page, and says that it opens soon until it is sold', function showsOurPrice() {
@@ -76,36 +98,44 @@ function describePrices() {
     expect(readSubscription('SwipeUI')).toBe('')
   })
 
-  test('who names no price is shown as not published, and stands last', function showsMissingPrices() {
+  test('who names no price to pay once is shown like that, and stands last', function showsMissingPrices() {
     const lastRow = priceList.templateRows.at(-1)
 
-    expect(lastRow?.once).toBe('Not published')
+    expect(lastRow?.once).toBe('None on its page')
+    expect(lastRow?.subscription).toBe('$29 a month or $199 a year')
     expect(JSON.stringify(priceList)).not.toContain('undefined')
   })
 
   // Failed? The page says both of these, so write its sentence again.
-  test('ours is the lowest one-time price, and a month of three others costs less', function provesTheSentence() {
+  test('ours is the lowest price to pay once, also beside offers, and a month of four others costs less', function provesTheSentence() {
     const [costsLess] = words.answers
 
-    for (const { name, once } of [...paidLibraries, ...templateShops]) {
-      if (once != null) {
-        expect(once, name).toBeGreaterThan(ourPrice)
+    for (const library of [...paidLibraries, ...templateShops]) {
+      if ('once' in library) {
+        expect(library.once, library.name).toBeGreaterThan(ourPrice)
+      }
+
+      if ('offer' in library) {
+        expect(library.offer, library.name).toBeGreaterThan(ourPrice)
       }
     }
 
-    const cheaperMonths = paidLibraries.filter(
+    const cheaperMonths = [...paidLibraries, ...templateShops].filter(
       function costsLessForAMonth(library) {
-        return library.perMonth != null && library.perMonth < ourPrice
+        return 'perMonth' in library && library.perMonth < ourPrice
       },
     )
 
     expect(cheaperMonths.map(readName).toSorted()).toEqual([
+      'Argon PRO',
       'GlideUI',
       'Lumio UI',
       'Motionary',
     ])
-    expect(costsLess?.text).toContain('GlideUI, Lumio UI and Motionary')
-    expect(costsLess?.text).toContain('the lowest one-time price')
+    expect(costsLess?.text).toContain(
+      'GlideUI, Lumio UI, Motionary and the pass of Creative Tim cost less',
+    )
+    expect(costsLess?.text).toContain('our launch price is the lowest')
   })
 
   test('the words type no price of their own', function readsPricesFromFacts() {
@@ -119,13 +149,17 @@ function describePrices() {
 
     for (const row of [...priceList.libraryRows, ...priceList.templateRows]) {
       expect(text).toContain(`| ${row.name} | ${row.holds} | [${row.once}](`)
+
+      if (row.offer != null) {
+        expect(text).toContain(row.offer)
+      }
     }
 
     for (const { name, source } of freeLibraries) {
       expect(text).toContain(`[${name}](${source})`)
     }
 
-    expect(text).toContain('31 December 2026')
+    expect(text).toContain(writeDay(prices.checkedOn))
   })
 
   test('prices are old after three months, and not a day before', function getsOld() {

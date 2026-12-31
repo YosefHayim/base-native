@@ -33,7 +33,10 @@ jobs:
 
       - name: Look at the day the prices were read
         id: prices
-        run: echo "age=$(node apps/preview/scripts/price-age.ts)" >> "$GITHUB_OUTPUT"
+        # On a line of its own, so that a script that crashes stops the job.
+        run: |
+          age=$(node apps/preview/scripts/price-age.ts)
+          echo "age=$age" >> "$GITHUB_OUTPUT"
 
       - name: Open an issue, unless one is open
         if: steps.prices.outputs.age == 'old'

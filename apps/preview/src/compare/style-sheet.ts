@@ -121,8 +121,8 @@ it. So all of them wait until the last one is here. */
 #library-prices :is(#compare-free,#compare-price-answers){max-width:880px;margin:56px auto 0}
 #compare-free p,#compare-price-answers p{margin:8px 0 0;color:var(--tm-mutedForeground);font-size:16px;line-height:24px}
 #compare-free ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 32px;margin:20px 0 0;padding:0;list-style:none}
-#compare-free a{text-decoration:none}
-#compare-free a:hover{text-decoration:underline;text-underline-offset:3px}
+#compare-free a{text-decoration:underline 1px color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:4px}
+#compare-free a:hover{text-decoration-color:currentColor}
 #compare-free small{display:block;color:var(--tm-mutedForeground);font-size:14px;line-height:20px}
 #compare-price-answers{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px}
 #compare-end{padding-bottom:140px}

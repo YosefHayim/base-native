@@ -1,5 +1,5 @@
 import type libraryPrices from './library-prices.json'
-import { writeDay } from './numbers.ts'
+import { writeDay, writeDayWithoutYear } from './numbers.ts'
 import type priceWords from './price-words.json'
 
 export type PriceWords = typeof priceWords
@@ -9,9 +9,11 @@ interface PricedLibrary {
   name: string
   holds: string
   source: string
-  // Nothing here means that its page names no price.
+  // Nothing here means that its page names no price to pay once.
   once?: number
   onceNote?: string
+  // What the page asked instead of once, on the day it was read.
+  offer?: number
   perMonth?: number
   perQuarter?: number
   perYear?: number
@@ -33,6 +35,7 @@ export interface PriceRow {
   source: string
   once: string
   onceNote?: string | undefined
+  offer?: string | undefined
   subscription: string
   subscriptionNote?: string | undefined
 }
@@ -47,11 +50,11 @@ interface PriceListFacts {
 // Compare, Pricing and the text for assistants all read the prices here. Ours
 // stands first, and then the lowest one.
 export function readPriceList(facts: PriceListFacts) {
-  const { prices, words } = facts
+  const { prices } = facts
   const freeLibraries: FreeLibrary[] = prices.freeLibraries
 
-  const paidRows = writePriceRows(prices.paidLibraries, words)
-  const templateRows = writePriceRows(prices.templateShops, words)
+  const paidRows = writePriceRows(prices.paidLibraries, facts)
+  const templateRows = writePriceRows(prices.templateShops, facts)
 
   return {
     checkedOn: writeDay(prices.checkedOn),
@@ -61,11 +64,11 @@ export function readPriceList(facts: PriceListFacts) {
   }
 }
 
-function writePriceRows(libraries: PricedLibrary[], words: PriceWords) {
+function writePriceRows(libraries: PricedLibrary[], facts: PriceListFacts) {
   const lowestFirst = [...libraries].sort(putLowestFirst)
 
   return lowestFirst.map(function writeRow(library) {
-    return writePriceRow(library, words)
+    return writePriceRow(library, facts)
   })
 }
 
@@ -97,9 +100,10 @@ function writeOurRow({ words, launchPrice, isOnSale }: PriceListFacts) {
   return ourRow
 }
 
-function writePriceRow(library: PricedLibrary, words: PriceWords) {
+function writePriceRow(library: PricedLibrary, facts: PriceListFacts) {
   const { name, holds, source, onceNote, subscriptionNote } = library
-  let once = words.notPublished
+  const { words } = facts
+  let once = words.noPriceOnce
 
   if (library.once != null) {
     once = `$${library.once}`
@@ -111,11 +115,31 @@ function writePriceRow(library: PricedLibrary, words: PriceWords) {
     source,
     once,
     onceNote,
+    offer: writeOffer(library.offer, facts),
     subscription: writeSubscription(library, words),
     subscriptionNote,
   }
 
   return row
+}
+
+// An offer ends, so it always names the day that somebody saw it, such as
+// "Offer on 31 December: $39.50".
+function writeOffer(offer: number | undefined, facts: PriceListFacts) {
+  if (offer == null) {
+    return undefined
+  }
+
+  const { words, prices } = facts
+  let amount = `${offer}`
+
+  if (Number.isInteger(offer) == false) {
+    amount = offer.toFixed(2)
+  }
+
+  return words.offer
+    .replace('{day}', writeDayWithoutYear(prices.checkedOn))
+    .replace('{price}', amount)
 }
 
 // Such as "$15 a month or $150 a year". Empty without a subscription.
