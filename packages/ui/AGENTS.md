@@ -26,7 +26,7 @@ A change that people notice, without a new component, is a line under `## Unrele
 - Runs in Expo Go: it imports only `react`, `react-native`, `react-native-svg` and its own files. What needs another package, such as a camera or a video player, comes in from the app as a prop.
 - Colors, corners and text sizes come from the design: `createStyles(design)`, then `useStyles(createStyles)`, then `prepareStyles(createStyles)` at the end. Without the last line, pages that are built ahead have no colors.
 - The value of the app always wins. `useOwnValue` keeps a value only when the app passes none, and `null` is a value.
-- Every word it shows or says by itself is in a file such as `tape-measure-words.ts`, so an app can translate it. After a changed word: `pnpm --filter preview test english-words -u`.
+- Every word it shows or says by itself is in a file such as `tape-measure-words.ts`, so an app can translate it. After a new or changed word: `pnpm --filter preview test english-words -u`.
 - Works with a finger, a mouse, the keyboard and a screen reader, right to left, with large text, in the dark, and with less motion. Buttons stay reachable when a text is very long.
 - A drag also has another way, such as arrow keys, and scrolling the page over a control never changes its value.
 
