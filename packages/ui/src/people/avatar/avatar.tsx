@@ -7,6 +7,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/touchmade'
+import { AvatarPlan, AvatarPresence } from './marks'
 import {
   AvatarCircle,
   type AvatarImageProps,
@@ -14,12 +15,9 @@ import {
   AvatarOverlapped,
   AvatarPerson,
   AvatarPhoto,
-  AvatarPlan,
-  AvatarPresence,
   type AvatarProps,
   useAvatarSize,
 } from './parts'
-import type { PlanSizes } from './plan-layer'
 import type { AvatarSize } from './size'
 
 export type { DrawnPerson } from '../people-description'
@@ -52,6 +50,7 @@ interface AvatarGroupCountProps {
 export function Avatar({ children, size = 'md', ...settings }: AvatarProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
+  const avatarSide = pickAvatarSize(size, design)
   const sizeStyles = {
     sm: styles.sizeSmall,
     md: styles.sizeDefault,
@@ -66,22 +65,15 @@ export function Avatar({ children, size = 'md', ...settings }: AvatarProps) {
       sizeStyle={[styles.avatar, sizeStyles[size]]}
     >
       {/* At the bottom, so a photo or letters cover the drawing. */}
-      <AvatarPerson
-        style={styles.drawing}
-        pixels={pickAvatarSize(size, design)}
-      />
+      <AvatarPerson style={styles.drawing} pixels={avatarSide} />
       {children}
       <View style={styles.ring} />
-      <AvatarPlan
-        {...pickPlanSizes(size)}
-        avatarSide={pickAvatarSize(size, design)}
-        haloWidth={design.switchInset}
-        style={styles.plan}
-      />
+      <AvatarPlan avatarSide={avatarSide} haloWidth={design.switchInset} />
       <AvatarPresence
+        avatarSide={avatarSide}
         ringWidth={design.switchInset}
         side={readPresenceSide(size)}
-        style={[styles.presence, readPresencePlace(size, design)]}
+        style={styles.presence}
       />
     </AvatarCircle>
   )
@@ -175,23 +167,6 @@ export function pickAvatarSize(size: AvatarSize, design: Design): number {
   }
 }
 
-// The smallest picture shows the mark in place of a label.
-function pickPlanSizes(size: AvatarSize): PlanSizes {
-  switch (size) {
-    case 'sm':
-      return { markSide: 10, labelHeight: 0, labelFontSize: 0 }
-
-    case 'md':
-      return { markSide: 12, labelHeight: 12, labelFontSize: 8 }
-
-    case 'lg':
-      return { markSide: 15, labelHeight: 14, labelFontSize: 9 }
-
-    case 'xl':
-      return { markSide: 24, labelHeight: 21, labelFontSize: 13 }
-  }
-}
-
 // How large the mark of the presence is.
 function readPresenceSide(size: AvatarSize): number {
   switch (size) {
@@ -207,17 +182,6 @@ function readPresenceSide(size: AvatarSize): number {
     case 'xl':
       return 16
   }
-}
-
-// The middle of the mark lies on the edge of the circle, halfway between its
-// lowest point and its side.
-function readPresencePlace(size: AvatarSize, design: Design): ViewStyle {
-  const avatarRadius = pickAvatarSize(size, design) / 2
-  const edgeFromCorner = avatarRadius * (1 - Math.SQRT1_2)
-  const markRadius = readPresenceSide(size) / 2 + design.switchInset
-  const place = edgeFromCorner - markRadius
-
-  return { bottom: place, end: place }
 }
 
 const IMAGE_LAYER = 1
@@ -319,11 +283,6 @@ function createStyles(design: Design) {
       backgroundColor: design.primary,
       borderColor: design.background,
       borderWidth: design.switchInset,
-    },
-    // Below a badge and the presence, so they lie on top of its ring.
-    plan: {
-      ...StyleSheet.absoluteFill,
-      zIndex: RING_LAYER,
     },
     presence: {
       position: 'absolute',

@@ -1,11 +1,5 @@
 // How an avatar works. How it looks is in avatar.tsx.
-import {
-  Children,
-  createContext,
-  type ReactNode,
-  useContext,
-  useState,
-} from 'react'
+import { Children, type ReactNode, useContext, useState } from 'react'
 import {
   Image,
   type ImageSourcePropType,
@@ -21,16 +15,14 @@ import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../../words-and-labels/text/text'
 import type { DrawnPerson } from '../people-description'
 import type { PeopleLook } from '../people-look'
-import { type Presence, PresenceMark, usePresenceWords } from '../presence-mark'
+import { type Presence, usePresenceWords } from '../presence-mark'
 import { AvatarDrawing, type AvatarDrawingFamily } from './drawing'
+import { SharedAvatarShown } from './shown'
 import {
   type AvatarPlanSettings,
-  PlanLayer,
-  type PlanSizes,
   SharedIsInGroup,
-  type ShownPlanLook,
   useShownPlan,
-} from './plan-layer'
+} from './shown-plan'
 import { type AvatarSize, SharedAvatarSize } from './size'
 
 export interface AvatarProps extends AvatarPlanSettings {
@@ -67,30 +59,6 @@ interface AvatarCircleProps extends AvatarProps {
   // The width and height of the circle.
   sizeStyle: StyleProp<ViewStyle>
 }
-
-interface AvatarShown {
-  name: string | undefined
-  drawing: AvatarDrawingFamily
-  person: Partial<DrawnPerson> | undefined
-  people: PeopleLook | undefined
-  blinks: boolean
-  presence: Presence | undefined
-  // What the mark says by itself, when there is no name to say it after.
-  markLabel: string | undefined
-  // Only when this person has one and the one who looks may see it.
-  shownPlan: ShownPlanLook | undefined
-}
-
-const SharedAvatarShown = createContext<AvatarShown>({
-  name: undefined,
-  drawing: 'people',
-  person: undefined,
-  people: undefined,
-  blinks: true,
-  presence: undefined,
-  markLabel: undefined,
-  shownPlan: undefined,
-})
 
 export function AvatarCircle({
   name,
@@ -194,86 +162,6 @@ export function AvatarPerson({
       />
     </View>
   )
-}
-
-interface AvatarPresenceProps {
-  ringWidth: number
-  side: number
-  style: StyleProp<ViewStyle>
-}
-
-export function AvatarPresence({
-  ringWidth,
-  side,
-  style,
-}: AvatarPresenceProps) {
-  const { presence, markLabel } = useContext(SharedAvatarShown)
-
-  if (presence == null) {
-    return null
-  }
-
-  return (
-    <PresenceMark
-      label={markLabel}
-      presence={presence}
-      ringWidth={ringWidth}
-      side={side}
-      style={style}
-    />
-  )
-}
-
-interface AvatarPlanProps extends PlanSizes {
-  avatarSide: number
-  // The gap between the mark and the picture it lies on.
-  haloWidth: number
-  style: StyleProp<ViewStyle>
-}
-
-export function AvatarPlan({ style, ...sizes }: AvatarPlanProps) {
-  const { name, shownPlan } = useContext(SharedAvatarShown)
-  // The app often knows the name before it knows the plan.
-  const [cameWithTheAvatar] = useState(shownPlan != null)
-  const arrival = pickPlanArrival(cameWithTheAvatar)
-
-  if (shownPlan == null) {
-    return null
-  }
-
-  // A picture with a name says "Maya Cohen, Pro" by itself. Without one, a
-  // screen reader has to hear the plan here.
-  if (name == null) {
-    return (
-      <Entrance pointerEvents="none" preset={arrival} style={style}>
-        <View
-          accessible={true}
-          aria-label={shownPlan.spokenPlan}
-          role="img"
-          style={style}
-        >
-          <PlanLayer {...sizes} plan={shownPlan} />
-        </View>
-      </Entrance>
-    )
-  }
-
-  return (
-    <Entrance pointerEvents="none" preset={arrival} style={style}>
-      <View aria-hidden={true} style={style}>
-        <PlanLayer {...sizes} plan={shownPlan} />
-      </View>
-    </Entrance>
-  )
-}
-
-// A plan that the app hears about later fades in, so it doesn't jump into view.
-function pickPlanArrival(cameWithTheAvatar: boolean): EntrancePreset {
-  if (cameWithTheAvatar) {
-    return 'none'
-  }
-
-  return 'fade'
 }
 
 interface AvatarPhotoProps extends AvatarImageProps {
