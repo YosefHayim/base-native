@@ -101,11 +101,10 @@ export function Item({
   const chosenLook = pickRowLook(variant, styles)
   const chosenSize = pickRowSize(size, styles)
 
-  const { place, look } = splitPlace([
+  const { place, look } = splitPlace(style, [
     styles.row,
     chosenLook,
     chosenSize,
-    style,
   ])
 
   return (

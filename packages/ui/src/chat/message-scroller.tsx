@@ -47,7 +47,7 @@ export function MessageScroller({
 }: MessageScrollerProps) {
   const styles = useStyles(createStyles)
 
-  const { place, look } = splitPlace([styles.scroller, style])
+  const { place, look } = splitPlace(style, styles.scroller)
 
   return (
     <Entrance preset={entrance} style={place}>

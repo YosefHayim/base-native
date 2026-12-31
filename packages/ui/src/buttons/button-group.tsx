@@ -57,7 +57,7 @@ export function ButtonGroup({
   })
 
   if (isJoinable == false) {
-    const { place, look } = splitPlace([direction, style])
+    const { place, look } = splitPlace(style, direction)
 
     return (
       <Entrance preset={entrance} style={place}>
@@ -76,7 +76,7 @@ export function ButtonGroup({
     lineAboveStyle: styles.lineAbove,
   })
 
-  const { place, look } = splitPlace([styles.group, direction, style])
+  const { place, look } = splitPlace(style, [styles.group, direction])
 
   return (
     <Entrance preset={entrance} style={place}>

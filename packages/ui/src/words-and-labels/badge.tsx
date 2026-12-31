@@ -55,7 +55,7 @@ export function Badge({
   const styles = useStyles(createStyles)
   const chosenLook = pickBadgeLook(variant, styles)
 
-  const { place, look } = splitPlace([styles.plate, chosenLook.plate, style])
+  const { place, look } = splitPlace(style, [styles.plate, chosenLook.plate])
 
   return (
     <Entrance preset={entrance} style={place}>

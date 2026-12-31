@@ -16,7 +16,7 @@ interface LabelProps {
 
 export function Label({ children, style, htmlFor, entrance }: LabelProps) {
   const styles = useStyles(createStyles)
-  const { place, look } = splitPlace<TextStyle>([styles.label, style])
+  const { place, look } = splitPlace<TextStyle>(style, styles.label)
 
   return (
     <Entrance preset={entrance} style={place}>

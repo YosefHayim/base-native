@@ -20,10 +20,9 @@ export function Skeleton({ children, style, entrance }: SkeletonProps) {
   // Inside a SkeletonGroup one light passes over all plates.
   const plateLight = useContext(SharedPlateLight)
   const isStill = isMotionReduced || plateLight != null
-  const { place, look } = splitPlace([
+  const { place, look } = splitPlace(style, [
     styles.plate,
     plateLight != null && styles.litPlate,
-    style,
   ])
 
   return (

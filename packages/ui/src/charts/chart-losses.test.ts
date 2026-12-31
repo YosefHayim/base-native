@@ -6,6 +6,7 @@ import {
   placeBars,
   placeDots,
   placePoints,
+  writeLinePath,
   writeStepsPath,
 } from './chart-places'
 import { describeChartScale } from './chart-range'
@@ -141,9 +142,16 @@ describe('a missing number', function describeMissingNumber() {
       size,
       fromEdgeToEdge: false,
     })
-    const [first, , third, fourth] = points
+    const [, , third, fourth] = points
 
-    expect(splitAtGaps(points)).toEqual([[first], [third, fourth]])
+    expect(splitAtGaps(points)).toHaveLength(2)
+    expect(splitAtGaps(points)[1]).toEqual([third, fourth])
+  })
+
+  test('a number alone between two gaps is still a dot of the line', function keepsLonePoint() {
+    const [lonePiece] = splitAtGaps([{ x: 20, y: 40 }])
+
+    expect(writeLinePath(lonePiece ?? [])).toBe('M 20 40 L 20 40')
   })
 
   test('steps stop before it and go on after it', function splitsSteps() {

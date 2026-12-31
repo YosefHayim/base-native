@@ -47,7 +47,7 @@ export function Spinner({
     )
   }
 
-  const { place, look } = splitPlace([styles.beside, style])
+  const { place, look } = splitPlace(style, styles.beside)
 
   return (
     <Entrance preset={entrance} style={place}>

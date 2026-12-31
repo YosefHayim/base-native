@@ -269,7 +269,7 @@ export function CarouselBox({
     scrollToSlide,
   }
 
-  const { place, look } = splitPlace([rootStyle, style])
+  const { place, look } = splitPlace(style, rootStyle)
 
   return (
     <Entrance preset={entrance} style={place}>

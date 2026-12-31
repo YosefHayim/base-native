@@ -97,11 +97,10 @@ export function Bubble({
   const styles = useStyles(createStyles)
   const chosenLook = pickBubbleLook(variant, styles)
   const chosenAlign = pickBubbleAlign(align, styles)
-  const { place, look } = splitPlace([
+  const { place, look } = splitPlace(style, [
     styles.bubble,
     chosenAlign,
     chosenLook.width,
-    style,
   ])
 
   return (

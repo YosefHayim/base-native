@@ -47,14 +47,22 @@ function dependsOnTheRow([name, amount]: [string, unknown]): boolean {
 
 // An entrance is a box around what it moves. The outer box takes the place in
 // the row or column, and the inner one fills it.
-export function splitPlace<Look extends ViewStyle>(style: StyleProp<Look>) {
-  const looks = Object.entries(StyleSheet.flatten(style) ?? {})
-  const placeLooks = looks.filter(isPlaceLook)
+// Only the style of the app asks for a place. The own look of a part stays
+// inside until then.
+export function splitPlace<Look extends ViewStyle>(
+  style: StyleProp<Look>,
+  ownLook: StyleProp<Look> = null,
+) {
+  const appLooks = Object.entries(StyleSheet.flatten(style) ?? {})
+  const askedPlaceLooks = appLooks.filter(isPlaceLook)
+  const wholeLook = [ownLook, style]
 
-  if (placeLooks.some(dependsOnTheRow) == false) {
-    return { place: null, look: style }
+  if (askedPlaceLooks.some(dependsOnTheRow) == false) {
+    return { place: null, look: wholeLook }
   }
 
+  const looks = Object.entries(StyleSheet.flatten(wholeLook) ?? {})
+  const placeLooks = looks.filter(isPlaceLook)
   const place: ViewStyle = Object.fromEntries(placeLooks)
   const otherLooks: ViewStyle = Object.fromEntries(looks.filter(isOtherLook))
 

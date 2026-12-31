@@ -98,11 +98,10 @@ export function Attachment({
   const styles = useStyles(createStyles)
   const chosenBorder = pickAttachmentBorder(status, styles)
   const chosenDirection = pickAttachmentDirection(orientation, styles)
-  const { place, look } = splitPlace([
+  const { place, look } = splitPlace(style, [
     styles.plate,
     chosenDirection,
     chosenBorder,
-    style,
   ])
 
   return (

@@ -36,7 +36,7 @@ export function ScrollArea({
 }: ScrollAreaProps) {
   const styles = useStyles(createStyles)
 
-  const { place, look } = splitPlace([styles.row, style])
+  const { place, look } = splitPlace(style, styles.row)
 
   return (
     <Entrance preset={entrance} style={place}>

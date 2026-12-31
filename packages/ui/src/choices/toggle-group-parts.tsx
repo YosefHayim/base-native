@@ -194,11 +194,10 @@ export function ToggleGroupBox({ groupProps, looks }: ToggleGroupBoxProps) {
   const direction = pickGroupDirection(orientation, looks)
   const gapLook = pickGapLook(spacing, isJoined, looks)
   const placedChildren = placeChoices(groupProps.children, isJoined)
-  const { place, look } = splitPlace([
+  const { place, look } = splitPlace(groupProps.style, [
     direction,
     gapLook,
     canFillTravel && styles.draggable,
-    groupProps.style,
   ])
 
   // The other direction puts every choice in a new place, and a browser only

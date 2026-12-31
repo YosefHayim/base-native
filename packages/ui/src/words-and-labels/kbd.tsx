@@ -29,7 +29,7 @@ function KbdLabel({ children }: KbdProps) {
 export function Kbd({ children, style, entrance }: KbdProps) {
   const styles = useStyles(createStyles)
 
-  const { place, look } = splitPlace([styles.keycap, style])
+  const { place, look } = splitPlace(style, styles.keycap)
 
   return (
     <Entrance preset={entrance} style={place}>

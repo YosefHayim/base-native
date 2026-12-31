@@ -116,6 +116,7 @@ export function PullBox({
   entrance,
   readyDistance,
   boxStyle,
+  style,
   columnStyle,
   openColumnStyle,
   header,
@@ -482,7 +483,7 @@ export function PullBox({
     shownColumnStyle = openColumnStyle
   }
 
-  const { place, look } = splitPlace(boxStyle)
+  const { place, look } = splitPlace(style, boxStyle)
 
   return (
     <Entrance preset={entrance} style={place}>
