@@ -124,7 +124,8 @@ async function scrollsToTheEndOfALongApp({ canvas }: PlayStep) {
   await waitFor(function lastRowStandsAboveTheHomeLine() {
     const lastRow = phone.getByRole('button', { name: 'Settings' })
     const endOfRow = lastRow.getBoundingClientRect().bottom
-    const endOfPhone = scroller.getBoundingClientRect().bottom
+    const wholePhone = canvas.getByRole('region', { name: kitCopy.phone })
+    const endOfPhone = wholePhone.getBoundingClientRect().bottom
 
     expect(endOfRow).toBeLessThan(endOfPhone)
   })
