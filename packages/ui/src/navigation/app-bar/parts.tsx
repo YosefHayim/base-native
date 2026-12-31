@@ -20,10 +20,9 @@ export type AppBarSide = 'top' | 'bottom'
 
 export interface AppBarCommand {
   icon: IconName
-  disabled: boolean
+  disabled?: boolean
   label: string
-  name: string
-  onPress: (() => void) | null
+  onPress?: () => void
 }
 
 export interface AppBarProps {

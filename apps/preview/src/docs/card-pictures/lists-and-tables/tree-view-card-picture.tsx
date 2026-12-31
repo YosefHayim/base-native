@@ -29,9 +29,9 @@ const styles = StyleSheet.create({
 const workshopBranches = [
   {
     children: [
-      { children: [], label: copy.clay, mark: copy.clayMark },
-      { children: [], label: copy.glaze, mark: copy.glazeMark },
-      { children: [], label: 'Kiln', mark: null },
+      { label: copy.clay, mark: copy.clayMark },
+      { label: copy.glaze, mark: copy.glazeMark },
+      { label: 'Kiln' },
     ],
     label: copy.workshop,
     mark: copy.workshopMark,

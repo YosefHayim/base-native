@@ -27,7 +27,7 @@
   "bottomApi": "side=\"bottom\"",
   "installCommand": "npx touchmade add app-bar",
   "manualImport": "import { AppBar } from 'touchmade/app-bar'",
-  "codeSample": "import { AppBar } from 'touchmade/app-bar'\n\nexport function AppBarSample() {\n  return (\n    <AppBar\n      commands={[\n        {\n          icon: \"search\",\n          disabled: false,\n          label: \"Search\",\n          name: \"search\",\n          onPress: null,\n        },\n      ]}\n      side=\"top\"\n      title=\"Inbox\"\n    />\n  )\n}",
+  "codeSample": "import { AppBar } from 'touchmade/app-bar'\n\nfunction openSearch() {}\n\nexport function AppBarSample() {\n  return (\n    <AppBar\n      commands={[{ icon: 'search', label: 'Search', onPress: openSearch }]}\n      title=\"Inbox\"\n    />\n  )\n}",
   "api": [
     {
       "name": "title",
@@ -37,7 +37,7 @@
     {
       "name": "commands",
       "kind": "readonly AppBarCommand[]",
-      "notes": "Each command has icon, disabled, label, name, and onPress. At most four show. Later ones are left off."
+      "notes": "Each command has an icon and a label of its own, and can have onPress and disabled. At most four show. Later ones are left off."
     },
     {
       "name": "side",

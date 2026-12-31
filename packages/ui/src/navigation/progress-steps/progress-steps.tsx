@@ -23,17 +23,16 @@ export type {
 } from './parts'
 
 export function ProgressSteps(settings: ProgressStepsProps) {
-  const { currentLead, layout, steps, style, entrance } = settings
+  const { layout = 'horizontal', steps, style, entrance } = settings
   const styles = useStyles(createStyles)
-  const { currentIndex, currentStep, chooseStep } = useCurrentStep(settings)
+  const { lead, currentIndex, currentStep, chooseStep } =
+    useCurrentStep(settings)
 
   return (
     // One box carries the look and the given style, so margins apply once.
     <Entrance preset={entrance} style={[styles.frame, style]}>
       {currentStep != null && (
-        <Text style={styles.readout}>
-          {`${currentLead} ${currentStep.name}`}
-        </Text>
+        <Text style={styles.readout}>{`${lead} ${currentStep.name}`}</Text>
       )}
 
       <View style={pickTrackLook(layout, styles)}>
@@ -180,7 +179,9 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
         >
           {step.name}
         </Text>
-        <Text style={styles.supporting}>{step.description}</Text>
+        {step.description != null && (
+          <Text style={styles.supporting}>{step.description}</Text>
+        )}
       </View>
     </>
   )

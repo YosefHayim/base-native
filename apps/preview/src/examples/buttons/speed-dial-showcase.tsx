@@ -36,19 +36,16 @@ export function SpeedDialShowcase() {
 
   const buttons: readonly SpeedDialButton[] = [
     {
-      id: 'bread',
       icon: 'plus',
       label: copy.showcaseAddBread,
       onPress: handleAddBread,
     },
     {
-      id: 'eggs',
       icon: 'plus',
       label: copy.showcaseAddEggs,
       onPress: handleAddEggs,
     },
     {
-      id: 'clear',
       icon: 'close',
       label: copy.showcaseClear,
       onPress: handleClear,
@@ -70,12 +67,7 @@ export function SpeedDialShowcase() {
       </View>
 
       <View style={styles.dial}>
-        <SpeedDial
-          buttons={buttons}
-          entrance="none"
-          openLabel={copy.openLabel}
-          closeLabel={copy.shutLabel}
-        />
+        <SpeedDial buttons={buttons} entrance="none" />
       </View>
     </View>
   )

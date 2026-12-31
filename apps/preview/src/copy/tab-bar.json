@@ -36,12 +36,12 @@
   "readLabel": "Read all",
   "installCommand": "npx touchmade add tab-bar",
   "manualImport": "import { TabBar } from 'touchmade/tab-bar'",
-  "codeSample": "import { TabBar } from 'touchmade/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      defaultValue=\"home\"\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu', count: null, hasDot: false },\n        { name: 'search', label: 'Search', icon: 'search', count: null, hasDot: false },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3, hasDot: false },\n        { name: 'more', label: 'More', icon: 'ellipsis', count: null, hasDot: true },\n      ]}\n    />\n  )\n}",
+  "codeSample": "import { TabBar } from 'touchmade/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu' },\n        { name: 'search', label: 'Search', icon: 'search' },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3 },\n        { name: 'more', label: 'More', icon: 'ellipsis', hasDot: true },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "tabs",
       "kind": "TabBarTab[]",
-      "notes": "Each tab has a name, a label, an icon, a count, and a dot flag. Above 99 the count is 99+, and a new count moves in."
+      "notes": "Each tab has a name, a label and an icon, and can have a count and a dot: hasDot. Above 99 the count is 99+, and a new count moves in."
     },
     {
       "name": "words",

@@ -35,8 +35,8 @@ import { MarkerLane, MovingMarker } from '../../motion/moving-marker'
 import { type TabDrop, useIsDropShown } from '../tab-drop'
 
 export interface TabBarTab {
-  count: number | null
-  hasDot: boolean
+  count?: number | null
+  hasDot?: boolean
   icon: IconName
   label: string
   name: string
@@ -274,7 +274,7 @@ function TabBarTabButton({
     })
   }
 
-  const { count, hasDot, label } = tab
+  const { count = null, hasDot = false, label } = tab
   const unreadLabel = readUnreadLabel({ label, count, hasDot, describeUnread })
 
   return (

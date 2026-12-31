@@ -26,37 +26,27 @@ function ignorePress() {}
 const TOP_COMMANDS: readonly AppBarCommand[] = [
   {
     icon: 'search',
-    disabled: false,
     label: copy.search,
-    name: 'search',
     onPress: ignorePress,
   },
   {
     icon: 'plus',
-    disabled: false,
     label: copy.add,
-    name: 'add',
     onPress: ignorePress,
   },
   {
     icon: 'menu',
-    disabled: false,
     label: copy.menu,
-    name: 'menu',
     onPress: ignorePress,
   },
   {
     icon: 'ellipsis',
-    disabled: false,
     label: copy.more,
-    name: 'more',
     onPress: ignorePress,
   },
   {
     icon: 'info',
-    disabled: false,
     label: copy.about,
-    name: 'about',
     onPress: ignorePress,
   },
 ]
@@ -64,23 +54,18 @@ const TOP_COMMANDS: readonly AppBarCommand[] = [
 const BOTTOM_COMMANDS: readonly AppBarCommand[] = [
   {
     icon: 'search',
-    disabled: false,
     label: copy.search,
-    name: 'search',
     onPress: ignorePress,
   },
   {
     icon: 'plus',
     disabled: true,
     label: copy.add,
-    name: 'add',
     onPress: ignorePress,
   },
   {
     icon: 'menu',
-    disabled: false,
     label: copy.menu,
-    name: 'menu',
     onPress: ignorePress,
   },
 ]

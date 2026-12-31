@@ -51,47 +51,53 @@ export interface PaginationEllipsisProps {
   style?: StyleProp<ViewStyle>
 }
 
-export interface PaginationNumberedProps {
-  currentLabel: string
-  framed: boolean
-  nextLabel: string
-  onPageChange: PickPage
+export interface CurrentPageProps {
+  // Name of the current page, when the app keeps it.
+  currentLabel?: string
+  // Without it, the first page.
+  defaultCurrentLabel?: string
+  onPageChange?: PickPage
+}
+
+export interface StepLabelProps {
+  previousLabel?: string
+  nextLabel?: string
+}
+
+export interface PaginationNumberedProps
+  extends CurrentPageProps,
+    StepLabelProps {
+  framed?: boolean
   pageLabels: readonly string[]
-  previousLabel: string
-  showBreak: boolean
+  showBreak?: boolean
   style?: StyleProp<ViewStyle>
 }
 
-export interface PaginationMinimalProps {
-  align: PaginationAlign
+export interface PaginationMinimalProps extends StepLabelProps {
+  align?: PaginationAlign
   caption: string
-  framed: boolean
-  nextLabel: string
+  framed?: boolean
   onNextPress?: () => void
   onPreviousPress?: () => void
-  previousLabel: string
   style?: StyleProp<ViewStyle>
 }
 
-export interface PaginationButtonGroupProps {
-  align: PaginationAlign
-  currentLabel: string
-  nextLabel: string
-  onPageChange?: PickPage
+export interface PaginationButtonGroupProps
+  extends CurrentPageProps,
+    StepLabelProps {
+  align?: PaginationAlign
   pageLabels: readonly string[]
-  previousLabel: string
   style?: StyleProp<ViewStyle>
 }
 
-export interface PaginationAdvancedProps {
-  caption: string
-  currentLabel: string
-  centered: boolean
-  nextLabel: string
-  onPageChange?: PickPage
+export interface PaginationAdvancedProps
+  extends CurrentPageProps,
+    StepLabelProps {
+  // Without it, the current page and the last one.
+  caption?: string
+  centered?: boolean
   pageLabels: readonly string[]
-  previousLabel: string
-  showBreak: boolean
+  showBreak?: boolean
   style?: StyleProp<ViewStyle>
 }
 
@@ -100,16 +106,12 @@ interface PaginationDotPage {
   label: string
 }
 
-export interface PaginationDotsProps {
-  currentLabel: string
-  onPageChange: PickPage
+export interface PaginationDotsProps extends CurrentPageProps {
   pages: readonly PaginationDotPage[]
   style?: StyleProp<ViewStyle>
 }
 
-export interface PaginationLineProps {
-  currentLabel: string
-  onPageChange: PickPage
+export interface PaginationLineProps extends CurrentPageProps {
   pageLabels: readonly string[]
   style?: StyleProp<ViewStyle>
 }
@@ -459,7 +461,7 @@ function isNextNumber(
 
 interface PagePicking {
   currentLabel: string
-  onPickPage: PickPage | undefined
+  onPickPage: PickPage
   pageLabels: readonly string[]
   hasHiddenPages: boolean
 }
@@ -480,7 +482,7 @@ function pickNeighborPage(picking: PagePicking, direction: PageDirection) {
   const neighborLabel = readNeighborLabel(picking, direction)
 
   if (neighborLabel != null) {
-    picking.onPickPage?.(neighborLabel)
+    picking.onPickPage(neighborLabel)
   }
 }
 

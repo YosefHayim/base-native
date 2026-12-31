@@ -9,11 +9,16 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { TOUCH_SIDE } from '../design/design/design'
 import { type Design, useDesign } from '../design/touchmade'
+import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import {
+  englishUtilityButtonWords,
+  nameUtilityAction,
+  type UtilityAction,
+} from './utility-button-words'
 
-export type UtilityAction =
-  'copy' | 'edit' | 'expand' | 'more' | 'settings' | 'dismiss'
+export type { UtilityAction } from './utility-button-words'
 
 export type UtilityVariant = 'secondary' | 'ghost'
 export type UtilitySize = 'xs' | 'sm' | 'md' | 'lg'
@@ -26,7 +31,7 @@ export interface UtilityColors {
 }
 
 interface SharedButtonProps {
-  label: string
+  label?: string
   size?: UtilitySize
   disabled?: boolean
   onPress?: () => void
@@ -102,6 +107,7 @@ function Tool({
   isRound,
 }: ToolProps) {
   const design = useDesign()
+  const words = useWords('utilityButton', englishUtilityButtonWords)
   const [isHovered, setIsHovered] = useState(false)
   const side = readUtilitySide(size, design)
   let radius = design.radiusMedium
@@ -156,7 +162,7 @@ function Tool({
   return (
     <Entrance preset={entrance} style={style}>
       <Pressable
-        accessibilityLabel={label}
+        accessibilityLabel={label ?? nameUtilityAction(action, words)}
         accessibilityRole="button"
         aria-disabled={disabled}
         disabled={disabled}

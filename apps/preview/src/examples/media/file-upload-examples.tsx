@@ -19,7 +19,6 @@ const progressBarFile: UploadFile = {
   byteCount: notesByteCount,
   progress: partialProgress,
   status: 'uploading',
-  statusLabel: copy.uploading,
 }
 
 const progressFillFile: UploadFile = {
@@ -29,7 +28,6 @@ const progressFillFile: UploadFile = {
   byteCount: notesByteCount,
   progress: fullProgress,
   status: 'uploading',
-  statusLabel: copy.uploading,
 }
 
 const failedProgress = 20
@@ -42,7 +40,6 @@ const tooLargeFile: UploadFile = {
   byteCount: oversizedByteCount,
   progress: failedProgress,
   status: 'failed',
-  statusLabel: copy.failed,
 }
 
 function leaveZonePress() {}
@@ -74,7 +71,6 @@ export function ProgressBarUpload() {
       onRemove={leaveFilePress}
       onRetry={leaveFilePress}
       prompt={copy.prompt}
-      retryLabel={copy.retry}
     />
   )
 }
@@ -89,7 +85,6 @@ export function ProgressFillUpload() {
       onRemove={leaveFilePress}
       onRetry={leaveFilePress}
       prompt={copy.prompt}
-      retryLabel={copy.retry}
     />
   )
 }
@@ -107,7 +102,6 @@ export function DisabledUpload() {
       byteCount: notesByteCount,
       progress: addedProgress,
       status: 'uploading',
-      statusLabel: copy.uploading,
     }
 
     const nextFiles = [...files, nextFile]
@@ -131,7 +125,6 @@ export function DisabledUpload() {
       onRemove={handleRemove}
       onRetry={leaveFilePress}
       prompt={copy.prompt}
-      retryLabel={copy.retry}
     />
   )
 }
@@ -151,7 +144,6 @@ export function ImagesOnlyUpload() {
       byteCount: sampleByteCount,
       progress: fullProgress,
       status: 'complete',
-      statusLabel: copy.complete,
     }
 
     const nextFiles = [...files, sampleFile]
@@ -174,7 +166,6 @@ export function ImagesOnlyUpload() {
       onRemove={handleRemove}
       onRetry={leaveFilePress}
       prompt={copy.prompt}
-      retryLabel={copy.retry}
     />
   )
 }
@@ -217,7 +208,6 @@ export function TooLargeUpload() {
       onRemove={handleRemove}
       onRetry={handleRetry}
       prompt={copy.prompt}
-      retryLabel={copy.retry}
     />
   )
 }

@@ -73,10 +73,15 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function copyTheSnippet({ canvas, userEvent }: PlayStep) {
   // The test browser refuses real clipboard writes.
-  spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+  const writeText = spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
   const copyButton = canvas.getByRole('button', { name: copy.copyWord })
 
   await userEvent.click(copyButton)
+
+  // The button was given no text: it reads the lines of its own block.
+  await expect(writeText).toHaveBeenLastCalledWith(
+    `${copy.lineOne}\n${copy.lineTwo}\n${copy.lineThree}`,
+  )
 
   const copiedButton = await canvas.findByRole('button', {
     name: copy.copiedWord,

@@ -16,8 +16,10 @@ import {
 } from 'react-native'
 
 import { copyText } from '../../device/copy-text'
+import { useSharedWords } from '../../hooks/use-words'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../text/text'
+import { useCodeToCopy, useRememberedCode } from './code-to-copy'
 
 export type CodeBlockVariant = 'default' | 'destructive'
 export type CodeBlockSize = 'md' | 'sm'
@@ -33,9 +35,10 @@ export interface CodeBlockProps {
 }
 
 export interface CodeBlockCopyButtonProps {
-  value: string
-  label: string
-  copiedLabel: string
+  // Without it, the text of the block it stands in.
+  value?: string
+  label?: string
+  copiedLabel?: string
   onCopy?: (code: string) => void | Promise<void>
   style?: StyleProp<ViewStyle>
 }
@@ -137,6 +140,8 @@ export function CodeLines({
   Line,
   NumberedLine,
 }: CodeLinesProps) {
+  useRememberedCode(children)
+
   const codeLines = readCodeLines(children)
 
   if (codeLines != null) {
@@ -222,6 +227,9 @@ export function CopyPressable({
   style,
   children,
 }: CopyPressableProps) {
+  const words = useSharedWords({ copy: label, copied: copiedLabel })
+  const codeOfBlock = useCodeToCopy()
+  const code = passedCode ?? codeOfBlock
   const [isCopied, setIsCopied] = useState(false)
 
   useEffect(
@@ -246,24 +254,24 @@ export function CopyPressable({
   )
 
   async function handleCopyPress() {
-    const didCopy = await copyText(passedCode, onCopy)
+    const didCopy = await copyText(code, onCopy)
 
     if (didCopy) {
       setIsCopied(true)
     }
   }
 
-  let shownLabel = label
+  let shownLabel = words.copy
 
   if (isCopied) {
-    shownLabel = copiedLabel
+    shownLabel = words.copied
   }
 
   return (
     <Pressable
       accessibilityLabel={shownLabel}
       accessibilityRole="button"
-      aria-valuetext={passedCode}
+      aria-valuetext={code}
       onPress={handleCopyPress}
       style={style}
     >

@@ -18,10 +18,8 @@ export function TreeViewShowcase() {
       <View style={styles.files}>
         <TreeView
           branches={copy.showcaseFolders}
-          size="md"
           entrance="none"
           showConnectors={showsGuides}
-          showMarks={false}
           defaultOpen
         />
       </View>

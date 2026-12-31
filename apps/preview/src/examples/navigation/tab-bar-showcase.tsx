@@ -47,27 +47,21 @@ export function TabBarShowcase() {
   const tabs: readonly TabBarTab[] = [
     {
       count: countTasksLeft(isWatered),
-      hasDot: false,
       icon: 'check',
       label: copy.showcaseTodayTab,
       name: 'today',
     },
     {
-      count: null,
-      hasDot: false,
       icon: 'grip',
       label: copy.showcasePlantsTab,
       name: 'plants',
     },
     {
-      count: null,
-      hasDot: false,
       icon: 'search',
       label: copy.showcaseFindTab,
       name: 'find',
     },
     {
-      count: null,
       hasDot: true,
       icon: 'ellipsis',
       label: copy.showcaseMoreTab,

@@ -12,6 +12,7 @@ import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import { CheckMark } from '../../icons/check-mark'
 import { Entrance } from '../../motion/entrance/entrance'
 import { Text } from '../text/text'
+import { CodeToCopy } from './code-to-copy'
 import {
   type CodeBlockContentProps,
   type CodeBlockCopyButtonProps,
@@ -63,7 +64,7 @@ export function CodeBlock({
             variant == 'destructive' && styles.destructiveBlock,
           ]}
         >
-          {children}
+          <CodeToCopy>{children}</CodeToCopy>
         </View>
       </CodeReading>
     </Entrance>

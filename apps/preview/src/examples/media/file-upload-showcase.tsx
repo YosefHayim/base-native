@@ -137,7 +137,6 @@ export function FileUploadShowcase() {
           onRemove={handleRemove}
           onRetry={handleRetry}
           prompt={copy.showcasePrompt}
-          retryLabel={copy.retry}
         />
       </CrossFade>
 
@@ -185,14 +184,14 @@ function toUploadFile(receipt: Receipt): UploadFile {
   }
 
   if (isFinished(receipt)) {
-    return { ...shared, status: 'complete', statusLabel: copy.complete }
+    return { ...shared, status: 'complete' }
   }
 
   if (isStalled(receipt)) {
     return { ...shared, status: 'failed', statusLabel: copy.showcaseDropped }
   }
 
-  return { ...shared, status: 'uploading', statusLabel: copy.uploading }
+  return { ...shared, status: 'uploading' }
 }
 
 function pickSendLabel(isSent: boolean) {

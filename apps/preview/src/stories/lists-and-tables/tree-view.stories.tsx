@@ -14,12 +14,10 @@ const workshopBranches = [
       {
         label: copy.clay,
         mark: copy.clayMark,
-        children: [],
       },
       {
         label: copy.glaze,
         mark: copy.glazeMark,
-        children: [],
       },
     ],
   },

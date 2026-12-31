@@ -185,13 +185,10 @@ function EveryChart({ loaves }: EveryChartProps) {
       </Place>
       <Place name="metric">
         <Metric
-          change={null}
           entrance="none"
           figure="292"
           label="Loaves"
           line={{ amounts: loaves, label: 'Loaves of the week' }}
-          mark={null}
-          menu={null}
         />
       </Place>
     </View>

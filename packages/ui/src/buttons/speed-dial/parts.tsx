@@ -11,8 +11,10 @@ import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useControlledOpen } from '../../hooks/use-controlled-open'
 import { useFadeScale, useTimeScale } from '../../hooks/use-reduced-motion'
+import { useWords } from '../../hooks/use-words'
 import type { IconName } from '../../icons/icon/icon'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
+import { englishSpeedDialWords } from './words'
 
 export type SpeedDialTap = 'round' | 'labeled' | 'scrim'
 
@@ -22,7 +24,6 @@ export interface SpeedDialAfterTap {
 }
 
 export interface SpeedDialButton {
-  id: string
   label: string
   icon: IconName
   onPress?: () => void
@@ -30,8 +31,8 @@ export interface SpeedDialButton {
 
 export interface SpeedDialProps {
   buttons: readonly SpeedDialButton[]
-  openLabel: string
-  closeLabel: string
+  openLabel?: string
+  closeLabel?: string
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (nextOpen: boolean) => void
@@ -64,6 +65,7 @@ function useSpeedDialState({
   onOpenChange,
   riseDistance,
 }: SpeedDialProps & { riseDistance: number }) {
+  const words = useWords('speedDial', englishSpeedDialWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -132,8 +134,8 @@ function useSpeedDialState({
 
   return {
     buttons,
-    openLabel,
-    closeLabel,
+    openLabel: openLabel ?? words.openActions,
+    closeLabel: closeLabel ?? words.closeActions,
     isOpen,
     riseLook,
     pressRound,
@@ -223,7 +225,7 @@ export function SpeedDialStack({ style, children }: SpeedDialStackProps) {
         return (
           <Pressable
             accessibilityRole="button"
-            key={button.id}
+            key={button.label}
             onPress={function pressThisButton() {
               dial.pressButton(button)
             }}

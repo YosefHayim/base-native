@@ -21,17 +21,9 @@ import {
 // The current link and the smaller links below it are one sheet, so a person
 // sees at once which of them belong together.
 export function HeaderNavigation(settings: HeaderNavigationProps) {
+  const { links, productName, layout = 'simple', style, entrance } = settings
   const {
-    closeMenuLabel,
-    currentCaption,
-    links,
-    menuLabel,
-    productName,
-    layout,
-    style,
-    entrance,
-  } = settings
-  const {
+    words,
     headerRef,
     rememberWidth,
     width,
@@ -85,7 +77,10 @@ export function HeaderNavigation(settings: HeaderNavigationProps) {
               {productName}
             </Text>
             <Text
-              accessibilityLabel={nameWithChoice(currentCaption, linkName)}
+              accessibilityLabel={nameWithChoice(
+                words.currentSection,
+                linkName,
+              )}
               accessibilityLiveRegion="polite"
               numberOfLines={1}
               style={styles.currentName}
@@ -115,11 +110,11 @@ export function HeaderNavigation(settings: HeaderNavigationProps) {
 
             <HeaderMenu
               actions={actions}
-              closeMenuLabel={closeMenuLabel}
+              closeMenuLabel={words.closeMenu}
               hasActions={hasRoomForActions == false}
               linkName={linkName}
               links={links}
-              menuLabel={menuLabel}
+              menuLabel={words.menu}
               onPickLink={openLink}
             />
           </View>

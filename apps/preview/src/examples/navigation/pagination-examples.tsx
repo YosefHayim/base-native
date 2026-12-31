@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StyleSheet, useWindowDimensions } from 'react-native'
+import { StyleSheet } from 'react-native'
 import {
   PaginationAdvanced,
   PaginationButtonGroup,
@@ -29,20 +29,9 @@ interface PaginationExampleProps {
 }
 
 function NumberedPages() {
-  const [currentPage, setCurrentPage] = useState(copy.pageOne)
-
-  function handlePagePress(pageLabel: string) {
-    setCurrentPage(pageLabel)
-  }
-
   return (
     <PaginationNumbered
-      currentLabel={currentPage}
-      framed={false}
-      nextLabel={copy.next}
-      onPageChange={handlePagePress}
       pageLabels={NUMBERED_PAGE_LABELS}
-      previousLabel={copy.previous}
       showBreak={true}
       style={styles.bar}
     />
@@ -50,20 +39,7 @@ function NumberedPages() {
 }
 
 function DotPages() {
-  const [currentPage, setCurrentPage] = useState(copy.pageOne)
-
-  function handlePagePress(pageLabel: string) {
-    setCurrentPage(pageLabel)
-  }
-
-  return (
-    <PaginationDots
-      currentLabel={currentPage}
-      pages={DOT_PAGES}
-      style={styles.bar}
-      onPageChange={handlePagePress}
-    />
-  )
+  return <PaginationDots pages={DOT_PAGES} style={styles.bar} />
 }
 
 function MinimalPages() {
@@ -84,55 +60,21 @@ function MinimalPages() {
 
   return (
     <PaginationMinimal
-      align="center"
       caption={caption}
-      framed={false}
-      nextLabel={copy.next}
       onNextPress={goToNextPage}
       onPreviousPress={goToPreviousPage}
-      previousLabel={copy.previous}
     />
   )
 }
 
 function ButtonGroupPages() {
-  const [currentPage, setCurrentPage] = useState(copy.pageOne)
-
-  return (
-    <PaginationButtonGroup
-      align="center"
-      currentLabel={currentPage}
-      nextLabel={copy.next}
-      onPageChange={setCurrentPage}
-      pageLabels={SHORT_PAGE_LABELS}
-      previousLabel={copy.previous}
-    />
-  )
+  return <PaginationButtonGroup pageLabels={SHORT_PAGE_LABELS} />
 }
 
 function AdvancedPages() {
-  const [currentPage, setCurrentPage] = useState(copy.pageOne)
-  const caption = `${copy.pageWord} ${currentPage} ${copy.ofWord} ${SHORT_PAGE_LABELS.length}`
-  const viewport = useWindowDimensions()
-  let previousLabel = copy.previous
-  let nextLabel = copy.next
-
-  // The words do not fit beside the page numbers on a phone.
-  if (viewport.width < 480) {
-    previousLabel = ''
-    nextLabel = ''
-  }
-
   return (
     <PaginationAdvanced
-      caption={caption}
-      currentLabel={currentPage}
-      centered={false}
-      nextLabel={nextLabel}
-      onPageChange={setCurrentPage}
       pageLabels={SHORT_PAGE_LABELS}
-      previousLabel={previousLabel}
-      showBreak={false}
       style={styles.wrapping}
     />
   )

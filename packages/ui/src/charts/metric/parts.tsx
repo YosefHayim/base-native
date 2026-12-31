@@ -35,13 +35,13 @@ export interface MetricMenu {
 }
 
 export interface MetricProps {
-  change: MetricChange | null
+  change?: MetricChange | null
   figure: string
   label: string
-  line: MetricLine | null
+  line?: MetricLine | null
   chartType?: MetricChartType
-  mark: string | null
-  menu: MetricMenu | null
+  mark?: string | null
+  menu?: MetricMenu | null
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -113,7 +113,7 @@ export function MetricLineDrawing({
   line,
   type,
 }: {
-  line: MetricLine | null
+  line: MetricLine | null | undefined
   type: MetricChartType
 }) {
   if (line == null || line.amounts.length == 0) {

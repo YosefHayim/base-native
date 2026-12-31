@@ -13,13 +13,7 @@ export function SpeedDialCardPicture() {
       cardPictureWidth={dialCardPictureWidth}
     >
       <View style={styles.screen}>
-        <SpeedDial
-          buttons={dialButtons}
-          entrance="none"
-          open
-          openLabel={copy.openLabel}
-          closeLabel={copy.shutLabel}
-        />
+        <SpeedDial buttons={dialButtons} entrance="none" open />
       </View>
     </FittedCardPicture>
   )
@@ -39,6 +33,6 @@ const styles = StyleSheet.create({
 })
 
 const dialButtons: readonly SpeedDialButton[] = [
-  { id: 'search', icon: 'search', label: copy.search },
-  { id: 'add', icon: 'plus', label: copy.add },
+  { icon: 'search', label: copy.search },
+  { icon: 'plus', label: copy.add },
 ]

@@ -16,8 +16,6 @@
   "shutApi": "open={false}",
   "openName": "Open",
   "openApi": "open={true}",
-  "openLabel": "Open the speed dial",
-  "shutLabel": "Close the speed dial",
   "search": "Search",
   "add": "Add",
   "more": "More",
@@ -26,12 +24,12 @@
   "moreRan": "More ran.",
   "installCommand": "npx touchmade add speed-dial",
   "manualImport": "import { SpeedDial } from 'touchmade/speed-dial'",
-  "codeSample": "import { SpeedDial } from 'touchmade/speed-dial'\n\nexport function SpeedDialSample() {\n  return (\n    <SpeedDial\n      buttons={[\n        { id: 'search', icon: 'search', label: 'Search' },\n        { id: 'add', icon: 'plus', label: 'Add' },\n        { id: 'more', icon: 'ellipsis', label: 'More' },\n      ]}\n      openLabel=\"Open the speed dial\"\n      closeLabel=\"Close the speed dial\"\n    />\n  )\n}",
+  "codeSample": "import { SpeedDial } from 'touchmade/speed-dial'\n\nexport function SpeedDialSample() {\n  return (\n    <SpeedDial\n      buttons={[\n        { icon: 'search', label: 'Search' },\n        { icon: 'plus', label: 'Add' },\n        { icon: 'ellipsis', label: 'More' },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "buttons",
-      "kind": "{ id: string, label: string, icon: IconName, onPress?: () => void }[]",
-      "notes": "Labeled buttons in the open stack."
+      "kind": "{ label: string, icon: IconName, onPress?: () => void }[]",
+      "notes": "Labeled buttons in the open stack. Each needs a label of its own."
     },
     {
       "name": "open",
@@ -51,12 +49,12 @@
     {
       "name": "openLabel",
       "kind": "string",
-      "notes": "Spoken name of the round button while the dial is shut."
+      "notes": "Spoken name of the round button while the dial is shut. Default \"Open the actions\"."
     },
     {
       "name": "closeLabel",
       "kind": "string",
-      "notes": "Spoken name of the round button and the scrim while the dial is open."
+      "notes": "Spoken name of the round button and the scrim while the dial is open. Default \"Close the actions\"."
     },
     {
       "name": "style",

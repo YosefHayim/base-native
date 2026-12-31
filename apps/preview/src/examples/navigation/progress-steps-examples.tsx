@@ -47,7 +47,6 @@ function showProgressStepsExample(example: ProgressStepsExample) {
       span="full"
     >
       <ProgressSteps
-        currentLead={copy.currentLead}
         entrance="none"
         layout={example.layout}
         defaultValue={copy.startingId}

@@ -59,8 +59,6 @@ export function MetricShowcase() {
         figure={range.figure}
         label={copy.showcaseLabel}
         line={{ amounts: range.readers, label: copy.showcaseLineLabel }}
-        mark={null}
-        menu={null}
       />
 
       <Tabs

@@ -54,9 +54,9 @@ function TabBarTabFace({ tab, isActive, isLast }: TabBarTabPlace) {
             width={design.controlHeightExtraSmall}
           />
           <UnreadCount
-            count={tab.count}
+            count={tab.count ?? null}
             dotStyle={styles.dotPlace}
-            hasDot={tab.hasDot}
+            hasDot={tab.hasDot ?? false}
             style={[styles.countPlace, isLast && styles.lastCountPlace]}
           />
         </View>

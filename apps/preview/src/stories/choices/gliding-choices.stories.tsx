@@ -285,16 +285,13 @@ function NarrowHeader() {
   return (
     <View style={styles.narrowHeader}>
       <HeaderNavigation
-        closeMenuLabel="Close"
-        currentCaption="Current page"
         entrance="none"
         layout="simple"
         links={['Desk', 'Calendar', 'Tasks', 'Archive'].map(
           function createLink(name) {
-            return { name, sublinks: [] }
+            return { name }
           },
         )}
-        menuLabel="Menu"
         primaryAction="New"
         productName="Harbor"
       />
@@ -305,18 +302,7 @@ function NarrowHeader() {
 const PAGES = ['1', '2', '3', '4', '5', '6']
 
 function JoinedPages() {
-  const [currentPage, setCurrentPage] = useState('1')
-
-  return (
-    <PaginationButtonGroup
-      align="center"
-      currentLabel={currentPage}
-      nextLabel="Next"
-      pageLabels={PAGES}
-      previousLabel="Back"
-      onPageChange={setCurrentPage}
-    />
-  )
+  return <PaginationButtonGroup pageLabels={PAGES} previousLabel="Back" />
 }
 
 // Folded, a sidebar is as narrow as its signs.

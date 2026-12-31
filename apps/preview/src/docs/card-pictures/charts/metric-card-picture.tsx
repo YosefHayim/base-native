@@ -11,9 +11,6 @@ export function MetricCardPicture() {
         entrance="none"
         figure={copy.ordersFigure}
         label={copy.ordersLabel}
-        line={null}
-        mark={null}
-        menu={null}
       />
     </View>
   )
