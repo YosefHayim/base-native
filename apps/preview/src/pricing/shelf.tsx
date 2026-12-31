@@ -20,11 +20,18 @@ const SIDES = [
 interface ShelfProps {
   canMove: boolean
   isPaused: boolean
+  // Then every film is a still picture, so there is nothing to pause.
+  wantsLessMotion: boolean
   onPauseToggle: () => void
 }
 
 // Every business component by name, around the one screen that plays them.
-export function Shelf({ canMove, isPaused, onPauseToggle }: ShelfProps) {
+export function Shelf({
+  canMove,
+  isPaused,
+  wantsLessMotion,
+  onPauseToggle,
+}: ShelfProps) {
   const firstPart = pickPlace(businessParts, 0)
   const [shownSlug, setShownSlug] = useState(firstPart.slug)
   const [isChosen, setIsChosen] = useState(false)
@@ -84,18 +91,20 @@ export function Shelf({ canMove, isPaused, onPauseToggle }: ShelfProps) {
               <b>{shownPart.name}</b>
               <span>{shownPart.line}</span>
             </p>
-            <button
-              aria-label={pauseLabel}
-              type="button"
-              onClick={onPauseToggle}
-            >
-              <Icon
-                color={design.foreground}
-                height={18}
-                name={pauseIcon}
-                width={18}
-              />
-            </button>
+            {wantsLessMotion == false && (
+              <button
+                aria-label={pauseLabel}
+                type="button"
+                onClick={onPauseToggle}
+              >
+                <Icon
+                  color={design.foreground}
+                  height={18}
+                  name={pauseIcon}
+                  width={18}
+                />
+              </button>
+            )}
           </figcaption>
         </figure>
 

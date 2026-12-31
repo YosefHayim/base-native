@@ -24,7 +24,7 @@
   },
   "shelf": {
     "title": "{businessCount} tools a business asks for",
-    "line": "Press a name and watch it work",
+    "line": "Press a name to see it",
     "pause": "Pause the films",
     "play": "Play the films",
     "groups": [
@@ -202,8 +202,8 @@
   },
   "pieces": {
     "title": "{pieceCount} pieces people want to touch",
-    "line": "For the moments where an app should feel like a thing in your hand. The switch wall is free for everyone",
-    "free": "Free",
+    "line": "For the moments where an app should feel like a thing in your hand. The switch wall will be free for everyone",
+    "free": "Will be free",
     "list": [
       {
         "slug": "window-blind",

@@ -29,5 +29,5 @@ export function useFilmsMotion() {
 
   const canMove = isPaused == false && wantsLessMotion == false
 
-  return { canMove, isPaused, handlePauseToggle }
+  return { canMove, isPaused, wantsLessMotion, handlePauseToggle }
 }

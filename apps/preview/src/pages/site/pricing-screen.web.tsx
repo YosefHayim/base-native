@@ -18,6 +18,7 @@ export function PricingScreen() {
       <Shelf
         canMove={motion.canMove}
         isPaused={motion.isPaused}
+        wantsLessMotion={motion.wantsLessMotion}
         onPauseToggle={motion.handlePauseToggle}
       />
       <BookingShow canMove={motion.canMove} />

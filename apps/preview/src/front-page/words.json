@@ -399,7 +399,7 @@
     "priceLine": "once. A launch price that goes up later, and you keep your access",
     "elsewhere": {
       "title": "What others charge",
-      "line": "React Native, before tax. Read on their own pages on {date}. What each one holds differs,",
+      "line": "React Native, before tax. Read on their own pages on {date}. What each one holds differs",
       "ours": "Touchmade lifetime access",
       "columns": {
         "name": "Library",
