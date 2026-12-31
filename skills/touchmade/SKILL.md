@@ -24,7 +24,7 @@ Otherwise **stop and ask the user first**. Say that Touchmade would install pack
 
 Check every step, also in an app that has Touchmade already. Only skip what you have seen in the file that the step names.
 
-1. Look at `expo` in `package.json`. Touchmade works with Expo 58 and 59. With another version, stop and tell the user.
+1. Look at `expo` in `package.json`. Touchmade works with Expo 55 to 59. With another version, stop and tell the user.
 2. `add` installs what a component needs: `touchmade`, and `react-native-svg` when the component draws with it. With `--no-install` it installs nothing, and then you run what it prints.
 3. **An app with whole folders in `components/ui/`, such as `buttons/` and `design/`, is from version 4.** It keeps working and keeps getting whole folders. To change over, ask the user first, save their changes, delete the folder and add the components again.
 4. Look at the installed version with `npm ls touchmade`, if it is there. This skill is written for version 5. An older version has other prop names, so ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md).
