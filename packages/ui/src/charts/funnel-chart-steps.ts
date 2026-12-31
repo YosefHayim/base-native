@@ -1,3 +1,5 @@
+import { MISSING_AMOUNT } from './chart-amounts'
+
 export interface FunnelStep {
   name: string
   amount: number
@@ -20,13 +22,17 @@ interface FunnelNeck {
 }
 
 export function measureSteps(steps: readonly FunnelStep[]): MeasuredStep[] {
-  const [firstStep] = steps
+  const firstKnownStep = steps.find(hasKnownAmount)
 
   return steps.map(function measureStep(step, index) {
     const stepBefore = steps[index - 1]
-    const shareOfFirst = divide(step.amount, firstStep?.amount ?? 0)
+    const shareOfFirst = divide(step.amount, firstKnownStep?.amount ?? 0)
 
-    if (stepBefore == null) {
+    if (
+      stepBefore == null ||
+      hasKnownAmount(stepBefore) == false ||
+      hasKnownAmount(step) == false
+    ) {
       return { ...step, shareOfFirst, shareOfBefore: null, lostBefore: 0 }
     }
 
@@ -37,6 +43,10 @@ export function measureSteps(steps: readonly FunnelStep[]): MeasuredStep[] {
       lostBefore: Math.max(0, stepBefore.amount - step.amount),
     }
   })
+}
+
+function hasKnownAmount({ amount }: FunnelStep): boolean {
+  return Number.isFinite(amount)
 }
 
 function divide(part: number, whole: number): number {
@@ -71,6 +81,10 @@ export function findBiggestDrop(
 
 export function writeShare(share: number): string {
   const percent = share * 100
+
+  if (Number.isFinite(percent) == false) {
+    return MISSING_AMOUNT
+  }
 
   if (percent > 0 && percent < 1) {
     return '<1%'

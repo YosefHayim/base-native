@@ -8,6 +8,7 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
+import { writeKnownAmount } from './chart-amounts'
 import {
   PieChartDrawing,
   PieChartLegend,
@@ -122,7 +123,9 @@ export function PieChart(settings: PieChartProps) {
             <View style={styles.legendRow}>
               <View style={[styles.dot, { opacity: slice.strength }]} />
               <Text style={styles.legendName}>{slice.name}</Text>
-              <Text style={styles.legendAmount}>{slice.amount}</Text>
+              <Text style={styles.legendAmount}>
+                {writeKnownAmount(slice.amount, String)}
+              </Text>
             </View>
           )
         }}

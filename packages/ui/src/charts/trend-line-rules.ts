@@ -1,3 +1,5 @@
+import { keepKnownAmounts } from './chart-amounts'
+
 export type TrendDirection = 'up' | 'down' | 'flat'
 
 export type GoodDirection = 'up' | 'down'
@@ -12,8 +14,9 @@ export interface Trend {
 }
 
 export function readTrend(amounts: readonly number[]): Trend {
-  const firstAmount = amounts.at(0) ?? 0
-  const lastAmount = amounts.at(-1) ?? 0
+  const knownAmounts = keepKnownAmounts(amounts)
+  const firstAmount = knownAmounts.at(0) ?? 0
+  const lastAmount = knownAmounts.at(-1) ?? 0
   const change = lastAmount - firstAmount
   const direction = readDirection(change)
 

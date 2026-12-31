@@ -135,7 +135,15 @@ export function mixAmounts({ from, to, share }: AmountsChange): number[] {
   const places = Array.from({ length: longest }).keys()
 
   return Array.from(places, function mixPlace(place) {
-    return mixNumbers({ from: from[place] ?? 0, to: to[place] ?? 0, share })
+    const fromAmount = from[place] ?? 0
+    const toAmount = to[place] ?? 0
+
+    // From an amount that nobody knew there is no way to move.
+    if (Number.isFinite(fromAmount) == false) {
+      return toAmount
+    }
+
+    return mixNumbers({ from: fromAmount, to: toAmount, share })
   })
 }
 

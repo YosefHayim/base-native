@@ -13,6 +13,14 @@
 - `DirectionProvider` turns the layout on phones too, not only on the web.
 - On Android, hidden measuring texts no longer show as black text.
 - Some files under `touchmade/parts/` have new names, such as `status-button-places` in place of `status-button-pose`, and some no longer export a value that is now shared, such as `PRESS_AREA`. If a copied component no longer finds one, add it again with `--overwrite`. That replaces your changes in that file, so save them first.
+- A carousel can lose slides while a later one is open. It goes to the last one that is left, and no longer crashes.
+- Right to left, a carousel moves its slides with its dots, and its arrows point the way the slides go.
+- Charts draw losses below a zero line, in every type and also sideways. Stacked losses stack down from zero.
+- One missing number (`NaN`) leaves one gap in a chart, and is read as "–". Before, it could empty the whole chart. This holds for all charts with a list of numbers.
+- Two places of a chart, two spokes of a `RadarChart` and two slides of a carousel may have the same name.
+- `flex: 1` and a width in percent work in a row for `Skeleton`, `Alert`, `Attachment`, `Badge`, `Bubble`, `ButtonGroup`, `Carousel`, `Collapsible`, `Item`, `Kbd`, `Label`, `Menubar`, `MessageScroller`, `NativeSelect`, `NavigationMenu`, `PullToRefresh`, `RadioGroup`, `ScrollArea`, `Spinner` and `ToggleGroup`.
+- `TabsTrigger` takes a `label` for screen readers. A tab that shows more than words, such as an icon, needs one.
+- A `DatePicker` for only a time names the same time that it saves when there is an earliest or latest one.
 - In an app with whole folders, `design/design.ts` needs `TOUCH_SIDE` for components that you add from now on. `--overwrite` brings it.
 
 ## 5.0.0

@@ -170,6 +170,64 @@ export const DateTime: Story = {
   render: DateTimePicker,
 }
 
+function todayAt(hours: number, minutes: number) {
+  const moment = new Date()
+
+  moment.setHours(hours, minutes, 0, 0)
+
+  return moment
+}
+
+function OpeningHours() {
+  const [visit, setVisit] = useState<Date | null>(null)
+  const [opening] = useState(todayAt(10, 30))
+  const [closing] = useState(todayAt(16, 0))
+
+  return (
+    <>
+      <DatePicker
+        clock={24}
+        maxDate={closing}
+        minDate={opening}
+        mode="time"
+        onValueChange={setVisit}
+        value={visit}
+      />
+      <Text testID="visit">{visit?.toTimeString() ?? 'none'}</Text>
+    </>
+  )
+}
+
+// The note is there twice: once to read, and once for a screen reader.
+async function expectNotes(canvas: PlayStep['canvas'], words: string) {
+  const notes = await canvas.findAllByText(words)
+
+  await expect(notes).toHaveLength(2)
+}
+
+async function typeTimesOutsideTheHours({ canvas, userEvent }: PlayStep) {
+  const time = canvas.getByRole('textbox', { name: copy.labels.timeLabel })
+  const visit = canvas.getByTestId('visit')
+
+  await userEvent.type(time, '9:02{Enter}')
+
+  await expectNotes(canvas, 'Set to 10:30, the closest one you can choose.')
+  await expect(time).toHaveValue('10:30')
+  await expect(visit).toHaveTextContent('10:30:00')
+
+  await userEvent.clear(time)
+  await userEvent.type(time, '18:00{Enter}')
+
+  await expectNotes(canvas, 'Set to 16:00, the closest one you can choose.')
+  await expect(time).toHaveValue('16:00')
+  await expect(visit).toHaveTextContent('16:00:00')
+}
+
+export const TheNoteNamesTheSavedTime: Story = {
+  play: typeTimesOutsideTheHours,
+  render: OpeningHours,
+}
+
 export const RangePresets: Story = {
   play: applyLastSevenDays,
   render: RangePresetsPicker,

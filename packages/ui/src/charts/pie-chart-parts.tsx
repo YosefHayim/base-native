@@ -17,6 +17,7 @@ import {
   useGlide,
 } from '../hooks/use-glide'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { writeKnownAmount } from './chart-amounts'
 
 export interface PieSlice {
   amount: number
@@ -579,12 +580,17 @@ function mixPies({ from, to, share }: GlideChange<PieMoment>): PieMoment {
   }
 }
 
-function readSliceAmount(slice: PieSlice): number {
-  return slice.amount
+// A slice can't be smaller than nothing, and an unknown one isn't drawn.
+function readSliceAmount({ amount }: PieSlice): number {
+  if (Number.isFinite(amount)) {
+    return Math.max(0, amount)
+  }
+
+  return 0
 }
 
 function readSliceSummary(slice: PieSlice): string {
-  return `${slice.name} ${slice.amount}`
+  return `${slice.name} ${writeKnownAmount(slice.amount, String)}`
 }
 
 function readChartLabel(slices: readonly PieSlice[]): string {

@@ -54,7 +54,13 @@ export function MomentFields({
     title: words.timeLabel,
     ...words.time,
   })
-  const day = moment ?? waitingDay
+  let day = moment ?? waitingDay
+
+  // Without a day to choose, it is a time of today.
+  if (mode == 'time' && day == null) {
+    day = new Date()
+  }
+
   const time = readMomentTime(moment) ?? waitingTime
   const limits = { ...dayLimits, minuteStep }
   const timeLimits = readTimeLimits(day, limits)
@@ -82,11 +88,6 @@ export function MomentFields({
   }
 
   function takeTime(nextTime: number | null) {
-    if (mode == 'time' && day == null) {
-      joinParts(new Date(), nextTime)
-      return
-    }
-
     joinParts(day, nextTime)
   }
 

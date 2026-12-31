@@ -1,0 +1,68 @@
+import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
+
+// What a box asks of the row or column that it stands in.
+const PLACE_LOOKS = [
+  'alignSelf',
+  'aspectRatio',
+  'bottom',
+  'display',
+  'end',
+  'flex',
+  'flexBasis',
+  'flexGrow',
+  'flexShrink',
+  'height',
+  'left',
+  'maxHeight',
+  'maxWidth',
+  'minHeight',
+  'minWidth',
+  'position',
+  'right',
+  'start',
+  'top',
+  'width',
+  'zIndex',
+]
+
+function isPlaceLook([name]: [string, unknown]): boolean {
+  const isDistance = name.startsWith('margin') || name.startsWith('inset')
+
+  return isDistance || PLACE_LOOKS.includes(name)
+}
+
+function isOtherLook(look: [string, unknown]): boolean {
+  return isPlaceLook(look) == false
+}
+
+// A size in points is the same in any box, and so is a distance. A share, such
+// as "60%" or "flex: 1", is a share of the box around it.
+function dependsOnTheRow([name, amount]: [string, unknown]): boolean {
+  if (name.startsWith('flex') || name == 'alignSelf') {
+    return true
+  }
+
+  return name != 'display' && typeof amount == 'string'
+}
+
+// An entrance is a box around what it moves. The outer box takes the place in
+// the row or column, and the inner one fills it.
+export function splitPlace<Look extends ViewStyle>(style: StyleProp<Look>) {
+  const looks = Object.entries(StyleSheet.flatten(style) ?? {})
+  const placeLooks = looks.filter(isPlaceLook)
+
+  if (placeLooks.some(dependsOnTheRow) == false) {
+    return { place: null, look: style }
+  }
+
+  const place: ViewStyle = Object.fromEntries(placeLooks)
+  const otherLooks: ViewStyle = Object.fromEntries(looks.filter(isOtherLook))
+
+  return { place, look: { ...otherLooks, ...FILLS_THE_PLACE } }
+}
+
+export const FILLS_THE_PLACE: ViewStyle = {
+  alignSelf: 'stretch',
+  flexGrow: 1,
+  flexShrink: 1,
+}

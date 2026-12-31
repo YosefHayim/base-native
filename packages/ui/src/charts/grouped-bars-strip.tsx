@@ -19,7 +19,8 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { writeBox } from './chart-boxes'
 import type { SeriesAmounts } from './chart-scale'
-import { listStacks, readBarsRange } from './grouped-bars-places'
+import { listStacks } from './chart-stack'
+import { readBarsRange } from './grouped-bars-places'
 import {
   type BarsSpan,
   moveSpan,

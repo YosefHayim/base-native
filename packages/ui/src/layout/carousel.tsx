@@ -6,6 +6,7 @@ import {
   useDesign,
   useStyles,
 } from '../design/touchmade'
+import { useRightToLeft } from '../hooks/use-right-to-left'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import {
@@ -56,11 +57,12 @@ export function CarouselItem(settings: CarouselItemProps) {
 
 export function CarouselPrevious(settings: CarouselControlProps) {
   const styles = useStyles(createStyles)
+  const isRightToLeft = useRightToLeft()
 
   return (
     <CarouselPreviousStep
       {...settings}
-      icon={<ChevronLeftIcon width={CHEVRON_SIZE} />}
+      icon={<Chevron pointsLeft={isRightToLeft == false} />}
       buttonStyle={styles.control}
       blockedStyle={styles.disabled}
       pressedStyle={styles.pressed}
@@ -70,16 +72,25 @@ export function CarouselPrevious(settings: CarouselControlProps) {
 
 export function CarouselNext(settings: CarouselControlProps) {
   const styles = useStyles(createStyles)
+  const isRightToLeft = useRightToLeft()
 
   return (
     <CarouselNextStep
       {...settings}
-      icon={<ChevronRightIcon width={CHEVRON_SIZE} />}
+      icon={<Chevron pointsLeft={isRightToLeft} />}
       buttonStyle={styles.control}
       blockedStyle={styles.disabled}
       pressedStyle={styles.pressed}
     />
   )
+}
+
+function Chevron({ pointsLeft }: { pointsLeft: boolean }) {
+  if (pointsLeft) {
+    return <ChevronLeftIcon width={CHEVRON_SIZE} />
+  }
+
+  return <ChevronRightIcon width={CHEVRON_SIZE} />
 }
 
 // The name of the slide in view, with a row of dots under it.

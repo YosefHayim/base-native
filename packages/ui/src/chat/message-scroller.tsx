@@ -4,6 +4,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { ArrowDownIcon } from '../icons/single/arrow-down-glyph'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import type { PlacedMessage } from '../screens/conversation-lines'
 import {
   MessageScrollerListBox,
@@ -46,9 +47,11 @@ export function MessageScroller({
 }: MessageScrollerProps) {
   const styles = useStyles(createStyles)
 
+  const { place, look } = splitPlace([styles.scroller, style])
+
   return (
-    <Entrance preset={entrance}>
-      <View style={[styles.scroller, style]}>{children}</View>
+    <Entrance preset={entrance} style={place}>
+      <View style={look}>{children}</View>
     </Entrance>
   )
 }

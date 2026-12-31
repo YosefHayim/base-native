@@ -13,6 +13,7 @@ import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Platform,
   Pressable,
   ScrollView,
   type ScrollViewInstance,
@@ -25,8 +26,17 @@ import {
 
 import { nameWithChoice } from '../design/spoken-name'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
+import {
+  type CarouselTrack,
+  pickScrollCount,
+  readLastIndex,
+  readSlideAt,
+  readSlideOffset,
+} from './carousel-places'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
 
@@ -44,7 +54,7 @@ interface CarouselShare {
   visibleCount: number
   rememberSlideCount: (nextCount: number) => void
   rememberFrame: (nextFrame: FrameSize) => void
-  rememberSettledIndex: (nextIndex: number) => void
+  rememberScrolling: (offset: { x: number; y: number }) => void
   scrollToSlide: (nextIndex: number) => void
 }
 
@@ -135,6 +145,7 @@ export function CarouselBox({
   slideGap,
 }: CarouselBoxProps) {
   const isMotionReduced = useReducedMotion()
+  const isRightToLeft = useRightToLeft()
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
   const frameRef = useRef(EMPTY_FRAME)
   const slideIndexRef = useRef(0)
@@ -151,6 +162,14 @@ export function CarouselBox({
 
     slideCountRef.current = nextCount
     setSlideCount(nextCount)
+
+    const lastIndex = readLastIndex(nextCount, visibleCount)
+
+    if (slideIndexRef.current > lastIndex) {
+      aimedIndexRef.current = null
+      rememberSlideIndex(lastIndex)
+      moveScroller(lastIndex, false)
+    }
   }
 
   function rememberFrame(nextFrame: FrameSize) {
@@ -175,7 +194,36 @@ export function CarouselBox({
     setSlideIndex(nextIndex)
   }
 
-  function rememberSettledIndex(nextIndex: number) {
+  function describeTrack(): CarouselTrack {
+    const pageLength = readPageLength(orientation, frameRef.current)
+    const isSidewaysFromRight = isRightToLeft && orientation == 'horizontal'
+
+    return {
+      stepLength: readStepLength(pageLength, visibleCount, slideGap),
+      lastIndex: readLastIndex(slideCountRef.current, visibleCount),
+      scrollCount: pickScrollCount(isSidewaysFromRight, Platform.OS == 'web'),
+    }
+  }
+
+  function moveScroller(nextIndex: number, isAnimated: boolean) {
+    const offset = readSlideOffset(nextIndex, describeTrack())
+
+    if (orientation == 'horizontal') {
+      scrollerRef.current?.scrollTo({ x: offset, y: 0, animated: isAnimated })
+      return
+    }
+
+    scrollerRef.current?.scrollTo({ x: 0, y: offset, animated: isAnimated })
+  }
+
+  function rememberScrolling({ x, y }: { x: number; y: number }) {
+    let offset = y
+
+    if (orientation == 'horizontal') {
+      offset = x
+    }
+
+    const nextIndex = readSlideAt(offset, describeTrack())
     const aimedIndex = aimedIndexRef.current
 
     if (aimedIndex == null) {
@@ -192,34 +240,14 @@ export function CarouselBox({
   }
 
   function scrollToSlide(nextIndex: number) {
-    const pageLength = readPageLength(orientation, frameRef.current)
-    const length = readStepLength(pageLength, visibleCount, slideGap)
-
-    if (length == 0) {
-      rememberSlideIndex(nextIndex)
-      return
-    }
-
-    const scroller = scrollerRef.current
-
-    if (scroller == null) {
-      rememberSlideIndex(nextIndex)
-      return
-    }
-
-    const offset = nextIndex * length
-
-    aimedIndexRef.current = nextIndex
     rememberSlideIndex(nextIndex)
 
-    const isAnimated = isMotionReduced == false
-
-    if (orientation == 'horizontal') {
-      scroller.scrollTo({ x: offset, y: 0, animated: isAnimated })
+    if (scrollerRef.current == null || describeTrack().stepLength == 0) {
       return
     }
 
-    scroller.scrollTo({ x: 0, y: offset, animated: isAnimated })
+    aimedIndexRef.current = nextIndex
+    moveScroller(nextIndex, isMotionReduced == false)
   }
 
   const pageLength = readPageLength(orientation, frame)
@@ -237,15 +265,17 @@ export function CarouselBox({
     visibleCount,
     rememberSlideCount,
     rememberFrame,
-    rememberSettledIndex,
+    rememberScrolling,
     scrollToSlide,
   }
 
+  const { place, look } = splitPlace([rootStyle, style])
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedCarousel value={share}>
         <SharedCarouselScroller value={scrollerRef}>
-          <View style={[rootStyle, style]}>{children}</View>
+          <View style={look}>{children}</View>
         </SharedCarouselScroller>
       </SharedCarousel>
     </Entrance>
@@ -280,13 +310,7 @@ export function CarouselScroller({
   function handleScrollSettle(
     scrollEvent: NativeSyntheticEvent<NativeScrollEvent>,
   ) {
-    const settledIndex = readSettledSlideIndex(
-      scrollEvent.nativeEvent,
-      shared.orientation,
-      shared.stepLength,
-    )
-
-    shared.rememberSettledIndex(settledIndex)
+    shared.rememberScrolling(scrollEvent.nativeEvent.contentOffset)
   }
 
   const isPaged = shared.visibleCount == 1
@@ -355,7 +379,7 @@ export function CarouselNextStep(settings: CarouselStepProps) {
   )
 
   function handleNextPress() {
-    if (isOnLastSlide) {
+    if (isOnLastSlide || shared.slideCount == 0) {
       return
     }
 
@@ -418,7 +442,9 @@ export function CarouselCaption({
   style,
 }: CarouselCaptionProps) {
   const shared = useCarouselShare()
-  const caption = readSlideLabel(labels, shared.slideIndex)
+  // Slides that were just taken away are only counted after this is drawn.
+  const namedSlide = Math.min(shared.slideIndex, labels.length - 1)
+  const caption = labels[namedSlide] ?? ''
 
   return (
     <Text
@@ -439,12 +465,13 @@ export function CarouselDotRow({
 }: CarouselDotRowProps) {
   const shared = useCarouselShare()
 
-  function showDot(label: string) {
-    const isCurrent = labels.indexOf(label) == shared.slideIndex
+  function showDot(_label: string, dotIndex: number) {
+    const dotName = `dot-${dotIndex}`
+    const isCurrent = dotIndex == shared.slideIndex
 
     return (
       <View
-        key={label}
+        key={dotName}
         aria-selected={isCurrent}
         style={[dotStyle, isCurrent && currentDotStyle]}
       />
@@ -465,20 +492,6 @@ function readPageLength(
     case 'vertical':
       return frame.height
   }
-}
-
-function readPageIndex(offset: number, pageLength: number): number {
-  if (pageLength == 0) {
-    return 0
-  }
-
-  const page = Math.round(offset / pageLength)
-
-  if (page < 0) {
-    return 0
-  }
-
-  return page
 }
 
 function readCrossLength(
@@ -528,30 +541,6 @@ function readStepLength(
   const gap = readGap(visibleCount, slideGap)
 
   return span + gap
-}
-
-function readSettledSlideIndex(
-  scroll: NativeScrollEvent,
-  orientation: CarouselOrientation,
-  stepLength: number,
-): number {
-  switch (orientation) {
-    case 'horizontal':
-      return readPageIndex(scroll.contentOffset.x, stepLength)
-
-    case 'vertical':
-      return readPageIndex(scroll.contentOffset.y, stepLength)
-  }
-}
-
-function readLastIndex(slideCount: number, visibleCount: number): number {
-  const lastStart = slideCount - visibleCount
-
-  if (lastStart < 0) {
-    return 0
-  }
-
-  return lastStart
 }
 
 function readIsOnLastSlide(
@@ -626,16 +615,6 @@ function readSnapInterval(
 function readControlLabel(label: string | undefined, mark: string): string {
   if (label == null) {
     return mark
-  }
-
-  return label
-}
-
-function readSlideLabel(labels: readonly string[], slideIndex: number): string {
-  const label = labels[slideIndex]
-
-  if (label == null) {
-    throw new Error('Carousel dots are missing a slide label')
   }
 
   return label

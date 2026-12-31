@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 import {
   type AttachmentSize,
@@ -97,12 +98,17 @@ export function Attachment({
   const styles = useStyles(createStyles)
   const chosenBorder = pickAttachmentBorder(status, styles)
   const chosenDirection = pickAttachmentDirection(orientation, styles)
-  const attachmentLook = [styles.plate, chosenDirection, chosenBorder, style]
+  const { place, look } = splitPlace([
+    styles.plate,
+    chosenDirection,
+    chosenBorder,
+    style,
+  ])
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedAttachment value={{ phase: status, size }}>
-        <View style={attachmentLook}>{children}</View>
+        <View style={look}>{children}</View>
       </SharedAttachment>
     </Entrance>
   )

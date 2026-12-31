@@ -5,6 +5,7 @@ import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { SharedPlateLight } from './skeleton-shared-light'
 
 interface SkeletonProps {
@@ -19,13 +20,15 @@ export function Skeleton({ children, style, entrance }: SkeletonProps) {
   // Inside a SkeletonGroup one light passes over all plates.
   const plateLight = useContext(SharedPlateLight)
   const isStill = isMotionReduced || plateLight != null
+  const { place, look } = splitPlace([
+    styles.plate,
+    plateLight != null && styles.litPlate,
+    style,
+  ])
 
   return (
-    <Entrance preset={entrance}>
-      <EndlessMove
-        stops={pickPulse(isStill)}
-        style={[styles.plate, plateLight != null && styles.litPlate, style]}
-      >
+    <Entrance preset={entrance} style={place}>
+      <EndlessMove stops={pickPulse(isStill)} style={look}>
         {plateLight}
         {children}
       </EndlessMove>
