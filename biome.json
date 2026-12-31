@@ -8,7 +8,11 @@
       "!apps/preview/built-site/readme-text.md",
       "!README.md",
       "!packages/ui/README.md",
-      "!packages/ui/src/icons/single"
+      "!packages/ui/src/icons/single",
+      "!apps/preview/src/docs/catalogue/card-picture-loaders.ts",
+      "!apps/preview/src/docs/catalogue/catalogue-card-pictures.ts",
+      "!apps/preview/src/docs/catalogue/catalogue-playgrounds.ts",
+      "!apps/preview/src/front-page/wall-loaders.ts"
     ]
   },
   "vcs": {

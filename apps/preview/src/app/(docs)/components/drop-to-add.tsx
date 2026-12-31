@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/drop-to-add.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { dropToAddPlayground } from '@/docs/playgrounds/lists-and-tables/drop-to-add'

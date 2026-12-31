@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/sortable-grid.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { sortableGridPlayground } from '@/docs/playgrounds/layout/sortable-grid'

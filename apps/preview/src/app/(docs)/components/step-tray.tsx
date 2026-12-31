@@ -1,3 +1,4 @@
+// Written by built-site/catalogue-files.mjs. Take this line out to change the page by hand.
 import copy from '@/copy/step-tray.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { stepTrayPlayground } from '@/docs/playgrounds/overlays/step-tray'
