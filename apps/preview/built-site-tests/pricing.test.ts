@@ -5,6 +5,7 @@ import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { builtFolder, openBuiltSite } from '../build-steps/open-built-site.ts'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { legalFacts } from '../src/legal/facts.ts'
+import { CHECKOUT_LINK, isOnSale } from '../src/sale/checkout-link.ts'
 
 const laptop = { width: 1440, height: 900 }
 const tallPhone = { width: 390, height: 844 }
@@ -68,6 +69,9 @@ function readFocusedId(page: Page) {
     })
   }
 }
+
+// The form to join the waiting list is on the page only while nothing is sold.
+const testWaitingListForm = test.skipIf(isOnSale)
 
 function describePricing() {
   beforeAll(openSite)
@@ -222,75 +226,116 @@ function describePricing() {
     await page.close()
   }, 30000)
 
-  test('the key under the claim takes the keyboard to the email field', async function asksAtOnce() {
-    const page = await openPricing(laptop)
+  test.runIf(isOnSale)(
+    'both keys lead to the checkout, and nobody is asked for an email',
+    async function sellsAtOnce() {
+      const page = await openPricing(laptop)
 
-    await page
-      .locator('#pricing-claim')
-      .getByRole('button', { name: 'Tell me when it is ready' })
-      .click()
+      for (const part of ['#pricing-claim', '#pricing-price']) {
+        const key = page
+          .locator(part)
+          .getByRole('link', { name: 'Get lifetime access' })
 
-    await expect
-      .poll(function readFocused() {
-        return page.evaluate(function readType() {
-          return document.querySelector('#pricing-price :focus') != null
+        expect(await key.getAttribute('href'), part).toBe(CHECKOUT_LINK)
+      }
+
+      expect(await page.locator('#waiting-list-form').count()).toBe(0)
+      await page.close()
+    },
+    30000,
+  )
+
+  testWaitingListForm(
+    'the key under the claim takes the keyboard to the email field',
+    async function asksAtOnce() {
+      const page = await openPricing(laptop)
+
+      await page
+        .locator('#pricing-claim')
+        .getByRole('button', { name: 'Tell me when it is ready' })
+        .click()
+
+      await expect
+        .poll(function readFocused() {
+          return page.evaluate(function readType() {
+            return document.querySelector('#pricing-price :focus') != null
+          })
         })
-      })
-      .toBe(true)
-    await page.close()
-  }, 30000)
+        .toBe(true)
+      await page.close()
+    },
+    30000,
+  )
 
-  test('an address that is not complete is never sent', async function keepsWrongAddress() {
-    const page = await openPricing(laptop)
-    const sentForms = await answerForms(page, 202)
+  testWaitingListForm(
+    'an address that is not complete is never sent',
+    async function keepsWrongAddress() {
+      const page = await openPricing(laptop)
+      const sentForms = await answerForms(page, 202)
 
-    await page.locator('#pricing-price').getByLabel('Your email').fill('ada@')
-    await page
-      .locator('#waiting-list-form')
-      .getByRole('button', { name: 'Tell me when it is ready' })
-      .click()
-    await page.getByText('This address isn’t complete').waitFor()
+      await page.locator('#pricing-price').getByLabel('Your email').fill('ada@')
+      await page
+        .locator('#waiting-list-form')
+        .getByRole('button', { name: 'Tell me when it is ready' })
+        .click()
+      await page.getByText('This address isn’t complete').waitFor()
 
-    expect(sentForms).toEqual([])
-    await page.close()
-  }, 30000)
+      expect(sentForms).toEqual([])
+      await page.close()
+    },
+    30000,
+  )
 
-  test('after joining it asks for the link in the email', async function asksToConfirm() {
-    const page = await openPricing(laptop)
-    const sentForms = await answerForms(page, 202)
+  testWaitingListForm(
+    'after joining it asks for the link in the email',
+    async function asksToConfirm() {
+      const page = await openPricing(laptop)
+      const sentForms = await answerForms(page, 202)
 
-    await page
-      .locator('#pricing-price')
-      .getByLabel('Your email')
-      .fill('ada@example.com')
-    await page.locator('#pricing-price').getByLabel('Your email').press('Enter')
-    await page.getByText('Check your inbox').waitFor()
+      await page
+        .locator('#pricing-price')
+        .getByLabel('Your email')
+        .fill('ada@example.com')
+      await page
+        .locator('#pricing-price')
+        .getByLabel('Your email')
+        .press('Enter')
+      await page.getByText('Check your inbox').waitFor()
 
-    expect(sentForms).toEqual([
-      { email: 'ada@example.com', appName: 'booking', robotTrap: '' },
-    ])
-    await page.close()
-  }, 30000)
+      expect(sentForms).toEqual([
+        { email: 'ada@example.com', appName: 'booking', robotTrap: '' },
+      ])
+      await page.close()
+    },
+    30000,
+  )
 
-  test('the answer after joining never says who is on the list, and a screen reader gets it at once', async function tellsNobody() {
-    const page = await openPricing(laptop)
+  testWaitingListForm(
+    'the answer after joining never says who is on the list, and a screen reader gets it at once',
+    async function tellsNobody() {
+      const page = await openPricing(laptop)
 
-    await answerForms(page, 202)
-    await page
-      .locator('#pricing-price')
-      .getByLabel('Your email')
-      .fill('ada@example.com')
-    await page.locator('#pricing-price').getByLabel('Your email').press('Enter')
+      await answerForms(page, 202)
+      await page
+        .locator('#pricing-price')
+        .getByLabel('Your email')
+        .fill('ada@example.com')
+      await page
+        .locator('#pricing-price')
+        .getByLabel('Your email')
+        .press('Enter')
 
-    const answer = page.locator('#waiting-list-answer')
+      const answer = page.locator('#waiting-list-answer')
 
-    await expect.poll(readFocusedId(page)).toBe('waiting-list-answer')
-    expect(await answer.textContent()).toContain('If ada@example.com is new')
-    expect(await answer.textContent()).toContain('on the list already')
-    await page.close()
-  }, 30000)
+      await expect.poll(readFocusedId(page)).toBe('waiting-list-answer')
+      expect(await answer.textContent()).toContain('If ada@example.com is new')
+      expect(await answer.textContent()).toContain('on the list already')
+      await page.close()
+    },
+    30000,
+  )
 
-  test.each(['error', 'silence'])(
+  testWaitingListForm.each(['error', 'silence'])(
     'when the backend answers with %s the address stays and can be sent again',
     async function keepsAddress(problem) {
       const page = await openPricing(laptop)
