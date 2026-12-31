@@ -27,7 +27,9 @@ const FROM_THE_OTHER_END = {
   justifyContent: 'flex-start',
 } as const
 
-function renderReadingOrderScroll(scrollProps: ScrollViewProps): ReactElement {
+function renderReadingOrderScroll(
+  scrollProps: ScrollViewProps,
+): ReactElement<ScrollViewProps> {
   return <ReadingOrderScroll {...scrollProps} />
 }
 

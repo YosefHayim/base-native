@@ -5,7 +5,6 @@ import {
   settingsOfEmptyCode,
   writeKitCode,
 } from '../../../packages/ui/command/kit-code.ts'
-import type kitPackage from '../../../packages/ui/package.json'
 import type illustrationWords from '../src/copy/illustrations.json'
 import {
   type ComponentGroup,
@@ -102,17 +101,6 @@ function writeNamesOfGroup({ title, components }: ComponentGroup) {
   return `**${title}** ${links.join(', ')}`
 }
 
-// "~0.88.2 || ~0.89.0" becomes "0.88 or 0.89".
-function writeVersions(versionRange: string) {
-  const versions = versionRange.split('||').map(function readVersion(version) {
-    const [major, minor] = version.trim().replace('~', '').split('.')
-
-    return `${major}.${minor}`
-  })
-
-  return versions.join(' or ')
-}
-
 // What the picture of the stacks shows, for whoever can't see it.
 function writeStacks() {
   const stacks = comparison.stacks.map(function writeStack(library) {
@@ -123,7 +111,6 @@ function writeStacks() {
 }
 
 export function writeReadme() {
-  const kit: typeof kitPackage = readJson('../../../packages/ui/package.json')
   const illustrations: typeof illustrationWords = readJson(
     '../src/copy/illustrations.json',
   )
@@ -151,8 +138,6 @@ export function writeReadme() {
     illustrations: Object.keys(illustrations.scenes).length,
     groupRows: componentGroups.map(writeGroupRow).join('\n'),
     names: componentGroups.map(writeNamesOfGroup).join('\n\n'),
-    react: writeVersions(kit.peerDependencies.react),
-    reactNative: writeVersions(kit.peerDependencies['react-native']),
     exampleKit,
     comparePicture: writePicture({
       name: 'compare',

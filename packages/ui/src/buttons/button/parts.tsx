@@ -162,7 +162,7 @@ export function ButtonBox({
       isBlocked,
       followsFinger: Movement != null,
       onPress,
-      onPressIn,
+      onPressIn: onPressIn ?? undefined,
       onRefusedPress,
     })
 

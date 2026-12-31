@@ -1,11 +1,6 @@
 // How a tag works. How it looks is in tag.tsx.
 import type { ReactNode } from 'react'
-import {
-  Pressable,
-  type StyleProp,
-  type TextStyle,
-  type ViewStyle,
-} from 'react-native'
+import { Pressable, type StyleProp, type ViewStyle } from 'react-native'
 
 import { useDesign } from '../../design/design-provider'
 import type { SomeWords } from '../../design/language'
@@ -26,7 +21,7 @@ interface TagCloseProps {
   label: string
   words: SomeWords<TagWords> | undefined
   onRemove: () => void
-  style: StyleProp<TextStyle>
+  style: StyleProp<ViewStyle>
   pressedStyle: StyleProp<ViewStyle>
   children: ReactNode
 }

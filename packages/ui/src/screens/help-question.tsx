@@ -145,7 +145,6 @@ interface FoundTextProps {
   search: string
   isStrong?: boolean
   isQuiet?: boolean
-  style?: StyleProp<ViewStyle>
 }
 
 // The words someone looked for stand out, and the rest steps back.
@@ -154,7 +153,6 @@ function FoundText({
   search,
   isStrong = false,
   isQuiet = false,
-  style,
 }: FoundTextProps) {
   const styles = useStyles(createStyles)
   const parts = markFoundWords(text, search)
@@ -170,7 +168,6 @@ function FoundText({
         isStrong && styles.questionOpen,
         isQuiet && styles.sentence,
         hasFoundWords && styles.stepsBack,
-        style,
       ]}
     >
       {parts.map(function showPart(part) {
