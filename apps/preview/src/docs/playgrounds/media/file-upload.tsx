@@ -12,7 +12,6 @@ const files: UploadFile[] = [
     byteCount: 188416,
     progress: 40,
     status: 'uploading',
-    statusLabel: copy.uploading,
   },
   {
     id: 'hotel',
@@ -21,7 +20,6 @@ const files: UploadFile[] = [
     byteCount: 94208,
     progress: 70,
     status: 'failed',
-    statusLabel: copy.failed,
   },
 ]
 
@@ -38,7 +36,6 @@ export const fileUploadPlayground = createPlayground({
       files={files}
       hint={copy.showcaseHint}
       prompt={copy.showcasePrompt}
-      retryLabel={copy.retry}
       style={uploadWidth}
       onPress={leaveUploadPress}
       onRemove={leaveUploadPress}

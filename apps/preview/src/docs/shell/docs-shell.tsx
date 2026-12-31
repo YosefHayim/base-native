@@ -12,10 +12,8 @@ import { docsColors } from '@/docs/theme/docs-colors'
 import { DEVICE_PAGE, useIsInDevice } from '@/docs/window/device-page'
 import { WakingPart } from '@/docs/window/waking-part'
 import { WindowBox } from '@/docs/window/window-box'
-import type { WindowLook } from '@/docs/window/window-look'
 import {
-  narrowestWindowWithList,
-  narrowestWindowWithRow,
+  pagePaddingLooks,
   pageSide,
   pageStart,
 } from '@/docs/window/window-widths'
@@ -23,6 +21,7 @@ import type { DocsFooterProps } from './docs-footer'
 import { componentLinks, docsGroups } from './docs-groups'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
 import { docsFooters, websiteLists } from './late-shell-parts'
+import { ListOpenButton } from './list-open-button'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageWait } from './page-wait'
@@ -127,6 +126,10 @@ function WebsiteFrame({ children }: DocsShellProps) {
           />
 
           <View style={styles.belowTopBar}>
+            {/* Before the words: the style rules that make room for it have to
+                match while the rest of a slow page is still on its way. */}
+            {isWidePage == false && <ListOpenButton />}
+
             {isFrontPage && (
               <ScrollView id="front-page" role="main" style={styles.frontPage}>
                 {children}
@@ -267,14 +270,3 @@ const styles = StyleSheet.create({
     top: topBarHeight,
   },
 })
-
-const pagePaddingLooks: WindowLook[] = [
-  {
-    below: narrowestWindowWithList,
-    look: { paddingInlineStart: pageSide },
-  },
-  {
-    below: narrowestWindowWithRow,
-    look: { paddingInline: 16, paddingTop: 32, paddingBottom: 56 },
-  },
-]

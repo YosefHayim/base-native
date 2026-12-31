@@ -8,6 +8,7 @@ import { Entrance } from '../../motion/entrance/entrance'
 import { splitPlace } from '../../motion/style-places'
 import { TravellingMarkRoom } from '../../motion/travelling-mark/travelling-mark'
 import { Text } from '../../words-and-labels/text/text'
+import { usePages, useStepLabels } from './pages'
 import {
   GroupPageButton,
   GroupStepButton,
@@ -28,7 +29,6 @@ import {
   type PaginationProps,
   type PaginationStepProps,
   readNumberedRow,
-  readStepPresses,
   StepWords,
   useHasStepArrow,
   useStepSize,
@@ -162,23 +162,15 @@ export function PaginationEllipsis({
 }
 
 export function PaginationNumbered({
-  currentLabel,
-  framed,
-  nextLabel,
-  onPageChange,
+  framed = false,
   pageLabels,
-  previousLabel,
-  showBreak,
+  showBreak = false,
   style,
+  ...settings
 }: PaginationNumberedProps) {
   const styles = useStyles(createStyles)
   const stepSize = useStepSizeBesidePages()
-  const { pickPreviousPage, pickNextPage } = readStepPresses({
-    currentLabel,
-    onPickPage: onPageChange,
-    pageLabels,
-    hasHiddenPages: showBreak,
-  })
+  const pages = usePages({ ...settings, pageLabels, showBreak })
 
   return (
     <PageRow
@@ -186,35 +178,35 @@ export function PaginationNumbered({
       justify="between"
       style={[styles.stepsBesidePages, style]}
     >
-      <PaginationPrevious size={stepSize} onPress={pickPreviousPage}>
-        {previousLabel}
+      <PaginationPrevious size={stepSize} onPress={pages.pickPreviousPage}>
+        {pages.previousLabel}
       </PaginationPrevious>
 
       <NumberedPages
-        currentLabel={currentLabel}
+        currentLabel={pages.currentLabel}
         pageLabels={pageLabels}
         showsBreak={showBreak}
-        onPickPage={onPageChange}
+        onPickPage={pages.pickPage}
       />
 
-      <PaginationNext size={stepSize} onPress={pickNextPage}>
-        {nextLabel}
+      <PaginationNext size={stepSize} onPress={pages.pickNextPage}>
+        {pages.nextLabel}
       </PaginationNext>
     </PageRow>
   )
 }
 
 export function PaginationMinimal({
-  align,
+  align = 'center',
   caption,
-  framed,
-  nextLabel,
+  framed = false,
   onNextPress,
   onPreviousPress,
-  previousLabel,
   style,
+  ...stepLabels
 }: PaginationMinimalProps) {
   const styles = useStyles(createStyles)
+  const { previousLabel, nextLabel } = useStepLabels(stepLabels)
 
   return (
     <PageRow isFramed={framed} justify={align} style={style}>
@@ -233,30 +225,21 @@ export function PaginationMinimal({
 }
 
 export function PaginationButtonGroup({
-  align,
-  currentLabel,
-  nextLabel,
-  onPageChange,
+  align = 'center',
   pageLabels,
-  previousLabel,
   style,
+  ...settings
 }: PaginationButtonGroupProps) {
   const styles = useStyles(createStyles)
-  const currentPlace = pageLabels.indexOf(currentLabel)
-  const { pickPreviousPage, pickNextPage } = readStepPresses({
-    currentLabel,
-    onPickPage: onPageChange,
-    pageLabels,
-    hasHiddenPages: false,
-  })
+  const pages = usePages({ ...settings, pageLabels })
 
   return (
     <PageRow isFramed={false} justify={align} style={style}>
       <View style={styles.group}>
         <GroupStep
           direction="previous"
-          label={previousLabel}
-          onPress={pickPreviousPage}
+          label={pages.previousLabel}
+          onPress={pages.pickPreviousPage}
         />
 
         <TravellingMarkRoom
@@ -270,18 +253,22 @@ export function PaginationButtonGroup({
             return (
               <GroupPage
                 key={pageLabel}
-                isCurrent={pageLabel == currentLabel}
-                isPassed={place < currentPlace}
+                isCurrent={place == pages.currentPlace}
+                isPassed={place < pages.currentPlace}
                 label={pageLabel}
                 onPress={function pickThisPage() {
-                  onPageChange?.(pageLabel)
+                  pages.pickPage(pageLabel)
                 }}
               />
             )
           })}
         </TravellingMarkRoom>
 
-        <GroupStep direction="next" label={nextLabel} onPress={pickNextPage} />
+        <GroupStep
+          direction="next"
+          label={pages.nextLabel}
+          onPress={pages.pickNextPage}
+        />
       </View>
     </PageRow>
   )
@@ -289,23 +276,15 @@ export function PaginationButtonGroup({
 
 export function PaginationAdvanced({
   caption,
-  currentLabel,
-  centered,
-  nextLabel,
-  onPageChange,
+  centered = false,
   pageLabels,
-  previousLabel,
-  showBreak,
+  showBreak = false,
   style,
+  ...settings
 }: PaginationAdvancedProps) {
   const styles = useStyles(createStyles)
   const stepSize = useStepSizeBesidePages()
-  const { pickPreviousPage, pickNextPage } = readStepPresses({
-    currentLabel,
-    onPickPage: onPageChange,
-    pageLabels,
-    hasHiddenPages: showBreak,
-  })
+  const pages = usePages({ ...settings, pageLabels, showBreak })
   let justify: 'center' | 'between' = 'between'
 
   if (centered) {
@@ -314,22 +293,24 @@ export function PaginationAdvanced({
 
   return (
     <PageRow isFramed justify={justify} style={style}>
-      <Text style={[styles.words, styles.quietWords]}>{caption}</Text>
+      <Text style={[styles.words, styles.quietWords]}>
+        {caption ?? pages.pageOfPages}
+      </Text>
 
       <View style={styles.pagesWithSteps}>
-        <PaginationPrevious size={stepSize} onPress={pickPreviousPage}>
-          {previousLabel}
+        <PaginationPrevious size={stepSize} onPress={pages.pickPreviousPage}>
+          {pages.previousLabel}
         </PaginationPrevious>
 
         <NumberedPages
-          currentLabel={currentLabel}
+          currentLabel={pages.currentLabel}
           pageLabels={pageLabels}
           showsBreak={showBreak}
-          onPickPage={onPageChange}
+          onPickPage={pages.pickPage}
         />
 
-        <PaginationNext size={stepSize} onPress={pickNextPage}>
-          {nextLabel}
+        <PaginationNext size={stepSize} onPress={pages.pickNextPage}>
+          {pages.nextLabel}
         </PaginationNext>
       </View>
     </PageRow>
@@ -337,21 +318,21 @@ export function PaginationAdvanced({
 }
 
 export function PaginationDots({
-  currentLabel,
-  onPageChange,
   pages,
   style,
+  ...settings
 }: PaginationDotsProps) {
   const styles = useStyles(createStyles)
-  const currentPlace = pages.findIndex(function isCurrent(page) {
-    return page.label == currentLabel
+  const pageLabels = pages.map(function readLabel(page) {
+    return page.label
   })
+  const { currentPlace, pickPage } = usePages({ ...settings, pageLabels })
   const currentPage = pages[currentPlace]
 
   return (
     <View style={[styles.dotPages, style]}>
       <View style={styles.dots}>
-        {pages.map(function showDot({ label }, place) {
+        {pageLabels.map(function showDot(label, place) {
           return (
             <PageStroke
               key={label}
@@ -363,7 +344,7 @@ export function PaginationDots({
                 place <= currentPlace && styles.ink,
                 place == currentPlace && styles.currentDot,
               ]}
-              onPickPage={onPageChange}
+              onPickPage={pickPage}
             />
           )
         })}
@@ -379,13 +360,12 @@ export function PaginationDots({
 }
 
 export function PaginationLine({
-  currentLabel,
-  onPageChange,
   pageLabels,
   style,
+  ...settings
 }: PaginationLineProps) {
   const styles = useStyles(createStyles)
-  const currentPlace = pageLabels.indexOf(currentLabel)
+  const { currentPlace, pickPage } = usePages({ ...settings, pageLabels })
 
   return (
     <View style={[styles.segments, style]}>
@@ -397,7 +377,7 @@ export function PaginationLine({
             label={label}
             style={styles.segmentRoom}
             strokeStyle={[styles.segment, place <= currentPlace && styles.ink]}
-            onPickPage={onPageChange}
+            onPickPage={pickPage}
           />
         )
       })}
@@ -468,7 +448,7 @@ interface NumberedPagesProps {
   currentLabel: string
   pageLabels: readonly string[]
   showsBreak: boolean
-  onPickPage: ((pageLabel: string) => void) | undefined
+  onPickPage: (pageLabel: string) => void
 }
 
 function NumberedPages({ onPickPage, ...pages }: NumberedPagesProps) {
@@ -483,7 +463,7 @@ function NumberedPages({ onPickPage, ...pages }: NumberedPagesProps) {
         active={pageLabel == pages.currentLabel}
         passed={place < currentPlace}
         onPress={function pickThisPage() {
-          onPickPage?.(pageLabel)
+          onPickPage(pageLabel)
         }}
       >
         {pageLabel}

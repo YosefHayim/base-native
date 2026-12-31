@@ -11,6 +11,7 @@ import {
 import type { ButtonVariant } from '../../buttons/button/button'
 import { useStyles } from '../../design/touchmade'
 import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
 import { useMarkStop } from '../../motion/travelling-mark/travelling-mark'
 import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
@@ -18,15 +19,17 @@ import {
   describePanelLooks,
   LEAST_MENU_WIDTH,
 } from '../../overlays/panel-looks'
+import { englishHeaderNavigationWords } from './words'
 
 export interface HeaderNavigationLink {
   name: string
-  sublinks: readonly string[]
+  // The smaller links below it, for the layout "dualTier".
+  sublinks?: readonly string[]
 }
 
 export interface HeaderNavigationProps {
-  closeMenuLabel: string
-  currentCaption: string
+  closeMenuLabel?: string
+  currentCaption?: string
   links: readonly HeaderNavigationLink[]
   // Name of the link the app shows now. Without it the header remembers it.
   value?: string
@@ -36,19 +39,22 @@ export interface HeaderNavigationProps {
   sublink?: string
   defaultSublink?: string
   onSublinkChange?: (sublinkName: string, linkName: string) => void
-  menuLabel: string
+  menuLabel?: string
   primaryAction: string
   productName: string
   secondaryAction?: string
   onPrimaryPress?: () => void
   onSecondaryPress?: () => void
-  layout: 'simple' | 'dualTier'
+  layout?: 'simple' | 'dualTier'
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
-// Which page is current, and how much room the header has.
+// Which page is current, how much room the header has, and its words.
 export function useHeaderNavigation({
+  menuLabel,
+  closeMenuLabel,
+  currentCaption,
   links,
   value,
   defaultValue,
@@ -57,6 +63,11 @@ export function useHeaderNavigation({
   defaultSublink,
   onSublinkChange,
 }: HeaderNavigationProps) {
+  const words = useWords('headerNavigation', englishHeaderNavigationWords, {
+    menu: menuLabel,
+    closeMenu: closeMenuLabel,
+    currentSection: currentCaption,
+  })
   const [currentLinkName, changeLinkName] = useOwnValue(
     value,
     defaultValue,
@@ -104,6 +115,7 @@ export function useHeaderNavigation({
   }
 
   return {
+    words,
     headerRef,
     rememberWidth,
     // The first picture comes before the header is measured.

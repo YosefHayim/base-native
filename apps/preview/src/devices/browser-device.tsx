@@ -3,9 +3,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, {
   Circle,
   Defs,
-  LinearGradient,
   Path,
   RadialGradient,
+  Rect,
   Stop,
 } from 'react-native-svg'
 import { design } from 'touchmade/design'
@@ -14,6 +14,10 @@ import { Icon } from 'touchmade/icon'
 import en from '@/en.json'
 
 import { readMetalColor } from './device-colors'
+
+// The row of tabs and the row with the address.
+const BAR_HEIGHT = 42
+export const BROWSER_BARS_HEIGHT = BAR_HEIGHT * 2
 
 interface BrowserDeviceProps {
   // Stands on the tab.
@@ -169,33 +173,22 @@ function TabShape() {
   )
 }
 
-// The sign of an invented app.
+// The same drawing as public/tab-icon.svg, the sign of the website's own tab.
 function TabSign() {
-  const paintId = useId()
-
   return (
-    <Svg height={15} viewBox="0 0 30 30" width={15}>
-      <Defs>
-        <LinearGradient id={paintId} x1="0" x2="1" y1="0" y2="1">
-          <Stop offset="0" stopColor="#5b7cfa" />
-          <Stop offset="1" stopColor="#3447c9" />
-        </LinearGradient>
-      </Defs>
+    <Svg height={15} testID="tab-sign" viewBox="0 0 16 16" width={15}>
+      <Rect fill={SIGN_GROUND} height="16" rx="3.5" width="16" />
       <Path
-        d="M9 0h12a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9V9a9 9 0 0 1 9-9Z"
-        fill={`url(#${paintId})`}
+        d="M5 2H6Q7.1 2 6.42 3A5 5 0 0 0 13 9.58Q14 9 14 10V11A3 3 0 0 1 11 14H5A3 3 0 0 1 2 11V5A3 3 0 0 1 5 2Z"
+        fill={SIGN_MARK}
       />
-      <Circle
-        cx="15"
-        cy="15"
-        fill="none"
-        r="6"
-        stroke="#ffffff"
-        strokeWidth={3.4}
-      />
+      <Circle cx="11" cy="5" fill={SIGN_MARK} r="3" />
     </Svg>
   )
 }
+
+const SIGN_GROUND = '#2a41b4'
+const SIGN_MARK = '#ffffff'
 
 const windowShadow = [
   `0px 0px 0px 1px ${readMetalColor('windowEdge')}`,
@@ -220,7 +213,7 @@ const styles = StyleSheet.create({
     boxShadow: windowShadow,
   },
   tabs: {
-    height: 42,
+    height: BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'flex-end',
     borderTopLeftRadius: 13,
@@ -229,7 +222,7 @@ const styles = StyleSheet.create({
     backgroundColor: readMetalColor('windowTop'),
   },
   dots: {
-    height: 42,
+    height: BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
@@ -266,7 +259,7 @@ const styles = StyleSheet.create({
     paddingStart: 18,
   },
   tools: {
-    height: 42,
+    height: BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,

@@ -1,13 +1,17 @@
 import type { ReactNode } from 'react'
 import { Pressable, type StyleProp, type ViewStyle } from 'react-native'
 import { useOwnValue } from '../../hooks/use-own-value'
+import { useWords } from '../../hooks/use-words'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { englishProgressStepsWords } from './words'
 
 export interface ProgressStep {
   id: string
-  mark: string
+  // Only for the layout "horizontalIcons". Without it, the number of the step.
+  mark?: string
   name: string
-  description: string
+  // Only for the layout "vertical".
+  description?: string
 }
 
 export type ProgressStepsLayout =
@@ -16,8 +20,8 @@ export type ProgressStepsLayout =
 export type ProgressStepStatus = 'complete' | 'current' | 'upcoming'
 
 export interface ProgressStepsProps {
-  currentLead: string
-  layout: ProgressStepsLayout
+  currentLead?: string
+  layout?: ProgressStepsLayout
   // Id of the current step, when the app keeps it.
   value?: string
   // Without it, the first step.
@@ -37,11 +41,13 @@ export interface StepPlace {
 
 // Which step the person is on, kept here or by the app.
 export function useCurrentStep({
+  currentLead,
   value,
   defaultValue,
   onValueChange,
   steps,
 }: ProgressStepsProps) {
+  const words = useWords('progressSteps', englishProgressStepsWords)
   const [currentId, chooseStep] = useOwnValue(
     value,
     defaultValue ?? steps[0]?.id,
@@ -53,7 +59,12 @@ export function useCurrentStep({
   })
   const currentStep = steps[currentIndex]
 
-  return { currentIndex, currentStep, chooseStep }
+  return {
+    lead: currentLead ?? words.currentStep,
+    currentIndex,
+    currentStep,
+    chooseStep,
+  }
 }
 
 interface ProgressStepButtonProps {
@@ -138,7 +149,7 @@ export function readMarkerLabel({
   step,
   stepIndex,
 }: MarkerLabelFields): string | null {
-  if (layout == 'horizontalIcons') {
+  if (layout == 'horizontalIcons' && step.mark != null) {
     return step.mark
   }
 

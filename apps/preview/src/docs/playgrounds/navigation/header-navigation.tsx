@@ -19,8 +19,6 @@ export const headerNavigationPlayground = createPlayground({
   importsByPath: { 'touchmade/header-navigation': { HeaderNavigation } },
   start: (
     <HeaderNavigation
-      closeMenuLabel={copy.closeMenu}
-      currentCaption={copy.currentCaption}
       links={[
         {
           name: copy.showcaseRides,
@@ -31,7 +29,6 @@ export const headerNavigationPlayground = createPlayground({
           sublinks: [copy.showcaseRiders, copy.showcaseLeaders],
         },
       ]}
-      menuLabel={copy.menu}
       primaryAction={copy.showcaseNew}
       productName={copy.showcaseName}
       secondaryAction={copy.invite}

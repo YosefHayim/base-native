@@ -24,14 +24,12 @@ export function AppBarShowcase() {
       icon: 'minus',
       disabled: itemCount == 0,
       label: copy.showcaseRemove,
-      name: 'remove',
       onPress: removeLastItem,
     },
     {
       icon: 'plus',
       disabled: itemCount == copy.showcaseItems.length,
       label: copy.showcaseAdd,
-      name: 'add',
       onPress: addItem,
     },
   ]

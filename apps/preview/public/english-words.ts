@@ -1229,6 +1229,11 @@ export const language = createLanguage({
       showGrid: 'Show as pictures',
     },
     fileUpload: {
+      addFile: 'Add a file',
+      uploading: 'Uploading',
+      // The file has arrived.
+      complete: 'Complete',
+      failed: 'Failed',
       // Only heard, with a screen reader.
       removeFile: function writeRemoveFile(fileName: string) {
         return `Remove ${fileName}`
@@ -1532,6 +1537,12 @@ export const language = createLanguage({
       leaf: 'in leaf',
       bud: 'in bud',
       flower: 'in flower',
+    },
+    headerNavigation: {
+      menu: 'Menu',
+      // Only heard, with a screen reader.
+      closeMenu: 'Close menu',
+      currentSection: 'Current section',
     },
     heatMap: {
       noData: 'No data',
@@ -2391,6 +2402,9 @@ export const language = createLanguage({
     pagination: {
       previous: 'Previous',
       next: 'Next',
+      pageOfPages(page: string, lastPage: string) {
+        return `Page ${page} of ${lastPage}`
+      },
       // Only heard, with a screen reader.
       pagination: 'pagination',
       goToPreviousPage: 'Go to previous page',
@@ -2769,6 +2783,9 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       share: 'Share profile',
       openPicture: 'Open the photo',
+    },
+    progressSteps: {
+      currentStep: 'Current step',
     },
     projectTimeline: {
       days: 'Days',
@@ -3569,6 +3586,11 @@ export const language = createLanguage({
       previousSource: 'Previous source',
       nextSource: 'Next source',
     },
+    speedDial: {
+      // Only heard, with a screen reader.
+      openActions: 'Open the actions',
+      closeActions: 'Close the actions',
+    },
     splitButton: {
       // Only heard, with a screen reader.
       moreOptions: 'More options',
@@ -4020,6 +4042,13 @@ export const language = createLanguage({
 
         return `${count} unread`
       },
+    },
+    utilityButton: {
+      // Only heard, with a screen reader.
+      edit: 'Edit',
+      expand: 'Expand',
+      more: 'More',
+      settings: 'Settings',
     },
     videoFeed: {
       // Only heard, with a screen reader.

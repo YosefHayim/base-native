@@ -55,11 +55,8 @@ export function HeaderNavigationShowcase() {
   return (
     <View style={styles.window}>
       <HeaderNavigation
-        closeMenuLabel={copy.closeMenu}
-        currentCaption={copy.currentCaption}
         entrance="none"
         links={clubLinks}
-        menuLabel={copy.menu}
         primaryAction={copy.showcaseNew}
         productName={copy.showcaseName}
         layout="dualTier"

@@ -24,6 +24,8 @@
   "listFilter": "Filter components",
   "listFilterKey": "/",
   "listClearFilter": "Clear the filter",
+  "listClose": "Close the list of components, key [",
+  "listOpen": "Show the list of components, key [",
   "listNothingFound": "No component has that name",
   "copyCommand": "Copy the command",
   "copyFailed": "Copying failed",

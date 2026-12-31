@@ -11,8 +11,6 @@ const HOME: TabBarTab = {
   name: 'home',
   label: 'Home',
   icon: 'home',
-  count: null,
-  hasDot: false,
 }
 const SEARCH: TabBarTab = { ...HOME, name: 'search', label: 'Search' }
 const INBOX: TabBarTab = { ...HOME, name: 'inbox', label: 'Inbox', count: 8 }

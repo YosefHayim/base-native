@@ -8,6 +8,7 @@ declare module '../../design/language' {
 export interface PaginationWords {
   previous: string
   next: string
+  pageOfPages: (page: string, lastPage: string) => string
   pagination: string
   goToPreviousPage: string
   goToNextPage: string
@@ -17,6 +18,9 @@ export interface PaginationWords {
 export const englishPaginationWords = {
   previous: 'Previous',
   next: 'Next',
+  pageOfPages(page: string, lastPage: string) {
+    return `Page ${page} of ${lastPage}`
+  },
   // Only heard, with a screen reader.
   pagination: 'pagination',
   goToPreviousPage: 'Go to previous page',

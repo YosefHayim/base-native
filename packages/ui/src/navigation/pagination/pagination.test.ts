@@ -31,6 +31,19 @@ vi.mock('../../hooks/use-words', function readEnglishWords() {
   return { useWords }
 })
 
+// Nothing remembers a page here either, so every test passes one.
+vi.mock('../../hooks/use-own-value', function readPassedPage() {
+  function useOwnValue(
+    passedPage: string,
+    _firstPage: string,
+    onChange: (page: string) => void,
+  ) {
+    return [passedPage, onChange]
+  }
+
+  return { useOwnValue }
+})
+
 // For the same reason nothing glides here: every link draws its own mark.
 vi.mock(
   '../../motion/travelling-mark/travelling-mark',

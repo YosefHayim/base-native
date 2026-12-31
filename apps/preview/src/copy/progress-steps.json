@@ -72,17 +72,17 @@
   ],
   "installCommand": "npx touchmade add progress-steps",
   "manualImport": "import { ProgressSteps } from 'touchmade/progress-steps'",
-  "codeSample": "import { ProgressSteps } from 'touchmade/progress-steps'\n\nconst steps = [\n  { id: 'draft', mark: 'D', name: 'Draft', description: 'Write the note' },\n  { id: 'send', mark: 'S', name: 'Send', description: 'Share it' },\n]\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Current step\"\n      layout=\"horizontal\"\n      defaultValue=\"draft\"\n      steps={steps}\n    />\n  )\n}",
+  "codeSample": "import { ProgressSteps } from 'touchmade/progress-steps'\n\nconst steps = [\n  { id: 'draft', name: 'Draft' },\n  { id: 'send', name: 'Send' },\n]\n\nexport function ProgressStepsSample() {\n  return <ProgressSteps steps={steps} />\n}",
   "api": [
     {
       "name": "currentLead",
       "kind": "string",
-      "notes": "Words shown before the current step's name. Required."
+      "notes": "Words shown before the current step's name. Default \"Current step\"."
     },
     {
       "name": "layout",
       "kind": "horizontal | horizontalIcons | vertical | verticalMinimal",
-      "notes": "Lays the steps across or down, and picks their look. Required."
+      "notes": "Lays the steps across or down, and picks their look. Default horizontal."
     },
     {
       "name": "value",
@@ -102,7 +102,7 @@
     {
       "name": "steps",
       "kind": "readonly ProgressStep[]",
-      "notes": "The steps to show, in order. Required."
+      "notes": "The steps to show, in order. Each has an id and a name, and can have a mark and a description. Without a mark, its number shows. Required."
     },
     {
       "name": "style",

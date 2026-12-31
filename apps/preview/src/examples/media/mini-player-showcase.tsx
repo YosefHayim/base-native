@@ -23,22 +23,16 @@ const tabs: readonly TabBarTab[] = [
     name: 'home',
     label: copy.showcaseHomeTab,
     icon: 'home',
-    count: null,
-    hasDot: false,
   },
   {
     name: 'search',
     label: copy.showcaseSearchTab,
     icon: 'search',
-    count: null,
-    hasDot: false,
   },
   {
     name: 'albums',
     label: copy.showcaseAlbumTab,
     icon: 'music',
-    count: null,
-    hasDot: false,
   },
 ]
 

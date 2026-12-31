@@ -12,13 +12,10 @@ export const metricPlayground = createPlayground({
   importsByPath: { 'touchmade/metric': { Metric } },
   start: (
     <Metric
-      change={null}
       chartType="area"
       figure={copy.walkInsFigure}
       label={copy.walkInsLabel}
       line={{ label: copy.walkInsLineLabel, amounts: [41, 52, 48, 57, 64] }}
-      mark={null}
-      menu={null}
     />
   ),
 })

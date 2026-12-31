@@ -99,8 +99,6 @@ function showMetricExample(example: MetricExample) {
         figure={example.figure}
         label={example.label}
         line={example.line}
-        mark={null}
-        menu={null}
       />
     </ExampleCase>
   )

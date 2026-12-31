@@ -29,13 +29,14 @@ export interface UploadFile {
   // From 0 to 100.
   progress: number
   status: UploadStatus
-  statusLabel: string
+  // Says more than the status does, such as "Too large".
+  statusLabel?: string
 }
 
 export interface FileUploadProps {
-  prompt: string
-  hint: string
-  retryLabel: string
+  prompt?: string
+  hint?: string
+  retryLabel?: string
   files: readonly UploadFile[]
   onPress: () => void
   onRemove: (fileId: string) => void
