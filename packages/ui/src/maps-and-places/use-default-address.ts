@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import type { SavedAddress } from './address-book-rules'
+import type { SavedAddress } from './address-book/rules'
 
 interface DefaultAddressSettings {
   defaultAddressId: string | null | undefined

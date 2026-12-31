@@ -6,8 +6,8 @@ import {
   useDesign,
   useStyles,
 } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 
 interface CreditCardProps {
   company: string

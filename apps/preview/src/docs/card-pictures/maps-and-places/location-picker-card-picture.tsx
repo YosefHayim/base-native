@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { LocationPickerPin } from 'touchmade/location-picker-pin'
+import { LocationPickerPin } from 'touchmade/parts/location-picker-pin'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/location-picker.json'

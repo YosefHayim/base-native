@@ -4,7 +4,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { LivePill } from 'touchmade/live-pill'
-import { useAnimatedValue } from 'touchmade/use-animated-value'
+import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/live-pill.json'

@@ -1,5 +1,5 @@
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 // z comes out of the screen, towards the eye.
 export interface PointInSpace extends Point {

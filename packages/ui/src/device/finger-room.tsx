@@ -1,5 +1,5 @@
 import { Platform, StyleSheet, View } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { useIsFinger } from '../hooks/use-is-finger'
 
 interface FingerRoomProps {

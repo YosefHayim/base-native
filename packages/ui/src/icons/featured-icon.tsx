@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 
 export type FeaturedIconSize = 'sm' | 'md' | 'lg' | 'xl'
 export type FeaturedIconVariant = 'light' | 'dark' | 'outline'

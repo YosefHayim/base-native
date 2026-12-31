@@ -11,7 +11,7 @@ import {
   type Track,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 export interface SamuraiStory {
   end: number

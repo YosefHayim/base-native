@@ -15,7 +15,10 @@ import {
   STORY_TO_LIGHT,
 } from './samurai-story'
 import { findStickJoints } from './stick-figure'
-import { type PlacedSceneMoment, RESTING_PROMISE } from './theme-scene'
+import {
+  type PlacedSceneMoment,
+  RESTING_PROMISE,
+} from './theme-scene/theme-scene'
 
 const SCREENS = [
   { width: 320, height: 568, button: { x: 284, y: 36 } },

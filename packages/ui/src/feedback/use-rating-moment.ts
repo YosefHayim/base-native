@@ -6,7 +6,7 @@ import {
   type RatingRules,
   readRatingAnswer,
   rememberAsk,
-} from './rate-app-rules'
+} from './rate-app/rules'
 
 interface RatingMomentSettings {
   // Null while your app still reads it. Nobody is asked until then.

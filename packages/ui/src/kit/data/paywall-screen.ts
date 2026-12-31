@@ -1,5 +1,5 @@
+import type { ScreenAnswer } from 'touchmade/parts/use-screen-send'
 import type { PaywallPlan } from 'touchmade/paywall-screen'
-import type { ScreenAnswer } from 'touchmade/use-screen-send'
 
 interface Offer {
   title: string

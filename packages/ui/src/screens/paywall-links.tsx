@@ -5,10 +5,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
-import { type PaywallWords, usePaywallWords } from './paywall-screen-words'
+import { Text } from '../words-and-labels/text/text'
+import { type PaywallWords, usePaywallWords } from './paywall-screen/words'
 
 interface PaywallLinksProps {
   // A link without something to do is left out.

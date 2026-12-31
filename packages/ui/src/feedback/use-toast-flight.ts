@@ -12,7 +12,7 @@ import {
   planToastArrival,
   planToastReturn,
   RETURN_MILLISECONDS,
-} from './toast-flight-plan'
+} from './toast/flight-plan'
 
 type FlightWay = 'out' | 'in'
 

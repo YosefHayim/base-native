@@ -8,7 +8,7 @@ import {
   writePoint,
 } from './scene-motion'
 import { drawPolygon, type Point } from './spread-outlines'
-import type { SceneColor, SceneShape } from './theme-scene'
+import type { SceneColor, SceneShape } from './theme-scene/theme-scene'
 
 // The light of the theme that the arrow brings.
 export interface BroughtLight {

@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import {
   prepareStyles,
   useDesign,
@@ -20,7 +20,7 @@ import type { SomeWords } from '../design/language'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import type { SceneChoice, ThemeChange } from './scene-choice'
 import { drawToggleSign } from './sun-and-moon'
 import type { ThemeSpread } from './theme-spreads'

@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import { design } from 'touchmade/design'
-import { useRadioKeys } from 'touchmade/use-radio-keys'
+import { useRadioKeys } from 'touchmade-source/hooks/use-radio-keys'
 
 import { docsColors, readStageColor } from '@/docs/theme/docs-colors'
 

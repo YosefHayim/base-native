@@ -3,13 +3,13 @@ import { describe, expect, test } from 'vitest'
 import { octopusScene } from './octopus-scene'
 import { penguinScene } from './penguin-scene'
 import type { Point } from './spread-outlines'
+import { turnPoint } from './theme-scene/looks'
 import {
   drawScene,
   type PageBoard,
   RESTING_PROMISE,
   type SceneScreen,
-} from './theme-scene'
-import { turnPoint } from './theme-scene-looks'
+} from './theme-scene/theme-scene'
 
 const SCREENS: SceneScreen[] = [
   { width: 390, height: 844, button: { x: 352, y: 98 } },

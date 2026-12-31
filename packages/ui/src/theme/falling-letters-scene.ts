@@ -22,7 +22,7 @@ import {
   type ScenePicture,
   type SceneScreen,
   type TileMove,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 import { STAYS_IN_PLACE, showTiles } from './tile-moves'
 
 // The painted page and the real one trade places softly.

@@ -11,7 +11,7 @@ import { CheckIcon } from '../icons/single/check-glyph'
 import {
   type NewPasswordWords,
   useNewPasswordWords,
-} from './new-password-screen-words'
+} from './new-password-screen/words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'

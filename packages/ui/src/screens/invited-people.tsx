@@ -1,8 +1,8 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 
-import { Avatar } from '../people/avatar'
-import type { InviteGuest } from './invite-screen-table'
-import { type InviteWords, useInviteWords } from './invite-screen-words'
+import { Avatar } from '../people/avatar/avatar'
+import type { InviteGuest } from './invite-screen/table'
+import { type InviteWords, useInviteWords } from './invite-screen/words'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 
 export interface InvitedFriend extends InviteGuest {

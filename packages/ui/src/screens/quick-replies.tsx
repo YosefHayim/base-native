@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { ChatInput } from '../chat/chat-input'
+import { ChatInput } from '../chat/chat-input/chat-input'
 import {
   type Design,
   prepareStyles,
@@ -15,12 +15,12 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { SendIcon } from '../icons/single/send-glyph'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { Entrance } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 import {
   type IncomingCallWords,
   useIncomingCallWords,
-} from './incoming-call-screen-words'
+} from './incoming-call-screen/words'
 import { ScreenButton } from './screen-button'
 
 interface QuickRepliesProps {

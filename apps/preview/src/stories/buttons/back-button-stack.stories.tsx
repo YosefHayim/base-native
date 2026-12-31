@@ -12,6 +12,7 @@ import { Button } from 'touchmade/button'
 import { CommandDialog } from 'touchmade/command'
 import { Dialog } from 'touchmade/dialog'
 import { ExpandingCard } from 'touchmade/expanding-card'
+import { useBackButton } from 'touchmade/parts/use-back-button'
 import { Sheet, SheetContent, SheetTitle } from 'touchmade/sheet'
 import {
   Sidebar,
@@ -19,7 +20,6 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from 'touchmade/sidebar'
-import { useBackButton } from 'touchmade/use-back-button'
 
 import copy from '@/copy/dialog.json'
 

@@ -2,11 +2,11 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { prepareStyles, useStyles } from '../design/touchmade'
 import { isNecessary, type PrivacyPurpose } from './privacy-choices-rules'
-import { PurposeRow } from './privacy-choices-screen-row'
+import { PurposeRow } from './privacy-choices-screen/row'
 import {
   type PrivacyChoicesWords,
   usePrivacyChoicesWords,
-} from './privacy-choices-screen-words'
+} from './privacy-choices-screen/words'
 import { ScreenRowGroup } from './screen-row'
 
 interface PrivacySwitchesProps {

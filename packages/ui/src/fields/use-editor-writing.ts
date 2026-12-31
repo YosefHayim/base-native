@@ -5,14 +5,14 @@ import type {
   TextInputSelectionChangeEvent,
 } from 'react-native'
 
-import { readTypedCaret } from './number-field-frame'
+import { readTypedCaret } from './number-field/frame'
 import {
   continueList,
   type EditorWriting,
   isReturnPressed,
   putLink,
   readPastedAddress,
-} from './text-editors-changes'
+} from './text-editors/changes'
 import {
   type EditorHistory,
   followText,
@@ -22,8 +22,8 @@ import {
   redo,
   startHistory,
   undo,
-} from './text-editors-history'
-import { readFieldText, showBullets } from './text-editors-pieces'
+} from './text-editors/history'
+import { readFieldText, showBullets } from './text-editors/pieces'
 
 interface PlacedChoice {
   start: number

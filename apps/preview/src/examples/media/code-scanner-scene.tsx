@@ -18,9 +18,9 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg'
 import type { ScannedCode } from 'touchmade/code-scanner'
-import { canUseNativeDriver } from 'touchmade/native-driver'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
+import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 import { readQrModules } from 'touchmade/qr-code'
-import { useAnimatedValue } from 'touchmade/use-animated-value'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/code-scanner.json'

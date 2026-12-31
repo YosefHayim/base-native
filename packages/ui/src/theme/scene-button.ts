@@ -7,7 +7,7 @@ import {
 } from './scene-motion'
 import type { Point } from './spread-outlines'
 import { drawSunAndMoon } from './sun-and-moon'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 interface RoundButton {
   place: Point

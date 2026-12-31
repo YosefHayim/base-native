@@ -5,8 +5,8 @@ import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 
 const movementsFolder = dirname(fileURLToPath(import.meta.url))
-const BUTTON_FILE = join(movementsFolder, '..', 'button.tsx')
-const LIQUID_LINE = "import { Liquid } from './press-movements/liquid'"
+const BUTTON_FILE = join(movementsFolder, '..', 'button', 'button.tsx')
+const LIQUID_LINE = "import { Liquid } from '../press-movements/liquid/liquid'"
 
 function findSourceFile(from: string, imported: string) {
   const plainPath = join(dirname(from), imported)
@@ -61,7 +61,7 @@ function bringsNoLiquidOnceTheAppChoosesKey() {
   const buttonText = readFileSync(BUTTON_FILE, 'utf8')
   const keyButtonText = buttonText.replace(
     LIQUID_LINE,
-    "import { Key } from './press-movements/key'",
+    "import { Key } from '../press-movements/key'",
   )
 
   expect(buttonText).toContain(LIQUID_LINE)

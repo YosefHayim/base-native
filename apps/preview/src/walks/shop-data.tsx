@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { AddressSuggestion } from 'touchmade/address-search'
-import type { CartItem } from 'touchmade/cart-items'
-import type { Coupon } from 'touchmade/coupon-field-rules'
 import type { IconName } from 'touchmade/icon'
-import { writeMoney } from 'touchmade/money-text'
-import type { OrderLine } from 'touchmade/order-summary-sums'
 import type {
   DeliveryProof,
   OrderArrival,
   TrackingStop,
 } from 'touchmade/order-tracking-screen'
+import type { CartItem } from 'touchmade/parts/cart-items'
+import type { Coupon } from 'touchmade/parts/coupon-field-rules'
+import { writeMoney } from 'touchmade/parts/money-text'
+import type { OrderLine } from 'touchmade/parts/order-summary-sums'
 import type { ProductOption, ProductVariant } from 'touchmade/product-options'
 import type { StarCount } from 'touchmade/review-summary'
 import type { SavedCard } from 'touchmade/saved-cards'

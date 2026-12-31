@@ -20,13 +20,13 @@ import {
   type FieldDraft,
   type MessageTool,
 } from 'touchmade/conversation-screen'
-import { copyText } from 'touchmade/copy-text'
 import { design as lightDesign } from 'touchmade/design'
 import { useDesign } from 'touchmade/design-provider'
 import { DictationButton } from 'touchmade/dictation-button'
 import type { CallKind } from 'touchmade/incoming-call-screen'
 import { CloseMark } from 'touchmade/marks'
-import type { ScreenInsets } from 'touchmade/screen-insets'
+import { copyText } from 'touchmade/parts/copy-text'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 
 import { AccessNote } from './access-note'
 import { ChatRecorder } from './chat-recorder'

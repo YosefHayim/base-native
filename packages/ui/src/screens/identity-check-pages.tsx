@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
 import { CheckIcon } from '../icons/single/check-glyph'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 import { IdentityPiece, PieceStack } from './identity-check-piece'
 import {
   type IdentityDocument,
@@ -17,7 +17,7 @@ import {
 import {
   type IdentityCheckWords,
   nameShape,
-} from './identity-check-screen-words'
+} from './identity-check-screen/words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'

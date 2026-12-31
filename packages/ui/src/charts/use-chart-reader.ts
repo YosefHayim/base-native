@@ -5,7 +5,7 @@ import {
   Platform,
 } from 'react-native'
 import { ADJUST_ACTIONS } from '../device/adjust-actions'
-import { readKeySlot } from './chart-frame'
+import { readKeySlot } from './chart/frame'
 
 interface ReaderRequest {
   slotCount: number

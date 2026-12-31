@@ -15,7 +15,7 @@ import type {
   PagePiece,
   SceneScreen,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // The page as a record, at one moment.
 export interface PageRecord {

@@ -7,17 +7,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   AREA_RADIUS,
   PERSON_DOT_RADIUS,
   placeArea,
-} from './permission-preview-area'
+} from './permission-preview/area'
 
 export type LocationPrecision = 'approximate' | 'exact'
 

@@ -11,7 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'

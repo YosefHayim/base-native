@@ -36,7 +36,7 @@ import type {
   SceneArt,
   ScenePicture,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const LINE = 1.5
 const HEADPHONES_ON_BUTTON = 4.8

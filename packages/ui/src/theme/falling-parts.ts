@@ -1,7 +1,11 @@
 import { keepBetween } from '../device/keep-between'
 import { mix, readShare, readTrack, scatter } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { LoosePart, SceneScreen, TileMove } from './theme-scene'
+import type {
+  LoosePart,
+  SceneScreen,
+  TileMove,
+} from './theme-scene/theme-scene'
 import { moveAround } from './tile-moves'
 
 // A part of the page with its whole way: down to the pile and up again.

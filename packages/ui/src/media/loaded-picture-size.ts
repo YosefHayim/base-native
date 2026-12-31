@@ -5,7 +5,7 @@ import {
   type ImageURISource,
 } from 'react-native'
 
-import type { PictureSize } from './picture-rules'
+import type { PictureSize } from './picture/rules'
 
 interface LoadedPicture {
   event: ImageLoadEvent

@@ -158,17 +158,27 @@ pnpm --filter preview dev:web
 
 The website then runs on http://localhost:8090. Run `pnpm lint`, `pnpm lint:eslint`, `pnpm typecheck` and `pnpm test` before you open a pull request. The text of this page is in `apps/preview/build-steps/readme-text.md`, and `pnpm --filter preview facts` fills in its numbers.
 
-The components lie in `packages/ui/src`, in one folder for each kind, such as `buttons` or `charts`. The last word of a file name often says what is inside:
+The components lie in `packages/ui/src`, in one folder for each kind, such as `buttons` or `charts`. A component with one file is only that file. A component with more files has its own folder:
 
-| Ending | What is inside |
+```
+buttons/
+  count-button.tsx
+  copy-button/
+    copy-button.tsx
+    parts.tsx
+```
+
+The main file has the name of the component, so you can tell the tabs of your editor apart. The other files leave that name out, and a test refuses `copy-button/copy-button-parts.tsx`. Tests and versions for one platform, such as `parts.web.tsx`, don't count as more files. The name of a file often says what is inside:
+
+| Name | What is inside |
 | --- | --- |
-| `-parts` | What is drawn, and its hooks |
-| `-words` | Texts |
-| `-rules` | Decisions without React |
-| `-places` | Where things go |
-| `-drawing` | Pictures |
+| `parts` | What is drawn, and its hooks |
+| `words` | Texts |
+| `rules` | Decisions without React |
+| `places` | Where things go |
+| `drawing` | Pictures |
 
-A file that says where things go ends in `-places`, and a test refuses `-place`, `-position`, `-shape`, `-layout`, `-room`, `-edges` and `-pose`. Only a hook, or the name of a component, may end in one of these.
+A longer name ends in the same word, such as `toast/pile-places.ts`. A file that says where things go is called `places`, and a test refuses `place`, `position`, `shape`, `layout`, `room`, `edges` and `pose`. Only a hook, or the name of a component, may end in one of these.
 
 </details>
 

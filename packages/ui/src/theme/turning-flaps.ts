@@ -1,7 +1,7 @@
 import { keepBetween } from '../device/keep-between'
 import { readShare, scatter } from './scene-motion'
 import type { Box } from './spread-outlines'
-import type { PageName, PageTile, SceneScreen } from './theme-scene'
+import type { PageName, PageTile, SceneScreen } from './theme-scene/theme-scene'
 import { moveAround, STAYS_IN_PLACE } from './tile-moves'
 
 export interface BoardSize {

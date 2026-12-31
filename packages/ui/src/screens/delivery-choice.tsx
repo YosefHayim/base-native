@@ -1,7 +1,7 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
 import { type CheckoutChoice, CheckoutChoiceRow } from './checkout-choice-row'
-import { type CheckoutWords, useCheckoutWords } from './checkout-screen-words'
+import { type CheckoutWords, useCheckoutWords } from './checkout-screen/words'
 
 interface DeliveryChoiceProps {
   // Null when nothing is chosen yet.

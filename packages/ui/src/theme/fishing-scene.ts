@@ -27,7 +27,7 @@ import {
   type ScenePicture,
   type SceneShape,
   type UpperPage,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const LOOKS_OUT = 0.42
 const PROMISE_ENDS_AT = 0.3

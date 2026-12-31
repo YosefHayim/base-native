@@ -5,11 +5,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
-import { type SignInWords, useSignInWords } from './sign-in-screen-words'
+import { type SignInWords, useSignInWords } from './sign-in-screen/words'
 
 interface SignUpLinkProps {
   words?: Partial<SignInWords> | undefined

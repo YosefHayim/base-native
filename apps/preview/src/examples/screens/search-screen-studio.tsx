@@ -1,4 +1,4 @@
-import { ScreenPicture } from 'touchmade/screen-picture'
+import { ScreenPicture } from 'touchmade/parts/screen-picture'
 import type {
   SearchAnswer,
   SearchRequest,

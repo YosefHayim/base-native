@@ -7,10 +7,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { type Design, useDesign } from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Icon, type IconName } from '../icons/icon/icon'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 
 export type UtilityAction =
   'copy' | 'edit' | 'expand' | 'more' | 'settings' | 'dismiss'

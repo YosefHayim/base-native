@@ -2,10 +2,10 @@ import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
-import { hasEmailShape } from 'touchmade/email-address'
 import { Icon } from 'touchmade/icon'
 import { StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
+import { hasEmailShape } from 'touchmade-source/screens/email-address'
 
 import copy from '@/copy/pricing.json'
 

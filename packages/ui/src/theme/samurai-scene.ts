@@ -47,7 +47,7 @@ import {
   type SceneArt,
   type ScenePicture,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // A samurai cuts the page. Nothing happens, a thin line of light
 // runs along the cuts, and only then the page comes apart.

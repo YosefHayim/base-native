@@ -14,13 +14,17 @@ import { usePlaceOnPage } from '../hooks/use-place-on-page'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useScreenReaderOnPhone } from '../hooks/use-screen-reader-on-phone'
-import { describeMoment, type EntrancePreset, pickMovement } from './entrance'
+import {
+  describeMoment,
+  type EntrancePreset,
+  pickMovement,
+} from './entrance/entrance'
 import {
   LONGEST_TURN_MILLISECONDS,
   readTurnStep,
   type TurnQueue,
   takeTurn,
-} from './entrance-turns'
+} from './entrance/turns'
 
 interface EntranceGroupProps {
   children: ReactNode

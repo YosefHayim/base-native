@@ -10,7 +10,7 @@ interface CopiedFiles {
   files: number
   kilobytes: number
   needsSvg: boolean
-  // In the folder of the kit, such as "buttons/button.tsx".
+  // In the folder of the kit, such as "buttons/button/button.tsx".
   sourceFile: string
 }
 

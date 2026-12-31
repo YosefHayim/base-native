@@ -2,22 +2,22 @@ import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { useStyles } from 'touchmade/design-provider'
-import { readOrderTotal } from 'touchmade/order-summary-sums'
 import {
   type OrderArrival,
   type OrderCourier,
   type OrderLink,
   OrderTrackingScreen,
 } from 'touchmade/order-tracking-screen'
+import { readOrderTotal } from 'touchmade/parts/order-summary-sums'
+import { ScreenButton } from 'touchmade/parts/screen-button'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
+import { ScreenTextArea } from 'touchmade/parts/screen-text-area'
+import { useScreenSend } from 'touchmade/parts/use-screen-send'
 import { type ReceiptLine, ReceiptPrinter } from 'touchmade/receipt-printer'
-import { ScreenButton } from 'touchmade/screen-button'
-import { ScreenFrame } from 'touchmade/screen-frame'
-import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
-import { ScreenTextArea } from 'touchmade/screen-text-area'
 import { SuccessScreen } from 'touchmade/success-screen'
 import { Text } from 'touchmade/text'
-import { useScreenSend } from 'touchmade/use-screen-send'
 
 import { waitLikeANetwork } from '@/docs/example-apps/example-app'
 import { DeliveryMapPicture } from '@/docs/example-apps/shop-pictures'

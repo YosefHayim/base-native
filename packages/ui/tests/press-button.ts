@@ -1,6 +1,6 @@
 import { isValidElement } from 'react'
 
-import { Button } from '../src/buttons/button'
+import { Button } from '../src/buttons/button/button'
 
 interface DrawnProps {
   children?: unknown

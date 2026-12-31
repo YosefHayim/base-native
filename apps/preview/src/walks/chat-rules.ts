@@ -1,4 +1,4 @@
-import { readMessageWords } from 'touchmade/conversation-lines'
+import { readMessageWords } from 'touchmade/parts/conversation-lines'
 
 import type { SentFile } from './file-rules'
 import type { ChatMessage } from './messages-data'

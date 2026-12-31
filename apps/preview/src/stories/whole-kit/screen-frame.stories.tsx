@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, within } from 'storybook/test'
-import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
 
 const BAR_HEIGHT = 52
 const FIRST_STEP = 'Your name'

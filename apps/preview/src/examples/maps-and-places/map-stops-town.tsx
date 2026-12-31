@@ -11,7 +11,7 @@ import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg'
 import { design } from 'touchmade/design'
 import type { MapStop, MapStopsView } from 'touchmade/map-stops'
 import { MapStopPin } from 'touchmade/map-stops'
-import { canUseNativeDriver } from 'touchmade/native-driver'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/map-stops.json'

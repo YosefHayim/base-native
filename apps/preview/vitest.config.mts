@@ -1,9 +1,10 @@
-import { readdirSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
+
+import kitPackage from '../../packages/ui/package.json' with { type: 'json' }
 
 const storybookDir = fileURLToPath(new URL('./.storybook', import.meta.url))
 const sourceFolder = fileURLToPath(new URL('./src', import.meta.url))
@@ -18,28 +19,43 @@ const svgStub = fileURLToPath(
   new URL('../../packages/ui/tests/react-native-svg-stub.ts', import.meta.url),
 )
 
-// The kit has a folder for each kind of component, and the website leaves the
-// folder out: "touchmade/button" is the file "buttons/button.tsx". Only the start
-// of a whole app keeps its folder: "touchmade/kit/pieces/button".
+type PublishedFile = string | { 'react-native': string }
+
+// Most names have one file. A few have one for phones and one for the web, and the
+// tests of the website always took the one for phones.
+function readFileForPhones(publishedFile: PublishedFile) {
+  if (typeof publishedFile == 'string') {
+    return publishedFile
+  }
+
+  return publishedFile['react-native']
+}
+
+// The package says where each name lies: "touchmade/button" is the file
+// "./src/buttons/button/button.tsx". The start of a whole app isn't published.
 function listKitAliases() {
-  const paths = readdirSync(kitFolder, { recursive: true, encoding: 'utf8' })
+  const publishedFiles: [string, PublishedFile][] = Object.entries(
+    kitPackage.exports,
+  )
 
-  const aliases = paths
-    .filter(function isComponent(path) {
-      const isCode = path.endsWith('.ts') || path.endsWith('.tsx')
-
-      return isCode && path.startsWith('kit/') == false
+  const aliases = publishedFiles
+    .filter(function isOneFile([name]) {
+      // "." is the whole package, and "./icons/*" stands for many files.
+      return name != '.' && name.includes('*') == false
     })
-    .map(function addAlias(path) {
-      const pathWithoutEnding = path.slice(0, path.lastIndexOf('.'))
-
+    .map(function addAlias([name, publishedFile]) {
+      // "./button" is what people import as "touchmade/button".
       return {
-        find: `touchmade/${basename(pathWithoutEnding)}`,
-        replacement: join(kitFolder, pathWithoutEnding),
+        find: name.replace('.', 'touchmade'),
+        replacement: join(kitFolder, '..', readFileForPhones(publishedFile)),
       }
     })
 
-  return [...aliases, { find: 'touchmade', replacement: kitFolder }]
+  return [
+    ...aliases,
+    { find: 'touchmade/kit', replacement: join(kitFolder, 'kit') },
+    { find: 'touchmade-source', replacement: kitFolder },
+  ]
 }
 
 export default defineConfig({

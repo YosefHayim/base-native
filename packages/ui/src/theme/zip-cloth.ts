@@ -2,7 +2,7 @@ import { keepBetween } from '../device/keep-between'
 import { followKeys, type MotionKeys } from './scene-keys'
 import { mixPoints } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 // The straight line of the zip. It runs through the button and down to the left.
 export interface Seam {

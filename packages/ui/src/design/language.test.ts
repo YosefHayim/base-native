@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest'
 
-import { listWeekdays } from '../dates-and-times/calendar-day-grid'
-import { listMonthWeeks } from '../dates-and-times/calendar-days'
-import { writePageTitle } from '../dates-and-times/calendar-words'
+import { listWeekdays } from '../dates-and-times/calendar/day-grid'
+import { listMonthWeeks } from '../dates-and-times/calendar/days'
+import { writePageTitle } from '../dates-and-times/calendar/words'
 import { createLanguage, defaultLanguage, joinLanguages } from './language'
 
 const march = new Date(2024, 2, 1)

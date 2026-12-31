@@ -1,5 +1,5 @@
 // Written from the drawings by single-icons.test.ts. Do not change it here.
-import { type DrawnIconProps, straightLines } from '../icon-shapes'
+import { type DrawnIconProps, straightLines } from '../icon/shapes'
 import { LineIcon } from '../line-icon'
 
 export const mapShapes = [

@@ -22,9 +22,9 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '../layout/collapsible'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+} from '../layout/collapsible/collapsible'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
 

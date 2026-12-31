@@ -1,8 +1,8 @@
 import { type StyleProp, StyleSheet, type TextStyle, View } from 'react-native'
 
 import { useDesign } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
-import type { EntrancePreset } from './entrance'
+import { Text } from '../words-and-labels/text/text'
+import type { EntrancePreset } from './entrance/entrance'
 import { EntranceGroup } from './entrance-group'
 
 interface EntranceWordsProps {

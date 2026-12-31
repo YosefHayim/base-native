@@ -32,7 +32,7 @@ Update **all** components of the app together. They share files, and a mix of ol
 `--overwrite` replaces every file they need, also the ones the app changed. **Never run it before steps 1 to 3 are done.**
 
 1. Save everything in a commit. `git status` must then show nothing in `components/ui`. If the app has no git, copy the whole `components/ui` folder to a place outside the app first.
-2. Before the update, list the files the app changed. This compares them with the version they came from:
+2. Before the update, list the files the app changed. Is the installed package newer than version 5.0.0? Then take the list of `npx touchmade info`, because each component has its own folder there and the command below misses files. With 5.0.0 or older, this compares them with the version they came from:
 
    ```sh
    diff -rq src/components/ui node_modules/touchmade/src | grep differ
@@ -46,6 +46,8 @@ Update **all** components of the app together. They share files, and a mix of ol
    cp src/components/ui/buttons/button.tsx button.mine.tsx
    cp node_modules/touchmade/src/buttons/button.tsx button.old.tsx
    ```
+
+   In a package newer than 5.0.0 the original is `buttons/button/button.tsx`. Its imports are written in another way, so keep the ones of the app in step 7.
 
 4. Install the new version. Go on only when `npm ls touchmade` shows it:
 

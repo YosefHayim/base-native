@@ -39,7 +39,7 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 interface Fold {
   goes: FoldedSheet['goes']

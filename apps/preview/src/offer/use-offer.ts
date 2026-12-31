@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { hasEmailShape } from 'touchmade/email-address'
-import { suggestEmail } from 'touchmade/email-typo'
+import { hasEmailShape } from 'touchmade-source/screens/email-address'
+import { suggestEmail } from 'touchmade-source/screens/email-typo'
 
 import type { SavedAnswer } from './save-email'
 

@@ -1,7 +1,7 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 
 export type QrCodeSize = 'sm' | 'md' | 'lg' | 'xl'
 

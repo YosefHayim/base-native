@@ -20,42 +20,7 @@
     "noUnusedParameters": true,
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
-    "customConditions": ["react-native"],
-    "paths": {
-      "touchmade/*": [
-        "./src/*",
-        "./src/design/*",
-        "./src/hooks/*",
-        "./src/device/*",
-        "./src/motion/*",
-        "./src/buttons/*",
-        "./src/buttons/press-movements/*",
-        "./src/theme/*",
-        "./src/fields/*",
-        "./src/choices/*",
-        "./src/sliders/*",
-        "./src/dates-and-times/*",
-        "./src/navigation/*",
-        "./src/overlays/*",
-        "./src/feedback/*",
-        "./src/lists-and-tables/*",
-        "./src/charts/*",
-        "./src/maps-and-places/*",
-        "./src/shop/*",
-        "./src/people/*",
-        "./src/words-and-labels/*",
-        "./src/icons/*",
-        "./src/icons/single/*",
-        "./src/icons/moving/*",
-        "./src/illustrations/*",
-        "./src/media/*",
-        "./src/layout/*",
-        "./src/chat/*",
-        "./src/ai/*",
-        "./src/play/*",
-        "./src/screens/*"
-      ]
-    }
+    "customConditions": ["react-native"]
   },
   "include": ["src"],
   "exclude": ["node_modules", "src/**/*.test.ts", "src/**/*.test.tsx"]

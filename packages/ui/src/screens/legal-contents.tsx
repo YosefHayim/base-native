@@ -6,17 +6,17 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import {
   type Design,
   prepareStyles,
   useDesign,
   useStyles,
 } from '../design/touchmade'
-import { Icon } from '../icons/icon'
-import { Entrance } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
-import { type LegalWords, useLegalWords } from './legal-screen-words'
+import { Icon } from '../icons/icon/icon'
+import { Entrance } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
+import { type LegalWords, useLegalWords } from './legal-screen/words'
 import type { LegalSection } from './legal-sections'
 
 interface LegalContentsButtonProps {

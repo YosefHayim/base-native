@@ -14,14 +14,14 @@ import {
   useDesign,
   useStyles,
 } from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { Avatar } from '../people/avatar'
+import { Icon, type IconName } from '../icons/icon/icon'
+import { Avatar } from '../people/avatar/avatar'
 import type { DrawnPerson } from '../people/people-description'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   type OrderTrackingWords,
   useTrackingWords,
-} from './order-tracking-screen-words'
+} from './order-tracking-screen/words'
 
 export interface OrderCourier {
   name: string

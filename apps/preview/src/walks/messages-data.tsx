@@ -1,6 +1,6 @@
-import { readMessageWords } from 'touchmade/conversation-lines'
 import type { ConversationMessage } from 'touchmade/conversation-screen'
 import type { InboxConversation } from 'touchmade/inbox-screen'
+import { readMessageWords } from 'touchmade/parts/conversation-lines'
 import type { DrawnPerson } from 'touchmade/people-description'
 
 import inbox from '@/copy/inbox-screen.json'

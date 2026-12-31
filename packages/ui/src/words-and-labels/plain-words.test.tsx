@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { describe, expect, test } from 'vitest'
 
 import { areOnlyWords, readPlainWords } from './plain-words'
-import { Text } from './text'
+import { Text } from './text/text'
 
 const picture = createElement('picture')
 

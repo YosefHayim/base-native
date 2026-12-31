@@ -18,7 +18,7 @@ import type {
   SceneArt,
   ScenePicture,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // The button is a magnet. For the dark theme it pulls iron dust over the page
 // from all sides, and for the light one it pushes all of it away again.

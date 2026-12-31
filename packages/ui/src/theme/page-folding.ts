@@ -1,6 +1,6 @@
 import { mixPoints } from './scene-motion'
 import { listCorners, type Point } from './spread-outlines'
-import type { SceneScreen, TileMove } from './theme-scene'
+import type { SceneScreen, TileMove } from './theme-scene/theme-scene'
 import { joinMoves, movePoint, STAYS_IN_PLACE } from './tile-moves'
 
 // A flat part of the folded page. A page without folds has only one.

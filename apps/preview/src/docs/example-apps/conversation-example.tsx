@@ -5,7 +5,7 @@ import {
   type ConversationStatus,
   type WrittenMessage,
 } from 'touchmade/conversation-screen'
-import { copyText } from 'touchmade/copy-text'
+import { copyText } from 'touchmade/parts/copy-text'
 
 import copy from '@/copy/conversation-screen.json'
 

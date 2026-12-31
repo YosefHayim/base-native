@@ -1,7 +1,7 @@
 import { keepBetween } from '../device/keep-between'
 import { readShare, scatter } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 // A square of the page that is on its way from one theme to the other.
 export interface PixelBlock {

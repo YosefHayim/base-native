@@ -19,7 +19,7 @@ pnpm test
 - While you work, run one file:
 
 ```sh
-pnpm --filter touchmade exec vitest run src/sliders/slider.test.ts
+pnpm --filter touchmade exec vitest run src/sliders/slider/slider.test.ts
 pnpm --filter preview exec vitest run --project=unit src/docs/catalogue
 pnpm --filter preview exec vitest run --project=storybook src/stories/sliders/slider.stories.tsx
 ```

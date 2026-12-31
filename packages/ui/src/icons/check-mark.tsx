@@ -1,5 +1,5 @@
 import { useDesign } from '../design/design-provider'
-import { StraightLines } from './straight-lines'
+import { StraightLines } from './straight-lines/straight-lines'
 
 interface CheckMarkProps {
   color?: string

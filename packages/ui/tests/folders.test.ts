@@ -1,19 +1,93 @@
 import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath, URL } from 'node:url'
-import ts from 'typescript'
+import { basename, dirname, join } from 'node:path'
 import { expect, test } from 'vitest'
 
+import {
+  findPlaceInGroup,
+  listPublishedNames,
+} from '../command/component-copies.ts'
+import {
+  isFolderOfComponent,
+  readComponentName,
+} from '../command/component-files.ts'
 import packageDetails from '../package.json'
 import { kitFiles, kitFolder } from './kit-files.ts'
 
-function readImportPlaces(settingsFile: string) {
-  const settingsPath = fileURLToPath(new URL(settingsFile, import.meta.url))
-  // These settings have comments, which TypeScript can read and JSON cannot.
-  const settings = ts.readConfigFile(settingsPath, ts.sys.readFile)
+// "buttons/copy-button/copy-button-parts.tsx" says "copy-button" twice, and
+// "buttons/copy-button/parts.tsx" is right. Only the main file has the name of
+// the folder, because an editor and an app show a file without its folder.
+test('no file repeats the name of the component folder it is in', function refusesRepeatedNames() {
+  // With the tests, which are no kitFiles.
+  const everyPath = readdirSync(kitFolder, {
+    recursive: true,
+    encoding: 'utf8',
+  })
+  const repeatingPaths = everyPath.filter(function repeatsItsFolder(path) {
+    const folder = dirname(path)
+    const isInComponent = isFolderOfComponent(join(kitFolder, folder))
 
-  return settings.config.compilerOptions.paths['touchmade/*'].toSorted()
-}
+    return isInComponent && basename(path).startsWith(`${basename(folder)}-`)
+  })
+
+  expect(repeatingPaths).toEqual([])
+})
+
+// "buttons/copy-button-parts.tsx" beside the copy button belongs in the folder
+// "buttons/copy-button". What people add by its own name, such as button-group,
+// is a component and no part of the button.
+test('a component with more than one file has its own folder', function hasOwnFolder() {
+  const publishedNames = listPublishedNames()
+
+  // Every file that has a whole name of its own, and is not one of many "parts".
+  const mainFiles = kitFiles
+    .filter(function hasWholeName({ fileName, path }) {
+      return basename(path) == fileName
+    })
+    .map(function describeFile({ fileName, path }) {
+      return {
+        path,
+        name: readComponentName(fileName),
+        group: dirname(findPlaceInGroup(join(kitFolder, path))),
+      }
+    })
+
+  const loosePaths = mainFiles
+    .filter(function isNotPublished({ name }) {
+      return publishedNames.includes(name) == false
+    })
+    .filter(function isPartOfAnother({ name, group }) {
+      return mainFiles.some(function isItsComponent(component) {
+        return component.group == group && name.startsWith(`${component.name}-`)
+      })
+    })
+    .map(function readPath({ path }) {
+      return path
+    })
+
+  expect(mainFiles.length).toBeGreaterThan(400)
+  expect(loosePaths).toEqual([])
+})
+
+// They hold many small things of one kind, and no component.
+const COLLECTIONS = ['buttons/press-movements', 'icons/moving', 'icons/single']
+
+test('the main file of a component has the name of its folder', function hasMainFile() {
+  const foldersInGroups = kitFiles
+    .map(function readFolder({ path }) {
+      return dirname(path)
+    })
+    .filter(function isInGroup(folder) {
+      return folder.includes('/')
+    })
+  const foldersWithoutMainFile = foldersInGroups.filter(
+    function hasNoMainFile(folder) {
+      return isFolderOfComponent(join(kitFolder, folder)) == false
+    },
+  )
+
+  // An "index.tsx" would look like every other one in an editor.
+  expect([...new Set(foldersWithoutMainFile)].toSorted()).toEqual(COLLECTIONS)
+})
 
 test('every file lies in a folder, and no two files share a name', function isSorted() {
   const looseFiles = kitFiles.filter(function isLoose({ fileName, path }) {
@@ -31,7 +105,7 @@ test('every file lies in a folder, and no two files share a name', function isSo
   expect(repeatedNames).toEqual([])
 })
 
-// The last word of a file name says what is inside, such as "toast-places".
+// The last word of a file name says what is inside, such as "toast/places".
 // Each of these would be a second word for "places".
 const OTHER_WORDS_FOR_PLACES = [
   'place',
@@ -114,28 +188,4 @@ test('every file that a license names is there', function namesRealFiles() {
 
   expect(namedFiles.length).toBeGreaterThan(2)
   expect(lostFiles).toEqual([])
-})
-
-test('the website and a kit find the files of every folder', function findsFolders() {
-  const folders = kitFiles.map(function readFolder({ path }) {
-    return dirname(path)
-  })
-  const placesInTheKit = [
-    // The start of a whole app is touchmade/kit/kit-app, with its folder.
-    'src/*',
-    ...[...new Set(folders)].map(function writePlace(folder) {
-      return `src/${folder}/*`
-    }),
-  ].toSorted()
-
-  expect(readImportPlaces('../tsconfig.json')).toEqual(
-    placesInTheKit.map(function fromTheKit(place) {
-      return `./${place}`
-    }),
-  )
-  expect(readImportPlaces('../../../apps/preview/tsconfig.json')).toEqual(
-    placesInTheKit.map(function fromTheWebsite(place) {
-      return `../../packages/ui/${place}`
-    }),
-  )
 })

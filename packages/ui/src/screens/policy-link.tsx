@@ -7,11 +7,11 @@ import {
 } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import {
   type PrivacyChoicesWords,
   usePrivacyChoicesWords,
-} from './privacy-choices-screen-words'
+} from './privacy-choices-screen/words'
 
 interface PolicyLinkProps {
   words?: Partial<PrivacyChoicesWords> | undefined

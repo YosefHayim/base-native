@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest'
 
-import { createDesign, type Design } from './design'
+import { createDesign, type Design } from './design/design'
 import type * as designProvider from './design-provider'
 
 const { prepareStyles, prepareDesign } =

@@ -6,17 +6,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { ManyChoices, OneChoice, ScaleChoice } from './questions-screen-choices'
+import { ManyChoices, OneChoice, ScaleChoice } from './questions-screen/choices'
 import {
   type Question,
   type QuestionAnswer,
   toggleChoice,
-} from './questions-screen-rules'
-import { NumberAnswer, TextAnswer } from './questions-screen-typed'
+} from './questions-screen/rules'
+import { NumberAnswer, TextAnswer } from './questions-screen/typed'
 import {
   type QuestionsWords,
   useQuestionsWords,
-} from './questions-screen-words'
+} from './questions-screen/words'
 
 interface QuestionAnswerAreaProps {
   // Without it, nothing is shown.

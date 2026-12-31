@@ -8,7 +8,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import {
   prepareStyles,
   useDesign,
@@ -18,7 +18,7 @@ import {
 import { Announcement } from '../device/announcement'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 
 export interface DeleteHoldWords {
   hold: string

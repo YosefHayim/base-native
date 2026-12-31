@@ -7,13 +7,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon, type IconName } from '../icons/icon/icon'
 import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { ScreenSwitchSign } from './screen-switch-sign'
 
 interface ScreenRowGroupProps {

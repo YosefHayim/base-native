@@ -1,9 +1,13 @@
 import { useImperativeHandle } from 'react'
 import { useDesign } from '../design/design-provider'
 import type { SceneChoice, ScenePlayerProps } from './scene-choice'
-import { drawScene, RESTING_PROMISE, type ThemeScene } from './theme-scene'
-import { SceneButton } from './theme-scene-art'
-import { pickSceneColors } from './theme-scene-looks'
+import { SceneButton } from './theme-scene/art'
+import { pickSceneColors } from './theme-scene/looks'
+import {
+  drawScene,
+  RESTING_PROMISE,
+  type ThemeScene,
+} from './theme-scene/theme-scene'
 import { useThemeScene } from './use-theme-scene'
 import type { ThemeMode } from './use-theme-spread'
 

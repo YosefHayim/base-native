@@ -2,8 +2,8 @@ import { isValidElement, type ReactElement, type ReactNode } from 'react'
 import { Platform, StyleSheet } from 'react-native'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { ConversationScreen } from './conversation-screen'
-import { IncomingCallScreen } from './incoming-call-screen'
+import { ConversationScreen } from './conversation-screen/conversation-screen'
+import { IncomingCallScreen } from './incoming-call-screen/incoming-call-screen'
 
 const { keyboard } = vi.hoisted(function createKeyboard() {
   return { keyboard: { top: null as number | null } }
@@ -18,7 +18,7 @@ vi.mock('../hooks/use-keyboard-top', function readTestKeyboard() {
 })
 
 // The flying picture picks its look as its file loads, and is not part of this.
-vi.mock('../media/flying-picture', function leavePictureOut() {
+vi.mock('../media/flying-picture/flying-picture', function leavePictureOut() {
   return {
     FlyingPicture() {
       return null

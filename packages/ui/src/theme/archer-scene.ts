@@ -53,7 +53,7 @@ import {
   type ScenePicture,
   type SceneShape,
   type UpperPage,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // Where the new theme is seen: a drop of light around the arrow, later a circle
 // that grows out of the button.

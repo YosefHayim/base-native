@@ -1,8 +1,8 @@
 import type { Ref } from 'react'
 import { StyleSheet, type TextInputInstance, View } from 'react-native'
-import { type Design, drawFocusRing } from '../design/design'
+import { type Design, drawFocusRing } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
-import { Text, TextInput } from '../words-and-labels/text'
+import { Text, TextInput } from '../words-and-labels/text/text'
 
 interface ScreenTextAreaProps {
   label: string

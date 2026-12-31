@@ -20,7 +20,7 @@ import {
   type SceneArt,
   type ScenePicture,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // One post of the sign, with the strip of the screen it fills while it's flat.
 interface Post {

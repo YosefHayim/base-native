@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 import { splitPlace } from '../motion/style-places'
 
 interface AspectRatioProps {

@@ -11,7 +11,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { basename, dirname, join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { describe, expect, test } from 'vitest'
 import packageDetails from '../package.json' with { type: 'json' }
@@ -19,6 +19,7 @@ import { copyComponents, listPublishedNames } from './component-copies.ts'
 import {
   listKnownComponentFiles,
   pickComponentFile,
+  writeWholeFileName,
 } from './component-files.ts'
 
 // What a test looks at after the command ran.
@@ -45,9 +46,7 @@ function makeAppOfVersion4() {
 
 function listFileNames(controlName: string) {
   return listKnownComponentFiles(sourceDirectory, controlName).map(
-    function readFileName(filePath) {
-      return basename(filePath)
-    },
+    writeWholeFileName,
   )
 }
 
@@ -108,11 +107,22 @@ function copiesTheButtonIntoTheDestination() {
 }
 
 function findsAFileInAFolderInsideAnother() {
-  const picked = pickComponentFile('liquid', sourceDirectory)
+  const liquid = pickComponentFile('liquid', sourceDirectory)
+  const jelly = pickComponentFile('jelly', sourceDirectory)
+  const movementsFolder = join(sourceDirectory, 'buttons', 'press-movements')
 
-  expect(picked).toBe(
-    join(sourceDirectory, 'buttons', 'press-movements', 'liquid.tsx'),
+  expect(liquid).toBe(join(movementsFolder, 'liquid', 'liquid.tsx'))
+  expect(jelly).toBe(join(movementsFolder, 'jelly.tsx'))
+}
+
+function findsAPartByItsWholeName() {
+  const parts = pickComponentFile('copy-button-parts', sourceDirectory)
+  const partsOfNobody = pickComponentFile('parts', sourceDirectory)
+
+  expect(parts).toBe(
+    join(sourceDirectory, 'buttons', 'copy-button', 'parts.tsx'),
   )
+  expect(partsOfNobody).toBeNull()
 }
 
 function bringsOnlyWhatAPlainButtonNeeds() {
@@ -132,6 +142,10 @@ describe('pickComponentFile', function describePickComponentFile() {
   test(
     'finds a file in a folder inside another',
     findsAFileInAFolderInsideAnother,
+  )
+  test(
+    'finds a part by the name of its component and its own',
+    findsAPartByItsWholeName,
   )
   test('brings only what a plain button needs', bringsOnlyWhatAPlainButtonNeeds)
   test('rejects an unknown name', rejectsAnUnknownName)
@@ -379,7 +393,9 @@ function bringsOnlyTheNotesItNeeds() {
     const copiedFiles = listKnownComponentFiles(sourceDirectory, control)
 
     const filesThatNeedANote = copiedFiles.filter(function needsNote(filePath) {
-      return namesOfFilesWithWorkOfOthers.includes(basename(filePath))
+      const fileName = writeWholeFileName(filePath)
+
+      return namesOfFilesWithWorkOfOthers.includes(fileName)
     })
     const filesWithANote = copiedFiles.filter(function hasNote(filePath) {
       return readFileSync(filePath, 'utf8').includes(LICENSES_ADDRESS)

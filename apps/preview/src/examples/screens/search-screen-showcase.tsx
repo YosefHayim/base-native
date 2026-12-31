@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
 import { SearchScreen } from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'

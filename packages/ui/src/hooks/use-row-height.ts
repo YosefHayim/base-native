@@ -1,4 +1,4 @@
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { useDesign } from '../design/design-provider'
 import { useIsFinger } from './use-is-finger'
 

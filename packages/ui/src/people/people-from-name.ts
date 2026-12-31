@@ -1,4 +1,4 @@
-import { pickTrait } from './avatar-traits'
+import { pickTrait } from './avatar/traits'
 import {
   CLOTH_COLORS,
   type Clothes,

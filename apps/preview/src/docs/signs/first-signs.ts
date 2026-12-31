@@ -5,7 +5,7 @@ import {
   fullCircle,
   type IconShape,
   line,
-} from 'touchmade/icon-shapes'
+} from 'touchmade/parts/icon-shapes'
 
 import type { ListSign } from './list-sign'
 import {

@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import type { CartItem } from 'touchmade/cart-items'
 import { CrossFade } from 'touchmade/cross-fade'
 import type { Design } from 'touchmade/design'
 import { useDesign, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
+import type { CartItem } from 'touchmade/parts/cart-items'
+import { ScreenButton } from 'touchmade/parts/screen-button'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 import { ProductOptions } from 'touchmade/product-options'
 import { RatingStars } from 'touchmade/rating-stars'
 import {
@@ -13,9 +16,6 @@ import {
   ReviewSummary,
   type ReviewTopic,
 } from 'touchmade/review-summary'
-import { ScreenButton } from 'touchmade/screen-button'
-import { ScreenFrame } from 'touchmade/screen-frame'
-import type { ScreenInsets } from 'touchmade/screen-insets'
 import { Text } from 'touchmade/text'
 
 import { CartButton } from './shop-cart-button'

@@ -3,7 +3,11 @@ import { drawRoundButton } from './scene-button'
 import { mixPoints, readShare, slowDown, smoothen } from './scene-motion'
 import { type Box, drawBox, type Point } from './spread-outlines'
 import { pickThemes } from './story-button'
-import type { PlacedSceneMoment, SceneArt, SceneShape } from './theme-scene'
+import type {
+  PlacedSceneMoment,
+  SceneArt,
+  SceneShape,
+} from './theme-scene/theme-scene'
 
 interface SignPixels {
   staying: Point[]

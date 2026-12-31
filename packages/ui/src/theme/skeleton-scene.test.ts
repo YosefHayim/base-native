@@ -4,7 +4,11 @@ import { skeletonScene } from './skeleton-scene'
 import { findPlaces, pickStory, poseSkeleton } from './skeleton-story'
 import type { Point } from './spread-outlines'
 import { drawSunAndMoon } from './sun-and-moon'
-import { drawScene, RESTING_PROMISE, type SceneAction } from './theme-scene'
+import {
+  drawScene,
+  RESTING_PROMISE,
+  type SceneAction,
+} from './theme-scene/theme-scene'
 
 const SUN = drawSunAndMoon(0).disc
 const MOON = drawSunAndMoon(1).disc

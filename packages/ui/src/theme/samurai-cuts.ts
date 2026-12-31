@@ -1,6 +1,10 @@
 import { mix, mixPoints, readShare, slowDown, smoothen } from './scene-motion'
 import type { Box, Point } from './spread-outlines'
-import type { PageBoard, PagePiece, SceneScreen } from './theme-scene'
+import type {
+  PageBoard,
+  PagePiece,
+  SceneScreen,
+} from './theme-scene/theme-scene'
 
 export interface Cut {
   from: Point

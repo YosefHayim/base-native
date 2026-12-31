@@ -15,9 +15,9 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
-import { type ArticleWords, useArticleWords } from './article-screen-words'
+import { Icon, type IconName } from '../icons/icon/icon'
+import { Text } from '../words-and-labels/text/text'
+import { type ArticleWords, useArticleWords } from './article-screen/words'
 
 export interface NextArticle {
   title: string

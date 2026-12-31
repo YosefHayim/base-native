@@ -9,7 +9,11 @@ import {
   writePoint,
 } from './scene-motion'
 import { drawPolygon, type Point, placeOnCircle } from './spread-outlines'
-import type { PageCut, SceneScreen, SceneShape } from './theme-scene'
+import type {
+  PageCut,
+  SceneScreen,
+  SceneShape,
+} from './theme-scene/theme-scene'
 
 // One clap that everybody can see.
 export interface Clap extends SceneScreen {

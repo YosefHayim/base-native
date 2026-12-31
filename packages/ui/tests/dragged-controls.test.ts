@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { basename } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
 import { expect, test } from 'vitest'
+
+import { writeWholeFileName } from '../command/component-files.ts'
 
 const kitFolder = fileURLToPath(new URL('../src/', import.meta.url))
 
@@ -35,9 +36,10 @@ const filesThatFollowAFinger = readdirSync(kitFolder, {
     return isSource && path.includes('.test.') == false
   })
   .map(function readKitFile(path) {
-    const source = readFileSync(`${kitFolder}${path}`, 'utf8')
+    const filePath = `${kitFolder}${path}`
+    const source = readFileSync(filePath, 'utf8')
 
-    return { fileName: basename(path), source }
+    return { fileName: writeWholeFileName(filePath), source }
   })
   .filter(function followsFinger({ source }) {
     return source.includes('onResponderMove')

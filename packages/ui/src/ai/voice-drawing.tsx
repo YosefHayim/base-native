@@ -22,8 +22,8 @@ import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Text } from '../words-and-labels/text'
-import type { VoiceOrbState } from './voice-orb-motion'
+import { Text } from '../words-and-labels/text/text'
+import type { VoiceOrbState } from './voice-orb/motion'
 
 export type VoiceOrbSize = 'sm' | 'md' | 'lg'
 

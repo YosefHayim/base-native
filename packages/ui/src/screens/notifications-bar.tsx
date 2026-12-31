@@ -6,7 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import {
   type Design,
   prepareStyles,
@@ -14,12 +14,12 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
-import { Text } from '../words-and-labels/text'
+import { Icon, type IconName } from '../icons/icon/icon'
+import { Text } from '../words-and-labels/text/text'
 import {
   type NotificationsWords,
   useNotificationsWords,
-} from './notifications-screen-words'
+} from './notifications-screen/words'
 
 interface NotificationsBarProps {
   words?: Partial<NotificationsWords> | undefined

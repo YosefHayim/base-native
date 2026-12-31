@@ -1,7 +1,6 @@
 import { Link } from 'expo-router'
 import { type RefObject, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Announcement } from 'touchmade/announcement'
 import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { ChatInput, type ChatInputInstance } from 'touchmade/chat-input'
 import { design } from 'touchmade/design'
@@ -11,6 +10,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from 'touchmade/message-scroller'
+import { Announcement } from 'touchmade/parts/announcement'
 import {
   type PromptSuggestion,
   PromptSuggestions,

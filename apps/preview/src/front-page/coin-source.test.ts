@@ -9,7 +9,7 @@ import {
 } from './coin-source'
 
 const sourceAddress = new URL(
-  '../../../../packages/ui/src/play/turning-medal.tsx',
+  '../../../../packages/ui/src/play/turning-medal/turning-medal.tsx',
   import.meta.url,
 )
 

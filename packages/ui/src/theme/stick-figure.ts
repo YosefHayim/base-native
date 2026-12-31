@@ -8,7 +8,7 @@ import {
   writePoint,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 // Where his hands and feet go. He has no face, so this is all he needs.
 export interface StickPose {

@@ -5,8 +5,8 @@ import {
   useState,
 } from 'react'
 import { Animated, Easing } from 'react-native'
-import { readPull, readPullProgress } from 'touchmade/tear-ticket-paper'
-import { useAnimatedValue } from 'touchmade/use-animated-value'
+import { readPull, readPullProgress } from 'touchmade/parts/tear-ticket-paper'
+import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 // whole: nothing is torn. ready: the corner lifts, because the email is right.

@@ -1,6 +1,6 @@
 import { drawLine } from './scene-motion'
 import { type Box, drawPolygon, type Point } from './spread-outlines'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export type SeeOnSide = (point: Point) => Point
 

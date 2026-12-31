@@ -6,7 +6,7 @@ import { design } from 'touchmade/design'
 import { DirectionProvider } from 'touchmade/direction'
 import { Text } from 'touchmade/text'
 
-import { GlidingList } from '../../../../../packages/ui/src/motion/gliding-list'
+import { GlidingList } from '../../../../../packages/ui/src/motion/gliding-list/gliding-list'
 
 interface TaskListProps {
   wraps?: boolean

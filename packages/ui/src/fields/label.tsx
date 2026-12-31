@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 import { writeLabelId } from '../design/spoken-name'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 import { splitPlace } from '../motion/style-places'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 
 interface LabelProps {
   children: ReactNode

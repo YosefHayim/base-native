@@ -7,9 +7,9 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 
 interface ScreenMomentProps {
   // Small for a moment in a screen that already has its own large title.

@@ -10,8 +10,8 @@ import {
   type ViewInstance,
 } from 'react-native'
 import { design } from 'touchmade/design'
-import { canUseNativeDriver } from 'touchmade/native-driver'
-import { useAnimatedValue } from 'touchmade/use-animated-value'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
+import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 import { focusScreen } from './screen-focus'

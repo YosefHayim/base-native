@@ -31,7 +31,7 @@ import type {
   SceneColor,
   ScenePicture,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const MOON_BY_DAY = '#fff1c4'
 const MOON_AT_NIGHT = '#ffd979'

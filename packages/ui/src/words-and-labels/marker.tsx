@@ -1,9 +1,9 @@
 import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 import { splitPlace } from '../motion/style-places'
-import { Text } from './text'
+import { Text } from './text/text'
 
 export type MarkerVariant = 'default' | 'separator' | 'border'
 

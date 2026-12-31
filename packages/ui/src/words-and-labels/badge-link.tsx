@@ -14,8 +14,8 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from './text'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import { Text } from './text/text'
 
 interface BadgeLinkProps {
   badge: string

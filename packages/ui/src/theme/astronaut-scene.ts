@@ -28,7 +28,7 @@ import {
   type PlacedSceneMoment,
   type ScenePicture,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const LOOKS_OUT = 0.6
 const PROMISE_ENDS_AT = 0.3

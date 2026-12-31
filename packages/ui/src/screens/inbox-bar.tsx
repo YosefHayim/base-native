@@ -5,12 +5,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/touchmade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { Icon, type IconName } from '../icons/icon'
+import { Icon, type IconName } from '../icons/icon/icon'
 import { EditIcon } from '../icons/single/edit-glyph'
-import { type InboxWords, useInboxWords } from './inbox-screen-words'
+import { type InboxWords, useInboxWords } from './inbox-screen/words'
 
 interface InboxBarProps {
   // Without it, there is no way back.

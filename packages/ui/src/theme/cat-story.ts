@@ -12,7 +12,7 @@ import {
   type Track,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneMoment, SceneScreen } from './theme-scene'
+import type { SceneMoment, SceneScreen } from './theme-scene/theme-scene'
 
 interface TailTracks {
   tailX: Track

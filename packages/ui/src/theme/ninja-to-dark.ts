@@ -26,7 +26,7 @@ import {
   type PagePiece,
   type SceneScreen,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 interface Throw {
   // Where the star sticks, as a share of the screen.

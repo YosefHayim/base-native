@@ -4,7 +4,7 @@
 // The names people use are written by hand. The parts are found here:
 // pnpm --filter touchmade exports
 import { readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, relative, sep } from 'node:path'
+import { basename, dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
 import {
@@ -14,8 +14,8 @@ import {
 } from '../command/component-copies.ts'
 import {
   findComponentFile,
+  listOwnFiles,
   listRelativeImports,
-  listVersions,
 } from '../command/component-files.ts'
 
 const kitFolder = fileURLToPath(new URL('..', import.meta.url))
@@ -40,7 +40,7 @@ function writePath(filePath: string) {
 // to say which file is for the web.
 function describeFile(name: string) {
   const file = findComponentFile(name, sourceDirectory)
-  const webFile = listVersions(dirname(file), name).find(function isForTheWeb(
+  const webFile = listOwnFiles(sourceDirectory, name).find(function isForTheWeb(
     version: string,
   ) {
     return version.includes('.web.')
@@ -64,7 +64,9 @@ export function listExports() {
     .flatMap(function listImported(name: string) {
       const file = findComponentFile(name, sourceDirectory)
 
-      return listRelativeImports(file).map(writePackagePath)
+      return listRelativeImports(file).map(function findPart(importPath) {
+        return writePackagePath(join(dirname(file), importPath))
+      })
     })
     .filter(function isPart(packagePath: string) {
       return packagePath.startsWith('touchmade/parts/')

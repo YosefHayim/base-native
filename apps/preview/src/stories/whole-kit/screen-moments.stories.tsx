@@ -10,7 +10,7 @@ import {
 } from 'storybook/test'
 import { CheckEmailScreen } from 'touchmade/check-email-screen'
 import { DirectionProvider } from 'touchmade/direction'
-import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/parts/screen-frame'
 
 import checkEmailCopy from '@/copy/check-email-screen.json'
 import {

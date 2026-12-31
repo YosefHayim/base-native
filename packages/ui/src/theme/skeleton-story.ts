@@ -22,7 +22,7 @@ import {
   placeOnHead,
 } from './skeleton-kid'
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 // The moments of the story, in seconds.
 interface Story {

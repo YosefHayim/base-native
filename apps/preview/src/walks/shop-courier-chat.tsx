@@ -3,8 +3,8 @@ import {
   type ConversationMessage,
   ConversationScreen,
 } from 'touchmade/conversation-screen'
-import { copyText } from 'touchmade/copy-text'
-import type { ScreenInsets } from 'touchmade/screen-insets'
+import { copyText } from 'touchmade/parts/copy-text'
+import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 
 import { courierTalk, shopWords } from './shop-data'
 

@@ -1,6 +1,6 @@
 import { mix, round, writePoint } from './scene-motion'
 import { type Point, placeOnCircle } from './spread-outlines'
-import type { SceneColor, SceneShape } from './theme-scene'
+import type { SceneColor, SceneShape } from './theme-scene/theme-scene'
 
 // Everything on the moon is measured from its middle, and moves along with it.
 export interface MoonPlace {

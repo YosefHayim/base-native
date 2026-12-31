@@ -9,8 +9,8 @@ import {
 
 import { Announcement } from '../device/announcement'
 import { CrossFade } from '../motion/cross-fade'
-import { SharedLitGroup, SkeletonLight } from './skeleton-light'
-import { SharedPlateLight } from './skeleton-shared-light'
+import { SharedLitGroup, SkeletonLight } from './skeleton/light'
+import { SharedPlateLight } from './skeleton/shared-light'
 import { useCoverVisible } from './use-cover-visible'
 
 interface SkeletonGroupProps {

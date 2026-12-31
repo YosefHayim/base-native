@@ -5,7 +5,7 @@ import {
   useContext,
   useState,
 } from 'react'
-import { NO_INSETS, type ScreenInsets } from 'touchmade/screen-insets'
+import { NO_INSETS, type ScreenInsets } from 'touchmade/parts/screen-insets'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 import { ScreenGroundContext } from '@/docs/component-page/stage/stage-state'
 import type { MovesLike } from '@/walks/screen-movements'

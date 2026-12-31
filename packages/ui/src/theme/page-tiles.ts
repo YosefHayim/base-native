@@ -3,7 +3,7 @@ import {
   type PageCanvas,
   type PagePart,
   paintPage,
-} from './page-painting'
+} from './page-painting/page-painting'
 import type {
   CardLook,
   LoosePart,
@@ -11,7 +11,7 @@ import type {
   PageTile,
   PageToRead,
   ScenePicture,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 import { listTileCorners } from './tile-moves'
 
 interface ReadablePage extends PageToRead {

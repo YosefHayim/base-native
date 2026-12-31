@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
-import { BrandIcon } from '../icons/brand-icon'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { Text } from '../words-and-labels/text'
+import { TOUCH_SIDE } from '../design/design/design'
+import { BrandIcon } from '../icons/brand-icon/brand-icon'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
+import { Text } from '../words-and-labels/text/text'
 import {
   type MobileAppStore,
   type MobileAppStoreSize,

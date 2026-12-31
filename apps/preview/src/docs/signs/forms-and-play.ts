@@ -5,7 +5,7 @@ import {
   dot,
   fullCircle,
   line,
-} from 'touchmade/icon-shapes'
+} from 'touchmade/parts/icon-shapes'
 import { readKitShapes } from './kit-shapes'
 import type { ListSign } from './list-sign'
 import {

@@ -33,7 +33,7 @@ import {
   type ScenePicture,
   type SceneShape,
   type UpperPage,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // A skeleton kid climbs out of the button, takes a rope and pulls the new page
 // down over the old one.

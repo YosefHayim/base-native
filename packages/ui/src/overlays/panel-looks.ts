@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from 'react-native'
 
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles } from '../design/design-provider'
 
 const INSET_PADDING_START = 32

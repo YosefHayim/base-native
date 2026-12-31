@@ -6,11 +6,6 @@ import { fileURLToPath } from 'node:url'
 
 import { listShowcases, websiteFolder } from './showcase-files.ts'
 
-// The part of the website's tsconfig.json that is read here.
-interface WebsiteSettings {
-  compilerOptions: { paths: { 'touchmade/*': string[] } }
-}
-
 const [appFolder] = process.argv.slice(2)
 
 if (appFolder == null) {
@@ -53,23 +48,18 @@ function writeShowcaseList() {
 }
 
 // The website writes touchmade/button. Here that is the copy in the app. What an
-// app has no copy of comes from the package, in the folders the website knows.
+// app has no copy of comes from the package. The other two names are the ones of
+// the website's tsconfig.json.
 function writeAppSettings() {
-  const websiteSettings: WebsiteSettings = JSON.parse(
-    readFileSync(websiteSettingsFile, 'utf8'),
-  )
-  const packagePlaces = websiteSettings.compilerOptions.paths[
-    'touchmade/*'
-  ].map(function findInPackage(place) {
-    return place.replace('../../packages/ui', './node_modules/touchmade')
-  })
   const settings = {
     extends: 'expo/tsconfig.base',
     compilerOptions: {
       strict: true,
       paths: {
         '@/*': ['./website/*'],
-        'touchmade/*': ['./components/ui/*', ...packagePlaces],
+        'touchmade/kit/*': ['./node_modules/touchmade/src/kit/*'],
+        'touchmade-source/*': ['./node_modules/touchmade/src/*'],
+        'touchmade/*': ['./components/ui/*'],
       },
     },
   }
@@ -79,7 +69,6 @@ function writeAppSettings() {
 
 const pageFile = fileURLToPath(new URL('app.tsx', import.meta.url))
 const assetsFolder = fileURLToPath(new URL('../assets', import.meta.url))
-const websiteSettingsFile = new URL('../tsconfig.json', import.meta.url)
 
 cpSync(websiteFolder, join(appFolder, 'website'), { recursive: true })
 cpSync(assetsFolder, join(appFolder, 'assets'), { recursive: true })

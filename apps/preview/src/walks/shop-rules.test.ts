@@ -1,5 +1,5 @@
-import type { CartItem } from 'touchmade/cart-items'
-import { readOrderTotal } from 'touchmade/order-summary-sums'
+import type { CartItem } from 'touchmade/parts/cart-items'
+import { readOrderTotal } from 'touchmade/parts/order-summary-sums'
 import { expect, test } from 'vitest'
 
 import {

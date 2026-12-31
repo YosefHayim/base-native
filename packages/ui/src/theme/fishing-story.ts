@@ -11,7 +11,7 @@ import { mix, mixPoints, readTrack, type Track } from './scene-motion'
 import { findNeck } from './skeleton-kid'
 import type { Point } from './spread-outlines'
 import type { StickPose } from './stick-figure'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 interface FishingStory {
   bite: number

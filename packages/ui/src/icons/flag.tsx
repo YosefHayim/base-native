@@ -6,9 +6,9 @@
 // The full license texts: https://github.com/touchmade/touchmade/tree/main/packages/ui/licenses
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Entrance, type EntrancePreset } from '../motion/entrance/entrance'
 
 interface FlagDrawing {
   wide: string

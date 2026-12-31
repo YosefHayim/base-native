@@ -8,7 +8,7 @@ import {
   writePoint,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 // Everything that is needed to draw the rod at one moment.
 export interface FishingRod {

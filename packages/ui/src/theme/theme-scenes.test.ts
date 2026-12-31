@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import { drawOval } from './scene-motion'
+import { placePiece } from './theme-scene/page-places'
 import {
   drawScene,
   RESTING_PROMISE,
@@ -9,8 +10,7 @@ import {
   type SceneScreen,
   type SceneShape,
   type ThemeScene,
-} from './theme-scene'
-import { placePiece } from './theme-scene-page-places'
+} from './theme-scene/theme-scene'
 import { THEME_SCENES } from './theme-scenes'
 import { THEME_SPREADS } from './theme-spreads'
 

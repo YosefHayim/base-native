@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { prepareStyles, useDesign, useStyles } from '../design/touchmade'
-import { Icon, type IconName } from '../icons/icon'
-import { CheckoutProblem } from './checkout-screen-problem'
+import { Icon, type IconName } from '../icons/icon/icon'
+import { CheckoutProblem } from './checkout-screen/problem'
 import { ScreenRow } from './screen-row'
 
 // What was chosen for one row, in the words of your app.

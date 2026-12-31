@@ -8,14 +8,14 @@ import {
   readButtonHeight,
   useButtonPlate,
   usePressMovement,
-} from './button'
-import { joinableControls, SharedButtonJoint } from './button-joint'
-import { ButtonUnreadCount } from './button-unread-count'
+} from './button/button'
+import { joinableControls, SharedButtonJoint } from './button/joint'
+import { ButtonUnreadCount } from './button/unread-count'
 import {
   englishUnreadCountWords,
   readUnreadLabel,
   type UnreadCountWords,
-} from './unread-count-words'
+} from './unread-count/words'
 
 interface CountButtonProps extends ButtonProps {
   // Unread things behind the button. Null and 0 show nothing.

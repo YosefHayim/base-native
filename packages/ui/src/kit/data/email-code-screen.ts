@@ -1,4 +1,4 @@
-import type { ScreenAnswer } from 'touchmade/use-screen-send'
+import type { ScreenAnswer } from 'touchmade/parts/use-screen-send'
 
 const SAMPLE_CODE = '123456'
 

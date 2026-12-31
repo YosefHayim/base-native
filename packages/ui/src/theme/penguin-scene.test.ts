@@ -14,7 +14,7 @@ import {
   RESTING_PROMISE,
   type SceneMoment,
   type SceneScreen,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const SCREENS: SceneScreen[] = [
   { width: 390, height: 844, button: { x: 352, y: 98 } },

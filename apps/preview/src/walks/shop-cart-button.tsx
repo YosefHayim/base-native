@@ -9,9 +9,9 @@ import {
 import type { Design } from 'touchmade/design'
 import { useDesign, useStyles } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
-import { MovingNumber } from 'touchmade/moving-number'
-import { canUseNativeDriver } from 'touchmade/native-driver'
-import { useAnimatedValue } from 'touchmade/use-animated-value'
+import { MovingNumber } from 'touchmade/parts/moving-number'
+import { canUseNativeDriver } from 'touchmade/parts/native-driver'
+import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import { shopWords } from './shop-data'

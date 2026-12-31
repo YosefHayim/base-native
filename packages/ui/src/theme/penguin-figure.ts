@@ -1,7 +1,7 @@
 import { drawEye, drawTaperedLimb, FIGURE_LINE } from './figure-parts'
 import { followCurve, mix, round } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 export interface PenguinPose {
   // -1 looks to the left, 1 to the right.

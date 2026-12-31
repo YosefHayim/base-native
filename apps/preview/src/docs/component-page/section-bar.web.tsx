@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import { design } from 'touchmade/design'
-import { drawInsideRing } from 'touchmade/inside-ring'
+import { drawInsideRing } from 'touchmade/parts/inside-ring'
 import { docsColors } from '@/docs/theme/docs-colors'
 import { isForThePage } from '@/docs/window/page-keys'
 import { WindowBox } from '@/docs/window/window-box'

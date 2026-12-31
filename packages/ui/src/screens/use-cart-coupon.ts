@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 
-import type { Coupon, CouponAnswer } from '../shop/coupon-field-rules'
-import type { OrderLine } from '../shop/order-summary-sums'
+import type { Coupon, CouponAnswer } from '../shop/coupon-field/rules'
+import type { OrderLine } from '../shop/order-summary/sums'
 
 export type CheckCoupon = (
   code: string,

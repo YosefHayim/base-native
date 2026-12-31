@@ -5,7 +5,7 @@ import {
   Avatar,
   type AvatarDrawingFamily,
   pickAvatarSize,
-} from '../people/avatar'
+} from '../people/avatar/avatar'
 import type { DrawnPerson } from '../people/people-description'
 
 interface ScreenPictureProps {

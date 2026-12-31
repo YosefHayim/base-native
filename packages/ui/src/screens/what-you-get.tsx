@@ -7,7 +7,7 @@ import {
   useStyles,
 } from '../design/touchmade'
 import { CheckIcon } from '../icons/single/check-glyph'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 
 interface WhatYouGetProps {
   // What people get, one short line each.

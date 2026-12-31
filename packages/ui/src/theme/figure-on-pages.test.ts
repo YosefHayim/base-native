@@ -9,7 +9,7 @@ import {
   type PlacedSceneMoment,
   RESTING_PROMISE,
   type SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 const MOMENT: PlacedSceneMoment = {
   width: 400,

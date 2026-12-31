@@ -6,13 +6,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { TOUCH_SIDE } from '../design/design'
+import { TOUCH_SIDE } from '../design/design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { FlyingPicture } from '../media/flying-picture'
-import type { AvatarDrawingFamily } from '../people/avatar'
+import { FlyingPicture } from '../media/flying-picture/flying-picture'
+import type { AvatarDrawingFamily } from '../people/avatar/avatar'
 import type { DrawnPerson } from '../people/people-description'
-import { Text } from '../words-and-labels/text'
-import { type ProfileWords, useProfileWords } from './profile-screen-words'
+import { Text } from '../words-and-labels/text/text'
+import { type ProfileWords, useProfileWords } from './profile-screen/words'
 import { ScreenPicture } from './screen-picture'
 
 export interface ProfilePerson {

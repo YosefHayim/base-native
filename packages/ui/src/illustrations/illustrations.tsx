@@ -9,4 +9,4 @@ export {
   type IllustrationStatus,
   type IllustrationSubject,
   readIllustrationDesign,
-} from './illustration'
+} from './illustration/illustration'

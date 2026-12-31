@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 
 import { screwScene } from './screw-scene'
-import { drawScene, RESTING_PROMISE } from './theme-scene'
+import { drawScene, RESTING_PROMISE } from './theme-scene/theme-scene'
 
 const SCREENS = [
   { width: 320, height: 240, button: { x: 292, y: 28 } },

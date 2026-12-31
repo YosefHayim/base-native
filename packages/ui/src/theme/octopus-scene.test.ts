@@ -4,7 +4,7 @@ import { findArmLine, type OctopusArm, STEPS_TO_HEM } from './octopus-arms'
 import { cutCloth } from './octopus-cloth'
 import { gatherWithArms, spreadWithArms } from './octopus-scene'
 import type { Point } from './spread-outlines'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 const SCREENS: SceneScreen[] = [
   { width: 390, height: 844, button: { x: 352, y: 98 } },

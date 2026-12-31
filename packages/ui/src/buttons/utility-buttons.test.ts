@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 
 import { readContrast } from '../design/brand-colors'
-import { createDesign } from '../design/design'
+import { createDesign } from '../design/design/design'
 import {
   pickTouchedUtilityColors,
   pickUtilityButtonColors,

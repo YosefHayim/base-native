@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 import { ScreenButton } from './screen-button'
 import {
   type OtherWaysProps,

@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
+import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CloudIcon } from '../icons/single/cloud-glyph'
-import { Text } from '../words-and-labels/text'
+import { Text } from '../words-and-labels/text/text'
 
 interface ScreenOfflineNoteProps {
   words: string

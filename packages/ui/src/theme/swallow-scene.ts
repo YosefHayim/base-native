@@ -24,7 +24,7 @@ import {
   type SceneScreen,
   type SceneShape,
   type UpperPage,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 // The light page as a sheet that is taken by its upper corner.
 interface Sheet {

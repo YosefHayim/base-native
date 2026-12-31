@@ -5,8 +5,8 @@ import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
-import { LineSign } from './line-sign'
-import { type LineSignProps, listStrokes } from './line-sign-strokes'
+import { LineSign } from './line-sign/line-sign'
+import { type LineSignProps, listStrokes } from './line-sign/strokes'
 
 const DRAWING_MILLISECONDS = 200
 

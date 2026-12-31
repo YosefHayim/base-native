@@ -1,10 +1,10 @@
-import { type CartItem, readBuyableQuantity } from 'touchmade/cart-items'
-import type { CouponAnswer } from 'touchmade/coupon-field-rules'
+import { type CartItem, readBuyableQuantity } from 'touchmade/parts/cart-items'
+import type { CouponAnswer } from 'touchmade/parts/coupon-field-rules'
 import {
   type OrderAmounts,
   type OrderLine,
   readLineCents,
-} from 'touchmade/order-summary-sums'
+} from 'touchmade/parts/order-summary-sums'
 
 import prices from '@/copy/buying-flow.json'
 

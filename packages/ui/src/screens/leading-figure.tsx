@@ -7,14 +7,14 @@ import {
 } from 'react-native'
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
-import { MovingNumber } from '../motion/moving-number'
-import { Text } from '../words-and-labels/text'
-import { ChangeLine } from './dashboard-screen-lines'
+import { MovingNumber } from '../motion/moving-number/moving-number'
+import { Text } from '../words-and-labels/text/text'
+import { ChangeLine } from './dashboard-screen/lines'
 import {
   type DashboardChange,
   pickFigureSize,
   writeSpokenNumber,
-} from './dashboard-screen-parts'
+} from './dashboard-screen/parts'
 import { ScreenRowArrow } from './screen-row'
 
 interface LeadingFigureProps {

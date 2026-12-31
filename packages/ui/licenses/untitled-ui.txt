@@ -1,5 +1,5 @@
 The logos of Google, Facebook, Apple, X, Figma and Dribbble in
-src/icons/brand-icon-svgs.ts are the ones drawn in the open source components of
+src/icons/brand-icon/svgs.ts are the ones drawn in the open source components of
 Untitled UI (https://github.com/untitleduico/react). Touchmade is not affiliated
 with Untitled UI.
 

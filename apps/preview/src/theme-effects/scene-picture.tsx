@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import { Icon } from 'touchmade/icon'
-import type { ThemeScene } from 'touchmade/theme-scene'
+import type { ThemeScene } from 'touchmade/parts/theme-scene'
 
 export interface ScenePictureProps {
   scene: ThemeScene

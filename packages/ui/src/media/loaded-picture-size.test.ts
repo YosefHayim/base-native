@@ -2,7 +2,7 @@ import type { ImageLoadEvent } from 'react-native'
 import { expect, test, vi } from 'vitest'
 
 import { tellLoadedSize } from './loaded-picture-size'
-import type { PictureSize } from './picture-rules'
+import type { PictureSize } from './picture/rules'
 
 const PHOTO = { uri: 'https://example.com/photo.jpg' }
 

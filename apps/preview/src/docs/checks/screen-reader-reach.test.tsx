@@ -5,13 +5,16 @@ import { CameraCapture } from 'touchmade/camera-capture'
 import { CompareChanges } from 'touchmade/compare-changes'
 import { DeepCarousel } from 'touchmade/deep-carousel'
 import { NavBar } from 'touchmade/nav-bar'
-import { NavBarLargeTitle, useLargeTitle } from 'touchmade/nav-bar-large-title'
-import { SortDeckCard } from 'touchmade/sort-deck-card'
-import { StoryFace } from 'touchmade/story-viewer-face'
-import { TabsPages } from 'touchmade/tabs-pages'
+import {
+  NavBarLargeTitle,
+  useLargeTitle,
+} from 'touchmade/parts/nav-bar-large-title'
+import { StoryFace } from 'touchmade/parts/story-viewer-face'
 import { Text } from 'touchmade/text'
 import { VideoFeed } from 'touchmade/video-feed'
 import { WeekStrip } from 'touchmade/week-strip'
+import { TabsPages } from 'touchmade-source/navigation/tabs/pages'
+import { SortDeckCard } from 'touchmade-source/play/sort-deck/card'
 import { describe, expect, test, vi } from 'vitest'
 
 // A browser throws Android's importantForAccessibility away. Here it is written

@@ -5,7 +5,7 @@ import {
   findStickJoints,
   type StickPose,
 } from './stick-figure'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 const HELMET_ABOVE_HEAD = 1.4
 const HELMET_RADIUS = 6.8

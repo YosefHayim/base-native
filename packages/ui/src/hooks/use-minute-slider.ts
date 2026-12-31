@@ -13,7 +13,7 @@ import {
   LAST_MINUTE,
   readKeyedMinute,
   readTappedMinute,
-} from '../maps-and-places/sun-path-day'
+} from '../maps-and-places/sun-path/day'
 import { useSidewaysDrag } from './use-sideways-drag'
 
 interface MinuteSlider {

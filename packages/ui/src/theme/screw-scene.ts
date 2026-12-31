@@ -18,7 +18,7 @@ import {
   type SceneScreen,
   type SceneShape,
   type UpperPage,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 type Board = Pick<PageBoard, 'angle' | 'x' | 'y' | 'lean'> & {
   // How far the board is lifted off, which shows its edge.

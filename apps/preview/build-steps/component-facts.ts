@@ -76,7 +76,8 @@ function listAddedNames(command: string) {
   })
 }
 
-// Where the last component of the command lies, such as "buttons/button.tsx".
+// Where the last component of the command lies, such as
+// "buttons/button/button.tsx".
 function findSourceFile(command: string) {
   const name = listAddedNames(command).at(-1) ?? ''
   const file = pickComponentFile(name, kitFolder)

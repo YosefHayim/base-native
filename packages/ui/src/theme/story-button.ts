@@ -1,6 +1,6 @@
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
 import { readShare, settle, shake } from './scene-motion'
-import type { PlacedSceneMoment, SceneArt } from './theme-scene'
+import type { PlacedSceneMoment, SceneArt } from './theme-scene/theme-scene'
 
 interface StoryButton {
   seconds: number

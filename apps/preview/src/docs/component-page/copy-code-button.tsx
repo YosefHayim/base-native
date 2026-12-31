@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Animated, Platform, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import { design } from 'touchmade/design'
-import { useAnimatedValue } from 'touchmade/use-animated-value'
+import { useAnimatedValue } from 'touchmade/parts/use-animated-value'
 
 import { copiedComponents } from '@/support/copied-components'
 

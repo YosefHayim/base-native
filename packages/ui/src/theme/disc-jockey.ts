@@ -14,7 +14,7 @@ import {
   findStickJoints,
   type StickPose,
 } from './stick-figure'
-import type { SceneShape } from './theme-scene'
+import type { SceneShape } from './theme-scene/theme-scene'
 
 // A hand that has work to do somewhere on the screen.
 interface HandAtWork {

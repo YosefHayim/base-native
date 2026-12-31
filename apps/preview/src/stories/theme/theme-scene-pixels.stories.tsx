@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import type { PageSquare } from 'touchmade/parts/theme-scene'
 import { pixelsScene } from 'touchmade/pixels-scene'
-import type { PageSquare } from 'touchmade/theme-scene'
 import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 
 import {

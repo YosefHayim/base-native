@@ -19,7 +19,7 @@ import type {
   ScenePicture,
   SceneScreen,
   SceneShape,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 
 interface Halves {
   // 0 is the whole page, 1 is both halves off the screen.

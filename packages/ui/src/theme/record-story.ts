@@ -11,7 +11,7 @@ import {
   smoothen,
   type Track,
 } from './scene-motion'
-import type { SceneScreen } from './theme-scene'
+import type { SceneScreen } from './theme-scene/theme-scene'
 
 // While he holds the record, it moves with his hand.
 interface Hold {

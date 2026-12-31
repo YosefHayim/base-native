@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { Pressable, StyleSheet } from 'react-native'
 import { type DashboardPart, DashboardScreen } from 'touchmade/dashboard-screen'
-import { ScreenPicture } from 'touchmade/screen-picture'
+import { ScreenPicture } from 'touchmade/parts/screen-picture'
 import { ScreenRow } from 'touchmade/screen-row'
 
 import copy from '@/copy/dashboard-screen.json'

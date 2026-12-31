@@ -13,7 +13,7 @@ import {
   takeAnswer,
   takeFailure,
   tidyText,
-} from './search-screen-rules'
+} from './search-screen/rules'
 
 export interface SearchRequest extends SearchQuestion {
   // Pass it to fetch, so a search nobody waits for any more stops.

@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 
 import { isSameCode } from './same-code.ts'
 
-const kitButton = new URL('../src/buttons/button.tsx', import.meta.url)
+const kitButton = new URL('../src/buttons/button/button.tsx', import.meta.url)
 
 test.each([
   ['other quotes', "import { a } from 'b'", 'import { a } from "b"'],

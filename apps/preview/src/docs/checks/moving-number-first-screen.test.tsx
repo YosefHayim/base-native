@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Text } from 'react-native'
-import { MovingNumber, type NumberEffect } from 'touchmade/moving-number'
+import { MovingNumber, type NumberEffect } from 'touchmade/parts/moving-number'
 import { describe, expect, test } from 'vitest'
 
 const sleepLength = '7 h 45'

@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useDesign } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { SharedButtonJoint } from './button-joint'
+import { SharedButtonJoint } from './button/joint'
 import type { PressMovement } from './press-movements/press-movement'
 
 interface MovementChoice {

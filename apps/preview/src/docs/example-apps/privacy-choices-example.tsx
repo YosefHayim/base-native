@@ -1,9 +1,9 @@
 import { useState } from 'react'
+import type { ScreenAnswer } from 'touchmade/parts/use-screen-send'
 import {
   PrivacyChoicesScreen,
   type PrivacyPurpose,
 } from 'touchmade/privacy-choices-screen'
-import type { ScreenAnswer } from 'touchmade/use-screen-send'
 
 import copy from '@/copy/privacy-choices-screen.json'
 

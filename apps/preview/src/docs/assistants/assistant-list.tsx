@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { BrandIcon } from 'touchmade/brand-icon'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
-import { drawInsideRing } from 'touchmade/inside-ring'
+import { drawInsideRing } from 'touchmade/parts/inside-ring'
 import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/site-header.json'

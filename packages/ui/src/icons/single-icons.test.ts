@@ -6,8 +6,8 @@ import {
   type IconName,
   listIconNames,
   readIconDefinition,
-} from './icon-registry'
-import type { IconShape, StraightShape } from './icon-shapes'
+} from './icon/registry'
+import type { IconShape, StraightShape } from './icon/shapes'
 
 // The files in "single" are written from the drawings. After a change of a
 // drawing, write them again: pnpm exec vitest run single-icons -u
@@ -89,7 +89,7 @@ function writeIconFile(name: IconName) {
 
   return [
     '// Written from the drawings by single-icons.test.ts. Do not change it here.',
-    `import { type DrawnIconProps, ${helpers.join(', ')} } from '../icon-shapes'`,
+    `import { type DrawnIconProps, ${helpers.join(', ')} } from '../icon/shapes'`,
     `import { ${drawer} } from '${drawerFile}'`,
     '',
     `export const ${camelName}Shapes = [`,

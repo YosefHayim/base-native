@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useReducedTransparency } from '../layout/glass-transparency'
+import { useReducedTransparency } from '../layout/glass/transparency'
 import type { MarkerGoal } from '../motion/moving-marker-shape'
 
 // What a tab bar and tabs tell a drop. The app passes the drop in, so an app

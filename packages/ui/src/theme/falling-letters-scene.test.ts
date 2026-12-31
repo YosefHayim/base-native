@@ -13,7 +13,7 @@ import {
   type PageTile,
   RESTING_PROMISE,
   type SceneScreen,
-} from './theme-scene'
+} from './theme-scene/theme-scene'
 import { movePoint } from './tile-moves'
 
 const SCREENS: SceneScreen[] = [
