@@ -13,6 +13,7 @@ import {
   Easing,
   type GestureResponderEvent,
   type KeyDownEvent,
+  type NativeTouchEvent,
   Platform,
   StyleSheet,
   View,
@@ -90,6 +91,17 @@ interface Pose {
   raised: number
   lifted: number
   milliseconds: number
+}
+
+interface Grab {
+  identifier: NativeTouchEvent['identifier'] | null
+  isHeld: boolean
+  // The finger has the sticker for sure, and the page can't scroll any more.
+  isGripped: boolean
+  isFree: boolean
+  hasMoved: boolean
+  start: Point
+  pull: Point
 }
 
 export function LooseSticker({
@@ -482,10 +494,9 @@ function useMovingNumber(start: number) {
 
 const LYING = { pull: { x: 0, y: 0 }, raised: 0 }
 
-const NO_GRAB = {
-  identifier: 0,
+const NO_GRAB: Grab = {
+  identifier: null,
   isHeld: false,
-  // The finger has the sticker for sure, and the page can't scroll any more.
   isGripped: false,
   isFree: false,
   hasMoved: false,

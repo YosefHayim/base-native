@@ -6,6 +6,7 @@ import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 export function splitFieldLook(style: StyleProp<TextStyle>) {
   const {
     color,
+    cursor,
     fontFamily,
     fontSize,
     fontStyle,
@@ -42,6 +43,7 @@ export function splitFieldLook(style: StyleProp<TextStyle>) {
     flexGrow: 1,
     flexShrink: 1,
     color,
+    cursor,
     fontFamily,
     fontSize,
     fontStyle,

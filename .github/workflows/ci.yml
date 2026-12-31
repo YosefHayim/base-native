@@ -250,12 +250,48 @@ jobs:
       - name: The pictures and the texts follow their rules
         run: pnpm --filter preview exec vitest run --config built-site-tests/vitest.config.mts --project pictures-and-texts
 
+  # One new app for each Expo version that "peerDependencies" of the kit allows. The
+  # website and the README name only what the kit on npm allows already.
   new-app:
-    name: New app
+    name: New app on Expo ${{ matrix.expo }}
     needs: changes
     if: needs.changes.outputs.only-texts == 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      # Shows every version that a change breaks, not only the first one.
+      fail-fast: false
+      matrix:
+        # The packages are what "npx expo install" picks in that version. The last
+        # three are for the players of the website.
+        include:
+          - expo: 55
+            template: 55.1.39
+            packages: >-
+              react-native-svg@15.15.3 react-dom@19.2.0 react-native-web@0.21.4
+              expo-asset@55.0.20 expo-audio@55.0.18 expo-video@55.0.21
+          - expo: 56
+            template: 56.0.38
+            packages: >-
+              react-native-svg@15.15.4 react-dom@19.2.3 react-native-web@0.21.4
+              expo-asset@56.0.25 expo-audio@56.0.13 expo-video@56.1.4
+          - expo: 57
+            template: 57.0.36
+            packages: >-
+              react-native-svg@15.15.4 react-dom@19.2.3 react-native-web@0.21.4
+              expo-asset@57.0.22 expo-audio@57.0.5 expo-video@57.0.5
+          - expo: 58
+            template: 58.0.41
+            packages: >-
+              react-native-svg@15.16.0 react-dom@19.3.0 react-native-web@0.21.4
+              expo-asset@58.0.21 expo-audio@58.0.12 expo-video@58.0.14
+          - expo: 59
+            template: 59.0.0
+            packages: >-
+              react-native-svg@15.16.2 react-dom@19.3.0 react-native-web@0.22.0
+              expo-asset@59.0.2 expo-audio@59.0.4 expo-video@59.0.2
+    env:
+      EXPO_TEMPLATE: expo-template-blank-typescript@${{ matrix.template }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -273,21 +309,18 @@ jobs:
         working-directory: apps/preview
         run: pnpm exec playwright install --only-shell chromium
 
-      - name: Make a new Expo 58 app with every component
+      - name: Make a new app with every component
         run: |
           npm pack ./packages/ui --pack-destination "$RUNNER_TEMP"
 
           cd "$RUNNER_TEMP"
-          npm pack expo-template-blank-typescript@58.0.41
+          npm pack "$EXPO_TEMPLATE"
           mkdir expo-app
-          tar -xzf expo-template-blank-typescript-58.0.41.tgz -C expo-app --strip-components=1
+          tar -xzf expo-template-blank-typescript-*.tgz -C expo-app --strip-components=1
 
           cd expo-app
-          # The versions of Expo 58. The players of the website need the last two.
           npm install --no-audit --no-fund --save-exact \
-            "$RUNNER_TEMP"/touchmade-*.tgz react-native-svg@15.16.0 \
-            react-dom@19.3.0 react-native-web@0.21.4 \
-            expo-audio@58.0.12 expo-video@58.0.14
+            "$RUNNER_TEMP"/touchmade-*.tgz ${{ matrix.packages }}
           ./node_modules/.bin/touchmade add --all > /dev/null
 
       # A second app also has the website's showcases, so the types of the first
@@ -313,6 +346,16 @@ jobs:
           wait $types
           wait $web_types
 
+      # "skipLibCheck" hides a wrong name or import in this file, and then a type
+      # silently allows everything. Only names that a newer React Native has too
+      # (TS2300) are fine.
+      - name: The types for an older React Native name nothing unknown
+        run: |
+          cd "$RUNNER_TEMP/expo-app"
+          npx --no-install tsc --noEmit --skipLibCheck false > strict-types.log || true
+          grep -q "error TS" strict-types.log
+          ! grep "older-react-native.d.ts" strict-types.log | grep -v "TS2300"
+
       - name: The browser shows every component
         working-directory: apps/preview
         env:
@@ -325,7 +368,9 @@ jobs:
           export TOUCHMADE_PACKAGE=$(ls "$RUNNER_TEMP"/touchmade-*.tgz)
           pnpm exec vitest run --config new-app/vitest.config.mts packed-command.test
 
+      # Its commands always make an app on the newest Expo, so once is enough.
       - name: The commands and code of "Getting started" make an app that runs
+        if: matrix.expo == 58
         working-directory: apps/preview
         run: |
           export TOUCHMADE_PACKAGE=$(ls "$RUNNER_TEMP"/touchmade-*.tgz)

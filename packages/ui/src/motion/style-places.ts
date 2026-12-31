@@ -1,4 +1,9 @@
-import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
 
 // What a box asks of the row or column that it stands in.
 const PLACE_LOOKS = [
@@ -49,7 +54,7 @@ function dependsOnTheRow([name, amount]: [string, unknown]): boolean {
 // the row or column, and the inner one fills it.
 // Only the style of the app asks for a place. The own look of a part stays
 // inside until then.
-export function splitPlace<Look extends ViewStyle>(
+export function splitPlace<Look extends ViewStyle | TextStyle>(
   style: StyleProp<Look>,
   ownLook: StyleProp<Look> = null,
 ) {
@@ -64,13 +69,16 @@ export function splitPlace<Look extends ViewStyle>(
   const looks = Object.entries(StyleSheet.flatten(wholeLook) ?? {})
   const placeLooks = looks.filter(isPlaceLook)
   const place: ViewStyle = Object.fromEntries(placeLooks)
-  const otherLooks: ViewStyle = Object.fromEntries(looks.filter(isOtherLook))
+  // It fits a box and a text, whichever of the two the caller draws.
+  const otherLooks: ViewStyle & TextStyle = Object.fromEntries(
+    looks.filter(isOtherLook),
+  )
 
   return { place, look: { ...otherLooks, ...FILLS_THE_PLACE } }
 }
 
-export const FILLS_THE_PLACE: ViewStyle = {
+export const FILLS_THE_PLACE = {
   alignSelf: 'stretch',
   flexGrow: 1,
   flexShrink: 1,
-}
+} as const

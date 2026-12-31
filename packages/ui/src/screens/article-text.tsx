@@ -60,10 +60,9 @@ export function ArticleText({
 interface PartProps {
   part: ArticlePart
   letterSize: ArticleLetterSize
-  style?: StyleProp<ViewStyle>
 }
 
-function Part({ part, letterSize, style }: PartProps) {
+function Part({ part, letterSize }: PartProps) {
   const styles = useStyles(createStyles)
 
   switch (part.kind) {
@@ -71,7 +70,7 @@ function Part({ part, letterSize, style }: PartProps) {
       return (
         <Text
           selectable={true}
-          style={[styles.paragraph, LETTER_LOOKS[letterSize], style]}
+          style={[styles.paragraph, LETTER_LOOKS[letterSize]]}
         >
           {part.text}
         </Text>
@@ -79,17 +78,17 @@ function Part({ part, letterSize, style }: PartProps) {
 
     case 'heading':
       return (
-        <Text accessibilityRole="header" style={[styles.heading, style]}>
+        <Text accessibilityRole="header" style={styles.heading}>
           {part.text}
         </Text>
       )
 
     case 'quote':
-      return <Text style={[styles.quote, style]}>{part.text}</Text>
+      return <Text style={styles.quote}>{part.text}</Text>
 
     case 'picture':
       return (
-        <View style={[styles.pictureInside, style]}>
+        <View style={styles.pictureInside}>
           {part.picture}
           {part.line != null && (
             <Text style={styles.pictureLine}>{part.line}</Text>

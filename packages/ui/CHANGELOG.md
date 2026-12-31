@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Works in apps on Expo 55, 56 and 57 too, not only on 58 and 59. One thing is different in Expo 55: on Android, components don't hear the keys of a connected keyboard, because React Native sends them only since Expo 56.
 - A disabled icon button with the `Key` movement has no edge any more, as other disabled keys. On Android the edge showed through the faded button.
 - On Android, an open keyboard no longer squashes a screen that has a field and a button under it.
 - On iPhone, the buttons of the story and image viewers stand below the clock.

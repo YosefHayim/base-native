@@ -10,6 +10,7 @@ import {
   stepNumber,
   typeNumber,
 } from './rules'
+import { findTypedCaret } from './typed-caret'
 
 const english = createRules('en-US')
 const german = createRules('de-DE')
@@ -49,6 +50,51 @@ describe('the signs of a country', function describeSigns() {
   test('leave four digits together in Spain', function groupsSpanish() {
     expect(paste('1234', createRules('es-ES'))).toBe('1234|')
     expect(paste('12345', createRules('es-ES'))).toBe('12.345|')
+  })
+})
+
+// The caret is written as | in both, and the phone sends only the typed text.
+function findCaret(before: string, text: string) {
+  const beforeTyping = {
+    text: before.replace('|', ''),
+    caret: before.indexOf('|'),
+  }
+  const caret = findTypedCaret(text, beforeTyping)
+
+  return `${text.slice(0, caret)}|${text.slice(caret)}`
+}
+
+describe('on a phone that sends only the text, the caret', function describeFound() {
+  test('stands behind what was typed', function followsTyping() {
+    expect(findCaret('1,2|34', '1,2934')).toBe('1,29|34')
+    expect(findCaret('123|', '1239')).toBe('1239|')
+    expect(findCaret('|', '7')).toBe('7|')
+  })
+
+  test('stands before an equal digit that was there already', function followsEqualDigit() {
+    expect(findCaret('1,2|34', '1,2334')).toBe('1,23|34')
+    expect(findCaret('|1', '11')).toBe('1|1')
+  })
+
+  test('stands where something was deleted, also between equal digits', function followsDeleting() {
+    expect(findCaret('1,23|4', '1,24')).toBe('1,2|4')
+    expect(findCaret('12|2', '12')).toBe('1|2')
+    expect(findCaret('|1,234', ',234')).toBe('|,234')
+  })
+
+  test('stands behind what was pasted over selected digits', function followsPaste() {
+    // "23" was selected in "1234", and a selection counts from its end.
+    expect(findCaret('123|4', '19994')).toBe('1999|4')
+    expect(findCaret('123|4', '1234')).toBe('123|4')
+  })
+
+  test('stands behind a word that the keyboard corrected', function followsCorrection() {
+    expect(findCaret('recei|ve', 'receive ')).toBe('receive |')
+    expect(findCaret('teh|', 'the ')).toBe('the |')
+  })
+
+  test('stands on the new line after Return in the middle of a list', function followsReturn() {
+    expect(findCaret('- one|\n- two', '- one\n\n- two')).toBe('- one\n|\n- two')
   })
 })
 

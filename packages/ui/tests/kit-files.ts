@@ -25,8 +25,10 @@ function readKitFiles() {
     .filter(function isShippedCode(path) {
       const isCode = path.endsWith('.ts') || path.endsWith('.tsx')
 
+      // A .d.ts file holds only types, and nothing of it runs in an app.
       return (
         isCode &&
+        path.endsWith('.d.ts') == false &&
         path.includes('.test.') == false &&
         path.startsWith('kit/') == false
       )

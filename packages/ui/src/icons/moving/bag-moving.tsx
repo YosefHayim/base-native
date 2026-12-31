@@ -27,7 +27,7 @@ export function MovingBag({ moveOn, size = 24, ...look }: MovingBagProps) {
         motion={{
           transform: [{ translateY: hop }, { scaleY: stretch }],
           // It stands on its bottom edge.
-          transformOrigin: '50% 83.3%',
+          transformOrigin: ['50%', '83.3%', 0],
         }}
       >
         <DrawnIcon {...look} shapes={bagShapes} width={size} />

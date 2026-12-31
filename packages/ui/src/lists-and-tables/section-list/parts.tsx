@@ -1,5 +1,7 @@
 // How a list with sections works. How it looks is in section-list.tsx.
 import {
+  type ComponentRef,
+  type ReactElement,
   type ReactNode,
   type Ref,
   useImperativeHandle,
@@ -10,7 +12,6 @@ import {
 import {
   Animated,
   FlatList,
-  type FlatListInstance,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -71,7 +72,7 @@ export interface SectionListProps<Row extends ListRow> {
 interface SectionListFrameProps<Row extends ListRow>
   extends SectionListProps<Row> {
   renderRow: (row: Row) => ReactNode
-  showHeader: (title: string, height: number) => ReactNode
+  showHeader: (title: string, height: number) => ReactElement
   rowHeight: number
   headerHeight: number
   rowStyle: StyleProp<ViewStyle>
@@ -125,7 +126,7 @@ export function SectionListFrame<Row extends ListRow = ListRow>({
   const words = useWords('sectionList', englishSectionListWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const { fontScale } = useWindowDimensions()
-  const list = useRef<FlatListInstance>(null)
+  const list = useRef<ComponentRef<typeof FlatList<ListEntry<Row>>>>(null)
   const [headerAboveHeight, setHeaderAboveHeight] = useState(0)
   const [sectionIndex, setSectionIndex] = useState<number | null>(null)
   const [jumpedLetter, setJumpedLetter] = useState<string | null>(null)

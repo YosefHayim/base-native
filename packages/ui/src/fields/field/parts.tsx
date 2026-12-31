@@ -79,9 +79,9 @@ export function FieldBox({
     <Entrance preset={entrance} style={style}>
       <SharedFieldInvalid value={{ isInvalid: invalid, fieldRef }}>
         <View
-          accessibilityRole="group"
           aria-disabled={disabled}
           ref={fieldRef}
+          role="group"
           style={boxStyle}
         >
           <SharedFieldWords value={{ labelWords, tellLabelWords }}>
