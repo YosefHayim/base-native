@@ -182,12 +182,17 @@ describe('a new app', function describeNewApp() {
   })
 
   test('uses its own copy, also when that imports nothing from the package', function ownLeafWins() {
-    // Everything that this one imports is in the app too.
-    add('entrance', 'aspect-ratio')
+    const ownCopy = [
+      "// From 'touchmade/aspect-ratio'. This file is yours to change.",
+      'export function AspectRatio({ children }) {',
+      '  return children',
+      '}',
+    ]
+
+    writeAppFile('components/ui/aspect-ratio.tsx', ownCopy.join('\n'))
 
     const [videoPlayer] = listCopies('video-player')
 
-    expect(readComponent('aspect-ratio.tsx')).not.toContain(" from 'touchmade/")
     expect(videoPlayer?.content).toContain("'./aspect-ratio'")
   })
 

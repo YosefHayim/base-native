@@ -196,7 +196,9 @@ export function TrendLinePlot({
   ...pointLook
 }: TrendPlotProps) {
   const { plot, shares, mirroredStyle } = useTrend()
-  const firstShare = shares.at(0)
+  const firstShare = shares.find(function isKnown(share) {
+    return Number.isFinite(share)
+  })
   const lastShare = shares.at(-1)
 
   return (
@@ -218,7 +220,7 @@ export function TrendLinePlot({
         type="line"
       />
 
-      {lastShare != null && (
+      {lastShare != null && Number.isFinite(lastShare) && (
         <LastPoint {...pointLook} height={lastShare} size={plot} />
       )}
     </View>

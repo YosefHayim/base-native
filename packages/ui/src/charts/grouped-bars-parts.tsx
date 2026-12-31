@@ -16,6 +16,7 @@ import { useWords } from '../hooks/use-words'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { keepKnownAmounts } from './chart-amounts'
 import {
   LevelLines,
   PLOT_HEIGHT,
@@ -590,7 +591,7 @@ function findLongest(
   isStacked: boolean,
   formatValue: FormatValue,
 ): string {
-  let written = amounts.flat().map(formatValue)
+  let written = keepKnownAmounts(amounts.flat()).map(formatValue)
 
   if (isStacked) {
     const [firstAmounts = []] = amounts

@@ -12,7 +12,7 @@ import Svg, {
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
 import { useGlide } from '../hooks/use-glide'
-import { writeCurvePath } from './chart-curve'
+import { type ChartPoint, splitAtGaps, writeCurvePath } from './chart-curve'
 import {
   type ChartMoment,
   describeEmptyMoment,
@@ -99,12 +99,6 @@ interface ShapeDotProps {
   isSmall: boolean
 }
 
-interface LineRequest {
-  amounts: readonly number[]
-  size: PlotSize
-  isSmall: boolean
-}
-
 const LINE_THICKNESS = 2
 const FILL_STRENGTH = 0.26
 const DOT_RING = 2
@@ -186,6 +180,13 @@ function ShapeFills({
   const design = useDesign()
   const fillId = `chart-fill-${useId().replaceAll(':', '')}`
   const zeroLine = readAmountY(0, size)
+  const bottom = size.height - size.pad
+  const zeroPlace = (zeroLine - size.pad) / (bottom - size.pad)
+  let strengthBelowZero = 0
+
+  if (zeroPlace < 1) {
+    strengthBelowZero = areaFillStrength
+  }
 
   return (
     <Uncovered part={moment.parts.area} size={size}>
@@ -193,7 +194,10 @@ function ShapeFills({
         const color = readSeriesColor(seriesIndex, design, colors[seriesIndex])
         const seriesFillId = `${fillId}-${seriesIndex}`
         const points = placePoints({ amounts, size, fromEdgeToEdge: isSmall })
-        const line = writeSeriesLine({ amounts, size, isSmall })
+
+        const areas = splitAtGaps(points).map(function closeArea(piece) {
+          return closeAreaPath(writeLine(piece, isSmall), piece, zeroLine)
+        })
 
         return (
           <G key={seriesFillId}>
@@ -204,21 +208,23 @@ function ShapeFills({
                 x1={0}
                 x2={0}
                 y1={size.pad}
-                y2={zeroLine}
+                y2={bottom}
               >
                 <Stop
                   offset={0}
                   stopColor={color}
                   stopOpacity={areaFillStrength}
                 />
-                <Stop offset={1} stopColor={color} stopOpacity={0} />
+                <Stop offset={zeroPlace} stopColor={color} stopOpacity={0} />
+                <Stop
+                  offset={1}
+                  stopColor={color}
+                  stopOpacity={strengthBelowZero}
+                />
               </LinearGradient>
             </Defs>
 
-            <Path
-              d={closeAreaPath(line, points, zeroLine)}
-              fill={`url(#${seriesFillId})`}
-            />
+            <Path d={areas.join(' ')} fill={`url(#${seriesFillId})`} />
           </G>
         )
       })}
@@ -240,11 +246,16 @@ function ShapeLines({
       {moment.amounts.map(function showLine(amounts, seriesIndex) {
         const color = readSeriesColor(seriesIndex, design, colors[seriesIndex])
         const lineName = `line-${seriesIndex}`
+        const points = placePoints({ amounts, size, fromEdgeToEdge: isSmall })
+
+        const lines = splitAtGaps(points).map(function writePiece(piece) {
+          return writeLine(piece, isSmall)
+        })
 
         return (
           <Path
             key={lineName}
-            d={writeSeriesLine({ amounts, size, isSmall })}
+            d={lines.join(' ')}
             fill="none"
             stroke={color}
             strokeDasharray={readLineDash(seriesIndex)}
@@ -258,9 +269,7 @@ function ShapeLines({
   )
 }
 
-function writeSeriesLine({ amounts, size, isSmall }: LineRequest): string {
-  const points = placePoints({ amounts, size, fromEdgeToEdge: isSmall })
-
+function writeLine(points: readonly ChartPoint[], isSmall: boolean): string {
   if (isSmall && points.length > 1) {
     return writeCurvePath(points)
   }

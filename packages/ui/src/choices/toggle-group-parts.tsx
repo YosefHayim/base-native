@@ -24,6 +24,7 @@ import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerPlate, useMarkerPose } from '../motion/moving-marker'
 import { isMarkerStill, type MarkerGoal } from '../motion/moving-marker-shape'
+import { splitPlace } from '../motion/style-places'
 import { SharedToggleFillContext } from './toggle-fill'
 import type { ToggleFace, ToggleSize, ToggleVariant } from './toggle-parts'
 
@@ -193,22 +194,22 @@ export function ToggleGroupBox({ groupProps, looks }: ToggleGroupBoxProps) {
   const direction = pickGroupDirection(orientation, looks)
   const gapLook = pickGapLook(spacing, isJoined, looks)
   const placedChildren = placeChoices(groupProps.children, isJoined)
+  const { place, look } = splitPlace(groupProps.style, [
+    direction,
+    gapLook,
+    canFillTravel && styles.draggable,
+  ])
 
   // The other direction puts every choice in a new place, and a browser only
   // reports a new size. Drawn anew, they are all measured again.
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedToggleGroup value={share}>
         <View
           accessibilityLabel={groupProps.label}
           key={String(isRightToLeft)}
           role="group"
-          style={[
-            direction,
-            gapLook,
-            canFillTravel && styles.draggable,
-            groupProps.style,
-          ]}
+          style={look}
           {...(canFillTravel && marker.touches)}
         >
           {marker.goal != null && (

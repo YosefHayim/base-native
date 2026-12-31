@@ -9,6 +9,7 @@ import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 
 import copy from '@/copy/date-picker.json'
+import { giveTheClockBack, pretendNowIs } from '@/stories/steps/pretended-clock'
 
 function SinglePicker() {
   return <DatePicker layout="single" />
@@ -168,6 +169,100 @@ async function pickADayAndATime({ canvas, userEvent }: PlayStep) {
 export const DateTime: Story = {
   play: pickADayAndATime,
   render: DateTimePicker,
+}
+
+function todayAt(hours: number, minutes: number) {
+  const moment = new Date()
+
+  moment.setHours(hours, minutes, 0, 0)
+
+  return moment
+}
+
+function OpeningHours() {
+  const [visit, setVisit] = useState<Date | null>(null)
+  const [opening] = useState(todayAt(10, 30))
+  const [closing] = useState(todayAt(16, 0))
+
+  return (
+    <>
+      <DatePicker
+        clock={24}
+        maxDate={closing}
+        minDate={opening}
+        mode="time"
+        onValueChange={setVisit}
+        value={visit}
+      />
+      <Text testID="visit">{visit?.toTimeString() ?? 'none'}</Text>
+    </>
+  )
+}
+
+// The note is there twice: once to read, and once for a screen reader.
+async function expectNotes(canvas: PlayStep['canvas'], words: string) {
+  const notes = await canvas.findAllByText(words)
+
+  await expect(notes).toHaveLength(2)
+}
+
+async function typeTimesOutsideTheHours({ canvas, userEvent }: PlayStep) {
+  const time = canvas.getByRole('textbox', { name: copy.labels.timeLabel })
+  const visit = canvas.getByTestId('visit')
+
+  await userEvent.type(time, '9:02{Enter}')
+
+  await expectNotes(canvas, 'Set to 10:30, the closest one you can choose.')
+  await expect(time).toHaveValue('10:30')
+  await expect(visit).toHaveTextContent('10:30:00')
+
+  await userEvent.clear(time)
+  await userEvent.type(time, '18:00{Enter}')
+
+  await expectNotes(canvas, 'Set to 16:00, the closest one you can choose.')
+  await expect(time).toHaveValue('16:00')
+  await expect(visit).toHaveTextContent('16:00:00')
+}
+
+export const TheNoteNamesTheSavedTime: Story = {
+  play: typeTimesOutsideTheHours,
+  render: OpeningHours,
+}
+
+function Alarm() {
+  const [alarm, setAlarm] = useState<Date | null>(null)
+
+  return (
+    <>
+      <DatePicker
+        clock={24}
+        mode="time"
+        onValueChange={setAlarm}
+        value={alarm}
+      />
+      <Text testID="alarm">{alarm?.toDateString() ?? 'none'}</Text>
+    </>
+  )
+}
+
+async function typeAfterMidnight({ canvas, userEvent }: PlayStep) {
+  const time = canvas.getByRole('textbox', { name: copy.labels.timeLabel })
+
+  await userEvent.click(time)
+  pretendNowIs(new Date(2027, 2, 11, 0, 0))
+  await userEvent.type(time, '7:30{Enter}')
+
+  await expect(canvas.getByTestId('alarm')).toHaveTextContent('Thu Mar 11 2027')
+}
+
+export const ATimeTypedAfterMidnightIsOfTheNewDay: Story = {
+  beforeEach() {
+    pretendNowIs(new Date(2027, 2, 10, 23, 59))
+
+    return giveTheClockBack
+  },
+  play: typeAfterMidnight,
+  render: Alarm,
 }
 
 export const RangePresets: Story = {

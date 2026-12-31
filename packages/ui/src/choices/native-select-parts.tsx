@@ -24,6 +24,7 @@ import { nameWithChoice } from '../design/spoken-name'
 import { useSpokenLabel } from '../fields/field-words'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { FILLS_THE_PLACE, splitPlace } from '../motion/style-places'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { opensPanel } from '../overlays/panel-keys'
 import { PanelRow } from '../overlays/panel-row'
@@ -159,17 +160,23 @@ export function NativeSelectList({
     closeList,
   }
 
+  const { place, look } = splitPlace(style)
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={place}>
       <SharedNativeSelect value={share}>
-        <View ref={anchorNode} collapsable={false} style={anchorStyle}>
+        <View
+          ref={anchorNode}
+          collapsable={false}
+          style={[anchorStyle, place != null && FILLS_THE_PLACE]}
+        >
           <Pressable
             accessibilityLabel={nameWithChoice(spokenName, chosenWords)}
             accessibilityRole="combobox"
             aria-disabled={disabled}
             aria-expanded={isListOpen}
             disabled={disabled}
-            style={[triggerStyle, style]}
+            style={[triggerStyle, look]}
             onKeyDown={openWithKeys}
             onPress={handleTriggerPress}
           >

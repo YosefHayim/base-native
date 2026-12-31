@@ -9,6 +9,7 @@ import {
 
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 
 type ItemVariant = 'default' | 'outline' | 'muted'
@@ -100,11 +101,15 @@ export function Item({
   const chosenLook = pickRowLook(variant, styles)
   const chosenSize = pickRowSize(size, styles)
 
+  const { place, look } = splitPlace(style, [
+    styles.row,
+    chosenLook,
+    chosenSize,
+  ])
+
   return (
-    <Entrance preset={entrance}>
-      <View style={[styles.row, chosenLook, chosenSize, style]}>
-        {children}
-      </View>
+    <Entrance preset={entrance} style={place}>
+      <View style={look}>{children}</View>
     </Entrance>
   )
 }

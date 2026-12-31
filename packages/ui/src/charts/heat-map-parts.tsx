@@ -63,8 +63,8 @@ function useHeatMapState(props: HeatMapProps, rowHeights: RowHeights) {
   const [width, setWidth] = useState(0)
   const [heldCell, setHeldCell] = useState<HeatCell | null>(null)
   const grid = { rowCount: rows.length, columnCount: columns.length }
-  const scale = describeHeatScale({ values, min, max })
   const fullValues = fillGrid(values, rows.length, columns.length)
+  const scale = describeHeatScale({ values: fullValues, min, max })
   const plotWidth = width - SIDE_COLUMN_WIDTH
   const cellWidth = plotWidth / columns.length
   const cellHeight = Math.min(
@@ -482,7 +482,8 @@ export function HeatSwatch({
   )
 }
 
-// The app may send short rows, and every cell needs an answer.
+// The app may send short rows or something that is no number, and every cell
+// needs an answer.
 function fillGrid(values: HeatValues, rowCount: number, columnCount: number) {
   const rowPlaces = Array.from({ length: rowCount }).keys()
 
@@ -490,7 +491,13 @@ function fillGrid(values: HeatValues, rowCount: number, columnCount: number) {
     const columnPlaces = Array.from({ length: columnCount }).keys()
 
     return Array.from(columnPlaces, function readCell(column) {
-      return values[row]?.[column] ?? null
+      const value = values[row]?.[column] ?? null
+
+      if (value != null && Number.isFinite(value) == false) {
+        return null
+      }
+
+      return value
     })
   })
 }

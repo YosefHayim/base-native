@@ -7,13 +7,13 @@ import {
   useDesign,
   useStyles,
 } from '../design/touchmade'
+import { areOnlyWords, readPlainWords } from '../words-and-labels/plain-words'
 import { Text } from '../words-and-labels/text'
 import { TabButton, useTabPlace } from './tabs-button'
 import { type TabsListVariant, UNDERLINE_WIDTH } from './tabs-marker'
 import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
 import { TabPanel } from './tabs-panel'
 import {
-  readPlainWords,
   type TabsContentProps,
   type TabsListProps,
   type TabsProps,
@@ -86,12 +86,12 @@ export function TabsTrigger(settings: TabsTriggerProps) {
   const { value, children, count = null, hasDot = false } = settings
   const { variant, isInColumn, isUnderMarker } = useTabPlace(value)
   const isBare = isBareVariant(variant)
-  const label = readPlainWords(children)
+  const hasOnlyWords = areOnlyWords(children)
 
   return (
     <TabButton
       {...settings}
-      label={label}
+      shownWords={readPlainWords(children)}
       look={[
         styles.trigger,
         isBare && styles.bareTrigger,
@@ -101,7 +101,7 @@ export function TabsTrigger(settings: TabsTriggerProps) {
       pressedStyle={styles.pressedTrigger}
       disabledStyle={styles.disabledTrigger}
     >
-      {label != '' && (
+      {hasOnlyWords && (
         <Text
           numberOfLines={1}
           style={[
@@ -110,11 +110,11 @@ export function TabsTrigger(settings: TabsTriggerProps) {
             isUnderMarker && variant == 'brand' && styles.brandLabel,
           ]}
         >
-          {label}
+          {children}
         </Text>
       )}
 
-      {label == '' && children}
+      {hasOnlyWords == false && children}
 
       <UnreadCount count={count} hasDot={hasDot} variant="quiet" />
     </TabButton>

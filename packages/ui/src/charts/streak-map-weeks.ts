@@ -53,7 +53,7 @@ export function listMapWeeks({ from, to, weekStartsOn }: MapRange) {
 
 // 0 is nothing done, 1 to 5 go from a little to the most.
 export function pickStep(amount: number, levels: readonly number[]) {
-  if (amount <= 0) {
+  if (Number.isNaN(amount) || amount <= 0) {
     return 0
   }
 

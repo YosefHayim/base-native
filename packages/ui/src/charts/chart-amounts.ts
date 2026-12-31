@@ -5,13 +5,18 @@ const MOST_DECIMALS = 100
 // How far a computer is off after a few steps, as a share of the amount.
 const ROUNDING_NOISE = Number.EPSILON * 4
 
+// Without NaN and the like, which would spoil every sum and every scale.
+export function keepKnownAmounts(amounts: readonly number[]): number[] {
+  return amounts.filter(function isKnown(amount) {
+    return Number.isFinite(amount)
+  })
+}
+
 // 0.1 + 0.2 is 0.30000000000000004 for a computer, but a sum never has more
 // decimals than the amounts it is made of. Something that is no number is left
 // out, so it can't spoil the others.
 export function sumAmounts(amounts: readonly number[]): number {
-  const knownAmounts = amounts.filter(function isKnown(amount) {
-    return Number.isFinite(amount)
-  })
+  const knownAmounts = keepKnownAmounts(amounts)
   let sum = 0
   let mostDecimals = 0
   let largestSize = 0

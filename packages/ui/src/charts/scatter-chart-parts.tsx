@@ -12,6 +12,7 @@ import { type GlideChange, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
+import { writeKnownAmount } from './chart-amounts'
 import { LevelLines, TickColumn, UprightLines } from './chart-axis'
 import { mixRangeScales, type RangeScale, writeRangeTick } from './chart-range'
 import type { FormatValue } from './chart-reading'
@@ -21,6 +22,7 @@ import {
   describePlotSide,
   describeScatterScales,
   findNearestMark,
+  keepPlacedPoints,
   type PlacedPoint,
   placeScatterPoints,
   type ScatterGroup,
@@ -66,7 +68,6 @@ export function useScatterChart(
 ) {
   const {
     label,
-    groups,
     acrossLabel,
     upLabel,
     trend: hasTrend = false,
@@ -74,6 +75,7 @@ export function useScatterChart(
     formatUp,
     formatSize = String,
   } = settings
+  const groups = keepPlacedPoints(settings.groups)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [pressedName, setPressedName] = useState<string | null>(null)
@@ -133,7 +135,7 @@ export function useScatterChart(
       return null
     }
 
-    return formatSize(size)
+    return writeKnownAmount(size, formatSize)
   }
 
   function writeMark(slot: number) {

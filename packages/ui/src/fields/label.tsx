@@ -3,6 +3,7 @@ import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 import { writeLabelId } from '../design/spoken-name'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { splitPlace } from '../motion/style-places'
 import { Text } from '../words-and-labels/text'
 
 interface LabelProps {
@@ -15,10 +16,11 @@ interface LabelProps {
 
 export function Label({ children, style, htmlFor, entrance }: LabelProps) {
   const styles = useStyles(createStyles)
+  const { place, look } = splitPlace<TextStyle>(style, styles.label)
 
   return (
-    <Entrance preset={entrance}>
-      <Text nativeID={writeLabelId(htmlFor)} style={[styles.label, style]}>
+    <Entrance preset={entrance} style={place}>
+      <Text nativeID={writeLabelId(htmlFor)} style={look}>
         {children}
       </Text>
     </Entrance>

@@ -83,13 +83,21 @@ export interface LiveChartMeasures {
 // The arrow keys go through the shown time in so many steps.
 const READING_STEPS = 100
 
+// A value that is no number is a moment without a value.
+function leaveGap(point: LivePoint): LivePoint {
+  if (point.value == null || Number.isFinite(point.value)) {
+    return point
+  }
+
+  return { ...point, value: null }
+}
+
 export function useLiveChart(
   settings: LiveChartProps,
   measures: LiveChartMeasures,
 ) {
   const {
     label,
-    points,
     seconds = 60,
     paused,
     defaultPaused = false,
@@ -106,6 +114,7 @@ export function useLiveChart(
   const words = useWords('liveChart', englishWords, settings.words)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
+  const points = settings.points.map(leaveGap)
   const { isOpen: isPaused, changeOpen: changePaused } = useControlledOpen(
     paused,
     defaultPaused,
