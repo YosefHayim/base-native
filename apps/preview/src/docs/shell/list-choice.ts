@@ -35,6 +35,13 @@ export function openList() {
   focusOnceShown(CLOSE_LIST_ID)
 }
 
+// For a list that was closed. A drawer has its own button, so it stays as it is.
+export function showList() {
+  if (isListClosed() && hasListColumn()) {
+    openList()
+  }
+}
+
 // The button that was pressed is gone, so the keyboard moves to the other one.
 function focusOnceShown(buttonId: string) {
   document.getElementById(buttonId)?.focus()

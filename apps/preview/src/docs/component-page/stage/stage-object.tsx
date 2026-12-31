@@ -1,7 +1,6 @@
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 
-import { BROWSER_BARS_HEIGHT, BrowserDevice } from '@/devices/browser-device'
 import { TabletDevice, tabletDrawings } from '@/devices/tablet-device'
 import type { Playground } from '@/docs/playground-section/playground'
 import {
@@ -18,6 +17,7 @@ import { FittedPiece } from './fitted-piece'
 import type { PhoneChoice } from './phone-choice'
 import { Phones } from './phones'
 import { ShownPiece } from './shown-piece'
+import { StageBrowser } from './stage-browser'
 import {
   FILLED_PART,
   GUESSED_ROOM,
@@ -26,14 +26,8 @@ import {
   LOWEST_ROOM,
   MOST_TIMES_FREE,
 } from './stage-sizes'
-import {
-  ScreenGroundContext,
-  type StageDevice,
-  type StageRoom,
-  type StageState,
-} from './stage-state'
+import type { StageDevice, StageRoom, StageState } from './stage-state'
 import { useDrawnSize } from './use-drawn-size'
-import { useScreenHeight } from './use-screen-height'
 
 interface StageObjectProps {
   title: string
@@ -163,9 +157,13 @@ function Piece({
   if (playground?.isScreen == true) {
     return (
       <View style={styles.windowWithNote}>
-        <Browser room={room} title={title} onNoteChange={setNote}>
+        <StageBrowser
+          title={title}
+          width={Math.min(980, room.width)}
+          onNoteChange={setNote}
+        >
           {piece}
-        </Browser>
+        </StageBrowser>
 
         {note != null && <WalkNote {...note} />}
       </View>
@@ -182,43 +180,6 @@ function Piece({
 interface DrawnDeviceProps {
   room: StageRoom
   children: ReactNode
-}
-
-interface BrowserProps extends DrawnDeviceProps {
-  title: string
-  onNoteChange: (note: WalkNoteWords | null) => void
-}
-
-// Its back button leads back through the app in it.
-function Browser({ room, title, onNoteChange, children }: BrowserProps) {
-  const [way, setWay] = useState<{ goBack: (() => void) | null }>({
-    goBack: null,
-  })
-  const { screenHeight, screenRef } = useScreenHeight()
-
-  return (
-    <ScreenGroundContext
-      value={{
-        kind: 'window',
-        device: 'web',
-        onBackChange(goBack) {
-          setWay({ goBack })
-        },
-        onNoteChange,
-      }}
-    >
-      <BrowserDevice
-        height={screenHeight + BROWSER_BARS_HEIGHT}
-        title={title}
-        width={Math.min(980, room.width)}
-        onBack={way.goBack}
-      >
-        <View ref={screenRef} style={styles.windowScreen}>
-          {children}
-        </View>
-      </BrowserDevice>
-    </ScreenGroundContext>
-  )
 }
 
 interface FreePieceProps extends DrawnDeviceProps {
@@ -325,11 +286,6 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     alignItems: 'center',
     gap: GAP_ABOVE_NOTE,
-  },
-  windowScreen: {
-    flex: 1,
-    minHeight: 0,
-    overflow: 'hidden',
   },
 })
 

@@ -17,7 +17,6 @@ import { isNamed } from '@/docs/catalogue/search-words'
 import { GroupSign } from '@/docs/header-menu/group-sign'
 import { foldGroup, ListLiquid } from '@/docs/list-liquid/list-liquid'
 import { docsColors } from '@/docs/theme/docs-colors'
-import { isForThePage } from '@/docs/window/page-keys'
 import { WindowBox } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
 import {
@@ -31,13 +30,8 @@ import { useEmptySearchCount } from '@/statistics/use-empty-search-count'
 import { type DocsGroup, docsGroups } from './docs-groups'
 import { DocsNavLink, scrollListToCurrentPage } from './docs-nav-link'
 import { createFilterWait } from './filter-wait'
-import {
-  CLOSE_LIST_ID,
-  closeList,
-  hasListColumn,
-  isListClosed,
-  openList,
-} from './list-choice'
+import { ListCloseButton } from './list-close-button'
+import { FILTER_ID, filterWithSlash, focusFilter } from './list-filter-key'
 import { listVisitor } from './list-visitor'
 import {
   closeGroup,
@@ -48,7 +42,6 @@ import {
 } from './open-groups'
 import { WebsiteSigns } from './website-signs'
 
-const FILTER_ID = 'docs-list-filter'
 const GROUPS_ID = 'docs-list-groups'
 
 export interface ComponentListProps {
@@ -170,20 +163,7 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
             <Text style={styles.keyLabel}>{en.listFilterKey}</Text>
           </View>
         )}
-        <Pressable
-          accessibilityLabel={en.listClose}
-          id={CLOSE_LIST_ID}
-          role="button"
-          style={styles.close}
-          onPress={closeList}
-        >
-          <Icon
-            color="mutedForeground"
-            height={16}
-            name="chevron-left"
-            width={16}
-          />
-        </Pressable>
+        <ListCloseButton />
         {typedText != '' && (
           <Pressable
             accessibilityLabel={en.listClearFilter}
@@ -334,37 +314,6 @@ function filterGroups(typedText: string): DocsGroup[] {
   })
 }
 
-function focusFilter() {
-  if (typeof document != 'undefined') {
-    document.getElementById(FILTER_ID)?.focus()
-  }
-}
-
-function filterWithSlash() {
-  if (typeof document == 'undefined') {
-    return
-  }
-
-  function handleKey(event: KeyboardEvent) {
-    if (event.key == '/' && isForThePage(event)) {
-      event.preventDefault()
-
-      // A closed list comes back, or there would be no field to type in.
-      if (isListClosed() && hasListColumn()) {
-        openList()
-      }
-
-      focusFilter()
-    }
-  }
-
-  document.addEventListener('keydown', handleKey)
-
-  return function stopListening() {
-    document.removeEventListener('keydown', handleKey)
-  }
-}
-
 // Down and up lead from the field through the links that are shown, and back.
 function moveWithArrows() {
   if (typeof document == 'undefined') {
@@ -495,15 +444,6 @@ const styles = StyleSheet.create({
     color: design.mutedForeground,
     fontSize: 11,
     fontWeight: '500',
-  },
-  // Shown by a style rule, and only where the list stands beside the page.
-  close: {
-    display: 'none',
-    width: 28,
-    height: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 8,
   },
   clear: {
     width: 28,

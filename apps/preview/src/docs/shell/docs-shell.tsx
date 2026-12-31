@@ -12,10 +12,8 @@ import { docsColors } from '@/docs/theme/docs-colors'
 import { DEVICE_PAGE, useIsInDevice } from '@/docs/window/device-page'
 import { WakingPart } from '@/docs/window/waking-part'
 import { WindowBox } from '@/docs/window/window-box'
-import type { WindowLook } from '@/docs/window/window-look'
 import {
-  narrowestWindowWithList,
-  narrowestWindowWithRow,
+  pagePaddingLooks,
   pageSide,
   pageStart,
 } from '@/docs/window/window-widths'
@@ -270,14 +268,3 @@ const styles = StyleSheet.create({
     top: topBarHeight,
   },
 })
-
-const pagePaddingLooks: WindowLook[] = [
-  {
-    below: narrowestWindowWithList,
-    look: { paddingInlineStart: pageSide },
-  },
-  {
-    below: narrowestWindowWithRow,
-    look: { paddingInline: 16, paddingTop: 32, paddingBottom: 56 },
-  },
-]
